@@ -3234,9 +3234,10 @@ public class ReaderHitTest {
         if (fifthJuzOnly) assertEquals("Linked Hindi words in the fifth juz", 5429, hindiTouches);
         if (sixthJuzOnly) assertEquals("Linked Hindi words in the sixth juz", 5436, hindiTouches);
         if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6040, hindiTouches);
-        if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5619, hindiTouches);
-        if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5491, hindiTouches);
-        if (tenthJuzOnly) assertEquals("Linked Hindi words in the tenth juz", 5351, hindiTouches);
+        // Edition 1.3.31 revises Hindi wording and which fragments have Arabic owners.
+        if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5620, hindiTouches);
+        if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5508, hindiTouches);
+        if (tenthJuzOnly) assertEquals("Linked Hindi words in the tenth juz", 5365, hindiTouches);
         if (eleventhJuzOnly) assertEquals("Linked Hindi words in the eleventh juz", 5848, hindiTouches);
         if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5850, hindiTouches);
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
