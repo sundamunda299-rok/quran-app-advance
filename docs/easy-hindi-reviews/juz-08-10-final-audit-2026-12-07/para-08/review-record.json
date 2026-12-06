@@ -1,0 +1,109 @@
+{
+  "scope": {
+    "juz": 8,
+    "ranges": [
+      "6:111–165",
+      "7:1–87"
+    ],
+    "ayahs": 142,
+    "canonicalWords": 2566
+  },
+  "method": "Every canonical Arabic word and every displayed word-card layer, main Hindi, clause Hindi, span ownership, idiom note and adjacent-verse continuation was read in bounded batches and compared with local Urdu Jalandhari and English Saheeh. Scripts render, preserve and structurally validate authored decisions; they do not establish semantic approval.",
+  "status": "initial_exhaustive_read_complete; author_second_pass_complete; independent_second_review_complete; final_proposal_hash_acknowledged",
+  "sourcePathsActuallyUsed": [
+    "/tmp/aaris-juz8-10-fix/source-vault/tanzil/quran-uthmani.txt",
+    "/tmp/aaris-juz8-10-fix/source-vault/translations/urdu_jalandhari.json",
+    "/tmp/aaris-juz8-10-fix/source-vault/translations/english_saheeh.json",
+    "/tmp/aaris-juz8-10-fix/source-vault/easy-hindi/README.md",
+    "/tmp/aaris-juz8-10-fix/docs/easy-hindi.md",
+    "/tmp/aaris-juz8-10-fix/source-vault/easy-hindi/surah-006.json",
+    "/tmp/aaris-juz8-10-fix/source-vault/easy-hindi/surah-007.json",
+    "/tmp/aaris-juz8-10-fix/data/easy-hindi/006.json",
+    "/tmp/aaris-juz8-10-fix/data/easy-hindi/007.json"
+  ],
+  "primaryWebSourcesActuallyUsed": [
+    {
+      "url": "https://corpus.quran.com/grammar.jsp?chapter=7&verse=12",
+      "purpose": "7:12 أَلَّا: explanatory extra/emphatic la in the question; prevents reversing the question into what stopped you from not prostrating.",
+      "decision": "Maintain the established question What stopped you from prostrating; document word components and whole construction."
+    }
+  ],
+  "interpretationsPreserved": [
+    {
+      "refs": [
+        "6:125",
+        "7:71"
+      ],
+      "decision": "रिज्स का सज़ा/अज़ाब वाला संदर्भगत अर्थ रखा; Saheeh defilement wording is not silently imposed over Jalandhari."
+    },
+    {
+      "refs": [
+        "6:131"
+      ],
+      "decision": "बिज़ुल्म की पहले से स्वीकार की गई reading रखी; alternate grammatical scope is not treated as a defect."
+    },
+    {
+      "refs": [
+        "6:154"
+      ],
+      "decision": "भलाई करने वाले पर नेमत पूरी होने का accepted Hindi reading रखा; recipient is not silently narrowed."
+    },
+    {
+      "refs": [
+        "6:162"
+      ],
+      "decision": "नुसुक में क़ुर्बानी वाला accepted rendering रखा, worship/ritual semantic range noted."
+    },
+    {
+      "refs": [
+        "7:20"
+      ],
+      "decision": "इबलीस के quoted claim के न बन जाओ purpose wording को its discouraging-prevention context में रखा; it is not a narrator assertion."
+    },
+    {
+      "refs": [
+        "7:49"
+      ],
+      "decision": "इस अंश में speaker attribution पर नई निर्णायक बात नहीं जोड़ी; मूल quoted wording रखा।"
+    },
+    {
+      "refs": [
+        "7:54"
+      ],
+      "decision": "रात से दिन को ढकने का existing Omari/Junagarhi-compared wording preserved per existing editorial source note; no physical manner of divine istiwa inferred. Those two translations were not newly opened in this review."
+    }
+  ],
+  "importantProcessCorrection": "Author second-pass and independent reviewer caught the initial 6:136 proposal accidentally replacing source words1–14 as if runtime words1–8. The complete words9–14 quotation was restored unchanged before final integration; source/runtime clause boundaries were then structurally rechecked.",
+  "proposalAyahs": 112,
+  "sourceChangeRecords": 367,
+  "independentLiteralCases": 86,
+  "meaningfulNeutralFragments": 19,
+  "proposalSha256": "c9b1050c0a078374110c369cc69d4785fd1d4c5c7dcf8a339399b2f9546b88a1",
+  "limitations": "AI source comparison and alignment review, not scholarly certification. Android/native layout and complete repository gates are coordinated by root; this child has not run the full build, tests or merge.",
+  "independentReview": {
+    "reviewer": "/root/review_juz9",
+    "reviewedChangedAyahs": 112,
+    "finalProposalSha256": "c9b1050c0a078374110c369cc69d4785fd1d4c5c7dcf8a339399b2f9546b88a1",
+    "finalHashAcknowledged": true,
+    "evidence": "/tmp/juz8-review/independent-review.json",
+    "additionalIndependentlyAuthoredLiteralCases": "/tmp/juz8-review/independent-additional-cases.json"
+  },
+  "authorSecondPass": {
+    "changedAyahsReread": 112,
+    "method": "Every final changed Hindi sentence, changed Arabic word-card override, changed Hindi span and changed clause note was reread. Final refinements at 7:29 and 7:39 were compared again with Arabic and Jalandhari and independently accepted."
+  },
+  "finalDeltaStats": {
+    "mainHindiVerses": 12,
+    "wordMeaningOverridesChanged": 256,
+    "clausesWithHindiSpanChanges": 58,
+    "clausesWithNoteChanges": 24
+  },
+  "childValidation": {
+    "sourceRowsChecked": 112,
+    "expandedWordCardsChecked": 2201,
+    "allProposedSourceRowsPass": true,
+    "allProposedExpandedTextFieldsPass": true,
+    "authoredLiteralAndReverseOraclesPassInMemory": true,
+    "nativeTestsRunByThisChild": false
+  }
+}

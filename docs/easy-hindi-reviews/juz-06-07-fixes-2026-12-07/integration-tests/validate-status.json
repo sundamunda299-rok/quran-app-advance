@@ -1,0 +1,22 @@
+{
+  "gate": "validate",
+  "status": "PASS",
+  "command": [
+    "python3",
+    "tools/validate_easy_hindi.py"
+  ],
+  "cwd": "/tmp/aaris-juz67-fix",
+  "javaHome": "/tmp/aaris-juz67-temurin17/jdk-17.0.17+10",
+  "log": "/tmp/aaris-juz67-postfix/merge-main/validate.log",
+  "startedAt": "2026-12-06T20:11:23.911858+00:00",
+  "mergeInputCommits": [
+    "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27",
+    "8f1831e3d767d3ed5723d7eefba24e33316a6093"
+  ],
+  "contentReadyRecord": "/tmp/aaris-juz67-postfix/merge-main/content-ready.json",
+  "contentReadyRecordSha256": "3f91c7eaa3dede77363932a4ab9265f7c00a714adc77d0b902485a4a59ffb102",
+  "historicalCiPolicy": "Earlier full120 CI result is preserved against its original commit; full125 CI is required on the new merged head.",
+  "commandExitCode": 0,
+  "finishedAt": "2026-12-06T20:11:25.690435+00:00",
+  "exitCode": 0
+}

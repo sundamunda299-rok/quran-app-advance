@@ -1,0 +1,59 @@
+{
+  "status": "TEXTUAL_MERGE_RESOLUTION_VERIFIED",
+  "resolvedPaths": [
+    ".github/workflows/verify-offline-content.yml",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java"
+  ],
+  "nativeTests": {
+    "baseline": 117,
+    "ours": 120,
+    "upstream": 122,
+    "combined": 125,
+    "allParentMethodsRetained": true,
+    "oursAdded": [
+      "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+      "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+      "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts"
+    ],
+    "upstreamAdded": [
+      "juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "juzEightToTenOpeningWordsKeepTheirOwnIdentities",
+      "juzEightToTenReviewedLiteralTargetsAtBothWidths",
+      "juzEightToTenReviewedWordMeaningsAtBothWidths",
+      "juzEightToTenSuppliedContextAndPunctuationDoNotSelectNeighbors"
+    ]
+  },
+  "workflow": {
+    "bothAuditPathsInBothTriggers": true,
+    "para6And7CoverageVerifierRetained": true
+  },
+  "pythonAutoMergeReadOnly": {
+    "allExistingMethodAstsUnchanged": true,
+    "addedMethods": [
+      "JuzEightNineTenGate.test_every_reviewed_source_word_matches_runtime_and_export",
+      "JuzEightNineTenGate.test_final_juz_boundaries_and_complete_word_notes",
+      "JuzEightNineTenGate.test_final_juz_reviewed_meanings_reach_runtime_and_export",
+      "JuzEightNineTenGate.test_independent_fixtures_cover_each_reviewed_para"
+    ]
+  },
+  "expandedHindiScopes": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "hindiCounts": {
+    "6": 5436,
+    "7": 6045,
+    "8": 5619,
+    "9": 5491,
+    "10": 5351
+  },
+  "fileSha256": {
+    ".github/workflows/verify-offline-content.yml": "d0b368e104ea6bac4c4e9fe336044d8f120dba86399cba5d4a3bf8fea3864e63",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "184da523d697fe5f7aaccdbfc0e8112f011df757a21ba6481ac0099f069668ee",
+    "tools/test_easy_hindi_validation.py": "4839dcd25df565809bc894a8f788e118dd8f6984127150b1673903a327760202"
+  },
+  "functionalTests": "Pending parent content-ready signal"
+}

@@ -1,0 +1,1630 @@
+{
+  "reviewer": "independent_juz9_agent",
+  "reviewType": "AI manual source comparison and second review; not scholarly certification",
+  "proposalSha256Reviewed": "c9b1050c0a078374110c369cc69d4785fd1d4c5c7dcf8a339399b2f9546b88a1",
+  "firstCompleteReadSnapshotSha256": "5fb4d03429c0997ea48d4dbaeac952b50a87b84106b4988e793d3d085bc8a3cb",
+  "reviewedChangedAyahs": 112,
+  "reviewedCanonicalBodyWords": 2201,
+  "allRowsReadIndependently": true,
+  "finalDeltasRead": true,
+  "sourceRoot": "/tmp/aaris-juz67-base",
+  "sources": [
+    {
+      "path": "/tmp/aaris-juz67-base/source-vault/easy-hindi/surah-006.json",
+      "sha256": "b7ceb32183a1fd15c7c5ade7c645b935d3d9f0676918c886e26d7518689dd39e"
+    },
+    {
+      "path": "/tmp/aaris-juz67-base/source-vault/easy-hindi/surah-007.json",
+      "sha256": "eaa2d4bba1d976b0b1d73310f5bad3f07636e73328f3d283cbf704e9a99b557f"
+    },
+    {
+      "path": "/tmp/aaris-juz67-base/data/easy-hindi/006.json",
+      "sha256": "1d83934836393c17fae49301a9bfe56d3e17289164934604fe0a03c33df7dda5"
+    },
+    {
+      "path": "/tmp/aaris-juz67-base/data/easy-hindi/007.json",
+      "sha256": "ce01103fb6ba92a9dddf48ff91ee0472e43410a67d01a142fcee0b8caaa9b7b7"
+    },
+    {
+      "path": "/tmp/aaris-juz67-base/source-vault/tanzil/quran-uthmani.txt",
+      "sha256": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f"
+    },
+    {
+      "path": "/tmp/aaris-juz67-base/source-vault/translations/urdu_jalandhari.json",
+      "sha256": "48ba38d004f990c27cb15743b87ebdaa775ebd2f1bf5d70ada89d825b4b739e9"
+    }
+  ],
+  "webSourcesActuallyConsulted": [
+    {
+      "url": "https://corpus.quran.com/translation.jsp?chapter=7&verse=86",
+      "purpose": "Verify positive believer clause after finding an apparent extra negation in the archived Urdu comparison."
+    },
+    {
+      "url": "https://corpus.quran.com/treebank.jsp?chapter=7&token=6&verse=86",
+      "purpose": "Check canonical relative pronoun, positive آمن and بِهِ morphology."
+    }
+  ],
+  "sourceObservations": [
+    {
+      "ref": "7:86",
+      "observation": "The archived Urdu comparison includes an apparent extra نہیں in its believer clause. Canonical مَنْ آمَنَ بِهِ is positive; the Hindi correctly preserves the Arabic positive sense. Corpus morphology and parallel translations agree. Archived third-party source was not modified."
+    },
+    {
+      "ref": "7:87",
+      "observation": "The archived Urdu comparison repeats its not-believing-group phrase; canonical Arabic has one such group mention. The Hindi correctly has one mention."
+    }
+  ],
+  "validation": {
+    "canonicalArabicMatchesReviewedExpandedTokens": true,
+    "all112SourceRowsPassCheckRow": true,
+    "fullHindiEqualsCompleteClauseConcatenation": true,
+    "independentlyAuthored745RegressionCases": 2,
+    "androidTesting": "Parent integration task; no Android build/test result is claimed by this independent review."
+  },
+  "meaningfulNeutralSpansReviewed": [
+    {
+      "ref": "6:122",
+      "clauseIndex": 0,
+      "text": "और ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "The Hindi conjunction coordinates two descriptions. Arabic supplies a following negative predicate, not a separate conjunction at this position.",
+      "sourceNote": "मरने, ज़िंदा होने और रोशनी की मिसाल गुमराही से सही रास्ता मिलने की है। अँधेरों में है और निकल नहीं सकता में और हिंदी के दो वर्णन जोड़ता है; इस जगह उसका अलग अरबी शब्द नहीं है।"
+    },
+    {
+      "ref": "6:125",
+      "clauseIndex": 1,
+      "text": "और ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "The Hindi conjunction joins two adjacent Arabic adjectives; there is no intervening Arabic waw.",
+      "sourceNote": "सीना तंग और घुटा हुआ होना बेचैनी और इस्लाम को स्वीकार करने में कठिनाई की मिसाल है। और दो विशेषणों को जोड़ने वाला हिंदी व्याकरण है; उसका अलग अरबी शब्द नहीं है।"
+    },
+    {
+      "ref": "6:133",
+      "clauseIndex": 0,
+      "text": "और ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "The second Hindi conjunction joins two predicates. ذُو is a possessor word, not a conjunction, so assigning this और to it would teach false lexical ownership.",
+      "sourceNote": "रब को बेनियाज़ और रहमत वाला बताया गया है। दूसरे वर्णन का वह उसी रब की ओर है। बीच का और हिंदी वाक्य का जोड़ है; इस जगह अलग अरबी वाव नहीं है।"
+    },
+    {
+      "ref": "7:18",
+      "clauseIndex": 0,
+      "text": "और ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "Hindi joins two adjacent adjectives with और; the Arabic sequence has no conjunction between the two adjectives.",
+      "sourceNote": "इबलीस को धिक्कारा और दूर किया गया। हिंदी और दो साथ आए विशेषणों को जोड़ने वाला सहायक शब्द है; उसका अलग अरबी वाव नहीं है।"
+    },
+    {
+      "ref": "7:32",
+      "clauseIndex": 1,
+      "text": "और ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "Hindi supplies a conjunction between worldly availability and exclusivity on the resurrection day; the Arabic second predication has no separate waw.",
+      "sourceNote": "दुनिया में इन चीज़ों से दूसरे लोग भी फायदा लेते हैं; क़यामत में ये ईमान वालों के लिए खास होंगी। हिंदी और दोनों समयों को जोड़ने वाला सहायक व्याकरण है, अलग अरबी वाव नहीं।"
+    },
+    {
+      "ref": "7:35",
+      "clauseIndex": 0,
+      "text": "और ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "Hindi coordinates coming and reciting; Arabic reciting describes the messengers without a separate waw here.",
+      "sourceNote": "रसूल आने और आयतें सुनाने की शर्त है। हिंदी और आने वाले रसूलों का वर्णन जोड़ता है; उसका अलग अरबी वाव नहीं है।"
+    },
+    {
+      "ref": "7:49",
+      "clauseIndex": 0,
+      "text": "कि ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "Hindi कि introduces the content of the oath; there is no corresponding local Arabic an/inna connector to select.",
+      "sourceNote": "पहली बात उन लोगों की गलत कसम याद दिलाती है; फिर जन्नत में दाख़िल होने की अनुमति आती है। हिंदी कि कसम की बात जोड़ने वाला सहायक व्याकरण है; उसका अलग अरबी शब्द यहाँ नहीं है।"
+    },
+    {
+      "ref": "7:52",
+      "clauseIndex": 1,
+      "text": "वह ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "वह repeats the book as the subject of the new Hindi sentence. The Arabic referent is the earlier book, not a new local pronoun; attaching it to guidance or mercy would be false.",
+      "sourceNote": "वह पिछली क्लॉज़ की किताब के लिए दिया गया हिंदी सर्वनाम है। उस किताब को ईमान वालों के लिए हिदायत और रहमत बताया गया है; इस क्लॉज़ में वह का अलग अरबी सर्वनाम नहीं है।"
+    },
+    {
+      "ref": "7:54",
+      "clauseIndex": 3,
+      "text": "उसी ने ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "उसी ने and बनाए repeat the earlier خَلَقَ predicate to make the coordinated sun/moon/stars sentence complete in Hindi. The local Arabic phrase has the nouns and subjected-state adjective, not a repeated create verb. The note explicitly identifies the inherited predicate; these are not words assigned to the nearby nouns merely to make them tappable.",
+      "sourceNote": "सूरज, चाँद और तारों को पैदा करने की क्रिया पहली क्लॉज़ के ख़लक़ से समझी जाती है। इसलिए उसी ने और बनाए हिंदी में वाक्य पूरा करते हैं; इनका इस क्लॉज़ में अलग अरबी शब्द नहीं है। मुसख्खरात सबके अल्लाह के हुक्म का पाबंद होने को बताता है।"
+    },
+    {
+      "ref": "7:54",
+      "clauseIndex": 3,
+      "text": "बनाए। ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "उसी ने and बनाए repeat the earlier خَلَقَ predicate to make the coordinated sun/moon/stars sentence complete in Hindi. The local Arabic phrase has the nouns and subjected-state adjective, not a repeated create verb. The note explicitly identifies the inherited predicate; these are not words assigned to the nearby nouns merely to make them tappable.",
+      "sourceNote": "सूरज, चाँद और तारों को पैदा करने की क्रिया पहली क्लॉज़ के ख़लक़ से समझी जाती है। इसलिए उसी ने और बनाए हिंदी में वाक्य पूरा करते हैं; इनका इस क्लॉज़ में अलग अरबी शब्द नहीं है। मुसख्खरात सबके अल्लाह के हुक्म का पाबंद होने को बताता है।"
+    },
+    {
+      "ref": "7:58",
+      "clauseIndex": 1,
+      "text": "कुछ ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "कुछ is a Hindi indefinite reference to the implied produce subject. The local Arabic repeats the emerge verb with a negative/exclusive construction, without an independent indefinite noun here.",
+      "sourceNote": "खराब ज़मीन की पैदावार कम और मुश्किल से निकलती है। हिंदी कुछ निकलने वाली पैदावार का सामान्य उल्लेख है; उसका अलग अरबी शब्द यहाँ नहीं है।"
+    },
+    {
+      "ref": "7:65",
+      "clauseIndex": 0,
+      "text": "हमने ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "हमने and भेजा render the sending predicate inherited from أَرْسَلْنَا in7:59; the local verse has the directional phrase, brother and Hud name only.",
+      "sourceNote": "हूद को आद की ओर भेजने की बात है। हमने और भेजा पिछली नूह वाली आयत 7:59 के अरसलना से समझे जाते हैं; इस आयत के अरबी शब्दों में वह क्रिया दोबारा नहीं आई है।"
+    },
+    {
+      "ref": "7:65",
+      "clauseIndex": 0,
+      "text": "भेजा।",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "हमने and भेजा render the sending predicate inherited from أَرْسَلْنَا in7:59; the local verse has the directional phrase, brother and Hud name only.",
+      "sourceNote": "हूद को आद की ओर भेजने की बात है। हमने और भेजा पिछली नूह वाली आयत 7:59 के अरसलना से समझे जाते हैं; इस आयत के अरबी शब्दों में वह क्रिया दोबारा नहीं आई है।"
+    },
+    {
+      "ref": "7:73",
+      "clauseIndex": 0,
+      "text": "हमने ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "हमने and भेजा continue the inherited sending construction; the local verse does not repeat that verb.",
+      "sourceNote": "सालेह को समूद की ओर भेजने की बात है। हमने और भेजा पिछली रसूलों की कथा की अरसलना क्रिया से समझे जाते हैं; इस आयत में वह क्रिया दोबारा नहीं आई है।"
+    },
+    {
+      "ref": "7:73",
+      "clauseIndex": 0,
+      "text": "भेजा।",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "हमने and भेजा continue the inherited sending construction; the local verse does not repeat that verb.",
+      "sourceNote": "सालेह को समूद की ओर भेजने की बात है। हमने और भेजा पिछली रसूलों की कथा की अरसलना क्रिया से समझे जाते हैं; इस आयत में वह क्रिया दोबारा नहीं आई है।"
+    },
+    {
+      "ref": "7:75",
+      "clauseIndex": 0,
+      "text": "यानी ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "यानी explicitly marks the appositional clarification of the believers among those treated as weak. It is Hindi grammar, not a local Arabic standalone lexical item.",
+      "sourceNote": "लिमन आमन पहले कहे गए कमज़ोर समझे जाने वालों में ईमान वालों को साफ़ करता है। हिंदी यानी इसी व्याकरणिक स्पष्टीकरण के लिए जोड़ा गया है; उसका अलग अरबी शब्द नहीं है।"
+    },
+    {
+      "ref": "7:80",
+      "clauseIndex": 0,
+      "text": "भेजा, ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "भेजा supplies the inherited sending predicate for the coordinated accusative Lot phrase. The source note states that the verb is supplied from the continuing messenger narrative.",
+      "sourceNote": "लूत को भेजने की क्रिया पिछले रसूलों के उल्लेख से समझी गई है; भेजा का अलग अरबी शब्द यहाँ नहीं है। लूत का यही कथन अगली आयत 7:81 में जारी है।"
+    },
+    {
+      "ref": "7:85",
+      "clauseIndex": 0,
+      "text": "हमने ",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "हमने and भेजा continue the inherited sending construction; neither the direction marker nor the prophet name should falsely own the verb.",
+      "sourceNote": "शुऐब को मदयन की ओर भेजने की बात है। हमने और भेजा पिछले रसूलों की कथा के अरसलना से समझे गए हैं; इस आयत में क्रिया दोबारा नहीं आई है।"
+    },
+    {
+      "ref": "7:85",
+      "clauseIndex": 0,
+      "text": "भेजा।",
+      "status": "accepted_documented_supplied_hindi",
+      "reason": "हमने and भेजा continue the inherited sending construction; neither the direction marker nor the prophet name should falsely own the verb.",
+      "sourceNote": "शुऐब को मदयन की ओर भेजने की बात है। हमने और भेजा पिछले रसूलों की कथा के अरसलना से समझे गए हैं; इस आयत में क्रिया दोबारा नहीं आई है।"
+    }
+  ],
+  "rows": [
+    {
+      "ref": "6:112",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:114",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:116",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:118",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:119",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:120",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:121",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:122",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Removed question/darkness words belonging outside the retained comparison group from the individual word context."
+      ]
+    },
+    {
+      "ref": "6:125",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:128",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:130",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:133",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Kept supplied Hindi conjunction neutral with an explicit grammar note; shortened min context to its own contribution."
+      ]
+    },
+    {
+      "ref": "6:135",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:136",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": [],
+      "specificCheck": "Words9–14 of the original source clause and the complete quoted allocation statement remain present; the earlier dropped-quote authoring error is repaired."
+    },
+    {
+      "ref": "6:137",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:138",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:139",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:140",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:141",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Kept negated adjectives positive in their individual meanings; separate negation cards no longer absorb the adjective."
+      ],
+      "specificCheck": "Individual literal meanings do not inherit the whole phrase negation; full Hindi negative construction and the explanatory note remain coherent."
+    },
+    {
+      "ref": "6:143",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:144",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:145",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:146",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:148",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Shortened temporal min context; retained the whole temporal relation only in the note."
+      ]
+    },
+    {
+      "ref": "6:149",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:151",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:152",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Removed the adjacent superlative and capacity noun from their neighboring connector cards; clarified independent group-member contexts."
+      ]
+    },
+    {
+      "ref": "6:154",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:155",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Linked the one Hindi तुम realization to both relevant Arabic person markers, with the original reverse primary retained."
+      ]
+    },
+    {
+      "ref": "6:156",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:157",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:158",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Shortened temporal min context."
+      ]
+    },
+    {
+      "ref": "6:159",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Restricted kana context to its subject and past-time contribution instead of absorbing the next action verb."
+      ]
+    },
+    {
+      "ref": "6:161",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Linked the shared मुझे realization to both relevant first-person markers while retaining primary word3."
+      ]
+    },
+    {
+      "ref": "6:162",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:163",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:164",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "6:165",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:2",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:3",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Restricted min context to its own contribution."
+      ]
+    },
+    {
+      "ref": "7:4",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Removed the adjacent noun बस्तियाँ from the quantitative word card."
+      ]
+    },
+    {
+      "ref": "7:5",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:6",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:7",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:8",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:9",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:10",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:12",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:13",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:15",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:17",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:18",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Removed an irrelevant comparison between ill repute and not being famous from the explanatory note."
+      ]
+    },
+    {
+      "ref": "7:20",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Replaced English grammatical jargon in a Hindi explanatory note."
+      ]
+    },
+    {
+      "ref": "7:21",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:22",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:24",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Split reciprocal Hindi तुम एक-दूसरे के into exact source-owned pieces; documented the idiom."
+      ]
+    },
+    {
+      "ref": "7:26",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:27",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:28",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:29",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Removed neighboring लَهُ content from the sincerity card; accepted the final natural Hindi worship sentence after comparing Arabic and Jalandhari again."
+      ]
+    },
+    {
+      "ref": "7:30",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Split को छोड़कर into separate min and dun links."
+      ]
+    },
+    {
+      "ref": "7:31",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:32",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:33",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:34",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:35",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:37",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Split के सिवा into separate min and dun links."
+      ]
+    },
+    {
+      "ref": "7:38",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Restricted temporal min context to its own contribution."
+      ]
+    },
+    {
+      "ref": "7:39",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Accepted the final individual kana context तुम … थे, with the action reserved for the next word."
+      ]
+    },
+    {
+      "ref": "7:40",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:41",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:42",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Kept the negative-exception idiom explained in notes and each individual card limited to exception or capacity."
+      ],
+      "specificCheck": "Individual literal meanings do not inherit the whole phrase negation; full Hindi negative construction and the explanatory note remain coherent."
+    },
+    {
+      "ref": "7:43",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:44",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:45",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Removed the neighboring عِوَجًا adjective from both literal and contextual meanings of وَيَبْغُونَهَا; authored two independent nonoverlap fixtures."
+      ]
+    },
+    {
+      "ref": "7:46",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:47",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:48",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Split the nominalized Hindi phrase into conjunction, pronoun and pride portions with notes explaining the original verb construction."
+      ]
+    },
+    {
+      "ref": "7:49",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:50",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:51",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:52",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:53",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Accepted matching min-context refinement after the reviewer applied the same independently identified principle."
+      ]
+    },
+    {
+      "ref": "7:54",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:57",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Accepted matching min-context refinement; retained the hands/before idiom with individual meanings."
+      ]
+    },
+    {
+      "ref": "7:58",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:59",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:60",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:61",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:63",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Added shared ownership of the single Hindi purpose connector ताकि for all three corresponding Arabic purpose constructions."
+      ]
+    },
+    {
+      "ref": "7:64",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:65",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:66",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:67",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:68",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:69",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Split के बाद into separate min and baad spans."
+      ]
+    },
+    {
+      "ref": "7:70",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:71",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Re-read and accepted the parent-requested easy-Hindi wording of the certainty card."
+      ]
+    },
+    {
+      "ref": "7:72",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:73",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:74",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Split के बाद and linked the repeated corruption meaning to both corresponding Arabic words while keeping deterministic reverse primary."
+      ]
+    },
+    {
+      "ref": "7:75",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:76",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Replaced broken displayed gloss जिस उसे with the explicitly discontinuous जिस … उसे."
+      ]
+    },
+    {
+      "ref": "7:77",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:79",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:80",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:81",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Split को छोड़कर into independent min and dun spans."
+      ]
+    },
+    {
+      "ref": "7:82",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:83",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:85",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    },
+    {
+      "ref": "7:86",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": true,
+      "resolvedReviewFindings": [
+        "Accepted individual verb meaning consistent with7:45; preserved the positive believer clause despite an apparent negation error in the archived comparison text."
+      ]
+    },
+    {
+      "ref": "7:87",
+      "status": "accepted",
+      "issues": [],
+      "independentlyRead": true,
+      "comparedOriginalHindiAndCanonicalArabic": true,
+      "comparedArchivedUrduJalandhari": true,
+      "fullVerseRetained": true,
+      "clauseRangesAndOwnershipChecked": true,
+      "returnedReadAfterLastDelta": false,
+      "resolvedReviewFindings": []
+    }
+  ],
+  "unresolvedBlockingIssues": []
+}

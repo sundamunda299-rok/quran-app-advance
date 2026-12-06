@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "status": "TWO_COMPLETE_MANUAL_READINGS_ACCOUNTED_FOR_FINAL_CONTENT",
+  "schemaVersion": 2,
+  "status": "TWO_COMPLETE_MANUAL_READINGS_RETAINED_AFTER_DISJOINT_UPSTREAM_INTEGRATION",
   "verificationScope": "Mechanical identity, counts, contiguous coverage and recorded defect closure only. Semantic reading is evidenced by the preserved manual receipts; this verifier does not perform or prove it.",
   "metadataScope": "The serialization receipt is checked here for content file and canonical-row continuity. Its separate builder/audit-metadata and test claims are retained as historical evidence; they are covered by the independent scope/test reports, not extra current-file pins in this content verifier.",
   "evidenceFilesSha256": {
@@ -14,14 +14,37 @@
     "evidence/final-read-2-para6.json": "27c2b56be8673ee1ec754721b7036d3ec4ab1cf69079d6eaef56709c43036568",
     "evidence/final-read-2-para7.json": "d7fa8b3a97eb26c65558481808b4cbaa4c1b34e6fb4932b417e92117cbd0c0f9",
     "evidence/final-root-note-dictionary.json": "89b6165f55af347f376023481985562cd52e6e0b89ddc588dc99c71f12edad98",
+    "evidence/integration-freeze.json": "bc75e21ac7fd0f12664a434c406cb8f45747e89153eed07882d29187799ad442",
     "evidence/late-card-applied.json": "1b2200c14e5b1552c5b3cbbbe90cbd39767f1719cc52324c4d94e1f746cb6a2f",
     "evidence/late-card-proposed.json": "055fb8f9c6af994f58cc8d75bbe53985d387454ebc461379af76623e5428b04e",
     "evidence/reading-freeze.json": "feb16e83d526029552f839cecdad2ddd6f0840eadfffca796bf6e5e511289222",
-    "evidence/serialization-and-metadata-identity.json": "f77ac1998eb139af5fceab865b2ec4fd9c5b1db4b3306e2fde823c3ee6110323"
+    "evidence/serialization-and-metadata-identity.json": "f77ac1998eb139af5fceab865b2ec4fd9c5b1db4b3306e2fde823c3ee6110323",
+    "evidence/upstream-integration-identity.json": "5b014253ec0a7216728aa6638b6ec0ab8525ce211c481e9339012ae2b64c7731"
   },
   "readingFreezeSha256": "feb16e83d526029552f839cecdad2ddd6f0840eadfffca796bf6e5e511289222",
   "deltaReadingFreezeSha256": "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e",
   "finalContentFreezeSha256": "f8f9424eb85a295e0c56f9b8d060988bae8e8208b8926008657556583a280dfd",
+  "integratedContentFreezeSha256": "bc75e21ac7fd0f12664a434c406cb8f45747e89153eed07882d29187799ad442",
+  "integration": {
+    "manifest": "evidence/integration-freeze.json",
+    "proof": "evidence/upstream-integration-identity.json",
+    "reviewedCommit": "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27",
+    "upstreamCommit": "8f1831e3d767d3ed5723d7eefba24e33316a6093",
+    "reviewedRowsUnchanged": 259,
+    "changedHistoricalFrozenFiles": [
+      "data/easy-hindi/006.json",
+      "app/src/main/assets/easy-hindi/006.json",
+      "source-vault/easy-hindi/surah-006.json"
+    ],
+    "outsideReviewRange": [
+      6,
+      111,
+      165
+    ],
+    "outsideReviewAyahs": 55,
+    "outsideReviewBodyWords": 1143,
+    "scopeLimit": "Outside-scope ayahs are carried by exact pinned upstream identity, with no new Para6/7 manual-reading credit. The f8f942 publication freeze remains the actual pre-integration review/test freeze; current file hashes are pinned separately."
+  },
   "totals": {
     "ayahs": 259,
     "bodyWordsPerReading": 5277,

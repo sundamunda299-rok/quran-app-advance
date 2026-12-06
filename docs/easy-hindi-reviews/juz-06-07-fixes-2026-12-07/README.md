@@ -228,3 +228,37 @@ python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py
 **Merge से पहले बाकी gate:** इसी अंतिम PR commit पर पूरा native suite तथा offline/Android packaging CI सफल होना और वास्तविक final commit/merge पहचान दर्ज होना। स्थानीय पाँच focused methods की सफलता को उस पूरे CI का विकल्प नहीं बनाया गया है।
 
 यह समीक्षा अरबी मूल और संग्रहित अनुवादों के साथ एआई पाठकों की वास्तविक तुलना तथा अलग structural/native जाँच का अभिलेख है। इसे मानव धार्मिक विद्वान की समीक्षा या प्रमाणन के रूप में प्रस्तुत नहीं किया गया है।
+
+## 9. नए main के साथ एकीकरण: संस्करण 1.3.31
+
+ऊपर के खंड 1–8 मूल review commit **`a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27`** और उसके अपने परीक्षण-क्रम का अभिलेख हैं। उसके CI के दौरान `main` में पारा 8–10 का PR #127 मिला और आधार **`8f1831e3d767d3ed5723d7eefba24e33316a6093`** हो गया। इसलिए नया संयुक्त संस्करण **`1.3.31`** बनाया गया। इस एकीकरण का [अलग स्वतंत्र scope record](upstream-integration-scope.json) है; मूल `b32defa…` वाला change ledger, स्वतंत्र scope report, पढ़ने के receipts और पुराने freeze manifests अपने पुराने रूप में सुरक्षित हैं।
+
+### दोनों पक्षों की सामग्री ठीक अपने स्थान पर है
+
+स्वतंत्र जाँच में पहले source और फिर generation के बाद source, runtime तथा export की **हर आयत** Git में दर्ज दोनों commits से मिलाई गई। पारा 6–7 की सभी **259 आयतें** पूरे record सहित पढ़े हुए `a9b356f…` के समान हैं। इनके बाहर हर record नए `8f1831e…` के समान है।
+
+| स्तर | पढ़े हुए commit के समान पारा 6–7 आयतें | नए main के समान बाहर की आयतें | नए main की तुलना में हमारे बदले records |
+| --- | ---: | ---: | ---: |
+| Source | 259 | 5,970 | 108 |
+| Android runtime | 259 | 5,970 | 107 |
+| विस्तृत export | 259 | 5,977 | 107 |
+
+Export की अतिरिक्त सात आयतें उसकी फ़ातिहा सामग्री के कारण हैं। नए main की तुलना में भी हमारे **146 display-word records, दस पूरे हिंदी अनुच्छेद और बारह सारांश** वही बदले हुए records हैं। मूल आधार से upstream की 224 authored आयतों के बदलाव और हमारी 108 authored आयतों के बदलाव आपस में नहीं मिलते; किसी आयत में दोनों पक्षों का authored correction नहीं पड़ा। दायरे के बाहर किसी upstream सुधार को हटाया या दोबारा लिखा हुआ नहीं पाया गया।
+
+सूरह 6 की फ़ाइल दोनों कामों में आती है, लेकिन आयतें अलग हैं। हमारी सीमा **6:1–110** है। उसके बाद की **6:111–165 की सभी 55 आयतें और 1,143 body words** तीनों स्तरों पर नए main से ठीक मिलते हैं। उन upstream आयतों के लिए पारा 6–7 के इस दो-पठन का दावा नहीं किया गया है।
+
+### पुराने पठन को नए संयुक्त संस्करण से जोड़ना
+
+नए [integration freeze](evidence/integration-freeze.json) का SHA-256 **`bc75e21ac7fd0f12664a434c406cb8f45747e89153eed07882d29187799ad442`** है। [अलग identity record](evidence/upstream-integration-identity.json) पढ़े हुए 259 rows और upstream की शेष 55 सूरह 6 rows को उनके अपने commits से जोड़ता है। पुराने 14-file content freeze में से केवल source, runtime और export की तीन `006.json` फ़ाइलों के पूरे-file hashes बदले हैं; उनमें हमारी सभी पढ़ी हुई पंक्तियाँ समान हैं। अन्य 11 frozen files समान हैं। सभी **14 पुराने raw evidence records byte-for-byte सुरक्षित** हैं।
+
+इसलिए पारा 6–7 के लिए नया अर्थ-पठन आवश्यक नहीं हुआ: जिस पूरी सामग्री को दोनों एआई पाठकों ने पढ़ा था, वह row hashes सहित वही है। वर्तमान normalized coverage index नए integration manifest से दो पठन का संबंध दिखाने के लिए दोबारा बनता है। उसका पुराना रूप reviewed Git commit में मौजूद है; पुराने file hashes या पुराने receipts को नए snapshot का नाम देकर नहीं बदला गया है। ऊपर दिया गया `verify.py` command अब अलग से pinned integration evidence भी जाँचता है।
+
+संयुक्त generation सफल है। Metadata में पारा 6–7 का `latestAudit` reviewed commit के समान है और upstream का पारा 8–10 audit `priorJuzEightTenFinalAudit` में ठीक सुरक्षित है। दोनों review-status flags भी हैं। संस्करण बढ़ना और दोनों audit histories साथ रखना नया अनुवाद-सुधार नहीं है।
+
+### CI का पुराना सफल परिणाम और नया आवश्यक परिणाम
+
+मूल PR head `a9b356f…` का [पूरा native CI job](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47693916358/job/146222444355) सफल रहा: **120 tests, 0 failures, 0 errors, 0 skipped**। GitHub checkout ने उस head और पुराने base `b32defa…` का synthetic merge **`9c569f229f433249a4cccfbb4e20c086f52025b5`** जाँचा था। यह ऊपर दर्ज स्थानीय exit-137 प्रयास से अलग सफल CI परिणाम है; स्थानीय विफलता का पुराना record बदला नहीं गया है।
+
+संयुक्त संस्करण की स्थानीय जाँच में **89 हिंदी regression tests**, संरचनात्मक validator और ऊपर का coverage verifier सफल हुए। दोनों reviews से प्रभावित **14 native methods** भी सफल हुए: शून्य failures, errors और skips; सभी **308 input hashes** परीक्षण से पहले और बाद में समान रहे। [अलग integration test index](integration-tests/index.json) मूल logs, statuses, input snapshots और native XML के hashes देता है। पहले के परीक्षण-साक्ष्य अपरिवर्तित हैं।
+
+**संयुक्त संस्करण के लिए नया gate:** पारा 6–7 और पारा 8–10 के सभी methods मिलाकर **125-method native suite**, तथा offline/Android packaging CI, नए अंतिम integration head पर सफल होने चाहिए। पुराने 120-test CI की सफलता इस नए head का परिणाम नहीं है। नए CI का वास्तविक परिणाम और अंतिम merge पहचान PR में दर्ज किए जाएँगे।

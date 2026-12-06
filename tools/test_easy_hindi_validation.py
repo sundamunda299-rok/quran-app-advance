@@ -1245,5 +1245,77 @@ class JuzTwentySevenAndEightGate(JuzTwentyThreeAndFourGate):
             self.assertEqual(checked_words, self.BODY_TOTALS[index], juz)
 
 
+class JuzEightNineTenGate(JuzTwentyThreeAndFourGate):
+    """Keep all three reviewed paras, exact word targets and popup parity in CI."""
+
+    AUDIT = ROOT / 'docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07'
+    JUZ = (8, 9, 10)
+    BOUNDARIES = [(6, 111), (7, 88), (8, 41), (9, 93)]
+    AYAH_TOTALS = [142, 159, 127]
+    BODY_TOTALS = [2566, 2487, 2389]
+    OPENING_TOTALS = [4, 4, 0]
+
+    def test_final_juz_boundaries_and_complete_word_notes(self):
+        metadata = (ROOT / 'source-vault/tanzil/quran-data.js').read_text()
+        block = metadata.split('QuranData.Juz = [', 1)[1].split('];', 1)[0]
+        starts = [tuple(map(int, pair)) for pair in re.findall(r'\[(\d+),\s*(\d+)\]', block)]
+        self.assertEqual(starts[7:11], self.BOUNDARIES)
+        allowed = json.loads((self.AUDIT / 'neutral-cases.json').read_text())
+        expected_neutral = []
+        for case in allowed:
+            self.assertTrue(case['reason'].strip(), 'Supplied context needs an editorial explanation')
+            expected_neutral.append((case['ref'], case['clauseStart'], case['text']))
+        actual_neutral = []
+        totals = [0, 0, 0]
+        for surah in range(6, 10):
+            sources = json.loads((ROOT / f'source-vault/easy-hindi/surah-{surah:03}.json').read_text())
+            for row in sources:
+                coordinate = self.coordinate(row['ref'])
+                if not self.BOUNDARIES[0] <= coordinate < self.BOUNDARIES[-1]:
+                    continue
+                index = next(i for i in range(3) if self.BOUNDARIES[i] <= coordinate < self.BOUNDARIES[i+1])
+                totals[index] += 1
+                for clause in row['clauses']:
+                    visible_owners = set()
+                    for part in clause['hindi']:
+                        if not any(map(self.visible, part[1])):
+                            continue
+                        if part[0] == 0:
+                            actual_neutral.append((row['ref'], clause['startWord'], part[1]))
+                            continue
+                        visible_owners.add(part[0])
+                        if len(part) == 3:
+                            visible_owners.update(part[2])
+                    for first, last, *_ in clause['links']:
+                        self.assertIn(first, visible_owners, (row['ref'], first))
+                        if first == last:
+                            continue
+                        for word in range(first, last+1):
+                            sense = row.get('wordMeanings', {}).get(str(word), {})
+                            for field in ('baseMeaning', 'contextMeaning', 'teacherNote'):
+                                self.assertTrue(sense.get(field, '').strip(), (row['ref'], word, field))
+        self.assertEqual(totals, self.AYAH_TOTALS)
+        self.assertEqual(actual_neutral, expected_neutral,
+                         'Every meaningful unlinked fragment must be reviewed supplied context, never an omitted word link')
+
+    def test_final_juz_reviewed_meanings_reach_runtime_and_export(self):
+        self.assert_meaning_cases('base-cases.json', base_only=True)
+
+    def test_every_reviewed_source_word_matches_runtime_and_export(self):
+        JuzTwentySevenAndEightGate.test_every_reviewed_source_word_matches_runtime_and_export(self)
+
+    def test_independent_fixtures_cover_each_reviewed_para(self):
+        for name in ('literal-cases.json', 'base-cases.json', 'reverse-cases.json'):
+            cases = json.loads((self.AUDIT / name).read_text())
+            covered = set()
+            self.assertTrue(cases, name)
+            for case in cases:
+                coordinate = self.coordinate(case['ref'])
+                self.assertTrue(self.BOUNDARIES[0] <= coordinate < self.BOUNDARIES[-1], (name, case['ref']))
+                covered.add(next(i+8 for i in range(3)
+                                 if self.BOUNDARIES[i] <= coordinate < self.BOUNDARIES[i+1]))
+            self.assertEqual(covered, {8, 9, 10}, name)
+
+
 if __name__ == '__main__':
     unittest.main()

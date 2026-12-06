@@ -22,6 +22,12 @@ HASH_KEYS = ("sourceSha256", "exportSha256", "runtimeSha256")
 READ_SHA = "feb16e83d526029552f839cecdad2ddd6f0840eadfffca796bf6e5e511289222"
 DELTA_SHA = "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e"
 FINAL_SHA = "f8f9424eb85a295e0c56f9b8d060988bae8e8208b8926008657556583a280dfd"
+INTEGRATION_SHA = "bc75e21ac7fd0f12664a434c406cb8f45747e89153eed07882d29187799ad442"
+INTEGRATION_PROOF_SHA = "5b014253ec0a7216728aa6638b6ec0ab8525ce211c481e9339012ae2b64c7731"
+UPSTREAM_COMMIT = "8f1831e3d767d3ed5723d7eefba24e33316a6093"
+REVIEWED_COMMIT = "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27"
+INTEGRATION_FILES = ["data/easy-hindi/006.json", "app/src/main/assets/easy-hindi/006.json",
+                     "source-vault/easy-hindi/surah-006.json"]
 TRANSLATIONS = ("english_saheeh", "hindi_omari", "urdu_jalandhari")
 FULL = {(p, n): f"final-read-{n}-para{p}.json" for p in RANGES for n in (1, 2)}
 DELTA = {n: f"final-delta-read-{n}.json" for n in (1, 2)}
@@ -96,22 +102,43 @@ def observation(row):
 
 def build_coverage(repo, audit=AUDIT):
     evidence = audit / "evidence"
-    names = sorted(list(FULL.values()) + list(DELTA.values()) + EXTRA)
+    historical_names = sorted(list(FULL.values()) + list(DELTA.values()) + EXTRA)
+    names = sorted(historical_names + ["integration-freeze.json", "upstream-integration-identity.json"])
     raw = {name: (evidence / name).read_bytes() for name in names}
     docs = {name: json.loads(data) for name, data in raw.items()}
     for name, expected in [("reading-freeze.json", READ_SHA),
                            ("delta-reading-freeze.json", DELTA_SHA),
-                           ("final-content-freeze.json", FINAL_SHA)]:
+                           ("final-content-freeze.json", FINAL_SHA),
+                           ("integration-freeze.json", INTEGRATION_SHA),
+                           ("upstream-integration-identity.json", INTEGRATION_PROOF_SHA)]:
         check(sha(raw[name]) == expected, f"{name}: preserved manifest hash")
     old, delta, final = [docs[n] for n in EXTRA[:3]]
     old_rows, delta_rows, final_rows = [manifest_rows(m, n) for m, n in zip((old, delta, final), EXTRA[:3])]
+    integration, proof = docs["integration-freeze.json"], docs["upstream-integration-identity.json"]
+    integrated_rows = manifest_rows(integration, "integration-freeze.json")
     all_refs = refs(6) + refs(7)
     changed = [ref for ref in all_refs if old_rows[ref] != delta_rows[ref]]
     check(changed == list(CARDS), "Exactly the three approved ayahs changed after full readings")
     check(delta_rows == final_rows, "Serialization changed a canonical content row")
+    check(integrated_rows == final_rows, "Upstream integration changed a reviewed canonical row")
     check(final["deltaReadingManifestSha256"] == DELTA_SHA, "Final manifest delta ancestry")
     check(final["priorFreezeManifestSha256"] == READ_SHA, "Final manifest original ancestry")
-    for path, expected in final["files"].items():
+    check((integration["reviewedContentManifestSha256"], integration["upstreamCommit"],
+           integration["reviewedCommit"], integration["edition"]) ==
+          (FINAL_SHA, UPSTREAM_COMMIT, REVIEWED_COMMIT, "1.3.31"), "Pinned integration ancestry and edition")
+    check((proof["reviewedContentManifestSha256"], proof["integrationManifestSha256"],
+           proof["upstreamCommit"], proof["reviewedCommit"]) ==
+          (FINAL_SHA, INTEGRATION_SHA, UPSTREAM_COMMIT, REVIEWED_COMMIT), "Pinned integration evidence ancestry")
+    check([p for p in final["files"] if final["files"][p] != integration["files"][p]] == INTEGRATION_FILES
+          and proof["changedHistoricalFrozenFiles"] == INTEGRATION_FILES,
+          "Integration may change only the three historical surah006 file hashes")
+    check(proof["reviewedRowsUnchanged"] == 259 and proof["unchangedHistoricalFrozenFileCount"] == 11,
+          "Integration receipt counts")
+    preserved = proof["preservedEvidenceFilesSha256"]
+    check(set(preserved) == {"evidence/" + n for n in historical_names}, "Exactly 14 historical evidence files retained")
+    for name in historical_names:
+        check(sha(raw[name]) == preserved["evidence/" + name], f"{name}: historical evidence bytes changed")
+    for path, expected in integration["files"].items():
         check(sha((repo / path).read_bytes()) == expected, f"Current file hash: {path}")
 
     # Read current rows, never a baseline checkout or network resource.
@@ -123,6 +150,9 @@ def build_coverage(repo, audit=AUDIT):
         expanded = {x["ref"]: x for x in expanded_list}
         runtime = load(repo / f"app/src/main/assets/easy-hindi/{sur:03}.json")["verses"]
         check(len(source) == len(source_list) and len(expanded) == len(expanded_list), "Duplicate current row")
+        if sur == 6:
+            whole_six = {"sourceSha256": source, "exportSha256": expanded,
+                         "runtimeSha256": {"6:" + k: row for k, row in runtime.items()}}
         for ref in (x for x in all_refs if x.startswith(f"{sur}:")):
             s, e, r = source[ref], expanded[ref], runtime[ref.split(":")[1]]
             tokens = [t for c in e["clauses"] for t in c["arTokens"]]
@@ -132,7 +162,37 @@ def build_coverage(repo, audit=AUDIT):
             current[ref] = {"ref": ref, "words": len(tokens),
                             **dict(zip(HASH_KEYS, map(digest, (s, e, r))))}
             objects[ref] = (s, e, r)
-    check(current == final_rows, "Current 259 source/export/runtime rows differ from final manifest")
+    check(current == integrated_rows, "Current 259 source/export/runtime rows differ from integration manifest")
+
+    # These 55 ayahs are outside this manual review. Pin every current row to
+    # the recorded upstream Git objects; give them no new reading credit.
+    outside = [f"6:{a}" for a in range(111, 166)]
+    whole_six_refs = [f"6:{a}" for a in range(1, 166)]
+    for layer in HASH_KEYS:
+        check(list(whole_six[layer]) == whole_six_refs, f"{layer}: exactly 165 ordered surah006 rows")
+    upstream_rows = indexed(proof["upstreamRows"], outside, "Pinned upstream outside-scope rows")
+    publication_rows = indexed(proof["publicationRowsOutsideReview"], outside, "Historical outside-scope rows")
+    publication_source = indexed(proof["publicationSourceRowsOutsideReview"], outside, "Historical source reconstruction")
+    check(proof["upstreamOutsideReviewRange"] == [6, 111, 165] and proof["upstreamOutsideReviewAyahs"] == 55,
+          "Upstream integration range")
+    check(sum(r["words"] for r in upstream_rows.values()) == proof["upstreamOutsideReviewBodyWords"] == 1143,
+          "Upstream outside-scope body word count")
+    check(set(proof["upstreamFileSha256"]) == set(INTEGRATION_FILES), "Pinned upstream file scope")
+    for path in INTEGRATION_FILES:
+        check(proof["publicationFileSha256"][path] == final["files"][path], "Historical publication file identity")
+    for ref in outside:
+        words = sum(len(c["arTokens"]) for c in whole_six["exportSha256"][ref]["clauses"])
+        actual = {"ref": ref, "words": words,
+                  **{layer: digest(whole_six[layer][ref]) for layer in HASH_KEYS}}
+        check(actual == upstream_rows[ref], f"{ref}: current content differs from pinned upstream")
+        check(whole_six["runtimeSha256"][ref]["wordCount"] == words, f"{ref}: upstream runtime word count")
+        check(digest(publication_source[ref]) == publication_rows[ref]["sourceSha256"],
+              f"{ref}: historical source reconstruction hash")
+    historical_six_source = [whole_six["sourceSha256"][f"6:{a}"] for a in range(1, 111)] + list(publication_source.values())
+    compact_historical_six = ("[\n" + ",\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":"))
+                                               for row in historical_six_source) + "\n]\n").encode()
+    check(sha(compact_historical_six) == final["files"]["source-vault/easy-hindi/surah-006.json"],
+          "Reconstructed historical surah006 publication bytes")
     comparisons = {}
     for name in TRANSLATIONS:
         data = load(repo / f"source-vault/translations/{name}.json")
@@ -264,7 +324,9 @@ def build_coverage(repo, audit=AUDIT):
               "Serialization file identity")
         # Reproduce the delta freeze's original pretty serialization from the
         # current parsed source; this proves whole-file JSON identity offline.
-        previous_bytes = (json.dumps(load(repo / item["path"]), ensure_ascii=False, indent=2) + "\n").encode()
+        historical_source = (historical_six_source if item["path"] == "source-vault/easy-hindi/surah-006.json"
+                             else load(repo / item["path"]))
+        previous_bytes = (json.dumps(historical_source, ensure_ascii=False, indent=2) + "\n").encode()
         check(sha(previous_bytes) == item["beforeSha256"], f"{item['path']}: whitespace-only serialization")
     for path in REQUIRED_FILES:
         if path.startswith("source-vault/translations/") or path in ("data/easy-hindi/001.json", "app/src/main/assets/fatiha-hindi.json"):
@@ -286,11 +348,17 @@ def build_coverage(repo, audit=AUDIT):
                          "readingFreezeIdentity": old_rows[ref], "finalContentIdentity": final_rows[ref],
                          "readings": readings})
     return {
-        "schemaVersion": 1, "status": "TWO_COMPLETE_MANUAL_READINGS_ACCOUNTED_FOR_FINAL_CONTENT",
+        "schemaVersion": 2, "status": "TWO_COMPLETE_MANUAL_READINGS_RETAINED_AFTER_DISJOINT_UPSTREAM_INTEGRATION",
         "verificationScope": "Mechanical identity, counts, contiguous coverage and recorded defect closure only. Semantic reading is evidenced by the preserved manual receipts; this verifier does not perform or prove it.",
         "metadataScope": "The serialization receipt is checked here for content file and canonical-row continuity. Its separate builder/audit-metadata and test claims are retained as historical evidence; they are covered by the independent scope/test reports, not extra current-file pins in this content verifier.",
         "evidenceFilesSha256": {"evidence/" + n: sha(raw[n]) for n in names},
         "readingFreezeSha256": READ_SHA, "deltaReadingFreezeSha256": DELTA_SHA, "finalContentFreezeSha256": FINAL_SHA,
+        "integratedContentFreezeSha256": INTEGRATION_SHA,
+        "integration": {"manifest": "evidence/integration-freeze.json", "proof": "evidence/upstream-integration-identity.json",
+                        "reviewedCommit": REVIEWED_COMMIT, "upstreamCommit": UPSTREAM_COMMIT,
+                        "reviewedRowsUnchanged": 259, "changedHistoricalFrozenFiles": INTEGRATION_FILES,
+                        "outsideReviewRange": [6, 111, 165], "outsideReviewAyahs": 55, "outsideReviewBodyWords": 1143,
+                        "scopeLimit": "Outside-scope ayahs are carried by exact pinned upstream identity, with no new Para6/7 manual-reading credit. The f8f942 publication freeze remains the actual pre-integration review/test freeze; current file hashes are pinned separately."},
         "totals": {"ayahs": 259, "bodyWordsPerReading": 5277, "displayedOpeningWordsPerReading": 8,
                    "canonicalOpeningWords": 4, "totalWordsPerReading": 5285, "finalAyahReadingInstances": 518,
                    "unchangedAyahs": 256, "changedAyahsFreshlyRereadTwice": 3, "deltaWordsPerReading": 60},
@@ -320,7 +388,8 @@ def main():
         return 1
     print("PASS: 14 content/reference/opening files; 259 source/export/runtime rows; "
           "two complete recorded readings (5277 body + 8 displayed opening words each); "
-          "256 unchanged ayahs + 3 ayahs/60 words freshly reread twice; no recorded unresolved defects. "
+          "256 unchanged ayahs + 3 ayahs/60 words freshly reread twice; no recorded unresolved defects; "
+          "55 outside-scope ayahs match pinned upstream at all three layers. "
           "Mechanical verification only; semantic reading is documented in the raw receipts.")
     return 0
 

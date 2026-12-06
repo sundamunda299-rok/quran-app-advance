@@ -1,0 +1,141 @@
+{
+  "checkpoint": "Completed local checks before publishing the PR; the full reader suite and both GitHub CI jobs must pass before merge.",
+  "baselineCommit": "b32defa5e9f883dab517f523b39d9c6d66cee6dc",
+  "edition": "1.3.30",
+  "scope": {
+    "paras": [
+      8,
+      9,
+      10
+    ],
+    "ayahs": 428,
+    "bodyWords": 7442,
+    "openingWords": 8,
+    "range": [
+      "6:111",
+      "9:92"
+    ]
+  },
+  "changes": {
+    "sourceAyahs": 224,
+    "fullHindiParagraphs": 27,
+    "summaries": 3,
+    "expandedWordCardTriplets": 444
+  },
+  "reviewedFixtures": {
+    "literal": 198,
+    "reverse": 181,
+    "wordMeanings": 173,
+    "meaningfulNeutralSpans": 19
+  },
+  "nativeEnvironment": {
+    "api": 35,
+    "engine": "Robolectric native text and graphics",
+    "java": "Temurin 17.0.17+10",
+    "widthPixels": [
+      360,
+      510
+    ],
+    "physicalDevice": false
+  },
+  "completedLocalChecks": {
+    "contentBuild": {
+      "command": "python3 tools/build_content.py",
+      "result": "PASS",
+      "ayahs": 6236,
+      "archivedTranslationCoordinates": 31180
+    },
+    "hindiValidation": {
+      "command": "python3 tools/validate_easy_hindi.py",
+      "result": "PASS",
+      "authoredAyahs": 6229,
+      "missingAyahs": 0,
+      "pendingClauses": 0
+    },
+    "hindiTests": {
+      "command": "python3 tools/test_easy_hindi_validation.py",
+      "result": "PASS",
+      "tests": 89
+    },
+    "retainedPara1And2": {
+      "command": "python3 docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py",
+      "result": "PASS"
+    },
+    "coreChecks": {
+      "command": "python3 tools/check.py",
+      "result": "PASS",
+      "javaCoreAssertions": 163,
+      "pythonAudioTests": 7,
+      "corpusCoordinates": 6236
+    },
+    "focusedNative": {
+      "methods": [
+        "productionTapsForEveryJuzEightWord",
+        "productionTapsForEveryJuzNineWord",
+        "productionTapsForEveryJuzTenWord",
+        "juzEightSelectsPreciseHindiPhrases",
+        "juzNineSelectsPreciseHindiPhrases",
+        "juzTenSelectsPreciseHindiPhrases"
+      ],
+      "result": "PASS",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "97.414"
+    },
+    "scopeProtection": {
+      "result": "PASS",
+      "record": "scope-verification.json",
+      "unchangedProtectedFiles": 343
+    }
+  },
+  "negativeControl": {
+    "baselineOriginalSixMethods": "PASS",
+    "strengthenedBaselineMethods": 3,
+    "expectedFailures": 2,
+    "errors": 0,
+    "skipped": 0,
+    "missingIndividualWordCards": [
+      "6:122:w12",
+      "7:96:w1"
+    ]
+  },
+  "fullNativeGate": {
+    "command": "mvn -B --no-transfer-progress -f \"$work/pom.xml\" -Daaris.repo=\"$PWD\" -Dtest=ReaderHitTest test",
+    "methodCount": 122,
+    "requiredBeforeMerge": true,
+    "inputHashRecord": "input-hashes.json",
+    "inputFileCount": 725
+  },
+  "ciGate": {
+    "workflow": ".github/workflows/verify-offline-content.yml",
+    "requiredJobs": [
+      "reader-taps",
+      "verify"
+    ],
+    "androidTasks": [
+      ":app:assembleDebug",
+      ":app:assembleRelease",
+      ":core:lint",
+      ":app:lintDebug",
+      ":app:lintRelease",
+      ":app:bundleRelease"
+    ],
+    "workflowRuns": "https://github.com/sundamunda299-rok/quran-app-advance/actions/workflows/verify-offline-content.yml?query=branch%3Afix%2Fjuz-8-9-10-hindi-tap-review",
+    "finalResultLocation": "The pull request checks and merge report identify the exact tested head and successful run."
+  },
+  "completedLocalLogSha256": {
+    "contentBuild": "46a6a12c7864d2831f7e85ac30381f337283d6869ebf5ec47381ba280564084d",
+    "hindiValidation": "891f13799268a0625f65db4a7f513657a06868d270e94dd07074cecea9974b3a",
+    "hindiTests": "e6c07bcb558407f65856f998169aa5682c37a2c846820ae1a8a80349291aa175",
+    "retainedPara1And2": "860662f951c8603939d3443cfc39dd3ffca53ac05cf3310b43a44661276e3f8a",
+    "coreChecks": "ca8a38265ce815d19f43dafe7c50ebdd36de2f8c53d86badf45869fa87dd6457",
+    "focusedNative": "d5fd93f17d74cc6ef4b39fe1c1e3ec5625271c16aefee0e2eec66f97c864d9f2"
+  },
+  "limits": [
+    "Native Android component simulation; no physical-device test claimed.",
+    "The full source reading and independent correction review are AI reviews, not human scholarly certification.",
+    "Nineteen documented supplied Hindi fragments have no independent local Arabic token; their taps must preserve the current selection."
+  ]
+}
