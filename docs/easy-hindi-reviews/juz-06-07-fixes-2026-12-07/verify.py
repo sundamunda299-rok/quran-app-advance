@@ -24,6 +24,10 @@ DELTA_SHA = "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e"
 FINAL_SHA = "f8f9424eb85a295e0c56f9b8d060988bae8e8208b8926008657556583a280dfd"
 INTEGRATION_SHA = "bc75e21ac7fd0f12664a434c406cb8f45747e89153eed07882d29187799ad442"
 INTEGRATION_PROOF_SHA = "5b014253ec0a7216728aa6638b6ec0ab8525ce211c481e9339012ae2b64c7731"
+FOLLOWUP_DIR = "docs/easy-hindi-reviews/juz-08-10-five-pass-audit-2026-12-07"
+FOLLOWUP_SHA = "39409d5d74bf44a2bd82494381d7b95eb66da6401e28c11af25e6825b55f5d74"
+FOLLOWUP_CHANGES_SHA = "dfe23fa98886a162bb9045df7175aec91be05f85dab4eeb7c41a8f26a7f3a45c"
+FOLLOWUP_BASELINE = "83f054285efad416718f638ce90f7707d1d99526"
 UPSTREAM_COMMIT = "8f1831e3d767d3ed5723d7eefba24e33316a6093"
 REVIEWED_COMMIT = "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27"
 INTEGRATION_FILES = ["data/easy-hindi/006.json", "app/src/main/assets/easy-hindi/006.json",
@@ -100,6 +104,34 @@ def observation(row):
             check(row[key] is True, f"{row['ref']}: incomplete recorded reading")
 
 
+def reverse_recorded_changes(row, entries):
+    """Undo recorded field edits, checking each exact after-value first."""
+    result = copy.deepcopy(row)
+    for entry in reversed(entries):
+        for change in reversed(entry["changes"]):
+            parts = [part.replace("~1", "/").replace("~0", "~")
+                     for part in change["path"].split("/")[1:]]
+            check(change["path"].startswith("/") and parts, "Recorded field path")
+            parent = result
+            for part in parts[:-1]:
+                parent = parent[int(part)] if isinstance(parent, list) else parent[part]
+            key = int(parts[-1]) if isinstance(parent, list) else parts[-1]
+            operation = change["op"]
+            if operation in ("add", "replace"):
+                check(parent[key] == change["after"],
+                      f"{row['ref']}: unrecorded after-state at {change['path']}")
+                if operation == "add":
+                    del parent[key]
+                else:
+                    parent[key] = copy.deepcopy(change["before"])
+            elif operation == "remove":
+                check(isinstance(parent, dict) and key not in parent, "Recorded removed field")
+                parent[key] = copy.deepcopy(change["before"])
+            else:
+                check(False, "Unknown recorded edit operation")
+    return result
+
+
 def build_coverage(repo, audit=AUDIT):
     evidence = audit / "evidence"
     historical_names = sorted(list(FULL.values()) + list(DELTA.values()) + EXTRA)
@@ -138,7 +170,35 @@ def build_coverage(repo, audit=AUDIT):
     check(set(preserved) == {"evidence/" + n for n in historical_names}, "Exactly 14 historical evidence files retained")
     for name in historical_names:
         check(sha(raw[name]) == preserved["evidence/" + name], f"{name}: historical evidence bytes changed")
+    # A later, separately read Para8 audit changes only the other part of the
+    # shared Surah6 files. Keep all historical receipts and the 259 owned rows
+    # pinned; advance the three whole-file pins only through its exact receipt.
+    followup_path = repo / FOLLOWUP_DIR / "shared-surah-006-identity.json"
+    followup_raw = followup_path.read_bytes()
+    check(sha(followup_raw) == FOLLOWUP_SHA, "Pinned disjoint Para8 follow-up identity")
+    followup = json.loads(followup_raw)
+    change_raw = (repo / FOLLOWUP_DIR / "changes.json").read_bytes()
+    check(sha(change_raw) == FOLLOWUP_CHANGES_SHA == followup["changeJournalSha256"],
+          "Pinned manual change journal")
+    journal = json.loads(change_raw)
+    check(followup["baselineCommit"] == journal["baselineCommit"] == FOLLOWUP_BASELINE
+          and followup["priorIntegrationManifestSha256"] == INTEGRATION_SHA
+          and followup["edition"] == "1.3.32", "Disjoint follow-up ancestry")
+    check(followup["changeJournal"] == FOLLOWUP_DIR + "/changes.json"
+          and followup["reviewReport"] == FOLLOWUP_DIR + "/README.md", "Follow-up source records")
+    check(followup["protectedParaRange"] == [6, 7]
+          and followup["protectedReviewedAyahsUnchanged"] == 259
+          and followup["protectedBodyWords"] == 5277
+          and followup["newParaSixSevenReadingCredit"] == 0
+          and followup["protectedRowsSha256"] == digest(integrated_rows),
+          "All 259 earlier reviewed identities retained with no new reading credit")
+    check(set(followup["filesBefore"]) == set(followup["filesAfter"]) == set(INTEGRATION_FILES),
+          "Only the three shared Surah6 files may advance")
+    for path in INTEGRATION_FILES:
+        check(followup["filesBefore"][path] == integration["files"][path], "Follow-up before-file identity")
     for path, expected in integration["files"].items():
+        if path in INTEGRATION_FILES:
+            expected = followup["filesAfter"][path]
         check(sha((repo / path).read_bytes()) == expected, f"Current file hash: {path}")
 
     # Read current rows, never a baseline checkout or network resource.
@@ -164,13 +224,24 @@ def build_coverage(repo, audit=AUDIT):
             objects[ref] = (s, e, r)
     check(current == integrated_rows, "Current 259 source/export/runtime rows differ from integration manifest")
 
-    # These 55 ayahs are outside this manual review. Pin every current row to
-    # the recorded upstream Git objects; give them no new reading credit.
+    # These 55 ayahs are outside this manual review. The separately pinned Para8
+    # follow-up records their current identity without adding Para6/7 credit.
     outside = [f"6:{a}" for a in range(111, 166)]
     whole_six_refs = [f"6:{a}" for a in range(1, 166)]
     for layer in HASH_KEYS:
         check(list(whole_six[layer]) == whole_six_refs, f"{layer}: exactly 165 ordered surah006 rows")
     upstream_rows = indexed(proof["upstreamRows"], outside, "Pinned upstream outside-scope rows")
+    followup_rows = indexed(followup["rows"], outside, "Pinned follow-up outside-scope rows")
+    check((followup["sharedRange"], followup["sharedAyahs"], followup["sharedBodyWords"],
+           followup["unchangedSharedAyahs"]) == ([6, 111, 165], 55, 1143, 34), "Follow-up exact shared scope")
+    changed_shared = [ref for ref in outside if followup_rows[ref] != upstream_rows[ref]]
+    recorded_edits = {}
+    for loop in journal["loops"]:
+        for entry in loop["entries"]:
+            if entry["ref"].startswith("6:"):
+                recorded_edits.setdefault(entry["ref"], []).append(entry)
+    check(len(changed_shared) == 21 and changed_shared == followup["changedRefs"]
+          and set(changed_shared) == set(recorded_edits), "Exactly 21 independently recorded Para8 edits")
     publication_rows = indexed(proof["publicationRowsOutsideReview"], outside, "Historical outside-scope rows")
     publication_source = indexed(proof["publicationSourceRowsOutsideReview"], outside, "Historical source reconstruction")
     check(proof["upstreamOutsideReviewRange"] == [6, 111, 165] and proof["upstreamOutsideReviewAyahs"] == 55,
@@ -184,7 +255,14 @@ def build_coverage(repo, audit=AUDIT):
         words = sum(len(c["arTokens"]) for c in whole_six["exportSha256"][ref]["clauses"])
         actual = {"ref": ref, "words": words,
                   **{layer: digest(whole_six[layer][ref]) for layer in HASH_KEYS}}
-        check(actual == upstream_rows[ref], f"{ref}: current content differs from pinned upstream")
+        check(actual == followup_rows[ref], f"{ref}: current content differs from pinned follow-up")
+        check(words == upstream_rows[ref]["words"], f"{ref}: unchanged canonical word count")
+        if ref in recorded_edits:
+            restored = reverse_recorded_changes(whole_six["sourceSha256"][ref], recorded_edits[ref])
+            check(digest(restored) == upstream_rows[ref]["sourceSha256"],
+                  f"{ref}: recorded edits do not restore the pinned baseline")
+        else:
+            check(actual == upstream_rows[ref], f"{ref}: unreviewed outside-scope change")
         check(whole_six["runtimeSha256"][ref]["wordCount"] == words, f"{ref}: upstream runtime word count")
         check(digest(publication_source[ref]) == publication_rows[ref]["sourceSha256"],
               f"{ref}: historical source reconstruction hash")
@@ -348,7 +426,7 @@ def build_coverage(repo, audit=AUDIT):
                          "readingFreezeIdentity": old_rows[ref], "finalContentIdentity": final_rows[ref],
                          "readings": readings})
     return {
-        "schemaVersion": 2, "status": "TWO_COMPLETE_MANUAL_READINGS_RETAINED_AFTER_DISJOINT_UPSTREAM_INTEGRATION",
+        "schemaVersion": 3, "status": "TWO_COMPLETE_MANUAL_READINGS_RETAINED_AFTER_DISJOINT_FOLLOWUP_REVIEW",
         "verificationScope": "Mechanical identity, counts, contiguous coverage and recorded defect closure only. Semantic reading is evidenced by the preserved manual receipts; this verifier does not perform or prove it.",
         "metadataScope": "The serialization receipt is checked here for content file and canonical-row continuity. Its separate builder/audit-metadata and test claims are retained as historical evidence; they are covered by the independent scope/test reports, not extra current-file pins in this content verifier.",
         "evidenceFilesSha256": {"evidence/" + n: sha(raw[n]) for n in names},
@@ -358,7 +436,15 @@ def build_coverage(repo, audit=AUDIT):
                         "reviewedCommit": REVIEWED_COMMIT, "upstreamCommit": UPSTREAM_COMMIT,
                         "reviewedRowsUnchanged": 259, "changedHistoricalFrozenFiles": INTEGRATION_FILES,
                         "outsideReviewRange": [6, 111, 165], "outsideReviewAyahs": 55, "outsideReviewBodyWords": 1143,
-                        "scopeLimit": "Outside-scope ayahs are carried by exact pinned upstream identity, with no new Para6/7 manual-reading credit. The f8f942 publication freeze remains the actual pre-integration review/test freeze; current file hashes are pinned separately."},
+                        "scopeLimit": "Historical upstream identities and the f8f942 publication freeze remain pinned. The later separate Para8 follow-up advances only outside-scope content through its own exact identity record; no Para6/7 manual-reading credit is added."},
+        "laterSharedSurahReview": {
+            "identityRecord": FOLLOWUP_DIR + "/shared-surah-006-identity.json",
+            "identitySha256": FOLLOWUP_SHA, "changeJournalSha256": FOLLOWUP_CHANGES_SHA,
+            "baselineCommit": FOLLOWUP_BASELINE, "edition": "1.3.32",
+            "protectedReviewedRowsUnchanged": 259, "otherFrozenFilesUnchanged": 11,
+            "outsideReviewRange": [6, 111, 165], "outsideReviewAyahs": 55,
+            "changedRefs": changed_shared, "unchangedSharedAyahs": 34,
+            "recordedSourceEditsReverseToPinnedBaseline": True, "newParaSixSevenReadingCredit": 0},
         "totals": {"ayahs": 259, "bodyWordsPerReading": 5277, "displayedOpeningWordsPerReading": 8,
                    "canonicalOpeningWords": 4, "totalWordsPerReading": 5285, "finalAyahReadingInstances": 518,
                    "unchangedAyahs": 256, "changedAyahsFreshlyRereadTwice": 3, "deltaWordsPerReading": 60},
@@ -389,7 +475,7 @@ def main():
     print("PASS: 14 content/reference/opening files; 259 source/export/runtime rows; "
           "two complete recorded readings (5277 body + 8 displayed opening words each); "
           "256 unchanged ayahs + 3 ayahs/60 words freshly reread twice; no recorded unresolved defects; "
-          "55 outside-scope ayahs match pinned upstream at all three layers. "
+          "55 outside-scope ayahs match the separately pinned Para8 follow-up (21 changed, 34 retained). "
           "Mechanical verification only; semantic reading is documented in the raw receipts.")
     return 0
 

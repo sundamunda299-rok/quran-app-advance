@@ -2,6 +2,11 @@
 
 Easy Hindi edition: **1.3.30**.
 
+Follow-up: the [edition 1.3.32 five-pass review](../juz-08-10-five-pass-audit-2026-12-07/README.md)
+records the later complete read/fix loops. The fixture files in this directory
+are cumulative and now include that review's hand-authored regressions; the
+counts and outcomes below describe the original 1.3.30 audit.
+
 Review baseline: `b32defa5e9f883dab517f523b39d9c6d66cee6dc`.
 
 | Para | Canonical range | Ayahs | Arabic body words | Opening words |

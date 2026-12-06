@@ -212,16 +212,42 @@ class AlignmentReleaseGate(unittest.TestCase):
         self.assertIn('लिखने', first['note'])
         self.assertIn('कमाई', second['note'])
 
-    def test_juz_ten_has_word_meanings_and_no_unselectable_hindi_words(self):
+    def test_juz_ten_has_word_meanings_and_only_reviewed_neutral_hindi(self):
         assets = ROOT / 'app/src/main/assets/easy-hindi'
+        # Supplied Hindi connectors have no Arabic lexical owner. Reuse the
+        # hand-reviewed exact inventory, never infer exceptions from the assets.
+        reviewed = json.loads((ROOT / 'docs/easy-hindi-reviews/'
+                               'juz-08-10-final-audit-2026-12-07/neutral-cases.json').read_text())
+        expected_neutral = [(case['ref'], case['clauseStart'], case['text'])
+                            for case in reviewed
+                            if (8, 41) <= tuple(map(int, case['ref'].split(':'))) <= (9, 92)]
+        actual_neutral = []
         for surah, first, last in ((8, 41, 75), (9, 1, 92)):
             verses = json.loads((assets / f'{surah:03d}.json').read_text())['verses']
+            source_rows = json.loads((ROOT / 'source-vault/easy-hindi' /
+                                      f'surah-{surah:03d}.json').read_text())
+            source_clauses = {row['ref']: row['clauses'] for row in source_rows}
             for number in range(first, last + 1):
-                with self.subTest(ref=f'{surah}:{number}'):
+                ref = f'{surah}:{number}'
+                with self.subTest(ref=ref):
                     for clause in verses[str(number)]['clauses']:
+                        # Reader clauses can split an authored clause, as at 9:38.
+                        # The independent fixture records the authored coordinate.
+                        clause_first = min(link[0] for link in clause['links'])
+                        clause_last = max(link[1] for link in clause['links'])
+                        containing = [source for source in source_clauses[ref]
+                                      if source['startWord'] <= clause_first
+                                      and clause_last <= source['endWord']]
+                        self.assertEqual(len(containing), 1, (ref, clause_first, clause_last))
+                        source_start = containing[0]['startWord']
                         for owner, fragment, *_ in clause['hindi']:
                             if any(ch.isalpha() or ch.isdigit() for ch in fragment):
-                                self.assertGreater(owner, 0, fragment)
+                                if owner == 0:
+                                    target = (ref, source_start, fragment)
+                                    self.assertIn(target, expected_neutral)
+                                    actual_neutral.append(target)
+                                else:
+                                    self.assertGreater(owner, 0, fragment)
                         for start, end, gloss, lesson, base in clause['links']:
                             self.assertTrue(base.strip())
                             if start < end:
@@ -230,6 +256,8 @@ class AlignmentReleaseGate(unittest.TestCase):
                                     member = clause['wordMeanings'][str(pos)]
                                     self.assertTrue(member['baseMeaning'].strip())
                                     self.assertTrue(member['contextMeaning'].strip())
+        self.assertCountEqual(actual_neutral, expected_neutral,
+                              'Only the exact reviewed supplied fragments may be neutral')
 
     def focused_juz_rows(self):
         """Walk the four reviewed paras separately, loading at most one surah."""
