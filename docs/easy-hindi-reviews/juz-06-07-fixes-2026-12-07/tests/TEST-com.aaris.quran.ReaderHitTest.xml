@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="78.622" tests="5" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/tmp/aaris-juz67-native-late-focused/target/test-classes:/tmp/aaris-juz67-native-late-focused/target/classes:/tmp/aaris-juz5-current/m2/junit/junit/4.13.2/junit-4.13.2.jar:/tmp/aaris-juz5-current/m2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/tmp/aaris-juz5-current/m2/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/tmp/aaris-juz5-current/m2/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/tmp/aaris-juz5-current/m2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/tmp/aaris-juz5-current/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/tmp/aaris-juz5-current/m2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/tmp/aaris-juz5-current/m2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/tmp/aaris-juz5-current/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/tmp/aaris-juz5-current/m2/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/tmp/aaris-juz5-current/m2/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/tmp/aaris-juz5-current/m2/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/ow2/asm/asm/9.8/asm-9.8.jar:/tmp/aaris-juz5-current/m2/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/tmp/aaris-juz5-current/m2/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/tmp/aaris-juz5-current/m2/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/tmp/aaris-juz5-current/m2/javax/inject/javax.inject/1/javax.inject-1.jar:/tmp/aaris-juz5-current/m2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/tmp/aaris-juz5-current/m2/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/tmp/aaris-juz5-current/m2/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/tmp/aaris-juz5-current/m2/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/tmp/aaris-juz5-current/m2/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/tmp/aaris-juz5-current/m2/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/tmp/aaris-juz5-current/m2/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/tmp/aaris-juz5-current/m2/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/tmp/aaris-juz5-current/m2/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/tmp/aaris-juz5-current/m2/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/aaris-juz67-native-late-focused/libs/monitor.jar:/tmp/aaris-juz67-native-late-focused/libs/idling.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/tmp/aaris-juz67-temurin17/jdk-17.0.17+10/lib"/>
+    <property name="sun.java.command" value="/tmp/aaris-juz67-native-late-focused/target/surefire/surefirebooter-20261207011122991_3.jar /tmp/aaris-juz67-native-late-focused/target/surefire 2026-12-07T01-11-22_890-jvmRun1 surefire-20261207011122991_1tmp surefire_0-20261207011122991_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="ReaderHitTest#productionTapsForEveryJuzSixWord+productionTapsForEveryJuzSevenWord+juzSixAndSevenFinalLiteralTargetsAtBothWidths+juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts+juzSixAndSevenFinalWordMeaningsAtBothWidths"/>
+    <property name="surefire.test.class.path" value="/tmp/aaris-juz67-native-late-focused/target/test-classes:/tmp/aaris-juz67-native-late-focused/target/classes:/tmp/aaris-juz5-current/m2/junit/junit/4.13.2/junit-4.13.2.jar:/tmp/aaris-juz5-current/m2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/tmp/aaris-juz5-current/m2/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/tmp/aaris-juz5-current/m2/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/tmp/aaris-juz5-current/m2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/tmp/aaris-juz5-current/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/tmp/aaris-juz5-current/m2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/tmp/aaris-juz5-current/m2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/tmp/aaris-juz5-current/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/tmp/aaris-juz5-current/m2/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/tmp/aaris-juz5-current/m2/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/tmp/aaris-juz5-current/m2/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/ow2/asm/asm/9.8/asm-9.8.jar:/tmp/aaris-juz5-current/m2/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/tmp/aaris-juz5-current/m2/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/tmp/aaris-juz5-current/m2/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/tmp/aaris-juz5-current/m2/javax/inject/javax.inject/1/javax.inject-1.jar:/tmp/aaris-juz5-current/m2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/tmp/aaris-juz5-current/m2/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/tmp/aaris-juz5-current/m2/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/tmp/aaris-juz5-current/m2/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/tmp/aaris-juz5-current/m2/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/tmp/aaris-juz5-current/m2/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/tmp/aaris-juz5-current/m2/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/tmp/aaris-juz5-current/m2/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/tmp/aaris-juz5-current/m2/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/tmp/aaris-juz5-current/m2/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/tmp/aaris-juz5-current/m2/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/aaris-juz67-native-late-focused/libs/monitor.jar:/tmp/aaris-juz67-native-late-focused/libs/idling.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/home/agent"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="/tmp/aaris-juz67-temurin17/jdk-17.0.17+10"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/tmp/aaris-juz67-native-late-focused"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="robolectric.offline" value="true"/>
+    <property name="surefire.real.class.path" value="/tmp/aaris-juz67-native-late-focused/target/surefire/surefirebooter-20261207011122991_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.17+10"/>
+    <property name="user.name" value="agent"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.18.64"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="aaris.repo" value="/tmp/aaris-juz67-fix"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-17.0.17+10"/>
+    <property name="robolectric.dependency.dir" value="/tmp/aaris-juz5-current/robolectric-offline"/>
+    <property name="localRepository" value="/tmp/aaris-juz5-current/m2"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="17.0.17"/>
+    <property name="user.dir" value="/tmp/aaris-juz67-native-late-focused"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="robolectric.dependency.repo.url" value="https://repo.maven.apache.org/maven2"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="17.0.17+10"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="/tmp/aaris-juz5-current/m2"/>
+    <property name="java.class.version" value="61.0"/>
+    <property name="argLine" value="-Xmx768m -XX:ActiveProcessorCount=2 -XX:+UseSerialGC"/>
+  </properties>
+  <testcase name="productionTapsForEveryJuzSixWord" classname="com.aaris.quran.ReaderHitTest" time="41.628">
+    <system-out><![CDATA[Native Android reader at 510 px checked 110 ayahs, 2,503 exact Arabic body touch targets, 4 opening touch targets, 5,436 Hindi touch targets, and 1 group member meanings
+Native Android reader at 360 px checked 110 ayahs, 2,503 exact Arabic body touch targets, 4 opening touch targets, 5,436 Hindi touch targets, and 1 group member meanings
+]]></system-out>
+    <system-err><![CDATA[[Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+]]></system-err>
+  </testcase>
+  <testcase name="juzSixAndSevenFinalLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.952">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 27
+Independent literal phrase oracles at 510 px checked: 27
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts" classname="com.aaris.quran.ReaderHitTest" time="1.98">
+    <system-out><![CDATA[Independent Juz6–7 reverse fixtures at 360 px: 21 cases, 124 fresh tap/hold checks in both layouts
+Independent Juz6–7 reverse fixtures at 510 px: 21 cases, 124 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzSevenWord" classname="com.aaris.quran.ReaderHitTest" time="28.437">
+    <system-out><![CDATA[Native Android reader at 360 px checked 149 ayahs, 2,774 exact Arabic body touch targets, 4 opening touch targets, 6,045 Hindi touch targets, and 18 group member meanings
+Native Android reader at 510 px checked 149 ayahs, 2,774 exact Arabic body touch targets, 4 opening touch targets, 6,045 Hindi touch targets, and 18 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixAndSevenFinalWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.97">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 71
+]]></system-out>
+  </testcase>
+</testsuite>

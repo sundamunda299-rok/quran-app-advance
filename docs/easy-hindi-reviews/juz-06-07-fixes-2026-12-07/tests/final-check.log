@@ -1,0 +1,34 @@
+PASS: isolated word clips and optional whole-ayah audio have separate boundaries; base content stays offline; audio/staging binaries stay out of the APK
+PASS: easy Hindi shipped hashes, canonical links and exports (6236 ayahs)
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.601s
+
+OK
+Translation source identity: all 31,180 texts and footnotes match their archived coordinates
+Core checks: 163 passed
+Reference, corpus routing, normalization and audio boundary regressions: PASS
+Traceback (most recent call last):
+  File "/tmp/aaris-juz67-fix/tools/check_hadith_search.py", line 170, in <module>
+    main()
+  File "/tmp/aaris-juz67-fix/tools/check_hadith_search.py", line 49, in main
+    assert set(lookup(fixture,"5 5 6"))=={
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/aaris-juz67-fix/tools/check_hadith_search.py", line 36, in lookup
+    "SELECT h.collection_id,h.record_number FROM hadith h WHERE "+dec(plan[0]),
+                                                                  ^^^^^^^^^^^^
+  File "/tmp/aaris-juz67-fix/tools/check_hadith_search.py", line 23, in dec
+    return base64.b64decode(value).decode()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/base64.py", line 88, in b64decode
+    return binascii.a2b_base64(s, strict_mode=validate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+binascii.Error: Incorrect padding
+Traceback (most recent call last):
+  File "/tmp/aaris-juz67-fix/tools/check.py", line 794, in <module>
+    main()
+  File "/tmp/aaris-juz67-fix/tools/check.py", line 736, in main
+    subprocess.run([sys.executable, str(ROOT / 'tools/check_hadith_search.py'), '--classes', str(classes)], check=True, cwd=ROOT)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', '/tmp/aaris-juz67-fix/tools/check_hadith_search.py', '--classes', '/tmp/aaris-check-metwoecy/classes']' returned non-zero exit status 1.

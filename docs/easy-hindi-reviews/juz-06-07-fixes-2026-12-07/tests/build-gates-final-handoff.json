@@ -1,0 +1,241 @@
+{
+  "status": "FINAL_FOCUSED_GATES_PASS_FULL_CI_REQUIRED",
+  "recordedAt": "2026-12-06T19:44:03.019677+00:00",
+  "checkout": "/tmp/aaris-juz67-fix",
+  "testedFreezeManifest": {
+    "path": "/tmp/aaris-juz67-postfix/final-delta-freeze/manifest.json",
+    "sha256": "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e"
+  },
+  "fixtures": {
+    "literal": {
+      "path": "/tmp/aaris-juz67-fix/docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/literal-cases.json",
+      "cases": 27,
+      "sha256": "8eccc477da7b23d6a7d2d72967cae1e9c0ab059905e8278a8408bc2af1c379bb"
+    },
+    "reverse": {
+      "path": "/tmp/aaris-juz67-fix/docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/reverse-cases.json",
+      "cases": 21,
+      "sha256": "7ab8cacafc4221804fdd7a722f69d8d5e0d24e9cfb77cd08764f1f36e8cbb9eb"
+    },
+    "note": {
+      "path": "/tmp/aaris-juz67-fix/docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/note-cases.json",
+      "cases": 71,
+      "sha256": "df3a43026da3cc9731da78ef86394d4db678ab1a12922c81f8c8817550ac3350"
+    }
+  },
+  "fixtureMethod": "Independent handwritten expectations from approved linguistic corrections; all prior 20 literal, 13 reverse, and 48 note cases retained; final totals 27, 21, and 71.",
+  "gates": {
+    "validate": {
+      "gate": "validate",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "tools/validate_easy_hindi.py"
+      ],
+      "cwd": "/tmp/aaris-juz67-fix",
+      "javaHome": "/tmp/aaris-juz67-temurin17/jdk-17.0.17+10",
+      "log": "/tmp/aaris-juz67-postfix/late-validate.log",
+      "startedAt": "2026-12-06T19:41:15.184065+00:00",
+      "freezeManifest": "/tmp/aaris-juz67-postfix/final-delta-freeze/manifest.json",
+      "freezeManifestSha256": "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e",
+      "exitCode": 0,
+      "finishedAt": "2026-12-06T19:41:16.726431+00:00"
+    },
+    "validator-tests": {
+      "gate": "validator-tests",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "tools/test_easy_hindi_validation.py"
+      ],
+      "cwd": "/tmp/aaris-juz67-fix",
+      "javaHome": "/tmp/aaris-juz67-temurin17/jdk-17.0.17+10",
+      "log": "/tmp/aaris-juz67-postfix/late-validator-tests.log",
+      "startedAt": "2026-12-06T19:41:15.196780+00:00",
+      "freezeManifest": "/tmp/aaris-juz67-postfix/final-delta-freeze/manifest.json",
+      "freezeManifestSha256": "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e",
+      "exitCode": 0,
+      "finishedAt": "2026-12-06T19:41:30.952165+00:00"
+    },
+    "prior-paras": {
+      "gate": "prior-paras",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
+      ],
+      "cwd": "/tmp/aaris-juz67-fix",
+      "javaHome": "/tmp/aaris-juz67-temurin17/jdk-17.0.17+10",
+      "log": "/tmp/aaris-juz67-postfix/late-prior-paras.log",
+      "startedAt": "2026-12-06T19:41:15.180313+00:00",
+      "freezeManifest": "/tmp/aaris-juz67-postfix/final-delta-freeze/manifest.json",
+      "freezeManifestSha256": "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e",
+      "exitCode": 0,
+      "finishedAt": "2026-12-06T19:41:20.305677+00:00"
+    },
+    "check": {
+      "gate": "check",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "-u",
+        "tools/check.py"
+      ],
+      "cwd": "/tmp/aaris-juz67-fix",
+      "javaHome": "/tmp/aaris-juz67-temurin17/jdk-17.0.17+10",
+      "log": "/tmp/aaris-juz67-postfix/late-check.log",
+      "startedAt": "2026-12-06T19:41:40.512508+00:00",
+      "freezeManifest": "/tmp/aaris-juz67-postfix/final-delta-freeze/manifest.json",
+      "freezeManifestSha256": "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e",
+      "exitCode": 0,
+      "finishedAt": "2026-12-06T19:41:58.432621+00:00"
+    },
+    "native-focused": {
+      "gate": "native-focused",
+      "status": "PASS",
+      "command": [
+        "/tmp/aaris-juz5-current/apache-maven-3.9.11/bin/mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/tmp/aaris-juz67-native-late-focused/pom.xml",
+        "-Dmaven.repo.local=/tmp/aaris-juz5-current/m2",
+        "-Daaris.repo=/tmp/aaris-juz67-fix",
+        "-Drobolectric.offline=true",
+        "-Drobolectric.dependency.dir=/tmp/aaris-juz5-current/robolectric-offline",
+        "-DargLine=-Xmx768m -XX:ActiveProcessorCount=2 -XX:+UseSerialGC",
+        "-Dtest=ReaderHitTest#productionTapsForEveryJuzSixWord+productionTapsForEveryJuzSevenWord+juzSixAndSevenFinalLiteralTargetsAtBothWidths+juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts+juzSixAndSevenFinalWordMeaningsAtBothWidths",
+        "test"
+      ],
+      "cwd": "/tmp/aaris-juz67-fix",
+      "javaHome": "/tmp/aaris-juz67-temurin17/jdk-17.0.17+10",
+      "log": "/tmp/aaris-juz67-postfix/late-native-focused.log",
+      "startedAt": "2026-12-06T19:41:15.169984+00:00",
+      "freezeManifest": "/tmp/aaris-juz67-postfix/final-delta-freeze/manifest.json",
+      "freezeManifestSha256": "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e",
+      "exitCode": 0,
+      "finishedAt": "2026-12-06T19:42:42.266600+00:00",
+      "inputSnapshotExitCode": 0,
+      "inputSnapshotOutput": "Pinned 301 native, fixture, authored and generation provenance files\n",
+      "inputCount": 301,
+      "inputDrift": [],
+      "inputsBefore": "/tmp/aaris-juz67-postfix/late-focused-inputs-before.json",
+      "inputsAfter": "/tmp/aaris-juz67-postfix/late-focused-inputs-after.json",
+      "surefire": {
+        "xml": "/tmp/aaris-juz67-native-late-focused/target/surefire-reports/TEST-com.aaris.quran.ReaderHitTest.xml",
+        "{http://www.w3.org/2001/XMLSchema-instance}noNamespaceSchemaLocation": "https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd",
+        "version": "3.0.2",
+        "name": "com.aaris.quran.ReaderHitTest",
+        "time": "78.622",
+        "tests": "5",
+        "errors": "0",
+        "skipped": "0",
+        "failures": "0"
+      },
+      "failedCases": []
+    }
+  },
+  "nativeCoverage": {
+    "methods": 5,
+    "widthsPx": [
+      360,
+      510
+    ],
+    "hindiLayouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "para6": {
+      "ayahs": 110,
+      "bodyWords": 2503,
+      "openingWords": 4,
+      "hindiTargetsPerWidthAndLayout": 5436
+    },
+    "para7": {
+      "ayahs": 149,
+      "bodyWords": 2774,
+      "openingWords": 4,
+      "hindiTargetsPerWidthAndLayout": 6045
+    },
+    "literalOraclesAtEachWidth": 27,
+    "reverseCasesAtEachWidth": 21,
+    "reverseFreshTapHoldChecksAtEachWidth": 124,
+    "visibleMeaningCardsAtBothWidths": 71,
+    "expandedModeEvidence": "ReaderHitTest traversal execution condition explicitly includes sixthJuzOnly and seventhJuzOnly, and verifies the expanded count equals collapsed count. Legacy stdout wording omits an extra expanded summary for these flags.",
+    "java": "Temurin 17.0.17+10",
+    "surefireHeap": "-Xmx768m -XX:ActiveProcessorCount=2 -XX:+UseSerialGC",
+    "inputCount": 301,
+    "inputDrift": []
+  },
+  "manualPara6Reading2": {
+    "path": "/tmp/aaris-juz67-postfix/final-read-2-para6.json",
+    "sha256": "27c2b56be8673ee1ec754721b7036d3ec4ab1cf69079d6eaef56709c43036568",
+    "status": "COMPLETE_FINAL_READING_2",
+    "ayahs": 110,
+    "bodyWords": 2503,
+    "openingWords": 4,
+    "unresolvedDefects": [],
+    "method": "Actual bounded independent manual reading of every Arabic token, Hindi full/summary, spans/shared owners/groups, base/context/notes, three archived reference translations and attached footnotes; per-ayah read1-before-read2 ordering verified."
+  },
+  "manualReadingCarryForward": {
+    "status": "FINAL_DELTA_PARA6_ROW_IDENTITY_PASS",
+    "scope": [
+      "4:148–176",
+      "5:1–81"
+    ],
+    "method": "Compare every source/expanded/runtime row hash in both freeze manifests, verify all current rows against the completed independent second-reading ledger. This is identity carry-forward, not an additional claimed manual reading.",
+    "readingLedger": "/tmp/aaris-juz67-postfix/final-read-2-para6.json",
+    "readingLedgerSha256": "27c2b56be8673ee1ec754721b7036d3ec4ab1cf69079d6eaef56709c43036568",
+    "originalFreezeManifestSha256": "feb16e83d526029552f839cecdad2ddd6f0840eadfffca796bf6e5e511289222",
+    "finalDeltaFreezeManifestSha256": "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e",
+    "unchangedReadAyahs": 110,
+    "unchangedBodyWords": 2503,
+    "unchangedOpeningWords": 4,
+    "changedPara6Rows": []
+  },
+  "historicalFullSuite": {
+    "statusFile": "/tmp/aaris-juz67-postfix/final-native120-status.json",
+    "log": "/tmp/aaris-juz67-postfix/final-native120.log",
+    "status": "INTERRUPTED_NOT_PASS",
+    "mavenExitCode": 1,
+    "forkedJvmExitCode": 137,
+    "beforeAfterInputCount": 301,
+    "inputDrift": [],
+    "limitation": "Forked JVM was killed before writing a Surefire class report. No assertion failure was reported before termination, but no complete 120-method pass is claimed. Exact cause of host termination is unproven."
+  },
+  "historicalWholeAppAttempt": {
+    "initialFailedLog": "/tmp/aaris-juz67-postfix/final-check.log",
+    "unchangedRetryPassLog": "/tmp/aaris-juz67-postfix/final-check-retry.log",
+    "finalDeltaFirstAttemptPassLog": "/tmp/aaris-juz67-postfix/late-check.log",
+    "note": "Initial Base64 subprocess decode failure did not reproduce in exact isolated lookup or unchanged full retry. Host stdout contamination is suspected, not established."
+  },
+  "ownedRepositoryChanges": [
+    "tools/build_easy_hindi.py: edition 1.3.30 bump (parent owns later provenance changes)",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java: three fixture-driven methods and complete Para6/7 expanded traversal coverage; parent maintained final expected Hindi count",
+    "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/{literal,reverse,note}-cases.json: independent regression fixtures"
+  ],
+  "relatedParentChanges": [
+    ".github/workflows/verify-offline-content.yml: new fixture directory included in push and PR path triggers",
+    "tools/test_easy_hindi_validation.py: strengthened plural wording/ownership regression",
+    "Authored source and generated expanded/runtime content for surahs 004,005,006"
+  ],
+  "subsequentChanges": {
+    "checkpointClosedAt": "2026-12-06T19:42:42.266600+00:00",
+    "plannedByParent": [
+      "Restore original source JSON whitespace for 005/006 with explicit semantic identity receipt",
+      "Update audit/provenance metadata only after semantic delta receipts"
+    ],
+    "scope": "This report certifies the recorded frozen inputs. Subsequent serialization or provenance file hashes require separate identity receipts and exact final-head CI; they are not silently treated as byte-identical to the tested files."
+  },
+  "requiredBeforeMerge": [
+    "Complete native ReaderHitTest full suite in exact final-head CI",
+    "Complete full offline and packaging CI at the same final head",
+    "Parent verifies semantic identity for any subsequent serialization/provenance-only changes"
+  ],
+  "notPerformed": [
+    "No final local Android packaging run",
+    "No repeated local full120 after bounded focused gates passed",
+    "No external writes or merge by this agent"
+  ]
+}

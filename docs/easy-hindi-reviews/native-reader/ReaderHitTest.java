@@ -1932,6 +1932,18 @@ public class ReaderHitTest {
         verifyTraversal(5, 82, 6, 110, 149, 2774, 4, 510);
     }
 
+    @Test public void juzSixAndSevenFinalLiteralTargetsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-06-07-fixes-2026-12-07", 6, 7);
+    }
+
+    @Test public void juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts() throws Exception {
+        verifyReviewedReverseTargets("juz-06-07-fixes-2026-12-07", 6, 7);
+    }
+
+    @Test public void juzSixAndSevenFinalWordMeaningsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-06-07-fixes-2026-12-07", 6, 7);
+    }
+
     @Test public void juzEightSelectsPreciseHindiPhrases() throws Exception {
         verifyLiteralPhrases(List.of(
                 o(6, 111, 13, p(" न लाते", "न")),
@@ -3110,7 +3122,8 @@ public class ReaderHitTest {
                     int collapsedTouches = verifyHindiTouches(linked, body, opening, words, width,
                             firstJuzOnly || secondJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi, hindiSelection);
                     hindiTouches += collapsedTouches;
-                    if (exhaustiveHindi || firstJuzOnly || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly) {
+                    if (exhaustiveHindi || firstJuzOnly || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly
+                            || sixthJuzOnly || seventhJuzOnly) {
                         assertEquals("Every Hindi target also works with expanded reading clauses " + ayah.id,
                                 collapsedTouches, verifyHindiTouches(linked, body, opening, words, width, exhaustiveHindi || firstJuzOnly || secondJuzOnly, true, hindiSelection));
                     }
@@ -3201,7 +3214,8 @@ public class ReaderHitTest {
         // including 40 neutral runs that should never select an Arabic word.
         if (fifthJuzOnly) assertEquals("Linked Hindi words in the fifth juz", 5429, hindiTouches);
         if (sixthJuzOnly) assertEquals("Linked Hindi words in the sixth juz", 5436, hindiTouches);
-        if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6040, hindiTouches);
+        // 1.3.30 adds three words at 6:89, one at 6:110 and one at 6:43.
+        if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6045, hindiTouches);
         if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5591, hindiTouches);
         if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5487, hindiTouches);
         if (tenthJuzOnly) assertEquals("Linked Hindi words in the tenth juz", 5347, hindiTouches);

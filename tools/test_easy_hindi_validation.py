@@ -902,9 +902,14 @@ class LearningMeaningRegression(unittest.TestCase):
 
     def test_plural_grammar_is_preserved_in_reader_and_word_meaning(self):
         row = self.result('6:110')[0]
-        self.assertIn('भटकते हुए', row['fullAyahEasy'])
+        # The revised Hindi makes the third-person plural subject explicit;
+        # a preceding participle must not accidentally attach to divine “we”.
+        self.assertIn('वे अपनी हदें तोड़ने की जिद में भटकते रहेंगे', row['fullAyahEasy'])
         self.assertNotIn('भटकता हुआ', row['fullAyahEasy'])
-        self.assertIn('भटकते हुए', self.link('6:110', 13)[2])
+        self.assertNotIn('भटकते हुए हम', row['fullAyahEasy'])
+        self.assertEqual('वे भटकते रहेंगे', self.link('6:110', 13)[2])
+        self.assertIn('वे', self.linked_hindi('6:110', 13))
+        self.assertIn('भटकते रहेंगे', self.linked_hindi('6:110', 13))
 
     def test_fixed_source_notes_and_links_reach_both_shipped_formats(self):
         # Hashes alone can bless two mutually stale or inconsistent outputs.
