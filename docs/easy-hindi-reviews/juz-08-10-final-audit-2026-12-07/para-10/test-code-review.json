@@ -1,0 +1,126 @@
+{
+  "reviewer": "review_juz10",
+  "reviewDate": "2026-12-07",
+  "type": "Independent read-only code review; no full suite executed by reviewer",
+  "frozenJuz10ProposalSha256": "81960f553c2e4d8fb752b37fffb0ac1a2dc15dc703cf8a8e4ca6e94b1854171b",
+  "filesReviewed": [
+    {
+      "path": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "sha256AtReview": "7c32b0adcccb539a9c47594699f52cd6f0952ac3694195e3763672ac33ca1115",
+      "finalSha256AtFollowupReview": "bb4874d0799ed163db6b42e98e63020d1ba33212cb5c6409a833ae7290fcca05"
+    },
+    {
+      "path": "tools/test_easy_hindi_validation.py",
+      "sha256AtReview": "34871bcbdafe1474bc6a93e57834fca01d98af909b31a2b7d21165cbe63053f9",
+      "finalSha256AtFollowupReview": "34871bcbdafe1474bc6a93e57834fca01d98af909b31a2b7d21165cbe63053f9"
+    },
+    {
+      "path": ".github/workflows/verify-offline-content.yml",
+      "sha256AtReview": "b143f74226d74bcc74fb3f3682c89b7e63d0866a44d83bf8b4b1d7c796d41ab3",
+      "finalSha256AtFollowupReview": "b143f74226d74bcc74fb3f3682c89b7e63d0866a44d83bf8b4b1d7c796d41ab3"
+    }
+  ],
+  "relatedHelpersRead": [
+    "ReaderHitTest.words / reader / tap / selectedHindiCharacters / verifyLiteralPhrases / HindiSelectionProbe / verifyHindiTouches / verifyExplicitReverseTouches / verifyReviewedReverseTargets / verifyReviewedWordMeanings / verifyOpeningBismillah / verifyTraversal / verifyNeutralHindiTouches",
+    "LinkedAyahTranslation.create / select / clearSelection / renderTranslation",
+    "JuzTwentyThreeAndFourGate literal, reverse, meaning and parity methods",
+    "JuzTwentySevenAndEightGate full source-runtime-export comparison, reused by JuzEightNineTenGate"
+  ],
+  "findings": [
+    {
+      "id": "C1",
+      "severity": "medium-coverage",
+      "location": "ReaderHitTest.verifyTraversal, Arabic loop following verifyHindiTouches",
+      "finding": "All 7442 body words are tapped at both widths from a cleared/collapsed state. The resulting expanded selection is checked, but Arabic taps starting with a different word already selected/expanded are not exhaustively traversed. Both Hindi layouts are exhaustively traversed.",
+      "consequence": "A stale-state transition bug that only affects Arabic-to-Arabic selection in an already expanded verse could escape the 7442-word traversal. This is a coverage gap, not an observed product failure.",
+      "suggestion": "Either add an expanded-start Arabic pass seeded on a different word, or state coverage precisely as all Arabic taps at both widths and all Hindi taps in both layouts. Existing opening helper demonstrates the seed-on-other-word pattern.",
+      "status": "resolved-by-code-followup",
+      "resolution": "For Juz8–10, every Arabic body/opening target now runs the identical tap, exact-ID, Hindi-span, Arabic-underline, gloss, base and note assertions from both cleared/collapsed and expanded starts. The expanded pass seeds a different Word and asserts it selected. Final seed call is select(seed,true,false): fromArabic=true, hold=false. Production first-selection logic renders the expanded translation automatically; this is an ordinary unpinned expanded start. clearSelection at the end of each pass prevents stale selection, and counters increment only once per distinct word."
+    },
+    {
+      "id": "C2",
+      "severity": "required-expectation-update",
+      "location": "ReaderHitTest.verifyTraversal, tenthJuzOnly expected Hindi count",
+      "finding": "The expected linked Hindi lexical-run total is still 5347. Applying the frozen Juz10 proposals produces 5351.",
+      "evidence": {
+        "baseline": 5347,
+        "proposed": 5351,
+        "deltaByRef": {
+          "8:55": 1,
+          "9:37": 1,
+          "9:42": 1,
+          "9:92": 1
+        }
+      },
+      "consequence": "The exhaustive native test will fail until the reviewed count is updated; this does not create a false-positive pass.",
+      "status": "resolved-by-code-followup",
+      "resolution": "The tenthJuzOnly expected Hindi total is now5351, matching the independently counted frozen proposals."
+    }
+  ],
+  "checkedConclusions": [
+    {
+      "area": "API and widths",
+      "result": "Class uses Robolectric API35 and NATIVE graphics. Separate para8/9/10 tests each execute360px and510px."
+    },
+    {
+      "area": "Scope",
+      "result": "Native hard totals and Python Tanzil boundary checks cover428 ayahs and7442 body words:2566+2487+2389. Openings are4+4+0; the middle para is included by both inclusive fixture coverage sets and four explicit boundaries."
+    },
+    {
+      "area": "Every linked Hindi target",
+      "result": "verifyHindiTouches traverses every letter/mark/digit run in every owned segment; both collapsed and expanded start states are exercised at both widths for all three paras. Per-para token totals guard accidental traversal omission."
+    },
+    {
+      "area": "Fresh callbacks and pinned state",
+      "result": "HindiSelectionProbe requires exactly one new callback, exact Word object identity and correct hold flag. General reverse checks also assert selectedWord, pinned=false, exact Arabic underline, exact owned Hindi fragments, gloss and visible note. Explicit reverse tests exercise taps and holds from both layouts and assert pinned==hold."
+    },
+    {
+      "area": "Independent literals and reverse ownership",
+      "result": "Literal expected character positions are derived from reviewer-authored unique anchors, not exported link ownership. Actual highlighted letter/mark/digit positions must equal exactly. Explicit reverse owners come from independently authored fixture word positions. Python checks unique anchors in body+opening rendering and within one clause."
+    },
+    {
+      "area": "Neutral content",
+      "result": "For each nonblank unowned token, native neutral tests exercise tap/hold in both layouts/widths and require no callback, no selection change, no painted-character change and no pin. Python compares every substantive unowned fragment against the reviewed neutral allowlist with a reason."
+    },
+    {
+      "area": "Phrase groups",
+      "result": "Native requires a distinct nonempty base/context/note for every retained group member and asserts the exact tapped Arabic identity. Python checks all retained source groups and complete per-word runtime/export parity."
+    },
+    {
+      "area": "Source-runtime-export parity",
+      "result": "The reused full parity method loads canonical Tanzil words per para, counts every coordinate and word, rebuilds each edited source row in memory, compares entire expected export, runtime Hindi/links/notes and every word base/context/note, and rejects duplicate/missing positions. It catches the known singleton custom-context-versus-link-gloss drift."
+    },
+    {
+      "area": "CI wiring",
+      "result": "Audit folder is added to both pull_request and push path filters. Existing native job runs the entire ReaderHitTest class and offline validation runs the entire Python test module, so new methods/classes are discovered."
+    }
+  ],
+  "limits": [
+    "No native suite, lint, build or CI execution was performed in this read-only review; parent coordinates execution.",
+    "Robolectric tests exercise reader components and authored data, not a physical Android device or complete MainActivity navigation.",
+    "The new9:1 no-opening assertion checks canonical/helper word IDs, with zero-opening totals elsewhere. It does not independently load production database IDs or exercise MainActivity opening injection. No opening regression was observed in the inspected component path.",
+    "Literal character-position oracles intentionally ignore whitespace/punctuation; neutral-word/punctuation tests cover unowned nonblank tokens, not every blank-space pixel.",
+    "The full traversal mechanically checks all words but semantic correctness relies on manual Arabic/Hindi review plus independent focused fixtures. Reusing production build functions for parity proves consistency/freshness, not linguistic correctness by itself.",
+    "Fixture presence and each-para coverage are checked; this class does not pin final fixture counts. Parent may record/freeze finalized fixture counts in release evidence."
+  ],
+  "followupStatus": "No unresolved blocking code-review finding. Execution gates remain parent-owned.",
+  "followupChecks": [
+    {
+      "area": "Expanded-start signature",
+      "result": "Verified directly against LinkedAyahTranslation.select(word,fromArabic,hold). The earlier true third parameter pinned the seed; final code usesfalse, preserving normal unpinned expansion. firstSelection triggers renderTranslation(true). Different-seed assertion prevents unchanged-word state from masking a failed touch."
+    },
+    {
+      "area": "Neutral source/runtime parity",
+      "result": "Read-only inventory found baseline raw-source/runtime clause starts and trailing spaces differ by the expected refine transformation. After applying refine in memory, current source and shipped runtime neutral nonblank inventories match exactly. No stale-content defect found in this inventory."
+    },
+    {
+      "area": "Proposed neutral inventory",
+      "result": "Overlaying the current three proposal files in memory and refining them produces30 nonblank neutral segments:19 substantive supplied contexts and11 punctuation-only segments. There are31 nonwhitespace token runs, so the helper structurally schedules248 tap/hold checks across2 widths×2 layouts×2 gestures. This is a static coverage count, not a reported native pass."
+    },
+    {
+      "area": "Neutral punctuation enumeration",
+      "result": "All11 proposed punctuation-only segments fall inside the helper ranges and are matched by\\S+:6:130 opening quote;7:14 opening quote;7:74 danda;7:156 quote and dash;8:1 danda/closing quote cluster;8:16 dash;8:55 danda;8:72 danda;9:35 quote and comma. Final refined clause starts are used by runtime traversal."
+    }
+  ],
+  "neutralInventoryScopeNote": "The19 substantive-context rationales are being finalized by the para8 reviewer and independently checked by the para9 reviewer. This follow-up verifies traversal and source/refined-runtime coverage, not their separate language judgment. Punctuation attached to an owned phrase remains part of that phrase by design; the neutral helper checks unowned nonblank runs, including punctuation-only clusters, rather than every individual punctuation glyph or blank-space pixel."
+}

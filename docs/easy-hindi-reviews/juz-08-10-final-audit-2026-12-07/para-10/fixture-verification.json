@@ -1,0 +1,25 @@
+{
+  "reviewDate": "2026-12-07",
+  "status": "PASS",
+  "scope": "All67 independently authored Juz10 fixtures; original and refined frozen proposals plus integrated runtime base/context/note and unique anchors",
+  "counts": {
+    "literalCases": 67,
+    "noteSubstrings": 46,
+    "anchors": 83,
+    "reverseAnchors": 44,
+    "baseAssertions": 59,
+    "contextAssertions": 42
+  },
+  "proposalSha256": "81960f553c2e4d8fb752b37fffb0ac1a2dc15dc703cf8a8e4ca6e94b1854171b",
+  "fixtureSha256": "dde4adcafda65ca1a33892c10376038b9006896ca2d0a9e6787ee0e5a91bd712",
+  "integratedSourceDiffersFromFrozenProposalRefs": [],
+  "fixtureOnlyCorrection": {
+    "ref": "9:65",
+    "word": 5,
+    "field": "noteContains",
+    "before": "दोनों क्रियाओं",
+    "after": "दोनों के बाद थे",
+    "reason": "Match the meaningful exact wording in the independently reviewed final teacherNote; no production prose or frozen proposal changed."
+  },
+  "exactLiteralPositionsAndReversePrimary": "PASS via fixtures.py,67 literal cases and44 reverse targets"
+}

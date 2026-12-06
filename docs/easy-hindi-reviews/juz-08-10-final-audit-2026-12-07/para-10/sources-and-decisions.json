@@ -1,0 +1,122 @@
+{
+  "reviewDate": "2026-12-07",
+  "scope": [
+    "8:41–75",
+    "9:1–92"
+  ],
+  "reviewedAyahs": 127,
+  "canonicalArabicWordsRead": 2389,
+  "method": "Manually read every canonical Arabic token shown in the checked-in easy-Hindi data, every base/context/teacher note, each complete source sentence, each source clause/link/segment, and corresponding archived Urdu Jalandhari translation. Scripts presented small batches and checked mechanics; no semantic verdict was inferred from a pass count. Changed rows were then reread. This is an AI editorial/source comparison, not scholarly certification.",
+  "localFiles": [
+    {
+      "path": "source-vault/easy-hindi/README.md",
+      "sha256": "3b90df4cd15941016d081f953dafba0f5c971ed2252a1cb8cb996a59314e00dd"
+    },
+    {
+      "path": "docs/easy-hindi.md",
+      "sha256": "1e4f7795bdda2f06a50ad7bcdb8c64d912f8a20fa6d843417c54e6c9d029d060"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-008.json",
+      "sha256": "d2d858483a2892eb8687813904949913a07c20eded19b4e3998330cc458df9ba"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-009.json",
+      "sha256": "34ed5c7f76c3cbdc3a2ec1ee9924085cea466f21d174a354e23ba2088de75684"
+    },
+    {
+      "path": "data/easy-hindi/008.json",
+      "sha256": "43c585d2a26a078fbdb4a466b4651108020cc6c71ff3df9008a90df2672f52b5"
+    },
+    {
+      "path": "data/easy-hindi/009.json",
+      "sha256": "a3128effb2682f9f1d2acd51319f12e8c437299b1f56e4864af782a64619b720"
+    },
+    {
+      "path": "source-vault/translations/urdu_jalandhari.json",
+      "sha256": "48ba38d004f990c27cb15743b87ebdaa775ebd2f1bf5d70ada89d825b4b739e9"
+    },
+    {
+      "path": "source-vault/translations/manifest.json",
+      "sha256": "01b43bc1879f49e25170c0932422b6d9b47b7065a5408ba1e7f499974ad739a6"
+    }
+  ],
+  "primaryWebSources": [
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(8:55:4)",
+      "purpose": "ind: local morphology near, full-verse in the sight of Allah supports evaluative Hindi की नज़र में",
+      "toolRef": "turn890426567view0"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(9:61:7)",
+      "purpose": "udhun noun is ear; retain contextual listener paraphrase but restore literal कान",
+      "toolRef": "turn890426567view1"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(9:87:5)",
+      "purpose": "khawalif translated those who stay behind; no forced gender-specific rewrite of an accepted main rendering",
+      "toolRef": "turn890426567view2"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(8:42:21)",
+      "purpose": "mafoolan passive participle, destined; remove रहना from kana and explain predestined action phrase",
+      "toolRef": "turn890426567view3"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(9:28:17)",
+      "purpose": "fa+sawfa future particle; corpus gloss then soon supports retaining existing तो जल्द",
+      "toolRef": "turn207344543search1"
+    },
+    {
+      "url": "https://corpus.quran.com/translation.jsp?chapter=009&verse=028",
+      "purpose": "Compare future-promise readings without declaring जल्द an error",
+      "toolRef": "turn207344543search2"
+    },
+    {
+      "url": "https://legacy.quran.com/9/28",
+      "purpose": "Parallel full-verse future promise reading",
+      "toolRef": "turn207344543search0"
+    }
+  ],
+  "preservedValidReadings": [
+    {
+      "ref": "8:67",
+      "decision": "Retain established enemy-strength/battle-context rendering and existing interpretive note; do not replace it solely with a more literal violent wording."
+    },
+    {
+      "ref": "9:28",
+      "decision": "Retain तो जल्द. Sawfa future reading and literal then soon are both represented by the primary corpus; no false error claim."
+    },
+    {
+      "ref": "9:47",
+      "decision": "Retain existing listening/spying ambiguity note; no silent choice between recognized interpretations."
+    },
+    {
+      "ref": "9:81",
+      "decision": "Retain existing departure/opposition explanation for khilaf; Jalandhari comparison does not require deleting another valid reading."
+    },
+    {
+      "ref": "9:87",
+      "decision": "Retain पीछे रहने वालों. The primary corpus supports general stay-behind rendering."
+    },
+    {
+      "ref": "9:90",
+      "decision": "Retain neutral वजहें बताने वाले for excuse-presenters; clarify only the Bedouin-Arab lexical scope in word4."
+    }
+  ],
+  "unlinkedSubstantiveHindi": [],
+  "changedAyahs": 44,
+  "changedFullAyahText": [
+    "8:55",
+    "9:37",
+    "9:40",
+    "9:42",
+    "9:92"
+  ],
+  "fixtures": {
+    "literalCases": 67,
+    "reverseTargets": 44,
+    "localExactLetterMarkDigitPositionCheck": "PASS",
+    "nativeSimulation": "Parent agent executes API35 at360px and510px after integration."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "juz": 9,
+  "scope": [
+    {
+      "surah": 7,
+      "firstAyah": 88,
+      "lastAyah": 206
+    },
+    {
+      "surah": 8,
+      "firstAyah": 1,
+      "lastAyah": 40
+    }
+  ],
+  "ayahsRead": 159,
+  "canonicalBodyWordsRead": 2487,
+  "changedAyahs": 68,
+  "unchangedAyahs": 91,
+  "fullParagraphChanges": 10,
+  "changedWordOverrides": 117,
+  "returnedReadChangedAyahs": 68,
+  "independentLiteralFixtures": 45,
+  "reverseTargets": 47,
+  "reviewMethod": "AI manual reading of each Arabic token alongside base/context/teacher note, clause Hindi, full Hindi, ownership and archived Urdu comparison in small contiguous batches. Scripts were used for formatting, structural checks and exact-ownership verification, not as a substitute for semantic reading. This is source-comparison review, not scholarly certification.",
+  "localSourcesActuallyUsed": [
+    {
+      "path": "source-vault/tanzil/quran-uthmani.txt",
+      "sha256BeforeIntegration": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f",
+      "usage": "Canonical Arabic text; all scoped tokens"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-007.json",
+      "sha256BeforeIntegration": "eaa2d4bba1d976b0b1d73310f5bad3f07636e73328f3d283cbf704e9a99b557f",
+      "usage": "Original editable Hindi text, clauses, links, ownership and overrides; 7:88–206"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-008.json",
+      "sha256BeforeIntegration": "d2d858483a2892eb8687813904949913a07c20eded19b4e3998330cc458df9ba",
+      "usage": "Original editable Hindi text, clauses, links, ownership and overrides; 8:1–40"
+    },
+    {
+      "path": "data/easy-hindi/007.json",
+      "sha256BeforeIntegration": "ce01103fb6ba92a9dddf48ff91ee0472e43410a67d01a142fcee0b8caaa9b7b7",
+      "usage": "Expanded canonical tokens and runtime base/context/teacher notes; 7:88–206"
+    },
+    {
+      "path": "data/easy-hindi/008.json",
+      "sha256BeforeIntegration": "43c585d2a26a078fbdb4a466b4651108020cc6c71ff3df9008a90df2672f52b5",
+      "usage": "Expanded canonical tokens and runtime base/context/teacher notes; 8:1–40"
+    },
+    {
+      "path": "source-vault/translations/urdu_jalandhari.json",
+      "sha256BeforeIntegration": "48ba38d004f990c27cb15743b87ebdaa775ebd2f1bf5d70ada89d825b4b739e9",
+      "usage": "Principal comparison for all159 scoped ayahs"
+    },
+    {
+      "path": "source-vault/translations/english_saheeh.json",
+      "sha256BeforeIntegration": "c12b5bed64837cb744e075fdd3b79f885aee1522d92468f36c38ff565bfdc439",
+      "usage": "Additional comparison for7:137,7:163,7:169,7:180,8:11"
+    },
+    {
+      "path": "source-vault/translations/english_rwwad.json",
+      "sha256BeforeIntegration": "d5b599f24bc48b9759e9737afb1cb84aebc68070aa618e3afdf553857b1c7763",
+      "usage": "Additional comparison for7:137,7:163,7:169,7:180,8:11"
+    },
+    {
+      "path": "source-vault/translations/hindi_omari.json",
+      "sha256BeforeIntegration": "ce5463c940e83f6a8e3cefa4d49fac2e30f8aecc1e9805ab7d8daebfe25a0a1a",
+      "usage": "Additional comparison for7:137,7:163,7:169,7:180,8:11"
+    }
+  ],
+  "webSourcesActuallyConsulted": [
+    {
+      "ref": "7:163",
+      "url": "https://quran.com/7/163",
+      "decision": "The contrast is Sabbath versus other weekdays, not deliberate refusal to observe the same Sabbath."
+    },
+    {
+      "ref": "7:163",
+      "url": "https://corpus.quran.com/translation.jsp?chapter=7&verse=163",
+      "decision": "Comparison of the on-Sabbath/other-days clause."
+    },
+    {
+      "ref": "7:169",
+      "url": "https://corpus.quran.com/translation.jsp?chapter=7&verse=169",
+      "decision": "Lower/immediate worldly gain; size of the physical world is not intended."
+    },
+    {
+      "ref": "7:180",
+      "url": "https://corpus.quran.com/translation.jsp?chapter=7&verse=180",
+      "decision": "Deviation concerning the divine names; replace an opaque Hindi idiom without adding a sectarian restriction."
+    },
+    {
+      "ref": "8:11",
+      "url": "https://legacy.quran.com/8/11",
+      "decision": "Disturbance/evil suggestion from Satan is a supported contextual rendering of rijz here."
+    },
+    {
+      "ref": "8:11",
+      "url": "https://corpus.quran.com/translation.jsp?chapter=8&verse=11",
+      "decision": "Compare the contextual evil-suggestion/defilement renderings; retain literal impurity/bad-effect in base card."
+    },
+    {
+      "ref": "8:11",
+      "url": "https://quran.com/al-anfal/11/translation/203",
+      "decision": "Hilali–Khan explicitly gives evil whispers and suggestions; supports the context card and easy Hindi."
+    }
+  ],
+  "preservedValidInterpretations": [
+    {
+      "ref": "8:39",
+      "decision": "Retained the existing religious-persecution rendering of fitnah and its editorial note acknowledging the classical idolatry/unbelief reading."
+    },
+    {
+      "ref": "7:143",
+      "decision": "Retained the existing tajalla rendering. Clarified arini and the contextual first-believer note without choosing a new theological account of manifestation."
+    },
+    {
+      "ref": "7:133",
+      "decision": "Retained जुएँ for qummal as a recognized reading; did not impose an alternate species."
+    },
+    {
+      "ref": "7:189–190",
+      "decision": "Retained a generic couple; did not introduce Adam or Eve into the authored translation."
+    },
+    {
+      "ref": "7:199",
+      "decision": "Retained the forgiveness rendering of al-afw."
+    },
+    {
+      "ref": "7:202",
+      "decision": "Retained the existing interpretation of satanic and human associates and clarified referents in notes."
+    }
+  ],
+  "validation": "All68 complete corrected source rows pass tools/validate_easy_hindi.py check_row against canonical_words. All45 independently authored fixtures have unique within-clause anchors and correct significant-character ownership/reverse primary ownership in the proposal. Android simulation, complete tests, lint and build belong to the parent integration task and are not claimed by this review.",
+  "substantiveUnlinkedHindi": "No substantive owner-zero Hindi remains in this scope. Corrections add missing secondary ownership to shared Hindi grammatical realizations; they do not attach explanatory context to unrelated Arabic tokens."
+}

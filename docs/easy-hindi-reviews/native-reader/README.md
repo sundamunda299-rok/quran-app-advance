@@ -33,20 +33,44 @@ traversals cover the ranges below. Some ayahs appear in two traversals.
 | 10–20 | 8:41–29:45 | 2,185 | 28,532 | 80 | 510 px |
 | 20–30 | 27:56–114:6 | 3,022 | 28,317 | 348 | 360 and 510 px |
 
-Para 10 covers 5,347 Hindi tap targets at each width. The earlier route selected
-a neighboring Arabic word when tapping **कि** in 8:41 at 360 px. Separate
-literal expectations check examples including **हर मौके पर** (8:56) and
-**पहली बार** (9:83). No opening Bismillah is added before 9:1.
+## Para 8–10 coverage (edition 1.3.30)
 
-Para 9 includes the four opening words before 8:1. At each width the focused
-test also taps 5,486 Hindi words. At 360 px the previous reader selected a
-neighbor when touching **के** in 7:88. The independent phrase tests include
-the two verbs in 8:35 and the individual words for **मुमकिन** and **हमारे लिए**
-in 7:89. To repeat the Para 9 checks and the Para 8 regression, run the
-prepared harness with this Maven test selection.
+The three complete traversals cover 428 ayahs, 7,442 Arabic body words and
+eight opening words. Their linked Hindi target counts at each width are:
+
+| Para | Linked Hindi targets |
+| --- | ---: |
+| 8 | 5,619 |
+| 9 | 5,491 |
+| 10 | 5,351 |
+
+At both 360 and 510 px, every Hindi target is exercised in collapsed paragraph
+and expanded clause layouts. Every Arabic word is exercised from both a clear
+reader and a different selected word with its clause already expanded. The
+checks require the exact Arabic identity, exact Hindi fragments and visible
+individual meaning and note; every retained phrase member keeps its own card.
+The four opening words before each of 7:1 and 8:1 have their own identities.
+No opening Bismillah is added before 9:1.
+
+The [Para 8–10 audit](../juz-08-10-final-audit-2026-12-07/README.md) supplies
+198 independent literal-selection cases, 181 reverse-owner cases and
+173 base-meaning cases, with contextual meanings and note excerpts where
+authored. Reverse cases require fresh tap and hold callbacks at both widths
+and in both Hindi layouts. Separate checks cover the 19 documented supplied
+context spans and punctuation, which must not select neighboring words.
+The complete harness is configured for **122 test methods**; these coverage
+counts do not assert a completed passing run. Execution status and final
+results are recorded in the linked audit.
+
+Earlier regressions remain covered: the previous route selected a neighboring
+Arabic word for **कि** in 8:41 and **के** in 7:88 at 360 px. Separate phrase
+expectations include **हर मौके पर** (8:56), **पहली बार** (9:83), the two verbs
+in 8:35, and **मुमकिन** and **हमारे लिए** in 7:89. To run these checks together
+with the retained reader regressions, use the prepared harness with this Maven
+test selection.
 
 ```text
--Dtest=ReaderHitTest#productionTapsForEveryJuzNineWord+juzNineSelectsPreciseHindiPhrases+productionTapsForEveryJuzEightWord+juzEightSelectsPreciseHindiPhrases+juzFiveRoutingKeepsNeighboringRangesUnchanged
+-Dtest=ReaderHitTest
 ```
 
 ## What was checked
