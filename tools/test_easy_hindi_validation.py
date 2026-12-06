@@ -212,16 +212,19 @@ class AlignmentReleaseGate(unittest.TestCase):
         self.assertIn('लिखने', first['note'])
         self.assertIn('कमाई', second['note'])
 
-    def test_juz_ten_has_word_meanings_and_no_unselectable_hindi_words(self):
+    def test_juz_ten_has_word_meanings_and_only_reviewed_neutral_hindi(self):
         assets = ROOT / 'app/src/main/assets/easy-hindi'
+        neutral_cases = json.loads((JuzEightNineTenGate.AUDIT / 'neutral-cases.json').read_text())
+        reviewed_neutral = {(case['ref'], case['text'].strip()) for case in neutral_cases}
         for surah, first, last in ((8, 41, 75), (9, 1, 92)):
             verses = json.loads((assets / f'{surah:03d}.json').read_text())['verses']
             for number in range(first, last + 1):
-                with self.subTest(ref=f'{surah}:{number}'):
+                ref = f'{surah}:{number}'
+                with self.subTest(ref=ref):
                     for clause in verses[str(number)]['clauses']:
                         for owner, fragment, *_ in clause['hindi']:
-                            if any(ch.isalpha() or ch.isdigit() for ch in fragment):
-                                self.assertGreater(owner, 0, fragment)
+                            if owner == 0 and any(ch.isalpha() or ch.isdigit() for ch in fragment):
+                                self.assertIn((ref, fragment.strip()), reviewed_neutral)
                         for start, end, gloss, lesson, base in clause['links']:
                             self.assertTrue(base.strip())
                             if start < end:
@@ -1300,6 +1303,17 @@ class JuzEightNineTenGate(JuzTwentyThreeAndFourGate):
 
     def test_final_juz_reviewed_meanings_reach_runtime_and_export(self):
         self.assert_meaning_cases('base-cases.json', base_only=True)
+        # The Hindi tap opens the group gloss, distinct from each member's base meaning.
+        for surah, ayah, start, end, meaning in (
+            (6, 152, 19, 20, 'सिर्फ़ उतना जितना उसकी ताक़त में हो'),
+            (7, 42, 8, 9, 'सिर्फ़ उतना जितना उसकी ताक़त में हो'),
+            (9, 44, 8, 9, 'कि वे जूझें'),
+        ):
+            ref = f'{surah}:{ayah}'
+            pack = json.loads((ROOT / f'app/src/main/assets/easy-hindi/{surah:03d}.json').read_text())
+            links = [link[:3] for clause in pack['verses'][str(ayah)]['clauses']
+                     for link in clause['links'] if link[0] == start]
+            self.assertEqual(links, [[start, end, meaning]], ref)
 
     def test_every_reviewed_source_word_matches_runtime_and_export(self):
         JuzTwentySevenAndEightGate.test_every_reviewed_source_word_matches_runtime_and_export(self)

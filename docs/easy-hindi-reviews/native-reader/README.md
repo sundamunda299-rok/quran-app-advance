@@ -33,16 +33,16 @@ traversals cover the ranges below. Some ayahs appear in two traversals.
 | 10–20 | 8:41–29:45 | 2,185 | 28,532 | 80 | 510 px |
 | 20–30 | 27:56–114:6 | 3,022 | 28,317 | 348 | 360 and 510 px |
 
-## Para 8–10 coverage (edition 1.3.30)
+## Para 8–10 coverage (edition 1.3.32)
 
 The three complete traversals cover 428 ayahs, 7,442 Arabic body words and
 eight opening words. Their linked Hindi target counts at each width are:
 
 | Para | Linked Hindi targets |
 | --- | ---: |
-| 8 | 5,619 |
-| 9 | 5,491 |
-| 10 | 5,351 |
+| 8 | 5,620 |
+| 9 | 5,508 |
+| 10 | 5,365 |
 
 At both 360 and 510 px, every Hindi target is exercised in collapsed paragraph
 and expanded clause layouts. Every Arabic word is exercised from both a clear
@@ -53,14 +53,14 @@ The four opening words before each of 7:1 and 8:1 have their own identities.
 No opening Bismillah is added before 9:1.
 
 The [Para 8–10 audit](../juz-08-10-final-audit-2026-12-07/README.md) supplies
-198 independent literal-selection cases, 181 reverse-owner cases and
-173 base-meaning cases, with contextual meanings and note excerpts where
+213 independent literal-selection cases, 188 reverse-owner cases and
+182 base-meaning cases, with contextual meanings and note excerpts where
 authored. Reverse cases require fresh tap and hold callbacks at both widths
-and in both Hindi layouts. Separate checks cover the 19 documented supplied
+and in both Hindi layouts. Separate checks cover the 33 documented supplied
 context spans and punctuation, which must not select neighboring words.
-The complete harness is configured for **125 test methods**; these coverage
-counts do not assert a completed passing run. Execution status and final
-results are recorded in the linked audit.
+The complete harness is configured for **125 test methods**. The linked audit
+documents the 1.3.30 review, and GitHub Actions records the result for
+each tested commit.
 
 Earlier regressions remain covered: the previous route selected a neighboring
 Arabic word for **कि** in 8:41 and **के** in 7:88 at 360 px. Separate phrase

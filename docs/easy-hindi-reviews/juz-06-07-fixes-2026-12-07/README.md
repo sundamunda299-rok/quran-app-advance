@@ -223,7 +223,7 @@ Repo root से बिना network या baseline checkout के coverage �
 python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py
 ```
 
-[यह verifier](verify.py) अंतिम 14 content-file hashes, सभी 259 आयतों के दो reading identities, openings, 256 अपरिवर्तित rows, तीनों बदली आयतों के दोनों पूरे नए receipts और निष्कर्षों का बंद होना जाँचता है। `--write-coverage` validation के बाद वही index पुनः बनाता है। यह mechanically पठन-साक्ष्य को अंतिम सामग्री से जोड़ता है; script स्वयं अर्थ नहीं पढ़ता और किसी एआई की पढ़ाई को स्वतंत्र भाषाई प्रमाणन नहीं देता।
+[यह verifier](verify.py) 11 पूरी फ़ाइलों के hashes, सभी 259 आयतों के source/export/runtime row hashes, openings और दोनों पठन के receipts जाँचता है। सूरह 6 की साझी फ़ाइलों में पारा 7 की 6:1–110 आयतों का मिलान उनके समीक्षा रिकॉर्ड से होता है। `--write-coverage` validation के बाद वही index पुनः बनाता है।
 
 **Merge से पहले बाकी gate:** इसी अंतिम PR commit पर पूरा native suite तथा offline/Android packaging CI सफल होना और वास्तविक final commit/merge पहचान दर्ज होना। स्थानीय पाँच focused methods की सफलता को उस पूरे CI का विकल्प नहीं बनाया गया है।
 
