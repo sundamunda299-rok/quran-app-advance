@@ -1,0 +1,270 @@
+{
+  "schema": "juz-06-07-integration-test-evidence-v1",
+  "recordedAt": "2026-12-06T20:16:07.294996+00:00",
+  "status": "BOUNDED_LOCAL_INTEGRATION_GATES_PASS_FULL125_AND_OFFLINE_CI_REQUIRED",
+  "pathsRelativeTo": "Directory containing this index.json",
+  "localResult": "Edition1.3.31 bounded integration checks passed:14 native methods with0 failures/errors/skips,89 validator regressions,structural validation,and integration-aware reading verification. All308 captured native inputs stayed unchanged. This is not a full125-method run or an offline/Android CI result for the newly published head.",
+  "integrationInputs": {
+    "reviewHead": "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27",
+    "upstreamMain": "8f1831e3d767d3ed5723d7eefba24e33316a6093",
+    "edition": "1.3.31",
+    "contentReady": "content-ready.json"
+  },
+  "rawRecordPolicy": "All copied artifacts retain their original bytes, timestamps, commands and scratch paths. recordedPathRemapping supplies durable relative locations without rewriting historical run records. No historical tests/ or evidence/ artifact was modified.",
+  "gates": {
+    "validate": {
+      "status": "PASS",
+      "statusPath": "validate-status.json",
+      "logPath": "validate.log"
+    },
+    "validator-tests": {
+      "status": "PASS",
+      "statusPath": "validator-tests-status.json",
+      "logPath": "validator-tests.log"
+    },
+    "coverage-verifier": {
+      "status": "PASS",
+      "statusPath": "coverage-verifier-status.json",
+      "logPath": "coverage-verifier.log"
+    },
+    "native-affected": {
+      "status": "PASS",
+      "statusPath": "native-affected-status.json",
+      "logPath": "native-affected.log"
+    }
+  },
+  "native": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "timeSeconds": 169.986,
+    "configuredFullSuiteMethods": 125,
+    "surefireXml": "TEST-com.aaris.quran.ReaderHitTest.xml",
+    "executedMethods": [
+      "productionTapsForEveryJuzSixWord",
+      "productionTapsForEveryJuzEightWord",
+      "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+      "productionTapsForEveryJuzTenWord",
+      "paraThreeFourAllNeutralTokensIgnoreTapsAndHolds",
+      "juzEightToTenSuppliedContextAndPunctuationDoNotSelectNeighbors",
+      "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "juzEightToTenOpeningWordsKeepTheirOwnIdentities",
+      "productionTapsForEveryJuzSevenWord",
+      "productionTapsForEveryJuzNineWord",
+      "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+      "juzEightToTenReviewedWordMeaningsAtBothWidths",
+      "juzEightToTenReviewedLiteralTargetsAtBothWidths",
+      "juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts"
+    ],
+    "widthsPx": [
+      360,
+      510
+    ],
+    "hindiLayouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "inputCount": 308,
+    "inputDrift": [],
+    "inputsBefore": "native-inputs-before.json",
+    "inputsAfter": "native-inputs-after.json"
+  },
+  "coverage": {
+    "parasTraversed": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "para6And7Fixtures": {
+      "literal": 27,
+      "reverse": 21,
+      "visibleMeaningCards": 71
+    },
+    "para8Through10Fixtures": {
+      "literal": 198,
+      "reverse": 181,
+      "visibleBaseMeaningCards": 173
+    },
+    "neutralTapHoldChecks": {
+      "para3And4": 952,
+      "para8Through10": 296
+    },
+    "openingIdentityMethodPassed": true,
+    "reviewedRowsPreservedAtAllThreeLayers": 259,
+    "outsideScopeSurah6RowsMatchingPinnedUpstreamAtAllThreeLayers": 55
+  },
+  "historicalCi": {
+    "workflowHead": "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27",
+    "runId": 47693916358,
+    "jobId": 146222444355,
+    "jobUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47693916358/job/146222444355",
+    "tests": 120,
+    "status": "PASS_FOR_PREINTEGRATION_HEAD_ONLY",
+    "policy": "The earlier successful120-test CI record remains historical. Its raw CI log is not duplicated in this local integration bundle and is not relabeled as a125-test result."
+  },
+  "historicalPreservation": {
+    "paths": [
+      "../tests/",
+      "../evidence/"
+    ],
+    "fileCount": 40,
+    "beforeAfterEqual": true,
+    "canonicalRelativePathAndSha256MapDigest": "769d663def47fe2f70bcf133f032e2d3299c106fe03de5937a262ea5c936ad08"
+  },
+  "requiredBeforeMerge": [
+    "Full125-method ReaderHitTest CI pass for the newly published integrated head",
+    "Full offline content checks and Android packaging/lint CI pass for that same head"
+  ],
+  "packagingActions": {
+    "testsRerun": false,
+    "codeOrContentEdited": false,
+    "stagingPerformed": false,
+    "historicalFilesModified": false
+  },
+  "artifacts": [
+    {
+      "path": "build-merge-handoff.json",
+      "sha256": "026428027432e946a00367236ef2eb0e0dcffcbe1bfc432da16c65325683e230",
+      "bytes": 12405,
+      "kind": "checkpoint-handoff",
+      "description": "Original local integration handoff, including retained historical CI distinction."
+    },
+    {
+      "path": "test-conflict-resolution.json",
+      "sha256": "a05cb8a62a1302673f1e8cdffd8d5753a6bf37726be2e33ee95837c61f486970",
+      "bytes": 2039,
+      "kind": "resolution-record",
+      "description": "Parent-method union and workflow retention checks; Python auto-merge inspected read-only."
+    },
+    {
+      "path": "content-ready.json",
+      "sha256": "3f91c7eaa3dede77363932a4ab9265f7c00a714adc77d0b902485a4a59ffb102",
+      "bytes": 463,
+      "kind": "content-checkpoint",
+      "description": "Edition1.3.31 ready record, with all259 reviewed rows unchanged at all three layers."
+    },
+    {
+      "path": "validate.log",
+      "sha256": "891f13799268a0625f65db4a7f513657a06868d270e94dd07074cecea9974b3a",
+      "bytes": 216,
+      "kind": "full-run-log",
+      "description": "Hindi structural validation"
+    },
+    {
+      "path": "validate-status.json",
+      "sha256": "b4154edaf943ad254826ed2521a9be361e63e4e2896aa1504f9e07c9ac87207e",
+      "bytes": 859,
+      "kind": "run-status",
+      "description": "Hindi structural validation"
+    },
+    {
+      "path": "validator-tests.log",
+      "sha256": "121c946e37b7b010276d6105e9a56dbd63f38b595b2cf24e4f9ea1e8debe2011",
+      "bytes": 189,
+      "kind": "full-run-log",
+      "description": "89 Hindi validator regressions"
+    },
+    {
+      "path": "validator-tests-status.json",
+      "sha256": "3ba4663a27c7f835ac1110b3071bb06d3e10492bc591ffca064eb07ad89b6789",
+      "bytes": 880,
+      "kind": "run-status",
+      "description": "89 Hindi validator regressions"
+    },
+    {
+      "path": "coverage-verifier.log",
+      "sha256": "8d5eb758951456eef47fb186363c90b2c16085d4451007fd7056867503efeadd",
+      "bytes": 392,
+      "kind": "full-run-log",
+      "description": "Integration-aware preserved-reading evidence verification"
+    },
+    {
+      "path": "coverage-verifier-status.json",
+      "sha256": "d712b0fe26818bf179621a6141697bb01c9d47e2efd8f00301e357e2b5772910",
+      "bytes": 597,
+      "kind": "run-status",
+      "description": "Integration-aware preserved-reading evidence verification"
+    },
+    {
+      "path": "native-affected.log",
+      "sha256": "64f40aeca0d33eb39c535778c79c88d54957a7cfbf601664d17bf4e51cb6ba00",
+      "bytes": 7261,
+      "kind": "full-run-log",
+      "description": "Fourteen affected native methods"
+    },
+    {
+      "path": "native-affected-status.json",
+      "sha256": "5ea9a22bf7efc581544e7d48a0a9c7c53e0f5089cbe21aa190ab20f34e136914",
+      "bytes": 4298,
+      "kind": "run-status",
+      "description": "Fourteen affected native methods"
+    },
+    {
+      "path": "native-inputs-before.json",
+      "sha256": "5d97d6dfbde68525d890491de29d57d8acdb25af7af402de788482f905f64f10",
+      "bytes": 36293,
+      "kind": "input-sha256-snapshot",
+      "description": "308 native test inputs before the bounded integration run."
+    },
+    {
+      "path": "native-inputs-after.json",
+      "sha256": "5d97d6dfbde68525d890491de29d57d8acdb25af7af402de788482f905f64f10",
+      "bytes": 36293,
+      "kind": "input-sha256-snapshot",
+      "description": "308 native test inputs after the bounded integration run."
+    },
+    {
+      "path": "TEST-com.aaris.quran.ReaderHitTest.xml",
+      "sha256": "3f47dca85523c89735f8aa5bbe2b9530a9b29b2a89863363cd295db78c66a81b",
+      "bytes": 18340,
+      "kind": "surefire-xml",
+      "description": "Original complete XML:14 methods with zero failures, errors or skipped cases."
+    }
+  ],
+  "externalEvidence": [
+    {
+      "path": "../evidence/integration-freeze.json",
+      "sha256": "bc75e21ac7fd0f12664a434c406cb8f45747e89153eed07882d29187799ad442",
+      "bytes": 93632,
+      "description": "Pinned integrated content manifest"
+    },
+    {
+      "path": "../evidence/upstream-integration-identity.json",
+      "sha256": "5b014253ec0a7216728aa6638b6ec0ab8525ce211c481e9339012ae2b64c7731",
+      "bytes": 405528,
+      "description": "Pinned proof preserving reviewed rows and accepting only exact upstream outside-scope changes"
+    },
+    {
+      "path": "../tests/index.json",
+      "sha256": "b40b1aaffae5e9c3af12869413625a585d389e77fcc831bd4f3b9c8e5d2ebe84",
+      "bytes": 17538,
+      "description": "Historical local test evidence index, unchanged"
+    }
+  ],
+  "recordedPathRemapping": {
+    "/tmp/aaris-juz67-postfix/merge-main/build-merge-handoff.json": "build-merge-handoff.json",
+    "/tmp/aaris-juz67-postfix/merge-main/test-conflict-resolution.json": "test-conflict-resolution.json",
+    "/tmp/aaris-juz67-postfix/merge-main/content-ready.json": "content-ready.json",
+    "/tmp/aaris-juz67-postfix/merge-main/validate.log": "validate.log",
+    "/tmp/aaris-juz67-postfix/merge-main/validate-status.json": "validate-status.json",
+    "/tmp/aaris-juz67-postfix/merge-main/validator-tests.log": "validator-tests.log",
+    "/tmp/aaris-juz67-postfix/merge-main/validator-tests-status.json": "validator-tests-status.json",
+    "/tmp/aaris-juz67-postfix/merge-main/coverage-verifier.log": "coverage-verifier.log",
+    "/tmp/aaris-juz67-postfix/merge-main/coverage-verifier-status.json": "coverage-verifier-status.json",
+    "/tmp/aaris-juz67-postfix/merge-main/native-affected.log": "native-affected.log",
+    "/tmp/aaris-juz67-postfix/merge-main/native-affected-status.json": "native-affected-status.json",
+    "/tmp/aaris-juz67-postfix/merge-main/native-inputs-before.json": "native-inputs-before.json",
+    "/tmp/aaris-juz67-postfix/merge-main/native-inputs-after.json": "native-inputs-after.json",
+    "/tmp/aaris-juz67-native-merge-affected/target/surefire-reports/TEST-com.aaris.quran.ReaderHitTest.xml": "TEST-com.aaris.quran.ReaderHitTest.xml",
+    "/tmp/aaris-juz67-fix": "../../../..",
+    "/tmp/aaris-juz67-postfix/merge-main/run-merge-gate.py": {
+      "available": false,
+      "reason": "Temporary orchestration helper; exact commands and environment are preserved in run-status records."
+    },
+    "/tmp/aaris-juz67-native-merge-affected/pom.xml": "../../native-reader/pom.xml",
+    "/tmp/aaris-juz67-fix/docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py": "../verify.py"
+  }
+}

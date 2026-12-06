@@ -1,0 +1,30 @@
+{
+  "gate": "native120",
+  "status": "FAIL",
+  "command": [
+    "/tmp/aaris-juz5-current/apache-maven-3.9.11/bin/mvn",
+    "-o",
+    "-B",
+    "--no-transfer-progress",
+    "-f",
+    "/tmp/aaris-juz67-native-final-120/pom.xml",
+    "-Dmaven.repo.local=/tmp/aaris-juz5-current/m2",
+    "-Daaris.repo=/tmp/aaris-juz67-fix",
+    "-Drobolectric.offline=true",
+    "-Drobolectric.dependency.dir=/tmp/aaris-juz5-current/robolectric-offline",
+    "-Dtest=ReaderHitTest",
+    "test"
+  ],
+  "cwd": "/tmp/aaris-juz67-fix",
+  "javaHome": "/tmp/aaris-juz67-temurin17/jdk-17.0.17+10",
+  "log": "/tmp/aaris-juz67-postfix/final-native120.log",
+  "startedAt": "2026-12-06T19:29:50.509263+00:00",
+  "exitCode": 1,
+  "finishedAt": "2026-12-06T19:39:15.216518+00:00",
+  "inputSnapshotExitCode": 0,
+  "inputSnapshotOutput": "Pinned 301 native, fixture, authored and generation provenance files\n",
+  "inputCount": 301,
+  "inputDrift": [],
+  "inputsBefore": "/tmp/aaris-juz67-postfix/final-native-inputs-before.json",
+  "inputsAfter": "/tmp/aaris-juz67-postfix/final-native-inputs-after.json"
+}

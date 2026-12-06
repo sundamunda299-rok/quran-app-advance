@@ -58,7 +58,7 @@ The [Para 8–10 audit](../juz-08-10-final-audit-2026-12-07/README.md) supplies
 authored. Reverse cases require fresh tap and hold callbacks at both widths
 and in both Hindi layouts. Separate checks cover the 19 documented supplied
 context spans and punctuation, which must not select neighboring words.
-The complete harness is configured for **122 test methods**; these coverage
+The complete harness is configured for **125 test methods**; these coverage
 counts do not assert a completed passing run. Execution status and final
 results are recorded in the linked audit.
 
