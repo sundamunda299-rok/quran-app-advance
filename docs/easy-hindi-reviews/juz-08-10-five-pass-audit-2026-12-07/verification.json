@@ -167,6 +167,10 @@
   ],
   "intermediateTestCorrections": [
     {
+      "issue": "CI run47705880106 passed all89 Python tests, then the older Para6–7 verifier rejected the changed whole Surah6 file hash and would also reject its55 now-rereviewed Para8 rows.",
+      "resolution": "A separately SHA-pinned disjoint identity receipt advances only three shared file pins and21 manually recorded outside-scope rows. All259 earlier reviewed rows,34 other shared rows,11 other files and every historical evidence byte remain protected. Exact recorded source edits reverse to the pinned baseline."
+    },
+    {
       "issue": "Initial CI run47705377362 legacy Para10 release gate rejected all five newly reviewed neutral fragments because it required every meaningful Hindi fragment to have a positive owner.",
       "resolution": "The gate now checks exact hand-authored (ref, authored clause start, text) exceptions and exact multiplicity. Runtime clause splitting at9:38 is normalized to authored start1. No content or fixture changes were required. All89 Python tests pass."
     },
@@ -260,5 +264,19 @@
     "source-vault/tanzil/quran-data.js": "aaf95d1dee4e7fa66f6d1fc6d08ecabdda334b424772ad128788bb06b6f6d66e",
     "source-vault/tanzil/quran-uthmani.txt": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f",
     "tools/test_easy_hindi_validation.py": "30550a86ec87c8a4e3e5caed91d57df1feff6986ef1b356cb9cde63120458f88"
+  },
+  "priorAuditCompatibility": {
+    "command": "python docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py",
+    "result": "PASS",
+    "protectedReviewedAyahsUnchanged": 259,
+    "otherFrozenFilesUnchanged": 11,
+    "outsideAyahs": 55,
+    "outsideRecordedChanges": 21,
+    "outsideRetainedRows": 34,
+    "newParaSixSevenReadingCredit": 0,
+    "identityReceiptSha256": "39409d5d74bf44a2bd82494381d7b95eb66da6401e28c11af25e6825b55f5d74",
+    "verifierSha256": "e231d75009132c7783399cc14a3c5f46437e0c44e77b006031d347feeac8d5cd",
+    "derivedCoverageSha256": "8075c19b1f69c5096ef7e7a1ef5e6b345b142c6bd40966c8ab6e2f9e5e7d005d",
+    "negativeControlsRecord": "scope-negative-controls.json"
   }
 }

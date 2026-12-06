@@ -262,3 +262,26 @@ Export की अतिरिक्त सात आयतें उसकी �
 संयुक्त संस्करण की स्थानीय जाँच में **89 हिंदी regression tests**, संरचनात्मक validator और ऊपर का coverage verifier सफल हुए। दोनों reviews से प्रभावित **14 native methods** भी सफल हुए: शून्य failures, errors और skips; सभी **308 input hashes** परीक्षण से पहले और बाद में समान रहे। [अलग integration test index](integration-tests/index.json) मूल logs, statuses, input snapshots और native XML के hashes देता है। पहले के परीक्षण-साक्ष्य अपरिवर्तित हैं।
 
 **संयुक्त संस्करण के लिए नया gate:** पारा 6–7 और पारा 8–10 के सभी methods मिलाकर **125-method native suite**, तथा offline/Android packaging CI, नए अंतिम integration head पर सफल होने चाहिए। पुराने 120-test CI की सफलता इस नए head का परिणाम नहीं है। नए CI का वास्तविक परिणाम और अंतिम merge पहचान PR में दर्ज किए जाएँगे।
+
+## 10. संस्करण 1.3.32 में पारा 8 के बाद के बदलावों का अलग प्रमाण
+
+ऊपर के मूल पढ़ने के receipts, freeze manifests और integration records अपने
+पुराने bytes और hashes के साथ सुरक्षित हैं। [पारा 8–10 की नई पाँच-दौर
+जाँच](../juz-08-10-five-pass-audit-2026-12-07/README.md) ने साझा सूरह 6 के
+6:111–165 वाले हिस्से में 21 आयतें सुधारी हैं। इस पुराने पारा 6–7 ऑडिट की
+सभी **259 पढ़ी हुई आयतें**, तीनों source/export/runtime स्तरों पर, अपरिवर्तित
+हैं; बाकी **11 frozen files** भी समान हैं।
+
+[अलग shared-Surah-6 identity record](../juz-08-10-five-pass-audit-2026-12-07/shared-surah-006-identity.json)
+सिर्फ तीन साझा फ़ाइलों के नए hashes और उस बाहरी दायरे की सभी 55 आयतों के
+exact row hashes दर्ज करता है। उसकी अपनी SHA pin, पुराने integration से
+वंश-क्रम और नए manual change journal की SHA जाँची जाती है। 21 बदली हुई
+आयतें उसी journal में होनी चाहिए; उनके हर दर्ज after-value को उलटकर पुराना
+pinned source row वापस बनना चाहिए। शेष 34 आयतें पुराने upstream से ठीक
+मिलनी चाहिए। इससे किसी अतिरिक्त या अनदर्ज बदलाव को अनुमति नहीं मिलती।
+
+`verify.py` अब इन अलग follow-up identities के साथ वर्तमान साझा फ़ाइलों को
+जाँचता है। मूल 259 आयतों की equality और ऐतिहासिक प्रमाणों की सभी checks
+बरकरार हैं। Derived coverage index में केवल इस बाद के काम का provenance
+जोड़ा गया है; पारा 6–7 के लिए कोई नया अर्थ-पठन या अतिरिक्त reading credit
+नहीं जोड़ा गया है।

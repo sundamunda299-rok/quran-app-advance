@@ -229,6 +229,25 @@ Packed reader clauses are mapped to their unique containing authored clause,
 including the intentional 9:38 split. The independent reviewer checked this
 test correction. No content or fixture changes were made for this CI fix.
 
+A subsequent CI check reached the earlier Para 6–7 evidence verifier. Its
+whole-Surah-6 file pins still described edition 1.3.31, including the 55
+Para-8 ayahs outside that earlier review. The new
+[shared-Surah-6 identity receipt](shared-surah-006-identity.json) advances
+only those three shared source/export/runtime file identities. All **259**
+earlier reviewed ayahs, the other **11** frozen files, and every old raw
+evidence record remain unchanged. Of the 55 shared ayahs, **21** match this
+review's recorded changes and **34** retain their old identities. Each changed
+source row must reverse through the exact recorded after-values to its pinned
+baseline. Current row hashes at all three layers remain strictly checked.
+The older coverage index is regenerated only to record this separate
+follow-up; it receives no new Para 6–7 reading credit.
+The independent reviewer tested temporary-copy mutations of a protected ayah,
+an unchanged shared ayah, a changed shared ayah, an old evidence file and the
+new receipt. All five were rejected; clean and restored copies passed. See
+[the negative-control record](scope-negative-controls.json). All twelve
+current Surah 6–9 source/export/runtime files still match their recorded
+content hashes from the focused native verification.
+
 Final validation results:
 
 | Check | Result |
@@ -238,6 +257,7 @@ Final validation results:
 | Complete Python validation suite, including those seven tests | **89/89 PASS**, 19.576 s |
 | Focused native reader suite | **10/10 PASS**, 142.878 s; zero failures, errors or skips |
 | Post-version rebuild content integrity | Tested Surah 6–9 asset/export bytes unchanged |
+| Earlier Para 6–7 audit compatibility | PASS; 259 reviewed rows and all historical evidence preserved |
 
 Final commands, method-level outcomes, input hashes and verification status
 are recorded in [verification.json](verification.json). The final focused
