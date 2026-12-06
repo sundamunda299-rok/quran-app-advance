@@ -2020,6 +2020,66 @@ public class ReaderHitTest {
         verifyReviewedLiteralTargets("juz-08-10-final-audit-2026-12-07", 8, 10);
     }
 
+    @Test public void juzEightToTenRereadPrimaryOwnersFollowTheirOwnWords() throws Exception {
+        // Independently read Arabic lexical owners, not values copied from the
+        // runtime Hindi primary/shared arrays. Exercise tap and hold in both layouts.
+        verifyParaThreeFourReverseCase(7, 51, 1, "और जिन्हें दुनिया", "जिन्हें");
+        verifyParaThreeFourReverseCase(7, 115, 10, "या हम डालें", "डालें");
+        verifyParaThreeFourReverseCase(7, 156, 27, "और जो हमारी आयतों", "जो");
+        verifyParaThreeFourReverseCase(7, 160, 22, "अपनी जगह मालूम हो गई", "मालूम हो गई");
+        verifyParaThreeFourReverseCase(7, 166, 4, "जिससे उन्हें रोका गया", "जिस");
+        verifyParaThreeFourReverseCase(7, 166, 6, "जिससे उन्हें रोका गया", "से");
+        verifyParaThreeFourReverseCase(7, 185, 17, "क़रीब आ गया हो", "आ गया");
+        verifyParaThreeFourReverseCase(7, 188, 16, "अपने लिए बहुत सी भलाई", "बहुत सी");
+        verifyParaThreeFourReverseCase(8, 2, 5, "ज़िक्र होते ही", "होते");
+        verifyParaThreeFourReverseCase(8, 49, 4, "लोग जिनके दिलों", "जिनके");
+        verifyParaThreeFourReverseCase(9, 45, 3, "और जिनके दिल शक", "जिनके");
+        verifyParaThreeFourReverseCase(9, 91, 9, "उन लोगों पर जिनके पास", "जिनके");
+        verifyParaThreeFourReverseCase(9, 92, 11, "जिस पर तुम्हें सवार", "जिस");
+        verifyParaThreeFourReverseCase(6, 145, 5, "भेजा गया है, उसमें", "उस");
+        verifyParaThreeFourReverseCase(6, 145, 4, "भेजा गया है, उसमें", "में");
+        verifyParaThreeFourReverseCase(6, 165, 13, "दिया है, उसमें", "उस");
+        verifyParaThreeFourReverseCase(6, 165, 12, "दिया है, उसमें", "में");
+        verifyParaThreeFourReverseCase(7, 37, 15, "जो लिखा है, उसमें से", "उस");
+        verifyParaThreeFourReverseCase(7, 37, 14, "जो लिखा है, उसमें से", "में से");
+        verifyParaThreeFourReverseCase(7, 56, 4, "के बाद उसमें बिगाड़", "उस");
+        verifyParaThreeFourReverseCase(7, 56, 3, "के बाद उसमें बिगाड़", "में");
+        verifyParaThreeFourReverseCase(7, 85, 29, "के बाद उसमें बिगाड़", "उस");
+        verifyParaThreeFourReverseCase(7, 85, 28, "के बाद उसमें बिगाड़", "में");
+        verifyParaThreeFourReverseCase(7, 160, 36, "दी हैं, उनमें से खाओ", "उन");
+        verifyParaThreeFourReverseCase(7, 160, 34, "दी हैं, उनमें से खाओ", "में से");
+        verifyParaThreeFourReverseCase(9, 29, 20, "दी गई थी, उनमें से", "उन");
+        verifyParaThreeFourReverseCase(9, 29, 19, "दी गई थी, उनमें से", "में से");
+        verifyParaThreeFourReverseCase(9, 84, 4, "मर जाए, उसके जनाज़े", "उस");
+        verifyParaThreeFourReverseCase(9, 84, 3, "मर जाए, उसके जनाज़े", "के");
+    }
+
+    @Test public void juzEightToTenRereadSuppliedWordsDoNotSelectArabicNeighbors() throws Exception {
+        verifyParaThreeFourNeutralFragment(6, 157, "या यह न कहो", "न");
+        verifyParaThreeFourNeutralFragment(7, 173, "या यह न कहो", "न");
+        verifyParaThreeFourNeutralFragment(7, 179, "दिल हैं, मगर उनसे", "मगर");
+        verifyParaThreeFourNeutralFragment(7, 179, "आँखें हैं, मगर उनसे", "मगर");
+        verifyParaThreeFourNeutralFragment(7, 179, "कान हैं, मगर उनसे", "मगर");
+        verifyParaThreeFourNeutralFragment(7, 200, "सब सुनता और सब जानता", "और");
+        verifyParaThreeFourNeutralFragment(8, 17, "सब सुनता और सब जानता", "और");
+        verifyParaThreeFourNeutralFragment(8, 22, "बहरे और गूँगे", "और");
+        verifyParaThreeFourNeutralFragment(8, 26, "थोड़े और दबे हुए", "और");
+        verifyParaThreeFourNeutralFragment(7, 132, "ले आओ और हम पर", "और");
+        verifyParaThreeFourNeutralFragment(7, 150, "गुस्से और दुख", "और");
+        verifyParaThreeFourNeutralFragment(7, 158, "सीखा और जो अल्लाह", "और");
+        verifyParaThreeFourNeutralFragment(8, 69, "हलाल और अच्छा माल", "और");
+        verifyParaThreeFourNeutralFragment(9, 74, "कसमें खाते हैं कि उन्होंने", "कि");
+        verifyParaThreeFourNeutralFragment(7, 73, "छोड़ दो कि अल्लाह", "कि");
+        verifyParaThreeFourNeutralFragment(7, 129, "फिर देखेगा कि तुम", "कि");
+        verifyParaThreeFourNeutralFragment(7, 145, "क़ौम से कहो कि", "कि");
+        // Start after किया so its first syllable cannot match the standalone कि.
+        verifyParaThreeFourNeutralFragment(7, 167, "कि क़यामत के दिन", "कि");
+        verifyParaThreeFourNeutralFragment(8, 59, "यह न समझें कि वे", "कि");
+        verifyParaThreeFourNeutralFragment(9, 43, "पता चलता कि कौन", "कि");
+        verifyParaThreeFourNeutralFragment(9, 38, "गया है कि जब", "कि");
+        verifyParaThreeFourNeutralFragment(6, 124, "जानता है कि कहाँ", "कि");
+    }
+
     @Test public void juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts() throws Exception {
         verifyReviewedReverseTargets("juz-08-10-final-audit-2026-12-07", 8, 10);
     }
@@ -3247,9 +3307,15 @@ public class ReaderHitTest {
         if (sixthJuzOnly) assertEquals("Linked Hindi words in the sixth juz", 5436, hindiTouches);
         // 1.3.30 adds three words at 6:89, one at 6:110 and one at 6:43.
         if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6045, hindiTouches);
-        if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5619, hindiTouches);
-        if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5491, hindiTouches);
-        if (tenthJuzOnly) assertEquals("Linked Hindi words in the tenth juz", 5351, hindiTouches);
+        // Juz 8: 6:128 adds one word, three supplied runs become neutral,
+        // and five pronoun/postposition splits add five independently owned runs.
+        if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5622, hindiTouches);
+        // Five-pass review: Juz 9 removes fourteen supplied connective runs from
+        // linked targets; जिससे and उनमें each split into independent owners (+2).
+        // Juz 10 removes five supplied runs and adds two pronoun/postposition splits.
+        // Other splits at existing spaces preserve the linked word totals.
+        if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5479, hindiTouches);
+        if (tenthJuzOnly) assertEquals("Linked Hindi words in the tenth juz", 5348, hindiTouches);
         if (eleventhJuzOnly) assertEquals("Linked Hindi words in the eleventh juz", 5848, hindiTouches);
         if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5850, hindiTouches);
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
