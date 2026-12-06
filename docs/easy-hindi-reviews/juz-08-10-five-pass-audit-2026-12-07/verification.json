@@ -23,12 +23,21 @@
     "result": "PASS",
     "seconds": 8.019
   },
+  "pythonFullSuite": {
+    "command": "python tools/test_easy_hindi_validation.py",
+    "tests": 89,
+    "result": "PASS",
+    "seconds": 19.576,
+    "includesFocusedSevenTests": true,
+    "legacyGateFix": "Accept only exact hand-reviewed neutral triples, normalized from packed reader clauses to their unique containing authored clause; reject extra, missing and duplicate neutral fragments."
+  },
   "native": {
     "environment": {
       "robolectric": "4.16.1",
       "androidApi": 35,
       "graphicsMode": "NATIVE",
-      "java": "17",
+      "java": "21.0.13.1",
+      "javaCompilerTarget": "17",
       "maven": "3.9.11",
       "physicalDevice": false,
       "emulatorUserSession": false
@@ -158,6 +167,10 @@
   ],
   "intermediateTestCorrections": [
     {
+      "issue": "Initial CI run47705377362 legacy Para10 release gate rejected all five newly reviewed neutral fragments because it required every meaningful Hindi fragment to have a positive owner.",
+      "resolution": "The gate now checks exact hand-authored (ref, authored clause start, text) exceptions and exact multiplicity. Runtime clause splitting at9:38 is normalized to authored start1. No content or fixture changes were required. All89 Python tests pass."
+    },
+    {
       "issue": "Old traversal count expected 5491 linked Hindi targets in Para9 after supplied spans had been made neutral.",
       "resolution": "Updated counts with explicitly reviewed neutral removals and subword splits; final counts verified by all three complete traversals."
     },
@@ -196,6 +209,7 @@
     "app/src/main/assets/easy-hindi/007.json": "4087cf4c6d0ec865e8410a203bd23598b03d09069f494e802f7188389f44fd30",
     "app/src/main/assets/easy-hindi/008.json": "547eed5b90d50bdeda50ccb95a85e275e0c694af0ddba1da4a6f822d59f7b828",
     "app/src/main/assets/easy-hindi/009.json": "a8caf097c45d3f49a3d0ddfd502dbb36ef0bfd07de25c6e019bee38177ed5c95",
+    "app/src/main/assets/fatiha-hindi.json": "6697e2932cbeb85503b378f73c8a13f762a4445c31452ac069d1fe6b28c6903a",
     "app/src/main/assets/fonts/AmiriQuran.ttf": "8fa95faaf7bd18b71789f6f57312003e30c5029218a035e5baf613a0222ab82d",
     "app/src/main/java/com/aaris/quran/Appearance.java": "c3437d752753d1c0ba4d338e25b96bcf7dd7261bbb36067f0ea35ac8ae181c1a",
     "app/src/main/java/com/aaris/quran/ArabicText.java": "265388a2763c6585e1fba09918a8fd8496ed94096e5c008722e9ccde34ed01e5",
@@ -245,6 +259,6 @@
     "source-vault/easy-hindi/surah-009.json": "9408b6f8f82d2a9a3487a59ecca99c6aaa5bc01ca87f325247d5526c2aece091",
     "source-vault/tanzil/quran-data.js": "aaf95d1dee4e7fa66f6d1fc6d08ecabdda334b424772ad128788bb06b6f6d66e",
     "source-vault/tanzil/quran-uthmani.txt": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f",
-    "tools/test_easy_hindi_validation.py": "4839dcd25df565809bc894a8f788e118dd8f6984127150b1673903a327760202"
+    "tools/test_easy_hindi_validation.py": "30550a86ec87c8a4e3e5caed91d57df1feff6986ef1b356cb9cde63120458f88"
   }
 }

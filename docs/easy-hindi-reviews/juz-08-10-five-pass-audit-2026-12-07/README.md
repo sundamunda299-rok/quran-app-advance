@@ -179,7 +179,9 @@ selection-code change was needed: the accepted fixes are in the authored
 Hindi data, regenerated exports/assets, and independent regression fixtures.
 
 The production `LinkedAyahTranslation` reader is exercised with the bundled
-font under **Robolectric 4.16.1, native graphics, Android API 35, Java 17**.
+font under **Robolectric 4.16.1, native graphics and Android API 35**. The
+local run used **Java 21.0.13.1**, compiling the harness for Java 17; the
+repository's separate CI job is configured to run on Java 17.
 MotionEvent taps and holds exercise real reader hit handling. This is not a
 physical-phone or emulator-user-session test.
 
@@ -217,12 +219,23 @@ An intermediate neutral-test failure came from an ambiguous test anchor
 matching `कि` inside `किया` at 7:167; the anchor was corrected to the actual
 standalone fragment. It did not require a runtime or translation change.
 
+The first complete CI validation exposed a legacy Para 10 test that required
+every meaningful Hindi fragment to have a positive Arabic owner. That old
+assumption rejected the five reviewed supplied fragments at 8:59, 8:69,
+9:38, 9:43 and 9:74. The test now permits only the exact hand-authored
+`(ref, authored clause start, text)` inventory and requires exact occurrence
+counts, preserving rejection of extra, missing or duplicate neutral text.
+Packed reader clauses are mapped to their unique containing authored clause,
+including the intentional 9:38 split. The independent reviewer checked this
+test correction. No content or fixture changes were made for this CI fix.
+
 Final validation results:
 
 | Check | Result |
 | --- | --- |
 | Complete Easy Hindi build | PASS: 6,229 authored ayahs plus 7 existing Fatiha ayahs |
 | Python Para 8–10 gate | **7/7 PASS**, 8.019 s |
+| Complete Python validation suite, including those seven tests | **89/89 PASS**, 19.576 s |
 | Focused native reader suite | **10/10 PASS**, 142.878 s; zero failures, errors or skips |
 | Post-version rebuild content integrity | Tested Surah 6–9 asset/export bytes unchanged |
 
