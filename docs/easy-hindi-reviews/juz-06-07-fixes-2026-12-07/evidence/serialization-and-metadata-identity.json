@@ -1,0 +1,43 @@
+{
+  "status": "PASS_SOURCE_FORMAT_AND_AUDIT_METADATA_ONLY",
+  "testedContentManifestSha256": "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e",
+  "files": [
+    {
+      "path": "source-vault/easy-hindi/surah-005.json",
+      "beforeSha256": "2e53b7d11a35f41cf2d540e92937223bd6ec0bbb518f3559399dea61f3e09f6d",
+      "afterSha256": "d68439d3650d2c106ebc6c5d631665e89767e8d8f7f75f6fd2fa09f844269e50",
+      "canonicalJsonUnchanged": true,
+      "format": "Restored existing one-ayah-per-line JSON serialization"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-006.json",
+      "beforeSha256": "effcbee6ab16f84c8e420dd718c648de8a57b7f1e392636a8d799cd3e4ac8979",
+      "afterSha256": "294f93fd997bc12f343758a6db79388db04294c5ca26b74f35825fed0947e2a9",
+      "canonicalJsonUnchanged": true,
+      "format": "Restored existing one-ayah-per-line JSON serialization"
+    }
+  ],
+  "semanticRowsChanged": 0,
+  "auditMetadata": {
+    "path": "tools/build_easy_hindi.py",
+    "beforeSha256": "76c303255d5cc88f52fffbacb974e63caa47c15b48585067c958aa1f3ab3d4bb",
+    "afterSha256": "552aa32f51fade8858476afd0f698f34eff10d97bce31f04e1285c2ef16ed5c8",
+    "preservedPriorAuditUnder": "priorJuzFiveVerseWordTapRereviewAudit",
+    "transformationLogicChanged": false,
+    "runtimeClauseCount": 792
+  },
+  "finalContentManifestSha256": "f8f9424eb85a295e0c56f9b8d060988bae8e8208b8926008657556583a280dfd",
+  "all259SourceExportRuntimeRowFingerprintsUnchanged": true,
+  "allRuntimeAndExpandedSurahFileBytesUnchanged": true,
+  "openingAndReferencesUnchanged": true,
+  "buildContentExitCode": 0,
+  "buildLog": "/tmp/aaris-juz67-final-build-v5.log",
+  "changedFrozenFiles": [
+    "source-vault/easy-hindi/surah-005.json",
+    "source-vault/easy-hindi/surah-006.json"
+  ],
+  "metadataFiles": {
+    "data/easy-hindi/manifest.json": "f35cc4947da8d23d3e74796a2b03a3ea4ef78e564837c84cd95bead5b2f36a9f",
+    "app/src/main/assets/easy-hindi/manifest.json": "f35cc4947da8d23d3e74796a2b03a3ea4ef78e564837c84cd95bead5b2f36a9f"
+  }
+}

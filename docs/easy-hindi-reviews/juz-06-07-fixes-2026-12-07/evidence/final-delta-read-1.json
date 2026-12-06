@@ -1,0 +1,317 @@
+{
+  "status": "COMPLETE_FRESH_POSTPATCH_READ_1_ALL_THREE_CHANGED_AYAHS_NO_REMAINING_DEFECT_FOUND",
+  "reviewer": "/root/juz67_fix_anam_review",
+  "completedAtUtc": "2026-12-06T19:42:34.565364+00:00",
+  "manifestPath": "/tmp/aaris-juz67-postfix/final-delta-freeze/manifest.json",
+  "manifestSha256": "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e",
+  "originalReceiptPath": "/tmp/aaris-juz67-postfix/final-read-1-para7.json",
+  "originalReceiptSha256": "29cc0e6ba455d00b30780d21e5f3bdd6a4803ce656b5e7c93923c97c78cab7ca",
+  "originalReceiptUnmodified": true,
+  "originalManifestPath": "/tmp/aaris-juz67-postfix/final-freeze/manifest.json",
+  "originalManifestSha256": "feb16e83d526029552f839cecdad2ddd6f0840eadfffca796bf6e5e511289222",
+  "continuityPath": "/tmp/aaris-juz67-postfix/final-delta-continuity.json",
+  "prePatchCopiesPath": "/tmp/aaris-juz67-postfix/pre-late-patch",
+  "requiredAyahs": [
+    "5:104",
+    "6:57",
+    "6:58"
+  ],
+  "ayahsRead": 3,
+  "bodyWordsRead": 60,
+  "openingWordsRead": 0,
+  "method": "Fresh manual all-field reading of each complete changed ayah in separate bounded source/expanded and runtime/reference outputs after the final three-card patch. No prepatch reading used as credit for these changed ayahs. Every note was printed literally and freshly read; no template shorthand. Mechanical checks establish identity, copied content and span continuity, not semantic correctness.",
+  "scope": [
+    "All 60 Arabic words and every expanded token field, including base/context/teacher notes, meaning scope/source and metadata.",
+    "All full Hindi, summaries, source and runtime clause notes, every source link, all optional source fields and wordMeaning overrides.",
+    "Every source/runtime Hindi span and every expanded Hindi token, including shared ownership.",
+    "Complete runtime rows, with exact base/context/teacher-note comparison for all 60 cards.",
+    "All nine complete archived reference rows: English Saheeh, Hindi Omari, Urdu Jalandhari; all three directly attached footnotes read literally."
+  ],
+  "coverage": [
+    {
+      "ref": "5:104",
+      "words": 24,
+      "sourceSha256": "e02cdfd60469a669ad2991d974ed2d404bace32f856e4df1b785f1cad1e26955",
+      "exportSha256": "9ab3c4b23727962a964a9dc2d5180f9517eaf0384a4a7edcd1b591eac3e8b29d",
+      "runtimeSha256": "617402fd8eb625f3690cac543864fee1a29caa245f0da277c0c89832dd618541",
+      "referenceSha256": "e4e12381bf3c7ec0f992312a606eccaa3f462262b36478f3f90378a9a38019e0",
+      "combinedSha256": "2974eb51a553f3dfe29c39765fa17a410c9bb3df853ac50a10d68fdb8968eb9f",
+      "wordIdsRead": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "w6",
+        "w7",
+        "w8",
+        "w9",
+        "w10",
+        "w11",
+        "w12",
+        "w13",
+        "w14",
+        "w15",
+        "w16",
+        "w17",
+        "w18",
+        "w19",
+        "w20",
+        "w21",
+        "w22",
+        "w23",
+        "w24"
+      ],
+      "manualReadComplete": true,
+      "correctedCard": {
+        "word": 13,
+        "arabic": "مَا",
+        "baseMeaning": "जो",
+        "contextMeaning": "जिस राह … वही",
+        "teacherNote": "مَا का यहाँ अर्थ जो है। हिंदी में «जिस राह … वही» एक ही राह की ओर लौटता है, जिस पर उन्होंने अपने बाप-दादा को पाया था।",
+        "sourceExpandedRuntimeExactMatch": true
+      },
+      "referenceNamesRead": [
+        "english_saheeh",
+        "hindi_omari",
+        "urdu_jalandhari"
+      ],
+      "attachedFootnotesRead": {
+        "english_saheeh": null,
+        "hindi_omari": null,
+        "urdu_jalandhari": null
+      },
+      "observations": [
+        "Freshly read all 24 Arabic words, both source/expanded clauses, full Hindi and summary, all literal teacher notes and optional authoringStatus/wordMeanings, every Hindi token/link, the full runtime row, and all three complete reference rows. No reference has an attached footnote here.",
+        "The two relative constructions are distinct and coherent: w6 links what Allah revealed to its direction, while corrected w13 refers to the ancestral way that the speakers call sufficient. The new base जो, context जिस राह … वही, and specific note make the discontiguous card intelligible without inserting new verse text.",
+        "The w15 عَلَيْهِ base उस पर and its contextual path/practice explanation still agree with the unchanged Hindi जिस राह पर. The second clause preserves the rhetorical question about ancestors lacking knowledge and guidance. No new semantic or ownership defect found."
+      ],
+      "originalRowHashes": {
+        "sourceSha256": "f030f98f8b10fb8bcff2b0cfea63215bb11976e86c223b91e66a7418dd4dd6a7",
+        "exportSha256": "ad17a5cbed59e09edd80a6deb82c9a357e9ac59f457d651155a385a3acc908ed",
+        "runtimeSha256": "f1a4b1484c1277eafddb7a7a8fbff817b3cdc42ee884bb047c0b559155ff9b4b"
+      },
+      "verifiedUnchanged": {
+        "source": {
+          "fullHindi": true,
+          "summary": true,
+          "clauseCountAndConnectors": true,
+          "allPrimaryAndSharedHindiSpans": true,
+          "clauseHindiOrNotes": true
+        },
+        "export": {
+          "fullHindi": true,
+          "summary": true,
+          "clauseCountAndConnectors": true,
+          "allPrimaryAndSharedHindiSpans": true,
+          "clauseHindiOrNotes": true
+        },
+        "runtime": {
+          "fullHindi": true,
+          "summary": true,
+          "clauseCountAndConnectors": true,
+          "allPrimaryAndSharedHindiSpans": true,
+          "clauseHindiOrNotes": true
+        }
+      }
+    },
+    {
+      "ref": "6:57",
+      "words": 22,
+      "sourceSha256": "53ffe3b8bf2aaa4b12ddce82fa50bd54c394100fe68b704e4d3d2b1f1fef1a69",
+      "exportSha256": "bc72d45454624ceab45c0285de1dd07ee1b8c8a181250b201f6163ddba7af9cf",
+      "runtimeSha256": "b3c618b7235f9c58f16b662de6c75071e3cb40535d4f21cec78256e8cc171746",
+      "referenceSha256": "416cc862bfd314231470661dc4b2e656693d231a519b77ee6e42a5f0e7db385e",
+      "combinedSha256": "42bf1dd71b62f98f1b1eeb22a105f74774a12c2d0f8522e3ec2a7b33691a4d25",
+      "wordIdsRead": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "w6",
+        "w7",
+        "w8",
+        "w9",
+        "w10",
+        "w11",
+        "w12",
+        "w13",
+        "w14",
+        "w15",
+        "w16",
+        "w17",
+        "w18",
+        "w19",
+        "w20",
+        "w21",
+        "w22"
+      ],
+      "manualReadComplete": true,
+      "correctedCard": {
+        "word": 11,
+        "arabic": "مَا",
+        "baseMeaning": "जो",
+        "contextMeaning": "जिस सज़ा … वह",
+        "teacherNote": "مَا का यहाँ अर्थ जो है। हिंदी में «जिस सज़ा … वह» उसी सज़ा की ओर लौटता है जिसे वे जल्दी लाने को कहते हैं। सज़ा की पहचान प्रसंग से की गई है।",
+        "sourceExpandedRuntimeExactMatch": true
+      },
+      "referenceNamesRead": [
+        "english_saheeh",
+        "hindi_omari",
+        "urdu_jalandhari"
+      ],
+      "attachedFootnotesRead": {
+        "english_saheeh": "[311]- The disbelievers would challenge the Prophet (ﷺ), telling him to bring on Allāh's punishment if he should be truthful in his warning.",
+        "hindi_omari": "[43] अर्थात सत्धर्म पर, जो वह़्य द्वारा मुझ पर उतारा गया है। आयत का भावार्थ यह है कि वह़्य (प्रकाशना) की राह ही सत्य और विश्वास तथा ज्ञान की राह है। और जो उसे नहीं मानते, उनके पास शंका और अनुमान के सिवा कुछ नहीं।",
+        "urdu_jalandhari": null
+      },
+      "observations": [
+        "Freshly read all 22 Arabic words, all three source clauses/four expanded and runtime clauses, full Hindi and summary, every literal teacher and source note, optional authoringStatus/wordMeanings, and every primary/shared Hindi token.",
+        "The first clause keeps the speaker on clear evidence from his Lord and addresses the deniers. In the next clause w9 مَا remains the negative नहीं है while corrected w11 مَا is the relative जो. Its context जिस सज़ा … वह is readable and the note explicitly labels the identification of punishment as contextual.",
+        "The w13 بِهِ pronoun phrase उसके लिए remains tied to the requested punishment. The negative-plus-exception construction at w14/w16 still jointly owns सिर्फ़, followed by Allah alone deciding, relating truth and being the best decider. No span or meaning loss found.",
+        "Read English Saheeh text and full footnote 311 identifying the challenge to bring punishment; Hindi Omari text and full footnote 43 about the revealed clear proof; and the full Urdu Jalandhari text, which explicitly identifies the requested thing as punishment. All support the existing verse and appropriately bounded new note."
+      ],
+      "originalRowHashes": {
+        "sourceSha256": "3343992cdb0202174dad9e0c0da2478597aff22d6add053dc79530f8da854afd",
+        "exportSha256": "97e86a91cec19b135cdaab3952223f017578d50048510d1ae983901274a91bca",
+        "runtimeSha256": "49bb0ef49f0bc564e183813ecfa575dffe839a65d67ac11e645a461d71937844"
+      },
+      "verifiedUnchanged": {
+        "source": {
+          "fullHindi": true,
+          "summary": true,
+          "clauseCountAndConnectors": true,
+          "allPrimaryAndSharedHindiSpans": true,
+          "clauseHindiOrNotes": true
+        },
+        "export": {
+          "fullHindi": true,
+          "summary": true,
+          "clauseCountAndConnectors": true,
+          "allPrimaryAndSharedHindiSpans": true,
+          "clauseHindiOrNotes": true
+        },
+        "runtime": {
+          "fullHindi": true,
+          "summary": true,
+          "clauseCountAndConnectors": true,
+          "allPrimaryAndSharedHindiSpans": true,
+          "clauseHindiOrNotes": true
+        }
+      }
+    },
+    {
+      "ref": "6:58",
+      "words": 14,
+      "sourceSha256": "d3129a05a40795c707a74e5ed75a04453c6b05bf47736c5c18faf7c2a19b3641",
+      "exportSha256": "704b093d7bc792396134ad7232feba8edcad53dd81b5390dddd073725b1aa439",
+      "runtimeSha256": "c294ad399079a84cf3949d480f1bb2bf44ce2581ae7eb6ee79aac0ae5d75687a",
+      "referenceSha256": "e66ee7a205624d4208f8927590b82dcf2d93e5f9a790b31e2eaab36bb7f22e1d",
+      "combinedSha256": "86aaab3c22d2c56366e913325bb1d3eef6bd5a4708667371048a26d803278082",
+      "wordIdsRead": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "w6",
+        "w7",
+        "w8",
+        "w9",
+        "w10",
+        "w11",
+        "w12",
+        "w13",
+        "w14"
+      ],
+      "manualReadComplete": true,
+      "correctedCard": {
+        "word": 5,
+        "arabic": "مَا",
+        "baseMeaning": "जो",
+        "contextMeaning": "जिस चीज़ … वह",
+        "teacherNote": "مَا का यहाँ अर्थ जो है। हिंदी में «जिस चीज़ … वह» एक ही चीज़ की ओर लौटता है, जिसे वे जल्दी लाने को कहते हैं। पिछली आयत के प्रसंग में यह माँगी गई सज़ा है।",
+        "sourceExpandedRuntimeExactMatch": true
+      },
+      "referenceNamesRead": [
+        "english_saheeh",
+        "hindi_omari",
+        "urdu_jalandhari"
+      ],
+      "attachedFootnotesRead": {
+        "english_saheeh": null,
+        "hindi_omari": "[44] अर्थात निर्णय का अधिकार अल्लाह को है, जो उसके निर्धारित समय पर हो जाएगा।",
+        "urdu_jalandhari": null
+      },
+      "observations": [
+        "Freshly read all 14 Arabic words, the full source clause/two expanded and runtime clauses, full Hindi and summary, every literal teacher/source note, optional authoringStatus/wordMeanings, and every primary/shared Hindi token.",
+        "The conditional remains that if the demanded thing were in the speaker’s power the matter between the two sides would already be settled. Corrected w5 has base जो and readable context जिस चीज़ … वह; its note refers to the preceding verse to identify the demanded punishment without treating punishment as the lexical meaning of مَا.",
+        "The w7 उसके लिए note is consistent with hastening that punishment. The w10/w11 shared बीच still connects both parties, and the final clause preserves Allah’s knowledge of wrongdoers. No new defect found.",
+        "Read complete English and Urdu reference texts and the complete Hindi Omari text plus footnote 44 about Allah’s authority and appointed decision time. The new card note and unchanged summary agree with that surrounding context."
+      ],
+      "originalRowHashes": {
+        "sourceSha256": "3c91097f7df3291a8c79b6d332841fa0dd4e05c31518d869ee95318dcffa4f98",
+        "exportSha256": "6b5fcfef3a1bef5112747eeb3a02da9f516697fff57448d32908aaec5d249d34",
+        "runtimeSha256": "902144f6f4cbfa2bf2d500d7dee122c501b95e1f25a6eb5d0f64fd79285a4a66"
+      },
+      "verifiedUnchanged": {
+        "source": {
+          "fullHindi": true,
+          "summary": true,
+          "clauseCountAndConnectors": true,
+          "allPrimaryAndSharedHindiSpans": true,
+          "clauseHindiOrNotes": true
+        },
+        "export": {
+          "fullHindi": true,
+          "summary": true,
+          "clauseCountAndConnectors": true,
+          "allPrimaryAndSharedHindiSpans": true,
+          "clauseHindiOrNotes": true
+        },
+        "runtime": {
+          "fullHindi": true,
+          "summary": true,
+          "clauseCountAndConnectors": true,
+          "allPrimaryAndSharedHindiSpans": true,
+          "clauseHindiOrNotes": true
+        }
+      }
+    }
+  ],
+  "verification": {
+    "allThreeCurrentRowsMatchFinalManifest": true,
+    "allFrozenFileHashesMatchAtCompletion": true,
+    "allOriginalCopiesMatchOriginalManifest": true,
+    "allThreeReferenceHashesUnchanged": true,
+    "fullHindiSummaryAndAllSpansUnchangedInAllThreeLayers": true,
+    "all60RuntimeCardFieldsMatchExpanded": true,
+    "threePatchedCardsMatchApprovedProposalExactly": true,
+    "originalReceiptUnmodified": true
+  },
+  "resolvedOriginalFindings": [
+    {
+      "ref": "5:104",
+      "word": 13,
+      "status": "Patch verified; fresh complete postpatch first reading passed with no remaining defect."
+    },
+    {
+      "ref": "6:57",
+      "word": 11,
+      "status": "Patch verified; fresh complete postpatch first reading passed with no remaining defect."
+    },
+    {
+      "ref": "6:58",
+      "word": 5,
+      "status": "Patch verified; fresh complete postpatch first reading passed with no remaining defect."
+    }
+  ],
+  "remainingDefects": [],
+  "referenceLimits": [
+    "Attached footnotes were read as archived comparison sources; this does not independently authenticate every historical or hadith claim.",
+    "Printed cross-references were not recursively followed. No new external research was needed for these three corrections."
+  ],
+  "continuityLimit": "This delta receipt supplies fresh first-reading credit only for the three changed complete ayahs. The original full Para 7 receipt retains actual reading credit for its unchanged rows and opening, under verified row identity. This receipt does not relabel original whole-file hashes or claim a new 149-ayah reread.",
+  "sourceEditsByThisReviewer": false
+}

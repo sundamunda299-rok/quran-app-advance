@@ -1,0 +1,285 @@
+{
+  "status": "MERGE_SPECIFIC_GATES_PASS_FULL125_CI_REQUIRED",
+  "recordedAt": "2026-12-06T20:14:53.840801+00:00",
+  "reviewHeadBeforeMerge": "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27",
+  "upstreamMerged": "8f1831e3d767d3ed5723d7eefba24e33316a6093",
+  "edition": "1.3.31",
+  "contentReady": {
+    "path": "/tmp/aaris-juz67-postfix/merge-main/content-ready.json",
+    "sha256": "3f91c7eaa3dede77363932a4ab9265f7c00a714adc77d0b902485a4a59ffb102",
+    "status": "REGENERATED_ALL259_REVIEWED_ROWS_UNCHANGED",
+    "upstreamCommit": "8f1831e3d767d3ed5723d7eefba24e33316a6093",
+    "reviewCommit": "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27",
+    "edition": "1.3.31",
+    "reviewedAyahs": 259,
+    "unchangedAllThreeLayers": true,
+    "changedHistoricalFrozenFiles": [
+      "data/easy-hindi/006.json",
+      "app/src/main/assets/easy-hindi/006.json",
+      "source-vault/easy-hindi/surah-006.json"
+    ],
+    "buildContentExitCode": 0
+  },
+  "ownedResolution": {
+    "status": "TEXTUAL_MERGE_RESOLUTION_VERIFIED",
+    "resolvedPaths": [
+      ".github/workflows/verify-offline-content.yml",
+      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java"
+    ],
+    "nativeTests": {
+      "baseline": 117,
+      "ours": 120,
+      "upstream": 122,
+      "combined": 125,
+      "allParentMethodsRetained": true,
+      "oursAdded": [
+        "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+        "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+        "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts"
+      ],
+      "upstreamAdded": [
+        "juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "juzEightToTenOpeningWordsKeepTheirOwnIdentities",
+        "juzEightToTenReviewedLiteralTargetsAtBothWidths",
+        "juzEightToTenReviewedWordMeaningsAtBothWidths",
+        "juzEightToTenSuppliedContextAndPunctuationDoNotSelectNeighbors"
+      ]
+    },
+    "workflow": {
+      "bothAuditPathsInBothTriggers": true,
+      "para6And7CoverageVerifierRetained": true
+    },
+    "pythonAutoMergeReadOnly": {
+      "allExistingMethodAstsUnchanged": true,
+      "addedMethods": [
+        "JuzEightNineTenGate.test_every_reviewed_source_word_matches_runtime_and_export",
+        "JuzEightNineTenGate.test_final_juz_boundaries_and_complete_word_notes",
+        "JuzEightNineTenGate.test_final_juz_reviewed_meanings_reach_runtime_and_export",
+        "JuzEightNineTenGate.test_independent_fixtures_cover_each_reviewed_para"
+      ]
+    },
+    "expandedHindiScopes": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "hindiCounts": {
+      "6": 5436,
+      "7": 6045,
+      "8": 5619,
+      "9": 5491,
+      "10": 5351
+    },
+    "fileSha256": {
+      ".github/workflows/verify-offline-content.yml": "d0b368e104ea6bac4c4e9fe336044d8f120dba86399cba5d4a3bf8fea3864e63",
+      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "184da523d697fe5f7aaccdbfc0e8112f011df757a21ba6481ac0099f069668ee",
+      "tools/test_easy_hindi_validation.py": "4839dcd25df565809bc894a8f788e118dd8f6984127150b1673903a327760202"
+    },
+    "functionalTests": "Pending parent content-ready signal"
+  },
+  "gates": {
+    "validate": {
+      "gate": "validate",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "tools/validate_easy_hindi.py"
+      ],
+      "cwd": "/tmp/aaris-juz67-fix",
+      "javaHome": "/tmp/aaris-juz67-temurin17/jdk-17.0.17+10",
+      "log": "/tmp/aaris-juz67-postfix/merge-main/validate.log",
+      "startedAt": "2026-12-06T20:11:23.911858+00:00",
+      "mergeInputCommits": [
+        "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27",
+        "8f1831e3d767d3ed5723d7eefba24e33316a6093"
+      ],
+      "contentReadyRecord": "/tmp/aaris-juz67-postfix/merge-main/content-ready.json",
+      "contentReadyRecordSha256": "3f91c7eaa3dede77363932a4ab9265f7c00a714adc77d0b902485a4a59ffb102",
+      "historicalCiPolicy": "Earlier full120 CI result is preserved against its original commit; full125 CI is required on the new merged head.",
+      "commandExitCode": 0,
+      "finishedAt": "2026-12-06T20:11:25.690435+00:00",
+      "exitCode": 0
+    },
+    "validator-tests": {
+      "gate": "validator-tests",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "tools/test_easy_hindi_validation.py"
+      ],
+      "cwd": "/tmp/aaris-juz67-fix",
+      "javaHome": "/tmp/aaris-juz67-temurin17/jdk-17.0.17+10",
+      "log": "/tmp/aaris-juz67-postfix/merge-main/validator-tests.log",
+      "startedAt": "2026-12-06T20:11:23.906587+00:00",
+      "mergeInputCommits": [
+        "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27",
+        "8f1831e3d767d3ed5723d7eefba24e33316a6093"
+      ],
+      "contentReadyRecord": "/tmp/aaris-juz67-postfix/merge-main/content-ready.json",
+      "contentReadyRecordSha256": "3f91c7eaa3dede77363932a4ab9265f7c00a714adc77d0b902485a4a59ffb102",
+      "historicalCiPolicy": "Earlier full120 CI result is preserved against its original commit; full125 CI is required on the new merged head.",
+      "commandExitCode": 0,
+      "finishedAt": "2026-12-06T20:11:46.701341+00:00",
+      "exitCode": 0
+    },
+    "coverage-verifier": {
+      "gate": "merged-coverage-verifier",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+      ],
+      "cwd": "/tmp/aaris-juz67-fix",
+      "log": "/tmp/aaris-juz67-postfix/merge-main/coverage-verifier.log",
+      "startedAt": "2026-12-06T20:12:37.750437+00:00",
+      "verifierSha256Before": "0d78116f2547342f9ed9e15295d6170a01f44db074229f939bee07c9a05de76e",
+      "commandExitCode": 0,
+      "finishedAt": "2026-12-06T20:12:38.339354+00:00",
+      "verifierSha256After": "0d78116f2547342f9ed9e15295d6170a01f44db074229f939bee07c9a05de76e",
+      "exitCode": 0
+    },
+    "native-affected": {
+      "gate": "native-affected",
+      "status": "PASS",
+      "command": [
+        "/tmp/aaris-juz5-current/apache-maven-3.9.11/bin/mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/tmp/aaris-juz67-native-merge-affected/pom.xml",
+        "-Dmaven.repo.local=/tmp/aaris-juz5-current/m2",
+        "-Daaris.repo=/tmp/aaris-juz67-fix",
+        "-Drobolectric.offline=true",
+        "-Drobolectric.dependency.dir=/tmp/aaris-juz5-current/robolectric-offline",
+        "-DargLine=-Xmx768m -XX:ActiveProcessorCount=2 -XX:+UseSerialGC",
+        "-Dtest=ReaderHitTest#productionTapsForEveryJuzSixWord+productionTapsForEveryJuzSevenWord+juzSixAndSevenFinalLiteralTargetsAtBothWidths+juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts+juzSixAndSevenFinalWordMeaningsAtBothWidths+productionTapsForEveryJuzEightWord+productionTapsForEveryJuzNineWord+productionTapsForEveryJuzTenWord+juzEightToTenReviewedLiteralTargetsAtBothWidths+juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts+juzEightToTenReviewedWordMeaningsAtBothWidths+juzEightToTenOpeningWordsKeepTheirOwnIdentities+juzEightToTenSuppliedContextAndPunctuationDoNotSelectNeighbors+paraThreeFourAllNeutralTokensIgnoreTapsAndHolds",
+        "test"
+      ],
+      "cwd": "/tmp/aaris-juz67-fix",
+      "javaHome": "/tmp/aaris-juz67-temurin17/jdk-17.0.17+10",
+      "log": "/tmp/aaris-juz67-postfix/merge-main/native-affected.log",
+      "startedAt": "2026-12-06T20:11:23.893370+00:00",
+      "mergeInputCommits": [
+        "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27",
+        "8f1831e3d767d3ed5723d7eefba24e33316a6093"
+      ],
+      "contentReadyRecord": "/tmp/aaris-juz67-postfix/merge-main/content-ready.json",
+      "contentReadyRecordSha256": "3f91c7eaa3dede77363932a4ab9265f7c00a714adc77d0b902485a4a59ffb102",
+      "historicalCiPolicy": "Earlier full120 CI result is preserved against its original commit; full125 CI is required on the new merged head.",
+      "commandExitCode": 0,
+      "finishedAt": "2026-12-06T20:14:24.058485+00:00",
+      "inputSnapshotExitCode": 0,
+      "inputSnapshotOutput": "Pinned 308 native, fixture, authored and generation provenance files\n",
+      "inputCount": 308,
+      "inputDrift": [],
+      "inputsBefore": "/tmp/aaris-juz67-postfix/merge-main/native-inputs-before.json",
+      "inputsAfter": "/tmp/aaris-juz67-postfix/merge-main/native-inputs-after.json",
+      "surefire": {
+        "xml": "/tmp/aaris-juz67-native-merge-affected/target/surefire-reports/TEST-com.aaris.quran.ReaderHitTest.xml",
+        "{http://www.w3.org/2001/XMLSchema-instance}noNamespaceSchemaLocation": "https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd",
+        "version": "3.0.2",
+        "name": "com.aaris.quran.ReaderHitTest",
+        "time": "169.986",
+        "tests": "14",
+        "errors": "0",
+        "skipped": "0",
+        "failures": "0"
+      },
+      "requestedMethods": [
+        "productionTapsForEveryJuzSixWord",
+        "productionTapsForEveryJuzSevenWord",
+        "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+        "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+        "productionTapsForEveryJuzEightWord",
+        "productionTapsForEveryJuzNineWord",
+        "productionTapsForEveryJuzTenWord",
+        "juzEightToTenReviewedLiteralTargetsAtBothWidths",
+        "juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "juzEightToTenReviewedWordMeaningsAtBothWidths",
+        "juzEightToTenOpeningWordsKeepTheirOwnIdentities",
+        "juzEightToTenSuppliedContextAndPunctuationDoNotSelectNeighbors",
+        "paraThreeFourAllNeutralTokensIgnoreTapsAndHolds"
+      ],
+      "executedMethods": [
+        "productionTapsForEveryJuzSixWord",
+        "productionTapsForEveryJuzEightWord",
+        "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+        "productionTapsForEveryJuzTenWord",
+        "paraThreeFourAllNeutralTokensIgnoreTapsAndHolds",
+        "juzEightToTenSuppliedContextAndPunctuationDoNotSelectNeighbors",
+        "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "juzEightToTenOpeningWordsKeepTheirOwnIdentities",
+        "productionTapsForEveryJuzSevenWord",
+        "productionTapsForEveryJuzNineWord",
+        "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+        "juzEightToTenReviewedWordMeaningsAtBothWidths",
+        "juzEightToTenReviewedLiteralTargetsAtBothWidths",
+        "juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts"
+      ],
+      "failedCases": [],
+      "exitCode": 0
+    }
+  },
+  "validationCounts": {
+    "nativeSelectedMethods": 14,
+    "fullNativeConfiguredMethods": 125,
+    "pythonRegressions": 89,
+    "nativeInputHashes": 308,
+    "nativeInputDrift": []
+  },
+  "nativeCoverage": {
+    "parasTraversed": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "widthsPx": [
+      360,
+      510
+    ],
+    "para6And7Fixtures": {
+      "literal": 27,
+      "reverse": 21,
+      "visibleMeaningCards": 71
+    },
+    "para8Through10Fixtures": {
+      "literal": 198,
+      "reverse": 181,
+      "visibleBaseMeaningCards": 173
+    },
+    "neutralSharedHelperChecks": {
+      "para3And4FreshTapHoldChecks": 952,
+      "para8Through10FreshTapHoldChecks": 296
+    },
+    "openingChecks": "Upstream opening identity method retained and passed, including no opening Bismillah for At-Tawbah.",
+    "expandedCoverage": "Expanded Hindi assertions retained for Para6–10; upstream Para8–10 Arabic taps from another selected word retained."
+  },
+  "historicalCiPreserved": {
+    "runId": 47693916358,
+    "jobId": 146222444355,
+    "workflowHeadSha": "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27",
+    "testCount": 120,
+    "status": "PASS_FOR_PREMERGE_HEAD_ONLY",
+    "receipt": "/tmp/aaris-juz67-postfix/ci/reader-taps-146222444355-facts.json",
+    "notRelabeledAsCombined125": true
+  },
+  "remainingGate": "Complete full125 ReaderHitTest suite and full offline/Android CI on the newly published merged head before merge to main.",
+  "documentationFollowupReported": "Root and Maida notified that native-reader/README.md configured method count should change from122 to125. This agent did not edit README.",
+  "ownership": {
+    "repositoryFilesEditedAndStaged": [
+      ".github/workflows/verify-offline-content.yml",
+      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java"
+    ],
+    "pythonValidatorFileInspectedReadOnly": true,
+    "globalStagingPerformed": false,
+    "commitPerformed": false,
+    "publishPerformed": false,
+    "mergeToMainPerformed": false
+  }
+}

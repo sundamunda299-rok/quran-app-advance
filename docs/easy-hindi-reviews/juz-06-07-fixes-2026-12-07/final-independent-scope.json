@@ -1,0 +1,2778 @@
+{
+  "status": "PASS_INDEPENDENT_SCOPE_PATCH_AND_READING_RECEIPT_IDENTITY_VERIFICATION",
+  "reviewer": "/root/juz67_fix_maida",
+  "verifiedAtUtc": "2026-12-06T19:45:36.876693+00:00",
+  "baselineCommit": "b32defa5e9f883dab517f523b39d9c6d66cee6dc",
+  "method": "Independent read-only comparison against Git baseline, authenticated prepatch copies, exact approved proposals, final file/row hashes and all six reading receipts. No builder or validator was invoked, no content/tool/fixture file was edited, and this mechanical reconciliation is not a new semantic reading.",
+  "verificationScript": "/tmp/aaris-juz67-postfix/verify-final-independent-scope.py",
+  "verificationScriptSha256": "c205b72c657ed635906bc23c2881c7973abaf8ed6fba529ab2c359174a462dd4",
+  "originalFreeze": {
+    "path": "/tmp/aaris-juz67-postfix/final-freeze/manifest.json",
+    "sha256": "feb16e83d526029552f839cecdad2ddd6f0840eadfffca796bf6e5e511289222",
+    "unaltered": true
+  },
+  "deltaReadingFreeze": {
+    "path": "/tmp/aaris-juz67-postfix/final-delta-freeze/manifest.json",
+    "sha256": "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e",
+    "unaltered": true
+  },
+  "finalFreeze": {
+    "path": "/tmp/aaris-juz67-postfix/publish-freeze/manifest.json",
+    "sha256": "f8f9424eb85a295e0c56f9b8d060988bae8e8208b8926008657556583a280dfd",
+    "verifiedFiles": [
+      {
+        "path": "data/easy-hindi/004.json",
+        "sha256": "c83ce7cedef4451cf21abd394eabf5f14051700b453acd37d2df9fd16458f4f5",
+        "changedFromOriginalFreeze": false
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/004.json",
+        "sha256": "85d51dab3c42fe6ed55390d2cc9a43b47fdd07deccdda5582916f9bf1303a9f1",
+        "changedFromOriginalFreeze": false
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-004.json",
+        "sha256": "4c36f77fd90023decc92f5d331aa6beadc882c529ead8394fe0591c295bdd7fd",
+        "changedFromOriginalFreeze": false
+      },
+      {
+        "path": "data/easy-hindi/005.json",
+        "sha256": "04b6241245048f068f4001118dd3f318e5361ce9ec068a152e94f82997e6c7ee",
+        "changedFromOriginalFreeze": true
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/005.json",
+        "sha256": "c798ca4fbc63a77020b457ba60a18f8a6d2eb6f14e1e630fb9ad5d665f673be0",
+        "changedFromOriginalFreeze": true
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-005.json",
+        "sha256": "d68439d3650d2c106ebc6c5d631665e89767e8d8f7f75f6fd2fa09f844269e50",
+        "changedFromOriginalFreeze": true
+      },
+      {
+        "path": "data/easy-hindi/006.json",
+        "sha256": "52bda8ce92aab2fc2f3f2f6085f41bac768a26e0124df4556911177bda1ba226",
+        "changedFromOriginalFreeze": true
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/006.json",
+        "sha256": "de38addc36a9fcb3e2c0a280b4123d1dd6a420bd791d107289e95a7afc54ad76",
+        "changedFromOriginalFreeze": true
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-006.json",
+        "sha256": "294f93fd997bc12f343758a6db79388db04294c5ca26b74f35825fed0947e2a9",
+        "changedFromOriginalFreeze": true
+      },
+      {
+        "path": "data/easy-hindi/001.json",
+        "sha256": "2c5c2a3f14659cc0aa30ae13a77cf158060dc1598c630201e91775ab18828dc8",
+        "changedFromOriginalFreeze": false
+      },
+      {
+        "path": "app/src/main/assets/fatiha-hindi.json",
+        "sha256": "6697e2932cbeb85503b378f73c8a13f762a4445c31452ac069d1fe6b28c6903a",
+        "changedFromOriginalFreeze": false
+      },
+      {
+        "path": "source-vault/translations/english_saheeh.json",
+        "sha256": "c12b5bed64837cb744e075fdd3b79f885aee1522d92468f36c38ff565bfdc439",
+        "changedFromOriginalFreeze": false
+      },
+      {
+        "path": "source-vault/translations/hindi_omari.json",
+        "sha256": "ce5463c940e83f6a8e3cefa4d49fac2e30f8aecc1e9805ab7d8daebfe25a0a1a",
+        "changedFromOriginalFreeze": false
+      },
+      {
+        "path": "source-vault/translations/urdu_jalandhari.json",
+        "sha256": "48ba38d004f990c27cb15743b87ebdaa775ebd2f1bf5d70ada89d825b4b739e9",
+        "changedFromOriginalFreeze": false
+      }
+    ]
+  },
+  "serializationAndMetadata": {
+    "checks": [
+      {
+        "path": "source-vault/easy-hindi/surah-005.json",
+        "beforeSha256": "2e53b7d11a35f41cf2d540e92937223bd6ec0bbb518f3559399dea61f3e09f6d",
+        "afterSha256": "d68439d3650d2c106ebc6c5d631665e89767e8d8f7f75f6fd2fa09f844269e50",
+        "onlyWhitespaceChanged": true,
+        "reserializingCurrentJsonReproducesExactPriorFrozenSha256": true
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-006.json",
+        "beforeSha256": "effcbee6ab16f84c8e420dd718c648de8a57b7f1e392636a8d799cd3e4ac8979",
+        "afterSha256": "294f93fd997bc12f343758a6db79388db04294c5ca26b74f35825fed0947e2a9",
+        "onlyWhitespaceChanged": true,
+        "reserializingCurrentJsonReproducesExactPriorFrozenSha256": true
+      }
+    ],
+    "all259SourceExportRuntimeRowsUnchanged": true,
+    "runtimeAndExportSurahBytesUnchangedFromTestedDeltaFreeze": true,
+    "runtimeClauseCount": 792,
+    "priorPara5AuditPreservedExactlyUnderHistoryKey": true,
+    "currentMetadataSha256": "f35cc4947da8d23d3e74796a2b03a3ea4ef78e564837c84cd95bead5b2f36a9f"
+  },
+  "scope": {
+    "ayahs": 259,
+    "bodyWords": 5277,
+    "openingWords": 8,
+    "totalArabicWordsPerCompleteReading": 5285,
+    "ranges": [
+      "4:148–176",
+      "5:1–120",
+      "6:1–110"
+    ]
+  },
+  "baselineToCurrent": {
+    "layers": {
+      "source": {
+        "changedFiles": [
+          "source-vault/easy-hindi/surah-004.json",
+          "source-vault/easy-hindi/surah-005.json",
+          "source-vault/easy-hindi/surah-006.json"
+        ],
+        "changedAyahs": 108,
+        "changedRefs": [
+          "4:155",
+          "4:156",
+          "4:157",
+          "4:159",
+          "4:162",
+          "4:166",
+          "4:171",
+          "4:175",
+          "4:176",
+          "5:1",
+          "5:4",
+          "5:6",
+          "5:8",
+          "5:11",
+          "5:13",
+          "5:14",
+          "5:15",
+          "5:19",
+          "5:23",
+          "5:25",
+          "5:28",
+          "5:31",
+          "5:32",
+          "5:33",
+          "5:38",
+          "5:40",
+          "5:41",
+          "5:44",
+          "5:48",
+          "5:49",
+          "5:52",
+          "5:53",
+          "5:60",
+          "5:64",
+          "5:66",
+          "5:67",
+          "5:68",
+          "5:73",
+          "5:77",
+          "5:80",
+          "5:84",
+          "5:87",
+          "5:88",
+          "5:89",
+          "5:90",
+          "5:93",
+          "5:94",
+          "5:95",
+          "5:96",
+          "5:102",
+          "5:104",
+          "5:105",
+          "5:106",
+          "5:109",
+          "5:111",
+          "5:112",
+          "5:116",
+          "5:117",
+          "5:118",
+          "6:3",
+          "6:5",
+          "6:9",
+          "6:14",
+          "6:15",
+          "6:19",
+          "6:25",
+          "6:29",
+          "6:32",
+          "6:38",
+          "6:40",
+          "6:43",
+          "6:44",
+          "6:46",
+          "6:50",
+          "6:52",
+          "6:54",
+          "6:56",
+          "6:57",
+          "6:58",
+          "6:64",
+          "6:65",
+          "6:67",
+          "6:69",
+          "6:70",
+          "6:71",
+          "6:72",
+          "6:74",
+          "6:75",
+          "6:76",
+          "6:77",
+          "6:78",
+          "6:79",
+          "6:80",
+          "6:81",
+          "6:82",
+          "6:83",
+          "6:84",
+          "6:86",
+          "6:87",
+          "6:89",
+          "6:92",
+          "6:93",
+          "6:99",
+          "6:100",
+          "6:104",
+          "6:106",
+          "6:108",
+          "6:110"
+        ],
+        "byPara": {
+          "6": 40,
+          "7": 68
+        },
+        "outOfScopeChangedRefs": [],
+        "unchangedOutOfScopeRowsInsideChangedFiles": 202,
+        "unchangedSurahFilesByBytes": 110
+      },
+      "export": {
+        "changedFiles": [
+          "data/easy-hindi/004.json",
+          "data/easy-hindi/005.json",
+          "data/easy-hindi/006.json"
+        ],
+        "changedAyahs": 107,
+        "changedRefs": [
+          "4:156",
+          "4:157",
+          "4:159",
+          "4:162",
+          "4:166",
+          "4:171",
+          "4:175",
+          "4:176",
+          "5:1",
+          "5:4",
+          "5:6",
+          "5:8",
+          "5:11",
+          "5:13",
+          "5:14",
+          "5:15",
+          "5:19",
+          "5:23",
+          "5:25",
+          "5:28",
+          "5:31",
+          "5:32",
+          "5:33",
+          "5:38",
+          "5:40",
+          "5:41",
+          "5:44",
+          "5:48",
+          "5:49",
+          "5:52",
+          "5:53",
+          "5:60",
+          "5:64",
+          "5:66",
+          "5:67",
+          "5:68",
+          "5:73",
+          "5:77",
+          "5:80",
+          "5:84",
+          "5:87",
+          "5:88",
+          "5:89",
+          "5:90",
+          "5:93",
+          "5:94",
+          "5:95",
+          "5:96",
+          "5:102",
+          "5:104",
+          "5:105",
+          "5:106",
+          "5:109",
+          "5:111",
+          "5:112",
+          "5:116",
+          "5:117",
+          "5:118",
+          "6:3",
+          "6:5",
+          "6:9",
+          "6:14",
+          "6:15",
+          "6:19",
+          "6:25",
+          "6:29",
+          "6:32",
+          "6:38",
+          "6:40",
+          "6:43",
+          "6:44",
+          "6:46",
+          "6:50",
+          "6:52",
+          "6:54",
+          "6:56",
+          "6:57",
+          "6:58",
+          "6:64",
+          "6:65",
+          "6:67",
+          "6:69",
+          "6:70",
+          "6:71",
+          "6:72",
+          "6:74",
+          "6:75",
+          "6:76",
+          "6:77",
+          "6:78",
+          "6:79",
+          "6:80",
+          "6:81",
+          "6:82",
+          "6:83",
+          "6:84",
+          "6:86",
+          "6:87",
+          "6:89",
+          "6:92",
+          "6:93",
+          "6:99",
+          "6:100",
+          "6:104",
+          "6:106",
+          "6:108",
+          "6:110"
+        ],
+        "byPara": {
+          "6": 39,
+          "7": 68
+        },
+        "outOfScopeChangedRefs": [],
+        "unchangedOutOfScopeRowsInsideChangedFiles": 202,
+        "unchangedSurahFilesByBytes": 111
+      },
+      "runtime": {
+        "changedFiles": [
+          "app/src/main/assets/easy-hindi/004.json",
+          "app/src/main/assets/easy-hindi/005.json",
+          "app/src/main/assets/easy-hindi/006.json"
+        ],
+        "changedAyahs": 107,
+        "changedRefs": [
+          "4:156",
+          "4:157",
+          "4:159",
+          "4:162",
+          "4:166",
+          "4:171",
+          "4:175",
+          "4:176",
+          "5:1",
+          "5:4",
+          "5:6",
+          "5:8",
+          "5:11",
+          "5:13",
+          "5:14",
+          "5:15",
+          "5:19",
+          "5:23",
+          "5:25",
+          "5:28",
+          "5:31",
+          "5:32",
+          "5:33",
+          "5:38",
+          "5:40",
+          "5:41",
+          "5:44",
+          "5:48",
+          "5:49",
+          "5:52",
+          "5:53",
+          "5:60",
+          "5:64",
+          "5:66",
+          "5:67",
+          "5:68",
+          "5:73",
+          "5:77",
+          "5:80",
+          "5:84",
+          "5:87",
+          "5:88",
+          "5:89",
+          "5:90",
+          "5:93",
+          "5:94",
+          "5:95",
+          "5:96",
+          "5:102",
+          "5:104",
+          "5:105",
+          "5:106",
+          "5:109",
+          "5:111",
+          "5:112",
+          "5:116",
+          "5:117",
+          "5:118",
+          "6:3",
+          "6:5",
+          "6:9",
+          "6:14",
+          "6:15",
+          "6:19",
+          "6:25",
+          "6:29",
+          "6:32",
+          "6:38",
+          "6:40",
+          "6:43",
+          "6:44",
+          "6:46",
+          "6:50",
+          "6:52",
+          "6:54",
+          "6:56",
+          "6:57",
+          "6:58",
+          "6:64",
+          "6:65",
+          "6:67",
+          "6:69",
+          "6:70",
+          "6:71",
+          "6:72",
+          "6:74",
+          "6:75",
+          "6:76",
+          "6:77",
+          "6:78",
+          "6:79",
+          "6:80",
+          "6:81",
+          "6:82",
+          "6:83",
+          "6:84",
+          "6:86",
+          "6:87",
+          "6:89",
+          "6:92",
+          "6:93",
+          "6:99",
+          "6:100",
+          "6:104",
+          "6:106",
+          "6:108",
+          "6:110"
+        ],
+        "byPara": {
+          "6": 39,
+          "7": 68
+        },
+        "outOfScopeChangedRefs": [],
+        "unchangedOutOfScopeRowsInsideChangedFiles": 202,
+        "unchangedSurahFilesByBytes": 110
+      }
+    },
+    "changedDisplayWordCount": 146,
+    "changedDisplayWords": [
+      {
+        "ref": "4:156",
+        "wordId": "w1",
+        "arabic": "وَبِكُفْرِهِمْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "4:156",
+        "wordId": "w2",
+        "arabic": "وَقَوْلِهِمْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "4:157",
+        "wordId": "w21",
+        "arabic": "لَفِى",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "4:159",
+        "wordId": "w10",
+        "arabic": "وَيَوْمَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "4:162",
+        "wordId": "w21",
+        "arabic": "وَٱلْيَوْمِ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "4:166",
+        "wordId": "w4",
+        "arabic": "بِمَآ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "4:171",
+        "wordId": "w53",
+        "arabic": "وَكِيلًا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "4:175",
+        "wordId": "w10",
+        "arabic": "مِّنْهُ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "4:176",
+        "wordId": "w31",
+        "arabic": "مِمَّا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:1",
+        "wordId": "w17",
+        "arabic": "وَأَنتُمْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:4",
+        "wordId": "w9",
+        "arabic": "وَمَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:4",
+        "wordId": "w15",
+        "arabic": "مِمَّا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:4",
+        "wordId": "w19",
+        "arabic": "مِمَّآ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:6",
+        "wordId": "w8",
+        "arabic": "فَٱغْسِلُوا۟",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:6",
+        "wordId": "w56",
+        "arabic": "لِيُطَهِّرَكُمْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:8",
+        "wordId": "w25",
+        "arabic": "بِمَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:11",
+        "wordId": "w20",
+        "arabic": "وَعَلَى",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:13",
+        "wordId": "w1",
+        "arabic": "فَبِمَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:13",
+        "wordId": "w14",
+        "arabic": "مِّمَّا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:14",
+        "wordId": "w23",
+        "arabic": "بِمَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:15",
+        "wordId": "w9",
+        "arabic": "مِّمَّا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:19",
+        "wordId": "w20",
+        "arabic": "فَقَدْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:23",
+        "wordId": "w16",
+        "arabic": "وَعَلَى",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:25",
+        "wordId": "w3",
+        "arabic": "إِنِّى",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:28",
+        "wordId": "w2",
+        "arabic": "بَسَطتَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:28",
+        "wordId": "w3",
+        "arabic": "إِلَىَّ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:31",
+        "wordId": "w14",
+        "arabic": "أَعَجَزْتُ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:32",
+        "wordId": "w13",
+        "arabic": "نَفْسٍ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:33",
+        "wordId": "w19",
+        "arabic": "مِّنْ",
+        "changedFields": [
+          "contextMeaning",
+          "groupMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:33",
+        "wordId": "w20",
+        "arabic": "خِلَٰفٍ",
+        "changedFields": [
+          "baseMeaning",
+          "contextMeaning",
+          "groupMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:38",
+        "wordId": "w6",
+        "arabic": "بِمَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:40",
+        "wordId": "w5",
+        "arabic": "لَهُۥ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:41",
+        "wordId": "w17",
+        "arabic": "وَمِنَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:44",
+        "wordId": "w7",
+        "arabic": "يَحْكُمُ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:48",
+        "wordId": "w21",
+        "arabic": "عَمَّا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:49",
+        "wordId": "w15",
+        "arabic": "مَآ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:52",
+        "wordId": "w24",
+        "arabic": "مَآ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:53",
+        "wordId": "w10",
+        "arabic": "إِنَّهُمْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:60",
+        "wordId": "w24",
+        "arabic": "وَأَضَلُّ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:64",
+        "wordId": "w20",
+        "arabic": "مَّآ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:66",
+        "wordId": "w14",
+        "arabic": "وَمِن",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:67",
+        "wordId": "w4",
+        "arabic": "مَآ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:68",
+        "wordId": "w4",
+        "arabic": "لَسْتُمْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:68",
+        "wordId": "w19",
+        "arabic": "مَّآ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:73",
+        "wordId": "w18",
+        "arabic": "عَمَّا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:77",
+        "wordId": "w14",
+        "arabic": "قَدْ",
+        "changedFields": [
+          "contextMeaning",
+          "groupMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:77",
+        "wordId": "w15",
+        "arabic": "ضَلُّوا۟",
+        "changedFields": [
+          "baseMeaning",
+          "contextMeaning",
+          "groupMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:80",
+        "wordId": "w16",
+        "arabic": "وَفِى",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:84",
+        "wordId": "w6",
+        "arabic": "وَمَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:87",
+        "wordId": "w7",
+        "arabic": "مَآ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:88",
+        "wordId": "w2",
+        "arabic": "مِمَّا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:88",
+        "wordId": "w11",
+        "arabic": "بِهِۦ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:89",
+        "wordId": "w26",
+        "arabic": "فَمَن",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:89",
+        "wordId": "w36",
+        "arabic": "حَلَفْتُمْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:90",
+        "wordId": "w4",
+        "arabic": "إِنَّمَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:93",
+        "wordId": "w8",
+        "arabic": "فِيمَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:94",
+        "wordId": "w6",
+        "arabic": "بِشَىْءٍ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:95",
+        "wordId": "w7",
+        "arabic": "وَأَنتُمْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:95",
+        "wordId": "w40",
+        "arabic": "عَمَّا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:95",
+        "wordId": "w49",
+        "arabic": "ذُو",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:96",
+        "wordId": "w19",
+        "arabic": "إِلَيْهِ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:102",
+        "wordId": "w2",
+        "arabic": "سَأَلَهَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:104",
+        "wordId": "w6",
+        "arabic": "مَآ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:104",
+        "wordId": "w13",
+        "arabic": "مَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:104",
+        "wordId": "w15",
+        "arabic": "عَلَيْهِ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:105",
+        "wordId": "w4",
+        "arabic": "عَلَيْكُمْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:105",
+        "wordId": "w5",
+        "arabic": "أَنفُسَكُمْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:105",
+        "wordId": "w17",
+        "arabic": "بِمَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:106",
+        "wordId": "w37",
+        "arabic": "نَشْتَرِى",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:109",
+        "wordId": "w12",
+        "arabic": "إِنَّكَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:112",
+        "wordId": "w19",
+        "arabic": "إِن",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:116",
+        "wordId": "w35",
+        "arabic": "نَفْسِى",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:116",
+        "wordId": "w40",
+        "arabic": "نَفْسِكَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:116",
+        "wordId": "w41",
+        "arabic": "إِنَّكَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:117",
+        "wordId": "w19",
+        "arabic": "فَلَمَّا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:117",
+        "wordId": "w21",
+        "arabic": "كُنتَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "5:118",
+        "wordId": "w8",
+        "arabic": "فَإِنَّكَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:3",
+        "wordId": "w5",
+        "arabic": "وَفِى",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:5",
+        "wordId": "w3",
+        "arabic": "بِٱلْحَقِّ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:9",
+        "wordId": "w9",
+        "arabic": "يَلْبِسُونَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:14",
+        "wordId": "w6",
+        "arabic": "فَاطِرِ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:14",
+        "wordId": "w14",
+        "arabic": "إِنِّىٓ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:15",
+        "wordId": "w2",
+        "arabic": "إِنِّىٓ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:19",
+        "wordId": "w12",
+        "arabic": "إِلَىَّ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:19",
+        "wordId": "w30",
+        "arabic": "إِنَّمَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:25",
+        "wordId": "w9",
+        "arabic": "أَن",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:25",
+        "wordId": "w11",
+        "arabic": "وَفِىٓ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:29",
+        "wordId": "w5",
+        "arabic": "حَيَاتُنَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:32",
+        "wordId": "w7",
+        "arabic": "وَلَلدَّارُ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:38",
+        "wordId": "w10",
+        "arabic": "إِلَّآ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:40",
+        "wordId": "w10",
+        "arabic": "أَغَيْرَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:43",
+        "wordId": "w10",
+        "arabic": "لَهُمُ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:43",
+        "wordId": "w12",
+        "arabic": "مَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:43",
+        "wordId": "w14",
+        "arabic": "يَعْمَلُونَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:44",
+        "wordId": "w14",
+        "arabic": "بِمَآ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:46",
+        "wordId": "w7",
+        "arabic": "وَأَبْصَٰرَكُمْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:50",
+        "wordId": "w21",
+        "arabic": "إِلَىَّ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:52",
+        "wordId": "w9",
+        "arabic": "وَجْهَهُۥ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:52",
+        "wordId": "w15",
+        "arabic": "شَىْءٍ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:52",
+        "wordId": "w21",
+        "arabic": "شَىْءٍ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:54",
+        "wordId": "w25",
+        "arabic": "فَأَنَّهُۥ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:56",
+        "wordId": "w2",
+        "arabic": "إِنِّى",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:57",
+        "wordId": "w2",
+        "arabic": "إِنِّى",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:57",
+        "wordId": "w11",
+        "arabic": "مَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:57",
+        "wordId": "w13",
+        "arabic": "بِهِۦٓ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:58",
+        "wordId": "w5",
+        "arabic": "مَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:58",
+        "wordId": "w7",
+        "arabic": "بِهِۦ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:64",
+        "wordId": "w5",
+        "arabic": "وَمِن",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:65",
+        "wordId": "w4",
+        "arabic": "عَلَىٰٓ",
+        "changedFields": [
+          "contextMeaning",
+          "groupMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:65",
+        "wordId": "w5",
+        "arabic": "أَن",
+        "changedFields": [
+          "baseMeaning",
+          "contextMeaning",
+          "groupMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:67",
+        "wordId": "w1",
+        "arabic": "لِّكُلِّ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:67",
+        "wordId": "w2",
+        "arabic": "نَبَإٍ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:69",
+        "wordId": "w8",
+        "arabic": "شَىْءٍ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:70",
+        "wordId": "w12",
+        "arabic": "أَن",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:71",
+        "wordId": "w37",
+        "arabic": "لِنُسْلِمَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:71",
+        "wordId": "w38",
+        "arabic": "لِرَبِّ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:74",
+        "wordId": "w3",
+        "arabic": "إِبْرَٰهِيمُ",
+        "changedFields": [
+          "baseMeaning",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:74",
+        "wordId": "w4",
+        "arabic": "لِأَبِيهِ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:74",
+        "wordId": "w5",
+        "arabic": "ءَازَرَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:74",
+        "wordId": "w9",
+        "arabic": "إِنِّىٓ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:75",
+        "wordId": "w3",
+        "arabic": "إِبْرَٰهِيمَ",
+        "changedFields": [
+          "baseMeaning",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:78",
+        "wordId": "w14",
+        "arabic": "إِنِّى",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:78",
+        "wordId": "w16",
+        "arabic": "مِّمَّا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:79",
+        "wordId": "w1",
+        "arabic": "إِنِّى",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:79",
+        "wordId": "w2",
+        "arabic": "وَجَّهْتُ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:79",
+        "wordId": "w3",
+        "arabic": "وَجْهِىَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:79",
+        "wordId": "w8",
+        "arabic": "حَنِيفًا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:81",
+        "wordId": "w3",
+        "arabic": "مَآ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:82",
+        "wordId": "w8",
+        "arabic": "لَهُمُ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:83",
+        "wordId": "w4",
+        "arabic": "إِبْرَٰهِيمَ",
+        "changedFields": [
+          "baseMeaning",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:84",
+        "wordId": "w11",
+        "arabic": "وَمِن",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:86",
+        "wordId": "w1",
+        "arabic": "وَإِسْمَٰعِيلَ",
+        "changedFields": [
+          "baseMeaning",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:87",
+        "wordId": "w1",
+        "arabic": "وَمِنْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:89",
+        "wordId": "w10",
+        "arabic": "هَٰٓؤُلَآءِ",
+        "changedFields": [
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:92",
+        "wordId": "w12",
+        "arabic": "وَمَنْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:93",
+        "wordId": "w11",
+        "arabic": "إِلَىَّ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:93",
+        "wordId": "w12",
+        "arabic": "وَلَمْ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:99",
+        "wordId": "w7",
+        "arabic": "فَأَخْرَجْنَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:99",
+        "wordId": "w11",
+        "arabic": "شَىْءٍ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:99",
+        "wordId": "w19",
+        "arabic": "وَمِنَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:104",
+        "wordId": "w8",
+        "arabic": "فَلِنَفْسِهِۦ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:104",
+        "wordId": "w11",
+        "arabic": "فَعَلَيْهَا",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:106",
+        "wordId": "w2",
+        "arabic": "مَآ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:108",
+        "wordId": "w15",
+        "arabic": "لِكُلِّ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:108",
+        "wordId": "w16",
+        "arabic": "أُمَّةٍ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "teacherNote"
+        ]
+      },
+      {
+        "ref": "6:110",
+        "wordId": "w13",
+        "arabic": "يَعْمَهُونَ",
+        "changedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ]
+      }
+    ],
+    "fullHindiChangedCount": 10,
+    "fullHindiChangedRefs": [
+      "5:111",
+      "6:43",
+      "6:71",
+      "6:72",
+      "6:74",
+      "6:75",
+      "6:83",
+      "6:86",
+      "6:89",
+      "6:110"
+    ],
+    "summaryChangedCount": 12,
+    "summaryChangedRefs": [
+      "6:74",
+      "6:75",
+      "6:76",
+      "6:77",
+      "6:78",
+      "6:79",
+      "6:80",
+      "6:81",
+      "6:83",
+      "6:86",
+      "6:89",
+      "6:100"
+    ],
+    "newNarrowSharedFragments": [
+      {
+        "ref": "4:156",
+        "clauseIndex": 0,
+        "text": "की वजह से भी।",
+        "primary": 2,
+        "additional": [
+          1
+        ],
+        "originalPrimaryOwnerPreserved": true
+      },
+      {
+        "ref": "5:25",
+        "clauseIndex": 0,
+        "text": "मेरा ",
+        "primary": 5,
+        "additional": [
+          3
+        ],
+        "originalPrimaryOwnerPreserved": true
+      },
+      {
+        "ref": "5:28",
+        "clauseIndex": 0,
+        "text": "तू ",
+        "primary": 5,
+        "additional": [
+          2
+        ],
+        "originalPrimaryOwnerPreserved": true
+      },
+      {
+        "ref": "5:68",
+        "clauseIndex": 0,
+        "text": "तुम्हारे ",
+        "primary": 5,
+        "additional": [
+          4
+        ],
+        "originalPrimaryOwnerPreserved": true
+      },
+      {
+        "ref": "5:116",
+        "clauseIndex": 3,
+        "text": "तू ",
+        "primary": 42,
+        "additional": [
+          41
+        ],
+        "originalPrimaryOwnerPreserved": true
+      },
+      {
+        "ref": "5:117",
+        "clauseIndex": 2,
+        "text": "तू ",
+        "primary": 22,
+        "additional": [
+          21
+        ],
+        "originalPrimaryOwnerPreserved": true
+      },
+      {
+        "ref": "6:19",
+        "clauseIndex": 3,
+        "text": "ही ",
+        "primary": 33,
+        "additional": [
+          30
+        ],
+        "originalPrimaryOwnerPreserved": true
+      },
+      {
+        "ref": "6:67",
+        "clauseIndex": 0,
+        "text": "के लिए ",
+        "primary": 2,
+        "additional": [
+          1
+        ],
+        "originalPrimaryOwnerPreserved": true
+      },
+      {
+        "ref": "6:71",
+        "clauseIndex": 2,
+        "text": "के आगे ",
+        "primary": 37,
+        "additional": [
+          38
+        ],
+        "originalPrimaryOwnerPreserved": true
+      },
+      {
+        "ref": "6:74",
+        "clauseIndex": 0,
+        "text": "से ",
+        "primary": 5,
+        "additional": [
+          4
+        ],
+        "originalPrimaryOwnerPreserved": true
+      },
+      {
+        "ref": "6:79",
+        "clauseIndex": 0,
+        "text": "“मैंने ",
+        "primary": 1,
+        "additional": [
+          2
+        ],
+        "originalPrimaryOwnerPreserved": true
+      },
+      {
+        "ref": "6:79",
+        "clauseIndex": 0,
+        "text": "रुख ",
+        "primary": 3,
+        "additional": [
+          2
+        ],
+        "originalPrimaryOwnerPreserved": true
+      },
+      {
+        "ref": "6:99",
+        "clauseIndex": 1,
+        "text": "से ",
+        "primary": 21,
+        "additional": [
+          19
+        ],
+        "originalPrimaryOwnerPreserved": true
+      },
+      {
+        "ref": "6:108",
+        "clauseIndex": 1,
+        "text": "के लिए ",
+        "primary": 16,
+        "additional": [
+          15
+        ],
+        "originalPrimaryOwnerPreserved": true
+      }
+    ],
+    "newNarrowSharedFragmentCount": 14,
+    "allScopedArabicWordsAndPositionsUnchanged": true
+  },
+  "latePatch": {
+    "approvedProposalSha256": "055fb8f9c6af994f58cc8d75bbe53985d387454ebc461379af76623e5428b04e",
+    "changedAyahs": [
+      "5:104",
+      "6:57",
+      "6:58"
+    ],
+    "unchangedAyahs": 256,
+    "unchangedRefs": [
+      "4:148",
+      "4:149",
+      "4:150",
+      "4:151",
+      "4:152",
+      "4:153",
+      "4:154",
+      "4:155",
+      "4:156",
+      "4:157",
+      "4:158",
+      "4:159",
+      "4:160",
+      "4:161",
+      "4:162",
+      "4:163",
+      "4:164",
+      "4:165",
+      "4:166",
+      "4:167",
+      "4:168",
+      "4:169",
+      "4:170",
+      "4:171",
+      "4:172",
+      "4:173",
+      "4:174",
+      "4:175",
+      "4:176",
+      "5:1",
+      "5:2",
+      "5:3",
+      "5:4",
+      "5:5",
+      "5:6",
+      "5:7",
+      "5:8",
+      "5:9",
+      "5:10",
+      "5:11",
+      "5:12",
+      "5:13",
+      "5:14",
+      "5:15",
+      "5:16",
+      "5:17",
+      "5:18",
+      "5:19",
+      "5:20",
+      "5:21",
+      "5:22",
+      "5:23",
+      "5:24",
+      "5:25",
+      "5:26",
+      "5:27",
+      "5:28",
+      "5:29",
+      "5:30",
+      "5:31",
+      "5:32",
+      "5:33",
+      "5:34",
+      "5:35",
+      "5:36",
+      "5:37",
+      "5:38",
+      "5:39",
+      "5:40",
+      "5:41",
+      "5:42",
+      "5:43",
+      "5:44",
+      "5:45",
+      "5:46",
+      "5:47",
+      "5:48",
+      "5:49",
+      "5:50",
+      "5:51",
+      "5:52",
+      "5:53",
+      "5:54",
+      "5:55",
+      "5:56",
+      "5:57",
+      "5:58",
+      "5:59",
+      "5:60",
+      "5:61",
+      "5:62",
+      "5:63",
+      "5:64",
+      "5:65",
+      "5:66",
+      "5:67",
+      "5:68",
+      "5:69",
+      "5:70",
+      "5:71",
+      "5:72",
+      "5:73",
+      "5:74",
+      "5:75",
+      "5:76",
+      "5:77",
+      "5:78",
+      "5:79",
+      "5:80",
+      "5:81",
+      "5:82",
+      "5:83",
+      "5:84",
+      "5:85",
+      "5:86",
+      "5:87",
+      "5:88",
+      "5:89",
+      "5:90",
+      "5:91",
+      "5:92",
+      "5:93",
+      "5:94",
+      "5:95",
+      "5:96",
+      "5:97",
+      "5:98",
+      "5:99",
+      "5:100",
+      "5:101",
+      "5:102",
+      "5:103",
+      "5:105",
+      "5:106",
+      "5:107",
+      "5:108",
+      "5:109",
+      "5:110",
+      "5:111",
+      "5:112",
+      "5:113",
+      "5:114",
+      "5:115",
+      "5:116",
+      "5:117",
+      "5:118",
+      "5:119",
+      "5:120",
+      "6:1",
+      "6:2",
+      "6:3",
+      "6:4",
+      "6:5",
+      "6:6",
+      "6:7",
+      "6:8",
+      "6:9",
+      "6:10",
+      "6:11",
+      "6:12",
+      "6:13",
+      "6:14",
+      "6:15",
+      "6:16",
+      "6:17",
+      "6:18",
+      "6:19",
+      "6:20",
+      "6:21",
+      "6:22",
+      "6:23",
+      "6:24",
+      "6:25",
+      "6:26",
+      "6:27",
+      "6:28",
+      "6:29",
+      "6:30",
+      "6:31",
+      "6:32",
+      "6:33",
+      "6:34",
+      "6:35",
+      "6:36",
+      "6:37",
+      "6:38",
+      "6:39",
+      "6:40",
+      "6:41",
+      "6:42",
+      "6:43",
+      "6:44",
+      "6:45",
+      "6:46",
+      "6:47",
+      "6:48",
+      "6:49",
+      "6:50",
+      "6:51",
+      "6:52",
+      "6:53",
+      "6:54",
+      "6:55",
+      "6:56",
+      "6:59",
+      "6:60",
+      "6:61",
+      "6:62",
+      "6:63",
+      "6:64",
+      "6:65",
+      "6:66",
+      "6:67",
+      "6:68",
+      "6:69",
+      "6:70",
+      "6:71",
+      "6:72",
+      "6:73",
+      "6:74",
+      "6:75",
+      "6:76",
+      "6:77",
+      "6:78",
+      "6:79",
+      "6:80",
+      "6:81",
+      "6:82",
+      "6:83",
+      "6:84",
+      "6:85",
+      "6:86",
+      "6:87",
+      "6:88",
+      "6:89",
+      "6:90",
+      "6:91",
+      "6:92",
+      "6:93",
+      "6:94",
+      "6:95",
+      "6:96",
+      "6:97",
+      "6:98",
+      "6:99",
+      "6:100",
+      "6:101",
+      "6:102",
+      "6:103",
+      "6:104",
+      "6:105",
+      "6:106",
+      "6:107",
+      "6:108",
+      "6:109",
+      "6:110"
+    ],
+    "onlyApprovedThreeCardsChanged": true,
+    "checks": [
+      {
+        "ref": "5:104",
+        "word": 13,
+        "arabic": "مَا",
+        "wordsInCompleteAyah": 24,
+        "sourceMatchesExactApprovedLinkAndWordMeaningMerge": true,
+        "runtimeOnlyTargetGlossNoteBaseChanged": true,
+        "exportOnlyTargetChangedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ],
+        "fullHindiSummaryClauseNotesConnectorsAllSpansSharedOwnersGroupsArabicAndOtherWordFieldsUnchanged": true,
+        "before": {
+          "ref": "5:104",
+          "words": 24,
+          "sourceSha256": "f030f98f8b10fb8bcff2b0cfea63215bb11976e86c223b91e66a7418dd4dd6a7",
+          "exportSha256": "ad17a5cbed59e09edd80a6deb82c9a357e9ac59f457d651155a385a3acc908ed",
+          "runtimeSha256": "f1a4b1484c1277eafddb7a7a8fbff817b3cdc42ee884bb047c0b559155ff9b4b"
+        },
+        "after": {
+          "ref": "5:104",
+          "words": 24,
+          "sourceSha256": "e02cdfd60469a669ad2991d974ed2d404bace32f856e4df1b785f1cad1e26955",
+          "exportSha256": "9ab3c4b23727962a964a9dc2d5180f9517eaf0384a4a7edcd1b591eac3e8b29d",
+          "runtimeSha256": "617402fd8eb625f3690cac543864fee1a29caa245f0da277c0c89832dd618541"
+        }
+      },
+      {
+        "ref": "6:57",
+        "word": 11,
+        "arabic": "مَا",
+        "wordsInCompleteAyah": 22,
+        "sourceMatchesExactApprovedLinkAndWordMeaningMerge": true,
+        "runtimeOnlyTargetGlossNoteBaseChanged": true,
+        "exportOnlyTargetChangedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ],
+        "fullHindiSummaryClauseNotesConnectorsAllSpansSharedOwnersGroupsArabicAndOtherWordFieldsUnchanged": true,
+        "before": {
+          "ref": "6:57",
+          "words": 22,
+          "sourceSha256": "3343992cdb0202174dad9e0c0da2478597aff22d6add053dc79530f8da854afd",
+          "exportSha256": "97e86a91cec19b135cdaab3952223f017578d50048510d1ae983901274a91bca",
+          "runtimeSha256": "49bb0ef49f0bc564e183813ecfa575dffe839a65d67ac11e645a461d71937844"
+        },
+        "after": {
+          "ref": "6:57",
+          "words": 22,
+          "sourceSha256": "53ffe3b8bf2aaa4b12ddce82fa50bd54c394100fe68b704e4d3d2b1f1fef1a69",
+          "exportSha256": "bc72d45454624ceab45c0285de1dd07ee1b8c8a181250b201f6163ddba7af9cf",
+          "runtimeSha256": "b3c618b7235f9c58f16b662de6c75071e3cb40535d4f21cec78256e8cc171746"
+        }
+      },
+      {
+        "ref": "6:58",
+        "word": 5,
+        "arabic": "مَا",
+        "wordsInCompleteAyah": 14,
+        "sourceMatchesExactApprovedLinkAndWordMeaningMerge": true,
+        "runtimeOnlyTargetGlossNoteBaseChanged": true,
+        "exportOnlyTargetChangedFields": [
+          "baseMeaning",
+          "baseMeaningSource",
+          "contextMeaning",
+          "teacherNote"
+        ],
+        "fullHindiSummaryClauseNotesConnectorsAllSpansSharedOwnersGroupsArabicAndOtherWordFieldsUnchanged": true,
+        "before": {
+          "ref": "6:58",
+          "words": 14,
+          "sourceSha256": "3c91097f7df3291a8c79b6d332841fa0dd4e05c31518d869ee95318dcffa4f98",
+          "exportSha256": "6b5fcfef3a1bef5112747eeb3a02da9f516697fff57448d32908aaec5d249d34",
+          "runtimeSha256": "902144f6f4cbfa2bf2d500d7dee122c501b95e1f25a6eb5d0f64fd79285a4a66"
+        },
+        "after": {
+          "ref": "6:58",
+          "words": 14,
+          "sourceSha256": "d3129a05a40795c707a74e5ed75a04453c6b05bf47736c5c18faf7c2a19b3641",
+          "exportSha256": "704b093d7bc792396134ad7232feba8edcad53dd81b5390dddd073725b1aa439",
+          "runtimeSha256": "c294ad399079a84cf3949d480f1bb2bf44ce2581ae7eb6ee79aac0ae5d75687a"
+        }
+      }
+    ],
+    "finalReferencesAndOpeningFilesIdenticalToOriginalFreeze": true
+  },
+  "originalFullReadingReceipts": [
+    {
+      "file": "/tmp/aaris-juz67-postfix/final-read-1-para6.json",
+      "sha256": "ae8e43cf3e2619e2d8e324b64d5abe89ad1c68dc3eecc4f32df7a6f6bf252a42",
+      "status": "COMPLETE_FINAL_READING_1",
+      "para": 6,
+      "pass": 1,
+      "uniqueOrderedAyahs": 110,
+      "bodyWords": 2503,
+      "openingWords": 4,
+      "allRecordedRowsMatchOriginalFreeze": true,
+      "rowsAlreadyIdenticalToFinalFreeze": 110,
+      "rowsRequiringSeparateFinalDeltaReceipt": []
+    },
+    {
+      "file": "/tmp/aaris-juz67-postfix/final-read-2-para6.json",
+      "sha256": "27c2b56be8673ee1ec754721b7036d3ec4ab1cf69079d6eaef56709c43036568",
+      "status": "COMPLETE_FINAL_READING_2",
+      "para": 6,
+      "pass": 2,
+      "uniqueOrderedAyahs": 110,
+      "bodyWords": 2503,
+      "openingWords": 4,
+      "allRecordedRowsMatchOriginalFreeze": true,
+      "rowsAlreadyIdenticalToFinalFreeze": 110,
+      "rowsRequiringSeparateFinalDeltaReceipt": []
+    },
+    {
+      "file": "/tmp/aaris-juz67-postfix/final-read-1-para7.json",
+      "sha256": "29cc0e6ba455d00b30780d21e5f3bdd6a4803ce656b5e7c93923c97c78cab7ca",
+      "status": "COMPLETE_READ_WITH_3_PENDING_CARD_CORRECTIONS",
+      "para": 7,
+      "pass": 1,
+      "uniqueOrderedAyahs": 149,
+      "bodyWords": 2774,
+      "openingWords": 4,
+      "allRecordedRowsMatchOriginalFreeze": true,
+      "rowsAlreadyIdenticalToFinalFreeze": 146,
+      "rowsRequiringSeparateFinalDeltaReceipt": [
+        "5:104",
+        "6:57",
+        "6:58"
+      ]
+    },
+    {
+      "file": "/tmp/aaris-juz67-postfix/final-read-2-para7.json",
+      "sha256": "d7fa8b3a97eb26c65558481808b4cbaa4c1b34e6fb4932b417e92117cbd0c0f9",
+      "status": "COMPLETE_READ_WITH_3_PENDING_CARD_CORRECTIONS",
+      "para": 7,
+      "pass": 2,
+      "uniqueOrderedAyahs": 149,
+      "bodyWords": 2774,
+      "openingWords": 4,
+      "allRecordedRowsMatchOriginalFreeze": true,
+      "rowsAlreadyIdenticalToFinalFreeze": 146,
+      "rowsRequiringSeparateFinalDeltaReceipt": [
+        "5:104",
+        "6:57",
+        "6:58"
+      ]
+    }
+  ],
+  "freshPostPatchCompleteAyahReceipts": [
+    {
+      "file": "/tmp/aaris-juz67-postfix/final-delta-read-1.json",
+      "sha256": "765f690b443041e757b0ba7a61c8bd2c3dfee2782fc57fd34a8ff3b21355abfb",
+      "status": "COMPLETE_FRESH_POSTPATCH_READ_1_ALL_THREE_CHANGED_AYAHS_NO_REMAINING_DEFECT_FOUND",
+      "pass": 1,
+      "ayahs": 3,
+      "bodyWords": 60,
+      "allRowsMatchFinalFreeze": true,
+      "remainingDefects": []
+    },
+    {
+      "file": "/tmp/aaris-juz67-postfix/final-delta-read-2.json",
+      "sha256": "4c99e37d32f4c6c5426432dde89ccf45082326b4ae88a0acdab6ead4a500f1ec",
+      "status": "COMPLETE_POST_PATCH_FULL_AYAH_READING_2",
+      "pass": 2,
+      "ayahs": 3,
+      "bodyWords": 60,
+      "allRowsMatchFinalFreeze": true,
+      "remainingDefects": []
+    }
+  ],
+  "finalReadingCoverageReconciliation": {
+    "status": "TWO_COMPLETE_READINGS_ACCOUNTED_FOR_ON_FINAL_ROW_IDENTITIES",
+    "perPass": {
+      "unchangedAyahsRetainingOriginalActualRead": 256,
+      "changedAyahsFreshlyReadAfterPatch": 3,
+      "totalAyahs": 259,
+      "bodyWords": 5277,
+      "openingWords": 8
+    },
+    "originalManifestAndReceiptsNotRelabeled": true,
+    "limit": "Validates recorded coverage and row correspondence; the AI readers own their actual semantic-reading observations. A late whole-file hash change alone neither erases unchanged-row reading evidence nor grants reading credit to changed rows."
+  },
+  "nativeGate": {
+    "full120Result": "INCOMPLETE_FAILURE_NOT_PASS",
+    "mavenExitCode": 1,
+    "forkedProcessExitCode": 137,
+    "completedSuiteResultAvailable": false,
+    "inputDrift": [],
+    "focusedFiveMethods": "PASS_5_TESTS_0_FAILURES_0_ERRORS_0_SKIPS",
+    "focusedReceipt": "/tmp/aaris-juz67-postfix/late-native-focused-status.json",
+    "focusedReceiptSha256": "4b1760b3b1b5a439f6499a53022423980dca3305d2e2ff560a899600f62aa330",
+    "focusedInputFileCount": 301,
+    "focusedInputDrift": [],
+    "ciFull120": "Required on exact final PR head; pending observed result"
+  },
+  "postPatchNonNativeGates": [
+    {
+      "receipt": "/tmp/aaris-juz67-postfix/late-validator-tests-status.json",
+      "sha256": "ab6b64325f893d5acf7a3be0a92109e312f3cbae7afda0955d9de48cecbfa2aa",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "receipt": "/tmp/aaris-juz67-postfix/late-validate-status.json",
+      "sha256": "2fbc5a536da20944612c6b3b8b136730e2c3887979ba0add387697d5c47df598",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "receipt": "/tmp/aaris-juz67-postfix/late-prior-paras-status.json",
+      "sha256": "dd1eadb3fbd3c50c7ca681337890fe7d685a3967375a92c77f2eaf6643667062",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "receipt": "/tmp/aaris-juz67-postfix/late-check-status.json",
+      "sha256": "f538feb487fd530d755c091c656f2bfd7f7a9ca443e8e9c513f1b5e9c063a454",
+      "status": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "remainingScopeOrPatchDefects": [],
+  "remainingIntegrationWork": [
+    "Required CI full-suite result on exact final PR head",
+    "Copy durable evidence and reconcile final README/test status with actual receipts",
+    "Record final commit/merge identity"
+  ],
+  "durableEvidenceLinks": {
+    "addedAtUtc": "2026-12-06T19:49:45.316990+00:00",
+    "changeLedger": {
+      "path": "change-ledger.json",
+      "sha256": "ae92a52fe143e481e5de80177ca01567066290721ba9e32e4463ee71ea1a3755",
+      "independentlyRecomputedFromGitBaseline": true,
+      "sourceAyahs": 108,
+      "displayWordRecords": 146,
+      "visibleFieldsCompared": [
+        "baseMeaning",
+        "contextMeaning",
+        "teacherNote",
+        "groupMeaning"
+      ],
+      "fullHindiChanges": 10,
+      "summaryChanges": 12,
+      "allBeforeAfterValuesMatch": true
+    },
+    "finalCoverageIndex": {
+      "path": "final-two-read-coverage.json",
+      "sha256": "9f6e7d2fcef90ce3b910a21c2ae987ac7cf59a6e1a4b98287d1cc78fef76c58d",
+      "coverageVerifier": "verify.py"
+    },
+    "testEvidenceIndex": {
+      "path": "tests/index.json",
+      "sha256": "b40b1aaffae5e9c3af12869413625a585d389e77fcc831bd4f3b9c8e5d2ebe84",
+      "exactFinalHeadCiRemainsRequired": true
+    },
+    "originalFreeze": "evidence/reading-freeze.json",
+    "deltaReadingFreeze": "evidence/delta-reading-freeze.json",
+    "finalFreeze": "evidence/final-content-freeze.json",
+    "serializationAndMetadataIdentity": "evidence/serialization-and-metadata-identity.json",
+    "rawReadingReceipts": [
+      "evidence/final-read-1-para6.json",
+      "evidence/final-read-1-para7.json",
+      "evidence/final-read-2-para6.json",
+      "evidence/final-read-2-para7.json",
+      "evidence/final-delta-read-1.json",
+      "evidence/final-delta-read-2.json"
+    ]
+  }
+}

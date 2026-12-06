@@ -1,0 +1,416 @@
+{
+  "schema": "juz-06-07-local-test-evidence-v1",
+  "recordedAt": "2026-12-06T19:45:55.549779+00:00",
+  "status": "LOCAL_FOCUSED_GATES_PASS_EXACT_FINAL_HEAD_FULL_CI_REQUIRED",
+  "pathsRelativeTo": "Directory containing this index.json",
+  "rawRecordPolicy": "Copied status, handoff, logs, snapshots, and Surefire XML retain their original bytes, commands, timestamps, and scratch paths. Use recordedPathRemapping for durable repository locations. Historical records are not rewritten to imply tests ran after the later formatting and provenance changes.",
+  "testedFreeze": {
+    "path": "../evidence/delta-reading-freeze.json",
+    "sha256": "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e"
+  },
+  "publicationFreeze": {
+    "path": "../evidence/final-content-freeze.json",
+    "sha256": "f8f9424eb85a295e0c56f9b8d060988bae8e8208b8926008657556583a280dfd"
+  },
+  "finalPublicationIdentity": {
+    "proof": "../evidence/serialization-and-metadata-identity.json",
+    "status": "PASS_SOURCE_FORMAT_AND_AUDIT_METADATA_ONLY",
+    "semanticRowsChanged": 0,
+    "all259SourceExportRuntimeRowsIdentical": true,
+    "allRuntimeAndExpandedSurahFileBytesIdentical": true,
+    "openingAndReferencesUnchanged": true,
+    "postTestSourceChanges": [
+      "source-vault/easy-hindi/surah-005.json: whitespace serialization only",
+      "source-vault/easy-hindi/surah-006.json: whitespace serialization only"
+    ],
+    "postTestGeneratorChange": "Audit metadata only; transformation logic unchanged.",
+    "finalBuild": {
+      "log": "build-content-v5.log",
+      "exitCode": 0
+    },
+    "actualLatestAudit": {
+      "date": "2026-12-07",
+      "juzRange": [
+        6,
+        7
+      ],
+      "status": "CONTENT_REVIEW_COMPLETED",
+      "firstRef": "4:148",
+      "lastRef": "6:110",
+      "ayahCount": 259,
+      "wordCount": 5277,
+      "openingWordCount": 8,
+      "runtimeClauseCount": 792,
+      "method": "TWO_COMPLETE_POSTFIX_AI_READS_AND_TWO_FULL_AYAH_DELTA_REREADS",
+      "completeReadPassesPerPara": 2,
+      "finalCardDeltaAyahs": 3,
+      "completeDeltaReadPasses": 2,
+      "unchangedAyahsVerifiedByRowHash": 256,
+      "changedSourceAyahs": 108,
+      "changedRuntimeAyahs": 107,
+      "changedDisplayWordRecords": 146,
+      "nativeFocusedRegressionMethodCount": 5,
+      "nativeFocusedWidths": [
+        360,
+        510
+      ],
+      "fullNativeCiRequiredBeforeMerge": true,
+      "comparisonSources": [
+        "Tanzil Uthmani 1.1",
+        "Archived Tanzil ur.jalandhry",
+        "Archived QuranEnc Hindi Al-Omari and English Saheeh",
+        "Quranic Arabic Corpus and original Arabic tafsir: targeted checks"
+      ],
+      "independentReviewOfLatestChanges": true,
+      "humanScholarReviewPerformed": false,
+      "report": "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/README.md"
+    },
+    "note": "The focused native before/after checkpoint closed at 2026-12-06T19:42:42.266600+00:00, before the parent formatting and metadata changes. Identity receipt carries the reviewed/tested content forward; this is not a claim of a post-metadata full native run."
+  },
+  "gates": {
+    "validate": {
+      "status": "PASS",
+      "statusPath": "late-validate-status.json",
+      "logPath": "late-validate.log"
+    },
+    "validator-tests": {
+      "status": "PASS",
+      "statusPath": "late-validator-tests-status.json",
+      "logPath": "late-validator-tests.log"
+    },
+    "prior-paras": {
+      "status": "PASS",
+      "statusPath": "late-prior-paras-status.json",
+      "logPath": "late-prior-paras.log"
+    },
+    "check": {
+      "status": "PASS",
+      "statusPath": "late-check-status.json",
+      "logPath": "late-check.log"
+    },
+    "native-focused": {
+      "status": "PASS",
+      "statusPath": "late-native-focused-status.json",
+      "logPath": "late-native-focused.log"
+    }
+  },
+  "focusedNative": {
+    "surefireXml": "TEST-com.aaris.quran.ReaderHitTest.xml",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "methods": [
+      "productionTapsForEveryJuzSixWord",
+      "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+      "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "productionTapsForEveryJuzSevenWord",
+      "juzSixAndSevenFinalWordMeaningsAtBothWidths"
+    ],
+    "widthsPx": [
+      360,
+      510
+    ],
+    "hindiLayouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "ayahs": 259,
+    "bodyWords": 5277,
+    "openingWords": 8,
+    "para6HindiTargetsPerWidthAndLayout": 5436,
+    "para7HindiTargetsPerWidthAndLayout": 6045,
+    "reverseFreshTapHoldChecksPerWidth": 124,
+    "inputsBefore": "late-focused-inputs-before.json",
+    "inputsAfter": "late-focused-inputs-after.json",
+    "inputCount": 301,
+    "inputDrift": []
+  },
+  "fixtures": {
+    "literal": {
+      "path": "../literal-cases.json",
+      "cases": 27,
+      "sha256": "8eccc477da7b23d6a7d2d72967cae1e9c0ab059905e8278a8408bc2af1c379bb"
+    },
+    "reverse": {
+      "path": "../reverse-cases.json",
+      "cases": 21,
+      "sha256": "7ab8cacafc4221804fdd7a722f69d8d5e0d24e9cfb77cd08764f1f36e8cbb9eb"
+    },
+    "note": {
+      "path": "../note-cases.json",
+      "cases": 71,
+      "sha256": "df3a43026da3cc9731da78ef86394d4db678ab1a12922c81f8c8817550ac3350"
+    }
+  },
+  "historicalFull120": {
+    "status": "INTERRUPTED_NOT_PASS",
+    "statusPath": "final-native120-status.json",
+    "failureExcerpt": "final-native120-failure-excerpt.log",
+    "mavenExitCode": 1,
+    "forkedJvmExitCode": 137,
+    "cause": "Unproven host termination cause",
+    "inputCount": 301,
+    "inputDrift": [],
+    "inputsBefore": "final-native-inputs-before.json",
+    "inputsAfter": "final-native-inputs-after.json",
+    "interpretation": "No assertion failure was reported before termination. Maven reported zero completed class tests because the fork died before the Surefire class report; many progress checks ran, but no full-suite pass is claimed."
+  },
+  "wholeAppHistory": {
+    "initialStatus": "final-check-status.json",
+    "initialLog": "final-check.log",
+    "unchangedRetryStatus": "final-check-retry-status.json",
+    "unchangedRetryLog": "final-check-retry.log",
+    "finalDeltaStatus": "late-check-status.json",
+    "finalDeltaLog": "late-check.log",
+    "interpretation": "Initial subprocess Base64 decoding failure did not reproduce in exact isolated lookup or unchanged full retry. Host stdout contamination was suspected but not established. Final-delta whole-app check passed on its first attempt."
+  },
+  "remainingMergeGates": [
+    "Complete ReaderHitTest full suite in exact final-head CI",
+    "Complete full offline and Android packaging CI on the same final head"
+  ],
+  "notPerformedDuringEvidencePackaging": [
+    "No tests rerun",
+    "No content or metadata edits",
+    "No README edits",
+    "No external writes"
+  ],
+  "artifacts": [
+    {
+      "path": "build-gates-final-handoff.json",
+      "sha256": "d8f50fb3efcf6c2268f22e9d1811998ba96d7ca4f32cdade108222a6ee6b2c20",
+      "bytes": 11313,
+      "kind": "historical-checkpoint-handoff",
+      "description": "Unmodified final local testing handoff, recorded before publication-only serialization and audit metadata changes."
+    },
+    {
+      "path": "late-validate-status.json",
+      "sha256": "2fbc5a536da20944612c6b3b8b136730e2c3887979ba0add387697d5c47df598",
+      "bytes": 557,
+      "kind": "run-status",
+      "description": "Easy Hindi structural validator"
+    },
+    {
+      "path": "late-validate.log",
+      "sha256": "8080b3da0a3249b50b205b1a06cb7466d01be0b94b4e05a4676392e9abe7a2f3",
+      "bytes": 216,
+      "kind": "full-run-log",
+      "description": "Easy Hindi structural validator"
+    },
+    {
+      "path": "late-validator-tests-status.json",
+      "sha256": "ab6b64325f893d5acf7a3be0a92109e312f3cbae7afda0955d9de48cecbfa2aa",
+      "bytes": 578,
+      "kind": "run-status",
+      "description": "82 validator regression tests"
+    },
+    {
+      "path": "late-validator-tests.log",
+      "sha256": "26d89fdf8c7c504757bedd20df3944841d38ed8bde1b19834628a970ce6a7065",
+      "bytes": 182,
+      "kind": "full-run-log",
+      "description": "82 validator regression tests"
+    },
+    {
+      "path": "late-prior-paras-status.json",
+      "sha256": "dd1eadb3fbd3c50c7ca681337890fe7d685a3967375a92c77f2eaf6643667062",
+      "bytes": 601,
+      "kind": "run-status",
+      "description": "Prior Para1–2 audit"
+    },
+    {
+      "path": "late-prior-paras.log",
+      "sha256": "860662f951c8603939d3443cfc39dd3ffca53ac05cf3310b43a44661276e3f8a",
+      "bytes": 390,
+      "kind": "full-run-log",
+      "description": "Prior Para1–2 audit"
+    },
+    {
+      "path": "late-check-status.json",
+      "sha256": "f538feb487fd530d755c091c656f2bfd7f7a9ca443e8e9c513f1b5e9c063a454",
+      "bytes": 547,
+      "kind": "run-status",
+      "description": "Whole-app content checks, final delta first attempt"
+    },
+    {
+      "path": "late-check.log",
+      "sha256": "45ed990bbb73a2630a0cbfbf7e6529a95c0a8c3e19fc0b1859d07be59a943f19",
+      "bytes": 1040,
+      "kind": "full-run-log",
+      "description": "Whole-app content checks, final delta first attempt"
+    },
+    {
+      "path": "late-native-focused-status.json",
+      "sha256": "4b1760b3b1b5a439f6499a53022423980dca3305d2e2ff560a899600f62aa330",
+      "bytes": 2039,
+      "kind": "run-status",
+      "description": "Five focused native methods on final late-card content"
+    },
+    {
+      "path": "late-native-focused.log",
+      "sha256": "6ce503c749e15b3cbe5da37f20005e5c349be573cf505e607faa9913117b161d",
+      "bytes": 4541,
+      "kind": "full-run-log",
+      "description": "Five focused native methods on final late-card content"
+    },
+    {
+      "path": "TEST-com.aaris.quran.ReaderHitTest.xml",
+      "sha256": "89419690523823b5dbbbb3b27ca26a476a6f93673df784ab4a12fca60f8e8e98",
+      "bytes": 13588,
+      "kind": "surefire-xml",
+      "description": "Original full Surefire XML: five methods, zero failures/errors/skips."
+    },
+    {
+      "path": "late-focused-inputs-before.json",
+      "sha256": "ade585e933fb68d18927c53fafaebf4cbc471ad4b9f7cb046255b26839ff292c",
+      "bytes": 35229,
+      "kind": "input-sha256-snapshot",
+      "description": "301 inputs before the passing focused native run"
+    },
+    {
+      "path": "late-focused-inputs-after.json",
+      "sha256": "ade585e933fb68d18927c53fafaebf4cbc471ad4b9f7cb046255b26839ff292c",
+      "bytes": 35229,
+      "kind": "input-sha256-snapshot",
+      "description": "301 inputs after the passing focused native run"
+    },
+    {
+      "path": "final-native-inputs-before.json",
+      "sha256": "d001cefa9f35fc93a6de97291d4a15dc75367b32b6eba23da61b840c9a4a0a67",
+      "bytes": 35229,
+      "kind": "input-sha256-snapshot",
+      "description": "301 inputs before the interrupted full120 native attempt"
+    },
+    {
+      "path": "final-native-inputs-after.json",
+      "sha256": "d001cefa9f35fc93a6de97291d4a15dc75367b32b6eba23da61b840c9a4a0a67",
+      "bytes": 35229,
+      "kind": "input-sha256-snapshot",
+      "description": "301 inputs after the interrupted full120 native attempt"
+    },
+    {
+      "path": "final-native120-status.json",
+      "sha256": "5612ce03a77a298753bc963782ccae4d58bd78f979b5a5ffeb7cd3e681d7409a",
+      "bytes": 1074,
+      "kind": "historical-run-status",
+      "description": "Full120 attempt failed: Maven exit1 following forked JVM exit137; no full-suite pass."
+    },
+    {
+      "path": "final-native120-failure-excerpt.log",
+      "sha256": "03a3ae483f74620be6a1b9aa98cbb65ed5d8c50471686ab1b1df838b96bfb9c6",
+      "bytes": 1983,
+      "kind": "exact-log-line-excerpt",
+      "description": "Unmodified contiguous full120 log excerpt containing last progress, Killed, absent completed class result, BUILD FAILURE, and forked process exit137.",
+      "sourceLogSha256": "a5902b0cb352585374e11b22ae3e589f9b9c2bae8f9bb3e4f784c1b56d270659",
+      "sourceLogBytes": 16884,
+      "sourceLineRangeInclusive": [
+        118,
+        143
+      ]
+    },
+    {
+      "path": "final-check-status.json",
+      "sha256": "4fc0693873359dab9883103ecc1f368dc30616d3e7f7f3205301aa2ed0e6805a",
+      "bytes": 373,
+      "kind": "historical-run-status",
+      "description": "Initial historical whole-app failure status; retained without alteration"
+    },
+    {
+      "path": "final-check.log",
+      "sha256": "9d0dbf5dfbe85ff391445c980b95dddfce7c809b709781218277a67710c9b700",
+      "bytes": 2205,
+      "kind": "historical-full-run-log",
+      "description": "Full initial historical whole-app log, including subprocess Base64 decoding failure"
+    },
+    {
+      "path": "final-check-retry-status.json",
+      "sha256": "e5a72383645b1b6cbd73d58e56b524455527aab62a7eba3ce8e6ec60bf901e05",
+      "bytes": 470,
+      "kind": "historical-run-status",
+      "description": "Unchanged historical whole-app retry PASS status"
+    },
+    {
+      "path": "final-check-retry.log",
+      "sha256": "fcc3b81a82584997fa05026f7f44a8d93d898d8b12f2a98523fb48b3d4b08127",
+      "bytes": 1040,
+      "kind": "historical-full-run-log",
+      "description": "Full unchanged historical whole-app retry PASS log"
+    },
+    {
+      "path": "build-content-v5.log",
+      "sha256": "46a6a12c7864d2831f7e85ac30381f337283d6869ebf5ec47381ba280564084d",
+      "bytes": 563,
+      "kind": "full-build-log",
+      "description": "Parent final build after source formatting restoration and audit metadata update; exit0 recorded in identity receipt."
+    }
+  ],
+  "externalEvidence": [
+    {
+      "path": "../evidence/reading-freeze.json",
+      "sha256": "feb16e83d526029552f839cecdad2ddd6f0840eadfffca796bf6e5e511289222",
+      "bytes": 93173,
+      "description": "Initial complete manual-reading content freeze; full120 attempt used this content."
+    },
+    {
+      "path": "../evidence/delta-reading-freeze.json",
+      "sha256": "83d25f784623faa73be5e882d3664550b1704f7e5bbbd627b93e1188ac79769e",
+      "bytes": 93294,
+      "description": "Tested final late-card content freeze."
+    },
+    {
+      "path": "../evidence/final-content-freeze.json",
+      "sha256": "f8f9424eb85a295e0c56f9b8d060988bae8e8208b8926008657556583a280dfd",
+      "bytes": 93377,
+      "description": "Publication content freeze after formatting-only source changes."
+    },
+    {
+      "path": "../evidence/serialization-and-metadata-identity.json",
+      "sha256": "f77ac1998eb139af5fceab865b2ec4fd9c5b1db4b3306e2fde823c3ee6110323",
+      "bytes": 2023,
+      "description": "Parent receipt proving semantic identity and documenting metadata-only generation update."
+    },
+    {
+      "path": "../evidence/final-read-2-para6.json",
+      "sha256": "27c2b56be8673ee1ec754721b7036d3ec4ab1cf69079d6eaef56709c43036568",
+      "bytes": 493937,
+      "description": "Complete independent Para6 second-reading ledger."
+    }
+  ],
+  "recordedPathRemapping": {
+    "/tmp/aaris-juz67-postfix/build-gates-final-handoff.json": "build-gates-final-handoff.json",
+    "/tmp/aaris-juz67-postfix/late-validate-status.json": "late-validate-status.json",
+    "/tmp/aaris-juz67-postfix/late-validate.log": "late-validate.log",
+    "/tmp/aaris-juz67-postfix/late-validator-tests-status.json": "late-validator-tests-status.json",
+    "/tmp/aaris-juz67-postfix/late-validator-tests.log": "late-validator-tests.log",
+    "/tmp/aaris-juz67-postfix/late-prior-paras-status.json": "late-prior-paras-status.json",
+    "/tmp/aaris-juz67-postfix/late-prior-paras.log": "late-prior-paras.log",
+    "/tmp/aaris-juz67-postfix/late-check-status.json": "late-check-status.json",
+    "/tmp/aaris-juz67-postfix/late-check.log": "late-check.log",
+    "/tmp/aaris-juz67-postfix/late-native-focused-status.json": "late-native-focused-status.json",
+    "/tmp/aaris-juz67-postfix/late-native-focused.log": "late-native-focused.log",
+    "/tmp/aaris-juz67-native-late-focused/target/surefire-reports/TEST-com.aaris.quran.ReaderHitTest.xml": "TEST-com.aaris.quran.ReaderHitTest.xml",
+    "/tmp/aaris-juz67-postfix/late-focused-inputs-before.json": "late-focused-inputs-before.json",
+    "/tmp/aaris-juz67-postfix/late-focused-inputs-after.json": "late-focused-inputs-after.json",
+    "/tmp/aaris-juz67-postfix/final-native-inputs-before.json": "final-native-inputs-before.json",
+    "/tmp/aaris-juz67-postfix/final-native-inputs-after.json": "final-native-inputs-after.json",
+    "/tmp/aaris-juz67-postfix/final-native120-status.json": "final-native120-status.json",
+    "/tmp/aaris-juz67-postfix/final-native120.log": {
+      "path": "final-native120-failure-excerpt.log",
+      "partial": true,
+      "sourceLineRangeInclusive": [
+        118,
+        143
+      ]
+    },
+    "/tmp/aaris-juz67-postfix/final-check-status.json": "final-check-status.json",
+    "/tmp/aaris-juz67-postfix/final-check.log": "final-check.log",
+    "/tmp/aaris-juz67-postfix/final-check-retry-status.json": "final-check-retry-status.json",
+    "/tmp/aaris-juz67-postfix/final-check-retry.log": "final-check-retry.log",
+    "/tmp/aaris-juz67-final-build-v5.log": "build-content-v5.log",
+    "/tmp/aaris-juz67-postfix/final-freeze/manifest.json": "../evidence/reading-freeze.json",
+    "/tmp/aaris-juz67-postfix/final-delta-freeze/manifest.json": "../evidence/delta-reading-freeze.json",
+    "/tmp/aaris-juz67-postfix/publish-freeze/manifest.json": "../evidence/final-content-freeze.json",
+    "/tmp/aaris-juz67-postfix/serialization-and-metadata-identity.json": "../evidence/serialization-and-metadata-identity.json",
+    "/tmp/aaris-juz67-postfix/final-read-2-para6.json": "../evidence/final-read-2-para6.json"
+  }
+}
