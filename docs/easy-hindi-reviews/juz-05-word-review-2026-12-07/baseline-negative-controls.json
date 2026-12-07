@@ -1,0 +1,61 @@
+{
+  "baselineCommit": "3a61b4c8d802d2fc51a593775993b29095ec9da1",
+  "kind": "EXPECTED_FAILURE_NEGATIVE_CONTROLS",
+  "purpose": "Reproduce independently reviewed incorrect ownership on the original packaged Hindi, before applying corrections. Mechanical tests do not establish semantic correctness.",
+  "runtime": {
+    "api": 35,
+    "robolectric": "4.16.1",
+    "graphics": "NATIVE",
+    "firstFailureWidthPx": 360,
+    "remainingWidthsReached": false
+  },
+  "tests": 5,
+  "expectedFailures": 5,
+  "unexpectedErrors": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "method": "paraFiveNegativeControlDemonstrativeHasOwnTarget",
+      "ref": "4:24",
+      "hindi": "इनके",
+      "expectedWord": 15,
+      "observedWord": 13
+    },
+    {
+      "method": "paraFiveNegativeControlEveryThingHasOwnTarget",
+      "ref": "4:32",
+      "hindi": "चीज़",
+      "expectedWord": 26,
+      "observedWord": 25
+    },
+    {
+      "method": "paraFiveNegativeControlRepeatedPrayerHasOwnTarget",
+      "ref": "4:43",
+      "hindi": "नमाज़",
+      "anchor": "नमाज़ की जगह के करीब न जाओ",
+      "expectedWord": 6,
+      "observedWord": 13
+    },
+    {
+      "method": "paraFiveNegativeControlIntoOwnsHindiObjectCase",
+      "ref": "4:44",
+      "hindi": "को",
+      "anchor": "उन लोगों को",
+      "expectedWord": 3,
+      "observedWord": 4
+    },
+    {
+      "method": "paraFiveNegativeControlNominalizerDoesNotOwnDecisionNoun",
+      "ref": "4:58",
+      "word": 13,
+      "expectedHindi": "करो",
+      "observedHindi": "फैसला करो"
+    }
+  ],
+  "baselineRuntime004Sha256": "8a7c1e85e7728f95d6a677cc95dfafe7ad0929dea9eef6b54a75e1ee84ce51d3",
+  "logs": [
+    "tests/baseline-negative-controls.log",
+    "tests/baseline-negative-controls.xml"
+  ],
+  "reproduction": "The existing reverse/literal test helpers received these exact independently authored positions and Hindi fragments, with the private baseline asset directory supplied through aaris.repo. Each negative control is a separate JUnit method, so all five defects were reached. The production Java was unchanged."
+}

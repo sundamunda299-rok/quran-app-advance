@@ -344,7 +344,7 @@ public class ReaderHitTest {
                 o(2,156,6,p("बेशक हम अल्लाह", "बेशक हम")),
                 o(2,188,10,p("इस इरादे से"),p("कि जानते-बूझते", "कि"),p("खा जाओ")),
                 o(4,142,15,p("दिखावा करते हैं और", "और"),p("बहुत थोड़ा ही", "ही")),
-                o(4,142,18,p("बहुत थोड़ा ही")),
+                o(4,142,18,p("बहुत थोड़ा ही", "ही")),
                 o(4,163,17,p("और उनकी औलाद के क़बीलों")),
                 o(6,90,5,p("तो उन्हीं की राह पर")),
                 o(6,91,2,p("जैसी कद्र", "कद्र"),p("उन्होंने वैसी", "उन्होंने"),p("नहीं की", "की")),
@@ -1194,12 +1194,16 @@ public class ReaderHitTest {
     }
 
     private static int hindiFragmentStart(TextView view, String anchor, String fragment) {
+        return hindiFragmentStart(view, anchor, fragment, anchor.indexOf(fragment));
+    }
+
+    private static int hindiFragmentStart(TextView view, String anchor, String fragment, int within) {
         String text = view.getText().toString();
         int first = text.indexOf(anchor);
         assertTrue("Independent focused Hindi anchor is present: " + anchor, first >= 0);
         assertEquals("Independent focused Hindi anchor is unique", -1, text.indexOf(anchor, first + 1));
-        int within = anchor.indexOf(fragment);
-        assertTrue("Focused fragment is in the literal anchor", within >= 0);
+        assertTrue("Focused fragment is at its exact literal anchor offset",
+                within >= 0 && anchor.startsWith(fragment, within));
         return first + within;
     }
 
@@ -1686,6 +1690,121 @@ public class ReaderHitTest {
         verifyReviewedWordMeanings("juz-05-final-audit-2026-12-06", 5, 5);
     }
 
+    @Test public void paraFiveWordReviewLiteralSelectionsStayExactAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-05-word-review-2026-12-07", 5, 5);
+    }
+
+    @Test public void paraFiveWordReviewIndependentReverseTargetsAtBothWidths() throws Exception {
+        verifyReviewedReverseTargets("juz-05-word-review-2026-12-07", 5, 5);
+    }
+
+    @Test public void paraFiveWordReviewLexicalBasesStayVisibleAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-05-word-review-2026-12-07", 5, 5, "base-cases.json");
+    }
+
+    @Test public void paraFiveWordReviewContextNotesStayVisibleAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-05-word-review-2026-12-07", 5, 5);
+    }
+
+    @Test public void paraFiveWordReviewSuppliedHindiStaysNeutralAtBothWidths() throws Exception {
+        JSONArray rows = new JSONArray(Files.readString(REPO.resolve(
+                "docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/neutral-cases.json")));
+        assertTrue("Independently reviewed supplied Hindi cases are present", rows.length() > 0);
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        Pattern tokenPattern = Pattern.compile("[\\p{L}\\p{M}\\p{N}]+");
+        int checks = 0, structuralChecks = 0;
+        for (int width : new int[] {360, 510}) for (int i = 0; i < rows.length(); i++) {
+            JSONObject oracle = rows.getJSONObject(i);
+            String[] ref = oracle.getString("ref").split(":");
+            assertEquals("Independent neutral reference has surah and ayah", 2, ref.length);
+            int surah = Integer.parseInt(ref[0]), number = Integer.parseInt(ref[1]);
+            assertTrue("Neutral case belongs to Para 5", inTanzilJuzRange(5, 5, surah, number));
+            String anchor = oracle.getString("anchor"), fragment = oracle.getString("text");
+            String kind = oracle.getString("kind");
+            assertTrue("Independent neutral kind is explicit", List.of("lexical", "punctuation", "spacing").contains(kind));
+            assertFalse("Independent neutral fragment is nonempty", fragment.isEmpty());
+            assertEquals("Only spacing fixtures have a blank fragment", kind.equals("spacing"), fragment.isBlank());
+            assertEquals("Lexical fixtures contain Hindi words", kind.equals("lexical"), tokenPattern.matcher(fragment).find());
+            int within = oracle.has("fragmentOffset")
+                    ? anchor.offsetByCodePoints(0, oracle.getInt("fragmentOffset")) : anchor.indexOf(fragment);
+            assertTrue("Neutral fragment is at its independent anchor offset",
+                    within >= 0 && anchor.startsWith(fragment, within));
+            if (!oracle.has("fragmentOffset")) assertEquals("Neutral fragment is unique in its independent anchor", -1,
+                    anchor.indexOf(fragment, within + 1));
+            Ayah ayah = ayah(surah, number);
+            List<ContentStore.Word> words = words(ayah);
+            QuranText arabic = reader(ayah, words, (word, owner) -> {}, width);
+            HindiSelectionProbe selection = new HindiSelectionProbe();
+            LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words,
+                    store.clauses(surah, number), List.of(), new Appearance(), false, selection,
+                    details -> fail("Unexpected details action"));
+            assertNotNull(oracle.getString("ref"), linked);
+            TextView hindi = (TextView) privateField(linked, "translation");
+            int caseChecks = 0;
+            for (boolean expanded : new boolean[] {false, true}) for (boolean hold : new boolean[] {false, true}) {
+                linked.clearSelection();
+                if (expanded) linked.select(words.get(0), true, false);
+                int structuralStart = hindiFragmentStart(hindi, anchor, fragment, within);
+                Spanned rendered = (Spanned) hindi.getText();
+                for (ClickableSpan span : rendered.getSpans(structuralStart,
+                        structuralStart + fragment.length(), ClickableSpan.class)) {
+                    assertFalse(oracle.getString("ref") + " neutral " + kind + " has no clickable span",
+                            rendered.getSpanStart(span) < structuralStart + fragment.length()
+                                    && rendered.getSpanEnd(span) > structuralStart);
+                }
+                structuralChecks++;
+                // Punctuation is a visible target; layout-only spaces have no
+                // stable glyph box and are authenticated by exact span bounds.
+                Matcher tokens = (kind.equals("lexical") ? tokenPattern : Pattern.compile("\\S+")).matcher(fragment);
+                while (tokens.find()) {
+                    linked.clearSelection();
+                    if (expanded) linked.select(words.get(0), true, false);
+                    int fragmentStart = hindiFragmentStart(hindi, anchor, fragment, within);
+                    int start = fragmentStart + tokens.start();
+                    int spec = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY);
+                    hindi.measure(spec, MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+                    hindi.layout(0, 0, hindi.getMeasuredWidth(), hindi.getMeasuredHeight());
+                    Layout layout = hindi.getLayout();
+                    int line = layout.getLineForOffset(start);
+                    int end = Math.min(fragmentStart + tokens.end(), layout.getLineVisibleEnd(line));
+                    float right = layout.getLineForOffset(end) == line
+                            ? layout.getPrimaryHorizontal(end) : layout.getLineRight(line);
+                    float x = (layout.getPrimaryHorizontal(start) + right) / 2f + hindi.getTotalPaddingLeft();
+                    float y = (layout.getLineTop(line) + layout.getLineBottom(line)) / 2f + hindi.getTotalPaddingTop();
+                    Object beforeWord = privateField(linked, "selectedWord");
+                    Set<Integer> beforePaint = selectedHindiCharacters(linked);
+                    int beforeCallbacks = selection.callbacks;
+                    long time = SystemClock.uptimeMillis();
+                    MotionEvent down = MotionEvent.obtain(time, time, MotionEvent.ACTION_DOWN, x, y, 0);
+                    hindi.dispatchTouchEvent(down);
+                    down.recycle();
+                    if (hold) org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(
+                            java.time.Duration.ofMillis(android.view.ViewConfiguration.getLongPressTimeout()
+                                    + android.view.ViewConfiguration.getTapTimeout() + 25L));
+                    MotionEvent up = MotionEvent.obtain(time, hold ? SystemClock.uptimeMillis() : time + 35,
+                            MotionEvent.ACTION_UP, x, y, 0);
+                    hindi.dispatchTouchEvent(up);
+                    up.recycle();
+                    String label = oracle.getString("ref") + " reviewed supplied " + tokens.group()
+                            + " at " + width + " expanded=" + expanded + " hold=" + hold;
+                    assertEquals(label + " has no callback", beforeCallbacks, selection.callbacks);
+                    assertSame(label + " preserves selection", beforeWord, privateField(linked, "selectedWord"));
+                    assertEquals(label + " preserves painted selection", beforePaint, selectedHindiCharacters(linked));
+                    assertEquals(label + " cannot pin a word", false, privateField(linked, "pinned"));
+                    checks++;
+                    caseChecks++;
+                }
+            }
+            assertEquals("Every visible neutral case exercises real gestures; spaces use structural checks",
+                    !kind.equals("spacing"), caseChecks > 0);
+            linked.clearSelection();
+        }
+        System.out.printf("Independent Para 5 supplied Hindi: %d cases, %d exact span checks, %d fresh visible token/punctuation tap/hold checks at both widths and layouts%n",
+                rows.length(), structuralChecks, checks);
+        verifyNeutralHindiTouches(new int[][] {{4, 24, 147}}, "Para 5");
+    }
+
     @Test public void paraFiveConditionalParticleKeepsIndependentReverseOwnerAndSharedVerb() throws Exception {
         // وَإِذَا owns the Hindi conditional pair; أَنْ introduces the second
         // judging action. These Arabic positions are independent of the arrays.
@@ -1693,7 +1812,7 @@ public class ReaderHitTest {
         verifyParaThreeFourReverseCase(4, 58, 14, "इंसाफ़ से फैसला करो", "फैसला करो");
         for (int width : new int[] {360, 510}) verifyLiteralPhrases(List.of(
                 o(4,58,9,p("और जब लोगों", "और जब"),p("तो इंसाफ़ से", "तो")),
-                o(4,58,13,p("इंसाफ़ से फैसला करो", "फैसला करो")),
+                o(4,58,13,p("इंसाफ़ से फैसला करो", "करो")),
                 o(4,58,14,p("इंसाफ़ से फैसला करो", "फैसला करो"))
         ), width);
     }
@@ -3276,7 +3395,7 @@ public class ReaderHitTest {
                     }
                     // Test each Arabic identity both from a clear reader and from a
                     // different selected word with its reading clause already expanded.
-                    for (boolean expandedStart : juzEightToTen ? new boolean[]{false, true} : new boolean[]{false}) {
+                    for (boolean expandedStart : fifthJuzOnly || juzEightToTen ? new boolean[]{false, true} : new boolean[]{false}) {
                         if (expandedStart) {
                             ContentStore.Word seed = words.get((index + 1) % words.size());
                             assertNotSame("Expanded start uses another Arabic word", word, seed);
@@ -3346,11 +3465,11 @@ public class ReaderHitTest {
         if (secondJuzOnly) assertEquals("Linked Hindi words in the second juz", 5547, hindiTouches);
         if (thirdJuzOnly) assertEquals("Linked Hindi words in the third juz", 5715, hindiTouches);
         if (fourthJuzOnly) assertEquals("Linked Hindi words in the fourth juz", 5552, hindiTouches);
-        // The 1.3.29 reread has 5,469 lexical runs within segments,
-        // including 40 neutral runs that should never select an Arabic word.
-        // The December 7 para 5–10 reread split joined relative/preposition
-        // fragments and neutralized supplied connectors without changing prose.
-        if (fifthJuzOnly) assertEquals("Linked Hindi words in the fifth juz", 5430, hindiTouches);
+        // The Para 5 word review has 5,474 lexical runs within segments:
+        // 5,435 linked runs and 39 deliberately supplied neutral runs. The
+        // exact delta records the two pronoun repairs, supplied connectives,
+        // repeated predicate, and four resumed relative-pronoun fragments.
+        if (fifthJuzOnly) assertEquals("Linked Hindi words in the fifth juz", 5435, hindiTouches);
         if (sixthJuzOnly) assertEquals("Linked Hindi words in the sixth juz", 5434, hindiTouches);
         // Every lexical span in the seventh juz has an individually selectable owner.
         if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6084, hindiTouches);
@@ -3373,7 +3492,7 @@ public class ReaderHitTest {
         System.out.printf("Native Android reader at %d px checked %,d ayahs, %,d exact Arabic body touch targets, %,d opening touch targets, %,d Hindi touch targets, and %d group member meanings%n",
                 width, ayahCount, bodyCount, openingCount, hindiTouches, localGroupNotes);
         if (exhaustiveHindi || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || juzEightToTen) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
-        if (juzEightToTen) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (fifthJuzOnly || juzEightToTen) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
     }
 
     private void verifyParaThreeFourReverseCase(int surah, int number, int position,

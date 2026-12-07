@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="858.098" tests="137" errors="0" skipped="0" failures="1">
+  <properties>
+    <property name="http.proxyHost" value="127.0.0.1"/>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/workspace/scratch/2e12c1217ea4/native/target/test-classes:/workspace/scratch/2e12c1217ea4/native/target/classes:/workspace/scratch/2e12c1217ea4/test-tools/m2/junit/junit/4.13.2/junit-4.13.2.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/ow2/asm/asm/9.8/asm-9.8.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/javax/inject/javax.inject/1/javax.inject-1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/workspace/scratch/2e12c1217ea4/native/libs/monitor.jar:/workspace/scratch/2e12c1217ea4/native/libs/idling.jar:"/>
+    <property name="https.proxyPort" value="44043"/>
+    <property name="java.vm.vendor" value="Debian"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://tracker.debian.org/openjdk-21"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/usr/lib/jvm/java-21-openjdk-amd64/lib"/>
+    <property name="sun.java.command" value="/workspace/scratch/2e12c1217ea4/native/target/surefire/surefirebooter-20261207113915552_3.jar /workspace/scratch/2e12c1217ea4/native/target/surefire 2026-12-07T11-39-15_468-jvmRun1 surefire-20261207113915552_1tmp surefire_0-20261207113915552_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="ReaderHitTest"/>
+    <property name="surefire.test.class.path" value="/workspace/scratch/2e12c1217ea4/native/target/test-classes:/workspace/scratch/2e12c1217ea4/native/target/classes:/workspace/scratch/2e12c1217ea4/test-tools/m2/junit/junit/4.13.2/junit-4.13.2.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/ow2/asm/asm/9.8/asm-9.8.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/javax/inject/javax.inject/1/javax.inject-1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/workspace/scratch/2e12c1217ea4/test-tools/m2/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/workspace/scratch/2e12c1217ea4/native/libs/monitor.jar:/workspace/scratch/2e12c1217ea4/native/libs/idling.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/home/agent"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="/usr/lib/jvm/java-21-openjdk-amd64"/>
+    <property name="https.proxyHost" value="127.0.0.1"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/workspace/scratch/2e12c1217ea4/native"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/workspace/scratch/2e12c1217ea4/native/target/surefire/surefirebooter-20261207113915552_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.13.1+2-1-deb13u1-Debian"/>
+    <property name="user.name" value="agent"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.18.64"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="aaris.repo" value="/workspace/scratch/2e12c1217ea4/quran-app-advance"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="robolectric.dependency.dir" value="/workspace/scratch/2e12c1217ea4/native/sdk"/>
+    <property name="localRepository" value="/workspace/scratch/2e12c1217ea4/test-tools/m2"/>
+    <property name="java.vendor.url.bug" value="https://bugs.debian.org/openjdk-21"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="21.0.13.1"/>
+    <property name="user.dir" value="/workspace/scratch/2e12c1217ea4/native"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="robolectric.dependency.repo.url" value="https://repo.maven.apache.org/maven2"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Debian"/>
+    <property name="java.vm.version" value="21.0.13.1+2-1-deb13u1-Debian"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="/workspace/scratch/2e12c1217ea4/test-tools/m2"/>
+    <property name="java.class.version" value="65.0"/>
+    <property name="http.proxyPort" value="44043"/>
+  </properties>
+  <testcase name="lastTwoParasReverseOwnersAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="55.758">
+    <system-out><![CDATA[Independent Juz29–30 reverse fixtures at 360 px: 3053 cases, 13084 fresh tap/hold checks in both layouts
+Independent Juz29–30 reverse fixtures at 510 px: 3053 cases, 13084 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzElevenAndTwelveWord" classname="com.aaris.quran.ReaderHitTest" time="20.347">
+    <system-out><![CDATA[Native Android reader at 360 px checked 151 ayahs, 2,657 exact Arabic body touch targets, 8 opening touch targets, 5,848 Hindi touch targets, and 176 group member meanings
+Native Android reader at 360 px checked 170 ayahs, 2,693 exact Arabic body touch targets, 4 opening touch targets, 5,850 Hindi touch targets, and 169 group member meanings
+Native Android reader at 510 px checked 151 ayahs, 2,657 exact Arabic body touch targets, 8 opening touch targets, 5,848 Hindi touch targets, and 176 group member meanings
+Native Android reader at 510 px checked 170 ayahs, 2,693 exact Arabic body touch targets, 4 opening touch targets, 5,850 Hindi touch targets, and 169 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="revisedParaThreeAndFourPhrases" classname="com.aaris.quran.ReaderHitTest" time="1.048">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 5
+]]></system-out>
+  </testcase>
+  <testcase name="regressionTapsForJuzSeventeenThroughTwenty" classname="com.aaris.quran.ReaderHitTest" time="32.59">
+    <system-out><![CDATA[Native Android reader at 360 px checked 902 ayahs, 10,249 exact Arabic body touch targets, 36 opening touch targets, 21,485 Hindi touch targets, and 159 group member meanings
+Native Android reader at 510 px checked 902 ayahs, 10,249 exact Arabic body touch targets, 36 opening touch targets, 21,485 Hindi touch targets, and 159 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="juzFourReviewedBaseMeaningsStayVisibleOnTheirExactWords" classname="com.aaris.quran.ReaderHitTest" time="1.102">
+    <system-out><![CDATA[Independent Para 4 base and context examples checked: 11
+]]></system-out>
+  </testcase>
+  <testcase name="paraFiveWordReviewSuppliedHindiStaysNeutralAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="3.092">
+    <system-out><![CDATA[Independent Para 5 supplied Hindi: 37 cases, 296 exact span checks, 320 fresh visible token/punctuation tap/hold checks at both widths and layouts
+Para 5 neutral words and punctuation: 320 tap/hold checks at both widths and layouts, 58 ayah/width combinations
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyOneAndTwentyTwoSelectReviewedHindiWords" classname="com.aaris.quran.ReaderHitTest" time="0.955">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 11
+]]></system-out>
+  </testcase>
+  <testcase name="paraThreeFourFinalLexicalBasesStayVisibleAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.181">
+    <system-out><![CDATA[Independent visible base cases at both widths: 22
+]]></system-out>
+  </testcase>
+  <testcase name="paraThreeFourFinalLiteralSelectionsStayExactAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.979">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 24
+Independent literal phrase oracles at 510 px checked: 24
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyFiveAndSixHindiTouchScopeKeepsBothBoundaries" classname="com.aaris.quran.ReaderHitTest" time="0.124"/>
+  <testcase name="juzFiveAdjacentHindiPartsAndHoldKeepExactTargets" classname="com.aaris.quran.ReaderHitTest" time="0.9"/>
+  <testcase name="juzTwentyToThirtyKeepsCompleteHindiMeanings" classname="com.aaris.quran.ReaderHitTest" time="1.276">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 53
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzSixWord" classname="com.aaris.quran.ReaderHitTest" time="15.406">
+    <system-out><![CDATA[Native Android reader at 510 px checked 110 ayahs, 2,503 exact Arabic body touch targets, 4 opening touch targets, 5,434 Hindi touch targets, and 1 group member meanings
+Native Android reader at 360 px checked 110 ayahs, 2,503 exact Arabic body touch targets, 4 opening touch targets, 5,434 Hindi touch targets, and 1 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="reviewedHindiDetailsAndRecallShareAuthoredMeaningsAndScopedSources" classname="com.aaris.quran.ReaderHitTest" time="2.619">
+    <system-out><![CDATA[Verified 5,101 authored Hindi word meanings, 28 explicitly scoped Hindi source phrases, source typo preservation, and 2:181 details without shifted identities.
+]]></system-out>
+  </testcase>
+  <testcase name="paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords" classname="com.aaris.quran.ReaderHitTest" time="1.196">
+    <system-out><![CDATA[Independent Para 1/2 reverse targets: 12 literal repairs, 96 real taps/holds at both widths and layouts, with shared owners retained.
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapAndLinkedSpansForEveryJuzOneWordAtNarrowWidth" classname="com.aaris.quran.ReaderHitTest" time="6.431">
+    <system-out><![CDATA[Native Android reader at 360 px checked 148 ayahs, 2,522 exact Arabic body touch targets, 4 opening touch targets, 5,445 Hindi touch targets, and 163 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="surahSajdahKeepsNaturalIsmeinWithSeparateReverseTapTargets" classname="com.aaris.quran.ReaderHitTest" time="0.889">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 2
+]]></system-out>
+  </testcase>
+  <testcase name="juzFiveRoutingKeepsNeighboringRangesUnchanged" classname="com.aaris.quran.ReaderHitTest" time="0.118"/>
+  <testcase name="productionTapsForEveryJuzEightWord" classname="com.aaris.quran.ReaderHitTest" time="15.1">
+    <system-out><![CDATA[Native Android reader at 360 px checked 142 ayahs, 2,566 exact Arabic body touch targets, 4 opening touch targets, 5,686 Hindi touch targets, and 4 group member meanings
+All 5,686 Hindi targets also passed expanded-clause taps at 360 px
+All 2,570 Arabic targets also passed taps from a different selected word at 360 px
+Native Android reader at 510 px checked 142 ayahs, 2,566 exact Arabic body touch targets, 4 opening touch targets, 5,686 Hindi touch targets, and 4 group member meanings
+All 5,686 Hindi targets also passed expanded-clause taps at 510 px
+All 2,570 Arabic targets also passed taps from a different selected word at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="reviewedJuzSixLiteralTargetsKeepCompleteContext" classname="com.aaris.quran.ReaderHitTest" time="1.509">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 118
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentySevenAndEightHindiTouchScopeKeepsBothBoundaries" classname="com.aaris.quran.ReaderHitTest" time="0.146"/>
+  <testcase name="productionTapsForEveryJuzNineteenWord" classname="com.aaris.quran.ReaderHitTest" time="11.248">
+    <system-out><![CDATA[Starting para 19 at 360 px: 25:21 through 27:55
+Native Android reader at 360 px checked 339 ayahs, 2,611 exact Arabic body touch targets, 8 opening touch targets, 5,608 Hindi touch targets, and 31 group member meanings
+All 5,608 Hindi targets also passed expanded-clause taps at 360 px
+Starting para 19 at 510 px: 25:21 through 27:55
+Native Android reader at 510 px checked 339 ayahs, 2,611 exact Arabic body touch targets, 8 opening touch targets, 5,608 Hindi touch targets, and 31 group member meanings
+All 5,608 Hindi targets also passed expanded-clause taps at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzFifteenAndSixteenWord" classname="com.aaris.quran.ReaderHitTest" time="18.46">
+    <system-out><![CDATA[Native Android reader at 360 px checked 185 ayahs, 2,684 exact Arabic body touch targets, 8 opening touch targets, 5,734 Hindi touch targets, and 30 group member meanings
+Native Android reader at 360 px checked 269 ayahs, 2,747 exact Arabic body touch targets, 8 opening touch targets, 5,882 Hindi touch targets, and 42 group member meanings
+Native Android reader at 510 px checked 185 ayahs, 2,684 exact Arabic body touch targets, 8 opening touch targets, 5,734 Hindi touch targets, and 30 group member meanings
+Native Android reader at 510 px checked 269 ayahs, 2,747 exact Arabic body touch targets, 8 opening touch targets, 5,882 Hindi touch targets, and 42 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="paraFiveWordReviewLiteralSelectionsStayExactAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="3.556">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 204
+Independent literal phrase oracles at 510 px checked: 204
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixAndSevenFinalLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.239">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 27
+Independent literal phrase oracles at 510 px checked: 27
+]]></system-out>
+  </testcase>
+  <testcase name="paraFiveFinalLiteralSelectionsStayExactAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.668">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 105
+Independent literal phrase oracles at 510 px checked: 105
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapAndLinkedSpansForEveryJuzTwentyToThirtyWordAtNarrowWidth" classname="com.aaris.quran.ReaderHitTest" time="12.366">
+    <system-out><![CDATA[Native Android reader at 360 px checked 3,022 ayahs, 28,317 exact Arabic body touch targets, 348 opening touch targets, 0 Hindi touch targets, and 306 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="reviewedBaseMeaningsAndOriginalNotesStayVisible" classname="com.aaris.quran.ReaderHitTest" time="1.039">
+    <system-out><![CDATA[Independent contextual note/base oracles checked: 20
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyFiveAndSixOpeningBismillahKeepsFourExactWordMeanings" classname="com.aaris.quran.ReaderHitTest" time="1.324">
+    <system-out><![CDATA[Independent Bismillah checks: 10 surah openings, 40 width/layout instances, 160 Arabic taps, 680 fresh Hindi tap/hold checks, 160 shared jo/hai checks; both widths and both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="paraThreeFourSharedAddresseeIncludesBothGroups" classname="com.aaris.quran.ReaderHitTest" time="2.523">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 1
+Independent literal phrase oracles at 510 px checked: 1
+]]></system-out>
+  </testcase>
+  <testcase name="finalGlyphOfFirstFatihaWordSelectsTheWordAndWhitespaceDoesNot" classname="com.aaris.quran.ReaderHitTest" time="0.021"/>
+  <testcase name="productionTapAndLinkedSpansForEveryJuzTenToTwentyBodyAndOpeningWord" classname="com.aaris.quran.ReaderHitTest" time="11.338">
+    <system-out><![CDATA[Native Android reader at 510 px checked 2,185 ayahs, 28,532 exact Arabic body touch targets, 80 opening touch targets, 0 Hindi touch targets, and 730 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="reviewedParaOneAndTwoWordBoundariesAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.025">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 35
+Independent literal phrase oracles at 510 px checked: 35
+]]></system-out>
+  </testcase>
+  <testcase name="paraFiveConditionalParticleKeepsIndependentReverseOwnerAndSharedVerb" classname="com.aaris.quran.ReaderHitTest" time="3.357">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 3
+Independent literal phrase oracles at 510 px checked: 3
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapAndLinkedSpansForEveryJuzTwentyToThirtyBodyAndOpeningWord" classname="com.aaris.quran.ReaderHitTest" time="12.644">
+    <system-out><![CDATA[Native Android reader at 510 px checked 3,022 ayahs, 28,317 exact Arabic body touch targets, 348 opening touch targets, 0 Hindi touch targets, and 306 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="paraThreeFourInsertedConjunctionRemainsNeutral" classname="com.aaris.quran.ReaderHitTest" time="6.624">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 5
+Independent literal phrase oracles at 510 px checked: 5
+]]></system-out>
+  </testcase>
+  <testcase name="firstTenParasFollowupPhrasesHighlightOnlyTheirMeaning" classname="com.aaris.quran.ReaderHitTest" time="1.036">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 12
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzTenWord" classname="com.aaris.quran.ReaderHitTest" time="13.457">
+    <system-out><![CDATA[Native Android reader at 360 px checked 127 ayahs, 2,389 exact Arabic body touch targets, 0 opening touch targets, 5,369 Hindi touch targets, and 65 group member meanings
+All 5,369 Hindi targets also passed expanded-clause taps at 360 px
+All 2,389 Arabic targets also passed taps from a different selected word at 360 px
+Native Android reader at 510 px checked 127 ayahs, 2,389 exact Arabic body touch targets, 0 opening touch targets, 5,369 Hindi touch targets, and 65 group member meanings
+All 5,369 Hindi targets also passed expanded-clause taps at 510 px
+All 2,389 Arabic targets also passed taps from a different selected word at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentySevenAndEightReviewedWordMeaningsAreVisibleAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="11.042">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 941
+]]></system-out>
+  </testcase>
+  <testcase name="juzThreeAdjacentHindiPartsAndHoldKeepExactTargets" classname="com.aaris.quran.ReaderHitTest" time="0.908"/>
+  <testcase name="paraFiveFinalIndependentReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.923">
+    <system-out><![CDATA[Independent Juz5–5 reverse fixtures at 360 px: 82 cases, 604 fresh tap/hold checks in both layouts
+Independent Juz5–5 reverse fixtures at 510 px: 82 cases, 604 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords" classname="com.aaris.quran.ReaderHitTest" time="1.103">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 33
+]]></system-out>
+  </testcase>
+  <testcase name="reviewedJuzFourLiteralTargetsKeepCompleteContext" classname="com.aaris.quran.ReaderHitTest" time="2.366">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 85
+Independent literal phrase oracles at 510 px checked: 85
+]]></system-out>
+  </testcase>
+  <testcase name="paraFiveWordReviewContextNotesStayVisibleAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.493">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 99
+]]></system-out>
+  </testcase>
+  <testcase name="paraFiveAdditiveParticleKeepsItsOwnArabicConjunction" classname="com.aaris.quran.ReaderHitTest" time="6.09">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 2
+Independent literal phrase oracles at 510 px checked: 2
+]]></system-out>
+  </testcase>
+  <testcase name="reviewedOpeningBismillahKeepsFourExactWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.083">
+    <system-out><![CDATA[Independent Bismillah checks: 5 surah openings, 20 width/layout instances, 80 Arabic taps, 340 fresh Hindi tap/hold checks, 80 shared jo/hai checks; both widths and both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzSevenSelectsPreciseHindiPhrases" classname="com.aaris.quran.ReaderHitTest" time="0.929">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 20
+]]></system-out>
+  </testcase>
+  <testcase name="juzTenSelectsPreciseHindiPhrases" classname="com.aaris.quran.ReaderHitTest" time="0.975">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 26
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyFiveAndSixReviewedBaseMeaningsAreVisibleAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="4.086">
+    <system-out><![CDATA[Independent visible base cases at both widths: 310
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzThirtyWord" classname="com.aaris.quran.ReaderHitTest" time="9.066">
+    <system-out><![CDATA[Starting para 30 at 360 px: 78:1 through 114:6
+Native Android reader at 360 px checked 564 ayahs, 2,308 exact Arabic body touch targets, 148 opening touch targets, 5,627 Hindi touch targets, and 0 group member meanings
+All 5,627 Hindi targets also passed expanded-clause taps at 360 px
+Starting para 30 at 510 px: 78:1 through 114:6
+Native Android reader at 510 px checked 564 ayahs, 2,308 exact Arabic body touch targets, 148 opening touch targets, 5,627 Hindi touch targets, and 0 group member meanings
+All 5,627 Hindi targets also passed expanded-clause taps at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentySevenAndEightReviewedLiteralTargetsStayExactAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="21.546">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 1784
+Independent literal phrase oracles at 510 px checked: 1784
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzTwoWord" classname="com.aaris.quran.ReaderHitTest" time="16.473">
+    <system-out><![CDATA[Native Android reader at 510 px checked 111 ayahs, 2,579 exact Arabic body touch targets, 0 opening touch targets, 5,547 Hindi touch targets, and 131 group member meanings
+Native Android reader at 360 px checked 111 ayahs, 2,579 exact Arabic body touch targets, 0 opening touch targets, 5,547 Hindi touch targets, and 131 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="juzElevenAndTwelveSelectPreciseHindiPhrases" classname="com.aaris.quran.ReaderHitTest" time="0.943">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 17
+]]></system-out>
+  </testcase>
+  <testcase name="sharedExactFragmentsKeepArabicMeaningNotesAndHindiReverseTarget" classname="com.aaris.quran.ReaderHitTest" time="0.022"/>
+  <testcase name="productionTapsForEveryJuzTwentyOneAndTwentyTwoWord" classname="com.aaris.quran.ReaderHitTest" time="18.47">
+    <system-out><![CDATA[Native Android reader at 360 px checked 178 ayahs, 2,582 exact Arabic body touch targets, 16 opening touch targets, 5,452 Hindi touch targets, and 6 group member meanings
+Native Android reader at 360 px checked 169 ayahs, 2,638 exact Arabic body touch targets, 12 opening touch targets, 5,510 Hindi touch targets, and 4 group member meanings
+Native Android reader at 510 px checked 178 ayahs, 2,582 exact Arabic body touch targets, 16 opening touch targets, 5,452 Hindi touch targets, and 6 group member meanings
+Native Android reader at 510 px checked 169 ayahs, 2,638 exact Arabic body touch targets, 12 opening touch targets, 5,510 Hindi touch targets, and 4 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="paraThreeFourContextNotesExplainSharedAndLiteralMeanings" classname="com.aaris.quran.ReaderHitTest" time="1.329">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 18
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyOneAndTwentyTwoUsePreciseHindiTouchesWithinTanzilBoundaries" classname="com.aaris.quran.ReaderHitTest" time="0.08"/>
+  <testcase name="juzSixShortHindiWordTapAndHoldKeepExactTargets" classname="com.aaris.quran.ReaderHitTest" time="1.084"/>
+  <testcase name="juzEightToTenRereadPrimaryOwnersFollowTheirOwnWords" classname="com.aaris.quran.ReaderHitTest" time="26.435"/>
+  <testcase name="paraThreeFourAllNeutralTokensIgnoreTapsAndHolds" classname="com.aaris.quran.ReaderHitTest" time="1.958">
+    <system-out><![CDATA[Para 3/4 neutral words and punctuation: 952 tap/hold checks at both widths and layouts, 136 ayah/width combinations
+]]></system-out>
+  </testcase>
+  <testcase name="juzNineSelectsPreciseHindiPhrases" classname="com.aaris.quran.ReaderHitTest" time="1.039">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 35
+]]></system-out>
+  </testcase>
+  <testcase name="arabicMemberNotesSurviveHindiSelectionAndKeepTheGroupNote" classname="com.aaris.quran.ReaderHitTest" time="0.016"/>
+  <testcase name="juzTwentySevenAndEightIndependentHindiReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="23.593">
+    <system-out><![CDATA[Independent Juz27–28 reverse fixtures at 360 px: 1421 cases, 6632 fresh tap/hold checks in both layouts
+Independent Juz27–28 reverse fixtures at 510 px: 1421 cases, 6632 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="paraFiveHijrahWordingKeepsItsOwnArabicVerbs" classname="com.aaris.quran.ReaderHitTest" time="3.91">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 3
+Independent literal phrase oracles at 510 px checked: 3
+]]></system-out>
+  </testcase>
+  <testcase name="juzFiveToTenRereadSuppliedWordsRemainNeutral" classname="com.aaris.quran.ReaderHitTest" time="6.761">
+    <system-out><![CDATA[Independent para 5–10 neutral fixtures at both widths/layouts, tap and hold: 8
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightToTenSuppliedContextAndPunctuationDoNotSelectNeighbors" classname="com.aaris.quran.ReaderHitTest" time="1.064">
+    <system-out><![CDATA[Para 8/9/10 neutral words and punctuation: 160 tap/hold checks at both widths and layouts, 26 ayah/width combinations
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapAndLinkedSpansForEveryJuzOneWord" classname="com.aaris.quran.ReaderHitTest" time="7.331">
+    <system-out><![CDATA[Native Android reader at 510 px checked 148 ayahs, 2,522 exact Arabic body touch targets, 4 opening touch targets, 5,445 Hindi touch targets, and 163 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="surahSajdahGroupedArabicMemberShowsOnlyItsOwnMeaningAndUnderline" classname="com.aaris.quran.ReaderHitTest" time="0.865"/>
+  <testcase name="reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings" classname="com.aaris.quran.ReaderHitTest" time="1.424">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 74
+]]></system-out>
+  </testcase>
+  <testcase name="openingBismillahAndAyahBodyKeepTheirExactIdentities" classname="com.aaris.quran.ReaderHitTest" time="0.027"/>
+  <testcase name="reviewedJuzTwoPhrasesSelectTheirHindiWords" classname="com.aaris.quran.ReaderHitTest" time="1.031">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 17
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyThreeAndFourReviewedWordMeaningsAreVisibleAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.691">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 83
+]]></system-out>
+  </testcase>
+  <testcase name="surahLuqmanKeepsNaturalIsmeinWithSeparateReverseTapTargets" classname="com.aaris.quran.ReaderHitTest" time="0.982">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 2
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts" classname="com.aaris.quran.ReaderHitTest" time="1.212">
+    <system-out><![CDATA[Independent Juz6–7 reverse fixtures at 360 px: 21 cases, 124 fresh tap/hold checks in both layouts
+Independent Juz6–7 reverse fixtures at 510 px: 21 cases, 124 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzFiveToTenRereadIndependentReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="3.815">
+    <system-out><![CDATA[Independent Juz5–10 reverse fixtures at 360 px: 218 cases, 1328 fresh tap/hold checks in both layouts
+Independent Juz5–10 reverse fixtures at 510 px: 218 cases, 1328 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyThreeShortHindiTapAndHoldKeepExactTarget" classname="com.aaris.quran.ReaderHitTest" time="0.9"/>
+  <testcase name="juzEightToTenOpeningWordsKeepTheirOwnIdentities" classname="com.aaris.quran.ReaderHitTest" time="1.019">
+    <system-out><![CDATA[Independent Bismillah checks: 2 surah openings, 8 width/layout instances, 32 Arabic taps, 136 fresh Hindi tap/hold checks, 32 shared jo/hai checks; both widths and both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixReviewedBaseMeaningsAndNotesStayVisible" classname="com.aaris.quran.ReaderHitTest" time="0.851">
+    <system-out><![CDATA[Independent Para 6 base and context examples checked: 6
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzFiveWord" classname="com.aaris.quran.ReaderHitTest" time="15.072">
+    <system-out><![CDATA[Native Android reader at 510 px checked 124 ayahs, 2,579 exact Arabic body touch targets, 0 opening touch targets, 5,435 Hindi touch targets, and 103 group member meanings
+All 5,435 Hindi targets also passed expanded-clause taps at 510 px
+All 2,579 Arabic targets also passed taps from a different selected word at 510 px
+Native Android reader at 360 px checked 124 ayahs, 2,579 exact Arabic body touch targets, 0 opening touch targets, 5,435 Hindi touch targets, and 103 group member meanings
+All 5,435 Hindi targets also passed expanded-clause taps at 360 px
+All 2,579 Arabic targets also passed taps from a different selected word at 360 px
+]]></system-out>
+  </testcase>
+  <testcase name="juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas" classname="com.aaris.quran.ReaderHitTest" time="0.128"/>
+  <testcase name="paraFiveFinalContextNotesExplainMorphologyAndPronouns" classname="com.aaris.quran.ReaderHitTest" time="1.033">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 29
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzTwentyWord" classname="com.aaris.quran.ReaderHitTest" time="10.836">
+    <system-out><![CDATA[Starting para 20 at 360 px: 27:56 through 29:45
+Native Android reader at 360 px checked 171 ayahs, 2,554 exact Arabic body touch targets, 8 opening touch targets, 5,328 Hindi touch targets, and 44 group member meanings
+All 5,328 Hindi targets also passed expanded-clause taps at 360 px
+Starting para 20 at 510 px: 27:56 through 29:45
+Native Android reader at 510 px checked 171 ayahs, 2,554 exact Arabic body touch targets, 8 opening touch targets, 5,328 Hindi touch targets, and 44 group member meanings
+All 5,328 Hindi targets also passed expanded-clause taps at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzTwentyFiveWord" classname="com.aaris.quran.ReaderHitTest" time="10.51">
+    <system-out><![CDATA[Starting para 25 at 360 px: 41:47 through 45:37
+Native Android reader at 360 px checked 246 ayahs, 2,668 exact Arabic body touch targets, 16 opening touch targets, 5,737 Hindi touch targets, and 64 group member meanings
+All 5,737 Hindi targets also passed expanded-clause taps at 360 px
+Starting para 25 at 510 px: 41:47 through 45:37
+Native Android reader at 510 px checked 246 ayahs, 2,668 exact Arabic body touch targets, 16 opening touch targets, 5,737 Hindi touch targets, and 64 group member meanings
+All 5,737 Hindi targets also passed expanded-clause taps at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyFiveAndSixReviewedWordMeaningsAreVisibleAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="3.102">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 188
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzThirteenAndFourteenWord" classname="com.aaris.quran.ReaderHitTest" time="16.027">
+    <system-out><![CDATA[Native Android reader at 360 px checked 154 ayahs, 2,614 exact Arabic body touch targets, 8 opening touch targets, 5,747 Hindi touch targets, and 51 group member meanings
+Native Android reader at 360 px checked 227 ayahs, 2,499 exact Arabic body touch targets, 8 opening touch targets, 5,621 Hindi touch targets, and 38 group member meanings
+Native Android reader at 510 px checked 154 ayahs, 2,614 exact Arabic body touch targets, 8 opening touch targets, 5,747 Hindi touch targets, and 51 group member meanings
+Native Android reader at 510 px checked 227 ayahs, 2,499 exact Arabic body touch targets, 8 opening touch targets, 5,621 Hindi touch targets, and 38 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="paraThreeAndFourCloseClearsBothScriptsAndAllowsReselection" classname="com.aaris.quran.ReaderHitTest" time="0.889"/>
+  <testcase name="juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords" classname="com.aaris.quran.ReaderHitTest" time="0.908">
+    <system-out><![CDATA[Independent Para 3 base and context examples checked: 5
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzThreeWord" classname="com.aaris.quran.ReaderHitTest" time="16.02">
+    <system-out><![CDATA[Native Android reader at 510 px checked 126 ayahs, 2,622 exact Arabic body touch targets, 4 opening touch targets, 5,715 Hindi touch targets, and 11 group member meanings
+All 5,715 Hindi targets also passed expanded-clause taps at 510 px
+Native Android reader at 360 px checked 126 ayahs, 2,622 exact Arabic body touch targets, 4 opening touch targets, 5,715 Hindi touch targets, and 11 group member meanings
+All 5,715 Hindi targets also passed expanded-clause taps at 360 px
+]]></system-out>
+  </testcase>
+  <testcase name="paraFiveWordReviewLexicalBasesStayVisibleAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.941">
+    <system-out><![CDATA[Independent visible base cases at both widths: 14
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyFiveAndSixReviewedLiteralTargetsStayExactAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="10.849">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 804
+Independent literal phrase oracles at 510 px checked: 804
+]]></system-out>
+  </testcase>
+  <testcase name="lastTwoParasOpeningBismillahAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.529">
+    <system-out><![CDATA[Independent Bismillah checks: 48 surah openings, 192 width/layout instances, 768 Arabic taps, 3264 fresh Hindi tap/hold checks, 768 shared jo/hai checks; both widths and both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentySevenAndTwentyEightBidirectionalWordTaps" classname="com.aaris.quran.ReaderHitTest" time="25.359">
+    <system-out><![CDATA[Starting para 27 at 360 px: 51:31 through 57:29
+Native Android reader at 360 px checked 399 ayahs, 2,528 exact Arabic body touch targets, 24 opening touch targets, 5,758 Hindi touch targets, and 0 group member meanings
+All 5,758 Hindi targets also passed expanded-clause taps at 360 px
+Starting para 27 at 510 px: 51:31 through 57:29
+Native Android reader at 510 px checked 399 ayahs, 2,528 exact Arabic body touch targets, 24 opening touch targets, 5,758 Hindi touch targets, and 0 group member meanings
+All 5,758 Hindi targets also passed expanded-clause taps at 510 px
+Starting para 28 at 360 px: 58:1 through 66:12
+Native Android reader at 360 px checked 137 ayahs, 2,618 exact Arabic body touch targets, 36 opening touch targets, 5,831 Hindi touch targets, and 0 group member meanings
+All 5,831 Hindi targets also passed expanded-clause taps at 360 px
+Starting para 28 at 510 px: 58:1 through 66:12
+Native Android reader at 510 px checked 137 ayahs, 2,618 exact Arabic body touch targets, 36 opening touch targets, 5,831 Hindi touch targets, and 0 group member meanings
+All 5,831 Hindi targets also passed expanded-clause taps at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="lastTwoParasLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="31.98">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 2913
+Independent literal phrase oracles at 510 px checked: 2913
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzSevenWord" classname="com.aaris.quran.ReaderHitTest" time="13.707">
+    <system-out><![CDATA[Native Android reader at 360 px checked 149 ayahs, 2,774 exact Arabic body touch targets, 4 opening touch targets, 6,084 Hindi touch targets, and 0 group member meanings
+Native Android reader at 510 px checked 149 ayahs, 2,774 exact Arabic body touch targets, 4 opening touch targets, 6,084 Hindi touch targets, and 0 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyThreeAndFourIndependentHindiReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.837">
+    <system-out><![CDATA[Independent Juz23–24 reverse fixtures at 360 px: 2 cases, 12 fresh tap/hold checks in both layouts
+Independent Juz23–24 reverse fixtures at 510 px: 2 cases, 12 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="paraThreeFourDeathHasItsOwnPrimaryTarget" classname="com.aaris.quran.ReaderHitTest" time="1.66"/>
+  <testcase name="juzFiveToTenRereadLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.85">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 145
+Independent literal phrase oracles at 510 px checked: 145
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzTwentyThreeWord" classname="com.aaris.quran.ReaderHitTest" time="10.416">
+    <system-out><![CDATA[Starting para 23 at 360 px: 36:28 through 39:31
+Native Android reader at 360 px checked 357 ayahs, 2,628 exact Arabic body touch targets, 12 opening touch targets, 5,655 Hindi touch targets, and 63 group member meanings
+All 5,655 Hindi targets also passed expanded-clause taps at 360 px
+Starting para 23 at 510 px: 36:28 through 39:31
+Native Android reader at 510 px checked 357 ayahs, 2,628 exact Arabic body touch targets, 12 opening touch targets, 5,655 Hindi touch targets, and 63 group member meanings
+All 5,655 Hindi targets also passed expanded-clause taps at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="juzFiveToTenRereadWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.307">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 45
+]]></system-out>
+  </testcase>
+  <testcase name="surahLuqmanGroupedArabicMemberShowsOnlyItsOwnMeaningAndUnderline" classname="com.aaris.quran.ReaderHitTest" time="0.799"/>
+  <testcase name="malformedSharedOwnersAreRejectedByProductionParser" classname="com.aaris.quran.ReaderHitTest" time="0.021"/>
+  <testcase name="juzThirteenAndFourteenSelectPreciseHindiPhrases" classname="com.aaris.quran.ReaderHitTest" time="1.024">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 39
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzNineWord" classname="com.aaris.quran.ReaderHitTest" time="14.245">
+    <system-out><![CDATA[Native Android reader at 360 px checked 159 ayahs, 2,487 exact Arabic body touch targets, 4 opening touch targets, 5,505 Hindi touch targets, and 27 group member meanings
+All 5,505 Hindi targets also passed expanded-clause taps at 360 px
+All 2,491 Arabic targets also passed taps from a different selected word at 360 px
+Native Android reader at 510 px checked 159 ayahs, 2,487 exact Arabic body touch targets, 4 opening touch targets, 5,505 Hindi touch targets, and 27 group member meanings
+All 5,505 Hindi targets also passed expanded-clause taps at 510 px
+All 2,491 Arabic targets also passed taps from a different selected word at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="reviewedJuzOneLiteralTargetsKeepCompleteContext" classname="com.aaris.quran.ReaderHitTest" time="1.13">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 89
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixAndSevenFinalWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.486">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 71
+]]></system-out>
+  </testcase>
+  <testcase name="reviewedLiteralPhraseOraclesRetainEveryMeaningWord" classname="com.aaris.quran.ReaderHitTest" time="1.21">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 86
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapAndLinkedSpansForEveryJuzOneToTenBodyAndOpeningWord" classname="com.aaris.quran.ReaderHitTest" time="11.205">
+    <system-out><![CDATA[Native Android reader at 510 px checked 1,327 ayahs, 25,527 exact Arabic body touch targets, 28 opening touch targets, 0 Hindi touch targets, and 513 group member meanings
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzTwentyNineWord" classname="com.aaris.quran.ReaderHitTest" time="12.679">
+    <system-out><![CDATA[Starting para 29 at 360 px: 67:1 through 77:50
+Native Android reader at 360 px checked 431 ayahs, 2,661 exact Arabic body touch targets, 44 opening touch targets, 5,877 Hindi touch targets, and 0 group member meanings
+All 5,877 Hindi targets also passed expanded-clause taps at 360 px
+Starting para 29 at 510 px: 67:1 through 77:50
+Native Android reader at 510 px checked 431 ayahs, 2,661 exact Arabic body touch targets, 44 opening touch targets, 5,877 Hindi touch targets, and 0 group member meanings
+All 5,877 Hindi targets also passed expanded-clause taps at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentySevenAndEightOpeningBismillahKeepsFourExactWordMeanings" classname="com.aaris.quran.ReaderHitTest" time="1.61">
+    <system-out><![CDATA[Independent Bismillah checks: 15 surah openings, 60 width/layout instances, 240 Arabic taps, 1020 fresh Hindi tap/hold checks, 240 shared jo/hai checks; both widths and both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="placeholdersAndPhraseScopedSourceCannotBecomeIndividualRecallAnswers" classname="com.aaris.quran.ReaderHitTest" time="0.019"/>
+  <testcase name="productionTapsForEveryJuzFourWord" classname="com.aaris.quran.ReaderHitTest" time="15.137">
+    <system-out><![CDATA[Native Android reader at 510 px checked 131 ayahs, 2,506 exact Arabic body touch targets, 4 opening touch targets, 5,552 Hindi touch targets, and 8 group member meanings
+All 5,552 Hindi targets also passed expanded-clause taps at 510 px
+Native Android reader at 360 px checked 131 ayahs, 2,506 exact Arabic body touch targets, 4 opening touch targets, 5,552 Hindi touch targets, and 8 group member meanings
+All 5,552 Hindi targets also passed expanded-clause taps at 360 px
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyFiveAndSixIndependentHindiReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="4.591">
+    <system-out><![CDATA[Independent Juz25–26 reverse fixtures at 360 px: 242 cases, 992 fresh tap/hold checks in both layouts
+Independent Juz25–26 reverse fixtures at 510 px: 242 cases, 992 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyFiveShortHindiTapAndHoldKeepExactTarget" classname="com.aaris.quran.ReaderHitTest" time="1.031"/>
+  <testcase name="productionTapsForEveryJuzTwentySixWord" classname="com.aaris.quran.ReaderHitTest" time="12.679">
+    <system-out><![CDATA[Starting para 26 at 360 px: 46:1 through 51:30
+Native Android reader at 360 px checked 195 ayahs, 2,612 exact Arabic body touch targets, 24 opening touch targets, 5,755 Hindi touch targets, and 55 group member meanings
+All 5,755 Hindi targets also passed expanded-clause taps at 360 px
+Starting para 26 at 510 px: 46:1 through 51:30
+Native Android reader at 510 px checked 195 ayahs, 2,612 exact Arabic body touch targets, 24 opening touch targets, 5,755 Hindi touch targets, and 55 group member meanings
+All 5,755 Hindi targets also passed expanded-clause taps at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzTwentyFourWord" classname="com.aaris.quran.ReaderHitTest" time="11.185">
+    <system-out><![CDATA[Starting para 24 at 360 px: 39:32 through 41:46
+Native Android reader at 360 px checked 175 ayahs, 2,520 exact Arabic body touch targets, 8 opening touch targets, 5,302 Hindi touch targets, and 70 group member meanings
+All 5,302 Hindi targets also passed expanded-clause taps at 360 px
+Starting para 24 at 510 px: 39:32 through 41:46
+Native Android reader at 510 px checked 175 ayahs, 2,520 exact Arabic body touch targets, 8 opening touch targets, 5,302 Hindi touch targets, and 70 group member meanings
+All 5,302 Hindi targets also passed expanded-clause taps at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="juzFourHindiBoundaryTapsAndHoldKeepExactTargets" classname="com.aaris.quran.ReaderHitTest" time="0.866"/>
+  <testcase name="productionTapsForEveryJuzSeventeenWord" classname="com.aaris.quran.ReaderHitTest" time="10.823">
+    <system-out><![CDATA[Starting para 17 at 360 px: 21:1 through 22:78
+Native Android reader at 360 px checked 190 ayahs, 2,443 exact Arabic body touch targets, 8 opening touch targets, 5,081 Hindi touch targets, and 54 group member meanings
+All 5,081 Hindi targets also passed expanded-clause taps at 360 px
+Starting para 17 at 510 px: 21:1 through 22:78
+Native Android reader at 510 px checked 190 ayahs, 2,443 exact Arabic body touch targets, 8 opening touch targets, 5,081 Hindi touch targets, and 54 group member meanings
+All 5,081 Hindi targets also passed expanded-clause taps at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="reviewedJuzFiveLiteralTargetsKeepCompleteContext" classname="com.aaris.quran.ReaderHitTest" time="1.472">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 113
+]]></system-out>
+  </testcase>
+  <testcase name="paraFiveInsertedConjunctionsRemainNeutral" classname="com.aaris.quran.ReaderHitTest" time="8.05">
+    <system-out><![CDATA[Para 5 added conjunctions: 64 neutral tap/hold actions at both widths and layouts; all eight cards exclude the added connective.
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightToTenReviewedWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="4.505">
+    <system-out><![CDATA[Independent visible base cases at both widths: 323
+]]></system-out>
+  </testcase>
+  <testcase name="paraThreeFourRootWawDoesNotInventAConjunction" classname="com.aaris.quran.ReaderHitTest" time="2.581">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 1
+Independent literal phrase oracles at 510 px checked: 1
+]]></system-out>
+  </testcase>
+  <testcase name="paraFiveWordReviewIndependentReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="3.803">
+    <system-out><![CDATA[Independent Juz5–5 reverse fixtures at 360 px: 200 cases, 1136 fresh tap/hold checks in both layouts
+Independent Juz5–5 reverse fixtures at 510 px: 200 cases, 1136 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzSeventeenToTwentyIndependentMeaningsAndHindiHolds" classname="com.aaris.quran.ReaderHitTest" time="24.81">
+    <system-out><![CDATA[Independent para 17–20 literals at 360 px: 1464 Arabic selections, 13512 Hindi tap/hold checks in both layouts
+Independently specified Hindi-to-Arabic targets at 360 px: 2796 tap/hold checks in both layouts
+Independent para 17–20 literals at 510 px: 1464 Arabic selections, 13512 Hindi tap/hold checks in both layouts
+Independently specified Hindi-to-Arabic targets at 510 px: 2796 tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="lastTwoParasIndividualWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="29.334">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 2247
+]]></system-out>
+  </testcase>
+  <testcase name="paraFiveFinalLexicalBasesStayVisibleAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.424">
+    <system-out><![CDATA[Independent visible base cases at both widths: 100
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightToTenReviewedLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="4.417">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 345
+Independent literal phrase oracles at 510 px checked: 345
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts" classname="com.aaris.quran.ReaderHitTest" time="5.827">
+    <system-out><![CDATA[Independent Juz8–10 reverse fixtures at 360 px: 354 cases, 1500 fresh tap/hold checks in both layouts
+Independent Juz8–10 reverse fixtures at 510 px: 354 cases, 1500 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyThreeAndFourReviewedLiteralTargetsStayExactAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="6.536">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 443
+Independent literal phrase oracles at 510 px checked: 443
+]]></system-out>
+  </testcase>
+  <testcase name="juzFifteenAndSixteenSelectPreciseHindiPhrases" classname="com.aaris.quran.ReaderHitTest" time="0.875">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 18
+]]></system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzEighteenWord" classname="com.aaris.quran.ReaderHitTest" time="11.537">
+    <system-out><![CDATA[Starting para 18 at 360 px: 23:1 through 25:20
+Native Android reader at 360 px checked 202 ayahs, 2,641 exact Arabic body touch targets, 12 opening touch targets, 5,468 Hindi touch targets, and 30 group member meanings
+All 5,468 Hindi targets also passed expanded-clause taps at 360 px
+Starting para 18 at 510 px: 23:1 through 25:20
+Native Android reader at 510 px checked 202 ayahs, 2,641 exact Arabic body touch targets, 12 opening touch targets, 5,468 Hindi touch targets, and 30 group member meanings
+All 5,468 Hindi targets also passed expanded-clause taps at 510 px
+]]></system-out>
+  </testcase>
+  <testcase name="paraThreeFourExclusiveParticleHasItsOwnPrimaryTarget" classname="com.aaris.quran.ReaderHitTest" time="0.859"/>
+  <testcase name="juzEightConnectorsAndVerbsSelectTheirOwnArabicWords" classname="com.aaris.quran.ReaderHitTest" time="3.361"/>
+  <testcase name="juzEightSelectsPreciseHindiPhrases" classname="com.aaris.quran.ReaderHitTest" time="0.946">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 25
+]]></system-out>
+  </testcase>
+  <testcase name="reviewedJuzThreeLiteralTargetsKeepCompleteContext" classname="com.aaris.quran.ReaderHitTest" time="2.153">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 66
+Independent literal phrase oracles at 510 px checked: 66
+]]></system-out>
+  </testcase>
+  <testcase name="juzFiveReviewedMeaningsStayVisibleOnTheirExactWords" classname="com.aaris.quran.ReaderHitTest" time="1.006">
+    <failure message="The reviewed Hindi popup for Q:4:77:W:4 expected:&lt;उन[्हे]ं … जिन&gt; but was:&lt;उन[ लोगो]ं … जिन&gt;" type="org.junit.ComparisonFailure"><![CDATA[org.junit.ComparisonFailure: The reviewed Hindi popup for Q:4:77:W:4 expected:<उन[्हे]ं … जिन> but was:<उन[ लोगो]ं … जिन>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.aaris.quran.ReaderHitTest.juzFiveReviewedMeaningsStayVisibleOnTheirExactWords(ReaderHitTest.java:1647)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:524)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:494)
+	at org.robolectric.internal.SandboxTestRunner.access$900(SandboxTestRunner.java:67)
+	at org.robolectric.internal.SandboxTestRunner$7.evaluate(SandboxTestRunner.java:442)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$600(SandboxTestRunner.java:67)
+	at org.robolectric.internal.SandboxTestRunner$6.evaluate(SandboxTestRunner.java:333)
+	at org.robolectric.internal.SandboxTestRunner$3.evaluate(SandboxTestRunner.java:233)
+	at org.robolectric.internal.SandboxTestRunner$5.lambda$evaluate$0(SandboxTestRunner.java:317)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThread$0(Sandbox.java:101)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+]]></failure>
+  </testcase>
+  <testcase name="juzSevenSeparatesWordEndingsAndClauseConnectors" classname="com.aaris.quran.ReaderHitTest" time="6.245">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 10
+Independent literal phrase oracles at 510 px checked: 10
+]]></system-out>
+  </testcase>
+  <testcase name="groupDetailsKeepFullHindiSelectionAndExactArabicMembers" classname="com.aaris.quran.ReaderHitTest" time="1.27">
+    <system-out><![CDATA[Group details: 12 real Hindi holds across both widths/layouts; 24 exact Arabic member actions; stale selection cleared.
+Complete Para 1/2 group-detail traversal: 144 groups and 294 retained member identities.
+]]></system-out>
+  </testcase>
+</testsuite>

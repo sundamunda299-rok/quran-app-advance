@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python3",
+    "/workspace/scratch/2e12c1217ea4/test-tools/run_with_jdk.py",
+    "python3",
+    "/workspace/scratch/2e12c1217ea4/test-tools/run_gradle.py",
+    ":core:coreCheck",
+    ":core:lint"
+  ],
+  "cwd": "/workspace/scratch/2e12c1217ea4/quran-app-advance",
+  "startedUtc": "2026-12-07T11:41:13.563213+00:00",
+  "finishedUtc": "2026-12-07T11:41:33.659685+00:00",
+  "elapsedSeconds": 20.097,
+  "exitCode": 1,
+  "log": "environment-jdk-truststore-core-gradle.log",
+  "originalLogName": "final-core-gradle.log",
+  "disposition": "Resolved environment setup issue; final unchanged gate passed on rerun"
+}
