@@ -95,11 +95,22 @@ def main():
                         f'data/easy-hindi/{surah}.json', f'app/src/main/assets/easy-hindi/{surah}.json'})
     require(set(followup) == allowed, 'Unexpected Para 13 follow-up scope')
 
+    para14 = json.loads((HERE / 'para14-followup.json').read_text())
+    shared = {'data/easy-hindi/manifest.json', 'app/src/main/assets/easy-hindi/manifest.json'}
+    para14_paths = shared | {'tools/build_easy_hindi.py'}
+    for surah in ('015', '016'):
+        para14_paths.update({f'source-vault/easy-hindi/surah-{surah}.json',
+                             f'data/easy-hindi/{surah}.json',
+                             f'app/src/main/assets/easy-hindi/{surah}.json'})
+    require(set(para14) == para14_paths, 'Unexpected Para 14 follow-up scope')
+
     def expected_file(path, original):
-        if path not in followup:
-            return original
-        require(followup[path]['before'] == original, f'Para 2 baseline mismatch: {path}')
-        return followup[path]['after']
+        expected = original
+        for delta in (followup, para14):
+            if path in delta:
+                require(delta[path]['before'] == expected, f'Follow-up baseline mismatch: {path}')
+                expected = delta[path]['after']
+        return expected
 
     for path, digest in scope['finalFileSha256'].items():
         require(sha((ROOT / path).read_bytes()) == expected_file(path, digest), f'Changed reviewed input: {path}')
