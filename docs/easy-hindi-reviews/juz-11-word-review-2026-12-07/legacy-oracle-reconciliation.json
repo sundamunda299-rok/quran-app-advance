@@ -1,0 +1,416 @@
+{
+  "reason": "Retain legacy method and exact whole-selection equality; replace four superseded expectations after independent Arabic/Hindi rereading, and add twelve adjacent-word guards.",
+  "tawbah": {
+    "reviewer": "review_tawbah_hud",
+    "method": "Actually read the three retained Java oracles, canonical Arabic sequences and current accepted source clauses/cards; independently authored exact expected Hindi pieces. Source validation is separate from native execution.",
+    "cases": [
+      {
+        "ref": "9:94",
+        "word": 29,
+        "operation": "add_adjacent_auxiliary_guard",
+        "pieces": [
+          {
+            "anchor": "कि तुम क्या",
+            "text": "तुम"
+          },
+          {
+            "anchor": "करते रहे थे",
+            "text": "रहे थे"
+          }
+        ]
+      },
+      {
+        "ref": "9:94",
+        "word": 30,
+        "operation": "replace_stale_action_oracle",
+        "pieces": [
+          {
+            "anchor": "कि तुम क्या",
+            "text": "तुम"
+          },
+          {
+            "anchor": "करते रहे थे",
+            "text": "करते"
+          }
+        ]
+      },
+      {
+        "ref": "9:105",
+        "word": 15,
+        "operation": "add_adjacent_auxiliary_guard",
+        "pieces": [
+          {
+            "anchor": "कि तुम क्या",
+            "text": "तुम"
+          },
+          {
+            "anchor": "करते रहे थे",
+            "text": "रहे थे"
+          }
+        ]
+      },
+      {
+        "ref": "9:105",
+        "word": 16,
+        "operation": "replace_stale_action_oracle",
+        "pieces": [
+          {
+            "anchor": "कि तुम क्या",
+            "text": "तुम"
+          },
+          {
+            "anchor": "करते रहे थे",
+            "text": "करते"
+          }
+        ]
+      }
+    ],
+    "unchangedOracle": {
+      "ref": "9:118",
+      "word": 4,
+      "java": "o(9,118,4,p(\"मामले का फ़ैसला टाल दिया गया था\"))",
+      "reason": "The complete current Hindi anchor and word4ownership are unchanged and valid. خلفوا is the passive deferred-case verb. जिनके remains on relative pronoun word3."
+    },
+    "semanticReason": "In both endings, كُنتُمْ provides the past/habitual auxiliary रहे थे, while تَعْمَلُونَ provides करते. Both carry second-person plural subject morphology, so तुम remains legitimately shared. Paired exact guards retain the union तुम + करते + रहे थे and require their overlap to be only तुम. The action oracle must exclude auxiliary letters; the new auxiliary oracle must exclude करते. This tightens word boundaries without losing predicate coverage.",
+    "sources": [
+      {
+        "url": "https://corpus.quran.com/wordmorphology.jsp?location=(9:94:29)",
+        "purpose": "Perfect kana with second-person plural subject pronoun."
+      },
+      {
+        "url": "https://corpus.quran.com/wordmorphology.jsp?location=(9:94:30)",
+        "purpose": "Imperfect action verb with second-person plural subject pronoun."
+      }
+    ],
+    "canonicalArabic": {
+      "9:94": [
+        "بِمَا",
+        "كُنتُمْ",
+        "تَعْمَلُونَ"
+      ],
+      "9:105": [
+        "بِمَا",
+        "كُنتُمْ",
+        "تَعْمَلُونَ"
+      ]
+    },
+    "sourceRowSha256": {
+      "9:94": "ce2e8b4f84a193d12812d2c8384ebd8b28090c3d0eb16adc61c440f724dde359",
+      "9:105": "7303b14c19189a7ad93c52b2cd95b65e1e4c9644589ee15aefaf0096531bcae0",
+      "9:118": "2b55c79725f9bba148312f2f570ea7ce2e789fab18ad453c7560fd4582a74662"
+    },
+    "validation": {
+      "exactNewCasesAgainstCurrentEffectiveRows": 4,
+      "completePredicateUnionGuards": 2,
+      "sharedSubjectIntersectionGuards": 2,
+      "unchanged9118Case": "passed",
+      "oldActionOraclesRemainRejected": 2,
+      "nativeExecution": "not run by this reviewer; root executes retained suite"
+    }
+  },
+  "yunus": {
+    "task": "Legacy juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords Para 11 oracle reconciliation",
+    "manualReview": "Read the complete current Arabic/Hindi verses 10:28 and 10:35, every word card and clause; the expectations below were authored from accepted Arabic role separation, then mechanically checked against source ownership.",
+    "canonicalFilesChanged": false,
+    "sourceIdentities": {
+      "10:28": "1567568ebb9eba401290b379d6dfc80ab1fcd1f06d307b3606f1f8b05cbebeb8",
+      "10:35": "a39f532d9b0d600eb813e9101491dc972535a827669b1fac0675cf9dcaa01318"
+    },
+    "staleCases": [
+      {
+        "ref": "10:28",
+        "word": 18,
+        "oldPieces": [
+          "तुम",
+          "इबादत",
+          "करते थे"
+        ],
+        "newPieces": [
+          "तुम",
+          "इबादत",
+          "करते"
+        ],
+        "reason": "تَعْبُدُونَ is the worship verb. The shared subject तुम remains. Past auxiliary थे belongs only to كُنتُمْ w16; its new adjacent oracle requires exactly तुम and थे."
+      },
+      {
+        "ref": "10:35",
+        "word": 20,
+        "oldPieces": [
+          "या उसके पीछे, जिसे"
+        ],
+        "newPieces": [
+          "या वह जिसे"
+        ],
+        "reason": "أَمَّن supplies the second alternative and relative: या वह जिसे. The preceding passive يُتَّبَعَ w19 owns उसके पीछे चला जाए; adjacent w18 owns कि. Additional w21–25 oracles retain the exact negation, guidance verb, exception, connective and passive divisions."
+      }
+    ],
+    "cases": [
+      {
+        "ref": "10:28",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "इबादत नहीं करते",
+            "text": "नहीं"
+          }
+        ]
+      },
+      {
+        "ref": "10:28",
+        "word": 16,
+        "pieces": [
+          {
+            "anchor": "तुम हमारी",
+            "text": "तुम"
+          },
+          {
+            "anchor": "इबादत नहीं करते थे",
+            "text": "थे"
+          }
+        ]
+      },
+      {
+        "ref": "10:28",
+        "word": 17,
+        "pieces": [
+          {
+            "anchor": "तुम हमारी इबादत",
+            "text": "हमारी"
+          }
+        ]
+      },
+      {
+        "ref": "10:28",
+        "word": 18,
+        "pieces": [
+          {
+            "anchor": "तुम हमारी",
+            "text": "तुम"
+          },
+          {
+            "anchor": "इबादत नहीं करते",
+            "text": "इबादत"
+          },
+          {
+            "anchor": "इबादत नहीं करते",
+            "text": "करते"
+          }
+        ]
+      },
+      {
+        "ref": "10:35",
+        "word": 18,
+        "pieces": [
+          {
+            "anchor": "ज़्यादा हक़दार है कि उसके पीछे",
+            "text": "कि"
+          }
+        ]
+      },
+      {
+        "ref": "10:35",
+        "word": 19,
+        "pieces": [
+          {
+            "anchor": "उसके पीछे चला जाए",
+            "text": "उसके पीछे चला जाए"
+          }
+        ]
+      },
+      {
+        "ref": "10:35",
+        "word": 20,
+        "pieces": [
+          {
+            "anchor": "या वह जिसे",
+            "text": "या वह जिसे"
+          }
+        ]
+      },
+      {
+        "ref": "10:35",
+        "word": 21,
+        "pieces": [
+          {
+            "anchor": "ख़ुद राह नहीं मिलती",
+            "text": "नहीं"
+          }
+        ]
+      },
+      {
+        "ref": "10:35",
+        "word": 22,
+        "pieces": [
+          {
+            "anchor": "ख़ुद राह नहीं मिलती",
+            "text": "ख़ुद राह"
+          },
+          {
+            "anchor": "ख़ुद राह नहीं मिलती",
+            "text": "मिलती"
+          }
+        ]
+      },
+      {
+        "ref": "10:35",
+        "word": 23,
+        "pieces": [
+          {
+            "anchor": "जब तक कि कोई उसे राह न दिखाए",
+            "text": "जब तक"
+          },
+          {
+            "anchor": "कोई उसे राह न दिखाए",
+            "text": "न"
+          }
+        ]
+      },
+      {
+        "ref": "10:35",
+        "word": 24,
+        "pieces": [
+          {
+            "anchor": "जब तक कि कोई",
+            "text": "कि"
+          }
+        ]
+      },
+      {
+        "ref": "10:35",
+        "word": 25,
+        "pieces": [
+          {
+            "anchor": "कोई उसे राह न दिखाए",
+            "text": "कोई उसे राह"
+          },
+          {
+            "anchor": "कोई उसे राह न दिखाए",
+            "text": "दिखाए"
+          }
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "ref": "10:28",
+        "word": 15,
+        "exactMeaningCharacterSetMatchesSource": true,
+        "allAnchorsUniqueAndClauseLocal": true
+      },
+      {
+        "ref": "10:28",
+        "word": 16,
+        "exactMeaningCharacterSetMatchesSource": true,
+        "allAnchorsUniqueAndClauseLocal": true
+      },
+      {
+        "ref": "10:28",
+        "word": 17,
+        "exactMeaningCharacterSetMatchesSource": true,
+        "allAnchorsUniqueAndClauseLocal": true
+      },
+      {
+        "ref": "10:28",
+        "word": 18,
+        "exactMeaningCharacterSetMatchesSource": true,
+        "allAnchorsUniqueAndClauseLocal": true
+      },
+      {
+        "ref": "10:35",
+        "word": 18,
+        "exactMeaningCharacterSetMatchesSource": true,
+        "allAnchorsUniqueAndClauseLocal": true
+      },
+      {
+        "ref": "10:35",
+        "word": 19,
+        "exactMeaningCharacterSetMatchesSource": true,
+        "allAnchorsUniqueAndClauseLocal": true
+      },
+      {
+        "ref": "10:35",
+        "word": 20,
+        "exactMeaningCharacterSetMatchesSource": true,
+        "allAnchorsUniqueAndClauseLocal": true
+      },
+      {
+        "ref": "10:35",
+        "word": 21,
+        "exactMeaningCharacterSetMatchesSource": true,
+        "allAnchorsUniqueAndClauseLocal": true
+      },
+      {
+        "ref": "10:35",
+        "word": 22,
+        "exactMeaningCharacterSetMatchesSource": true,
+        "allAnchorsUniqueAndClauseLocal": true
+      },
+      {
+        "ref": "10:35",
+        "word": 23,
+        "exactMeaningCharacterSetMatchesSource": true,
+        "allAnchorsUniqueAndClauseLocal": true
+      },
+      {
+        "ref": "10:35",
+        "word": 24,
+        "exactMeaningCharacterSetMatchesSource": true,
+        "allAnchorsUniqueAndClauseLocal": true
+      },
+      {
+        "ref": "10:35",
+        "word": 25,
+        "exactMeaningCharacterSetMatchesSource": true,
+        "allAnchorsUniqueAndClauseLocal": true
+      }
+    ],
+    "nativeValidation": "Not run by child; parent owns the currently running API 35 suites. No helper logic, source text, semantic expectations outside these two verses, or other para cases changed.",
+    "note": "Existing 225 independently reviewed Para 11 literal fixtures had already passed. These are stale earlier follow-up assertions; preserve the whole-selected-character equality assertion and all surrounding cases."
+  },
+  "scannerFindingsBeforeFix": [
+    {
+      "ref": "9:94",
+      "word": 30,
+      "line": 377,
+      "code": "o(9,94,30,p(\"कि तुम क्या\", \"तुम\"),p(\"करते रहे थे\"))",
+      "problem": "",
+      "actualSelectedParts": [
+        "तुम ",
+        "करते "
+      ]
+    },
+    {
+      "ref": "9:105",
+      "word": 16,
+      "line": 380,
+      "code": "o(9,105,16,p(\"कि तुम क्या\", \"तुम\"),p(\"करते रहे थे\"))",
+      "problem": "",
+      "actualSelectedParts": [
+        "तुम ",
+        "करते "
+      ]
+    },
+    {
+      "ref": "10:28",
+      "word": 18,
+      "line": 382,
+      "code": "o(10,28,18,p(\"तुम हमारी\", \"तुम\"),p(\"इबादत नहीं करते थे\", \"इबादत\"),\n                        p(\"इबादत नहीं करते थे\", \"करते थे\"))",
+      "problem": "",
+      "actualSelectedParts": [
+        "तुम ",
+        "इबादत ",
+        "करते"
+      ]
+    },
+    {
+      "ref": "10:35",
+      "word": 20,
+      "line": 384,
+      "code": "o(10,35,20,p(\"या उसके पीछे, जिसे\"))",
+      "problem": "Missing/ambiguous anchor: या उसके पीछे, जिसे",
+      "actualSelectedParts": [
+        "या वह जिसे "
+      ]
+    }
+  ]
+}

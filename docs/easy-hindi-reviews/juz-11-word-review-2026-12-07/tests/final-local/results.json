@@ -1,0 +1,274 @@
+{
+  "offline": {
+    "status": "passed",
+    "checks": [
+      {
+        "name": "hindi-validator",
+        "command": [
+          "python3",
+          "tools/validate_easy_hindi.py"
+        ],
+        "exitCode": 0,
+        "seconds": 1.092,
+        "log": "hindi-validator.log"
+      },
+      {
+        "name": "hindi-regressions",
+        "command": [
+          "python3",
+          "tools/test_easy_hindi_validation.py"
+        ],
+        "exitCode": 0,
+        "seconds": 22.663,
+        "log": "hindi-regressions.log"
+      },
+      {
+        "name": "para11-review",
+        "command": [
+          "python3",
+          "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py"
+        ],
+        "exitCode": 0,
+        "seconds": 3.734,
+        "log": "para11-review.log"
+      },
+      {
+        "name": "para11-retained-identity",
+        "command": [
+          "python3",
+          "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/test_retained_identity.py"
+        ],
+        "exitCode": 0,
+        "seconds": 0.436,
+        "log": "para11-retained-identity.log"
+      },
+      {
+        "name": "para3-review",
+        "command": [
+          "python3",
+          "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py"
+        ],
+        "exitCode": 0,
+        "seconds": 3.477,
+        "log": "para3-review.log"
+      },
+      {
+        "name": "para1-2-review",
+        "command": [
+          "python3",
+          "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
+        ],
+        "exitCode": 0,
+        "seconds": 4.088,
+        "log": "para1-2-review.log"
+      },
+      {
+        "name": "para2-review",
+        "command": [
+          "python3",
+          "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py"
+        ],
+        "exitCode": 0,
+        "seconds": 3.893,
+        "log": "para2-review.log"
+      },
+      {
+        "name": "para2-gate-regressions",
+        "command": [
+          "python3",
+          "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py"
+        ],
+        "exitCode": 0,
+        "seconds": 3.961,
+        "log": "para2-gate-regressions.log"
+      },
+      {
+        "name": "para2-retained-identity",
+        "command": [
+          "python3",
+          "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py"
+        ],
+        "exitCode": 0,
+        "seconds": 1.556,
+        "log": "para2-retained-identity.log"
+      },
+      {
+        "name": "para3-upstream-identity",
+        "command": [
+          "python3",
+          "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py"
+        ],
+        "exitCode": 0,
+        "seconds": 1.435,
+        "log": "para3-upstream-identity.log"
+      },
+      {
+        "name": "para6-7-review",
+        "command": [
+          "python3",
+          "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+        ],
+        "exitCode": 0,
+        "seconds": 2.018,
+        "log": "para6-7-review.log"
+      },
+      {
+        "name": "para6-overlay",
+        "command": [
+          "python3",
+          "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py"
+        ],
+        "exitCode": 0,
+        "seconds": 5.873,
+        "log": "para6-overlay.log"
+      },
+      {
+        "name": "hadith-prepare",
+        "command": [
+          "python3",
+          "tools/prepare_open_hadith_data.py"
+        ],
+        "exitCode": 0,
+        "seconds": 13.871,
+        "log": "hadith-prepare.log"
+      },
+      {
+        "name": "hadith-build",
+        "command": [
+          "python3",
+          "tools/build_hadith.py",
+          "--source",
+          "build/generated/hadith-source"
+        ],
+        "exitCode": 0,
+        "seconds": 52.411,
+        "log": "hadith-build.log"
+      },
+      {
+        "name": "offline-content-check",
+        "command": [
+          "python3",
+          "tools/check.py",
+          "--android-jar",
+          "/workspace/scratch/597186ec4cc3/tooling/android-sdk/platforms/android-35/android.jar",
+          "--aapt2",
+          "/workspace/scratch/597186ec4cc3/tooling/android-sdk/build-tools/35.0.0/aapt2"
+        ],
+        "exitCode": 0,
+        "seconds": 26.888,
+        "log": "offline-content-check.log"
+      },
+      {
+        "name": "hadith-check",
+        "command": [
+          "python3",
+          "tools/check_hadith.py"
+        ],
+        "exitCode": 0,
+        "seconds": 70.213,
+        "log": "hadith-check.log"
+      },
+      {
+        "name": "hadith-runtime",
+        "command": [
+          "python3",
+          "tools/check_hadith_runtime.py",
+          "--dependencies",
+          "/workspace/scratch/597186ec4cc3/tooling/hadith-host-search"
+        ],
+        "exitCode": 0,
+        "seconds": 8.161,
+        "log": "hadith-runtime.log"
+      }
+    ]
+  },
+  "androidBuildAndLint": {
+    "status": "passed",
+    "phases": [
+      {
+        "name": "assemble-debug",
+        "tasks": [
+          ":app:assembleDebug"
+        ],
+        "exitCode": 0,
+        "seconds": 39.989,
+        "log": "assemble-debug.log"
+      },
+      {
+        "name": "assemble-release",
+        "tasks": [
+          ":app:assembleRelease"
+        ],
+        "exitCode": 0,
+        "seconds": 48.768,
+        "log": "assemble-release.log"
+      },
+      {
+        "name": "lint",
+        "tasks": [
+          ":core:lint",
+          ":app:lintDebug",
+          ":app:lintRelease"
+        ],
+        "exitCode": 0,
+        "seconds": 30.801,
+        "log": "lint.log"
+      },
+      {
+        "name": "bundle-release",
+        "tasks": [
+          ":app:bundleRelease"
+        ],
+        "exitCode": 0,
+        "seconds": 31.955,
+        "log": "bundle-release.log"
+      }
+    ]
+  },
+  "legacyLiteralRecheck": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "literalCases": 46,
+    "widths": [
+      360,
+      510
+    ]
+  },
+  "finalPara11GateRecheck": {
+    "exitCode": 0,
+    "scopeSha256": "9cdade70dcaae637090faf1477f10c8c25e8b3386d0d12daf43138d30bade708"
+  },
+  "archiveSha256": "9e3dcc56e3cfc32bfb49ee73cbf80408ecff4c2068ad6aadd0a17a70980aedb4",
+  "archiveFiles": {
+    "final-build-content.log": "46a6a12c7864d2831f7e85ac30381f337283d6869ebf5ec47381ba280564084d",
+    "final-para11-gate.log": "cc299dde0a8c1a5427418fe2693feddee30aeebb66b9349c1daba443e473ac6c",
+    "gradle-final/assemble-debug.log": "26d0a670a0250de6afa5c5969147252f28bd99fb3d9d2852885a06ee0e94c0c8",
+    "gradle-final/assemble-release.log": "0429a955c5674cc592e9bd17c787c0c73c933b44005cd685dd12ccde001a9c65",
+    "gradle-final/bundle-release.log": "99d13b90a4bda8a42d1bc8cbeb7ae0a97a389cac4f520f6863d60196c5f79abd",
+    "gradle-final/lint.log": "f4dc43a0b7432fee87633a45eae9ace204666d29aba7a0443bb3edea07a97cc1",
+    "gradle-final/results.json": "f0ba3ba3529899de9a47ea0f0a042c2537074bb7c7c3d73cd10161c99c841a8f",
+    "legacy-native-recheck.log": "586659b3724cf70be27d59e04466a689541a646d02c96e63b30364f8a3774ebe",
+    "legacy-native-recheck.xml": "46dd83b274f1715e1da6905dae3fe333801670c4975b0eac54e6c1988b86a173",
+    "offline-final/hadith-build.log": "5b2c94886628792f156d26807192d30f98eab2c9b56e8a8f27d7523322e7cbeb",
+    "offline-final/hadith-check.log": "9572ecece14cc4a0d2112062c30aa6dff61d180f1b2309ed45687c6b5dba16db",
+    "offline-final/hadith-prepare.log": "d1c3ec79d10ee3e90f1bad9fa16e0b8fdfad967fdc3336c8bc4f27cd1f9c5d76",
+    "offline-final/hadith-runtime.log": "cd778f219bf75dca58c9c744e83963e2907e10add13fd34d6447ca594e3a2cb6",
+    "offline-final/hindi-regressions.log": "d8c19f4e5abe94fa4c98c82386bae1008d9575da3c4ee52466162fc80ec6496b",
+    "offline-final/hindi-validator.log": "597a587741a0aa9c0e27a5dcc54ef55b2c9a12a1d613e1aad430c86556e0d755",
+    "offline-final/offline-content-check.log": "0edcd52854cdc03e580c801b7a08d7035aad63c9b6d6148be19d9188ed5f4be0",
+    "offline-final/para1-2-review.log": "f3a35c6798e410e46ac379b9837727954c74d11fb5cdbe7bd7768678bd7b97fb",
+    "offline-final/para11-retained-identity.log": "7d206b8c1281e55565a37c1d198a90404d4be65d1b239dbc239200a74acc5682",
+    "offline-final/para11-review.log": "cc299dde0a8c1a5427418fe2693feddee30aeebb66b9349c1daba443e473ac6c",
+    "offline-final/para2-gate-regressions.log": "94f19a9f556770b67ba0f11b0783be0db2b06ffd6db2f44df99cdcaeb0fe05c3",
+    "offline-final/para2-retained-identity.log": "87e971f29d1d9d58f1db0ea336d4e1f1fe575283b99ef91f0266b53b375f17eb",
+    "offline-final/para2-review.log": "55373201cb8ffce773860c5de5a7b37bf14e8504e2e4e7b6bd06d15f3d066270",
+    "offline-final/para3-review.log": "4a22f21d2b51fff3da5cb8c510dfc4dcedf7a81512f01a0317a07b9d55d0bc61",
+    "offline-final/para3-upstream-identity.log": "60117693ef6bdcddbd73508a0d54e633b78a5501e6f5c950c4ca029e4c6212d1",
+    "offline-final/para6-7-review.log": "c1c4ac9b9bfca758481bc43435d686ba1bfe55b9444bc48889d8b48df810dd9f",
+    "offline-final/para6-overlay.log": "20b47334f4b1e631eeca23c3be0d77cdc1ab88a09d08584a8d2b1b9914c4ba65",
+    "offline-final/results.json": "78ba92b68d7711838c6f194f330638fb94da422e9488dd11df669085b7ac7648"
+  },
+  "completeNativeSuite": "Executed separately; the exact-head CI artifact and final task report provide its complete result."
+}
