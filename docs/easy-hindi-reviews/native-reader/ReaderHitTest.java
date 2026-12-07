@@ -2764,7 +2764,7 @@ public class ReaderHitTest {
                 o(16, 92, 19, p("समुदाय से", "से")), o(16, 92, 20, p("दूसरे समुदाय")),
                 o(16, 121, 5, p("राह पर", "पर")), o(16, 121, 6, p("राह")),
                 o(16, 121, 7, p("सीधी")), o(16, 125, 7, p("अच्छी सीख", "अच्छी")),
-                o(16, 125, 11, p("सबसे अच्छे")), o(16, 128, 7, p("उन लोगों"))));
+                o(16, 125, 11, p("सबसे अच्छे")), o(16, 128, 7, p("ख़ुद"))));
     }
 
     @Test public void paraThirteenSeparatesNeighboursAndCaseMarkers() throws Exception {
@@ -2794,18 +2794,19 @@ public class ReaderHitTest {
                 o(15, 7, 1, p("क्यों")), o(15, 7, 2, p("नहीं")),
                 o(15, 7, 7, p("में से")), o(15, 7, 8, p("सच बोलने वालों")),
                 o(15, 54, 3, p("इस बात के बावजूद")), o(15, 54, 4, p("हो कि", "कि")),
-                o(15, 92, 3, p("सब")), o(15, 93, 3, p("करते")),
+                o(15, 47, 5, p("जो भी", "भी")), o(15, 47, 6, p("रंजिश")),
+                o(15, 66, 6, p("जड़")), o(15, 92, 3, p("सब")), o(15, 93, 3, p("करते")),
                 o(16, 2, 11, p("हुक्म यह है कि")), o(16, 2, 13, p("कि बेशक")),
                 o(16, 9, 2, p("अल्लाह")), o(16, 59, 8, p("बात की", "की")),
-                o(16, 96, 14, p("किए")), o(16, 96, 15, p("कामों")),
-                o(16, 97, 5, p("मर्द")), o(16, 97, 18, p("कामों")),
+                o(16, 96, 14, p("वे जो", "वे"), p("करते रहे", "रहे")), o(16, 96, 15, p("काम करते")),
+                o(16, 97, 5, p("मर्द")), o(16, 97, 18, p("काम करते")),
                 o(16, 106, 13, p("लेकिन")), o(16, 106, 14, p("जो लोग")));
         for (int width : new int[]{360, 510}) verifyLiteralPhrases(cases, width);
         verifyParaThreeFourReverseCase(15, 7, 2, "क्यों नहीं", "नहीं");
         verifyParaThreeFourReverseCase(16, 2, 11, "हुक्म यह है कि", "कि");
         verifyParaThreeFourReverseCase(16, 2, 13, "कि बेशक", "कि");
         verifyParaThreeFourReverseCase(16, 59, 8, "बात की", "की");
-        verifyParaThreeFourReverseCase(16, 96, 15, "अच्छे कामों", "कामों");
+        verifyParaThreeFourReverseCase(16, 96, 15, "काम करते रहे", "काम");
         verifyParaThreeFourReverseCase(16, 106, 13, "लेकिन जो", "लेकिन");
     }
 
@@ -3747,7 +3748,7 @@ public class ReaderHitTest {
         if (eleventhJuzOnly) assertEquals("Linked Hindi words in the eleventh juz", 5862, hindiTouches);
         if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5899, hindiTouches);
         if (thirteenthJuzOnly) assertEquals("5,836 body runs and two openings", 5860, hindiTouches);
-        if (fourteenthJuzOnly) assertEquals("5,647 body runs and two openings", 5671, hindiTouches);
+        if (fourteenthJuzOnly) assertEquals("5,659 body runs and two openings", 5683, hindiTouches);
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
                 firstSurah == 29 ? 5452 : 5510, hindiTouches);
         assertEquals(expectedAyahs, ayahCount);
