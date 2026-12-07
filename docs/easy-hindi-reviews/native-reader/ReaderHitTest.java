@@ -2747,6 +2747,19 @@ public class ReaderHitTest {
         for (int width : new int[]{360, 510}) verifyLiteralPhrases(cases, width);
     }
 
+    @Test public void juzTwelveHindiParticlesSelectTheirArabicWord() throws Exception {
+        verifyParaThreeFourReverseCase(11, 8, 21, "जिस चीज़ का वे", "का");
+        verifyParaThreeFourReverseCase(11, 28, 12, "अपने पास से", "से");
+        verifyParaThreeFourReverseCase(11, 69, 12, "लाने में", "में");
+        verifyParaThreeFourReverseCase(11, 71, 6, "इसहाक़ की और इसहाक़", "और");
+        verifyParaThreeFourReverseCase(11, 71, 7, "इसहाक़ के बाद", "के");
+        verifyParaThreeFourReverseCase(12, 4, 14, "मुझे सजदा", "मुझे");
+        verifyParaThreeFourReverseCase(12, 6, 5, "कुछ बातें सिखाएगा", "कुछ");
+        verifyParaThreeFourReverseCase(12, 21, 10, "उम्मीद है कि", "कि");
+        verifyParaThreeFourReverseCase(12, 37, 10, "इससे पहले कि", "कि");
+        verifyParaThreeFourReverseCase(12, 38, 14, "किसी चीज़ को", "को");
+    }
+
     @Test public void juzElevenAndTwelveSelectPreciseHindiPhrases() throws Exception {
         verifyLiteralPhrases(List.of(
                 o(9, 119, 2, p("वालो")), o(9, 119, 3, p("ईमान")),
@@ -3530,7 +3543,7 @@ public class ReaderHitTest {
         if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5505, hindiTouches);
         if (tenthJuzOnly) assertEquals("Linked Hindi words in the tenth juz", 5369, hindiTouches);
         if (eleventhJuzOnly) assertEquals("Linked Hindi words in the eleventh juz", 5862, hindiTouches);
-        if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5891, hindiTouches);
+        if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5899, hindiTouches);
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
                 firstSurah == 29 ? 5452 : 5510, hindiTouches);
         assertEquals(expectedAyahs, ayahCount);
