@@ -1,0 +1,55 @@
+{
+  "reviewer": "review_181_216",
+  "method": "Independent manual code inspection plus provenance comparison and byte reconstruction against actual Git blobs; no broad or nine/eleven-test-suite rerun.",
+  "upstreamCommit": "380340729bd010ac000b136274833534c381ba79",
+  "reviewedCommit": "c42342b4e1dc66902b130d9c55fe97e484f10473",
+  "originalBaseline": "97c2e38a67c15c27caac096a4e285f2a966d9a04",
+  "incomingArchiveSha256": "f5e6ab4de8c997006f1a1d47fd9262338f0be53a5e126cfc0583562a57c96f31",
+  "unchangedOriginalArchiveSha256": "5000e95059634d91df6c37fc9ed4e00bb343d90b3c0f3791834c7dd14e5a8b47",
+  "files": [
+    {
+      "path": "source-vault/easy-hindi/surah-002.json",
+      "incomingDeltaCount": 24,
+      "all34IncomingRowsExactlyMatchGit380": true,
+      "authoritativeUpstreamFileSha256": "dde16115392ce93e4a39127b4adc8eec516147cd049606d3cab5436bb6fad86c",
+      "liveCombinedFileSha256": "b262c384cdbe46ffb59ce980fb64f69b108c52bcaa7888aa2afa9347df12dc13",
+      "reconstructedReviewedFileSha256": "94c1fb83a371842a7ee9ee1d93d92ebdfbfcc7d9af749c45452fff60b5fa1b03",
+      "reconstructedOriginalFileSha256": "be5c8ff28ca2fb058f48e1547849bf65b641302d7509473369219b994f03b45b",
+      "exactByteEqualityToGitC423ThenGit97": true
+    },
+    {
+      "path": "data/easy-hindi/002.json",
+      "incomingDeltaCount": 24,
+      "all34IncomingRowsExactlyMatchGit380": true,
+      "authoritativeUpstreamFileSha256": "7df8d58f735320ce79f7cebdb89f5c2fc3a1f9d3264d8236444222bf34ca88de",
+      "liveCombinedFileSha256": "9349ff7526e8199453b2feaeed14146f8626108d10a8ca4cdef9cec75593b053",
+      "reconstructedReviewedFileSha256": "afa2a7d29a7fe8eaa2aecdc93523d4b649e7f5e78d97c3e483885ad187044390",
+      "reconstructedOriginalFileSha256": "01e398ad990d99d87e06a3a13139a3b1d71f8e3358fcc73fbed1f1345efa3580",
+      "exactByteEqualityToGitC423ThenGit97": true
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/002.json",
+      "incomingDeltaCount": 24,
+      "all34IncomingRowsExactlyMatchGit380": true,
+      "authoritativeUpstreamFileSha256": "442380281dca7ad9050ae9f8998e9edcd5dd6fbe1f3520850bd512dcc778a966",
+      "liveCombinedFileSha256": "128ae20f3242c62c5635f259b03492399452ef24ca94d948cd1b1b9029ca1b32",
+      "reconstructedReviewedFileSha256": "4ddfb2edb50248a08f6a7e3b653c50b33d503680e89336d0c25ce3d5a6bbf71d",
+      "reconstructedOriginalFileSha256": "1d2b0a1274be3c69f4bfd6ef717e2a50f5bf6ec75f23b647f0684fab3f8d61cd",
+      "exactByteEqualityToGitC423ThenGit97": true
+    }
+  ],
+  "oldLiveVerifierByteIdenticalToC423": true,
+  "originalRestoreFunctionAstUnchanged": true,
+  "allNineOriginalTestMethodsAstUnchanged": true,
+  "newElevenTestsRead": "Live file, authoritative whole tail, unchanged tail row, outside range, duplicate/out-of-scope/missing delta, preimage, chain identity, commit/scope/archive identity, envelope/whitespace, and compressed archive corruption coverage inspected.",
+  "originalHistoricalReceiptCount": 3,
+  "originalHistoricalReceiptsMatchGit97": true,
+  "remainingFindings": [],
+  "newSemanticReadingCredit": 0,
+  "helperSha256": {
+    "upstream_para3_identity.py": "f75cc817e85104605f45cb401340be9d1b6c3aca6db100a576fedd02ee6f80e6",
+    "retained_identity.py": "ab447174e8282106e38a1bc49191787ae969023b2f56808dd7a49988d4cf0d79",
+    "test_upstream_para3_identity.py": "8988c509b620e06598dc47b52fe218f39e9984930933899531308becd7b8aa80",
+    "test_retained_identity.py": "6107bc1064ce567688c6da7da5becf4e315611354842c706bb95e37214783731"
+  }
+}

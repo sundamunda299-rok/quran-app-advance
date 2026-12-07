@@ -24,6 +24,11 @@ def connector(text):
 
 
 def split_clause(clause):
+    # A reviewed clause can contain a vocative or a dependent sentence, such
+    # as “हमारे रब! …”. Preserve the editor's complete unit in that case;
+    # punctuation alone cannot establish its semantic independence.
+    if clause.get('keepTogether') is True:
+        return [clause]
     parts = clause['hindi']
     links = {link[0]: link for link in clause['links']}
     def owners(part):

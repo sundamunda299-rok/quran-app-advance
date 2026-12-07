@@ -19,6 +19,7 @@ on:
       - 'docs/easy-hindi-reviews/native-reader/**'
       - 'docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/**'
+      - 'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/**'
@@ -59,6 +60,7 @@ on:
       - 'docs/easy-hindi-reviews/native-reader/**'
       - 'docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/**'
+      - 'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/**'
@@ -153,6 +155,7 @@ jobs:
             ${{ runner.temp }}/native-reader/results/inputs.json
             ${{ runner.temp }}/native-reader/results/batch-*/receipt.json
             ${{ runner.temp }}/native-reader/results/batch-*/maven.log
+            ${{ runner.temp }}/native-reader/results/batch-*/surefire/TEST-*.xml
           if-no-files-found: warn
           retention-days: 14
 
@@ -227,6 +230,10 @@ jobs:
           python3 tools/test_easy_hindi_validation.py
           python3 docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py
           python3 docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py
+          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py
+          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py
+          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py
+          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py
           python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py
           python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py
           python3 tools/prepare_open_hadith_data.py

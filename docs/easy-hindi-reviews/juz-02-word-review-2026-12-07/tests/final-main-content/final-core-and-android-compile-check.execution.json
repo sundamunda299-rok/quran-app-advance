@@ -1,0 +1,23 @@
+{
+  "name": "final-core-and-android-compile-check",
+  "command": [
+    "python3",
+    "tools/check.py",
+    "--android-jar",
+    "/workspace/scratch/597186ec4cc3/tooling/android-sdk/platforms/android-35/android.jar",
+    "--aapt2",
+    "/workspace/scratch/597186ec4cc3/tooling/android-sdk/build-tools/35.0.0/aapt2"
+  ],
+  "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance-final",
+  "startedAt": "2026-12-07T15:28:47.843566+00:00",
+  "finishedAt": "2026-12-07T15:29:13.505842+00:00",
+  "durationSeconds": 25.662,
+  "exitCode": 0,
+  "result": "PASS",
+  "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+  "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+  "osNetworkNamespaceIsolation": false,
+  "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+  "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-content/final-core-and-android-compile-check.log",
+  "logSha256": "fa8d4fda2dc3fb5a0933b1905a6c3494e4f606beaf3fa1d404b5dbf4ff5e74bd"
+}

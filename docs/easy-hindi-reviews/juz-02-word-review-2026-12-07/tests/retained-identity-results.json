@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "recording": "Results observed from tool command execution immediately before the full native run; no failed/skipped tests.",
+  "checks": [
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py",
+      "exitCode": 0,
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py",
+      "exitCode": 0,
+      "ayahs": 259,
+      "arabicBodyWords": 5101,
+      "currentClauses": 811,
+      "currentMultiwordGroups": 143,
+      "retainedHistoricalClauses": 819,
+      "retainedHistoricalMultiwordGroups": 144,
+      "retainedHistoricalReceipts": 3
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/native-reader/test_run_all.py",
+      "exitCode": 0,
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "inputSha256": {
+    "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/retained_identity.py": "2ddf819854d9173b8ddc17c4c97efb2e55e94f04c69f1b7b56b6d6d260320d22",
+    "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py": "8662b34c6e595b7ced61e9ab5adb1ba0ce6db4fee86623df88950adcaf4f1abf",
+    "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/retained-para2-identity.json.gz": "5000e95059634d91df6c37fc9ed4e00bb343d90b3c0f3791834c7dd14e5a8b47",
+    "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py": "5e84c02180a2d499a45c81e0b3155b8b25259a0258e09a85170f0cfdaaaaaeec",
+    "docs/easy-hindi-reviews/native-reader/run_all.py": "0cd890adba8e45fd73326c4b3b683a678bd6f1a551256ccc91c06f218aab9ee0",
+    "docs/easy-hindi-reviews/native-reader/test_run_all.py": "7ab745a013828d70106f5ed7a1ecd78fade98e234bbadd49d6ed4efa0d4b398a"
+  }
+}

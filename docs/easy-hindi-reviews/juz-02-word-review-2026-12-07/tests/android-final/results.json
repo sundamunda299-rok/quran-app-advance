@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "startedUtc": "2026-12-07T15:01:25.522885+00:00",
+  "status": "passed",
+  "androidApi": 35,
+  "buildTools": "35.0.0",
+  "jdk": "Temurin 17.0.21.1+2",
+  "gradle": "8.11.1",
+  "execution": "separate no-daemon JVM for each packaging/lint phase; one worker",
+  "phases": [
+    {
+      "name": "debug-apk",
+      "command": [
+        "/workspace/scratch/597186ec4cc3/tooling/gradle-workspace",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "--stacktrace",
+        ":app:assembleDebug"
+      ],
+      "exitCode": 0,
+      "wallSeconds": 13.966,
+      "status": "passed"
+    },
+    {
+      "name": "release-apk",
+      "command": [
+        "/workspace/scratch/597186ec4cc3/tooling/gradle-workspace",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "--stacktrace",
+        ":app:assembleRelease"
+      ],
+      "exitCode": 0,
+      "wallSeconds": 60.269,
+      "status": "passed"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "/workspace/scratch/597186ec4cc3/tooling/gradle-workspace",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "--stacktrace",
+        ":core:lint",
+        ":app:lintDebug",
+        ":app:lintRelease"
+      ],
+      "exitCode": 0,
+      "wallSeconds": 32.907,
+      "status": "passed"
+    },
+    {
+      "name": "release-aab",
+      "command": [
+        "/workspace/scratch/597186ec4cc3/tooling/gradle-workspace",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "--stacktrace",
+        ":app:bundleRelease"
+      ],
+      "exitCode": 0,
+      "wallSeconds": 33.34,
+      "status": "passed"
+    }
+  ],
+  "before": {
+    "source-vault/easy-hindi/surah-002.json": "94c1fb83a371842a7ee9ee1d93d92ebdfbfcc7d9af749c45452fff60b5fa1b03",
+    "data/easy-hindi/002.json": "afa2a7d29a7fe8eaa2aecdc93523d4b649e7f5e78d97c3e483885ad187044390",
+    "app/src/main/assets/easy-hindi/002.json": "4ddfb2edb50248a08f6a7e3b653c50b33d503680e89336d0c25ce3d5a6bbf71d",
+    "app/src/main/assets/easy-hindi/manifest.json": "879143821c701b5473ee6c4ed1d075a6d527bc7016b118426f0f5a3f47b62f8d",
+    "app/src/main/assets/quran.sqlite": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+    "app/src/main/assets/hadith.sqlite": "3ab6dd3f8ea2703cb552dec4342c4cf8a1e2f50864944e3240a4dc8a476d66a0",
+    "app/build.gradle": "5fd7859ea4ac6c3c60bd71bbc387115af86947344becd665427cdf21233c850c",
+    "core/build.gradle": "604beba14ba1fb78ae5eafa2afff8abdf71f46dcae7630345c873e0907752452",
+    "build.gradle": "9045a275ba14e162a6dda04bc33e743ad22ec5112a0df30e1631cc496d21f46e",
+    "gradle.properties": "e3e970997ca65e138adf3b362ddf53b4b7ad39735fc86c9bf28c4ac4ef892b10"
+  },
+  "artifacts": [
+    {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 102066642,
+      "sha256": "0f5061f2fa35d36a9fec4f18262f9333cd37ffd79d1255abe94d23ceb5d4440a"
+    },
+    {
+      "path": "app/build/outputs/apk/release/app-release-unsigned.apk",
+      "bytes": 81648458,
+      "sha256": "e889ee22fd81e6fefd4c1c7f7bb9654123abc875954281be0a12611284947303"
+    },
+    {
+      "path": "app/build/outputs/bundle/release/app-release.aab",
+      "bytes": 81655900,
+      "sha256": "946471a5bf2dccd1e8a8c6336ba486d406505e48dc85427a737f0a0fd3d54d09"
+    }
+  ],
+  "after": {
+    "source-vault/easy-hindi/surah-002.json": "94c1fb83a371842a7ee9ee1d93d92ebdfbfcc7d9af749c45452fff60b5fa1b03",
+    "data/easy-hindi/002.json": "afa2a7d29a7fe8eaa2aecdc93523d4b649e7f5e78d97c3e483885ad187044390",
+    "app/src/main/assets/easy-hindi/002.json": "4ddfb2edb50248a08f6a7e3b653c50b33d503680e89336d0c25ce3d5a6bbf71d",
+    "app/src/main/assets/easy-hindi/manifest.json": "879143821c701b5473ee6c4ed1d075a6d527bc7016b118426f0f5a3f47b62f8d",
+    "app/src/main/assets/quran.sqlite": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+    "app/src/main/assets/hadith.sqlite": "3ab6dd3f8ea2703cb552dec4342c4cf8a1e2f50864944e3240a4dc8a476d66a0",
+    "app/build.gradle": "5fd7859ea4ac6c3c60bd71bbc387115af86947344becd665427cdf21233c850c",
+    "core/build.gradle": "604beba14ba1fb78ae5eafa2afff8abdf71f46dcae7630345c873e0907752452",
+    "build.gradle": "9045a275ba14e162a6dda04bc33e743ad22ec5112a0df30e1631cc496d21f46e",
+    "gradle.properties": "e3e970997ca65e138adf3b362ddf53b4b7ad39735fc86c9bf28c4ac4ef892b10"
+  },
+  "inputsUnchanged": true,
+  "completedUtc": "2026-12-07T15:03:46.699045+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "upstreamCommit": "380340729bd010ac000b136274833534c381ba79",
+  "reviewedCommit": "c42342b4e1dc66902b130d9c55fe97e484f10473",
+  "originalBaselineCommit": "97c2e38a67c15c27caac096a4e285f2a966d9a04",
+  "archiveSha256": "f5e6ab4de8c997006f1a1d47fd9262338f0be53a5e126cfc0583562a57c96f31",
+  "archiveBytes": 90745,
+  "originalArchiveUnchangedSha256": "5000e95059634d91df6c37fc9ed4e00bb343d90b3c0f3791834c7dd14e5a8b47",
+  "all34IncomingRowsMatchRealUpstreamByLayer": true,
+  "everyReconstructedReviewedFileMatchesRealGitBytes": true,
+  "everyComposedBaselineFileMatchesRealGitBytes": true,
+  "changedRowsByLayer": {
+    "source-vault/easy-hindi/surah-002.json": 24,
+    "data/easy-hindi/002.json": 24,
+    "app/src/main/assets/easy-hindi/002.json": 24
+  },
+  "files": {
+    "source-vault/easy-hindi/surah-002.json": {
+      "beforeFileSha256": "94c1fb83a371842a7ee9ee1d93d92ebdfbfcc7d9af749c45452fff60b5fa1b03",
+      "afterFileSha256": "b262c384cdbe46ffb59ce980fb64f69b108c52bcaa7888aa2afa9347df12dc13",
+      "upstreamFileSha256": "dde16115392ce93e4a39127b4adc8eec516147cd049606d3cab5436bb6fad86c",
+      "upstreamScopeSha256": "3e7932027ec0542230c1edbbc1c50d3522f36c917646e42290f311fe9e19e983"
+    },
+    "data/easy-hindi/002.json": {
+      "beforeFileSha256": "afa2a7d29a7fe8eaa2aecdc93523d4b649e7f5e78d97c3e483885ad187044390",
+      "afterFileSha256": "9349ff7526e8199453b2feaeed14146f8626108d10a8ca4cdef9cec75593b053",
+      "upstreamFileSha256": "7df8d58f735320ce79f7cebdb89f5c2fc3a1f9d3264d8236444222bf34ca88de",
+      "upstreamScopeSha256": "f5638634d3385014587e4f98a26292baa74664c249ae69a55d64117e01787c7c"
+    },
+    "app/src/main/assets/easy-hindi/002.json": {
+      "beforeFileSha256": "4ddfb2edb50248a08f6a7e3b653c50b33d503680e89336d0c25ce3d5a6bbf71d",
+      "afterFileSha256": "128ae20f3242c62c5635f259b03492399452ef24ca94d948cd1b1b9029ca1b32",
+      "upstreamFileSha256": "442380281dca7ad9050ae9f8998e9edcd5dd6fbe1f3520850bd512dcc778a966",
+      "upstreamScopeSha256": "6da7cdab07719c8439d0576961368b73507e272e14da3bf4481236f5b83ce448"
+    }
+  }
+}

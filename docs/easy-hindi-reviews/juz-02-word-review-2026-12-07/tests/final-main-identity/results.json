@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "composition-controls",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.625,
+      "status": "passed"
+    },
+    {
+      "name": "retained-controls",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.536,
+      "status": "passed"
+    },
+    {
+      "name": "retained-review-gate",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 3.251,
+      "status": "passed"
+    },
+    {
+      "name": "full-native-runner-controls",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/native-reader/test_run_all.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.149,
+      "status": "passed"
+    },
+    {
+      "name": "para2-gate-negative-controls",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py",
+        "--report",
+        "/workspace/scratch/597186ec4cc3/quran-app-advance-final/docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-identity/para2-gate-negative-controls.json"
+      ],
+      "exitCode": 0,
+      "seconds": 2.908,
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "purpose": "Pinned host-only Hadith runtime test dependencies; not app content",
+  "startedAt": "2026-12-07T14:47:16.578315+00:00",
+  "finishedAt": "2026-12-07T14:47:36.556151+00:00",
+  "directory": "/workspace/scratch/597186ec4cc3/tooling/hadith-host-search",
+  "lockSha256": "9ebe9f27a6656f5d71dc97a75d1edb2a3c55b7758e10197315fee3b07cee4993",
+  "artifacts": [
+    {
+      "file": "sqlite-jdbc-3.45.3.0.jar",
+      "expectedSha256": "cd55db695548e9b1ba38070109f809052e9ed377256f6218b9e4cd4ee603ab55",
+      "downloadUrl": "https://maven-central.storage-download.googleapis.com/maven2/org/xerial/sqlite-jdbc/3.45.3.0/sqlite-jdbc-3.45.3.0.jar",
+      "actualSha256": "cd55db695548e9b1ba38070109f809052e9ed377256f6218b9e4cd4ee603ab55",
+      "bytes": 13513352,
+      "result": "PASS"
+    },
+    {
+      "file": "json-20240303.jar",
+      "expectedSha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed",
+      "downloadUrl": "https://maven-central.storage-download.googleapis.com/maven2/org/json/json/20240303/json-20240303.jar",
+      "actualSha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed",
+      "bytes": 78332,
+      "result": "PASS"
+    },
+    {
+      "file": "slf4j-api-2.0.12.jar",
+      "expectedSha256": "a79502b8abdfbd722846a27691226a4088682d6d35654f9b80e2a9ccacf7ed47",
+      "downloadUrl": "https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-api/2.0.12/slf4j-api-2.0.12.jar",
+      "actualSha256": "a79502b8abdfbd722846a27691226a4088682d6d35654f9b80e2a9ccacf7ed47",
+      "bytes": 68115,
+      "result": "PASS"
+    }
+  ]
+}

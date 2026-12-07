@@ -697,6 +697,51 @@ class AlignmentReleaseGate(unittest.TestCase):
         self.assertEqual(len(row['clauses']), 1)
         check_row(row, self.canonical)
 
+    def test_reviewed_vocative_and_its_request_keep_one_reading_clause(self):
+        source = json.loads((ROOT/'source-vault/easy-hindi/surah-002.json').read_text())
+        row = copy.deepcopy(next(item for item in source if item['ref'] == '2:201'))
+        # The exclamation in “हमारे रब! …” addresses the recipient of the
+        # request. It must not leave an opening quotation as a lone clause.
+        original = copy.deepcopy(row)
+        clause = copy.deepcopy(row['clauses'][0])
+        clause.update(endWord=14, clauseHindi=row['fullAyahEasy'], keepTogether=True,
+                      links=[link for part in row['clauses'] for link in part['links']])
+        clause['hindi'] = []
+        for part in row['clauses']:
+            fragments = copy.deepcopy(part['hindi'])
+            if clause['hindi']:
+                fragments[0][1] = ' ' + fragments[0][1]
+            clause['hindi'].extend(fragments)
+        row['clauses'] = [clause]
+        before = copy.deepcopy(row)
+        refine(row)
+        self.assertEqual(row, before)
+        self.assertEqual([(c['startWord'], c['endWord']) for c in row['clauses']], [(1,14)])
+        self.assertEqual(row['fullAyahEasy'], original['fullAyahEasy'])
+        check_row(row, self.canonical)
+        check_row(expanded(row, self.canonical['2:201']), self.canonical)
+
+        # Existing, unmarked authored clauses retain the established splitter.
+        unmarked = copy.deepcopy(before)
+        del unmarked['clauses'][0]['keepTogether']
+        refine(unmarked)
+        self.assertGreater(len(unmarked['clauses']), 1)
+        self.assertEqual(' '.join(c['clauseHindi'] for c in unmarked['clauses']),
+                         before['fullAyahEasy'])
+        explicitly_split = copy.deepcopy(before)
+        explicitly_split['clauses'][0]['keepTogether'] = False
+        refine(explicitly_split)
+        self.assertEqual([(c['startWord'],c['endWord']) for c in explicitly_split['clauses']],
+                         [(c['startWord'],c['endWord']) for c in unmarked['clauses']])
+
+    def test_keep_together_requires_a_real_boolean(self):
+        for invalid in ('true', 'false', 0, 1, None, [], {}):
+            row = self.fixture()
+            row['clauses'][0]['keepTogether'] = invalid
+            with self.subTest(value=invalid):
+                with self.assertRaisesRegex(InvalidContent, 'expected boolean keepTogether'):
+                    check_row(row, self.canonical)
+
     def test_reordered_source_groups_are_not_cut_into_wrong_order(self):
         row = self.fixture()
         clause = parse_clause('{3-4}हम तुझसे मदद माँगते हैं। {1-2}और तेरी इबादत करते हैं।', 1, 4)

@@ -1,0 +1,55 @@
+{
+  "kind": "pre-correction baseline with strengthened Para 2 traversal",
+  "baselineCommit": "97c2e38a67c15c27caac096a4e285f2a966d9a04",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "layouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "tests": 6,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 35.029,
+  "methods": [
+    {
+      "name": "reviewedHindiDetailsAndRecallShareAuthoredMeaningsAndScopedSources",
+      "seconds": 6.956
+    },
+    {
+      "name": "paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords",
+      "seconds": 2.207
+    },
+    {
+      "name": "reviewedParaOneAndTwoWordBoundariesAtBothWidths",
+      "seconds": 1.063
+    },
+    {
+      "name": "productionTapsForEveryJuzTwoWord",
+      "seconds": 23.339
+    },
+    {
+      "name": "reviewedJuzTwoPhrasesSelectTheirHindiWords",
+      "seconds": 0.213
+    },
+    {
+      "name": "groupDetailsKeepFullHindiSelectionAndExactArabicMembers",
+      "seconds": 0.653
+    }
+  ],
+  "sourceFileSha256": {
+    "source-vault/easy-hindi/surah-002.json": "be5c8ff28ca2fb058f48e1547849bf65b641302d7509473369219b994f03b45b",
+    "data/easy-hindi/002.json": "01e398ad990d99d87e06a3a13139a3b1d71f8e3358fcc73fbed1f1345efa3580",
+    "app/src/main/assets/easy-hindi/002.json": "1d2b0a1274be3c69f4bfd6ef717e2a50f5bf6ec75f23b647f0684fab3f8d61cd",
+    "app/src/main/assets/easy-hindi/manifest.json": "694d37504cd0968a9a06d95d29a9ea06f0d3edd7266f7347c404999e2baf2b6f",
+    "app/src/main/assets/quran.sqlite": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57"
+  },
+  "executedHarnessSha256": "6f4fa89e75d7cc5aa9451accde8b2e929c05b45c3ca645ee85e9417e511e02d0",
+  "note": "Initial Maven dependency bootstrap failed before test execution due to per-command proxy rotation; the executed baseline completed with no test failures and no test reruns."
+}

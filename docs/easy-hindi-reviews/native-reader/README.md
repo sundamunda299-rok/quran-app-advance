@@ -33,6 +33,33 @@ traversals cover the ranges below. Some ayahs appear in two traversals.
 | 10–20 | 8:41–29:45 | 2,185 | 28,532 | 80 | 510 px |
 | 20–30 | 27:56–114:6 | 3,022 | 28,317 | 348 | 360 and 510 px |
 
+## Complete Para 2 word review (edition 1.3.45)
+
+The [Para 2 word review](../juz-02-word-review-2026-12-07/README.md)
+retains all 145 baseline methods, the two concurrently merged Para 12 methods
+and five incoming Para 3 methods, then adds three independent fixture methods,
+bringing the final combined harness to **155 methods**. The new fixtures cover 110
+exact full Hindi selections, 95 primary reverse targets and 40 individual
+base/context/note cases. Expected values were written during semantic review,
+separately from the runtime links.
+
+The complete 2:142–252 traversal covers all 111 ayahs, 2,579 Arabic words and
+**5,557 linked Hindi lexical targets per width and layout** at 360 and 510 px.
+Every Arabic word is tapped both from a cleared selection and from a different
+word whose clause is already expanded. Hindi targets run in the continuous
+paragraph and expanded clauses. Independent reverse cases include tap and hold,
+with fresh callback, exact primary owner and visible selection assertions.
+Every Arabic word must expose an individual meaning and note; every Hindi
+lexical fragment in this para must be linked. Genuine shared grammar keeps its
+explicit primary and additional owners.
+
+Retained literal oracles now reflect the reviewed 2:213 disagreement phrase,
+2:234 noun/pronoun separation and 2:237 noncontiguous half-dower predicate.
+The reviewed 2:222 split has its own assertion and leaves 143 current Para 1–2
+groups; the old 144-group receipt is preserved as historical evidence. No prior method was
+removed. Results are recorded in the linked review and the exact-commit CI artifact; API 35 here means production
+Android classes under Robolectric native graphics, not an AVD or physical device.
+
 ## Complete Para 6 review (edition 1.3.39)
 
 The [complete Para 6 audit](../juz-06-complete-audit-2026-12-07/README.md)
