@@ -374,14 +374,25 @@ public class ReaderHitTest {
         verifyLiteralPhrases(List.of(
                 o(10,21,22,p("वे सब चालें", "चालें"),p("तुम चलते हो")),
                 o(9,94,16,p("तुम्हारे हाल की"),p("कुछ बातें", "बातें")),
-                o(9,94,30,p("कि तुम क्या", "तुम"),p("करते रहे थे")),
+                o(9,94,29,p("कि तुम क्या", "तुम"),p("करते रहे थे", "रहे थे")),
+                o(9,94,30,p("कि तुम क्या", "तुम"),p("करते रहे थे", "करते")),
                 o(9,102,2,p("जिन्होंने"),p("मान लिए")),
                 o(9,102,3,p("अपने गुनाह")),
-                o(9,105,16,p("कि तुम क्या", "तुम"),p("करते रहे थे")),
+                o(9,105,15,p("कि तुम क्या", "तुम"),p("करते रहे थे", "रहे थे")),
+                o(9,105,16,p("कि तुम क्या", "तुम"),p("करते रहे थे", "करते")),
                 o(9,118,4,p("मामले का फ़ैसला टाल दिया गया था")),
-                o(10,28,18,p("तुम हमारी", "तुम"),p("इबादत नहीं करते थे", "इबादत"),
-                        p("इबादत नहीं करते थे", "करते थे")),
-                o(10,35,20,p("या उसके पीछे, जिसे")),
+                o(10,28,15,p("इबादत नहीं करते", "नहीं")),
+                o(10,28,16,p("तुम हमारी", "तुम"),p("इबादत नहीं करते थे", "थे")),
+                o(10,28,17,p("तुम हमारी इबादत", "हमारी")),
+                o(10,28,18,p("तुम हमारी", "तुम"),p("इबादत नहीं करते", "इबादत"),p("इबादत नहीं करते", "करते")),
+                o(10,35,18,p("ज़्यादा हक़दार है कि उसके पीछे", "कि")),
+                o(10,35,19,p("उसके पीछे चला जाए")),
+                o(10,35,20,p("या वह जिसे")),
+                o(10,35,21,p("ख़ुद राह नहीं मिलती", "नहीं")),
+                o(10,35,22,p("ख़ुद राह नहीं मिलती", "ख़ुद राह"),p("ख़ुद राह नहीं मिलती", "मिलती")),
+                o(10,35,23,p("जब तक कि कोई उसे राह न दिखाए", "जब तक"),p("कोई उसे राह न दिखाए", "न")),
+                o(10,35,24,p("जब तक कि कोई", "कि")),
+                o(10,35,25,p("कोई उसे राह न दिखाए", "कोई उसे राह"),p("कोई उसे राह न दिखाए", "दिखाए")),
                 o(11,48,9,p("क़ौमों")),
                 o(11,81,3,p("बेशक हम")),
                 o(11,103,2,p("इसमें", "में")),
@@ -2803,6 +2814,22 @@ public class ReaderHitTest {
         }
     }
 
+    @Test public void paraElevenWordReviewLiteralSelectionsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-11-word-review-2026-12-07", 11, 11);
+    }
+
+    @Test public void paraElevenWordReviewIndependentReverseTargetsAtBothWidths() throws Exception {
+        verifyReviewedReverseTargets("juz-11-word-review-2026-12-07", 11, 11);
+    }
+
+    @Test public void paraElevenWordReviewIndividualMeaningsAndNotesAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-11-word-review-2026-12-07", 11, 11);
+    }
+
+    @Test public void paraElevenOpeningWordsKeepTheirOwnIdentities() throws Exception {
+        verifyOpeningBismillah(10, 11);
+    }
+
     @Test public void juzTwentyOneAndTwentyTwoUsePreciseHindiTouchesWithinTanzilBoundaries() throws Exception {
         for (int[] ref : new int[][] {{29, 45, 1}, {29, 46, 1}, {31, 1, 1}, {32, 30, 1}, {33, 30, 1}, {33, 31, 1}, {36, 27, 1}, {36, 28, 1}, {39, 32, 1}, {41, 46, 1}, {41, 47, 1}, {51, 30, 1}, {51, 31, 1}}) {
             Ayah ayah = ayah(ref[0], ref[1]);
@@ -3603,12 +3630,12 @@ public class ReaderHitTest {
                 if (firstJuzOnly || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly
                         || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi) {
                     int collapsedTouches = verifyHindiTouches(linked, body, opening, words, width,
-                            firstJuzOnly || secondJuzOnly || sixthJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi, hindiSelection);
+                            firstJuzOnly || secondJuzOnly || sixthJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi, hindiSelection);
                     hindiTouches += collapsedTouches;
                     if (exhaustiveHindi || firstJuzOnly || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly
                             || sixthJuzOnly || seventhJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly) {
                         assertEquals("Every Hindi target also works with expanded reading clauses " + ayah.id,
-                                collapsedTouches, verifyHindiTouches(linked, body, opening, words, width, exhaustiveHindi || firstJuzOnly || secondJuzOnly || sixthJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly || twelfthJuzOnly, true, hindiSelection));
+                                collapsedTouches, verifyHindiTouches(linked, body, opening, words, width, exhaustiveHindi || firstJuzOnly || secondJuzOnly || sixthJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly || eleventhJuzOnly || twelfthJuzOnly, true, hindiSelection));
                     }
                 }
                 TextView note = (TextView) privateField(linked, "note");
@@ -3627,13 +3654,13 @@ public class ReaderHitTest {
                             .findFirst().orElseThrow();
                     List<String> expectedFragments = expected.hindi.stream().filter(segment -> segment.owners.contains(expectedLink))
                             .map(segment -> segment.text.stripLeading()).toList();
-                    if (juz23or24 || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || twelfthJuzOnly || exhaustiveHindi) {
+                    if (juz23or24 || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || exhaustiveHindi) {
                         assertTrue("Every Arabic link owns visible Hindi meaning characters " + word.id,
                                 expectedFragments.stream().anyMatch(fragment -> Pattern.compile("[\\p{L}\\p{M}\\p{N}]").matcher(fragment).find()));
                     }
                     // Test each Arabic identity both from a clear reader and from a
                     // different selected word with its reading clause already expanded.
-                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen ? new boolean[]{false, true} : new boolean[]{false}) {
+                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly ? new boolean[]{false, true} : new boolean[]{false}) {
                         if (expandedStart) {
                             ContentStore.Word seed = words.get((index + 1) % words.size());
                             assertNotSame("Expanded start uses another Arabic word", word, seed);
@@ -3652,7 +3679,7 @@ public class ReaderHitTest {
                         assertArabicUnderlinedWords(text, specific != null ? List.of(word)
                                 : words.subList(passageOffset + expectedLink.firstWord - 1,
                                         passageOffset + expectedLink.lastWord));
-                        if ((firstJuzOnly || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || juz23or24) && expectedLink.firstWord != expectedLink.lastWord) {
+                        if ((firstJuzOnly || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || juz23or24) && expectedLink.firstWord != expectedLink.lastWord) {
                             assertNotNull("Every Arabic phrase member keeps its own meaning " + word.id, specific);
                             assertFalse("Phrase member base meaning " + word.id, specific.baseMeaning.isBlank());
                             assertFalse("Phrase member context meaning " + word.id, specific.contextMeaning.isBlank());
@@ -3660,7 +3687,7 @@ public class ReaderHitTest {
                         }
                         String expectedVisibleMeaning = specific == null || specific.contextMeaning.isEmpty()
                                 ? expectedLink.gloss : specific.contextMeaning;
-                        if (exhaustiveHindi || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) {
+                        if (exhaustiveHindi || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly) {
                             assertFalse("Every Arabic word has a meaning " + word.id, expectedVisibleMeaning.isBlank());
                             if (expectedLink.firstWord != expectedLink.lastWord) {
                                 assertNotNull("A phrase member has its own word meaning " + word.id, specific);
@@ -3675,7 +3702,7 @@ public class ReaderHitTest {
                         assertTrue("Inline meaning " + word.id, gloss.getText().toString().endsWith(expectedVisibleMeaning));
                         assertEquals("Note visible on tap " + word.id, TextView.VISIBLE, note.getVisibility());
                         String sharedNote = expectedLink.teacherNote.isEmpty() ? expected.note : expectedLink.teacherNote;
-                        if (exhaustiveHindi || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) assertFalse("Every Arabic word has a learning note " + word.id, sharedNote.isBlank());
+                        if (exhaustiveHindi || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly) assertFalse("Every Arabic word has a learning note " + word.id, sharedNote.isBlank());
                         assertTrue("Local phrase or word lesson " + word.id, note.getText().toString().contains(sharedNote));
                         if (specific != null) {
                             if (!expandedStart) localGroupNotes++;
@@ -3724,7 +3751,7 @@ public class ReaderHitTest {
         // Other splits at existing spaces preserve the linked word totals.
         if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5505, hindiTouches);
         if (tenthJuzOnly) assertEquals("Linked Hindi words in the tenth juz", 5369, hindiTouches);
-        if (eleventhJuzOnly) assertEquals("Linked Hindi words in the eleventh juz", 5862, hindiTouches);
+        if (eleventhJuzOnly) assertEquals("Linked Hindi words in the eleventh juz", 5889, hindiTouches);
         if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5899, hindiTouches);
         if (thirteenthJuzOnly) assertEquals("5,836 body runs and two openings", 5860, hindiTouches);
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
@@ -3736,8 +3763,8 @@ public class ReaderHitTest {
         if (exhaustiveHindi) assertTrue("Every para includes reverse Hindi touch targets", hindiTouches > 0);
         System.out.printf("Native Android reader at %d px checked %,d ayahs, %,d exact Arabic body touch targets, %,d opening touch targets, %,d Hindi touch targets, and %d group member meanings%n",
                 width, ayahCount, bodyCount, openingCount, hindiTouches, localGroupNotes);
-        if (exhaustiveHindi || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
-        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (exhaustiveHindi || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
+        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
     }
 
     private void verifyParaThreeFourReverseCase(int surah, int number, int position,

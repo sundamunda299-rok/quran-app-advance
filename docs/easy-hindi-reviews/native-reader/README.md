@@ -17,6 +17,7 @@ traversals cover the ranges below. Some ayahs appear in two traversals.
 | 8 (focused audit) | 6:111–7:87 | 142 | 2,566 | 4 | 360 and 510 px |
 | 9 (focused audit) | 7:88–8:40 | 159 | 2,487 | 4 | 360 and 510 px |
 | 10 (focused audit) | 8:41–9:92 | 127 | 2,389 | 0 | 360 and 510 px |
+| 11 (complete word review) | 9:93–11:5 | 151 | 2,657 | 8 | 360 and 510 px |
 | 17 (focused audit) | 21:1–22:78 | 190 | 2,443 | 8 | 360 and 510 px |
 | 18 (focused audit) | 23:1–25:20 | 202 | 2,641 | 12 | 360 and 510 px |
 | 19 (focused audit) | 25:21–27:55 | 339 | 2,611 | 8 | 360 and 510 px |
@@ -32,6 +33,24 @@ traversals cover the ranges below. Some ayahs appear in two traversals.
 | 1–10 | 1:1–9:92 | 1,327 | 25,527 | 28 | 510 px |
 | 10–20 | 8:41–29:45 | 2,185 | 28,532 | 80 | 510 px |
 | 20–30 | 27:56–114:6 | 3,022 | 28,317 | 348 | 360 and 510 px |
+
+## Complete Para 11 word review (edition 1.3.46)
+
+The [Para 11 review](../juz-11-word-review-2026-12-07/README.md) adds four
+methods to the 156-method upstream harness, preserving its Para 13 corrections.
+All **160 methods** run through the complete bounded runner. Para 11 has 225
+independent full-selection cases, 201 primary reverse-owner cases, 181 visible
+base/context/note cases and explicit checks for the Surah 10 and 11 openings.
+
+The full 151-ayah traversal taps all 2,657 Arabic body words, eight opening words
+and **5,889 Hindi lexical targets per width and layout** at 360 and 510 px.
+It checks every Hindi lexical fragment in collapsed/expanded layouts, every
+Arabic word from clear and already selected states, and individual cards for
+genuine phrase members. The audit gate additionally requires all 2,657 compact
+runtime cards to match their reviewed expanded values. See the linked report for
+reading provenance, the baseline failures, accepted fixes and exact-commit CI
+execution evidence. API 35 uses Robolectric native graphics and production
+Android classes; it is not a physical-device or Android Emulator run.
 
 ## Complete Para 2 word review (edition 1.3.45)
 

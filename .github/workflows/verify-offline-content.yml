@@ -27,6 +27,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/**'
+      - 'docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
@@ -68,6 +69,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/**'
+      - 'docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
@@ -228,10 +230,12 @@ jobs:
           python3 tools/build_content.py
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
+          python3 docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py
+          python3 docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/test_retained_identity.py
           python3 docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py
           python3 docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py
           python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py
-          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py
+          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py --report "$RUNNER_TEMP/para2-verifier-independent-review.json"
           python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py
           python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py
           python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py

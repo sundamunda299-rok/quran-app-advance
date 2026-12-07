@@ -5,6 +5,7 @@ This checks structure, exact semantic regression fixtures and reading identities
 it does not manufacture a semantic reading or scholarly certification.
 """
 import hashlib
+import importlib.util
 import itertools
 import json
 import sys
@@ -82,6 +83,13 @@ def owned_ranges(row):
 
 def main():
     check_runtime_pack(ROOT)
+    # A later, independently recorded Para 11 audit changes only its own rows.
+    # Keep this audit's original whole-file pins and reading receipts intact.
+    overlay_path = ROOT / 'docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/retained_identity.py'
+    overlay_spec = importlib.util.spec_from_file_location('para_eleven_retained_identity', overlay_path)
+    overlay = importlib.util.module_from_spec(overlay_spec)
+    overlay_spec.loader.exec_module(overlay)
+    retained_inputs = overlay.verified_baseline_inputs(ROOT)
     scope = json.loads((HERE / 'scope.json').read_text())
     upstream_receipt = scope['upstreamPreservationReceipt']
     require(sha((HERE / upstream_receipt['path']).read_bytes()) == upstream_receipt['sha256'],
@@ -99,14 +107,19 @@ def main():
         if path not in followup:
             return original
         require(followup[path]['before'] == original, f'Para 2 baseline mismatch: {path}')
+        # The Para 11 transition authenticates the combined manifests and
+        # returns their original bytes for this historical identity check.
+        # Para 13's nine content files still use its exact replacement pins.
+        if path in retained_inputs:
+            return original
         return followup[path]['after']
 
     for path, digest in scope['finalFileSha256'].items():
-        require(sha((ROOT / path).read_bytes()) == expected_file(path, digest), f'Changed reviewed input: {path}')
+        require(sha(retained_inputs.get(path, (ROOT / path).read_bytes())) == expected_file(path, digest), f'Changed reviewed input: {path}')
     for path, digest in scope['preservedSourceSha256'].items():
         require(sha((ROOT / path).read_bytes()) == digest, f'Canonical/reference source changed: {path}')
     for path, digest in scope['unchangedFileSha256'].items():
-        require(sha((ROOT / path).read_bytes()) == expected_file(path, digest), f'Out-of-scope file changed: {path}')
+        require(sha(retained_inputs.get(path, (ROOT / path).read_bytes())) == expected_file(path, digest), f'Out-of-scope file changed: {path}')
     for path, digest in scope['reviewReceiptSha256'].items():
         require(sha((HERE / path).read_bytes()) == digest, f'Original review receipt changed: {path}')
     source = json.loads((ROOT / 'source-vault/easy-hindi/surah-002.json').read_text())
