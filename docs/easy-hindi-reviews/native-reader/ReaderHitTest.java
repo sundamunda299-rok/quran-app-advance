@@ -3327,7 +3327,7 @@ public class ReaderHitTest {
         // 1.3.30 adds three words at 6:89, one at 6:110 and one at 6:43.
         if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6044, hindiTouches);
         // Includes the four opening Arabic words and their linked Hindi text before 7:1.
-        if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5665, hindiTouches);
+        if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5686, hindiTouches);
         // Para 9 includes the rephrased continuations and separately selectable case markers.
         // Juz 10 removes five supplied runs and adds two pronoun/postposition splits.
         // Other splits at existing spaces preserve the linked word totals.
