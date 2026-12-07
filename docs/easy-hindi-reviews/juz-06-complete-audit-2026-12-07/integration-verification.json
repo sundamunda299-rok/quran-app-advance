@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "edition": "1.3.40",
+  "scope": "Combined Para 5 and Para 6 merge verification; no new semantic-reading credit.",
+  "parents": {
+    "para6ReviewedHead": "89c3c37968587c840383074ba8855caf760ceb48",
+    "upstreamPara5Merge": "96595dfcb665fab9d18bb8374dc948064da12308"
+  },
+  "identityReceipt": "integration-with-para5.json",
+  "focusedNative": {
+    "receipt": "integration-native-results.json",
+    "sha256": "b686265c3514056e6af02ca6d60474631d0785ef5635a692fdddf3f66a6152a2",
+    "inputsReceipt": "integration-native-inputs.json",
+    "inputsSha256": "34a4de70d77fe19a18f01678ad41bc4b0c583da23d262d158172a72146a1e987",
+    "counts": {
+      "tests": 36,
+      "passed": 36,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "inputCount": 204,
+    "inputsUnchanged": true,
+    "wallSeconds": 140.077,
+    "completeTraversals": [
+      {
+        "juz": 5,
+        "widthPx": 510,
+        "ayahs": 124,
+        "arabicBodyWords": 2579,
+        "openingArabicWords": 0,
+        "hindiLexicalTargetsPerLayout": 5435,
+        "individualGroupMemberLessons": 103
+      },
+      {
+        "juz": 5,
+        "widthPx": 360,
+        "ayahs": 124,
+        "arabicBodyWords": 2579,
+        "openingArabicWords": 0,
+        "hindiLexicalTargetsPerLayout": 5435,
+        "individualGroupMemberLessons": 103
+      },
+      {
+        "juz": 6,
+        "widthPx": 510,
+        "ayahs": 110,
+        "arabicBodyWords": 2503,
+        "openingArabicWords": 4,
+        "hindiLexicalTargetsPerLayout": 5455,
+        "individualGroupMemberLessons": 147
+      },
+      {
+        "juz": 6,
+        "widthPx": 360,
+        "ayahs": 110,
+        "arabicBodyWords": 2503,
+        "openingArabicWords": 4,
+        "hindiLexicalTargetsPerLayout": 5455,
+        "individualGroupMemberLessons": 147
+      }
+    ],
+    "fullSuiteExecutedLocally": false
+  },
+  "fullSuiteInventory": {
+    "methods": 141,
+    "batches": 45,
+    "exactParentUnion": true,
+    "parentCounts": [
+      136,
+      137
+    ],
+    "changedFixtureFilesPreservedExactly": 21
+  },
+  "runnerRegression": {
+    "command": "python3 /tmp/quran6-audit/docs/easy-hindi-reviews/native-reader/test_run_all.py",
+    "exitCode": 0,
+    "tests": 21,
+    "reportedSeconds": 0.034,
+    "logPath": "/tmp/quran6-integration-runner-tests.log",
+    "logSha256": "460759763482139412897e891eebf9259511f88d0f3f2145aa75510d1ed3fa38",
+    "provenance": "Exact output captured from exec_command tool response cb58c8; the original command was not redirected to a file. Saved here without rerunning.",
+    "inputs": {
+      "docs/easy-hindi-reviews/native-reader/test_run_all.py": "7ab745a013828d70106f5ed7a1ecd78fade98e234bbadd49d6ed4efa0d4b398a",
+      "docs/easy-hindi-reviews/native-reader/run_all.py": "0cd890adba8e45fd73326c4b3b683a678bd6f1a551256ccc91c06f218aab9ee0",
+      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "27e0448a1a5c74846d099ef4371d8084b9e79c3609bfa07f58c0978c624b27ad"
+    }
+  },
+  "focusedRawReceiptHashes": {
+    "results.json": "de187d506452c931d2ebb122515270245abecb555a525a3c03cfe3faf8a7b1dd",
+    "inputs.json": "6ef23de9495314394a8d64de6d29d088e2cb12dec906a64073137b4c1421bffe",
+    "batch-001/receipt.json": "706f69428ce8bace552e9c5d13cfafcda66790c97b7d908afaef69d8b2790a38",
+    "batch-002/receipt.json": "da096a69f3ccba08a8191b18bb007e50693f26e40cea0c8d422d27eeb41c7124",
+    "batch-003/receipt.json": "95f0740303a68907e429986e77074558753e155a3dc8d4e5597c2c1c089ba622",
+    "batch-004/receipt.json": "751b3e0bbe9140cbcb7351fb46e776ff4e7321c41c6f0624dd2ee203eb70855a",
+    "batch-005/receipt.json": "f631d86265b4e9b7916d1d661cdfd70136f55f44180215555374bd782f0d79cf",
+    "batch-006/receipt.json": "892b0855edab0037c569268c86aa6788eed1f0781f2dfe6d774703a477de2b7b"
+  },
+  "readOnlyDataAndCoreGates": {
+    "contentVersion": "1.3.40",
+    "environment": {
+      "JAVA_HOME": "/tmp/quran6-tools/jdk-17",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PATHPrefix": "/tmp/quran6-tools/jdk-17/bin"
+    },
+    "inputCountBefore": 620,
+    "inputCountAfter": 620,
+    "inputsUnchanged": true,
+    "changedPaths": [],
+    "inputFingerprintBefore": "80b7e9d93317403cddb348f7c1519d01891de75fd9587ae6ee9f7405d95e10f7",
+    "inputFingerprintAfter": "80b7e9d93317403cddb348f7c1519d01891de75fd9587ae6ee9f7405d95e10f7",
+    "inputSnapshots": {
+      "/tmp/juz6-merged-check-inputs-before.json": "3f2ad1486d2d2620552e9b77fb98d28139d6cc2614f671cdc5c505adcfc02d97",
+      "/tmp/juz6-merged-check-inputs-after.json": "3f2ad1486d2d2620552e9b77fb98d28139d6cc2614f671cdc5c505adcfc02d97"
+    },
+    "checks": [
+      {
+        "command": [
+          "python3",
+          "tools/validate_easy_hindi.py"
+        ],
+        "cwd": "/tmp/quran6-audit",
+        "startedUtc": "2026-12-07T12:32:19.051232+00:00",
+        "finishedUtc": "2026-12-07T12:32:19.910307+00:00",
+        "wallSeconds": 0.859,
+        "exitCode": 0,
+        "log": "/tmp/juz6-merged-final-hindi-validator.log",
+        "logSha256": "bbbc3979984b35dfd8865a03eb092113c0e543a3c376954384096fccc621dfe7"
+      },
+      {
+        "command": [
+          "python3",
+          "tools/test_easy_hindi_validation.py"
+        ],
+        "cwd": "/tmp/quran6-audit",
+        "startedUtc": "2026-12-07T12:32:19.059050+00:00",
+        "finishedUtc": "2026-12-07T12:32:36.522545+00:00",
+        "wallSeconds": 17.464,
+        "exitCode": 0,
+        "log": "/tmp/juz6-merged-final-hindi-tests.log",
+        "logSha256": "8bc09220e4113d939d62b3dadedecb9bf3e97b3937f198f582f1fd4c1fb65e7f"
+      },
+      {
+        "command": [
+          "python3",
+          "tools/check.py",
+          "--android-jar",
+          "/tmp/quran6-android-sdk/platforms/android-35/android.jar",
+          "--aapt2",
+          "/tmp/quran6-android-sdk/build-tools/35.0.0/aapt2"
+        ],
+        "cwd": "/tmp/quran6-audit",
+        "startedUtc": "2026-12-07T12:32:19.068602+00:00",
+        "finishedUtc": "2026-12-07T12:32:40.408464+00:00",
+        "wallSeconds": 21.34,
+        "exitCode": 0,
+        "log": "/tmp/juz6-merged-final-content-core-api35.log",
+        "logSha256": "a7216489160c48ce41f4cb2ca8246a2629e43d09d816b5c023d7478e64d32acc"
+      }
+    ]
+  },
+  "dataAndCoreSummary": {
+    "hindiTests": 89,
+    "mappingTests": 7,
+    "coreChecks": 163,
+    "runtimeAyahs": 6236,
+    "wordRanges": 77881,
+    "archivedTranslationIdentities": 31180,
+    "authoredNonFatihaAyahs": 6229,
+    "clauses": 9405,
+    "groups": 76361,
+    "missingAyahs": 0,
+    "pendingClauses": 0
+  },
+  "historicalGates": [
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
+      ],
+      "exitCode": 0,
+      "logPath": "/tmp/juz6-combined-historical-juz01-02.log",
+      "logSha256": "860662f951c8603939d3443cfc39dd3ffca53ac05cf3310b43a44661276e3f8a"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "logPath": "/tmp/juz6-combined-historical.log",
+      "logSha256": "c1c4ac9b9bfca758481bc43435d686ba1bfe55b9444bc48889d8b48df810dd9f"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py"
+      ],
+      "exitCode": 0,
+      "logPath": "/tmp/juz6-combined-overlay-tests.log",
+      "logSha256": "d93adb65dbb34d84474fc75a191a12f836c00ac876c7ee380cb1e480c5f769f2"
+    }
+  ],
+  "overlayRegressionTests": 18,
+  "independentReview": {
+    "nativeMethodAndFixtureUnion": "passed",
+    "dualOrderHistoricalReconstruction": "passed",
+    "originalArchivesByteIdentical": true,
+    "historicalEvidenceFilesPreserved": 17,
+    "workflowPathFilters": "Exact 34-path union; all job definitions and gates retained."
+  },
+  "originalReceipts": {
+    "head": "89c3c37968587c840383074ba8855caf760ceb48",
+    "nativeMethods": 136,
+    "ciRunUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47815113694",
+    "ciReaderAndVerify": "passed",
+    "receiptsByteIdentical": true,
+    "scope": "Historical pre-integration execution only; package hashes are not claimed for the integrated edition."
+  },
+  "requiredFinalCi": {
+    "pullRequest": "https://github.com/sundamunda299-rok/quran-app-advance/pull/137",
+    "workflow": ".github/workflows/verify-offline-content.yml",
+    "jobs": [
+      "reader-taps",
+      "verify"
+    ],
+    "requiredBeforeMerge": [
+      "All 141 native methods pass with exact coverage, no failures/errors/skips, and unchanged input hashes",
+      "Hindi, content, retained-history, overlay and runner tests pass",
+      "Hadith content and production runtime checks pass",
+      "Debug APK, Release APK and Release AAB build",
+      "Core, Debug and Release lint pass"
+    ],
+    "resultAuthority": "Commit-specific GitHub checks and their completed job logs. This pre-CI local receipt does not predict those results."
+  }
+}

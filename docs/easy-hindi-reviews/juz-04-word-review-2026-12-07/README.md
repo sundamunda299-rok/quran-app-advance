@@ -2,9 +2,9 @@
 
 Date: **7 December 2026**. Starting main commit: **`1fd5422`**.
 Scope: **Al Imran 3:93–200 and An-Nisa 4:1–23: 131 ayahs, 2,506 canonical Arabic body words, and the four opening Bismillah words before 4:1**.
-Hindi edition: **1.3.40**.
+Hindi edition: **1.3.42** after integrating main’s Para 6 review; the original Para 4 content draft was 1.3.40.
 
-This is a fresh reading of the complete para. The work changes **101 source ayahs**, including **21 full Hindi paragraphs**. Paragraph changes include clearer wording, corrected context and punctuation that removes supplied conjunctions. Other changes correct individual meanings, notes, clause continuity and exact Hindi ownership. The [scope receipt](scope-stats.json) lists every changed reference and confirms that source ayahs outside this para remain equal to the starting main commit.
+This is a fresh reading of the complete para. The work changes **101 source ayahs**, including **21 full Hindi paragraphs**. Paragraph changes include clearer wording, corrected context and punctuation that removes supplied conjunctions. Other changes correct individual meanings, notes, clause continuity and exact Hindi ownership. The [scope receipt](scope-stats.json) lists the original Para 4 changes against the starting main commit. The subsequent integration preserves every upstream ayah outside Para 4, as recorded below.
 
 ## Actual reading coverage
 
@@ -58,7 +58,7 @@ Assigning these phrases to an adjacent negation, noun or verb would teach a fals
 
 The full local Hindi rebuild passed for **6,229 authored ayahs plus seven Fatiha ayahs**. The full source validator passed with no missing ayahs or pending clauses. **All 89 Hindi validator tests passed** after regeneration.
 
-The strengthened native harness retains all **138 previous test methods** and adds **three** review-specific methods, for **141** in total. It includes **193 literal selections**, **228 independently specified reverse targets**, and **31 base/context/note fixtures** in this review directory. The [independent code review](independent-code-review.md) checks the test contract and exact historical identity reconstruction. It asserts both Robolectric's actual API level and Android's `SDK_INT` are **35** before each method. The complete Para 4 traversal covers **360 px and 510 px**, collapsed and expanded clauses, every Arabic body/opening word, individual cards, and every linked Hindi lexical touch target. It repeats Arabic taps after a different word is already selected, so a stale selection cannot satisfy the check. Separately authored literal, reverse and note fixtures assert concrete expected results, rather than deriving those expectations from the same mapping under test.
+The Para 4 harness initially retained all **138 previous test methods** and added **three** review-specific methods, for **141**. Integrating main’s separately reviewed Para 6 work preserves the exact union of both parents: **145 methods**, with none removed. It includes **193 literal selections**, **228 independently specified reverse targets**, and **31 base/context/note fixtures** in this review directory. The [independent code review](independent-code-review.md) checks the test contract and exact historical identity reconstruction. It asserts both Robolectric's actual API level and Android's `SDK_INT` are **35** before each method. The complete Para 4 traversal covers **360 px and 510 px**, collapsed and expanded clauses, every Arabic body/opening word, individual cards, and every linked Hindi lexical touch target. It repeats Arabic taps after a different word is already selected, so a stale selection cannot satisfy the check. Separately authored literal, reverse and note fixtures assert concrete expected results, rather than deriving those expectations from the same mapping under test.
 
 The final [GitHub verification workflow](../../../.github/workflows/verify-offline-content.yml) must pass on the exact PR head before merge. It executes the complete native reader suite, all offline/Hindi and retained review gates, corpus/core checks, Hadith data/runtime checks, Debug APK, Release APK, Release AAB, Core Lint, and Debug/Release App Lint. CI outcomes and links are recorded in the PR. The [local environment receipt](tests/local-environment.json) makes clear that Android execution uses CI: this host lacks the Android SDK, compiler and Maven. The simulation is **Robolectric API 35 with native graphics and production reader classes**, not an AVD or physical-device run.
 
@@ -73,6 +73,16 @@ That initial run also passed all offline checks, four Gradle build/lint invocati
 The first note-corrected run, [CI 586](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47832574845), stopped its verify job while fetching host-only test dependencies: Maven Central returned HTTP 429 before content tests began. The bootstrap now tries the same Google Maven mirror already used by the native reader job, then the original endpoint, while retaining all pinned SHA-256 checks and bounded retries. No app data, production dependency version, Arabic token, translation or reader mapping changes in this repair.
 
 The [bootstrap verification](tests/ci-bootstrap-verification.json) executes the actual extracted workflow code with four controlled success/failure cases, including rejection of incorrect bytes before any file write. All three real pinned artifacts were also downloaded from the mirror and matched their unchanged lock hashes. The corrected workflow and content require a fresh complete final CI run before merge.
+
+## Integration with main’s Para 6 review
+
+While the Para 4 CI work was running, main merged PR137 at `878b7fbebbe5abc16e3e1d6bdad67063db713a90`. This integration combines that exact parent with our note-corrected, download-fixed `5ee79e2e807daa587e017e1de35430ee6bfae5d1` parent. **No reviewed word, translation, note or ownership record is edited during integration.**
+
+The regenerated source, expanded export and runtime data preserve all **131 Para 4 ayahs** from our parent and all **110 Para 6 ayahs** from main. Surah3’s prefix, Surah4’s remaining 153 ayahs and the entire Surah5 retain the correct upstream records. The [actual-worktree proof](integration-proof.json) checks those records, all changed fixture-file identities, and preservation of both parents’ audit metadata. The new edition is **1.3.42**, above both parent versions.
+
+The original Para 4, Para 5 and Para 6 receipts are unchanged. A new [combined identity](para4-para6-integration-identity.json) proves both restoration orders: reversing Para 4 recovers the exact upstream Para5+6 file; reversing Para 6 first recovers the exact original Para4 file. Both routes recover the same common Para5 state before the older unchanged verifiers run. The integration adds no semantic reading credit.
+
+The native harness is the complete **145-method union**. It retains the API35 assertions, both screen widths, every parent fixture, Para4’s 5,574 Hindi targets and Para6’s 5,455 targets. Main’s bounded-JVM runner and its regression checks are preserved; per-batch Maven logs are included in the CI artifact so actual target/width diagnostics remain independently inspectable. The verified Maven mirror fix also remains intact. The [independent integration review](integration-review.md) assesses these guarantees. **All 145 native methods, the local identity/runner gates, full offline tests, lint and all Android packages must pass on the exact combined head before merge.**
 
 ## Integrity and references
 
