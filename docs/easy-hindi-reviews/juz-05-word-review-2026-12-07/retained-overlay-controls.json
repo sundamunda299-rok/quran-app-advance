@@ -1,0 +1,56 @@
+{
+  "description": "In-memory controls; no live content changed. All original historical whole-file pins are separately retained and passed.",
+  "results": [
+    {
+      "path": "source-vault/easy-hindi/surah-004.json",
+      "case": "restore-complete-before-file",
+      "outcome": "PASS"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-004.json",
+      "case": "reject-unrecorded-row-4:24",
+      "outcome": "EXPECTED_REJECTION",
+      "message": "Current later Para 5 whole-file pin: source-vault/easy-hindi/surah-004.json"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-004.json",
+      "case": "reject-unrecorded-row-4:148",
+      "outcome": "EXPECTED_REJECTION",
+      "message": "Current later Para 5 whole-file pin: source-vault/easy-hindi/surah-004.json"
+    },
+    {
+      "path": "data/easy-hindi/004.json",
+      "case": "restore-complete-before-file",
+      "outcome": "PASS"
+    },
+    {
+      "path": "data/easy-hindi/004.json",
+      "case": "reject-unrecorded-row-4:24",
+      "outcome": "EXPECTED_REJECTION",
+      "message": "Current later Para 5 whole-file pin: data/easy-hindi/004.json"
+    },
+    {
+      "path": "data/easy-hindi/004.json",
+      "case": "reject-unrecorded-row-4:148",
+      "outcome": "EXPECTED_REJECTION",
+      "message": "Current later Para 5 whole-file pin: data/easy-hindi/004.json"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/004.json",
+      "case": "restore-complete-before-file",
+      "outcome": "PASS"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/004.json",
+      "case": "reject-unrecorded-row-4:24",
+      "outcome": "EXPECTED_REJECTION",
+      "message": "Current later Para 5 whole-file pin: app/src/main/assets/easy-hindi/004.json"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/004.json",
+      "case": "reject-unrecorded-row-4:148",
+      "outcome": "EXPECTED_REJECTION",
+      "message": "Current later Para 5 whole-file pin: app/src/main/assets/easy-hindi/004.json"
+    }
+  ]
+}

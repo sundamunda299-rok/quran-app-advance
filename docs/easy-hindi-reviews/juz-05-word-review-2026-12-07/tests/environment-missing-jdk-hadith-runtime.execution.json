@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "tools/check_hadith_runtime.py",
+    "--dependencies",
+    "/workspace/scratch/2e12c1217ea4/test-tools/hadith-host-search"
+  ],
+  "cwd": "/workspace/scratch/2e12c1217ea4/quran-app-advance",
+  "startedUtc": "2026-12-07T11:36:57.588360+00:00",
+  "finishedUtc": "2026-12-07T11:36:57.936241+00:00",
+  "elapsedSeconds": 0.348,
+  "exitCode": 1,
+  "log": "environment-missing-jdk-hadith-runtime.log",
+  "originalLogName": "final-hadith-runtime.log",
+  "disposition": "Resolved environment setup issue; final unchanged gate passed on rerun"
+}
