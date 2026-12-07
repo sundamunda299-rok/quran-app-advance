@@ -1508,7 +1508,8 @@ public class ReaderHitTest {
         theme.reducedEffects = true;
         Ayah ayah = ayah(4, 24);
         List<ContentStore.Word> words = words(ayah);
-        // Independent Arabic/Hindi reading: فَمَا (22) = फिर जिस; بِهِۦ (24) = से.
+        // Independent reading: فَمَا (22) owns फिर/जिस; بِهِۦ (24) owns से and
+        // shares जिस through its explicit pronoun. Hindi primary taps remain distinct.
         // In the Hindi compound जिससे, nearest-caret routing can confuse these neighbors.
         for (int width : new int[] {360, 510}) {
             QuranText arabic = reader(ayah, words, (word, owner) -> fail("Unexpected fallback " + word.id), width);
@@ -1527,8 +1528,9 @@ public class ReaderHitTest {
                 assertNotNull("से selects a word", selected);
                 assertEquals("से keeps its independently identified Arabic word at " + width
                         + " px; expanded=" + expanded, "Q:4:24:W:24", selected.id);
-                assertHindiFragment(linked, hindi, "जिससे तुम शादी", "से");
-                assertTrue("The visible popup for بِهِۦ is से", gloss.getText().toString().endsWith("से"));
+                assertHindiFragment(linked, hindi, "जिससे तुम शादी", "जिससे");
+                assertTrue("The visible popup for بِهِۦ includes its explicit pronoun",
+                        gloss.getText().toString().endsWith("जिससे"));
                 assertEquals("The word's teaching note opens on tap", TextView.VISIBLE,
                         ((TextView) privateField(linked, "note")).getVisibility());
 
@@ -1557,8 +1559,9 @@ public class ReaderHitTest {
                 assertEquals("Holding pins the selection", true, privateField(linked, "pinned"));
                 assertEquals("Holding exposes the details action", TextView.VISIBLE,
                         ((TextView) privateField(linked, "details")).getVisibility());
-                assertHindiFragment(linked, hindi, "जिससे तुम शादी", "से");
-                assertTrue("Holding keeps the visible popup से", gloss.getText().toString().endsWith("से"));
+                assertHindiFragment(linked, hindi, "जिससे तुम शादी", "जिससे");
+                assertTrue("Holding keeps the complete visible popup जिससे",
+                        gloss.getText().toString().endsWith("जिससे"));
             }
             linked.clearSelection();
         }
@@ -2018,6 +2021,39 @@ public class ReaderHitTest {
 
     @Test public void juzEightToTenReviewedLiteralTargetsAtBothWidths() throws Exception {
         verifyReviewedLiteralTargets("juz-08-10-final-audit-2026-12-07", 8, 10);
+    }
+
+    @Test public void juzFiveToTenRereadLiteralTargetsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-05-10-rereview-2026-12-07", 5, 10);
+    }
+
+    @Test public void juzFiveToTenRereadIndependentReverseTargetsAtBothWidths() throws Exception {
+        verifyReviewedReverseTargets("juz-05-10-rereview-2026-12-07", 5, 10);
+    }
+
+    @Test public void juzFiveToTenRereadWordMeaningsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-05-10-rereview-2026-12-07", 5, 10);
+    }
+
+    @Test public void juzFiveToTenRereadSuppliedWordsRemainNeutral() throws Exception {
+        // These phrases were independently read before the fixtures were authored.
+        // A supplied Hindi connector must not create an Arabic callback or alter
+        // an existing selection, for either a fresh tap or a hold in either layout.
+        JSONArray cases = new JSONArray(Files.readString(REPO.resolve(
+                "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/neutral-cases.json")));
+        assertTrue("Independently reviewed neutral phrases are present", cases.length() > 0);
+        for (int i = 0; i < cases.length(); i++) {
+            JSONObject row = cases.getJSONObject(i);
+            String[] ref = row.getString("ref").split(":");
+            assertEquals("Neutral fixture has surah and ayah", 2, ref.length);
+            int surah = Integer.parseInt(ref[0]), number = Integer.parseInt(ref[1]);
+            assertTrue("Neutral case belongs to the reviewed paras",
+                    inTanzilJuzRange(5, 10, surah, number));
+            verifyParaThreeFourNeutralFragment(surah, number,
+                    row.getString("anchor"), row.getString("text"));
+        }
+        System.out.println("Independent para 5–10 neutral fixtures at both widths/layouts, tap and hold: "
+                + cases.length());
     }
 
     @Test public void juzEightToTenRereadPrimaryOwnersFollowTheirOwnWords() throws Exception {
@@ -3303,18 +3339,20 @@ public class ReaderHitTest {
         if (fourthJuzOnly) assertEquals("Linked Hindi words in the fourth juz", 5552, hindiTouches);
         // The 1.3.29 reread has 5,469 lexical runs within segments,
         // including 40 neutral runs that should never select an Arabic word.
-        if (fifthJuzOnly) assertEquals("Linked Hindi words in the fifth juz", 5429, hindiTouches);
-        if (sixthJuzOnly) assertEquals("Linked Hindi words in the sixth juz", 5436, hindiTouches);
+        // The December 7 para 5–10 reread split joined relative/preposition
+        // fragments and neutralized supplied connectors without changing prose.
+        if (fifthJuzOnly) assertEquals("Linked Hindi words in the fifth juz", 5430, hindiTouches);
+        if (sixthJuzOnly) assertEquals("Linked Hindi words in the sixth juz", 5434, hindiTouches);
         // 1.3.30 adds three words at 6:89, one at 6:110 and one at 6:43.
-        if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6045, hindiTouches);
+        if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6044, hindiTouches);
         // Juz 8: 6:128 adds one word, three supplied runs become neutral,
         // and five pronoun/postposition splits add five independently owned runs.
-        if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5622, hindiTouches);
+        if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5624, hindiTouches);
         // Five-pass review: Juz 9 removes fourteen supplied connective runs from
         // linked targets; जिससे and उनमें each split into independent owners (+2).
         // Juz 10 removes five supplied runs and adds two pronoun/postposition splits.
         // Other splits at existing spaces preserve the linked word totals.
-        if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5479, hindiTouches);
+        if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5480, hindiTouches);
         if (tenthJuzOnly) assertEquals("Linked Hindi words in the tenth juz", 5348, hindiTouches);
         if (eleventhJuzOnly) assertEquals("Linked Hindi words in the eleventh juz", 5848, hindiTouches);
         if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5850, hindiTouches);

@@ -33,7 +33,33 @@ traversals cover the ranges below. Some ayahs appear in two traversals.
 | 10–20 | 8:41–29:45 | 2,185 | 28,532 | 80 | 510 px |
 | 20–30 | 27:56–114:6 | 3,022 | 28,317 | 348 | 360 and 510 px |
 
-## Para 8–10 coverage (edition 1.3.32)
+## Para 5–10 rereview (edition 1.3.33)
+
+The [continued manual rereview](../juz-05-10-rereview-2026-12-07/README.md)
+adds four independent fixture methods: 145 exact literal selections, 218
+Hindi-to-Arabic primary-owner cases, 45 meaning-card cases and 12 supplied
+Hindi fragments that must remain neutral. Reverse and neutral checks exercise
+tap and hold at 360 and 510 px, in collapsed paragraphs and expanded Hindi
+clauses. The complete harness contains **131 test methods**.
+
+The retained complete traversals cover 811 ayahs, 15,298 Arabic body words
+and 16 opening words. Their required linked Hindi target counts per width are:
+
+| Para | Linked Hindi targets |
+| --- | ---: |
+| 5 | 5,430 |
+| 6 | 5,434 |
+| 7 | 6,044 |
+| 8 | 5,624 |
+| 9 | 5,480 |
+| 10 | 5,348 |
+
+The counts reflect the reviewed pronoun/preposition splits and neutral
+connectors while preserving the full Hindi paragraphs. The continued audit
+separates local content checks from the complete native and Android GitHub
+merge gates. Earlier results below retain their original edition and scope.
+
+## Historical Para 8–10 coverage (edition 1.3.32)
 
 The three complete traversals cover 428 ayahs, 7,442 Arabic body words and
 eight opening words. Their linked Hindi target counts at each width are:
