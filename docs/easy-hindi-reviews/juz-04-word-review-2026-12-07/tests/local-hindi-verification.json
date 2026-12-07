@@ -1,0 +1,41 @@
+{
+  "recordedUtc": "2026-12-07T13:34:48.472867+00:00",
+  "revision": "Four note-only Arabic spelling repairs after d7a07df; final GitHub head is still required to run the complete native/build gates.",
+  "initialEvidence": "initial-d7a07df/local-hindi-verification.json",
+  "commands": [
+    {
+      "command": "python3 tools/build_easy_hindi.py",
+      "exitCode": 0,
+      "result": "6229 authored ayahs plus seven Fatiha ayahs; complete offline Hindi layer"
+    },
+    {
+      "command": "python3 tools/test_easy_hindi_validation.py",
+      "exitCode": 0,
+      "tests": 89,
+      "failures": 0,
+      "errors": 0,
+      "elapsedSeconds": 17.898
+    },
+    {
+      "command": "Read-only mixed-script combining-mark scan of all Para4 source text",
+      "exitCode": 0,
+      "ayahs": 131,
+      "remainingDefects": 0,
+      "detectors": [
+        "Devanagari character immediately followed by an Arabic vowel mark",
+        "Arabic base letter immediately followed by a Devanagari dependent vowel mark"
+      ]
+    }
+  ],
+  "inputs": {
+    "source-vault/easy-hindi/surah-003.json": "5b89bdc962e7945910d115233584b9f59ccbbdb127cadb72fbff8bcd52e44a7a",
+    "source-vault/easy-hindi/surah-004.json": "7935af989cdc2a0516ee7dfc5bf98a98edd155dedca0ba9668947b38671fea93",
+    "tools/build_easy_hindi.py": "40ba81b4af7ec206ee277ebad0043b31a1c259f6ab1d2ba146a6ccb5450b49e4",
+    "app/src/main/assets/easy-hindi/003.json": "4556477f48d3ac84dc4b144b7c3f62ef8bc01853224cc7d8466fc55543f25e00",
+    "app/src/main/assets/easy-hindi/004.json": "1f27e409a6d26cfcab25cdb872a8a86d7e1ccbf82de023ecc19447d966fe277d",
+    "app/src/main/assets/easy-hindi/manifest.json": "ac2a57b830182c50a57101ea83266d1682a569146e6486c91e69a7b970d2ee3b",
+    "data/easy-hindi/003.json": "8d35931b371f9a10b743c1174818aa70c5d1d2b4b68d8e2b0971f450bc79fe6f",
+    "data/easy-hindi/004.json": "9005986eb44aad7f0489bec6890f37e5de83bb00ad8f778e0e8da6f18b5c4653"
+  },
+  "paragraphsAndOwnersChangedFromInitialCommit": false
+}

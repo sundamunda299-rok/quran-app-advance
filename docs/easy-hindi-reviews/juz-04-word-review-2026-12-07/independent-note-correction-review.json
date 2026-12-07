@@ -1,0 +1,205 @@
+{
+  "review": "Final note-correction delta: manual note rereads and independent refreshed overlay proof",
+  "date": "2026-12-07",
+  "initialCommit": "d7a07df98dea7e5802007407b837362429148818",
+  "initialEvidence": "tests/initial-d7a07df/",
+  "baseline": "1fd54220d61528a19deeebfad944b6c0b635468e",
+  "overlaySha256": "ff4dcdddab12dbc4d1ac156654f66fd87d0a0e3f49c246de5bf1fab22c5d0464",
+  "manuallyRereadNotes": [
+    {
+      "ref": "3:105",
+      "word": 8,
+      "correctedArabic": "مَا"
+    },
+    {
+      "ref": "4:3",
+      "word": 24,
+      "correctedArabic": "مَلَكَتْ"
+    },
+    {
+      "ref": "4:23",
+      "word": 42,
+      "correctedArabic": "أَنْ"
+    }
+  ],
+  "manualFinding": "Correct Arabic-script spellings now appear in their existing explanatory notes. Main translation, meanings and word ownership are unchanged; no semantic blocker.3:165 is owned by the other reviewers.",
+  "files": [
+    {
+      "path": "source-vault/easy-hindi/surah-004.json",
+      "afterFileSha256": "7935af989cdc2a0516ee7dfc5bf98a98edd155dedca0ba9668947b38671fea93",
+      "changedRows": [
+        "4:1",
+        "4:2",
+        "4:3",
+        "4:4",
+        "4:5",
+        "4:6",
+        "4:7",
+        "4:8",
+        "4:9",
+        "4:10",
+        "4:11",
+        "4:12",
+        "4:13",
+        "4:14",
+        "4:16",
+        "4:17",
+        "4:18",
+        "4:19",
+        "4:20",
+        "4:21",
+        "4:22",
+        "4:23"
+      ],
+      "restoredEqualsGitBaselineBytes": true,
+      "protected4_24through176Unchanged": true,
+      "mutationRejections": [
+        {
+          "case": "append whitespace outside replaced rows",
+          "rejected": true,
+          "reason": "Current later Para 4 whole-file pin: source-vault/easy-hindi/surah-004.json"
+        },
+        {
+          "case": "remove one restoration row",
+          "rejected": true,
+          "reason": "Only recorded Para 4 rows changed; every other byte is retained: source-vault/easy-hindi/surah-004.json"
+        },
+        {
+          "case": "wrong current row digest",
+          "rejected": true,
+          "reason": "Exact later Para 4 row: source-vault/easy-hindi/surah-004.json 4:1"
+        },
+        {
+          "case": "wrong historical row digest",
+          "rejected": true,
+          "reason": "Exact prior Para 4 row: source-vault/easy-hindi/surah-004.json 4:1"
+        },
+        {
+          "case": "wrong historical whole-file digest",
+          "rejected": true,
+          "reason": "Only recorded Para 4 rows changed; every other byte is retained: source-vault/easy-hindi/surah-004.json"
+        }
+      ]
+    },
+    {
+      "path": "data/easy-hindi/004.json",
+      "afterFileSha256": "9005986eb44aad7f0489bec6890f37e5de83bb00ad8f778e0e8da6f18b5c4653",
+      "changedRows": [
+        "4:1",
+        "4:2",
+        "4:3",
+        "4:4",
+        "4:5",
+        "4:6",
+        "4:7",
+        "4:8",
+        "4:9",
+        "4:10",
+        "4:11",
+        "4:12",
+        "4:13",
+        "4:14",
+        "4:16",
+        "4:17",
+        "4:18",
+        "4:19",
+        "4:20",
+        "4:21",
+        "4:22",
+        "4:23"
+      ],
+      "restoredEqualsGitBaselineBytes": true,
+      "protected4_24through176Unchanged": true,
+      "mutationRejections": [
+        {
+          "case": "append whitespace outside replaced rows",
+          "rejected": true,
+          "reason": "Current later Para 4 whole-file pin: data/easy-hindi/004.json"
+        },
+        {
+          "case": "remove one restoration row",
+          "rejected": true,
+          "reason": "Only recorded Para 4 rows changed; every other byte is retained: data/easy-hindi/004.json"
+        },
+        {
+          "case": "wrong current row digest",
+          "rejected": true,
+          "reason": "Exact later Para 4 row: data/easy-hindi/004.json 4:1"
+        },
+        {
+          "case": "wrong historical row digest",
+          "rejected": true,
+          "reason": "Exact prior Para 4 row: data/easy-hindi/004.json 4:1"
+        },
+        {
+          "case": "wrong historical whole-file digest",
+          "rejected": true,
+          "reason": "Only recorded Para 4 rows changed; every other byte is retained: data/easy-hindi/004.json"
+        }
+      ]
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/004.json",
+      "afterFileSha256": "1f27e409a6d26cfcab25cdb872a8a86d7e1ccbf82de023ecc19447d966fe277d",
+      "changedRows": [
+        "4:1",
+        "4:2",
+        "4:3",
+        "4:4",
+        "4:5",
+        "4:6",
+        "4:7",
+        "4:8",
+        "4:9",
+        "4:10",
+        "4:11",
+        "4:12",
+        "4:13",
+        "4:14",
+        "4:16",
+        "4:17",
+        "4:18",
+        "4:19",
+        "4:20",
+        "4:21",
+        "4:22",
+        "4:23"
+      ],
+      "restoredEqualsGitBaselineBytes": true,
+      "protected4_24through176Unchanged": true,
+      "mutationRejections": [
+        {
+          "case": "append whitespace outside replaced rows",
+          "rejected": true,
+          "reason": "Current later Para 4 whole-file pin: app/src/main/assets/easy-hindi/004.json"
+        },
+        {
+          "case": "remove one restoration row",
+          "rejected": true,
+          "reason": "Only recorded Para 4 rows changed; every other byte is retained: app/src/main/assets/easy-hindi/004.json"
+        },
+        {
+          "case": "wrong current row digest",
+          "rejected": true,
+          "reason": "Exact later Para 4 row: app/src/main/assets/easy-hindi/004.json 4:1"
+        },
+        {
+          "case": "wrong historical row digest",
+          "rejected": true,
+          "reason": "Exact prior Para 4 row: app/src/main/assets/easy-hindi/004.json 4:1"
+        },
+        {
+          "case": "wrong historical whole-file digest",
+          "rejected": true,
+          "reason": "Only recorded Para 4 rows changed; every other byte is retained: app/src/main/assets/easy-hindi/004.json"
+        }
+      ]
+    }
+  ],
+  "corruptedArchive": {
+    "rejected": true,
+    "reason": "Pinned later Para 4 identity receipt"
+  },
+  "totalRejections": 16,
+  "executionLimit": "This delta checks note text and retained identity only. Initial-head CI is not final-head evidence; new exact-head native/build execution remains required."
+}

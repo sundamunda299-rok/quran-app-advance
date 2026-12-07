@@ -1,0 +1,754 @@
+{
+  "reviewer": "read_al_imran_first",
+  "date": "2026-12-07",
+  "baseCommit": "1fd5422",
+  "range": [
+    "3:93",
+    "3:146"
+  ],
+  "ayahCount": 54,
+  "arabicWordCount": 846,
+  "method": "Fresh manual sequential reading of all expanded Arabic word tokens, base/context meanings, teaching notes, complete Hindi paragraphs, clauses, and individual/shared Hindi targets. Python only displayed exact data and applied explicitly authored edits; no automated semantic acceptance.",
+  "independentCrossReviewStatus": "COMPLETE_ACCEPTED_BY_ARABIC_REFERENCE",
+  "nativeTestingStatus": "ROOT_AND_RUNTIME_AGENT_OWN_VERIFICATION",
+  "references": [
+    "source-vault/tanzil/quran-uthmani.txt",
+    "data/easy-hindi/003.json",
+    "source-vault/easy-hindi/surah-003.json",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=3&verse=112",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=3&verse=115",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=3&verse=126",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=3&verse=144",
+    "https://quran.com/ali-imran/106",
+    "https://quran.com/ali-imran/120",
+    "https://quran.com/ali-imran/137"
+  ],
+  "verses": [
+    {
+      "ref": "3:93",
+      "arabicWordCount": 24,
+      "manualRead": true,
+      "observation": "Read food/exception chronology, Israel/Jacob identities and Torah recitation; split time particles and clarified passive nominalization.",
+      "findings": [
+        "Separated مِن / قَبْلِ into से / पहले and added individual meanings for the retained nominalized أَن تُنَزَّلَ phrase.",
+        "Corrected a mixed-script أَنْ spelling in the grammar note."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "6a227e9f367a4e3931749ba822e71bd2b5f0497136f5c8f6711cac9380a20471",
+      "afterRowSha256": "349c4aa7f2d8a3571471ab11c0bf9af1ae8bad2f7c97875b3c46c0539c6039f8"
+    },
+    {
+      "ref": "3:94",
+      "arabicWordCount": 11,
+      "manualRead": true,
+      "observation": "Read fabrication condition and demonstrative/emphatic conclusion; isolated इसके from बाद.",
+      "findings": [
+        "Removed demonstrative ذَٰلِكَ from the after-phrase highlight; clarified each retained grammatical group member."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "f0e700713e9e0416e4e9e4c875a21d49deaa279a2f5e650cff02decdbd6af7ee",
+      "afterRowSha256": "14ee2485864057dfc063ee4b0f098bdc4ae64564b55c4eb0888a27beb53d61a3"
+    },
+    {
+      "ref": "3:95",
+      "arabicWordCount": 11,
+      "manualRead": true,
+      "observation": "Read truth claim, Abraham’s way, uprightness and denial of association; retained correct word order and links.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "d047d0c63875b9699c3947ad4597de9c085fba6d6b9fdb399496d3abb0eb9141",
+      "afterRowSha256": "d047d0c63875b9699c3947ad4597de9c085fba6d6b9fdb399496d3abb0eb9141"
+    },
+    {
+      "ref": "3:96",
+      "arabicWordCount": 10,
+      "manualRead": true,
+      "observation": "Read first house of worship, Bakkah, blessing and guidance; retained explicit worship-context note.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "2d3a27a715fbfc647d886869494db27df767e156105ff0f6f5e7af10b1c9964e",
+      "afterRowSha256": "2d3a27a715fbfc647d886869494db27df767e156105ff0f6f5e7af10b1c9964e"
+    },
+    {
+      "ref": "3:97",
+      "arabicWordCount": 25,
+      "manualRead": true,
+      "observation": "Read signs, sanctuary, ability-conditioned Hajj and divine self-sufficiency; verified shared house-pronoun target.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "5fa2510c080712fa8ad0fd2da72e0a7f492cbbdc5b2c35cfcb3b3569fdcfbd12",
+      "afterRowSha256": "5fa2510c080712fa8ad0fd2da72e0a7f492cbbdc5b2c35cfcb3b3569fdcfbd12"
+    },
+    {
+      "ref": "3:98",
+      "arabicWordCount": 12,
+      "manualRead": true,
+      "observation": "Read People-of-Book address, denial question and witnessing of actions; retained every split Hindi fragment.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "1776bf681d86f62bc344954e2d2ce6512dcc9bd25584dc4029e2cac2e413fc7b",
+      "afterRowSha256": "1776bf681d86f62bc344954e2d2ce6512dcc9bd25584dc4029e2cac2e413fc7b"
+    },
+    {
+      "ref": "3:99",
+      "arabicWordCount": 19,
+      "manualRead": true,
+      "observation": "Read hindering belief and seeking crookedness; retained the explicitly documented supplied Hindi और without inventing an Arabic conjunction. Made the seek-crookedness statement a separate sentence to remove an unnecessary supplied और without fabricating source ownership.",
+      "findings": [
+        "Made the seek-crookedness statement a separate sentence to remove an unnecessary supplied और without fabricating source ownership."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": true,
+      "beforeRowSha256": "2a8d2ce5939cfea3a75381ad4d1d7d01c70ffff8550c9de856b935a6e029e03e",
+      "afterRowSha256": "76108d2d0e1fd941d4aaed40ff1bcb168b64c3c044540dccf426ff38bbed8233"
+    },
+    {
+      "ref": "3:100",
+      "arabicWordCount": 14,
+      "manualRead": true,
+      "observation": "Read condition, passive giving of scripture and return to disbelief; gave each address-group member its own lesson.",
+      "findings": [
+        "Kept the natural ईमान वालो address while exposing relative pronoun and belief verb individually in word lessons.",
+        "Independent peer review prompted a compositional vocative split: ईमान→ءَامَنُوا and वालो→ٱلَّذِينَ, with full verbal and relative-pronoun bases preserved in the lessons.",
+        "Final peer reread moved conditional तो from يَرُدُّوكُمْ to إِن; the complete revised row and separate word lessons were read again."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "5567e61ef24f5141defafa260289b0caae6edda96a0809b5e8346c75ceea2fad",
+      "afterRowSha256": "a3105f82c89c132050c43dd9539ef73e5e70cca041f7c654cb96bb35eb00e05d"
+    },
+    {
+      "ref": "3:101",
+      "arabicWordCount": 17,
+      "manualRead": true,
+      "observation": "Read denial question, shared तुम्हें and holding-fast idiom; added contextual explanation for the latter.",
+      "findings": [
+        "Explained the hold-fast idiom at the selected verb instead of leaving a purely literal word note."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "c4e36f65ca3d3377b3ecde27e86dee638c4e936e6b50df384dca4680e09ab46f",
+      "afterRowSha256": "182c286d7d2e53b84dc43d77881642b4a8a95c1c5e5b6dc05cdf1f3f8d11334a"
+    },
+    {
+      "ref": "3:102",
+      "arabicWordCount": 12,
+      "manualRead": true,
+      "observation": "Read fear due to Allah and death-in-submission restriction; retained idiomatic sentence while differentiating negation, dying and exception.",
+      "findings": [
+        "Kept the natural ईमान वालो address while exposing relative pronoun and belief verb individually in word lessons.",
+        "Independent peer review prompted a compositional vocative split: ईमान→ءَامَنُوا and वालो→ٱلَّذِينَ, with full verbal and relative-pronoun bases preserved in the lessons.",
+        "Separated death verb, conjunction, and negative/exception restriction: w9 owns both मरना spans; w8 owns और and shares ही with primary w10."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "25bb916fe9270c95fd8585b9d4fc9f337006c28245a52b570c8bfd55d83351d0",
+      "afterRowSha256": "8fb084889feb4d5ab5f198e21206f4d1e8c4566cba6dbdd20c837e3ef7c9e673"
+    },
+    {
+      "ref": "3:103",
+      "arabicWordCount": 34,
+      "manualRead": true,
+      "observation": "Read rope/unity, former enmity, fire-edge rescue and guidance; verified every repeated subject and preposition target.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "a6827b165571add383537e8cc81ff7640fefbe372f45abd3b0ab0fbe536bb4da",
+      "afterRowSha256": "a6827b165571add383537e8cc81ff7640fefbe372f45abd3b0ab0fbe536bb4da"
+    },
+    {
+      "ref": "3:104",
+      "arabicWordCount": 14,
+      "manualRead": true,
+      "observation": "Read invitation, enjoining, forbidding and success; distinguished demonstrative from emphatic pronoun.",
+      "findings": [
+        "Separated demonstrative and emphatic pronoun lessons within the preserved identification phrase."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "ad7246bf7933aec6847e581c9a89849df9ab5dd893742b6ce5a37bf94d6f6e1e",
+      "afterRowSha256": "30752d55819d443099d06116f8a613898ce39061a96038719d7568a75cba1865"
+    },
+    {
+      "ref": "3:105",
+      "arabicWordCount": 14,
+      "manualRead": true,
+      "observation": "Read division after clear signs and great punishment; clarified temporal and nominalizing grammar.",
+      "findings": [
+        "Clarified temporal and nominalizing particle lessons without changing the shared Hindi grammar.",
+        "After the initial d7 CI run, manually reread the corrected Arabic مَا spelling in the nominalizing-grammar notes against canonical w8 مَا and w9 جَاءَهُم. The note-only repair is accepted; full Hindi and tap ownership are unchanged."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "2a8773c8f4f45ac4fcb71aa54f7ccabd976b4f45f9f544aeb22ae204d52a33d8",
+      "afterRowSha256": "8f9d7bbae9de5810f794e1374f9a452f83b6f51d12221b10a949507564ef6a3e"
+    },
+    {
+      "ref": "3:106",
+      "arabicWordCount": 17,
+      "manualRead": true,
+      "observation": "Read both face outcomes, direct questioning, disbelief and punishment; split continuity verb and documented previous/next-verse connection.",
+      "findings": [
+        "Split past-continuity and disbelief-verb highlights; documented previous/next-verse linkage and the supplied speech introduction."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "a9e215f6b8870a82968bef2a7236afc90ff9eb9d39dd60a058e18c9339d55b5f",
+      "afterRowSha256": "4f404863fb3a9ee37f624b805ed4a7387f7b40a159c11b8071025da2810e885b"
+    },
+    {
+      "ref": "3:107",
+      "arabicWordCount": 10,
+      "manualRead": true,
+      "observation": "Read contrasted bright-face outcome and permanence; verified whose faces and shared जिनके ownership.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "7e62a875069857329482abc17efa197084684869b2085d515c500923b99ff4ee",
+      "afterRowSha256": "7e62a875069857329482abc17efa197084684869b2085d515c500923b99ff4ee"
+    },
+    {
+      "ref": "3:108",
+      "arabicWordCount": 11,
+      "manualRead": true,
+      "observation": "Read truthful recitation and denial of injustice; retained speaker and target pronoun distinctions.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "84392f36c9f037c51b413b603824b63f19ab523c8fd2e02246bbe9c131a194ab",
+      "afterRowSha256": "84392f36c9f037c51b413b603824b63f19ab523c8fd2e02246bbe9c131a194ab"
+    },
+    {
+      "ref": "3:109",
+      "arabicWordCount": 11,
+      "manualRead": true,
+      "observation": "Read ownership of heavens/earth and passive return of affairs; verified conjunction and preposition targets.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "925e7ea0d57a279001c7c6675dc1d47d90e86c6f8ddbd0b03e4ad83f33507370",
+      "afterRowSha256": "925e7ea0d57a279001c7c6675dc1d47d90e86c6f8ddbd0b03e4ad83f33507370"
+    },
+    {
+      "ref": "3:110",
+      "arabicWordCount": 23,
+      "manualRead": true,
+      "observation": "Read best community brought forth for people, ethical duties and qualified People-of-Book statements; retained passive sense and distinctions.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "6178570707c52123e9a8d834de1348a15ed2e1249ac7c4d7f1a5dcee9965641b",
+      "afterRowSha256": "6178570707c52123e9a8d834de1348a15ed2e1249ac7c4d7f1a5dcee9965641b"
+    },
+    {
+      "ref": "3:111",
+      "arabicWordCount": 11,
+      "manualRead": true,
+      "observation": "Read limited harm, conditional fight/flight and denied support; verified that opponent defeat remains conditional.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "078224876a196b27818b6efc4d17a52819c3e145980be8981695e99784569b49",
+      "afterRowSha256": "078224876a196b27818b6efc4d17a52819c3e145980be8981695e99784569b49"
+    },
+    {
+      "ref": "3:112",
+      "arabicWordCount": 35,
+      "manualRead": true,
+      "observation": "Read humiliation/exception, covenant support, incurred wrath and reasons; split wherever and repaired broken verb card.",
+      "findings": [
+        "Split जहाँ / भी; explained the protection-covenant idiom and repaired the broken standalone gloss और वे के हक़दार हुए."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "3b3f2e7f877d41b69b55dc01c425ac8cd055b16e16e1f0fd2526ea14c1a3ee3a",
+      "afterRowSha256": "96c4f9f347bb6aebb08967f94830186cbfb69b73758980911c6175a8e0bbfd49"
+    },
+    {
+      "ref": "3:113",
+      "arabicWordCount": 14,
+      "manualRead": true,
+      "observation": "Read explicit nonuniformity among People of Book, uprightness, night recitation and prostration; preserved qualification.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "68e7daa6a51aea20d2fd4f7df3ede94e73b18f38c70f1095ab10ac1c562bdf96",
+      "afterRowSha256": "68e7daa6a51aea20d2fd4f7df3ede94e73b18f38c70f1095ab10ac1c562bdf96"
+    },
+    {
+      "ref": "3:114",
+      "arabicWordCount": 15,
+      "manualRead": true,
+      "observation": "Read belief, good command, bad prohibition and haste in goodness; repaired three awkward conjunction-subject cards.",
+      "findings": [
+        "Made three conjunction-plus-subject word cards grammatical without changing the displayed verse or shared subject ownership."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "761718f2908ae32ecf7f11557c8b9d7126db58bea9b0fd0499b9798464aab8ae",
+      "afterRowSha256": "133f8407b2dbc371d26ea400eca80cc23c9b47d03a2cdd4751a176ba75977348"
+    },
+    {
+      "ref": "3:115",
+      "arabicWordCount": 9,
+      "manualRead": true,
+      "observation": "Read guaranteed non-loss of good deeds and divine knowledge of pious; distinguished strong negative from passive denial verb. Final independent-review refinement: Split strong negative and denied-recognition verb into ज़रूर and उसकी क़द्र ... की जाएगी; both cards explain the negative-to-positive paraphrase.",
+      "findings": [
+        "Prevented the negative particle and passive verb from both showing the whole affirmative Hindi sentence as their individual meaning.",
+        "Split strong negative and denied-recognition verb into ज़रूर and उसकी क़द्र ... की जाएगी; both cards explain the negative-to-positive paraphrase."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "fb5f6760d58a48c4bcce4f904e03b552a26018d25e3fef726b2348f1b92409eb",
+      "afterRowSha256": "e6536e7d1baa1ce2e52f9a084aa4abc6e3280fa8b637d52552c8ee0540b87c56"
+    },
+    {
+      "ref": "3:116",
+      "arabicWordCount": 18,
+      "manualRead": true,
+      "observation": "Read inability of wealth/offspring to avert punishment and permanence; retained negation, subjects and targets.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "1716e62d456bcde3b6d64c1ea2445060ccea712c1baeebaeba18eff73eeef782",
+      "afterRowSha256": "1716e62d456bcde3b6d64c1ea2445060ccea712c1baeebaeba18eff73eeef782"
+    },
+    {
+      "ref": "3:117",
+      "arabicWordCount": 23,
+      "manualRead": true,
+      "observation": "Read cold-wind/crop analogy and self-injustice; joined the descriptive clause into the same comparison sentence.",
+      "findings": [
+        "Connected the wind-and-harvest comparison into one grammatical sentence; retained the cold and destruction imagery."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": true,
+      "beforeRowSha256": "7ef40b4acfb956e9cac50b576ce93fc609ab538729e20f02fc149de1f3e7c2ea",
+      "afterRowSha256": "3f410301ed95b3fcd817dbb9be1cbe3015ec7eef20963cd98f066a1f396e5220"
+    },
+    {
+      "ref": "3:118",
+      "arabicWordCount": 30,
+      "manualRead": true,
+      "observation": "Read confidential companions, malicious intent, manifested/hidden hatred and clear signs; clarified own meanings of all grouped members. Replaced the supplied conjunction with a sentence break and explicit वे owned by وَدُّوا; removed the former shared-subject span. Final independent-review refinement: Split both completed-action phrases: सामने आ / चुकी है and हमने साफ़ कर / दी हैं; notes separate lexical actions from completion emphasis.",
+      "findings": [
+        "Kept the natural ईमान वालो address while exposing relative pronoun and belief verb individually in word lessons.",
+        "Added individual readings for the outsider and completed-action groups and explained the close-confidant idiom; retained the documented supplied और before وَدُّوا.",
+        "Replaced the supplied conjunction with a sentence break and explicit वे owned by وَدُّوا; removed the former shared-subject span.",
+        "Independent peer review prompted a compositional vocative split: ईमान→ءَامَنُوا and वालो→ٱلَّذِينَ, with full verbal and relative-pronoun bases preserved in the lessons.",
+        "Split both completed-action phrases: सामने आ / चुकी है and हमने साफ़ कर / दी हैं; notes separate lexical actions from completion emphasis."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": true,
+      "beforeRowSha256": "204f88ee55afa45eb7bf6b55cf06026712af27c09510ffa6cdacb3475abb9e72",
+      "afterRowSha256": "39b8993875018868c3c15464f31018ab766d88810d7b1bb825feee0f1d8c6a42"
+    },
+    {
+      "ref": "3:119",
+      "arabicWordCount": 27,
+      "manualRead": true,
+      "observation": "Read asymmetric affection, encounter/private anger and divine knowledge; added idiom notes for fingertips and rebuke. Final independent-review refinement: Moved first conditional तो to its وَإِذَا owner; the speech verb now selects only कहते हैं.",
+      "findings": [
+        "Explained fingertip biting as anger and retained the quoted rebuke in its speaker context.",
+        "Moved first conditional तो to its وَإِذَا owner; the speech verb now selects only कहते हैं."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "b99aacde9d0cf82e6571cfde1fe7db45eb3c47d8904aebddb25d640586071204",
+      "afterRowSha256": "dbe6322b08f1cfb85712a9b9b88a2f58d82ea8be09fe6791ac7d5a8de95f550a"
+    },
+    {
+      "ref": "3:120",
+      "arabicWordCount": 21,
+      "manualRead": true,
+      "observation": "Read good fortune versus adversity, patience condition and encompassing knowledge; rendered adversity as मुसीबत. Final independent-review refinement: Moved each conditional तो to its own إِن/وَإِن owner, separate from emotional-response verbs.",
+      "findings": [
+        "Changed the contextual misfortune sense of سَيِّئَةٌ from ambiguous बुराई to मुसीबत and explained encompassing knowledge.",
+        "Moved each conditional तो to its own إِن/وَإِن owner, separate from emotional-response verbs."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": true,
+      "beforeRowSha256": "eb4598bf735754afef69d8fa368eb199495a4c4750b514db474fc9fefede13dd",
+      "afterRowSha256": "10218b7a36d2c0347c80632cbcd86f578f83a78e853d40600216758e371e75b2"
+    },
+    {
+      "ref": "3:121",
+      "arabicWordCount": 11,
+      "manualRead": true,
+      "observation": "Read morning departure and positioning for battle; documented the following verse’s narrative connection.",
+      "findings": [
+        "Documented the narrative link into 3:122."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "a08b8e4e85d700adb8128b450a79fff07f149187803ce622f3897986a6c75a55",
+      "afterRowSha256": "9d138f9a909f5c42521a9821e8c76ca40795df00c1b733d7e3c4e4d633ef7e03"
+    },
+    {
+      "ref": "3:122",
+      "arabicWordCount": 12,
+      "manualRead": true,
+      "observation": "Read two groups’ intended failure and divine support; clarified dual verb and link to preceding battle preparation. Final independent-review refinement: Split nominalizer की from the dual verb हिम्मत छोड़ने and corrected the Arabic spelling in the lesson.",
+      "findings": [
+        "Preserved the dual verb in individual lessons and linked the when-clause to 3:121.",
+        "Split nominalizer की from the dual verb हिम्मत छोड़ने and corrected the Arabic spelling in the lesson."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "1a41f2553f59af45255961f4ae9e0b4f480c1d6aa3c6412feb6fc3c5c3a6954b",
+      "afterRowSha256": "1e0ab3246f115c6a36c2e4b3dec109a2faa21e4e656fbeeaf9a60e5663dcfab2"
+    },
+    {
+      "ref": "3:123",
+      "arabicWordCount": 10,
+      "manualRead": true,
+      "observation": "Read Badr help despite weakness and gratitude purpose; retained distinct city, support and command targets.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "dadf16a9740d604dab8ff4176bdbe852f9a41750344737510cabc0cc0d9fc488",
+      "afterRowSha256": "dadf16a9740d604dab8ff4176bdbe852f9a41750344737510cabc0cc0d9fc488"
+    },
+    {
+      "ref": "3:124",
+      "arabicWordCount": 13,
+      "manualRead": true,
+      "observation": "Read negative question, three thousand angels and passive descent; clarified lessons and next-verse response.",
+      "findings": [
+        "Distinguished the angel noun, partitive relation and passive sent-down attribute; documented the question answered in 3:125."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "b8949bc563c3fed93bb617e79b74a22055a790082797cbc9c83542772bd569e4",
+      "afterRowSha256": "175013d7ce2f003e924369c5594059c0d6cd00c12c9ef29a90c14d0605d220f4"
+    },
+    {
+      "ref": "3:125",
+      "arabicWordCount": 15,
+      "manualRead": true,
+      "observation": "Read answer plus patience/piety/onrush condition and five thousand marked angels; preserved exact quantities and relation words.",
+      "findings": [
+        "Clarified the response to the preceding negative question and separate words in the angel count."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "9067823c748fcae37fae24bedbeb8b829faaac7b4a783cde04aecdab269de5ac",
+      "afterRowSha256": "a92f5cb85ad0898466af7ef2a831d2d89f913644d263cceb45fcfdbcf095164b"
+    },
+    {
+      "ref": "3:126",
+      "arabicWordCount": 17,
+      "manualRead": true,
+      "observation": "Read two purposes and exclusive divine source of victory; split oversized groups and shared only restriction particles. Joined the final two divine attributes with a comma so every lexical fragment has an authentic source owner.",
+      "findings": [
+        "Split the large negative-restriction groups so Allah, made-it and victory do not inherit neighbors; shared only बस/सिर्फ़ between negative and exceptive, and split के पास/से आती है.",
+        "Joined the final two divine attributes with a comma so every lexical fragment has an authentic source owner."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": true,
+      "beforeRowSha256": "e8c77c7ac4f976370d92f8200da18746e8a49c590e5dd20a504f6842e0bb58ef",
+      "afterRowSha256": "4209470959d7d15ba2cf3bf21ee6594a403f4db2953bacf7fbde247aa6aaa204"
+    },
+    {
+      "ref": "3:127",
+      "arabicWordCount": 9,
+      "manualRead": true,
+      "observation": "Read cutting off/suppressing and unsuccessful return; documented preceding purpose link and individual relative/verb meanings. Final independent-review refinement: Split relative वालों from the lexical predicate इनकार करने.",
+      "findings": [
+        "Clarified relative/verb lessons and the purpose clause continuing 3:126.",
+        "Split relative वालों from the lexical predicate इनकार करने."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "6e9b8f951d19d467a1475b098398dc725123d69b19b853fcedfa1de786f4a119",
+      "afterRowSha256": "85e9bc7ce4fe70bf6df202ae49d3a5e685ef499f6371171e677a11d95d744585"
+    },
+    {
+      "ref": "3:128",
+      "arabicWordCount": 12,
+      "manualRead": true,
+      "observation": "Read the Prophet’s lack of authority over the outcome and forgiveness/punishment alternatives; added clause-context and idiom notes.",
+      "findings": [
+        "Explained the authority idiom and the parenthetical decision clause between the outcome alternatives."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "4112638ea1cb85e9ef590dd74ef634bb1d52ca5b4e936a4d8928b06cfe7e25c4",
+      "afterRowSha256": "8a4950c29e575f762041718aa7ee3ea4e50995a466b41c997bfffd3715dc4fe6"
+    },
+    {
+      "ref": "3:129",
+      "arabicWordCount": 16,
+      "manualRead": true,
+      "observation": "Read divine ownership, forgiveness/punishment and mercy; retained exact pronouns and choice structure.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "387dbab987f05a6226ec5f1d3e2c50b51156c783a4f4ae6288d26adb29d33d2e",
+      "afterRowSha256": "387dbab987f05a6226ec5f1d3e2c50b51156c783a4f4ae6288d26adb29d33d2e"
+    },
+    {
+      "ref": "3:130",
+      "arabicWordCount": 12,
+      "manualRead": true,
+      "observation": "Read multiplied usury prohibition and piety/success; retained quantities and added consumption/interest notes.",
+      "findings": [
+        "Kept the natural ईमान वालो address while exposing relative pronoun and belief verb individually in word lessons.",
+        "Explained the money-consumption idiom and the everyday ब्याज synonym.",
+        "Independent peer review prompted a compositional vocative split: ईमान→ءَامَنُوا and वालो→ٱلَّذِينَ, with full verbal and relative-pronoun bases preserved in the lessons."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "1ea5c9c1ca1b7b5c615804c6b2cfcdccc19d79c7166f2198fd7e3906e113abbb",
+      "afterRowSha256": "22e309eb77a5f7c8b7e26ce13528756543703fa1653db25952affc0e13b2b02f"
+    },
+    {
+      "ref": "3:131",
+      "arabicWordCount": 5,
+      "manualRead": true,
+      "observation": "Read warning against prepared fire; verified passive preparation and its object.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "0d9580c0ae2c9c2e2e8fbca19fe3b99dc49f1a5f0df3590962c2109453b2c894",
+      "afterRowSha256": "0d9580c0ae2c9c2e2e8fbca19fe3b99dc49f1a5f0df3590962c2109453b2c894"
+    },
+    {
+      "ref": "3:132",
+      "arabicWordCount": 5,
+      "manualRead": true,
+      "observation": "Read Allah/Messenger obedience and mercy purpose; verified shared का and तुम पर fragments.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "0ec0f5aa87979b147abf5c1f1b6622404a5a1a9cdccc62289ff8401c88ec202e",
+      "afterRowSha256": "0ec0f5aa87979b147abf5c1f1b6622404a5a1a9cdccc62289ff8401c88ec202e"
+    },
+    {
+      "ref": "3:133",
+      "arabicWordCount": 11,
+      "manualRead": true,
+      "observation": "Read hastening to forgiveness and garden breadth/preparation; retained correct heavenly plural and comparison.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "00f80d4062192154237c881b563b63695434508aa25f64a04dc2ccc54895e3e8",
+      "afterRowSha256": "00f80d4062192154237c881b563b63695434508aa25f64a04dc2ccc54895e3e8"
+    },
+    {
+      "ref": "3:134",
+      "arabicWordCount": 13,
+      "manualRead": true,
+      "observation": "Read spending in prosperity/distress, anger control and pardoning; linked relative phrase to pious people in 3:133.",
+      "findings": [
+        "Linked the relative clause to its antecedent in 3:133."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "82a8a420143a587728eeef6e8bb9a360decc8f393d2f45c29b35ec87a8edba64",
+      "afterRowSha256": "a4d45e489dad4653896114db8f4afd9418bf9300210e1bc82d1c334cef35687b"
+    },
+    {
+      "ref": "3:135",
+      "arabicWordCount": 23,
+      "manualRead": true,
+      "observation": "Read wrongdoing/remembrance/forgiveness and nonpersistence; separated वे / जानते-बूझते and clarified relative clause.",
+      "findings": [
+        "Split वे and जानते-बूझते, clarified the nominalized deed phrase and linked the description to 3:133–134."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "bd4ff96954a54fd65146701a365d6873ac7060184f98510566deccd4589c17ea",
+      "afterRowSha256": "9e086ab0ae44cd33242e8f60f0cc8cfafebdd6d99b7988890046c30f73483662"
+    },
+    {
+      "ref": "3:136",
+      "arabicWordCount": 15,
+      "manualRead": true,
+      "observation": "Read reward and lasting gardens/rivers; clarified relation below-them and antecedent in preceding descriptions.",
+      "findings": [
+        "Clarified the source/preposition and below-them lessons; identified the reward clause antecedent."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "4e7767c2703a1fcf7857a804b2f03b6f50ce3c215eddea26a3a0e6b991ff24d0",
+      "afterRowSha256": "e64b6a9708fa6f73bba9e001b53d3f5020ee7fcea5ea7f36aa504a7ee0f6759a"
+    },
+    {
+      "ref": "3:137",
+      "arabicWordCount": 13,
+      "manualRead": true,
+      "observation": "Read past precedents and travel-to-see consequence; clarified सُنَن and separated مِن within तुमसे. Final independent-review refinement: Split completed past phrase into lexical गुज़र and completion चुके हैं.",
+      "findings": [
+        "Separated مِن inside तुमसे, preserved the completed-past phrase with individual lessons, and clarified سُنَن as prior patterns and precedents.",
+        "Split completed past phrase into lexical गुज़र and completion चुके हैं."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "32e8e2c14f0e523f8d7eddd6b891f9476e0a3c0c47334f26f97dad76c814b277",
+      "afterRowSha256": "06a70a18f1e81eed06b80968c83dd72a3f9b1baa53754dab8700273027d89fcd"
+    },
+    {
+      "ref": "3:138",
+      "arabicWordCount": 6,
+      "manualRead": true,
+      "observation": "Read explanation, guidance and admonition for pious; retained distinct audience and benefit terms.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "8585053538aa37c59585fedfc4a55d8e8eef672aed2757f00cdae65a8371c103",
+      "afterRowSha256": "8585053538aa37c59585fedfc4a55d8e8eef672aed2757f00cdae65a8371c103"
+    },
+    {
+      "ref": "3:139",
+      "arabicWordCount": 9,
+      "manualRead": true,
+      "observation": "Read weakness/sadness prohibitions and conditional superiority; retained condition and exact negator targets.",
+      "findings": [],
+      "sourceChanged": false,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "54462848cd05a2991c8c2ac2db709a79aacf202736df7a196501fe069311468b",
+      "afterRowSha256": "54462848cd05a2991c8c2ac2db709a79aacf202736df7a196501fe069311468b"
+    },
+    {
+      "ref": "3:140",
+      "arabicWordCount": 24,
+      "manualRead": true,
+      "observation": "Read equal wounds, alternating days, testing and witnesses; retained explicit interpretation choice and clarified idioms/groups. Final independent-review refinement: Split فَقَدْ into its correlated तो and completion चुकी है spans, leaving मَسَّ to पहुँच; split ईमान from वालों को.",
+      "findings": [
+        "Explained alternation-of-days and manifestation-in-trial while retaining the explicit witnesses interpretation; added individual relative/verb lessons.",
+        "Split فَقَدْ into its correlated तो and completion चुकी है spans, leaving मَسَّ to पहुँच; split ईमान from वालों को.",
+        "Smoothed the completion-note wording after rereading the final lexical/aspect split."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "527f70030471710cc722d2a3a5daa1a33266968e542943a051e70fb22b58caa0",
+      "afterRowSha256": "89b69e03bd5c521efe93e41c48cfd8bca47eca29c3cbcf6da8c8b6ea297fd85a"
+    },
+    {
+      "ref": "3:141",
+      "arabicWordCount": 6,
+      "manualRead": true,
+      "observation": "Read purification and erasing as continued purposes; linked to the previous verse’s alternation of days.",
+      "findings": [
+        "Connected the purpose clause to 3:140 rather than presenting it as a fresh standalone condition."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "6428ccd1cb7dae50492f19396159290e9ff6ebba307cead5607b2d285049c154",
+      "afterRowSha256": "28976d5810c468a5729360e3404b387c3de2df84a7f82af46b53913aa13a1ee5"
+    },
+    {
+      "ref": "3:142",
+      "arabicWordCount": 13,
+      "manualRead": true,
+      "observation": "Read challenge about entering paradise before trial; clarified relative and strive/fight meanings separately. Final independent-review refinement: Split जी-जान से लड़ने from relative वालों को.",
+      "findings": [
+        "Kept the battle context without teaching the entire relative phrase as the sole meaning of either Arabic member.",
+        "Split जी-जान से लड़ने from relative वालों को."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "3ecdcf932a4769def06bba7861543c21ded5e06a84846dd8b25235139a441b59",
+      "afterRowSha256": "e060e2b279eedb6168b77bb225e607ddcc349ff00d691e402b1d65f3b76d1e44"
+    },
+    {
+      "ref": "3:143",
+      "arabicWordCount": 12,
+      "manualRead": true,
+      "observation": "Read desire before encounter with death and now-seeing confirmation; split before particles and preserved shared death reference. Final independent-review refinement: Corrected mixed-script أَنْ in the nominalization note.",
+      "findings": [
+        "Split से / पहले while preserving the death-pronoun sharing and supplying distinct nominalizer/encounter lessons.",
+        "Corrected mixed-script أَنْ in the nominalization note."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "b9d080aa36c494c9d143617b91adc970c0a0600d6a794561932d337297453794",
+      "afterRowSha256": "955a29775f662fc40b80b9197f613db891e77c9fcba222e67969b5e133502349"
+    },
+    {
+      "ref": "3:144",
+      "arabicWordCount": 27,
+      "manualRead": true,
+      "observation": "Read Messenger mortality and reversal warning; isolated proper name, split time preposition and explained heel-return idiom. Final independent-review refinement: Split lexical गुज़र from completed-past चुके हैं while retaining the genuine heel-return idiom.",
+      "findings": [
+        "Isolated the Prophet’s name from the restriction words, split مِن inside उनसे, and supplied individual meanings for passed-before and turn-on-heels idioms.",
+        "Split lexical गुज़र from completed-past चुके हैं while retaining the genuine heel-return idiom."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "3606372d3d9c8b456c7392d58c01d9065e8fbd7722f29be24d5fbe516525b64d",
+      "afterRowSha256": "6fd56cdf0f6b04c2451f06c54d85f2f4a4f0c5582cc367f63a91e586f9cfb1e5"
+    },
+    {
+      "ref": "3:145",
+      "arabicWordCount": 24,
+      "manualRead": true,
+      "observation": "Read permission/appointed term and worldly/afterlife reward alternatives; clarified dying and decree words.",
+      "findings": [
+        "Clarified nominalizer versus dying and the appointed-term decree."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "2d6e4ca054a55a03e0b1b3ce0e413b76e93d929e4a931866dbb21c00e23c91c5",
+      "afterRowSha256": "9ed26279bc07d1fd8bee51eafc8c4898bceeb02953493bd23c32c067a6fa3d69"
+    },
+    {
+      "ref": "3:146",
+      "arabicWordCount": 21,
+      "manualRead": true,
+      "observation": "Read prior prophets’ devoted fighters, endurance and refusal to submit; clarified each grammatical group member.",
+      "findings": [
+        "Added separate partitive/noun lessons and clarified the refusal-to-submit verb."
+      ],
+      "sourceChanged": true,
+      "fullHindiChanged": false,
+      "beforeRowSha256": "9ae5d16200a2bdc2f38107237dd5d17bcdde34135e9e11cdd5c4ffb9fd756291",
+      "afterRowSha256": "51f167f7460b5573b02565d8f96638b73663f281613fb502967d2be2f629ac9a"
+    }
+  ],
+  "postEditManualChecks": "All 54 original rows read in full. All authored corrections read after editing, including five revised full paragraphs. The final 15 peer-refined rows were fully reread through the actual in-memory expansion; the last 3:100 conditional change and 3:140 note delta were reread separately. Independent reviewer arabic_reference has accepted and sealed all 54 final rows. After initial d7 CI, the exact 3:105 Arabic-particle note repair was manually reread against the canonical Arabic and its final row hash refreshed.",
+  "mechanicalVerification": {
+    "method": "check_row authored and live enriched/refined expanded in memory",
+    "versesPassed": 54,
+    "retainedGroupMembersMissingBaseContextNote": [],
+    "generatedFilesWritten": false
+  },
+  "independentCrossReviewLedger": "independent-3-93-146.json",
+  "finalPeerRefinedRowsReread": [
+    "3:93",
+    "3:100",
+    "3:102",
+    "3:115",
+    "3:118",
+    "3:119",
+    "3:120",
+    "3:122",
+    "3:127",
+    "3:130",
+    "3:137",
+    "3:140",
+    "3:142",
+    "3:143",
+    "3:144"
+  ],
+  "sourceFreezeAccepted": true,
+  "postCITypoRereads": [
+    {
+      "ref": "3:105",
+      "date": "2026-12-07",
+      "correction": "Mixed Devanagari/Arabic spelling corrected to Arabic مَا in the word note; neighboring nominalization note reread too.",
+      "manualNoteRereadAccepted": true,
+      "previousRowSha256": "d3629f7eb5e9fec55fecee57bdfa9e12679b3a3b76d2b1d222b0f7251c790190",
+      "correctedRowSha256": "8f9d7bbae9de5810f794e1374f9a452f83b6f51d12221b10a949507564ef6a3e",
+      "fullHindiOrOwnershipChanged": false,
+      "ciTiming": "Correction follows the initial d7 CI run; root owns verification of the corrected head."
+    }
+  ]
+}

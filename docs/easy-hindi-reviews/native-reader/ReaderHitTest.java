@@ -30,6 +30,7 @@ import java.util.zip.ZipOutputStream;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.junit.Before;
 import org.junit.Test;
 import org.json.JSONObject;
 import org.json.JSONArray;
@@ -46,6 +47,14 @@ import com.aaris.quran.core.Ayah;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class ReaderHitTest {
     private static final Path REPO = repositoryPath();
+
+    @Before public void requireActualApi35Runtime() {
+        assertEquals("Reader simulation must use Robolectric API 35", 35,
+                RuntimeEnvironment.getApiLevel());
+        assertEquals("Android framework must report API 35", 35,
+                android.os.Build.VERSION.SDK_INT);
+    }
+
     private static Path repositoryPath() {
         String value = System.getProperty("aaris.repo");
         if (value == null || value.isBlank()) throw new IllegalStateException("Set -Daaris.repo to the absolute repository checkout path");
@@ -1462,7 +1471,7 @@ public class ReaderHitTest {
         // Hindi idioms and shared phrase renderings.
         List<MeaningCase> cases = List.of(
                 new MeaningCase(3,101,3,"जबकि तुम","जबकि तुम्हें","एक ही तुम्हें में दोनों का व्यक्ति-संबंध"),
-                new MeaningCase(3,151,8,"उन्होंने साझी ठहराया","उन्होंने पूजा","इस शब्द का अर्थ साझी ठहराना है"),
+                new MeaningCase(3,151,8,"उन्होंने साझीदार बनाया","उन्होंने साझीदार बनाया","केवल पूजा की बाहरी क्रिया का नाम नहीं"),
                 new MeaningCase(3,159,1,"तो … के कारण","तो … से","अल्लाह की रहमत के कारण नरमी मिली"),
                 new MeaningCase(3,180,24,"विरासत","सब कुछ आख़िर","इस शब्द का मूल अर्थ विरासत है"),
                 new MeaningCase(3,195,2,"उनके लिए / उन्हें","उनकी","لَهُمْ का अर्थ उनके लिए या उन्हें है"),
@@ -1470,8 +1479,8 @@ public class ReaderHitTest {
                 new MeaningCase(4,5,2,"तुम दो / हवाले करो","हवाले करो","मत अलग अरबी शब्द से आता है"),
                 new MeaningCase(4,12,53,"जिसका माल विरासत में मिले","विरासत हो","मरने वाले का माल विरासत में मिले"),
                 new MeaningCase(4,16,9,"उन दोनों से","उनका","यह दोनों की ओर इशारा करता है"),
-                new MeaningCase(4,23,31,"तुम हो","तुमने पति-पत्नी का संबंध बनाया था","होना का सहायक क्रियारूप"),
-                new MeaningCase(4,23,32,"तुमने प्रवेश किया","तुमने पति-पत्नी का संबंध बनाया","बीवी के साथ पति-पत्नी का संबंध"));
+                new MeaningCase(4,23,31,"तुम हो","था","तुमने में दोनों क्रियाओं का तुम साझा है"),
+                new MeaningCase(4,23,32,"तुमने प्रवेश किया","तुमने पति-पत्नी का संबंध बनाया","बीवी से अंतरंग शारीरिक संबंध बनाने का मुहावरा"));
         Context context = contextWithAssets();
         EasyHindiStore store = new EasyHindiStore(context);
         assertTrue(store.available());
@@ -1498,8 +1507,16 @@ public class ReaderHitTest {
             TextView note = (TextView) privateField(linked, "note");
             assertEquals(word.id, TextView.VISIBLE, note.getVisibility());
             String visible = note.getText().toString();
-            assertTrue(word.id + " must show its reviewed base; actual=" + visible,
-                    visible.lines().anyMatch(value -> value.equals("आम अर्थ: " + oracle.base)));
+            ReadingAlignment.Clause clause = expectedClause(store.clauses(oracle.surah, oracle.ayah), oracle.position);
+            ReadingAlignment.WordMeaning member = clause.wordMeanings.get(oracle.position);
+            ReadingAlignment.Link link = clause.links.stream().filter(value -> value.firstWord <= oracle.position
+                    && value.lastWord >= oracle.position).findFirst().orElseThrow();
+            assertEquals("The tapped word retains its reviewed base " + word.id,
+                    oracle.base, member == null ? link.baseMeaning : member.baseMeaning);
+            if (!oracle.base.equals(oracle.phrase)) {
+                assertTrue(word.id + " must show its distinct reviewed base; actual=" + visible,
+                        visible.lines().anyMatch(value -> value.equals("आम अर्थ: " + oracle.base)));
+            }
             assertTrue(word.id + " must explain the reviewed context; actual=" + visible, visible.contains(oracle.note));
             String gloss = ((TextView) privateField(linked, "gloss")).getText().toString();
             assertTrue(word.id + " must show its reviewed context/sentence meaning; actual=" + gloss, gloss.endsWith(oracle.phrase));
@@ -1511,6 +1528,18 @@ public class ReaderHitTest {
     @Test public void productionTapsForEveryJuzFourWord() throws Exception {
         verifyTraversal(3, 93, 4, 23, 131, 2506, 4, 510);
         verifyTraversal(3, 93, 4, 23, 131, 2506, 4, 360);
+    }
+
+    @Test public void paraFourWordReviewLiteralSelectionsStayExactAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-04-word-review-2026-12-07", 4, 4);
+    }
+
+    @Test public void paraFourWordReviewIndependentReverseTargetsAtBothWidths() throws Exception {
+        verifyReviewedReverseTargets("juz-04-word-review-2026-12-07", 4, 4);
+    }
+
+    @Test public void paraFourWordReviewContextNotesStayVisibleAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-04-word-review-2026-12-07", 4, 4);
     }
 
     @Test public void juzFiveAdjacentHindiPartsAndHoldKeepExactTargets() throws Exception {
@@ -3463,13 +3492,13 @@ public class ReaderHitTest {
                             .findFirst().orElseThrow();
                     List<String> expectedFragments = expected.hindi.stream().filter(segment -> segment.owners.contains(expectedLink))
                             .map(segment -> segment.text.stripLeading()).toList();
-                    if (juz23or24 || fifthJuzOnly || sixthJuzOnly || juzEightToTen || exhaustiveHindi) {
+                    if (juz23or24 || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || exhaustiveHindi) {
                         assertTrue("Every Arabic link owns visible Hindi meaning characters " + word.id,
                                 expectedFragments.stream().anyMatch(fragment -> Pattern.compile("[\\p{L}\\p{M}\\p{N}]").matcher(fragment).find()));
                     }
                     // Test each Arabic identity both from a clear reader and from a
                     // different selected word with its reading clause already expanded.
-                    for (boolean expandedStart : fifthJuzOnly || sixthJuzOnly || juzEightToTen ? new boolean[]{false, true} : new boolean[]{false}) {
+                    for (boolean expandedStart : fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen ? new boolean[]{false, true} : new boolean[]{false}) {
                         if (expandedStart) {
                             ContentStore.Word seed = words.get((index + 1) % words.size());
                             assertNotSame("Expanded start uses another Arabic word", word, seed);
@@ -3488,7 +3517,7 @@ public class ReaderHitTest {
                         assertArabicUnderlinedWords(text, specific != null ? List.of(word)
                                 : words.subList(passageOffset + expectedLink.firstWord - 1,
                                         passageOffset + expectedLink.lastWord));
-                        if ((firstJuzOnly || secondJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || juz23or24) && expectedLink.firstWord != expectedLink.lastWord) {
+                        if ((firstJuzOnly || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || juz23or24) && expectedLink.firstWord != expectedLink.lastWord) {
                             assertNotNull("Every Arabic phrase member keeps its own meaning " + word.id, specific);
                             assertFalse("Phrase member base meaning " + word.id, specific.baseMeaning.isBlank());
                             assertFalse("Phrase member context meaning " + word.id, specific.contextMeaning.isBlank());
@@ -3496,7 +3525,7 @@ public class ReaderHitTest {
                         }
                         String expectedVisibleMeaning = specific == null || specific.contextMeaning.isEmpty()
                                 ? expectedLink.gloss : specific.contextMeaning;
-                        if (exhaustiveHindi || fifthJuzOnly || sixthJuzOnly || juzEightToTen) {
+                        if (exhaustiveHindi || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) {
                             assertFalse("Every Arabic word has a meaning " + word.id, expectedVisibleMeaning.isBlank());
                             if (expectedLink.firstWord != expectedLink.lastWord) {
                                 assertNotNull("A phrase member has its own word meaning " + word.id, specific);
@@ -3511,7 +3540,7 @@ public class ReaderHitTest {
                         assertTrue("Inline meaning " + word.id, gloss.getText().toString().endsWith(expectedVisibleMeaning));
                         assertEquals("Note visible on tap " + word.id, TextView.VISIBLE, note.getVisibility());
                         String sharedNote = expectedLink.teacherNote.isEmpty() ? expected.note : expectedLink.teacherNote;
-                        if (exhaustiveHindi || fifthJuzOnly || sixthJuzOnly || juzEightToTen) assertFalse("Every Arabic word has a learning note " + word.id, sharedNote.isBlank());
+                        if (exhaustiveHindi || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) assertFalse("Every Arabic word has a learning note " + word.id, sharedNote.isBlank());
                         assertTrue("Local phrase or word lesson " + word.id, note.getText().toString().contains(sharedNote));
                         if (specific != null) {
                             if (!expandedStart) localGroupNotes++;
@@ -3538,7 +3567,9 @@ public class ReaderHitTest {
         if (firstJuzOnly) assertEquals("Linked Hindi words in the first juz", 5445, hindiTouches);
         if (secondJuzOnly) assertEquals("Linked Hindi words in the second juz", 5547, hindiTouches);
         if (thirdJuzOnly) assertEquals("Linked Hindi words in the third juz", 5715, hindiTouches);
-        if (fourthJuzOnly) assertEquals("Linked Hindi words in the fourth juz", 5552, hindiTouches);
+        // Para 4 wording and exact subword splits now expose 5,574 linked
+        // Hindi runs, including the twelve opening Bismillah runs before 4:1.
+        if (fourthJuzOnly) assertEquals("Linked Hindi words in the fourth juz", 5574, hindiTouches);
         // The Para 5 word review has 5,474 lexical runs within segments:
         // 5,435 linked runs and 39 deliberately supplied neutral runs. The
         // exact delta records the two pronoun repairs, supplied connectives,
@@ -3566,7 +3597,7 @@ public class ReaderHitTest {
         System.out.printf("Native Android reader at %d px checked %,d ayahs, %,d exact Arabic body touch targets, %,d opening touch targets, %,d Hindi touch targets, and %d group member meanings%n",
                 width, ayahCount, bodyCount, openingCount, hindiTouches, localGroupNotes);
         if (exhaustiveHindi || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
-        if (fifthJuzOnly || sixthJuzOnly || juzEightToTen) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
     }
 
     private void verifyParaThreeFourReverseCase(int surah, int number, int position,
@@ -3625,9 +3656,13 @@ public class ReaderHitTest {
         verifyParaThreeFourNeutralFragment(2, 273, "रोक दिए गए हैं और ज़मीन", "और");
         verifyParaThreeFourNeutralFragment(3, 4, "और बदला लेने वाला है", "और");
         verifyParaThreeFourNeutralFragment(3, 6, "और हर काम समझ-बूझ से करता है", "और");
-        verifyParaThreeFourNeutralFragment(3, 99, "और उसे टेढ़ा", "और");
-        verifyParaThreeFourNeutralFragment(3, 126, "और हर काम समझदारी से करता है", "और");
-        verifyParaThreeFourNeutralFragment(4, 4, "ख़ुशी और बेफ़िक्री से", "और");
+        EasyHindiStore store = new EasyHindiStore(contextWithAssets());
+        assertFalse("The reviewed 3:99 sentence no longer inserts this conjunction",
+                store.text("Q:3:99").contains("और उसे टेढ़ा"));
+        assertFalse("The reviewed 3:126 description no longer inserts this conjunction",
+                store.text("Q:3:126").contains("और हर काम समझदारी से करता है"));
+        assertFalse("The reviewed 4:4 descriptions no longer insert this conjunction",
+                store.text("Q:4:4").contains("ख़ुशी और बेफ़िक्री से"));
         for (int width : new int[] {360, 510}) verifyLiteralPhrases(List.of(
                 o(3,4,17,p("बदला लेने वाला है")),
                 o(3,4,18,p("बदला लेने वाला है")),
@@ -3638,11 +3673,14 @@ public class ReaderHitTest {
     }
 
     @Test public void paraThreeFourRootWawDoesNotInventAConjunction() throws Exception {
-        // وَدُّوا starts with root w-d-d. Its initial waw is not an Arabic
-        // coordinating conjunction and cannot own the added Hindi connector.
-        verifyParaThreeFourNeutralFragment(3, 118, "छोड़ते और चाहते हैं", "और");
+        // وَدُّوا starts with root w-d-d. The reviewed Hindi now starts its
+        // own sentence instead of inventing a coordinating conjunction.
+        EasyHindiStore store = new EasyHindiStore(contextWithAssets());
+        assertFalse("Root waw does not reintroduce a Hindi conjunction",
+                store.text("Q:3:118").contains("छोड़ते और चाहते हैं"));
+        verifyParaThreeFourReverseCase(3, 118, 12, "वे चाहते हैं", "वे");
         for (int width : new int[] {360, 510}) verifyLiteralPhrases(List.of(
-                o(3,118,12,p("वे तुम्हें", "वे"),p("चाहते हैं"))
+                o(3,118,12,p("वे चाहते हैं"))
         ), width);
     }
 
