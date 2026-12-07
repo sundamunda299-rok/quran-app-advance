@@ -2090,10 +2090,11 @@ public class ReaderHitTest {
         verifyParaThreeFourReverseCase(9, 84, 3, "मर जाए, उसके जनाज़े", "के");
     }
 
-    @Test public void juzEightToTenRereadSuppliedWordsDoNotSelectArabicNeighbors() throws Exception {
-        verifyParaThreeFourNeutralFragment(6, 157, "या यह न कहो", "न");
-        verifyParaThreeFourNeutralFragment(7, 73, "छोड़ दो कि अल्लाह", "कि");
-        verifyParaThreeFourNeutralFragment(6, 124, "जानता है कि कहाँ", "कि");
+    @Test public void juzEightConnectorsAndVerbsSelectTheirOwnArabicWords() throws Exception {
+        verifyParaThreeFourReverseCase(6, 157, 1, "या यह कहो", "या");
+        verifyParaThreeFourReverseCase(6, 157, 2, "या यह कहो", "कहो");
+        verifyParaThreeFourReverseCase(7, 73, 25, "ज़मीन में चरने दो", "चरने");
+        verifyParaThreeFourReverseCase(6, 124, 16, "अपना संदेश कहाँ रखना है", "कहाँ");
     }
 
     @Test public void juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts() throws Exception {
@@ -3217,12 +3218,12 @@ public class ReaderHitTest {
                 if (firstJuzOnly || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly
                         || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi) {
                     int collapsedTouches = verifyHindiTouches(linked, body, opening, words, width,
-                            firstJuzOnly || secondJuzOnly || ninthJuzOnly || tenthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi, hindiSelection);
+                            firstJuzOnly || secondJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi, hindiSelection);
                     hindiTouches += collapsedTouches;
                     if (exhaustiveHindi || firstJuzOnly || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly
                             || sixthJuzOnly || seventhJuzOnly || juzEightToTen) {
                         assertEquals("Every Hindi target also works with expanded reading clauses " + ayah.id,
-                                collapsedTouches, verifyHindiTouches(linked, body, opening, words, width, exhaustiveHindi || firstJuzOnly || secondJuzOnly || ninthJuzOnly || tenthJuzOnly, true, hindiSelection));
+                                collapsedTouches, verifyHindiTouches(linked, body, opening, words, width, exhaustiveHindi || firstJuzOnly || secondJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly, true, hindiSelection));
                     }
                 }
                 TextView note = (TextView) privateField(linked, "note");
@@ -3325,9 +3326,8 @@ public class ReaderHitTest {
         if (sixthJuzOnly) assertEquals("Linked Hindi words in the sixth juz", 5434, hindiTouches);
         // 1.3.30 adds three words at 6:89, one at 6:110 and one at 6:43.
         if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6044, hindiTouches);
-        // Juz 8: 6:128 adds one word, three supplied runs become neutral,
-        // and five pronoun/postposition splits add five independently owned runs.
-        if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5624, hindiTouches);
+        // Includes the four opening Arabic words and their linked Hindi text before 7:1.
+        if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5665, hindiTouches);
         // Para 9 includes the rephrased continuations and separately selectable case markers.
         // Juz 10 removes five supplied runs and adds two pronoun/postposition splits.
         // Other splits at existing spaces preserve the linked word totals.
