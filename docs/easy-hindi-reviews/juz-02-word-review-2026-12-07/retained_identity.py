@@ -8,6 +8,7 @@ complete original file hash after restoration.
 """
 import gzip
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 
@@ -95,9 +96,21 @@ def restore_file(raw, path, overlay):
     return restored
 
 
+def reviewed_inputs(repo, overlay=None):
+    """Authenticate and undo the later Para 3 merge before this review's proof."""
+    if overlay is None:
+        overlay = load_overlay(repo)
+    helper = repo / DIRECTORY / 'upstream_para3_identity.py'
+    spec = importlib.util.spec_from_file_location('retained_upstream_para3_identity', helper)
+    upstream = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(upstream)
+    return upstream.verify_overlay(repo, overlay)
+
+
 def verify_overlay(repo):
     overlay = load_overlay(repo)
-    return {path: restore_file((repo / path).read_bytes(), path, overlay) for path in FILES}
+    reviewed = reviewed_inputs(repo, overlay)
+    return {path: restore_file(reviewed[path], path, overlay) for path in FILES}
 
 
 if __name__ == '__main__':

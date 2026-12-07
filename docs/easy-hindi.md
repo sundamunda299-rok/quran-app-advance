@@ -6,7 +6,7 @@ Version 1.3.0 preserves all 3,469 accepted ayahs in surahs 1–30 and completes 
 remaining 2,767 ayahs in surahs 31–114. Coverage ends at An-Nas 114:6, with no
 untranslated remainder in this edition.
 
-Version 1.3.43 completes a fresh **Para 2** word-by-word review of
+Version 1.3.45 completes a fresh **Para 2** word-by-word review of
 **2:142–252**: 111 ayahs and 2,579 canonical Arabic words. Each ayah has an
 actual first reading and an independent second AI reading, with revised rows
 reread before acceptance. The changes affect 89 source ayahs, 254 effective

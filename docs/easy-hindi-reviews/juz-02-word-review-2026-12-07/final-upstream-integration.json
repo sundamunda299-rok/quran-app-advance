@@ -1,0 +1,42 @@
+{
+  "edition": "1.3.45",
+  "parents": {
+    "paraTwo": "c42342b4e1dc66902b130d9c55fe97e484f10473",
+    "upstream": "380340729bd010ac000b136274833534c381ba79"
+  },
+  "commonBaseline": "5f5807178c35c3993d84e15a7fb0d8c7a2488280",
+  "originalParaTwoSemanticBaseline": "97c2e38a67c15c27caac096a4e285f2a966d9a04",
+  "method": "Exact three-way row composition; no new semantic edits or reading credit",
+  "newSemanticReadingCredit": 0,
+  "layers": [
+    {
+      "path": "source-vault/easy-hindi/surah-002.json",
+      "sha256": "b262c384cdbe46ffb59ce980fb64f69b108c52bcaa7888aa2afa9347df12dc13",
+      "paraTwoRowsExact": 111,
+      "outsideParaTwoRowsExact": 175,
+      "paraTwoMatches": "c42342b4e1dc66902b130d9c55fe97e484f10473",
+      "outsideMatches": "380340729bd010ac000b136274833534c381ba79"
+    },
+    {
+      "path": "data/easy-hindi/002.json",
+      "sha256": "9349ff7526e8199453b2feaeed14146f8626108d10a8ca4cdef9cec75593b053",
+      "paraTwoRowsExact": 111,
+      "outsideParaTwoRowsExact": 175,
+      "paraTwoMatches": "c42342b4e1dc66902b130d9c55fe97e484f10473",
+      "outsideMatches": "380340729bd010ac000b136274833534c381ba79"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/002.json",
+      "sha256": "128ae20f3242c62c5635f259b03492399452ef24ca94d948cd1b1b9029ca1b32",
+      "paraTwoRowsExact": 111,
+      "outsideParaTwoRowsExact": 175,
+      "paraTwoMatches": "c42342b4e1dc66902b130d9c55fe97e484f10473",
+      "outsideMatches": "380340729bd010ac000b136274833534c381ba79"
+    }
+  ],
+  "originalReadingLedgerSha256": "ff78d94ef31fe2e017abd78c54aad4700a40718c708d7ee69f8ea3701316ee3d",
+  "upstreamIndependentReceiptSha256": "e8767356f497513295b5ff91a6e331fc8684bf1537bfb78f9000d3753ce48bfa",
+  "nativeMethods": 155,
+  "nativeHarnessSha256": "e642424f7f843bf77914f913b1421c913fa8223534be2028a41fe45c63262161",
+  "fullNativeCiRequiredBeforeMerge": true
+}

@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "recordedUtc": "2026-12-07T14:57:31.168228+00:00",
+  "edition": "1.3.44",
+  "purpose": "Final candidate identity proof after upstream Para 12 integration and deterministic rebuild. Earlier review and test receipts remain historical.",
+  "method": "For every ordered verse row, require exact JSON equality to the Para 3 parent for 2:253–286 and 3:1–92, otherwise to the upstream parent. Additionally require all 126 Para 3 rows in each layer to equal the original reviewed 9380392 parent. Compare each parent against the common baseline outside its own Para 3 or Para 12 changed scope.",
+  "parents": {
+    "baseline": "97c2e38a67c15c27caac096a4e285f2a966d9a04",
+    "para3": "58f27f659f5b1868715cae244f4582eea3dc4c82",
+    "upstream": "5f5807178c35c3993d84e15a7fb0d8c7a2488280",
+    "originalPara3": "9380392f3b253c67fa765c7de4f06bd29896fbdf"
+  },
+  "newSemanticReadingCredit": 0,
+  "scopes": {
+    "para3": {
+      "firstRef": "2:253",
+      "lastRef": "3:92",
+      "ayahs": 126,
+      "selectedParent": "58f27f659f5b1868715cae244f4582eea3dc4c82",
+      "originalReviewedParent": "9380392f3b253c67fa765c7de4f06bd29896fbdf"
+    },
+    "para4": {
+      "firstRef": "3:93",
+      "lastRef": "4:23",
+      "ayahs": 131,
+      "alreadySharedInBaseline": true
+    },
+    "para12": {
+      "firstRef": "11:6",
+      "lastRef": "12:52",
+      "ayahs": 170,
+      "selectedParent": "5f5807178c35c3993d84e15a7fb0d8c7a2488280",
+      "boundarySource": "source-vault/tanzil/quran-data.js / QuranData.Juz"
+    }
+  },
+  "layers": {
+    "source": {
+      "filesCompared": 113,
+      "rowsCompared": 6229,
+      "matchedPara3ParentRows": 126,
+      "alsoMatchedOriginalReviewedPara3Rows": 126,
+      "matchedUpstreamParentRows": 6103,
+      "mismatchedRows": 0,
+      "refOrderMismatches": 0,
+      "orderedCanonicalRowHashSha256": "ed6cf938cc1b4c39c93ae1d910324302c97be3fd8d4b42084ea5b4c4b0fc002b",
+      "orderedPara3RowHashSha256": "05d83a1d35a1fbcafbbcfb86a4d21c7794e854523f28afc291133d725defb0f0"
+    },
+    "export": {
+      "filesCompared": 114,
+      "rowsCompared": 6236,
+      "matchedPara3ParentRows": 126,
+      "alsoMatchedOriginalReviewedPara3Rows": 126,
+      "matchedUpstreamParentRows": 6110,
+      "mismatchedRows": 0,
+      "refOrderMismatches": 0,
+      "orderedCanonicalRowHashSha256": "ed5081d9c68d68e26c009ed06f9d876b11fd603f8f5e69d1ef382213b29fea01",
+      "orderedPara3RowHashSha256": "feb05e22f32d982a29d22d41f7979ee5dcb11c274665f613cd847d70c96b0ba6"
+    },
+    "runtime": {
+      "filesCompared": 114,
+      "rowsCompared": 6236,
+      "matchedPara3ParentRows": 126,
+      "alsoMatchedOriginalReviewedPara3Rows": 126,
+      "matchedUpstreamParentRows": 6110,
+      "mismatchedRows": 0,
+      "refOrderMismatches": 0,
+      "orderedCanonicalRowHashSha256": "8741d77a5369cef46517a73879cece12c90ae83a17a63db3380f0b657a926304",
+      "orderedPara3RowHashSha256": "a0930b78098863e5c23dd8339f9acd6ce8c5487520fe0fcbf2cc3ebfe6f7bfec"
+    }
+  },
+  "rowHashEncoding": "SHA256 of UTF-8 JSON with sorted keys, no optional whitespace, non-ASCII preserved. Aggregate SHA256 uses numerically ordered ref + NUL + row SHA256 + newline.",
+  "parentScopeChecks": {
+    "source": {
+      "para3ParentChangedRows": 78,
+      "para3ParentOutsideScopeChangedRows": 0,
+      "upstreamParentChangedRows": 63,
+      "upstreamParentOutsideScopeChangedRows": 0
+    },
+    "export": {
+      "para3ParentChangedRows": 69,
+      "para3ParentOutsideScopeChangedRows": 0,
+      "upstreamParentChangedRows": 63,
+      "upstreamParentOutsideScopeChangedRows": 0
+    },
+    "runtime": {
+      "para3ParentChangedRows": 78,
+      "para3ParentOutsideScopeChangedRows": 0,
+      "upstreamParentChangedRows": 63,
+      "upstreamParentOutsideScopeChangedRows": 0
+    }
+  },
+  "sourceCoverage": {
+    "authoringVerseRows": 6229,
+    "separatelyPreservedFatihaVerses": 7,
+    "totalVerseCoverage": 6236
+  },
+  "fatiha": {
+    "sourceVaultSurah001Exists": false,
+    "preservedAuthoringRuntimeAsset": "app/src/main/assets/fatiha-hindi.json",
+    "verses": 7,
+    "sha256": "6697e2932cbeb85503b378f73c8a13f762a4445c31452ac069d1fe6b28c6903a",
+    "byteIdenticalToBaselineAndAllParents": true
+  },
+  "boundaryFileSha256": {
+    "source-vault/easy-hindi/surah-002.json": "dde16115392ce93e4a39127b4adc8eec516147cd049606d3cab5436bb6fad86c",
+    "source-vault/easy-hindi/surah-003.json": "d904d66eee3b1b549943e8557ae812c756cf378cea59841139589482a112a711",
+    "source-vault/easy-hindi/surah-004.json": "6a8fdcd1ae02a4e8a2b108d5d55ba6394890cf59eabc833a7ed60a422d1aa40a",
+    "source-vault/easy-hindi/surah-011.json": "f32a619e649c997d8fd7f235be59a43529b9a6f50f7ceb8c3b24fa60dc96de3e",
+    "source-vault/easy-hindi/surah-012.json": "ee0d452583008109f411a62fddd8dffabbadd89b07dc7c492dd40acbdf2e5179",
+    "data/easy-hindi/002.json": "7df8d58f735320ce79f7cebdb89f5c2fc3a1f9d3264d8236444222bf34ca88de",
+    "data/easy-hindi/003.json": "e868cbbeb25ebc04ef5591642294736657fb58a05a7b8e72eb9c7f20667e47e6",
+    "data/easy-hindi/004.json": "b5d74a71cc9ac218d6ec570cb2d8415e27ac097e72e4b554b955ace23ef86a42",
+    "data/easy-hindi/011.json": "c308d0cd19e83aaa1236540d8c6da6b7869b1102299eec9ffb61ee6faab01858",
+    "data/easy-hindi/012.json": "0e2519c6a868983acba0d6f254a568ea887b47d588647fc9b1d85b319dd4b1f0",
+    "app/src/main/assets/easy-hindi/002.json": "442380281dca7ad9050ae9f8998e9edcd5dd6fbe1f3520850bd512dcc778a966",
+    "app/src/main/assets/easy-hindi/003.json": "0b54ad94b0700b3ce11f7fb7b6a2cc63a4bab5f31977662167595cff75ef2a55",
+    "app/src/main/assets/easy-hindi/004.json": "df2915e9fe2e122eed6f40dd0dd26a7e8e6621648991dd37ff5111e1280febd6",
+    "app/src/main/assets/easy-hindi/011.json": "0ecc237d70890677e35c1e659fe904f12d0a832fbd470f2993f8114565d1434e",
+    "app/src/main/assets/easy-hindi/012.json": "676da93f4e0a2ff1737295d3c838e68d8644088606b0a6baccccb69de055799c"
+  },
+  "unchangedReferenceFiles": {
+    "count": 22,
+    "scope": "All tracked Quran text, morphology, word translation and reference-translation source files and packaged reference manifests identified by the prior integration proof. Generated untracked SQLite assets are not Git parent blobs.",
+    "byteIdenticalToBaselineAndAllParents": true,
+    "sha256": {
+      "app/src/main/assets/content-manifest.json": "cbf3abbfc641293af2ab9e9063dc42463b8ff1c53c2972622573313157f1f3df",
+      "source-vault/data-quran/LICENSE": "d3917f6ca30ba6e97fd92cc43183dc01f32dd3717a81cc1858140e8793d7506e",
+      "source-vault/data-quran/README.md": "3b4c3dd2ca695fcf3aeb9afe22c8f415516506527100cde06655f7d6d8fdb20c",
+      "source-vault/data-quran/source/tanzil.md": "4fb07ba66f9a0cf210302938750788f0eab3c325d473b356574733efec4a7c24",
+      "source-vault/data-quran/word-text/uthmani-qurancom.json": "c80daa2598285477d9333d7e387372c388b3649b67c668c664921c6a62decfa9",
+      "source-vault/data-quran/word-translation/en-qurancom.json": "75a4ae131a27b17d3951d04f141f4226d6c5525b63b3d373d25e41a31282160c",
+      "source-vault/data-quran/word-translation/hi-qurancom.json": "6b2666642f6a27f846ec500e8707decc6b8a6e5cf2a73a4b04e79efa1bf869c6",
+      "source-vault/data-quran/word-translation/ur-qurancom.json": "b468b2be6738a1810bdabf2f2f398620ddf511a84bb46a52d02476ec799c9815",
+      "source-vault/data-quran/word-transliteration/en-qurancom.json": "7abac36775ed6aac08a647ca7b38ee13f99cf50724b084ae76275e46dd597981",
+      "source-vault/data-quran/word/word.json": "9bddb997654aa860d64ea166f675b02589650a356922684a1fefe2c557acbc14",
+      "source-vault/tanzil/LICENSE_SOURCE.html": "1ef7fbb0454f64ed4cceb838337808969711155f36147d1b357fc083336f4c68",
+      "source-vault/tanzil/provenance.json": "3b314dae8f814320d2c4a7c949c194649268d7d92c261ced338cbdbcb3e7643d",
+      "source-vault/tanzil/quran-data.js": "aaf95d1dee4e7fa66f6d1fc6d08ecabdda334b424772ad128788bb06b6f6d66e",
+      "source-vault/tanzil/quran-uthmani.txt": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f",
+      "source-vault/translations/README.md": "833ccdd3d4cd8ce1b7fe9af70b15bcedd97918c99761f6273282ca44b62ac462",
+      "source-vault/translations/catalogue.json": "37a001d4be7612999f2cba5d6c5bab43fa0fdb1e0591acab26f10309e901e342",
+      "source-vault/translations/english_rwwad.json": "d5b599f24bc48b9759e9737afb1cb84aebc68070aa618e3afdf553857b1c7763",
+      "source-vault/translations/english_saheeh.json": "c12b5bed64837cb744e075fdd3b79f885aee1522d92468f36c38ff565bfdc439",
+      "source-vault/translations/hindi_omari.json": "ce5463c940e83f6a8e3cefa4d49fac2e30f8aecc1e9805ab7d8daebfe25a0a1a",
+      "source-vault/translations/manifest.json": "01b43bc1879f49e25170c0932422b6d9b47b7065a5408ba1e7f499974ad739a6",
+      "source-vault/translations/urdu_jalandhari.json": "48ba38d004f990c27cb15743b87ebdaa775ebd2f1bf5d70ada89d825b4b739e9",
+      "source-vault/translations/urdu_junagarhi.json": "2741c0001abbe8a588bb70698383a7d7599af105f4e85a6013265978a2ee307d"
+    }
+  },
+  "historicalAuditFiles": {
+    "unchangedFromPara3Parent": true,
+    "count": 22,
+    "excludedMutableSummary": "README.md is updated separately for edition 1.3.44; every other previously committed file in this audit directory remains byte-identical.",
+    "sha256": {
+      "baqarah-independent-review.json": "8752e63a33140b043cff7383f3cd1e3fb263fd8c3b99398026bb3ec16bf49e68",
+      "baqarah-reading-ledger.json": "f86df7f8217440f442378059ee3dfa22d9ba10c834d845d1749dfbab42cea810",
+      "base-cases.json": "6ab1b7aa0fb2c08a95793f2d97b3dab04acd585b6008a3c0d2a6083b1d901be4",
+      "change-log.json": "bbb1bb964714247682f7ff9ec08572861e68a2727354a2ea771d980f389a4be5",
+      "imran-independent-review.json": "d31b87652f12ded856feca575c808822ca0e5f4b237306833dc13787e32fda7c",
+      "imran-reading-ledger.json": "f0a14ae99aaf0fe8442250ed84e8855933bcff798a8f6288e80b92b5418d6568",
+      "integration-local-verification.json": "94e51e72ce5d59361b7efc8598aee6b8e84760fffd22e45be0e0012058469fa4",
+      "integration-native-inputs.json": "c0ab864777fdc8583c937f09068092710874e2c39640c1fb26d786525cdca627",
+      "integration-native-results.xml": "89a0af71a33ceeb89b0830b702f3632c2ad37c12f911cf94323b1df05fb412a6",
+      "integration-native-verification.json": "beb06d47596d9faa36596aaef04fd8319aaadd936572997ede6e7a4c1ef90546",
+      "integration-review.md": "eae09207ee2aabc145aa582d68ed0dcd0bf379718d43272666b5779aa727ce54",
+      "literal-cases.json": "b741ed1770ed876c879c060199fcb83ec5a74bde680b9a6999f835e759009c8f",
+      "local-verification.json": "e19c822d5c2d30a6a2df47b13d6d1fce033f2b48ba64fd00eb2f5b2ec5e826d7",
+      "native-inputs.json": "0fe0a93d5cf2abd97677e7b15a076d837d6648c8b6760d43c162577c119cc463",
+      "native-results.xml": "48c900f0a1c539b0210d0bb2f04c0c04a14bae82ba2df39bc38cd2f5b23636fd",
+      "native-verification.json": "c0be361fe1c147a44a8ae77c3f27ec8822ee1404a27a8561a41233673c62ed53",
+      "note-cases.json": "9cdb71d70e770c2f5d458e2ef5c00b49120122e3dc4186765c9aaf0d64c28093",
+      "para3-para4-integration.json": "de4a05f0a5fa7450538c5c910e45e6215d75afc45246e883534036d73df1da4d",
+      "prior-ci-147.json": "9ea2334674c11298a9cbfa960f1a04d7707f9dc20bdb8979e05585cb7d43ca26",
+      "reverse-cases.json": "915278714724ccc340e694a94ac3063660c7e0162cb5412b17976eadf5b32627",
+      "scope-verification.json": "6b4c94eee8ac0814257c315e90a4a3e41a007886d229e66f2accb54b4bad9fb2",
+      "verify.py": "206e090561b98cb88d6bfddcc16ecc328909370e9844d30f550ab59340fdb544"
+    }
+  },
+  "manifestCopiesIdentical": true,
+  "newCandidateCi": {
+    "status": "pending",
+    "fullNativeCiPassed": false,
+    "expectedNativeMethods": 152,
+    "androidLintAndBuildPassedForNewCandidate": false,
+    "note": "This receipt proves exact reviewed-parent content integration only. Earlier 147/150-method native and Android results remain historical; the new candidate requires a fresh complete CI run."
+  },
+  "result": "PASS"
+}

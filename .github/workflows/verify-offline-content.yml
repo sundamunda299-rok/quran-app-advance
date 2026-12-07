@@ -17,6 +17,7 @@ on:
       - 'source-vault/easy-hindi/**'
       - 'app/src/main/assets/easy-hindi/**'
       - 'docs/easy-hindi-reviews/native-reader/**'
+      - 'docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/**'
@@ -57,6 +58,7 @@ on:
       - 'source-vault/easy-hindi/**'
       - 'app/src/main/assets/easy-hindi/**'
       - 'docs/easy-hindi-reviews/native-reader/**'
+      - 'docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/**'
@@ -128,6 +130,8 @@ jobs:
           echo "5fc64ffccf4788154162686b3966ddd63abea8326542c465e2a7f0129fc92770d0e1e8ddcfabd7f1500e491ec02e3b4104b9e51b61fccd9cf08006c9dc02987c  $work/sdk/$jar" | sha512sum -c -
           python3 docs/easy-hindi-reviews/native-reader/run_all.py \
             --repo "$PWD" --workdir "$work" --results-dir "$work/results" \
+            --maven-arg="-s" \
+            --maven-arg="$PWD/docs/easy-hindi-reviews/native-reader/ci-settings.xml" \
             --maven-arg="-Drobolectric.dependency.dir=$work/sdk"
       - name: Show the failed native reader batch
         if: failure()
@@ -224,10 +228,12 @@ jobs:
           python3 tools/build_content.py
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
+          python3 docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py
           python3 docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py
           python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py
           python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py
+          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py
           python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py
           python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py
           python3 tools/prepare_open_hadith_data.py

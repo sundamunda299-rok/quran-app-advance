@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reject unreviewed edits while retaining the original Para 1/2 evidence."""
+"""Protect the original Para 2 review layer after authenticating the later merge."""
 import copy
 from pathlib import Path
 import tempfile
@@ -23,7 +23,9 @@ class ParaTwoIdentityChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.overlay = identity.load_overlay(ROOT)
-        cls.current = {path: (ROOT / path).read_bytes() for path in identity.FILES}
+        # The separate composition suite attacks the live combined inputs. These
+        # unchanged nine controls protect the authenticated original review layer.
+        cls.current = identity.reviewed_inputs(ROOT, cls.overlay)
 
     def restore(self, raw, path=SOURCE, overlay=None):
         return identity.restore_file(raw, path, self.overlay if overlay is None else overlay)

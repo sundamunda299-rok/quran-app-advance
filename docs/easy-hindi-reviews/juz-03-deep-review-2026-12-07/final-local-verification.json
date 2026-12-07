@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "edition": "1.3.44",
+  "para3Parent": "58f27f659f5b1868715cae244f4582eea3dc4c82",
+  "originalReviewedPara3Parent": "9380392f3b253c67fa765c7de4f06bd29896fbdf",
+  "upstreamParent": "5f5807178c35c3993d84e15a7fb0d8c7a2488280",
+  "newSemanticReadingCredit": 0,
+  "checks": [
+    {
+      "name": "build",
+      "command": "python tools/build_content.py",
+      "exitCode": 0,
+      "counts": {
+        "ayahs": 6236
+      },
+      "logSha256": "46a6a12c7864d2831f7e85ac30381f337283d6869ebf5ec47381ba280564084d",
+      "finishedUtc": "2026-12-07T14:56:25.386040+00:00",
+      "logTail": [
+        "{\"surahs\": 114, \"ayahs\": 6236, \"words\": 77881, \"source_aligned_words\": 77795, \"audio_alignment_words\": 77326, \"audio_deferred_text_aligned_words\": 21, \"unmapped_ayah_count\": 6, \"backup_quran_verified_ayahs\": 6230, \"backup_quran_unverified_ayahs\": 6, \"source_gloss_spans\": 30, \"reviewed_source_alignment_ayahs\": 1}",
+        "Pack SHA-256: 539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+        "PASS: 5 complete attributed Quran translations, 31,180 coordinates; no runtime network",
+        "PASS: 6,229 authored ayahs + 7 existing Fatiha ayahs; complete offline Hindi layer"
+      ]
+    },
+    {
+      "name": "hindi",
+      "command": "python tools/test_easy_hindi_validation.py",
+      "exitCode": 0,
+      "counts": {
+        "tests": 89
+      },
+      "logSha256": "d6fc6bfeba08c63dacbc6ff27052550877a49548c629e69740f7c5cc55ddee6d",
+      "finishedUtc": "2026-12-07T14:57:20.962507+00:00",
+      "logTail": [
+        ".........................................................................................",
+        "----------------------------------------------------------------------",
+        "Ran 89 tests in 22.495s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "para3-static",
+      "command": "python docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py",
+      "exitCode": 0,
+      "counts": {
+        "ayahs": 126,
+        "arabicBodyWords": 2622,
+        "unlinkedHindiLexicalSpans": 0
+      },
+      "logSha256": "4a22f21d2b51fff3da5cb8c510dfc4dcedf7a81512f01a0317a07b9d55d0bc61",
+      "finishedUtc": "2026-12-07T14:57:02.382150+00:00",
+      "logTail": [
+        "{",
+        "  \"allHindiAyahsValidated\": 6236,",
+        "  \"para\": 3,",
+        "  \"ayahs\": 126,",
+        "  \"arabicBodyWords\": 2622,",
+        "  \"clauses\": 411,",
+        "  \"retainedPhraseGroups\": 14,",
+        "  \"unlinkedMeaningfulHindiSpans\": 0,",
+        "  \"wholePhraseIndividualCards\": 0,",
+        "  \"independentMeaningAndNoteCases\": 161",
+        "}"
+      ]
+    },
+    {
+      "name": "core",
+      "command": "JAVA_HOME=/tmp/p11-tools/jdk PATH=/tmp/p11-tools/jdk/bin:$PATH python tools/check.py",
+      "exitCode": 0,
+      "counts": {
+        "coreChecks": 163,
+        "glossMappingTests": 7,
+        "ayahs": 6236
+      },
+      "logSha256": "bd86c55746c066d732d29f6cc3d28ea81ea383880d25b44771ecbe7adca41063",
+      "finishedUtc": "2026-12-07T14:57:13.178357+00:00",
+      "logTail": [
+        "",
+        "OK",
+        "Core checks: 163 passed",
+        "Reference, corpus routing, normalization and audio boundary regressions: PASS",
+        "Reference SQL fixture: PASS; no local corpus available",
+        "Whole-ayah audio coordinates: all 6,236 one-based addresses verified",
+        "Full-corpus mixed quotation + unmatched negation: PASS",
+        "Source-token mappings: 6,236 checked; consecutive ayah transitions: 6122",
+        "Corpus checks: 6,236 coordinates; 15/15 retrieval cases; 20 absent queries; MRR@10 0.967; JVM p95 401.8 ms; total 6.0 s",
+        "PASS: easy Hindi shipped hashes, canonical links and exports (6236 ayahs)",
+        "Translation source identity: all 31,180 texts and footnotes match their archived coordinates",
+        "Content hashes, 6,236 ayahs, 77,881 word ranges, startup manifest, exact isolated-word Surah audio boundary and no Hadith pack bundled: PASS"
+      ]
+    }
+  ],
+  "exactParentRows": "final-upstream-integration.json",
+  "nativeEvidence": "final-native-verification.json",
+  "previousCandidateCi": {
+    "head": "58f27f659f5b1868715cae244f4582eea3dc4c82",
+    "run": 47844468220,
+    "verifyJob": 146716480384,
+    "verifyStatus": "passed",
+    "verifyUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47844468220/job/146716480384",
+    "full150MethodReaderPassClaimed": false
+  },
+  "requiredFinalCi": {
+    "expectedMethods": 152,
+    "statusAtCapture": "pending",
+    "proofLocation": "PR142 and Actions run for the final integrated head"
+  }
+}

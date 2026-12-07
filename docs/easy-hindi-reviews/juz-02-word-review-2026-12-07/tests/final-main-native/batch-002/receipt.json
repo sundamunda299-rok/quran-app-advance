@@ -1,0 +1,51 @@
+{
+  "id": "batch-002",
+  "command": [
+    "/workspace/scratch/597186ec4cc3/tooling/mvn-workspace",
+    "-B",
+    "--no-transfer-progress",
+    "-f",
+    "/workspace/scratch/597186ec4cc3/native-reader-final/pom.xml",
+    "-Drobolectric.dependency.dir=/workspace/scratch/597186ec4cc3/native-reader-final/sdk",
+    "-Daaris.repo=/workspace/scratch/597186ec4cc3/quran-app-advance-final",
+    "-DargLine=-Xmx1536m",
+    "-DforkCount=1",
+    "-DreuseForks=false",
+    "-Dsurefire.rerunFailingTestsCount=0",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-Dtest=ReaderHitTest#paraTwoWordReviewContextNotesStayVisibleAtBothWidths+paraTwoWordReviewIndependentReverseTargetsAtBothWidths+paraTwoWordReviewLiteralSelectionsStayExactAtBothWidths+productionTapsForEveryJuzThreeWord",
+    "test"
+  ],
+  "selected": [
+    "paraTwoWordReviewContextNotesStayVisibleAtBothWidths",
+    "paraTwoWordReviewIndependentReverseTargetsAtBothWidths",
+    "paraTwoWordReviewLiteralSelectionsStayExactAtBothWidths",
+    "productionTapsForEveryJuzThreeWord"
+  ],
+  "mavenExit": 0,
+  "wallSeconds": 43.294,
+  "methods": [
+    {
+      "name": "paraTwoWordReviewIndependentReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 10.994
+    },
+    {
+      "name": "productionTapsForEveryJuzThreeWord",
+      "outcome": "passed",
+      "seconds": 26.289
+    },
+    {
+      "name": "paraTwoWordReviewContextNotesStayVisibleAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.512
+    },
+    {
+      "name": "paraTwoWordReviewLiteralSelectionsStayExactAtBothWidths",
+      "outcome": "passed",
+      "seconds": 1.523
+    }
+  ],
+  "status": "passed"
+}

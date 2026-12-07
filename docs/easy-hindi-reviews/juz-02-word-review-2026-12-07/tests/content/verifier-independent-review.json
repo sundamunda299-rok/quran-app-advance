@@ -1,6 +1,6 @@
 {
   "verifierSha256": "474445e4a6cdbf843850774312cab358c5da83a41f52263bf3985d57d90ec8f7",
-  "scopeSha256": "a572ed1599769771f7da3d9f0141f0c21ba23602d7ec089496189758227ef990",
+  "scopeSha256": "9f29fff63898de93c027dc508573d64796a2e29530cd25ee5deb76a4f0013b1e",
   "method": "Independent code review and isolated in-memory negative controls. Production files remained unchanged; the existing whole-Quran check_runtime_pack call was stubbed only in this test process to avoid duplicating root-owned broad checks. Outer file digests were refreshed only in the in-memory scope so semantic and preservation guards were directly exercised.",
   "results": [
     {

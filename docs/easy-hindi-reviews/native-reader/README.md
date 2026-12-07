@@ -33,12 +33,12 @@ traversals cover the ranges below. Some ayahs appear in two traversals.
 | 10–20 | 8:41–29:45 | 2,185 | 28,532 | 80 | 510 px |
 | 20–30 | 27:56–114:6 | 3,022 | 28,317 | 348 | 360 and 510 px |
 
-## Complete Para 2 word review (edition 1.3.43)
+## Complete Para 2 word review (edition 1.3.45)
 
 The [Para 2 word review](../juz-02-word-review-2026-12-07/README.md)
-retains all 145 baseline methods and the two concurrently merged Para 12 methods,
-then adds three independent fixture methods, bringing the complete harness to
-**150 methods**. The new fixtures cover 110
+retains all 145 baseline methods, the two concurrently merged Para 12 methods
+and five incoming Para 3 methods, then adds three independent fixture methods,
+bringing the final combined harness to **155 methods**. The new fixtures cover 110
 exact full Hindi selections, 95 primary reverse targets and 40 individual
 base/context/note cases. Expected values were written during semantic review,
 separately from the runtime links.
