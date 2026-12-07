@@ -68,6 +68,12 @@ The final [GitHub verification workflow](../../../.github/workflows/verify-offli
 
 That initial run also passed all offline checks, four Gradle build/lint invocations, Debug/Release APK and Release AAB. App lint had **zero errors and 45 existing warnings per variant**. The subsequent four note-spelling corrections leave every main translation, Arabic token, owner and count unchanged; [the exact note-only difference check](tests/note-spelling-refresh-verification.json) and [independent correction review](independent-note-correction-review.json) record this explicitly. Initial evidence remains under [tests/initial-d7a07df](tests/initial-d7a07df/index.json). These initial results are historical evidence; **the corrected final PR head must pass the complete CI again before merge**.
 
+### CI dependency throttling repair
+
+The first note-corrected run, [CI 586](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47832574845), stopped its verify job while fetching host-only test dependencies: Maven Central returned HTTP 429 before content tests began. The bootstrap now tries the same Google Maven mirror already used by the native reader job, then the original endpoint, while retaining all pinned SHA-256 checks and bounded retries. No app data, production dependency version, Arabic token, translation or reader mapping changes in this repair.
+
+The [bootstrap verification](tests/ci-bootstrap-verification.json) executes the actual extracted workflow code with four controlled success/failure cases, including rejection of incorrect bytes before any file write. All three real pinned artifacts were also downloaded from the mirror and matched their unchanged lock hashes. The corrected workflow and content require a fresh complete final CI run before merge.
+
 ## Integrity and references
 
 Canonical Arabic and the archived reference translations are unchanged. Only the reviewed source rows and their generated Surah 3/4 outputs change. The prior Para 5 audit remains in the manifest when the latest review becomes Para 4. Historical Para 6–7 identity checks keep their original pins: an exact reversible receipt accounts for these reviewed Surah4 changes before the existing Para 5 receipt is applied, while every unaffected row and the reconstructed original file bytes remain protected.
