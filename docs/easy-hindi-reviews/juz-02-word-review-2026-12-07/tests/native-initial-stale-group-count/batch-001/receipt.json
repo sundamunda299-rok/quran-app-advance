@@ -1,0 +1,59 @@
+{
+  "id": "batch-001",
+  "selected": [
+    "arabicMemberNotesSurviveHindiSelectionAndKeepTheGroupNote",
+    "finalGlyphOfFirstFatihaWordSelectsTheWordAndWhitespaceDoesNot",
+    "firstTenParasFollowupPhrasesHighlightOnlyTheirMeaning",
+    "groupDetailsKeepFullHindiSelectionAndExactArabicMembers",
+    "juzEightConnectorsAndVerbsSelectTheirOwnArabicWords",
+    "juzEightSelectsPreciseHindiPhrases",
+    "juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts",
+    "juzEightToTenOpeningWordsKeepTheirOwnIdentities"
+  ],
+  "mavenExit": 1,
+  "wallSeconds": 29.637,
+  "methods": [
+    {
+      "name": "finalGlyphOfFirstFatihaWordSelectsTheWordAndWhitespaceDoesNot",
+      "outcome": "passed",
+      "seconds": 5.154
+    },
+    {
+      "name": "firstTenParasFollowupPhrasesHighlightOnlyTheirMeaning",
+      "outcome": "passed",
+      "seconds": 1.838
+    },
+    {
+      "name": "arabicMemberNotesSurviveHindiSelectionAndKeepTheGroupNote",
+      "outcome": "passed",
+      "seconds": 0.064
+    },
+    {
+      "name": "juzEightToTenOpeningWordsKeepTheirOwnIdentities",
+      "outcome": "passed",
+      "seconds": 1.37
+    },
+    {
+      "name": "juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 12.184
+    },
+    {
+      "name": "juzEightConnectorsAndVerbsSelectTheirOwnArabicWords",
+      "outcome": "passed",
+      "seconds": 0.324
+    },
+    {
+      "name": "juzEightSelectsPreciseHindiPhrases",
+      "outcome": "passed",
+      "seconds": 0.282
+    },
+    {
+      "name": "groupDetailsKeepFullHindiSelectionAndExactArabicMembers",
+      "outcome": "failure",
+      "seconds": 0.741
+    }
+  ],
+  "status": "failed",
+  "problem": "Batch has a Maven failure or a non-passing test"
+}

@@ -193,6 +193,9 @@ def check_row(row, canonical, *, allow_pending=False):
     for index,clause in enumerate(clauses):
         at=f'{ref}.clauses[{index}]'
         require(isinstance(clause,dict),at,'expected clause object')
+        if 'keepTogether' in clause:
+            require(type(clause['keepTogether']) is bool,at+'.keepTogether',
+                    'expected boolean keepTogether')
         start,end=clause.get('startWord'),clause.get('endWord')
         require(type(start) is int and type(end) is int,at,'missing integer canonical word range')
         require(start==next_word and start<=end<=len(canonical[ref]),at,'source clause gap/overlap/out-of-range')

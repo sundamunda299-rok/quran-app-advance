@@ -974,7 +974,8 @@ public class ReaderHitTest {
                 o(2,144,13,p("मस्जिदे-हराम", "मस्जिदे")), o(2,144,14,p("मस्जिदे-हराम", "हराम")),
                 o(2,148,7,p("जहाँ भी", "जहाँ")), o(2,148,8,p("जहाँ भी", "भी")),
                 o(2,202,4,p("के बदले")),
-                o(2,213,18,p("वे अलग-अलग थे")), o(2,213,19,p("जिन बातों पर", "पर")),
+                o(2,213,18,p("जिन बातों पर वे अलग-अलग राय रखते थे", "वे अलग-अलग राय रखते थे")),
+                o(2,213,19,p("जिन बातों पर", "पर")),
                 o(2,233,38,p("रज़ामंदी")), o(2,233,39,p("आपसी")),
                 o(2,235,5,p("तुम इशारे में कहो")), o(2,235,6,p("जो बात", "बात")),
                 o(2,235,4,p("जो बात"),p("उसमें")), o(2,235,8,p("शादी के प्रस्ताव"))
@@ -1003,13 +1004,28 @@ public class ReaderHitTest {
                 o(2,218,6,p("छोड़ा और", "और"),p("संघर्ष किया")),
                 o(2,222,20,p("तुम्हें हुक्म दिया है")),
                 o(2,233,11,p("और बच्चे के पिता", "और"),p("पिता पर", "पर"),p("इंतज़ाम करने की ज़िम्मेदारी है")),
-                o(2,234,5,p("पत्नियाँ छोड़", "पत्नियाँ"),p("वे पत्नियाँ")),
-                o(2,237,11,p("तो आधा दो")),
+                // The repeated wives noun is distinct from the waiting verb's वे.
+                o(2,234,5,p("पत्नियाँ छोड़", "पत्नियाँ"),p("वे पत्नियाँ", "पत्नियाँ")),
+                // The restored relative phrase separates the consequence marker
+                // from its half-payment predicate without changing their owner.
+                o(2,237,11,p("तो जो तुमने", "तो"),p("आधा दो")),
                 o(2,239,3,p("तो पैदल"),p("नमाज़ पढ़ लो")),
                 o(2,239,5,p("सवारी पर ही नमाज़ पढ़ लो")),
                 o(2,250,3,p("जालूत"),p("के सामने")),
                 o(2,252,4,p("जो हम"),p("पढ़कर सुनाते हैं"))
         ));
+    }
+
+    @Test public void paraTwoWordReviewLiteralSelectionsStayExactAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-02-word-review-2026-12-07", 2, 2);
+    }
+
+    @Test public void paraTwoWordReviewIndependentReverseTargetsAtBothWidths() throws Exception {
+        verifyReviewedReverseTargets("juz-02-word-review-2026-12-07", 2, 2);
+    }
+
+    @Test public void paraTwoWordReviewContextNotesStayVisibleAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-02-word-review-2026-12-07", 2, 2);
     }
 
     @Test public void productionTapsForEveryJuzTwoWord() throws Exception {
@@ -1130,7 +1146,15 @@ public class ReaderHitTest {
             }
             linked.clearSelection();
         }
-        assertEquals("All previously reported tappable multiword groups are covered",144,groups);
+        // The Para 2 reread split مِنْ حَيْثُ at 2:222 into two precise owners.
+        // Retain the full group traversal and explicitly protect that split.
+        ReadingAlignment.Clause split = expectedClause(store.clauses(2,222),18);
+        ReadingAlignment.Link from = split.links.stream().filter(link -> link.firstWord == 18).findFirst().orElseThrow();
+        ReadingAlignment.Link where = split.links.stream().filter(link -> link.firstWord == 19).findFirst().orElseThrow();
+        assertEquals("2:222 min keeps its own postposition",18,from.lastWord);
+        assertEquals("2:222 haythu keeps its own relative-place meaning",19,where.lastWord);
+        assertEquals("All retained Para 1/2 tappable multiword groups are covered",143,groups);
+        assertEquals("Every member of the retained Para 1/2 groups is covered",292,members);
         System.out.println("Complete Para 1/2 group-detail traversal: "+groups+" groups and "+members+" retained member identities.");
     }
 
@@ -3575,13 +3599,13 @@ public class ReaderHitTest {
                             .findFirst().orElseThrow();
                     List<String> expectedFragments = expected.hindi.stream().filter(segment -> segment.owners.contains(expectedLink))
                             .map(segment -> segment.text.stripLeading()).toList();
-                    if (juz23or24 || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || twelfthJuzOnly || exhaustiveHindi) {
+                    if (juz23or24 || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || twelfthJuzOnly || exhaustiveHindi) {
                         assertTrue("Every Arabic link owns visible Hindi meaning characters " + word.id,
                                 expectedFragments.stream().anyMatch(fragment -> Pattern.compile("[\\p{L}\\p{M}\\p{N}]").matcher(fragment).find()));
                     }
                     // Test each Arabic identity both from a clear reader and from a
                     // different selected word with its reading clause already expanded.
-                    for (boolean expandedStart : thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen ? new boolean[]{false, true} : new boolean[]{false}) {
+                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen ? new boolean[]{false, true} : new boolean[]{false}) {
                         if (expandedStart) {
                             ContentStore.Word seed = words.get((index + 1) % words.size());
                             assertNotSame("Expanded start uses another Arabic word", word, seed);
@@ -3608,7 +3632,7 @@ public class ReaderHitTest {
                         }
                         String expectedVisibleMeaning = specific == null || specific.contextMeaning.isEmpty()
                                 ? expectedLink.gloss : specific.contextMeaning;
-                        if (exhaustiveHindi || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) {
+                        if (exhaustiveHindi || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) {
                             assertFalse("Every Arabic word has a meaning " + word.id, expectedVisibleMeaning.isBlank());
                             if (expectedLink.firstWord != expectedLink.lastWord) {
                                 assertNotNull("A phrase member has its own word meaning " + word.id, specific);
@@ -3623,7 +3647,7 @@ public class ReaderHitTest {
                         assertTrue("Inline meaning " + word.id, gloss.getText().toString().endsWith(expectedVisibleMeaning));
                         assertEquals("Note visible on tap " + word.id, TextView.VISIBLE, note.getVisibility());
                         String sharedNote = expectedLink.teacherNote.isEmpty() ? expected.note : expectedLink.teacherNote;
-                        if (exhaustiveHindi || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) assertFalse("Every Arabic word has a learning note " + word.id, sharedNote.isBlank());
+                        if (exhaustiveHindi || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) assertFalse("Every Arabic word has a learning note " + word.id, sharedNote.isBlank());
                         assertTrue("Local phrase or word lesson " + word.id, note.getText().toString().contains(sharedNote));
                         if (specific != null) {
                             if (!expandedStart) localGroupNotes++;
@@ -3648,7 +3672,9 @@ public class ReaderHitTest {
         // Reviewed sentence repairs change the token totals: 2:14 -1 and 2:83 +3;
         // 2:196 adds the addressed "तुम" (+1), and 2:210 restores the predicate (+3).
         if (firstJuzOnly) assertEquals("Linked Hindi words in the first juz", 5445, hindiTouches);
-        if (secondJuzOnly) assertEquals("Linked Hindi words in the second juz", 5547, hindiTouches);
+        // Complete Para 2 word review: the final sentence and subword repairs
+        // expose 5,557 linked lexical runs, with no unlinked Hindi word runs.
+        if (secondJuzOnly) assertEquals("Linked Hindi words in the second juz", 5557, hindiTouches);
         // Para 3's reviewed grammar splits and complete Hindi targets: 2,225
         // Baqarah runs + 3,520 Aal Imran runs + 12 opening Bismillah runs.
         if (thirdJuzOnly) assertEquals("Linked Hindi words in the third juz", 5757, hindiTouches);
@@ -3681,8 +3707,8 @@ public class ReaderHitTest {
         if (exhaustiveHindi) assertTrue("Every para includes reverse Hindi touch targets", hindiTouches > 0);
         System.out.printf("Native Android reader at %d px checked %,d ayahs, %,d exact Arabic body touch targets, %,d opening touch targets, %,d Hindi touch targets, and %d group member meanings%n",
                 width, ayahCount, bodyCount, openingCount, hindiTouches, localGroupNotes);
-        if (exhaustiveHindi || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
-        if (thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (exhaustiveHindi || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
+        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
     }
 
     private void verifyParaThreeFourReverseCase(int surah, int number, int position,

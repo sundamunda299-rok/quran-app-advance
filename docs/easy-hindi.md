@@ -6,6 +6,18 @@ Version 1.3.0 preserves all 3,469 accepted ayahs in surahs 1–30 and completes 
 remaining 2,767 ayahs in surahs 31–114. Coverage ends at An-Nas 114:6, with no
 untranslated remainder in this edition.
 
+Version 1.3.45 completes a fresh **Para 2** word-by-word review of
+**2:142–252**: 111 ayahs and 2,579 canonical Arabic words. Each ayah has an
+actual first reading and an independent second AI reading, with revised rows
+reread before acceptance. The changes affect 89 source ayahs, 254 effective
+word cards, 12 Hindi paragraphs and two summaries. Exact Hindi ownership now
+includes every lexical fragment in this para. Four reviewed continuous clauses
+preserve a vocative with its request or a prohibition with its exception.
+Independent fixtures protect 110 complete selections, 95 reverse targets and
+40 meaning/note cases; the API 35 traversal covers 360 and 510 px in collapsed
+and expanded Hindi layouts. Arabic and all content outside Para 2 retain their
+previous identities. [Readings, corrections and verification](easy-hindi-reviews/juz-02-word-review-2026-12-07/README.md).
+
 Version 1.3.30 reviews **Paras 8–10**, **6:111–9:92**: 428 ayahs and 7,442
 canonical Arabic body words. The review changes 224 source ayah records,
 27 full Hindi paragraphs, three summaries and 444 actual expanded word-card

@@ -1,0 +1,75 @@
+{
+  "id": "batch-001",
+  "command": [
+    "/workspace/scratch/597186ec4cc3/tooling/mvn-workspace",
+    "-B",
+    "--no-transfer-progress",
+    "-f",
+    "/workspace/scratch/597186ec4cc3/native-reader-final/pom.xml",
+    "-Drobolectric.dependency.dir=/workspace/scratch/597186ec4cc3/native-reader-final/sdk",
+    "-Daaris.repo=/workspace/scratch/597186ec4cc3/quran-app-advance-final",
+    "-DargLine=-Xmx1536m",
+    "-DforkCount=1",
+    "-DreuseForks=false",
+    "-Dsurefire.rerunFailingTestsCount=0",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-Dtest=ReaderHitTest#juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords+paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords+paraThreeDeepReviewContextAndGrammarNotesStayVisible+paraThreeDeepReviewIndependentReverseTargetsAtBothWidths+paraThreeDeepReviewIndividualBaseMeaningsStayVisible+paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths+paraThreeFourInsertedConjunctionRemainsNeutral+paraThreeLinksEveryHindiWordAndCaseMarker",
+    "test"
+  ],
+  "selected": [
+    "juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+    "paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords",
+    "paraThreeDeepReviewContextAndGrammarNotesStayVisible",
+    "paraThreeDeepReviewIndependentReverseTargetsAtBothWidths",
+    "paraThreeDeepReviewIndividualBaseMeaningsStayVisible",
+    "paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths",
+    "paraThreeFourInsertedConjunctionRemainsNeutral",
+    "paraThreeLinksEveryHindiWordAndCaseMarker"
+  ],
+  "mavenExit": 0,
+  "wallSeconds": 29.327,
+  "methods": [
+    {
+      "name": "paraThreeDeepReviewContextAndGrammarNotesStayVisible",
+      "outcome": "passed",
+      "seconds": 12.176
+    },
+    {
+      "name": "paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords",
+      "outcome": "passed",
+      "seconds": 1.035
+    },
+    {
+      "name": "paraThreeDeepReviewIndividualBaseMeaningsStayVisible",
+      "outcome": "passed",
+      "seconds": 0.511
+    },
+    {
+      "name": "paraThreeFourInsertedConjunctionRemainsNeutral",
+      "outcome": "passed",
+      "seconds": 0.389
+    },
+    {
+      "name": "paraThreeLinksEveryHindiWordAndCaseMarker",
+      "outcome": "passed",
+      "seconds": 0.09
+    },
+    {
+      "name": "juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+      "outcome": "passed",
+      "seconds": 0.111
+    },
+    {
+      "name": "paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths",
+      "outcome": "passed",
+      "seconds": 2.76
+    },
+    {
+      "name": "paraThreeDeepReviewIndependentReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 4.317
+    }
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "Focused final integration checks; full155-method verification is separately required in GitHub CI.",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "layouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "checkoutMethodCount": 155,
+  "selectedMethods": [
+    "juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+    "paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords",
+    "paraThreeDeepReviewContextAndGrammarNotesStayVisible",
+    "paraThreeDeepReviewIndependentReverseTargetsAtBothWidths",
+    "paraThreeDeepReviewIndividualBaseMeaningsStayVisible",
+    "paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths",
+    "paraThreeFourInsertedConjunctionRemainsNeutral",
+    "paraThreeLinksEveryHindiWordAndCaseMarker",
+    "paraTwoWordReviewContextNotesStayVisibleAtBothWidths",
+    "paraTwoWordReviewIndependentReverseTargetsAtBothWidths",
+    "paraTwoWordReviewLiteralSelectionsStayExactAtBothWidths",
+    "productionTapsForEveryJuzThreeWord",
+    "productionTapsForEveryJuzTwoWord",
+    "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+    "reviewedJuzTwoPhrasesSelectTheirHindiWords",
+    "reviewedParaOneAndTwoWordBoundariesAtBothWidths",
+    "revisedParaThreeAndFourPhrases"
+  ],
+  "expectedCount": 17,
+  "batchCount": 3,
+  "batches": [
+    {
+      "id": "batch-001",
+      "command": [
+        "/workspace/scratch/597186ec4cc3/tooling/mvn-workspace",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/597186ec4cc3/native-reader-final/pom.xml",
+        "-Drobolectric.dependency.dir=/workspace/scratch/597186ec4cc3/native-reader-final/sdk",
+        "-Daaris.repo=/workspace/scratch/597186ec4cc3/quran-app-advance-final",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords+paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords+paraThreeDeepReviewContextAndGrammarNotesStayVisible+paraThreeDeepReviewIndependentReverseTargetsAtBothWidths+paraThreeDeepReviewIndividualBaseMeaningsStayVisible+paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths+paraThreeFourInsertedConjunctionRemainsNeutral+paraThreeLinksEveryHindiWordAndCaseMarker",
+        "test"
+      ],
+      "selected": [
+        "juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+        "paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords",
+        "paraThreeDeepReviewContextAndGrammarNotesStayVisible",
+        "paraThreeDeepReviewIndependentReverseTargetsAtBothWidths",
+        "paraThreeDeepReviewIndividualBaseMeaningsStayVisible",
+        "paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths",
+        "paraThreeFourInsertedConjunctionRemainsNeutral",
+        "paraThreeLinksEveryHindiWordAndCaseMarker"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 29.327,
+      "methods": [
+        {
+          "name": "paraThreeDeepReviewContextAndGrammarNotesStayVisible",
+          "outcome": "passed",
+          "seconds": 12.176
+        },
+        {
+          "name": "paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords",
+          "outcome": "passed",
+          "seconds": 1.035
+        },
+        {
+          "name": "paraThreeDeepReviewIndividualBaseMeaningsStayVisible",
+          "outcome": "passed",
+          "seconds": 0.511
+        },
+        {
+          "name": "paraThreeFourInsertedConjunctionRemainsNeutral",
+          "outcome": "passed",
+          "seconds": 0.389
+        },
+        {
+          "name": "paraThreeLinksEveryHindiWordAndCaseMarker",
+          "outcome": "passed",
+          "seconds": 0.09
+        },
+        {
+          "name": "juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+          "outcome": "passed",
+          "seconds": 0.111
+        },
+        {
+          "name": "paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.76
+        },
+        {
+          "name": "paraThreeDeepReviewIndependentReverseTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 4.317
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-002",
+      "command": [
+        "/workspace/scratch/597186ec4cc3/tooling/mvn-workspace",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/597186ec4cc3/native-reader-final/pom.xml",
+        "-Drobolectric.dependency.dir=/workspace/scratch/597186ec4cc3/native-reader-final/sdk",
+        "-Daaris.repo=/workspace/scratch/597186ec4cc3/quran-app-advance-final",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#paraTwoWordReviewContextNotesStayVisibleAtBothWidths+paraTwoWordReviewIndependentReverseTargetsAtBothWidths+paraTwoWordReviewLiteralSelectionsStayExactAtBothWidths+productionTapsForEveryJuzThreeWord",
+        "test"
+      ],
+      "selected": [
+        "paraTwoWordReviewContextNotesStayVisibleAtBothWidths",
+        "paraTwoWordReviewIndependentReverseTargetsAtBothWidths",
+        "paraTwoWordReviewLiteralSelectionsStayExactAtBothWidths",
+        "productionTapsForEveryJuzThreeWord"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 43.294,
+      "methods": [
+        {
+          "name": "paraTwoWordReviewIndependentReverseTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 10.994
+        },
+        {
+          "name": "productionTapsForEveryJuzThreeWord",
+          "outcome": "passed",
+          "seconds": 26.289
+        },
+        {
+          "name": "paraTwoWordReviewContextNotesStayVisibleAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.512
+        },
+        {
+          "name": "paraTwoWordReviewLiteralSelectionsStayExactAtBothWidths",
+          "outcome": "passed",
+          "seconds": 1.523
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-003",
+      "command": [
+        "/workspace/scratch/597186ec4cc3/tooling/mvn-workspace",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/597186ec4cc3/native-reader-final/pom.xml",
+        "-Drobolectric.dependency.dir=/workspace/scratch/597186ec4cc3/native-reader-final/sdk",
+        "-Daaris.repo=/workspace/scratch/597186ec4cc3/quran-app-advance-final",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#productionTapsForEveryJuzTwoWord+reviewedJuzThreeLiteralTargetsKeepCompleteContext+reviewedJuzTwoPhrasesSelectTheirHindiWords+reviewedParaOneAndTwoWordBoundariesAtBothWidths+revisedParaThreeAndFourPhrases",
+        "test"
+      ],
+      "selected": [
+        "productionTapsForEveryJuzTwoWord",
+        "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+        "reviewedJuzTwoPhrasesSelectTheirHindiWords",
+        "reviewedParaOneAndTwoWordBoundariesAtBothWidths",
+        "revisedParaThreeAndFourPhrases"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 40.176,
+      "methods": [
+        {
+          "name": "revisedParaThreeAndFourPhrases",
+          "outcome": "passed",
+          "seconds": 6.787
+        },
+        {
+          "name": "reviewedParaOneAndTwoWordBoundariesAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.685
+        },
+        {
+          "name": "productionTapsForEveryJuzTwoWord",
+          "outcome": "passed",
+          "seconds": 26.37
+        },
+        {
+          "name": "reviewedJuzTwoPhrasesSelectTheirHindiWords",
+          "outcome": "passed",
+          "seconds": 0.15
+        },
+        {
+          "name": "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+          "outcome": "passed",
+          "seconds": 1.107
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "startedUtc": "2026-12-07T15:29:00.292510+00:00",
+  "exactSelectedCoverage": true,
+  "inputsUnchanged": true,
+  "finishedUtc": "2026-12-07T15:30:53.156121+00:00",
+  "wallSeconds": 112.864,
+  "counts": {
+    "tests": 17,
+    "passed": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

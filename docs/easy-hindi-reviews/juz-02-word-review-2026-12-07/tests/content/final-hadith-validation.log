@@ -1,0 +1,101 @@
+Command: ["python3", "tools/check_hadith.py"]
+Working directory: /workspace/scratch/597186ec4cc3/quran-app-advance
+Started: 2026-12-07T14:49:37.794491+00:00
+
+{
+  "pack_id": "aaris-offline-hadith-arabic",
+  "source_version": "1515f6cba21efed20d8916bf55acef1dffa0d2d5",
+  "collections": 10,
+  "records": 65751,
+  "counts": {
+    "bukhari": 7008,
+    "muslim": 5362,
+    "nasai": 5662,
+    "abudawud": 4590,
+    "tirmidhi": 3891,
+    "ibnmajah": 4332,
+    "malik": 1594,
+    "ahmad": 26363,
+    "darimi": 3367,
+    "hadeethenc": 3582
+  },
+  "language_coverage": [
+    "ar"
+  ],
+  "output": "/tmp/aaris-hadith-arabic-wy1hkn2a/source"
+}
+{
+  "schema_version": 3,
+  "pack_id": "aaris-offline-hadith-arabic",
+  "content_version": "1515f6cba21e-he-ar1.7.0",
+  "source_name": "Open-Hadith-Data + HadeethEnc.com Arabic",
+  "source_version": "1515f6cba21efed20d8916bf55acef1dffa0d2d5; HadeethEnc ar=v1.7.0",
+  "redistribution_basis": "Open-Hadith-Data: ODbL 1.0 / Database Contents License. HadeethEnc: official Arabic source with source/version attribution. No Hadith translations are bundled.",
+  "builder_version": "10",
+  "sqlite_sha256": "3ab6dd3f8ea2703cb552dec4342c4cf8a1e2f50864944e3240a4dc8a476d66a0",
+  "sqlite_bytes": 303865856,
+  "collections": 10,
+  "books": 0,
+  "chapters": 0,
+  "records": 65751,
+  "language_coverage": [
+    "ar"
+  ],
+  "arabic_only": true,
+  "arabic_records_with_vowel_marks": 65585,
+  "vocalization_note": "Presence of some marks does not establish complete or reviewed vocalization.",
+  "vocalization": {
+    "origin": "published-upstream",
+    "generated": false,
+    "display_cleanup": "Remove U+200F RIGHT-TO-LEFT MARK and collapse whitespace only. Preserve all Arabic letters, punctuation and vowel marks. Original CSV bytes are archived losslessly.",
+    "records_with_vowel_marks": 62169,
+    "collection_vowel_mark_counts": {
+      "bukhari": 1761323,
+      "muslim": 1614282,
+      "nasai": 1140961,
+      "abudawud": 1122592,
+      "tirmidhi": 1211624,
+      "ibnmajah": 822606,
+      "malik": 269017,
+      "ahmad": 5324324,
+      "darimi": 553593,
+      "hadeethenc": 3416
+    },
+    "identity_check": "Open-Hadith-Data core-nine record numbers and words match the pinned plain edition after removing vowel marks and layout-only whitespace/RTL markers."
+  },
+  "vocalized_required_collection_ids": [
+    "bukhari",
+    "muslim",
+    "nasai",
+    "abudawud",
+    "tirmidhi",
+    "ibnmajah",
+    "malik",
+    "ahmad",
+    "darimi"
+  ],
+  "normal_build_network_required": false,
+  "source_files": {
+    "records/open-hadith-data.jsonl": "fadb7010fc8a7b3148752b91281ba2648c215fc83fae9374bebb3550c83f9a0f",
+    "LICENSES/ODBL.txt": "4ad58a3a84224e2a00a49d0028d9bf4890d5c7c26a1ddfe97bd1f6f8e149efaa",
+    "META/SOURCE.json": "c679ed4e50f0ac93fee81a17b5580a493cc51c7e3e6a2139d18e294fbe05b2b1",
+    "META/UPSTREAM_README.md": "430253ba55d5fadba86d549adcea1ae5389cfddc2d92b15c5722cdd2d89a2cb7",
+    "records/hadeethenc.jsonl": "6968a11af4f1f1b5938ab9b1fe4c6918a5f3e379533f4de07395b13a9c08bb38",
+    "LICENSES/HADEETHENC_TERMS.md": "4f2048992e7ea13127137426da6e67b4013438fbb30f790c4e5c1dc8cb6e9e06",
+    "META/HADEETHENC_SOURCE.json": "34633266ee92cc4a35d8c8469e0c2d73b6ed64af6a1b387004f3368f7aa3472a"
+  },
+  "license_files": [
+    "LICENSES/ODBL.txt",
+    "LICENSES/HADEETHENC_TERMS.md"
+  ],
+  "runtime_network_required": false
+}
+{
+  "arabic_only": true,
+  "core_records": 62169,
+  "hadeethenc_records": 3582,
+  "total_records": 65751,
+  "language_coverage": [
+    "ar"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "final-prepare-hadith-source",
+  "command": [
+    "python3",
+    "tools/prepare_open_hadith_data.py",
+    "--output",
+    "app/build/generated/hadith-source"
+  ],
+  "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance",
+  "startedAt": "2026-12-07T14:58:00.344161+00:00",
+  "finishedAt": "2026-12-07T14:58:13.700252+00:00",
+  "durationSeconds": 13.356,
+  "exitCode": 0,
+  "result": "PASS",
+  "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+  "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+  "osNetworkNamespaceIsolation": false,
+  "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+  "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-prepare-hadith-source.log",
+  "logSha256": "0a497e76ecdf942a668507451c41d8d7f2a21a99f2191ca769c88fd6239f701d"
+}

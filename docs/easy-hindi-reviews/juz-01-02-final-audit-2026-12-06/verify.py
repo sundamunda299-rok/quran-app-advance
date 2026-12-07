@@ -5,6 +5,7 @@ This establishes data coverage, regression expectations and source provenance.
 It is separate from the actual semantic rereads recorded in the review ledgers.
 """
 import hashlib
+import importlib.util
 import json
 import sqlite3
 import sys
@@ -23,15 +24,25 @@ def require(condition, message):
 
 def main():
     check_runtime_pack(ROOT)
+    # The later complete Para 2 reread is an exact, closed delta from this
+    # receipt. Authenticate all three live layers, then recover the original
+    # bytes in memory; the historical receipts themselves remain unchanged.
+    overlay_path = ROOT / 'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/retained_identity.py'
+    overlay_spec = importlib.util.spec_from_file_location('para_two_retained_identity', overlay_path)
+    overlay = importlib.util.module_from_spec(overlay_spec)
+    overlay_spec.loader.exec_module(overlay)
+    retained = overlay.verify_overlay(ROOT)
     report = json.loads((HERE / 'prior-findings.json').read_text())
     fatiha = json.loads((ROOT / 'data/easy-hindi/001.json').read_text())
     baqarah = json.loads((ROOT / 'data/easy-hindi/002.json').read_text())[:252]
     rows = {row['ref']: row for row in fatiha + baqarah}
+    historical_baqarah = json.loads(retained['data/easy-hindi/002.json'])[:252]
+    historical_rows = {row['ref']: row for row in fatiha + historical_baqarah}
     para_one = json.loads((HERE / 'para-01-reading-receipt.json').read_text())
     para_two = json.loads((HERE / 'para-02-reading-receipt.json').read_text())
-    one_bytes = json.dumps(fatiha + baqarah[:141], ensure_ascii=False,
+    one_bytes = json.dumps(fatiha + historical_baqarah[:141], ensure_ascii=False,
                           sort_keys=True, separators=(',', ':')).encode('utf-8')
-    two_bytes = (json.dumps(baqarah[141:], ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+    two_bytes = (json.dumps(historical_baqarah[141:], ensure_ascii=False, indent=2) + '\n').encode('utf-8')
     require(hashlib.sha256(one_bytes).hexdigest() == para_one['finalScopeSha256'],
             'Para 1 content differs from the completed reading receipt')
     require(hashlib.sha256(two_bytes).hexdigest() == para_two['finalSemanticScopeSha256'],
@@ -39,7 +50,8 @@ def main():
     words = {(ref, int(token['id'][1:])): token for ref, row in rows.items()
              for clause in row['clauses'] for token in clause['arTokens']}
     require(len(rows) == 259 and len(words) == 5101, 'Para coverage changed')
-    require(sum(len(row['clauses']) for row in rows.values()) == 819, 'Clause coverage changed')
+    require(sum(len(row['clauses']) for row in historical_rows.values()) == 819,
+            'Historical clause coverage changed')
     for (ref, position), token in words.items():
         for field in ('baseMeaning', 'contextMeaning', 'teacherNote'):
             require(token[field].strip() and '[[MISSING]]' not in token[field],
@@ -93,12 +105,17 @@ def main():
                 '2:181 source alignment regressed')
 
     groups = {(ref, token['groupId']) for (ref, _), token in words.items() if 'groupId' in token}
-    require(len(groups) == 144, 'Reviewed multiword group coverage changed')
-    result = {'ayahs': len(rows), 'clauses': 819, 'arabicBodyWords': len(words),
+    historical_groups = {(ref, token['groupId']) for ref, row in historical_rows.items()
+                         for clause in row['clauses'] for token in clause['arTokens'] if 'groupId' in token}
+    require(len(historical_groups) == 144, 'Historical reviewed multiword group coverage changed')
+    result = {'ayahs': len(rows), 'clauses': sum(len(row['clauses']) for row in rows.values()),
+              'arabicBodyWords': len(words),
               'reportedFindings': len(report['entries']), 'wordCards': 143,
               'reportedPrimaryTargets': 10, 'additionalPrimaryTargets': 2,
               'reportedProhibitionNotes': 6, 'formerMissingHindiPositions': 410,
               'multiwordGroups': len(groups), 'hindiSourcePhraseSpans': 28,
+              'retainedHistoricalClauses': 819, 'retainedHistoricalMultiwordGroups': 144,
+              'retainedBaselineCommit': overlay.BASELINE,
               'scopeSha256': hashlib.sha256(json.dumps(list(rows.values()), ensure_ascii=False,
                                                       separators=(',', ':')).encode()).hexdigest()}
     print(json.dumps(result, ensure_ascii=False, indent=2))

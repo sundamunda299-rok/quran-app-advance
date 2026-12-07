@@ -1,0 +1,38 @@
+{
+  "reviewer": "review_181_216",
+  "baselineCommit": "97c2e38a67c15c27caac096a4e285f2a966d9a04",
+  "archiveSha256": "5000e95059634d91df6c37fc9ed4e00bb343d90b3c0f3791834c7dd14e5a8b47",
+  "helperSha256": "2ddf819854d9173b8ddc17c4c97efb2e55e94f04c69f1b7b56b6d6d260320d22",
+  "historicalVerifierSha256": "5e84c02180a2d499a45c81e0b3155b8b25259a0258e09a85170f0cfdaaaaaeec",
+  "method": "Independent code read of retained_identity.py, its nine-test coverage and old-gate integration; no repeated execution of the nine tests. Separate provenance comparison of pinned archive with the actual git baseline blobs and current frozen rows.",
+  "files": [
+    {
+      "path": "source-vault/easy-hindi/surah-002.json",
+      "changedRows": 89,
+      "baselineGitBlobSha256": "be5c8ff28ca2fb058f48e1547849bf65b641302d7509473369219b994f03b45b",
+      "liveFileSha256": "94c1fb83a371842a7ee9ee1d93d92ebdfbfcc7d9af749c45452fff60b5fa1b03",
+      "archivedBeforeRowsEqualActualGitBaseline": true,
+      "exactChangedReferenceSet": true
+    },
+    {
+      "path": "data/easy-hindi/002.json",
+      "changedRows": 87,
+      "baselineGitBlobSha256": "01e398ad990d99d87e06a3a13139a3b1d71f8e3358fcc73fbed1f1345efa3580",
+      "liveFileSha256": "afa2a7d29a7fe8eaa2aecdc93523d4b649e7f5e78d97c3e483885ad187044390",
+      "archivedBeforeRowsEqualActualGitBaseline": true,
+      "exactChangedReferenceSet": true
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/002.json",
+      "changedRows": 89,
+      "baselineGitBlobSha256": "1d2b0a1274be3c69f4bfd6ef717e2a50f5bf6ec75f23b647f0684fab3f8d61cd",
+      "liveFileSha256": "4ddfb2edb50248a08f6a7e3b653c50b33d503680e89336d0c25ce3d5a6bbf71d",
+      "archivedBeforeRowsEqualActualGitBaseline": true,
+      "exactChangedReferenceSet": true
+    }
+  ],
+  "originalReceiptCount": 3,
+  "originalReceiptsMatchActualGitBaseline": true,
+  "findings": [],
+  "assessment": "Exact closed delta: current whole-file and changed-row hashes authenticated; all original bytes restored in memory and checked against whole-file baseline hashes. Historical counts remain historical; live defect, primary/shared ownership and database assertions still inspect live data."
+}

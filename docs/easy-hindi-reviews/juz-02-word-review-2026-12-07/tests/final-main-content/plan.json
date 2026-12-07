@@ -1,0 +1,171 @@
+{
+  "owner": "review_142_180",
+  "state": "COMPLETED_ALL_12_FINAL_MAIN_GATES_PASS",
+  "workflow": ".github/workflows/verify-offline-content.yml",
+  "prerequisite": "FINAL DATA FREEZE and QURAN FINAL MAIN INPUTS STABLE received; Hadith generation and checks completed, packaging hold released.",
+  "toolchain": {
+    "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+    "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+    "hostTestDependencies": "/workspace/scratch/597186ec4cc3/tooling/hadith-host-search"
+  },
+  "localNetworkIsolation": {
+    "probe": [
+      "unshare",
+      "--net",
+      "--",
+      "true"
+    ],
+    "exitCode": 1,
+    "stderr": "unshare: unshare failed: Operation not permitted",
+    "claim": "No OS network-namespace isolation claimed locally. Source/build/check scripts use vendored inputs and a static offline contract; CI has explicit network-namespace isolation."
+  },
+  "gates": [
+    {
+      "name": "final-build-hadith",
+      "command": [
+        "python3",
+        "tools/build_hadith.py",
+        "--source",
+        "app/build/generated/hadith-source"
+      ],
+      "result": "PASS",
+      "executionReceipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-content/final-build-hadith.execution.json"
+    },
+    {
+      "name": "final-core-and-android-compile-check",
+      "command": [
+        "python3",
+        "tools/check.py",
+        "--android-jar",
+        "/workspace/scratch/597186ec4cc3/tooling/android-sdk/platforms/android-35/android.jar",
+        "--aapt2",
+        "/workspace/scratch/597186ec4cc3/tooling/android-sdk/build-tools/35.0.0/aapt2"
+      ],
+      "result": "PASS",
+      "executionReceipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-content/final-core-and-android-compile-check.execution.json"
+    },
+    {
+      "name": "final-easy-hindi-regressions",
+      "command": [
+        "python3",
+        "tools/test_easy_hindi_validation.py"
+      ],
+      "result": "PASS",
+      "executionReceipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-content/final-easy-hindi-regressions.execution.json"
+    },
+    {
+      "name": "final-hadith-production-runtime",
+      "command": [
+        "python3",
+        "tools/check_hadith_runtime.py",
+        "--dependencies",
+        "/workspace/scratch/597186ec4cc3/tooling/hadith-host-search"
+      ],
+      "result": "PASS",
+      "executionReceipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-content/final-hadith-production-runtime.execution.json"
+    },
+    {
+      "name": "final-hadith-validation",
+      "command": [
+        "python3",
+        "tools/check_hadith.py"
+      ],
+      "result": "PASS",
+      "executionReceipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-content/final-hadith-validation.execution.json"
+    },
+    {
+      "name": "final-offline-contract",
+      "command": [
+        "python3",
+        "tools/check_offline_contract.py"
+      ],
+      "result": "PASS",
+      "executionReceipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-content/final-offline-contract.execution.json"
+    },
+    {
+      "name": "final-para2-verifier",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py"
+      ],
+      "result": "PASS",
+      "executionReceipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-content/final-para2-verifier.execution.json"
+    },
+    {
+      "name": "final-para3-verifier",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py"
+      ],
+      "result": "PASS",
+      "executionReceipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-content/final-para3-verifier.execution.json"
+    },
+    {
+      "name": "final-prepare-hadith-source",
+      "command": [
+        "python3",
+        "tools/prepare_open_hadith_data.py",
+        "--output",
+        "app/build/generated/hadith-source"
+      ],
+      "result": "PASS",
+      "executionReceipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-content/final-prepare-hadith-source.execution.json"
+    },
+    {
+      "name": "final-retained-para6-7-verifier",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+      ],
+      "result": "PASS",
+      "executionReceipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-content/final-retained-para6-7-verifier.execution.json"
+    },
+    {
+      "name": "final-retained-para6-overlay-regressions",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py"
+      ],
+      "result": "PASS",
+      "executionReceipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-content/final-retained-para6-overlay-regressions.execution.json"
+    },
+    {
+      "name": "final-validate-easy-hindi",
+      "command": [
+        "python3",
+        "tools/validate_easy_hindi.py"
+      ],
+      "result": "PASS",
+      "executionReceipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/final-main-content/final-validate-easy-hindi.execution.json"
+    }
+  ],
+  "ownedElsewhere": {
+    "reader_build": [
+      "native runner orchestration unit tests",
+      "old Para1/2 historical verifier",
+      "new retained-identity mutation tests",
+      "full API35 ReaderHitTest at360/510 widths",
+      "Gradle content preparation",
+      "assembleDebug",
+      "assembleRelease",
+      "core/app lint",
+      "bundleRelease"
+    ],
+    "root": [
+      "source and exports",
+      "fixture aggregation",
+      "review ledgers and scope documentation"
+    ]
+  },
+  "recording": "Every command captures complete combined stdout/stderr to a unique log and a separate JSON execution receipt. Failures remain preserved; reruns receive new names. No passing result recorded without actual zero exit.",
+  "scope": "Final exact Para2/Para3/Para12 union content/Hindi/core/Hadith verification",
+  "integratedUpstreamCommit": "380340729bd010ac000b136274833534c381ba79",
+  "originalPara2ReviewBaseline": "97c2e38a67c15c27caac096a4e285f2a966d9a04",
+  "preservedPriorEvidence": [
+    "../content/",
+    "../content-union/"
+  ],
+  "reusedVerifiedHostDependencyReceipt": "../content/host-dependencies.json",
+  "results": "results.json",
+  "editionVersion": "1.3.45"
+}
