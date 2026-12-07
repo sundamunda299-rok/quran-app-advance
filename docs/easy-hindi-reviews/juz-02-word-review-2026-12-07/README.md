@@ -4,6 +4,11 @@ Edition **1.3.43**, reviewed **7 December 2026**. The scope is **Al-Baqarah
 2:142–252**, all **111 ayahs and 2,579 canonical Arabic words**. The integration
 baseline is `97c2e38a67c15c27caac096a4e285f2a966d9a04`.
 
+The final integration also preserves the concurrent Para 12 merge
+`5f5807178c35c3993d84e15a7fb0d8c7a2488280` (PR #140). Its six source/export/runtime
+files remain exact, and its two additional native methods are retained. This
+integration changes none of the Para 2 reading identities or corrections.
+
 ## What was read
 
 Every ayah was read sequentially against the original Arabic, including its
@@ -72,7 +77,9 @@ continuous clauses: **2:200 words 11–18**, **2:201 words 1–14**, **2:235 wor
 14–26**, and **2:250 words 1–15**. These preserve a vocative with its request or
 a prohibition with its dependent exception. The validator rejects non-boolean
 values. Unmarked clauses retain their previous behavior, and generated content
-outside Para 2 is byte-identical.
+outside Para 2 is byte-identical to the integrated main commit `5f580717`.
+The six incoming Para 12 files match that commit; the other 331 preserved Hindi
+files also match the original `97c2e38a` review baseline.
 
 The final para contains **373 runtime clauses** and **5,557 linked Hindi lexical
 targets per width/layout**. It has **zero unlinked Hindi lexical fragments**;
@@ -98,12 +105,13 @@ has already expanded the reader. Every Hindi lexical target is traversed in both
 layouts. Independent reverse cases also exercise long presses and require fresh
 selection callbacks. Individual meanings and notes must remain visible.
 
-All 145 pre-existing methods remain enabled; the three new Para 2 fixture
-methods bring the full suite to **148 methods**. The bounded runner rejects
+All 145 baseline methods and the two concurrently merged Para 12 methods remain
+enabled; the three new Para 2 fixture methods bring the final combined suite to
+**150 methods**. The bounded runner rejects
 missing, duplicate, skipped, failed or recovered flaky methods and any input
 drift. API 35 simulation here is Robolectric, not an AVD or a physical device.
 
-The completed [local content record](tests/content/results.json) contains
+The completed [initial local content record](tests/content/results.json) contains
 **11 passing commands**: the full Hindi validator, **91 Hindi regression tests**,
 the new review verifier, retained Para 6/7 gates including **26 mutation tests**,
 the offline contract, core/API 35 compilation and Hadith preparation/build/runtime
@@ -113,7 +121,8 @@ covers 65,751 records in ten collections. Its pinned inputs did not change durin
 execution. The independent review-gate harness passes **11 controls**, including
 **nine deliberately corrupted inputs rejected**.
 
-The full native run and Android gates use the final code while the pull request
+The combined content checks are repeated after integrating Para 12. The full
+native run and Android gates use the final combined code while the pull request
 workflow runs independently on its exact commit. Android gates include
 debug/release packaging, the release bundle and lint. Completed native batch XML,
 logs, aggregate results and input hashes are published in the workflow's

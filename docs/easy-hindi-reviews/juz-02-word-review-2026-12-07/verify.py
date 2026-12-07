@@ -83,6 +83,9 @@ def owned_ranges(row):
 def main():
     check_runtime_pack(ROOT)
     scope = json.loads((HERE / 'scope.json').read_text())
+    upstream_receipt = scope['upstreamPreservationReceipt']
+    require(sha((HERE / upstream_receipt['path']).read_bytes()) == upstream_receipt['sha256'],
+            'Concurrent upstream preservation receipt changed')
     for path, digest in scope['finalFileSha256'].items():
         require(sha((ROOT / path).read_bytes()) == digest, f'Changed reviewed input: {path}')
     for path, digest in scope['preservedSourceSha256'].items():
