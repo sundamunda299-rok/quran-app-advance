@@ -22,6 +22,7 @@ from validate_easy_hindi import check_runtime_pack
 BASELINE = 'a1c497da5979e0c28ba0c5f14a5b93ff4fc54a58'
 BASELINE_ARCHIVE_SHA256 = '08fa9b1d78319f5fb99b423d3d50f26e8da1704f86e7e8edd25813260347c93f'
 UPSTREAM_RECEIPT_SHA256 = '5b81778c29320dee2bed1482ccf874e6ba3fef917e6ffbd1dc4b0a488b4f24bd'
+PARA14_RECEIPT_SHA256 = '5da3abbfaf523678b0dffbd4b5d9fe0237503c98a7d335e8df019e416360a87d'
 REFS = ([f'9:{n}' for n in range(93, 130)]
         + [f'10:{n}' for n in range(1, 110)]
         + [f'11:{n}' for n in range(1, 6)])
@@ -85,10 +86,37 @@ def upstream_files(identity):
             'Original Para 13 follow-up receipt changed')
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    require(len(methods) == len(set(methods)) == 160, 'Expected 160 distinct native reader methods')
+    require(len(methods) == len(set(methods)) == 161, 'Expected 161 distinct native reader methods')
     require(len(receipt['nativeMethods']) == 156
             and set(receipt['nativeMethods']).issubset(methods), 'An upstream native method was dropped')
-    return {path: entry['afterSha256'] for path, entry in receipt['files'].items()}
+    preserved = {path: entry['afterSha256'] for path, entry in receipt['files'].items()}
+    raw14 = (HERE / 'upstream-para14-preservation.json').read_bytes()
+    require(sha(raw14) == PARA14_RECEIPT_SHA256, 'Pinned published Para 14 receipt changed')
+    para14 = json.loads(raw14)
+    require(para14['baseCommit'] == BASELINE
+            and para14['previousUpstreamCommit'] == receipt['upstreamCommit']
+            and para14['upstreamCommit'] == '3a6923237bbfd22cbec637f74c3dc5932a48591b'
+            and para14['newSemanticReadingCredit'] == 0, 'Published Para 14 ancestry/credit changed')
+    allowed14 = {f'{directory}/{prefix}{surah:03}.json'
+                 for directory, prefix in (('source-vault/easy-hindi', 'surah-'),
+                                           ('data/easy-hindi', ''),
+                                           ('app/src/main/assets/easy-hindi', ''))
+                 for surah in (15, 16)}
+    require(set(para14['files']) == allowed14, 'Exactly six published Para 14 content files')
+    for path, entry in para14['files'].items():
+        require(entry['beforeSha256'] == identity['unchangedFileSha256'][path],
+                f'Original Para 14 baseline identity changed: {path}')
+        preserved[path] = entry['afterSha256']
+    followup14 = para14['followupReceipt']
+    require(sha((ROOT / followup14['path']).read_bytes()) == followup14['sha256'],
+            'Published Para 14 follow-up receipt changed')
+    require(len(para14['nativeMethods']) == len(set(para14['nativeMethods'])) == 157
+            and set(para14['nativeMethods']).issubset(methods), 'A published Para 14 native method was dropped')
+    for path in ('data/easy-hindi/manifest.json', 'app/src/main/assets/easy-hindi/manifest.json'):
+        manifest = json.loads((ROOT / path).read_text())
+        require(manifest['paraFourteenWordReview'] == para14['paraFourteenWordReview'],
+                'Published Para 14 review metadata changed: ' + path)
+    return preserved
 
 
 def locate(text, anchor, fragment):

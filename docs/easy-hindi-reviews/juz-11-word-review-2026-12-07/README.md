@@ -1,4 +1,4 @@
-# Para 11 complete word review — edition 1.3.46
+# Para 11 complete word review — edition 1.3.47
 
 ## Scope and method
 
@@ -37,7 +37,7 @@ The expectations comprise **225 literal-selection, 201 reverse-owner, 181 word-c
 
 The [readings](readings/) receipts bind each reviewer’s specific assessment to the final canonical source-row SHA-256. Changed rows were reread and accepted after peer corrections, including the final supplemental changes. Original proposals, reading identities and decisions remain in [reading-history.json.gz](reading-history.json.gz). Unchanged rows retain their original reading provenance rather than being falsely described as newly reread. Hashes establish which material was reviewed; they do not prove semantic correctness or substitute for reading.
 
-The work began at `a1c497da`; a separately published Para 13 update at `c7a9bd65` was preserved. [upstream-preservation.json](upstream-preservation.json) records exact upstream content for Surahs 12–14 and the retained follow-up receipt. Shared manifests incorporate both content sets. This preservation earns no new Para 13 semantic-reading credit.
+The work began at `a1c497da`; a separately published Para 13 update at `c7a9bd65` was preserved. [upstream-preservation.json](upstream-preservation.json) records exact upstream content for Surahs 12–14 and the retained follow-up receipt. Shared manifests incorporate both content sets. This preservation earns no new Para 13 semantic-reading credit. Before final publication, Para 14 PR #145 also advanced main to `3a692323`. [upstream-para14-preservation.json](upstream-para14-preservation.json) pins its six Surah 15/16 content files, original follow-up receipt, exact review metadata and all 157 upstream native methods. Edition 1.3.47 preserves those published bytes alongside the unchanged, twice-reviewed Para 11 content; this integration adds no semantic-reading credit.
 
 ## Consulted references and limits
 
@@ -83,15 +83,15 @@ Four expectations were corrected and twelve adjacent-word guards added; for the
 auxiliary selections. See [legacy-oracle-reconciliation.json](legacy-oracle-reconciliation.json)
 and the preserved [failed batch](tests/legacy-oracle-failure/).
 
-Local final content checks and all four Android phases passed: Debug APK,
+Before the Para 14 integration, local content checks and all four Android phases passed on the 160-method candidate: Debug APK,
 Release APK, core/app lint and Release AAB. The reconciled legacy reader method
 also passed its 46 exact cases at both widths. The 17 content/check commands,
 build tasks, exit codes and compressed exact logs are recorded in
 [tests/final-local/results.json](tests/final-local/results.json). A final Para 11
 gate recheck binds the post-reconciliation harness to the unchanged reviewed
-content. The complete native suite is separately required below.
+content. These reports describe the earlier candidate and are retained unchanged. Its restarted complete local native run was stopped after 115 passing methods when main advanced; an interrupted run is not a complete-suite pass. The integrated 161-method candidate requires a fresh complete run below.
 
-The final workflow must pass all **160 distinct native methods**, all Hindi
+The final workflow must pass all **161 distinct native methods**, all Hindi
 validation and prior-audit gates, offline Quran/Hadith checks, Debug and Release
 APK builds, core/app lint, and the Release AAB build. The native runner uses
 47 bounded batches with fresh JVMs, rejects failed/skipped/missing/duplicate or
@@ -109,4 +109,4 @@ refreshing the outer hash, changed archives/transitions, and extra/missing paths
 must be rejected. The original Para 2 scope and receipts remain unchanged; a
 pinned transition authenticates the new Para 11 content before supplying the
 original bytes to that historical whole-file check. The separately preserved
-Para 13 content still has its exact upstream pins.
+Para 13 and Para 14 content still have their separate exact upstream pins. Both historical follow-up chains are validated before the authenticated Para 11 baseline bytes are returned for shared metadata.

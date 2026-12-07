@@ -405,7 +405,7 @@ public class ReaderHitTest {
                 o(14,6,21,p("और इसमें", "और"),p("इसमें", "में")),
                 o(14,6,22,p("इसमें", "इस")),
                 o(15,9,1,p("यक़ीनन हमने")),
-                o(16,114,13,p("तुम उसी की", "तुम"),p("इबादत करते हो")),
+                o(16,114,11,p("तुम उसी की", "तुम")), o(16,114,13,p("इबादत करते हो")),
                 o(20,128,13,p("इसमें")),
                 o(21,64,5,p("असल में तुम")),
                 o(21,64,6,p("तुम ही")),
@@ -2775,7 +2775,7 @@ public class ReaderHitTest {
                 o(16, 92, 19, p("समुदाय से", "से")), o(16, 92, 20, p("दूसरे समुदाय")),
                 o(16, 121, 5, p("राह पर", "पर")), o(16, 121, 6, p("राह")),
                 o(16, 121, 7, p("सीधी")), o(16, 125, 7, p("अच्छी सीख", "अच्छी")),
-                o(16, 125, 11, p("सबसे अच्छे")), o(16, 128, 7, p("उन लोगों"))));
+                o(16, 125, 11, p("सबसे अच्छे")), o(16, 128, 7, p("ख़ुद"))));
     }
 
     @Test public void paraThirteenSeparatesNeighboursAndCaseMarkers() throws Exception {
@@ -2800,10 +2800,31 @@ public class ReaderHitTest {
         verifyParaThreeFourReverseCase(14, 10, 12, "तुम्हारे कुछ गुनाहों", "कुछ");
     }
 
+    @Test public void paraFourteenSeparatesParticlesAndPredicates() throws Exception {
+        List<PhraseOracle> cases = List.of(
+                o(15, 7, 1, p("क्यों")), o(15, 7, 2, p("नहीं")),
+                o(15, 7, 7, p("में से")), o(15, 7, 8, p("सच बोलने वालों")),
+                o(15, 54, 3, p("इस बात के बावजूद")), o(15, 54, 4, p("हो कि", "कि")),
+                o(15, 47, 5, p("जो भी", "भी")), o(15, 47, 6, p("रंजिश")),
+                o(15, 66, 6, p("जड़")), o(15, 92, 3, p("सब")), o(15, 93, 3, p("करते")),
+                o(16, 2, 11, p("हुक्म यह है कि")), o(16, 2, 13, p("कि बेशक")),
+                o(16, 9, 2, p("अल्लाह")), o(16, 59, 8, p("बात की", "की")),
+                o(16, 96, 14, p("वे जो", "वे"), p("करते रहे", "रहे")), o(16, 96, 15, p("काम करते")),
+                o(16, 97, 5, p("मर्द")), o(16, 97, 18, p("काम करते")),
+                o(16, 106, 13, p("लेकिन")), o(16, 106, 14, p("जो लोग")));
+        for (int width : new int[]{360, 510}) verifyLiteralPhrases(cases, width);
+        verifyParaThreeFourReverseCase(15, 7, 2, "क्यों नहीं", "नहीं");
+        verifyParaThreeFourReverseCase(16, 2, 11, "हुक्म यह है कि", "कि");
+        verifyParaThreeFourReverseCase(16, 2, 13, "कि बेशक", "कि");
+        verifyParaThreeFourReverseCase(16, 59, 8, "बात की", "की");
+        verifyParaThreeFourReverseCase(16, 96, 15, "काम करते रहे", "काम");
+        verifyParaThreeFourReverseCase(16, 106, 13, "लेकिन जो", "लेकिन");
+    }
+
     @Test public void productionTapsForEveryJuzThirteenAndFourteenWord() throws Exception {
         for (int width : new int[] {360, 510}) {
             verifyTraversal(12, 53, 14, 52, 154, 2614, 8, width, true);
-            verifyTraversal(15, 1, 16, 128, 227, 2499, 8, width);
+            verifyTraversal(15, 1, 16, 128, 227, 2499, 8, width, true);
         }
     }
 
@@ -3610,7 +3631,7 @@ public class ReaderHitTest {
                 Layout layout = text.getLayout();
                 List<ReadingAlignment.Clause> body = store.clauses(surah, number);
                 List<ReadingAlignment.Clause> opening = number == 1 && surah != 1 && surah != 9 ? store.clauses(1, 1) : List.of();
-                if (seventhJuzOnly || thirteenthJuzOnly) {
+                if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly) {
                     for (ReadingAlignment.Clause clause : body) {
                         if (thirteenthJuzOnly) {
                             for (ReadingAlignment.Segment segment : clause.hindi) {
@@ -3660,7 +3681,7 @@ public class ReaderHitTest {
                     }
                     // Test each Arabic identity both from a clear reader and from a
                     // different selected word with its reading clause already expanded.
-                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly ? new boolean[]{false, true} : new boolean[]{false}) {
+                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || fourteenthJuzOnly ? new boolean[]{false, true} : new boolean[]{false}) {
                         if (expandedStart) {
                             ContentStore.Word seed = words.get((index + 1) % words.size());
                             assertNotSame("Expanded start uses another Arabic word", word, seed);
@@ -3754,6 +3775,7 @@ public class ReaderHitTest {
         if (eleventhJuzOnly) assertEquals("Linked Hindi words in the eleventh juz", 5889, hindiTouches);
         if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5899, hindiTouches);
         if (thirteenthJuzOnly) assertEquals("5,836 body runs and two openings", 5860, hindiTouches);
+        if (fourteenthJuzOnly) assertEquals("5,659 body runs and two openings", 5683, hindiTouches);
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
                 firstSurah == 29 ? 5452 : 5510, hindiTouches);
         assertEquals(expectedAyahs, ayahCount);

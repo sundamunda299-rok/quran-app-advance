@@ -34,11 +34,11 @@ traversals cover the ranges below. Some ayahs appear in two traversals.
 | 10–20 | 8:41–29:45 | 2,185 | 28,532 | 80 | 510 px |
 | 20–30 | 27:56–114:6 | 3,022 | 28,317 | 348 | 360 and 510 px |
 
-## Complete Para 11 word review (edition 1.3.46)
+## Complete Para 11 word review (edition 1.3.47)
 
 The [Para 11 review](../juz-11-word-review-2026-12-07/README.md) adds four
-methods to the 156-method upstream harness, preserving its Para 13 corrections.
-All **160 methods** run through the complete bounded runner. Para 11 has 225
+methods to the upstream harness, preserving all 157 methods and the published
+Para 13/14 corrections. All **161 methods** run through the complete bounded runner. Para 11 has 225
 independent full-selection cases, 201 primary reverse-owner cases, 181 visible
 base/context/note cases and explicit checks for the Surah 10 and 11 openings.
 

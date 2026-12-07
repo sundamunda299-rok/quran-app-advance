@@ -15,7 +15,7 @@ from pathlib import Path
 DIRECTORY = Path('docs/easy-hindi-reviews/juz-11-word-review-2026-12-07')
 BASELINE = 'a1c497da5979e0c28ba0c5f14a5b93ff4fc54a58'
 ARCHIVE_SHA256 = '08fa9b1d78319f5fb99b423d3d50f26e8da1704f86e7e8edd25813260347c93f'
-TRANSITION_SHA256 = 'f3737737bf4396b642dc6fe05b46c53717da2cf3d24d7bd422564bcb14696657'
+TRANSITION_SHA256 = 'c149ad5c109da2493dfdb837a071e71bcab11fc635cd1d232fefa2c4cd3d95cd'
 CONTENT_FILES = tuple(f'{directory}/{prefix}{surah:03}.json'
                       for directory, prefix in (
                           ('source-vault/easy-hindi', 'surah-'),
