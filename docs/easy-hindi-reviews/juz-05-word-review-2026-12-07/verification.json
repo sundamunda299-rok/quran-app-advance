@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "result": "LOCAL_GATES_PASSED_AFTER_RECONCILIATION_FULL_NATIVE_CI_REQUIRED",
+  "verifiedAtUtc": "2026-12-07T11:59:25.576110+00:00",
+  "baselineCommit": "3a61b4c8d802d2fc51a593775993b29095ec9da1",
+  "edition": "1.3.39",
+  "scope": {
+    "range": [
+      "4:24",
+      "4:147"
+    ],
+    "ayahs": 124,
+    "arabicBodyWords": 2579
+  },
+  "nativeReader": {
+    "localFullSuite": {
+      "tests": 137,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 136,
+      "report": "tests/superseded-para5-pronoun-expectation.xml",
+      "onlyFailure": "Superseded gloss expectation for 4:77 word 4"
+    },
+    "localTargetedReconciliation": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "retainedCases": 71,
+      "report": "tests/retained-pronoun-reconciliation.xml"
+    },
+    "finalFullSuite": {
+      "location": "GitHub Actions on exact final commit",
+      "status": "REQUIRED_BEFORE_MERGE",
+      "expectedTests": 137,
+      "requiredFailures": 0,
+      "requiredErrors": 0,
+      "requiredSkipped": 0
+    },
+    "newFixtureMethodsPassedInLocalFullRun": 5,
+    "framework": "Robolectric 4.16.1",
+    "androidApi": 35,
+    "graphicsMode": "NATIVE",
+    "widthsPx": [
+      360,
+      510
+    ],
+    "newIndependentFixtures": {
+      "literal": 204,
+      "reverse": 200,
+      "note": 99,
+      "base": 14,
+      "neutral": 37
+    },
+    "independentReverseTapHoldChecksPerWidth": 1136,
+    "independentReverseTapHoldChecksBothWidths": 2272,
+    "paraFiveLinkedHindiTargetsPerWidth": 5435,
+    "paraFiveNeutralLexicalRuns": 39,
+    "independentNeutralSpanChecks": 296,
+    "independentNeutralTapHoldChecks": 320,
+    "exhaustiveNeutralTapHoldChecks": 320
+  },
+  "hindiValidatorTests": {
+    "tests": 89,
+    "failures": 0,
+    "errors": 0
+  },
+  "glossMappingTests": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0
+  },
+  "coreChecks": {
+    "passed": 163
+  },
+  "frozenInputs": {
+    "count": 237,
+    "unchangedAfterAllGates": true,
+    "productionJava": "tests/native-production-inputs.json",
+    "before": "tests/final-inputs-before.json",
+    "after": "tests/final-inputs-after.json",
+    "separateRetainedFixtureReconciliation": {
+      "path": "docs/easy-hindi-reviews/juz-05-focused-audit-2026-12-05/meaning-cases.json",
+      "sha256": "ad22c50eaffb26398bda442868a3a7d801476fea07ad04e0c4cca2006660b78e",
+      "case": "4:77 word 4",
+      "changedFields": [
+        "gloss",
+        "noteContains"
+      ],
+      "caseCountUnchanged": 71,
+      "journal": "retained-fixture-updates.json"
+    }
+  },
+  "gates": [
+    {
+      "name": "final-build-content",
+      "result": "PASS",
+      "execution": "tests/final-build-content.execution.json",
+      "log": "tests/final-build-content.log",
+      "exitCode": 0,
+      "elapsedSeconds": 6.919,
+      "logSha256": "46a6a12c7864d2831f7e85ac30381f337283d6869ebf5ec47381ba280564084d"
+    },
+    {
+      "name": "final-hindi-validation",
+      "result": "PASS",
+      "execution": "tests/final-hindi-validation.execution.json",
+      "log": "tests/final-hindi-validation.log",
+      "exitCode": 0,
+      "elapsedSeconds": 1.02,
+      "logSha256": "029c97e1c100cab6c0fefe11d0f751779e2b6812dafd5616f21af6f906639e01"
+    },
+    {
+      "name": "final-hindi-tests",
+      "result": "PASS",
+      "execution": "tests/final-hindi-tests.execution.json",
+      "log": "tests/final-hindi-tests.log",
+      "exitCode": 0,
+      "elapsedSeconds": 17.609,
+      "logSha256": "9bfd5d7ddab1eaa84de0d2cdc559e2670a0c74fce9e771cfbb4f4c1ace81ead6"
+    },
+    {
+      "name": "final-retained-para1-2",
+      "result": "PASS",
+      "execution": "tests/final-retained-para1-2.execution.json",
+      "log": "tests/final-retained-para1-2.log",
+      "exitCode": 0,
+      "elapsedSeconds": 3.189,
+      "logSha256": "860662f951c8603939d3443cfc39dd3ffca53ac05cf3310b43a44661276e3f8a"
+    },
+    {
+      "name": "final-retained-para6-7",
+      "result": "PASS",
+      "execution": "tests/final-retained-para6-7.execution.json",
+      "log": "tests/final-retained-para6-7.log",
+      "exitCode": 0,
+      "elapsedSeconds": 1.716,
+      "logSha256": "8565fd26fbc7b07cc835eeac9e3cdd1bf69145a7d1d87839b08e367d5293b176"
+    },
+    {
+      "name": "final-offline-check",
+      "result": "PASS",
+      "execution": "tests/final-offline-check.execution.json",
+      "log": "tests/final-offline-check.log",
+      "exitCode": 0,
+      "elapsedSeconds": 22.022,
+      "logSha256": "6e17f68d3fb3e98d6e43ff38855446f8914a9d10be74d9c70dec580ab53907c6"
+    },
+    {
+      "name": "final-hadith-data",
+      "result": "PASS",
+      "execution": "tests/final-hadith-data.execution.json",
+      "log": "tests/final-hadith-data.log",
+      "exitCode": 0,
+      "elapsedSeconds": 64.452,
+      "logSha256": "525d958f5ad000929a866569aaafcc93c690a68352756ca1630e81d8116b3208"
+    },
+    {
+      "name": "final-hadith-runtime",
+      "result": "PASS",
+      "execution": "tests/final-hadith-runtime.execution.json",
+      "log": "tests/final-hadith-runtime.log",
+      "exitCode": 0,
+      "elapsedSeconds": 7.861,
+      "logSha256": "eeefcd2d8ba32db3c0f4f39f426f863fa60ba0ecbef284fb770bcd643d4fc5a9"
+    },
+    {
+      "name": "final-core-gradle",
+      "result": "PASS",
+      "execution": "tests/final-core-gradle.execution.json",
+      "log": "tests/final-core-gradle.log",
+      "exitCode": 0,
+      "elapsedSeconds": 33.252,
+      "logSha256": "c5468404535807096bde59bb31c0673fb91367e3f066059f1f87041c3fbe7caf"
+    },
+    {
+      "name": "retained-pronoun-reconciliation",
+      "result": "PASS",
+      "execution": "tests/retained-pronoun-reconciliation.execution.json",
+      "log": "tests/retained-pronoun-reconciliation.log",
+      "exitCode": 0,
+      "elapsedSeconds": 11.069,
+      "logSha256": "4b4074ad3d3cd79b090e1533d90cc6d98833ebcf74065080129169ced90150fc"
+    },
+    {
+      "name": "final-assemble-debug",
+      "result": "PASS",
+      "execution": "tests/final-assemble-debug.execution.json",
+      "log": "tests/final-assemble-debug.log",
+      "exitCode": 0,
+      "elapsedSeconds": 48.965,
+      "logSha256": "48bfa4d54d6037b5616c4dfc8d9bfa6c6240642f87dc09539caa6d810582a747"
+    },
+    {
+      "name": "final-assemble-release",
+      "result": "PASS",
+      "execution": "tests/final-assemble-release.execution.json",
+      "log": "tests/final-assemble-release.log",
+      "exitCode": 0,
+      "elapsedSeconds": 44.287,
+      "logSha256": "e1fd8928f69e060761dc65015781b7ec5f86aa80cf8cc8921638cb1adaeaef97"
+    },
+    {
+      "name": "final-app-lint",
+      "result": "PASS",
+      "execution": "tests/final-app-lint.execution.json",
+      "log": "tests/final-app-lint.log",
+      "exitCode": 0,
+      "elapsedSeconds": 26.881,
+      "logSha256": "5617108de7eb06a2d5b2af860ede91ced7cfb8da4b40017873aa42bad9119711"
+    },
+    {
+      "name": "final-bundle-release",
+      "result": "PASS",
+      "execution": "tests/final-bundle-release.execution.json",
+      "log": "tests/final-bundle-release.log",
+      "exitCode": 0,
+      "elapsedSeconds": 30.513,
+      "logSha256": "6aefbd530747ea2fae72a09ca187cf73beb1399deb18e5ddec6433dc782feffc"
+    }
+  ],
+  "lint": [
+    {
+      "report": "tests/core-lint-results.xml",
+      "errors": 0,
+      "warnings": 0,
+      "sha256": "e0084deba797ee4aeb11b4c5e4b8b4eb15516734b3f48648edb36fd23de6938e",
+      "warningSourceIdentity": null
+    },
+    {
+      "report": "tests/app-lint-debug-results.xml",
+      "errors": 0,
+      "warnings": 45,
+      "sha256": "c5f6ce308a759af7ca45618120e85104ed70032a428bfc2b31076ea73bc6e84c",
+      "warningSourceIdentity": "tests/lint-warning-identity.json"
+    },
+    {
+      "report": "tests/app-lint-release-results.xml",
+      "errors": 0,
+      "warnings": 45,
+      "sha256": "c5f6ce308a759af7ca45618120e85104ed70032a428bfc2b31076ea73bc6e84c",
+      "warningSourceIdentity": "tests/lint-warning-identity.json"
+    }
+  ],
+  "buildArtifacts": [
+    {
+      "kind": "debug-apk",
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 101888778,
+      "sha256": "c473b4d657d9bf588d7c231c4a4a327cb63d27bdf248307363fa1a4cd682af86",
+      "embeddedHindiIdentity": [
+        {
+          "path": "assets/easy-hindi/004.json",
+          "bytes": 1180778,
+          "sha256": "cdb6c8fed9e6070756977fa16fd549d7126fc21422d222aede90cb2a50ee2a6d",
+          "matchesFrozenInput": true
+        },
+        {
+          "path": "assets/easy-hindi/manifest.json",
+          "bytes": 46032,
+          "sha256": "74a0edf135af750d2b7be7d4a4abd54238a2c43016a77eae03feb21a6962498d",
+          "matchesFrozenInput": true
+        }
+      ]
+    },
+    {
+      "kind": "unsigned-release-apk",
+      "path": "app/build/outputs/apk/release/app-release-unsigned.apk",
+      "bytes": 81600350,
+      "sha256": "7e9c3c3c58307448f5a2e3e4bde63f8a1b62e9810ef993d5352f64a61a4d2c0d",
+      "embeddedHindiIdentity": [
+        {
+          "path": "assets/easy-hindi/004.json",
+          "bytes": 1180778,
+          "sha256": "cdb6c8fed9e6070756977fa16fd549d7126fc21422d222aede90cb2a50ee2a6d",
+          "matchesFrozenInput": true
+        },
+        {
+          "path": "assets/easy-hindi/manifest.json",
+          "bytes": 46032,
+          "sha256": "74a0edf135af750d2b7be7d4a4abd54238a2c43016a77eae03feb21a6962498d",
+          "matchesFrozenInput": true
+        }
+      ]
+    },
+    {
+      "kind": "release-aab",
+      "path": "app/build/outputs/bundle/release/app-release.aab",
+      "bytes": 81607793,
+      "sha256": "f703b1237de6a326382261a054d74ef3e58b4f7a75abbcd0b0fabd29e224978b",
+      "embeddedHindiIdentity": [
+        {
+          "path": "base/assets/easy-hindi/004.json",
+          "bytes": 1180778,
+          "sha256": "cdb6c8fed9e6070756977fa16fd549d7126fc21422d222aede90cb2a50ee2a6d",
+          "matchesFrozenInput": true
+        },
+        {
+          "path": "base/assets/easy-hindi/manifest.json",
+          "bytes": 46032,
+          "sha256": "74a0edf135af750d2b7be7d4a4abd54238a2c43016a77eae03feb21a6962498d",
+          "matchesFrozenInput": true
+        }
+      ]
+    }
+  ],
+  "historicalIntegrity": {
+    "receipt": "retained-para6-identity.json.gz",
+    "receiptSha256": "f3de0f07719ee53e2b687b7c58adad94ee922ddf60329fd7f46396487fd7dca1",
+    "exactWholeFileRestorations": 3,
+    "expectedRejectionsForUnrecordedChanges": 6,
+    "controls": "retained-overlay-controls.json",
+    "changedSourceRows": 69,
+    "changedExpandedRows": 67,
+    "changedRuntimeRows": 69,
+    "outsideScopeRowsUnchanged": true,
+    "newParaSixReadingCredit": 0
+  },
+  "limits": {
+    "physicalDeviceTest": false,
+    "avdTest": false,
+    "releaseSigning": "Release outputs are unsigned validation builds.",
+    "semanticReading": "Recorded separately in reading ledgers; tests verify specified data and runtime behavior."
+  }
+}

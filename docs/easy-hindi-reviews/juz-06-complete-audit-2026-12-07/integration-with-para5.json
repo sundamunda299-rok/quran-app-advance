@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "edition": "1.3.40",
+  "parents": {
+    "para6": "89c3c37968587c840383074ba8855caf760ceb48",
+    "upstreamPara5": "96595dfcb665fab9d18bb8374dc948064da12308",
+    "commonBaseline": "3a61b4c8d802d2fc51a593775993b29095ec9da1"
+  },
+  "purpose": "Integrate already reviewed disjoint Para 5 and Para 6 rows after concurrent main-branch changes. No meaning data was edited during integration.",
+  "preservedScopes": [
+    {
+      "juz": 5,
+      "range": [
+        "4:24",
+        "4:147"
+      ],
+      "ayahs": 124,
+      "exactParent": "96595dfcb665fab9d18bb8374dc948064da12308"
+    },
+    {
+      "juz": 6,
+      "range": [
+        "4:148",
+        "5:81"
+      ],
+      "ayahs": 110,
+      "exactParent": "89c3c37968587c840383074ba8855caf760ceb48"
+    }
+  ],
+  "newSemanticReadingCredit": 0,
+  "exactRowIdentityChecks": {
+    "source": {
+      "outside": 62,
+      "para5": 124,
+      "para6": 110
+    },
+    "expanded": {
+      "outside": 62,
+      "para5": 124,
+      "para6": 110
+    },
+    "runtime": {
+      "outside": 62,
+      "para5": 124,
+      "para6": 110
+    }
+  },
+  "otherContentFilesByteIdenticalToBothParentsAndBaseline": {
+    "app/src/main/assets/easy-hindi": 111,
+    "data/easy-hindi": 112,
+    "source-vault/easy-hindi": 111
+  },
+  "runtimeEnvelopesUnchanged": true,
+  "sourceRowsEditedDuringIntegration": 0,
+  "builder": {
+    "command": "python -B tools/build_easy_hindi.py",
+    "exitCode": 0,
+    "result": "6229 authored ayahs plus 7 existing Fatiha ayahs compiled and internally validated"
+  },
+  "metadata": {
+    "latestAudit": "Exact Para 6 parent metadata retained",
+    "priorJuzFiveWordReviewAudit": "Exact upstream latestAudit retained",
+    "priorJuzSevenAliases": "Both parent names and identical historical values retained",
+    "otherHistoryFields": "All parent historical values retained"
+  },
+  "originalPara6TestReceipts": "reader-test-results.json, reader-test-inputs.json and verification.json remain byte-identical to the Para 6 parent. They describe that pre-integration run; combined integration test and CI results are recorded separately.",
+  "files": {
+    "tools/build_easy_hindi.py": "ad510b675fd23c051a09b32bd8b63b1b8dbfce1776ff3d9f8e7d4e056fc67863",
+    "source-vault/easy-hindi/surah-004.json": "4570492e84bd80b2a91cfb31115030a164b09d3215f5ff03127a62285d168c02",
+    "source-vault/easy-hindi/surah-005.json": "c7ab89eefce7d0fbef9ab0c3643999f7d24c6d2b7430bbec2b388be670a898fa",
+    "data/easy-hindi/004.json": "51325a1a1f749840799ce4e32aef5399ec41a08a35bc40ce82004342354a2d54",
+    "data/easy-hindi/005.json": "06aa5ddeefb9374521000f9aa52f04e93a19ca22ee25475f1c195201986c4645",
+    "data/easy-hindi/manifest.json": "5b8920b26dfcba2548ff42509441a5d09171e2a8e07f10ef696ce3abf267730a",
+    "app/src/main/assets/easy-hindi/004.json": "53e933ebc1012dd8b54e66e8eb098a5eda375300dd4c2a084060b741d08c4c25",
+    "app/src/main/assets/easy-hindi/005.json": "4ee9c5b4d4f0b843823ea717bcd529d831db1fe717d62ba49e230a3e368b8e33",
+    "app/src/main/assets/easy-hindi/manifest.json": "5b8920b26dfcba2548ff42509441a5d09171e2a8e07f10ef696ce3abf267730a"
+  }
+}

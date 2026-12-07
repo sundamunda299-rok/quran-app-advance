@@ -38,7 +38,9 @@ traversals cover the ranges below. Some ayahs appear in two traversals.
 The [complete Para 6 audit](../juz-06-complete-audit-2026-12-07/README.md)
 adds four independent fixture methods: 100 literal selections, 75 reverse-owner
 cases, 42 base/context cases and 12 note cases. The current complete harness
-contains **136 test methods**. All 110 Para 6 ayahs, 2,503 body words, four
+contains **141 test methods** after preserving the five new Para 5 methods
+from the concurrent upstream review. The original Para 6 run contained 136.
+All 110 Para 6 ayahs, 2,503 body words, four
 opening words and **5,455 Hindi lexical targets per width/layout** are checked
 at 360 and 510 px. Its Hindi traversal requires a link for every lexical target;
 Arabic taps also run from both clear and already expanded states.

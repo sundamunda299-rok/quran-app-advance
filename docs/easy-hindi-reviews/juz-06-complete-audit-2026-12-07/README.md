@@ -2,6 +2,15 @@
 
 Review date: **2026-12-07**. Starting commit: `3a61b4c8d802d2fc51a593775993b29095ec9da1`.
 
+## Concurrent Para 5 integration
+
+The original Para 6 correction is commit `89c3c37968587c840383074ba8855caf760ceb48`, edition **1.3.39**. Its complete 136-method local suite and both GitHub jobs in [run 571](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47815113694) passed. During that CI run, main incorporated the separate Para 5 review in PR #138 at `96595dfcb665fab9d18bb8374dc948064da12308`.
+
+The integrated edition is **1.3.40**. All **124 Para 5 rows** match that upstream parent, all **110 Para 6 rows** match the reviewed Para 6 parent, and every other content row is retained. No meaning data was edited during this merge. [Exact integration identities](integration-with-para5.json) document both parents and zero new semantic-reading credit.
+
+The reader harness preserves the complete union of both branches: **141 test methods**. Original 136-method receipts remain byte-identical and describe the original Para 6 run. [Combined focused results](integration-native-results.json), [combined input hashes](integration-native-inputs.json), and [integration verification](integration-verification.json) record the merge separately. The full 141-method run and all packaging/lint gates are required in the current PR checks before merge.
+
+
 ## Scope and result
 
 The app's checked-in Tanzil Juz table starts Juz 6 at **4:148** and Juz 7 at **5:82**. This review therefore covers **An-Nisa 4:148–176 and Al-Maida 5:1–81: 110 ayahs, 2,503 canonical body words, and the four separate opening Bismillah words before 5:1**.
@@ -15,9 +24,9 @@ All ayahs and words were read in three contiguous assignments. The reviewers rea
 | 5:41–81 | 41 | 952 | [Al-Maida second section](review-maida-41-81.md) |
 | Total | **110** | **2,503** | [Independent review and dispositions](independent-review.md) |
 
-The integrated correction changes **81 editable ayah records**, including **30 main Hindi paragraphs**, **one summary**, and **270 expanded word records' base/context meanings or notes**. These counts describe changed records, not 270 distinct theological errors. **27 unlinked lexical Hindi spans become zero**. All **147 members of retained genuine phrase groups** have an individual base meaning, contextual meaning and explanatory note. [Exact coordinates and counts](content-statistics.json).
+The Para 6 correction changes **81 editable ayah records**, including **30 main Hindi paragraphs**, **one summary**, and **270 expanded word records' base/context meanings or notes**. These counts describe changed records, not 270 distinct theological errors. **27 unlinked lexical Hindi spans become zero**. All **147 members of retained genuine phrase groups** have an individual base meaning, contextual meaning and explanatory note. [Exact coordinates and counts](content-statistics.json).
 
-Original Tanzil Arabic, archived publisher translations and imported source glosses are unchanged. Source and generated verse objects outside the requested Juz range were compared with the starting commit and are equal. The independently authored Aaris layer and its generated assets were updated; the edition version advances to **1.3.39**.
+Original Tanzil Arabic, archived publisher translations and imported source glosses are unchanged. At the original Para 6 commit, source and generated verse objects outside the requested Juz range were equal to the starting commit. That authored correction advanced the edition to **1.3.39**; the subsequent **1.3.40** integration described above also retains the separately reviewed upstream Para 5 rows.
 
 ## Important repairs
 
@@ -62,7 +71,7 @@ Eight historical Juz 6 neutral-word expectations retain their former wording as 
 
 ### Validation evidence
 
-Local execution receipts, input hashes, test counts and the required GitHub check names are recorded in [verification.json](verification.json). The pull request checks provide the commit-specific CI results. The [native method results](reader-test-results.json) and [frozen native inputs](reader-test-inputs.json) record actual simulation execution separately from the manual content-review ledgers.
+The original Para 6 local execution receipts, input hashes, test counts and GitHub gate names are retained in [verification.json](verification.json). They describe commit `89c3c379`, before the concurrent Para 5 integration. The pull request checks provide the commit-specific CI results. The [native method results](reader-test-results.json) and [frozen native inputs](reader-test-inputs.json) record actual simulation execution separately from the manual content-review ledgers.
 
 The first strict baseline run failed at the unlinked **और** in 4:148, while the existing short-word gesture test passed. During integration, the builder rejected one newly added heavy Hindi word in a note; it was changed to ordinary **और**. Focused tests also caught a still-incomplete 4:159 popup context after the new shared selection; its actual runtime source gloss was corrected to **और … हर एक**. In 5:35, the explicit subject suffix in `لَعَلَّكُمْ` is the deterministic primary reverse owner of **तुम**, and the plural verb retains its genuine shared contribution. Two substring-ambiguous test anchors and obsolete pre-correction expectations were repaired without weakening the target assertions.
 
@@ -70,9 +79,9 @@ The older Para 6–7 historical verifier initially rejected the newly reviewed f
 
 The unrestricted full reader run ended with JVM exit 137 before it could produce a completed suite report. It is not counted as a pass. The complete suite now uses the same `native-reader/run_all.py` entry point locally and in CI: bounded fresh JVM batches, every discovered method exactly once, no skipped/failed/recovered-flaky method, fresh XML per batch, and unchanged pre/post input hashes. Independent review exercised the runner's failure and stale-report guards before the final run.
 
-All three lint tasks complete with zero errors. The app Debug and Release lint reports each retain 45 nonfatal warnings; the core lint report has no issues. This audit does not describe those warnings as zero.
+All three completed pre-integration lint tasks have zero errors. The app Debug and Release lint reports each retain 45 nonfatal warnings; the core lint report has no issues. This audit does not describe those warnings as zero. The final combined PR must pass these lint tasks again.
 
-### Completed local gates
+### Original Para 6 local gates before integration
 
 | Gate | Recorded outcome |
 | --- | --- |
@@ -86,7 +95,7 @@ All three lint tasks complete with zero errors. The app Debug and Release lint r
 | Lint | Core, Debug and Release passed; zero errors; each app variant has 45 nonfatal warnings |
 | Packaging | Debug APK, Release APK and Release AAB passed; embedded final Hindi assets matched |
 
-The independent receipt review compares every method outcome with raw Surefire XML and the current files. GitHub execution is recorded by the pull request's `reader-taps` and `verify` checks; the table above reports completed local execution.
+The independent receipt review compared every method outcome with raw Surefire XML and the original frozen files. The table above reports that completed pre-integration execution. Current combined execution is recorded separately, and the PR `reader-taps` and `verify` checks cover the final integrated revision.
 
 ## Reproduce
 
