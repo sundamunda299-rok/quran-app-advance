@@ -86,12 +86,27 @@ def main():
     upstream_receipt = scope['upstreamPreservationReceipt']
     require(sha((HERE / upstream_receipt['path']).read_bytes()) == upstream_receipt['sha256'],
             'Concurrent upstream preservation receipt changed')
+    # Para 13 advanced three surahs and the two shared manifests after this
+    # audit. Keep the original receipt and pin each replacement byte-for-byte.
+    followup = json.loads((HERE / 'para13-followup.json').read_text())
+    allowed = {'data/easy-hindi/manifest.json', 'app/src/main/assets/easy-hindi/manifest.json'}
+    for surah in ('012', '013', '014'):
+        allowed.update({f'source-vault/easy-hindi/surah-{surah}.json',
+                        f'data/easy-hindi/{surah}.json', f'app/src/main/assets/easy-hindi/{surah}.json'})
+    require(set(followup) == allowed, 'Unexpected Para 13 follow-up scope')
+
+    def expected_file(path, original):
+        if path not in followup:
+            return original
+        require(followup[path]['before'] == original, f'Para 2 baseline mismatch: {path}')
+        return followup[path]['after']
+
     for path, digest in scope['finalFileSha256'].items():
-        require(sha((ROOT / path).read_bytes()) == digest, f'Changed reviewed input: {path}')
+        require(sha((ROOT / path).read_bytes()) == expected_file(path, digest), f'Changed reviewed input: {path}')
     for path, digest in scope['preservedSourceSha256'].items():
         require(sha((ROOT / path).read_bytes()) == digest, f'Canonical/reference source changed: {path}')
     for path, digest in scope['unchangedFileSha256'].items():
-        require(sha((ROOT / path).read_bytes()) == digest, f'Out-of-scope file changed: {path}')
+        require(sha((ROOT / path).read_bytes()) == expected_file(path, digest), f'Out-of-scope file changed: {path}')
     for path, digest in scope['reviewReceiptSha256'].items():
         require(sha((HERE / path).read_bytes()) == digest, f'Original review receipt changed: {path}')
     source = json.loads((ROOT / 'source-vault/easy-hindi/surah-002.json').read_text())
