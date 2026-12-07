@@ -2,7 +2,7 @@
   "reviewer": "arabic_reference AI reviewer",
   "date": "2026-12-07",
   "scope": "An-Nisa 4:1–23, inside Para 4",
-  "status": "Manual full initial reading and own post-edit reread complete; root separately confirmed full independent final 4:1–23 review with no semantic blockers. Native/build gates are owned by integrating agents and not claimed here.",
+  "status": "Manual full initial reading and own post-edit reread complete; root separately confirmed full independent final 4:1–23 review with no semantic blockers. Native/build gates are owned by integrating agents and not claimed here. Later Arabic-script typos in4:3 word24 and4:23 word42 notes manually reread and accepted; hashes refreshed without claiming a new complete reading.",
   "method": "Programs only displayed original source/expanded rows and applied explicitly authored edits; no automated translation or semantic approval script was used. Structural reconstruction checks are separate from language review.",
   "baselineCommit": "1fd5422",
   "bodyWordsReviewed": 602,
@@ -91,7 +91,7 @@
         "Read all 28 words and both conditional results. Explain 2/3/4 alternatives and historical right-hand ownership idiom with independent member meanings; split negation/inequity. Change तक रहो to तक सीमित रहो for natural Hindi."
       ],
       "beforeRowSha256": "c4d0acaea60c443d272831cf3c544f25e13fbd07357eebf88bbed0f9512ea349",
-      "afterRowSha256": "258a7b1cb494663d0ba75d1d6526a0cb45c08671b5c452980c2791f2b473f0cf",
+      "afterRowSha256": "8a24985221f39d8505d314e3f19ac5f7753dda9eace4fce29a1f93fe5e39d07c",
       "wordMeaningPositionsChanged": [
         13,
         14,
@@ -101,7 +101,8 @@
         24,
         27,
         28
-      ]
+      ],
+      "finalNoteTypoReread": "After initial d7a07df freeze, manually reread word24 teacherNote with correct Arabic مَلَكَتْ. Main Hindi, base/context meanings, links and owners unchanged; accepted."
     },
     {
       "ref": "4:4",
@@ -498,7 +499,7 @@
         "Read all 54 words. Add per-member lexical meanings to atomic niece and biological-son groups. Split nursing relation, past auxiliary/intimacy verb, simultaneous-marriage expression and past-act components. Explain guardianship idiom, consummation condition and continuity into 4:24. Retain genuine supplied explanatory daughter-clause without inventing an Arabic owner."
       ],
       "beforeRowSha256": "233740a6782dde6860c9d445ec6380b2291151765c430cb637a1f3f9a492ee6c",
-      "afterRowSha256": "7dac6989d7483497bf35d04dbc6906d9d668800f26baec484c27c48949b9f7cd",
+      "afterRowSha256": "1b38396de72afb1fe3f58ab321b96138ac9d56a99df8d5701bccd41327e8bdc2",
       "wordMeaningPositionsChanged": [
         31,
         32,
@@ -520,7 +521,8 @@
         49,
         46,
         42
-      ]
+      ],
+      "finalNoteTypoReread": "After initial d7a07df freeze, manually reread word42 teacherNote with correct Arabic أَنْ. Main Hindi, base/context meanings, links and owners unchanged; accepted."
     }
   ],
   "neutralHindiSegments": [
@@ -555,5 +557,27 @@
     "4:12 preserves actual wa in wallahu as और अल्लाह; corrected mixed-script spelling in one note.",
     "4:7 qal lexical base remains थोड़ा हो, matching established homograph regression."
   ],
-  "sourceFileSha256": "13237cae185689688df1b681dd4ba8d2e9b7101d1dd27bab518e6466dcd826ea"
+  "sourceFileSha256": "7935af989cdc2a0516ee7dfc5bf98a98edd155dedca0ba9668947b38671fea93",
+  "postInitialFreezeNoteCorrections": {
+    "initialCommit": "d7a07df98dea7e5802007407b837362429148818",
+    "initialSourceFileSha256": "13237cae185689688df1b681dd4ba8d2e9b7101d1dd27bab518e6466dcd826ea",
+    "rows": [
+      {
+        "ref": "4:3",
+        "word": 24,
+        "field": "teacherNote",
+        "beforeRowSha256": "258a7b1cb494663d0ba75d1d6526a0cb45c08671b5c452980c2791f2b473f0cf",
+        "afterRowSha256": "8a24985221f39d8505d314e3f19ac5f7753dda9eace4fce29a1f93fe5e39d07c",
+        "review": "After initial d7a07df freeze, manually reread word24 teacherNote with correct Arabic مَلَكَتْ. Main Hindi, base/context meanings, links and owners unchanged; accepted."
+      },
+      {
+        "ref": "4:23",
+        "word": 42,
+        "field": "teacherNote",
+        "beforeRowSha256": "7dac6989d7483497bf35d04dbc6906d9d668800f26baec484c27c48949b9f7cd",
+        "afterRowSha256": "1b38396de72afb1fe3f58ab321b96138ac9d56a99df8d5701bccd41327e8bdc2",
+        "review": "After initial d7a07df freeze, manually reread word42 teacherNote with correct Arabic أَنْ. Main Hindi, base/context meanings, links and owners unchanged; accepted."
+      }
+    ]
+  }
 }

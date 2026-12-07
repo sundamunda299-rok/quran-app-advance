@@ -181,12 +181,13 @@
       "manualRead": true,
       "observation": "Read division after clear signs and great punishment; clarified temporal and nominalizing grammar.",
       "findings": [
-        "Clarified temporal and nominalizing particle lessons without changing the shared Hindi grammar."
+        "Clarified temporal and nominalizing particle lessons without changing the shared Hindi grammar.",
+        "After the initial d7 CI run, manually reread the corrected Arabic مَا spelling in the nominalizing-grammar notes against canonical w8 مَا and w9 جَاءَهُم. The note-only repair is accepted; full Hindi and tap ownership are unchanged."
       ],
       "sourceChanged": true,
       "fullHindiChanged": false,
       "beforeRowSha256": "2a8773c8f4f45ac4fcb71aa54f7ccabd976b4f45f9f544aeb22ae204d52a33d8",
-      "afterRowSha256": "d3629f7eb5e9fec55fecee57bdfa9e12679b3a3b76d2b1d222b0f7251c790190"
+      "afterRowSha256": "8f9d7bbae9de5810f794e1374f9a452f83b6f51d12221b10a949507564ef6a3e"
     },
     {
       "ref": "3:106",
@@ -712,7 +713,7 @@
       "afterRowSha256": "51f167f7460b5573b02565d8f96638b73663f281613fb502967d2be2f629ac9a"
     }
   ],
-  "postEditManualChecks": "All 54 original rows read in full. All authored corrections read after editing, including five revised full paragraphs. The final 15 peer-refined rows were fully reread through the actual in-memory expansion; the last 3:100 conditional change and 3:140 note delta were reread separately. Independent reviewer arabic_reference has accepted and sealed all 54 final rows.",
+  "postEditManualChecks": "All 54 original rows read in full. All authored corrections read after editing, including five revised full paragraphs. The final 15 peer-refined rows were fully reread through the actual in-memory expansion; the last 3:100 conditional change and 3:140 note delta were reread separately. Independent reviewer arabic_reference has accepted and sealed all 54 final rows. After initial d7 CI, the exact 3:105 Arabic-particle note repair was manually reread against the canonical Arabic and its final row hash refreshed.",
   "mechanicalVerification": {
     "method": "check_row authored and live enriched/refined expanded in memory",
     "versesPassed": 54,
@@ -737,5 +738,17 @@
     "3:143",
     "3:144"
   ],
-  "sourceFreezeAccepted": true
+  "sourceFreezeAccepted": true,
+  "postCITypoRereads": [
+    {
+      "ref": "3:105",
+      "date": "2026-12-07",
+      "correction": "Mixed Devanagari/Arabic spelling corrected to Arabic مَا in the word note; neighboring nominalization note reread too.",
+      "manualNoteRereadAccepted": true,
+      "previousRowSha256": "d3629f7eb5e9fec55fecee57bdfa9e12679b3a3b76d2b1d222b0f7251c790190",
+      "correctedRowSha256": "8f9d7bbae9de5810f794e1374f9a452f83b6f51d12221b10a949507564ef6a3e",
+      "fullHindiOrOwnershipChanged": false,
+      "ciTiming": "Correction follows the initial d7 CI run; root owns verification of the corrected head."
+    }
+  ]
 }

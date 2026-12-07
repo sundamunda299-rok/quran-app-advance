@@ -21,7 +21,7 @@
     "3:186",
     "3:196"
   ],
-  "reviewedSubsetSha256": "21edae4489dbfc6eaac55b38d480dd879f49784314f7a7f759efaa5a883558d7",
+  "reviewedSubsetSha256": "b72f922b177e87bca69e92916e1f6927623ca3991151a59eb3af55de104849ee",
   "readings": [
     {
       "ref": "3:147",
@@ -192,7 +192,7 @@
       "finding": "Separated qad completion from inflicted injury and kept the doubled quantity with its noun. Removed an unsupported supplied arrival phrase from the question, now yah kahan se hai, and separated min from ind.",
       "changed": true,
       "beforeRowSha256": "a6af787f72459a7154a6d63a8cc4924cd5fd1f506fef3d79efe910ee72672f0d",
-      "afterRowSha256": "9139bfe5bdbe32c24e57e0f338e97aaae589b4aa44e003e7248fdad15e196eb1"
+      "afterRowSha256": "96bc500621100cd29ccd6eeb4a195b1294ecef692cc10645251192dc3ec10e87"
     },
     {
       "ref": "3:166",
@@ -509,5 +509,13 @@
       "beforeRowSha256": "a7dda9a5c240d9bbbd934ad9be11cee406efa787e773d4b7fc1eb3dec088ba2d",
       "afterRowSha256": "02d907ecfca029eababa6a9b7d0c0f73128aad0f0559e5951934deca9651d226"
     }
-  ]
+  ],
+  "postInitialCommitNoteCorrection": {
+    "initialCommit": "d7a07df98dea7e5802007407b837362429148818",
+    "refs": [
+      "3:165"
+    ],
+    "change": "Corrected a Devanagari letter accidentally combined with Arabic vowel marks in the explanatory Arabic quotation. No Hindi paragraph, word ownership, base meaning or context meaning changed.",
+    "readback": "Read the corrected actual enriched word card and its Arabic token after regeneration; accepted. Every row hash above identifies this final note-corrected source."
+  }
 }

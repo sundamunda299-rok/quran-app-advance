@@ -19,7 +19,7 @@
     "4:18",
     "4:19"
   ],
-  "reviewedSubsetSha256": "c4dd8954fd9b0e45efe67ae3ebba6a6fee56016f29302fdaa04c79089fb1eb8f",
+  "reviewedSubsetSha256": "38564721af213420febf52f46da0d431592da67467b17926709d313d42f8ea2c",
   "readings": [
     {
       "ref": "4:1",
@@ -46,7 +46,7 @@
       "finding": "Checked the orphan-justice condition, two/three/four grouping, fear of injustice, one spouse and the historical ownership expression; the explicit alternatives and final not-doing-injustice meaning are sound.",
       "changed": true,
       "beforeRowSha256": "8de7c42169b8e6fc9bfe273cc1dc3e788c00303d26f7893ad8ad90478cd201ff",
-      "afterRowSha256": "fe2c3f4709e039155e965b2c20419b0161e536627c78566da2ec110d516c4e97"
+      "afterRowSha256": "dbf6dd43ac8e27c216399c2871113353508cb573a3f6feef2acdd137dc9a5e6d"
     },
     {
       "ref": "4:4",
@@ -226,7 +226,16 @@
       "finding": "Checked every prohibited relation, blood versus milk kinship, stepdaughter consummation condition, sons from ones own loins, combining sisters and past exception. Retained the explicit contextual addition identifying daughters in the no-sin clause rather than assigning it to an unrelated Arabic token.",
       "changed": true,
       "beforeRowSha256": "ce09825f0bb51d8fecbe37d3c23fef861e7f3662f6ec2bf6adfc63781d8c29c6",
-      "afterRowSha256": "f84c0510275f3f7784515dad29e3f3c46aebdb8b2b89843c0e38a442327faf84"
+      "afterRowSha256": "9eae389807fd728b0c20dddfb1a14e7991170ce7fcb41ae52c8b37c6f0ae0978"
     }
-  ]
+  ],
+  "postInitialCommitNoteCorrection": {
+    "initialCommit": "d7a07df98dea7e5802007407b837362429148818",
+    "refs": [
+      "4:3",
+      "4:23"
+    ],
+    "change": "Corrected a Devanagari letter accidentally combined with Arabic vowel marks in the explanatory Arabic quotation. No Hindi paragraph, word ownership, base meaning or context meaning changed.",
+    "readback": "Read the corrected actual enriched word card and its Arabic token after regeneration; accepted. Every row hash above identifies this final note-corrected source."
+  }
 }

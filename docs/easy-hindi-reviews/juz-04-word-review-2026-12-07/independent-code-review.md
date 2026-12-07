@@ -1,5 +1,7 @@
 # Independent code and retained-evidence review
 
+**Snapshot: initial commit `d7a07df98dea7e5802007407b837362429148818`.** The reviewed hashes and overlay checks below identify that initial snapshot. Later note-only corrections require the separately recorded refreshed inverse checks; they do not retroactively change this initial evidence. Exact originals are retained under `tests/initial-d7a07df/`.
+
 **Decision: accepted; no blocking defect found in the reviewed changes.**
 
 Reviewer: `arabic_reference`, independently of the QA implementation author. Date: 2026-12-07. Baseline: `1fd54220d61528a19deeebfad944b6c0b635468e`.

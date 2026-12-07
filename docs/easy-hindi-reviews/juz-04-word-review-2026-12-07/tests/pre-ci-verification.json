@@ -1,5 +1,5 @@
 {
-  "recordedUtc": "2026-12-07T13:16:49.021626+00:00",
+  "recordedUtc": "2026-12-07T13:35:47.090064+00:00",
   "kind": "Structural production-asset and fixture preparation; Android execution is performed by the complete GitHub Actions workflow.",
   "counts": {
     "ayahs": 131,
@@ -32,16 +32,26 @@
   "inputs": {
     "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "0547793bb3da0baa264be77dc2b659a70c107b93b7def849160eac0a7989e5b8",
     ".github/workflows/verify-offline-content.yml": "6c83a154af5ad691961b5564c23213567932cbc8c8dd8ab7f531be148eb4c19c",
-    "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py": "ddeddf6540fb4c4bf1f55be0c3870aaab119e469242de0ecc8980c1129cd11c2",
-    "app/src/main/assets/easy-hindi/003.json": "6d14e52b4d080d4900352e4fb2055e8d9ebb77283bfd33f9a28e1a471fc162e6",
-    "app/src/main/assets/easy-hindi/004.json": "120bbba9fd886552ef148381665fcddd87776a6cd4026462f848233c5debef28",
-    "data/easy-hindi/003.json": "7dafd843d79701f02a9212a934b0177efaf96bcb3ca458f282f1b82c6a5bd102",
-    "data/easy-hindi/004.json": "43e16ee40e0e2ccf972a2d542939cc81372e8c8441cb4cf8cef2c2adc1a68801",
-    "source-vault/easy-hindi/surah-003.json": "d2c22c67fc5da5ec9bca5568c95f6a0f1fa8f51ee06a29c4337ad364f5f512ef",
-    "source-vault/easy-hindi/surah-004.json": "13237cae185689688df1b681dd4ba8d2e9b7101d1dd27bab518e6466dcd826ea",
+    "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py": "3b8479dd00370bd4119805085ebbadfac09b4574afb48ed61e321ea25cf5219c",
+    "app/src/main/assets/easy-hindi/003.json": "4556477f48d3ac84dc4b144b7c3f62ef8bc01853224cc7d8466fc55543f25e00",
+    "app/src/main/assets/easy-hindi/004.json": "1f27e409a6d26cfcab25cdb872a8a86d7e1ccbf82de023ecc19447d966fe277d",
+    "data/easy-hindi/003.json": "8d35931b371f9a10b743c1174818aa70c5d1d2b4b68d8e2b0971f450bc79fe6f",
+    "data/easy-hindi/004.json": "9005986eb44aad7f0489bec6890f37e5de83bb00ad8f778e0e8da6f18b5c4653",
+    "source-vault/easy-hindi/surah-003.json": "5b89bdc962e7945910d115233584b9f59ccbbdb127cadb72fbff8bcd52e44a7a",
+    "source-vault/easy-hindi/surah-004.json": "7935af989cdc2a0516ee7dfc5bf98a98edd155dedca0ba9668947b38671fea93",
     "docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/literal-cases.json": "9be6485b8ce15dd8944cd13e54676f574553939f62be11d0c7ea51b3ea441efa",
     "docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/reverse-cases.json": "f21f3ec13e4a3c570eecda242e962479d83ce39ae0c54b0341baa2fa36ae4c2e",
     "docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/note-cases.json": "94a8c48d71e70fb63011f7bb2bc495f8ce29595a9dd05f812e64a30a7cacc52b",
-    "docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/retained-para6-identity.json.gz": "c54ac27d48af4e97aefe779474b3ff87c0a4212032ecd0e51d9258a97dd051d4"
-  }
+    "docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/retained-para6-identity.json.gz": "ff4dcdddab12dbc4d1ac156654f66fd87d0a0e3f49c246de5bf1fab22c5d0464",
+    "tools/build_easy_hindi.py": "40ba81b4af7ec206ee277ebad0043b31a1c259f6ab1d2ba146a6ccb5450b49e4",
+    "data/easy-hindi/manifest.json": "ac2a57b830182c50a57101ea83266d1682a569146e6486c91e69a7b970d2ee3b",
+    "app/src/main/assets/easy-hindi/manifest.json": "ac2a57b830182c50a57101ea83266d1682a569146e6486c91e69a7b970d2ee3b"
+  },
+  "verificationStage": "AFTER_FOUR_NOTE_SPELLING_CORRECTIONS_BEFORE_FINAL_HEAD_CI",
+  "initialDraftCommit": "d7a07df98dea7e5802007407b837362429148818",
+  "initialEvidenceArchive": "docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/tests/initial-d7a07df/index.json",
+  "noteCorrectionVerification": "docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/tests/note-spelling-refresh-verification.json",
+  "androidExecutionPerformedLocally": false,
+  "ciScope": "No completed CI is asserted here. A final CI result must match the exact commit containing all listed input hashes.",
+  "noteFixturesCheckedAgainstExportAndRuntime": 31
 }

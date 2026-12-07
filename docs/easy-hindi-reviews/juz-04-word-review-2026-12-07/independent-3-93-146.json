@@ -2,7 +2,7 @@
   "reviewer": "arabic_reference AI reviewer; independent of primary 3:93–146 author",
   "date": "2026-12-07",
   "scope": "Al Imran 3:93–146; 54 ayahs in Para4",
-  "status": "Complete independent manual reading of all54 ayahs and all846 Arabic body words; final15 modified rows fully reread, with final3:100 conditional and3:140 note delta separately reread. No outstanding semantic or alignment blocker in reviewed scope.",
+  "status": "Complete independent manual reading of all54 ayahs and all846 Arabic body words; final15 modified rows fully reread, with final3:100 conditional and3:140 note delta separately reread. No outstanding semantic or alignment blocker in reviewed scope. Later mixed-script typo in3:105 word8 note manually reread and accepted; current hashes refreshed without claiming a new full-scope reading.",
   "method": "Read every Arabic canonical word, enriched base/context/teaching note, full Hindi paragraph and summary, authored clauses and Hindi spans in contiguous verse order. Scripts displayed text only; they did not translate or infer semantic approval.",
   "bodyWordsReviewed": 846,
   "sourceEditsByThisReviewer": false,
@@ -141,8 +141,9 @@
       "findings": [
         "Division after clear proofs and severe punishment checked; nominalized arrival of proofs and emphatic pronoun construction are coherent."
       ],
-      "finalRowSha256": "12a0eb92c83d834a143f0cf5778171be638d1875506740e97bfabe96636fbe58",
-      "accepted": true
+      "finalRowSha256": "0168d1d2ba297d63b74357b934ac5eabeb4df80cd62984698480d0146628588b",
+      "accepted": true,
+      "finalNoteTypoReread": "After initial d7a07df freeze, manually reread word8 teacherNote with Arabic مَا restored in the second occurrence. The nominalizer/negative distinction remains correct; main Hindi, links, word ownership and meanings are unchanged."
     },
     {
       "ref": "3:106",
@@ -590,7 +591,21 @@
     "3:140 word5 note wording"
   ],
   "boundedAdditionalCheck": "Every Hindi तो occurrence across3:93–146 was manually inspected beside its canonical Arabic owner after one missed conditional in3:100 surfaced; all have sound ownership after its correction.",
-  "reviewedScopeSha256": "0c2711dc6726f0bab4fa6b3d0267750ac32951d5494fef45f519fdc840d233a5",
+  "reviewedScopeSha256": "3994b464ef86440aaf4cd9e293a47d6b0d7fb9e6e9b61cc6cbb3f1eb028b0953",
   "hashEncoding": "UTF-8 compact JSON, ensure_ascii=False, separators comma/colon; scope hash is the ordered array of54 reviewed source rows.",
-  "referencesUsed": "Source reading was checked against canonical local Tanzil Arabic and the primary author’s source-attributed annotations; earlier independent online Quranic Arabic Corpus consultation included3:110 and3:130. Specific interpretive choices (e.g3:140 witnesses/martyrs) remain explicitly attributed in source notes."
+  "referencesUsed": "Source reading was checked against canonical local Tanzil Arabic and the primary author’s source-attributed annotations; earlier independent online Quranic Arabic Corpus consultation included3:110 and3:130. Specific interpretive choices (e.g3:140 witnesses/martyrs) remain explicitly attributed in source notes.",
+  "postInitialFreezeNoteCorrections": {
+    "initialCommit": "d7a07df98dea7e5802007407b837362429148818",
+    "initialReviewedScopeSha256": "0c2711dc6726f0bab4fa6b3d0267750ac32951d5494fef45f519fdc840d233a5",
+    "rows": [
+      {
+        "ref": "3:105",
+        "word": 8,
+        "field": "teacherNote",
+        "beforeRowSha256": "12a0eb92c83d834a143f0cf5778171be638d1875506740e97bfabe96636fbe58",
+        "afterRowSha256": "0168d1d2ba297d63b74357b934ac5eabeb4df80cd62984698480d0146628588b",
+        "review": "Corrected Arabic-script مَا read manually; accepted. No semantic or ownership change."
+      }
+    ]
+  }
 }
