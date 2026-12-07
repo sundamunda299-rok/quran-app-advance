@@ -3,8 +3,8 @@
 
 This checks hashes, counts, scope and recorded defect closure. It cannot perform
 or prove semantic reading. Historical receipts remain byte-for-byte unchanged.
-The later para 5–10 rereview has its own exact current-file pins and a reversible
-historical snapshot; these checks do not credit old readings to changed rows.
+The later para 5–10 rereview has its own whole-file pins. For shared Surah 6,
+combine the live prefix through 6:110 with the historical Para 8 suffix.
 Run with --write-coverage to reproduce the normalized final coverage index.
 """
 
@@ -14,6 +14,7 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+from zipfile import ZipFile
 
 
 AUDIT = Path(__file__).resolve().parent
@@ -137,12 +138,27 @@ def reverse_recorded_changes(row, entries):
     return result
 
 
+def bytes_at_rereview(repo, path):
+    data = (repo / path).read_bytes()
+    if path not in INTEGRATION_FILES:
+        return data
+
+    # This audit stops at 6:110. Compare its exact live prefix with the original
+    # whole-file pin, even when a later edition revises the Para 8 suffix.
+    marker = b'"111":{"fullAyahEasy":' if path.startswith("app/") else b'{"ref":"6:111",'
+    check(data.count(marker) == 1, f"Unique Para 8 boundary: {path}")
+    with ZipFile(repo / REREVIEW_DIR / "surah-006-para8-at-rereview.zip") as archive:
+        suffix = archive.read(path)
+    check(suffix.startswith(marker), f"Historical Para 8 suffix starts at 6:111: {path}")
+    return data[:data.index(marker)] + suffix
+
+
 def rereview_historical_snapshot(repo):
     """Validate current bytes first, then reconstruct the old pinned identities.
 
-    The overlay carries exact before objects only for changed rows, together
-    with before/after hashes. Every unaffected current row is still checked by
-    the reconstructed whole-file canonical digest and the historical receipts.
+    The overlay carries exact before objects and before/after hashes. The
+    original whole-file pins check every live row in this audit’s range,
+    and the archived suffix preserves the independent older Para 8 receipts.
     No network, Git checkout, inferred mapping, or reading credit is involved.
     """
     raw = (repo / REREVIEW_DIR / "retained-evidence-overlay.json").read_bytes()
@@ -166,8 +182,8 @@ def rereview_historical_snapshot(repo):
     restored, pins = {}, {}
     for item in record["files"]:
         path, surah = item["path"], item["surah"]
-        current_bytes = (repo / path).read_bytes()
-        check(sha(current_bytes) == item["currentFileSha256"], f"Current rereview file hash: {path}")
+        current_bytes = bytes_at_rereview(repo, path)
+        check(sha(current_bytes) == item["currentFileSha256"], f"Rereview file hash: {path}")
         current = json.loads(current_bytes)
         check(digest(current) == item["currentCanonicalSha256"], f"Current canonical rereview file: {path}")
         result = copy.deepcopy(current)
@@ -559,7 +575,7 @@ def main():
     except (ValueError, KeyError, TypeError, OSError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
-    print("PASS: exact current 1.3.33 rereview pins and reversible historical reconstruction; "
+    print("PASS: exact 1.3.33 rereview pins and reversible historical reconstruction; "
           "14 historical content/reference/opening files; 259 historical source/export/runtime rows; "
           "two complete recorded readings (5277 body + 8 displayed opening words each); "
           "256 unchanged ayahs + 3 ayahs/60 words freshly reread twice; no recorded unresolved defects; "
