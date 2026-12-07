@@ -3,6 +3,8 @@
 
 This checks hashes, counts, scope and recorded defect closure. It cannot perform
 or prove semantic reading. Historical receipts remain byte-for-byte unchanged.
+The later para 5–10 rereview has its own exact current-file pins and a reversible
+historical snapshot; these checks do not credit old readings to changed rows.
 Run with --write-coverage to reproduce the normalized final coverage index.
 """
 
@@ -28,6 +30,9 @@ FOLLOWUP_DIR = "docs/easy-hindi-reviews/juz-08-10-five-pass-audit-2026-12-07"
 FOLLOWUP_SHA = "39409d5d74bf44a2bd82494381d7b95eb66da6401e28c11af25e6825b55f5d74"
 FOLLOWUP_CHANGES_SHA = "dfe23fa98886a162bb9045df7175aec91be05f85dab4eeb7c41a8f26a7f3a45c"
 FOLLOWUP_BASELINE = "83f054285efad416718f638ce90f7707d1d99526"
+REREVIEW_DIR = "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07"
+REREVIEW_OVERLAY_SHA = "4150beb71fc4512ade1e49dff81f3697aebf0ae3a8744ce322bd320ff14a3abb"
+REREVIEW_BASELINE = "7dc155ee3f7242a249a6b25819f141a18d776b7a"
 UPSTREAM_COMMIT = "8f1831e3d767d3ed5723d7eefba24e33316a6093"
 REVIEWED_COMMIT = "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27"
 INTEGRATION_FILES = ["data/easy-hindi/006.json", "app/src/main/assets/easy-hindi/006.json",
@@ -132,7 +137,82 @@ def reverse_recorded_changes(row, entries):
     return result
 
 
+def rereview_historical_snapshot(repo):
+    """Validate current bytes first, then reconstruct the old pinned identities.
+
+    The overlay carries exact before objects only for changed rows, together
+    with before/after hashes. Every unaffected current row is still checked by
+    the reconstructed whole-file canonical digest and the historical receipts.
+    No network, Git checkout, inferred mapping, or reading credit is involved.
+    """
+    raw = (repo / REREVIEW_DIR / "retained-evidence-overlay.json").read_bytes()
+    check(sha(raw) == REREVIEW_OVERLAY_SHA, "Pinned para 5–10 identity overlay")
+    record = json.loads(raw)
+    check(record["schemaVersion"] == 1 and record["baselineCommit"] == REREVIEW_BASELINE
+          and record["edition"] == "1.3.33", "Rereview overlay ancestry and edition")
+    check(record["historicalVerifier"] == "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+          and record["reviewReport"] == REREVIEW_DIR + "/README.md"
+          and record["changeJournal"] == REREVIEW_DIR + "/changes.json", "Rereview evidence paths")
+    check(sha((repo / record["changeJournal"]).read_bytes()) == record["changeJournalSha256"],
+          "Pinned rereview change journal")
+    paths = [row["path"] for row in record["files"]]
+    expected_paths = {
+        *(f"source-vault/easy-hindi/surah-{s:03}.json" for s in (4, 5, 6)),
+        *(f"{prefix}/{s:03}.json" for s in (4, 5, 6)
+          for prefix in ("data/easy-hindi", "app/src/main/assets/easy-hindi")),
+    }
+    check(len(paths) == len(set(paths)) == 9 and set(paths) == expected_paths,
+          "Exactly nine rereviewed historical content files")
+    restored, pins = {}, {}
+    for item in record["files"]:
+        path, surah = item["path"], item["surah"]
+        current_bytes = (repo / path).read_bytes()
+        check(sha(current_bytes) == item["currentFileSha256"], f"Current rereview file hash: {path}")
+        current = json.loads(current_bytes)
+        check(digest(current) == item["currentCanonicalSha256"], f"Current canonical rereview file: {path}")
+        result = copy.deepcopy(current)
+        if item["format"] == "rows":
+            check(isinstance(result, list), f"Rereview array format: {path}")
+            positions = {row["ref"]: index for index, row in enumerate(result)}
+            check(len(positions) == len(result), f"Unique current rereview rows: {path}")
+            current_rows = {row["ref"]: row for row in current}
+        else:
+            check(item["format"] == "verses" and isinstance(result, dict), f"Rereview verses format: {path}")
+            envelope = {key: value for key, value in current.items() if key != "verses"}
+            check(digest(envelope) == item["currentEnvelopeSha256"], f"Current runtime envelope: {path}")
+            check("verses" not in item["baselineEnvelope"], f"Historical runtime envelope: {path}")
+            current_rows = {f"{surah}:{key}": row for key, row in current["verses"].items()}
+            positions = {ref: ref.split(":")[1] for ref in current_rows}
+        entries = item["changedRows"]
+        changed_refs = [entry["ref"] for entry in entries]
+        check(len(changed_refs) == len(set(changed_refs))
+              and changed_refs == [ref for ref in current_rows if ref in set(changed_refs)],
+              f"Ordered unique changed rereview rows: {path}")
+        for entry in entries:
+            ref = entry["ref"]
+            check(ref in current_rows and ref.startswith(f"{surah}:"), f"Rereview row scope: {ref}")
+            check(digest(current_rows[ref]) == entry["afterSha256"], f"Exact current rereview row: {ref}")
+            check(digest(entry["before"]) == entry["beforeSha256"]
+                  and entry["beforeSha256"] != entry["afterSha256"], f"Exact historical rereview row: {ref}")
+            if item["format"] == "rows":
+                check(entry["before"]["ref"] == ref, f"Historical rereview reference: {ref}")
+                result[positions[ref]] = copy.deepcopy(entry["before"])
+            else:
+                result["verses"][positions[ref]] = copy.deepcopy(entry["before"])
+        if item["format"] == "verses":
+            result = {**copy.deepcopy(item["baselineEnvelope"]), "verses": result["verses"]}
+        check(digest(result) == item["baselineCanonicalSha256"], f"Reconstructed historical file: {path}")
+        restored[path], pins[path] = result, item
+    return restored, pins
+
+
 def build_coverage(repo, audit=AUDIT):
+    historical_snapshot, rereview_pins = rereview_historical_snapshot(repo)
+
+    def historical_load(path):
+        relative = str(path.relative_to(repo))
+        return copy.deepcopy(historical_snapshot[relative]) if relative in historical_snapshot else load(path)
+
     evidence = audit / "evidence"
     historical_names = sorted(list(FULL.values()) + list(DELTA.values()) + EXTRA)
     names = sorted(historical_names + ["integration-freeze.json", "upstream-integration-identity.json"])
@@ -199,16 +279,23 @@ def build_coverage(repo, audit=AUDIT):
     for path, expected in integration["files"].items():
         if path in INTEGRATION_FILES:
             expected = followup["filesAfter"][path]
-        check(sha((repo / path).read_bytes()) == expected, f"Current file hash: {path}")
+        if path in rereview_pins:
+            # Current bytes and their canonical rows were verified above. This
+            # older receipt must still pin the exact before-file identity.
+            check(rereview_pins[path]["baselineFileSha256"] == expected,
+                  f"Historical file identity before rereview: {path}")
+        else:
+            check(sha((repo / path).read_bytes()) == expected, f"Current file hash: {path}")
 
-    # Read current rows, never a baseline checkout or network resource.
+    # Check every historical row against the independently pinned reconstruction.
+    # Changed current rows remain covered by the newer rereview record above.
     current, objects = {}, {}
     for sur in (4, 5, 6):
-        source_list = load(repo / f"source-vault/easy-hindi/surah-{sur:03}.json")
-        expanded_list = load(repo / f"data/easy-hindi/{sur:03}.json")
+        source_list = historical_load(repo / f"source-vault/easy-hindi/surah-{sur:03}.json")
+        expanded_list = historical_load(repo / f"data/easy-hindi/{sur:03}.json")
         source = {x["ref"]: x for x in source_list}
         expanded = {x["ref"]: x for x in expanded_list}
-        runtime = load(repo / f"app/src/main/assets/easy-hindi/{sur:03}.json")["verses"]
+        runtime = historical_load(repo / f"app/src/main/assets/easy-hindi/{sur:03}.json")["verses"]
         check(len(source) == len(source_list) and len(expanded) == len(expanded_list), "Duplicate current row")
         if sur == 6:
             whole_six = {"sourceSha256": source, "exportSha256": expanded,
@@ -403,7 +490,7 @@ def build_coverage(repo, audit=AUDIT):
         # Reproduce the delta freeze's original pretty serialization from the
         # current parsed source; this proves whole-file JSON identity offline.
         historical_source = (historical_six_source if item["path"] == "source-vault/easy-hindi/surah-006.json"
-                             else load(repo / item["path"]))
+                             else historical_load(repo / item["path"]))
         previous_bytes = (json.dumps(historical_source, ensure_ascii=False, indent=2) + "\n").encode()
         check(sha(previous_bytes) == item["beforeSha256"], f"{item['path']}: whitespace-only serialization")
     for path in REQUIRED_FILES:
@@ -472,11 +559,13 @@ def main():
     except (ValueError, KeyError, TypeError, OSError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
-    print("PASS: 14 content/reference/opening files; 259 source/export/runtime rows; "
+    print("PASS: exact current 1.3.33 rereview pins and reversible historical reconstruction; "
+          "14 historical content/reference/opening files; 259 historical source/export/runtime rows; "
           "two complete recorded readings (5277 body + 8 displayed opening words each); "
           "256 unchanged ayahs + 3 ayahs/60 words freshly reread twice; no recorded unresolved defects; "
           "55 outside-scope ayahs match the separately pinned Para8 follow-up (21 changed, 34 retained). "
-          "Mechanical verification only; semantic reading is documented in the raw receipts.")
+          "Historical receipts and coverage remain unchanged; no old reading credit is applied to changed rows. "
+          "Mechanical verification only; new semantic reading is documented in the separate rereview ledgers.")
     return 0
 
 

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "edition": "1.3.33",
+  "baselineCommit": "7dc155ee3f7242a249a6b25819f141a18d776b7a",
+  "purpose": "Actual resumed software verification; not an additional semantic-reading pass.",
+  "contentBuild": {
+    "command": [
+      "python3",
+      "tools/build_content.py"
+    ],
+    "exitCode": 0,
+    "log": "content-build.log"
+  },
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "tools/test_easy_hindi_validation.py"
+      ],
+      "startedAt": "2026-12-07T02:41:06.023647+00:00",
+      "completedAt": "2026-12-07T02:41:27.267377+00:00",
+      "exitCode": 0,
+      "seconds": 21.244,
+      "log": "hindi-regressions.log"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
+      ],
+      "startedAt": "2026-12-07T02:41:06.031243+00:00",
+      "completedAt": "2026-12-07T02:41:10.402527+00:00",
+      "exitCode": 0,
+      "seconds": 4.372,
+      "log": "retained-para-1-2.log"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+      ],
+      "startedAt": "2026-12-07T02:41:06.015152+00:00",
+      "completedAt": "2026-12-07T02:41:07.435111+00:00",
+      "exitCode": 0,
+      "seconds": 1.42,
+      "log": "retained-para-6-7.log"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/validate_easy_hindi.py"
+      ],
+      "startedAt": "2026-12-07T02:41:06.023021+00:00",
+      "completedAt": "2026-12-07T02:41:07.438628+00:00",
+      "exitCode": 0,
+      "seconds": 1.416,
+      "log": "validate.log"
+    }
+  ],
+  "fullNativeVerification": "Required in exact-commit GitHub Actions before merge; results and permanent logs recorded in the pull request.",
+  "localFullNativeRunPerformed": false,
+  "localNativeLimitation": "Maven unavailable in the resumed local environment.",
+  "physicalDeviceTestPerformed": false,
+  "logSha256": {
+    "content-build.log": "7ad5c2b76d1d24f4e277f9f7d9280d1f8278f732c5e0988c181c9d69f8f960fb",
+    "hindi-regressions.log": "ec1c75e6ed1edfea2dc691b37324f991cd7a0341c607978b336d4692a47d5da3",
+    "retained-para-1-2.log": "860662f951c8603939d3443cfc39dd3ffca53ac05cf3310b43a44661276e3f8a",
+    "retained-para-6-7.log": "c4d0e637ac88549da1a3326f03a90cf9531d52ddc2c753059dc8ccb8d387f2a2",
+    "validate.log": "0c4e132981aaeadf9240ded4e80625c47782964910a45f6ee4285b4ea4fe6ab0"
+  }
+}
