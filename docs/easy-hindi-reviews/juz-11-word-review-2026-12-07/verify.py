@@ -247,12 +247,26 @@ def main():
     require(identity['baseCommit'] == BASELINE
             and identity['archiveSha256'] == BASELINE_ARCHIVE_SHA256, 'Baseline identity mismatch')
     preserved_upstream = upstream_files(identity)
+    para5 = json.loads((HERE.parent / 'juz-05-word-review-2026-12-07/para11-context-followup.json').read_text())
+    allowed = {'source-vault/easy-hindi/surah-004.json', 'data/easy-hindi/004.json',
+               'app/src/main/assets/easy-hindi/004.json', 'tools/build_easy_hindi.py',
+               'data/easy-hindi/manifest.json', 'app/src/main/assets/easy-hindi/manifest.json',
+               'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java',
+               str((HERE / 'retained_identity.py').relative_to(ROOT)), str((HERE / 'verify.py').relative_to(ROOT))}
+    require(set(para5) == allowed, 'Unexpected Para 5 follow-up paths')
+
+    def published(path, expected):
+        if path in para5:
+            require(para5[path]['before'] == expected, 'Prior Para 11 publication changed: ' + path)
+            return para5[path]['after']
+        return expected
+
     for path, expected in identity['unchangedFileSha256'].items():
-        require(sha((ROOT / path).read_bytes()) == preserved_upstream.get(path, expected),
+        require(sha((ROOT / path).read_bytes()) == published(path, preserved_upstream.get(path, expected)),
                 f'Outside-scope input changed: {path}')
     scope = json.loads((HERE / 'scope.json').read_text())
     for path, expected in scope['finalFileSha256'].items():
-        require(sha((ROOT / path).read_bytes()) == expected, f'Final reviewed input changed: {path}')
+        require(sha((ROOT / path).read_bytes()) == published(path, expected), f'Final reviewed input changed: {path}')
     selected = {'source': {}, 'runtime': {}, 'expanded': {}}
     for surah in (9, 10, 11):
         for kind, path in (

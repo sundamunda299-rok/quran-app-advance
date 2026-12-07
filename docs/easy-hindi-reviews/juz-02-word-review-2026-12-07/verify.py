@@ -112,9 +112,14 @@ def main():
                              f'app/src/main/assets/easy-hindi/{surah}.json'})
     require(set(para14) == para14_paths, 'Unexpected Para 14 follow-up scope')
 
+    para5 = json.loads((HERE / 'para5-context-followup.json').read_text())
+    para5_paths = {'source-vault/easy-hindi/surah-004.json', 'data/easy-hindi/004.json',
+                   'app/src/main/assets/easy-hindi/004.json', 'tools/validate_easy_hindi.py'}
+    require(set(para5) == para5_paths, 'Unexpected Para 5 follow-up scope')
+
     def expected_file(path, original):
         expected = original
-        for delta in (followup, para14):
+        for delta in (followup, para14, para5):
             if path in delta:
                 require(delta[path]['before'] == expected, f'Follow-up baseline mismatch: {path}')
                 expected = delta[path]['after']

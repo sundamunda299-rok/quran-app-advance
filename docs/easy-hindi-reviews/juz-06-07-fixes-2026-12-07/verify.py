@@ -362,10 +362,14 @@ def para4_identity_overlay(repo):
 
 
 def restore_before_para4_word_review(data, path, para4_changes):
-    item = para4_changes.get(path)
+    return restore_review_rows(data, path, para4_changes, "Para 4")
+
+
+def restore_review_rows(data, path, changes, label):
+    item = changes.get(path)
     if item is None:
         return data
-    check(sha(data) == item["afterFileSha256"], f"Current later Para 4 whole-file pin: {path}")
+    check(sha(data) == item["afterFileSha256"], f"Current later {label} whole-file pin: {path}")
     current = json.loads(data)
     rows = ({row["ref"]: row for row in current} if isinstance(current, list)
             else {"4:" + number: row for number, row in current["verses"].items()})
@@ -376,12 +380,12 @@ def restore_before_para4_word_review(data, path, para4_changes):
         ref = change["ref"]
         live, before = compact(rows[ref]), compact(change["before"])
         check(sha(live) == change["afterSha256"] and data.count(live) == 1,
-              f"Exact later Para 4 row: {path} {ref}")
+              f"Exact later {label} row: {path} {ref}")
         check(sha(before) == change["beforeSha256"] and before != live,
-              f"Exact prior Para 4 row: {path} {ref}")
+              f"Exact prior {label} row: {path} {ref}")
         data = data.replace(live, before, 1)
     check(sha(data) == item["beforeFileSha256"],
-          f"Only recorded Para 4 rows changed; every other byte is retained: {path}")
+          f"Only recorded {label} rows changed; every other byte is retained: {path}")
     return data
 
 
@@ -450,8 +454,19 @@ def restore_para4_before_combined_para5_para6(data, path, para4_changes, para6_f
     return upstream
 
 
-def bytes_at_rereview(repo, path, para7_editions, para5_changes, para6_files, combined_files, para4_changes, para4_para6_files):
+def before_para5_context_followup(repo, path):
     data = (repo / path).read_bytes()
+    if path not in {"source-vault/easy-hindi/surah-004.json", "data/easy-hindi/004.json",
+                    "app/src/main/assets/easy-hindi/004.json"}:
+        return data
+    archive = (repo / PARA5_DIR / "context-followup-reverse.json.gz").read_bytes()
+    check(sha(archive) == "c81c4d2599c203e5bd660eb3e10796fe51ddf424ff896ba9a27128bab4fa1f26", "Pinned Para 5 context follow-up")
+    changes = json.loads(gzip.decompress(archive))
+    return restore_review_rows(data, path, changes, "Para 5 follow-up")
+
+
+def bytes_at_rereview(repo, path, para7_editions, para5_changes, para6_files, combined_files, para4_changes, para4_para6_files):
+    data = before_para5_context_followup(repo, path)
     data = restore_para4_before_combined_para5_para6(data, path, para4_changes, para6_files, para4_para6_files)
     data = restore_combined_para5_para6_rows(data, path, para5_changes, para6_files, combined_files)
     for edition in para7_editions:

@@ -1416,6 +1416,10 @@ public final class MainActivity extends Activity {
                 fatihaAlignment.verse(a.number),a.number==1?opening:Collections.emptyList(),
                 appearance,highContrast,this::selectLinkedWord,this::linkedWordDetails):null;
             if(aligned!=null){
+                aligned.setContinuationListener(wordId -> {
+                    ContentStore.Word sourceWord = content.word(wordId);
+                    if (sourceWord != null) wordDetails(sourceWord, "hi");
+                });
                 panel.setOnClickListener(v->{
                     if(activeLinkedTranslation!=null&&activeLinkedTranslation.hasSelection()){hidePeek();return;}
                     v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);ayahActions(a);

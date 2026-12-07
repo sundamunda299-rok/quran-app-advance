@@ -39,8 +39,14 @@ final class ReadingAlignment {
         final Link link;
         final List<Link> owners;
         final String text;
+        final String continuedFrom;
 
         Segment(Link link, String text, List<Link> owners) {
+            this(link, text, owners, null);
+        }
+
+        Segment(Link link, String text, List<Link> owners, String continuedFrom) {
+            this.continuedFrom = continuedFrom;
             this.link = link;
             this.text = text;
             this.owners = Collections.unmodifiableList(owners);
@@ -232,7 +238,12 @@ final class ReadingAlignment {
             if (text.isEmpty() || (start != 0 && link == null)) throw new JSONException("Invalid Hindi link");
             List<Link> owners = new ArrayList<>();
             if (link != null) owners.add(link);
-            if (target.length() == 3) {
+            String continuedFrom = null;
+            if (start == 0 && target.length() == 3 && target.get(2) instanceof String) {
+                continuedFrom = target.getString(2);
+                if (!continuedFrom.matches("Q:[1-9][0-9]*:[1-9][0-9]*:W:[1-9][0-9]*") || text.trim().isEmpty())
+                    throw new JSONException("Invalid continuation word");
+            } else if (target.length() == 3) {
                 JSONArray aliases = target.getJSONArray(2);
                 if (link == null || aliases.length() == 0 || text.trim().isEmpty()) {
                     throw new JSONException("Invalid shared Hindi span");
@@ -247,7 +258,7 @@ final class ReadingAlignment {
                     owners.add(owner);
                 }
             }
-            hindi.add(new Segment(link, text, owners));
+            hindi.add(new Segment(link, text, owners, continuedFrom));
             referenced.addAll(owners);
         }
         if (links.isEmpty() || !referenced.containsAll(links)) throw new JSONException("Incomplete clause alignment");

@@ -25,7 +25,7 @@ def current_before_para4(path):
     combined = verify.para5_para6_identity(ROOT, five, six)
     integration = verify.para4_para6_identity(ROOT, four, six, combined)
     return verify.restore_para4_before_combined_para5_para6(
-        (ROOT / path).read_bytes(), path, four, six, integration)
+        verify.before_para5_context_followup(ROOT, path), path, four, six, integration)
 
 
 def compact(row):
@@ -258,14 +258,14 @@ class CombinedParaFourSixChecks(unittest.TestCase):
     def test_both_reviewed_parents_and_original_archives_remain_pinned(self):
         for path, item in self.integration.items():
             with self.subTest(path=path):
-                upstream = self.restore((ROOT / path).read_bytes(), path)
+                upstream = self.restore(verify.before_para5_context_followup(ROOT, path), path)
                 self.assertEqual(verify.sha(upstream), self.combined[path]["currentFileSha256"])
                 baseline = verify.restore_combined_para5_para6_rows(
                     upstream, path, self.five, self.six, self.combined)
                 self.assertEqual(verify.sha(baseline), self.five[path]["beforeFileSha256"])
 
     def test_changed_and_untouched_rows_cannot_be_hidden_by_a_new_file_digest(self):
-        current = (ROOT / SOURCE).read_bytes()
+        current = verify.before_para5_context_followup(ROOT, SOURCE)
         for ref in ("4:1", "4:24", "4:148"):
             altered = altered_row(current, ref)
             with self.subTest(ref=ref):
@@ -277,7 +277,7 @@ class CombinedParaFourSixChecks(unittest.TestCase):
                     self.restore(altered, integration=integration)
 
     def test_missing_four_or_six_delta_remains_rejected(self):
-        current = (ROOT / SOURCE).read_bytes()
+        current = verify.before_para5_context_followup(ROOT, SOURCE)
         for branch in ("four", "six"):
             archive = copy.deepcopy(self.four if branch == "four" else self.six)
             archive[SOURCE]["changedRows"].pop(0)
@@ -285,7 +285,7 @@ class CombinedParaFourSixChecks(unittest.TestCase):
                 self.restore(current, **{branch: archive})
 
     def test_original_before_and_after_row_pins_remain_enforced(self):
-        current = (ROOT / SOURCE).read_bytes()
+        current = verify.before_para5_context_followup(ROOT, SOURCE)
         for branch in ("four", "six"):
             for field in ("beforeSha256", "afterSha256"):
                 archive = copy.deepcopy(self.four if branch == "four" else self.six)
@@ -294,7 +294,7 @@ class CombinedParaFourSixChecks(unittest.TestCase):
                     self.restore(current, **{branch: archive})
 
     def test_all_parent_file_pins_remain_enforced(self):
-        current = (ROOT / SOURCE).read_bytes()
+        current = verify.before_para5_context_followup(ROOT, SOURCE)
         for field in ("para4FileSha256", "para5FileSha256", "para5Para6FileSha256"):
             integration = copy.deepcopy(self.integration)
             integration[SOURCE][field] = "0" * 64
@@ -302,7 +302,7 @@ class CombinedParaFourSixChecks(unittest.TestCase):
                 self.restore(current, integration=integration)
 
     def test_runtime_envelope_and_trailing_bytes_remain_protected(self):
-        current = (ROOT / RUNTIME).read_bytes()
+        current = verify.before_para5_context_followup(ROOT, RUNTIME)
         for altered in (current + b" ", current.replace(b'{"', b'{"auditCorruption":true,"', 1)):
             json.loads(altered)  # Exercise valid envelope drift, not malformed JSON.
             integration = copy.deepcopy(self.integration)

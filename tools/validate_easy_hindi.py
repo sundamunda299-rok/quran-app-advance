@@ -85,7 +85,17 @@ def read_rows(path):
                 return list(value.values())
     raise InvalidContent(f'{path}: missing ayah array')
 
-def check_compact(clause, start, end, where):
+def check_continuation(target, ref, canonical, fragment, where):
+    match = re.fullmatch(r'Q:(\d+):(\d+):W:([1-9]\d*)', target) if isinstance(target, str) else None
+    require(match is not None, where, 'invalid continuation word ID')
+    surah, ayah, word = map(int, match.groups())
+    previous = f'{surah}:{ayah}'
+    require(ref == f'{surah}:{ayah + 1}' and previous in canonical and
+            word <= len(canonical[previous]) and any(ch.isalpha() for ch in fragment),
+            where, 'continuation must identify a word in the previous ayah')
+
+
+def check_compact(clause, start, end, where, ref=None, canonical=None):
     links=clause.get('links');targets=clause.get('hindi')
     require(isinstance(links,list) and bool(links),where,'missing source links')
     require(isinstance(targets,list) and bool(targets),where,'missing Hindi link spans')
@@ -115,6 +125,9 @@ def check_compact(clause, start, end, where):
             require(bool(fragment.strip()),at,'linked whitespace has no meaning')
             referenced.add(first)
         if len(target)==3:
+            if first == 0 and isinstance(target[2], str):
+                check_continuation(target[2], ref, canonical or {}, fragment, at)
+                continue
             shared=target[2]
             require(first!=0 and isinstance(shared,list) and bool(shared),at,'invalid shared Hindi span')
             require(all(type(owner) is int and owner in by for owner in shared),at,
@@ -208,9 +221,13 @@ def check_row(row, canonical, *, allow_pending=False):
             text(connector,at+'.connector')
             require(line.lstrip('“"').startswith(connector),at,'connector is not at clause beginning')
         if 'links' in clause or 'hindi' in clause:
-            groups+=check_compact(clause,start,end,at)
+            groups+=check_compact(clause,start,end,at,ref,canonical)
         elif 'arTokens' in clause or 'hiTokens' in clause:
             groups+=check_expanded(clause,canonical[ref],start,end,at)
+            for target in clause['hiTokens']:
+                if 'continuedFrom' in target:
+                    require(target.get('linkId') is None, at, 'continuation also has a local link')
+                    check_continuation(target['continuedFrom'], ref, canonical, target['text'], at)
             for token in clause['arTokens']:
                 require(token['id'] not in ids,at,'duplicate token ID across clauses')
                 ids.add(token['id'])
@@ -325,6 +342,8 @@ def check_runtime_pack(root=ROOT):
                     segment=[target_starts.get(target['linkId']),target['text']]
                     if 'sharedLinkIds' in target:
                         segment.append([target_starts.get(owner) for owner in target['sharedLinkIds']])
+                    elif 'continuedFrom' in target:
+                        segment.append(target['continuedFrom'])
                     expected_hindi.append(segment)
                 require(source['hindi']==expected_hindi,
                         ref,'runtime/export Hindi span coordinates differ')

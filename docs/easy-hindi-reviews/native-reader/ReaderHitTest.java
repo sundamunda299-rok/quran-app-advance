@@ -1771,7 +1771,8 @@ public class ReaderHitTest {
             assertEquals("The reviewed lesson is visible " + word.id, TextView.VISIBLE, note.getVisibility());
             String visible = note.getText().toString();
             String base = oracle.optString("base", "");
-            if (!base.isEmpty()) assertTrue(word.id + " exposes its reviewed base; actual=" + visible,
+            if (base.equals(oracle.getString("gloss"))) assertEquals(base, gloss.substring(gloss.lastIndexOf(separator) + separator.length()));
+            else if (!base.isEmpty()) assertTrue(word.id + " exposes its reviewed base; actual=" + visible,
                     visible.lines().anyMatch(value -> value.equals("आम अर्थ: " + base)));
             JSONArray required = oracle.optJSONArray("noteContains");
             if (required != null) for (int j = 0; j < required.length(); j++) {
@@ -1842,6 +1843,31 @@ public class ReaderHitTest {
             int surah = Integer.parseInt(ref[0]), number = Integer.parseInt(ref[1]);
             assertTrue("Neutral case belongs to Para 5", inTanzilJuzRange(5, 5, surah, number));
             String anchor = oracle.getString("anchor"), fragment = oracle.getString("text");
+            if (oracle.has("replacementWord")) {
+                if (width == 360) verifyParaThreeFourReverseCase(surah, number, oracle.getInt("replacementWord"),
+                        oracle.getString("replacementAnchor"), oracle.getString("replacementText"));
+                continue;
+            }
+            if (oracle.has("continuedFrom")) {
+                Ayah sourceAyah = ayah(surah, number);
+                List<ContentStore.Word> body = words(sourceAyah);
+                QuranText view = reader(sourceAyah, body, (w, owner) -> fail("Unexpected fallback"), width);
+                LinkedAyahTranslation reader = LinkedAyahTranslation.create(context, view, body,
+                        store.clauses(surah, number), List.of(), new Appearance(), false,
+                        (owner, w, ar, held) -> owner.select(w, ar, held), details -> fail("Unexpected details"));
+                List<String> opened = new ArrayList<>();
+                reader.setContinuationListener(opened::add);
+                TextView line = (TextView) privateField(reader, "translation");
+                for (boolean expanded : new boolean[] {false, true}) for (boolean held : new boolean[] {false, true})
+                    for (String word : List.of("हराम", "हैं")) {
+                        reader.clearSelection();
+                        if (expanded) reader.select(body.get(0), true, false);
+                        opened.clear();
+                        touchHindiFragment(line, anchor, word, held, width);
+                        assertEquals(List.of("Q:4:23:W:1"), opened);
+                    }
+                continue;
+            }
             String kind = oracle.getString("kind");
             assertTrue("Independent neutral kind is explicit", List.of("lexical", "punctuation", "spacing").contains(kind));
             assertFalse("Independent neutral fragment is nonempty", fragment.isEmpty());
@@ -1950,7 +1976,10 @@ public class ReaderHitTest {
             int surah = Integer.parseInt(ref[0]), number = Integer.parseInt(ref[1]);
             assertTrue("Neutral fixture belongs to Para 5", inTanzilJuzRange(5, 5, surah, number));
             int word = row.getInt("word");
-            verifyParaThreeFourNeutralFragment(surah, number, row.getString("anchor"), row.getString("text"));
+            assertFalse("Supplied conjunction stays absent", store.text("Q:" + surah + ":" + number)
+                    .contains(row.getString("anchor")));
+            verifyParaThreeFourReverseCase(surah, number, row.getInt("replacementWord"),
+                    row.getString("replacementAnchor"), row.getString("replacementText"));
             ReadingAlignment.Clause clause = expectedClause(store.clauses(surah, number), word);
             ReadingAlignment.Link link = clause.links.stream()
                     .filter(value -> value.firstWord <= word && value.lastWord >= word).findFirst().orElseThrow();
@@ -1960,7 +1989,7 @@ public class ReaderHitTest {
             assertFalse("Added conjunction is excluded from the Arabic card's base " + row.getString("ref"), base.startsWith("और "));
             assertFalse("Added conjunction is excluded from the Arabic card's context " + row.getString("ref"), meaning.startsWith("और "));
         }
-        System.out.println("Para 5 added conjunctions: 64 neutral tap/hold actions at both widths and layouts; all eight cards exclude the added connective.");
+        System.out.println("Para 5 added conjunctions: eight reviewed replacements at both widths and layouts.");
     }
 
     @Test public void paraFiveHijrahWordingKeepsItsOwnArabicVerbs() throws Exception {
@@ -3016,7 +3045,7 @@ public class ReaderHitTest {
                 offset += segment.text.length();
                 assertEquals(segment.text, view.getText().subSequence(segmentStart, offset).toString());
                 if (segment.link == null) {
-                    if (requireAllWordsLinked) {
+                    if (requireAllWordsLinked && segment.continuedFrom == null) {
                         assertFalse("Unlinked Hindi text: " + segment.text, hindiWord.matcher(segment.text).find());
                     }
                     continue;
@@ -3651,12 +3680,12 @@ public class ReaderHitTest {
                 if (firstJuzOnly || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly
                         || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi) {
                     int collapsedTouches = verifyHindiTouches(linked, body, opening, words, width,
-                            firstJuzOnly || secondJuzOnly || sixthJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi, hindiSelection);
+                            firstJuzOnly || secondJuzOnly || fifthJuzOnly || sixthJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi, hindiSelection);
                     hindiTouches += collapsedTouches;
                     if (exhaustiveHindi || firstJuzOnly || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly
                             || sixthJuzOnly || seventhJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly) {
                         assertEquals("Every Hindi target also works with expanded reading clauses " + ayah.id,
-                                collapsedTouches, verifyHindiTouches(linked, body, opening, words, width, exhaustiveHindi || firstJuzOnly || secondJuzOnly || sixthJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly || eleventhJuzOnly || twelfthJuzOnly, true, hindiSelection));
+                                collapsedTouches, verifyHindiTouches(linked, body, opening, words, width, exhaustiveHindi || firstJuzOnly || secondJuzOnly || fifthJuzOnly || sixthJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly || eleventhJuzOnly || twelfthJuzOnly, true, hindiSelection));
                     }
                 }
                 TextView note = (TextView) privateField(linked, "note");
@@ -3757,11 +3786,8 @@ public class ReaderHitTest {
         // Para 4 wording and exact subword splits now expose 5,574 linked
         // Hindi runs, including the twelve opening Bismillah runs before 4:1.
         if (fourthJuzOnly) assertEquals("Linked Hindi words in the fourth juz", 5574, hindiTouches);
-        // The Para 5 word review has 5,474 lexical runs within segments:
-        // 5,435 linked runs and 39 deliberately supplied neutral runs. The
-        // exact delta records the two pronoun repairs, supplied connectives,
-        // repeated predicate, and four resumed relative-pronoun fragments.
-        if (fifthJuzOnly) assertEquals("Linked Hindi words in the fifth juz", 5435, hindiTouches);
+        // The two words continued from 4:23 have a separate cross-ayah gesture test.
+        if (fifthJuzOnly) assertEquals("Local Hindi word targets in the fifth juz", 5444, hindiTouches);
         if (sixthJuzOnly) assertEquals("Linked Hindi words in the sixth juz", 5455, hindiTouches);
         // Every lexical span in the seventh juz has an individually selectable owner.
         if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6084, hindiTouches);
@@ -3923,7 +3949,7 @@ public class ReaderHitTest {
                     List<ReadingAlignment.Clause> clauses = new ArrayList<>(opening);
                     clauses.addAll(body);
                     if (clauses.stream().flatMap(clause -> clause.hindi.stream())
-                            .noneMatch(segment -> segment.link == null && !segment.text.isBlank())) continue;
+                            .noneMatch(segment -> segment.link == null && segment.continuedFrom == null && !segment.text.isBlank())) continue;
                     reviewedAyahs++;
                     Ayah ayah = ayah(surah, number);
                     List<ContentStore.Word> words = words(ayah);
@@ -3940,7 +3966,7 @@ public class ReaderHitTest {
                             for (ReadingAlignment.Segment segment : clauses.get(c).hindi) {
                                 int segmentStart = offset;
                                 offset += segment.text.length();
-                                if (segment.link != null) continue;
+                                if (segment.link != null || segment.continuedFrom != null) continue;
                                 Matcher tokens = tokenPattern.matcher(segment.text);
                                 while (tokens.find()) for (boolean hold : new boolean[] {false, true}) {
                                     linked.clearSelection();

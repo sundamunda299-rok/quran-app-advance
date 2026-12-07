@@ -25,6 +25,17 @@ CONTENT_FILES = tuple(f'{directory}/{prefix}{surah:03}.json'
 METADATA_FILES = ('tools/build_easy_hindi.py', 'data/easy-hindi/manifest.json',
                   'app/src/main/assets/easy-hindi/manifest.json')
 FILES = CONTENT_FILES + METADATA_FILES
+PARA5_METADATA = {
+    'app/src/main/assets/easy-hindi/manifest.json': (
+        '530b7644fa7f1a5a4c12a6b7fc70948060bab163b253b4f015db1f202065030e',
+        '901d29db28324a7a148e2fdf4634734aa0e233a756ee9a04904779b1d85ef8b9'),
+    'data/easy-hindi/manifest.json': (
+        '530b7644fa7f1a5a4c12a6b7fc70948060bab163b253b4f015db1f202065030e',
+        '901d29db28324a7a148e2fdf4634734aa0e233a756ee9a04904779b1d85ef8b9'),
+    'tools/build_easy_hindi.py': (
+        '13e26ec3b77dd4b5c9c98ad13ec952d1f524b4d6e3818d7422b614f3cac696ce',
+        '07322f934caa7a0e51bfc16055bed02f024286e33716424c30eef5ca321a1cfd'),
+}
 
 
 def require(condition, message):
@@ -55,7 +66,14 @@ def rows_by_ref(raw, path):
 def validate_current_file(path, before, current, receipt):
     require(path in FILES, 'Known Para 11 transition path')
     require(sha(before) == receipt['beforeSha256'], 'Original prior-audit input identity: ' + path)
-    require(sha(current) == receipt['afterSha256'], 'Exact Para 11 publication identity: ' + path)
+    expected = receipt['afterSha256']
+    if path in METADATA_FILES:
+        # The reviewed Para 5 successor changes only these shared metadata
+        # inputs. Both ends of each transition are pinned independently.
+        original, successor = PARA5_METADATA[path]
+        require(expected == original, 'Original Para 11 metadata identity: ' + path)
+        expected = successor
+    require(sha(current) == expected, 'Exact Para 11 publication identity: ' + path)
     if path in CONTENT_FILES:
         original, published = rows_by_ref(before, path), rows_by_ref(current, path)
         require(list(original) == list(published), 'Unchanged canonical row order: ' + path)
