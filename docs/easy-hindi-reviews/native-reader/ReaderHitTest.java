@@ -2092,22 +2092,7 @@ public class ReaderHitTest {
 
     @Test public void juzEightToTenRereadSuppliedWordsDoNotSelectArabicNeighbors() throws Exception {
         verifyParaThreeFourNeutralFragment(6, 157, "या यह न कहो", "न");
-        verifyParaThreeFourNeutralFragment(7, 173, "या यह न कहो", "न");
-        verifyParaThreeFourNeutralFragment(7, 179, "दिल हैं, मगर उनसे", "मगर");
-        verifyParaThreeFourNeutralFragment(7, 179, "आँखें हैं, मगर उनसे", "मगर");
-        verifyParaThreeFourNeutralFragment(7, 179, "कान हैं, मगर उनसे", "मगर");
-        verifyParaThreeFourNeutralFragment(7, 200, "सब सुनता और सब जानता", "और");
-        verifyParaThreeFourNeutralFragment(8, 17, "सब सुनता और सब जानता", "और");
-        verifyParaThreeFourNeutralFragment(8, 22, "बहरे और गूँगे", "और");
-        verifyParaThreeFourNeutralFragment(8, 26, "थोड़े और दबे हुए", "और");
-        verifyParaThreeFourNeutralFragment(7, 132, "ले आओ और हम पर", "और");
-        verifyParaThreeFourNeutralFragment(7, 150, "गुस्से और दुख", "और");
-        verifyParaThreeFourNeutralFragment(7, 158, "सीखा और जो अल्लाह", "और");
         verifyParaThreeFourNeutralFragment(7, 73, "छोड़ दो कि अल्लाह", "कि");
-        verifyParaThreeFourNeutralFragment(7, 129, "फिर देखेगा कि तुम", "कि");
-        verifyParaThreeFourNeutralFragment(7, 145, "क़ौम से कहो कि", "कि");
-        // Start after किया so its first syllable cannot match the standalone कि.
-        verifyParaThreeFourNeutralFragment(7, 167, "कि क़यामत के दिन", "कि");
         verifyParaThreeFourNeutralFragment(6, 124, "जानता है कि कहाँ", "कि");
     }
 
@@ -3232,12 +3217,12 @@ public class ReaderHitTest {
                 if (firstJuzOnly || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly
                         || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi) {
                     int collapsedTouches = verifyHindiTouches(linked, body, opening, words, width,
-                            firstJuzOnly || secondJuzOnly || tenthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi, hindiSelection);
+                            firstJuzOnly || secondJuzOnly || ninthJuzOnly || tenthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi, hindiSelection);
                     hindiTouches += collapsedTouches;
                     if (exhaustiveHindi || firstJuzOnly || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly
                             || sixthJuzOnly || seventhJuzOnly || juzEightToTen) {
                         assertEquals("Every Hindi target also works with expanded reading clauses " + ayah.id,
-                                collapsedTouches, verifyHindiTouches(linked, body, opening, words, width, exhaustiveHindi || firstJuzOnly || secondJuzOnly || tenthJuzOnly, true, hindiSelection));
+                                collapsedTouches, verifyHindiTouches(linked, body, opening, words, width, exhaustiveHindi || firstJuzOnly || secondJuzOnly || ninthJuzOnly || tenthJuzOnly, true, hindiSelection));
                     }
                 }
                 TextView note = (TextView) privateField(linked, "note");
@@ -3343,11 +3328,10 @@ public class ReaderHitTest {
         // Juz 8: 6:128 adds one word, three supplied runs become neutral,
         // and five pronoun/postposition splits add five independently owned runs.
         if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5624, hindiTouches);
-        // Five-pass review: Juz 9 removes fourteen supplied connective runs from
-        // linked targets; जिससे and उनमें each split into independent owners (+2).
+        // Para 9 includes the rephrased continuations and separately selectable case markers.
         // Juz 10 removes five supplied runs and adds two pronoun/postposition splits.
         // Other splits at existing spaces preserve the linked word totals.
-        if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5480, hindiTouches);
+        if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5505, hindiTouches);
         if (tenthJuzOnly) assertEquals("Linked Hindi words in the tenth juz", 5369, hindiTouches);
         if (eleventhJuzOnly) assertEquals("Linked Hindi words in the eleventh juz", 5848, hindiTouches);
         if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5850, hindiTouches);
