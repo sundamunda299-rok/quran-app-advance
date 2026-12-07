@@ -190,6 +190,42 @@ A successful structural build is not reported as a touch test, and a test
 derived from loaded mappings is not presented as independent linguistic
 evidence.
 
+### Full-suite compatibility corrections after publication
+
+The first complete GitHub reader run on published head
+`2c55230bd1cc2beae4d7449c7eeeb09d5d473eea`
+([run 47738322321](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47738322321))
+executed **131 methods: 4 failures, 0 errors and 0 skipped**. The offline
+verification and Android packaging/lint job passed. The four reader failures
+exposed older regression expectations that had not followed the manually
+reviewed corrections; they were not accepted as a successful native gate.
+
+Both readers checked the affected Arabic, Hindi, cards and review decisions
+again. The legacy expectations were corrected without changing source content,
+runtime assets, the reader, or the assertion helpers:
+
+- **4:24:** the old exact forward case and adjacent tap/hold test now require
+  all of `जिससे` for بِهِۦ, including its explicit pronoun. Hindi primary taps
+  remain `जिस` → w22 and `से` → w24. The popup must show `जिससे` too.
+- **4:38:** the old w12 note expectation requires the explanation that the
+  explicit pronoun in لَهُ returns to the same relative antecedent.
+- **4:69:** the old w7 forward expectation also includes `जिन` in `जिनमें`,
+  and its note expectation checks that repeated antecedent. These two stale
+  expectations were found by inspecting the remaining cases after the first
+  failure, before rerunning the suite.
+- **5:53:** the old w8/w9 cases now distinguish `पक्की-पक्की` from `कसमें`.
+  The oath verb's genuine shared `कसमें` expectation remains.
+- **5:81:** the old cases separately require w9 `न`, w10 `उन्हें अपने` and
+  `बनाते`, and w11 `साथी`. The negative uses the unambiguous `साथी न` anchor.
+
+The same 131 native methods remain enabled. Exact meaningful-character-set
+equality, precise primary owners, tap/hold states, and card checks remain in
+place. These changes reconcile older tests with the already documented human-
+readable expectations; they do not generate expected owners from production
+mappings. The complete native suite and the offline/Android workflow must run
+again on the resulting commit. Their final results are recorded in
+[PR #131](https://github.com/sundamunda299-rok/quran-app-advance/pull/131).
+
 ## Review limits
 
 This is an AI-assisted content and software review by two independent readers.

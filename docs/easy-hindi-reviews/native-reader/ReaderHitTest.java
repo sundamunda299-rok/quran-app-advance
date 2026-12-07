@@ -1508,7 +1508,8 @@ public class ReaderHitTest {
         theme.reducedEffects = true;
         Ayah ayah = ayah(4, 24);
         List<ContentStore.Word> words = words(ayah);
-        // Independent Arabic/Hindi reading: فَمَا (22) = फिर जिस; بِهِۦ (24) = से.
+        // Independent reading: فَمَا (22) owns फिर/जिस; بِهِۦ (24) owns से and
+        // shares जिस through its explicit pronoun. Hindi primary taps remain distinct.
         // In the Hindi compound जिससे, nearest-caret routing can confuse these neighbors.
         for (int width : new int[] {360, 510}) {
             QuranText arabic = reader(ayah, words, (word, owner) -> fail("Unexpected fallback " + word.id), width);
@@ -1527,8 +1528,9 @@ public class ReaderHitTest {
                 assertNotNull("से selects a word", selected);
                 assertEquals("से keeps its independently identified Arabic word at " + width
                         + " px; expanded=" + expanded, "Q:4:24:W:24", selected.id);
-                assertHindiFragment(linked, hindi, "जिससे तुम शादी", "से");
-                assertTrue("The visible popup for بِهِۦ is से", gloss.getText().toString().endsWith("से"));
+                assertHindiFragment(linked, hindi, "जिससे तुम शादी", "जिससे");
+                assertTrue("The visible popup for بِهِۦ includes its explicit pronoun",
+                        gloss.getText().toString().endsWith("जिससे"));
                 assertEquals("The word's teaching note opens on tap", TextView.VISIBLE,
                         ((TextView) privateField(linked, "note")).getVisibility());
 
@@ -1557,8 +1559,9 @@ public class ReaderHitTest {
                 assertEquals("Holding pins the selection", true, privateField(linked, "pinned"));
                 assertEquals("Holding exposes the details action", TextView.VISIBLE,
                         ((TextView) privateField(linked, "details")).getVisibility());
-                assertHindiFragment(linked, hindi, "जिससे तुम शादी", "से");
-                assertTrue("Holding keeps the visible popup से", gloss.getText().toString().endsWith("से"));
+                assertHindiFragment(linked, hindi, "जिससे तुम शादी", "जिससे");
+                assertTrue("Holding keeps the complete visible popup जिससे",
+                        gloss.getText().toString().endsWith("जिससे"));
             }
             linked.clearSelection();
         }
