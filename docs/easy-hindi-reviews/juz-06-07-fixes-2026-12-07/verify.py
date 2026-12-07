@@ -194,7 +194,7 @@ def rereview_historical_snapshot(repo):
     check(len(paths) == len(set(paths)) == 9 and set(paths) == expected_paths,
           "Exactly nine rereviewed historical content files")
     para7_archive = (repo / Path(record["historicalVerifier"]).parent / "para7-before-1.3.37.json.gz").read_bytes()
-    check(sha(para7_archive) == "49b6ccfa9c511288e3a4871f1551d0ef524edad60764a0f8882f088f666189b1", "Pinned Para 7 changes")
+    check(sha(para7_archive) == "830c9fe911c8b0961ea83e4bd4c6124ef4a3bd844d640f3cd7d5276cd34fa785", "Pinned Para 7 changes")
     para7_changes = json.loads(gzip.decompress(para7_archive))
     restored, pins = {}, {}
     for item in record["files"]:

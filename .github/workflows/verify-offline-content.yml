@@ -105,8 +105,20 @@ jobs:
           work="$RUNNER_TEMP/native-reader"
           python3 tools/build_content.py
           python3 docs/easy-hindi-reviews/native-reader/prepare.py --repo "$PWD" --workdir "$work"
+          # Resolve the API 35 runtime once. A 429 from Maven Central during
+          # Robolectric startup otherwise aborts the suite before the first tap.
+          version=15-robolectric-13954326-i7
+          jar="android-all-instrumented-$version.jar"
+          artifact="org/robolectric/android-all-instrumented/$version/$jar"
+          mkdir -p "$work/sdk"
+          for mirror in https://maven-central.storage-download.googleapis.com/maven2 https://repo.maven.apache.org/maven2; do
+            if curl -fsSL --retry 2 "$mirror/$artifact" -o "$work/sdk/$jar"; then
+              break
+            fi
+          done
+          echo "5fc64ffccf4788154162686b3966ddd63abea8326542c465e2a7f0129fc92770d0e1e8ddcfabd7f1500e491ec02e3b4104b9e51b61fccd9cf08006c9dc02987c  $work/sdk/$jar" | sha512sum -c -
           mvn -B --no-transfer-progress -f "$work/pom.xml" -Daaris.repo="$PWD" \
-            -Dtest=ReaderHitTest test
+            -Drobolectric.dependency.dir="$work/sdk" -Dtest=ReaderHitTest test
 
   verify:
     runs-on: ubuntu-latest
