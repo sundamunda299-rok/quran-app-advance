@@ -151,6 +151,7 @@ jobs:
             ${{ runner.temp }}/native-reader/results/inputs.json
             ${{ runner.temp }}/native-reader/results/batch-*/receipt.json
             ${{ runner.temp }}/native-reader/results/batch-*/maven.log
+            ${{ runner.temp }}/native-reader/results/batch-*/surefire/TEST-*.xml
           if-no-files-found: warn
           retention-days: 14
 

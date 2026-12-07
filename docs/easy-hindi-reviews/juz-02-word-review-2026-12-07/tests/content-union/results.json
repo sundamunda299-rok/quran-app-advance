@@ -1,0 +1,341 @@
+{
+  "scope": "Final exact Para2/Para12 union local content/Hindi/core/Hadith verification",
+  "owner": "review_142_180",
+  "completedAt": "2026-12-07T15:01:19.153801+00:00",
+  "result": "PASS",
+  "originalPara2ReviewBaseline": "97c2e38a67c15c27caac096a4e285f2a966d9a04",
+  "integratedUpstreamCommit": "5f5807178c35c3993d84e15a7fb0d8c7a2488280",
+  "commandsExecuted": 11,
+  "commandsPassed": 11,
+  "commandsFailed": 0,
+  "inputFilesUnchanged": 26,
+  "hadithInputFilesUnchanged": 3,
+  "inputDrift": [],
+  "all111Para2FinalRowsPreservedInAllThreeLayers": true,
+  "allThreeWholePara2FinalFilesPreserved": true,
+  "incomingPara12FilesPreservedExactly": [
+    {
+      "path": "source-vault/easy-hindi/surah-011.json",
+      "incomingSha256": "f32a619e649c997d8fd7f235be59a43529b9a6f50f7ceb8c3b24fa60dc96de3e",
+      "verifiedUnionSha256": "f32a619e649c997d8fd7f235be59a43529b9a6f50f7ceb8c3b24fa60dc96de3e"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-012.json",
+      "incomingSha256": "ee0d452583008109f411a62fddd8dffabbadd89b07dc7c492dd40acbdf2e5179",
+      "verifiedUnionSha256": "ee0d452583008109f411a62fddd8dffabbadd89b07dc7c492dd40acbdf2e5179"
+    },
+    {
+      "path": "data/easy-hindi/011.json",
+      "incomingSha256": "c308d0cd19e83aaa1236540d8c6da6b7869b1102299eec9ffb61ee6faab01858",
+      "verifiedUnionSha256": "c308d0cd19e83aaa1236540d8c6da6b7869b1102299eec9ffb61ee6faab01858"
+    },
+    {
+      "path": "data/easy-hindi/012.json",
+      "incomingSha256": "0e2519c6a868983acba0d6f254a568ea887b47d588647fc9b1d85b319dd4b1f0",
+      "verifiedUnionSha256": "0e2519c6a868983acba0d6f254a568ea887b47d588647fc9b1d85b319dd4b1f0"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/011.json",
+      "incomingSha256": "0ecc237d70890677e35c1e659fe904f12d0a832fbd470f2993f8114565d1434e",
+      "verifiedUnionSha256": "0ecc237d70890677e35c1e659fe904f12d0a832fbd470f2993f8114565d1434e"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/012.json",
+      "incomingSha256": "676da93f4e0a2ff1737295d3c838e68d8644088606b0a6baccccb69de055799c",
+      "verifiedUnionSha256": "676da93f4e0a2ff1737295d3c838e68d8644088606b0a6baccccb69de055799c"
+    }
+  ],
+  "incomingIdentityProofSha256": "bd5cd0470cbab7f0fc628c60e847cfd2cc86b424e58284cfd0c33bf212dd0f86",
+  "checks": {
+    "easyHindiStructural": {
+      "check": "STRUCTURE_ONLY_NOT_SCHOLARLY_APPROVAL",
+      "ayahs": 6229,
+      "expectedAyahs": 6229,
+      "missingAyahs": 0,
+      "clauses": 9396,
+      "groups": 76560,
+      "pendingClauses": 0,
+      "readyForStructuralRelease": true
+    },
+    "easyHindiRegressionTests": 91,
+    "para2": {
+      "ayahs": 111,
+      "arabicWords": 2579,
+      "runtimeClauses": 373,
+      "hindiTargetsPerWidthAndLayout": 5557,
+      "unlinkedHindiLexicalFragments": 0,
+      "literalCases": 110,
+      "reverseCases": 95,
+      "wordCardCases": 40,
+      "distinctReadersPerAyah": 2,
+      "automatedSemanticReadingUsed": false
+    },
+    "retainedPara6OverlayTests": 26,
+    "coreChecks": 163,
+    "sourceGlossMappingTests": 7,
+    "quranCanonicalCoordinates": 6236,
+    "quranConsecutiveAyahTransitions": 6122,
+    "quranRetrievalCases": 15,
+    "absentQueryCases": 20,
+    "hadith": {
+      "arabic_only": true,
+      "core_records": 62169,
+      "hadeethenc_records": 3582,
+      "total_records": 65751,
+      "language_coverage": [
+        "ar"
+      ]
+    },
+    "hadithCollections": 10,
+    "androidCompileSdk": 35,
+    "productionHadithStoreHostRuntime": "PASS"
+  },
+  "limitations": [
+    "Host rejects unshare --net. Local commands are not OS-network-isolated; the GitHub workflow separately enforces network-namespace isolation.",
+    "This content receipt does not claim full native reader UI, Gradle lint, installable APK/AAB or remote CI results. Those gates are separately recorded."
+  ],
+  "priorContentEvidencePreserved": "../content/",
+  "executions": [
+    {
+      "name": "final-build-hadith",
+      "command": [
+        "python3",
+        "tools/build_hadith.py",
+        "--source",
+        "app/build/generated/hadith-source"
+      ],
+      "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance",
+      "startedAt": "2026-12-07T14:58:19.836749+00:00",
+      "finishedAt": "2026-12-07T14:59:14.451066+00:00",
+      "durationSeconds": 54.614,
+      "exitCode": 0,
+      "result": "PASS",
+      "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+      "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+      "osNetworkNamespaceIsolation": false,
+      "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+      "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-build-hadith.log",
+      "logSha256": "9669043f6af8178649a4d2bacad31f71e1b5107f1b1d2bdcb5648f18c63c91fe",
+      "receipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-build-hadith.execution.json",
+      "receiptSha256": "27467e26e471d4bac0732ddab49b0b428fd8b97f31ea6aed305b5d9223284e14"
+    },
+    {
+      "name": "final-core-and-android-compile-check",
+      "command": [
+        "python3",
+        "tools/check.py",
+        "--android-jar",
+        "/workspace/scratch/597186ec4cc3/tooling/android-sdk/platforms/android-35/android.jar",
+        "--aapt2",
+        "/workspace/scratch/597186ec4cc3/tooling/android-sdk/build-tools/35.0.0/aapt2"
+      ],
+      "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance",
+      "startedAt": "2026-12-07T14:59:30.568782+00:00",
+      "finishedAt": "2026-12-07T14:59:58.669156+00:00",
+      "durationSeconds": 28.1,
+      "exitCode": 0,
+      "result": "PASS",
+      "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+      "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+      "osNetworkNamespaceIsolation": false,
+      "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+      "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-core-and-android-compile-check.log",
+      "logSha256": "5a0916a4cd09e414a9b13a8236ef9ebd4456711d12730dd8f2208e9d6947f83d",
+      "receipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-core-and-android-compile-check.execution.json",
+      "receiptSha256": "e1098bcf83c087f5db6dab9a2ff71e463e1995318a28615b265c141c4fda92c3"
+    },
+    {
+      "name": "final-easy-hindi-regressions",
+      "command": [
+        "python3",
+        "tools/test_easy_hindi_validation.py"
+      ],
+      "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance",
+      "startedAt": "2026-12-07T14:58:41.089320+00:00",
+      "finishedAt": "2026-12-07T14:59:03.037924+00:00",
+      "durationSeconds": 21.949,
+      "exitCode": 0,
+      "result": "PASS",
+      "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+      "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+      "osNetworkNamespaceIsolation": false,
+      "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+      "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-easy-hindi-regressions.log",
+      "logSha256": "511d3f5acdef5db0835a1ad62cb83424a224d1bd93909977881c1671833eaf8a",
+      "receipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-easy-hindi-regressions.execution.json",
+      "receiptSha256": "710979bab783c7ac06276abfd47a997692c5a268e2b0a7a48ad91b4edc0969b9"
+    },
+    {
+      "name": "final-hadith-production-runtime",
+      "command": [
+        "python3",
+        "tools/check_hadith_runtime.py",
+        "--dependencies",
+        "/workspace/scratch/597186ec4cc3/tooling/hadith-host-search"
+      ],
+      "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance",
+      "startedAt": "2026-12-07T14:59:30.560869+00:00",
+      "finishedAt": "2026-12-07T14:59:40.667796+00:00",
+      "durationSeconds": 10.107,
+      "exitCode": 0,
+      "result": "PASS",
+      "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+      "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+      "osNetworkNamespaceIsolation": false,
+      "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+      "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-hadith-production-runtime.log",
+      "logSha256": "82dc35a03cd5845fb45095d5768f6ab444b500a348ff05543b53f799e59b6475",
+      "receipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-hadith-production-runtime.execution.json",
+      "receiptSha256": "1217a5a55ed73e5170b516211e7f3220b365b23c2c6f02852fd296282801b4d0"
+    },
+    {
+      "name": "final-hadith-validation",
+      "command": [
+        "python3",
+        "tools/check_hadith.py"
+      ],
+      "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance",
+      "startedAt": "2026-12-07T14:59:30.611613+00:00",
+      "finishedAt": "2026-12-07T15:00:56.937456+00:00",
+      "durationSeconds": 86.326,
+      "exitCode": 0,
+      "result": "PASS",
+      "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+      "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+      "osNetworkNamespaceIsolation": false,
+      "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+      "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-hadith-validation.log",
+      "logSha256": "48a6b4b75f1d5455e040bf80fffb466e9e0d2fcbd78052bf4b761fe163472e50",
+      "receipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-hadith-validation.execution.json",
+      "receiptSha256": "ba81d683019f8ded1f5219376557c2ea89126b08b0e71057389c71207968caf3"
+    },
+    {
+      "name": "final-offline-contract",
+      "command": [
+        "python3",
+        "tools/check_offline_contract.py"
+      ],
+      "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance",
+      "startedAt": "2026-12-07T14:59:30.560157+00:00",
+      "finishedAt": "2026-12-07T14:59:30.680237+00:00",
+      "durationSeconds": 0.12,
+      "exitCode": 0,
+      "result": "PASS",
+      "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+      "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+      "osNetworkNamespaceIsolation": false,
+      "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+      "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-offline-contract.log",
+      "logSha256": "7d7b56333a85b968acd723ed4322944b517ed9f41703f2aa30bd5d2f71b4755b",
+      "receipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-offline-contract.execution.json",
+      "receiptSha256": "3081243512eaa86c83d3a8a9414d5dd43f4d891ed0d5563ec4347f85f244997b"
+    },
+    {
+      "name": "final-para2-verifier",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py"
+      ],
+      "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance",
+      "startedAt": "2026-12-07T14:58:41.110281+00:00",
+      "finishedAt": "2026-12-07T14:58:45.190221+00:00",
+      "durationSeconds": 4.08,
+      "exitCode": 0,
+      "result": "PASS",
+      "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+      "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+      "osNetworkNamespaceIsolation": false,
+      "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+      "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-para2-verifier.log",
+      "logSha256": "13c99b2772f75e630ac526b3ae2aee134d45bb92ab55ec81b41eaf8839ca7b69",
+      "receipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-para2-verifier.execution.json",
+      "receiptSha256": "0dac77052c20452ced119d24ab8dd5fcfcc054113c32c04bef19c1363fb3eb33"
+    },
+    {
+      "name": "final-prepare-hadith-source",
+      "command": [
+        "python3",
+        "tools/prepare_open_hadith_data.py",
+        "--output",
+        "app/build/generated/hadith-source"
+      ],
+      "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance",
+      "startedAt": "2026-12-07T14:58:00.344161+00:00",
+      "finishedAt": "2026-12-07T14:58:13.700252+00:00",
+      "durationSeconds": 13.356,
+      "exitCode": 0,
+      "result": "PASS",
+      "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+      "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+      "osNetworkNamespaceIsolation": false,
+      "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+      "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-prepare-hadith-source.log",
+      "logSha256": "0a497e76ecdf942a668507451c41d8d7f2a21a99f2191ca769c88fd6239f701d",
+      "receipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-prepare-hadith-source.execution.json",
+      "receiptSha256": "5bd4cb65c4d00b16859b6623002a2bba93f2c16653dc8355f19fa24d98ed6fd1"
+    },
+    {
+      "name": "final-retained-para6-7-verifier",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+      ],
+      "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance",
+      "startedAt": "2026-12-07T14:58:59.925537+00:00",
+      "finishedAt": "2026-12-07T14:59:02.510131+00:00",
+      "durationSeconds": 2.585,
+      "exitCode": 0,
+      "result": "PASS",
+      "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+      "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+      "osNetworkNamespaceIsolation": false,
+      "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+      "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-retained-para6-7-verifier.log",
+      "logSha256": "636430d0e8840990c9abe5ce56c5cbd9c56e198755ad334c263ea4457b0d8d1d",
+      "receipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-retained-para6-7-verifier.execution.json",
+      "receiptSha256": "a68f88eb3aa9f3225f8a327dfe126b7a2cd36c0d439e1782179b3b3d7d82184d"
+    },
+    {
+      "name": "final-retained-para6-overlay-regressions",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py"
+      ],
+      "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance",
+      "startedAt": "2026-12-07T14:58:59.924226+00:00",
+      "finishedAt": "2026-12-07T14:59:05.527389+00:00",
+      "durationSeconds": 5.603,
+      "exitCode": 0,
+      "result": "PASS",
+      "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+      "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+      "osNetworkNamespaceIsolation": false,
+      "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+      "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-retained-para6-overlay-regressions.log",
+      "logSha256": "e522aaf28ea2ea977d42537de496c8696b566b6c0121f384f3dadc8a9bf4ff84",
+      "receipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-retained-para6-overlay-regressions.execution.json",
+      "receiptSha256": "6891abe098d187c072724738efb8973d6ae5d591437e02de739fe3b07ceaf1bd"
+    },
+    {
+      "name": "final-validate-easy-hindi",
+      "command": [
+        "python3",
+        "tools/validate_easy_hindi.py"
+      ],
+      "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance",
+      "startedAt": "2026-12-07T14:58:41.105728+00:00",
+      "finishedAt": "2026-12-07T14:58:42.324381+00:00",
+      "durationSeconds": 1.219,
+      "exitCode": 0,
+      "result": "PASS",
+      "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+      "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+      "osNetworkNamespaceIsolation": false,
+      "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+      "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-validate-easy-hindi.log",
+      "logSha256": "6a91d2ca6b68536e55e6ad7c1abd5518ad9533defc4c5d9bee0ed9c49ade4769",
+      "receipt": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content-union/final-validate-easy-hindi.execution.json",
+      "receiptSha256": "7430104d45a984a7e6e181902d372aaa313848139bde0689f3720b9145382a7e"
+    }
+  ]
+}

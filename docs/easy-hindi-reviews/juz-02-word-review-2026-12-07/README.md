@@ -121,8 +121,18 @@ covers 65,751 records in ten collections. Its pinned inputs did not change durin
 execution. The independent review-gate harness passes **11 controls**, including
 **nine deliberately corrupted inputs rejected**.
 
-The combined content checks are repeated after integrating Para 12. The full
-native run and Android gates use the final combined code while the pull request
+The [combined content record](tests/content-union/results.json) repeats all
+**11 commands successfully** after integrating Para 12, with all 26 frozen inputs
+and three Hadith identities unchanged. The
+[local Android record](tests/android-final/results.json) passes all four phases:
+debug APK, release APK, core/app lint and release AAB. Lint reports **zero errors**;
+core has zero warnings and each app variant has 45 existing warnings. Every
+warning's source/config file is unchanged from the original baseline. The
+[package asset check](tests/android-final/asset-and-lint-verification.json)
+verifies 122 exact frozen assets in each of the three APK/AAB outputs, including
+all reviewed Hindi data, content databases, manifests and the Arabic font.
+
+The full native run and Android gates use the final combined code while the pull request
 workflow runs independently on its exact commit. Android gates include
 debug/release packaging, the release bundle and lint. Completed native batch XML,
 logs, aggregate results and input hashes are published in the workflow's
