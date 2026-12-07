@@ -1,14 +1,24 @@
 # पारा 3: अरबी–हिंदी शब्द, तर्जुमा और टैप की गहरी जाँच
 
-**समीक्षा: 7 दिसंबर 2026 · हिंदी संस्करण: 1.3.42**
+**समीक्षा: 7 दिसंबर 2026 · समेकित हिंदी संस्करण: 1.3.43**
 
 पारा 3 की सभी 126 आयतों को मूल अरबी के साथ शब्द-दर-शब्द पढ़कर आसान हिंदी, शब्दों के अर्थ, उनके आपसी लिंक और वाक्य के जुड़ाव की समीक्षा की गई। सुधारों के बाद हर अर्थपूर्ण हिंदी हिस्से का अरबी लक्ष्य है। अलग किए जा सकने वाले शब्दों के हाइलाइट अलग किए गए हैं; बचे हुए वास्तविक मुहावरों में भी हर अरबी शब्द अपना मूल अर्थ, संदर्भ वाला अर्थ और नोट दिखाता है।
 
-अंतिम **18 केंद्रित native reader टेस्ट पास** हैं। सभी हिंदी डेटा जाँच और नीचे दर्ज स्थानीय जाँच भी पास हैं। **पूरे 147-method native suite, Android debug/release Lint और APK/AAB build के GitHub merge gates इस रिपोर्ट को लिखते समय लंबित हैं।** उनकी अंतिम स्थिति संबंधित PR और GitHub Actions run में दर्ज होगी; इस रिपोर्ट में उन्हें पास नहीं गिना गया है।
+मूल पारा 3 समीक्षा के **18 केंद्रित native reader टेस्ट और पूरे 147-method CI suite पास** हुए। उसी CI में Android Lint और APK/AAB builds भी पास हुए। इसके बाद `main` पर आई पारा 4 की समीक्षा को समेकित किया गया है। **नए संयुक्त 150-method native suite और उसके Android build/Lint merge gates इस रिपोर्ट को लिखते समय लंबित हैं।** नीचे पुराने सत्यापित परिणाम और नए समेकन की स्थिति अलग दर्ज हैं।
+
+## अंतिम पारा 3 + पारा 4 समेकन: संस्करण 1.3.43
+
+पारा 3 के reviewed head `9380392f3b253c67fa765c7de4f06bd29896fbdf` पर [CI run 47837544054](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47837544054) सफल रहा। उसके [reader job 146692360247](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47837544054/job/146692360247) ने सभी **147 native methods** पास किए। [verify job 146692360752](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47837544054/job/146692360752) में offline/content gates, Android debug/release Lint, debug/release APK और release AAB पास हुए। [पुराने CI का रिकॉर्ड](prior-ci-147.json) इसी head का प्रमाण है।
+
+इस बीच पारा 4 का PR #141 `main` में आया और upstream head `97c2e38a67c15c27caac096a4e285f2a966d9a04` हुआ। साझा सूरह 003 में दोनों बदलाव अलग आयतों पर हैं: **3:1–92 पारा 3 के reviewed parent से, और 3:93–200 पारा 4 वाले upstream से** लिए गए। पारा 3 के सभी 126 रिकॉर्ड अपने parent से और उसके बाहर की सभी आयतें नए upstream से सुरक्षित हैं। [प्रति-आयत समेकन प्रमाण](para3-para4-integration.json) source, runtime और export की तुलना दर्ज करता है। इस समेकन में कोई नया अर्थ-संशोधन या नया semantic reading credit नहीं जोड़ा गया है।
+
+दोनों parents के reader tests का पूरा संघ अब **150 methods** है। दोनों की audit history और मूल receipts सुरक्षित हैं। [स्वतंत्र integration review](integration-review.md) में पुराने hash gates, metadata और workflow की जाँच दर्ज है। संयुक्त **27-method केंद्रित run चार सीमित JVM batches में पास हुआ**: शून्य failures/errors/skips, exact coverage और सभी **211 input hashes अपरिवर्तित**, कुल 114.165 सेकंड। उसके [verification record](integration-native-verification.json), [input hashes](integration-native-inputs.json) और [JUnit परिणाम](integration-native-results.xml) अलग रखे गए हैं। दोनों पारों के पूरे traversal ने दोनों चौड़ाइयों और layouts पर काम किया। नए डेटा पर [स्थानीय हिंदी/static/core checks](integration-local-verification.json) भी पास हैं। पूरे 150-method CI का परिणाम अभी लंबित है।
+
+मूल [scope record](scope-verification.json), [18-method native receipt](native-verification.json) और [स्थानीय जाँचों की receipts](local-verification.json) `9380392` तक पहुँची पारा 3 समीक्षा के ऐतिहासिक प्रमाण हैं। उन्हें नया समेकित run दिखाने के लिए बदला नहीं गया है। अंतिम merge का आधार नए संयुक्त head का सफल CI होगा।
 
 ## दायरा और बदलाव
 
-यह काम नवीनतम `main` के `878b7fbebbe5abc16e3e1d6bdad67063db713a90` पर समेकित है। उसमें पारा 6 का संस्करण 1.3.41 पहले से शामिल है। शुरुआती पढ़ाई का आधार `1fd54220d61528a19deeebfad944b6c0b635468e` था; अंतिम सीमा और बदलावों की तुलना समेकित `878b7fb` से की गई है। [दायरा और प्रति-आयत hashes](scope-verification.json) तथा [बदलावों का विवरण](change-log.json) इन संख्याओं का आधार हैं।
+मूल पारा 3 audit उस समय के `main` के `878b7fbebbe5abc16e3e1d6bdad67063db713a90` पर समेकित था। उसमें पारा 6 का संस्करण 1.3.41 पहले से शामिल था। शुरुआती पढ़ाई का आधार `1fd54220d61528a19deeebfad944b6c0b635468e` था; पारा 3 के अपने बदलावों की तुलना `878b7fb` से की गई है। [दायरा और प्रति-आयत hashes](scope-verification.json) तथा [बदलावों का विवरण](change-log.json) नीचे की संख्याओं का आधार हैं। संस्करण 1.3.43 के समेकन में ये reviewed पारा 3 रिकॉर्ड और सभी संख्याएँ अपरिवर्तित हैं।
 
 | जाँच या बदलाव | अंतिम संख्या |
 | --- | ---: |
@@ -22,9 +32,9 @@
 | साझा phrase groups | 74 से घटकर 14 |
 | बचे हुए groups के सदस्य | 28; सभी के अपने base/context/note |
 | बिना लिंक के अर्थपूर्ण हिंदी हिस्से | 22 हिस्से, जिनमें 31 शब्द थे → 0 |
-| पारा 3 के बाहर बदले हुए आयत रिकॉर्ड | 0 |
+| इस पारा 3 समीक्षा द्वारा उसके बाहर बदले हुए आयत रिकॉर्ड | 0 |
 
-मूल अरबी और संग्रहित संदर्भ अनुवाद बदले नहीं गए। पारा 3 के बाहर स्रोत, runtime और export की आयतों का canonical JSON आधार commit के समान है। यहाँ canonical JSON तुलना का अर्थ है कि एक समान serialization में रिकॉर्ड के bytes समान हैं; पूरी फ़ाइल की formatting या संस्करण metadata को आयत के अर्थ में बदलाव नहीं माना गया है।
+मूल अरबी और संग्रहित संदर्भ अनुवाद बदले नहीं गए। मूल पारा 3 समीक्षा में उसके बाहर की आयतें `878b7fb` के समान थीं; अंतिम समेकन में बाहर की आयतें नए upstream `97c2e38` के समान हैं, जिससे उसकी पारा 4 समीक्षा भी सुरक्षित है। यहाँ canonical JSON तुलना का अर्थ है कि एक समान serialization में रिकॉर्ड के bytes समान हैं; पूरी फ़ाइल की formatting या संस्करण metadata को आयत के अर्थ में बदलाव नहीं माना गया है।
 
 ## पढ़ने और समीक्षा का तरीका
 
@@ -62,7 +72,7 @@ Clause notes में, अन्य संबंधित स्थानों
 
 ## 360 px और 510 px पर जाँच का प्रमाण
 
-अंतिम केंद्रित run में production reader classes, packaged हिंदी assets, bundled Arabic font और **Android API 35 के Robolectric native graphics** इस्तेमाल हुए। वास्तविक Android `MotionEvent` से taps और holds भेजे गए। दोनों चौड़ाइयों में सामान्य paragraph और खुले हुए clause layout जाँचे गए। यह physical Android device पर किया गया परीक्षण नहीं है।
+मूल पारा 3 समीक्षा के केंद्रित run में production reader classes, packaged हिंदी assets, bundled Arabic font और **Android API 35 के Robolectric native graphics** इस्तेमाल हुए। वास्तविक Android `MotionEvent` से taps और holds भेजे गए। दोनों चौड़ाइयों में सामान्य paragraph और खुले हुए clause layout जाँचे गए। यह physical Android device पर किया गया परीक्षण नहीं है।
 
 प्रत्येक चौड़ाई पर पूरा पारा, 2,622 मूल शब्द, चार opening words और **5,757 हिंदी lexical targets** traversal में आते हैं। छोटे शब्दों के अलावा शब्द के भीतर अलग मालिक वाले हिस्सों को भी जाँचा जाता है। हर reverse gesture को नया और सही callback देना होता है; पहले से चुना हुआ शब्द परीक्षण को अपने आप पास नहीं कर सकता।
 
@@ -77,9 +87,11 @@ Clause notes में, अन्य संबंधित स्थानों
 
 ये अपेक्षाएँ पढ़ाई से लिखी गई हैं; production ownership arrays से अपेक्षित उत्तर निकालकर उन्हीं से तुलना नहीं की गई। Reverse examples से दोनों layouts को मिलाकर **प्रति चौड़ाई 728 fresh taps/holds** होते हैं। दोहराए हुए “के” या “न” के लिए छोटे, एकमात्र स्थान बताने वाले anchors रखे गए हैं ताकि test ग़लत occurrence न चुन ले।
 
-[Native verification record](native-verification.json), [208 input hashes](native-inputs.json) और [मूल JUnit XML](native-results.xml) अंतिम run का प्रमाण हैं। अंतिम **18 methods, 44.326 सेकंड, शून्य failures/errors/skips** दर्ज हैं। run के शुरू और अंत के सभी 208 inputs के hashes समान रहे।
+[Native verification record](native-verification.json), [208 input hashes](native-inputs.json) और [मूल JUnit XML](native-results.xml) मूल पारा 3 run का प्रमाण हैं। उसमें **18 methods, 44.326 सेकंड, शून्य failures/errors/skips** दर्ज हैं। run के शुरू और अंत के सभी 208 inputs के hashes समान रहे। ये मूल receipts सुरक्षित हैं; नए समेकन की receipts ऊपर अलग दी गई हैं।
 
-## सत्यापन की स्थिति
+## मूल समीक्षा और समेकन की सत्यापन स्थिति
+
+नीचे स्थानीय pass संख्याएँ मूल समीक्षा की सुरक्षित receipts से हैं। नए संयुक्त head के परिणाम उसके अलग integration records और CI में दर्ज होंगे।
 
 | जाँच | इस रिपोर्ट के समय परिणाम |
 | --- | --- |
@@ -89,10 +101,14 @@ Clause notes में, अन्य संबंधित स्थानों
 | bounded native runner के self-tests | 21 पास |
 | नया पारा 3 static gate | पास: पूरा 6,236-आयत pack, 126 आयतें, exact counts, मूल अरबी, शब्दार्थ, लिंक और singleton runtime/export context parity |
 | पूर्ण JDK 17 के साथ `tools/check.py` | पास: 163 core checks, 31,180 संग्रहित translations तथा reference/corpus/audio जाँच |
-| अंतिम केंद्रित API 35 native run | 18/18 पास; दोनों चौड़ाइयाँ और दोनों layouts |
-| पूरा retained native suite | **147 methods: GitHub merge gate लंबित** |
-| Android debug/release Lint | **GitHub merge gate लंबित** |
-| Debug APK, release APK और release AAB | **GitHub merge gate लंबित** |
+| मूल केंद्रित API 35 native run | 18/18 पास; दोनों चौड़ाइयाँ और दोनों layouts |
+| मूल reviewed head `9380392` का पूरा native suite | **147/147 पास**, CI run 47837544054 |
+| मूल reviewed head का Android debug/release Lint | **पास**, उसी CI verify job में |
+| मूल reviewed head के debug APK, release APK और release AAB | **पास**, उसी CI verify job में |
+| नए समेकन का केंद्रित native run | **27/27 पास; चार fresh JVM batches, दोनों पारों का पूरा traversal, 211 स्थिर input hashes** |
+| नया संयुक्त retained native suite | **150 methods: GitHub merge gate लंबित** |
+| नए संयुक्त head के Android Lint और APK/AAB builds | **GitHub merge gates लंबित** |
+| समेकन में पुराने Para 6/7 identity gates | अपरिवर्तित verifier पास; 26 overlay regression tests पास |
 
 नया [verify.py](verify.py) केवल इस पारे की गिनती नहीं देखता। वह पूरा हिंदी runtime pack validate करता है और पारा 3 के source/export/runtime में अरबी क्रम, हर अर्थपूर्ण हिंदी हिस्से का लिंक, retained group के individual cards तथा singleton popup में दिखने वाले context की बराबरी भी जाँचता है। इसलिए export में सही दिखने पर भी reader में पुराना context रह जाना अब छिप नहीं सकता।
 
@@ -156,8 +172,11 @@ python3 docs/easy-hindi-reviews/native-reader/run_all.py \
 - [बक़रा की सभी आयतों का reading ledger](baqarah-reading-ledger.json) और [आले इमरान का reading ledger](imran-reading-ledger.json)।
 - [बक़रा के बदलावों की स्वतंत्र समीक्षा](baqarah-independent-review.json) और [आले इमरान के बदलावों की स्वतंत्र समीक्षा](imran-independent-review.json)।
 - [बदले हुए fields, कारण और पहले/बाद के hashes](change-log.json)।
-- [अंतिम सीमा, counts और source/runtime/export hashes](scope-verification.json)।
-- [अंतिम केंद्रित native run](native-verification.json), [उसके inputs](native-inputs.json) और [JUnit परिणाम](native-results.xml)।
-- [स्थानीय build, हिंदी, मुख्य ऐप और पुराने audit checks की execution receipts](local-verification.json)।
+- [मूल समीक्षा की सीमा, counts और source/runtime/export hashes](scope-verification.json)।
+- [मूल 18-method केंद्रित native run](native-verification.json), [उसके inputs](native-inputs.json) और [JUnit परिणाम](native-results.xml)।
+- [मूल स्थानीय build, हिंदी, मुख्य ऐप और पुराने audit checks की execution receipts](local-verification.json)।
+- [मूल head पर सफल 147-method CI](prior-ci-147.json)।
+- [पारा 3 + पारा 4 समेकन का प्रति-आयत प्रमाण](para3-para4-integration.json) और [स्वतंत्र integration review](integration-review.md)।
+- [नए केंद्रित integration run](integration-native-verification.json), [उसके inputs](integration-native-inputs.json) और [JUnit परिणाम](integration-native-results.xml)।
 
 ये रिकॉर्ड इस संस्करण में वास्तव में पढ़े गए दायरे, किए गए सुधार और चलाए गए tests को अलग-अलग पहचानने देते हैं। पूरे CI merge gates का अंतिम निष्कर्ष उसी commit के PR/Actions परिणाम से लिया जाना चाहिए।

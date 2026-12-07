@@ -1,0 +1,23 @@
+{
+  "recordedUtc": "2026-12-07T13:02:23.919316+00:00",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "executables": {
+    "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "java": "/usr/bin/java",
+    "javac": null,
+    "mvn": null,
+    "gradle": null,
+    "adb": null,
+    "emulator": null
+  },
+  "javaVersion": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+  "localAndroidSimulationExecuted": false,
+  "localAndroidPackagingExecuted": false,
+  "verificationRoute": "The repository GitHub Actions workflow Verify offline content will execute the complete API 35 Robolectric native reader suite, offline Hindi/content checks, debug/release APK, release AAB, and core/app lint on the exact pull request head.",
+  "simulationDefinition": "Robolectric native graphics with sdk=35, production reader Java, real MotionEvent taps/holds, bundled AmiriQuran.ttf, and widths of 360 and 510 pixels. No physical device or Android Virtual Device execution is claimed.",
+  "harnessChanges": [
+    "Before each test, assert RuntimeEnvironment.getApiLevel() and android.os.Build.VERSION.SDK_INT are 35.",
+    "For every Para 4 Arabic word, require visible Hindi coverage, individual base/context/teaching note, and exact selection after a different word is already selected.",
+    "Retain collapsed and expanded paragraph Hindi reverse-tap coverage and all prior tests."
+  ]
+}

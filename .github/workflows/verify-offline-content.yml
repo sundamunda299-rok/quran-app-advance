@@ -19,6 +19,7 @@ on:
       - 'docs/easy-hindi-reviews/native-reader/**'
       - 'docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/**'
+      - 'docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/**'
@@ -58,6 +59,7 @@ on:
       - 'docs/easy-hindi-reviews/native-reader/**'
       - 'docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/**'
+      - 'docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/**'
@@ -150,6 +152,7 @@ jobs:
             ${{ runner.temp }}/native-reader/results/results.json
             ${{ runner.temp }}/native-reader/results/inputs.json
             ${{ runner.temp }}/native-reader/results/batch-*/receipt.json
+            ${{ runner.temp }}/native-reader/results/batch-*/maven.log
           if-no-files-found: warn
           retention-days: 14
 
@@ -180,17 +183,29 @@ jobs:
           lock = json.loads(Path('tools/host-search/dependencies.json').read_text())
           import time
           for artifact in lock['artifacts']:
+              # Reuse the reader job's Maven mirror when Central throttles a
+              # hosted-runner address. The pinned SHA-256 still authenticates
+              # the exact bytes before they enter the offline test namespace.
+              central = 'https://repo.maven.apache.org/maven2/'
+              urls = [artifact['url']]
+              if artifact['url'].startswith(central):
+                  urls.insert(0, 'https://maven-central.storage-download.googleapis.com/maven2/'
+                              + artifact['url'][len(central):])
               last = None
+              data = None
               for attempt in range(4):
-                  try:
-                      with urlopen(artifact['url'], timeout=60) as response:
-                          data = response.read()
+                  for url in urls:
+                      try:
+                          with urlopen(url, timeout=60) as response:
+                              data = response.read()
+                          break
+                      except Exception as exc:
+                          last = exc
+                  if data is not None:
                       break
-                  except Exception as exc:
-                      last = exc
-                      if attempt == 3:
-                          raise
-                      time.sleep(2 ** attempt)
+                  if attempt == 3:
+                      raise last
+                  time.sleep(2 ** attempt)
               if hashlib.sha256(data).hexdigest() != artifact['sha256']:
                   raise SystemExit('Host dependency checksum mismatch: ' + artifact['file'])
               (target / artifact['file']).write_bytes(data)

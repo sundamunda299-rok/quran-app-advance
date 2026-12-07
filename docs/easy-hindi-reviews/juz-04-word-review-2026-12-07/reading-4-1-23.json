@@ -1,0 +1,583 @@
+{
+  "reviewer": "arabic_reference AI reviewer",
+  "date": "2026-12-07",
+  "scope": "An-Nisa 4:1–23, inside Para 4",
+  "status": "Manual full initial reading and own post-edit reread complete; root separately confirmed full independent final 4:1–23 review with no semantic blockers. Native/build gates are owned by integrating agents and not claimed here. Later Arabic-script typos in4:3 word24 and4:23 word42 notes manually reread and accepted; hashes refreshed without claiming a new complete reading.",
+  "method": "Programs only displayed original source/expanded rows and applied explicitly authored edits; no automated translation or semantic approval script was used. Structural reconstruction checks are separate from language review.",
+  "baselineCommit": "1fd5422",
+  "bodyWordsReviewed": 602,
+  "sourceRowsChanged": 22,
+  "mainParagraphsChanged": [
+    "4:3",
+    "4:4",
+    "4:11",
+    "4:12",
+    "4:17",
+    "4:18",
+    "4:19"
+  ],
+  "phraseGroupsBefore": 44,
+  "phraseGroupsAfter": 12,
+  "references": [
+    "https://corpus.quran.com/wordbyword.jsp?chapter=4&verse=1",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=4&verse=3",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=4&verse=6",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=4&verse=11",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=4&verse=12",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=4&verse=19",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=4&verse=23",
+    "https://quran.com/an-nisa/11/tafsirs/en-tafisr-ibn-kathir",
+    "https://quran.com/an-nisa/17/tafsirs/en-tafisr-ibn-kathir",
+    "https://quran.com/an-nisa/23/tafsirs/en-tafisr-ibn-kathir"
+  ],
+  "preserved": "Canonical Arabic and archived reference editions were not edited. Source ayahs 4:24–176 compare equal to baseline.",
+  "checksPerformed": [
+    "Each source clause reconstructs exactly from its Hindi segments.",
+    "Each full paragraph reconstructs exactly from its authored clauses.",
+    "Every retained phrase-group member has explicit baseMeaning, contextMeaning and teacherNote.",
+    "No source ayah beyond 4:23 was altered.",
+    "Complete 176-row Surah4 source gate passed.",
+    "Complete 176-row Surah4 refine/enrich/expanded/runtime construction checked in memory.",
+    "89-test Hindi validation suite executed before asset regeneration: 84 passed; four expected stale-export failures require root rebuild; one equivalent lexical mismatch fixed by restoring थोड़ा हो. Full rerun after rebuild belongs to root."
+  ],
+  "perAyah": [
+    {
+      "ref": "4:1",
+      "bodyWordCount": 28,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 28 Arabic body words. Split relative / mutual asking / invoking God's name at words 20–22. Explain arham kinship idiom and repeated fear/avoid verb. Main paragraph retained."
+      ],
+      "beforeRowSha256": "e38c48632a86097cdfa6dbc0df78a15cae35bc887be2ecb3b6aeb185102797b7",
+      "afterRowSha256": "50c7cfd60e86fdc992592fc71f17e2ba18db4bcd447eae4ac8ab26e38130dd5d",
+      "wordMeaningPositionsChanged": [
+        20,
+        21,
+        22,
+        18,
+        23
+      ]
+    },
+    {
+      "ref": "4:2",
+      "bodyWordCount": 16,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 16 words. Retain correct orphan-property prohibition; separate literal bad/good from context-supplied possessors. Explain eating-property and ila as joining one estate with another."
+      ],
+      "beforeRowSha256": "c52a8f4e8df220b47c98a3d377cbfcb0fc1677b8ad7d35f78dcbde93a3672149",
+      "afterRowSha256": "97fe191b8f05d8cdf08693ba81c1e91ab82dd68f49b6dacd05949bca1b1aba46",
+      "wordMeaningPositionsChanged": [
+        6,
+        7,
+        9,
+        11
+      ]
+    },
+    {
+      "ref": "4:3",
+      "bodyWordCount": 28,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": true,
+      "findings": [
+        "Read all 28 words and both conditional results. Explain 2/3/4 alternatives and historical right-hand ownership idiom with independent member meanings; split negation/inequity. Change तक रहो to तक सीमित रहो for natural Hindi."
+      ],
+      "beforeRowSha256": "c4d0acaea60c443d272831cf3c544f25e13fbd07357eebf88bbed0f9512ea349",
+      "afterRowSha256": "8a24985221f39d8505d314e3f19ac5f7753dda9eace4fce29a1f93fe5e39d07c",
+      "wordMeaningPositionsChanged": [
+        13,
+        14,
+        15,
+        22,
+        23,
+        24,
+        27,
+        28
+      ],
+      "finalNoteTypoReread": "After initial d7a07df freeze, manually reread word24 teacherNote with correct Arabic مَلَكَتْ. Main Hindi, base/context meanings, links and owners unchanged; accepted."
+    },
+    {
+      "ref": "4:4",
+      "bodyWordCount": 14,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": true,
+      "findings": [
+        "Read all 14 words. Split some / of it; give an a precise shared relinquishing realization; retain voluntary consent. Final natural Hindi uses ख़ुशी से, बेफ़िक्री से, with each adverb owning its own instrumental ending and no supplied conjunction."
+      ],
+      "beforeRowSha256": "6e6f75ba892eafd9c904d54d84f5a2641bc13523b595d4e10eac2b794405a244",
+      "afterRowSha256": "37006cda0ee611fe6f3370eb20e1dfd921b13081a53a9b498657ece7dfc22521",
+      "wordMeaningPositionsChanged": [
+        14,
+        4,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "ref": "4:5",
+      "bodyWordCount": 16,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 16 words. Preserve correctly shared recipient and auxiliary for feeding/clothing; refine individual provision, clothing and wealth-reference meanings."
+      ],
+      "beforeRowSha256": "30301867849e029c58af00754499b72e9bd95fee13cb157721125aa7cf489709",
+      "afterRowSha256": "46bf40e90db8f90b71b46b91f011e370b34179d7207b69657208d3fd4d949f4a",
+      "wordMeaningPositionsChanged": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "ref": "4:6",
+      "bodyWordCount": 37,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 37 words. Preserve until/when phrase with member meanings; separate growing-up clause and witnessing clause, explain maturity condition and emphatic bi in Allah suffices."
+      ],
+      "beforeRowSha256": "c833d978ac7331d2119add7931658f5f68871ca4ab3807accd191027c93ef62d",
+      "afterRowSha256": "34e1963fa6dd84b6705cc5b2dcb16cbddfc7c9a5fc3a502fed098e1f5d8ff686",
+      "wordMeaningPositionsChanged": [
+        3,
+        4,
+        6,
+        18,
+        19,
+        33,
+        34,
+        36
+      ]
+    },
+    {
+      "ref": "4:7",
+      "bodyWordCount": 19,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 19 words. Separate little amount from estate reference; relative and resumptive pronoun share माल, explained in notes. Fractions not involved in this verse."
+      ],
+      "beforeRowSha256": "553e7b38fe390f8d35a41902334161f030956d266f29ceaff83abd2454bd4e48",
+      "afterRowSha256": "94555c0a71df66436d36b2f761998244f08b488e3af3ac9b5167746fb5599b5c",
+      "wordMeaningPositionsChanged": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "ref": "4:8",
+      "bodyWordCount": 13,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 13 words. Retain single Hindi रिश्तेदार for ulu l-qurba; give वाले and नज़दीकी रिश्ता distinct meanings/notes. Remaining word meanings retained."
+      ],
+      "beforeRowSha256": "3de6bafe14964b1ccdb17a3b15702dfe1ac661f4d83e9af5b6376d7ebc4f1e4b",
+      "afterRowSha256": "b5e2c8341170745bd36aba4083a2401836b7a1bc077bf26842aa2eaba5c73120",
+      "wordMeaningPositionsChanged": [
+        4,
+        5
+      ]
+    },
+    {
+      "ref": "4:9",
+      "bodyWordCount": 15,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 15 words. Route supplied conditional result तो to لو; retain behind-construction with independent min/khalf meanings."
+      ],
+      "beforeRowSha256": "6ca30fce79ee378aa62eb7fbbdb540177edcfbce9d1e0c2fe07ef220593588ff",
+      "afterRowSha256": "405326bd740463258e3d130a157d482072af07dc62b0a0f5679a47f10eaefaa4",
+      "wordMeaningPositionsChanged": [
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "ref": "4:10",
+      "bodyWordCount": 13,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 13 words. Retain strong image of eating orphan wealth as fire; correct literal base of second يأكلون from filling to eating and explain contextual image."
+      ],
+      "beforeRowSha256": "d66e22511c2b4bda9fa764eebd4ed818e3f13e4fa6fdbf8ede06c1482eb360a4",
+      "afterRowSha256": "10cf853b0fb03550b540e043bbd9a0e25b0aa8208b2fcbdb24a5e8178865423e",
+      "wordMeaningPositionsChanged": [
+        8
+      ]
+    },
+    {
+      "ref": "4:11",
+      "bodyWordCount": 71,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": true,
+      "findings": [
+        "Read all 71 words, all fractions and conditional clauses. Preserve accepted two-or-more-daughters interpretation, make fawqa versus two explicit, split estate/leave and each/one, share will pronoun with will noun, preserve all other numerical conditions."
+      ],
+      "beforeRowSha256": "ebcb26a8c188c1c3ea0798fcde28e2dcb7a66700ac1f6a1500d2453dc1be60db",
+      "afterRowSha256": "1b1abfc80e7e561b8ff860d5df9422c3ab34533ac978b8fdcf859de3379b064e",
+      "wordMeaningPositionsChanged": [
+        12,
+        13,
+        16,
+        17,
+        28,
+        29,
+        24,
+        25,
+        49,
+        50,
+        52,
+        53,
+        5,
+        11,
+        33,
+        38
+      ]
+    },
+    {
+      "ref": "4:12",
+      "bodyWordCount": 88,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": true,
+      "findings": [
+        "Read all 88 words, genders, estate conditions and fractions. Preserve kalala/no-father and maternal-sibling reading. Separate conditionals, leaving/estate, each/one, comparison and non-harm. Clarify passive yusa and referential will pronouns; retain genuine min ba'di groups with separate meanings."
+      ],
+      "beforeRowSha256": "534014c28df252279f82610e8107523abb8e1191f93babd5bdd7148ae403ab36",
+      "afterRowSha256": "7f9e2606c999eef2ad357a303a31e9f24d0daf970fa4baf8ca1af317fe7814a2",
+      "wordMeaningPositionsChanged": [
+        1,
+        6,
+        26,
+        30,
+        17,
+        18,
+        28,
+        29,
+        41,
+        42,
+        22,
+        23,
+        46,
+        47,
+        77,
+        78,
+        19,
+        20,
+        43,
+        44,
+        74,
+        75,
+        61,
+        62,
+        68,
+        69,
+        81,
+        82
+      ]
+    },
+    {
+      "ref": "4:13",
+      "bodyWordCount": 18,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 18 words. Inferred subject Allah in yudkhilhu clearly distinguished from lexical base. Shared obedience case marker, paradise description and outcome retained."
+      ],
+      "beforeRowSha256": "387110f4b94fe65c9737d25f1346aff2abf40aa33d113f0ab93dcc69848502f9",
+      "afterRowSha256": "d2eac33a62cfde20f061ffb5c0fcab6301ed5aa5cab3b8c714aac30e9eb5d8d0",
+      "wordMeaningPositionsChanged": [
+        8
+      ]
+    },
+    {
+      "ref": "4:14",
+      "bodyWordCount": 13,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 13 words. Clarify lexical versus supplied subject in yudkhilhu; keep fire in its own word. Existing conjunction/case ownership and conditional punishment retained."
+      ],
+      "beforeRowSha256": "10a2d3ca7f2292d63180d76f3e24f9eb3398dab20d0d8c667374eee38a6b40ae",
+      "afterRowSha256": "a48fa40ffd8d287a03a8f05fec9f70ee9430330e030a86c168359a2bab2c6ea3",
+      "wordMeaningPositionsChanged": [
+        7
+      ]
+    },
+    {
+      "ref": "4:15",
+      "bodyWordCount": 22,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": false,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 22 words. No new defect found: four witnesses, testimony condition, confinement until death or another way, pronouns and all separate links retained unchanged."
+      ],
+      "beforeRowSha256": "f7747b17f1f5569f7ef2053c9c268f83eaa2cb4c2047e56c778440a5c61d66af",
+      "afterRowSha256": "f7747b17f1f5569f7ef2053c9c268f83eaa2cb4c2047e56c778440a5c61d66af",
+      "wordMeaningPositionsChanged": []
+    },
+    {
+      "ref": "4:16",
+      "bodyWordCount": 14,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 14 words. Explain dual verb/pronoun forms, preceding-verse bad-act pronoun, and refrain/leave-them idiom following repentance plus reform."
+      ],
+      "beforeRowSha256": "7daca9859faae0323db2253c777cc72caa53c6a7ac76e30762558d67badc6b82",
+      "afterRowSha256": "d98a3b18031e8c3744e6b4ac16cd53c3a0353e59c505adb2730d52b1511d2760",
+      "wordMeaningPositionsChanged": [
+        2,
+        4,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "ref": "4:17",
+      "bodyWordCount": 20,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": true,
+      "findings": [
+        "Read all 20 words. Explain jahalah without limiting it to accidental sins, individual min/qarib meanings and continuity into 4:18. Main paragraph retained."
+      ],
+      "beforeRowSha256": "c82f3f0a1d89999daaf992e774a6a390bb8c38a4b04815ce3c7e2055977ce579",
+      "afterRowSha256": "ca6d58b10471c96be6582694f3d6162092cb04275f6142d13341c5d14d8c067d",
+      "wordMeaningPositionsChanged": [
+        8,
+        11,
+        12
+      ]
+    },
+    {
+      "ref": "4:18",
+      "bodyWordCount": 24,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": true,
+      "findings": [
+        "Read all 24 words. Split until/when and state/disbelief; restore inni emphasis as सचमुच while preserving shared first-person pronoun."
+      ],
+      "beforeRowSha256": "2e01d854762f3812f0cba5dc4416a57d8518038a4a2b3e4e1539e5c4c74e18d0",
+      "afterRowSha256": "19c2f113780e7d19ee2608fdcf6d03fb84868cd66b7408a8868ab584d181589b",
+      "wordMeaningPositionsChanged": [
+        18,
+        19,
+        12
+      ]
+    },
+    {
+      "ref": "4:19",
+      "bodyWordCount": 34,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": true,
+      "findings": [
+        "Read all 34 words. Split relative/belief and exception/subordinator; restore natural explicit कि after हो सकता है and map it to an. Main property/consent and marital-kindness meanings retained."
+      ],
+      "beforeRowSha256": "f5bc2ac0c086f65de322c48bf83c698b3a4e7f6e92c39be636fe60b72819f2ff",
+      "afterRowSha256": "3f1f41cd61e93f8bec235651f18de433ce8b5551ddb656824c80fb4802e281aa",
+      "wordMeaningPositionsChanged": [
+        2,
+        3,
+        17,
+        18,
+        26,
+        27
+      ]
+    },
+    {
+      "ref": "4:20",
+      "bodyWordCount": 17,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 17 words. Explain istibdal as replacement and qintar as abundant wealth. Dowry prohibition and rhetorical question retained."
+      ],
+      "beforeRowSha256": "262fdc2a92fd9a5e074e721b7831042e2980dc914cbbfce8421d5bd8259ef17b",
+      "afterRowSha256": "8cddddee5df230dd8f8b87f7d5d3eb3465a22ef4a955512da3ed67a504e5b789",
+      "wordMeaningPositionsChanged": [
+        3,
+        9
+      ]
+    },
+    {
+      "ref": "4:21",
+      "bodyWordCount": 11,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 11 words. Separate reciprocal expression including exact parts of एक-दूसरे and the relation के. Explain marital-intimacy euphemism and the previous verse's money pronoun."
+      ],
+      "beforeRowSha256": "dc22de20555090d4b8edf33b0e807398ef8f5db52fb564a3150f64c7f61d36f6",
+      "afterRowSha256": "6e65ee31cbe36648ea72fa7fe1c3ab46a1c26396b29b2a1cf9538453c1f41874",
+      "wordMeaningPositionsChanged": [
+        5,
+        6,
+        7,
+        4
+      ]
+    },
+    {
+      "ref": "4:22",
+      "bodyWordCount": 17,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 17 words. Split women/from and previous-action components; clarify exception is about past acts, not continued permission."
+      ],
+      "beforeRowSha256": "cf3f50391bc88f9d1dec202cc77b850692b71af8d1370a1830b0dec592aca9b2",
+      "afterRowSha256": "1e9022b481df2c163f6a6596af9e589b2a7157388d63cae1664ec85a5cc2b3a0",
+      "wordMeaningPositionsChanged": [
+        6,
+        7,
+        9,
+        10,
+        11,
+        8
+      ]
+    },
+    {
+      "ref": "4:23",
+      "bodyWordCount": 54,
+      "coverage": "All Arabic tokens, full Hindi paragraph, summary, source clauses/links and expanded base/context/teaching notes read manually in contiguous verse order.",
+      "ownReread": "Revised main paragraphs, all authored clause segments and every changed meaning/note reread after edits; unchanged words were read in the initial complete pass.",
+      "changed": true,
+      "mainParagraphChanged": false,
+      "findings": [
+        "Read all 54 words. Add per-member lexical meanings to atomic niece and biological-son groups. Split nursing relation, past auxiliary/intimacy verb, simultaneous-marriage expression and past-act components. Explain guardianship idiom, consummation condition and continuity into 4:24. Retain genuine supplied explanatory daughter-clause without inventing an Arabic owner."
+      ],
+      "beforeRowSha256": "233740a6782dde6860c9d445ec6380b2291151765c430cb637a1f3f9a492ee6c",
+      "afterRowSha256": "1b38396de72afb1fe3f58ab321b96138ac9d56a99df8d5701bccd41327e8bdc2",
+      "wordMeaningPositionsChanged": [
+        31,
+        32,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        23,
+        27,
+        39,
+        40,
+        41,
+        43,
+        44,
+        47,
+        48,
+        49,
+        46,
+        42
+      ],
+      "finalNoteTypoReread": "After initial d7a07df freeze, manually reread word42 teacherNote with correct Arabic أَنْ. Main Hindi, base/context meanings, links and owners unchanged; accepted."
+    }
+  ],
+  "neutralHindiSegments": [
+    {
+      "ref": "4:11",
+      "clauseStart": 49,
+      "text": "यह बँटवारा ",
+      "reason": "Supplied subject resumes all preceding inheritance portions; no single Arabic token is its independent equivalent."
+    },
+    {
+      "ref": "4:12",
+      "clauseStart": 74,
+      "text": "यह बँटवारा ",
+      "reason": "Supplied subject resumes the inheritance arrangement in the preceding clauses."
+    },
+    {
+      "ref": "4:23",
+      "clauseStart": 20,
+      "text": "और ",
+      "reason": "Hindi connects the two descriptions fi hujurikum / min nisaikum; Arabic has no separate waw at this position."
+    },
+    {
+      "ref": "4:23",
+      "clauseStart": 29,
+      "text": "उनकी बेटियों से निकाह करने में ",
+      "reason": "Context supplied to clarify the elliptical no-blame clause applies to marriage with the stepdaughters, not to an arbitrary neighboring Arabic token."
+    }
+  ],
+  "postReviewChanges": [
+    "Root independent review accepted natural omission of dispensable Hindi demonstratives and comma coordination: 4:4,4:11,4:12,4:17. Four semantically necessary supplied fragments remain with explicit reasons.",
+    "Singleton link glosses synchronized with explicit word context so native/export cards match.",
+    "4:12 preserves actual wa in wallahu as और अल्लाह; corrected mixed-script spelling in one note.",
+    "4:7 qal lexical base remains थोड़ा हो, matching established homograph regression."
+  ],
+  "sourceFileSha256": "7935af989cdc2a0516ee7dfc5bf98a98edd155dedca0ba9668947b38671fea93",
+  "postInitialFreezeNoteCorrections": {
+    "initialCommit": "d7a07df98dea7e5802007407b837362429148818",
+    "initialSourceFileSha256": "13237cae185689688df1b681dd4ba8d2e9b7101d1dd27bab518e6466dcd826ea",
+    "rows": [
+      {
+        "ref": "4:3",
+        "word": 24,
+        "field": "teacherNote",
+        "beforeRowSha256": "258a7b1cb494663d0ba75d1d6526a0cb45c08671b5c452980c2791f2b473f0cf",
+        "afterRowSha256": "8a24985221f39d8505d314e3f19ac5f7753dda9eace4fce29a1f93fe5e39d07c",
+        "review": "After initial d7a07df freeze, manually reread word24 teacherNote with correct Arabic مَلَكَتْ. Main Hindi, base/context meanings, links and owners unchanged; accepted."
+      },
+      {
+        "ref": "4:23",
+        "word": 42,
+        "field": "teacherNote",
+        "beforeRowSha256": "7dac6989d7483497bf35d04dbc6906d9d668800f26baec484c27c48949b9f7cd",
+        "afterRowSha256": "1b38396de72afb1fe3f58ab321b96138ac9d56a99df8d5701bccd41327e8bdc2",
+        "review": "After initial d7a07df freeze, manually reread word42 teacherNote with correct Arabic أَنْ. Main Hindi, base/context meanings, links and owners unchanged; accepted."
+      }
+    ]
+  }
+}

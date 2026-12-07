@@ -1,0 +1,91 @@
+{
+  "recordedUtc": "2026-12-07T13:40:20.468680+00:00",
+  "kind": "Independent review and execution of the actual embedded host-dependency bootstrap",
+  "parentCommit": "855c3c3bdfb9ce67517f9c87e9e167d06bad9770",
+  "workflowPath": ".github/workflows/verify-offline-content.yml",
+  "workflowSha256": "aad11b228eb2a1e614ba0c041e7e4c5bf5b39df0e32d43f6abc576fca76ad6ab",
+  "extractedPythonSha256": "39512d7b2e440d4766cc5d7e094ee56ab95871f0ad5b36c659994f354621a6ee",
+  "dependencyLockSha256": "9ebe9f27a6656f5d71dc97a75d1edb2a3c55b7758e10197315fee3b07cee4993",
+  "dependencyLockAndAllThreeSha256PinsUnchanged": true,
+  "implementationReview": "Only adds the existing reader Maven mirror and per-endpoint fallback/retries. SHA-256 validation still occurs before any artifact is written. Hash mismatch fails closed without accepting another source.",
+  "mockExecution": "The exact extracted Python ran in isolated temporary directories, with synthetic artifact locks and mocked urllib.request.urlopen/time.sleep. No bootstrap logic was reimplemented.",
+  "scenarios": [
+    {
+      "scenario": "mirror-succeeds",
+      "status": "passed",
+      "requests": 3,
+      "retrySleepSeconds": [],
+      "verifiedFilesWritten": 3,
+      "exception": null
+    },
+    {
+      "scenario": "mirror-fails-central-succeeds",
+      "status": "passed",
+      "requests": 6,
+      "retrySleepSeconds": [],
+      "verifiedFilesWritten": 3,
+      "exception": null
+    },
+    {
+      "scenario": "all-retries-fail",
+      "status": "passed",
+      "requests": 8,
+      "retrySleepSeconds": [
+        1,
+        2,
+        4
+      ],
+      "verifiedFilesWritten": 0,
+      "exception": "HTTPError"
+    },
+    {
+      "scenario": "wrong-checksum",
+      "status": "passed",
+      "requests": 1,
+      "retrySleepSeconds": [],
+      "verifiedFilesWritten": 0,
+      "exception": "SystemExit"
+    }
+  ],
+  "actualPinnedMirrorDownloads": [
+    {
+      "file": "sqlite-jdbc-3.45.3.0.jar",
+      "url": "https://maven-central.storage-download.googleapis.com/maven2/org/xerial/sqlite-jdbc/3.45.3.0/sqlite-jdbc-3.45.3.0.jar",
+      "status": "passed",
+      "bytes": 13513352,
+      "sha256": "cd55db695548e9b1ba38070109f809052e9ed377256f6218b9e4cd4ee603ab55",
+      "expectedSha256": "cd55db695548e9b1ba38070109f809052e9ed377256f6218b9e4cd4ee603ab55"
+    },
+    {
+      "file": "json-20240303.jar",
+      "url": "https://maven-central.storage-download.googleapis.com/maven2/org/json/json/20240303/json-20240303.jar",
+      "status": "passed",
+      "bytes": 78332,
+      "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed",
+      "expectedSha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+    },
+    {
+      "file": "slf4j-api-2.0.12.jar",
+      "url": "https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-api/2.0.12/slf4j-api-2.0.12.jar",
+      "status": "passed",
+      "bytes": 68115,
+      "sha256": "a79502b8abdfbd722846a27691226a4088682d6d35654f9b80e2a9ccacf7ed47",
+      "expectedSha256": "a79502b8abdfbd722846a27691226a4088682d6d35654f9b80e2a9ccacf7ed47"
+    }
+  ],
+  "sourceAndReaderHarnessUnchangedFromParent": [
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+    "source-vault/easy-hindi/surah-003.json",
+    "source-vault/easy-hindi/surah-004.json",
+    "data/easy-hindi/003.json",
+    "data/easy-hindi/004.json",
+    "app/src/main/assets/easy-hindi/003.json",
+    "app/src/main/assets/easy-hindi/004.json"
+  ],
+  "priorPreCiInputSnapshot": {
+    "path": "docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/tests/pre-ci-verification.json",
+    "scope": "Retained as the note-corrected parent input snapshot; its workflow hash predates this bootstrap fix.",
+    "workflowSha256": "6c83a154af5ad691961b5564c23213567932cbc8c8dd8ab7f531be148eb4c19c"
+  },
+  "ciExecutionClaim": "No full CI execution is claimed by this report. A fresh complete workflow must pass at the exact new commit."
+}

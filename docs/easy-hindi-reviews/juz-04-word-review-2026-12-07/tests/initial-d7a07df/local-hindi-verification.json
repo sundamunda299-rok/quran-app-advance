@@ -1,0 +1,50 @@
+{
+  "recordedUtc": "2026-12-07T13:17:33.544202+00:00",
+  "scope": "Local commands actually executed after final source freeze and asset regeneration; Android and full offline packaging execute in CI.",
+  "commands": [
+    {
+      "command": "python3 tools/build_easy_hindi.py",
+      "exitCode": 0,
+      "result": "6229 authored ayahs plus seven Fatiha ayahs; complete offline Hindi layer"
+    },
+    {
+      "command": "python3 tools/validate_easy_hindi.py",
+      "exitCode": 0,
+      "result": {
+        "ayahs": 6229,
+        "missingAyahs": 0,
+        "clauses": 9407,
+        "groups": 76503,
+        "pendingClauses": 0,
+        "readyForStructuralRelease": true
+      }
+    },
+    {
+      "command": "python3 tools/test_easy_hindi_validation.py",
+      "exitCode": 0,
+      "tests": 89,
+      "failures": 0,
+      "errors": 0,
+      "elapsedSeconds": 15.774
+    },
+    {
+      "command": "python3 tools/build_content.py",
+      "exitCode": 0,
+      "result": "114 surahs, 6236 ayahs, 77881 words; 31180 archived translation coordinates; complete Hindi rebuild"
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py",
+      "exitCode": 0,
+      "result": "259 ayahs; 5101 Arabic body words; preserved scope hash e80ea165f6089bb938b3457837abec18f0688f4dd9dd0bc210bed72113d58ea6",
+      "preparationNote": "First invocation failed because this isolated checkout had no generated quran.sqlite. Running the required build_content.py prerequisite created it; the unchanged verifier then passed."
+    }
+  ],
+  "arabicAndArchivedTranslationsChanged": false,
+  "sourceRowsOutsideParaChanged": false,
+  "inputs": {
+    "source-vault/easy-hindi/surah-003.json": "d2c22c67fc5da5ec9bca5568c95f6a0f1fa8f51ee06a29c4337ad364f5f512ef",
+    "source-vault/easy-hindi/surah-004.json": "13237cae185689688df1b681dd4ba8d2e9b7101d1dd27bab518e6466dcd826ea",
+    "tools/build_easy_hindi.py": "40ba81b4af7ec206ee277ebad0043b31a1c259f6ab1d2ba146a6ccb5450b49e4",
+    "app/src/main/assets/easy-hindi/manifest.json": "c2bfd0e1be7a6bf5756bffdc20dd5b4c8013ab47cd187e494b2a7e6b3278ade3"
+  }
+}
