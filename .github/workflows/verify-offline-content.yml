@@ -21,6 +21,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/**'
+      - 'docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
@@ -58,6 +59,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/**'
+      - 'docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
@@ -94,7 +96,7 @@ permissions:
 jobs:
   reader-taps:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
@@ -105,6 +107,7 @@ jobs:
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/native-reader"
+          python3 docs/easy-hindi-reviews/native-reader/test_run_all.py
           python3 tools/build_content.py
           python3 docs/easy-hindi-reviews/native-reader/prepare.py --repo "$PWD" --workdir "$work"
           # Resolve the API 35 runtime once. A 429 from Maven Central during
@@ -119,8 +122,32 @@ jobs:
             fi
           done
           echo "5fc64ffccf4788154162686b3966ddd63abea8326542c465e2a7f0129fc92770d0e1e8ddcfabd7f1500e491ec02e3b4104b9e51b61fccd9cf08006c9dc02987c  $work/sdk/$jar" | sha512sum -c -
-          mvn -B --no-transfer-progress -f "$work/pom.xml" -Daaris.repo="$PWD" \
-            -Drobolectric.dependency.dir="$work/sdk" -Dtest=ReaderHitTest test
+          python3 docs/easy-hindi-reviews/native-reader/run_all.py \
+            --repo "$PWD" --workdir "$work" --results-dir "$work/results" \
+            --maven-arg="-Drobolectric.dependency.dir=$work/sdk"
+      - name: Show the failed native reader batch
+        if: failure()
+        run: |
+          reader_failure_log=
+          for reader_batch_log in "$RUNNER_TEMP/native-reader/results"/batch-*/maven.log; do
+            if [[ -f "$reader_batch_log" ]]; then
+              reader_failure_log="$reader_batch_log"
+            fi
+          done
+          if [[ -n "$reader_failure_log" ]]; then
+            tail -n 160 "$reader_failure_log"
+          fi
+      - name: Preserve native reader verification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: native-reader-verification-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/native-reader/results/results.json
+            ${{ runner.temp }}/native-reader/results/inputs.json
+            ${{ runner.temp }}/native-reader/results/batch-*/receipt.json
+          if-no-files-found: warn
+          retention-days: 14
 
   verify:
     runs-on: ubuntu-latest
@@ -181,6 +208,7 @@ jobs:
           python3 tools/test_easy_hindi_validation.py
           python3 docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py
           python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py
+          python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py
           python3 tools/prepare_open_hadith_data.py
           python3 tools/build_hadith.py --source build/generated/hadith-source
           ANDROID_JAR="${ANDROID_HOME:-}/platforms/android-35/android.jar"

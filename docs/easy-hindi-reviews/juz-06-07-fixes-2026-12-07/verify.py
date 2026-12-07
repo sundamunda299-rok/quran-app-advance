@@ -3,10 +3,11 @@
 
 This checks hashes, counts, scope and recorded defect closure. It cannot perform
 or prove semantic reading. Historical receipts remain byte-for-byte unchanged.
-The later para 5–10 rereview has its own whole-file pins. A pinned receipt
-reverses only the subsequent Para 5 rows before checking shared Surah 4.
-For shared Surah 6, combine the live prefix through 6:110 with the historical
-Para 8 suffix.
+The later para 5–10 rereview has its own whole-file pins. For shared Surah 6,
+combine the live prefix through 6:110 with the historical Para 8 suffix.
+The fresh Para 5 and Para 6 audits retain their separate pinned reverse overlays.
+A separate combined-file identity proves both reversal orders restore the exact
+independently reviewed parent bytes and the same common historical baseline.
 Run with --write-coverage to reproduce the normalized final coverage index.
 """
 
@@ -40,6 +41,13 @@ REREVIEW_BASELINE = "7dc155ee3f7242a249a6b25819f141a18d776b7a"
 PARA5_DIR = "docs/easy-hindi-reviews/juz-05-word-review-2026-12-07"
 PARA5_OVERLAY_SHA = "f3de0f07719ee53e2b687b7c58adad94ee922ddf60329fd7f46396487fd7dca1"
 PARA5_BASELINE = "3a61b4c8d802d2fc51a593775993b29095ec9da1"
+PARA5_PARENT = "96595dfcb665fab9d18bb8374dc948064da12308"
+PARA6_PARENT = "89c3c37968587c840383074ba8855caf760ceb48"
+PARA5_PARA6_IDENTITY = "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/para5-para6-integration-identity.json"
+PARA5_PARA6_IDENTITY_SHA = "e0d254ac8c65c800b7c53137c52e0571495ad98249471ee13c878af07e9722a1"
+PARA6_BASELINE = "3a61b4c8d802d2fc51a593775993b29095ec9da1"
+PARA6_OVERLAY = "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/para6-before-2026-12-07.json.gz"
+PARA6_OVERLAY_SHA = "a4f4af05367a99dc0d042929977161ee43a2acb5fd5f37eabf10822fb40f8730"
 UPSTREAM_COMMIT = "8f1831e3d767d3ed5723d7eefba24e33316a6093"
 REVIEWED_COMMIT = "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27"
 INTEGRATION_FILES = ["data/easy-hindi/006.json", "app/src/main/assets/easy-hindi/006.json",
@@ -211,9 +219,118 @@ def restore_before_para5_word_review(data, path, para5_changes):
     return data
 
 
-def bytes_at_rereview(repo, path, para7_editions, para5_changes):
+def para6_overlay(repo):
+    raw = (repo / PARA6_OVERLAY).read_bytes()
+    check(sha(raw) == PARA6_OVERLAY_SHA, "Pinned fresh Para 6 reverse overlay")
+    record = json.loads(gzip.decompress(raw))
+    check(record["schemaVersion"] == 1 and record["baselineCommit"] == PARA6_BASELINE
+          and record["scope"] == RANGES[6]
+          and record["historicalReadingCreditForChangedRows"] == 0,
+          "Fresh Para 6 ancestry, exact scope and no historical reading credit")
+    expected = {
+        *(f"source-vault/easy-hindi/surah-{s:03}.json" for s in (4, 5)),
+        *(f"{prefix}/{s:03}.json" for s in (4, 5)
+          for prefix in ("data/easy-hindi", "app/src/main/assets/easy-hindi")),
+    }
+    files = {item["path"]: item for item in record["files"]}
+    check(len(files) == len(record["files"]) == 6 and set(files) == expected,
+          "Fresh Para 6 overlay contains exactly six source/export/runtime files")
+    return files
+
+
+def restore_earlier_para6_rows(data, path, files):
+    item = files.get(path)
+    if item is None:
+        return data
+    check(sha(data) == item["currentFileSha256"], f"Current fresh Para 6 file: {path}")
+    current = json.loads(data)
+    surah = item["surah"]
+    check(surah in (4, 5) and path.endswith(f"{surah:03}.json"),
+          f"Fresh Para 6 file coordinate: {path}")
+    if isinstance(current, list):
+        rows = {row["ref"]: row for row in current}
+        check(len(rows) == len(current), f"Unique fresh Para 6 rows: {path}")
+    else:
+        rows = {f"{surah}:{verse}": row for verse, row in current["verses"].items()}
+    changed = [entry["ref"] for entry in item["changedRows"]]
+    check(len(set(changed)) == len(changed)
+          and changed == [ref for ref in rows if ref in set(changed)]
+          and set(changed) <= set(refs(6)), f"Ordered in-scope fresh Para 6 delta: {path}")
+    compact = lambda row: json.dumps(row, ensure_ascii=False, separators=(",", ":")).encode()
+    for entry in item["changedRows"]:
+        ref = entry["ref"]
+        live, before = compact(rows[ref]), compact(entry["before"])
+        check(sha(live) == entry["afterSha256"] and data.count(live) == 1,
+              f"Current fresh Para 6 row: {path} {ref}")
+        check(sha(before) == entry["beforeSha256"] and before != live,
+              f"Historical fresh Para 6 row: {path} {ref}")
+        if isinstance(current, list):
+            check(entry["before"]["ref"] == ref, f"Historical fresh Para 6 reference: {ref}")
+        data = data.replace(live, before, 1)
+    check(sha(data) == item["baselineFileSha256"], f"Exact pre-audit Para 6 file: {path}")
+    return data
+
+
+def para5_para6_identity(repo, para5_changes, para6_files):
+    """Pin only the combined shared files; retain both original audit archives."""
+    raw = (repo / PARA5_PARA6_IDENTITY).read_bytes()
+    check(sha(raw) == PARA5_PARA6_IDENTITY_SHA, "Pinned combined Para 5 and Para 6 identity")
+    record = json.loads(raw)
+    check(record["schemaVersion"] == 1 and record["baselineCommit"] == PARA5_BASELINE == PARA6_BASELINE
+          and record["para5Commit"] == PARA5_PARENT and record["para6Commit"] == PARA6_PARENT
+          and record["contentVersion"] == "1.3.40" and record["newReadingCredit"] == 0,
+          "Combined Para 5 and Para 6 ancestry, edition and no added reading credit")
+    check(record["archives"] == {
+        PARA5_DIR + "/retained-para6-identity.json.gz": PARA5_OVERLAY_SHA,
+        PARA6_OVERLAY: PARA6_OVERLAY_SHA,
+    } and record["scopes"] == {"para5": [[4, 24, 147]], "para6": RANGES[6]},
+          "Both original archives and their disjoint reading scopes are retained")
+    files = {item["path"]: item for item in record["files"]}
+    check(len(files) == len(record["files"]) == 3 and set(files) == set(para5_changes)
+          and set(files) <= set(para6_files), "Only the three shared Surah 4 file identities advance")
+    for path, item in files.items():
+        five, six = para5_changes[path], para6_files[path]
+        check(item["baselineFileSha256"] == five["beforeFileSha256"] == six["baselineFileSha256"]
+              and item["para5FileSha256"] == five["afterFileSha256"]
+              and item["para6FileSha256"] == six["currentFileSha256"],
+              f"Both original whole-file pins and common baseline remain exact: {path}")
+        check(set(change["ref"] for change in five["changedRows"]).isdisjoint(
+              change["ref"] for change in six["changedRows"]),
+              f"Para 5 and Para 6 recorded row deltas are disjoint: {path}")
+    return files
+
+
+def restore_combined_para5_para6_rows(data, path, para5_changes, para6_files, combined_files):
+    item = combined_files.get(path)
+    if item is None:
+        return restore_earlier_para6_rows(data, path, para6_files)
+    check(sha(data) == item["currentFileSha256"], f"Current combined Para 5 and Para 6 file: {path}")
+
+    # First remove only the original Para 6 row delta. The intermediate bytes
+    # must match the untouched upstream Para 5 whole-file pin exactly, allowing
+    # the original Para 5 verifier to run with every guard unchanged.
+    six_on_five = {path: {**para6_files[path],
+                          "currentFileSha256": item["currentFileSha256"],
+                          "baselineFileSha256": item["para5FileSha256"]}}
+    para5_only = restore_earlier_para6_rows(data, path, six_on_five)
+    baseline = restore_before_para5_word_review(para5_only, path, para5_changes)
+
+    # Also prove the reverse order: the original Para 5 row delta must expose
+    # the exact independently tested Para 6 file. Its original whole-file and
+    # per-row guards then run unchanged. No archived before/after row is edited.
+    five_on_six = {path: {**para5_changes[path],
+                          "afterFileSha256": item["currentFileSha256"],
+                          "beforeFileSha256": item["para6FileSha256"]}}
+    para6_only = restore_before_para5_word_review(data, path, five_on_six)
+    other_baseline = restore_earlier_para6_rows(para6_only, path, para6_files)
+    check(baseline == other_baseline and sha(baseline) == item["baselineFileSha256"],
+          f"Both disjoint audit reversal orders restore the same exact baseline: {path}")
+    return baseline
+
+
+def bytes_at_rereview(repo, path, para7_editions, para5_changes, para6_files, combined_files):
     data = (repo / path).read_bytes()
-    data = restore_before_para5_word_review(data, path, para5_changes)
+    data = restore_combined_para5_para6_rows(data, path, para5_changes, para6_files, combined_files)
     for edition in para7_editions:
         data = restore_earlier_para7_rows(data, path, edition)
     if path not in INTEGRATION_FILES:
@@ -260,11 +377,13 @@ def rereview_historical_snapshot(repo):
     latest_archive = (AUDIT / "para7-before-1.3.38.json.gz").read_bytes()
     check(sha(latest_archive) == "3e228a47519301b20040bfe0ef010023075d5d832209cabe3077c781dc0df3d8", "Pinned Para 7 context corrections")
     para7_editions = [json.loads(gzip.decompress(blob)) for blob in (latest_archive, para7_archive)]
+    para6_files = para6_overlay(repo)
     para5_changes = para5_identity_overlay(repo)
+    combined_files = para5_para6_identity(repo, para5_changes, para6_files)
     restored, pins = {}, {}
     for item in record["files"]:
         path, surah = item["path"], item["surah"]
-        current_bytes = bytes_at_rereview(repo, path, para7_editions, para5_changes)
+        current_bytes = bytes_at_rereview(repo, path, para7_editions, para5_changes, para6_files, combined_files)
         check(sha(current_bytes) == item["currentFileSha256"], f"Rereview file hash: {path}")
         current = json.loads(current_bytes)
         check(digest(current) == item["currentCanonicalSha256"], f"Current canonical rereview file: {path}")
@@ -657,7 +776,8 @@ def main():
     except (ValueError, KeyError, TypeError, OSError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
-    print("PASS: exact 1.3.33 rereview pins and reversible historical reconstruction; "
+    print("PASS: exact disjoint Para 5 and Para 6 deltas and both commuting pre-audit byte reconstructions; "
+          "exact 1.3.33 rereview pins and reversible historical reconstruction; "
           "14 historical content/reference/opening files; 259 historical source/export/runtime rows; "
           "two complete recorded readings (5277 body + 8 displayed opening words each); "
           "256 unchanged ayahs + 3 ayahs/60 words freshly reread twice; no recorded unresolved defects; "
