@@ -1,0 +1,179 @@
+{
+  "repository": "sundamunda299-rok/quran-app-advance",
+  "pullRequest": 137,
+  "headCommit": "9c0ba8623facd91e86d55de7da28c9e1a302e7d7",
+  "event": "pull_request",
+  "runId": 47821482455,
+  "runNumber": 575,
+  "job": {
+    "id": 146636866982,
+    "name": "verify",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "log": {
+    "path": "/tmp/juz6-integrated-ci-verify.log",
+    "bytes": 127762,
+    "lines": 1389,
+    "sha256": "74065ddbd9ca430d9644377282f8b18785e7fc68505d15171301aaece301a49b"
+  },
+  "unitTests": [
+    {
+      "tests": 89,
+      "seconds": 13.218,
+      "conclusion": "success",
+      "line": 258,
+      "name": "Hindi validation regressions"
+    },
+    {
+      "tests": 18,
+      "seconds": 0.945,
+      "conclusion": "success",
+      "line": 278,
+      "name": "Para5/Para6 overlay regressions"
+    },
+    {
+      "tests": 7,
+      "seconds": 0.175,
+      "conclusion": "success",
+      "line": 372,
+      "name": "Quran gloss mapping regressions"
+    }
+  ],
+  "coreChecks": {
+    "passed": 163,
+    "line": 375
+  },
+  "hindiStructure": {
+    "check": "STRUCTURE_ONLY_NOT_SCHOLARLY_APPROVAL",
+    "ayahs": 6229,
+    "expectedAyahs": 6229,
+    "missingAyahs": 0,
+    "clauses": 9405,
+    "groups": 76361,
+    "pendingClauses": 0,
+    "readyForStructuralRelease": true,
+    "line": 246
+  },
+  "hindiRuntime": {
+    "ayahs": 6236,
+    "line": 389
+  },
+  "translationIdentity": {
+    "textsAndFootnotes": 31180,
+    "line": 390
+  },
+  "historicalCombinedVerifier": {
+    "line": 275,
+    "text": "PASS: exact disjoint Para 5 and Para 6 deltas and both commuting pre-audit byte reconstructions; exact 1.3.33 rereview pins and reversible historical reconstruction; 14 historical content/reference/opening files; 259 historical source/export/runtime rows; two complete recorded readings (5277 body + 8 displayed opening words each); 256 unchanged ayahs + 3 ayahs/60 words freshly reread twice; no recorded unresolved defects; 55 outside-scope ayahs match the separately pinned Para8 follow-up (21 changed, 34 retained). Historical receipts and coverage remain unchanged; no old reading credit is applied to changed rows. Mechanical verification only; new semantic reading is documented in the separate rereview ledgers."
+  },
+  "hadithData": {
+    "arabic_only": true,
+    "core_records": 62169,
+    "hadeethenc_records": 3582,
+    "total_records": 65751,
+    "language_coverage": [
+      "ar"
+    ],
+    "line": 482
+  },
+  "hadithRuntime": {
+    "line": 498,
+    "text": "Production HadithStore: Arabic-only content, references, reader navigation, Arabic search, pagination and cancellation: PASS"
+  },
+  "androidResourceCompile": {
+    "line": 391,
+    "text": "Android resource compile and manifest link: PASS (not an installable APK)"
+  },
+  "androidJavaCompile": {
+    "line": 392,
+    "text": "Android Java compile: PASS (API jar; not a device or APK test)"
+  },
+  "gradlePhases": [
+    {
+      "tasks": [
+        ":app:assembleDebug"
+      ],
+      "conclusion": "success",
+      "successLine": 690,
+      "duration": "1m 23s",
+      "taskEvidence": [
+        {
+          "line": 681,
+          "text": "> Task :app:assembleDebug"
+        }
+      ]
+    },
+    {
+      "tasks": [
+        ":app:assembleRelease"
+      ],
+      "conclusion": "success",
+      "successLine": 768,
+      "duration": "37s",
+      "taskEvidence": [
+        {
+          "line": 765,
+          "text": "> Task :app:assembleRelease"
+        }
+      ]
+    },
+    {
+      "tasks": [
+        ":core:lint",
+        ":app:lintDebug",
+        ":app:lintRelease"
+      ],
+      "conclusion": "success",
+      "successLine": 1294,
+      "duration": "27s",
+      "taskEvidence": [
+        {
+          "line": 782,
+          "text": "> Task :core:lint"
+        },
+        {
+          "line": 824,
+          "text": "> Task :app:lintDebug"
+        },
+        {
+          "line": 1072,
+          "text": "> Task :app:lintRelease"
+        }
+      ]
+    },
+    {
+      "tasks": [
+        ":app:bundleRelease"
+      ],
+      "conclusion": "success",
+      "successLine": 1369,
+      "duration": "25s",
+      "taskEvidence": [
+        {
+          "line": 1367,
+          "text": "> Task :app:bundleRelease"
+        }
+      ]
+    }
+  ],
+  "lint": {
+    "coreTask": "success",
+    "coreCountsPrinted": false,
+    "app": [
+      {
+        "variant": "debug",
+        "errors": 0,
+        "warnings": 45,
+        "line": 1043
+      },
+      {
+        "variant": "release",
+        "errors": 0,
+        "warnings": 45,
+        "line": 1291
+      }
+    ]
+  },
+  "scopeNote": "This receipt covers only the verify job; reader-taps is independently monitored."
+}

@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "edition": "1.3.41",
+  "scope": "Integration of separately reviewed Para 11 content into the fully tested Para 5/6 head; no new source meaning changes.",
+  "parents": {
+    "previousIntegratedHead": "9c0ba8623facd91e86d55de7da28c9e1a302e7d7",
+    "upstreamPara11Merge": "1fd54220d61528a19deeebfad944b6c0b635468e"
+  },
+  "identityReceipt": "integration-with-para11.json",
+  "focusedNative": {
+    "receipt": "para11-integration-native-results.json",
+    "sha256": "69898a61678e3bc532448b7240549425557fc01e0ab8d98446f9fee99bace6bb",
+    "inputsReceipt": "para11-integration-native-inputs.json",
+    "inputsSha256": "a930bfa067fe27f08f2fbb690cbf4188df91277edaad2eccbaf1f43f66111407",
+    "counts": {
+      "tests": 9,
+      "passed": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "inputCount": 204,
+    "inputsUnchanged": true,
+    "wallSeconds": 116.474,
+    "traversals": [
+      {
+        "juz": 11,
+        "widthPx": 360,
+        "ayahs": 151,
+        "arabicBodyWords": 2657,
+        "openingArabicWords": 8,
+        "hindiLexicalTargets": 5862,
+        "individualGroupMemberLessons": 79,
+        "hindiLayouts": [
+          "collapsed",
+          "expanded"
+        ]
+      },
+      {
+        "juz": 12,
+        "widthPx": 360,
+        "ayahs": 170,
+        "arabicBodyWords": 2693,
+        "openingArabicWords": 4,
+        "hindiLexicalTargets": 5850,
+        "individualGroupMemberLessons": 169,
+        "hindiLayouts": [
+          "collapsed"
+        ]
+      },
+      {
+        "juz": 11,
+        "widthPx": 510,
+        "ayahs": 151,
+        "arabicBodyWords": 2657,
+        "openingArabicWords": 8,
+        "hindiLexicalTargets": 5862,
+        "individualGroupMemberLessons": 79,
+        "hindiLayouts": [
+          "collapsed",
+          "expanded"
+        ]
+      },
+      {
+        "juz": 12,
+        "widthPx": 510,
+        "ayahs": 170,
+        "arabicBodyWords": 2693,
+        "openingArabicWords": 4,
+        "hindiLexicalTargets": 5850,
+        "individualGroupMemberLessons": 169,
+        "hindiLayouts": [
+          "collapsed"
+        ]
+      },
+      {
+        "juz": 6,
+        "widthPx": 510,
+        "ayahs": 110,
+        "arabicBodyWords": 2503,
+        "openingArabicWords": 4,
+        "hindiLexicalTargets": 5455,
+        "individualGroupMemberLessons": 147,
+        "hindiLayouts": [
+          "collapsed",
+          "expanded"
+        ]
+      },
+      {
+        "juz": 6,
+        "widthPx": 360,
+        "ayahs": 110,
+        "arabicBodyWords": 2503,
+        "openingArabicWords": 4,
+        "hindiLexicalTargets": 5455,
+        "individualGroupMemberLessons": 147,
+        "hindiLayouts": [
+          "collapsed",
+          "expanded"
+        ]
+      },
+      {
+        "juz": 10,
+        "widthPx": 360,
+        "ayahs": 127,
+        "arabicBodyWords": 2389,
+        "openingArabicWords": 0,
+        "hindiLexicalTargets": 5369,
+        "individualGroupMemberLessons": 65,
+        "hindiLayouts": [
+          "collapsed",
+          "expanded"
+        ]
+      },
+      {
+        "juz": 10,
+        "widthPx": 510,
+        "ayahs": 127,
+        "arabicBodyWords": 2389,
+        "openingArabicWords": 0,
+        "hindiLexicalTargets": 5369,
+        "individualGroupMemberLessons": 65,
+        "hindiLayouts": [
+          "collapsed",
+          "expanded"
+        ]
+      }
+    ],
+    "fullSuiteExecutedLocally": false
+  },
+  "fullSuiteInventory": {
+    "methods": 142,
+    "exactParentUnion": true,
+    "parentCounts": [
+      141,
+      138
+    ],
+    "allPrior141TestBodiesUnchanged": true,
+    "newUpstreamLiteralCases": 22
+  },
+  "runnerRegression": {
+    "command": "python3 docs/easy-hindi-reviews/native-reader/test_run_all.py",
+    "tests": 21,
+    "outcome": "passed",
+    "seconds": 0.032,
+    "logSha256": "a07ae877d1c1276c6b44b03105117f11ec8e1e7c24a631e6f5092f1e245712f1"
+  },
+  "readOnlyGates": {
+    "contentVersion": "1.3.41",
+    "parents": {
+      "ours": "9c0ba8623facd91e86d55de7da28c9e1a302e7d7",
+      "upstream": "1fd54220d61528a19deeebfad944b6c0b635468e"
+    },
+    "environment": {
+      "JAVA_HOME": "/tmp/quran6-tools/jdk-17",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PATHPrefix": "/tmp/quran6-tools/jdk-17/bin"
+    },
+    "inputCountBefore": 741,
+    "inputCountAfter": 741,
+    "inputsUnchanged": true,
+    "changedPaths": [],
+    "inputFingerprintBefore": "3581a52dacea6bd3c891ab15daa124b880ed0f5a8e50ca1724c579d19b1f2c95",
+    "inputFingerprintAfter": "3581a52dacea6bd3c891ab15daa124b880ed0f5a8e50ca1724c579d19b1f2c95",
+    "inputSnapshots": {
+      "/tmp/juz6-p11-check-inputs-before.json": "2a8318705ec5194c4240358d623523ceef5594c2db58c73e1f203f574e6f3c4f",
+      "/tmp/juz6-p11-check-inputs-after.json": "2a8318705ec5194c4240358d623523ceef5594c2db58c73e1f203f574e6f3c4f"
+    },
+    "readerUnionReview": {
+      "path": "/tmp/juz6-p11-reader-union-review.json",
+      "sha256": "e4d756becf1e7f6873f5d31923bee90d0603d5c2a6ca36ae962b38987e8a2ecc"
+    },
+    "checks": [
+      {
+        "command": [
+          "python3",
+          "tools/validate_easy_hindi.py"
+        ],
+        "cwd": "/tmp/quran6-audit",
+        "startedUtc": "2026-12-07T13:07:40.544204+00:00",
+        "finishedUtc": "2026-12-07T13:07:41.438620+00:00",
+        "wallSeconds": 0.894,
+        "exitCode": 0,
+        "log": "/tmp/juz6-p11-final-hindi-validator.log",
+        "logSha256": "fffd4351ac2847a186e60c1ac60666dc2fd15dbd6dd1f5889986916164c198c5"
+      },
+      {
+        "command": [
+          "python3",
+          "tools/test_easy_hindi_validation.py"
+        ],
+        "cwd": "/tmp/quran6-audit",
+        "startedUtc": "2026-12-07T13:07:40.545089+00:00",
+        "finishedUtc": "2026-12-07T13:08:02.086188+00:00",
+        "wallSeconds": 21.541,
+        "exitCode": 0,
+        "log": "/tmp/juz6-p11-final-hindi-tests.log",
+        "logSha256": "c8a1be34528b05470267c22cefa4d3e09d60c3f3cf1e21f10f3d78ba681f0c73"
+      },
+      {
+        "command": [
+          "python3",
+          "tools/check.py",
+          "--android-jar",
+          "/tmp/quran6-android-sdk/platforms/android-35/android.jar",
+          "--aapt2",
+          "/tmp/quran6-android-sdk/build-tools/35.0.0/aapt2"
+        ],
+        "cwd": "/tmp/quran6-audit",
+        "startedUtc": "2026-12-07T13:07:40.750791+00:00",
+        "finishedUtc": "2026-12-07T13:08:06.410118+00:00",
+        "wallSeconds": 25.659,
+        "exitCode": 0,
+        "log": "/tmp/juz6-p11-final-content-core-api35.log",
+        "logSha256": "c3d04707620eebebbab94d9880458f872ced7351a51df24fb409c089706f6f04"
+      },
+      {
+        "command": [
+          "python3",
+          "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
+        ],
+        "cwd": "/tmp/quran6-audit",
+        "startedUtc": "2026-12-07T13:07:40.767006+00:00",
+        "finishedUtc": "2026-12-07T13:07:44.577782+00:00",
+        "wallSeconds": 3.811,
+        "exitCode": 0,
+        "log": "/tmp/juz6-p11-final-historical-juz01-02.log",
+        "logSha256": "860662f951c8603939d3443cfc39dd3ffca53ac05cf3310b43a44661276e3f8a"
+      },
+      {
+        "command": [
+          "python3",
+          "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+        ],
+        "cwd": "/tmp/quran6-audit",
+        "startedUtc": "2026-12-07T13:07:40.759913+00:00",
+        "finishedUtc": "2026-12-07T13:07:42.869218+00:00",
+        "wallSeconds": 2.109,
+        "exitCode": 0,
+        "log": "/tmp/juz6-p11-final-historical-juz06-07.log",
+        "logSha256": "c1c4ac9b9bfca758481bc43435d686ba1bfe55b9444bc48889d8b48df810dd9f"
+      },
+      {
+        "command": [
+          "python3",
+          "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py"
+        ],
+        "cwd": "/tmp/quran6-audit",
+        "startedUtc": "2026-12-07T13:07:40.564864+00:00",
+        "finishedUtc": "2026-12-07T13:07:42.376734+00:00",
+        "wallSeconds": 1.812,
+        "exitCode": 0,
+        "log": "/tmp/juz6-p11-final-overlay-tests.log",
+        "logSha256": "a64d546f4298df3815b87e81392af6612ba10a8d7e2e88570ebe285997bc4c5b"
+      }
+    ]
+  },
+  "dataAndCoreSummary": {
+    "hindiTests": 89,
+    "overlayTests": 18,
+    "mappingTests": 7,
+    "coreChecks": 163,
+    "runtimeAyahs": 6236,
+    "wordRanges": 77881,
+    "archivedTranslationIdentities": 31180,
+    "authoredNonFatihaAyahs": 6229,
+    "clauses": 9405,
+    "groups": 76417,
+    "missingAyahs": 0,
+    "pendingClauses": 0
+  },
+  "independentReaderReview": {
+    "ours": "9c0ba8623facd91e86d55de7da28c9e1a302e7d7",
+    "upstream": "1fd54220d61528a19deeebfad944b6c0b635468e",
+    "readerSha256": "996841e9ae9acb95fbb28da29442c4463551eb7be1eb4e4261e97e09330024f8",
+    "methodCounts": {
+      "ours": 141,
+      "upstream": 138,
+      "merged": 142
+    },
+    "exactMethodUnion": true,
+    "all141ExistingTestBodiesByteIdentical": true,
+    "onlySourceChanges": [
+      "one upstream Para11 method with22 literal cases at360/510px",
+      "Para11 added to existing expanded-layout traversal condition",
+      "Para11 expected Hindi touch count5848→5862"
+    ],
+    "newMethod": "juzElevenDistinguishesIndividualWordsInHindiPhrases",
+    "newMethodByteIdenticalToUpstream": true,
+    "newLiteralCases": [
+      {
+        "surah": 9,
+        "ayah": 93,
+        "word": 1
+      },
+      {
+        "surah": 9,
+        "ayah": 98,
+        "word": 6
+      },
+      {
+        "surah": 9,
+        "ayah": 110,
+        "word": 3
+      },
+      {
+        "surah": 9,
+        "ayah": 110,
+        "word": 4
+      },
+      {
+        "surah": 9,
+        "ayah": 110,
+        "word": 5
+      },
+      {
+        "surah": 9,
+        "ayah": 117,
+        "word": 14
+      },
+      {
+        "surah": 9,
+        "ayah": 120,
+        "word": 6
+      },
+      {
+        "surah": 9,
+        "ayah": 120,
+        "word": 7
+      },
+      {
+        "surah": 9,
+        "ayah": 120,
+        "word": 8
+      },
+      {
+        "surah": 10,
+        "ayah": 3,
+        "word": 22
+      },
+      {
+        "surah": 10,
+        "ayah": 3,
+        "word": 23
+      },
+      {
+        "surah": 10,
+        "ayah": 4,
+        "word": 14
+      },
+      {
+        "surah": 10,
+        "ayah": 13,
+        "word": 13
+      },
+      {
+        "surah": 10,
+        "ayah": 16,
+        "word": 11
+      },
+      {
+        "surah": 10,
+        "ayah": 23,
+        "word": 25
+      },
+      {
+        "surah": 10,
+        "ayah": 29,
+        "word": 3
+      },
+      {
+        "surah": 10,
+        "ayah": 61,
+        "word": 6
+      },
+      {
+        "surah": 10,
+        "ayah": 66,
+        "word": 19
+      },
+      {
+        "surah": 10,
+        "ayah": 76,
+        "word": 5
+      },
+      {
+        "surah": 10,
+        "ayah": 100,
+        "word": 10
+      },
+      {
+        "surah": 11,
+        "ayah": 1,
+        "word": 3
+      },
+      {
+        "surah": 11,
+        "ayah": 3,
+        "word": 16
+      }
+    ],
+    "newLiteralCaseCount": 22,
+    "manualReview": "Read every new target against immutable Arabic coordinates and current Hindi spans/cards; no misplaced target or unintended adjacent selection identified. Contextual Hindi supplies are distinguished from individual literal bases.",
+    "preservedPara5Para6Files": {
+      "source-vault/easy-hindi/surah-004.json": "4570492e84bd80b2a91cfb31115030a164b09d3215f5ff03127a62285d168c02",
+      "data/easy-hindi/004.json": "51325a1a1f749840799ce4e32aef5399ec41a08a35bc40ce82004342354a2d54",
+      "app/src/main/assets/easy-hindi/004.json": "53e933ebc1012dd8b54e66e8eb098a5eda375300dd4c2a084060b741d08c4c25",
+      "source-vault/easy-hindi/surah-005.json": "c7ab89eefce7d0fbef9ab0c3643999f7d24c6d2b7430bbec2b388be670a898fa",
+      "data/easy-hindi/005.json": "06aa5ddeefb9374521000f9aa52f04e93a19ca22ee25475f1c195201986c4645",
+      "app/src/main/assets/easy-hindi/005.json": "4ee9c5b4d4f0b843823ea717bcd529d831db1fe717d62ba49e230a3e368b8e33",
+      "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/literal-cases.json": "dc296500d2b9cac9610d8499e59c06b602b89d318f037fcecf11f7d5d64672a7",
+      "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/neutral-cases.json": "b8d9d8dd036099de32770560e50d13d45d211e9917ae8fe6180a28984a08b419",
+      "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/note-cases.json": "5a34e72cd116a2163dc8d41241c0889653dbe196857402d5b45c6429b312e754",
+      "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/reverse-cases.json": "d56c1c5220d5640c86a449010b271305d36f72ce60c6becadd13fdf4ab231fc0",
+      "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/base-cases.json": "70d6edd4ddb47186a05a5c5d2c4defbfb2d97d9684498011307aa515afc479da",
+      "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/literal-cases.json": "0012029c538a887141841ed628ac35a5907527cc58c27f74eda44083b3f0524f",
+      "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/neutral-cases.json": "c5072b1b98c3ff6f794e1a0a7378d0849688fa55840c6c1ae81c536c4b6adad3",
+      "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/note-cases.json": "00abf77fd3de46364360e81cfc137d6f6a250cc0eba33689d033beb4a6b4415e",
+      "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/reverse-cases.json": "db1f3de4387b552cc4b4dc09716ab00254ec8e1682afed48aaec2e307ca2dd8f",
+      "docs/easy-hindi-reviews/juz-05-focused-audit-2026-12-05/literal-cases.json": "c270ac278d3eb72c2664ce133416f3c1bc308806ee63a187774151e18c80ad35",
+      "docs/easy-hindi-reviews/juz-05-focused-audit-2026-12-05/meaning-cases.json": "ad22c50eaffb26398bda442868a3a7d801476fea07ad04e0c4cca2006660b78e",
+      "docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/base-cases.json": "5c43fb7e8639f4b4cf47febcd6b2f8d7ade280a76080616cbe97f0856491d8e1",
+      "docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/literal-cases.json": "537ab462e1eb0b7dcee61b79439107189f70135a172723b5bac1a7b96830c08d",
+      "docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/neutral-cases.json": "719800f97e7b78964d3d3b3d6eb0319bbfff4dac5342df691e72fd42f5100e14",
+      "docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/note-cases.json": "b4fb0d1fcfc00e435488eb93854ed2de4ccacfc2be1664002a1e1e5ec97d08cb",
+      "docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/reverse-cases.json": "cb08ee8bf0c4aeaddb0ba93af515f0ffd7e00d647df5a99966921851af3417ef",
+      "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/literal-cases.json": "de96e662ae6a4757e94ef754bc7277455153b5d304e13a4fc03f678756be3ce3",
+      "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/note-cases.json": "d7281d198273554095c910f1242188c8c6acd36013e47af8597134a0b7c519b5",
+      "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/reverse-cases.json": "c598b8e3960330d0369ceb5cfda803f4dfdaf5584abdf5f852b96e965169ba3b",
+      "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/base-cases.json": "9b57aabdee121191882ca1c255f9cf118057d35855cd0f01b593901cbdfbbfc8",
+      "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/literal-cases.json": "9699cd02810a819928a560408d6d00e78c7e0e0707d4fe6047524dc262faf30a",
+      "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/note-cases.json": "d462bece5a58005bfeb0d5f50cca221416102990ece7ae10bff89e648b52ef8c",
+      "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/reverse-cases.json": "7aedaede946a5b7ebe4120b2cf24e2ada8374ec65add06fd6f8dbd31f3f64a03",
+      "docs/easy-hindi-reviews/juz-06-focused-audit-2026-12-05/literal-cases.json": "bf46a8495262b61e34467a53b3f3a7810be4205c83b39de82e8f809dd62a4de4",
+      "docs/easy-hindi-reviews/juz-06-focused-audit-2026-12-05/note-cases.json": "b7e6f3f57f633eca250d89aeb01fa02c05452832c90c089d85b510bf3674e8c2"
+    },
+    "preservedFileCount": 31,
+    "status": "PASS"
+  },
+  "priorFullCi": {
+    "head": "9c0ba8623facd91e86d55de7da28c9e1a302e7d7",
+    "tree": "1fb636d961a4a2a303a252671e3ae0d26c9cd0ed",
+    "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47821482455",
+    "nativeMethods": 141,
+    "readerAndVerify": "passed",
+    "readerReceipt": "para5-integration-ci-reader.json",
+    "readerReceiptSha256": "45bd7e1b976b81473f509204656d95ca7ba3de8fa96f6c82887ec170a97256e3",
+    "verifyReceipt": "para5-integration-ci-verify.json",
+    "verifyReceiptSha256": "0947c0cb8329a2f8581c919f1a8be11e52105d522e4279a67cd2d38392838a9f",
+    "scope": "Completed historical result before Para 11 integration. Its input comparison explicitly records generated SQLite serialization differences; all Hindi assets and source inputs matched."
+  },
+  "preservedEvidence": "All original Para 6 and first Para 5/6 integration JSON, archives and execution receipts remain byte-identical to their tested parents.",
+  "requiredFinalCi": {
+    "pullRequest": "https://github.com/sundamunda299-rok/quran-app-advance/pull/137",
+    "workflow": ".github/workflows/verify-offline-content.yml",
+    "jobs": [
+      "reader-taps",
+      "verify"
+    ],
+    "requiredBeforeMerge": [
+      "All 142 native methods with exact coverage, zero failures/errors/skips and stable input hashes",
+      "All Hindi, content, historical, overlay and runner checks",
+      "Hadith content and production runtime checks",
+      "Debug APK, Release APK and Release AAB",
+      "Core, app Debug and app Release lint"
+    ],
+    "resultAuthority": "Current-head GitHub checks and completed logs. This local pre-CI receipt does not predict their results."
+  }
+}
