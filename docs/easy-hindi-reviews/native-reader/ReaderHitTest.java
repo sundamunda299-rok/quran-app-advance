@@ -2698,6 +2698,33 @@ public class ReaderHitTest {
         assertTrue(note.getText().toString().contains("अपनी पैदा की हुई हर चीज़"));
     }
 
+    @Test public void juzElevenDistinguishesIndividualWordsInHindiPhrases() throws Exception {
+        List<PhraseOracle> cases = List.of(
+                o(9, 93, 1, p("सिर्फ़")),
+                o(9, 98, 6, p("खर्च करते हैं")),
+                o(9, 110, 3, p("उनकी इमारत")),
+                o(9, 110, 4, p("जिसे")),
+                o(9, 110, 5, p("उन्होंने बनाया")),
+                o(9, 117, 14, p("उसके बाद")),
+                o(9, 120, 6, p("उनके आसपास रहते थे")),
+                o(9, 120, 7, p("में से")),
+                o(9, 120, 8, p("रेगिस्तानी अरबों")),
+                o(10, 3, 22, p("के बाद")),
+                o(10, 3, 23, p("उसकी इजाज़त मिलने")),
+                o(10, 4, 14, p("ईमान लाने")),
+                o(10, 13, 13, p("ईमान लाने वाले")),
+                o(10, 16, 11, p("आख़िर")),
+                o(10, 23, 25, p("करते रहे थे", "करते")),
+                o(10, 29, 3, p("गवाह के तौर पर")),
+                o(10, 61, 6, p("पढ़ो")),
+                o(10, 66, 19, p("वे सिर्फ़", "वे"), p("अटकल के पीछे चलते हैं", "के पीछे चलते हैं")),
+                o(10, 76, 5, p("हमारी ओर")),
+                o(10, 100, 10, p("नापाकी")),
+                o(11, 1, 3, p("पुख़्ता बनाई गई हैं")),
+                o(11, 3, 16, p("हर भलाई करने वाले", "भलाई")));
+        for (int width : new int[]{360, 510}) verifyLiteralPhrases(cases, width);
+    }
+
     @Test public void juzElevenAndTwelveSelectPreciseHindiPhrases() throws Exception {
         verifyLiteralPhrases(List.of(
                 o(9, 119, 2, p("वालो")), o(9, 119, 3, p("ईमान")),
@@ -3368,7 +3395,7 @@ public class ReaderHitTest {
                             firstJuzOnly || secondJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi, hindiSelection);
                     hindiTouches += collapsedTouches;
                     if (exhaustiveHindi || firstJuzOnly || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly
-                            || sixthJuzOnly || seventhJuzOnly || juzEightToTen) {
+                            || sixthJuzOnly || seventhJuzOnly || juzEightToTen || eleventhJuzOnly) {
                         assertEquals("Every Hindi target also works with expanded reading clauses " + ayah.id,
                                 collapsedTouches, verifyHindiTouches(linked, body, opening, words, width, exhaustiveHindi || firstJuzOnly || secondJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly, true, hindiSelection));
                     }
@@ -3480,7 +3507,7 @@ public class ReaderHitTest {
         // Other splits at existing spaces preserve the linked word totals.
         if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5505, hindiTouches);
         if (tenthJuzOnly) assertEquals("Linked Hindi words in the tenth juz", 5369, hindiTouches);
-        if (eleventhJuzOnly) assertEquals("Linked Hindi words in the eleventh juz", 5848, hindiTouches);
+        if (eleventhJuzOnly) assertEquals("Linked Hindi words in the eleventh juz", 5862, hindiTouches);
         if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5850, hindiTouches);
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
                 firstSurah == 29 ? 5452 : 5510, hindiTouches);
