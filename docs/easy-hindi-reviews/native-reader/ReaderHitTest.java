@@ -1933,12 +1933,20 @@ public class ReaderHitTest {
     @Test public void juzSevenSeparatesWordEndingsAndClauseConnectors() throws Exception {
         for (int width : new int[]{360, 510}) {
             verifyLiteralPhrases(List.of(
+                    o(5, 82, 22, p("पादरी")),
+                    o(5, 82, 23, p("और ईसाई संन्यासी हैं")),
+                    o(5, 89, 2, p("तुम्हें नहीं पकड़ता", "तुम्हें"), p("नहीं पकड़ता", "पकड़ता")),
+                    o(5, 89, 8, p("तुम्हें जवाबदेह ठहराता है")),
+                    o(6, 17, 14, p("हर चीज़ पर", "पर")),
                     o(5, 87, 2, p("ईमान वालो", "वालो")),
                     o(5, 87, 3, p("ईमान वालो", "ईमान")),
                     o(5, 106, 34, p("अगर तुम्हें शक", "अगर"), p("तो वे अल्लाह", "तो")),
                     o(6, 72, 6, p("जिसके पास", "जिस")),
                     o(6, 72, 7, p("जिसके पास", "के पास"))), width);
         }
+        verifyParaThreeFourReverseCase(5, 89, 2, "तुम्हें नहीं पकड़ता", "तुम्हें");
+        verifyParaThreeFourReverseCase(5, 89, 8, "तुम्हें जवाबदेह", "तुम्हें");
+        verifyParaThreeFourReverseCase(6, 17, 14, "हर चीज़ पर", "पर");
         verifyParaThreeFourReverseCase(5, 106, 34, "तो वे अल्लाह", "तो");
         verifyParaThreeFourReverseCase(6, 72, 7, "जिसके पास", "के");
     }
@@ -3345,7 +3353,7 @@ public class ReaderHitTest {
         if (fifthJuzOnly) assertEquals("Linked Hindi words in the fifth juz", 5430, hindiTouches);
         if (sixthJuzOnly) assertEquals("Linked Hindi words in the sixth juz", 5434, hindiTouches);
         // Every lexical span in the seventh juz has an individually selectable owner.
-        if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6080, hindiTouches);
+        if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6084, hindiTouches);
         // Includes the four opening Arabic words and their linked Hindi text before 7:1.
         if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5686, hindiTouches);
         // Para 9 includes the rephrased continuations and separately selectable case markers.
