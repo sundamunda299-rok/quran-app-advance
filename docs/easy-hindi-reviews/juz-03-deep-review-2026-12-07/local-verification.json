@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "capturedUtc": "2026-12-07T14:02:35.296577+00:00",
+  "integrationBase": "878b7fbebbe5abc16e3e1d6bdad67063db713a90",
+  "edition": "1.3.42",
+  "kind": "Local execution receipts; full CI execution proof is attached to the associated pull request and Actions run.",
+  "checks": [
+    {
+      "name": "content-build",
+      "command": "python tools/build_content.py",
+      "exitCode": 0,
+      "counts": {
+        "ayahs": 6236,
+        "referenceTranslationTexts": 31180
+      },
+      "logSha256": "46a6a12c7864d2831f7e85ac30381f337283d6869ebf5ec47381ba280564084d",
+      "logBytes": 563,
+      "logFinishedUtc": "2026-12-07T13:57:25.315808+00:00",
+      "logTail": [
+        "{\"surahs\": 114, \"ayahs\": 6236, \"words\": 77881, \"source_aligned_words\": 77795, \"audio_alignment_words\": 77326, \"audio_deferred_text_aligned_words\": 21, \"unmapped_ayah_count\": 6, \"backup_quran_verified_ayahs\": 6230, \"backup_quran_unverified_ayahs\": 6, \"source_gloss_spans\": 30, \"reviewed_source_alignment_ayahs\": 1}",
+        "Pack SHA-256: 539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+        "PASS: 5 complete attributed Quran translations, 31,180 coordinates; no runtime network",
+        "PASS: 6,229 authored ayahs + 7 existing Fatiha ayahs; complete offline Hindi layer"
+      ]
+    },
+    {
+      "name": "all-hindi-data",
+      "command": "python tools/validate_easy_hindi.py",
+      "exitCode": 0,
+      "counts": {
+        "ayahs": 6236
+      },
+      "logSha256": "bc12f6bf41cdb23b2f8413c1ac17d278047d5206350e26b245a8c5714442cc17",
+      "logBytes": 216,
+      "logFinishedUtc": "2026-12-07T13:54:55.514907+00:00",
+      "logTail": [
+        "{",
+        "  \"check\": \"STRUCTURE_ONLY_NOT_SCHOLARLY_APPROVAL\",",
+        "  \"ayahs\": 6229,",
+        "  \"expectedAyahs\": 6229,",
+        "  \"missingAyahs\": 0,",
+        "  \"clauses\": 9403,",
+        "  \"groups\": 76479,",
+        "  \"pendingClauses\": 0,",
+        "  \"readyForStructuralRelease\": true",
+        "}"
+      ]
+    },
+    {
+      "name": "hindi-regressions",
+      "command": "python tools/test_easy_hindi_validation.py",
+      "exitCode": 0,
+      "counts": {
+        "tests": 89
+      },
+      "logSha256": "fb4c45005d4a8dac386200a0ebfbb603cb3260b63148813d0db3df866c523be3",
+      "logBytes": 189,
+      "logFinishedUtc": "2026-12-07T14:02:04.687023+00:00",
+      "logTail": [
+        ".........................................................................................",
+        "----------------------------------------------------------------------",
+        "Ran 89 tests in 19.582s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "source-gloss-mapping",
+      "command": "python tools/test_quran_gloss_mapping.py",
+      "exitCode": 0,
+      "counts": {
+        "tests": 7
+      },
+      "logSha256": "915772a65c54959db8c619899be8b6db9f70296da8ba4d83acaf006f0e78478d",
+      "logBytes": 105,
+      "logFinishedUtc": "2026-12-07T14:01:45.790677+00:00",
+      "logTail": [
+        ".......",
+        "----------------------------------------------------------------------",
+        "Ran 7 tests in 0.492s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "para-three-static",
+      "command": "python docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py",
+      "exitCode": 0,
+      "counts": {
+        "ayahs": 126,
+        "arabicBodyWords": 2622,
+        "independentMeaningAndNoteCases": 161
+      },
+      "logSha256": "4a22f21d2b51fff3da5cb8c510dfc4dcedf7a81512f01a0317a07b9d55d0bc61",
+      "logBytes": 254,
+      "logFinishedUtc": "2026-12-07T13:57:38.754149+00:00",
+      "logTail": [
+        "  \"allHindiAyahsValidated\": 6236,",
+        "  \"para\": 3,",
+        "  \"ayahs\": 126,",
+        "  \"arabicBodyWords\": 2622,",
+        "  \"clauses\": 411,",
+        "  \"retainedPhraseGroups\": 14,",
+        "  \"unlinkedMeaningfulHindiSpans\": 0,",
+        "  \"wholePhraseIndividualCards\": 0,",
+        "  \"independentMeaningAndNoteCases\": 161",
+        "}"
+      ]
+    },
+    {
+      "name": "prior-para-one-two",
+      "command": "python docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py",
+      "exitCode": 0,
+      "counts": {},
+      "logSha256": "860662f951c8603939d3443cfc39dd3ffca53ac05cf3310b43a44661276e3f8a",
+      "logBytes": 390,
+      "logFinishedUtc": "2026-12-07T14:01:48.918735+00:00",
+      "logTail": [
+        "  \"reportedFindings\": 159,",
+        "  \"wordCards\": 143,",
+        "  \"reportedPrimaryTargets\": 10,",
+        "  \"additionalPrimaryTargets\": 2,",
+        "  \"reportedProhibitionNotes\": 6,",
+        "  \"formerMissingHindiPositions\": 410,",
+        "  \"multiwordGroups\": 144,",
+        "  \"hindiSourcePhraseSpans\": 28,",
+        "  \"scopeSha256\": \"e80ea165f6089bb938b3457837abec18f0688f4dd9dd0bc210bed72113d58ea6\"",
+        "}"
+      ]
+    },
+    {
+      "name": "prior-para-six-seven",
+      "command": "python docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py",
+      "exitCode": 0,
+      "counts": {},
+      "logSha256": "c1c4ac9b9bfca758481bc43435d686ba1bfe55b9444bc48889d8b48df810dd9f",
+      "logBytes": 720,
+      "logFinishedUtc": "2026-12-07T14:01:47.314705+00:00",
+      "logTail": [
+        "PASS: exact disjoint Para 5 and Para 6 deltas and both commuting pre-audit byte reconstructions; exact 1.3.33 rereview pins and reversible historical reconstruction; 14 historical content/reference/opening files; 259 historical source/export/runtime rows; two complete recorded readings (5277 body + 8 displayed opening words each); 256 unchanged ayahs + 3 ayahs/60 words freshly reread twice; no recorded unresolved defects; 55 outside-scope ayahs match the separately pinned Para8 follow-up (21 changed, 34 retained). Historical receipts and coverage remain unchanged; no old reading credit is applied to changed rows. Mechanical verification only; new semantic reading is documented in the separate rereview ledgers."
+      ]
+    },
+    {
+      "name": "reader-runner-self-tests",
+      "command": "python docs/easy-hindi-reviews/native-reader/test_run_all.py",
+      "exitCode": 0,
+      "counts": {
+        "tests": 21
+      },
+      "logSha256": "91c9596c4ac56bf1bbfc638611a0fe1d88bae753c82a9e1e85e144076d47ffd0",
+      "logBytes": 120,
+      "logFinishedUtc": "2026-12-07T13:53:48.709562+00:00",
+      "logTail": [
+        ".....................",
+        "----------------------------------------------------------------------",
+        "Ran 21 tests in 0.038s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "core-and-corpus",
+      "command": "JAVA_HOME=/tmp/p11-tools/jdk PATH=/tmp/p11-tools/jdk/bin:$PATH python tools/check.py",
+      "exitCode": 0,
+      "counts": {
+        "coreChecks": 163,
+        "ayahs": 6236,
+        "archivedReferenceTexts": 31180
+      },
+      "logSha256": "105175f8cea9b121047d519dfb2c782fbcd543324c96e7dc4f68e202ad8e42fc",
+      "logBytes": 1040,
+      "logFinishedUtc": "2026-12-07T13:58:26.383087+00:00",
+      "logTail": [
+        "Core checks: 163 passed",
+        "Reference, corpus routing, normalization and audio boundary regressions: PASS",
+        "Reference SQL fixture: PASS; no local corpus available",
+        "Whole-ayah audio coordinates: all 6,236 one-based addresses verified",
+        "Full-corpus mixed quotation + unmatched negation: PASS",
+        "Source-token mappings: 6,236 checked; consecutive ayah transitions: 6122",
+        "Corpus checks: 6,236 coordinates; 15/15 retrieval cases; 20 absent queries; MRR@10 0.967; JVM p95 312.3 ms; total 5.2 s",
+        "PASS: easy Hindi shipped hashes, canonical links and exports (6236 ayahs)",
+        "Translation source identity: all 31,180 texts and footnotes match their archived coordinates",
+        "Content hashes, 6,236 ayahs, 77,881 word ranges, startup manifest, exact isolated-word Surah audio boundary and no Hadith pack bundled: PASS"
+      ]
+    }
+  ],
+  "nativeEvidence": "native-verification.json",
+  "inputHashes": "native-inputs.json",
+  "scopeEvidence": "scope-verification.json",
+  "requiredCiGates": [
+    "All 147 ReaderHitTest methods with API 35 native graphics at 360 px and 510 px",
+    "Rebuild and all offline Hindi/core/Hadith validations",
+    "assembleDebug",
+    "assembleRelease",
+    "core lint; app lintDebug; app lintRelease",
+    "bundleRelease"
+  ],
+  "limitations": [
+    "Native reader verification uses Robolectric and real MotionEvent gestures, not a physical device or a complete Android OS emulator.",
+    "Scripted structural checks do not establish theological correctness; the separate reading ledgers record the Arabic/Hindi review."
+  ]
+}

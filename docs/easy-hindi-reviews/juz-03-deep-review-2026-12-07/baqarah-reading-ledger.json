@@ -1,0 +1,583 @@
+{
+  "reviewer": "meaning_audit",
+  "range": [
+    "2:253",
+    "2:286"
+  ],
+  "reviewedVerses": 34,
+  "reviewedArabicWords": 1045,
+  "changedVerses": 24,
+  "retainedPhraseGroups": 4,
+  "humanScholarReview": false,
+  "method": "Manual Arabic/Hindi per-word, clause, full-verse and note reading; full Jalandhari comparison; targeted primary-source grammar/translation checks; final changed-verse reread. Automated validation is structural only.",
+  "sources": [
+    {
+      "path": "source-vault/tanzil/quran-uthmani.txt",
+      "use": "Canonical Arabic token order for all34 verses; every word read.",
+      "sha256": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f"
+    },
+    {
+      "path": "source-vault/translations/urdu_jalandhari.json",
+      "use": "Full principal-reference verse comparison for all34 verses; interpretation distinctions kept in notes.",
+      "sha256": "48ba38d004f990c27cb15743b87ebdaa775ebd2f1bf5d70ada89d825b4b739e9"
+    },
+    {
+      "path": "source-vault/translations/hindi_omari.json",
+      "use": "Targeted comparison2:260–262,265,268.",
+      "sha256": "ce5463c940e83f6a8e3cefa4d49fac2e30f8aecc1e9805ab7d8daebfe25a0a1a"
+    },
+    {
+      "path": "source-vault/translations/english_saheeh.json",
+      "use": "Targeted comparison2:260–262,265,268.",
+      "sha256": "c12b5bed64837cb744e075fdd3b79f885aee1522d92468f36c38ff565bfdc439"
+    }
+  ],
+  "webSources": [
+    "https://quran.com/2/253",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=2&verse=253",
+    "https://quran.com/2/260",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=2&verse=260",
+    "https://quran.com/2/261",
+    "https://quran.com/2/268",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=2&verse=265",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=2&verse=282"
+  ],
+  "verses": [
+    {
+      "ref": "2:253",
+      "arabicWordCount": 52,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked messenger ranks, divine speech, Jesus and Holy Spirit, two counterfactual fighting clauses, difference of belief, and both temporal constructions. Individual retained-group cards now distinguish the particles from their neighboring events.",
+      "retainedGroups": [
+        {
+          "first": 28,
+          "last": 29,
+          "phrase": "उनके बाद आए"
+        },
+        {
+          "first": 32,
+          "last": 33,
+          "phrase": "उनके पास आने"
+        }
+      ],
+      "reasons": [
+        "Split the separable के/बाद targets and supplied individual grammatical meanings for the two retained temporal/nominalized constructions."
+      ],
+      "beforeSha256": "c059e7e4164d42c92fbd5d6cc9f7e144d938e5a469c68e5ab157068ffd023cd7",
+      "afterSha256": "4942c29c49280ef859869109c131617b578a00037bc3722b21dfb4354633aee4"
+    },
+    {
+      "ref": "2:254",
+      "arabicWordCount": 21,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked vocative, spending from provision before the final day, denial of sale/friendship/intercession, and disbeliever/wrongdoer predicate. Split belief-relative and before/coming constructions.",
+      "retainedGroups": [],
+      "reasons": [
+        "Separated ٱلَّذِينَ and ءَامَنُوا so ईमान लाने and वालो select their own source words.",
+        "Split مِن قَبْل and أَن يَأْتِيَ into separate से/पहले and के/आने targets."
+      ],
+      "beforeSha256": "549673b80c9cb124b61fb180db85676cf1302f9ef93122ed93281dc1786be8da",
+      "afterSha256": "ffb9b12244eae13bdc78df766acf0e8973f819f0ca6d648fba9191f572e503b8"
+    },
+    {
+      "ref": "2:255",
+      "arabicWordCount": 50,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked all50 Arabic words: exclusivity of worship, living/self-subsisting predicates, slumber/sleep, ownership, permitted intercession, knowledge limits, Kursi and preservation. Kept the positional idiom with separate literal cards; retained the attributed Kursi interpretation as a note.",
+      "retainedGroups": [
+        {
+          "first": 29,
+          "last": 30,
+          "phrase": "उनके आगे है"
+        }
+      ],
+      "reasons": [
+        "Removed an unowned Hindi conjunction between Arabic attributes; a natural comma preserves the enumeration and every actual Hindi word has a source owner.",
+        "Added distinct lexical cards for the retained بين أيديهم idiom instead of presenting the whole idiom as the meaning of either word."
+      ],
+      "beforeSha256": "6826f670afed1334e18b97467daeff962a804a28a4d0de5b08d73439ac0ab4c6",
+      "afterSha256": "77779bcb025f7f8d5ae0fe3b6bc6c5bc03aa084fd8a833ccaed8b8775ca19d04"
+    },
+    {
+      "ref": "2:256",
+      "arabicWordCount": 24,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked no compulsion, completed distinction of guidance from error, rejection of taghut, strong-hold metaphor and unbreakability. Separated qad emphasis and made each final divine attribute a complete Hindi predicate.",
+      "retainedGroups": [],
+      "reasons": [
+        "Removed an unowned Hindi conjunction between Arabic attributes; a natural comma preserves the enumeration and every actual Hindi word has a source owner.",
+        "Separated the emphatic/completed-event particle قَد from تَبَيَّنَ with the natural सचमुच target.",
+        "Completed each coordinated Hindi predicate separately after removing the unowned conjunction."
+      ],
+      "beforeSha256": "db7de2c81b869a733f0933fbff9ba15601e334d61ca48efd4fb5a0c24b11556f",
+      "afterSha256": "d87359efbc7152b41ed7e00123d3b825c72aaa751ebd355037c95c04427e13d7"
+    },
+    {
+      "ref": "2:257",
+      "arabicWordCount": 24,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked Allah’s guardianship, opposed movement from darkness/light, false guardians and permanent fire. Split the belief-relative construction; retained all contrastive directions and pronouns.",
+      "retainedGroups": [],
+      "reasons": [
+        "Separated the belief verb from the relative pronoun in ईमान लाने वालों का."
+      ],
+      "beforeSha256": "dfd5283e84af908765d14e16cda89c05dbb2024f638c8d442bc88928dadce2ce",
+      "afterSha256": "5280d0c47ee4bd3dd2829b08465c5cc18284b99c0fe8fd130bafcc64468bcb25"
+    },
+    {
+      "ref": "2:258",
+      "arabicWordCount": 43,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": false,
+      "observation": "Checked the disputant’s kingdom as cause, Abraham’s life/death statement, opposing claim, east/west challenge and bewilderment. No source correction needed.",
+      "retainedGroups": [],
+      "reasons": [],
+      "beforeSha256": "5ef379955502043c99c226c3c91f8aa66c05f6d5f52410468aef2c6db01feb1c",
+      "afterSha256": "5ef379955502043c99c226c3c91f8aa66c05f6d5f52410468aef2c6db01feb1c"
+    },
+    {
+      "ref": "2:259",
+      "arabicWordCount": 67,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": false,
+      "observation": "Checked collapsed settlement, century of death and subsequent revival, duration answers, unchanged food/drink, donkey, bones joining and flesh clothing. Time sequence and first-person conclusion remain faithful; no new correction needed.",
+      "retainedGroups": [],
+      "reasons": [],
+      "beforeSha256": "9a70ce44a4b019e289ccdf704c3c26d2fde73697a3c4b067bb5ebe3c4a872ef3",
+      "afterSha256": "9a70ce44a4b019e289ccdf704c3c26d2fde73697a3c4b067bb5ebe3c4a872ef3"
+    },
+    {
+      "ref": "2:260",
+      "arabicWordCount": 39,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked belief versus reassurance, four birds, direction-to-you, distributed portions and return. Removed direction from the neighboring verb card; note distinguishes lexical instruction from Jalandhari’s implied cutting explanation.",
+      "retainedGroups": [],
+      "reasons": [
+        "Removed an unowned Hindi conjunction between Arabic attributes; a natural comma preserves the enumeration and every actual Hindi word has a source owner.",
+        "Replaced the supplied unowned कि with a comma in the direct question after मुझे दिखा.",
+        "Removed إِلَيْكَ की दिशा from the neighboring فَصُرْهُنَّ popup and kept the interpretation note distinct from its literal meaning.",
+        "Final atomic-base check removed direction अपने से from the bird-handling verb; the direction belongs to the following إِلَيْكَ."
+      ],
+      "beforeSha256": "f56bbf3a8c43152fa7f3cd8984e1f4e2ad1d01e76e4f170940df8636fe69f131",
+      "afterSha256": "a8ba24cb98ba6c18907aa9a1270d638f5b51971f793b77b4c2046f9258e83a6c"
+    },
+    {
+      "ref": "2:261",
+      "arabicWordCount": 24,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked seven ears and100 grains per ear as the reward comparison, further multiplication and divine knowledge. Rendered wasi as vast generosity in context without claiming a physical spatial enclosure.",
+      "retainedGroups": [],
+      "reasons": [
+        "Removed an unowned Hindi conjunction between Arabic attributes; a natural comma preserves the enumeration and every actual Hindi word has a source owner.",
+        "Rendered واسع in its spending/reward context as बहुत उदार है; kept its expansive lexical sense and the reason in the note."
+      ],
+      "beforeSha256": "996f82ade2fd2793d4512ae0d7688b748d9847713d9a33eaba9515eb87afb671",
+      "afterSha256": "51e70b106d9b556ba42c4b72df9ea5961a519ae8148f7d2820f2ee9275037751"
+    },
+    {
+      "ref": "2:262",
+      "arabicWordCount": 24,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked spending followed by neither reminders of generosity nor injury, reward location, absence of fear/grief. The follow-action card now excludes meanings belonging to the two later nouns.",
+      "retainedGroups": [],
+      "reasons": [
+        "Narrowed يُتْبِعُونَ popup to its own action and moved the neighboring एहसान/दुख explanation to the note."
+      ],
+      "beforeSha256": "f4164a4811863e753c7f63532c1c9ceee6dd6c663a9349ef77b45586353849d9",
+      "afterSha256": "4bbbabffa4c3c226eae433219b852dbbb6be23109489a54b7dffd70b032426fe"
+    },
+    {
+      "ref": "2:263",
+      "arabicWordCount": 11,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked kind speech/forgiveness versus harmful charity, divine independence and forbearance. Follow-action and harm-noun base meanings are distinguished; contextual sentence remains natural.",
+      "retainedGroups": [],
+      "reasons": [
+        "Removed an unowned Hindi conjunction between Arabic attributes; a natural comma preserves the enumeration and every actual Hindi word has a source owner.",
+        "Distinguished the follow-action verb from the harm noun in base meanings while retaining the natural contextual sentence."
+      ],
+      "beforeSha256": "94e6efc90d3128336c23f762ec191f4dc0fc88c2546962b63d0c37cc8dd5725c",
+      "afterSha256": "3828913d0a42a68ddec89eec90960b1466975cc9df8d1c2db1536af5e49fabf0"
+    },
+    {
+      "ref": "2:264",
+      "arabicWordCount": 38,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked loss of charity reward through reminders/injury/show, unbelief, smooth rock/rain/soil comparison and inability to benefit from earnings. Split the ability verb from its preposition.",
+      "retainedGroups": [],
+      "reasons": [
+        "Separated ٱلَّذِينَ and ءَامَنُوا so ईमान लाने and वालो select their own source words.",
+        "Separated the ability verb from its preposition in किसी भी चीज़ को वे हासिल नहीं कर सकते."
+      ],
+      "beforeSha256": "c2a3f82fc76c72428e28b75fc082a87d8000cb518d08e6f1a1fe94585572a7fe",
+      "afterSha256": "648073b619b75081a32493bb4358a2addaec88479dc84c8a6b189e213c5a3e23"
+    },
+    {
+      "ref": "2:265",
+      "arabicWordCount": 27,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked seeking Allah’s approval, inner conviction, elevated garden, heavy rain/double yield and drizzle sufficiency. Split the three-word inner-conviction phrase and clarified belief in Allah’s promise/reward, with sincerity noted from Jalandhari.",
+      "retainedGroups": [],
+      "reasons": [
+        "Rephrased the inner-conviction construction naturally and split its three words into और/पक्के भरोसे, से and अपने दिलों के.",
+        "Clarified that the inner conviction concerns Allah’s promise and reward, avoiding a self-confidence reading."
+      ],
+      "beforeSha256": "14a64eb929e17bda3cfb2c9fcec2f9bef6f618244febc9465e150e2ec897ad3e",
+      "afterSha256": "af6fa7d9304091bf17903311886fd34d922b8f0e62e2e70e5fc9e20c8ea54e4f"
+    },
+    {
+      "ref": "2:266",
+      "arabicWordCount": 35,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": false,
+      "observation": "Checked hypothetical valued orchard, old age, weak dependents, fire-bearing whirlwind and loss as a reflection-provoking example. No correction needed.",
+      "retainedGroups": [],
+      "reasons": [],
+      "beforeSha256": "767fea4a8de0f3f5113d147b5d806c3d4016f444f7aba27d09241bcd959b4c99",
+      "afterSha256": "767fea4a8de0f3f5113d147b5d806c3d4016f444f7aba27d09241bcd959b4c99"
+    },
+    {
+      "ref": "2:267",
+      "arabicWordCount": 29,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked good earnings/earth produce, intentional selection of bad goods, own unwilling acceptance except overlooking defects, and independence/praiseworthiness. Split the exception particles without adding a false Arabic negative.",
+      "retainedGroups": [],
+      "reasons": [
+        "Removed an unowned Hindi conjunction between Arabic attributes; a natural comma preserves the enumeration and every actual Hindi word has a source owner.",
+        "Separated ٱلَّذِينَ and ءَامَنُوا so ईमान लाने and वालो select their own source words.",
+        "Expressed the exception as सिवा इसके कि so إِلَّا and أَن have distinct honest Hindi targets, with no spurious negative."
+      ],
+      "beforeSha256": "4eea1e410683c80fd888024beec93fd14ec35d9ea24842a653de47412c7876b7",
+      "afterSha256": "3137fab960c28070f31806368538e5d260fc31dab47062e1b8ef93effb094532"
+    },
+    {
+      "ref": "2:268",
+      "arabicWordCount": 13,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked poverty threat, shameful conduct, forgiveness/bounty promise and vast generosity. Same promise/prospect verb has explicitly explained different contextual effects in the Satan and Allah clauses.",
+      "retainedGroups": [],
+      "reasons": [
+        "Removed an unowned Hindi conjunction between Arabic attributes; a natural comma preserves the enumeration and every actual Hindi word has a source owner.",
+        "Rendered واسع in its spending/reward context as बहुत उदार है; kept its expansive lexical sense and the reason in the note.",
+        "Explained why the same promise/prospect verb is a threat in Satan’s poverty warning and a favorable promise in Allah’s clause."
+      ],
+      "beforeSha256": "0181cbf940db3673fb73de307ccb615caa9e5f8b0fe35ab59283d6ef3336b66d",
+      "afterSha256": "99b4cae0c81c7f9ee1597af3487f87f127fe357d7c04ac441b7f39da54bc8cd7"
+    },
+    {
+      "ref": "2:269",
+      "arabicWordCount": 16,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked granting wisdom, abundant good, and the restriction to people using intellect. Split possessors from the intellect noun without assigning the whole phrase as either word’s literal meaning.",
+      "retainedGroups": [],
+      "reasons": [
+        "Separated the possessors from the reason/intellect noun without making either popup the whole phrase."
+      ],
+      "beforeSha256": "fe14d480ac34705b278b4ffa51916f6fcf06d4f1c071caa14708fc9dc281d2e1",
+      "afterSha256": "fe69ff51721923cd2c464d89e928c1a1dee50eef0cf9922ecec79158ac8f4198"
+    },
+    {
+      "ref": "2:270",
+      "arabicWordCount": 15,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked every expense and vow, divine knowledge, and lack of helpers for wrongdoers. Split indefinite particles from expenditure and vow nouns; retained justified shared lexical realization of repeated spending/vow actions.",
+      "retainedGroups": [],
+      "reasons": [
+        "Separated the indefinite مِنْ particles from ख़र्च and मन्नत."
+      ],
+      "beforeSha256": "c5a7925455a11a0c39fda95fd1b75113f39706ef1bf29b6096f0f0254dd53c5d",
+      "afterSha256": "7825e39bfc80660832729a83abc9d1843198eb50e38876f05d16d176ec0b483d"
+    },
+    {
+      "ref": "2:271",
+      "arabicWordCount": 20,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": false,
+      "observation": "Checked open charity as good, concealed charity to needy as better, some sins removed and knowledge of deeds. No correction needed; partitive meaning remains represented.",
+      "retainedGroups": [],
+      "reasons": [],
+      "beforeSha256": "059819f552f09a8b4c87a31434df5c1537115915c3a1e41d2bf3a74dd7a10b0c",
+      "afterSha256": "059819f552f09a8b4c87a31434df5c1537115915c3a1e41d2bf3a74dd7a10b0c"
+    },
+    {
+      "ref": "2:272",
+      "arabicWordCount": 28,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked limits of messenger responsibility, Allah’s guidance, expenditure for one’s own benefit and Allah’s pleasure, full repayment and no injustice. Split each min-khayr construction and retained the honest negative-exception shared meaning.",
+      "retainedGroups": [],
+      "reasons": [
+        "Separated مِنْ from خَيْرٍ so कुछ and अच्छा माल are independently selectable.",
+        "Separated مِنْ from خَيْرٍ so कुछ and अच्छा माल are independently selectable."
+      ],
+      "beforeSha256": "66f679e5aaa2f1737e3bd66d874da6cc615733faafc8f9186bc93317fedc0863",
+      "afterSha256": "f4727aaff5d5276fbc15734fd750fc60d2bd2fac926b9e995a8d224606c94760"
+    },
+    {
+      "ref": "2:273",
+      "arabicWordCount": 30,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked constrained needy, inability to travel for livelihood, apparent wealth from refraining to ask, recognizable signs and no insistent begging. Removed unowned conjunction and split the charitable-wealth construction.",
+      "retainedGroups": [],
+      "reasons": [
+        "Removed the unowned और between two descriptions and updated the obsolete word note.",
+        "Separated مِنْ from خَيْرٍ so कुछ and अच्छा माल are independently selectable."
+      ],
+      "beforeSha256": "ad54f46ebd756f441ac95087a23e8d663f06bb7ecced7fd5a65f6c5bf4dec128",
+      "afterSha256": "50c2a081d5519a7c0fa4cba844bce59262a96be02014b92dff89881b63599014"
+    },
+    {
+      "ref": "2:274",
+      "arabicWordCount": 17,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": false,
+      "observation": "Checked night/day and secret/open spending, reward with the Lord, no fear and no grief. No correction needed.",
+      "retainedGroups": [],
+      "reasons": [],
+      "beforeSha256": "86ef32c4ac7952a7326635fb8d700a317a061e81eb008a01c8ba8de53f454190",
+      "afterSha256": "86ef32c4ac7952a7326635fb8d700a317a061e81eb008a01c8ba8de53f454190"
+    },
+    {
+      "ref": "2:275",
+      "arabicWordCount": 45,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked interest versus lawful trade, rise/comparison, admonition reaching the recipient, ceasing interest, past receipts, divine judgment and returning to the practice. Independent rising verb is separate from shared negative-exception restriction.",
+      "retainedGroups": [],
+      "reasons": [
+        "Gave every member of the retained negative-exception construction its own lexical and contextual meaning.",
+        "Separated the independent rising verb from the restriction; only the negative and exception particles share सिर्फ़ वैसे ही."
+      ],
+      "beforeSha256": "ec68fa6e7965529e417684e4ffbac75784125ff1652d8de9dceb8d8de85826a9",
+      "afterSha256": "d7605d2415b5bd920b3f44ba26a38d1aa15a99af5cdfc96aed9391dcac50da0a"
+    },
+    {
+      "ref": "2:276",
+      "arabicWordCount": 11,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": false,
+      "observation": "Checked erasing interest and increasing charity, intense ingratitude and sinful conduct. No correction needed.",
+      "retainedGroups": [],
+      "reasons": [],
+      "beforeSha256": "3fa4f2d3ca2c389a4b5987ae70a060a9a9b5acbf2f410215bdc5315b5566a6d0",
+      "afterSha256": "3fa4f2d3ca2c389a4b5987ae70a060a9a9b5acbf2f410215bdc5315b5566a6d0"
+    },
+    {
+      "ref": "2:277",
+      "arabicWordCount": 19,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": false,
+      "observation": "Checked faith, good deeds, prayer and zakat as linked predicates, reward and no fear/grief. No correction needed.",
+      "retainedGroups": [],
+      "reasons": [],
+      "beforeSha256": "4e16a8a2a0d755e8698c080ba45bb8bb0cc59a739fe66c5a8ea38bdfd170af48",
+      "afterSha256": "4e16a8a2a0d755e8698c080ba45bb8bb0cc59a739fe66c5a8ea38bdfd170af48"
+    },
+    {
+      "ref": "2:278",
+      "arabicWordCount": 13,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked renouncing remaining interest and the conditional appeal to faith. Split the belief vocative into its relative-pronoun and verb targets.",
+      "retainedGroups": [],
+      "reasons": [
+        "Separated ٱلَّذِينَ and ءَامَنُوا so ईमान लाने and वालो select their own source words."
+      ],
+      "beforeSha256": "369b9877ae822b88a065809266a756d187aa92ce7d7074e01dd577cc1047ae23",
+      "afterSha256": "1d45022626d04ee5d0ca08fd9cae34bd62acd2b1f39ba36602388151f2522df5"
+    },
+    {
+      "ref": "2:279",
+      "arabicWordCount": 17,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked warning of war, repentance, principal repayment and neither inflicting nor receiving injustice. Added a precise capital/principal idiom note for ruus amwal.",
+      "retainedGroups": [],
+      "reasons": [
+        "Added a contextual idiom note for principal capital without changing its exact target or the verse translation."
+      ],
+      "beforeSha256": "e922b2cae21e98f74be950857a69d2c7cc22f155e17cd14523d2dab6a6a46e16",
+      "afterSha256": "4cda30bad2ec9db7ae7fee66c94357a5616367437d01ab456dc6443615e9cc43"
+    },
+    {
+      "ref": "2:280",
+      "arabicWordCount": 14,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked hardship, waiting until ease, debt remission as better and conditional understanding. Distinguished holder/person-in-a-state from contextually supplied debtor, and split conjunction/nominalization and conditional auxiliary.",
+      "retainedGroups": [],
+      "reasons": [
+        "Separated the conjunction/nominalizer from forgiving debt and split तुम…हो from समझते.",
+        "Distinguished the literal holder/person-in-a-state word from the debtor supplied by the preceding debt context."
+      ],
+      "beforeSha256": "00a1e8aa69406815623c002b039ee39f7021b7c19a581c856773a617ad51bdfc",
+      "afterSha256": "f7a50f5f63959ff6528897ea211b5cfcd858d6705fe5596f9790db09bd0d2a65"
+    },
+    {
+      "ref": "2:281",
+      "arabicWordCount": 15,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": false,
+      "observation": "Checked return to Allah, full recompense of each person’s earnings/deeds and no injustice. No correction needed.",
+      "retainedGroups": [],
+      "reasons": [],
+      "beforeSha256": "384fdaeafdfa3c22a7b1d35470b6732f9021380ed0d2734ce00dad768836a0ab",
+      "afterSha256": "384fdaeafdfa3c22a7b1d35470b6732f9021380ed0d2734ce00dad768836a0ab"
+    },
+    {
+      "ref": "2:282",
+      "arabicWordCount": 128,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Read all128 Arabic words and all source clauses: deferred debt, just writer, debtor’s dictation, inability/guardian, witnesses and distinct reminder roles, response to summons, recording any debt and term, proof/doubt, immediate-sale exception, no harm, obedience and knowledge. Split separable particles; kept the source note acknowledging active/passive no-harm readings.",
+      "retainedGroups": [],
+      "reasons": [
+        "Separated ٱلَّذِينَ and ءَامَنُوا so ईमान लाने and वालो select their own source words.",
+        "Split separable nominalizers, जब/भी and deadline components; replaced ambiguous reverse pronoun labels with एक/दूसरी को and made the inability clause natural Hindi.",
+        "Independent cross-review simplified the emphatic maa note to avoid a confusing repeated Hindi नहीं."
+      ],
+      "beforeSha256": "309baa3c8c86c08f82b0d0cacfbbec7fcb4fcc2b2603c07cb5d925594c79407d",
+      "afterSha256": "26fb314be658a7c1911b88b2fe9eb25708dadb55a25536bef6a2b0366fbc48aa"
+    },
+    {
+      "ref": "2:283",
+      "arabicWordCount": 32,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": false,
+      "observation": "Checked travel/no writer, possessed pledge, mutual trust, entrusted repayment, concealment of testimony, sinful heart and knowledge. No correction needed.",
+      "retainedGroups": [],
+      "reasons": [],
+      "beforeSha256": "523136bd4c4840201d65103c52c43a78d9a05f8e06f4c404d1e85b1d8aa4e077",
+      "afterSha256": "523136bd4c4840201d65103c52c43a78d9a05f8e06f4c404d1e85b1d8aa4e077"
+    },
+    {
+      "ref": "2:284",
+      "arabicWordCount": 28,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": false,
+      "observation": "Checked ownership, disclosure/concealment, divine accounting, forgiveness/punishment and power. No correction needed; shared object pronoun remains explained in the source note.",
+      "retainedGroups": [],
+      "reasons": [],
+      "beforeSha256": "af69f0be1cc6de8ac4506282db8c1e9c84781b202ffcb6b46ca5c58ac5704a93",
+      "afterSha256": "af69f0be1cc6de8ac4506282db8c1e9c84781b202ffcb6b46ca5c58ac5704a93"
+    },
+    {
+      "ref": "2:285",
+      "arabicWordCount": 27,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked belief in revelation, angels/books/messengers, no selective rejection of messengers, hearing/obeying, forgiveness and return. Retained the source cross-reference to2:253’s different issue of ranks; separate literal cards now explain the remaining partitive group.",
+      "retainedGroups": [
+        {
+          "first": 18,
+          "last": 19,
+          "phrase": "कोई"
+        }
+      ],
+      "reasons": [
+        "Supplied honest separate cards for the retained कोई/among-the-messengers construction."
+      ],
+      "beforeSha256": "cf6ca2edce56340ea875b6a1fe3d2362a9a195312bb0855135ff0f7f20c7bff8",
+      "afterSha256": "badd08f3788d02cf5771c1b8f8d45e22b3da82fc8fadf0b4e27f7a902ccc698f"
+    },
+    {
+      "ref": "2:286",
+      "arabicWordCount": 49,
+      "manualArabicHindiWordAndClauseRead": true,
+      "manualNotesRead": true,
+      "jalandhariFullVerseCompared": true,
+      "changed": true,
+      "observation": "Checked capacity-limited responsibility, personal benefit/liability, forgetfulness/error, burdens before this community, incapacity, pardon/forgiveness/mercy and support. Split exception from capacity and min from the pronoun-bearing temporal word, preserving exact Hindi suffix ownership.",
+      "retainedGroups": [],
+      "reasons": [
+        "Split the temporal preposition from the pronoun-bearing before-us word, including the exact Hindi suffix से.",
+        "Separated the capacity noun from the exception marker; explained the negative-exception sentence’s natural Hindi comparison in the note.",
+        "Native popup check found singleton link gloss missing the split-fragment ellipsis; aligned runtime gloss with reviewed context हम … पहले थे while retaining base हमसे पहले and separate مِن suffix से."
+      ],
+      "beforeSha256": "6a019185c3e89212982ff55fb1bee137a66c0601c27388a120eeef8034cab5a7",
+      "afterSha256": "fd23ae5f096b66ce587a3b4a6fda47711d12f253a3f2422e61162241daf9b6a9"
+    }
+  ]
+}

@@ -605,11 +605,10 @@ public class ReaderHitTest {
         // Independently reviewed literal meanings. Do not derive these from runtime link arrays.
         List<MeaningCase> cases = List.of(
                 new MeaningCase(256, 21, "उसके लिए", "जो", "यह मज़बूत सहारे की ओर इशारा है।"),
-                new MeaningCase(286, 6, "उसकी ताक़त", "उस इंसान की ताक़त",
-                        "इस शब्द का संदर्भ में अर्थ है उस इंसान की ताक़त।"),
+                new MeaningCase(286, 6, "उसकी ताक़त", "उसकी ताक़त", "ताक़त या क्षमता"),
                 new MeaningCase(286, 40, "हमसे / हमें", "हमारी ग़लतियाँ", "عَنَّا में हमसे का भाव है।"),
-                new MeaningCase(282, 70, "दोनों में से एक", "दूसरी", "यहाँ याद दिलाने वाली गवाह"),
-                new MeaningCase(282, 71, "दूसरी", "उसे", "जिसे याद दिलाया जाए"));
+                new MeaningCase(282, 70, "दोनों में से एक", "उनमें से एक", "याद दिलाने वाली"),
+                new MeaningCase(282, 71, "दूसरी", "दूसरी को", "जिसे याद दिलाया जाए"));
         Context context = contextWithAssets();
         EasyHindiStore store = new EasyHindiStore(context);
         assertTrue(store.available());
@@ -638,8 +637,17 @@ public class ReaderHitTest {
             TextView note = (TextView) privateField(linked, "note");
             assertEquals(expectedId, TextView.VISIBLE, note.getVisibility());
             String visible = note.getText().toString();
-            assertTrue(expectedId + " must expose the reviewed word base; actual=" + visible,
-                    visible.lines().anyMatch(value -> value.equals("आम अर्थ: " + oracle.base)));
+            ReadingAlignment.Clause clause = expectedClause(store.clauses(2, oracle.ayah), oracle.position);
+            ReadingAlignment.Link link = clause.links.stream().filter(value -> value.firstWord <= oracle.position
+                    && value.lastWord >= oracle.position).findFirst().orElseThrow();
+            ReadingAlignment.WordMeaning member = clause.wordMeanings.get(oracle.position);
+            String base = member == null ? link.baseMeaning : member.baseMeaning;
+            String contextMeaning = member == null ? link.gloss : member.contextMeaning;
+            assertEquals(expectedId + " keeps its reviewed word base", oracle.base, base);
+            if (!base.equals(contextMeaning)) {
+                assertTrue(expectedId + " must expose the separate reviewed word base; actual=" + visible,
+                        visible.lines().anyMatch(value -> value.equals("आम अर्थ: " + oracle.base)));
+            }
             assertTrue(expectedId + " must explain its contextual meaning; actual=" + visible,
                     visible.contains(oracle.note));
             String gloss = ((TextView) privateField(linked, "gloss")).getText().toString();
@@ -1315,10 +1323,10 @@ public class ReaderHitTest {
                 o(2,265,23,p("तो हल्की फुहार ही काफ़ी है","तो हल्की फुहार ही काफ़ी है")),
                 o(2,266,14,p("उसमें उसके लिए हर फल में से कुछ हो","उसके लिए"),p("उसमें उसके लिए हर फल में से कुछ हो","हो")),
                 o(2,266,16,p("हर फल में से कुछ हो","में से"),p("हर फल में से कुछ हो","कुछ")),
-                o(2,270,2,p("और जो भी ख़र्च तुम करो","ख़र्च"),p("और जो भी ख़र्च तुम करो","तुम"),p("और जो भी ख़र्च तुम करो","करो")),
-                o(2,270,6,p("और जो भी ख़र्च तुम करो","तुम"),p("या कोई मन्नत मानो","मन्नत मानो")),
-                o(2,270,7,p("या कोई मन्नत मानो","कोई मन्नत")),
-                o(2,270,8,p("या कोई मन्नत मानो","कोई मन्नत")),
+                o(2,270,2,p("और जो भी कुछ ख़र्च तुम करो","ख़र्च"),p("और जो भी कुछ ख़र्च तुम करो","तुम"),p("और जो भी कुछ ख़र्च तुम करो","करो")),
+                o(2,270,6,p("और जो भी कुछ ख़र्च तुम करो","तुम"),p("या कोई मन्नत मानो","मन्नत मानो")),
+                o(2,270,7,p("या कोई मन्नत मानो","कोई")),
+                o(2,270,8,p("या कोई मन्नत मानो","मन्नत")),
                 o(2,271,7,p("और अगर उन्हें छिपाओ","उन्हें छिपाओ")),
                 o(2,271,8,p("और अगर उन्हें छिपाओ","उन्हें"),p("और ज़रूरतमंदों को दो","और"),p("को दो","दो")),
                 o(2,272,14,p("और तुम सिर्फ़ अल्लाह की ख़ुशी पाने के लिए ख़र्च करते हो","और"),p("और तुम सिर्फ़ अल्लाह की ख़ुशी पाने के लिए ख़र्च करते हो","सिर्फ़")),
@@ -1329,11 +1337,11 @@ public class ReaderHitTest {
                 o(2,282,38,p("फिर अगर जिस पर क़र्ज़ है, वह कम समझ वाला","जिस पर")),
                 o(2,282,52,p("और अपने मर्दों में से दो गवाह बना लो","और"),p("और अपने मर्दों में से दो गवाह बना लो","गवाह बना लो")),
                 o(2,282,53,p("और अपने मर्दों में से दो गवाह बना लो","दो गवाह")),
-                o(2,282,70,p("तो दूसरी उसे याद दिला दे","दूसरी")),
-                o(2,282,71,p("तो दूसरी उसे याद दिला दे","उसे")),
+                o(2,282,70,p("तो उनमें से एक दूसरी को याद दिला दे","उनमें से एक")),
+                o(2,282,71,p("तो उनमें से एक दूसरी को याद दिला दे","दूसरी को")),
                 o(2,284,14,p("अपने मन में जो है उसे ज़ाहिर करो या छिपाओ","उसे"),p("अपने मन में जो है उसे ज़ाहिर करो या छिपाओ","छिपाओ")),
-                o(2,286,5,p("उसकी ताक़त से बढ़कर","उसकी ताक़त से बढ़कर")),
-                o(2,286,6,p("उसकी ताक़त से बढ़कर","उसकी ताक़त से बढ़कर")),
+                o(2,286,5,p("उसकी ताक़त से बढ़कर","से बढ़कर")),
+                o(2,286,6,p("उसकी ताक़त से बढ़कर","उसकी ताक़त")),
                 o(2,286,38,p("जिसके लिए हममें ताक़त नहीं","जिसके लिए")),
                 o(2,286,40,p("और हमारी ग़लतियाँ माफ़ कर दे","हमारी ग़लतियाँ")),
                 o(3,5,2,p("अल्लाह से ज़मीन","अल्लाह")),
@@ -1379,8 +1387,47 @@ public class ReaderHitTest {
     }
 
     @Test public void productionTapsForEveryJuzThreeWord() throws Exception {
-        verifyTraversal(2, 253, 3, 92, 126, 2622, 4, 510);
-        verifyTraversal(2, 253, 3, 92, 126, 2622, 4, 360);
+        verifyTraversal(2, 253, 3, 92, 126, 2622, 4, 510, true);
+        verifyTraversal(2, 253, 3, 92, 126, 2622, 4, 360, true);
+    }
+
+    @Test public void paraThreeLinksEveryHindiWordAndCaseMarker() throws Exception {
+        EasyHindiStore store = new EasyHindiStore(contextWithAssets());
+        assertTrue("Shipped Hindi manifest opens", store.available());
+        Pattern lexical = Pattern.compile("[\\p{L}\\p{M}\\p{N}]");
+        int ayahs = 0;
+        for (int[] range : new int[][] {{2, 253, 286}, {3, 1, 92}}) {
+            for (int number = range[1]; number <= range[2]; number++) {
+                List<ReadingAlignment.Clause> clauses = store.clauses(range[0], number);
+                assertFalse("Para 3 ayah has clauses", clauses.isEmpty());
+                for (ReadingAlignment.Clause clause : clauses) {
+                    for (ReadingAlignment.Segment segment : clause.hindi) {
+                        if (segment.link == null) {
+                            assertFalse("Unlinked Hindi word in " + range[0] + ":" + number + ": " + segment.text,
+                                    lexical.matcher(segment.text).find());
+                        }
+                    }
+                }
+                ayahs++;
+            }
+        }
+        assertEquals("All Para 3 ayahs checked", 126, ayahs);
+    }
+
+    @Test public void paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-03-deep-review-2026-12-07", 3, 3);
+    }
+
+    @Test public void paraThreeDeepReviewIndependentReverseTargetsAtBothWidths() throws Exception {
+        verifyReviewedReverseTargets("juz-03-deep-review-2026-12-07", 3, 3);
+    }
+
+    @Test public void paraThreeDeepReviewIndividualBaseMeaningsStayVisible() throws Exception {
+        verifyReviewedWordMeanings("juz-03-deep-review-2026-12-07", 3, 3, "base-cases.json");
+    }
+
+    @Test public void paraThreeDeepReviewContextAndGrammarNotesStayVisible() throws Exception {
+        verifyReviewedWordMeanings("juz-03-deep-review-2026-12-07", 3, 3);
     }
 
     @Test public void juzFourHindiBoundaryTapsAndHoldKeepExactTargets() throws Exception {
@@ -3469,7 +3516,7 @@ public class ReaderHitTest {
                     }
                     // Test each Arabic identity both from a clear reader and from a
                     // different selected word with its reading clause already expanded.
-                    for (boolean expandedStart : fifthJuzOnly || sixthJuzOnly || juzEightToTen ? new boolean[]{false, true} : new boolean[]{false}) {
+                    for (boolean expandedStart : thirdJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen ? new boolean[]{false, true} : new boolean[]{false}) {
                         if (expandedStart) {
                             ContentStore.Word seed = words.get((index + 1) % words.size());
                             assertNotSame("Expanded start uses another Arabic word", word, seed);
@@ -3537,7 +3584,9 @@ public class ReaderHitTest {
         // 2:196 adds the addressed "तुम" (+1), and 2:210 restores the predicate (+3).
         if (firstJuzOnly) assertEquals("Linked Hindi words in the first juz", 5445, hindiTouches);
         if (secondJuzOnly) assertEquals("Linked Hindi words in the second juz", 5547, hindiTouches);
-        if (thirdJuzOnly) assertEquals("Linked Hindi words in the third juz", 5715, hindiTouches);
+        // Para 3's reviewed grammar splits and complete Hindi targets: 2,225
+        // Baqarah runs + 3,520 Aal Imran runs + 12 opening Bismillah runs.
+        if (thirdJuzOnly) assertEquals("Linked Hindi words in the third juz", 5757, hindiTouches);
         if (fourthJuzOnly) assertEquals("Linked Hindi words in the fourth juz", 5552, hindiTouches);
         // The Para 5 word review has 5,474 lexical runs within segments:
         // 5,435 linked runs and 39 deliberately supplied neutral runs. The
@@ -3566,7 +3615,7 @@ public class ReaderHitTest {
         System.out.printf("Native Android reader at %d px checked %,d ayahs, %,d exact Arabic body touch targets, %,d opening touch targets, %,d Hindi touch targets, and %d group member meanings%n",
                 width, ayahCount, bodyCount, openingCount, hindiTouches, localGroupNotes);
         if (exhaustiveHindi || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
-        if (fifthJuzOnly || sixthJuzOnly || juzEightToTen) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (thirdJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
     }
 
     private void verifyParaThreeFourReverseCase(int surah, int number, int position,
@@ -3622,15 +3671,15 @@ public class ReaderHitTest {
     }
 
     @Test public void paraThreeFourInsertedConjunctionRemainsNeutral() throws Exception {
-        verifyParaThreeFourNeutralFragment(2, 273, "रोक दिए गए हैं और ज़मीन", "और");
-        verifyParaThreeFourNeutralFragment(3, 4, "और बदला लेने वाला है", "और");
-        verifyParaThreeFourNeutralFragment(3, 6, "और हर काम समझ-बूझ से करता है", "और");
+        // Para 3 now expresses these supplied connectors with natural punctuation.
+        // Retain a punctuation gesture regression and the unchanged Para 4 controls.
+        verifyParaThreeFourNeutralFragment(2, 273, "रोक दिए गए हैं, ज़मीन", ",");
         verifyParaThreeFourNeutralFragment(3, 99, "और उसे टेढ़ा", "और");
         verifyParaThreeFourNeutralFragment(3, 126, "और हर काम समझदारी से करता है", "और");
         verifyParaThreeFourNeutralFragment(4, 4, "ख़ुशी और बेफ़िक्री से", "और");
         for (int width : new int[] {360, 510}) verifyLiteralPhrases(List.of(
-                o(3,4,17,p("बदला लेने वाला है")),
-                o(3,4,18,p("बदला लेने वाला है")),
+                o(3,4,17,p("लेने वाला है")),
+                o(3,4,18,p("बदला")),
                 o(3,6,13,p("हर काम समझ-बूझ से करता है")),
                 o(3,126,17,p("हर काम समझदारी से करता है")),
                 o(4,4,14,p("बेफ़िक्री"),p("बेफ़िक्री से", "से"))
@@ -3767,8 +3816,8 @@ public class ReaderHitTest {
     @Test public void revisedParaThreeAndFourPhrases() throws Exception {
         verifyLiteralPhrases(List.of(
             o(2,253,36,p("उनमें आपस में मतभेद हो गया")),
-            o(2,280,8,p("और उसका क़र्ज़ माफ़ कर देना")),
-            o(2,280,9,p("और उसका क़र्ज़ माफ़ कर देना")),
+            o(2,280,8,p("और उसका क़र्ज़ माफ़ कर देना", "और")),
+            o(2,280,9,p("उसका क़र्ज़ माफ़ कर देना")),
             o(3,3,9,p("और उसी ने"),p("उतारी थीं")),
             o(3,140,20,p("गवाह चुने","गवाह"))
         ));

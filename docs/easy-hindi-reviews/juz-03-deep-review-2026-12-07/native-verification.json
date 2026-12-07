@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 1,
+  "recordedUtc": "2026-12-07T14:01:37.758150+00:00",
+  "scope": {
+    "para": 3,
+    "ranges": [
+      "2:253–2:286",
+      "3:1–3:92"
+    ],
+    "ayahs": 126,
+    "arabicBodyWords": 2622,
+    "arabicOpeningWords": 4
+  },
+  "runtime": {
+    "androidApi": 35,
+    "graphicsMode": "NATIVE",
+    "robolectric": "4.16.1",
+    "java": "Zulu OpenJDK 17.0.15+6-LTS",
+    "maven": "3.9.9",
+    "widthsPx": [
+      360,
+      510
+    ],
+    "execution": "Production Android reader classes and bundled font, real MotionEvent taps and holds under Robolectric; not a physical device or full Android OS emulator",
+    "dependencyResolution": "Cached pinned dependencies; Maven offline mode"
+  },
+  "integrationBase": "878b7fbebbe5abc16e3e1d6bdad67063db713a90",
+  "baseline": {
+    "commit": "1fd54220d61528a19deeebfad944b6c0b635468e",
+    "focusedCounts": {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 59.061
+    },
+    "focusedMethods": [
+      {
+        "name": "revisedParaThreeAndFourPhrases",
+        "failure": null
+      },
+      {
+        "name": "paraThreeFourFinalLexicalBasesStayVisibleAtBothWidths",
+        "failure": null
+      },
+      {
+        "name": "paraThreeFourFinalLiteralSelectionsStayExactAtBothWidths",
+        "failure": null
+      },
+      {
+        "name": "paraThreeFourSharedAddresseeIncludesBothGroups",
+        "failure": null
+      },
+      {
+        "name": "paraThreeFourInsertedConjunctionRemainsNeutral",
+        "failure": null
+      },
+      {
+        "name": "juzThreeAdjacentHindiPartsAndHoldKeepExactTargets",
+        "failure": null
+      },
+      {
+        "name": "paraThreeFourContextNotesExplainSharedAndLiteralMeanings",
+        "failure": null
+      },
+      {
+        "name": "paraThreeFourAllNeutralTokensIgnoreTapsAndHolds",
+        "failure": null
+      },
+      {
+        "name": "paraThreeAndFourCloseClearsBothScriptsAndAllowsReselection",
+        "failure": null
+      },
+      {
+        "name": "juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+        "failure": null
+      },
+      {
+        "name": "productionTapsForEveryJuzThreeWord",
+        "failure": null
+      },
+      {
+        "name": "paraThreeFourExclusiveParticleHasItsOwnPrimaryTarget",
+        "failure": null
+      },
+      {
+        "name": "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+        "failure": null
+      }
+    ],
+    "recordedInputHashes": {
+      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "4b83111cf3a0fec663ea04a155b5661060e6ea0a16053e6e5ca0bd5c291b2cb5",
+      "source-vault/easy-hindi/surah-002.json": "be5c8ff28ca2fb058f48e1547849bf65b641302d7509473369219b994f03b45b",
+      "source-vault/easy-hindi/surah-003.json": "8ac27da3ea70a0a865b5e9c68fa1910d1eead8a792d60b34220d60eea963471e",
+      "app/src/main/assets/easy-hindi/002.json": "1d2b0a1274be3c69f4bfd6ef717e2a50f5bf6ec75f23b647f0684fab3f8d61cd",
+      "app/src/main/assets/easy-hindi/003.json": "b52d3a632ef3aa3447dc341bb09c77e6c4a2744118854af07bf82e690f86a228",
+      "app/src/main/assets/easy-hindi/manifest.json": "a9ffcc804d3701c711f9e329d96e87b563487de0ef89ce3863c5f2ab920892e9",
+      "app/src/main/java/com/aaris/quran/QuranText.java": "5d0ea6b8cc091636d61a18c5c9450ee8c9a1cf304a18cc00865da961f2df78fb",
+      "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "f77bcff612954b146bb1a7efb948c7cf2865002b76834ed5bafe16ae102840a8",
+      "app/src/main/java/com/aaris/quran/ReadingAlignment.java": "33b97bd1a401537d215d59a5067c120705053aa36e213f6293096d37df59e4cb",
+      "app/src/main/assets/fonts/AmiriQuran.ttf": "8fa95faaf7bd18b71789f6f57312003e30c5029218a035e5baf613a0222ab82d"
+    },
+    "finding": "The existing focused methods passed; stronger independent checks reproduced missing individual member meanings and unlinked Hindi words.",
+    "negativeControls": [
+      {
+        "name": "Missing individual grouped-word meaning",
+        "outcome": "expected regression failures reproduced against original content",
+        "counts": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "seconds": 8.386
+        },
+        "methods": [
+          {
+            "name": "productionTapsForEveryJuzThreeWord",
+            "failure": "A phrase member has its own word meaning Q:2:253:W:28"
+          }
+        ],
+        "testSourceSha256": "d636780f6a67a482f14ec352766d8b251fcccff47f1af7a1e5bfb2d212e3489f"
+      },
+      {
+        "name": "Unlinked meaningful Hindi text",
+        "outcome": "expected regression failures reproduced against original content",
+        "counts": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "seconds": 5.226
+        },
+        "methods": [
+          {
+            "name": "paraThreeLinksEveryHindiWordAndCaseMarker",
+            "failure": "Unlinked Hindi word in 2:255:  और"
+          }
+        ],
+        "testSourceSha256": "4d2e295cce0616ddf1ec43d7ab188801c10e21eb63ec0d7b728d1408ce4b016e"
+      },
+      {
+        "name": "Baqarah independent exact word targets and cards",
+        "outcome": "expected regression failures reproduced against original content",
+        "counts": {
+          "tests": 4,
+          "failures": 3,
+          "errors": 0,
+          "skipped": 0,
+          "seconds": 5.923
+        },
+        "methods": [
+          {
+            "name": "paraThreeDeepReviewContextAndGrammarNotesStayVisible",
+            "failure": "Exact reviewed base meaning Q:2:254:W:2 expected:<[जो लोग]> but was:<[ईमान वालो]>"
+          },
+          {
+            "name": "paraThreeDeepReviewIndividualBaseMeaningsStayVisible",
+            "failure": null
+          },
+          {
+            "name": "paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths",
+            "failure": "Missing independent oracle anchor Q:2:254:W:2: ऐ ईमान लाने वालो!"
+          },
+          {
+            "name": "paraThreeDeepReviewIndependentReverseTargetsAtBothWidths",
+            "failure": "Independent focused Hindi anchor is present: ऐ ईमान लाने वालो!"
+          }
+        ],
+        "testSourceSha256": "039f113e41bf36ed0ccf07231ce3d89cf8cc7f87da4e793d3e587f2a0a3eb441",
+        "fixtureSha256": {
+          "note-cases.json": "d0b3f666409893ab96d1cdaedfd9fc4233e86c66fbfda9b61517c19480cd5846",
+          "base-cases.json": "c97c9af18bd032bbf53d8b6ab7b8362d3519bc000109bb5dca907ee73b6dcf48",
+          "reverse-cases.json": "bb2076e3c888cc51db5aa527e536bf78f01057cba9f863d738ab69a03fe6a922",
+          "literal-cases.json": "71edc9c8775c529b30c536ba1c10c1cab382b9b6293fca0ad7a73ca6d94e87eb"
+        }
+      },
+      {
+        "name": "Aal Imran independent word targets, cards and continuation notes",
+        "outcome": "expected regression failures reproduced against original content",
+        "counts": {
+          "tests": 4,
+          "failures": 4,
+          "errors": 0,
+          "skipped": 0,
+          "seconds": 6.128
+        },
+        "methods": [
+          {
+            "name": "paraThreeDeepReviewContextAndGrammarNotesStayVisible",
+            "failure": "Exact reviewed base meaning Q:3:3:W:7 expected:<[बीच / सामने]> but was:<[अपने से पहले आई]>"
+          },
+          {
+            "name": "paraThreeDeepReviewIndividualBaseMeaningsStayVisible",
+            "failure": "Popup explains the reviewed note Q:3:3:W:9; actual=यहाँ इस शब्द का मतलब है: और उसी ने उतारी थीं।"
+          },
+          {
+            "name": "paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths",
+            "failure": "Exact independently reviewed Hindi characters Q:3:4:W:1; actual=[इससे पहले] expected:<[0, 1, 2, 3]> but was:<[0, 1, 2, 3, 5, 6, 7, 8]>"
+          },
+          {
+            "name": "paraThreeDeepReviewIndependentReverseTargetsAtBothWidths",
+            "failure": "Explicit reverse Q:3:4:W:2 at 360 expanded=false: expected Q:3:4:W:2, selected Q:3:4:W:1 expected same:<com.aaris.quran.ContentStore$Word@333c9e22> was not:<com.aaris.quran.ContentStore$Word@12435599>"
+          }
+        ],
+        "testSourceSha256": "a7e8aaefbd9574e070a2bfd20b04dd32fcf864956f25528627ace0c154f37ebd",
+        "fixtureSha256": {
+          "note-cases.json": "dac874fd02e58c4799176ad5ffff98e40420bd9234ac3ec0955948a196ac12f0",
+          "base-cases.json": "73188f57ac02e0c9d2dc4904f99b52f61a3b5bca76148eb478b459a565b61e25",
+          "reverse-cases.json": "bdaea649b28552c11d6844abae1b2a217176fbff4b964a89731573f7287b2fa1",
+          "literal-cases.json": "01caddc18348e1bcc8411a25249cacf714200ce9f894106fddf84cbf51385234"
+        }
+      }
+    ]
+  },
+  "candidateIteration": {
+    "counts": {
+      "tests": 18,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 36.58
+    },
+    "failedMethods": [
+      {
+        "name": "paraThreeDeepReviewContextAndGrammarNotesStayVisible",
+        "failure": "Popup shows the reviewed context Q:2:286:W:30; actual=‎‫قَبْلِنَا‬‎  ·  हम पहले थे"
+      },
+      {
+        "name": "paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths",
+        "failure": "Exact independently reviewed Hindi characters Q:2:253:W:30; actual=[के] expected:<[256, 257]> but was:<[267, 268]>"
+      },
+      {
+        "name": "paraThreeDeepReviewIndependentReverseTargetsAtBothWidths",
+        "failure": "Explicit Hindi fragment occurs only once in its anchor expected:<-1> but was:<13>"
+      }
+    ],
+    "inputsUnchanged": true,
+    "repairs": [
+      "Eight expected-location anchors were narrowed without changing expected Hindi fragments or Arabic identities; repeated substrings such as के in उनके and न in मानो made the original anchors ambiguous.",
+      "The 2:286 word 30 singleton popup gloss was aligned with its authored context हम … पहले थे; its lexical base remains हमसे पहले and مِن retains the separate से target."
+    ]
+  },
+  "finalFocused": {
+    "status": "passed",
+    "counts": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 44.326
+    },
+    "methods": [
+      {
+        "name": "revisedParaThreeAndFourPhrases",
+        "seconds": "6.472",
+        "status": "passed"
+      },
+      {
+        "name": "paraThreeDeepReviewContextAndGrammarNotesStayVisible",
+        "seconds": "3.617",
+        "status": "passed"
+      },
+      {
+        "name": "paraThreeFourFinalLexicalBasesStayVisibleAtBothWidths",
+        "seconds": "0.688",
+        "status": "passed"
+      },
+      {
+        "name": "paraThreeFourFinalLiteralSelectionsStayExactAtBothWidths",
+        "seconds": "0.615",
+        "status": "passed"
+      },
+      {
+        "name": "paraThreeDeepReviewIndividualBaseMeaningsStayVisible",
+        "seconds": "0.317",
+        "status": "passed"
+      },
+      {
+        "name": "paraThreeFourSharedAddresseeIncludesBothGroups",
+        "seconds": "0.306",
+        "status": "passed"
+      },
+      {
+        "name": "paraThreeFourInsertedConjunctionRemainsNeutral",
+        "seconds": "0.493",
+        "status": "passed"
+      },
+      {
+        "name": "juzThreeAdjacentHindiPartsAndHoldKeepExactTargets",
+        "seconds": "0.093",
+        "status": "passed"
+      },
+      {
+        "name": "paraThreeLinksEveryHindiWordAndCaseMarker",
+        "seconds": "0.064",
+        "status": "passed"
+      },
+      {
+        "name": "paraThreeFourContextNotesExplainSharedAndLiteralMeanings",
+        "seconds": "0.532",
+        "status": "passed"
+      },
+      {
+        "name": "paraThreeFourAllNeutralTokensIgnoreTapsAndHolds",
+        "seconds": "2.427",
+        "status": "passed"
+      },
+      {
+        "name": "paraThreeAndFourCloseClearsBothScriptsAndAllowsReselection",
+        "seconds": "0.129",
+        "status": "passed"
+      },
+      {
+        "name": "juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+        "seconds": "0.083",
+        "status": "passed"
+      },
+      {
+        "name": "productionTapsForEveryJuzThreeWord",
+        "seconds": "23.304",
+        "status": "passed"
+      },
+      {
+        "name": "paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths",
+        "seconds": "1.305",
+        "status": "passed"
+      },
+      {
+        "name": "paraThreeDeepReviewIndependentReverseTargetsAtBothWidths",
+        "seconds": "2.636",
+        "status": "passed"
+      },
+      {
+        "name": "paraThreeFourExclusiveParticleHasItsOwnPrimaryTarget",
+        "seconds": "0.049",
+        "status": "passed"
+      },
+      {
+        "name": "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+        "seconds": "0.62",
+        "status": "passed"
+      }
+    ],
+    "traversal": {
+      "ayahs": 126,
+      "arabicBody": 2622,
+      "arabicOpening": 4,
+      "hindiTargetsPerWidth": 5757,
+      "retainedGroupMemberCards": 28,
+      "hindiLayouts": [
+        "collapsed",
+        "expanded"
+      ],
+      "arabicStartStates": [
+        "clear",
+        "different selected word"
+      ]
+    },
+    "independentFixtures": {
+      "literal": 134,
+      "reverse": 147,
+      "base": 15,
+      "note": 146,
+      "reverseTapHoldChecksPerWidth": 728
+    },
+    "inputHashCount": 208,
+    "inputsUnchanged": true,
+    "changedInputPaths": [],
+    "inputsFile": "native-inputs.json",
+    "surefireXml": "native-results.xml"
+  },
+  "runnerSelfTests": {
+    "tests": 21,
+    "failures": 0,
+    "errors": 0,
+    "status": "passed"
+  },
+  "fullReaderSuite": {
+    "status": "pending CI",
+    "expectedCount": 147,
+    "expectedMethods": [
+      "arabicMemberNotesSurviveHindiSelectionAndKeepTheGroupNote",
+      "finalGlyphOfFirstFatihaWordSelectsTheWordAndWhitespaceDoesNot",
+      "firstTenParasFollowupPhrasesHighlightOnlyTheirMeaning",
+      "groupDetailsKeepFullHindiSelectionAndExactArabicMembers",
+      "juzEightConnectorsAndVerbsSelectTheirOwnArabicWords",
+      "juzEightSelectsPreciseHindiPhrases",
+      "juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "juzEightToTenOpeningWordsKeepTheirOwnIdentities",
+      "juzEightToTenRereadPrimaryOwnersFollowTheirOwnWords",
+      "juzEightToTenReviewedLiteralTargetsAtBothWidths",
+      "juzEightToTenReviewedWordMeaningsAtBothWidths",
+      "juzEightToTenSuppliedContextAndPunctuationDoNotSelectNeighbors",
+      "juzElevenAndTwelveSelectPreciseHindiPhrases",
+      "juzElevenDistinguishesIndividualWordsInHindiPhrases",
+      "juzFifteenAndSixteenSelectPreciseHindiPhrases",
+      "juzFiveAdjacentHindiPartsAndHoldKeepExactTargets",
+      "juzFiveReviewedMeaningsStayVisibleOnTheirExactWords",
+      "juzFiveRoutingKeepsNeighboringRangesUnchanged",
+      "juzFiveToTenRereadIndependentReverseTargetsAtBothWidths",
+      "juzFiveToTenRereadLiteralTargetsAtBothWidths",
+      "juzFiveToTenRereadSuppliedWordsRemainNeutral",
+      "juzFiveToTenRereadWordMeaningsAtBothWidths",
+      "juzFourHindiBoundaryTapsAndHoldKeepExactTargets",
+      "juzFourReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+      "juzNineSelectsPreciseHindiPhrases",
+      "juzSevenSelectsPreciseHindiPhrases",
+      "juzSevenSeparatesWordEndingsAndClauseConnectors",
+      "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+      "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas",
+      "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+      "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+      "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "juzSixCompleteReviewBaseMeaningsAtBothWidths",
+      "juzSixCompleteReviewLiteralTargetsAtBothWidths",
+      "juzSixCompleteReviewReverseTargetsAtBothWidthsAndLayouts",
+      "juzSixCompleteReviewWordMeaningsAtBothWidths",
+      "juzSixReviewedBaseMeaningsAndNotesStayVisible",
+      "juzSixShortHindiWordTapAndHoldKeepExactTargets",
+      "juzTenSelectsPreciseHindiPhrases",
+      "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+      "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+      "juzThreeAdjacentHindiPartsAndHoldKeepExactTargets",
+      "juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+      "juzTwentyFiveAndSixHindiTouchScopeKeepsBothBoundaries",
+      "juzTwentyFiveAndSixIndependentHindiReverseTargetsAtBothWidths",
+      "juzTwentyFiveAndSixOpeningBismillahKeepsFourExactWordMeanings",
+      "juzTwentyFiveAndSixReviewedBaseMeaningsAreVisibleAtBothWidths",
+      "juzTwentyFiveAndSixReviewedLiteralTargetsStayExactAtBothWidths",
+      "juzTwentyFiveAndSixReviewedWordMeaningsAreVisibleAtBothWidths",
+      "juzTwentyFiveShortHindiTapAndHoldKeepExactTarget",
+      "juzTwentyOneAndTwentyTwoSelectReviewedHindiWords",
+      "juzTwentyOneAndTwentyTwoUsePreciseHindiTouchesWithinTanzilBoundaries",
+      "juzTwentySevenAndEightHindiTouchScopeKeepsBothBoundaries",
+      "juzTwentySevenAndEightIndependentHindiReverseTargetsAtBothWidths",
+      "juzTwentySevenAndEightOpeningBismillahKeepsFourExactWordMeanings",
+      "juzTwentySevenAndEightReviewedLiteralTargetsStayExactAtBothWidths",
+      "juzTwentySevenAndEightReviewedWordMeaningsAreVisibleAtBothWidths",
+      "juzTwentySevenAndTwentyEightBidirectionalWordTaps",
+      "juzTwentyThreeAndFourIndependentHindiReverseTargetsAtBothWidths",
+      "juzTwentyThreeAndFourReviewedLiteralTargetsStayExactAtBothWidths",
+      "juzTwentyThreeAndFourReviewedWordMeaningsAreVisibleAtBothWidths",
+      "juzTwentyThreeShortHindiTapAndHoldKeepExactTarget",
+      "juzTwentyToThirtyKeepsCompleteHindiMeanings",
+      "lastTwoParasIndividualWordMeaningsAtBothWidths",
+      "lastTwoParasLiteralTargetsAtBothWidths",
+      "lastTwoParasOpeningBismillahAtBothWidths",
+      "lastTwoParasReverseOwnersAtBothWidths",
+      "malformedSharedOwnersAreRejectedByProductionParser",
+      "openingBismillahAndAyahBodyKeepTheirExactIdentities",
+      "paraFiveAdditiveParticleKeepsItsOwnArabicConjunction",
+      "paraFiveConditionalParticleKeepsIndependentReverseOwnerAndSharedVerb",
+      "paraFiveFinalContextNotesExplainMorphologyAndPronouns",
+      "paraFiveFinalIndependentReverseTargetsAtBothWidths",
+      "paraFiveFinalLexicalBasesStayVisibleAtBothWidths",
+      "paraFiveFinalLiteralSelectionsStayExactAtBothWidths",
+      "paraFiveHijrahWordingKeepsItsOwnArabicVerbs",
+      "paraFiveInsertedConjunctionsRemainNeutral",
+      "paraFiveWordReviewContextNotesStayVisibleAtBothWidths",
+      "paraFiveWordReviewIndependentReverseTargetsAtBothWidths",
+      "paraFiveWordReviewLexicalBasesStayVisibleAtBothWidths",
+      "paraFiveWordReviewLiteralSelectionsStayExactAtBothWidths",
+      "paraFiveWordReviewSuppliedHindiStaysNeutralAtBothWidths",
+      "paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords",
+      "paraThreeAndFourCloseClearsBothScriptsAndAllowsReselection",
+      "paraThreeDeepReviewContextAndGrammarNotesStayVisible",
+      "paraThreeDeepReviewIndependentReverseTargetsAtBothWidths",
+      "paraThreeDeepReviewIndividualBaseMeaningsStayVisible",
+      "paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths",
+      "paraThreeFourAllNeutralTokensIgnoreTapsAndHolds",
+      "paraThreeFourContextNotesExplainSharedAndLiteralMeanings",
+      "paraThreeFourDeathHasItsOwnPrimaryTarget",
+      "paraThreeFourExclusiveParticleHasItsOwnPrimaryTarget",
+      "paraThreeFourFinalLexicalBasesStayVisibleAtBothWidths",
+      "paraThreeFourFinalLiteralSelectionsStayExactAtBothWidths",
+      "paraThreeFourInsertedConjunctionRemainsNeutral",
+      "paraThreeFourRootWawDoesNotInventAConjunction",
+      "paraThreeFourSharedAddresseeIncludesBothGroups",
+      "paraThreeLinksEveryHindiWordAndCaseMarker",
+      "placeholdersAndPhraseScopedSourceCannotBecomeIndividualRecallAnswers",
+      "productionTapAndLinkedSpansForEveryJuzOneToTenBodyAndOpeningWord",
+      "productionTapAndLinkedSpansForEveryJuzOneWord",
+      "productionTapAndLinkedSpansForEveryJuzOneWordAtNarrowWidth",
+      "productionTapAndLinkedSpansForEveryJuzTenToTwentyBodyAndOpeningWord",
+      "productionTapAndLinkedSpansForEveryJuzTwentyToThirtyBodyAndOpeningWord",
+      "productionTapAndLinkedSpansForEveryJuzTwentyToThirtyWordAtNarrowWidth",
+      "productionTapsForEveryJuzEightWord",
+      "productionTapsForEveryJuzEighteenWord",
+      "productionTapsForEveryJuzElevenAndTwelveWord",
+      "productionTapsForEveryJuzFifteenAndSixteenWord",
+      "productionTapsForEveryJuzFiveWord",
+      "productionTapsForEveryJuzFourWord",
+      "productionTapsForEveryJuzNineWord",
+      "productionTapsForEveryJuzNineteenWord",
+      "productionTapsForEveryJuzSevenWord",
+      "productionTapsForEveryJuzSeventeenWord",
+      "productionTapsForEveryJuzSixWord",
+      "productionTapsForEveryJuzTenWord",
+      "productionTapsForEveryJuzThirteenAndFourteenWord",
+      "productionTapsForEveryJuzThirtyWord",
+      "productionTapsForEveryJuzThreeWord",
+      "productionTapsForEveryJuzTwentyFiveWord",
+      "productionTapsForEveryJuzTwentyFourWord",
+      "productionTapsForEveryJuzTwentyNineWord",
+      "productionTapsForEveryJuzTwentyOneAndTwentyTwoWord",
+      "productionTapsForEveryJuzTwentySixWord",
+      "productionTapsForEveryJuzTwentyThreeWord",
+      "productionTapsForEveryJuzTwentyWord",
+      "productionTapsForEveryJuzTwoWord",
+      "regressionTapsForJuzSeventeenThroughTwenty",
+      "reviewedBaseMeaningsAndOriginalNotesStayVisible",
+      "reviewedHindiDetailsAndRecallShareAuthoredMeaningsAndScopedSources",
+      "reviewedJuzFiveLiteralTargetsKeepCompleteContext",
+      "reviewedJuzFourLiteralTargetsKeepCompleteContext",
+      "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "reviewedJuzSixLiteralTargetsKeepCompleteContext",
+      "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+      "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+      "reviewedJuzTwoPhrasesSelectTheirHindiWords",
+      "reviewedLiteralPhraseOraclesRetainEveryMeaningWord",
+      "reviewedOpeningBismillahKeepsFourExactWordMeaningsAtBothWidths",
+      "reviewedParaOneAndTwoWordBoundariesAtBothWidths",
+      "revisedParaThreeAndFourPhrases",
+      "sharedExactFragmentsKeepArabicMeaningNotesAndHindiReverseTarget",
+      "surahLuqmanGroupedArabicMemberShowsOnlyItsOwnMeaningAndUnderline",
+      "surahLuqmanKeepsNaturalIsmeinWithSeparateReverseTapTargets",
+      "surahSajdahGroupedArabicMemberShowsOnlyItsOwnMeaningAndUnderline",
+      "surahSajdahKeepsNaturalIsmeinWithSeparateReverseTapTargets"
+    ],
+    "fullSuiteExecutedLocally": false,
+    "completedGitHubRun": null,
+    "note": "The final local result covers the 18 focused methods listed above. The entire 147-method suite and Android lint/build remain separate GitHub workflow gates; no completion is claimed here."
+  },
+  "reproduce": {
+    "prepare": "python3 docs/easy-hindi-reviews/native-reader/prepare.py --repo \"$PWD\" --workdir \"$AARIS_NATIVE_WORK\"",
+    "focusedMavenSelection": "-Dtest=ReaderHitTest#revisedParaThreeAndFourPhrases+paraThreeDeepReviewContextAndGrammarNotesStayVisible+paraThreeFourFinalLexicalBasesStayVisibleAtBothWidths+paraThreeFourFinalLiteralSelectionsStayExactAtBothWidths+paraThreeDeepReviewIndividualBaseMeaningsStayVisible+paraThreeFourSharedAddresseeIncludesBothGroups+paraThreeFourInsertedConjunctionRemainsNeutral+juzThreeAdjacentHindiPartsAndHoldKeepExactTargets+paraThreeLinksEveryHindiWordAndCaseMarker+paraThreeFourContextNotesExplainSharedAndLiteralMeanings+paraThreeFourAllNeutralTokensIgnoreTapsAndHolds+paraThreeAndFourCloseClearsBothScriptsAndAllowsReselection+juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords+productionTapsForEveryJuzThreeWord+paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths+paraThreeDeepReviewIndependentReverseTargetsAtBothWidths+paraThreeFourExclusiveParticleHasItsOwnPrimaryTarget+reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+    "focusedMavenArguments": [
+      "-B",
+      "--no-transfer-progress",
+      "-f",
+      "$AARIS_NATIVE_WORK/pom.xml",
+      "-Daaris.repo=$PWD",
+      "-DargLine=-Xmx1536m",
+      "test"
+    ],
+    "fullSuite": "python3 docs/easy-hindi-reviews/native-reader/run_all.py --repo \"$PWD\" --workdir \"$AARIS_NATIVE_WORK\" --results-dir \"$AARIS_NATIVE_RESULTS\""
+  }
+}
