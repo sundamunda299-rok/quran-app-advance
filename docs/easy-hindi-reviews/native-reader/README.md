@@ -33,7 +33,28 @@ traversals cover the ranges below. Some ayahs appear in two traversals.
 | 10–20 | 8:41–29:45 | 2,185 | 28,532 | 80 | 510 px |
 | 20–30 | 27:56–114:6 | 3,022 | 28,317 | 348 | 360 and 510 px |
 
-## Para 5–10 rereview (edition 1.3.33)
+## Complete Para 6 review (edition 1.3.39)
+
+The [complete Para 6 audit](../juz-06-complete-audit-2026-12-07/README.md)
+adds four independent fixture methods: 100 literal selections, 75 reverse-owner
+cases, 42 base/context cases and 12 note cases. The current complete harness
+contains **136 test methods**. All 110 Para 6 ayahs, 2,503 body words, four
+opening words and **5,455 Hindi lexical targets per width/layout** are checked
+at 360 and 510 px. Its Hindi traversal requires a link for every lexical target;
+Arabic taps also run from both clear and already expanded states.
+
+Use `run_all.py` for the complete suite. It discovers every test method and runs
+bounded groups in fresh JVMs to release accumulated native graphics state. An
+unrestricted single-JVM local run ended with exit 137; it is not counted as a
+passing result. The bounded runner rejects missing, extra, duplicate, skipped,
+failed or recovered flaky methods, and checks that every recorded input remains
+unchanged. Batch logs/XML, exact method coverage and input hashes are retained in
+the selected results directory. CI also retains the aggregate results, input hashes
+and batch receipts as a `native-reader-verification` artifact for 14 days.
+Completed execution receipts belong to the
+linked Para 6 audit; older edition results below remain historical snapshots.
+
+## Historical Para 5–10 rereview (edition 1.3.33)
 
 The [continued manual rereview](../juz-05-10-rereview-2026-12-07/README.md)
 adds four independent fixture methods: 145 exact literal selections, 218
@@ -314,8 +335,9 @@ export AARIS_REPO="$(pwd)"
 export AARIS_NATIVE_WORK="$(mktemp -d)"
 python3 docs/easy-hindi-reviews/native-reader/prepare.py \
   --repo "$AARIS_REPO" --workdir "$AARIS_NATIVE_WORK"
-mvn -f "$AARIS_NATIVE_WORK/pom.xml" -B \
-  -Daaris.repo="$AARIS_REPO" -Dtest=ReaderHitTest test
+python3 docs/easy-hindi-reviews/native-reader/run_all.py \
+  --repo "$AARIS_REPO" --workdir "$AARIS_NATIVE_WORK" \
+  --results-dir "$AARIS_NATIVE_WORK/results"
 ```
 
 Set `JAVA_HOME` to your JDK 17 installation if needed. The explicit `aaris.repo`
@@ -336,10 +358,11 @@ JVM `http.proxyHost` / `http.proxyPort` / `https.proxyHost` /
 certificate verification enabled. No particular proxy address or host-specific
 certificate path is required by this harness.
 
-Surefire writes method-level results to
-`target/surefire-reports/TEST-com.aaris.quran.ReaderHitTest.xml` and the adjacent
-text report. A successful run prints the independent literal, note/base and
-reverse-selection case counts, followed by the complete scope summaries.
+The full-suite runner preserves each fresh Surefire XML and Maven log under
+`results/batch-NNN/`, with aggregate `results.json` and frozen `inputs.json`.
+It requires an absent or empty results directory so earlier evidence cannot be
+overwritten or mistaken for a new run. The Maven logs contain the independent
+literal, note/base and reverse-selection counts and complete scope summaries.
 Robolectric may mention that API 36 requires Java 21; this harness explicitly
 selects API 35 and does not request API 36.
 

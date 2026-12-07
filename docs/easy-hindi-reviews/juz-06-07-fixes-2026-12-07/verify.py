@@ -5,6 +5,8 @@ This checks hashes, counts, scope and recorded defect closure. It cannot perform
 or prove semantic reading. Historical receipts remain byte-for-byte unchanged.
 The later para 5–10 rereview has its own whole-file pins. For shared Surah 6,
 combine the live prefix through 6:110 with the historical Para 8 suffix.
+The fresh Para 6 audit has a separate, pinned reverse overlay; it authenticates
+only the new in-scope delta before reconstructing the exact earlier file bytes.
 Run with --write-coverage to reproduce the normalized final coverage index.
 """
 
@@ -35,6 +37,9 @@ FOLLOWUP_BASELINE = "83f054285efad416718f638ce90f7707d1d99526"
 REREVIEW_DIR = "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07"
 REREVIEW_OVERLAY_SHA = "4150beb71fc4512ade1e49dff81f3697aebf0ae3a8744ce322bd320ff14a3abb"
 REREVIEW_BASELINE = "7dc155ee3f7242a249a6b25819f141a18d776b7a"
+PARA6_BASELINE = "3a61b4c8d802d2fc51a593775993b29095ec9da1"
+PARA6_OVERLAY = "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/para6-before-2026-12-07.json.gz"
+PARA6_OVERLAY_SHA = "a4f4af05367a99dc0d042929977161ee43a2acb5fd5f37eabf10822fb40f8730"
 UPSTREAM_COMMIT = "8f1831e3d767d3ed5723d7eefba24e33316a6093"
 REVIEWED_COMMIT = "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27"
 INTEGRATION_FILES = ["data/easy-hindi/006.json", "app/src/main/assets/easy-hindi/006.json",
@@ -156,8 +161,61 @@ def restore_earlier_para7_rows(data, path, para7_changes):
     return data
 
 
-def bytes_at_rereview(repo, path, para7_editions):
+def para6_overlay(repo):
+    raw = (repo / PARA6_OVERLAY).read_bytes()
+    check(sha(raw) == PARA6_OVERLAY_SHA, "Pinned fresh Para 6 reverse overlay")
+    record = json.loads(gzip.decompress(raw))
+    check(record["schemaVersion"] == 1 and record["baselineCommit"] == PARA6_BASELINE
+          and record["scope"] == RANGES[6]
+          and record["historicalReadingCreditForChangedRows"] == 0,
+          "Fresh Para 6 ancestry, exact scope and no historical reading credit")
+    expected = {
+        *(f"source-vault/easy-hindi/surah-{s:03}.json" for s in (4, 5)),
+        *(f"{prefix}/{s:03}.json" for s in (4, 5)
+          for prefix in ("data/easy-hindi", "app/src/main/assets/easy-hindi")),
+    }
+    files = {item["path"]: item for item in record["files"]}
+    check(len(files) == len(record["files"]) == 6 and set(files) == expected,
+          "Fresh Para 6 overlay contains exactly six source/export/runtime files")
+    return files
+
+
+def restore_earlier_para6_rows(data, path, files):
+    item = files.get(path)
+    if item is None:
+        return data
+    check(sha(data) == item["currentFileSha256"], f"Current fresh Para 6 file: {path}")
+    current = json.loads(data)
+    surah = item["surah"]
+    check(surah in (4, 5) and path.endswith(f"{surah:03}.json"),
+          f"Fresh Para 6 file coordinate: {path}")
+    if isinstance(current, list):
+        rows = {row["ref"]: row for row in current}
+        check(len(rows) == len(current), f"Unique fresh Para 6 rows: {path}")
+    else:
+        rows = {f"{surah}:{verse}": row for verse, row in current["verses"].items()}
+    changed = [entry["ref"] for entry in item["changedRows"]]
+    check(len(set(changed)) == len(changed)
+          and changed == [ref for ref in rows if ref in set(changed)]
+          and set(changed) <= set(refs(6)), f"Ordered in-scope fresh Para 6 delta: {path}")
+    compact = lambda row: json.dumps(row, ensure_ascii=False, separators=(",", ":")).encode()
+    for entry in item["changedRows"]:
+        ref = entry["ref"]
+        live, before = compact(rows[ref]), compact(entry["before"])
+        check(sha(live) == entry["afterSha256"] and data.count(live) == 1,
+              f"Current fresh Para 6 row: {path} {ref}")
+        check(sha(before) == entry["beforeSha256"] and before != live,
+              f"Historical fresh Para 6 row: {path} {ref}")
+        if isinstance(current, list):
+            check(entry["before"]["ref"] == ref, f"Historical fresh Para 6 reference: {ref}")
+        data = data.replace(live, before, 1)
+    check(sha(data) == item["baselineFileSha256"], f"Exact pre-audit Para 6 file: {path}")
+    return data
+
+
+def bytes_at_rereview(repo, path, para7_editions, para6_files):
     data = (repo / path).read_bytes()
+    data = restore_earlier_para6_rows(data, path, para6_files)
     for edition in para7_editions:
         data = restore_earlier_para7_rows(data, path, edition)
     if path not in INTEGRATION_FILES:
@@ -204,10 +262,11 @@ def rereview_historical_snapshot(repo):
     latest_archive = (AUDIT / "para7-before-1.3.38.json.gz").read_bytes()
     check(sha(latest_archive) == "3e228a47519301b20040bfe0ef010023075d5d832209cabe3077c781dc0df3d8", "Pinned Para 7 context corrections")
     para7_editions = [json.loads(gzip.decompress(blob)) for blob in (latest_archive, para7_archive)]
+    para6_files = para6_overlay(repo)
     restored, pins = {}, {}
     for item in record["files"]:
         path, surah = item["path"], item["surah"]
-        current_bytes = bytes_at_rereview(repo, path, para7_editions)
+        current_bytes = bytes_at_rereview(repo, path, para7_editions, para6_files)
         check(sha(current_bytes) == item["currentFileSha256"], f"Rereview file hash: {path}")
         current = json.loads(current_bytes)
         check(digest(current) == item["currentCanonicalSha256"], f"Current canonical rereview file: {path}")
@@ -600,7 +659,8 @@ def main():
     except (ValueError, KeyError, TypeError, OSError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
-    print("PASS: exact 1.3.33 rereview pins and reversible historical reconstruction; "
+    print("PASS: exact current Para 6 delta and pre-audit byte reconstruction; "
+          "exact 1.3.33 rereview pins and reversible historical reconstruction; "
           "14 historical content/reference/opening files; 259 historical source/export/runtime rows; "
           "two complete recorded readings (5277 body + 8 displayed opening words each); "
           "256 unchanged ayahs + 3 ayahs/60 words freshly reread twice; no recorded unresolved defects; "

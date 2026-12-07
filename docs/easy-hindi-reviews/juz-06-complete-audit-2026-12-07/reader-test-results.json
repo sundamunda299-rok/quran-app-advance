@@ -1,0 +1,1197 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "testClass": "com.aaris.quran.ReaderHitTest",
+  "runner": {
+    "framework": "Robolectric",
+    "version": "4.16.1",
+    "androidApi": 35,
+    "graphicsMode": "NATIVE",
+    "java": "OpenJDK 17+35",
+    "methodInventory": "Every @Test in the committed ReaderHitTest.java",
+    "execution": "44 sequential Maven invocations, each with a fresh JVM; no reruns and no omitted methods",
+    "maxMethodsPerBatch": 8,
+    "maxHeapPerJvm": "1536m",
+    "physicalDeviceOrAvd": false
+  },
+  "startedUtc": "2026-12-07T11:33:45.483264+00:00",
+  "finishedUtc": "2026-12-07T11:55:18.335622+00:00",
+  "wallSeconds": 1292.852,
+  "testSeconds": 1164.722,
+  "counts": {
+    "tests": 136,
+    "passed": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "exactMethodCoverage": true,
+  "inputsUnchanged": true,
+  "juz6": {
+    "range": [
+      "4:148",
+      "5:81"
+    ],
+    "ayahs": 110,
+    "widthsPx": [
+      360,
+      510
+    ],
+    "hindiLayouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "arabicStartingSelections": [
+      "clear",
+      "different word with expanded clause"
+    ],
+    "bodyArabicWordsPerWidth": 2503,
+    "openingArabicWordsPerWidth": 4,
+    "hindiLexicalTargetsPerWidthPerLayout": 5455,
+    "groupedArabicMembersWithExplicitLessons": 147,
+    "unlinkedHindiLexicalTokensPermitted": 0,
+    "newIndependentFixtures": {
+      "literal": 100,
+      "reverse": 75,
+      "baseAndContext": 42,
+      "baseContextAndNote": 12
+    },
+    "independentReverseTapAndHoldChecksPerWidth": 372,
+    "shortWordGeometryRegression": "4:149 Hindi को (Arabic word 8) next to बुराई (word 9), with whitespace ignored",
+    "historicalNeutralFixture": "8 wording replacement assertions; 0 remaining neutral gesture cases"
+  },
+  "priorUnboundedAttempt": {
+    "mavenExit": 1,
+    "forkExit": 137,
+    "completedSuiteReport": false,
+    "resolution": "Bound the JVM lifetime with run_all.py; the completed run below covers every method"
+  },
+  "batches": [
+    {
+      "id": "batch-001",
+      "tests": 8,
+      "mavenExit": 0,
+      "wallSeconds": 23.071,
+      "status": "passed"
+    },
+    {
+      "id": "batch-002",
+      "tests": 8,
+      "mavenExit": 0,
+      "wallSeconds": 21.788,
+      "status": "passed"
+    },
+    {
+      "id": "batch-003",
+      "tests": 8,
+      "mavenExit": 0,
+      "wallSeconds": 21.553,
+      "status": "passed"
+    },
+    {
+      "id": "batch-004",
+      "tests": 8,
+      "mavenExit": 0,
+      "wallSeconds": 46.318,
+      "status": "passed"
+    },
+    {
+      "id": "batch-005",
+      "tests": 8,
+      "mavenExit": 0,
+      "wallSeconds": 18.383,
+      "status": "passed"
+    },
+    {
+      "id": "batch-006",
+      "tests": 8,
+      "mavenExit": 0,
+      "wallSeconds": 36.696,
+      "status": "passed"
+    },
+    {
+      "id": "batch-007",
+      "tests": 8,
+      "mavenExit": 0,
+      "wallSeconds": 71.442,
+      "status": "passed"
+    },
+    {
+      "id": "batch-008",
+      "tests": 8,
+      "mavenExit": 0,
+      "wallSeconds": 106.075,
+      "status": "passed"
+    },
+    {
+      "id": "batch-009",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 14.735,
+      "status": "passed"
+    },
+    {
+      "id": "batch-010",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 56.058,
+      "status": "passed"
+    },
+    {
+      "id": "batch-011",
+      "tests": 8,
+      "mavenExit": 0,
+      "wallSeconds": 18.093,
+      "status": "passed"
+    },
+    {
+      "id": "batch-012",
+      "tests": 8,
+      "mavenExit": 0,
+      "wallSeconds": 15.646,
+      "status": "passed"
+    },
+    {
+      "id": "batch-013",
+      "tests": 6,
+      "mavenExit": 0,
+      "wallSeconds": 10.96,
+      "status": "passed"
+    },
+    {
+      "id": "batch-014",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 23.398,
+      "status": "passed"
+    },
+    {
+      "id": "batch-015",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 21.416,
+      "status": "passed"
+    },
+    {
+      "id": "batch-016",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 19.079,
+      "status": "passed"
+    },
+    {
+      "id": "batch-017",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 26.482,
+      "status": "passed"
+    },
+    {
+      "id": "batch-018",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 27.288,
+      "status": "passed"
+    },
+    {
+      "id": "batch-019",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 28.764,
+      "status": "passed"
+    },
+    {
+      "id": "batch-020",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 30.072,
+      "status": "passed"
+    },
+    {
+      "id": "batch-021",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 27.058,
+      "status": "passed"
+    },
+    {
+      "id": "batch-022",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 30.565,
+      "status": "passed"
+    },
+    {
+      "id": "batch-023",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 30.676,
+      "status": "passed"
+    },
+    {
+      "id": "batch-024",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 25.724,
+      "status": "passed"
+    },
+    {
+      "id": "batch-025",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 26.586,
+      "status": "passed"
+    },
+    {
+      "id": "batch-026",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 28.193,
+      "status": "passed"
+    },
+    {
+      "id": "batch-027",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 25.811,
+      "status": "passed"
+    },
+    {
+      "id": "batch-028",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 27.804,
+      "status": "passed"
+    },
+    {
+      "id": "batch-029",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 24.023,
+      "status": "passed"
+    },
+    {
+      "id": "batch-030",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 31.109,
+      "status": "passed"
+    },
+    {
+      "id": "batch-031",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 27.81,
+      "status": "passed"
+    },
+    {
+      "id": "batch-032",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 29.203,
+      "status": "passed"
+    },
+    {
+      "id": "batch-033",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 26.026,
+      "status": "passed"
+    },
+    {
+      "id": "batch-034",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 29.254,
+      "status": "passed"
+    },
+    {
+      "id": "batch-035",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 23.884,
+      "status": "passed"
+    },
+    {
+      "id": "batch-036",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 23.465,
+      "status": "passed"
+    },
+    {
+      "id": "batch-037",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 24.855,
+      "status": "passed"
+    },
+    {
+      "id": "batch-038",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 30.865,
+      "status": "passed"
+    },
+    {
+      "id": "batch-039",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 25.951,
+      "status": "passed"
+    },
+    {
+      "id": "batch-040",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 24.543,
+      "status": "passed"
+    },
+    {
+      "id": "batch-041",
+      "tests": 1,
+      "mavenExit": 0,
+      "wallSeconds": 24.384,
+      "status": "passed"
+    },
+    {
+      "id": "batch-042",
+      "tests": 8,
+      "mavenExit": 0,
+      "wallSeconds": 63.164,
+      "status": "passed"
+    },
+    {
+      "id": "batch-043",
+      "tests": 8,
+      "mavenExit": 0,
+      "wallSeconds": 15.788,
+      "status": "passed"
+    },
+    {
+      "id": "batch-044",
+      "tests": 4,
+      "mavenExit": 0,
+      "wallSeconds": 8.667,
+      "status": "passed"
+    }
+  ],
+  "methods": [
+    {
+      "batch": "batch-001",
+      "name": "arabicMemberNotesSurviveHindiSelectionAndKeepTheGroupNote",
+      "outcome": "passed",
+      "seconds": 0.069
+    },
+    {
+      "batch": "batch-001",
+      "name": "finalGlyphOfFirstFatihaWordSelectsTheWordAndWhitespaceDoesNot",
+      "outcome": "passed",
+      "seconds": 5.145
+    },
+    {
+      "batch": "batch-001",
+      "name": "firstTenParasFollowupPhrasesHighlightOnlyTheirMeaning",
+      "outcome": "passed",
+      "seconds": 1.856
+    },
+    {
+      "batch": "batch-001",
+      "name": "groupDetailsKeepFullHindiSelectionAndExactArabicMembers",
+      "outcome": "passed",
+      "seconds": 0.729
+    },
+    {
+      "batch": "batch-001",
+      "name": "juzEightConnectorsAndVerbsSelectTheirOwnArabicWords",
+      "outcome": "passed",
+      "seconds": 0.266
+    },
+    {
+      "batch": "batch-001",
+      "name": "juzEightSelectsPreciseHindiPhrases",
+      "outcome": "passed",
+      "seconds": 0.176
+    },
+    {
+      "batch": "batch-001",
+      "name": "juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 9.789
+    },
+    {
+      "batch": "batch-001",
+      "name": "juzEightToTenOpeningWordsKeepTheirOwnIdentities",
+      "outcome": "passed",
+      "seconds": 1.547
+    },
+    {
+      "batch": "batch-002",
+      "name": "juzEightToTenRereadPrimaryOwnersFollowTheirOwnWords",
+      "outcome": "passed",
+      "seconds": 3.022
+    },
+    {
+      "batch": "batch-002",
+      "name": "juzEightToTenReviewedLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 3.982
+    },
+    {
+      "batch": "batch-002",
+      "name": "juzEightToTenReviewedWordMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 4.687
+    },
+    {
+      "batch": "batch-002",
+      "name": "juzEightToTenSuppliedContextAndPunctuationDoNotSelectNeighbors",
+      "outcome": "passed",
+      "seconds": 0.672
+    },
+    {
+      "batch": "batch-002",
+      "name": "juzElevenAndTwelveSelectPreciseHindiPhrases",
+      "outcome": "passed",
+      "seconds": 0.536
+    },
+    {
+      "batch": "batch-002",
+      "name": "juzFifteenAndSixteenSelectPreciseHindiPhrases",
+      "outcome": "passed",
+      "seconds": 0.139
+    },
+    {
+      "batch": "batch-002",
+      "name": "juzFiveAdjacentHindiPartsAndHoldKeepExactTargets",
+      "outcome": "passed",
+      "seconds": 5.738
+    },
+    {
+      "batch": "batch-002",
+      "name": "juzFiveReviewedMeaningsStayVisibleOnTheirExactWords",
+      "outcome": "passed",
+      "seconds": 0.354
+    },
+    {
+      "batch": "batch-003",
+      "name": "juzFiveRoutingKeepsNeighboringRangesUnchanged",
+      "outcome": "passed",
+      "seconds": 0.279
+    },
+    {
+      "batch": "batch-003",
+      "name": "juzFiveToTenRereadIndependentReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 8.001
+    },
+    {
+      "batch": "batch-003",
+      "name": "juzFiveToTenRereadLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 3.37
+    },
+    {
+      "batch": "batch-003",
+      "name": "juzFiveToTenRereadSuppliedWordsRemainNeutral",
+      "outcome": "passed",
+      "seconds": 0.09
+    },
+    {
+      "batch": "batch-003",
+      "name": "juzFiveToTenRereadWordMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.911
+    },
+    {
+      "batch": "batch-003",
+      "name": "juzFourHindiBoundaryTapsAndHoldKeepExactTargets",
+      "outcome": "passed",
+      "seconds": 0.062
+    },
+    {
+      "batch": "batch-003",
+      "name": "juzFourReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+      "outcome": "passed",
+      "seconds": 5.415
+    },
+    {
+      "batch": "batch-003",
+      "name": "juzNineSelectsPreciseHindiPhrases",
+      "outcome": "passed",
+      "seconds": 0.707
+    },
+    {
+      "batch": "batch-004",
+      "name": "juzSevenSelectsPreciseHindiPhrases",
+      "outcome": "passed",
+      "seconds": 0.598
+    },
+    {
+      "batch": "batch-004",
+      "name": "juzSevenSeparatesWordEndingsAndClauseConnectors",
+      "outcome": "passed",
+      "seconds": 0.597
+    },
+    {
+      "batch": "batch-004",
+      "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+      "outcome": "passed",
+      "seconds": 30.865
+    },
+    {
+      "batch": "batch-004",
+      "name": "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas",
+      "outcome": "passed",
+      "seconds": 0.216
+    },
+    {
+      "batch": "batch-004",
+      "name": "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 7.0
+    },
+    {
+      "batch": "batch-004",
+      "name": "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 1.419
+    },
+    {
+      "batch": "batch-004",
+      "name": "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 1.98
+    },
+    {
+      "batch": "batch-004",
+      "name": "juzSixCompleteReviewBaseMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.845
+    },
+    {
+      "batch": "batch-005",
+      "name": "juzSixCompleteReviewLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 1.373
+    },
+    {
+      "batch": "batch-005",
+      "name": "juzSixCompleteReviewReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 4.456
+    },
+    {
+      "batch": "batch-005",
+      "name": "juzSixCompleteReviewWordMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.293
+    },
+    {
+      "batch": "batch-005",
+      "name": "juzSixReviewedBaseMeaningsAndNotesStayVisible",
+      "outcome": "passed",
+      "seconds": 0.108
+    },
+    {
+      "batch": "batch-005",
+      "name": "juzSixShortHindiWordTapAndHoldKeepExactTargets",
+      "outcome": "passed",
+      "seconds": 0.267
+    },
+    {
+      "batch": "batch-005",
+      "name": "juzTenSelectsPreciseHindiPhrases",
+      "outcome": "passed",
+      "seconds": 0.533
+    },
+    {
+      "batch": "batch-005",
+      "name": "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+      "outcome": "passed",
+      "seconds": 7.281
+    },
+    {
+      "batch": "batch-005",
+      "name": "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+      "outcome": "passed",
+      "seconds": 0.402
+    },
+    {
+      "batch": "batch-006",
+      "name": "juzThreeAdjacentHindiPartsAndHoldKeepExactTargets",
+      "outcome": "passed",
+      "seconds": 0.091
+    },
+    {
+      "batch": "batch-006",
+      "name": "juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+      "outcome": "passed",
+      "seconds": 0.085
+    },
+    {
+      "batch": "batch-006",
+      "name": "juzTwentyFiveAndSixHindiTouchScopeKeepsBothBoundaries",
+      "outcome": "passed",
+      "seconds": 4.201
+    },
+    {
+      "batch": "batch-006",
+      "name": "juzTwentyFiveAndSixIndependentHindiReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 4.718
+    },
+    {
+      "batch": "batch-006",
+      "name": "juzTwentyFiveAndSixOpeningBismillahKeepsFourExactWordMeanings",
+      "outcome": "passed",
+      "seconds": 3.861
+    },
+    {
+      "batch": "batch-006",
+      "name": "juzTwentyFiveAndSixReviewedBaseMeaningsAreVisibleAtBothWidths",
+      "outcome": "passed",
+      "seconds": 6.707
+    },
+    {
+      "batch": "batch-006",
+      "name": "juzTwentyFiveAndSixReviewedLiteralTargetsStayExactAtBothWidths",
+      "outcome": "passed",
+      "seconds": 10.589
+    },
+    {
+      "batch": "batch-006",
+      "name": "juzTwentyFiveAndSixReviewedWordMeaningsAreVisibleAtBothWidths",
+      "outcome": "passed",
+      "seconds": 3.709
+    },
+    {
+      "batch": "batch-007",
+      "name": "juzTwentyFiveShortHindiTapAndHoldKeepExactTarget",
+      "outcome": "passed",
+      "seconds": 0.028
+    },
+    {
+      "batch": "batch-007",
+      "name": "juzTwentyOneAndTwentyTwoSelectReviewedHindiWords",
+      "outcome": "passed",
+      "seconds": 5.476
+    },
+    {
+      "batch": "batch-007",
+      "name": "juzTwentyOneAndTwentyTwoUsePreciseHindiTouchesWithinTanzilBoundaries",
+      "outcome": "passed",
+      "seconds": 0.065
+    },
+    {
+      "batch": "batch-007",
+      "name": "juzTwentySevenAndEightHindiTouchScopeKeepsBothBoundaries",
+      "outcome": "passed",
+      "seconds": 0.287
+    },
+    {
+      "batch": "batch-007",
+      "name": "juzTwentySevenAndEightIndependentHindiReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 21.515
+    },
+    {
+      "batch": "batch-007",
+      "name": "juzTwentySevenAndEightOpeningBismillahKeepsFourExactWordMeanings",
+      "outcome": "passed",
+      "seconds": 0.778
+    },
+    {
+      "batch": "batch-007",
+      "name": "juzTwentySevenAndEightReviewedLiteralTargetsStayExactAtBothWidths",
+      "outcome": "passed",
+      "seconds": 23.487
+    },
+    {
+      "batch": "batch-007",
+      "name": "juzTwentySevenAndEightReviewedWordMeaningsAreVisibleAtBothWidths",
+      "outcome": "passed",
+      "seconds": 17.091
+    },
+    {
+      "batch": "batch-008",
+      "name": "juzTwentySevenAndTwentyEightBidirectionalWordTaps",
+      "outcome": "passed",
+      "seconds": 30.045
+    },
+    {
+      "batch": "batch-008",
+      "name": "juzTwentyThreeAndFourIndependentHindiReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.067
+    },
+    {
+      "batch": "batch-008",
+      "name": "juzTwentyThreeAndFourReviewedLiteralTargetsStayExactAtBothWidths",
+      "outcome": "passed",
+      "seconds": 4.989
+    },
+    {
+      "batch": "batch-008",
+      "name": "juzTwentyThreeAndFourReviewedWordMeaningsAreVisibleAtBothWidths",
+      "outcome": "passed",
+      "seconds": 2.836
+    },
+    {
+      "batch": "batch-008",
+      "name": "juzTwentyThreeShortHindiTapAndHoldKeepExactTarget",
+      "outcome": "passed",
+      "seconds": 0.156
+    },
+    {
+      "batch": "batch-008",
+      "name": "juzTwentyToThirtyKeepsCompleteHindiMeanings",
+      "outcome": "passed",
+      "seconds": 6.638
+    },
+    {
+      "batch": "batch-008",
+      "name": "lastTwoParasIndividualWordMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 25.031
+    },
+    {
+      "batch": "batch-008",
+      "name": "lastTwoParasLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 33.365
+    },
+    {
+      "batch": "batch-009",
+      "name": "lastTwoParasOpeningBismillahAtBothWidths",
+      "outcome": "passed",
+      "seconds": 11.616
+    },
+    {
+      "batch": "batch-010",
+      "name": "lastTwoParasReverseOwnersAtBothWidths",
+      "outcome": "passed",
+      "seconds": 53.047
+    },
+    {
+      "batch": "batch-011",
+      "name": "malformedSharedOwnersAreRejectedByProductionParser",
+      "outcome": "passed",
+      "seconds": 0.021
+    },
+    {
+      "batch": "batch-011",
+      "name": "openingBismillahAndAyahBodyKeepTheirExactIdentities",
+      "outcome": "passed",
+      "seconds": 0.019
+    },
+    {
+      "batch": "batch-011",
+      "name": "paraFiveAdditiveParticleKeepsItsOwnArabicConjunction",
+      "outcome": "passed",
+      "seconds": 0.344
+    },
+    {
+      "batch": "batch-011",
+      "name": "paraFiveConditionalParticleKeepsIndependentReverseOwnerAndSharedVerb",
+      "outcome": "passed",
+      "seconds": 0.557
+    },
+    {
+      "batch": "batch-011",
+      "name": "paraFiveFinalContextNotesExplainMorphologyAndPronouns",
+      "outcome": "passed",
+      "seconds": 0.379
+    },
+    {
+      "batch": "batch-011",
+      "name": "paraFiveFinalIndependentReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 3.669
+    },
+    {
+      "batch": "batch-011",
+      "name": "paraFiveFinalLexicalBasesStayVisibleAtBothWidths",
+      "outcome": "passed",
+      "seconds": 1.37
+    },
+    {
+      "batch": "batch-011",
+      "name": "paraFiveFinalLiteralSelectionsStayExactAtBothWidths",
+      "outcome": "passed",
+      "seconds": 8.85
+    },
+    {
+      "batch": "batch-012",
+      "name": "paraFiveHijrahWordingKeepsItsOwnArabicVerbs",
+      "outcome": "passed",
+      "seconds": 0.259
+    },
+    {
+      "batch": "batch-012",
+      "name": "paraFiveInsertedConjunctionsRemainNeutral",
+      "outcome": "passed",
+      "seconds": 0.344
+    },
+    {
+      "batch": "batch-012",
+      "name": "paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords",
+      "outcome": "passed",
+      "seconds": 6.909
+    },
+    {
+      "batch": "batch-012",
+      "name": "paraThreeAndFourCloseClearsBothScriptsAndAllowsReselection",
+      "outcome": "passed",
+      "seconds": 0.131
+    },
+    {
+      "batch": "batch-012",
+      "name": "paraThreeFourAllNeutralTokensIgnoreTapsAndHolds",
+      "outcome": "passed",
+      "seconds": 3.478
+    },
+    {
+      "batch": "batch-012",
+      "name": "paraThreeFourContextNotesExplainSharedAndLiteralMeanings",
+      "outcome": "passed",
+      "seconds": 1.653
+    },
+    {
+      "batch": "batch-012",
+      "name": "paraThreeFourDeathHasItsOwnPrimaryTarget",
+      "outcome": "passed",
+      "seconds": 0.107
+    },
+    {
+      "batch": "batch-012",
+      "name": "paraThreeFourExclusiveParticleHasItsOwnPrimaryTarget",
+      "outcome": "passed",
+      "seconds": 0.057
+    },
+    {
+      "batch": "batch-013",
+      "name": "paraThreeFourFinalLexicalBasesStayVisibleAtBothWidths",
+      "outcome": "passed",
+      "seconds": 6.03
+    },
+    {
+      "batch": "batch-013",
+      "name": "paraThreeFourFinalLiteralSelectionsStayExactAtBothWidths",
+      "outcome": "passed",
+      "seconds": 1.001
+    },
+    {
+      "batch": "batch-013",
+      "name": "paraThreeFourInsertedConjunctionRemainsNeutral",
+      "outcome": "passed",
+      "seconds": 0.652
+    },
+    {
+      "batch": "batch-013",
+      "name": "paraThreeFourRootWawDoesNotInventAConjunction",
+      "outcome": "passed",
+      "seconds": 0.137
+    },
+    {
+      "batch": "batch-013",
+      "name": "paraThreeFourSharedAddresseeIncludesBothGroups",
+      "outcome": "passed",
+      "seconds": 0.321
+    },
+    {
+      "batch": "batch-013",
+      "name": "placeholdersAndPhraseScopedSourceCannotBecomeIndividualRecallAnswers",
+      "outcome": "passed",
+      "seconds": 0.014
+    },
+    {
+      "batch": "batch-014",
+      "name": "productionTapAndLinkedSpansForEveryJuzOneToTenBodyAndOpeningWord",
+      "outcome": "passed",
+      "seconds": 20.827
+    },
+    {
+      "batch": "batch-015",
+      "name": "productionTapAndLinkedSpansForEveryJuzOneWord",
+      "outcome": "passed",
+      "seconds": 18.821
+    },
+    {
+      "batch": "batch-016",
+      "name": "productionTapAndLinkedSpansForEveryJuzOneWordAtNarrowWidth",
+      "outcome": "passed",
+      "seconds": 16.441
+    },
+    {
+      "batch": "batch-017",
+      "name": "productionTapAndLinkedSpansForEveryJuzTenToTwentyBodyAndOpeningWord",
+      "outcome": "passed",
+      "seconds": 23.778
+    },
+    {
+      "batch": "batch-018",
+      "name": "productionTapAndLinkedSpansForEveryJuzTwentyToThirtyBodyAndOpeningWord",
+      "outcome": "passed",
+      "seconds": 24.318
+    },
+    {
+      "batch": "batch-019",
+      "name": "productionTapAndLinkedSpansForEveryJuzTwentyToThirtyWordAtNarrowWidth",
+      "outcome": "passed",
+      "seconds": 25.867
+    },
+    {
+      "batch": "batch-020",
+      "name": "productionTapsForEveryJuzEightWord",
+      "outcome": "passed",
+      "seconds": 26.86
+    },
+    {
+      "batch": "batch-021",
+      "name": "productionTapsForEveryJuzEighteenWord",
+      "outcome": "passed",
+      "seconds": 24.14
+    },
+    {
+      "batch": "batch-022",
+      "name": "productionTapsForEveryJuzElevenAndTwelveWord",
+      "outcome": "passed",
+      "seconds": 27.562
+    },
+    {
+      "batch": "batch-023",
+      "name": "productionTapsForEveryJuzFifteenAndSixteenWord",
+      "outcome": "passed",
+      "seconds": 27.624
+    },
+    {
+      "batch": "batch-024",
+      "name": "productionTapsForEveryJuzFiveWord",
+      "outcome": "passed",
+      "seconds": 23.081
+    },
+    {
+      "batch": "batch-025",
+      "name": "productionTapsForEveryJuzFourWord",
+      "outcome": "passed",
+      "seconds": 23.283
+    },
+    {
+      "batch": "batch-026",
+      "name": "productionTapsForEveryJuzNineWord",
+      "outcome": "passed",
+      "seconds": 25.226
+    },
+    {
+      "batch": "batch-027",
+      "name": "productionTapsForEveryJuzNineteenWord",
+      "outcome": "passed",
+      "seconds": 23.111
+    },
+    {
+      "batch": "batch-028",
+      "name": "productionTapsForEveryJuzSevenWord",
+      "outcome": "passed",
+      "seconds": 24.945
+    },
+    {
+      "batch": "batch-029",
+      "name": "productionTapsForEveryJuzSeventeenWord",
+      "outcome": "passed",
+      "seconds": 21.004
+    },
+    {
+      "batch": "batch-030",
+      "name": "productionTapsForEveryJuzSixWord",
+      "outcome": "passed",
+      "seconds": 28.259
+    },
+    {
+      "batch": "batch-031",
+      "name": "productionTapsForEveryJuzTenWord",
+      "outcome": "passed",
+      "seconds": 24.811
+    },
+    {
+      "batch": "batch-032",
+      "name": "productionTapsForEveryJuzThirteenAndFourteenWord",
+      "outcome": "passed",
+      "seconds": 26.219
+    },
+    {
+      "batch": "batch-033",
+      "name": "productionTapsForEveryJuzThirtyWord",
+      "outcome": "passed",
+      "seconds": 22.975
+    },
+    {
+      "batch": "batch-034",
+      "name": "productionTapsForEveryJuzThreeWord",
+      "outcome": "passed",
+      "seconds": 26.333
+    },
+    {
+      "batch": "batch-035",
+      "name": "productionTapsForEveryJuzTwentyFiveWord",
+      "outcome": "passed",
+      "seconds": 20.965
+    },
+    {
+      "batch": "batch-036",
+      "name": "productionTapsForEveryJuzTwentyFourWord",
+      "outcome": "passed",
+      "seconds": 20.618
+    },
+    {
+      "batch": "batch-037",
+      "name": "productionTapsForEveryJuzTwentyNineWord",
+      "outcome": "passed",
+      "seconds": 22.111
+    },
+    {
+      "batch": "batch-038",
+      "name": "productionTapsForEveryJuzTwentyOneAndTwentyTwoWord",
+      "outcome": "passed",
+      "seconds": 27.316
+    },
+    {
+      "batch": "batch-039",
+      "name": "productionTapsForEveryJuzTwentySixWord",
+      "outcome": "passed",
+      "seconds": 23.036
+    },
+    {
+      "batch": "batch-040",
+      "name": "productionTapsForEveryJuzTwentyThreeWord",
+      "outcome": "passed",
+      "seconds": 21.907
+    },
+    {
+      "batch": "batch-041",
+      "name": "productionTapsForEveryJuzTwentyWord",
+      "outcome": "passed",
+      "seconds": 21.525
+    },
+    {
+      "batch": "batch-042",
+      "name": "productionTapsForEveryJuzTwoWord",
+      "outcome": "passed",
+      "seconds": 15.597
+    },
+    {
+      "batch": "batch-042",
+      "name": "regressionTapsForJuzSeventeenThroughTwenty",
+      "outcome": "passed",
+      "seconds": 40.404
+    },
+    {
+      "batch": "batch-042",
+      "name": "reviewedBaseMeaningsAndOriginalNotesStayVisible",
+      "outcome": "passed",
+      "seconds": 0.268
+    },
+    {
+      "batch": "batch-042",
+      "name": "reviewedHindiDetailsAndRecallShareAuthoredMeaningsAndScopedSources",
+      "outcome": "passed",
+      "seconds": 1.594
+    },
+    {
+      "batch": "batch-042",
+      "name": "reviewedJuzFiveLiteralTargetsKeepCompleteContext",
+      "outcome": "passed",
+      "seconds": 0.439
+    },
+    {
+      "batch": "batch-042",
+      "name": "reviewedJuzFourLiteralTargetsKeepCompleteContext",
+      "outcome": "passed",
+      "seconds": 0.789
+    },
+    {
+      "batch": "batch-042",
+      "name": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "outcome": "passed",
+      "seconds": 0.516
+    },
+    {
+      "batch": "batch-042",
+      "name": "reviewedJuzSixLiteralTargetsKeepCompleteContext",
+      "outcome": "passed",
+      "seconds": 0.977
+    },
+    {
+      "batch": "batch-043",
+      "name": "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+      "outcome": "passed",
+      "seconds": 1.861
+    },
+    {
+      "batch": "batch-043",
+      "name": "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+      "outcome": "passed",
+      "seconds": 0.982
+    },
+    {
+      "batch": "batch-043",
+      "name": "reviewedJuzTwoPhrasesSelectTheirHindiWords",
+      "outcome": "passed",
+      "seconds": 0.201
+    },
+    {
+      "batch": "batch-043",
+      "name": "reviewedLiteralPhraseOraclesRetainEveryMeaningWord",
+      "outcome": "passed",
+      "seconds": 1.054
+    },
+    {
+      "batch": "batch-043",
+      "name": "reviewedOpeningBismillahKeepsFourExactWordMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 1.469
+    },
+    {
+      "batch": "batch-043",
+      "name": "reviewedParaOneAndTwoWordBoundariesAtBothWidths",
+      "outcome": "passed",
+      "seconds": 1.293
+    },
+    {
+      "batch": "batch-043",
+      "name": "revisedParaThreeAndFourPhrases",
+      "outcome": "passed",
+      "seconds": 5.89
+    },
+    {
+      "batch": "batch-043",
+      "name": "sharedExactFragmentsKeepArabicMeaningNotesAndHindiReverseTarget",
+      "outcome": "passed",
+      "seconds": 0.029
+    },
+    {
+      "batch": "batch-044",
+      "name": "surahLuqmanGroupedArabicMemberShowsOnlyItsOwnMeaningAndUnderline",
+      "outcome": "passed",
+      "seconds": 0.078
+    },
+    {
+      "batch": "batch-044",
+      "name": "surahLuqmanKeepsNaturalIsmeinWithSeparateReverseTapTargets",
+      "outcome": "passed",
+      "seconds": 0.157
+    },
+    {
+      "batch": "batch-044",
+      "name": "surahSajdahGroupedArabicMemberShowsOnlyItsOwnMeaningAndUnderline",
+      "outcome": "passed",
+      "seconds": 0.058
+    },
+    {
+      "batch": "batch-044",
+      "name": "surahSajdahKeepsNaturalIsmeinWithSeparateReverseTapTargets",
+      "outcome": "passed",
+      "seconds": 5.548
+    }
+  ]
+}

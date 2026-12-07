@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "baselineCommit": "3a61b4c8d802d2fc51a593775993b29095ec9da1",
+  "edition": "1.3.39",
+  "scope": {
+    "juz": 6,
+    "firstRef": "4:148",
+    "lastRef": "5:81",
+    "ayahs": 110,
+    "bodyWords": 2503,
+    "openingWords": 4
+  },
+  "readingEvidence": {
+    "completeContiguousAssignments": 3,
+    "automatedSemanticReading": false,
+    "reports": [
+      "review-nisa.md",
+      "review-maida-1-40.md",
+      "review-maida-41-81.md",
+      "independent-review.md"
+    ]
+  },
+  "environment": {
+    "jdk": "17",
+    "androidApi": 35,
+    "widthsPx": [
+      360,
+      510
+    ],
+    "simulation": "Robolectric 4.16.1 native graphics and production reader Java/font/assets",
+    "physicalDeviceTestPerformed": false
+  },
+  "checks": [
+    {
+      "id": "contentBuild",
+      "command": "python3 tools/build_content.py",
+      "exitCode": 0,
+      "status": "passed",
+      "counts": {
+        "ayahs": 6236,
+        "wordRanges": 77881,
+        "translationCoordinates": 31180
+      },
+      "logFile": "juz6-content-build.log",
+      "logSha256": "46a6a12c7864d2831f7e85ac30381f337283d6869ebf5ec47381ba280564084d",
+      "executionBasis": "Integrated content build; final Hindi regeneration and final full content checks below cover the subsequently frozen Hindi inputs."
+    },
+    {
+      "id": "finalHindiRegeneration",
+      "command": "python3 tools/build_easy_hindi.py",
+      "exitCode": 0,
+      "status": "passed",
+      "logFile": "juz6-build-hindi-final.log",
+      "logSha256": "02bb376c41fb20c53f99e7e20b8a81ec51b4699569a3dfc16b220e683948bab3"
+    },
+    {
+      "id": "finalHindiValidation",
+      "command": "python3 tools/validate_easy_hindi.py",
+      "exitCode": 0,
+      "status": "passed",
+      "counts": {
+        "ayahs": 6236
+      },
+      "logFile": "juz6-validate-final.log",
+      "logSha256": "8a933551eed4dd0ee1b42c8d8d6c86bbf50da306278c2ac07b81656df0f10c03"
+    },
+    {
+      "id": "hindiRegressions",
+      "command": "python3 tools/test_easy_hindi_validation.py",
+      "exitCode": 0,
+      "status": "passed",
+      "counts": {
+        "tests": 89
+      },
+      "logFile": "juz6-final-hindi-validation.log",
+      "logSha256": "d137978e747cbca8ca1642438974d500158c176e62028cf49a5b598e6bc47c5a"
+    },
+    {
+      "id": "contentCoreAndAndroidCompile",
+      "command": "python3 tools/check.py --android-jar \"$ANDROID_HOME/platforms/android-35/android.jar\" --aapt2 \"$ANDROID_HOME/build-tools/35.0.0/aapt2\"",
+      "exitCode": 0,
+      "status": "passed",
+      "counts": {
+        "coreChecks": 163,
+        "pythonMappingTests": 7,
+        "ayahs": 6236,
+        "wordRanges": 77881
+      },
+      "logFile": "juz6-final-content.log",
+      "logSha256": "9e0215e071429c1203cc6af0f588829bc566ab86ff4e8cb048f4be5310b1b83a"
+    },
+    {
+      "id": "priorJuzOneTwoEvidence",
+      "command": "python3 docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py",
+      "exitCode": 0,
+      "status": "passed",
+      "counts": {
+        "ayahs": 259
+      },
+      "logFile": "juz6-final-historical-juz01-02.log",
+      "logSha256": "860662f951c8603939d3443cfc39dd3ffca53ac05cf3310b43a44661276e3f8a"
+    },
+    {
+      "id": "priorJuzSixSevenEvidence",
+      "command": "python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py",
+      "exitCode": 0,
+      "status": "passed",
+      "counts": {
+        "historicalAyahs": 259,
+        "historicalFiles": 14
+      },
+      "logFile": "juz6-final-historical-juz06-07.log",
+      "logSha256": "9ddcdb3d3967a423b08e013ea2617af868e008224219efc4803bac24cf5d7e05"
+    },
+    {
+      "id": "historicalOverlayRegressions",
+      "command": "python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py",
+      "exitCode": 0,
+      "status": "passed",
+      "counts": {
+        "tests": 9,
+        "corruptionRejections": 10
+      },
+      "logFile": "juz6-final-historical-overlay-tests.log",
+      "logSha256": "cafcbb8584999270e461d18eab8527b71cdab3cfaf05a237f889a4b67b4ffad8"
+    },
+    {
+      "id": "hadithContent",
+      "command": "python3 tools/check_hadith.py",
+      "exitCode": 0,
+      "status": "passed",
+      "counts": {
+        "records": 65751,
+        "collections": 10
+      },
+      "logFile": "juz6-check-hadith.log",
+      "logSha256": "78f35b6aff0cae2ef3854d9aae0c429e83757c7851fb3326e1aeedb816d2da81"
+    },
+    {
+      "id": "hadithProductionRuntime",
+      "command": "python3 tools/check_hadith_runtime.py --dependencies \"$HOST_SEARCH_DEPENDENCIES\"",
+      "exitCode": 0,
+      "status": "passed",
+      "counts": {
+        "phraseMatches": 643,
+        "pageFullReads": 50,
+        "typoCandidateLimit": 1201
+      },
+      "logFile": "juz6-check-hadith-runtime.log",
+      "logSha256": "c89289e0b3e337ca1706b593a4aa23e634e39fb88da1e1fdcd7e7d61aa1688f2"
+    },
+    {
+      "id": "nativeRunnerRegressions",
+      "command": "python3 docs/easy-hindi-reviews/native-reader/test_run_all.py",
+      "exitCode": 0,
+      "status": "passed",
+      "counts": {
+        "tests": 21,
+        "aggregateScenarios": 18,
+        "discoveryAndBatchingChecks": 3
+      },
+      "logFile": "juz6-runner-regression-tests.log",
+      "logSha256": "7e5e4e2d5a2d5e9b4695509a4e3e37b5bcabaed13777b73812e1dbe5ee5000c1"
+    }
+  ],
+  "lint": {
+    "tasks": [
+      ":core:lint",
+      ":app:lintDebug",
+      ":app:lintRelease"
+    ],
+    "exitCode": 0,
+    "reports": [
+      {
+        "path": "core/build/reports/lint-results.xml",
+        "sha256": "e0084deba797ee4aeb11b4c5e4b8b4eb15516734b3f48648edb36fd23de6938e",
+        "counts": {}
+      },
+      {
+        "path": "app/build/reports/lint-results-debug.xml",
+        "sha256": "a59a05455baa6f3ba0bf64fe2872fac4c3c74f596f25351bfb298040e078fc03",
+        "counts": {
+          "Warning": 45
+        }
+      },
+      {
+        "path": "app/build/reports/lint-results-release.xml",
+        "sha256": "a59a05455baa6f3ba0bf64fe2872fac4c3c74f596f25351bfb298040e078fc03",
+        "counts": {
+          "Warning": 45
+        }
+      }
+    ]
+  },
+  "builds": [
+    {
+      "task": ":app:assembleDebug",
+      "exitCode": 0,
+      "artifact": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 102165863,
+      "sha256": "d9a5f66dfd2b3e961a595d8cfd75e45ee09a870c080b2c00a7e39fcade1a499e",
+      "embeddedAssetsMatch": {
+        "easy-hindi/004.json": "8c1bc13048ba3c8f009da68104f1cec6a6f222c8aa0fd7bfd2b489365ff02dfd",
+        "easy-hindi/005.json": "4ee9c5b4d4f0b843823ea717bcd529d831db1fe717d62ba49e230a3e368b8e33",
+        "easy-hindi/manifest.json": "85ea929cefbaf63dfc7d05831f836d5b6e6b72ed58adbad128ecded7effa38c7"
+      }
+    },
+    {
+      "task": ":app:assembleRelease",
+      "exitCode": 0,
+      "artifact": "app/build/outputs/apk/release/app-release-unsigned.apk",
+      "bytes": 81609726,
+      "sha256": "d2231accc490b8f57372c63302f0ccf4f709899f3dc0799ccc1246cd1f0c2424",
+      "signed": false,
+      "embeddedAssetsMatch": {
+        "easy-hindi/004.json": "8c1bc13048ba3c8f009da68104f1cec6a6f222c8aa0fd7bfd2b489365ff02dfd",
+        "easy-hindi/005.json": "4ee9c5b4d4f0b843823ea717bcd529d831db1fe717d62ba49e230a3e368b8e33",
+        "easy-hindi/manifest.json": "85ea929cefbaf63dfc7d05831f836d5b6e6b72ed58adbad128ecded7effa38c7"
+      }
+    },
+    {
+      "task": ":app:bundleRelease",
+      "exitCode": 0,
+      "artifact": "app/build/outputs/bundle/release/app-release.aab",
+      "bytes": 81617170,
+      "sha256": "8d98525b059304ad4b3b73adfe0b021cc8fe444f65f9391e97b37ba2f5e73d3f",
+      "embeddedAssetsMatch": {
+        "easy-hindi/004.json": "8c1bc13048ba3c8f009da68104f1cec6a6f222c8aa0fd7bfd2b489365ff02dfd",
+        "easy-hindi/005.json": "4ee9c5b4d4f0b843823ea717bcd529d831db1fe717d62ba49e230a3e368b8e33",
+        "easy-hindi/manifest.json": "85ea929cefbaf63dfc7d05831f836d5b6e6b72ed58adbad128ecded7effa38c7"
+      }
+    }
+  ],
+  "finalDataFilesSha256": {
+    "source-vault/easy-hindi/surah-004.json": "040c290c98db81c14a8a062d04d9f7c1d9a11a883ca79ffc2e27787a9b41b83a",
+    "source-vault/easy-hindi/surah-005.json": "c7ab89eefce7d0fbef9ab0c3643999f7d24c6d2b7430bbec2b388be670a898fa",
+    "data/easy-hindi/004.json": "a1be857dda107d785813dd7e93c22f7a29d0ebeb30ce644524c8a5ffe4e4fd14",
+    "data/easy-hindi/005.json": "06aa5ddeefb9374521000f9aa52f04e93a19ca22ee25475f1c195201986c4645",
+    "data/easy-hindi/manifest.json": "85ea929cefbaf63dfc7d05831f836d5b6e6b72ed58adbad128ecded7effa38c7",
+    "app/src/main/assets/easy-hindi/004.json": "8c1bc13048ba3c8f009da68104f1cec6a6f222c8aa0fd7bfd2b489365ff02dfd",
+    "app/src/main/assets/easy-hindi/005.json": "4ee9c5b4d4f0b843823ea717bcd529d831db1fe717d62ba49e230a3e368b8e33",
+    "app/src/main/assets/easy-hindi/manifest.json": "85ea929cefbaf63dfc7d05831f836d5b6e6b72ed58adbad128ecded7effa38c7"
+  },
+  "githubVerification": {
+    "workflow": "Verify offline content",
+    "receiptLocation": "Pull request checks for the exact committed revision; not a pre-commit claim of CI success.",
+    "mergeGateJobs": [
+      "reader-taps",
+      "verify"
+    ]
+  },
+  "limits": [
+    "Manual reading is evidenced by the assigned review ledgers; mechanical tests do not establish theological infallibility.",
+    "App lint reports contain 45 nonfatal warnings per variant and zero errors.",
+    "Release APK packaging was verified without a production signing key."
+  ],
+  "resolvedExecutionProblems": [
+    {
+      "problem": "The initial strict Para 6 traversal found an unlinked Hindi conjunction in 4:148.",
+      "resolution": "All 110 ayahs were reviewed, spans and prose were corrected, and the strict complete traversal was enabled."
+    },
+    {
+      "problem": "The historical Para 6–7 verifier rejected the new edition whole-file hashes.",
+      "resolution": "A pinned exact six-file before/after delta restores the actual baseline for unchanged historical verification; nine regression tests protect the restoration."
+    },
+    {
+      "problem": "The unrestricted single-JVM full native run exited with code 137 before a complete test report.",
+      "resolution": "All 136 methods are selected exactly once in bounded fresh-JVM batches, with failures, skips, flaky reruns and missing reports rejected. The killed run is not counted as a pass."
+    }
+  ],
+  "localStatus": "passed",
+  "nativeReader": {
+    "status": "passed",
+    "counts": {
+      "tests": 136,
+      "passed": 136,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "batchCount": 44,
+    "wallSeconds": 1292.852,
+    "exactMethodCoverage": true,
+    "inputCount": 199,
+    "inputsUnchanged": true,
+    "resultsFile": "reader-test-results.json",
+    "resultsSha256": "d8c59257faf494877c3a8dfff70b7842eacdd68d0df8c79f00646039a0d9c5cf",
+    "inputsFile": "reader-test-inputs.json",
+    "inputsSha256": "16e6adde8b8ab363d4771c084a5280317fee9a389df6550ae908393c468afa47",
+    "inventorySha256": "c7fa157334100b1fc50d62c8b729b8ed930a50b7442cbc3c010fbe8a6bfaec12"
+  }
+}
