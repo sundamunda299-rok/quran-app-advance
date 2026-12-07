@@ -139,8 +139,7 @@ def reverse_recorded_changes(row, entries):
     return result
 
 
-def bytes_at_rereview(repo, path, para7_changes):
-    data = (repo / path).read_bytes()
+def restore_earlier_para7_rows(data, path, para7_changes):
     # Restore only the revised Para 7 rows. Verify each live row first,
     # then let the original verifier authenticate the complete historical file.
     changes = para7_changes.get(path, {})
@@ -154,6 +153,13 @@ def bytes_at_rereview(repo, path, para7_changes):
             live = compact(rows[verse])
             check(sha(live) == after_sha and data.count(live) == 1, f"Current Para 7 row: {path} {ref}")
             data = data.replace(live, compact(before), 1)
+    return data
+
+
+def bytes_at_rereview(repo, path, para7_editions):
+    data = (repo / path).read_bytes()
+    for edition in para7_editions:
+        data = restore_earlier_para7_rows(data, path, edition)
     if path not in INTEGRATION_FILES:
         return data
 
@@ -195,11 +201,13 @@ def rereview_historical_snapshot(repo):
           "Exactly nine rereviewed historical content files")
     para7_archive = (repo / Path(record["historicalVerifier"]).parent / "para7-before-1.3.37.json.gz").read_bytes()
     check(sha(para7_archive) == "830c9fe911c8b0961ea83e4bd4c6124ef4a3bd844d640f3cd7d5276cd34fa785", "Pinned Para 7 changes")
-    para7_changes = json.loads(gzip.decompress(para7_archive))
+    latest_archive = (AUDIT / "para7-before-1.3.38.json.gz").read_bytes()
+    check(sha(latest_archive) == "3e228a47519301b20040bfe0ef010023075d5d832209cabe3077c781dc0df3d8", "Pinned Para 7 context corrections")
+    para7_editions = [json.loads(gzip.decompress(blob)) for blob in (latest_archive, para7_archive)]
     restored, pins = {}, {}
     for item in record["files"]:
         path, surah = item["path"], item["surah"]
-        current_bytes = bytes_at_rereview(repo, path, para7_changes)
+        current_bytes = bytes_at_rereview(repo, path, para7_editions)
         check(sha(current_bytes) == item["currentFileSha256"], f"Rereview file hash: {path}")
         current = json.loads(current_bytes)
         check(digest(current) == item["currentCanonicalSha256"], f"Current canonical rereview file: {path}")
