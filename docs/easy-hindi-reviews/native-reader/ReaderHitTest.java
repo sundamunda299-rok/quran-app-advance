@@ -1930,6 +1930,19 @@ public class ReaderHitTest {
                 o(6, 109, 4, p("कसमें"))));
     }
 
+    @Test public void juzSevenSeparatesWordEndingsAndClauseConnectors() throws Exception {
+        for (int width : new int[]{360, 510}) {
+            verifyLiteralPhrases(List.of(
+                    o(5, 87, 2, p("ईमान वालो", "वालो")),
+                    o(5, 87, 3, p("ईमान वालो", "ईमान")),
+                    o(5, 106, 34, p("अगर तुम्हें शक", "अगर"), p("तो वे अल्लाह", "तो")),
+                    o(6, 72, 6, p("जिसके पास", "जिस")),
+                    o(6, 72, 7, p("जिसके पास", "के पास"))), width);
+        }
+        verifyParaThreeFourReverseCase(5, 106, 34, "तो वे अल्लाह", "तो");
+        verifyParaThreeFourReverseCase(6, 72, 7, "जिसके पास", "के");
+    }
+
     @Test public void productionTapsForEveryJuzSevenWord() throws Exception {
         verifyTraversal(5, 82, 6, 110, 149, 2774, 4, 360);
         verifyTraversal(5, 82, 6, 110, 149, 2774, 4, 510);
@@ -3210,6 +3223,13 @@ public class ReaderHitTest {
                 Layout layout = text.getLayout();
                 List<ReadingAlignment.Clause> body = store.clauses(surah, number);
                 List<ReadingAlignment.Clause> opening = number == 1 && surah != 1 && surah != 9 ? store.clauses(1, 1) : List.of();
+                if (seventhJuzOnly) {
+                    for (ReadingAlignment.Clause clause : body) {
+                        for (ReadingAlignment.Link link : clause.links) {
+                            assertEquals("One Arabic owner in " + ayah.id, link.firstWord, link.lastWord);
+                        }
+                    }
+                }
                 Consumer<LinkedAyahTranslation.DetailsSelection> badFallback = selection -> fail("Unexpected word sheet " + selection.words.get(0).id);
                 HindiSelectionProbe hindiSelection = new HindiSelectionProbe();
                 LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, text, words, body, opening, theme,
@@ -3218,12 +3238,12 @@ public class ReaderHitTest {
                 if (firstJuzOnly || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly
                         || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi) {
                     int collapsedTouches = verifyHindiTouches(linked, body, opening, words, width,
-                            firstJuzOnly || secondJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi, hindiSelection);
+                            firstJuzOnly || secondJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || fifteenOrSixteen || juz17through20 || juz21or22 || juz23or24 || exhaustiveHindi, hindiSelection);
                     hindiTouches += collapsedTouches;
                     if (exhaustiveHindi || firstJuzOnly || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly
                             || sixthJuzOnly || seventhJuzOnly || juzEightToTen) {
                         assertEquals("Every Hindi target also works with expanded reading clauses " + ayah.id,
-                                collapsedTouches, verifyHindiTouches(linked, body, opening, words, width, exhaustiveHindi || firstJuzOnly || secondJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly, true, hindiSelection));
+                                collapsedTouches, verifyHindiTouches(linked, body, opening, words, width, exhaustiveHindi || firstJuzOnly || secondJuzOnly || seventhJuzOnly || eighthJuzOnly || ninthJuzOnly || tenthJuzOnly, true, hindiSelection));
                     }
                 }
                 TextView note = (TextView) privateField(linked, "note");
@@ -3324,8 +3344,8 @@ public class ReaderHitTest {
         // fragments and neutralized supplied connectors without changing prose.
         if (fifthJuzOnly) assertEquals("Linked Hindi words in the fifth juz", 5430, hindiTouches);
         if (sixthJuzOnly) assertEquals("Linked Hindi words in the sixth juz", 5434, hindiTouches);
-        // 1.3.30 adds three words at 6:89, one at 6:110 and one at 6:43.
-        if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6044, hindiTouches);
+        // Every lexical span in the seventh juz has an individually selectable owner.
+        if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6080, hindiTouches);
         // Includes the four opening Arabic words and their linked Hindi text before 7:1.
         if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5686, hindiTouches);
         // Para 9 includes the rephrased continuations and separately selectable case markers.
@@ -3340,7 +3360,7 @@ public class ReaderHitTest {
         assertEquals(expectedAyahs, ayahCount);
         assertEquals(expectedBody, bodyCount);
         assertEquals(expectedOpening, openingCount);
-        if (!fourthJuzOnly && !juz23or24 && !exhaustiveHindi) assertTrue("Authored word notes within a shared phrase are present", localGroupNotes > 0);
+        if (!seventhJuzOnly && !fourthJuzOnly && !juz23or24 && !exhaustiveHindi) assertTrue("Authored word notes within a shared phrase are present", localGroupNotes > 0);
         if (exhaustiveHindi) assertTrue("Every para includes reverse Hindi touch targets", hindiTouches > 0);
         System.out.printf("Native Android reader at %d px checked %,d ayahs, %,d exact Arabic body touch targets, %,d opening touch targets, %,d Hindi touch targets, and %d group member meanings%n",
                 width, ayahCount, bodyCount, openingCount, hindiTouches, localGroupNotes);
