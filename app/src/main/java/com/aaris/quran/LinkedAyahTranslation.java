@@ -71,6 +71,11 @@ final class LinkedAyahTranslation extends LinearLayout {
     private boolean pinned;
     private boolean selectedFromArabic;
     private boolean hindiHeld;
+    private Consumer<String> openContinuation;
+
+    void setContinuationListener(Consumer<String> listener) {
+        openContinuation = listener;
+    }
 
     private static final class Passage {
         final ReadingAlignment.Clause clause;
@@ -261,12 +266,22 @@ final class LinkedAyahTranslation extends LinearLayout {
     private final class HindiSpan extends ClickableSpan {
         final Target target;
         final List<Target> owners;
-        HindiSpan(Target target, List<Target> owners) {
+        final String continuedFrom;
+        HindiSpan(Target target, List<Target> owners, String continuedFrom) {
+            this.continuedFrom = continuedFrom;
             this.target = target;
             this.owners = owners;
         }
         @Override public void onClick(View widget) {
-            selection.choose(LinkedAyahTranslation.this, target.passage.wordAt(target.link.firstWord), false, false);
+            activate(false);
+        }
+        void activate(boolean hold) {
+            if (continuedFrom != null) {
+                clearSelection();
+                if (openContinuation != null) openContinuation.accept(continuedFrom);
+                return;
+            }
+            selection.choose(LinkedAyahTranslation.this, target.passage.wordAt(target.link.firstWord), false, hold);
         }
         @Override public void updateDrawState(TextPaint paint) {
             boolean active = owners.contains(selected);
@@ -285,7 +300,7 @@ final class LinkedAyahTranslation extends LinearLayout {
             for (ReadingAlignment.Segment segment : passage.clause.hindi) {
                 int start = hindi.length();
                 hindi.append(segment.text);
-                if (segment.link == null) continue;
+                if (segment.link == null && segment.continuedFrom == null) continue;
                 while (start < hindi.length() && Character.isWhitespace(hindi.charAt(start))) start++;
                 if (start < hindi.length()) {
                     List<Target> owners = new ArrayList<>();
@@ -293,7 +308,8 @@ final class LinkedAyahTranslation extends LinearLayout {
                         owners.add(targets.get(passage.wordAt(owner.firstWord).id));
                     }
                     // A shared Hindi fragment keeps its original reverse-tap target.
-                    hindi.setSpan(new HindiSpan(targets.get(passage.wordAt(segment.link.firstWord).id), owners),
+                    Target primary = segment.link == null ? null : targets.get(passage.wordAt(segment.link.firstWord).id);
+                    hindi.setSpan(new HindiSpan(primary, owners, segment.continuedFrom),
                             start, hindi.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 }
             }
@@ -344,8 +360,7 @@ final class LinkedAyahTranslation extends LinearLayout {
             @Override public void onLongPress(MotionEvent event) {
                 if (pressed == null || pressed != hindiSpanAt(event, bounds)) return;
                 translation.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
-                Target target = pressed.target;
-                selection.choose(LinkedAyahTranslation.this, target.passage.wordAt(target.link.firstWord), false, true);
+                pressed.activate(true);
             }
         });
         translation.setOnTouchListener((view, event) -> {
@@ -365,8 +380,7 @@ final class LinkedAyahTranslation extends LinearLayout {
                 if (spans.length == 0) return;
                 hindiHeld = true;
                 translation.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
-                Target target = spans[0].target;
-                selection.choose(LinkedAyahTranslation.this, target.passage.wordAt(target.link.firstWord), false, true);
+                spans[0].activate(true);
             }
         });
         translation.setOnTouchListener((view, event) -> {
