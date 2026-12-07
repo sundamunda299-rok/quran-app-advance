@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "edition": "1.3.41",
+  "parents": {
+    "paraFiveSix": "9c0ba8623facd91e86d55de7da28c9e1a302e7d7",
+    "upstreamParaEleven": "1fd54220d61528a19deeebfad944b6c0b635468e",
+    "upstreamParaElevenHead": "99a97a251f483539a87b3c5a73cb83e2d0a54d65",
+    "commonBaseline": "96595dfcb665fab9d18bb8374dc948064da12308"
+  },
+  "purpose": "Preserve the completed Para 5/6 integration while importing the disjoint Para 11 content merged on main. This integration edits metadata and regenerates assets; it performs no new semantic reading and changes no reviewed source row.",
+  "preservedScopes": [
+    {
+      "juz": 5,
+      "range": [
+        "4:24",
+        "4:147"
+      ],
+      "ayahs": 124,
+      "exactParent": "9c0ba8623facd91e86d55de7da28c9e1a302e7d7"
+    },
+    {
+      "juz": 6,
+      "range": [
+        "4:148",
+        "5:81"
+      ],
+      "ayahs": 110,
+      "exactParent": "9c0ba8623facd91e86d55de7da28c9e1a302e7d7"
+    },
+    {
+      "juz": 11,
+      "range": [
+        "9:93",
+        "11:5"
+      ],
+      "ayahs": 151,
+      "bodyWords": 2657,
+      "exactParent": "1fd54220d61528a19deeebfad944b6c0b635468e"
+    }
+  ],
+  "newSemanticReadingCredit": 0,
+  "sourceRowsEditedDuringIntegration": 0,
+  "parentExactWholeFiles": {
+    "surahs004And005": "9c0ba8623facd91e86d55de7da28c9e1a302e7d7",
+    "surahs009Through011": "1fd54220d61528a19deeebfad944b6c0b635468e"
+  },
+  "rowIdentityChecks": {
+    "source": {
+      "matchedRowsByScope": {
+        "outside": 272,
+        "para5": 124,
+        "para6": 110,
+        "para11": 151
+      },
+      "changedFromParaFiveSixParentByScope": {
+        "para11": 34
+      }
+    },
+    "expanded": {
+      "matchedRowsByScope": {
+        "outside": 272,
+        "para5": 124,
+        "para6": 110,
+        "para11": 151
+      },
+      "changedFromParaFiveSixParentByScope": {
+        "para11": 34
+      }
+    },
+    "runtime": {
+      "matchedRowsByScope": {
+        "outside": 272,
+        "para5": 124,
+        "para6": 110,
+        "para11": 151
+      },
+      "changedFromParaFiveSixParentByScope": {
+        "para11": 34
+      }
+    }
+  },
+  "otherContentFilesByteIdenticalToBothParentsAndBaseline": {
+    "app/src/main/assets/easy-hindi": 108,
+    "data/easy-hindi": 109,
+    "source-vault/easy-hindi": 108
+  },
+  "runtimeEnvelopesUnchanged": true,
+  "metadata": {
+    "latestAudit": "Exact Para 6 parent audit retained",
+    "priorParaFiveSixIntegration": "Exact previous latestIntegration retained",
+    "allOtherParentHistory": "Preserved without modification"
+  },
+  "historicalArtifactCountVerifiedUnchanged": 460,
+  "historicalArtifactsPolicy": "Every existing audit JSON, gzip/ZIP archive, XML receipt and log remains byte-identical to the Para 5/6 parent. Original136-method and integrated141-method evidence continues to describe its original inputs; new focused and CI evidence is recorded separately.",
+  "builder": {
+    "command": "python -B tools/build_easy_hindi.py",
+    "exitCode": 0,
+    "authoredAyahs": 6229,
+    "existingFatihaAyahs": 7
+  },
+  "files": {
+    "source-vault/easy-hindi/surah-004.json": "4570492e84bd80b2a91cfb31115030a164b09d3215f5ff03127a62285d168c02",
+    "source-vault/easy-hindi/surah-005.json": "c7ab89eefce7d0fbef9ab0c3643999f7d24c6d2b7430bbec2b388be670a898fa",
+    "source-vault/easy-hindi/surah-009.json": "3d7db528a3dc10c780831686b668c9751595fbfdcf0e0044ac87b4271ff7e799",
+    "source-vault/easy-hindi/surah-010.json": "6be59e103e0b6ce0ab290a20b02d8bb720fb813c115a3ad7a9a2c4668af1813e",
+    "source-vault/easy-hindi/surah-011.json": "9c3f8c3aedeef776da4cd183b8a48b0f1d6c6915e090cd34e7996b7eb261be53",
+    "data/easy-hindi/004.json": "51325a1a1f749840799ce4e32aef5399ec41a08a35bc40ce82004342354a2d54",
+    "data/easy-hindi/005.json": "06aa5ddeefb9374521000f9aa52f04e93a19ca22ee25475f1c195201986c4645",
+    "data/easy-hindi/009.json": "5cd4089a96b016eca1b38073b8b5a7e065cee2507515cfaebd9e99a8f3323590",
+    "data/easy-hindi/010.json": "6c125bac440d05692eb568d4f2eacd992596d2d7fd69bde683e174a160c09173",
+    "data/easy-hindi/011.json": "36ab8e4371edf6098208e98242cc9b5bc1d5510618c6daf5d0dd9922fd221875",
+    "app/src/main/assets/easy-hindi/004.json": "53e933ebc1012dd8b54e66e8eb098a5eda375300dd4c2a084060b741d08c4c25",
+    "app/src/main/assets/easy-hindi/005.json": "4ee9c5b4d4f0b843823ea717bcd529d831db1fe717d62ba49e230a3e368b8e33",
+    "app/src/main/assets/easy-hindi/009.json": "b88f103f02113712a8002c860b35912a31210603be7de77e091d1c2e44ce8207",
+    "app/src/main/assets/easy-hindi/010.json": "fbdccc8d0f13acafb731c0ee47846bdff1299b030636ecaba5c8b1324df2c6b1",
+    "app/src/main/assets/easy-hindi/011.json": "3a14936c59ac78ea3d2988b3a173703117ace3428cdf7082df763d1753b4346d",
+    "tools/build_easy_hindi.py": "2c93564bb9b11b96cba1d55784f69817e0bb8245352a6ee5304c1bfedbc9e16e",
+    "app/src/main/assets/easy-hindi/manifest.json": "55826c3509fb7e404403d11e32e8848189fb0be4e8c3e2d39eb1608a96e37c03",
+    "data/easy-hindi/manifest.json": "55826c3509fb7e404403d11e32e8848189fb0be4e8c3e2d39eb1608a96e37c03"
+  }
+}

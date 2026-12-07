@@ -2,13 +2,21 @@
 
 Review date: **2026-12-07**. Starting commit: `3a61b4c8d802d2fc51a593775993b29095ec9da1`.
 
-## Concurrent Para 5 integration
+## Current integration with concurrent Para 11 corrections
+
+The first combined Para 5/6 head, `9c0ba8623facd91e86d55de7da28c9e1a302e7d7`, passed **all 141 native reader methods**, **21 runner regressions**, and both jobs in [CI run 575](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47821482455). Its 45 batch receipts and 204 stable input hashes were independently checked. The [reader CI receipt](para5-integration-ci-reader.json) and [data/build/lint CI receipt](para5-integration-ci-verify.json) retain those completed results. Every Hindi asset, fixture, Java source, Arabic input and font matched the published files; the two generated core database/manifest differences are explicitly explained in the reader receipt.
+
+As that run completed, main incorporated **Para 11 PR #139** at `1fd54220d61528a19deeebfad944b6c0b635468e`. The final combined Hindi edition is **1.3.41**. It preserves the reviewed Para 5/6 rows from `9c0ba862` and the **151 Para 11 rows** from that new main parent. No meaning data is edited during integration. [Exact Para 11 integration identities](integration-with-para11.json) record the parents, unchanged scopes and zero new semantic-reading credit.
+
+The complete reader union now contains **142 methods**, including the upstream Para 11 method with 22 literal expectations and its expanded-layout traversal. [Focused integration results](para11-integration-native-results.json), [frozen inputs](para11-integration-native-inputs.json), and [integration verification](para11-integration-verification.json) describe this integration separately. All earlier reading ledgers, archives and JSON receipts remain unchanged. The current PR must pass the complete 142-method suite and all build/lint gates before merge.
+
+## Earlier concurrent Para 5 integration
 
 The original Para 6 correction is commit `89c3c37968587c840383074ba8855caf760ceb48`, edition **1.3.39**. Its complete 136-method local suite and both GitHub jobs in [run 571](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47815113694) passed. During that CI run, main incorporated the separate Para 5 review in PR #138 at `96595dfcb665fab9d18bb8374dc948064da12308`.
 
-The integrated edition is **1.3.40**. All **124 Para 5 rows** match that upstream parent, all **110 Para 6 rows** match the reviewed Para 6 parent, and every other content row is retained. No meaning data was edited during this merge. [Exact integration identities](integration-with-para5.json) document both parents and zero new semantic-reading credit.
+The first combined edition was **1.3.40**. All **124 Para 5 rows** matched that upstream parent, all **110 Para 6 rows** matched the reviewed Para 6 parent, and every other content row was retained. No meaning data was edited during that merge. [Exact integration identities](integration-with-para5.json) document those parents and zero new semantic-reading credit.
 
-The reader harness preserves the complete union of both branches: **141 test methods**. Original 136-method receipts remain byte-identical and describe the original Para 6 run. [Combined focused results](integration-native-results.json), [combined input hashes](integration-native-inputs.json), and [integration verification](integration-verification.json) record the merge separately. The full 141-method run and all packaging/lint gates are required in the current PR checks before merge.
+That reader union contained **141 test methods**. Original 136-method receipts remain byte-identical and describe the original Para 6 run. [Combined focused results](integration-native-results.json), [combined input hashes](integration-native-inputs.json), and [integration verification](integration-verification.json) record the first merge separately. The complete 141-method CI and all packaging/lint gates subsequently passed in run 575, as recorded above.
 
 
 ## Scope and result
@@ -26,7 +34,7 @@ All ayahs and words were read in three contiguous assignments. The reviewers rea
 
 The Para 6 correction changes **81 editable ayah records**, including **30 main Hindi paragraphs**, **one summary**, and **270 expanded word records' base/context meanings or notes**. These counts describe changed records, not 270 distinct theological errors. **27 unlinked lexical Hindi spans become zero**. All **147 members of retained genuine phrase groups** have an individual base meaning, contextual meaning and explanatory note. [Exact coordinates and counts](content-statistics.json).
 
-Original Tanzil Arabic, archived publisher translations and imported source glosses are unchanged. At the original Para 6 commit, source and generated verse objects outside the requested Juz range were equal to the starting commit. That authored correction advanced the edition to **1.3.39**; the subsequent **1.3.40** integration described above also retains the separately reviewed upstream Para 5 rows.
+Original Tanzil Arabic, archived publisher translations and imported source glosses are unchanged. At the original Para 6 commit, source and generated verse objects outside the requested Juz range were equal to the starting commit. That authored correction advanced the edition to **1.3.39**; the subsequent **1.3.40** and **1.3.41** integrations described above retain the separately reviewed upstream Para 5 and Para 11 rows.
 
 ## Important repairs
 
