@@ -2742,9 +2742,31 @@ public class ReaderHitTest {
                 o(16, 125, 11, p("सबसे अच्छे")), o(16, 128, 7, p("उन लोगों"))));
     }
 
+    @Test public void paraThirteenSeparatesNeighboursAndCaseMarkers() throws Exception {
+        List<PhraseOracle> cases = List.of(
+                o(12, 93, 8, p("वे देखने", "वे"), p("लगेंगे")),
+                o(12, 93, 9, p("देखने")),
+                o(12, 96, 2, p("जैसे ही", "ही")),
+                o(12, 98, 2, p("माँगूँगा", "गा")),
+                o(12, 107, 3, p("उन पर आ पड़े")),
+                o(12, 107, 4, p("कोई घेर लेने वाली आफ़त")),
+                o(12, 107, 5, p("सज़ा में से", "में से")),
+                o(12, 107, 6, p("सज़ा")),
+                o(12, 109, 9, p("रहने वालों में से", "में से")),
+                o(13, 22, 4, p("ख़ुशी")),
+                o(14, 10, 12, p("कुछ")),
+                o(14, 10, 13, p("तुम्हारे कुछ", "तुम्हारे"), p("गुनाहों की")),
+                o(14, 40, 3, p("क़ायम करने वाला"), p("ऐसा")));
+        for (int width : new int[]{360, 510}) verifyLiteralPhrases(cases, width);
+        verifyParaThreeFourReverseCase(12, 98, 2, "माँगूँगा", "गा");
+        verifyParaThreeFourReverseCase(12, 107, 5, "सज़ा में से", "से");
+        verifyParaThreeFourReverseCase(13, 22, 5, "अपने रब की ख़ुशी", "की");
+        verifyParaThreeFourReverseCase(14, 10, 12, "तुम्हारे कुछ गुनाहों", "कुछ");
+    }
+
     @Test public void productionTapsForEveryJuzThirteenAndFourteenWord() throws Exception {
         for (int width : new int[] {360, 510}) {
-            verifyTraversal(12, 53, 14, 52, 154, 2614, 8, width);
+            verifyTraversal(12, 53, 14, 52, 154, 2614, 8, width, true);
             verifyTraversal(15, 1, 16, 128, 227, 2499, 8, width);
         }
     }
@@ -3536,8 +3558,13 @@ public class ReaderHitTest {
                 Layout layout = text.getLayout();
                 List<ReadingAlignment.Clause> body = store.clauses(surah, number);
                 List<ReadingAlignment.Clause> opening = number == 1 && surah != 1 && surah != 9 ? store.clauses(1, 1) : List.of();
-                if (seventhJuzOnly) {
+                if (seventhJuzOnly || thirteenthJuzOnly) {
                     for (ReadingAlignment.Clause clause : body) {
+                        if (thirteenthJuzOnly) {
+                            for (ReadingAlignment.Segment segment : clause.hindi) {
+                                if (segment.link != null) assertEquals("One Hindi owner in " + ayah.id, 1, segment.owners.size());
+                            }
+                        }
                         for (ReadingAlignment.Link link : clause.links) {
                             assertEquals("One Arabic owner in " + ayah.id, link.firstWord, link.lastWord);
                         }
@@ -3672,6 +3699,7 @@ public class ReaderHitTest {
         if (tenthJuzOnly) assertEquals("Linked Hindi words in the tenth juz", 5369, hindiTouches);
         if (eleventhJuzOnly) assertEquals("Linked Hindi words in the eleventh juz", 5862, hindiTouches);
         if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5899, hindiTouches);
+        if (thirteenthJuzOnly) assertEquals("5,836 body runs and two openings", 5860, hindiTouches);
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
                 firstSurah == 29 ? 5452 : 5510, hindiTouches);
         assertEquals(expectedAyahs, ayahCount);
