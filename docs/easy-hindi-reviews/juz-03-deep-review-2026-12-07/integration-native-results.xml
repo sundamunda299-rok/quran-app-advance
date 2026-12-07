@@ -1,0 +1,372 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" tests="27" failures="0" errors="0" skipped="0" time="98.626"><testsuite xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="18.04" tests="8" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17" />
+    <property name="sun.jnu.encoding" value="UTF-8" />
+    <property name="java.class.path" value="/tmp/para3-native-integration/target/test-classes:/tmp/para3-native-integration/target/classes:/home/agent/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/home/agent/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/agent/.m2/repository/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/home/agent/.m2/repository/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/home/agent/.m2/repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/home/agent/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/agent/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/home/agent/.m2/repository/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/home/agent/.m2/repository/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/home/agent/.m2/repository/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/home/agent/.m2/repository/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/home/agent/.m2/repository/org/ow2/asm/asm/9.8/asm-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/home/agent/.m2/repository/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/home/agent/.m2/repository/javax/inject/javax.inject/1/javax.inject-1.jar:/home/agent/.m2/repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/home/agent/.m2/repository/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/home/agent/.m2/repository/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/home/agent/.m2/repository/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/home/agent/.m2/repository/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/home/agent/.m2/repository/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/home/agent/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/home/agent/.m2/repository/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/home/agent/.m2/repository/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/para3-native-integration/libs/monitor.jar:/tmp/para3-native-integration/libs/idling.jar:" />
+    <property name="forkCount" value="1" />
+    <property name="java.vm.vendor" value="Azul Systems, Inc." />
+    <property name="sun.arch.data.model" value="64" />
+    <property name="java.vendor.url" value="http://www.azul.com/" />
+    <property name="os.name" value="Linux" />
+    <property name="java.vm.specification.version" value="17" />
+    <property name="sun.java.launcher" value="SUN_STANDARD" />
+    <property name="sun.boot.library.path" value="/tmp/p11-tools/jdk/lib" />
+    <property name="sun.java.command" value="/tmp/para3-native-integration/target/surefire/surefirebooter-20261207200504292_3.jar /tmp/para3-native-integration/target/surefire 2026-12-07T20-05-04_101-jvmRun1 surefire-20261207200504292_1tmp surefire_0-20261207200504292_2tmp" />
+    <property name="jdk.debug" value="release" />
+    <property name="test" value="ReaderHitTest#juzFourHindiBoundaryTapsAndHoldKeepExactTargets+juzFourReviewedBaseMeaningsStayVisibleOnTheirExactWords+juzThreeAdjacentHindiPartsAndHoldKeepExactTargets+juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords+paraFourWordReviewContextNotesStayVisibleAtBothWidths+paraFourWordReviewIndependentReverseTargetsAtBothWidths+paraFourWordReviewLiteralSelectionsStayExactAtBothWidths+paraThreeAndFourCloseClearsBothScriptsAndAllowsReselection" />
+    <property name="surefire.test.class.path" value="/tmp/para3-native-integration/target/test-classes:/tmp/para3-native-integration/target/classes:/home/agent/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/home/agent/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/agent/.m2/repository/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/home/agent/.m2/repository/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/home/agent/.m2/repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/home/agent/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/agent/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/home/agent/.m2/repository/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/home/agent/.m2/repository/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/home/agent/.m2/repository/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/home/agent/.m2/repository/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/home/agent/.m2/repository/org/ow2/asm/asm/9.8/asm-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/home/agent/.m2/repository/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/home/agent/.m2/repository/javax/inject/javax.inject/1/javax.inject-1.jar:/home/agent/.m2/repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/home/agent/.m2/repository/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/home/agent/.m2/repository/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/home/agent/.m2/repository/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/home/agent/.m2/repository/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/home/agent/.m2/repository/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/home/agent/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/home/agent/.m2/repository/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/home/agent/.m2/repository/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/para3-native-integration/libs/monitor.jar:/tmp/para3-native-integration/libs/idling.jar:" />
+    <property name="sun.cpu.endian" value="little" />
+    <property name="user.home" value="/home/agent" />
+    <property name="user.language" value="en" />
+    <property name="java.specification.vendor" value="Oracle Corporation" />
+    <property name="java.version.date" value="2025-04-15" />
+    <property name="java.home" value="/tmp/p11-tools/jdk" />
+    <property name="reuseForks" value="false" />
+    <property name="file.separator" value="/" />
+    <property name="basedir" value="/tmp/para3-native-integration" />
+    <property name="java.vm.compressedOopsMode" value="32-bit" />
+    <property name="line.separator" value="&#10;" />
+    <property name="java.specification.name" value="Java Platform API Specification" />
+    <property name="java.vm.specification.vendor" value="Oracle Corporation" />
+    <property name="surefire.real.class.path" value="/tmp/para3-native-integration/target/surefire/surefirebooter-20261207200504292_3.jar" />
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers" />
+    <property name="java.runtime.version" value="17.0.15+6-LTS" />
+    <property name="user.name" value="agent" />
+    <property name="path.separator" value=":" />
+    <property name="os.version" value="6.18.64" />
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment" />
+    <property name="file.encoding" value="UTF-8" />
+    <property name="aaris.repo" value="/tmp/quran-para3-20261207" />
+    <property name="surefire.failIfNoSpecifiedTests" value="true" />
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM" />
+    <property name="java.vendor.version" value="Zulu17.58+21-CA" />
+    <property name="robolectric.dependency.dir" value="/home/agent/.m2/repository/org/robolectric/android-all-instrumented/15-robolectric-13954326-i7" />
+    <property name="localRepository" value="/home/agent/.m2/repository" />
+    <property name="java.vendor.url.bug" value="http://www.azul.com/support/" />
+    <property name="java.io.tmpdir" value="/tmp" />
+    <property name="java.version" value="17.0.15" />
+    <property name="surefire.rerunFailingTestsCount" value="0" />
+    <property name="user.dir" value="/tmp/para3-native-integration" />
+    <property name="os.arch" value="amd64" />
+    <property name="robolectric.dependency.repo.url" value="https://repo.maven.apache.org/maven2" />
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification" />
+    <property name="failIfNoTests" value="true" />
+    <property name="native.encoding" value="UTF-8" />
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib" />
+    <property name="java.vm.info" value="mixed mode, sharing" />
+    <property name="java.vendor" value="Azul Systems, Inc." />
+    <property name="java.vm.version" value="17.0.15+6-LTS" />
+    <property name="java.specification.maintenance.version" value="1" />
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle" />
+    <property name="java.class.version" value="61.0" />
+    <property name="argLine" value="-Xmx1536m" />
+  </properties>
+  <testcase name="juzFourReviewedBaseMeaningsStayVisibleOnTheirExactWords" classname="com.aaris.quran.ReaderHitTest" time="6.388">
+    <system-out>Independent Para 4 base and context examples checked: 11
+</system-out>
+    <system-err>[Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+</system-err>
+  </testcase>
+  <testcase name="juzThreeAdjacentHindiPartsAndHoldKeepExactTargets" classname="com.aaris.quran.ReaderHitTest" time="0.233" />
+  <testcase name="paraFourWordReviewIndependentReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="7.787">
+    <system-out>Independent Juz4–4 reverse fixtures at 360 px: 228 cases, 1472 fresh tap/hold checks in both layouts
+Independent Juz4–4 reverse fixtures at 510 px: 228 cases, 1472 fresh tap/hold checks in both layouts
+</system-out>
+  </testcase>
+  <testcase name="paraFourWordReviewContextNotesStayVisibleAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.417">
+    <system-out>Independent visible base/context/note cases at both widths: 31
+</system-out>
+  </testcase>
+  <testcase name="paraThreeAndFourCloseClearsBothScriptsAndAllowsReselection" classname="com.aaris.quran.ReaderHitTest" time="0.288" />
+  <testcase name="juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords" classname="com.aaris.quran.ReaderHitTest" time="0.092">
+    <system-out>Independent Para 3 base and context examples checked: 5
+</system-out>
+  </testcase>
+  <testcase name="paraFourWordReviewLiteralSelectionsStayExactAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.193">
+    <system-out>Independent literal phrase oracles at 360 px checked: 193
+Independent literal phrase oracles at 510 px checked: 193
+</system-out>
+  </testcase>
+  <testcase name="juzFourHindiBoundaryTapsAndHoldKeepExactTargets" classname="com.aaris.quran.ReaderHitTest" time="0.073" />
+</testsuite><testsuite xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="19.136" tests="8" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17" />
+    <property name="sun.jnu.encoding" value="UTF-8" />
+    <property name="java.class.path" value="/tmp/para3-native-integration/target/test-classes:/tmp/para3-native-integration/target/classes:/home/agent/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/home/agent/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/agent/.m2/repository/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/home/agent/.m2/repository/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/home/agent/.m2/repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/home/agent/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/agent/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/home/agent/.m2/repository/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/home/agent/.m2/repository/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/home/agent/.m2/repository/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/home/agent/.m2/repository/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/home/agent/.m2/repository/org/ow2/asm/asm/9.8/asm-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/home/agent/.m2/repository/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/home/agent/.m2/repository/javax/inject/javax.inject/1/javax.inject-1.jar:/home/agent/.m2/repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/home/agent/.m2/repository/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/home/agent/.m2/repository/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/home/agent/.m2/repository/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/home/agent/.m2/repository/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/home/agent/.m2/repository/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/home/agent/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/home/agent/.m2/repository/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/home/agent/.m2/repository/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/para3-native-integration/libs/monitor.jar:/tmp/para3-native-integration/libs/idling.jar:" />
+    <property name="forkCount" value="1" />
+    <property name="java.vm.vendor" value="Azul Systems, Inc." />
+    <property name="sun.arch.data.model" value="64" />
+    <property name="java.vendor.url" value="http://www.azul.com/" />
+    <property name="os.name" value="Linux" />
+    <property name="java.vm.specification.version" value="17" />
+    <property name="sun.java.launcher" value="SUN_STANDARD" />
+    <property name="sun.boot.library.path" value="/tmp/p11-tools/jdk/lib" />
+    <property name="sun.java.command" value="/tmp/para3-native-integration/target/surefire/surefirebooter-20261207200524425_3.jar /tmp/para3-native-integration/target/surefire 2026-12-07T20-05-24_206-jvmRun1 surefire-20261207200524425_1tmp surefire_0-20261207200524425_2tmp" />
+    <property name="jdk.debug" value="release" />
+    <property name="test" value="ReaderHitTest#paraThreeDeepReviewContextAndGrammarNotesStayVisible+paraThreeDeepReviewIndependentReverseTargetsAtBothWidths+paraThreeDeepReviewIndividualBaseMeaningsStayVisible+paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths+paraThreeFourAllNeutralTokensIgnoreTapsAndHolds+paraThreeFourContextNotesExplainSharedAndLiteralMeanings+paraThreeFourDeathHasItsOwnPrimaryTarget+paraThreeFourExclusiveParticleHasItsOwnPrimaryTarget" />
+    <property name="surefire.test.class.path" value="/tmp/para3-native-integration/target/test-classes:/tmp/para3-native-integration/target/classes:/home/agent/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/home/agent/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/agent/.m2/repository/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/home/agent/.m2/repository/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/home/agent/.m2/repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/home/agent/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/agent/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/home/agent/.m2/repository/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/home/agent/.m2/repository/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/home/agent/.m2/repository/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/home/agent/.m2/repository/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/home/agent/.m2/repository/org/ow2/asm/asm/9.8/asm-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/home/agent/.m2/repository/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/home/agent/.m2/repository/javax/inject/javax.inject/1/javax.inject-1.jar:/home/agent/.m2/repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/home/agent/.m2/repository/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/home/agent/.m2/repository/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/home/agent/.m2/repository/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/home/agent/.m2/repository/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/home/agent/.m2/repository/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/home/agent/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/home/agent/.m2/repository/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/home/agent/.m2/repository/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/para3-native-integration/libs/monitor.jar:/tmp/para3-native-integration/libs/idling.jar:" />
+    <property name="sun.cpu.endian" value="little" />
+    <property name="user.home" value="/home/agent" />
+    <property name="user.language" value="en" />
+    <property name="java.specification.vendor" value="Oracle Corporation" />
+    <property name="java.version.date" value="2025-04-15" />
+    <property name="java.home" value="/tmp/p11-tools/jdk" />
+    <property name="reuseForks" value="false" />
+    <property name="file.separator" value="/" />
+    <property name="basedir" value="/tmp/para3-native-integration" />
+    <property name="java.vm.compressedOopsMode" value="32-bit" />
+    <property name="line.separator" value="&#10;" />
+    <property name="java.specification.name" value="Java Platform API Specification" />
+    <property name="java.vm.specification.vendor" value="Oracle Corporation" />
+    <property name="surefire.real.class.path" value="/tmp/para3-native-integration/target/surefire/surefirebooter-20261207200524425_3.jar" />
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers" />
+    <property name="java.runtime.version" value="17.0.15+6-LTS" />
+    <property name="user.name" value="agent" />
+    <property name="path.separator" value=":" />
+    <property name="os.version" value="6.18.64" />
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment" />
+    <property name="file.encoding" value="UTF-8" />
+    <property name="aaris.repo" value="/tmp/quran-para3-20261207" />
+    <property name="surefire.failIfNoSpecifiedTests" value="true" />
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM" />
+    <property name="java.vendor.version" value="Zulu17.58+21-CA" />
+    <property name="robolectric.dependency.dir" value="/home/agent/.m2/repository/org/robolectric/android-all-instrumented/15-robolectric-13954326-i7" />
+    <property name="localRepository" value="/home/agent/.m2/repository" />
+    <property name="java.vendor.url.bug" value="http://www.azul.com/support/" />
+    <property name="java.io.tmpdir" value="/tmp" />
+    <property name="java.version" value="17.0.15" />
+    <property name="surefire.rerunFailingTestsCount" value="0" />
+    <property name="user.dir" value="/tmp/para3-native-integration" />
+    <property name="os.arch" value="amd64" />
+    <property name="robolectric.dependency.repo.url" value="https://repo.maven.apache.org/maven2" />
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification" />
+    <property name="failIfNoTests" value="true" />
+    <property name="native.encoding" value="UTF-8" />
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib" />
+    <property name="java.vm.info" value="mixed mode, sharing" />
+    <property name="java.vendor" value="Azul Systems, Inc." />
+    <property name="java.vm.version" value="17.0.15+6-LTS" />
+    <property name="java.specification.maintenance.version" value="1" />
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle" />
+    <property name="java.class.version" value="61.0" />
+    <property name="argLine" value="-Xmx1536m" />
+  </properties>
+  <testcase name="paraThreeDeepReviewContextAndGrammarNotesStayVisible" classname="com.aaris.quran.ReaderHitTest" time="9.395">
+    <system-out>Independent visible base/context/note cases at both widths: 146
+</system-out>
+    <system-err>[Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+</system-err>
+  </testcase>
+  <testcase name="paraThreeDeepReviewIndividualBaseMeaningsStayVisible" classname="com.aaris.quran.ReaderHitTest" time="0.452">
+    <system-out>Independent visible base cases at both widths: 15
+</system-out>
+  </testcase>
+  <testcase name="paraThreeFourContextNotesExplainSharedAndLiteralMeanings" classname="com.aaris.quran.ReaderHitTest" time="0.623">
+    <system-out>Independent visible base/context/note cases at both widths: 18
+</system-out>
+  </testcase>
+  <testcase name="paraThreeFourAllNeutralTokensIgnoreTapsAndHolds" classname="com.aaris.quran.ReaderHitTest" time="2.669">
+    <system-out>Para 3/4 neutral words and punctuation: 640 tap/hold checks at both widths and layouts, 98 ayah/width combinations
+</system-out>
+  </testcase>
+  <testcase name="paraThreeFourDeathHasItsOwnPrimaryTarget" classname="com.aaris.quran.ReaderHitTest" time="0.129" />
+  <testcase name="paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.741">
+    <system-out>Independent literal phrase oracles at 360 px checked: 134
+Independent literal phrase oracles at 510 px checked: 134
+</system-out>
+  </testcase>
+  <testcase name="paraThreeDeepReviewIndependentReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="3.55">
+    <system-out>Independent Juz3–3 reverse fixtures at 360 px: 147 cases, 728 fresh tap/hold checks in both layouts
+Independent Juz3–3 reverse fixtures at 510 px: 147 cases, 728 fresh tap/hold checks in both layouts
+</system-out>
+  </testcase>
+  <testcase name="paraThreeFourExclusiveParticleHasItsOwnPrimaryTarget" classname="com.aaris.quran.ReaderHitTest" time="0.056" />
+</testsuite><testsuite xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="30.054" tests="7" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17" />
+    <property name="sun.jnu.encoding" value="UTF-8" />
+    <property name="java.class.path" value="/tmp/para3-native-integration/target/test-classes:/tmp/para3-native-integration/target/classes:/home/agent/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/home/agent/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/agent/.m2/repository/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/home/agent/.m2/repository/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/home/agent/.m2/repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/home/agent/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/agent/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/home/agent/.m2/repository/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/home/agent/.m2/repository/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/home/agent/.m2/repository/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/home/agent/.m2/repository/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/home/agent/.m2/repository/org/ow2/asm/asm/9.8/asm-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/home/agent/.m2/repository/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/home/agent/.m2/repository/javax/inject/javax.inject/1/javax.inject-1.jar:/home/agent/.m2/repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/home/agent/.m2/repository/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/home/agent/.m2/repository/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/home/agent/.m2/repository/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/home/agent/.m2/repository/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/home/agent/.m2/repository/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/home/agent/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/home/agent/.m2/repository/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/home/agent/.m2/repository/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/para3-native-integration/libs/monitor.jar:/tmp/para3-native-integration/libs/idling.jar:" />
+    <property name="forkCount" value="1" />
+    <property name="java.vm.vendor" value="Azul Systems, Inc." />
+    <property name="sun.arch.data.model" value="64" />
+    <property name="java.vendor.url" value="http://www.azul.com/" />
+    <property name="os.name" value="Linux" />
+    <property name="java.vm.specification.version" value="17" />
+    <property name="sun.java.launcher" value="SUN_STANDARD" />
+    <property name="sun.boot.library.path" value="/tmp/p11-tools/jdk/lib" />
+    <property name="sun.java.command" value="/tmp/para3-native-integration/target/surefire/surefirebooter-20261207200546061_3.jar /tmp/para3-native-integration/target/surefire 2026-12-07T20-05-45_844-jvmRun1 surefire-20261207200546061_1tmp surefire_0-20261207200546061_2tmp" />
+    <property name="jdk.debug" value="release" />
+    <property name="test" value="ReaderHitTest#paraThreeFourFinalLexicalBasesStayVisibleAtBothWidths+paraThreeFourFinalLiteralSelectionsStayExactAtBothWidths+paraThreeFourInsertedConjunctionRemainsNeutral+paraThreeFourRootWawDoesNotInventAConjunction+paraThreeFourSharedAddresseeIncludesBothGroups+paraThreeLinksEveryHindiWordAndCaseMarker+productionTapsForEveryJuzFourWord" />
+    <property name="surefire.test.class.path" value="/tmp/para3-native-integration/target/test-classes:/tmp/para3-native-integration/target/classes:/home/agent/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/home/agent/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/agent/.m2/repository/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/home/agent/.m2/repository/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/home/agent/.m2/repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/home/agent/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/agent/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/home/agent/.m2/repository/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/home/agent/.m2/repository/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/home/agent/.m2/repository/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/home/agent/.m2/repository/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/home/agent/.m2/repository/org/ow2/asm/asm/9.8/asm-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/home/agent/.m2/repository/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/home/agent/.m2/repository/javax/inject/javax.inject/1/javax.inject-1.jar:/home/agent/.m2/repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/home/agent/.m2/repository/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/home/agent/.m2/repository/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/home/agent/.m2/repository/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/home/agent/.m2/repository/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/home/agent/.m2/repository/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/home/agent/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/home/agent/.m2/repository/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/home/agent/.m2/repository/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/para3-native-integration/libs/monitor.jar:/tmp/para3-native-integration/libs/idling.jar:" />
+    <property name="sun.cpu.endian" value="little" />
+    <property name="user.home" value="/home/agent" />
+    <property name="user.language" value="en" />
+    <property name="java.specification.vendor" value="Oracle Corporation" />
+    <property name="java.version.date" value="2025-04-15" />
+    <property name="java.home" value="/tmp/p11-tools/jdk" />
+    <property name="reuseForks" value="false" />
+    <property name="file.separator" value="/" />
+    <property name="basedir" value="/tmp/para3-native-integration" />
+    <property name="java.vm.compressedOopsMode" value="32-bit" />
+    <property name="line.separator" value="&#10;" />
+    <property name="java.specification.name" value="Java Platform API Specification" />
+    <property name="java.vm.specification.vendor" value="Oracle Corporation" />
+    <property name="surefire.real.class.path" value="/tmp/para3-native-integration/target/surefire/surefirebooter-20261207200546061_3.jar" />
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers" />
+    <property name="java.runtime.version" value="17.0.15+6-LTS" />
+    <property name="user.name" value="agent" />
+    <property name="path.separator" value=":" />
+    <property name="os.version" value="6.18.64" />
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment" />
+    <property name="file.encoding" value="UTF-8" />
+    <property name="aaris.repo" value="/tmp/quran-para3-20261207" />
+    <property name="surefire.failIfNoSpecifiedTests" value="true" />
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM" />
+    <property name="java.vendor.version" value="Zulu17.58+21-CA" />
+    <property name="robolectric.dependency.dir" value="/home/agent/.m2/repository/org/robolectric/android-all-instrumented/15-robolectric-13954326-i7" />
+    <property name="localRepository" value="/home/agent/.m2/repository" />
+    <property name="java.vendor.url.bug" value="http://www.azul.com/support/" />
+    <property name="java.io.tmpdir" value="/tmp" />
+    <property name="java.version" value="17.0.15" />
+    <property name="surefire.rerunFailingTestsCount" value="0" />
+    <property name="user.dir" value="/tmp/para3-native-integration" />
+    <property name="os.arch" value="amd64" />
+    <property name="robolectric.dependency.repo.url" value="https://repo.maven.apache.org/maven2" />
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification" />
+    <property name="failIfNoTests" value="true" />
+    <property name="native.encoding" value="UTF-8" />
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib" />
+    <property name="java.vm.info" value="mixed mode, sharing" />
+    <property name="java.vendor" value="Azul Systems, Inc." />
+    <property name="java.vm.version" value="17.0.15+6-LTS" />
+    <property name="java.specification.maintenance.version" value="1" />
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle" />
+    <property name="java.class.version" value="61.0" />
+    <property name="argLine" value="-Xmx1536m" />
+  </properties>
+  <testcase name="paraThreeFourFinalLexicalBasesStayVisibleAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="7.304">
+    <system-out>Independent visible base cases at both widths: 22
+</system-out>
+    <system-err>[Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+</system-err>
+  </testcase>
+  <testcase name="paraThreeFourFinalLiteralSelectionsStayExactAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.863">
+    <system-out>Independent literal phrase oracles at 360 px checked: 24
+Independent literal phrase oracles at 510 px checked: 24
+</system-out>
+  </testcase>
+  <testcase name="paraThreeFourSharedAddresseeIncludesBothGroups" classname="com.aaris.quran.ReaderHitTest" time="0.298">
+    <system-out>Independent literal phrase oracles at 360 px checked: 1
+Independent literal phrase oracles at 510 px checked: 1
+</system-out>
+  </testcase>
+  <testcase name="paraThreeFourInsertedConjunctionRemainsNeutral" classname="com.aaris.quran.ReaderHitTest" time="0.268">
+    <system-out>Independent literal phrase oracles at 360 px checked: 5
+Independent literal phrase oracles at 510 px checked: 5
+</system-out>
+  </testcase>
+  <testcase name="paraThreeLinksEveryHindiWordAndCaseMarker" classname="com.aaris.quran.ReaderHitTest" time="0.054" />
+  <testcase name="productionTapsForEveryJuzFourWord" classname="com.aaris.quran.ReaderHitTest" time="20.508">
+    <system-out>Native Android reader at 510 px checked 131 ayahs, 2,506 exact Arabic body touch targets, 4 opening touch targets, 5,574 Hindi touch targets, and 84 group member meanings
+All 5,574 Hindi targets also passed expanded-clause taps at 510 px
+All 2,510 Arabic targets also passed taps from a different selected word at 510 px
+Native Android reader at 360 px checked 131 ayahs, 2,506 exact Arabic body touch targets, 4 opening touch targets, 5,574 Hindi touch targets, and 84 group member meanings
+All 5,574 Hindi targets also passed expanded-clause taps at 360 px
+All 2,510 Arabic targets also passed taps from a different selected word at 360 px
+</system-out>
+  </testcase>
+  <testcase name="paraThreeFourRootWawDoesNotInventAConjunction" classname="com.aaris.quran.ReaderHitTest" time="0.167">
+    <system-out>Independent literal phrase oracles at 360 px checked: 1
+Independent literal phrase oracles at 510 px checked: 1
+</system-out>
+  </testcase>
+</testsuite><testsuite xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="33.715" tests="4" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17" />
+    <property name="sun.jnu.encoding" value="UTF-8" />
+    <property name="java.class.path" value="/tmp/para3-native-integration/target/test-classes:/tmp/para3-native-integration/target/classes:/home/agent/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/home/agent/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/agent/.m2/repository/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/home/agent/.m2/repository/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/home/agent/.m2/repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/home/agent/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/agent/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/home/agent/.m2/repository/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/home/agent/.m2/repository/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/home/agent/.m2/repository/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/home/agent/.m2/repository/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/home/agent/.m2/repository/org/ow2/asm/asm/9.8/asm-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/home/agent/.m2/repository/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/home/agent/.m2/repository/javax/inject/javax.inject/1/javax.inject-1.jar:/home/agent/.m2/repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/home/agent/.m2/repository/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/home/agent/.m2/repository/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/home/agent/.m2/repository/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/home/agent/.m2/repository/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/home/agent/.m2/repository/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/home/agent/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/home/agent/.m2/repository/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/home/agent/.m2/repository/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/para3-native-integration/libs/monitor.jar:/tmp/para3-native-integration/libs/idling.jar:" />
+    <property name="forkCount" value="1" />
+    <property name="java.vm.vendor" value="Azul Systems, Inc." />
+    <property name="sun.arch.data.model" value="64" />
+    <property name="java.vendor.url" value="http://www.azul.com/" />
+    <property name="os.name" value="Linux" />
+    <property name="java.vm.specification.version" value="17" />
+    <property name="sun.java.launcher" value="SUN_STANDARD" />
+    <property name="sun.boot.library.path" value="/tmp/p11-tools/jdk/lib" />
+    <property name="sun.java.command" value="/tmp/para3-native-integration/target/surefire/surefirebooter-20261207200618399_3.jar /tmp/para3-native-integration/target/surefire 2026-12-07T20-06-18_209-jvmRun1 surefire-20261207200618399_1tmp surefire_0-20261207200618399_2tmp" />
+    <property name="jdk.debug" value="release" />
+    <property name="test" value="ReaderHitTest#productionTapsForEveryJuzThreeWord+reviewedJuzFourLiteralTargetsKeepCompleteContext+reviewedJuzThreeLiteralTargetsKeepCompleteContext+revisedParaThreeAndFourPhrases" />
+    <property name="surefire.test.class.path" value="/tmp/para3-native-integration/target/test-classes:/tmp/para3-native-integration/target/classes:/home/agent/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/home/agent/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/agent/.m2/repository/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/home/agent/.m2/repository/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/home/agent/.m2/repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/home/agent/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/agent/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/home/agent/.m2/repository/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/home/agent/.m2/repository/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/home/agent/.m2/repository/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/home/agent/.m2/repository/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/home/agent/.m2/repository/org/ow2/asm/asm/9.8/asm-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/home/agent/.m2/repository/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/home/agent/.m2/repository/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/home/agent/.m2/repository/javax/inject/javax.inject/1/javax.inject-1.jar:/home/agent/.m2/repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/home/agent/.m2/repository/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/home/agent/.m2/repository/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/home/agent/.m2/repository/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/home/agent/.m2/repository/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/home/agent/.m2/repository/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/home/agent/.m2/repository/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/home/agent/.m2/repository/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/home/agent/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/home/agent/.m2/repository/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/home/agent/.m2/repository/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/para3-native-integration/libs/monitor.jar:/tmp/para3-native-integration/libs/idling.jar:" />
+    <property name="sun.cpu.endian" value="little" />
+    <property name="user.home" value="/home/agent" />
+    <property name="user.language" value="en" />
+    <property name="java.specification.vendor" value="Oracle Corporation" />
+    <property name="java.version.date" value="2025-04-15" />
+    <property name="java.home" value="/tmp/p11-tools/jdk" />
+    <property name="reuseForks" value="false" />
+    <property name="file.separator" value="/" />
+    <property name="basedir" value="/tmp/para3-native-integration" />
+    <property name="java.vm.compressedOopsMode" value="32-bit" />
+    <property name="line.separator" value="&#10;" />
+    <property name="java.specification.name" value="Java Platform API Specification" />
+    <property name="java.vm.specification.vendor" value="Oracle Corporation" />
+    <property name="surefire.real.class.path" value="/tmp/para3-native-integration/target/surefire/surefirebooter-20261207200618399_3.jar" />
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers" />
+    <property name="java.runtime.version" value="17.0.15+6-LTS" />
+    <property name="user.name" value="agent" />
+    <property name="path.separator" value=":" />
+    <property name="os.version" value="6.18.64" />
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment" />
+    <property name="file.encoding" value="UTF-8" />
+    <property name="aaris.repo" value="/tmp/quran-para3-20261207" />
+    <property name="surefire.failIfNoSpecifiedTests" value="true" />
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM" />
+    <property name="java.vendor.version" value="Zulu17.58+21-CA" />
+    <property name="robolectric.dependency.dir" value="/home/agent/.m2/repository/org/robolectric/android-all-instrumented/15-robolectric-13954326-i7" />
+    <property name="localRepository" value="/home/agent/.m2/repository" />
+    <property name="java.vendor.url.bug" value="http://www.azul.com/support/" />
+    <property name="java.io.tmpdir" value="/tmp" />
+    <property name="java.version" value="17.0.15" />
+    <property name="surefire.rerunFailingTestsCount" value="0" />
+    <property name="user.dir" value="/tmp/para3-native-integration" />
+    <property name="os.arch" value="amd64" />
+    <property name="robolectric.dependency.repo.url" value="https://repo.maven.apache.org/maven2" />
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification" />
+    <property name="failIfNoTests" value="true" />
+    <property name="native.encoding" value="UTF-8" />
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib" />
+    <property name="java.vm.info" value="mixed mode, sharing" />
+    <property name="java.vendor" value="Azul Systems, Inc." />
+    <property name="java.vm.version" value="17.0.15+6-LTS" />
+    <property name="java.specification.maintenance.version" value="1" />
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle" />
+    <property name="java.class.version" value="61.0" />
+    <property name="argLine" value="-Xmx1536m" />
+  </properties>
+  <testcase name="revisedParaThreeAndFourPhrases" classname="com.aaris.quran.ReaderHitTest" time="5.874">
+    <system-out>Independent literal phrase oracles at 510 px checked: 5
+</system-out>
+    <system-err>[Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+</system-err>
+  </testcase>
+  <testcase name="reviewedJuzFourLiteralTargetsKeepCompleteContext" classname="com.aaris.quran.ReaderHitTest" time="3.312">
+    <system-out>Independent literal phrase oracles at 360 px checked: 85
+Independent literal phrase oracles at 510 px checked: 85
+</system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzThreeWord" classname="com.aaris.quran.ReaderHitTest" time="23.058">
+    <system-out>Native Android reader at 510 px checked 126 ayahs, 2,622 exact Arabic body touch targets, 4 opening touch targets, 5,757 Hindi touch targets, and 28 group member meanings
+All 5,757 Hindi targets also passed expanded-clause taps at 510 px
+All 2,626 Arabic targets also passed taps from a different selected word at 510 px
+Native Android reader at 360 px checked 126 ayahs, 2,622 exact Arabic body touch targets, 4 opening touch targets, 5,757 Hindi touch targets, and 28 group member meanings
+All 5,757 Hindi targets also passed expanded-clause taps at 360 px
+All 2,626 Arabic targets also passed taps from a different selected word at 360 px
+</system-out>
+  </testcase>
+  <testcase name="reviewedJuzThreeLiteralTargetsKeepCompleteContext" classname="com.aaris.quran.ReaderHitTest" time="0.834">
+    <system-out>Independent literal phrase oracles at 360 px checked: 66
+Independent literal phrase oracles at 510 px checked: 66
+</system-out>
+  </testcase>
+</testsuite></testsuites>

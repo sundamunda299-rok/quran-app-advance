@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "scope": "Focused integration of Para 3 and Para 4; not full suite",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "layouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "execution": "Fresh JVM per bounded batch; no reruns",
+  "startedUtc": "2026-12-07T14:34:58.391626+00:00",
+  "integrationBase": "97c2e38a67c15c27caac096a4e285f2a966d9a04",
+  "expectedMethods": [
+    "juzFourHindiBoundaryTapsAndHoldKeepExactTargets",
+    "juzFourReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+    "juzThreeAdjacentHindiPartsAndHoldKeepExactTargets",
+    "juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+    "paraFourWordReviewContextNotesStayVisibleAtBothWidths",
+    "paraFourWordReviewIndependentReverseTargetsAtBothWidths",
+    "paraFourWordReviewLiteralSelectionsStayExactAtBothWidths",
+    "paraThreeAndFourCloseClearsBothScriptsAndAllowsReselection",
+    "paraThreeDeepReviewContextAndGrammarNotesStayVisible",
+    "paraThreeDeepReviewIndependentReverseTargetsAtBothWidths",
+    "paraThreeDeepReviewIndividualBaseMeaningsStayVisible",
+    "paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths",
+    "paraThreeFourAllNeutralTokensIgnoreTapsAndHolds",
+    "paraThreeFourContextNotesExplainSharedAndLiteralMeanings",
+    "paraThreeFourDeathHasItsOwnPrimaryTarget",
+    "paraThreeFourExclusiveParticleHasItsOwnPrimaryTarget",
+    "paraThreeFourFinalLexicalBasesStayVisibleAtBothWidths",
+    "paraThreeFourFinalLiteralSelectionsStayExactAtBothWidths",
+    "paraThreeFourInsertedConjunctionRemainsNeutral",
+    "paraThreeFourRootWawDoesNotInventAConjunction",
+    "paraThreeFourSharedAddresseeIncludesBothGroups",
+    "paraThreeLinksEveryHindiWordAndCaseMarker",
+    "productionTapsForEveryJuzFourWord",
+    "productionTapsForEveryJuzThreeWord",
+    "reviewedJuzFourLiteralTargetsKeepCompleteContext",
+    "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+    "revisedParaThreeAndFourPhrases"
+  ],
+  "expectedCount": 27,
+  "fullSuiteMethodCount": 150,
+  "fullSuiteStatus": "pending CI",
+  "batchCount": 4,
+  "batches": [
+    {
+      "id": "batch-001",
+      "selected": [
+        "juzFourHindiBoundaryTapsAndHoldKeepExactTargets",
+        "juzFourReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+        "juzThreeAdjacentHindiPartsAndHoldKeepExactTargets",
+        "juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+        "paraFourWordReviewContextNotesStayVisibleAtBothWidths",
+        "paraFourWordReviewIndependentReverseTargetsAtBothWidths",
+        "paraFourWordReviewLiteralSelectionsStayExactAtBothWidths",
+        "paraThreeAndFourCloseClearsBothScriptsAndAllowsReselection"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 24.304,
+      "methods": [
+        {
+          "name": "juzFourReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+          "outcome": "passed",
+          "seconds": 6.388
+        },
+        {
+          "name": "juzThreeAdjacentHindiPartsAndHoldKeepExactTargets",
+          "outcome": "passed",
+          "seconds": 0.233
+        },
+        {
+          "name": "paraFourWordReviewIndependentReverseTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 7.787
+        },
+        {
+          "name": "paraFourWordReviewContextNotesStayVisibleAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.417
+        },
+        {
+          "name": "paraThreeAndFourCloseClearsBothScriptsAndAllowsReselection",
+          "outcome": "passed",
+          "seconds": 0.288
+        },
+        {
+          "name": "juzThreeReviewedBaseMeaningsStayVisibleOnTheirExactWords",
+          "outcome": "passed",
+          "seconds": 0.092
+        },
+        {
+          "name": "paraFourWordReviewLiteralSelectionsStayExactAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.193
+        },
+        {
+          "name": "juzFourHindiBoundaryTapsAndHoldKeepExactTargets",
+          "outcome": "passed",
+          "seconds": 0.073
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-002",
+      "selected": [
+        "paraThreeDeepReviewContextAndGrammarNotesStayVisible",
+        "paraThreeDeepReviewIndependentReverseTargetsAtBothWidths",
+        "paraThreeDeepReviewIndividualBaseMeaningsStayVisible",
+        "paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths",
+        "paraThreeFourAllNeutralTokensIgnoreTapsAndHolds",
+        "paraThreeFourContextNotesExplainSharedAndLiteralMeanings",
+        "paraThreeFourDeathHasItsOwnPrimaryTarget",
+        "paraThreeFourExclusiveParticleHasItsOwnPrimaryTarget"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 21.215,
+      "methods": [
+        {
+          "name": "paraThreeDeepReviewContextAndGrammarNotesStayVisible",
+          "outcome": "passed",
+          "seconds": 9.395
+        },
+        {
+          "name": "paraThreeDeepReviewIndividualBaseMeaningsStayVisible",
+          "outcome": "passed",
+          "seconds": 0.452
+        },
+        {
+          "name": "paraThreeFourContextNotesExplainSharedAndLiteralMeanings",
+          "outcome": "passed",
+          "seconds": 0.623
+        },
+        {
+          "name": "paraThreeFourAllNeutralTokensIgnoreTapsAndHolds",
+          "outcome": "passed",
+          "seconds": 2.669
+        },
+        {
+          "name": "paraThreeFourDeathHasItsOwnPrimaryTarget",
+          "outcome": "passed",
+          "seconds": 0.129
+        },
+        {
+          "name": "paraThreeDeepReviewLiteralSelectionsStayExactAtBothWidths",
+          "outcome": "passed",
+          "seconds": 1.741
+        },
+        {
+          "name": "paraThreeDeepReviewIndependentReverseTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 3.55
+        },
+        {
+          "name": "paraThreeFourExclusiveParticleHasItsOwnPrimaryTarget",
+          "outcome": "passed",
+          "seconds": 0.056
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-003",
+      "selected": [
+        "paraThreeFourFinalLexicalBasesStayVisibleAtBothWidths",
+        "paraThreeFourFinalLiteralSelectionsStayExactAtBothWidths",
+        "paraThreeFourInsertedConjunctionRemainsNeutral",
+        "paraThreeFourRootWawDoesNotInventAConjunction",
+        "paraThreeFourSharedAddresseeIncludesBothGroups",
+        "paraThreeLinksEveryHindiWordAndCaseMarker",
+        "productionTapsForEveryJuzFourWord"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 32.541,
+      "methods": [
+        {
+          "name": "paraThreeFourFinalLexicalBasesStayVisibleAtBothWidths",
+          "outcome": "passed",
+          "seconds": 7.304
+        },
+        {
+          "name": "paraThreeFourFinalLiteralSelectionsStayExactAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.863
+        },
+        {
+          "name": "paraThreeFourSharedAddresseeIncludesBothGroups",
+          "outcome": "passed",
+          "seconds": 0.298
+        },
+        {
+          "name": "paraThreeFourInsertedConjunctionRemainsNeutral",
+          "outcome": "passed",
+          "seconds": 0.268
+        },
+        {
+          "name": "paraThreeLinksEveryHindiWordAndCaseMarker",
+          "outcome": "passed",
+          "seconds": 0.054
+        },
+        {
+          "name": "productionTapsForEveryJuzFourWord",
+          "outcome": "passed",
+          "seconds": 20.508
+        },
+        {
+          "name": "paraThreeFourRootWawDoesNotInventAConjunction",
+          "outcome": "passed",
+          "seconds": 0.167
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-004",
+      "selected": [
+        "productionTapsForEveryJuzThreeWord",
+        "reviewedJuzFourLiteralTargetsKeepCompleteContext",
+        "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+        "revisedParaThreeAndFourPhrases"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 36.03,
+      "methods": [
+        {
+          "name": "revisedParaThreeAndFourPhrases",
+          "outcome": "passed",
+          "seconds": 5.874
+        },
+        {
+          "name": "reviewedJuzFourLiteralTargetsKeepCompleteContext",
+          "outcome": "passed",
+          "seconds": 3.312
+        },
+        {
+          "name": "productionTapsForEveryJuzThreeWord",
+          "outcome": "passed",
+          "seconds": 23.058
+        },
+        {
+          "name": "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+          "outcome": "passed",
+          "seconds": 0.834
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "status": "passed",
+  "finishedUtc": "2026-12-07T14:36:52.559275+00:00",
+  "wallSeconds": 114.165,
+  "testSeconds": 98.626,
+  "exactCoverage": true,
+  "inputsUnchanged": true,
+  "inputCount": 211,
+  "counts": {
+    "tests": 27,
+    "passed": 27,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "paragraphTraversal": {
+    "para3": {
+      "ayahs": 126,
+      "arabicBody": 2622,
+      "arabicOpening": 4,
+      "hindiTargetsPerWidth": 5757,
+      "retainedGroupMemberCards": 28
+    },
+    "para4": {
+      "ayahs": 131,
+      "arabicBody": 2506,
+      "arabicOpening": 4,
+      "hindiTargetsPerWidth": 5574,
+      "retainedGroupMemberCards": 84
+    }
+  },
+  "arabicStartStates": [
+    "clear",
+    "different selected word"
+  ],
+  "independentFixtures": {
+    "para3": {
+      "base-cases.json": 15,
+      "literal-cases.json": 134,
+      "note-cases.json": 146,
+      "reverse-cases.json": 147
+    },
+    "para4": {
+      "literal-cases.json": 193,
+      "note-cases.json": 31,
+      "reverse-cases.json": 228
+    }
+  },
+  "executionScope": "Native Android API35 Robolectric simulation of production classes; no physical device or full-system emulator",
+  "traversalLogExcerpts": [
+    "Native Android reader at 510 px checked 131 ayahs, 2,506 exact Arabic body touch targets, 4 opening touch targets, 5,574 Hindi touch targets, and 84 group member meanings",
+    "All 5,574 Hindi targets also passed expanded-clause taps at 510 px",
+    "All 2,510 Arabic targets also passed taps from a different selected word at 510 px",
+    "Native Android reader at 360 px checked 131 ayahs, 2,506 exact Arabic body touch targets, 4 opening touch targets, 5,574 Hindi touch targets, and 84 group member meanings",
+    "All 5,574 Hindi targets also passed expanded-clause taps at 360 px",
+    "All 2,510 Arabic targets also passed taps from a different selected word at 360 px",
+    "Native Android reader at 510 px checked 126 ayahs, 2,622 exact Arabic body touch targets, 4 opening touch targets, 5,757 Hindi touch targets, and 28 group member meanings",
+    "All 5,757 Hindi targets also passed expanded-clause taps at 510 px",
+    "All 2,626 Arabic targets also passed taps from a different selected word at 510 px",
+    "Native Android reader at 360 px checked 126 ayahs, 2,622 exact Arabic body touch targets, 4 opening touch targets, 5,757 Hindi touch targets, and 28 group member meanings",
+    "All 5,757 Hindi targets also passed expanded-clause taps at 360 px",
+    "All 2,626 Arabic targets also passed taps from a different selected word at 360 px"
+  ],
+  "artifactSha256": {
+    "integration-native-inputs.json": "c0ab864777fdc8583c937f09068092710874e2c39640c1fb26d786525cdca627",
+    "integration-native-results.xml": "89a0af71a33ceeb89b0830b702f3632c2ad37c12f911cf94323b1df05fb412a6",
+    "prior-ci-147.json": "9ea2334674c11298a9cbfa960f1a04d7707f9dc20bdb8979e05585cb7d43ca26"
+  },
+  "historicalEvidencePreserved": {
+    "native-verification.json": "c0be361fe1c147a44a8ae77c3f27ec8822ee1404a27a8561a41233673c62ed53",
+    "native-inputs.json": "0fe0a93d5cf2abd97677e7b15a076d837d6648c8b6760d43c162577c119cc463",
+    "native-results.xml": "48c900f0a1c539b0210d0bb2f04c0c04a14bae82ba2df39bc38cd2f5b23636fd"
+  }
+}
