@@ -1,0 +1,180 @@
+{
+  "review": "Independent bounded overlay identity and rejection check",
+  "baseline": "1fd54220d61528a19deeebfad944b6c0b635468e",
+  "overlaySha256": "c54ac27d48af4e97aefe779474b3ff87c0a4212032ecd0e51d9258a97dd051d4",
+  "files": [
+    {
+      "path": "source-vault/easy-hindi/surah-004.json",
+      "changedRows": [
+        "4:1",
+        "4:2",
+        "4:3",
+        "4:4",
+        "4:5",
+        "4:6",
+        "4:7",
+        "4:8",
+        "4:9",
+        "4:10",
+        "4:11",
+        "4:12",
+        "4:13",
+        "4:14",
+        "4:16",
+        "4:17",
+        "4:18",
+        "4:19",
+        "4:20",
+        "4:21",
+        "4:22",
+        "4:23"
+      ],
+      "restoredEqualsGitBaselineBytes": true,
+      "protected4_24through176Unchanged": true,
+      "mutationRejections": [
+        {
+          "case": "append whitespace outside replaced rows",
+          "rejected": true,
+          "reason": "Current later Para 4 whole-file pin: source-vault/easy-hindi/surah-004.json"
+        },
+        {
+          "case": "remove one restoration row",
+          "rejected": true,
+          "reason": "Only recorded Para 4 rows changed; every other byte is retained: source-vault/easy-hindi/surah-004.json"
+        },
+        {
+          "case": "wrong current row digest",
+          "rejected": true,
+          "reason": "Exact later Para 4 row: source-vault/easy-hindi/surah-004.json 4:1"
+        },
+        {
+          "case": "wrong historical row digest",
+          "rejected": true,
+          "reason": "Exact prior Para 4 row: source-vault/easy-hindi/surah-004.json 4:1"
+        },
+        {
+          "case": "wrong historical whole-file digest",
+          "rejected": true,
+          "reason": "Only recorded Para 4 rows changed; every other byte is retained: source-vault/easy-hindi/surah-004.json"
+        }
+      ]
+    },
+    {
+      "path": "data/easy-hindi/004.json",
+      "changedRows": [
+        "4:1",
+        "4:2",
+        "4:3",
+        "4:4",
+        "4:5",
+        "4:6",
+        "4:7",
+        "4:8",
+        "4:9",
+        "4:10",
+        "4:11",
+        "4:12",
+        "4:13",
+        "4:14",
+        "4:16",
+        "4:17",
+        "4:18",
+        "4:19",
+        "4:20",
+        "4:21",
+        "4:22",
+        "4:23"
+      ],
+      "restoredEqualsGitBaselineBytes": true,
+      "protected4_24through176Unchanged": true,
+      "mutationRejections": [
+        {
+          "case": "append whitespace outside replaced rows",
+          "rejected": true,
+          "reason": "Current later Para 4 whole-file pin: data/easy-hindi/004.json"
+        },
+        {
+          "case": "remove one restoration row",
+          "rejected": true,
+          "reason": "Only recorded Para 4 rows changed; every other byte is retained: data/easy-hindi/004.json"
+        },
+        {
+          "case": "wrong current row digest",
+          "rejected": true,
+          "reason": "Exact later Para 4 row: data/easy-hindi/004.json 4:1"
+        },
+        {
+          "case": "wrong historical row digest",
+          "rejected": true,
+          "reason": "Exact prior Para 4 row: data/easy-hindi/004.json 4:1"
+        },
+        {
+          "case": "wrong historical whole-file digest",
+          "rejected": true,
+          "reason": "Only recorded Para 4 rows changed; every other byte is retained: data/easy-hindi/004.json"
+        }
+      ]
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/004.json",
+      "changedRows": [
+        "4:1",
+        "4:2",
+        "4:3",
+        "4:4",
+        "4:5",
+        "4:6",
+        "4:7",
+        "4:8",
+        "4:9",
+        "4:10",
+        "4:11",
+        "4:12",
+        "4:13",
+        "4:14",
+        "4:16",
+        "4:17",
+        "4:18",
+        "4:19",
+        "4:20",
+        "4:21",
+        "4:22",
+        "4:23"
+      ],
+      "restoredEqualsGitBaselineBytes": true,
+      "protected4_24through176Unchanged": true,
+      "mutationRejections": [
+        {
+          "case": "append whitespace outside replaced rows",
+          "rejected": true,
+          "reason": "Current later Para 4 whole-file pin: app/src/main/assets/easy-hindi/004.json"
+        },
+        {
+          "case": "remove one restoration row",
+          "rejected": true,
+          "reason": "Only recorded Para 4 rows changed; every other byte is retained: app/src/main/assets/easy-hindi/004.json"
+        },
+        {
+          "case": "wrong current row digest",
+          "rejected": true,
+          "reason": "Exact later Para 4 row: app/src/main/assets/easy-hindi/004.json 4:1"
+        },
+        {
+          "case": "wrong historical row digest",
+          "rejected": true,
+          "reason": "Exact prior Para 4 row: app/src/main/assets/easy-hindi/004.json 4:1"
+        },
+        {
+          "case": "wrong historical whole-file digest",
+          "rejected": true,
+          "reason": "Only recorded Para 4 rows changed; every other byte is retained: app/src/main/assets/easy-hindi/004.json"
+        }
+      ]
+    }
+  ],
+  "corruptedArchive": {
+    "rejected": true,
+    "reason": "Pinned later Para 4 identity receipt"
+  },
+  "totalRejections": 16
+}

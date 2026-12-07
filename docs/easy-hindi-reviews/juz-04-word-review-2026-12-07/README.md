@@ -1,0 +1,71 @@
+# Para 4: complete Arabic–Hindi word and reader review
+
+Date: **7 December 2026**. Starting main commit: **`1fd5422`**.
+Scope: **Al Imran 3:93–200 and An-Nisa 4:1–23: 131 ayahs, 2,506 canonical Arabic body words, and the four opening Bismillah words before 4:1**.
+Hindi edition: **1.3.40**.
+
+This is a fresh reading of the complete para. The work changes **101 source ayahs**, including **21 full Hindi paragraphs**. Paragraph changes include clearer wording, corrected context and punctuation that removes supplied conjunctions. Other changes correct individual meanings, notes, clause continuity and exact Hindi ownership. The [scope receipt](scope-stats.json) lists every changed reference and confirms that source ayahs outside this para remain equal to the starting main commit.
+
+## Actual reading coverage
+
+Each range was read manually by its author and then independently by a different AI reviewer. Both readings included every canonical Arabic token, the actual base/context/teacher-note records, full Hindi, summary, source and expanded clauses, and each primary/shared Hindi owner. The reviewers reopened clipped displays. Scripts displayed text, applied explicitly authored edits and checked structure; they did not decide whether a translation was correct.
+
+| Range | Ayahs | Body words | First reading | Independent second reading |
+|---|---:|---:|---|---|
+| 3:93–146 | 54 | 846 | [Primary ledger](reading-3-93-146.json) | [Independent ledger](independent-3-93-146.json) |
+| 3:147–200 | 54 | 1,058 | [Primary ledger](reading-3-147-200.json) | [Independent ledger](independent-3-147-200.json) |
+| 4:1–23 | 23 | 602 | [Primary ledger](reading-4-1-23.json) | [Independent ledger](independent-4-1-23.json) |
+
+The root reviewer also read the four opening Bismillah meanings and their Hindi owners. These reuse the accepted Fatiha 1:1 data: the divine name/genitive, name/preposition, the two mercy descriptions and their shared relative/copula. No opening source change was needed.
+
+All corrections were reread after application. The independent first-range reviewer reread the complete final 15 affected rows and checked every visible conditional **तो** in that range. The second-range reviewer independently read the final changes, then checked the complete **तो** owner set; five remaining conditional consequences were corrected and reread. The root independently read all 23 final An-Nisa ayahs, including the inheritance fractions, pronouns and marriage-condition exceptions.
+
+## Main corrections
+
+| Area | Examples and resulting behavior |
+|---|---|
+| Separate word meanings | **ईमान / वालो**, **इनकार करने / वालों**, nominalizers, completion particles, and interrogative/relative combinations have separate owners wherever Hindi has distinct meaningful pieces. |
+| Conditional consequences | In 3:100,119,120,149,154,156,165,168, the supplied Hindi **तो** follows the actual condition word when the consequence verb has no Arabic connective. Existing explicit **فَـ** and consequence **لَـ** retain their own meanings. |
+| Restriction and negation | 3:102,147,185 separate negative, verb and exception meanings. Only the actual restrictive **ही / बस** fragment is shared when the construction requires it. |
+| Cases and coordinated phrases | **में, से, की, के, का** belong to their actual preposition, noun/genitive relationship or precise coordinated owners. Examples include 3:152,164,165,180,183–186,189–191,195,198 and several inheritance clauses. |
+| Contextual Hindi | 3:151 and186 explicitly say associating partners; 3:156 states the resulting regret clearly; 3:165 removes an unsupported arrival phrase; 3:170 has a readable complete relative clause; 3:174 says **उन्हें कोई नुक़सान नहीं पहुँचा**; 3:196 uses countries/lands rather than limiting **البلاد** to cities. |
+| An-Nisa meanings | Checked orphan-property protection, spouse/gift conditions, every inheritance fraction, repentance timing, coercion, intimate-relationship idioms and every prohibited kinship category in 4:23. Literal bases and sentence-specific renderings remain distinct. |
+| Individual word cards | Each member of every retained group has an explicit base meaning, context meaning and teaching note. Singleton context wording is also synchronized to its runtime link gloss. |
+
+The source had **132 multiword groups containing 285 Arabic members**. The final source has **41 groups containing 84 members**. All 84 remaining members have their own explicit meanings and notes. Genuine constructions remain where a Hindi expression cannot honestly be divided further, including nominalized actions, prepositional constructions and idioms. Selecting an individual Arabic member still shows that member's own card; shared Hindi follows the documented expression.
+
+### Clause continuity and idioms
+
+The review explicitly checks the continuation from 3:146 into 147, 3:152 into 153, 3:166 into 167–168, 3:169 through 171, the description in 3:172–173, the extended prayer in 3:191–194 and its answer in 195, and the temporary enjoyment in 196–197. It also checks the earlier relative descriptions and purpose clauses in 3:93–146, and that 4:23 continues into the following para at 4:24.
+
+Notes distinguish literal forms from contextual senses: turning on heels, suppression of anger, hands sending deeds ahead, throwing a covenant behind backs, tasting death, misappropriated property, the sacrifice consumed by fire, divine wrath being incurred, hospitality, and steadfastness/readiness in 3:200. Supported existing interpretation notes were preserved rather than silently turning one rendering into the only possible reading.
+
+## Every unlinked lexical fragment was read
+
+Most accidental neutral conjunctions and consequences were linked correctly or removed through natural punctuation. The final body contains **five deliberately supplied explanatory fragments**, comprising **14 lexical runs**:
+
+| Reference | Fragment | Reason it has no single Arabic word owner |
+|---|---|---|
+| 3:106 | **उनसे कहा जाएगा,** | Makes the following direct address explicit; this clause has no separately written Arabic saying verb. |
+| 4:11 | **यह बँटवारा** | Resumes the preceding inheritance provisions before the after-will/debt qualification. |
+| 4:12 | **यह बँटवारा** | Resumes the preceding shares before their will/debt qualification. |
+| 4:23 | **और** | Joins two Hindi descriptions where Arabic uses direct attachment of the prepositional description. |
+| 4:23 | **उनकी बेटियों से निकाह करने में** | Explicitly supplies the understood object of the no-sin condition. |
+
+Assigning these phrases to an adjacent negation, noun or verb would teach a false word meaning. Their contextual purpose is documented. Native tests exercise neutral text separately so it cannot select an unrelated new Arabic word. Punctuation and layout spaces are accounted for independently from lexical content.
+
+## Verification
+
+The full local Hindi rebuild passed for **6,229 authored ayahs plus seven Fatiha ayahs**. The full source validator passed with no missing ayahs or pending clauses. **All 89 Hindi validator tests passed** after regeneration.
+
+The strengthened native harness retains all **138 previous test methods** and adds **three** review-specific methods, for **141** in total. It includes **193 literal selections**, **228 independently specified reverse targets**, and **31 base/context/note fixtures** in this review directory. The [independent code review](independent-code-review.md) checks the test contract and exact historical identity reconstruction. It asserts both Robolectric's actual API level and Android's `SDK_INT` are **35** before each method. The complete Para 4 traversal covers **360 px and 510 px**, collapsed and expanded clauses, every Arabic body/opening word, individual cards, and every linked Hindi lexical touch target. It repeats Arabic taps after a different word is already selected, so a stale selection cannot satisfy the check. Separately authored literal, reverse and note fixtures assert concrete expected results, rather than deriving those expectations from the same mapping under test.
+
+The final [GitHub verification workflow](../../../.github/workflows/verify-offline-content.yml) must pass on the exact PR head before merge. It executes the complete native reader suite, all offline/Hindi and retained review gates, corpus/core checks, Hadith data/runtime checks, Debug APK, Release APK, Release AAB, Core Lint, and Debug/Release App Lint. CI outcomes and links are recorded in the PR. The [local environment receipt](tests/local-environment.json) makes clear that Android execution uses CI: this host lacks the Android SDK, compiler and Maven. The simulation is **Robolectric API 35 with native graphics and production reader classes**, not an AVD or physical-device run.
+
+## Integrity and references
+
+Canonical Arabic and the archived reference translations are unchanged. Only the reviewed source rows and their generated Surah 3/4 outputs change. The prior Para 5 audit remains in the manifest when the latest review becomes Para 4. Historical Para 6–7 identity checks keep their original pins: an exact reversible receipt accounts for these reviewed Surah4 changes before the existing Para 5 receipt is applied, while every unaffected row and the reconstructed original file bytes remain protected.
+
+The principal reading inputs were the repository's Tanzil Uthmani stream, original Hindi source, expanded cards, and the archived reference translations identified in the individual ledgers. Targeted primary checks included the [standard Juz4 boundary](https://quran.com/juz/4), Corpus word-by-word morphology for [3:175](https://corpus.quran.com/wordbyword.jsp?chapter=3&verse=175) and [3:200](https://corpus.quran.com/wordbyword.jsp?chapter=3&verse=200), the [comparative translations of 3:156](https://corpus.quran.com/translation.jsp?chapter=3&verse=156), and the specific An-Nisa grammar/tafsir pages listed in its primary ledger.
+
+Grammar sources support the distinctions; the exact natural Hindi wording and its spans are editorial decisions from the complete sentence. Software tests establish the specified structure and interaction behavior. These records describe two independent AI readings and source comparison; they do not claim external human scholarly certification.

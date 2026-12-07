@@ -3,8 +3,8 @@
 
 This checks hashes, counts, scope and recorded defect closure. It cannot perform
 or prove semantic reading. Historical receipts remain byte-for-byte unchanged.
-The later para 5–10 rereview has its own whole-file pins. A pinned receipt
-reverses only the subsequent Para 5 rows before checking shared Surah 4.
+The later para 5–10 rereview has its own whole-file pins. Pinned receipts
+reverse only the subsequent Para 4 and Para 5 rows before checking shared Surah 4.
 For shared Surah 6, combine the live prefix through 6:110 with the historical
 Para 8 suffix.
 Run with --write-coverage to reproduce the normalized final coverage index.
@@ -40,6 +40,9 @@ REREVIEW_BASELINE = "7dc155ee3f7242a249a6b25819f141a18d776b7a"
 PARA5_DIR = "docs/easy-hindi-reviews/juz-05-word-review-2026-12-07"
 PARA5_OVERLAY_SHA = "f3de0f07719ee53e2b687b7c58adad94ee922ddf60329fd7f46396487fd7dca1"
 PARA5_BASELINE = "3a61b4c8d802d2fc51a593775993b29095ec9da1"
+PARA4_DIR = "docs/easy-hindi-reviews/juz-04-word-review-2026-12-07"
+PARA4_OVERLAY_SHA = "c54ac27d48af4e97aefe779474b3ff87c0a4212032ecd0e51d9258a97dd051d4"
+PARA4_BASELINE = "1fd54220d61528a19deeebfad944b6c0b635468e"
 UPSTREAM_COMMIT = "8f1831e3d767d3ed5723d7eefba24e33316a6093"
 REVIEWED_COMMIT = "a9b356f4948b5f478a0e163ee4ee0ba9f0d87f27"
 INTEGRATION_FILES = ["data/easy-hindi/006.json", "app/src/main/assets/easy-hindi/006.json",
@@ -211,8 +214,59 @@ def restore_before_para5_word_review(data, path, para5_changes):
     return data
 
 
-def bytes_at_rereview(repo, path, para7_editions, para5_changes):
+def para4_identity_overlay(repo):
+    """Authenticate disjoint Para 4 edits while retaining every later Surah 4 byte."""
+    raw = (repo / PARA4_DIR / "retained-para6-identity.json.gz").read_bytes()
+    check(sha(raw) == PARA4_OVERLAY_SHA, "Pinned later Para 4 identity receipt")
+    record = json.loads(gzip.decompress(raw))
+    check(record["schemaVersion"] == 1 and record["baselineCommit"] == PARA4_BASELINE,
+          "Later Para 4 receipt ancestry")
+    check(record["reviewReport"] == PARA4_DIR + "/README.md"
+          and record["changedRange"] == ["4:1", "4:23"]
+          and record["protectedRange"] == ["4:24", "4:176"]
+          and record["newParaSixReadingCredit"] == 0,
+          "Later Para 4 receipt scope and no added Para 6 reading credit")
+    expected_paths = {"source-vault/easy-hindi/surah-004.json", "data/easy-hindi/004.json",
+                      "app/src/main/assets/easy-hindi/004.json"}
+    paths = [item["path"] for item in record["files"]]
+    check(len(paths) == len(set(paths)) == 3 and set(paths) == expected_paths,
+          "Exactly three Para 4 shared-file identity records")
+    for item in record["files"]:
+        names = [change["ref"] for change in item["changedRows"]]
+        allowed = [f"4:{number}" for number in range(1, 24)]
+        check(names and len(names) == len(set(names))
+              and names == [ref for ref in allowed if ref in names],
+              f"Only ordered unique Para 4 rows: {item['path']}")
+    return {item["path"]: item for item in record["files"]}
+
+
+def restore_before_para4_word_review(data, path, para4_changes):
+    item = para4_changes.get(path)
+    if item is None:
+        return data
+    check(sha(data) == item["afterFileSha256"], f"Current later Para 4 whole-file pin: {path}")
+    current = json.loads(data)
+    rows = ({row["ref"]: row for row in current} if isinstance(current, list)
+            else {"4:" + number: row for number, row in current["verses"].items()})
+    check(list(rows) == [f"4:{number}" for number in range(1, 177)],
+          f"All 176 shared Surah 4 rows remain present and ordered: {path}")
+    compact = lambda row: json.dumps(row, ensure_ascii=False, separators=(",", ":")).encode()
+    for change in item["changedRows"]:
+        ref = change["ref"]
+        live, before = compact(rows[ref]), compact(change["before"])
+        check(sha(live) == change["afterSha256"] and data.count(live) == 1,
+              f"Exact later Para 4 row: {path} {ref}")
+        check(sha(before) == change["beforeSha256"] and before != live,
+              f"Exact prior Para 4 row: {path} {ref}")
+        data = data.replace(live, before, 1)
+    check(sha(data) == item["beforeFileSha256"],
+          f"Only recorded Para 4 rows changed; every other byte is retained: {path}")
+    return data
+
+
+def bytes_at_rereview(repo, path, para7_editions, para5_changes, para4_changes):
     data = (repo / path).read_bytes()
+    data = restore_before_para4_word_review(data, path, para4_changes)
     data = restore_before_para5_word_review(data, path, para5_changes)
     for edition in para7_editions:
         data = restore_earlier_para7_rows(data, path, edition)
@@ -261,10 +315,11 @@ def rereview_historical_snapshot(repo):
     check(sha(latest_archive) == "3e228a47519301b20040bfe0ef010023075d5d832209cabe3077c781dc0df3d8", "Pinned Para 7 context corrections")
     para7_editions = [json.loads(gzip.decompress(blob)) for blob in (latest_archive, para7_archive)]
     para5_changes = para5_identity_overlay(repo)
+    para4_changes = para4_identity_overlay(repo)
     restored, pins = {}, {}
     for item in record["files"]:
         path, surah = item["path"], item["surah"]
-        current_bytes = bytes_at_rereview(repo, path, para7_editions, para5_changes)
+        current_bytes = bytes_at_rereview(repo, path, para7_editions, para5_changes, para4_changes)
         check(sha(current_bytes) == item["currentFileSha256"], f"Rereview file hash: {path}")
         current = json.loads(current_bytes)
         check(digest(current) == item["currentCanonicalSha256"], f"Current canonical rereview file: {path}")
