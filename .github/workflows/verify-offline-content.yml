@@ -18,6 +18,7 @@ on:
       - 'app/src/main/assets/easy-hindi/**'
       - 'docs/easy-hindi-reviews/native-reader/**'
       - 'docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/**'
+      - 'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/**'
@@ -57,6 +58,7 @@ on:
       - 'app/src/main/assets/easy-hindi/**'
       - 'docs/easy-hindi-reviews/native-reader/**'
       - 'docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/**'
+      - 'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/**'
@@ -222,6 +224,9 @@ jobs:
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
           python3 docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py
+          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py
+          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py
+          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py
           python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py
           python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py
           python3 tools/prepare_open_hadith_data.py

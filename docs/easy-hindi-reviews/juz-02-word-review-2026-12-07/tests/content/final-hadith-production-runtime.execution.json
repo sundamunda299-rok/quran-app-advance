@@ -1,0 +1,21 @@
+{
+  "name": "final-hadith-production-runtime",
+  "command": [
+    "python3",
+    "tools/check_hadith_runtime.py",
+    "--dependencies",
+    "/workspace/scratch/597186ec4cc3/tooling/hadith-host-search"
+  ],
+  "cwd": "/workspace/scratch/597186ec4cc3/quran-app-advance",
+  "startedAt": "2026-12-07T14:49:37.819784+00:00",
+  "finishedAt": "2026-12-07T14:49:48.323594+00:00",
+  "durationSeconds": 10.504,
+  "exitCode": 0,
+  "result": "PASS",
+  "javaHome": "/workspace/scratch/597186ec4cc3/tooling/jdk17",
+  "androidHome": "/workspace/scratch/597186ec4cc3/tooling/android-sdk",
+  "osNetworkNamespaceIsolation": false,
+  "networkIsolationNote": "Local unshare --net is denied by the host. These commands use vendored/local inputs; GitHub CI separately enforces namespace isolation.",
+  "log": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/tests/content/final-hadith-production-runtime.log",
+  "logSha256": "69f936f1d749c87c54754cc0bb0f95c7ad0c51aada8bdb04aa6bd683f3af4faf"
+}

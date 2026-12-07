@@ -1,0 +1,30 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for audit:arabic-hit-test:jar:1
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test:monitor:jar should not point at files within the project directory, ${project.basedir}/libs/monitor.jar will be unresolvable by dependent projects @ line 15, column 138
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test.espresso:espresso-idling-resource:jar should not point at files within the project directory, ${project.basedir}/libs/idling.jar will be unresolvable by dependent projects @ line 16, column 164
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -----------------------< audit:arabic-hit-test >------------------------
+[INFO] Building arabic-hit-test 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.393 s
+[INFO] Finished at: 2026-12-07T14:31:08Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Plugin org.apache.maven.plugins:maven-surefire-plugin:3.5.4 or one of its dependencies could not be resolved:
+[ERROR] 	The following artifacts could not be resolved: org.apache.maven.plugins:maven-surefire-plugin:pom:3.5.4 (absent): Could not transfer artifact org.apache.maven.plugins:maven-surefire-plugin:pom:3.5.4 from/to central (https://repo.maven.apache.org/maven2): Connect to 127.0.0.1:33217 [/127.0.0.1] failed: Connection refused (connect failed)
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginResolutionException
