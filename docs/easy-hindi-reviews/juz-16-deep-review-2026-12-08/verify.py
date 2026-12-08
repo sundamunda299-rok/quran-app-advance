@@ -278,18 +278,19 @@ def main():
     identity = json.loads(identity_raw)
     require(identity['baseCommit'] == BASELINE and identity['baselineArchiveSha256'] == ARCHIVE_SHA256,
             'Wrong baseline identity')
-    from para16_publication import TRANSITIONS
+    from para16_publication import TRANSITIONS, published_digest
     require(set(TRANSITIONS) == set(archive['files']), 'Unexpected publication transition scope')
     changed = {}
     for path, (before_digest, after_digest) in TRANSITIONS.items():
         before, after = archive['files'][path].encode(), (ROOT / path).read_bytes()
-        require(sha(before) == before_digest and sha(after) == after_digest,
+        require(sha(before) == before_digest and sha(after) == published_digest(path, after_digest),
                 'Wrong exact publication transition: ' + path)
         if path in CONTENT_FILES:
             changed[path] = verify_scope(before, after, path)
     for path, expected in identity['fileSha256'].items():
         if path not in TRANSITIONS:
-            require(sha((ROOT / path).read_bytes()) == expected, 'Preserved input changed: ' + path)
+            require(sha((ROOT / path).read_bytes()) == published_digest(path, expected),
+                    'Preserved input changed: ' + path)
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
     require(len(methods) == len(set(methods)) == 169
