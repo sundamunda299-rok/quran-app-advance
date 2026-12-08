@@ -263,9 +263,11 @@ def verify_preservation(scope, layers):
         require(sha((ROOT / path).read_bytes()) == history.para20_digest(path, expected),
                 'Final reviewed input changed: ' + path)
     methods = history.native_methods((ROOT / history.NATIVE).read_text())
-    require(scope['nativeMethods'] == len(methods) == len(identity['nativeMethods'])
-            and set(scope['nativeMethodNames']) == set(methods) == set(identity['nativeMethods']),
-            'Exact accepted-main native suite required')
+    published_methods = history.published_native_methods(identity['nativeMethods'])
+    require(scope['nativeMethods'] == len(identity['nativeMethods'])
+            and set(scope['nativeMethodNames']) == set(identity['nativeMethods'])
+            and len(methods) == len(published_methods) and set(methods) == set(published_methods),
+            'Exact accepted-main native suite and the four reviewed Para 29 additions required')
     return history.verify_readings(layers['source'], scope, ROOT)
 
 
@@ -289,7 +291,8 @@ def main():
     lineage = json.loads((HERE / 'case-lineage.json').read_text())
     result['retainedOrExplainedOriginalCases'] = history.verify_lineage(current, lineage, ROOT)
     result['newlyReconciledReadingRows'] = reread
-    result['nativeMethods'] = scope['nativeMethods']
+    result['acceptedMainNativeMethods'] = scope['nativeMethods']
+    result['nativeMethods'] = len(history.published_native_methods(scope['nativeMethodNames']))
     print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     print('PASS: live Para16 precision, both fixture generations, actual reading identities and immutable accepted-main evidence')
 

@@ -88,9 +88,10 @@ def upstream_files(identity):
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
     from para16_publication import ADDED_METHODS, PARA13_ADDED_METHODS
-    require(len(methods) == len(set(methods)) == 161 + len(PARA13_ADDED_METHODS) + len(ADDED_METHODS)
-            and (PARA13_ADDED_METHODS | ADDED_METHODS).issubset(methods),
-            'Expected all prior methods and exactly the Para 13 and Para 16 additions')
+    from para29_publication import ADDED_METHODS as PARA29_ADDED_METHODS
+    require(len(methods) == len(set(methods)) == 161 + len(PARA13_ADDED_METHODS) + len(ADDED_METHODS) + len(PARA29_ADDED_METHODS)
+            and (PARA13_ADDED_METHODS | ADDED_METHODS | PARA29_ADDED_METHODS).issubset(methods),
+            'Expected all prior methods and exactly the Para 13, Para 16 and Para 29 additions')
     require(len(receipt['nativeMethods']) == 156
             and set(receipt['nativeMethods']).issubset(methods), 'An upstream native method was dropped')
     preserved = {path: entry['afterSha256'] for path, entry in receipt['files'].items()}

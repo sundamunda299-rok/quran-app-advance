@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from para20_publication import archived_predecessors, published_digest as para20_digest, published_identity
+from para29_publication import published_native_methods, validate_publication as validate_para29_publication
 
 BASELINE = '7c424a436025a85fb3f4b3a94ca7425663fa7b84'
 BASELINE_TREE = '9f4319cc7b06fd46f2ca426e8af9890069f39048'
@@ -252,7 +253,8 @@ def validate_live(repo=ROOT):
                 validate_scope(path, restored[path], raw)
         else:
             verify_preserved_file(path, raw, before)
-    verify_native_methods((repo / NATIVE).read_text(), identity['nativeMethods'])
+    verify_native_methods((repo / NATIVE).read_text(), published_native_methods(identity['nativeMethods']))
+    validate_para29_publication(repo)
     return identity, archive, restored
 
 

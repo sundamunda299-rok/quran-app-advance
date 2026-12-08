@@ -23,6 +23,7 @@ from retained_identity import (ARCHIVE_SHA256, BASELINE, CONTENT_FILES, METADATA
 from validate_easy_hindi import canonical_words, check_runtime_pack
 from concurrent_upstream import verified_publication
 from para16_publication import published_digest, ADDED_METHODS, PARA13_ADDED_METHODS
+from para29_publication import ADDED_METHODS as PARA29_ADDED_METHODS
 
 REFS = [f'12:{n}' for n in range(53, 112)] + [f'13:{n}' for n in range(1, 44)] + [f'14:{n}' for n in range(1, 53)]
 
@@ -287,8 +288,8 @@ def main():
         require(sha((ROOT / path).read_bytes()) == published_digest(path, expected), 'Final reviewed input changed: ' + path)
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    require(len(methods) == len(set(methods)) == scope['nativeMethods'] + len(ADDED_METHODS)
-            and set(methods) == set(identity['baselineNativeMethods']) | PARA13_ADDED_METHODS | ADDED_METHODS,
+    require(len(methods) == len(set(methods)) == scope['nativeMethods'] + len(ADDED_METHODS) + len(PARA29_ADDED_METHODS)
+            and set(methods) == set(identity['baselineNativeMethods']) | PARA13_ADDED_METHODS | ADDED_METHODS | PARA29_ADDED_METHODS,
             'Every prior native method retained, every new method discovered')
     all_layers = {name: {} for name in ('source', 'runtime', 'expanded')}
     for surah in (12, 13, 14):

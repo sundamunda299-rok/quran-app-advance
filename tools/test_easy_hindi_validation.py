@@ -1087,6 +1087,9 @@ class JuzTwentyThreeAndFourGate(unittest.TestCase):
     def visible(character):
         return unicodedata.category(character)[0] in 'LMN'
 
+    def assert_reviewed_owner_zero(self, row, clause, part):
+        self.fail((row['ref'], part, 'Meaningful Hindi has no reviewed Arabic owner'))
+
     def test_final_juz_boundaries_and_complete_word_notes(self):
         metadata = (ROOT / 'source-vault/tanzil/quran-data.js').read_text()
         block = metadata.split('QuranData.Juz = [', 1)[1].split('];', 1)[0]
@@ -1110,9 +1113,11 @@ class JuzTwentyThreeAndFourGate(unittest.TestCase):
                         for part in clause['hindi']:
                             with self.subTest(ref=row['ref'], hindi=part[1]):
                                 if any(map(self.visible, part[1])):
-                                    self.assertNotEqual(part[0], 0, 'Meaningful Hindi has no reviewed Arabic owner')
+                                    if part[0] == 0:
+                                        self.assert_reviewed_owner_zero(row, clause, part)
+                                        continue
                                     visible_owners.add(part[0])
-                                    if len(part) == 3:
+                                    if len(part) == 3 and isinstance(part[2], list):
                                         visible_owners.update(part[2])
                         for first_word, last_word, *_ in clause['links']:
                             self.assertIn(first_word, visible_owners, (row['ref'], first_word))
@@ -1152,7 +1157,7 @@ class JuzTwentyThreeAndFourGate(unittest.TestCase):
                 groups = {link[0]: set(range(link[0], link[1] + 1)) for link in clause['links']}
                 for part in clause['hindi']:
                     owners = set(groups.get(part[0], set()))
-                    for shared in part[2] if len(part) == 3 else []:
+                    for shared in part[2] if len(part) == 3 and isinstance(part[2], list) else []:
                         owners.update(groups[shared])
                     if case['word'] in owners:
                         actual.update(offset+i for i, char in enumerate(part[1]) if self.visible(char))
@@ -1272,11 +1277,59 @@ class JuzTwentyFiveAndSixGate(JuzTwentyThreeAndFourGate):
 
 
 
-class JuzTwentyNineAndThirtyGate(JuzTwentyThreeAndFourGate):
+class JuzTwentyNineNonlocalOwners:
+    """Three exact reviewed exceptions, never permission for arbitrary unlinked text."""
+
+    DEEP_AUDIT = ROOT / 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08'
+    REVIEWED_ZERO_PARTS = {
+        ('69:34', 'था।'): {
+            'part': [0, 'था।', 'Q:69:33:W:2'], 'start': 1, 'end': 5,
+            'text': 'था', 'note': '69:33', 'fixture': 'continuation-cases.json',
+        },
+        ('72:23', 'मेरे ज़िम्मे है।'): {
+            'part': [0, 'मेरे ज़िम्मे है।'], 'start': 1, 'end': 5,
+            'text': 'मेरे ज़िम्मे है', 'note': 'अलग अरबी शब्द', 'fixture': 'neutral-cases.json',
+        },
+        ('77:42', 'में, '): {
+            'part': [0, 'में, ', 'Q:77:41:W:3'], 'start': 1, 'end': 3,
+            'text': 'में', 'note': '77:41', 'fixture': 'continuation-cases.json',
+        },
+    }
+
+    def assert_reviewed_owner_zero(self, row, clause, part):
+        coordinate = (row['ref'], part[1])
+        self.assertIn(coordinate, self.REVIEWED_ZERO_PARTS,
+                      'Only the individually reviewed exact fragments may have no local owner')
+        expected = self.REVIEWED_ZERO_PARTS[coordinate]
+        self.assertEqual(part, expected['part'], 'Do not replace an exact earlier word with a local/neutral target')
+        self.assertEqual((clause['startWord'], clause['endWord']), (expected['start'], expected['end']))
+        self.assertIn(expected['note'], clause['note'], 'The visible clause must explain this exception')
+        fixtures = json.loads((self.DEEP_AUDIT / expected['fixture']).read_text())
+        cases = [case for case in fixtures if (case['ref'], case['text']) == (row['ref'], expected['text'])]
+        self.assertEqual(len(cases), 1, 'An independent fixture must authorize this exact fragment')
+        case = cases[0]
+        target = expected['part'][2] if len(expected['part']) == 3 else None
+        self.assertEqual(case.get('continuedFrom'), target)
+        if 'target' in case:
+            self.assertEqual(case['target'], target)
+        self.assertEqual(row['fullAyahEasy'].count(case['anchor']), 1)
+        self.assertEqual(case['anchor'].count(case['text']), 1)
+        self.assertIn(case['anchor'], ''.join(item[1] for item in clause['hindi']))
+
+
+class JuzTwentyNineAndThirtyGate(JuzTwentyNineNonlocalOwners, JuzTwentyThreeAndFourGate):
     AUDIT = ROOT / 'docs/easy-hindi-reviews/juz-29-30-review'
     JUZ = (29, 30)
     BOUNDARIES = [(67, 1), (78, 1), (115, 1)]
     AYAH_TOTALS = [431, 564]
+
+    def test_retained_review_fixture_counts(self):
+        for name, count in (('literal-cases.json', 2913), ('reverse-cases.json', 3053),
+                            ('note-cases.json', 2247)):
+            cases = json.loads((self.AUDIT / name).read_text())
+            self.assertEqual(len(cases), count, 'Keep every inherited review case after reconciliation')
+            for case in cases:
+                self.assertTrue(self.BOUNDARIES[0] <= self.coordinate(case['ref']) < self.BOUNDARIES[-1])
 
 
 class JuzTwentySevenAndEightGate(JuzTwentyThreeAndFourGate):
@@ -1375,6 +1428,122 @@ class JuzTwentySevenAndEightGate(JuzTwentyThreeAndFourGate):
                     checked_words += len(positions)
             self.assertEqual(seen, set(canonical), 'Every ayah of the para must be compared')
             self.assertEqual(checked_words, self.BODY_TOTALS[index], juz)
+
+
+class JuzTwentyNineDeepGate(JuzTwentyNineNonlocalOwners, JuzTwentyThreeAndFourGate):
+    """Fresh independent Juz29 expectations plus complete source/runtime/export parity."""
+
+    AUDIT = JuzTwentyNineNonlocalOwners.DEEP_AUDIT
+    JUZ = (29,)
+    BOUNDARIES = [(67, 1), (78, 1)]
+    AYAH_TOTALS = [431]
+    BODY_TOTALS = [2661]
+    OPENING_TOTALS = [44]
+
+    def test_independent_fixture_scope_and_counts(self):
+        for name, count in (('literal-cases.json', 95), ('reverse-cases.json', 109),
+                            ('note-cases.json', 35), ('continuation-cases.json', 2),
+                            ('neutral-cases.json', 1), ('clause-cases.json', 18)):
+            cases = json.loads((self.AUDIT / name).read_text())
+            self.assertEqual(len(cases), count, name)
+            for case in cases:
+                self.assertTrue(self.BOUNDARIES[0] <= self.coordinate(case['ref']) < self.BOUNDARIES[-1],
+                                (name, case['ref']))
+
+    def test_every_reviewed_source_word_matches_runtime_and_export(self):
+        JuzTwentySevenAndEightGate.test_every_reviewed_source_word_matches_runtime_and_export(self)
+
+    def test_exact_neutral_and_continued_words_survive_all_representations(self):
+        # Neutral supplied context has no target; a continued preposition or
+        # auxiliary has one precise earlier target. Neither can claim a neighbor.
+        canonical = canonical_words()
+        seen = set()
+        for surah in range(67, 78):
+            authored = json.loads((ROOT / f'source-vault/easy-hindi/surah-{surah:03}.json').read_text())
+            packed = json.loads((ROOT / f'app/src/main/assets/easy-hindi/{surah:03}.json').read_text())['verses']
+            exported = {row['ref']: row for row in json.loads((ROOT / f'data/easy-hindi/{surah:03}.json').read_text())}
+            for row in authored:
+                for clause in row['clauses']:
+                    for part in clause['hindi']:
+                        if part[0] != 0 or not any(map(self.visible, part[1])):
+                            continue
+                        ref = row['ref']
+                        with self.subTest(ref=ref, part=part):
+                            self.assert_reviewed_owner_zero(row, clause, part)
+                            identity = (ref, part[1])
+                            self.assertNotIn(identity, seen, 'Do not duplicate an allowed fragment elsewhere')
+                            seen.add(identity)
+                            runtime = packed[ref.split(':')[1]]
+                            matches = [c for c in runtime['clauses']
+                                       if (c['links'][0][0], c['links'][-1][1]) == (clause['startWord'], clause['endWord'])]
+                            self.assertEqual(len(matches), 1)
+                            runtime_clause = matches[0]
+                            self.assertEqual(runtime_clause['hindi'].count(part), 1)
+                            self.assert_reviewed_owner_zero(
+                                dict(runtime, ref=ref),
+                                dict(runtime_clause, startWord=runtime_clause['links'][0][0],
+                                     endWord=runtime_clause['links'][-1][1]), part)
+                            export_clauses = [c for c in exported[ref]['clauses']
+                                              if (c['startWord'], c['endWord']) == (clause['startWord'], clause['endWord'])]
+                            self.assertEqual(len(export_clauses), 1)
+                            tokens = [token for token in export_clauses[0]['hiTokens'] if token['text'] == part[1]]
+                            self.assertEqual(len(tokens), 1)
+                            token = tokens[0]
+                            self.assertIsNone(token['linkId'])
+                            self.assertIsNone(token['color'])
+                            self.assertNotIn('linkIds', token)
+                            self.assertNotIn('sharedLinkIds', token)
+                            if len(part) == 3:
+                                self.assertEqual(token['continuedFrom'], part[2])
+                                check_continuation(part[2], ref, canonical, part[1], ref)
+                            else:
+                                self.assertNotIn('continuedFrom', token)
+        self.assertEqual(seen, set(self.REVIEWED_ZERO_PARTS),
+                         'Exactly two earlier-ayah continuations and one explained neutral phrase are reviewed')
+
+    def test_nonlocal_exceptions_cannot_authorize_different_text_or_target(self):
+        for ref, fragment in self.REVIEWED_ZERO_PARTS:
+            surah = int(ref.split(':')[0])
+            row = next(row for row in json.loads((ROOT / f'source-vault/easy-hindi/surah-{surah:03}.json').read_text())
+                       if row['ref'] == ref)
+            clause, part = next((clause, part) for clause in row['clauses'] for part in clause['hindi']
+                                if part[0] == 0 and part[1] == fragment)
+            with self.subTest(ref=ref, mutation='wrong local owner'), self.assertRaises(AssertionError):
+                self.assert_reviewed_owner_zero(row, clause, [1, fragment])
+            with self.subTest(ref=ref, mutation='different neutral text'), self.assertRaises(AssertionError):
+                self.assert_reviewed_owner_zero(row, clause, [0, fragment + ' नया'])
+            with self.subTest(ref=ref, mutation='wrong earlier target'), self.assertRaises(AssertionError):
+                self.assert_reviewed_owner_zero(row, clause, [0, fragment, f'Q:{surah}:1:W:1'])
+            without_explanation = dict(clause, note='')
+            with self.subTest(ref=ref, mutation='missing clause explanation'), self.assertRaises(AssertionError):
+                self.assert_reviewed_owner_zero(row, without_explanation, part)
+
+    def test_independent_clause_and_cross_ayah_sentence_expectations(self):
+        cases = json.loads((self.AUDIT / 'clause-cases.json').read_text())
+        cache = {}
+
+        def runtime(ref):
+            surah, number = self.coordinate(ref)
+            if surah not in cache:
+                cache[surah] = json.loads((ROOT / f'app/src/main/assets/easy-hindi/{surah:03}.json').read_text())['verses']
+            return cache[surah][str(number)]
+
+        for case in cases:
+            row = runtime(case['ref'])
+            with self.subTest(ref=case['ref']):
+                if 'fullAyahEasy' in case:
+                    self.assertEqual(row['fullAyahEasy'], case['fullAyahEasy'])
+                for field in ('ending', 'endsWith'):
+                    if field in case:
+                        self.assertTrue(row['fullAyahEasy'].endswith(case[field]), (case, row['fullAyahEasy']))
+                if 'noteContains' in case:
+                    self.assertIn(case['noteContains'], ' '.join(clause['note'] for clause in row['clauses']))
+                if 'continuesInto' in case:
+                    self.assertGreater(self.coordinate(case['continuesInto']), self.coordinate(case['ref']))
+                    self.assertTrue(runtime(case['continuesInto'])['fullAyahEasy'].startswith(case['nextStarts']))
+                if 'sceneConcludesAt' in case:
+                    self.assertGreaterEqual(self.coordinate(case['sceneConcludesAt']), self.coordinate(case['ref']))
+                    self.assertTrue(runtime(case['sceneConcludesAt'])['fullAyahEasy'].startswith('उस दिन'))
 
 
 class JuzEightNineTenGate(JuzTwentyThreeAndFourGate):
