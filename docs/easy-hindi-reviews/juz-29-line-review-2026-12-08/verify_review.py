@@ -26,8 +26,8 @@ COUNTS = {67:30, 68:52, 69:52, 70:44, 71:28, 72:28, 73:20,
 REFS = [f'{surah}:{number}' for surah,count in COUNTS.items() for number in range(1,count+1)]
 NONLOCAL = {('69:34','था।'): 'Q:69:33:W:2',
             ('72:23','मेरे ज़िम्मे है।'): None,
-            ('77:42','में, '): 'Q:77:41:W:3'}
-CASE_COUNTS = {'literal':63, 'reverse':132, 'note':63, 'native-clause':6, 'full-text':20}
+            ('77:42','के बीच, '): 'Q:77:41:W:3'}
+CASE_COUNTS = {'literal':70, 'reverse':138, 'note':65, 'native-clause':6, 'full-text':21}
 
 
 def require(value, message):
