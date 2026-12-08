@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
+from para17_publication import published_digest
 
 BASELINE = '0fbb5720d13e34e6971e7b9830facc9f908377b1'
 ARCHIVE_SHA256 = '70fbbf671141c243a7a347755566983687ccf78ea36473a3f26b669e5d2e5bab'
@@ -283,13 +284,14 @@ def main():
     changed = {}
     for path, (before_digest, after_digest) in TRANSITIONS.items():
         before, after = archive['files'][path].encode(), (ROOT / path).read_bytes()
-        require(sha(before) == before_digest and sha(after) == after_digest,
+        require(sha(before) == before_digest and sha(after) == published_digest(path, after_digest),
                 'Wrong exact publication transition: ' + path)
         if path in CONTENT_FILES:
             changed[path] = verify_scope(before, after, path)
     for path, expected in identity['fileSha256'].items():
         if path not in TRANSITIONS:
-            require(sha((ROOT / path).read_bytes()) == expected, 'Preserved input changed: ' + path)
+            require(sha((ROOT / path).read_bytes()) == published_digest(path, expected),
+                    'Preserved input changed: ' + path)
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
     require(len(methods) == len(set(methods)) == 169
