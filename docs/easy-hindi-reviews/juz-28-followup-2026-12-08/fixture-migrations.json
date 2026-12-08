@@ -1,0 +1,965 @@
+{
+  "scope": "Selective migration of independently authored existing Para 28 fixtures after the followup source corrections. Continuation cases are owned by the integrating reviewer and excluded here.",
+  "date": "2026-12-08",
+  "reviewer": "review_58_60 AI agent",
+  "baselineCommit": "a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e",
+  "method": "Compiled every current Para28 source row in memory with enrich(refine(...)) and expanded, identified stale existing assertions, then manually wrote only these exact replacement expectations after semantic cross-reading. No fixture collection was regenerated from current output. A separate HEAD-source scan confirmed every original case passed before these changes.",
+  "fixtureCaseCountsPreserved": {
+    "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/literal-cases.json": 54,
+    "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/reverse-cases.json": 55,
+    "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/note-cases.json": 46,
+    "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/full-text-cases.json": 10,
+    "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json": 1784,
+    "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json": 1421,
+    "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json": 941
+  },
+  "casesChanged": 28,
+  "noChangesRequired": [
+    "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/clause-cases.json",
+    "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/native-clause-cases.json"
+  ],
+  "changes": [
+    {
+      "file": "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/literal-cases.json",
+      "index": 11,
+      "identity": {
+        "ref": "60:2",
+        "word": 9
+      },
+      "before": {
+        "ref": "60:2",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "और ज़बानों से तुम्हें",
+            "text": "और ज़बानों से"
+          }
+        ]
+      },
+      "after": {
+        "ref": "60:2",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "अपने हाथों और ज़बानों",
+            "text": "अपने"
+          },
+          {
+            "anchor": "और ज़बानों से तुम्हें",
+            "text": "और ज़बानों से"
+          }
+        ]
+      },
+      "rationale": "अल्सिनतहुम में हम का स्वामित्व हिंदी के एक अपने में हाथों के हम के साथ साझा है। ज़बानों पर आगे का टैप अपने भी लेता है, हाथों नहीं।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/literal-cases.json",
+      "index": 51,
+      "identity": {
+        "ref": "66:12",
+        "word": 12
+      },
+      "before": {
+        "ref": "66:12",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "अपने रब की बातों और उसकी किताबों को उसने सच माना",
+            "text": "बातों"
+          },
+          {
+            "anchor": "अपने रब की बातों और उसकी किताबों को उसने सच माना",
+            "text": "को"
+          }
+        ]
+      },
+      "after": {
+        "ref": "66:12",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "अपने रब की बातों और उसकी किताबों को सच माना",
+            "text": "बातों"
+          },
+          {
+            "anchor": "अपने रब की बातों और उसकी किताबों को सच माना",
+            "text": "को"
+          }
+        ]
+      },
+      "rationale": "उसने को क्रिया खंड की शुरुआत में रखने से पुराना locator बदला। बातों/किताबों और साझा को का अर्थ व स्वामित्व पहले जैसा है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/literal-cases.json",
+      "index": 52,
+      "identity": {
+        "ref": "66:12",
+        "word": 14
+      },
+      "before": {
+        "ref": "66:12",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "अपने रब की बातों और उसकी किताबों को उसने सच माना",
+            "text": "और उसकी किताबों"
+          },
+          {
+            "anchor": "अपने रब की बातों और उसकी किताबों को उसने सच माना",
+            "text": "को"
+          }
+        ]
+      },
+      "after": {
+        "ref": "66:12",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "अपने रब की बातों और उसकी किताबों को सच माना",
+            "text": "और उसकी किताबों"
+          },
+          {
+            "anchor": "अपने रब की बातों और उसकी किताबों को सच माना",
+            "text": "को"
+          }
+        ]
+      },
+      "rationale": "उसने को क्रिया खंड की शुरुआत में रखने से पुराना locator बदला। बातों/किताबों और साझा को का अर्थ व स्वामित्व पहले जैसा है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/reverse-cases.json",
+      "index": 49,
+      "identity": {
+        "ref": "66:12",
+        "word": 12
+      },
+      "before": {
+        "ref": "66:12",
+        "word": 12,
+        "anchor": "बातों और उसकी किताबों को उसने सच माना",
+        "text": "को"
+      },
+      "after": {
+        "ref": "66:12",
+        "word": 12,
+        "anchor": "बातों और उसकी किताबों को सच माना",
+        "text": "को"
+      },
+      "rationale": "सहज हिंदी क्रम में उसने पहले आया है; केवल locator बदला है। इस हिंदी शब्द का वही प्राथमिक अरबी लक्ष्य बना रहता है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/reverse-cases.json",
+      "index": 50,
+      "identity": {
+        "ref": "66:12",
+        "word": 14
+      },
+      "before": {
+        "ref": "66:12",
+        "word": 14,
+        "anchor": "बातों और उसकी किताबों को उसने सच माना",
+        "text": "किताबों"
+      },
+      "after": {
+        "ref": "66:12",
+        "word": 14,
+        "anchor": "बातों और उसकी किताबों को सच माना",
+        "text": "किताबों"
+      },
+      "rationale": "सहज हिंदी क्रम में उसने पहले आया है; केवल locator बदला है। इस हिंदी शब्द का वही प्राथमिक अरबी लक्ष्य बना रहता है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/note-cases.json",
+      "index": 22,
+      "identity": {
+        "ref": "62:3",
+        "word": 1
+      },
+      "before": {
+        "ref": "62:3",
+        "word": 1,
+        "base": "और दूसरे लोग",
+        "context": "और दूसरे लोगों के लिए भी",
+        "noteContains": "62:2 की बअस क्रिया"
+      },
+      "after": {
+        "ref": "62:3",
+        "word": 1,
+        "base": "और दूसरे लोग",
+        "context": "और दूसरे लोगों के लिए भी",
+        "noteContains": "हिंदी का उसे पिछली आयत 62:2 के रसूल की ओर लौटता है"
+      },
+      "rationale": "नई व्याख्या उसे का रसूल w6 और भेजा है का बअस w3 अलग लक्ष्य स्पष्ट करती है। आधार/context और case identity ज्यों के त्यों हैं।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/note-cases.json",
+      "index": 26,
+      "identity": {
+        "ref": "64:4",
+        "word": 2
+      },
+      "before": {
+        "ref": "64:4",
+        "word": 2,
+        "base": "जो कुछ",
+        "context": "जो कुछ",
+        "noteContains": "संबंधवाची शब्द"
+      },
+      "after": {
+        "ref": "64:4",
+        "word": 2,
+        "base": "जो कुछ",
+        "context": "जो कुछ / उसे",
+        "noteContains": "जो कुछ के बाद उसे उन्हीं चीज़ों का दोहराव है"
+      },
+      "rationale": "पहले मा के हिंदी relative-correlative जो कुछ/उसे को अब स्पष्ट पढ़ाया गया है; दोनों उसी वस्तु-समूह के हैं, जानने वाले कर्ता के नहीं।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/full-text-cases.json",
+      "index": 9,
+      "identity": {
+        "ref": "66:12"
+      },
+      "before": {
+        "ref": "66:12",
+        "text": "और इमरान की बेटी मरयम की मिसाल दी, जिसने अपनी शर्मगाह की हिफ़ाज़त की। तो हमने उसमें अपनी ओर से रूह फूँकी, और अपने रब की बातों और उसकी किताबों को उसने सच माना, और वह हुक्म मानने वालों में से थी।"
+      },
+      "after": {
+        "ref": "66:12",
+        "text": "और इमरान की बेटी मरयम की मिसाल दी, जिसने अपनी शर्मगाह की हिफ़ाज़त की। तो हमने उसमें अपनी ओर से रूह फूँकी, और उसने अपने रब की बातों और उसकी किताबों को सच माना, और वह हुक्म मानने वालों में से थी।"
+      },
+      "rationale": "पूरे वाक्य में कर्ता उसने को पहले रखने की स्वीकृत सरल हिंदी सुधार का ठीक पाठ; बाक़ी आयत अपरिवर्तित है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1146,
+      "identity": {
+        "ref": "59:21",
+        "word": 15
+      },
+      "before": {
+        "ref": "59:21",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "मिसालें हम लोगों के लिए बयान करते हैं",
+            "text": "हम"
+          },
+          {
+            "anchor": "मिसालें हम लोगों के लिए बयान करते हैं",
+            "text": "बयान करते हैं"
+          }
+        ]
+      },
+      "after": {
+        "ref": "59:21",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "मिसालें हम लोगों के लिए बयान करते हैं",
+            "text": "मिसालें"
+          },
+          {
+            "anchor": "मिसालें हम लोगों के लिए बयान करते हैं",
+            "text": "हम"
+          },
+          {
+            "anchor": "मिसालें हम लोगों के लिए बयान करते हैं",
+            "text": "बयान करते हैं"
+          }
+        ]
+      },
+      "rationale": "नद्रिबुहा के हा का संदर्भ मिसालें है। आगे के टैप में वही संज्ञा अब साझा है; ये नहीं और मिसालें का प्राथमिक लक्ष्य अभी भी w14 है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1201,
+      "identity": {
+        "ref": "60:2",
+        "word": 9
+      },
+      "before": {
+        "ref": "60:2",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "और ज़बानों से तुम्हें",
+            "text": "और ज़बानों से"
+          }
+        ]
+      },
+      "after": {
+        "ref": "60:2",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "अपने हाथों और ज़बानों",
+            "text": "अपने"
+          },
+          {
+            "anchor": "और ज़बानों से तुम्हें",
+            "text": "और ज़बानों से"
+          }
+        ]
+      },
+      "rationale": "दोनों अरबी संज्ञाओं के हम का हिंदी अपने एक बार आता है। ज़बानों का टैप उसमें शामिल है लेकिन हाथों में नहीं।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1463,
+      "identity": {
+        "ref": "64:4",
+        "word": 6
+      },
+      "before": {
+        "ref": "64:4",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "वह जानता है",
+            "text": "वह"
+          },
+          {
+            "anchor": "और जो तुम छिपाते",
+            "text": "और"
+          },
+          {
+            "anchor": "खुलेआम करते हो, जानता है",
+            "text": "जानता है"
+          }
+        ]
+      },
+      "after": {
+        "ref": "64:4",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "अल्लाह आसमानों",
+            "text": "अल्लाह"
+          },
+          {
+            "anchor": "और जो तुम छिपाते",
+            "text": "और"
+          },
+          {
+            "anchor": "खुलेआम करते हो, उसे जानता है",
+            "text": "जानता है"
+          }
+        ]
+      },
+      "rationale": "वयअलमु का समझा हुआ कर्ता अब शुरू का स्पष्ट अल्लाह है, यअलमु के साथ साझा। वस्तु-संबंधी उसे मा/वमा का है, इस क्रिया का नहीं।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1487,
+      "identity": {
+        "ref": "64:9",
+        "word": 16
+      },
+      "before": {
+        "ref": "64:9",
+        "word": 16,
+        "pieces": [
+          {
+            "anchor": "वह दूर कर देगा",
+            "text": "वह"
+          },
+          {
+            "anchor": "और उसे",
+            "text": "और उसे"
+          },
+          {
+            "anchor": "दाख़िल करेगा",
+            "text": "दाख़िल करेगा"
+          }
+        ]
+      },
+      "after": {
+        "ref": "64:9",
+        "word": 16,
+        "pieces": [
+          {
+            "anchor": "अल्लाह उसकी बुराइयाँ",
+            "text": "अल्लाह"
+          },
+          {
+            "anchor": "और उसे",
+            "text": "और उसे"
+          },
+          {
+            "anchor": "दाख़िल करेगा",
+            "text": "दाख़िल करेगा"
+          }
+        ]
+      },
+      "rationale": "जन्नत में दाख़िल करने वाली क्रिया का कर्ता उसी स्पष्ट अल्लाह नाम में साझा है; पहले अस्पष्ट वह हटाया गया है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1509,
+      "identity": {
+        "ref": "64:15",
+        "word": 6
+      },
+      "before": {
+        "ref": "64:15",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "उसी के पास",
+            "text": "उसी के पास"
+          },
+          {
+            "anchor": "बहुत बड़ा इनाम है",
+            "text": "है"
+          }
+        ]
+      },
+      "after": {
+        "ref": "64:15",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "और अल्लाह के पास",
+            "text": "अल्लाह के पास"
+          },
+          {
+            "anchor": "बहुत बड़ा इनाम है",
+            "text": "है"
+          }
+        ]
+      },
+      "rationale": "इंदहु का हु अल्लाह को लौटता है। एक बार लिखा अल्लाह साझा होकर के पास और है के साथ इस पद का पूरा योगदान देता है; अलग उसी का पुराना पाठ हटाया गया है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1558,
+      "identity": {
+        "ref": "65:5",
+        "word": 9
+      },
+      "before": {
+        "ref": "65:5",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "बुराइयाँ वह दूर कर देगा",
+            "text": "वह दूर कर देगा"
+          }
+        ]
+      },
+      "after": {
+        "ref": "65:5",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "अल्लाह उसकी बुराइयाँ उससे दूर कर देगा",
+            "text": "अल्लाह"
+          },
+          {
+            "anchor": "अल्लाह उसकी बुराइयाँ उससे दूर कर देगा",
+            "text": "दूर कर देगा"
+          }
+        ]
+      },
+      "rationale": "शर्त का परिणाम अल्लाह का काम है। स्पष्ट कर्ता अल्लाह और दूर कर देगा इस क्रिया के हैं; बीच की उसकी बुराइयाँ और उससे अलग शब्दों के हैं।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1559,
+      "identity": {
+        "ref": "65:5",
+        "word": 12
+      },
+      "before": {
+        "ref": "65:5",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "बुराइयाँ वह दूर कर देगा",
+            "text": "वह"
+          },
+          {
+            "anchor": "और उसके लिए इनाम",
+            "text": "और"
+          },
+          {
+            "anchor": "इनाम बड़ा कर देगा",
+            "text": "बड़ा कर देगा"
+          }
+        ]
+      },
+      "after": {
+        "ref": "65:5",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "अल्लाह उसकी बुराइयाँ उससे दूर कर देगा",
+            "text": "अल्लाह"
+          },
+          {
+            "anchor": "और उसके लिए इनाम",
+            "text": "और"
+          },
+          {
+            "anchor": "इनाम बड़ा कर देगा",
+            "text": "बड़ा कर देगा"
+          }
+        ]
+      },
+      "rationale": "इनाम बढ़ाने वाली क्रिया उसी अल्लाह कर्ता को साझा करती है। और तथा बड़ा कर देगा अपने अलग हिस्से बने रहते हैं।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1574,
+      "identity": {
+        "ref": "65:7",
+        "word": 2
+      },
+      "before": {
+        "ref": "65:7",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "जिसके पास गुंजाइश है",
+            "text": "जिसके पास"
+          },
+          {
+            "anchor": "जिसके पास गुंजाइश है",
+            "text": "है"
+          }
+        ]
+      },
+      "after": {
+        "ref": "65:7",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "जिसके पास गुंजाइश है",
+            "text": "जिसके पास"
+          },
+          {
+            "anchor": "जिसके पास गुंजाइश है",
+            "text": "है"
+          },
+          {
+            "anchor": "जिसके पास गुंजाइश है, वह अपनी गुंजाइश",
+            "text": "वह"
+          }
+        ]
+      },
+      "rationale": "खर्च की पहली क्रिया का स्पष्ट अरबी कर्ता ज़ू है। relative-correlative जिसके पास/वह उसी संज्ञात्मक पद का योगदान है, क्रिया का नहीं।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1597,
+      "identity": {
+        "ref": "65:11",
+        "word": 7
+      },
+      "before": {
+        "ref": "65:11",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "ताकि जो लोग ईमान",
+            "text": "ताकि"
+          },
+          {
+            "anchor": "उन्हें निकाल लाए",
+            "text": "निकाल लाए"
+          }
+        ]
+      },
+      "after": {
+        "ref": "65:11",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "ताकि जो लोग ईमान",
+            "text": "ताकि"
+          },
+          {
+            "anchor": "रोशनी की ओर निकाल लाए",
+            "text": "निकाल लाए"
+          }
+        ]
+      },
+      "rationale": "सरल हिंदी में उन्हें को निकालने वाले क्रिया-खंड से पहले लाने से locator बदला; ताकि और निकाल लाए का वही क्रिया-स्वामित्व है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1598,
+      "identity": {
+        "ref": "65:11",
+        "word": 8
+      },
+      "before": {
+        "ref": "65:11",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "ताकि जो लोग ईमान",
+            "text": "जो लोग"
+          },
+          {
+            "anchor": "और जिन्होंने नेक काम किए",
+            "text": "जिन्होंने"
+          },
+          {
+            "anchor": "की ओर उन्हें निकाल लाए",
+            "text": "उन्हें"
+          }
+        ]
+      },
+      "after": {
+        "ref": "65:11",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "ताकि जो लोग ईमान",
+            "text": "जो लोग"
+          },
+          {
+            "anchor": "और जिन्होंने नेक काम किए",
+            "text": "जिन्होंने"
+          },
+          {
+            "anchor": "नेक काम किए, उन्हें अँधेरों से",
+            "text": "उन्हें"
+          }
+        ]
+      },
+      "rationale": "अल्लज़ीन के जो लोग/जिन्होंने/उन्हें तीनों योगदान अपरिवर्तित हैं। उन्हें अब अँधेरों से से पहले है, इसलिए केवल उसका locator बदला।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1617,
+      "identity": {
+        "ref": "66:3",
+        "word": 14
+      },
+      "before": {
+        "ref": "66:3",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "तो उसका कुछ हिस्सा",
+            "text": "तो"
+          },
+          {
+            "anchor": "उसका कुछ हिस्सा उन्होंने जता दिया",
+            "text": "उन्होंने"
+          },
+          {
+            "anchor": "जता दिया",
+            "text": "जता दिया"
+          }
+        ]
+      },
+      "after": {
+        "ref": "66:3",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "तो उन्होंने उसका कुछ हिस्सा",
+            "text": "तो"
+          },
+          {
+            "anchor": "तो उन्होंने उसका कुछ हिस्सा",
+            "text": "उन्होंने"
+          },
+          {
+            "anchor": "जता दिया",
+            "text": "जता दिया"
+          }
+        ]
+      },
+      "rationale": "उन्होंने को पहले रखने के बाद तो और उन्होंने के locator बदले हैं; अर्रफ़ा के समझे कर्ता व क्रिया के अर्थ वही हैं।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1618,
+      "identity": {
+        "ref": "66:3",
+        "word": 16
+      },
+      "before": {
+        "ref": "66:3",
+        "word": 16,
+        "pieces": [
+          {
+            "anchor": "उसका कुछ हिस्सा उन्होंने जता दिया",
+            "text": "उन्होंने"
+          },
+          {
+            "anchor": "जता दिया और कुछ का",
+            "text": "और"
+          },
+          {
+            "anchor": "ज़िक्र छोड़ दिया",
+            "text": "ज़िक्र छोड़ दिया"
+          }
+        ]
+      },
+      "after": {
+        "ref": "66:3",
+        "word": 16,
+        "pieces": [
+          {
+            "anchor": "तो उन्होंने उसका कुछ हिस्सा",
+            "text": "उन्होंने"
+          },
+          {
+            "anchor": "जता दिया और कुछ का",
+            "text": "और"
+          },
+          {
+            "anchor": "ज़िक्र छोड़ दिया",
+            "text": "ज़िक्र छोड़ दिया"
+          }
+        ]
+      },
+      "rationale": "अअरदा का साझा कर्ता उन्होंने पहले स्थान पर आया है। वही व्यक्तिवाचक लक्ष्य और और/ज़िक्र छोड़ दिया का योगदान सुरक्षित है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1682,
+      "identity": {
+        "ref": "66:12",
+        "word": 12
+      },
+      "before": {
+        "ref": "66:12",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "बातों",
+            "text": "बातों"
+          },
+          {
+            "anchor": "उसकी किताबों को उसने",
+            "text": "को"
+          }
+        ]
+      },
+      "after": {
+        "ref": "66:12",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "बातों",
+            "text": "बातों"
+          },
+          {
+            "anchor": "उसकी किताबों को सच माना",
+            "text": "को"
+          }
+        ]
+      },
+      "rationale": "उसने के स्थान बदलने से पुराने को locator का पाठ बदला; बिकलिमात का बातें और संयुक्त वस्तु-संबंध को पहले जैसा है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 1183,
+      "identity": {
+        "ref": "64:4",
+        "word": 1
+      },
+      "before": {
+        "ref": "64:4",
+        "anchor": "वह जानता है",
+        "text": "वह",
+        "word": 1
+      },
+      "after": {
+        "ref": "64:4",
+        "anchor": "अल्लाह आसमानों",
+        "text": "अल्लाह",
+        "word": 1
+      },
+      "rationale": "पुराना वह अब स्पष्ट अल्लाह बना है; हिंदी कर्ता का प्राथमिक लक्ष्य वही पहली जानने वाली क्रिया w1 रहता है, shared w6 आगे का संबंध है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 1250,
+      "identity": {
+        "ref": "65:5",
+        "word": 9
+      },
+      "before": {
+        "ref": "65:5",
+        "anchor": "बुराइयाँ वह दूर कर देगा",
+        "text": "वह",
+        "word": 9
+      },
+      "after": {
+        "ref": "65:5",
+        "anchor": "अल्लाह उसकी बुराइयाँ",
+        "text": "अल्लाह",
+        "word": 9
+      },
+      "rationale": "परिणाम-खंड का अस्पष्ट वह स्पष्ट अल्लाह बना है। उसका प्राथमिक लक्ष्य युकफ़्फिर w9 सुरक्षित है, अगली क्रिया w12 सिर्फ़ shared है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 1280,
+      "identity": {
+        "ref": "66:3",
+        "word": 14
+      },
+      "before": {
+        "ref": "66:3",
+        "anchor": "तो उसका कुछ हिस्सा",
+        "text": "तो",
+        "word": 14
+      },
+      "after": {
+        "ref": "66:3",
+        "anchor": "तो उन्होंने उसका कुछ हिस्सा",
+        "text": "तो",
+        "word": 14
+      },
+      "rationale": "कर्ता को पहले रखने से तो का locator बदला। reverse primary अर्रफ़ा w14 पहले जैसा है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 1334,
+      "identity": {
+        "ref": "66:12",
+        "word": 12
+      },
+      "before": {
+        "ref": "66:12",
+        "anchor": "उसकी किताबों को उसने",
+        "text": "को",
+        "word": 12
+      },
+      "after": {
+        "ref": "66:12",
+        "anchor": "उसकी किताबों को सच माना",
+        "text": "को",
+        "word": 12
+      },
+      "rationale": "उसने पहले आने पर को के आस-पास का locator बदला; reverse primary w12 बना रहता है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 562,
+      "identity": {
+        "ref": "59:19",
+        "word": 6
+      },
+      "before": {
+        "ref": "59:19",
+        "word": 6,
+        "base": "तो उसने उन्हें भुला दिया",
+        "context": "तो उसने उन्हें ऐसा बना दिया कि वे भूल गए",
+        "noteContains": "भूल जाने का कारक रूप"
+      },
+      "after": {
+        "ref": "59:19",
+        "word": 6,
+        "base": "तो उसने उन्हें ऐसा बना दिया कि वे भूल गए",
+        "context": "तो उसने उन्हें ऐसा बना दिया कि वे भूल गए",
+        "noteContains": "भूल जाने का कारक रूप"
+      },
+      "rationale": "फ़अन्साहुम कारक है: उन्हें भुला दिया साधारण भूल जाना भी पढ़ा जा सकता था। स्पष्ट कारक आधार अब सही context के बराबर है; अगले अनफ़ुसहुम का ख़ुद को इसमें नहीं लिया गया।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 575,
+      "identity": {
+        "ref": "59:21",
+        "word": 15
+      },
+      "before": {
+        "ref": "59:21",
+        "word": 15,
+        "base": "हम उन्हें मिसाल के रूप में रखते हैं",
+        "context": "हम बयान करते हैं",
+        "noteContains": "यहाँ मारने का अर्थ नहीं"
+      },
+      "after": {
+        "ref": "59:21",
+        "word": 15,
+        "base": "हम उन्हें मिसाल के रूप में रखते हैं",
+        "context": "हम मिसालें बयान करते हैं",
+        "noteContains": "यहाँ मारने का अर्थ नहीं"
+      },
+      "rationale": "नद्रिबुहा में हा से लौटती मिसालें को context card में स्पष्ट किया गया; आधार और मारने का अर्थ नहीं वाली स्वतंत्र note expectation बनी है।",
+      "baselineCasePassed": true
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 752,
+      "identity": {
+        "ref": "65:5",
+        "word": 9
+      },
+      "before": {
+        "ref": "65:5",
+        "word": 9,
+        "base": "बुराइयों को ढककर माफ़ करे",
+        "context": "वह दूर कर देगा",
+        "noteContains": "बुरे कामों की माफ़ी"
+      },
+      "after": {
+        "ref": "65:5",
+        "word": 9,
+        "base": "बुराइयों को ढककर माफ़ करे",
+        "context": "अल्लाह दूर कर देगा",
+        "noteContains": "बुरे कामों की माफ़ी"
+      },
+      "rationale": "क्रिया के समझे कर्ता को स्पष्ट नाम देने से context बदलता है। माफ़ी वाला lexical आधार और explanatory note excerpt सुरक्षित हैं।",
+      "baselineCasePassed": true
+    }
+  ],
+  "verification": {
+    "postMigrationStaleCases": 0,
+    "compiledCurrentSourceCasesChecked": {
+      "deepReview": {
+        "literal": 54,
+        "reverse": 55,
+        "note": 46,
+        "full-text": 10,
+        "clause": 49,
+        "native-clause": 46
+      },
+      "focusedAuditPara28": {
+        "literal": 934,
+        "reverse": 835,
+        "note": 530
+      }
+    },
+    "baselineOriginalCasesFailed": 0,
+    "caseCountsOrderRefWordIdentitiesPreserved": true,
+    "scope": "Current source compiled in memory; integrating reviewer owns generated-publication and native verification."
+  }
+}

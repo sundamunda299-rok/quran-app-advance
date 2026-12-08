@@ -1408,7 +1408,8 @@ class JuzTwentySevenAndEightGate(JuzTwentyThreeAndFourGate):
 
     DEEP_AUDIT = ROOT / 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08'
     REVIEWED_ZERO_PARTS = {
-        ('62:3', 'उसे भेजा है, '): ([0, 'उसे भेजा है, ', 'Q:62:2:W:3'], 1, 8, '62:2', 'उसे भेजा है'),
+        ('62:3', 'उसे '): ([0, 'उसे ', 'Q:62:2:W:6'], 1, 8, '62:2', 'उसे'),
+        ('62:3', 'भेजा है, '): ([0, 'भेजा है, ', 'Q:62:2:W:3'], 1, 8, '62:2', 'भेजा है'),
         ('64:18', 'वह '): ([0, 'वह ', 'Q:64:17:W:10'], 1, 5, '64:17', 'वह'),
         ('66:4', 'तो बेहतर है, '): ([0, 'तो बेहतर है, '], 1, 7,
                                      'शर्त का परिणाम अरबी में छोड़ा गया है', 'तो बेहतर है'),
@@ -1454,7 +1455,7 @@ class JuzTwentySevenAndEightGate(JuzTwentyThreeAndFourGate):
                         with self.subTest(ref=row['ref'], missing_note=True), self.assertRaises(AssertionError):
                             self.assert_reviewed_owner_zero(row, dict(clause, note=''), part)
         self.assertEqual(seen, set(self.REVIEWED_ZERO_PARTS),
-                         'Exactly four earlier-word continuations and one explained neutral phrase')
+                         'Exactly five earlier-word continuation fragments and one explained neutral phrase')
 
     def test_final_reviewed_fixture_scope_and_counts(self):
         # Keep the recovered independent review cases in the release gate.

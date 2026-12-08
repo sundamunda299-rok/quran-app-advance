@@ -4859,10 +4859,10 @@ public class ReaderHitTest {
         verifyReviewedWordMeanings("juz-28-deep-review-2026-12-08", 28, 28);
     }
 
-    @Test public void paraTwentyEightContinuationsOpenFourExactEarlierWords() throws Exception {
+    @Test public void paraTwentyEightContinuationsOpenFiveExactEarlierWords() throws Exception {
         JSONArray cases = new JSONArray(Files.readString(REPO.resolve(
                 "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/continuation-cases.json")));
-        assertEquals("All four independently read Para 28 continuations remain", 4, cases.length());
+        assertEquals("All five independently read Para 28 continuation fragments remain", 5, cases.length());
         Set<String> actual = new java.util.HashSet<>();
         for (int index = 0; index < cases.length(); index++) {
             JSONObject oracle = cases.getJSONObject(index);
@@ -4870,9 +4870,22 @@ public class ReaderHitTest {
                     + "|" + oracle.getString("text").strip());
         }
         assertEquals("Each continued Hindi fragment keeps its real earlier Arabic word", Set.of(
-                "62:3|Q:62:2:W:3|उसे भेजा है", "64:18|Q:64:17:W:10|वह",
+                "62:3|Q:62:2:W:6|उसे", "62:3|Q:62:2:W:3|भेजा है",
+                "64:18|Q:64:17:W:10|वह",
                 "66:12|Q:66:11:W:3|मिसाल", "66:12|Q:66:11:W:1|दी"), actual);
         verifyReviewedContinuations("juz-28-deep-review-2026-12-08", 28, 28);
+    }
+
+    @Test public void paraTwentyEightFollowupSharedContributionsStayExactAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-28-followup-2026-12-08", 28, 28);
+    }
+
+    @Test public void paraTwentyEightFollowupHindiPrimaryOwnersStayExactAtBothWidths() throws Exception {
+        verifyReviewedReverseTargets("juz-28-followup-2026-12-08", 28, 28);
+    }
+
+    @Test public void paraTwentyEightFollowupWordCardsKeepTheirReviewedMeanings() throws Exception {
+        verifyReviewedWordMeanings("juz-28-followup-2026-12-08", 28, 28);
     }
 
     @Test public void paraTwentyEightSuppliedConsequentNeverSelectsANeighbor() throws Exception {
@@ -5279,6 +5292,11 @@ public class ReaderHitTest {
         // तुम/ने subword targets; six Bismillahs contribute 12 runs each.
         if (twentySeventhJuzOnly) assertEquals("5,687 body targets and six openings in Para 27",
                 5759, hindiTouches);
+        // Fresh Para 28 review: 5,729 locally owned body runs plus nine
+        // twelve-run Bismillahs. Six continued runs and three neutral runs
+        // have independent exact callback/no-op gesture checks.
+        if (twentyEighthJuzOnly) assertEquals("5,729 local body targets and nine openings in Para 28",
+                5837, hindiTouches);
         assertEquals(expectedAyahs, ayahCount);
         assertEquals(expectedBody, bodyCount);
         assertEquals(expectedOpening, openingCount);
@@ -5290,7 +5308,7 @@ public class ReaderHitTest {
         if (nineteenthJuzOnly || twentySecondJuzOnly || twentySeventhJuzOnly || twentyNinthJuzOnly || thirtiethJuzOnly) System.out.printf("All eligible Arabic targets also passed taps from a different selected word at %d px; one-word ayahs use a clear start only%n", width);
         if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly || twentiethJuzOnly || twentyFourthJuzOnly || twentyEighthJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
         if (twentyFourthJuzOnly) System.out.printf("All %,d Para 24 Hindi targets also passed fresh long presses in collapsed and expanded layouts at %d px%n", hindiTouches, width);
-        if (twentyEighthJuzOnly) System.out.printf("All %,d Para 28 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px; four continued fragments and the supplied consequence have separate independent gestures%n", hindiTouches, width);
+        if (twentyEighthJuzOnly) System.out.printf("All %,d Para 28 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px; five continued fragments and the supplied consequence have separate independent gestures%n", hindiTouches, width);
     }
 
     private void verifyParaThreeFourReverseCase(int surah, int number, int position,

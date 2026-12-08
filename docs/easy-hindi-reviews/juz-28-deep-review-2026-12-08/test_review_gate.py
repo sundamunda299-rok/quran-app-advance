@@ -40,15 +40,21 @@ class ParaTwentyEightGate(unittest.TestCase):
             V.verify_layers(layers, self.canonical)
 
     def test_coherently_rebuilt_continuation_cannot_open_another_earlier_word(self):
-        layers = copy.deepcopy(self.layers)
-        part = next(part for clause in layers['source']['62:3']['clauses']
-                    for part in clause['hindi'] if part == [0, 'उसे भेजा है, ', 'Q:62:2:W:3'])
-        part[2] = 'Q:62:2:W:4'
-        self.rebuild(layers, '62:3')
-        with self.assertRaisesRegex(ValueError, 'Unexpected continuation'):
-            V.verify_layers(layers, self.canonical)
-        with self.assertRaisesRegex(ValueError, 'Exact previous-ayah target differs: 62:3'):
-            V.verify_extra_cases(layers)
+        # The object pronoun must open rasulan, while the verb opens ba'atha.
+        # Both swaps remain well-formed previous-ayah references, so structural
+        # validation alone cannot establish the right Arabic contribution.
+        for fragment, correct, wrong in (('उसे ', 'Q:62:2:W:6', 'Q:62:2:W:3'),
+                                         ('भेजा है, ', 'Q:62:2:W:3', 'Q:62:2:W:6')):
+            with self.subTest(fragment=fragment):
+                layers = copy.deepcopy(self.layers)
+                part = next(part for clause in layers['source']['62:3']['clauses']
+                            for part in clause['hindi'] if part == [0, fragment, correct])
+                part[2] = wrong
+                self.rebuild(layers, '62:3')
+                with self.assertRaisesRegex(ValueError, 'Unexpected continuation'):
+                    V.verify_layers(layers, self.canonical)
+                with self.assertRaisesRegex(ValueError, 'Exact previous-ayah target differs: 62:3'):
+                    V.verify_extra_cases(layers)
 
     def test_neutral_consequent_keeps_no_owner_and_its_visible_explanation(self):
         case = V.load_json(V.HERE / 'neutral-cases.json')[0]

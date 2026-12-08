@@ -44,6 +44,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-28-followup-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-17-20-literal-cases.json'
       - 'app/src/main/assets/fatiha-hindi.json'
       - 'data/easy-hindi/**'
@@ -98,6 +99,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-28-followup-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-17-20-literal-cases.json'
       - 'app/src/main/assets/fatiha-hindi.json'
       - 'data/easy-hindi/**'
@@ -270,6 +272,8 @@ jobs:
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_preserve_main.py
+          python3 docs/easy-hindi-reviews/juz-28-followup-2026-12-08/verify_review.py
+          python3 docs/easy-hindi-reviews/juz-28-followup-2026-12-08/test_review_gate.py
           # The publication and historical review checks use the accepted Para 27 tree.
           (
             cd "$RUNNER_TEMP/accepted-para27"
