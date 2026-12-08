@@ -34,7 +34,7 @@ CONTINUATIONS = {
 NEUTRAL = {('66:4', 'तो बेहतर है')}
 NEUTRAL_EXPLANATIONS = ('शर्त का परिणाम अरबी में छोड़ा गया है',
                         'किसी पास के अरबी शब्द से नहीं')
-CASE_COUNTS = {'literal': 53, 'reverse': 51, 'note': 45, 'clause': 49,
+CASE_COUNTS = {'literal': 54, 'reverse': 55, 'note': 45, 'clause': 49,
                'continuation': 4, 'full-text': 10, 'neutral': 1}
 
 

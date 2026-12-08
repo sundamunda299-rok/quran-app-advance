@@ -30,8 +30,8 @@ and real MotionEvent dispatch, not a physical-device run.
 
 ## Changes
 
-**96 authored ayah rows changed, including 10 complete Hindi paragraphs and
-163 effective word cards.** These counts include clearer notes, contextual
+**97 authored ayah rows changed, including 14 complete Hindi paragraphs and
+169 effective word cards.** These counts include clearer notes, contextual
 glosses, shared grammar and clause corrections; they do not mean 96 mistranslated
 ayahs or 163 independent mistranslations. Canonical Arabic and archived
 translations remain unchanged. No production Java reader behavior was changed.
@@ -40,6 +40,7 @@ translations remain unchanged. No production Java reader behavior was changed.
 | --- | --- |
 | Contextual meanings | Distinguish relative/negative मा, statement/prohibition ला, conjunction prefixes and context-specific prepositions. Preserve separate literal and contextual meanings. |
 | Natural Hindi | 59:1 and 66:2 use बड़ी समझ वाला; 60:1 fixes subject order; 60:2 uses हाथों; 61:13 uses जल्द आने वाली जीत; 63:3/64:6 restore a natural copula; 64:13/64:18/66:12 complete clearer sentences. |
+| Final wording check | 58:2 names the wives in the negative statement. 59:8 distinguishes being expelled from having to leave possessions behind. 65:11 says अच्छी रोज़ी दी है. 66:5 names the Prophet as the subject of the conditional verb. |
 | Shared postpositions | 61:9 के साथ; 61:11 पर and से; 64:8 पर across all three coordinated objects; 65:2 पर; 66:12 को. Forward highlights include genuine shared grammar, with one precise reverse primary. |
 | Reciprocal expression | 65:6 आपस में belongs to both the consultation verb and बैनकुम; neighboring भले तरीके से stays separate. |
 | Clause scope | Vocatives remain attached to their instructions; prayers and quotations remain coherent; 60:12 keeps the pledge condition with its response; 65:12 keeps the purpose clause with its governing statement; 66:10 keeps betrayal with its consequence. |
@@ -62,22 +63,22 @@ and pin state, open no word details and trigger no continuation callback.
 
 ### Word and Hindi coverage
 
-The live body data contains **2,618 singleton Arabic links** and **5,733 Hindi
-lexical targets**: **5,724 local**, **six in the four exact continuation
-fragments**, and **three in the explained neutral phrase**. There are **201
+The live body data contains **2,618 singleton Arabic links** and **5,736 Hindi
+lexical targets**: **5,727 local**, **six in the four exact continuation
+fragments**, and **three in the explained neutral phrase**. There are **200
 shared Hindi spans**. Punctuation is not counted as a lexical target.
 
 Nine Bismillah openings add **36 Arabic positions and 108 local Hindi targets**.
 The complete native Para 28 traversal therefore visits **2,654 Arabic positions
-and 5,832 local Hindi targets at each width**. Continuations and the neutral
+and 5,835 local Hindi targets at each width**. Continuations and the neutral
 phrase have separate independent gesture tests.
 
 ## Independent expectations and retained coverage
 
 | Fixture | Cases |
 | --- | ---: |
-| `literal-cases.json` | 53 |
-| `reverse-cases.json` | 51 |
+| `literal-cases.json` | 54 |
+| `reverse-cases.json` | 55 |
 | `note-cases.json` | 45 |
 | `clause-cases.json` | 49 |
 | `continuation-cases.json` | 4 |
@@ -87,8 +88,8 @@ phrase have separate independent gesture tests.
 
 The inherited Para 27–28 fixtures retain **all 1,784 literal, 1,421 reverse and
 941 note cases**. Their Para 28 subset contains 934 literal, 835 reverse and 530
-note cases. `fixture-adjustments.json` records all **37** independently reviewed
-replacements: 19 literal, nine reverse and nine note cases, with old/new values
+note cases. `fixture-adjustments.json` records all **46** independently reviewed
+replacements: 23 literal, 13 reverse and 10 note cases, with old/new values
 and reasons. Expected values were not blindly regenerated from current output.
 
 There is one necessary reverse identity migration at **64:13**, case index
@@ -115,8 +116,10 @@ through scoped helpers to check:
   displayed note, while preserving full Hindi paragraph order.
 - Four precise previous-ayah callbacks and the single neutral exception.
 
-The local focused runs passed **all six new methods and the complete Para 27–28
-traversal**, with zero failures, errors or skips and unchanged captured inputs.
+The recorded local focused runs passed **all six new methods and the complete
+Para 27–28 traversal**, with zero failures, errors or skips and unchanged captured
+inputs. Those receipts precede the four final wording edits and record 5,832
+local Hindi targets per width for Para 28.
 They exercised **1,040 clause
 boundary taps, 280 visible-note checks, 48 continuation gestures and 36 neutral
 gestures**, as well as the independent literal, reverse and word-card cases at
