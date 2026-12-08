@@ -1,0 +1,84 @@
+{
+  "reviewer": "/root/independent_para15_review",
+  "assessment": "approved",
+  "recordedUtc": "2026-12-08T04:25:45.155171+00:00",
+  "scope": "Test-process isolation and exact-preservation review. Approves complete29-phase rerun once running35-control suite passes and inputs freeze. Does not authorize an early Android build.",
+  "originalControlCasesPreserved": 11,
+  "additionalDataOnlyIdentityRejections": 6,
+  "actualObservedChecks": 17,
+  "dataOnlyPhase": {
+    "scopeOverlayPresent": false,
+    "realFunctionSavedAndInvoked": true,
+    "assertsExactMutatedDataPath": true,
+    "observedRejections": [
+      {
+        "case": "generated-only wrong genitive owner - live publication identity",
+        "result": "REJECTED_AS_EXPECTED",
+        "message": "Preserved upstream/review input changed: app/src/main/assets/easy-hindi/002.json"
+      },
+      {
+        "case": "authored second prohibition assigned to the positive verb - live publication identity",
+        "result": "REJECTED_AS_EXPECTED",
+        "message": "Preserved upstream/review input changed: source-vault/easy-hindi/surah-002.json"
+      },
+      {
+        "case": "stale disagreement card - live publication identity",
+        "result": "REJECTED_AS_EXPECTED",
+        "message": "Preserved upstream/review input changed: data/easy-hindi/002.json"
+      },
+      {
+        "case": "out-of-range authored drift - live publication identity",
+        "result": "REJECTED_AS_EXPECTED",
+        "message": "Preserved upstream/review input changed: source-vault/easy-hindi/surah-002.json"
+      },
+      {
+        "case": "out-of-range shipped drift - live publication identity",
+        "result": "REJECTED_AS_EXPECTED",
+        "message": "Preserved upstream/review input changed: app/src/main/assets/easy-hindi/002.json"
+      },
+      {
+        "case": "out-of-range expanded drift - live publication identity",
+        "result": "REJECTED_AS_EXPECTED",
+        "message": "Preserved upstream/review input changed: data/easy-hindi/002.json"
+      }
+    ]
+  },
+  "semanticPhase": {
+    "allOriginalMutationStatementsAndExpectedErrorStringsUnchanged": true,
+    "refreshesOnlyPrivateScopeDigests": true,
+    "usesPreviouslyAuthenticatedSuccessorResultInPrivateTestProcess": true,
+    "productionVerifierUnchanged": true,
+    "productionValidatorUnchanged": true,
+    "nativeJavaUnchanged": true,
+    "productionDataUnchanged": true
+  },
+  "newAdapterGuard": {
+    "allFiveOriginalSnapshotsIndependentlyMatchGit": true,
+    "exactFourEditsOnly": true,
+    "privateRepinningCannotWeakenOriginalAssertionOrRemoveLiveCheck": true,
+    "newAdversariesRead": 2
+  },
+  "priorPublicationPreservation": {
+    "comparedToCommit": "a7d51602d42100de0fb0faa2c7c963959a2bf6c0",
+    "original46ArchiveEntriesUnchanged": true,
+    "original46TransitionEntriesUnchanged": true,
+    "all621PreservedHashesUnchanged": true,
+    "nativeMethodListsUnchanged": true,
+    "onlyAddedPath": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py"
+  },
+  "actualPara2Report": {
+    "path": "/workspace/scratch/749105721ee8/para2-test-isolation-controls/para2-report.json",
+    "sha256": "47e81653f3b04a7c3c17436318f2b22f44a28f92554928b1b92d04bdabc0e4b8",
+    "executedBy": "/root/audit_integration",
+    "independentlyRead": true
+  },
+  "fileSha256": {
+    "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py": "2b26ffe55a4cdd9c4b4b11843445d1d8c1a71ce78c7e057e3fd43b7095e8ddcb",
+    "tools/para15_rereview_integration.py": "ddc7f8794455e690805f35d32788f7f6a167cd43d974d8ca0a2aafbf6f0b73b1",
+    "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/test_concurrent_publication.py": "3b4eb640f065df373c0461e623d0e9f2c2728478307278338852589618f0c247",
+    "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/concurrent-publications.json.gz": "19db991764098bc02b276e0eccb552ad981694fe8466825f96c0728d4b57e46d",
+    "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/integration-publication.json": "efe9f21a3166bbb03df25fc4d802281ca9bee87df1a3738c441851e057f2551b"
+  },
+  "noRepositoryWritesByReviewer": true,
+  "remainingConcreteConcerns": []
+}

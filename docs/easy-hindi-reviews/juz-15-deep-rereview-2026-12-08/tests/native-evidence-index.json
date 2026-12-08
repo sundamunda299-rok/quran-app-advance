@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "recordedUtc": "2026-12-08T04:34:48.968188+00:00",
+  "sourceDirectory": "/workspace/scratch/749105721ee8",
+  "reportPathsRelativeTo": "the Para 15 deep rereview directory containing tests/",
+  "scopeNote": "The completed full 173-method run and the subsequent focused 19-method run are separate generations. The focused run does not represent a second complete 173-method execution on the final harness.",
+  "environment": {
+    "runner": "Robolectric 4.16.1",
+    "androidApi": 35,
+    "graphicsMode": "NATIVE",
+    "widthsPx": [
+      360,
+      510
+    ],
+    "layouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "execution": "fresh JVM per bounded Maven batch; zero failure reruns",
+    "physicalDeviceOrEmulator": false,
+    "metadata": {
+      "source": "native-merged-final-environment.json",
+      "sha256": "c89807d1aa5bf541ee7f9028451336725aa127bbc24efa058dd131becd2a2e96",
+      "bytes": 2004,
+      "reportPath": "tests/pre-latest-main-native/environment.json"
+    }
+  },
+  "generations": [
+    {
+      "generation": "pre-latest-main-full-173",
+      "coverage": "complete suite for this frozen generation",
+      "fullSuiteExecuted": true,
+      "fullSuiteMethodCount": 173,
+      "methodCount": 173,
+      "batchCount": 48,
+      "status": "passed",
+      "counts": {
+        "tests": 173,
+        "passed": 173,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactCoverageForDeclaredScope": true,
+      "inputFileCount": 255,
+      "inputsUnchanged": true,
+      "inputChangesDuringRun": [],
+      "startedUtc": "2026-12-08T03:30:37.025846+00:00",
+      "finishedUtc": "2026-12-08T03:59:50.963250+00:00",
+      "wallSeconds": 1753.937,
+      "integratedUpstream": "ae1e0f0353ec198cfe7c187e5ac1bcc74e98a217",
+      "readerHarnessSha256": "87bcb5ce2ea01785f4bee6763cb9b8f5a38b5d3522531f1ba51febe96e00ef76",
+      "artifacts": {
+        "results": {
+          "source": "native-merged-final-results/results.json",
+          "sha256": "6dc3428038455b2faab19f66e1ff22340a3f932271453558584f816840407b7d",
+          "bytes": 55677,
+          "reportPath": "tests/pre-latest-main-native/results.json"
+        },
+        "inputs": {
+          "source": "native-merged-final-results/inputs.json",
+          "sha256": "60b7b568985cf4d93f3973720d1bf680eccf6c3ae4590de7c14cd0e77d7a410c",
+          "bytes": 66444,
+          "reportPath": "tests/pre-latest-main-native/inputs.json"
+        },
+        "invocation": {
+          "source": "native-merged-final-invocation.json",
+          "sha256": "fecf8219fd9a7a3281ef8c7ad5aa75c9d3c733eec97ece4591835402187a4e00",
+          "bytes": 1027,
+          "reportPath": "tests/pre-latest-main-native/invocation.json"
+        },
+        "batchArchive": {
+          "source": "native-merged-final-batches.tar.gz",
+          "sha256": "a9eae0a1d774f3a6af4ddc66095773c123cd58a7c543f1dcf8e4dc9c12856aba",
+          "bytes": 29160,
+          "reportPath": "tests/pre-latest-main-native/batches.tar.gz"
+        },
+        "batchManifest": {
+          "source": "native-merged-final-batches-manifest.json",
+          "sha256": "c70c229ad252848557724a6621a411570e08b759eb59fdaa05175d34ad033ae9",
+          "bytes": 31323,
+          "reportPath": "tests/pre-latest-main-native/batches-manifest.json"
+        }
+      },
+      "archiveVerification": {
+        "allMemberNamesAndSizesAndSha256Match": true,
+        "memberFileCount": 192,
+        "deterministicEncoding": {
+          "sortedPaths": true,
+          "gzipMtime": 0,
+          "tarMtime": 0,
+          "tarUid": 0,
+          "tarGid": 0,
+          "tarMode": "0644",
+          "reencodingMatched": true
+        }
+      },
+      "commitIdentityNote": "The raw full-run receipt recorded integrated upstream and all file hashes, not a git HEAD. This evidence precedes the later published Para 14 and Para 17 integration."
+    },
+    {
+      "generation": "post-para14-and-para17-focused-19",
+      "coverage": "selected post-upstream impact and Para 15 integration guards",
+      "fullSuiteExecuted": false,
+      "fullSuiteMethodCount": 173,
+      "methodCount": 19,
+      "batchCount": 14,
+      "status": "passed",
+      "counts": {
+        "tests": 19,
+        "passed": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactCoverageForDeclaredScope": true,
+      "inputFileCount": 255,
+      "inputsUnchanged": true,
+      "inputChangesDuringRun": [],
+      "startedUtc": "2026-12-08T04:16:27.405135+00:00",
+      "finishedUtc": "2026-12-08T04:21:57.299160+00:00",
+      "wallSeconds": 329.893,
+      "integratedUpstream": "7c424a436025a85fb3f4b3a94ca7425663fa7b84",
+      "readerHarnessSha256": "4db49563c048e97e9116fe872417707d6fbe4181583e8cd430a21ffd851ab473",
+      "artifacts": {
+        "results": {
+          "source": "native-post-upstream-results/results.json",
+          "sha256": "d25965fe0cb2fede6f2940836d35057606dc9b3f5e77ddf969091a5ccc663490",
+          "bytes": 22307,
+          "reportPath": "tests/final-local/native/results.json"
+        },
+        "inputs": {
+          "source": "native-post-upstream-results/inputs.json",
+          "sha256": "fb8e414d3add560c9b946ac8541361c0e63de614a2a418ea355034120197052b",
+          "bytes": 66934,
+          "reportPath": "tests/final-local/native/inputs.json"
+        },
+        "invocation": {
+          "source": "native-post-upstream-invocation.json",
+          "sha256": "95fbc2c1edd5bb223104f8dc1a2f74c086bbe684f7ca6a6577a67bfd6ae50a4e",
+          "bytes": 1165,
+          "reportPath": "tests/final-local/native/invocation.json"
+        },
+        "batchArchive": {
+          "source": "native-post-upstream-batches.tar.gz",
+          "sha256": "21e20ed4dea52ef2a24b46ccbbd17510c90ad64bccf486028cc92f93375e4ceb",
+          "bytes": 9681,
+          "reportPath": "tests/final-local/native/batches.tar.gz"
+        },
+        "batchManifest": {
+          "source": "native-post-upstream-batches-manifest.json",
+          "sha256": "da562c413ea235a4b88fdf0151af67629d2ae28e3ea35054578f108b97e06af2",
+          "bytes": 9844,
+          "reportPath": "tests/final-local/native/batches-manifest.json"
+        },
+        "selectionPlan": {
+          "source": "native-post-upstream-plan.json",
+          "sha256": "5a8d01ac9ff9db09c2b76a25cd02583a772824a0fc11b4479352fc80b2a519cd",
+          "bytes": 4689,
+          "reportPath": "tests/final-local/native/plan.json"
+        },
+        "selectionReview": {
+          "source": "native-upstream14-integration/focused-plan-review.json",
+          "sha256": "4c5e178666b0b7f22a3c329ac018d6170c1f8c0cb1420ef6564b39a771612753",
+          "bytes": 1646
+        },
+        "mergedHarnessReview": {
+          "source": "native-upstream14-integration/independent-review.json",
+          "sha256": "b0f4f16f3a6e9d33e0eee1395f8490549aa94ee1dc6e66e88d515f7d75564c9f",
+          "bytes": 1354
+        }
+      },
+      "archiveVerification": {
+        "allMemberNamesAndSizesAndSha256Match": true,
+        "memberFileCount": 56,
+        "deterministicEncoding": {
+          "sortedPaths": true,
+          "gzipMtime": 0,
+          "tarMtime": 0,
+          "tarUid": 0,
+          "tarGid": 0,
+          "tarMode": "0644",
+          "reencodingMatched": true
+        }
+      },
+      "testedCommit": "a7d51602d42100de0fb0faa2c7c963959a2bf6c0",
+      "testedTree": "59930e3f375c867f8eb93aa8ea725345c8dc1b81",
+      "selectedMethods": [
+        "juzFifteenAndSixteenSelectPreciseHindiPhrases",
+        "juzFiveRoutingKeepsNeighboringRangesUnchanged",
+        "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+        "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas",
+        "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+        "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+        "paraFifteenDeepReviewIndependentReverseTargetsAtBothWidths",
+        "paraFifteenDeepReviewIndividualMeaningsAndNotesAtBothWidths",
+        "paraFifteenDeepReviewLiteralSelectionsAtBothWidths",
+        "paraFifteenDeepReviewSourceCompletionsKeepExactActions",
+        "paraFourteenSeparatesParticlesAndPredicates",
+        "productionTapAndLinkedSpansForEveryJuzTenToTwentyBodyAndOpeningWord",
+        "productionTapsForEveryJuzEighteenWord",
+        "productionTapsForEveryJuzFifteenAndSixteenWord",
+        "productionTapsForEveryJuzSeventeenWord",
+        "productionTapsForEveryJuzThirteenAndFourteenWord",
+        "regressionTapsForJuzSeventeenThroughTwenty",
+        "reviewedBaseMeaningsAndOriginalNotesStayVisible",
+        "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings"
+      ],
+      "changedInputsSinceCompleteRun": [
+        "app/src/main/assets/easy-hindi/015.json",
+        "app/src/main/assets/easy-hindi/016.json",
+        "app/src/main/assets/easy-hindi/021.json",
+        "app/src/main/assets/easy-hindi/022.json",
+        "app/src/main/assets/easy-hindi/manifest.json",
+        "docs/easy-hindi-reviews/juz-17-20-literal-cases.json",
+        "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java"
+      ]
+    }
+  ],
+  "generationComparison": {
+    "sameInputPathSet": true,
+    "inputFileCount": 255,
+    "changedInputCount": 7,
+    "changedInputs": [
+      "app/src/main/assets/easy-hindi/015.json",
+      "app/src/main/assets/easy-hindi/016.json",
+      "app/src/main/assets/easy-hindi/021.json",
+      "app/src/main/assets/easy-hindi/022.json",
+      "app/src/main/assets/easy-hindi/manifest.json",
+      "docs/easy-hindi-reviews/juz-17-20-literal-cases.json",
+      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java"
+    ],
+    "para15RuntimeAssetsAndFiveIndependentFixturesUnchanged": true,
+    "selectedMethodNamesSubsetOfPreserved173": true
+  },
+  "runnerControls": {
+    "status": "passed",
+    "tests": 21,
+    "receipt": {
+      "source": "native-runner-controls-final/receipt.json",
+      "sha256": "8d2acc7db4c14b61d8252a940fe914b7b19d12e51d77ff3cab2c98479578c9c2",
+      "bytes": 845,
+      "reportPath": "tests/native-runner-controls/receipt.json"
+    },
+    "generationNote": "The control receipt was executed during the complete-run generation; its runner and control source hashes are recorded in that receipt."
+  },
+  "finalRootParity": {
+    "status": "passed",
+    "receiptFile": "native-final-root-parity.json",
+    "receiptSha256": "586235afec8c70876a4d4859c8452c4aa3acc12a7e9c31d4bc5dedb855f7b756",
+    "rootCommit": "f5fc9db06dbf396318e4dc66fa00f4806fa750a2",
+    "rootTree": "97b45490a70f10b0eef627a449fb2e1554cb149f",
+    "testedCommit": "a7d51602d42100de0fb0faa2c7c963959a2bf6c0",
+    "inputFileCount": 255,
+    "exactPathAndHashParity": true,
+    "rootInputsUnchangedDuringComparison": true,
+    "missingPaths": [],
+    "extraPaths": [],
+    "changedPaths": [],
+    "canonicalInputMapSha256": "2a668e7fe0827ea6dd88aa7972b9d6fca18e19335445a08efc28520360e4632b"
+  },
+  "finalizedUtc": "2026-12-08T04:35:47.362029+00:00"
+}

@@ -1,6 +1,6 @@
 # Para 15: complete independent word rereview
 
-Date: 2026-12-08. Hindi edition: 1.3.52.
+Date: 2026-12-08. Reviewed Para 15 reading edition: 1.3.52. Final combined Hindi delivery edition: **1.3.54**.
 
 This rereview covers **17:1–111 and 18:1–74: 185 ayahs, 2,684 body Arabic words and eight opening Bismillah word occurrences**. Two AI reviewers each read the entire range, including every Arabic word, the complete Hindi paragraph, individual base/context meanings, teacher notes and Hindi ownership. All 99 changed authored rows received a final correction reread. The remaining 86 rows preserve their reviewed baseline identities.
 
@@ -74,19 +74,47 @@ The source contains 284 authored clauses. The deterministic reading layout refin
 
 The native harness uses production Android text, layout, highlight, pin and selection code, real `MotionEvent` tap/hold events and Robolectric's Android API 35 runtime at **360 px and 510 px**. Both collapsed and expanded Hindi layouts are exercised. Arabic selections are checked from a clear state and from a different selected word. Hindi targets require a fresh callback and exact primary word, not a stale selection left over from an earlier tap. This is native Android simulation, not an AVD or physical-device claim.
 
-## Publication and verification status
+## Publication and verification
 
-The Para 15 publication gate authenticates its predecessor bytes and exact reviewed successor, preserves canonical Arabic/word identities and rejects unauthorized changes outside the reviewed range. Historical review receipts and semantic checks remain active. The new gates are present in the offline CI workflow.
+The Para 15 publication gate authenticates its predecessor bytes and exact reviewed successor, preserves canonical Arabic/word identities and rejects unauthorized changes outside the reviewed range. Historical review receipts and semantic checks remain active. The new gates are part of the offline CI workflow.
 
-During final verification, main advanced to the separately published Para 16 review in PR #151 (`ae1e0f0353ec198cfe7c187e5ac1bcc74e98a217`). The combined version preserves that publication's exact Surah 18:75–110 and Surah 19–20 rows in all three data layers. The first 74 rows of Surah 18 and all of Surah 17 remain the exact Para 15 rereview. Both siblings' semantic gates remain active.
+### Preserve the independently published neighboring reviews
 
-The published Para 15 checkpoint is `a10e80ee24340dca8bae116825117b30b2a5b168`, with tree `7e3a326cdf37211b8c53bfc70e9d61b5dd78618d` and sole parent `0fbb5720d13e34e6971e7b9830facc9f908377b1`. This is byte-identical to the local `75540600` checkpoint; GitHub assigned different commit metadata. Both checkpoint identities and the parent/tree equivalence were verified from GitHub and the fetched Git object.
+While this rereview was being verified, main incorporated Para 16 in PR #151 (`ae1e0f0353ec198cfe7c187e5ac1bcc74e98a217`), Para 17 in PR #153 (`74f9135e608088e5083c45640a0d89f04fc62560`), and Para 14 in PR #154 (`7c424a436025a85fb3f4b3a94ca7425663fa7b84`). The final source, expanded export and packaged runtime preserve each exact published row from those reviews. Surah 18 is combined at the exact 18:74/75 boundary. All six Para 15 data files remain byte-identical to the earlier combined Para 15/16 checkpoint; no Para 15 meaning was silently changed during this integration.
 
-`concurrent-publications.json.gz` and `integration-publication.json` bind the exact sibling union, 31 integration paths and 633 preserved inputs. The original Para 15 publication receipt and both original reading receipts remain unchanged. Their complete-Surah-18 file hashes describe the actual pre-integration reading snapshot; per-ayah hashes authenticate the reviewed first 74 rows, and the integration proof authenticates the separately published remainder.
+The original published Para 15 checkpoint is `a10e80ee24340dca8bae116825117b30b2a5b168`, with tree `7e3a326cdf37211b8c53bfc70e9d61b5dd78618d` and sole parent `0fbb5720d13e34e6971e7b9830facc9f908377b1`. Its tree is identical to local reading checkpoint `75540600e074dc210216ed983e77d01bcdb68773`; GitHub assigned different commit metadata. The subsequent combined Para 15/16 checkpoint is `7dca9b12140301a0a38a7bfe92ac44950de6b2d8`, with tree `eff7e30e778c4d2390b6d94aeac98f4299687c6c`. Local/public commit mappings, exact tree equality and fetched parent identities are retained in the verification evidence.
 
-The native harness contains all 165 earlier tests and both independent sets of four new tests, for 173 methods. The integration gate also compares all 232 test/helper declarations: 231 bodies are exact inherited sibling bodies, and the single merged traversal helper has an independently reviewed exact hash. Baseline imports, fields and the API 35/NATIVE configuration are preserved. All 25 integration adversaries pass, including repinned weakened assertions, skipped 510 px traversal, changed API level, wrong boundary rows and altered reading receipts.
+`concurrent-publications.json.gz` and `integration-publication.json` authenticate **47 integration paths, 621 preserved inputs and 235 archived versions**, including the five exact baseline/publication versions of each integration path. The archive contains 24 content files for Surahs 15–22 across the three data layers. The original Para 15 publication receipt, scopes and both original reading receipts remain unchanged. Their complete-Surah-18 file hashes describe the actual pre-integration reading snapshot; per-ayah hashes authenticate the reviewed first 74 rows, and the integration proof authenticates the separately published remainder. The reading-edition stamps are not rewritten as delivery-edition stamps.
 
-The first full native run was explicitly interrupted for the Para 16 integration and is not counted as a completed pass. The fresh combined full-reader run and complete CI data-gate sequence are being finalized. Final results are recorded with their actual commands, timestamps and tested file hashes; the earlier interrupted run and pre-integration build are excluded.
+The final native harness retains all 165 earlier tests, four published Para 16 tests and four new Para 15 tests: **173 methods**. Its **234 test/helper declarations** consist of 228 exact prior combined bodies, five exact published Para 14 imports and one independently reviewed merged traversal helper. Baseline imports, fields and the API 35/NATIVE configuration are preserved. All **35 integration adversaries** pass, including repinned weakened assertions, skipped 510 px traversal, changed API level, incorrect boundary rows and altered reading receipts. The Hindi validation suite preserves all prior assertions and now has **103 passing tests**.
+
+The final local data and Android runs used commit `f5fc9db06dbf396318e4dc66fa00f4806fa750a2`, tree `97b45490a70f10b0eef627a449fb2e1554cb149f`. Its equivalent public code commit is `3f93ab494b6d237dbb67bd26655d78e3b5947887`. The affected native run used the preceding integration commit `a7d51602d42100de0fb0faa2c7c963959a2bf6c0`; all 255 native inputs were subsequently verified against the final root after the test-only repair and all Android builds.
+
+### A failed historical test was repaired without relaxing its checks
+
+The first complete final data run stopped at phase 20. A Para 2 negative test deliberately corrupted a private input to test a particular semantic rejection, but the newly mandatory publication-identity check correctly rejected the corrupted bytes earlier. The failure was an exact expected-message mismatch, not a failed current Quran data check. The run's unchanged-input snapshot was retained, and its failed result is not counted as a pass.
+
+The test-only repair preserves all 11 original cases, including the six exact semantic rejection messages. It first authenticates the live publication, adds six direct tests proving that the real publication gate rejects the six exact corrupted file paths, and then runs the original semantic cases with a narrowly isolated, already authenticated identity view inside the test process. All **17 cases** pass. The production verifier, content, Android reader and native test harness are unchanged by this repair. The integration proof also reconstructs this exact test adaptation from the archived original, so merely repinning a weakened test is rejected.
+
+### Results and evidence boundaries
+
+| Verification stage | Result | Evidence |
+|---|---|---|
+| Complete local reader suite before the later Para 14/17 publications | **173/173 methods, 48/48 batches; zero failures, errors or skips** | [Complete run](tests/pre-latest-main-native/results.json); API 35 native graphics, both widths, 255 unchanged inputs |
+| Final affected native suite after integrating published Para 14/17 | **19/19 methods, 14/14 batches; zero failures, errors or skips** | [Focused run](tests/final-local/native/results.json); explicitly records `fullSuiteExecuted: false`; [all 255 inputs match the final root](tests/final-local/native/root-input-parity.json) |
+| Complete final CI Python sequence | **29/29 phases pass; all 2,047 inputs unchanged** | [All 29 phases](tests/final-local/data/results.json), commands, durations and log digests |
+| Debug APK, release APK, release AAB and lint | **4/4 phases pass** with separate offline Gradle JVMs | [Four fresh Gradle phases](tests/final-local/android/summary.json) |
+| Packaged content | **411/411 direct byte comparisons pass**: all 137 assets in each of three artifacts | [Exhaustive artifact comparison](tests/final-local/android/final-packaged-asset-parity.json) |
+| Native runner controls | **21/21 pass** | [Runner receipt](tests/native-runner-controls/receipt.json) |
+| Final complete GitHub verification | The published PR's `reader-taps` and `verify` jobs rerun the complete suite on the final submitted tree | Their authoritative status and run links are recorded in the PR; this pre-publication evidence does not prefill a future CI result |
+
+The first native attempt was interrupted for the Para 16 integration and is not counted as a completed pass. The later complete 173-method local run is a successful, distinct run. Its bytes predate the final Para 14/17 integration; the final 19-method local run covers every affected method and the Para 15 union guards, and is not represented as a second complete local suite. The final PR requires the complete 173-method CI run as well.
+
+Within Para 15, the complete traversal covers all **185 ayahs, 2,684 body Arabic words, eight opening words and 5,744 local Hindi targets per width/layout**. Both Hindi layouts at both widths, each with a fresh tap and hold, yield **45,952 local Hindi gestures**. Neutral supplied regions and the exact earlier-ayah continuation actions are checked separately. The independently authored fixtures ensure these checks do not merely reproduce the current generated output.
+
+Lint passes with **zero errors**. Core has no reported issues. App debug and release report the same **45 existing warnings**: 38 `DrawAllocation`, three `ViewConstructor`, two `UsableSpace`, one `InlinedApi` and one `DataExtractionRules`. All nine reported source files are byte-identical to the review baseline. No suppression or unrelated Java/manifest modification was used to obtain the passing result. The [lint summary](tests/final-local/android/lint-report-summary.json) records the original report hashes and the unchanged-file proof.
+
+The local 29-phase data run used verified pinned dependencies and retained its actual network-namespace setting. GitHub CI repeats the evidence rebuild inside a fresh network namespace with external networking disabled. Final logs preserve their real execution commits, command lines, timestamps, input hashes and artifact hashes. The [evidence inventory](tests/evidence-inventory.json) authenticates copied receipts against their original output files. No pre-integration APK/AAB is represented as a final artifact, and no AVD or physical-device run is claimed.
 
 ## Reference material
 

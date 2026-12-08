@@ -1,0 +1,253 @@
+{
+  "status": "passed",
+  "scope": "only the selected 19-method post-upstream impact and Para 15 guard run",
+  "fullSuiteExecuted": false,
+  "generation": {
+    "integratedUpstream": "7c424a436025a85fb3f4b3a94ca7425663fa7b84",
+    "readerHarnessSha256": "4db49563c048e97e9116fe872417707d6fbe4181583e8cd430a21ffd851ab473",
+    "inputIdentity": "exact before/after SHA256 maps in inputs.json"
+  },
+  "batchCount": 14,
+  "methodCount": 19,
+  "fileCount": 56,
+  "archive": "native-post-upstream-batches.tar.gz",
+  "bytes": 9681,
+  "sha256": "21e20ed4dea52ef2a24b46ccbbd17510c90ad64bccf486028cc92f93375e4ceb",
+  "deterministic": {
+    "sortedPaths": true,
+    "gzipMtime": 0,
+    "tarMtime": 0,
+    "tarUid": 0,
+    "tarGid": 0,
+    "tarMode": "0644",
+    "reencodingMatched": true
+  },
+  "resultsSha256": "d25965fe0cb2fede6f2940836d35057606dc9b3f5e77ddf969091a5ccc663490",
+  "inputsSha256": "fb8e414d3add560c9b946ac8541361c0e63de614a2a418ea355034120197052b",
+  "files": {
+    "batch-001/maven.log": {
+      "bytes": 3209,
+      "sha256": "735873f6d9584458dae8d98c5fe3cbd298af0a09cae51b1989afd7e254940b94"
+    },
+    "batch-001/receipt.json": {
+      "bytes": 997,
+      "sha256": "d0506f27a3f65ba947d20cfc8488e243ae82cbe42a0c65cab6253584f6a76bf6"
+    },
+    "batch-001/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 14426,
+      "sha256": "950cc8a8ae732de0a832d7d0e21bd1f5a5c09253dfaa2b0a8ca9abf57717ef65"
+    },
+    "batch-001/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "14a9498b6a479515c425aefee9b170ad690f8b1514b8244cffac6e18255337c3"
+    },
+    "batch-002/maven.log": {
+      "bytes": 3037,
+      "sha256": "32a57cc1e97676050a8d834bffbc64ade6ef441652c9be0b8866322d950ee5f9"
+    },
+    "batch-002/receipt.json": {
+      "bytes": 994,
+      "sha256": "2fbf4ba0a1eb2691ee64cd250209513ec80c0269911c7acf29efebf468b0000f"
+    },
+    "batch-002/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 14211,
+      "sha256": "2e7dafec5bc9f3c27592343a9d573f6aa1e78397b8f0e0d2438776d408d2067e"
+    },
+    "batch-002/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "c108f5852488349cddd8f6cb18f3f99559c8ddc4fd299fb2483edaf63ef654d8"
+    },
+    "batch-003/maven.log": {
+      "bytes": 3456,
+      "sha256": "615842c778e676f7f40cdefdb9023503c9e8e4414b17a2d4cc3ff106411bdeb7"
+    },
+    "batch-003/receipt.json": {
+      "bytes": 1298,
+      "sha256": "b9666776e1f7011b946b9e4a931b86993923636bb5c77e3ee8e70b5764f0cf78"
+    },
+    "batch-003/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 14906,
+      "sha256": "ccfc7b05fd817a4460f58bcd2923b850917b6364c07a0f98324a017e5334b265"
+    },
+    "batch-003/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "c039eb336cccf630f4f398a4c46107ccc4f77b9020ea85aeb11ea6436e236f6c"
+    },
+    "batch-004/maven.log": {
+      "bytes": 3151,
+      "sha256": "d38b70f9c3d94530aa1cb4a83e39f231e2b4933c3dd268dfe8de1194f96eac8d"
+    },
+    "batch-004/receipt.json": {
+      "bytes": 1269,
+      "sha256": "0d8d6640d9586d4cd8db1b2eb2b2ed0a92ab21ab9cb524507f9ce768dca1aa98"
+    },
+    "batch-004/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 14624,
+      "sha256": "3d2b452c286b44d501b287a23d4280dd31f5169969dfe30f2a233a9d1b5d0160"
+    },
+    "batch-004/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "a7d1cb8780474458b7bf8df86e6e6761a936c86c380c4b0e59267d88c07a8bb5"
+    },
+    "batch-005/maven.log": {
+      "bytes": 3485,
+      "sha256": "b02cab67cca54555cffa2ce255a4ac239145eb2d0614071d8b4b6f77229cb72f"
+    },
+    "batch-005/receipt.json": {
+      "bytes": 1304,
+      "sha256": "9e0324a752663b986a3bea8b0b9242ec6cca8a0e3b73f598c3cf2e8ada7fd936"
+    },
+    "batch-005/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 14980,
+      "sha256": "d5c0e390dd82024bc664d35cff84a948f5538c918bd2bcec3df11db384a60e6d"
+    },
+    "batch-005/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "9ad57b762f1870a3603056b40110b28e8ba04df0953e91ae16f06c458ffb7cc2"
+    },
+    "batch-006/maven.log": {
+      "bytes": 3261,
+      "sha256": "25e50a9f56fc7ce4361d5f06eb326c03ade9cc90227b2a1ab2755b14f398381f"
+    },
+    "batch-006/receipt.json": {
+      "bytes": 1265,
+      "sha256": "54d631af56b49e54832e86807454dc256d14d664b3259aa996fff2bb3439d60e"
+    },
+    "batch-006/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 14730,
+      "sha256": "b5b8c34b432cf4e196e2c69bf1c9ff2aba96df883a5596d3ef2db8bd98e2a644"
+    },
+    "batch-006/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "5dcb6d9fcc5500241e2025d9bacc1a510419e9210eac25de3e7908ab9ba977b8"
+    },
+    "batch-007/maven.log": {
+      "bytes": 3266,
+      "sha256": "e920ba07dafeaa09b9ebc777b88454df0de9044fab2d00ec6766fb210138b79d"
+    },
+    "batch-007/receipt.json": {
+      "bytes": 992,
+      "sha256": "18367d82043b50583486985cb2fc5c7bc1b922c48bde4f9fb28e180b684a2476"
+    },
+    "batch-007/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 14479,
+      "sha256": "cf700b985fb4ea99c685e5b9750d308db2398b13be214c4d134008df6fe80900"
+    },
+    "batch-007/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "d87c82c6799976acfbfc3b2475e7dde046a27e343ab6f1c72fbb4ae20667bbe1"
+    },
+    "batch-008/maven.log": {
+      "bytes": 3210,
+      "sha256": "2bd14a28c6f09f703bf0b4255bd1eb5e4f318326f3f9961462469fd58c6e0953"
+    },
+    "batch-008/receipt.json": {
+      "bytes": 1065,
+      "sha256": "8052ac1e6fb7775e3311543fb906b055b11f5209d6732e3e0dee3abee6f01715"
+    },
+    "batch-008/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 14473,
+      "sha256": "2934d1c691c16972d7d333cc3c30f78a20b6ef62b5e1528adcfa0726cf2d90ef"
+    },
+    "batch-008/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "1b8056e3dcdc19e967dbe81b7a0cf31962ea5a80b7a836e5c44522c38a02b72d"
+    },
+    "batch-009/maven.log": {
+      "bytes": 3610,
+      "sha256": "a78e103499b7117aa61efbbc2ff7b18fa1230f3694a5274b3b3b7883468a72c3"
+    },
+    "batch-009/receipt.json": {
+      "bytes": 975,
+      "sha256": "f9300eb77a2fa54ab92b05ffd452c8c167ce3635b44e2fb8a8d1d2558bd010ce"
+    },
+    "batch-009/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 14813,
+      "sha256": "edf2a55b035dcf770780987b5650242cb4ce4da251f35fe3c509b9447bbf2e22"
+    },
+    "batch-009/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "b141ac65d187a689eb3a991310f761e7a162dc814985d97687b2f5a9ff101908"
+    },
+    "batch-010/maven.log": {
+      "bytes": 4538,
+      "sha256": "17a5a3e24f19d88b2ecdbd20b956334464e8ded501b8f2a3771a8b55d657bde5"
+    },
+    "batch-010/receipt.json": {
+      "bytes": 1001,
+      "sha256": "e1391454d9ba2a11f64e91cf407c9997f43e1984b8139bdda99d9c13836d9815"
+    },
+    "batch-010/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 15758,
+      "sha256": "e49d1ccf56e7073cef3ee26954cd6b21e9174ae3d1c7b236d85f0a29ad9f838e"
+    },
+    "batch-010/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "ce30f47026797ea018825847639708c57b1be934ca2d2ac04cdf6e497fefa038"
+    },
+    "batch-011/maven.log": {
+      "bytes": 3608,
+      "sha256": "7ad040610403f3f2a1b1e51a28d9017d18920f6a45a260d4b3204a588cc0de19"
+    },
+    "batch-011/receipt.json": {
+      "bytes": 976,
+      "sha256": "d4f91b50ec6afaef384fd69be4ede8d861194ed160be9e5a9ecacbd704181356"
+    },
+    "batch-011/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 14812,
+      "sha256": "e34bd66c2189fd4018408cfffd6d5f82699647a9d07d68577c92aaf442f40fe0"
+    },
+    "batch-011/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "452feea24abfcfb3626377a2e7a96c7fb0ada3c075242438b61b2c9d236d5f53"
+    },
+    "batch-012/maven.log": {
+      "bytes": 4318,
+      "sha256": "94e02ee95b0979a6b8b6dbeb4b8f7ea3dab607e72b859d602166afb493cd06fb"
+    },
+    "batch-012/receipt.json": {
+      "bytes": 1008,
+      "sha256": "03b05f41791f357c2d74fd697ac7067b3e21e52b8f0b2441444f2e95f5f6cbb1"
+    },
+    "batch-012/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 15543,
+      "sha256": "da657596cc9b388e2dfae8a615b877f69d8e305aa91f703c7e435efe444eb039"
+    },
+    "batch-012/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "38eec35ac4c28b8a36f4221c6f46d1f94ec5994c3cb96d7b4daa8080d0618758"
+    },
+    "batch-013/maven.log": {
+      "bytes": 3441,
+      "sha256": "697be06f95c411e7f1f4f67b2a0e11068e576140cd426463aaaa73dc2794bd26"
+    },
+    "batch-013/receipt.json": {
+      "bytes": 1220,
+      "sha256": "50654e0d6e4221c4d1deeb1d12cc8a22690b3d1afdbe4e6858e1153d2960b3a5"
+    },
+    "batch-013/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 14880,
+      "sha256": "f6820b442e8ff2b5eda7b6b2cbeca74810623d2f73357cec052216f4ae8ce053"
+    },
+    "batch-013/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "1a45540f71c75ac280b633514f393c154a846292cf4337ec48ee6d8bbb0b51d4"
+    },
+    "batch-014/maven.log": {
+      "bytes": 3094,
+      "sha256": "e8eb3bc49a791e46c7a62b2adff00dc33d069042358416cb3e9206a3251305e3"
+    },
+    "batch-014/receipt.json": {
+      "bytes": 1009,
+      "sha256": "5aee212de3c482ceefe46e7b48ce0decf2d828629fd221978eafaaab721c614f"
+    },
+    "batch-014/surefire/TEST-com.aaris.quran.ReaderHitTest.xml": {
+      "bytes": 14320,
+      "sha256": "0c87b6ad169fe2950588758903e0069e7b7f047be75f4a75234dcd6b2c2b38e3"
+    },
+    "batch-014/surefire/com.aaris.quran.ReaderHitTest.txt": {
+      "bytes": 308,
+      "sha256": "210675bd90cff2fcf2e52adce44697d500c8bf17fce7c176ec6e2621f41d0bdf"
+    }
+  }
+}

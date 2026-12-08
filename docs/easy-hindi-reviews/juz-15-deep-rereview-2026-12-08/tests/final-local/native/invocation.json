@@ -1,0 +1,24 @@
+{
+  "startedUtc": "2026-12-08T04:16:27.276060+00:00",
+  "command": [
+    "python3",
+    "/workspace/scratch/749105721ee8/run-native-post-upstream-integration.py",
+    "--repo",
+    "/workspace/scratch/749105721ee8/para15-upstream17",
+    "--workdir",
+    "/workspace/scratch/749105721ee8/native-post-upstream",
+    "--results-dir",
+    "/workspace/scratch/749105721ee8/native-post-upstream-results",
+    "--baseline-results",
+    "/workspace/scratch/749105721ee8/native-merged-final-results",
+    "--execute"
+  ],
+  "cwd": "/workspace/scratch/749105721ee8/para15-upstream17",
+  "scope": "19 impacted/guard methods after published Para14/17 integration, not a second full-suite run",
+  "environmentFile": "/workspace/scratch/749105721ee8/verification-environment.sh",
+  "environmentMetadata": "/workspace/scratch/749105721ee8/native-merged-final-environment.json",
+  "runnerSha256": "c0b99d2c6c0f2e1175e01a750dd3304e81184bca09ee3062234049d667593297",
+  "reviewedPlanSha256": "5a8d01ac9ff9db09c2b76a25cd02583a772824a0fc11b4479352fc80b2a519cd",
+  "headAtStart": "a7d51602d42100de0fb0faa2c7c963959a2bf6c0",
+  "treeAtStart": "59930e3f375c867f8eb93aa8ea725345c8dc1b81"
+}

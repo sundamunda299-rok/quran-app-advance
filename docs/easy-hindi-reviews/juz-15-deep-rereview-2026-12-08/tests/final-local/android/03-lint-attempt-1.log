@@ -1,0 +1,522 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :core:compileJava UP-TO-DATE
+> Task :core:generateJvmMainLintModel UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :core:generateJvmTestLintModel UP-TO-DATE
+> Task :core:lintAnalyzeJvmMain UP-TO-DATE
+> Task :core:lintAnalyzeJvmTest UP-TO-DATE
+> Task :core:lintReportJvm UP-TO-DATE
+> Task :core:lintJvm UP-TO-DATE
+> Task :core:lint UP-TO-DATE
+
+> Task :app:checkOfflineContract
+PASS: isolated word clips and optional whole-ayah audio have separate boundaries; base content stays offline; audio/staging binaries stay out of the APK
+
+> Task :app:prepareContentPack UP-TO-DATE
+> Task :app:prepareVendoredHadithSource UP-TO-DATE
+> Task :app:prepareHadithPack UP-TO-DATE
+> Task :app:rejectBundledQuranAudio
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :core:writeJvmLintModelMetadata UP-TO-DATE
+> Task :app:generateDebugAndroidTestLintModel UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:generateDebugLintReportModel
+> Task :app:preDebugUnitTestBuild
+> Task :app:generateDebugUnitTestLintModel UP-TO-DATE
+> Task :app:lintAnalyzeDebug
+> Task :app:lintAnalyzeDebugAndroidTest UP-TO-DATE
+> Task :app:lintAnalyzeDebugUnitTest UP-TO-DATE
+> Task :app:lintReportDebug UP-TO-DATE
+
+> Task :app:lintDebug
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/HadithStore.java:83: Warning: Field requires API level 33 (current min is 28): android.database.sqlite.SQLiteDatabase#JOURNAL_MODE_DELETE [InlinedApi]
+                        .setOpenFlags(flags).setJournalMode(SQLiteDatabase.JOURNAL_MODE_DELETE).build())
+                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "InlinedApi":
+   This check scans through all the Android API field references in the
+   application and flags certain constants, such as static final integers and
+   Strings, which were introduced in later versions. These will actually be
+   copied into the class files rather than being referenced, which means that
+   the value is available even when running on older devices. In some cases
+   that's fine, and in other cases it can result in a runtime crash or
+   incorrect behavior. It depends on the context, so consider the code
+   carefully and decide whether it's safe and can be suppressed or whether the
+   code needs to be guarded.
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/AndroidManifest.xml:12: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+    <application android:name=".QuranApp" android:allowBackup="false" android:label="Aaris Quran"
+                                                               ~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:191: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                p.setShader(new LinearGradient(0,0,w,h,new int[]{swatch.background,end},null,Shader.TileMode.CLAMP));
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:191: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                p.setShader(new LinearGradient(0,0,w,h,new int[]{swatch.background,end},null,Shader.TileMode.CLAMP));
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:192: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                canvas.drawRoundRect(new RectF(0,0,w,h),dp(activity,18),dp(activity,18),p);p.setShader(null);
+                                     ~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:195: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    RadialGradient sun=new RadialGradient(w*.78f,h*.20f,w*.58f,
+                                       ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:196: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0xB8FFF5D2,0x18F0C979,Color.TRANSPARENT},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:199: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    RectF arch=new RectF(w*.08f,h*.08f,w*.92f,h*.90f);canvas.drawArc(arch,180,180,false,p);
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:201: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawOval(new RectF(w*.05f,h*.15f,w*.22f,h*.42f),p);
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:202: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawOval(new RectF(w*.78f,h*.10f,w*.94f,h*.34f),p);
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:204: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    RadialGradient moon=new RadialGradient(w*.76f,h*.20f,w*.34f,
+                                        ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:205: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0x9AE8F1E9,0x18318A76,Color.TRANSPARENT},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:208: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawArc(new RectF(w*.05f,h*.06f,w*.95f,h*.92f),180,180,false,p);
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:210: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    LinearGradient sky=new LinearGradient(0,0,w,h,
+                                       ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:211: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0x784A1731,0x90C75A53,0x10241116},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:213: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    RadialGradient sun=new RadialGradient(w*.70f,h*.42f,w*.26f,
+                                       ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:214: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0xB8FFAA73,0x28F56C61,Color.TRANSPARENT},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:219: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawArc(new RectF(cx-u*1.9f,base-u*2.0f,cx+u*1.9f,base+u*.1f),180,180,true,p);
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:220: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    for(float dx:new float[]{-3.4f,3.4f}){
+                                 ~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:224: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    LinearGradient mint=new LinearGradient(0,0,w,h,
+                                        ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:225: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0xFFF8F7EF,0xFFE7F0E6},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:227: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    RadialGradient light=new RadialGradient(w*.72f,h*.18f,w*.58f,
+                                         ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:228: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0xC8FFFCE8,0x20BFD7C4,Color.TRANSPARENT},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:234: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        canvas.drawOval(new RectF(x-w*.035f,y-h*.10f,x+w*.035f,y+h*.10f),p);canvas.restore();
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:237: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawArc(new RectF(w*.08f,h*.08f,w*.92f,h*.92f),180,180,false,p);
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:239: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    LinearGradient blue=new LinearGradient(0,0,w,h,
+                                        ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:240: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0xFF041938,0xFF0B4E98},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:242: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    RadialGradient moon=new RadialGradient(w*.73f,h*.20f,w*.34f,
+                                        ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:243: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0xD8F5FBFF,0x306DB7FF,Color.TRANSPARENT},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:246: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawArc(new RectF(w*.06f,h*.06f,w*.94f,h*.92f),180,180,false,p);
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:250: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawArc(new RectF(cx-u*1.9f,base-u*2f,cx+u*1.9f,base+u*.1f),180,180,true,p);
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:45: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,new int[]{base,warm,shine,warm,base},new float[]{0,.24f,.48f,.72f,1},Shader.TileMode.REPEAT);
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:45: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,new int[]{base,warm,shine,warm,base},new float[]{0,.24f,.48f,.72f,1},Shader.TileMode.REPEAT);
+                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:45: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,new int[]{base,warm,shine,warm,base},new float[]{0,.24f,.48f,.72f,1},Shader.TileMode.REPEAT);
+                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:48: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,new int[]{base,soft,base},new float[]{0,.48f,1},Shader.TileMode.REPEAT);
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:48: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,new int[]{base,soft,base},new float[]{0,.48f,1},Shader.TileMode.REPEAT);
+                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:48: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,new int[]{base,soft,base},new float[]{0,.48f,1},Shader.TileMode.REPEAT);
+                                                                                          ~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:50: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,
+                         ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:51: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{base,style.glassInk(.25f*style.textSheen/100f),base,style.glassInk(.12f*style.textSheen/100f),base},
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:52: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new float[]{0,.27f,.50f,.72f,1},Shader.TileMode.REPEAT);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DrawAllocation":
+   You should avoid allocating objects during a drawing or layout operation.
+   These are called frequently, so a smooth UI can be interrupted by garbage
+   collection pauses caused by the object allocations.
+
+   The way this is generally handled is to allocate the needed objects up
+   front and to reuse them for each drawing operation.
+
+   Some methods allocate memory on your behalf (such as Bitmap.create), and
+   these should be handled in the same way.
+
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/QuranAudioDownloadManager.java:177: Warning: Consider also using StorageManager#getAllocatableBytes and allocateBytes which will consider clearable cached data [UsableSpace]
+                long usable=parent.getUsableSpace();
+                                   ~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/RecitationDownloads.java:270: Warning: Consider also using StorageManager#getAllocatableBytes and allocateBytes which will consider clearable cached data [UsableSpace]
+                        long usable=directory.getUsableSpace();
+                                              ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UsableSpace":
+   When you need to allocate disk space for large files, consider using the
+   new allocateBytes(FileDescriptor, long) API, which will automatically clear
+   cached files belonging to other apps (as needed) to meet your request.
+
+   When deciding if the device has enough disk space to hold your new data,
+   call getAllocatableBytes(UUID) instead of using getUsableSpace(), since the
+   former will consider any cached data that the system is willing to clear on
+   your behalf.
+
+   Note that these methods require API level 26. If your app is running on
+   older devices, you will probably need to use both APIs, conditionally
+   switching on Build.VERSION.SDK_INT. Lint only looks in the same compilation
+   unit to see if you are already using both APIs, so if it warns even though
+   you are already using the new API, consider moving the calls to the same
+   file or suppressing the warning.
+
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/Glass.java:373: Warning: Custom view Icon is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+    static final class Icon extends View {
+                       ~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java:37: Warning: Custom view LinkedAyahTranslation is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+final class LinkedAyahTranslation extends LinearLayout {
+            ~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/QuranText.java:20: Warning: Custom view QuranText is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+final class QuranText extends ArabicText {
+            ~~~~~~~~~
+
+   Explanation for issues of type "ViewConstructor":
+   Some layout tools (such as the Android layout editor) need to find a
+   constructor with one of the following signatures:
+   * View(Context context)
+   * View(Context context, AttributeSet attrs)
+   * View(Context context, AttributeSet attrs, int defStyle)
+
+   If your custom view needs to perform initialization which does not apply
+   when used in a layout editor, you can surround the given code with a check
+   to see if View#isInEditMode() is false, since that method will return false
+   at runtime but true within a user interface editor.
+
+0 errors, 45 warnings
+
+
+> Task :app:preReleaseBuild
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :app:compileReleaseJavaWithJavac UP-TO-DATE
+> Task :app:generateReleaseLintReportModel
+> Task :app:bundleReleaseClassesToCompileJar UP-TO-DATE
+> Task :app:preReleaseUnitTestBuild
+> Task :app:generateReleaseUnitTestLintModel UP-TO-DATE
+> Task :app:lintAnalyzeRelease
+> Task :app:lintAnalyzeReleaseUnitTest UP-TO-DATE
+> Task :app:lintReportRelease UP-TO-DATE
+
+> Task :app:lintRelease
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/HadithStore.java:83: Warning: Field requires API level 33 (current min is 28): android.database.sqlite.SQLiteDatabase#JOURNAL_MODE_DELETE [InlinedApi]
+                        .setOpenFlags(flags).setJournalMode(SQLiteDatabase.JOURNAL_MODE_DELETE).build())
+                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "InlinedApi":
+   This check scans through all the Android API field references in the
+   application and flags certain constants, such as static final integers and
+   Strings, which were introduced in later versions. These will actually be
+   copied into the class files rather than being referenced, which means that
+   the value is available even when running on older devices. In some cases
+   that's fine, and in other cases it can result in a runtime crash or
+   incorrect behavior. It depends on the context, so consider the code
+   carefully and decide whether it's safe and can be suppressed or whether the
+   code needs to be guarded.
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/AndroidManifest.xml:12: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+    <application android:name=".QuranApp" android:allowBackup="false" android:label="Aaris Quran"
+                                                               ~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:191: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                p.setShader(new LinearGradient(0,0,w,h,new int[]{swatch.background,end},null,Shader.TileMode.CLAMP));
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:191: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                p.setShader(new LinearGradient(0,0,w,h,new int[]{swatch.background,end},null,Shader.TileMode.CLAMP));
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:192: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                canvas.drawRoundRect(new RectF(0,0,w,h),dp(activity,18),dp(activity,18),p);p.setShader(null);
+                                     ~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:195: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    RadialGradient sun=new RadialGradient(w*.78f,h*.20f,w*.58f,
+                                       ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:196: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0xB8FFF5D2,0x18F0C979,Color.TRANSPARENT},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:199: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    RectF arch=new RectF(w*.08f,h*.08f,w*.92f,h*.90f);canvas.drawArc(arch,180,180,false,p);
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:201: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawOval(new RectF(w*.05f,h*.15f,w*.22f,h*.42f),p);
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:202: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawOval(new RectF(w*.78f,h*.10f,w*.94f,h*.34f),p);
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:204: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    RadialGradient moon=new RadialGradient(w*.76f,h*.20f,w*.34f,
+                                        ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:205: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0x9AE8F1E9,0x18318A76,Color.TRANSPARENT},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:208: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawArc(new RectF(w*.05f,h*.06f,w*.95f,h*.92f),180,180,false,p);
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:210: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    LinearGradient sky=new LinearGradient(0,0,w,h,
+                                       ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:211: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0x784A1731,0x90C75A53,0x10241116},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:213: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    RadialGradient sun=new RadialGradient(w*.70f,h*.42f,w*.26f,
+                                       ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:214: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0xB8FFAA73,0x28F56C61,Color.TRANSPARENT},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:219: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawArc(new RectF(cx-u*1.9f,base-u*2.0f,cx+u*1.9f,base+u*.1f),180,180,true,p);
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:220: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    for(float dx:new float[]{-3.4f,3.4f}){
+                                 ~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:224: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    LinearGradient mint=new LinearGradient(0,0,w,h,
+                                        ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:225: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0xFFF8F7EF,0xFFE7F0E6},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:227: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    RadialGradient light=new RadialGradient(w*.72f,h*.18f,w*.58f,
+                                         ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:228: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0xC8FFFCE8,0x20BFD7C4,Color.TRANSPARENT},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:234: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        canvas.drawOval(new RectF(x-w*.035f,y-h*.10f,x+w*.035f,y+h*.10f),p);canvas.restore();
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:237: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawArc(new RectF(w*.08f,h*.08f,w*.92f,h*.92f),180,180,false,p);
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:239: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    LinearGradient blue=new LinearGradient(0,0,w,h,
+                                        ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:240: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0xFF041938,0xFF0B4E98},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:242: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    RadialGradient moon=new RadialGradient(w*.73f,h*.20f,w*.34f,
+                                        ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:243: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{0xD8F5FBFF,0x306DB7FF,Color.TRANSPARENT},null,Shader.TileMode.CLAMP);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:246: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawArc(new RectF(w*.06f,h*.06f,w*.94f,h*.92f),180,180,false,p);
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/AppearanceStudio.java:250: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    canvas.drawArc(new RectF(cx-u*1.9f,base-u*2f,cx+u*1.9f,base+u*.1f),180,180,true,p);
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:45: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,new int[]{base,warm,shine,warm,base},new float[]{0,.24f,.48f,.72f,1},Shader.TileMode.REPEAT);
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:45: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,new int[]{base,warm,shine,warm,base},new float[]{0,.24f,.48f,.72f,1},Shader.TileMode.REPEAT);
+                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:45: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,new int[]{base,warm,shine,warm,base},new float[]{0,.24f,.48f,.72f,1},Shader.TileMode.REPEAT);
+                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:48: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,new int[]{base,soft,base},new float[]{0,.48f,1},Shader.TileMode.REPEAT);
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:48: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,new int[]{base,soft,base},new float[]{0,.48f,1},Shader.TileMode.REPEAT);
+                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:48: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,new int[]{base,soft,base},new float[]{0,.48f,1},Shader.TileMode.REPEAT);
+                                                                                          ~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:50: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    face=new LinearGradient(0,top,0,top+advance,
+                         ^
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:51: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new int[]{base,style.glassInk(.25f*style.textSheen/100f),base,style.glassInk(.12f*style.textSheen/100f),base},
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/ArabicText.java:52: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                        new float[]{0,.27f,.50f,.72f,1},Shader.TileMode.REPEAT);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DrawAllocation":
+   You should avoid allocating objects during a drawing or layout operation.
+   These are called frequently, so a smooth UI can be interrupted by garbage
+   collection pauses caused by the object allocations.
+
+   The way this is generally handled is to allocate the needed objects up
+   front and to reuse them for each drawing operation.
+
+   Some methods allocate memory on your behalf (such as Bitmap.create), and
+   these should be handled in the same way.
+
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/QuranAudioDownloadManager.java:177: Warning: Consider also using StorageManager#getAllocatableBytes and allocateBytes which will consider clearable cached data [UsableSpace]
+                long usable=parent.getUsableSpace();
+                                   ~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/RecitationDownloads.java:270: Warning: Consider also using StorageManager#getAllocatableBytes and allocateBytes which will consider clearable cached data [UsableSpace]
+                        long usable=directory.getUsableSpace();
+                                              ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UsableSpace":
+   When you need to allocate disk space for large files, consider using the
+   new allocateBytes(FileDescriptor, long) API, which will automatically clear
+   cached files belonging to other apps (as needed) to meet your request.
+
+   When deciding if the device has enough disk space to hold your new data,
+   call getAllocatableBytes(UUID) instead of using getUsableSpace(), since the
+   former will consider any cached data that the system is willing to clear on
+   your behalf.
+
+   Note that these methods require API level 26. If your app is running on
+   older devices, you will probably need to use both APIs, conditionally
+   switching on Build.VERSION.SDK_INT. Lint only looks in the same compilation
+   unit to see if you are already using both APIs, so if it warns even though
+   you are already using the new API, consider moving the calls to the same
+   file or suppressing the warning.
+
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/Glass.java:373: Warning: Custom view Icon is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+    static final class Icon extends View {
+                       ~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java:37: Warning: Custom view LinkedAyahTranslation is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+final class LinkedAyahTranslation extends LinearLayout {
+            ~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/749105721ee8/quran-app-advance/app/src/main/java/com/aaris/quran/QuranText.java:20: Warning: Custom view QuranText is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+final class QuranText extends ArabicText {
+            ~~~~~~~~~
+
+   Explanation for issues of type "ViewConstructor":
+   Some layout tools (such as the Android layout editor) need to find a
+   constructor with one of the following signatures:
+   * View(Context context)
+   * View(Context context, AttributeSet attrs)
+   * View(Context context, AttributeSet attrs, int defStyle)
+
+   If your custom view needs to perform initialization which does not apply
+   when used in a layout editor, you can surround the given code with a check
+   to see if View#isInEditMode() is false, since that method will return false
+   at runtime but true within a user interface editor.
+
+0 errors, 45 warnings
+
+
+BUILD SUCCESSFUL in 23s
+62 actionable tasks: 8 executed, 54 up-to-date

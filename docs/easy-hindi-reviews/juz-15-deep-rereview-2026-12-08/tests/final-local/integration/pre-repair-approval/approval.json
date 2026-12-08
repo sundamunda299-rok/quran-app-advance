@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/independent_para15_review",
+  "assessment": "approved",
+  "recordedUtc": "2026-12-08T04:16:30.433882+00:00",
+  "scope": "Independent latest-publication adapter, provenance, native-body and regression-selection review. Final data regeneration, focused native execution and fresh Android gates are separate pending release checks.",
+  "integrationCommit": "a7d51602d42100de0fb0faa2c7c963959a2bf6c0",
+  "integrationTree": "59930e3f375c867f8eb93aa8ea725345c8dc1b81",
+  "parents": [
+    "7dca9b12140301a0a38a7bfe92ac44950de6b2d8",
+    "7c424a436025a85fb3f4b3a94ca7425663fa7b84"
+  ],
+  "independentlyVerifiedArchiveSnapshots": {
+    "paths": 46,
+    "versions": 5,
+    "exactPresentGitBlobs": 213,
+    "confirmedAbsentPaths": 17,
+    "total": 230,
+    "mismatches": []
+  },
+  "preservedInputs": {
+    "priorCount": 633,
+    "currentCount": 621,
+    "retainedDigestChanges": [],
+    "movedIntoExactIntegrationChecks": 13,
+    "movedPathsDescription": "The twelve Surah15/16/21/22 source/export/runtime files plus tools/para16_publication.py.",
+    "newImmutablePath": "tools/para14_publication.py"
+  },
+  "para15Preservation": {
+    "allSixSourceExportRuntimeFilesExactlyPriorPublic7dca": true,
+    "reviewedAyahsPreserved": 185,
+    "originalPublicationReceiptUnchanged": true,
+    "rootAndIndependentReadingReceiptsUnchanged": true,
+    "newSemanticReadingCreditForImportedPara14Or17": 0
+  },
+  "incomingPublishedChanges": {
+    "para17": {
+      "commit": "74f9135e608088e5083c45640a0d89f04fc62560",
+      "tree": "cc3be3b3827134b172d814ebe32cf5fedd8529d5",
+      "parent": "ae1e0f0353ec198cfe7c187e5ac1bcc74e98a217",
+      "exactTransitionPairsVerified": 13,
+      "changedSourceRows": {
+        "21": 49,
+        "22": 56
+      },
+      "canonicalArabicWordsPreserved": 2443,
+      "ayahs": 190,
+      "literalFixtureCountBefore": 1464,
+      "literalFixtureCountAfter": 1499,
+      "allNeighboringParaFixtureRowsExactlyPreservedInOrder": true
+    },
+    "para14": {
+      "commit": "7c424a436025a85fb3f4b3a94ca7425663fa7b84",
+      "tree": "9f4319cc7b06fd46f2ca426e8af9890069f39048",
+      "parent": "74f9135e608088e5083c45640a0d89f04fc62560",
+      "exactTransitionPairsVerified": 13,
+      "changedSourceRows": {
+        "15": 50,
+        "16": 66
+      },
+      "canonicalArabicWordsPreserved": 2499,
+      "ayahs": 227
+    }
+  },
+  "nativeBodies": {
+    "testMethods": 173,
+    "baselineUnchangedTestBodies": 161,
+    "retainedPublishedChangedTestBodies": 4,
+    "addedPara15And16Tests": 8,
+    "declarations": 234,
+    "unchangedFromPriorCombinedBodies": 228,
+    "exactLatestPublishedImports": 5,
+    "independentlyReviewedMergedHelpers": 1,
+    "mergedTraversalSha256": "bcf0a98f38bc9528af9243e919c055b7814b5a710c6ae49b4d3f0fa7042eac44",
+    "sameTestNamesAndOrderAsPriorCombined": true,
+    "classSkeletonUnchanged": true,
+    "droppedSignatures": [],
+    "detailedReview": "/workspace/scratch/749105721ee8/native-upstream14-integration/independent-review.json"
+  },
+  "hindiTests": {
+    "actualLoadedTestCount": 103,
+    "priorInheritedTests": 99,
+    "newPublishedPara17Tests": 3,
+    "newPublishedPara14Tests": 1,
+    "fileUnionExactlyPreservesEveryExistingAssertion": true,
+    "stricterContinuationValidatorExactlyPara15ReviewedVersion": true
+  },
+  "historicalAdapters": {
+    "unchangedFromPrior7dca": true,
+    "liveGatePrecedesHistoricalIdentityByteLookup": true,
+    "semanticReadingChecksUseLiveRows": true,
+    "ciPreservesAllPreviousControls": true
+  },
+  "independentLiveGate": {
+    "argv": [
+      "python3",
+      "tools/para15_rereview_integration.py"
+    ],
+    "workingDirectory": "/workspace/scratch/749105721ee8/para15-upstream17",
+    "startedUtc": "2026-12-08T04:14:14.843529+00:00",
+    "finishedUtc": "2026-12-08T04:14:16.926059+00:00",
+    "elapsedSeconds": 2.083,
+    "exitCode": 0,
+    "logPath": "/workspace/scratch/749105721ee8/latest-publication-independent-review/live-gate.log",
+    "logSha256": "d93871dd00bf54b5417a1a57ccf74dcad889ebaa5274433cbb24411c2f29b2b4"
+  },
+  "concurrentAdversaries": {
+    "executedBy": "/root/audit_integration",
+    "independentlyInspectedActualLogAndReceipt": true,
+    "command": [
+      "python3",
+      "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/test_concurrent_publication.py"
+    ],
+    "exitCode": 0,
+    "tests": 33,
+    "newAdversariesRead": 8,
+    "runnerSeconds": 121.275,
+    "phaseElapsedSeconds": 121.46,
+    "log": "concurrent-33.log",
+    "logSha256": "ac13fc5cdd281b1703452187745b3e8e29a8508bfb9ab8efaf65ae247c29d1f9",
+    "preflightResults": "/workspace/scratch/749105721ee8/latest-integration-preflight/results.json",
+    "preflightResultsSha256": "554addf25d10a6f104c498035c2588ad619c97fe70107cf6622beb753141a8a3",
+    "allFifteenPreflightCommandsPassed": true
+  },
+  "focusedNativePlan": {
+    "selectedMethods": 19,
+    "batchSubsets": 14,
+    "omittedAffectedConsumersFound": [],
+    "review": "/workspace/scratch/749105721ee8/native-upstream14-integration/focused-plan-review.json",
+    "planSha256": "5a8d01ac9ff9db09c2b76a25cd02583a772824a0fc11b4479352fc80b2a519cd"
+  },
+  "finalPins": {
+    "tools/para15_rereview_integration.py": {
+      "sha256": "9e70484479e6c58fb8d1e68aabc1b031ea6960b12142dca264e06d142c4e0379",
+      "bytes": 25627
+    },
+    "tools/para15_rereview_publication.py": {
+      "sha256": "78f50f5c57343b28f7e200ffef651f0c7aaac684b62c7e1635bbae8fd8512cea",
+      "bytes": 9486
+    },
+    "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/test_concurrent_publication.py": {
+      "sha256": "9f1c0ddb6a1e60f47bcac991bb84bae36d1c6f35c1a6965c942f5b77140cba4f",
+      "bytes": 18766
+    },
+    "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/concurrent-publications.json.gz": {
+      "sha256": "5e17d28eb8fcc8e518d1464ad1ffb9ef314efeffc2bcb1922973a4168d07532e",
+      "bytes": 6662012
+    },
+    "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/integration-publication.json": {
+      "sha256": "b42fca7832178e4a07fa9212c6ebf85efdcbe5a6b4c4da3dd08a7e45d7a8c95c",
+      "bytes": 89882
+    },
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": {
+      "sha256": "4db49563c048e97e9116fe872417707d6fbe4181583e8cd430a21ffd851ab473",
+      "bytes": 334721
+    },
+    "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/publication-transition.json": {
+      "sha256": "907e306bc9bf8cf53191815929cd6882072e5b6c15af17f1b1f6a36a863ac3a5",
+      "bytes": 29994
+    },
+    "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/reading-receipts/root.json": {
+      "sha256": "28964106f286dab6d45ae1836c67d7ad1c61063089c891c26f594e9efc2a21ca",
+      "bytes": 184435
+    },
+    "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/reading-receipts/independent.json": {
+      "sha256": "6346e39e798572182121f990b7ae5b227318b7d8da7b64d2c011d15c62938951",
+      "bytes": 1205823
+    }
+  },
+  "remainingConcreteConcerns": [],
+  "repositoryFilesWrittenByThisReviewer": []
+}
