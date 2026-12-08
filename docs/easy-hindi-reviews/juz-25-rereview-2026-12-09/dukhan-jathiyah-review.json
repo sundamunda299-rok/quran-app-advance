@@ -1,0 +1,4862 @@
+{
+  "scope": "44:1–59 and45:1–37, within Juz25 only",
+  "date": "2026-12-09",
+  "reviewer": "audit_dukhan_jathiyah",
+  "reviewKind": "Two fresh sequential manual AI readings by the same agent; independent root review follows separately. No human scholarly certification claimed.",
+  "methods": [
+    "First pass read each full Arabic/Hindi ayah, every word base/context meaning and note, editable clauses and their primary/shared Hindi owners.",
+    "Second pass reread all96 current paragraphs and every Arabic-to-Hindi target in contiguous order, checking reverse owners from the original segment lists and clause boundaries.",
+    "Changed rows20/24 were reread after root editorial feedback. Existing prior reviews were context, not counted as fresh reading.",
+    "Canonical Arabic tokens were compared byte-for-byte against the archived Tanzil body tokens. Arabic was not edited."
+  ],
+  "inputCommit": "78d1f837bf302a1491d2b22427d06a97987ff960",
+  "files": [
+    {
+      "path": "source-vault/easy-hindi/surah-044.json",
+      "inputSha256": "3493ea16c94f9957a37f14af04e281d32dcb4223c26804481ec7960247a49aef",
+      "reviewedOutputSha256": "8fc7d539ec752505b264f6d9a05028e9f4f466cef85e5e20c71024c5f5b8fa59"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-045.json",
+      "inputSha256": "0b93feab70f81a45a1d0532a0cd33956a68a8c0be25510f8cf1b2addaa0279b7",
+      "reviewedOutputSha256": "8703ca1b5f2bef7aed3b5d452cb050cf16b3863e706a424bc034a588ea504414"
+    }
+  ],
+  "counts": {
+    "ayahs": 96,
+    "canonicalWords": 834,
+    "sourceClauses": 129,
+    "hindiSegments": 989,
+    "changedAyahs": 9,
+    "fullParagraphChanges": 4
+  },
+  "primarySourcesRead": [
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura44-aya4.html",
+      "use": "Verified the wise/firm matter interpretation; retained existing wording."
+    },
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura44-aya16.html",
+      "use": "Verified the differing identifications of the great seizure; did not force one historical event."
+    },
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura44-aya39.html",
+      "use": "Verified creation is free of purposeless play and falsehood, supporting सही मक़सद से."
+    },
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/saadi/sura45-aya22.html",
+      "use": "Verified wisdom and just recompense in creation, supporting the purpose wording."
+    },
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura45-aya24.html",
+      "use": "Verified some die while others live; added explanation that this quoted claim denies resurrection."
+    }
+  ],
+  "structuralChecks": {
+    "check_row": "Passed for all96 editable rows with canonical words.",
+    "canonicalExpandedAgreement": "Passed for all96 ayahs.",
+    "paragraphReconstruction": "Passed within check_row.",
+    "nativeTaps": "Not executed by this content reviewer; root owns native testing.",
+    "unownedContinuation": "Three reviewed में fragments at45:5 retain their explicit preceding-word target Q:45:4:W:1."
+  },
+  "ayahs": [
+    {
+      "ref": "44:1",
+      "canonicalWordCount": 1,
+      "reviewedWordPositions": [
+        1
+      ],
+      "firstPass": "The isolated ha-mim letters remain letter names, with no guessed lexical meaning.",
+      "secondPass": "One Arabic token owns the complete Hindi letter phrase and punctuation.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "197232a4541ce736a59b0e472b504fa101a47ac72679b77684136f8b800b4bf8",
+      "rowReviewedSha256": "197232a4541ce736a59b0e472b504fa101a47ac72679b77684136f8b800b4bf8"
+    },
+    {
+      "ref": "44:2",
+      "canonicalWordCount": 2,
+      "reviewedWordPositions": [
+        1,
+        2
+      ],
+      "firstPass": "The initial waw is the oath attached to kitab; mubin describes the book.",
+      "secondPass": "Book/oath and clear-explanation adjective remain separate targets despite Hindi order.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "861e0a863095165d5696092fdf8da6e6d2952c184929d9af53ad9aa8b9e4322b",
+      "rowReviewedSha256": "861e0a863095165d5696092fdf8da6e6d2952c184929d9af53ad9aa8b9e4322b"
+    },
+    {
+      "ref": "44:3",
+      "canonicalWordCount": 8,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "firstPass": "The blessed night and repeated divine warning statement are both present; the Qadr note preserves context.",
+      "secondPass": "Anzalnahu owns the discontinuous इसे and उतारा; fi owns में, and the second inna/kunnā/munzirin sequence is intact.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "e674696470575409eccf3d83e41a872abf6cfa0c72aa3e2a02a32c108b4c692a",
+      "rowReviewedSha256": "e674696470575409eccf3d83e41a872abf6cfa0c72aa3e2a02a32c108b4c692a"
+    },
+    {
+      "ref": "44:4",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "Yufraqu describes the deciding/separating of every wise, settled matter; no object is missing.",
+      "secondPass": "Har, matter, wisdom adjective and decision verb remain distinct links.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "167f55171fd580f0de6c19c293fc0de388f7cccfb6e58675a5e5a7a63da5242f",
+      "rowReviewedSha256": "167f55171fd580f0de6c19c293fc0de388f7cccfb6e58675a5e5a7a63da5242f"
+    },
+    {
+      "ref": "44:5",
+      "canonicalWordCount": 6,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "firstPass": "Amran continues the decree of the previous ayah; sending messengers is explained contextually.",
+      "secondPass": "Min selects से alone, indina selects हमारी ओर, and the second clause preserves inna/kunnā/mursilin.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "00cdc97bec1f9f2096feb40408d455b109f02d30969609614e417a8f5ba56a2c",
+      "rowReviewedSha256": "00cdc97bec1f9f2096feb40408d455b109f02d30969609614e417a8f5ba56a2c"
+    },
+    {
+      "ref": "44:6",
+      "canonicalWordCount": 7,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "firstPass": "Rahma continues the preceding sending; the divine hearing/knowledge attributes are present.",
+      "secondPass": "Innahu and emphatic huwa share वही only, retaining separate adjective owners.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "84a0ce788866f93de3b43303a8758111efd6438498e50e096e157fad243570aa",
+      "rowReviewedSha256": "84a0ce788866f93de3b43303a8758111efd6438498e50e096e157fad243570aa"
+    },
+    {
+      "ref": "44:7",
+      "canonicalWordCount": 8,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "firstPass": "Heaven, earth and everything between them are under the same Rab; the conditional belief ending is retained.",
+      "secondPass": "Split the shared का from और ज़मीन and associate only that case marker with आसमानों; the two nouns remain separate.",
+      "outcome": "corrected_then_reread",
+      "rowInputSha256": "13338a6335e29c6a949dabc18df9089b158b2fa08b33cc29a0c50802865520b9",
+      "rowReviewedSha256": "f992108588e397d64f3dead61be9d689e8ae6062a34b22317d83a8d9449820dc"
+    },
+    {
+      "ref": "44:8",
+      "canonicalWordCount": 10,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "firstPass": "The exclusive worship statement, giving life/death and ancestral Lordship remain distinct.",
+      "secondPass": "Negative, exception and pronoun are separate; the repeated Rab phrase retains each possessive owner.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "63da175f0cde1a10e6be46366069ec306aab9f3fe1b2f1e9a03ace5db712bbe5",
+      "rowReviewedSha256": "63da175f0cde1a10e6be46366069ec306aab9f3fe1b2f1e9a03ace5db712bbe5"
+    },
+    {
+      "ref": "44:9",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "Playing in doubt is understood as treating the truth frivolously, not a claim about ordinary sport.",
+      "secondPass": "Bal, hum, fi, shakk and play verb each retain their own Hindi realization.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "0edc976ab69b8d4a79b634373b5eb3990c751c4a2120c99666076f8233e9b199",
+      "rowReviewedSha256": "0edc976ab69b8d4a79b634373b5eb3990c751c4a2120c99666076f8233e9b199"
+    },
+    {
+      "ref": "44:10",
+      "canonicalWordCount": 6,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "firstPass": "The smoke is preserved without imposing one disputed historical/end-time identification.",
+      "secondPass": "The note retains both readings; the bringing verb and smoke noun have separate targets.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "33eb480b0d34e3f036093916ab32d228b9b4b9b8693cc52057e93a36a59c1bd1",
+      "rowReviewedSha256": "33eb480b0d34e3f036093916ab32d228b9b4b9b8693cc52057e93a36a59c1bd1"
+    },
+    {
+      "ref": "44:11",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "The smoke from the preceding verse covers people; the painful punishment description follows.",
+      "secondPass": "Covering verb and people target stay separate from demonstrative, punishment and adjective.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "0c02aba1a37189ec5471beeffade8931a35624a9dc5c32caca9d5d0372d2b4f2",
+      "rowReviewedSha256": "0c02aba1a37189ec5471beeffade8931a35624a9dc5c32caca9d5d0372d2b4f2"
+    },
+    {
+      "ref": "44:12",
+      "canonicalWordCount": 6,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "firstPass": "The pleading speakers ask their Lord to remove punishment and claim faith.",
+      "secondPass": "The vocative remains linked to Rabbana; remove, from-us, punishment and faith claim are all separately traceable.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "d3b2883371433c5bcc1c723344a67c104309ada284febce1184a970fb498405f",
+      "rowReviewedSha256": "d3b2883371433c5bcc1c723344a67c104309ada284febce1184a970fb498405f"
+    },
+    {
+      "ref": "44:13",
+      "canonicalWordCount": 7,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "firstPass": "The rhetorical question concerns late admonition after a clear messenger already came.",
+      "secondPass": "Waqad selects जबकि while جاءهم owns their-arrival wording; no negation is lost.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "d62668b004ecffb5507fd26e8806cb132934db240770b727f0337d856fe32a7e",
+      "rowReviewedSha256": "d62668b004ecffb5507fd26e8806cb132934db240770b727f0337d856fe32a7e"
+    },
+    {
+      "ref": "44:14",
+      "canonicalWordCount": 6,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "firstPass": "Being taught by someone and being mad are quoted accusations against the messenger.",
+      "secondPass": "The quotation belongs to said; muallam and majnun have distinct cards explaining the accusers' voice.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "9ed979269f6fe76a10e2aab0556ce4e7171f0c5429bcbfb28c6faa4eb0ba1fd5",
+      "rowReviewedSha256": "9ed979269f6fe76a10e2aab0556ce4e7171f0c5429bcbfb28c6faa4eb0ba1fd5"
+    },
+    {
+      "ref": "44:15",
+      "canonicalWordCount": 6,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "firstPass": "A brief removal of punishment is followed by a warning that they will revert.",
+      "secondPass": "The two inna forms retain different we/you subjects, and returning is explained as returning to denial.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "25c2c62b573564bdaa6fbc44f53a776feb9e0bedd6933f7c47322f0aec3dc38f",
+      "rowReviewedSha256": "25c2c62b573564bdaa6fbc44f53a776feb9e0bedd6933f7c47322f0aec3dc38f"
+    },
+    {
+      "ref": "44:16",
+      "canonicalWordCount": 6,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "firstPass": "The great seizure and requital are preserved without fixing the contested event to one date.",
+      "secondPass": "Day, seizing verb, seizure noun, greatest adjective and requital stay distinct; the rhetorical noun/verb repetition is retained.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "ec7c7b694836b5d38bb925cb181a59bdf94bd7c61882e354d37f2a08765a3f11",
+      "rowReviewedSha256": "ec7c7b694836b5d38bb925cb181a59bdf94bd7c61882e354d37f2a08765a3f11"
+    },
+    {
+      "ref": "44:17",
+      "canonicalWordCount": 8,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "firstPass": "The test of Pharaoh's people precedes the arrival of the noble messenger.",
+      "secondPass": "The earlier-than-them pronoun is preserved; the messenger and nobility adjective are not merged.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "0c8630106a4519f40b931c1df1800ebc05dd514c29cbfc4545530b9c1185ac27",
+      "rowReviewedSha256": "0c8630106a4519f40b931c1df1800ebc05dd514c29cbfc4545530b9c1185ac27"
+    },
+    {
+      "ref": "44:18",
+      "canonicalWordCount": 9,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "firstPass": "Musa demands release of Allah's servants and identifies himself as a trustworthy messenger.",
+      "secondPass": "Handover stays with adduu while mere stays with ilayya; servants and Allah retain independent owners.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "c73dd11f987e63aeac262d3fc9acd1f8dabf72a9bf8f90072fdec559f8d5b3f2",
+      "rowReviewedSha256": "c73dd11f987e63aeac262d3fc9acd1f8dabf72a9bf8f90072fdec559f8d5b3f2"
+    },
+    {
+      "ref": "44:19",
+      "canonicalWordCount": 9,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "firstPass": "The prohibition on arrogance before Allah and presentation of clear authority remain present.",
+      "secondPass": "Negative la is isolated from the arrogance verb; toward-Allah and proof-with adjective targets remain exact.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "4cda8119ce6655a2b994bfa55565e74db565e668c6fc366e28b9dc20ef84d164",
+      "rowReviewedSha256": "4cda8119ce6655a2b994bfa55565e74db565e668c6fc366e28b9dc20ef84d164"
+    },
+    {
+      "ref": "44:20",
+      "canonicalWordCount": 6,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "firstPass": "The refuge is from the listeners stoning Musa; the sentence retained both you-as-actor and me-as-object.",
+      "secondPass": "Recast the awkward inserted कि clause as तुम्हारे मुझे पत्थरों से मारने से; an owns से, the verb owns its actor/action/object, and shared की stays on the two Rab phrases.",
+      "outcome": "corrected_then_reread",
+      "rowInputSha256": "ca964007d4a6d96247568e86a588611b845ecdeb8a779415865f79450a5ff2a5",
+      "rowReviewedSha256": "9a5cbed6b4d23e572190ad48c97551ed44f86569e449cd064f6a57ac76670c4d"
+    },
+    {
+      "ref": "44:21",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "Failure to believe is a conditional request that Musa be left alone.",
+      "secondPass": "If/not/believe/in-me and consequent leave-me-alone remain separate; the quotation closes here.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "cf41dc5bd413df319114ac338e4f86b2b7537ed8bb6a7a60be146c6dfce4096a",
+      "rowReviewedSha256": "cf41dc5bd413df319114ac338e4f86b2b7537ed8bb6a7a60be146c6dfce4096a"
+    },
+    {
+      "ref": "44:22",
+      "canonicalWordCount": 6,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "firstPass": "Musa invokes his Lord about the criminal people.",
+      "secondPass": "His calling verb is distinct from his Lord; anna introduces the reported statement and criminals qualifies people.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "49ef23d0970f504571eaf72555560871307ece63eeafdc2d2935589f7d2ce3ef",
+      "rowReviewedSha256": "49ef23d0970f504571eaf72555560871307ece63eeafdc2d2935589f7d2ce3ef"
+    },
+    {
+      "ref": "44:23",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "The answer orders a night departure and warns of pursuit.",
+      "secondPass": "Laylan owns रात में, asri owns departing, and the passive followed sense is preserved.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "ada5a3018f3e150f1abe6f102467bd24e6917287ab3bf3c3cba3db8169f42e7a",
+      "rowReviewedSha256": "ada5a3018f3e150f1abe6f102467bd24e6917287ab3bf3c3cba3db8169f42e7a"
+    },
+    {
+      "ref": "44:24",
+      "canonicalWordCount": 6,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "firstPass": "Leaving the sea in its open/still condition is preserved, as is the pursuers' passive drowning.",
+      "secondPass": "Replaced the awkward plural लश्कर हैं with ऐसी फ़ौज हैं जो डुबो दी जाएगी; army noun and passive drowning remain separate.",
+      "outcome": "corrected_then_reread",
+      "rowInputSha256": "343db5aba8ca0bcf34d76e6a8094f1b8bc0897e064f2b61feaf31cf2fec56547",
+      "rowReviewedSha256": "c56056d2817a86a9579ff47bef1194eb7eb09cff93da1edc3f1839e579d8a656"
+    },
+    {
+      "ref": "44:25",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "Many abandoned gardens and springs continue the account of Pharaoh's people.",
+      "secondPass": "The intensifying कितने ही realization preserves the reviewed min/kam sharing, without sharing the garden noun.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "a036d7f0efd0ec0ec8e001561aabd427e1874aabca79bf80df44453e9d9ed299",
+      "rowReviewedSha256": "a036d7f0efd0ec0ec8e001561aabd427e1874aabca79bf80df44453e9d9ed299"
+    },
+    {
+      "ref": "44:26",
+      "canonicalWordCount": 3,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3
+      ],
+      "firstPass": "The abandoned crops and noble dwellings continue the previous verse's list.",
+      "secondPass": "Wamaqamin has the split conjunction and dwelling phrase; karim owns only बढ़िया.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "eb129c81bda0d0ddd45a1e2af1154e97abb70032a070a559ccaa6208464bef86",
+      "rowReviewedSha256": "eb129c81bda0d0ddd45a1e2af1154e97abb70032a070a559ccaa6208464bef86"
+    },
+    {
+      "ref": "44:27",
+      "canonicalWordCount": 4,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "firstPass": "The worldly luxury they enjoyed is the last abandoned item.",
+      "secondPass": "Kanu supplies वे/थे, fiha supplies जिसमें, and the enjoyment verb remains independent.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "8ecbfcb658086cb56e8271a1030c7d8f24cfe559669846bcf228ff43d6abb1e4",
+      "rowReviewedSha256": "8ecbfcb658086cb56e8271a1030c7d8f24cfe559669846bcf228ff43d6abb1e4"
+    },
+    {
+      "ref": "44:28",
+      "canonicalWordCount": 4,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "firstPass": "The possessions pass to other people; inheritance is not limited to biological heirs.",
+      "secondPass": "The causative bequeathing verb owns its pronouns while people and other retain individual targets.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "52a06790afb540133c17ca115e8338e8a74cb3a38bff9f060b298d279069f431",
+      "rowReviewedSha256": "52a06790afb540133c17ca115e8338e8a74cb3a38bff9f060b298d279069f431"
+    },
+    {
+      "ref": "44:29",
+      "canonicalWordCount": 8,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "firstPass": "Neither heaven/earth mourning nor any respite is granted to them.",
+      "secondPass": "The two negative constructions remain distinct; kanu contributes pronoun/time while munzarin supplies respite.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "7561bf3d716e68ea4592faa835d23a5523d1cb8a3ce358f887adc5d511df140f",
+      "rowReviewedSha256": "7561bf3d716e68ea4592faa835d23a5523d1cb8a3ce358f887adc5d511df140f"
+    },
+    {
+      "ref": "44:30",
+      "canonicalWordCount": 7,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "firstPass": "Bani Israel are saved from humiliating torment.",
+      "secondPass": "Bani and Israel stay separately explained, and min selects से rather than swallowing the torment adjective.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "f6be2c092a3e2a6701b28f71bcdb020cf27dcde4823195c2c8de4e2b072e3889",
+      "rowReviewedSha256": "f6be2c092a3e2a6701b28f71bcdb020cf27dcde4823195c2c8de4e2b072e3889"
+    },
+    {
+      "ref": "44:31",
+      "canonicalWordCount": 7,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "firstPass": "From Pharaoh specifies the previous deliverance; his arrogant excess is then described.",
+      "secondPass": "The initial min differs from the later min meaning में से; the name and excess adjective remain distinct.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "34d36817fe20462c724db7aaec52c87d31481af7e4081ed5693a384bbbbcf598",
+      "rowReviewedSha256": "34d36817fe20462c724db7aaec52c87d31481af7e4081ed5693a384bbbbcf598"
+    },
+    {
+      "ref": "44:32",
+      "canonicalWordCount": 6,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "firstPass": "The chosen people are selected knowingly; the note retains the historical-era qualification.",
+      "secondPass": "Ala-ilm shares जानते हुए as a reviewed idiom; the second ala retains comparison ownership separately.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "5507159b58b73e49f1d681cf7173bf7c60c2e0ee547a2767411c1b8a3186b433",
+      "rowReviewedSha256": "5507159b58b73e49f1d681cf7173bf7c60c2e0ee547a2767411c1b8a3186b433"
+    },
+    {
+      "ref": "44:33",
+      "canonicalWordCount": 7,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "firstPass": "Given signs contain an evident trial; ma is a relative rather than a negative.",
+      "secondPass": "The split जिन/में keeps ma and fihi distinct, with trial and evident adjective separately owned.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "edfafe6c8c9cba7fccd815d1240c9df454e3e2a62c1094f7dda42c1abd68293b",
+      "rowReviewedSha256": "edfafe6c8c9cba7fccd815d1240c9df454e3e2a62c1094f7dda42c1abd68293b"
+    },
+    {
+      "ref": "44:34",
+      "canonicalWordCount": 3,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3
+      ],
+      "firstPass": "The verse introduces the deniers' statement, completed in the next verses.",
+      "secondPass": "These-people and saying remain separate; the following claim is not misattributed to God.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "82a33d812965cbdf3eb11c8deb3a68ddd46ca62aae403c1c813402e5e0ca8e28",
+      "rowReviewedSha256": "82a33d812965cbdf3eb11c8deb3a68ddd46ca62aae403c1c813402e5e0ca8e28"
+    },
+    {
+      "ref": "44:35",
+      "canonicalWordCount": 8,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "firstPass": "Only the first death is admitted and resurrection is denied.",
+      "secondPass": "Negative-in plus exception shares तो बस; the second negative remains attached to and-not and does not reverse the denial.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "69eccd9f98ea4eb8f62aaf05bf7d6627590edbac32915cb79a6da58937cbf780",
+      "rowReviewedSha256": "69eccd9f98ea4eb8f62aaf05bf7d6627590edbac32915cb79a6da58937cbf780"
+    },
+    {
+      "ref": "44:36",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "The deniers demand their ancestors if the listeners are truthful.",
+      "secondPass": "The conditional appears first in Hindi, while fa'tu owns तो and ले आओ; reordered targets stay within the ayah.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "346caa01ccbd81e31c49e690520ba147fc89521d1b878d137f8ee992c538e2d8",
+      "rowReviewedSha256": "346caa01ccbd81e31c49e690520ba147fc89521d1b878d137f8ee992c538e2d8"
+    },
+    {
+      "ref": "44:37",
+      "canonicalWordCount": 12,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "firstPass": "Tubba's people and earlier peoples provide a destruction comparison.",
+      "secondPass": "Min and qablahum split उनसे precisely; the plural prior-them reference is not changed to prior-you.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "28c795c8332d112622fd9ef4cd04b234202c81ce8d6fdd966e09db13c724b3dd",
+      "rowReviewedSha256": "28c795c8332d112622fd9ef4cd04b234202c81ce8d6fdd966e09db13c724b3dd"
+    },
+    {
+      "ref": "44:38",
+      "canonicalWordCount": 7,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "firstPass": "Creation is denied to be purposeless play.",
+      "secondPass": "The two ma forms have different negative/relative functions; खेलने note keeps the metaphor clear.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "0979a318bf9f1227b0d864963ca78b9dfcb8a61a605bacb08677a09b4864ca3c",
+      "rowReviewedSha256": "0979a318bf9f1227b0d864963ca78b9dfcb8a61a605bacb08677a09b4864ca3c"
+    },
+    {
+      "ref": "44:39",
+      "canonicalWordCount": 8,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "firstPass": "The creation-context haqq was made clearer as सही मक़सद से, while truth/justice remain in the word note.",
+      "secondPass": "Only word4's full purpose phrase changes; exclusive सिर्फ़ remains jointly sourced by negative ma and illa.",
+      "outcome": "corrected_then_reread",
+      "rowInputSha256": "8958b9b0f495d9365ca126b0947a3104b2e438a7e168ca3ad6f4ec32e8c905cb",
+      "rowReviewedSha256": "aa6e749d17f5d3ac4e6ada43a3cb725c0cf4214e5e31922427982068568ed03b"
+    },
+    {
+      "ref": "44:40",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "The day of decision is the appointed time for all of them.",
+      "secondPass": "Miqātuhum retains their/appointed-time, and ajmain alone contributes सब.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "6228a7a0b55fd6adf18af73f3a3e5e55e4ab772640009dbe14fddd3bcddea567",
+      "rowReviewedSha256": "6228a7a0b55fd6adf18af73f3a3e5e55e4ab772640009dbe14fddd3bcddea567"
+    },
+    {
+      "ref": "44:41",
+      "canonicalWordCount": 10,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "firstPass": "No associate independently avails another and no help is given, with the next ayah's mercy exception.",
+      "secondPass": "The two mawla words are distinct; an owns के, and the negative-help clause remains separate.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "0faf39c164999153630f6b5fd8b7ec71ff0265c09024d8765cd2d5f299374202",
+      "rowReviewedSha256": "0faf39c164999153630f6b5fd8b7ec71ff0265c09024d8765cd2d5f299374202"
+    },
+    {
+      "ref": "44:42",
+      "canonicalWordCount": 8,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "firstPass": "Allah's mercy is the exception to the previous denial of help.",
+      "secondPass": "Illa and man remain distinct; emphatic वही keeps its shared pronoun ownership.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "155101303cf8b8b0006cf02f9ddd0275b16d1c7bf2f946304aed6b8175efda79",
+      "rowReviewedSha256": "155101303cf8b8b0006cf02f9ddd0275b16d1c7bf2f946304aed6b8175efda79"
+    },
+    {
+      "ref": "44:43",
+      "canonicalWordCount": 3,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3
+      ],
+      "firstPass": "The Zaqqum tree is the subject of a sentence completed in the next ayah.",
+      "secondPass": "The proper tree name owns its genitive का, while shajarat owns पेड़.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "0c000175b69c3f4148383a141130ec262d3d84cfb225353a86e452731c06e9a0",
+      "rowReviewedSha256": "0c000175b69c3f4148383a141130ec262d3d84cfb225353a86e452731c06e9a0"
+    },
+    {
+      "ref": "44:44",
+      "canonicalWordCount": 2,
+      "reviewedWordPositions": [
+        1,
+        2
+      ],
+      "firstPass": "The prior tree is food for the sinful.",
+      "secondPass": "Food and sinner genitive are separate; the continuation is not turned into an unrelated sentence.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "85d57d53d9cd6a62dcd5f6b16efcfcb9d0cd57ec019e4836908d362c34c0a806",
+      "rowReviewedSha256": "85d57d53d9cd6a62dcd5f6b16efcfcb9d0cd57ec019e4836908d362c34c0a806"
+    },
+    {
+      "ref": "44:45",
+      "canonicalWordCount": 4,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "firstPass": "The retained molten-metal image is a recognized reading alongside oil-dregs.",
+      "secondPass": "The simile stays on kalmuhl, boiling on yaghli, and stomachs on butun with a separate fi target.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "5760df670621122decbf77c2c65a27005f8d01d7403430d90fe8dad8edfba9b1",
+      "rowReviewedSha256": "5760df670621122decbf77c2c65a27005f8d01d7403430d90fe8dad8edfba9b1"
+    },
+    {
+      "ref": "44:46",
+      "canonicalWordCount": 2,
+      "reviewedWordPositions": [
+        1,
+        2
+      ],
+      "firstPass": "The boiling-water comparison completes the previous boiling description.",
+      "secondPass": "Kaghaly owns the comparison/boiling relation and hamim only the hot water.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "ead9b08b68dae5d068fa83fd7ecf2f6d22e74786a8166a0a8f7ae71164abd3db",
+      "rowReviewedSha256": "ead9b08b68dae5d068fa83fd7ecf2f6d22e74786a8166a0a8f7ae71164abd3db"
+    },
+    {
+      "ref": "44:47",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "The command seizes the sinner and drags him to the midst of hell.",
+      "secondPass": "The drag verb's separated Hindi parts remain one owner; direction, middle and hell are distinct.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "fabfbcdef7e91ec6ab1a477941934d4f516c7555f94a026d6ef495b51a36bc57",
+      "rowReviewedSha256": "fabfbcdef7e91ec6ab1a477941934d4f516c7555f94a026d6ef495b51a36bc57"
+    },
+    {
+      "ref": "44:48",
+      "canonicalWordCount": 7,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "firstPass": "The command pours the scalding-water torment over the head.",
+      "secondPass": "The reviewed partitive min shares only सज़ा, and head/above/hot-water targets remain separate.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "6f02bb14dd00d847d2299d0e6720237523a2c3a6fa340af633d631f0644c5d6f",
+      "rowReviewedSha256": "6f02bb14dd00d847d2299d0e6720237523a2c3a6fa340af633d631f0644c5d6f"
+    },
+    {
+      "ref": "44:49",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "The mighty/noble descriptions are a taunt at the condemned person's former arrogance.",
+      "secondPass": "Added shared तू for explicit anta while retaining its ही तो emphasis; inna-ka keeps बेशक and neither adjective is included.",
+      "outcome": "corrected_then_reread",
+      "rowInputSha256": "13feb7416bee138b8e72b910cd5c610d0d5ec0f394ebf5be427b1c51c7a73584",
+      "rowReviewedSha256": "bdd5886fcc6354693adaf7f69d170b30fbec75d27b28d00f1d56ba09e1b69f89"
+    },
+    {
+      "ref": "44:50",
+      "canonicalWordCount": 6,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "firstPass": "The punishment now shown is the same thing about which they doubted.",
+      "secondPass": "Split जिस/के बारे में ownership remains exact; the shared तुम belongs to the past auxiliary and doubt verb only.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "bb8dd3f720f1b6cdfb492d7965f8f34bbe52db22e9596a5a24755af3dedd133f",
+      "rowReviewedSha256": "bb8dd3f720f1b6cdfb492d7965f8f34bbe52db22e9596a5a24755af3dedd133f"
+    },
+    {
+      "ref": "44:51",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "The God-conscious are in a secure place; amin here describes safety rather than personal trustworthiness.",
+      "secondPass": "Fi owns में होंगे as the nominal location phrase, separate from place and safe adjective.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "81f76d38840f92f4c0be7f10e3791ebf54a3a5c0a72361c931a3da370243c06b",
+      "rowReviewedSha256": "81f76d38840f92f4c0be7f10e3791ebf54a3a5c0a72361c931a3da370243c06b"
+    },
+    {
+      "ref": "44:52",
+      "canonicalWordCount": 3,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3
+      ],
+      "firstPass": "Gardens and springs explain the prior secure place.",
+      "secondPass": "Fi owns the single final में; the gardens and springs nouns stay independent.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "e4f2d040e21e4d9844f81d7132bdab092457d09e113b7104a971a4ad6fbf2abe",
+      "rowReviewedSha256": "e4f2d040e21e4d9844f81d7132bdab092457d09e113b7104a971a4ad6fbf2abe"
+    },
+    {
+      "ref": "44:53",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "Fine silk, thick silk and facing one another remain correctly distinguished.",
+      "secondPass": "The material relation के belongs to min, not to either silk noun; the clothing inference stays with wearing.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "c17ce179026a4b5d81f3e9751eb0d3e4af861f934719872a84aff4e5df224792",
+      "rowReviewedSha256": "c17ce179026a4b5d81f3e9751eb0d3e4af861f934719872a84aff4e5df224792"
+    },
+    {
+      "ref": "44:54",
+      "canonicalWordCount": 4,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "firstPass": "Pairing with wide-eyed hur is retained without merging the eye adjective into the noun.",
+      "secondPass": "The pairing verb, companion noun and wide-eye adjective keep distinct owners.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "590e0a8882995997f8740afe1444ba41cc9c7d715461f55aabbae7e1aec2cdf4",
+      "rowReviewedSha256": "590e0a8882995997f8740afe1444ba41cc9c7d715461f55aabbae7e1aec2cdf4"
+    },
+    {
+      "ref": "44:55",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "All fruit is requested in safety.",
+      "secondPass": "Every-kind, fruit, place and safety each have their own target; no ordinary fruit is omitted.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "a2b46a807712f974f32476ae05b1975f1179b8c9048adf6eecef0539736be253",
+      "rowReviewedSha256": "a2b46a807712f974f32476ae05b1975f1179b8c9048adf6eecef0539736be253"
+    },
+    {
+      "ref": "44:56",
+      "canonicalWordCount": 10,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "firstPass": "The first death is the worldly death, not a new death in Paradise; the note explicitly preserves that exception.",
+      "secondPass": "Death-tasting idiom, exception, first death and protection from hell remain individually linked.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "2823304aa3873e892daaa2e5f335ad2a85b2933e4401f0a45bb3d60dc1c5e44f",
+      "rowReviewedSha256": "2823304aa3873e892daaa2e5f335ad2a85b2933e4401f0a45bb3d60dc1c5e44f"
+    },
+    {
+      "ref": "44:57",
+      "canonicalWordCount": 7,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "firstPass": "The favor from the Lord sums up the preceding safety and victory.",
+      "secondPass": "The written यही remains split as demonstrative य and emphasis ही without expanding either into a neighbor.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "823824e31a40089c753c07d22ea08357464b1b131f0b3b271156ba40ad36cbeb",
+      "rowReviewedSha256": "823824e31a40089c753c07d22ea08357464b1b131f0b3b271156ba40ad36cbeb"
+    },
+    {
+      "ref": "44:58",
+      "canonicalWordCount": 5,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstPass": "Making the Quran easy in the messenger's language aims at people taking heed.",
+      "secondPass": "Language, facilitation and purpose/pronoun have independent owners; याद/सीख sense is retained contextually.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "45ef832aef3aab03ed94251cce11b26ba47cf32881005ac129a40264632a8ebe",
+      "rowReviewedSha256": "45ef832aef3aab03ed94251cce11b26ba47cf32881005ac129a40264632a8ebe"
+    },
+    {
+      "ref": "44:59",
+      "canonicalWordCount": 3,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3
+      ],
+      "firstPass": "The closing wait contrasts the messenger's waiting with theirs.",
+      "secondPass": "The added comparative भी stays with their contextual pronoun phrase; the imperative and waiting participle are separate.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "4b15b58811689e618ca212cee680a25abc6a0b34827f1077cbcf7b26e9a6b8df",
+      "rowReviewedSha256": "4b15b58811689e618ca212cee680a25abc6a0b34827f1077cbcf7b26e9a6b8df"
+    },
+    {
+      "ref": "45:1",
+      "canonicalWordCount": 1,
+      "reviewedWordPositions": [
+        1
+      ],
+      "firstPass": "Ha-mim is retained as isolated letter names, not translated as an invented word.",
+      "secondPass": "The complete Hindi letter phrase belongs to the single canonical token.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "48c81f53fd830f962e9acd5bf503c1dcb3bd1aa7e25bed64113eef1eda2f3a4f",
+      "rowReviewedSha256": "48c81f53fd830f962e9acd5bf503c1dcb3bd1aa7e25bed64113eef1eda2f3a4f"
+    },
+    {
+      "ref": "45:2",
+      "canonicalWordCount": 6,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "firstPass": "The book's revelation is from Allah, characterized by might and wisdom.",
+      "secondPass": "Revelation, book genitive, from, name and both attributes retain individual targets.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "abf1269eea100b5c62b54cde724c09394dc8cd88fccee59869c75e9abbf600a0",
+      "rowReviewedSha256": "abf1269eea100b5c62b54cde724c09394dc8cd88fccee59869c75e9abbf600a0"
+    },
+    {
+      "ref": "45:3",
+      "canonicalWordCount": 6,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "firstPass": "Heaven and earth contain signs for believers.",
+      "secondPass": "The locative में belongs only to fi; the conjunction stays with earth and signs stay separate from beneficiaries.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "28ab20dcebd72144883ca7ba5e291826ed622428995a89ed5d11384fdd02dfa3",
+      "rowReviewedSha256": "28ab20dcebd72144883ca7ba5e291826ed622428995a89ed5d11384fdd02dfa3"
+    },
+    {
+      "ref": "45:4",
+      "canonicalWordCount": 9,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "firstPass": "Human creation and scattered creatures both provide signs for those with certainty.",
+      "secondPass": "The species min shares जीवों; both written में segments belong to wafi, also the source of next-ayah continuations.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "65bb2bff6cc9c892b5353d1035744f308f35a5e668ac9c9fbb00519ae1b0d1f9",
+      "rowReviewedSha256": "65bb2bff6cc9c892b5353d1035744f308f35a5e668ac9c9fbb00519ae1b0d1f9"
+    },
+    {
+      "ref": "45:5",
+      "canonicalWordCount": 20,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "firstPass": "Night/day alternation, rain-supported revival and changing winds are signs.",
+      "secondPass": "Shared के now covers both night and day alone; all three external में targets still point to45:4:w1 and no new local owner is invented.",
+      "outcome": "corrected_then_reread",
+      "rowInputSha256": "15f564eed3df1909564a7ae35c3bf8394999f7bfa388119e67a4df83db0e7e62",
+      "rowReviewedSha256": "c911f6ab1176d5d53afd53837f28a3fd887ff05aeafb815547d97b973b28c1b6"
+    },
+    {
+      "ref": "45:6",
+      "canonicalWordCount": 12,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "firstPass": "The signs are recited truthfully, and the concluding question challenges alternative belief.",
+      "secondPass": "Truth wording remains here because it qualifies recitation; the interrogative's तो/किस/पर fragments retain one owner.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "5f20abd464c9544a08f898e82c2f9f064a735984df5b377fa49325f552574ad1",
+      "rowReviewedSha256": "5f20abd464c9544a08f898e82c2f9f064a735984df5b377fa49325f552574ad1"
+    },
+    {
+      "ref": "45:7",
+      "canonicalWordCount": 4,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "firstPass": "The warning is to an inveterate liar and sinner.",
+      "secondPass": "Every/for relation stays with likulli, while liar and sinner are independently selected.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "470866fd39249b19e763f7ee4e54a28ccbb7d8fb9ec761ce4dc28a93ddd7e545",
+      "rowReviewedSha256": "470866fd39249b19e763f7ee4e54a28ccbb7d8fb9ec761ce4dc28a93ddd7e545"
+    },
+    {
+      "ref": "45:8",
+      "canonicalWordCount": 14,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "firstPass": "A person hears recitation yet persists arrogantly; punishment-news is sarcastic warning.",
+      "secondPass": "The recitation passive, like/not/heard sequence and painful-punishment adjective remain distinct.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "3d766cecec7a872fb4ca0391ce07890e7ae5b2e797200fd96772c0d20cb23f0e",
+      "rowReviewedSha256": "3d766cecec7a872fb4ca0391ce07890e7ae5b2e797200fd96772c0d20cb23f0e"
+    },
+    {
+      "ref": "45:9",
+      "canonicalWordCount": 11,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "firstPass": "Ridicule follows learning something of the signs and entails humiliating punishment.",
+      "secondPass": "Relative ma construction and humiliated adjective stay separated; them points to the signs.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "07ffea4e6b3e6e82edd14459f47200833aa5e7c25879109d0fa828cd7d81a3ab",
+      "rowReviewedSha256": "07ffea4e6b3e6e82edd14459f47200833aa5e7c25879109d0fa828cd7d81a3ab"
+    },
+    {
+      "ref": "45:10",
+      "canonicalWordCount": 19,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "firstPass": "Hell lies ahead as an outcome, and neither earnings nor adopted protectors avail.",
+      "secondPass": "Repeated Hindi काम आएँगे remains owned by the one Arabic availing verb; min/dun and min/wara pairs keep narrow targets.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "866265f3ffaf497bfd9c1965b4364caa2433fb7793e66102ce691d95eda2e1a8",
+      "rowReviewedSha256": "866265f3ffaf497bfd9c1965b4364caa2433fb7793e66102ce691d95eda2e1a8"
+    },
+    {
+      "ref": "45:11",
+      "canonicalWordCount": 11,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "firstPass": "Guidance is contrasted with severe, painful torment for denying signs.",
+      "secondPass": "The species min shares only कड़ी, while rijz owns बहुत कड़ी and pain remains its own adjective.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "8172361daf5a6f3b6d10f0726c21ff81274afaba51e29cdc21f4a67296f9cd74",
+      "rowReviewedSha256": "8172361daf5a6f3b6d10f0726c21ff81274afaba51e29cdc21f4a67296f9cd74"
+    },
+    {
+      "ref": "45:12",
+      "canonicalWordCount": 14,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "firstPass": "The sea is made serviceable for ships, livelihood-seeking and gratitude.",
+      "secondPass": "Provision is explained as contextual bounty rather than a separate Arabic noun; each purpose clause keeps its source owner.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "8133207b8081e03f346e5fa8a27e661d04eaa6806c90e04d280e3be1a8f34593",
+      "rowReviewedSha256": "8133207b8081e03f346e5fa8a27e661d04eaa6806c90e04d280e3be1a8f34593"
+    },
+    {
+      "ref": "45:13",
+      "canonicalWordCount": 16,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "firstPass": "What is in heavens/earth is from Him and serviceable to people; reflection reveals signs.",
+      "secondPass": "The two ma/fi clauses are distinct and the later इस/में splits demonstrative from preposition.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "28c495d7785085da9037374253b5c9382b179a926102cae421e17e50462e6911",
+      "rowReviewedSha256": "28c495d7785085da9037374253b5c9382b179a926102cae421e17e50462e6911"
+    },
+    {
+      "ref": "45:14",
+      "canonicalWordCount": 14,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "firstPass": "Believers are told to forgive those not expecting Allah's days; recompense is His.",
+      "secondPass": "The days note preserves the recorded judgment/bounty interpretations; shared वे belongs only to past auxiliary and earning verb.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "807e86cbd3a2d7f575c007aec5d37be5383a8800f3435f31cac3b8ddf9a74fec",
+      "rowReviewedSha256": "807e86cbd3a2d7f575c007aec5d37be5383a8800f3435f31cac3b8ddf9a74fec"
+    },
+    {
+      "ref": "45:15",
+      "canonicalWordCount": 11,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "firstPass": "Good benefits the doer and wrongdoing burdens the same person before return to the Lord.",
+      "secondPass": "The inferred burden is explicitly contextual under fa'alayha, not a separately claimed Arabic noun.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "3e878491d05365749f62d36630da76e18c84b0dc29b1067ee2ac5bb8a12b31d9",
+      "rowReviewedSha256": "3e878491d05365749f62d36630da76e18c84b0dc29b1067ee2ac5bb8a12b31d9"
+    },
+    {
+      "ref": "45:16",
+      "canonicalWordCount": 13,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "firstPass": "Bani Israel receive scripture, judgment, prophecy, good provision and preference.",
+      "secondPass": "Both Bani/Israel and the historical-worlds qualifier stay distinct; source/preference prepositions are not merged.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "cc19f6c2346b82b88c08d1c8dbf66c20f3678d150f32ce497650d747224059b1",
+      "rowReviewedSha256": "cc19f6c2346b82b88c08d1c8dbf66c20f3678d150f32ce497650d747224059b1"
+    },
+    {
+      "ref": "45:17",
+      "canonicalWordCount": 24,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "firstPass": "Disagreement arises after knowledge through wrongful rivalry and receives final judgment.",
+      "secondPass": "Negative/exclusive ही and nominalizing मा sharing remain narrow; the relative जिन/में and past subject are separately linked.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "ecdda56e567507a5bdd3ebd3d5ea4759bd7d97befa9cf4644be8cb400a705f8a",
+      "rowReviewedSha256": "ecdda56e567507a5bdd3ebd3d5ea4759bd7d97befa9cf4644be8cb400a705f8a"
+    },
+    {
+      "ref": "45:18",
+      "canonicalWordCount": 13,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "firstPass": "The messenger is placed on a path of the religion and commanded to follow it, rejecting uninformed desires.",
+      "secondPass": "Follow-it and do-not-follow are separate; negative la never attaches to the final knowing verb incorrectly.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "5175f0c3ca02c4cf0fe5265eb8c40a55c988ed9b91654bae8156423aae482858",
+      "rowReviewedSha256": "5175f0c3ca02c4cf0fe5265eb8c40a55c988ed9b91654bae8156423aae482858"
+    },
+    {
+      "ref": "45:19",
+      "canonicalWordCount": 15,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "firstPass": "The others cannot avail against Allah, while wrongdoers support each other and Allah protects the God-conscious.",
+      "secondPass": "Reciprocal एक दूसरे is explained across the two ba'd words; beneficiary and protector ownership stays distinct.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "50f292629fcaf68c86184f310a5cb1a26bdcfc8c1e7cae9c54f746437f93d52c",
+      "rowReviewedSha256": "50f292629fcaf68c86184f310a5cb1a26bdcfc8c1e7cae9c54f746437f93d52c"
+    },
+    {
+      "ref": "45:20",
+      "canonicalWordCount": 7,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "firstPass": "Basair are insight-giving proofs, guidance and mercy for convinced people.",
+      "secondPass": "आँखें खोलना is explained as understanding; the two beneficiary phrases refer to different Arabic positions.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "9781018607c3de8f58e6e205d3577922a30ed0efe76009ea2275c7991412f341",
+      "rowReviewedSha256": "9781018607c3de8f58e6e205d3577922a30ed0efe76009ea2275c7991412f341"
+    },
+    {
+      "ref": "45:21",
+      "canonicalWordCount": 17,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "firstPass": "Wrongdoers are not equivalent to faithful righteous people in life/death.",
+      "secondPass": "The shared दोनों की pronoun applies to life and death; the comparison does not equate life with death.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "51ed0f4515a53287f410d0d16f68423e468219ed46eac04e5edc3cfa3d976825",
+      "rowReviewedSha256": "51ed0f4515a53287f410d0d16f68423e468219ed46eac04e5edc3cfa3d976825"
+    },
+    {
+      "ref": "45:22",
+      "canonicalWordCount": 13,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "firstPass": "Creation's haqq is rendered as सही मक़सद से in its justice/recompense context.",
+      "secondPass": "Shared को is isolated for heavens/earth only; the creation-purpose phrase stays wholly on bilhaqq and judgment's negative remains intact.",
+      "outcome": "corrected_then_reread",
+      "rowInputSha256": "3d7e9b5aabc82feb45208775ce52ef3e6d4be308bdc41f335c2d81ce71030be3",
+      "rowReviewedSha256": "14aa3192666252e271f03b86d36f19bd46c86b91997325c6e4c35d657417a15e"
+    },
+    {
+      "ref": "45:23",
+      "canonicalWordCount": 24,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "firstPass": "The retained knowledge reading is the person's knowing despite following desire; the alternate divine-knowledge reading remains documented.",
+      "secondPass": "Only the possessive उसके is shared between hearing and heart; sealing, covering and guidance question keep distinct links.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "17b99915a81b3ab8b219ec3bacd0c9c59f2a37d1b1f5ef7536f2bbd56624e3b8",
+      "rowReviewedSha256": "17b99915a81b3ab8b219ec3bacd0c9c59f2a37d1b1f5ef7536f2bbd56624e3b8"
+    },
+    {
+      "ref": "45:24",
+      "canonicalWordCount": 21,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "firstPass": "The deniers' death/life statement means some die while others live, as primary Ibn Kathir explains.",
+      "secondPass": "Added local notes to namutu/nahya without changing the main quotation, its three negation/exception constructions or time attribution.",
+      "outcome": "corrected_then_reread",
+      "rowInputSha256": "2934c736797e3abdc60435ff8ff556188bc03b52b94066e22b1f13ac7b3c1cb0",
+      "rowReviewedSha256": "4cd9ee11aac9004500f0be6f7a6c41a7fc63d86372b206962f27045928958d5d"
+    },
+    {
+      "ref": "45:25",
+      "canonicalWordCount": 16,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "firstPass": "The response to clear recitation is only the challenge to bring back ancestors.",
+      "secondPass": "The conditional is reordered in Hindi but retained exactly; the two ma functions and past saying are separate.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "5a8b7fed397e8c0366ab925e471387a82f0bbffc79425602f06febd2ebba9978",
+      "rowReviewedSha256": "5a8b7fed397e8c0366ab925e471387a82f0bbffc79425602f06febd2ebba9978"
+    },
+    {
+      "ref": "45:26",
+      "canonicalWordCount": 18,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "firstPass": "Allah gives life/death and will gather everyone for the certain resurrection day.",
+      "secondPass": "The two thumma stages and all three second-person objects remain; certainty is not moved to the later not-knowing clause.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "cc47a6c4c70c5491d426337eca76cef825aebbb549e78bc9dc5062a9ab5773d6",
+      "rowReviewedSha256": "cc47a6c4c70c5491d426337eca76cef825aebbb549e78bc9dc5062a9ab5773d6"
+    },
+    {
+      "ref": "45:27",
+      "canonicalWordCount": 10,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "firstPass": "All dominion is Allah's and falsehood adherents lose when the Hour occurs.",
+      "secondPass": "The single की is now shared between heavens/earth alone, while the later day and loss verb remain untouched.",
+      "outcome": "corrected_then_reread",
+      "rowInputSha256": "9453021fe35a4f3fee2cc892620c9ebee7f350f226121778a8c46d904780e902",
+      "rowReviewedSha256": "4f983a90ed965ced4256e7930fb775947c029091c8efb2617c36ff9aba76d97d"
+    },
+    {
+      "ref": "45:28",
+      "canonicalWordCount": 14,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "firstPass": "Each community kneels and is summoned to its record before recompense.",
+      "secondPass": "The two occurrences of every/community remain distinct; the written तुम is shared only between past auxiliary and work verb.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "d9b10d1275c6e03d5d9775d6895b09b85c78ca33835089eeb5a4afa9422713fe",
+      "rowReviewedSha256": "d9b10d1275c6e03d5d9775d6895b09b85c78ca33835089eeb5a4afa9422713fe"
+    },
+    {
+      "ref": "45:29",
+      "canonicalWordCount": 11,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "firstPass": "The record truthfully testifies and deeds were recorded.",
+      "secondPass": "Nastansikh's recording/copy sense is explained without inventing a particular writing mechanism; truth is unchanged here.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "a40c0690246dc076a773ab6cf87de48a5b41b71587b99cd19643fe9380e1441a",
+      "rowReviewedSha256": "a40c0690246dc076a773ab6cf87de48a5b41b71587b99cd19643fe9380e1441a"
+    },
+    {
+      "ref": "45:30",
+      "canonicalWordCount": 13,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "firstPass": "Faithful good-doers enter their Lord's mercy and gain evident success.",
+      "secondPass": "The emphatic यही split remains exact, and mercy/pronoun, into and admitting are separate targets.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "9422336c6dd3a33713aafafae46f2949269d1f49e17445f01aac304ad3fe1be0",
+      "rowReviewedSha256": "9422336c6dd3a33713aafafae46f2949269d1f49e17445f01aac304ad3fe1be0"
+    },
+    {
+      "ref": "45:31",
+      "canonicalWordCount": 12,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "firstPass": "The deniers are confronted with former recitation, pride and guilt.",
+      "secondPass": "The rhetorical negative and passive past recitation retain distinct owners and the speaker switch is visible.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "56317fea53ddb3ca1e81cca7f76413b9eb624f8ac778958bb54bbdfb2b7a6a45",
+      "rowReviewedSha256": "56317fea53ddb3ca1e81cca7f76413b9eb624f8ac778958bb54bbdfb2b7a6a45"
+    },
+    {
+      "ref": "45:32",
+      "canonicalWordCount": 22,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "firstPass": "The quoted response denies certain knowledge of the Hour while admitting guesses.",
+      "secondPass": "The two ma words distinguish not/what; in-illa shares only तो सिर्फ़ and guessing noun stays apart from the verb.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "4ba6ac4975a12c5573fff0dce85317c68fdab679135ca81db0b28dd2d04d39b1",
+      "rowReviewedSha256": "4ba6ac4975a12c5573fff0dce85317c68fdab679135ca81db0b28dd2d04d39b1"
+    },
+    {
+      "ref": "45:33",
+      "canonicalWordCount": 11,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "firstPass": "Their evil deeds become apparent and their mocked punishment surrounds them.",
+      "secondPass": "Relative जिसका splits as jis on ma and ka on bihi; the shared past subject does not absorb mockery.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "71aab66700593708546b806bc2405b64cd5be3220022bdedf37df963cbd71add",
+      "rowReviewedSha256": "71aab66700593708546b806bc2405b64cd5be3220022bdedf37df963cbd71add"
+    },
+    {
+      "ref": "45:34",
+      "canonicalWordCount": 14,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "firstPass": "Being forgotten means being left in punishment, not divine memory loss.",
+      "secondPass": "The meeting-day idiom, own/this/day split and no-helper negative are preserved with a visible explanation.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "48dbd5594bd1c0102889c295ab0c1f9316434fc2ecd5d1d2b6a10173bfe186df",
+      "rowReviewedSha256": "48dbd5594bd1c0102889c295ab0c1f9316434fc2ecd5d1d2b6a10173bfe186df"
+    },
+    {
+      "ref": "45:35",
+      "canonicalWordCount": 16,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "firstPass": "Mocking signs and worldly deception cause the result; afterward the narration changes to third person.",
+      "secondPass": "Not being removed and not being invited to appease remain separate negatives; the contextual Rab belongs to the latter verb's note.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "3278f1aeff10784f010e20322b68b0c3cc90f6580410328dba84914760ed44c7",
+      "rowReviewedSha256": "3278f1aeff10784f010e20322b68b0c3cc90f6580410328dba84914760ed44c7"
+    },
+    {
+      "ref": "45:36",
+      "canonicalWordCount": 8,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "firstPass": "All praise belongs to Allah, Lord of heavens, earth and all worlds.",
+      "secondPass": "The repeated final के लिए stays on the initial lam relation, not on the last Rab noun.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "031e9a03601189097efb7b4eeadf128fd939f17a89ecb43d62e2e3ab029ed756",
+      "rowReviewedSha256": "031e9a03601189097efb7b4eeadf128fd939f17a89ecb43d62e2e3ab029ed756"
+    },
+    {
+      "ref": "45:37",
+      "canonicalWordCount": 8,
+      "reviewedWordPositions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "firstPass": "Grandeur is His throughout heavens/earth, with might and wisdom concluding the surah.",
+      "secondPass": "One fi supplies में to the coordinated nouns; His possessive, greatness and the final attributes retain separate ownership.",
+      "outcome": "retained_after_reread",
+      "rowInputSha256": "1a351482027faf9c2f3a1fefac323a01629701eb80721e07e2f53bc34166d699",
+      "rowReviewedSha256": "1a351482027faf9c2f3a1fefac323a01629701eb80721e07e2f53bc34166d699"
+    }
+  ],
+  "changes": [
+    {
+      "ref": "44:7",
+      "changedFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "before": {
+        "ref": "44:7",
+        "fullAyahEasy": "आसमानों और ज़मीन का रब, और जो कुछ उन दोनों के बीच है उसका भी, अगर तुम यक़ीन रखने वाले हो।",
+        "teacherSummary": "वही आसमानों, ज़मीन और उनके बीच की चीज़ों का रब है, अगर तुम यक़ीन रखते हो।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 8,
+            "connector": null,
+            "note": "आसमानों और ज़मीन का रब पिछले रब की पहचान आगे बढ़ाता है। आखिरी अगर तुम यक़ीन रखते हो इसी बात पर विचार कराता है।",
+            "links": [
+              [
+                1,
+                1,
+                "रब"
+              ],
+              [
+                2,
+                2,
+                "आसमानों"
+              ],
+              [
+                3,
+                3,
+                "और ज़मीन का"
+              ],
+              [
+                4,
+                4,
+                "और जो कुछ"
+              ],
+              [
+                5,
+                5,
+                "उन दोनों के बीच है"
+              ],
+              [
+                6,
+                6,
+                "अगर"
+              ],
+              [
+                7,
+                7,
+                "तुम हो"
+              ],
+              [
+                8,
+                8,
+                "यक़ीन रखने वाले"
+              ]
+            ],
+            "hindi": [
+              [
+                2,
+                "आसमानों "
+              ],
+              [
+                3,
+                "और ज़मीन का "
+              ],
+              [
+                1,
+                "रब, "
+              ],
+              [
+                4,
+                "और जो कुछ "
+              ],
+              [
+                5,
+                "उन दोनों के बीच है "
+              ],
+              [
+                4,
+                "उसका भी, "
+              ],
+              [
+                6,
+                "अगर "
+              ],
+              [
+                7,
+                "तुम "
+              ],
+              [
+                8,
+                "यक़ीन रखने वाले "
+              ],
+              [
+                7,
+                "हो।"
+              ]
+            ],
+            "clauseHindi": "आसमानों और ज़मीन का रब, और जो कुछ उन दोनों के बीच है उसका भी, अगर तुम यक़ीन रखने वाले हो।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "editorialNotes": [
+          "आसमानों और ज़मीन का रब पिछले रब की पहचान आगे बढ़ाता है। आखिरी अगर तुम यक़ीन रखते हो इसी बात पर विचार कराता है।"
+        ]
+      },
+      "after": {
+        "ref": "44:7",
+        "fullAyahEasy": "आसमानों और ज़मीन का रब, और जो कुछ उन दोनों के बीच है उसका भी, अगर तुम यक़ीन रखने वाले हो।",
+        "teacherSummary": "वही आसमानों, ज़मीन और उनके बीच की चीज़ों का रब है, अगर तुम यक़ीन रखते हो।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 8,
+            "connector": null,
+            "note": "आसमानों और ज़मीन का रब पिछले रब की पहचान आगे बढ़ाता है। आखिरी अगर तुम यक़ीन रखते हो इसी बात पर विचार कराता है।",
+            "links": [
+              [
+                1,
+                1,
+                "रब"
+              ],
+              [
+                2,
+                2,
+                "आसमानों का"
+              ],
+              [
+                3,
+                3,
+                "और ज़मीन का"
+              ],
+              [
+                4,
+                4,
+                "और जो कुछ"
+              ],
+              [
+                5,
+                5,
+                "उन दोनों के बीच है"
+              ],
+              [
+                6,
+                6,
+                "अगर"
+              ],
+              [
+                7,
+                7,
+                "तुम हो"
+              ],
+              [
+                8,
+                8,
+                "यक़ीन रखने वाले"
+              ]
+            ],
+            "hindi": [
+              [
+                2,
+                "आसमानों "
+              ],
+              [
+                3,
+                "और ज़मीन "
+              ],
+              [
+                3,
+                "का ",
+                [
+                  2
+                ]
+              ],
+              [
+                1,
+                "रब, "
+              ],
+              [
+                4,
+                "और जो कुछ "
+              ],
+              [
+                5,
+                "उन दोनों के बीच है "
+              ],
+              [
+                4,
+                "उसका भी, "
+              ],
+              [
+                6,
+                "अगर "
+              ],
+              [
+                7,
+                "तुम "
+              ],
+              [
+                8,
+                "यक़ीन रखने वाले "
+              ],
+              [
+                7,
+                "हो।"
+              ]
+            ],
+            "clauseHindi": "आसमानों और ज़मीन का रब, और जो कुछ उन दोनों के बीच है उसका भी, अगर तुम यक़ीन रखने वाले हो।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "editorialNotes": [
+          "आसमानों और ज़मीन का रब पिछले रब की पहचान आगे बढ़ाता है। आखिरी अगर तुम यक़ीन रखते हो इसी बात पर विचार कराता है।"
+        ],
+        "wordMeanings": {
+          "2": {
+            "baseMeaning": "आसमानों",
+            "contextMeaning": "आसमानों का",
+            "teacherNote": "आसमानों और ज़मीन का रब में आखिरी का दोनों संज्ञाओं का रब से संबंध जोड़ता है। आसमानों और ज़मीन अलग शब्द हैं; उनका यह संबंध साझा है।"
+          },
+          "3": {
+            "baseMeaning": "और ज़मीन",
+            "contextMeaning": "और ज़मीन का",
+            "teacherNote": "यह ज़मीन को आसमानों के साथ जोड़ता है। आखिरी का दोनों का रब से संबंध है; और ज़मीन केवल इसी शब्द का हिस्सा है।"
+          }
+        }
+      }
+    },
+    {
+      "ref": "44:20",
+      "changedFields": [
+        "clauses",
+        "editorialNotes",
+        "fullAyahEasy",
+        "wordMeanings"
+      ],
+      "before": {
+        "ref": "44:20",
+        "fullAyahEasy": "और बेशक मैंने इस बात से कि तुम मुझे पत्थरों से मारो, अपने रब और तुम्हारे रब की पनाह ली है।",
+        "teacherSummary": "मूसा ने पत्थर मारे जाने से अपने और उनके रब की पनाह ली।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 6,
+            "connector": null,
+            "note": "मूसा ने पत्थर मारे जाने से अपने और उनके रब की पनाह ली।",
+            "links": [
+              [
+                1,
+                1,
+                "और बेशक मैंने"
+              ],
+              [
+                2,
+                2,
+                "पनाह ली है"
+              ],
+              [
+                3,
+                3,
+                "अपने रब की",
+                "बिरब्बी में बी पनाह लेने का संबंध रब से जोड़ता है। हिंदी में आखिरी की अपने रब और तुम्हारे रब दोनों के साथ लगता है; उसका मुख्य अरबी स्रोत यही बी है।"
+              ],
+              [
+                4,
+                4,
+                "और तुम्हारे रब की",
+                "व रब्बिकुम दूसरा रब और तुम्हारे का सर्वनाम जोड़ता है। आखिरी की पिछले बिरब्बी के बी से जारी साझा संबंध है।"
+              ],
+              [
+                5,
+                5,
+                "इस बात से कि"
+              ],
+              [
+                6,
+                6,
+                "तुम मुझे पत्थरों से मारो"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "और बेशक मैंने "
+              ],
+              [
+                5,
+                "इस बात से कि "
+              ],
+              [
+                6,
+                "तुम मुझे पत्थरों से मारो, "
+              ],
+              [
+                3,
+                "अपने रब "
+              ],
+              [
+                4,
+                "और तुम्हारे रब "
+              ],
+              [
+                3,
+                "की ",
+                [
+                  4
+                ]
+              ],
+              [
+                2,
+                "पनाह ली है।"
+              ]
+            ],
+            "clauseHindi": "और बेशक मैंने इस बात से कि तुम मुझे पत्थरों से मारो, अपने रब और तुम्हारे रब की पनाह ली है।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "2": {
+            "baseMeaning": "मैंने पनाह ली",
+            "contextMeaning": "पनाह ली है",
+            "teacherNote": "पनाह लेना बचाव माँगने का मुहावरा है। मूसा अपने रब से पत्थर मारे जाने से बचाव माँग रहे हैं।"
+          },
+          "3": {
+            "baseMeaning": "अपने रब की",
+            "contextMeaning": "अपने रब की",
+            "teacherNote": "बिरब्बी में बी पनाह लेने का संबंध रब से जोड़ता है। हिंदी में आखिरी की अपने रब और तुम्हारे रब दोनों के साथ लगता है; उसका मुख्य अरबी स्रोत यही बी है।"
+          },
+          "4": {
+            "baseMeaning": "और तुम्हारे रब",
+            "contextMeaning": "और तुम्हारे रब की",
+            "teacherNote": "व रब्बिकुम दूसरा रब और तुम्हारे का सर्वनाम जोड़ता है। आखिरी की पिछले बिरब्बी के बी से जारी साझा संबंध है।"
+          }
+        }
+      },
+      "after": {
+        "ref": "44:20",
+        "fullAyahEasy": "और बेशक मैंने तुम्हारे मुझे पत्थरों से मारने से अपने रब और तुम्हारे रब की पनाह ली है।",
+        "teacherSummary": "मूसा ने पत्थर मारे जाने से अपने और उनके रब की पनाह ली।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 6,
+            "connector": null,
+            "note": "मूसा ने पत्थर मारे जाने से अपने और उनके रब की पनाह ली।",
+            "links": [
+              [
+                1,
+                1,
+                "और बेशक मैंने"
+              ],
+              [
+                2,
+                2,
+                "पनाह ली है"
+              ],
+              [
+                3,
+                3,
+                "अपने रब की",
+                "बिरब्बी में बी पनाह लेने का संबंध रब से जोड़ता है। हिंदी में आखिरी की अपने रब और तुम्हारे रब दोनों के साथ लगता है; उसका मुख्य अरबी स्रोत यही बी है।"
+              ],
+              [
+                4,
+                4,
+                "और तुम्हारे रब की",
+                "व रब्बिकुम दूसरा रब और तुम्हारे का सर्वनाम जोड़ता है। आखिरी की पिछले बिरब्बी के बी से जारी साझा संबंध है।"
+              ],
+              [
+                5,
+                5,
+                "से"
+              ],
+              [
+                6,
+                6,
+                "तुम्हारे मुझे पत्थरों से मारने"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "और बेशक मैंने "
+              ],
+              [
+                6,
+                "तुम्हारे मुझे पत्थरों से मारने "
+              ],
+              [
+                5,
+                "से "
+              ],
+              [
+                3,
+                "अपने रब "
+              ],
+              [
+                4,
+                "और तुम्हारे रब "
+              ],
+              [
+                3,
+                "की ",
+                [
+                  4
+                ]
+              ],
+              [
+                2,
+                "पनाह ली है।"
+              ]
+            ],
+            "clauseHindi": "और बेशक मैंने तुम्हारे मुझे पत्थरों से मारने से अपने रब और तुम्हारे रब की पनाह ली है।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "2": {
+            "baseMeaning": "मैंने पनाह ली",
+            "contextMeaning": "पनाह ली है",
+            "teacherNote": "पनाह लेना बचाव माँगने का मुहावरा है। मूसा अपने रब से पत्थर मारे जाने से बचाव माँग रहे हैं।"
+          },
+          "3": {
+            "baseMeaning": "अपने रब की",
+            "contextMeaning": "अपने रब की",
+            "teacherNote": "बिरब्बी में बी पनाह लेने का संबंध रब से जोड़ता है। हिंदी में आखिरी की अपने रब और तुम्हारे रब दोनों के साथ लगता है; उसका मुख्य अरबी स्रोत यही बी है।"
+          },
+          "4": {
+            "baseMeaning": "और तुम्हारे रब",
+            "contextMeaning": "और तुम्हारे रब की",
+            "teacherNote": "व रब्बिकुम दूसरा रब और तुम्हारे का सर्वनाम जोड़ता है। आखिरी की पिछले बिरब्बी के बी से जारी साझा संबंध है।"
+          },
+          "5": {
+            "baseMeaning": "कि",
+            "contextMeaning": "से",
+            "teacherNote": "अन यहाँ आगे की क्रिया को पूरे विषय की तरह जोड़ता है। अन तरजुमूनि का सहज हिंदी रूप तुम्हारे मुझे पत्थरों से मारने से है; इसी ख़तरे से पनाह ली गई है।"
+          },
+          "6": {
+            "baseMeaning": "तुम मुझे पत्थरों से मारो",
+            "contextMeaning": "तुम्हारे मुझे पत्थरों से मारने",
+            "teacherNote": "तरजुमूनि में मारने वाले तुम हो और मुझे उसका निशाना है। अन के साथ यह हिंदी में तुम्हारे मुझे पत्थरों से मारने बनता है।"
+          }
+        },
+        "editorialNotes": [
+          "अन तरजुमूनि को बीच में अटकते कि-वाक्य की जगह सहज हिंदी क्रिया-संज्ञा तुम्हारे मुझे पत्थरों से मारने से में रखा है। पनाह का ख़तरा, मारने वाले और निशाना वही हैं; नया ताकि या नकार नहीं जोड़ा।"
+        ]
+      }
+    },
+    {
+      "ref": "44:24",
+      "changedFields": [
+        "clauses",
+        "editorialNotes",
+        "fullAyahEasy",
+        "teacherSummary",
+        "wordMeanings"
+      ],
+      "before": {
+        "ref": "44:24",
+        "fullAyahEasy": "और समंदर को थमा हुआ छोड़ दो। बेशक वे डुबोए जाने वाले लश्कर हैं।",
+        "teacherSummary": "समंदर को उसी थमी हालत में छोड़ दो; पीछा करने वाला लश्कर डूबेगा।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 6,
+            "connector": null,
+            "note": "और समुद्र को छोड़ दो मूसा को दिए गए पिछले निर्देश का दूसरा हिस्सा है। डुबोए जाने वाले पीछा करने वाले लोग हैं।",
+            "links": [
+              [
+                1,
+                1,
+                "और छोड़ दो"
+              ],
+              [
+                2,
+                2,
+                "समंदर को"
+              ],
+              [
+                3,
+                3,
+                "थमा हुआ"
+              ],
+              [
+                4,
+                4,
+                "बेशक वे"
+              ],
+              [
+                5,
+                5,
+                "लश्कर हैं"
+              ],
+              [
+                6,
+                6,
+                "डुबोए जाने वाले"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "और "
+              ],
+              [
+                2,
+                "समंदर को "
+              ],
+              [
+                3,
+                "थमा हुआ "
+              ],
+              [
+                1,
+                "छोड़ दो। "
+              ],
+              [
+                4,
+                "बेशक वे "
+              ],
+              [
+                6,
+                "डुबोए जाने वाले "
+              ],
+              [
+                5,
+                "लश्कर हैं।"
+              ]
+            ],
+            "clauseHindi": "और समंदर को थमा हुआ छोड़ दो। बेशक वे डुबोए जाने वाले लश्कर हैं।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "3": {
+            "baseMeaning": "थमा हुआ",
+            "contextMeaning": "थमा हुआ",
+            "teacherNote": "समंदर में खुला सूखा रास्ता उसी हाल में छोड़ने का हुक्म है, ताकि पीछा करने वाला लश्कर उसमें आए।"
+          }
+        },
+        "editorialNotes": [
+          "واترك छोड़ दो है; ताज़ा जालंधरी इस जगह पार हो जाओ कहता है। मुख्य हिंदी ने छोड़ने का क्रियापद रखा और رهوا के खुले रास्ते के संदर्भ को दिखाई देने वाले नोट में समझाया। अरबी इब्न कसीर में على حاله ساكنا और طريقا يبسا स्पष्ट हैं। https://quran.ksu.edu.sa/tafseer/katheer/sura44-aya24.html",
+          "और समुद्र को छोड़ दो मूसा को दिए गए पिछले निर्देश का दूसरा हिस्सा है। डुबोए जाने वाले पीछा करने वाले लोग हैं।"
+        ]
+      },
+      "after": {
+        "ref": "44:24",
+        "fullAyahEasy": "और समंदर को थमा हुआ छोड़ दो। बेशक वे ऐसी फ़ौज हैं जो डुबो दी जाएगी।",
+        "teacherSummary": "समंदर को उसी थमी हालत में छोड़ दो; पीछा करने वाली फ़ौज डूबेगी।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 6,
+            "connector": null,
+            "note": "और समुद्र को छोड़ दो मूसा को दिए गए पिछले निर्देश का दूसरा हिस्सा है। डुबोए जाने वाले पीछा करने वाले लोग हैं।",
+            "links": [
+              [
+                1,
+                1,
+                "और छोड़ दो"
+              ],
+              [
+                2,
+                2,
+                "समंदर को"
+              ],
+              [
+                3,
+                3,
+                "थमा हुआ"
+              ],
+              [
+                4,
+                4,
+                "बेशक वे"
+              ],
+              [
+                5,
+                5,
+                "ऐसी फ़ौज हैं"
+              ],
+              [
+                6,
+                6,
+                "जो डुबो दी जाएगी"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "और "
+              ],
+              [
+                2,
+                "समंदर को "
+              ],
+              [
+                3,
+                "थमा हुआ "
+              ],
+              [
+                1,
+                "छोड़ दो। "
+              ],
+              [
+                4,
+                "बेशक वे "
+              ],
+              [
+                5,
+                "ऐसी फ़ौज हैं "
+              ],
+              [
+                6,
+                "जो डुबो दी जाएगी।"
+              ]
+            ],
+            "clauseHindi": "और समंदर को थमा हुआ छोड़ दो। बेशक वे ऐसी फ़ौज हैं जो डुबो दी जाएगी।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "3": {
+            "baseMeaning": "थमा हुआ",
+            "contextMeaning": "थमा हुआ",
+            "teacherNote": "समंदर में खुला सूखा रास्ता उसी हाल में छोड़ने का हुक्म है, ताकि पीछा करने वाला लश्कर उसमें आए।"
+          },
+          "5": {
+            "baseMeaning": "फ़ौज",
+            "contextMeaning": "ऐसी फ़ौज हैं",
+            "teacherNote": "जुंद एक फ़ौज या सैनिकों के दल को कहता है। यहाँ फ़िरऔन की पीछा करने वाली फ़ौज की बात है।"
+          },
+          "6": {
+            "baseMeaning": "डुबोए जाने वाले",
+            "contextMeaning": "जो डुबो दी जाएगी",
+            "teacherNote": "यह उस फ़ौज के लोगों के डुबोए जाने की बात है। फ़ौज के साथ सहज हिंदी में जो डुबो दी जाएगी कहा गया है।"
+          }
+        },
+        "editorialNotes": [
+          "واترك छोड़ दो है; ताज़ा जालंधरी इस जगह पार हो जाओ कहता है। मुख्य हिंदी ने छोड़ने का क्रियापद रखा और رهوا के खुले रास्ते के संदर्भ को दिखाई देने वाले नोट में समझाया। अरबी इब्न कसीर में على حاله ساكنا और طريقا يبسا स्पष्ट हैं। https://quran.ksu.edu.sa/tafseer/katheer/sura44-aya24.html",
+          "और समुद्र को छोड़ दो मूसा को दिए गए पिछले निर्देश का दूसरा हिस्सा है। डुबोए जाने वाले पीछा करने वाले लोग हैं।",
+          "जुंद सामूहिक फ़ौज है; लश्कर हैं की अटपटी हिंदी को ऐसी फ़ौज हैं जो डुबो दी जाएगी में बदला है। मुग़रक़ून का निष्क्रिय डुबोए जाने वाला अर्थ सुरक्षित है।"
+        ]
+      }
+    },
+    {
+      "ref": "44:39",
+      "changedFields": [
+        "clauses",
+        "editorialNotes",
+        "fullAyahEasy",
+        "teacherSummary",
+        "wordMeanings"
+      ],
+      "before": {
+        "ref": "44:39",
+        "fullAyahEasy": "हमने उन दोनों को सिर्फ़ सच्चाई के साथ बनाया है, लेकिन उनमें से ज़्यादातर जानते नहीं।",
+        "teacherSummary": "उन्हें सच्चाई के साथ बनाया गया है, लेकिन ज़्यादातर लोग नहीं जानते।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 8,
+            "connector": null,
+            "note": "उन्हें सच्चाई के साथ बनाया गया है, लेकिन ज़्यादातर लोग नहीं जानते।",
+            "links": [
+              [
+                1,
+                1,
+                "सिर्फ़ का भाव"
+              ],
+              [
+                2,
+                2,
+                "हमने उन दोनों को बनाया है"
+              ],
+              [
+                3,
+                3,
+                "सिर्फ़"
+              ],
+              [
+                4,
+                4,
+                "सच्चाई के साथ"
+              ],
+              [
+                5,
+                5,
+                "लेकिन"
+              ],
+              [
+                6,
+                6,
+                "उनमें से ज़्यादातर"
+              ],
+              [
+                7,
+                7,
+                "नहीं"
+              ],
+              [
+                8,
+                8,
+                "जानते"
+              ]
+            ],
+            "hindi": [
+              [
+                2,
+                "हमने उन दोनों को "
+              ],
+              [
+                3,
+                "सिर्फ़ ",
+                [
+                  1
+                ]
+              ],
+              [
+                4,
+                "सच्चाई के साथ "
+              ],
+              [
+                2,
+                "बनाया है, "
+              ],
+              [
+                5,
+                "लेकिन "
+              ],
+              [
+                6,
+                "उनमें से ज़्यादातर "
+              ],
+              [
+                8,
+                "जानते "
+              ],
+              [
+                7,
+                "नहीं।"
+              ]
+            ],
+            "clauseHindi": "हमने उन दोनों को सिर्फ़ सच्चाई के साथ बनाया है, लेकिन उनमें से ज़्यादातर जानते नहीं।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "1": {
+            "baseMeaning": "नहीं",
+            "contextMeaning": "सिर्फ़ का भाव",
+            "teacherNote": "यह नकार है। नकार और अपवाद साथ मिलकर यहाँ सिर्फ़ का अर्थ देते हैं; इसे अगर नहीं समझना है।"
+          },
+          "3": {
+            "baseMeaning": "सिवा / केवल",
+            "contextMeaning": "सिर्फ़",
+            "teacherNote": "नकार के साथ यह अपवाद यहाँ सिर्फ़ का अर्थ देता है। दोनों शब्दों की साझा हिंदी इसी हिस्से में है।"
+          },
+          "4": {
+            "baseMeaning": "सच्चाई और सही मक़सद के साथ",
+            "contextMeaning": "सच्चाई के साथ",
+            "teacherNote": "पिछली आयत के खेल-तमाशे के उलट, यहाँ सृष्टि के सच्चे और सही मक़सद से होने की बात है।"
+          },
+          "7": {
+            "baseMeaning": "नहीं",
+            "teacherNote": "यहाँ ला इस कथन का नकार है।"
+          }
+        }
+      },
+      "after": {
+        "ref": "44:39",
+        "fullAyahEasy": "हमने उन दोनों को सिर्फ़ सही मक़सद से बनाया है, लेकिन उनमें से ज़्यादातर जानते नहीं।",
+        "teacherSummary": "उन्हें सही मक़सद से बनाया गया है, लेकिन ज़्यादातर लोग नहीं जानते।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 8,
+            "connector": null,
+            "note": "उन्हें सही मक़सद से बनाया गया है, लेकिन ज़्यादातर लोग नहीं जानते।",
+            "links": [
+              [
+                1,
+                1,
+                "सिर्फ़ का भाव"
+              ],
+              [
+                2,
+                2,
+                "हमने उन दोनों को बनाया है"
+              ],
+              [
+                3,
+                3,
+                "सिर्फ़"
+              ],
+              [
+                4,
+                4,
+                "सही मक़सद से"
+              ],
+              [
+                5,
+                5,
+                "लेकिन"
+              ],
+              [
+                6,
+                6,
+                "उनमें से ज़्यादातर"
+              ],
+              [
+                7,
+                7,
+                "नहीं"
+              ],
+              [
+                8,
+                8,
+                "जानते"
+              ]
+            ],
+            "hindi": [
+              [
+                2,
+                "हमने उन दोनों को "
+              ],
+              [
+                3,
+                "सिर्फ़ ",
+                [
+                  1
+                ]
+              ],
+              [
+                4,
+                "सही मक़सद से "
+              ],
+              [
+                2,
+                "बनाया है, "
+              ],
+              [
+                5,
+                "लेकिन "
+              ],
+              [
+                6,
+                "उनमें से ज़्यादातर "
+              ],
+              [
+                8,
+                "जानते "
+              ],
+              [
+                7,
+                "नहीं।"
+              ]
+            ],
+            "clauseHindi": "हमने उन दोनों को सिर्फ़ सही मक़सद से बनाया है, लेकिन उनमें से ज़्यादातर जानते नहीं।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "1": {
+            "baseMeaning": "नहीं",
+            "contextMeaning": "सिर्फ़ का भाव",
+            "teacherNote": "यह नकार है। नकार और अपवाद साथ मिलकर यहाँ सिर्फ़ का अर्थ देते हैं; इसे अगर नहीं समझना है।"
+          },
+          "3": {
+            "baseMeaning": "सिवा / केवल",
+            "contextMeaning": "सिर्फ़",
+            "teacherNote": "नकार के साथ यह अपवाद यहाँ सिर्फ़ का अर्थ देता है। दोनों शब्दों की साझा हिंदी इसी हिस्से में है।"
+          },
+          "4": {
+            "baseMeaning": "सच्चाई / सही मक़सद के साथ",
+            "contextMeaning": "सही मक़सद से",
+            "teacherNote": "हक़ में सच्चाई और इंसाफ़ का भाव है। यहाँ आसमानों और ज़मीन को बेकार या खेल-तमाशे के लिए नहीं, सही मक़सद से बनाने की बात है।"
+          },
+          "7": {
+            "baseMeaning": "नहीं",
+            "teacherNote": "यहाँ ला इस कथन का नकार है।"
+          }
+        },
+        "editorialNotes": [
+          "बिलहक़ का सृष्टि के संदर्भ में सही मक़सद से वाला सहज हिंदी रूप रखा है; मूल हक़ का सच्चाई और इंसाफ़ वाला अर्थ शब्द-नोट में सुरक्षित है। प्राथमिक स्रोत: https://quran.ksu.edu.sa/tafseer/katheer/sura44-aya39.html"
+        ]
+      }
+    },
+    {
+      "ref": "44:49",
+      "changedFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "before": {
+        "ref": "44:49",
+        "fullAyahEasy": "चख! बेशक तू ही तो बड़ा ताक़त वाला, इज़्ज़त वाला है!",
+        "teacherSummary": "उसे उसके पुराने घमंड का ताना देकर सज़ा चखने को कहा जाएगा।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 5,
+            "connector": null,
+            "note": "चख संबोधन में कहा गया ताना है। अपने को ताक़तवर और इज़्ज़त वाला समझने के दावे को सामने रखा गया है।",
+            "links": [
+              [
+                1,
+                1,
+                "चख"
+              ],
+              [
+                2,
+                2,
+                "बेशक तू"
+              ],
+              [
+                3,
+                3,
+                "ही तो"
+              ],
+              [
+                4,
+                4,
+                "बड़ा ताक़त वाला"
+              ],
+              [
+                5,
+                5,
+                "इज़्ज़त वाला है"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "चख! "
+              ],
+              [
+                2,
+                "बेशक तू "
+              ],
+              [
+                3,
+                "ही तो "
+              ],
+              [
+                4,
+                "बड़ा ताक़त वाला, "
+              ],
+              [
+                5,
+                "इज़्ज़त वाला है!"
+              ]
+            ],
+            "clauseHindi": "चख! बेशक तू ही तो बड़ा ताक़त वाला, इज़्ज़त वाला है!"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "4": {
+            "baseMeaning": "ताक़त वाला",
+            "contextMeaning": "बड़ा ताक़त वाला",
+            "teacherNote": "यह प्रशंसा नहीं, उसके घमंड पर ताना है। उसे दुनिया में अपने बारे में किए गए दावे की याद दिलाई जा रही है।"
+          },
+          "3": {
+            "baseMeaning": "तू / तुम",
+            "contextMeaning": "ही तो",
+            "teacherNote": "यह पहले के तू पर ज़ोर देता है; पूरी बात घमंड पर ताना है।"
+          },
+          "5": {
+            "baseMeaning": "इज़्ज़त वाला",
+            "contextMeaning": "इज़्ज़त वाला है",
+            "teacherNote": "यह भी सज़ा पाने वाले के घमंड पर ताना है; सचमुच उसकी तारीफ़ नहीं की जा रही।"
+          }
+        },
+        "editorialNotes": [
+          "इब्न कसीर इसे व्यंग्य और फटकार का कथन बताते हैं। इसीलिए मूल सकारात्मक शब्द रखकर दिखाई देने वाले नोट में ताना स्पष्ट किया है। https://quran.ksu.edu.sa/tafseer/katheer/sura44-aya49.html",
+          "चख संबोधन में कहा गया ताना है। अपने को ताक़तवर और इज़्ज़त वाला समझने के दावे को सामने रखा गया है।"
+        ]
+      },
+      "after": {
+        "ref": "44:49",
+        "fullAyahEasy": "चख! बेशक तू ही तो बड़ा ताक़त वाला, इज़्ज़त वाला है!",
+        "teacherSummary": "उसे उसके पुराने घमंड का ताना देकर सज़ा चखने को कहा जाएगा।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 5,
+            "connector": null,
+            "note": "चख संबोधन में कहा गया ताना है। अपने को ताक़तवर और इज़्ज़त वाला समझने के दावे को सामने रखा गया है।",
+            "links": [
+              [
+                1,
+                1,
+                "चख"
+              ],
+              [
+                2,
+                2,
+                "बेशक तू"
+              ],
+              [
+                3,
+                3,
+                "तू ही तो"
+              ],
+              [
+                4,
+                4,
+                "बड़ा ताक़त वाला"
+              ],
+              [
+                5,
+                5,
+                "इज़्ज़त वाला है"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "चख! "
+              ],
+              [
+                2,
+                "बेशक "
+              ],
+              [
+                2,
+                "तू ",
+                [
+                  3
+                ]
+              ],
+              [
+                3,
+                "ही तो "
+              ],
+              [
+                4,
+                "बड़ा ताक़त वाला, "
+              ],
+              [
+                5,
+                "इज़्ज़त वाला है!"
+              ]
+            ],
+            "clauseHindi": "चख! बेशक तू ही तो बड़ा ताक़त वाला, इज़्ज़त वाला है!"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "4": {
+            "baseMeaning": "ताक़त वाला",
+            "contextMeaning": "बड़ा ताक़त वाला",
+            "teacherNote": "यह प्रशंसा नहीं, उसके घमंड पर ताना है। उसे दुनिया में अपने बारे में किए गए दावे की याद दिलाई जा रही है।"
+          },
+          "3": {
+            "baseMeaning": "तू / तुम",
+            "contextMeaning": "तू ही तो",
+            "teacherNote": "अन्ता में तू का सर्वनाम है, जो पिछले इन्नका के तू पर ज़ोर देता है। हिंदी में एक ही तू दोनों से जुड़ता है; ही तो इस ज़ोर को बताता है। पूरी बात घमंड पर ताना है।"
+          },
+          "5": {
+            "baseMeaning": "इज़्ज़त वाला",
+            "contextMeaning": "इज़्ज़त वाला है",
+            "teacherNote": "यह भी सज़ा पाने वाले के घमंड पर ताना है; सचमुच उसकी तारीफ़ नहीं की जा रही।"
+          }
+        },
+        "editorialNotes": [
+          "इब्न कसीर इसे व्यंग्य और फटकार का कथन बताते हैं। इसीलिए मूल सकारात्मक शब्द रखकर दिखाई देने वाले नोट में ताना स्पष्ट किया है। https://quran.ksu.edu.sa/tafseer/katheer/sura44-aya49.html",
+          "चख संबोधन में कहा गया ताना है। अपने को ताक़तवर और इज़्ज़त वाला समझने के दावे को सामने रखा गया है।"
+        ]
+      }
+    },
+    {
+      "ref": "45:5",
+      "changedFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "before": {
+        "ref": "45:5",
+        "fullAyahEasy": "और रात और दिन के आने-जाने में, और उस रोज़ी में जो अल्लाह ने आसमान से उतारी, फिर उससे ज़मीन को उसके मरने के बाद ज़िंदा किया, और हवाओं को बदलने में, समझने वाले लोगों के लिए निशानियाँ हैं।",
+        "teacherSummary": "रात-दिन का बदलना, आसमान की रोज़ी से धरती का जी उठना और हवाओं का बदलना समझने वालों के लिए निशानियाँ हैं।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 10,
+            "connector": null,
+            "note": "रात-दिन के बदलने, रोज़ी उतरने और हवाओं के बदलने वाले तीनों में 45:4 के वफ़ी से जारी हैं। फिर उससे ज़मीन को ज़िंदा किया बीच में रोज़ी यानी बारिश का विवरण पूरा करता है।",
+            "links": [
+              [
+                1,
+                1,
+                "और आने-जाने",
+                "इख़्तिलाफ़ यहाँ रात और दिन के बारी-बारी आने का नाम है। में का संबंध पिछली आयत के वफ़ी से जारी है, इस शब्द में अलग फ़ी नहीं है।"
+              ],
+              [
+                2,
+                2,
+                "रात"
+              ],
+              [
+                3,
+                3,
+                "और दिन के"
+              ],
+              [
+                4,
+                4,
+                "और जो"
+              ],
+              [
+                5,
+                5,
+                "उतारी"
+              ],
+              [
+                6,
+                6,
+                "अल्लाह ने"
+              ],
+              [
+                7,
+                7,
+                "से"
+              ],
+              [
+                8,
+                8,
+                "आसमान"
+              ],
+              [
+                9,
+                9,
+                "रोज़ी की किस्म का संबंध",
+                "मिन आसमान से उतरी चीज़ की किस्म बताता है: रोज़ी। यहाँ रोज़ी से बारिश मुराद है। में पिछली आयत के वफ़ी का जारी संबंध है।"
+              ],
+              [
+                10,
+                10,
+                "रोज़ी",
+                "यहाँ रोज़ी से बारिश मुराद है, जो ज़मीन में भोजन उगने का कारण बनती है।"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "और "
+              ],
+              [
+                2,
+                "रात "
+              ],
+              [
+                3,
+                "और दिन के "
+              ],
+              [
+                1,
+                "आने-जाने "
+              ],
+              [
+                0,
+                "में, ",
+                "Q:45:4:W:1"
+              ],
+              [
+                4,
+                "और "
+              ],
+              [
+                4,
+                "उस "
+              ],
+              [
+                10,
+                "रोज़ी ",
+                [
+                  9
+                ]
+              ],
+              [
+                0,
+                "में ",
+                "Q:45:4:W:1"
+              ],
+              [
+                4,
+                "जो "
+              ],
+              [
+                6,
+                "अल्लाह ने "
+              ],
+              [
+                8,
+                "आसमान "
+              ],
+              [
+                7,
+                "से "
+              ],
+              [
+                5,
+                "उतारी,"
+              ]
+            ],
+            "clauseHindi": "और रात और दिन के आने-जाने में, और उस रोज़ी में जो अल्लाह ने आसमान से उतारी,"
+          },
+          {
+            "startWord": 11,
+            "endWord": 20,
+            "connector": null,
+            "note": "रात-दिन के बदलने, रोज़ी उतरने और हवाओं के बदलने वाले तीनों में 45:4 के वफ़ी से जारी हैं। फिर उससे ज़मीन को ज़िंदा किया बीच में रोज़ी यानी बारिश का विवरण पूरा करता है।",
+            "links": [
+              [
+                11,
+                11,
+                "फिर ज़िंदा किया"
+              ],
+              [
+                12,
+                12,
+                "उससे"
+              ],
+              [
+                13,
+                13,
+                "ज़मीन को"
+              ],
+              [
+                14,
+                14,
+                "के बाद"
+              ],
+              [
+                15,
+                15,
+                "उसके मरने"
+              ],
+              [
+                16,
+                16,
+                "और बदलने",
+                "तसरीफ़ हवाओं को अलग-अलग ढंग से चलाने और बदलने का नाम है। में पिछली आयत के वफ़ी से जारी है और उसी स्रोत पर ले जाता है।"
+              ],
+              [
+                17,
+                17,
+                "हवाओं को"
+              ],
+              [
+                18,
+                18,
+                "निशानियाँ हैं"
+              ],
+              [
+                19,
+                19,
+                "लोगों के लिए"
+              ],
+              [
+                20,
+                20,
+                "समझने वाले"
+              ]
+            ],
+            "hindi": [
+              [
+                11,
+                "फिर "
+              ],
+              [
+                12,
+                "उससे "
+              ],
+              [
+                13,
+                "ज़मीन को "
+              ],
+              [
+                15,
+                "उसके मरने "
+              ],
+              [
+                14,
+                "के बाद "
+              ],
+              [
+                11,
+                "ज़िंदा किया, "
+              ],
+              [
+                16,
+                "और "
+              ],
+              [
+                17,
+                "हवाओं को "
+              ],
+              [
+                16,
+                "बदलने "
+              ],
+              [
+                0,
+                "में, ",
+                "Q:45:4:W:1"
+              ],
+              [
+                20,
+                "समझने वाले "
+              ],
+              [
+                19,
+                "लोगों के लिए "
+              ],
+              [
+                18,
+                "निशानियाँ हैं।"
+              ]
+            ],
+            "clauseHindi": "फिर उससे ज़मीन को उसके मरने के बाद ज़िंदा किया, और हवाओं को बदलने में, समझने वाले लोगों के लिए निशानियाँ हैं।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "10": {
+            "baseMeaning": "रोज़ी",
+            "contextMeaning": "रोज़ी",
+            "teacherNote": "यहाँ रोज़ी से बारिश मुराद है, जो ज़मीन में भोजन उगने का कारण बनती है।"
+          },
+          "9": {
+            "baseMeaning": "से",
+            "contextMeaning": "रोज़ी की किस्म का संबंध",
+            "teacherNote": "मिन आसमान से उतरी चीज़ की किस्म बताता है: रोज़ी। यहाँ रोज़ी से बारिश मुराद है। में पिछली आयत के वफ़ी का जारी संबंध है।"
+          },
+          "15": {
+            "baseMeaning": "उसकी मौत",
+            "contextMeaning": "उसके मरने",
+            "teacherNote": "ज़मीन के मरने का मुहावरा उसके सूखने और बेजान दिखने के लिए है; बारिश से उसमें हरियाली आती है।"
+          },
+          "19": {
+            "baseMeaning": "लोगों के लिए",
+            "contextMeaning": "लोगों के लिए",
+            "teacherNote": "यह उन लोगों को बताता है जिनके लिए निशानियाँ हैं; समझना अगले शब्द का अर्थ है।"
+          },
+          "20": {
+            "baseMeaning": "अक़्ल से काम लेते हैं",
+            "contextMeaning": "समझने वाले",
+            "teacherNote": "याक़िलून यहाँ निशानियों को समझने और अक़्ल से काम लेने की बात है।"
+          },
+          "7": {
+            "baseMeaning": "से"
+          },
+          "18": {
+            "baseMeaning": "निशानियाँ",
+            "teacherNote": "यहाँ अल्लाह की क़ुदरत की निशानियों की बात है।"
+          },
+          "1": {
+            "baseMeaning": "और आने-जाने",
+            "contextMeaning": "और आने-जाने",
+            "teacherNote": "इख़्तिलाफ़ यहाँ रात और दिन के बारी-बारी आने का नाम है। में का संबंध पिछली आयत के वफ़ी से जारी है, इस शब्द में अलग फ़ी नहीं है।"
+          },
+          "16": {
+            "baseMeaning": "और बदलने",
+            "contextMeaning": "और बदलने",
+            "teacherNote": "तसरीफ़ हवाओं को अलग-अलग ढंग से चलाने और बदलने का नाम है। में पिछली आयत के वफ़ी से जारी है और उसी स्रोत पर ले जाता है।"
+          }
+        },
+        "editorialNotes": [
+          "रात-दिन के बदलने, रोज़ी उतरने और हवाओं के बदलने वाले तीनों में 45:4 के वफ़ी से जारी हैं। फिर उससे ज़मीन को ज़िंदा किया बीच में रोज़ी यानी बारिश का विवरण पूरा करता है।"
+        ]
+      },
+      "after": {
+        "ref": "45:5",
+        "fullAyahEasy": "और रात और दिन के आने-जाने में, और उस रोज़ी में जो अल्लाह ने आसमान से उतारी, फिर उससे ज़मीन को उसके मरने के बाद ज़िंदा किया, और हवाओं को बदलने में, समझने वाले लोगों के लिए निशानियाँ हैं।",
+        "teacherSummary": "रात-दिन का बदलना, आसमान की रोज़ी से धरती का जी उठना और हवाओं का बदलना समझने वालों के लिए निशानियाँ हैं।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 10,
+            "connector": null,
+            "note": "रात-दिन के बदलने, रोज़ी उतरने और हवाओं के बदलने वाले तीनों में 45:4 के वफ़ी से जारी हैं। फिर उससे ज़मीन को ज़िंदा किया बीच में रोज़ी यानी बारिश का विवरण पूरा करता है।",
+            "links": [
+              [
+                1,
+                1,
+                "और आने-जाने",
+                "इख़्तिलाफ़ यहाँ रात और दिन के बारी-बारी आने का नाम है। में का संबंध पिछली आयत के वफ़ी से जारी है, इस शब्द में अलग फ़ी नहीं है।"
+              ],
+              [
+                2,
+                2,
+                "रात के"
+              ],
+              [
+                3,
+                3,
+                "और दिन के"
+              ],
+              [
+                4,
+                4,
+                "और जो"
+              ],
+              [
+                5,
+                5,
+                "उतारी"
+              ],
+              [
+                6,
+                6,
+                "अल्लाह ने"
+              ],
+              [
+                7,
+                7,
+                "से"
+              ],
+              [
+                8,
+                8,
+                "आसमान"
+              ],
+              [
+                9,
+                9,
+                "रोज़ी की किस्म का संबंध",
+                "मिन आसमान से उतरी चीज़ की किस्म बताता है: रोज़ी। यहाँ रोज़ी से बारिश मुराद है। में पिछली आयत के वफ़ी का जारी संबंध है।"
+              ],
+              [
+                10,
+                10,
+                "रोज़ी",
+                "यहाँ रोज़ी से बारिश मुराद है, जो ज़मीन में भोजन उगने का कारण बनती है।"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "और "
+              ],
+              [
+                2,
+                "रात "
+              ],
+              [
+                3,
+                "और दिन "
+              ],
+              [
+                3,
+                "के ",
+                [
+                  2
+                ]
+              ],
+              [
+                1,
+                "आने-जाने "
+              ],
+              [
+                0,
+                "में, ",
+                "Q:45:4:W:1"
+              ],
+              [
+                4,
+                "और "
+              ],
+              [
+                4,
+                "उस "
+              ],
+              [
+                10,
+                "रोज़ी ",
+                [
+                  9
+                ]
+              ],
+              [
+                0,
+                "में ",
+                "Q:45:4:W:1"
+              ],
+              [
+                4,
+                "जो "
+              ],
+              [
+                6,
+                "अल्लाह ने "
+              ],
+              [
+                8,
+                "आसमान "
+              ],
+              [
+                7,
+                "से "
+              ],
+              [
+                5,
+                "उतारी,"
+              ]
+            ],
+            "clauseHindi": "और रात और दिन के आने-जाने में, और उस रोज़ी में जो अल्लाह ने आसमान से उतारी,"
+          },
+          {
+            "startWord": 11,
+            "endWord": 20,
+            "connector": null,
+            "note": "रात-दिन के बदलने, रोज़ी उतरने और हवाओं के बदलने वाले तीनों में 45:4 के वफ़ी से जारी हैं। फिर उससे ज़मीन को ज़िंदा किया बीच में रोज़ी यानी बारिश का विवरण पूरा करता है।",
+            "links": [
+              [
+                11,
+                11,
+                "फिर ज़िंदा किया"
+              ],
+              [
+                12,
+                12,
+                "उससे"
+              ],
+              [
+                13,
+                13,
+                "ज़मीन को"
+              ],
+              [
+                14,
+                14,
+                "के बाद"
+              ],
+              [
+                15,
+                15,
+                "उसके मरने"
+              ],
+              [
+                16,
+                16,
+                "और बदलने",
+                "तसरीफ़ हवाओं को अलग-अलग ढंग से चलाने और बदलने का नाम है। में पिछली आयत के वफ़ी से जारी है और उसी स्रोत पर ले जाता है।"
+              ],
+              [
+                17,
+                17,
+                "हवाओं को"
+              ],
+              [
+                18,
+                18,
+                "निशानियाँ हैं"
+              ],
+              [
+                19,
+                19,
+                "लोगों के लिए"
+              ],
+              [
+                20,
+                20,
+                "समझने वाले"
+              ]
+            ],
+            "hindi": [
+              [
+                11,
+                "फिर "
+              ],
+              [
+                12,
+                "उससे "
+              ],
+              [
+                13,
+                "ज़मीन को "
+              ],
+              [
+                15,
+                "उसके मरने "
+              ],
+              [
+                14,
+                "के बाद "
+              ],
+              [
+                11,
+                "ज़िंदा किया, "
+              ],
+              [
+                16,
+                "और "
+              ],
+              [
+                17,
+                "हवाओं को "
+              ],
+              [
+                16,
+                "बदलने "
+              ],
+              [
+                0,
+                "में, ",
+                "Q:45:4:W:1"
+              ],
+              [
+                20,
+                "समझने वाले "
+              ],
+              [
+                19,
+                "लोगों के लिए "
+              ],
+              [
+                18,
+                "निशानियाँ हैं।"
+              ]
+            ],
+            "clauseHindi": "फिर उससे ज़मीन को उसके मरने के बाद ज़िंदा किया, और हवाओं को बदलने में, समझने वाले लोगों के लिए निशानियाँ हैं।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "10": {
+            "baseMeaning": "रोज़ी",
+            "contextMeaning": "रोज़ी",
+            "teacherNote": "यहाँ रोज़ी से बारिश मुराद है, जो ज़मीन में भोजन उगने का कारण बनती है।"
+          },
+          "9": {
+            "baseMeaning": "से",
+            "contextMeaning": "रोज़ी की किस्म का संबंध",
+            "teacherNote": "मिन आसमान से उतरी चीज़ की किस्म बताता है: रोज़ी। यहाँ रोज़ी से बारिश मुराद है। में पिछली आयत के वफ़ी का जारी संबंध है।"
+          },
+          "15": {
+            "baseMeaning": "उसकी मौत",
+            "contextMeaning": "उसके मरने",
+            "teacherNote": "ज़मीन के मरने का मुहावरा उसके सूखने और बेजान दिखने के लिए है; बारिश से उसमें हरियाली आती है।"
+          },
+          "19": {
+            "baseMeaning": "लोगों के लिए",
+            "contextMeaning": "लोगों के लिए",
+            "teacherNote": "यह उन लोगों को बताता है जिनके लिए निशानियाँ हैं; समझना अगले शब्द का अर्थ है।"
+          },
+          "20": {
+            "baseMeaning": "अक़्ल से काम लेते हैं",
+            "contextMeaning": "समझने वाले",
+            "teacherNote": "याक़िलून यहाँ निशानियों को समझने और अक़्ल से काम लेने की बात है।"
+          },
+          "7": {
+            "baseMeaning": "से"
+          },
+          "18": {
+            "baseMeaning": "निशानियाँ",
+            "teacherNote": "यहाँ अल्लाह की क़ुदरत की निशानियों की बात है।"
+          },
+          "1": {
+            "baseMeaning": "और आने-जाने",
+            "contextMeaning": "और आने-जाने",
+            "teacherNote": "इख़्तिलाफ़ यहाँ रात और दिन के बारी-बारी आने का नाम है। में का संबंध पिछली आयत के वफ़ी से जारी है, इस शब्द में अलग फ़ी नहीं है।"
+          },
+          "16": {
+            "baseMeaning": "और बदलने",
+            "contextMeaning": "और बदलने",
+            "teacherNote": "तसरीफ़ हवाओं को अलग-अलग ढंग से चलाने और बदलने का नाम है। में पिछली आयत के वफ़ी से जारी है और उसी स्रोत पर ले जाता है।"
+          },
+          "2": {
+            "baseMeaning": "रात",
+            "contextMeaning": "रात के",
+            "teacherNote": "रात और दिन के आने-जाने में आखिरी के रात और दिन दोनों के साथ लगता है। रात और दिन का बारी-बारी आना निशानी है।"
+          },
+          "3": {
+            "baseMeaning": "और दिन",
+            "contextMeaning": "और दिन के",
+            "teacherNote": "यह दिन को रात के साथ जोड़ता है। के दोनों के आने-जाने का साझा संबंध है; और दिन इसी शब्द से आता है।"
+          }
+        },
+        "editorialNotes": [
+          "रात-दिन के बदलने, रोज़ी उतरने और हवाओं के बदलने वाले तीनों में 45:4 के वफ़ी से जारी हैं। फिर उससे ज़मीन को ज़िंदा किया बीच में रोज़ी यानी बारिश का विवरण पूरा करता है।"
+        ]
+      }
+    },
+    {
+      "ref": "45:22",
+      "changedFields": [
+        "clauses",
+        "editorialNotes",
+        "fullAyahEasy",
+        "teacherSummary",
+        "wordMeanings"
+      ],
+      "before": {
+        "ref": "45:22",
+        "fullAyahEasy": "और अल्लाह ने आसमानों और ज़मीन को सच्चाई के साथ बनाया, और ताकि हर जान को उसका बदला दिया जाए जो उसने कमाया, और उन पर ज़ुल्म न हो।",
+        "teacherSummary": "अल्लाह ने सच्चाई के साथ सब बनाया ताकि हर जान को कर्मों का बदला मिले और ज़ुल्म न हो।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 5,
+            "connector": null,
+            "note": "अल्लाह ने सच्चाई के साथ सब बनाया ताकि हर जान को कर्मों का बदला मिले और ज़ुल्म न हो।",
+            "links": [
+              [
+                1,
+                1,
+                "और बनाया"
+              ],
+              [
+                2,
+                2,
+                "अल्लाह ने"
+              ],
+              [
+                3,
+                3,
+                "आसमानों"
+              ],
+              [
+                4,
+                4,
+                "और ज़मीन को"
+              ],
+              [
+                5,
+                5,
+                "सच्चाई के साथ"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "और "
+              ],
+              [
+                2,
+                "अल्लाह ने "
+              ],
+              [
+                3,
+                "आसमानों "
+              ],
+              [
+                4,
+                "और ज़मीन को "
+              ],
+              [
+                5,
+                "सच्चाई के साथ "
+              ],
+              [
+                1,
+                "बनाया,"
+              ]
+            ],
+            "clauseHindi": "और अल्लाह ने आसमानों और ज़मीन को सच्चाई के साथ बनाया,"
+          },
+          {
+            "startWord": 6,
+            "endWord": 13,
+            "connector": null,
+            "note": "अल्लाह ने सच्चाई के साथ सब बनाया ताकि हर जान को कर्मों का बदला मिले और ज़ुल्म न हो।",
+            "links": [
+              [
+                6,
+                6,
+                "और ताकि बदला दिया जाए"
+              ],
+              [
+                7,
+                7,
+                "हर"
+              ],
+              [
+                8,
+                8,
+                "जान को"
+              ],
+              [
+                9,
+                9,
+                "उसका जो"
+              ],
+              [
+                10,
+                10,
+                "उसने कमाया"
+              ],
+              [
+                11,
+                11,
+                "और उन पर"
+              ],
+              [
+                12,
+                12,
+                "न"
+              ],
+              [
+                13,
+                13,
+                "ज़ुल्म हो"
+              ]
+            ],
+            "hindi": [
+              [
+                6,
+                "और ताकि "
+              ],
+              [
+                7,
+                "हर "
+              ],
+              [
+                8,
+                "जान को "
+              ],
+              [
+                9,
+                "उसका "
+              ],
+              [
+                6,
+                "बदला दिया जाए "
+              ],
+              [
+                9,
+                "जो "
+              ],
+              [
+                10,
+                "उसने कमाया, "
+              ],
+              [
+                11,
+                "और उन पर "
+              ],
+              [
+                13,
+                "ज़ुल्म "
+              ],
+              [
+                12,
+                "न "
+              ],
+              [
+                13,
+                "हो।"
+              ]
+            ],
+            "clauseHindi": "और ताकि हर जान को उसका बदला दिया जाए जो उसने कमाया, और उन पर ज़ुल्म न हो।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "7": {
+            "baseMeaning": "हर",
+            "teacherNote": "कुल्ल यहाँ पूरे बताए हुए समूह को शामिल करता है।"
+          },
+          "12": {
+            "baseMeaning": "नहीं",
+            "teacherNote": "यहाँ ला इस कथन का नकार है।"
+          }
+        }
+      },
+      "after": {
+        "ref": "45:22",
+        "fullAyahEasy": "और अल्लाह ने आसमानों और ज़मीन को सही मक़सद से बनाया, और ताकि हर जान को उसका बदला दिया जाए जो उसने कमाया, और उन पर ज़ुल्म न हो।",
+        "teacherSummary": "अल्लाह ने सही मक़सद से सब बनाया ताकि हर जान को कर्मों का बदला मिले और ज़ुल्म न हो।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 5,
+            "connector": null,
+            "note": "अल्लाह ने सही मक़सद से सब बनाया ताकि हर जान को कर्मों का बदला मिले और ज़ुल्म न हो।",
+            "links": [
+              [
+                1,
+                1,
+                "और बनाया"
+              ],
+              [
+                2,
+                2,
+                "अल्लाह ने"
+              ],
+              [
+                3,
+                3,
+                "आसमानों को"
+              ],
+              [
+                4,
+                4,
+                "और ज़मीन को"
+              ],
+              [
+                5,
+                5,
+                "सही मक़सद से"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "और "
+              ],
+              [
+                2,
+                "अल्लाह ने "
+              ],
+              [
+                3,
+                "आसमानों "
+              ],
+              [
+                4,
+                "और ज़मीन "
+              ],
+              [
+                4,
+                "को ",
+                [
+                  3
+                ]
+              ],
+              [
+                5,
+                "सही मक़सद से "
+              ],
+              [
+                1,
+                "बनाया,"
+              ]
+            ],
+            "clauseHindi": "और अल्लाह ने आसमानों और ज़मीन को सही मक़सद से बनाया,"
+          },
+          {
+            "startWord": 6,
+            "endWord": 13,
+            "connector": null,
+            "note": "अल्लाह ने सही मक़सद से सब बनाया ताकि हर जान को कर्मों का बदला मिले और ज़ुल्म न हो।",
+            "links": [
+              [
+                6,
+                6,
+                "और ताकि बदला दिया जाए"
+              ],
+              [
+                7,
+                7,
+                "हर"
+              ],
+              [
+                8,
+                8,
+                "जान को"
+              ],
+              [
+                9,
+                9,
+                "उसका जो"
+              ],
+              [
+                10,
+                10,
+                "उसने कमाया"
+              ],
+              [
+                11,
+                11,
+                "और उन पर"
+              ],
+              [
+                12,
+                12,
+                "न"
+              ],
+              [
+                13,
+                13,
+                "ज़ुल्म हो"
+              ]
+            ],
+            "hindi": [
+              [
+                6,
+                "और ताकि "
+              ],
+              [
+                7,
+                "हर "
+              ],
+              [
+                8,
+                "जान को "
+              ],
+              [
+                9,
+                "उसका "
+              ],
+              [
+                6,
+                "बदला दिया जाए "
+              ],
+              [
+                9,
+                "जो "
+              ],
+              [
+                10,
+                "उसने कमाया, "
+              ],
+              [
+                11,
+                "और उन पर "
+              ],
+              [
+                13,
+                "ज़ुल्म "
+              ],
+              [
+                12,
+                "न "
+              ],
+              [
+                13,
+                "हो।"
+              ]
+            ],
+            "clauseHindi": "और ताकि हर जान को उसका बदला दिया जाए जो उसने कमाया, और उन पर ज़ुल्म न हो।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "7": {
+            "baseMeaning": "हर",
+            "teacherNote": "कुल्ल यहाँ पूरे बताए हुए समूह को शामिल करता है।"
+          },
+          "12": {
+            "baseMeaning": "नहीं",
+            "teacherNote": "यहाँ ला इस कथन का नकार है।"
+          },
+          "3": {
+            "baseMeaning": "आसमानों",
+            "contextMeaning": "आसमानों को",
+            "teacherNote": "आसमानों और ज़मीन दोनों बनाए जाने की क्रिया से जुड़े हैं। हिंदी में एक ही को दोनों के लिए लिखा है।"
+          },
+          "4": {
+            "baseMeaning": "और ज़मीन",
+            "contextMeaning": "और ज़मीन को",
+            "teacherNote": "और ज़मीन इसी शब्द का अर्थ है। हिंदी में आखिरी को आसमानों और ज़मीन दोनों के लिए साझा है।"
+          },
+          "5": {
+            "baseMeaning": "सच्चाई / सही मक़सद के साथ",
+            "contextMeaning": "सही मक़सद से",
+            "teacherNote": "हक़ में सच्चाई और इंसाफ़ का भाव है। यहाँ आसमानों और ज़मीन को बेकार या खेल-तमाशे के लिए नहीं, सही मक़सद से बनाने की बात है।"
+          }
+        },
+        "editorialNotes": [
+          "बिलहक़ का सृष्टि के संदर्भ में सही मक़सद से वाला सहज हिंदी रूप रखा है; मूल हक़ का सच्चाई और इंसाफ़ वाला अर्थ शब्द-नोट में सुरक्षित है। प्राथमिक स्रोत: https://quran.ksu.edu.sa/tafseer/saadi/sura45-aya22.html"
+        ]
+      }
+    },
+    {
+      "ref": "45:24",
+      "changedFields": [
+        "clauses",
+        "editorialNotes",
+        "wordMeanings"
+      ],
+      "before": {
+        "ref": "45:24",
+        "fullAyahEasy": "और उन्होंने कहा, “यह तो बस दुनिया की हमारी ज़िंदगी है। हम मरते हैं और जीते हैं। और हमें सिर्फ़ समय मिटाता है।” और इस बात की उन्हें कोई जानकारी नहीं है। वे तो बस अंदाज़े लगाते हैं।",
+        "teacherSummary": "वे केवल दुनिया की ज़िंदगी मानते और मौत को समय का असर बताते हैं। उनके पास जानकारी नहीं, अंदाज़े हैं।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 12,
+            "connector": null,
+            "note": "वे केवल दुनिया की ज़िंदगी मानते और मौत को समय का असर बताते हैं। उनके पास जानकारी नहीं, अंदाज़े हैं।",
+            "links": [
+              [
+                1,
+                1,
+                "और उन्होंने कहा"
+              ],
+              [
+                2,
+                2,
+                "तो बस का भाव"
+              ],
+              [
+                3,
+                3,
+                "यह"
+              ],
+              [
+                4,
+                4,
+                "तो बस"
+              ],
+              [
+                5,
+                5,
+                "हमारी ज़िंदगी है"
+              ],
+              [
+                6,
+                6,
+                "दुनिया की"
+              ],
+              [
+                7,
+                7,
+                "हम मरते हैं"
+              ],
+              [
+                8,
+                8,
+                "और जीते हैं"
+              ],
+              [
+                9,
+                9,
+                "और / सिर्फ़ का भाव"
+              ],
+              [
+                10,
+                10,
+                "हमें मिटाता है"
+              ],
+              [
+                11,
+                11,
+                "सिर्फ़"
+              ],
+              [
+                12,
+                12,
+                "समय"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "और उन्होंने कहा, “"
+              ],
+              [
+                3,
+                "यह "
+              ],
+              [
+                4,
+                "तो बस ",
+                [
+                  2
+                ]
+              ],
+              [
+                6,
+                "दुनिया की "
+              ],
+              [
+                5,
+                "हमारी ज़िंदगी है। "
+              ],
+              [
+                7,
+                "हम मरते हैं "
+              ],
+              [
+                8,
+                "और जीते हैं। "
+              ],
+              [
+                9,
+                "और "
+              ],
+              [
+                10,
+                "हमें "
+              ],
+              [
+                11,
+                "सिर्फ़ ",
+                [
+                  9
+                ]
+              ],
+              [
+                12,
+                "समय "
+              ],
+              [
+                10,
+                "मिटाता है।”"
+              ]
+            ],
+            "clauseHindi": "और उन्होंने कहा, “यह तो बस दुनिया की हमारी ज़िंदगी है। हम मरते हैं और जीते हैं। और हमें सिर्फ़ समय मिटाता है।”"
+          },
+          {
+            "startWord": 13,
+            "endWord": 21,
+            "connector": null,
+            "note": "वे केवल दुनिया की ज़िंदगी मानते और मौत को समय का असर बताते हैं। उनके पास जानकारी नहीं, अंदाज़े हैं।",
+            "links": [
+              [
+                13,
+                13,
+                "और नहीं है"
+              ],
+              [
+                14,
+                14,
+                "उन्हें"
+              ],
+              [
+                15,
+                15,
+                "इस बात की"
+              ],
+              [
+                16,
+                16,
+                "कोई"
+              ],
+              [
+                17,
+                17,
+                "जानकारी"
+              ],
+              [
+                18,
+                18,
+                "तो बस का भाव"
+              ],
+              [
+                19,
+                19,
+                "वे"
+              ],
+              [
+                20,
+                20,
+                "तो बस"
+              ],
+              [
+                21,
+                21,
+                "अंदाज़े लगाते हैं"
+              ]
+            ],
+            "hindi": [
+              [
+                13,
+                "और "
+              ],
+              [
+                15,
+                "इस बात की "
+              ],
+              [
+                14,
+                "उन्हें "
+              ],
+              [
+                16,
+                "कोई "
+              ],
+              [
+                17,
+                "जानकारी "
+              ],
+              [
+                13,
+                "नहीं है। "
+              ],
+              [
+                19,
+                "वे "
+              ],
+              [
+                20,
+                "तो बस ",
+                [
+                  18
+                ]
+              ],
+              [
+                21,
+                "अंदाज़े लगाते हैं।"
+              ]
+            ],
+            "clauseHindi": "और इस बात की उन्हें कोई जानकारी नहीं है। वे तो बस अंदाज़े लगाते हैं।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "2": {
+            "baseMeaning": "नहीं",
+            "contextMeaning": "तो बस का भाव",
+            "teacherNote": "यह नकार है। नकार और अपवाद साथ मिलकर यहाँ तो बस का अर्थ देते हैं; इसे अगर नहीं समझना है।"
+          },
+          "4": {
+            "baseMeaning": "सिवा / केवल",
+            "contextMeaning": "तो बस",
+            "teacherNote": "नकार के साथ यह अपवाद यहाँ तो बस का अर्थ देता है। दोनों शब्दों की साझा हिंदी इसी हिस्से में है।"
+          },
+          "9": {
+            "baseMeaning": "और / नहीं",
+            "contextMeaning": "और / सिर्फ़ का भाव",
+            "teacherNote": "वमा में और के साथ नकार है। इल्ला के साथ नकार का पूरा अर्थ सिर्फ़ बनता है।"
+          },
+          "11": {
+            "baseMeaning": "सिवा / केवल",
+            "contextMeaning": "सिर्फ़",
+            "teacherNote": "यह नकार के साथ सिर्फ़ समय कहने का सीमित दावा बनाता है; यह इनकार करने वालों का कथन है।"
+          },
+          "16": {
+            "baseMeaning": "किसी भी",
+            "contextMeaning": "कोई",
+            "teacherNote": "नकार के बाद मिन किसी भी जानकारी के न होने पर ज़ोर देता है। यहाँ इसका हिंदी रूप कोई है।"
+          },
+          "18": {
+            "baseMeaning": "नहीं",
+            "contextMeaning": "तो बस का भाव",
+            "teacherNote": "यह नकार है। नकार और अपवाद साथ मिलकर यहाँ तो बस का अर्थ देते हैं; इसे अगर नहीं समझना है।"
+          },
+          "20": {
+            "baseMeaning": "सिवा / केवल",
+            "contextMeaning": "तो बस",
+            "teacherNote": "नकार के साथ यह अपवाद यहाँ तो बस का अर्थ देता है। दोनों शब्दों की साझा हिंदी इसी हिस्से में है।"
+          }
+        }
+      },
+      "after": {
+        "ref": "45:24",
+        "fullAyahEasy": "और उन्होंने कहा, “यह तो बस दुनिया की हमारी ज़िंदगी है। हम मरते हैं और जीते हैं। और हमें सिर्फ़ समय मिटाता है।” और इस बात की उन्हें कोई जानकारी नहीं है। वे तो बस अंदाज़े लगाते हैं।",
+        "teacherSummary": "वे केवल दुनिया की ज़िंदगी मानते और मौत को समय का असर बताते हैं। उनके पास जानकारी नहीं, अंदाज़े हैं।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 12,
+            "connector": null,
+            "note": "यह दोबारा उठने से इनकार करने वालों की बात है: कुछ लोग मरते हैं और दूसरे जीते रहते हैं। वे दुनिया के बाद की ज़िंदगी नहीं मानते और मौत का कारण केवल समय बताते हैं।",
+            "links": [
+              [
+                1,
+                1,
+                "और उन्होंने कहा"
+              ],
+              [
+                2,
+                2,
+                "तो बस का भाव"
+              ],
+              [
+                3,
+                3,
+                "यह"
+              ],
+              [
+                4,
+                4,
+                "तो बस"
+              ],
+              [
+                5,
+                5,
+                "हमारी ज़िंदगी है"
+              ],
+              [
+                6,
+                6,
+                "दुनिया की"
+              ],
+              [
+                7,
+                7,
+                "हम मरते हैं"
+              ],
+              [
+                8,
+                8,
+                "और जीते हैं"
+              ],
+              [
+                9,
+                9,
+                "और / सिर्फ़ का भाव"
+              ],
+              [
+                10,
+                10,
+                "हमें मिटाता है"
+              ],
+              [
+                11,
+                11,
+                "सिर्फ़"
+              ],
+              [
+                12,
+                12,
+                "समय"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "और उन्होंने कहा, “"
+              ],
+              [
+                3,
+                "यह "
+              ],
+              [
+                4,
+                "तो बस ",
+                [
+                  2
+                ]
+              ],
+              [
+                6,
+                "दुनिया की "
+              ],
+              [
+                5,
+                "हमारी ज़िंदगी है। "
+              ],
+              [
+                7,
+                "हम मरते हैं "
+              ],
+              [
+                8,
+                "और जीते हैं। "
+              ],
+              [
+                9,
+                "और "
+              ],
+              [
+                10,
+                "हमें "
+              ],
+              [
+                11,
+                "सिर्फ़ ",
+                [
+                  9
+                ]
+              ],
+              [
+                12,
+                "समय "
+              ],
+              [
+                10,
+                "मिटाता है।”"
+              ]
+            ],
+            "clauseHindi": "और उन्होंने कहा, “यह तो बस दुनिया की हमारी ज़िंदगी है। हम मरते हैं और जीते हैं। और हमें सिर्फ़ समय मिटाता है।”"
+          },
+          {
+            "startWord": 13,
+            "endWord": 21,
+            "connector": null,
+            "note": "वे केवल दुनिया की ज़िंदगी मानते और मौत को समय का असर बताते हैं। उनके पास जानकारी नहीं, अंदाज़े हैं।",
+            "links": [
+              [
+                13,
+                13,
+                "और नहीं है"
+              ],
+              [
+                14,
+                14,
+                "उन्हें"
+              ],
+              [
+                15,
+                15,
+                "इस बात की"
+              ],
+              [
+                16,
+                16,
+                "कोई"
+              ],
+              [
+                17,
+                17,
+                "जानकारी"
+              ],
+              [
+                18,
+                18,
+                "तो बस का भाव"
+              ],
+              [
+                19,
+                19,
+                "वे"
+              ],
+              [
+                20,
+                20,
+                "तो बस"
+              ],
+              [
+                21,
+                21,
+                "अंदाज़े लगाते हैं"
+              ]
+            ],
+            "hindi": [
+              [
+                13,
+                "और "
+              ],
+              [
+                15,
+                "इस बात की "
+              ],
+              [
+                14,
+                "उन्हें "
+              ],
+              [
+                16,
+                "कोई "
+              ],
+              [
+                17,
+                "जानकारी "
+              ],
+              [
+                13,
+                "नहीं है। "
+              ],
+              [
+                19,
+                "वे "
+              ],
+              [
+                20,
+                "तो बस ",
+                [
+                  18
+                ]
+              ],
+              [
+                21,
+                "अंदाज़े लगाते हैं।"
+              ]
+            ],
+            "clauseHindi": "और इस बात की उन्हें कोई जानकारी नहीं है। वे तो बस अंदाज़े लगाते हैं।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "2": {
+            "baseMeaning": "नहीं",
+            "contextMeaning": "तो बस का भाव",
+            "teacherNote": "यह नकार है। नकार और अपवाद साथ मिलकर यहाँ तो बस का अर्थ देते हैं; इसे अगर नहीं समझना है।"
+          },
+          "4": {
+            "baseMeaning": "सिवा / केवल",
+            "contextMeaning": "तो बस",
+            "teacherNote": "नकार के साथ यह अपवाद यहाँ तो बस का अर्थ देता है। दोनों शब्दों की साझा हिंदी इसी हिस्से में है।"
+          },
+          "9": {
+            "baseMeaning": "और / नहीं",
+            "contextMeaning": "और / सिर्फ़ का भाव",
+            "teacherNote": "वमा में और के साथ नकार है। इल्ला के साथ नकार का पूरा अर्थ सिर्फ़ बनता है।"
+          },
+          "11": {
+            "baseMeaning": "सिवा / केवल",
+            "contextMeaning": "सिर्फ़",
+            "teacherNote": "यह नकार के साथ सिर्फ़ समय कहने का सीमित दावा बनाता है; यह इनकार करने वालों का कथन है।"
+          },
+          "16": {
+            "baseMeaning": "किसी भी",
+            "contextMeaning": "कोई",
+            "teacherNote": "नकार के बाद मिन किसी भी जानकारी के न होने पर ज़ोर देता है। यहाँ इसका हिंदी रूप कोई है।"
+          },
+          "18": {
+            "baseMeaning": "नहीं",
+            "contextMeaning": "तो बस का भाव",
+            "teacherNote": "यह नकार है। नकार और अपवाद साथ मिलकर यहाँ तो बस का अर्थ देते हैं; इसे अगर नहीं समझना है।"
+          },
+          "20": {
+            "baseMeaning": "सिवा / केवल",
+            "contextMeaning": "तो बस",
+            "teacherNote": "नकार के साथ यह अपवाद यहाँ तो बस का अर्थ देता है। दोनों शब्दों की साझा हिंदी इसी हिस्से में है।"
+          },
+          "7": {
+            "baseMeaning": "हम मरते हैं",
+            "contextMeaning": "हम मरते हैं",
+            "teacherNote": "यह दोबारा उठने से इनकार करने वालों का कथन है। उनका मतलब है कि लोगों में कुछ मरते हैं और दूसरे जीते रहते हैं; वे मरकर फिर जी उठना नहीं मान रहे।"
+          },
+          "8": {
+            "baseMeaning": "और हम जीते हैं",
+            "contextMeaning": "और जीते हैं",
+            "teacherNote": "यह पिछले हम मरते हैं के साथ लोगों की दुनिया वाली ज़िंदगी का कथन है: कुछ मरते हैं और दूसरे जीते हैं। इसे उन्हीं मरे हुए लोगों का दोबारा उठना न समझें।"
+          }
+        },
+        "editorialNotes": [
+          "नमूतु व नह्या के मुख्य शब्द रखे हैं; दिखाई देने वाले शब्द-नोट में कुछ लोगों के मरने और दूसरों के जीते रहने वाला आशय स्पष्ट है। यह दोबारा उठने का दावा नहीं है। प्राथमिक इब्न कसीर: https://quran.ksu.edu.sa/tafseer/katheer/sura45-aya24.html"
+        ]
+      }
+    },
+    {
+      "ref": "45:27",
+      "changedFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "before": {
+        "ref": "45:27",
+        "fullAyahEasy": "और आसमानों और ज़मीन की बादशाहत अल्लाह की है। और जिस दिन क़ियामत आएगी, उस दिन झूठ पर टिके लोग घाटे में पड़ेंगे।",
+        "teacherSummary": "आसमानों और ज़मीन की बादशाहत अल्लाह की है; क़ियामत में झूठ पर टिके लोग घाटे में होंगे।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 4,
+            "connector": null,
+            "note": "आसमानों और ज़मीन की बादशाहत अल्लाह की है; क़ियामत में झूठ पर टिके लोग घाटे में होंगे।",
+            "links": [
+              [
+                1,
+                1,
+                "और अल्लाह की है"
+              ],
+              [
+                2,
+                2,
+                "बादशाहत"
+              ],
+              [
+                3,
+                3,
+                "आसमानों"
+              ],
+              [
+                4,
+                4,
+                "और ज़मीन की"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "और "
+              ],
+              [
+                3,
+                "आसमानों "
+              ],
+              [
+                4,
+                "और ज़मीन की "
+              ],
+              [
+                2,
+                "बादशाहत "
+              ],
+              [
+                1,
+                "अल्लाह की है।"
+              ]
+            ],
+            "clauseHindi": "और आसमानों और ज़मीन की बादशाहत अल्लाह की है।"
+          },
+          {
+            "startWord": 5,
+            "endWord": 10,
+            "connector": null,
+            "note": "आसमानों और ज़मीन की बादशाहत अल्लाह की है; क़ियामत में झूठ पर टिके लोग घाटे में होंगे।",
+            "links": [
+              [
+                5,
+                5,
+                "और जिस दिन"
+              ],
+              [
+                6,
+                6,
+                "आएगी"
+              ],
+              [
+                7,
+                7,
+                "क़ियामत"
+              ],
+              [
+                8,
+                8,
+                "उस दिन"
+              ],
+              [
+                9,
+                9,
+                "घाटे में पड़ेंगे"
+              ],
+              [
+                10,
+                10,
+                "झूठ पर टिके लोग"
+              ]
+            ],
+            "hindi": [
+              [
+                5,
+                "और जिस दिन "
+              ],
+              [
+                7,
+                "क़ियामत "
+              ],
+              [
+                6,
+                "आएगी, "
+              ],
+              [
+                8,
+                "उस दिन "
+              ],
+              [
+                10,
+                "झूठ पर टिके लोग "
+              ],
+              [
+                9,
+                "घाटे में पड़ेंगे।"
+              ]
+            ],
+            "clauseHindi": "और जिस दिन क़ियामत आएगी, उस दिन झूठ पर टिके लोग घाटे में पड़ेंगे।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "6": {
+            "baseMeaning": "क़ायम होगी",
+            "contextMeaning": "आएगी",
+            "teacherNote": "क़ियामत के क़ायम होने का सहज हिंदी रूप क़ियामत आएगी है; खड़े होने की शारीरिक मुद्रा नहीं है।"
+          }
+        }
+      },
+      "after": {
+        "ref": "45:27",
+        "fullAyahEasy": "और आसमानों और ज़मीन की बादशाहत अल्लाह की है। और जिस दिन क़ियामत आएगी, उस दिन झूठ पर टिके लोग घाटे में पड़ेंगे।",
+        "teacherSummary": "आसमानों और ज़मीन की बादशाहत अल्लाह की है; क़ियामत में झूठ पर टिके लोग घाटे में होंगे।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 4,
+            "connector": null,
+            "note": "आसमानों और ज़मीन की बादशाहत अल्लाह की है; क़ियामत में झूठ पर टिके लोग घाटे में होंगे।",
+            "links": [
+              [
+                1,
+                1,
+                "और अल्लाह की है"
+              ],
+              [
+                2,
+                2,
+                "बादशाहत"
+              ],
+              [
+                3,
+                3,
+                "आसमानों की"
+              ],
+              [
+                4,
+                4,
+                "और ज़मीन की"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "और "
+              ],
+              [
+                3,
+                "आसमानों "
+              ],
+              [
+                4,
+                "और ज़मीन "
+              ],
+              [
+                4,
+                "की ",
+                [
+                  3
+                ]
+              ],
+              [
+                2,
+                "बादशाहत "
+              ],
+              [
+                1,
+                "अल्लाह की है।"
+              ]
+            ],
+            "clauseHindi": "और आसमानों और ज़मीन की बादशाहत अल्लाह की है।"
+          },
+          {
+            "startWord": 5,
+            "endWord": 10,
+            "connector": null,
+            "note": "आसमानों और ज़मीन की बादशाहत अल्लाह की है; क़ियामत में झूठ पर टिके लोग घाटे में होंगे।",
+            "links": [
+              [
+                5,
+                5,
+                "और जिस दिन"
+              ],
+              [
+                6,
+                6,
+                "आएगी"
+              ],
+              [
+                7,
+                7,
+                "क़ियामत"
+              ],
+              [
+                8,
+                8,
+                "उस दिन"
+              ],
+              [
+                9,
+                9,
+                "घाटे में पड़ेंगे"
+              ],
+              [
+                10,
+                10,
+                "झूठ पर टिके लोग"
+              ]
+            ],
+            "hindi": [
+              [
+                5,
+                "और जिस दिन "
+              ],
+              [
+                7,
+                "क़ियामत "
+              ],
+              [
+                6,
+                "आएगी, "
+              ],
+              [
+                8,
+                "उस दिन "
+              ],
+              [
+                10,
+                "झूठ पर टिके लोग "
+              ],
+              [
+                9,
+                "घाटे में पड़ेंगे।"
+              ]
+            ],
+            "clauseHindi": "और जिस दिन क़ियामत आएगी, उस दिन झूठ पर टिके लोग घाटे में पड़ेंगे।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "6": {
+            "baseMeaning": "क़ायम होगी",
+            "contextMeaning": "आएगी",
+            "teacherNote": "क़ियामत के क़ायम होने का सहज हिंदी रूप क़ियामत आएगी है; खड़े होने की शारीरिक मुद्रा नहीं है।"
+          },
+          "3": {
+            "baseMeaning": "आसमानों",
+            "contextMeaning": "आसमानों की",
+            "teacherNote": "आसमानों और ज़मीन की बादशाहत में आखिरी की दोनों संज्ञाओं को बादशाहत से जोड़ता है। आसमानों और ज़मीन अलग शब्द हैं; बादशाहत का संबंध दोनों से है।"
+          },
+          "4": {
+            "baseMeaning": "और ज़मीन",
+            "contextMeaning": "और ज़मीन की",
+            "teacherNote": "और ज़मीन इसी शब्द का हिस्सा है। आखिरी की आसमानों और ज़मीन दोनों की बादशाहत का संबंध है।"
+          }
+        }
+      }
+    }
+  ]
+}

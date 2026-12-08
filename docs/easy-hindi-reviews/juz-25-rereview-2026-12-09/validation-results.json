@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "hindiValidationTests": 110,
+  "freshReviewControls": 15,
+  "retainedLiveChecks": {
+    "checks": [
+      {
+        "name": "para24-verify",
+        "command": [
+          "python3",
+          "-B",
+          "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/verify_review.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 1.045,
+        "testCount": null,
+        "log": "/tmp/para25-retained-live-checks/para24-verify.log"
+      },
+      {
+        "name": "para24-controls",
+        "command": [
+          "python3",
+          "-B",
+          "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_review_gate.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 1.427,
+        "testCount": 16,
+        "log": "/tmp/para25-retained-live-checks/para24-controls.log"
+      },
+      {
+        "name": "para27-second-verify",
+        "command": [
+          "python3",
+          "-B",
+          "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/verify_semantics.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 1.207,
+        "testCount": null,
+        "log": "/tmp/para25-retained-live-checks/para27-second-verify.log"
+      },
+      {
+        "name": "para27-second-controls",
+        "command": [
+          "python3",
+          "-B",
+          "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/test_semantics.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 3.509,
+        "testCount": 19,
+        "log": "/tmp/para25-retained-live-checks/para27-second-controls.log"
+      },
+      {
+        "name": "para28-deep-verify",
+        "command": [
+          "python3",
+          "-B",
+          "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.507,
+        "testCount": null,
+        "log": "/tmp/para25-retained-live-checks/para28-deep-verify.log"
+      },
+      {
+        "name": "para28-deep-controls",
+        "command": [
+          "python3",
+          "-B",
+          "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_review_gate.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 1.813,
+        "testCount": 4,
+        "log": "/tmp/para25-retained-live-checks/para28-deep-controls.log"
+      },
+      {
+        "name": "para28-preservation-controls",
+        "command": [
+          "python3",
+          "-B",
+          "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_preserve_main.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.89,
+        "testCount": 22,
+        "log": "/tmp/para25-retained-live-checks/para28-preservation-controls.log"
+      },
+      {
+        "name": "para28-followup-verify",
+        "command": [
+          "python3",
+          "-B",
+          "docs/easy-hindi-reviews/juz-28-followup-2026-12-08/verify_review.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.472,
+        "testCount": null,
+        "log": "/tmp/para25-retained-live-checks/para28-followup-verify.log"
+      },
+      {
+        "name": "para28-followup-controls",
+        "command": [
+          "python3",
+          "-B",
+          "docs/easy-hindi-reviews/juz-28-followup-2026-12-08/test_review_gate.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 2.451,
+        "testCount": 4,
+        "log": "/tmp/para25-retained-live-checks/para28-followup-controls.log"
+      },
+      {
+        "name": "para29-line-verify",
+        "command": [
+          "python3",
+          "-B",
+          "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/verify_review.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.697,
+        "testCount": null,
+        "log": "/tmp/para25-retained-live-checks/para29-line-verify.log"
+      },
+      {
+        "name": "para29-live-controls",
+        "command": [
+          "python3",
+          "-B",
+          "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py",
+          "LiveReviewControls"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 1.7,
+        "testCount": 13,
+        "log": "/tmp/para25-retained-live-checks/para29-live-controls.log"
+      }
+    ],
+    "commands": 11,
+    "passed": 11,
+    "failed": 0,
+    "unitTests": 78
+  },
+  "unchangedHistoricalChecks": [
+    {
+      "command": [
+        "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/prior_review.py",
+        "--snapshot",
+        "/tmp/para25-history-runner/accepted-para27-second-baseline"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 20.887,
+      "log": "/tmp/para25-history-runner/accepted-command-1.log"
+    },
+    {
+      "command": [
+        "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.61,
+      "log": "/tmp/para25-history-runner/accepted-command-2.log"
+    },
+    {
+      "command": [
+        "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/test_publication.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 3.493,
+      "log": "/tmp/para25-history-runner/accepted-command-3.log"
+    }
+  ],
+  "nativeReceipt": "native-results.json",
+  "sealedWrapper": "Must run both prior and publication phases after the final scope digest is pinned; its final execution result is reported by CI and the pull request.",
+  "fullNativeAndAndroidPackaging": "Required CI gates; not claimed by this local receipt."
+}

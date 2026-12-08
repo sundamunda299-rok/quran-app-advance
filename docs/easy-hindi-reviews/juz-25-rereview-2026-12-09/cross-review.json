@@ -1,0 +1,1784 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-12-09",
+  "reviewer": "audit_zukhruf",
+  "reviewKind": "independent_content_cross_review",
+  "scope": {
+    "baselineCommit": "78d1f837bf302a1491d2b22427d06a97987ff960",
+    "changedAyahs": 28,
+    "surahs": [
+      41,
+      42,
+      44,
+      45
+    ],
+    "excludedAuthoredSurah": 43
+  },
+  "method": {
+    "read": "Compared exact HEAD and current source rows; reread each changed main paragraph, canonical Arabic, archived Saheeh meaning, changed base/context cards and explanatory notes, and the before/after Hindi ownership arrays. Read surrounding passages to check speaker, reference and logical continuity.",
+    "independence": "This reviewer authored Surah 43 only. All 28 rows reviewed here were authored by the other content reviewers/root. This reviewer made no edits to their source files.",
+    "boundary": "Content and conceptual tap review only; native UI execution, generated asset equality, publication gates and engineering changes are handled by root. The shared-fragment reverse mapping is intentionally to one documented primary Arabic owner."
+  },
+  "sourceIdentity": [
+    {
+      "path": "source-vault/easy-hindi/surah-041.json",
+      "beforeFileSha256": "d4f38ff648eb502b395c3718ea161054a5b196cecdecb3ad3d2e0801adc15fae",
+      "afterFileSha256": "6665d323271a8e8fa1f718bb690eeb91f94088e47883ae765cf191891a91f7f6"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-042.json",
+      "beforeFileSha256": "a79ec120968c8fc9a8f031b25fa6b8a0d46cc0fb9d504bd5062685e3e1ec986b",
+      "afterFileSha256": "7c3a2148d8bf110a971dbca5a06904b49dc0202cba379c481570f9217cbec5b4"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-044.json",
+      "beforeFileSha256": "3493ea16c94f9957a37f14af04e281d32dcb4223c26804481ec7960247a49aef",
+      "afterFileSha256": "1b66f0dbe49485f0d667a7c47cf7fce4d740de5c052cdeaba8d9d7181b98b83e"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-045.json",
+      "beforeFileSha256": "0b93feab70f81a45a1d0532a0cd33956a68a8c0be25510f8cf1b2addaa0279b7",
+      "afterFileSha256": "2a497bac8ebd205771f078d3fb605a2819894e3bf7acb63f77770b3b21adf7d0"
+    }
+  ],
+  "references": [
+    {
+      "path": "source-vault/tanzil/quran-uthmani.txt",
+      "use": "Canonical Arabic wording and word indices"
+    },
+    {
+      "path": "source-vault/translations/english_saheeh.json",
+      "use": "Independent meaning comparison of all changed rows"
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=20",
+      "use": "An as subordinating/masdari; tarjumuni as second-person plural verb with first-person object"
+    },
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura44-aya39.html",
+      "use": "Truth/right and justice in purposeful creation, opposed to play and futility"
+    },
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/saadi/sura45-aya22.html",
+      "use": "Creation with wisdom, worship and recompense"
+    },
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura45-aya24.html",
+      "use": "Some people die and others live in the quoted denial of resurrection"
+    }
+  ],
+  "findings": [
+    {
+      "ref": "45:24",
+      "kind": "missing_shared_subject_selection",
+      "status": "resolved_and_reread",
+      "before": "Wa-nahya base had और हम जीते हैं, but its selected Hindi lacked the common हम because that entire phrase belonged only to namutu.",
+      "requestedFix": "Separate हम from मरते हैं and share only हम with word 8; retain word 7 as the reverse primary.",
+      "verifiedAfter": "The live source contains [7, \"हम \", [8]], [7, \"मरते हैं \"], [8, \"और जीते हैं। \"]. Both card meanings/notes now describe the shared subject. No main-text rewrite was needed."
+    }
+  ],
+  "summary": {
+    "acceptedAyahs": 28,
+    "openFindings": 0,
+    "resolvedFindings": 1,
+    "semanticDriftFound": 0
+  },
+  "ayahs": [
+    {
+      "ref": "41:47",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "86c63fdc83ae9fb6571a2dd89397763664a3240c4430125e4ff3d7a2ba1ae888",
+      "sourceRowAfterSha256": "9d835efda6876f20d5802382a0b5f1b758fb16455c7bfbef117aebbeb3a7777a",
+      "changedSourceFields": [
+        "clauses",
+        "fullAyahEasy",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        5,
+        6,
+        11,
+        12,
+        17,
+        18
+      ],
+      "meaningReview": "The rewrite of the negative-plus-exception construction is equivalent: no fruit emerges, no female conceives, and none gives birth without His knowledge. Moving the common qualification before the three events preserves its scope. The following question to the alleged partners and their denial remain unchanged.",
+      "bidirectionalMappingReview": "The first wa-ma supplies और and न, the second supplies न, and wa-la supplies और न. Illa owns के बिना while bi-ilmihi owns उसके इल्म; their notes preserve the literal exception construction and explain its Hindi recasting. All three verbs retain their own event phrases.",
+      "mainHindiChange": {
+        "before": "क़यामत की घड़ी का इल्म उसी के पास है। और कोई फल अपने खोलों से नहीं निकलता, और कोई मादा गर्भवती नहीं होती और न बच्चा जनती है, सिवा उसके इल्म से। और जिस दिन वह उन्हें पुकारेगा, “मेरे साझीदार कहाँ हैं?” वे कहेंगे, “हमने तुझे बता दिया, हममें कोई गवाह नहीं है।”",
+        "after": "क़यामत की घड़ी का इल्म उसी के पास है। और उसके इल्म के बिना न कोई फल अपने खोलों से निकलता है, न कोई मादा गर्भवती होती है और न बच्चा जनती है। और जिस दिन वह उन्हें पुकारेगा, “मेरे साझीदार कहाँ हैं?” वे कहेंगे, “हमने तुझे बता दिया, हममें कोई गवाह नहीं है।”"
+      },
+      "exactHindiOwnershipChanges": [
+        {
+          "sourceClause": 1,
+          "startWord": 1,
+          "endWord": 18,
+          "before": [
+            [
+              4,
+              "क़यामत की घड़ी का "
+            ],
+            [
+              3,
+              "इल्म "
+            ],
+            [
+              1,
+              "उसी के पास "
+            ],
+            [
+              2,
+              "है। "
+            ],
+            [
+              5,
+              "और "
+            ],
+            [
+              7,
+              "कोई "
+            ],
+            [
+              8,
+              "फल "
+            ],
+            [
+              10,
+              "अपने खोलों "
+            ],
+            [
+              9,
+              "से "
+            ],
+            [
+              5,
+              "नहीं "
+            ],
+            [
+              6,
+              "निकलता, "
+            ],
+            [
+              11,
+              "और "
+            ],
+            [
+              13,
+              "कोई "
+            ],
+            [
+              14,
+              "मादा "
+            ],
+            [
+              12,
+              "गर्भवती "
+            ],
+            [
+              11,
+              "नहीं "
+            ],
+            [
+              12,
+              "होती "
+            ],
+            [
+              15,
+              "और न "
+            ],
+            [
+              16,
+              "बच्चा जनती है, "
+            ],
+            [
+              17,
+              "सिवा "
+            ],
+            [
+              18,
+              "उसके इल्म से।"
+            ]
+          ],
+          "after": [
+            [
+              4,
+              "क़यामत की घड़ी का "
+            ],
+            [
+              3,
+              "इल्म "
+            ],
+            [
+              1,
+              "उसी के पास "
+            ],
+            [
+              2,
+              "है। "
+            ],
+            [
+              5,
+              "और "
+            ],
+            [
+              18,
+              "उसके इल्म "
+            ],
+            [
+              17,
+              "के बिना "
+            ],
+            [
+              5,
+              "न "
+            ],
+            [
+              7,
+              "कोई "
+            ],
+            [
+              8,
+              "फल "
+            ],
+            [
+              10,
+              "अपने खोलों "
+            ],
+            [
+              9,
+              "से "
+            ],
+            [
+              6,
+              "निकलता है, "
+            ],
+            [
+              11,
+              "न "
+            ],
+            [
+              13,
+              "कोई "
+            ],
+            [
+              14,
+              "मादा "
+            ],
+            [
+              12,
+              "गर्भवती होती है "
+            ],
+            [
+              15,
+              "और न "
+            ],
+            [
+              16,
+              "बच्चा जनती है।"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "41:48",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "d5c97d60e332fb01c56c64cd500b26ec67577ba79e97f0061873d36e1b067723",
+      "sourceRowAfterSha256": "064f87fed8bf479d5e184400872e6c7ba8a1e12103caa7046571232642485b4f",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        3
+      ],
+      "meaningReview": "The revised relative-word card distinguishes the invoked entities from the people invoking them. No main-text meaning or subject is changed.",
+      "bidirectionalMappingReview": "जिन्हें … वे explicitly marks the separated spans for ma; the earlier वे belonging to kanu is not claimed by this relative card."
+    },
+    {
+      "ref": "41:51",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "6cff5fb46622c9b810f4973bf3fc56cf1d28f0eae45a94643bc218c1fdeaf0ed",
+      "sourceRowAfterSha256": "41ff7874fb44ba342fff0f87b241df0f43ec094ce8b154968926fadae757e81c",
+      "changedSourceFields": [
+        "clauses",
+        "fullAyahEasy",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        2
+      ],
+      "meaningReview": "मेहरबानी करते हैं is natural Hindi for divine bestowal here. The base meaning retains the Arabic perfect and the contextual meaning correctly follows the habitual when-clause. Turning away and prolonged prayer under hardship are unchanged.",
+      "bidirectionalMappingReview": "Anamna retains ownership of the favor predicate. No neighboring subject, object or condition is absorbed by the wording change.",
+      "mainHindiChange": {
+        "before": "जब हम इंसान पर नेमत करते हैं, तो वह मुँह फेर लेता है और किनारा कर लेता है। जब तकलीफ़ उसे छूती है, तो लंबी-लंबी दुआएँ करने वाला हो जाता है।",
+        "after": "जब हम इंसान पर मेहरबानी करते हैं, तो वह मुँह फेर लेता है और किनारा कर लेता है। जब तकलीफ़ उसे छूती है, तो लंबी-लंबी दुआएँ करने वाला हो जाता है।"
+      },
+      "exactHindiOwnershipChanges": [
+        {
+          "sourceClause": 1,
+          "startWord": 1,
+          "endWord": 7,
+          "before": [
+            [
+              1,
+              "जब "
+            ],
+            [
+              2,
+              "हम "
+            ],
+            [
+              4,
+              "इंसान "
+            ],
+            [
+              3,
+              "पर "
+            ],
+            [
+              2,
+              "नेमत करते हैं, "
+            ],
+            [
+              5,
+              "तो वह मुँह फेर लेता है "
+            ],
+            [
+              6,
+              "और "
+            ],
+            [
+              7,
+              "किनारा ",
+              [
+                6
+              ]
+            ],
+            [
+              6,
+              "कर लेता है।"
+            ]
+          ],
+          "after": [
+            [
+              1,
+              "जब "
+            ],
+            [
+              2,
+              "हम "
+            ],
+            [
+              4,
+              "इंसान "
+            ],
+            [
+              3,
+              "पर "
+            ],
+            [
+              2,
+              "मेहरबानी करते हैं, "
+            ],
+            [
+              5,
+              "तो वह मुँह फेर लेता है "
+            ],
+            [
+              6,
+              "और "
+            ],
+            [
+              7,
+              "किनारा ",
+              [
+                6
+              ]
+            ],
+            [
+              6,
+              "कर लेता है।"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "41:54",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "acffd3f031d7db487bb5a7875fe2d251fe2ec3f6592238c2f42f8e3c21a9a599",
+      "sourceRowAfterSha256": "654881cb49a801945d295db7400b93aefb26836bdcd645cd24dae11637d18556",
+      "changedSourceFields": [
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        5
+      ],
+      "meaningReview": "The revised min explanation fits doubt about meeting the Lord. It removes a misleading generic departure explanation without altering the verse.",
+      "bidirectionalMappingReview": "The existing के बारे में span stays with min; meeting, their Lord, doubt and surrounding all things keep their separate owners."
+    },
+    {
+      "ref": "42:7",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "4338a73ea312c9b36d9b286be07ed33791dbf3bc5b1158404deebce8f21332de",
+      "sourceRowAfterSha256": "3ebfc76dde6c1e3ae910b7e44df34e780274b708a1c0619a906915e5e30e552f",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        9
+      ],
+      "meaningReview": "The conjunction and relative pronoun now have the intelligible base meaning और जो लोग. The warning still addresses the mother of towns and those around it.",
+      "bidirectionalMappingReview": "The context card और उन लोगों को corresponds to the separated और and के लोगों को spans; hawlaha continues to supply उसके आसपास. The card does not annex the location."
+    },
+    {
+      "ref": "42:13",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "3458a9d9aa0f49a056b3714ecc8714c8c4b0854e74e5f34eb4ed5dafde246d1b",
+      "sourceRowAfterSha256": "144bb4f3b4621cc0f90aab5d99c463f4a9f5154e028fe1dc3cbdd919d0b8dc26",
+      "changedSourceFields": [
+        "clauses",
+        "fullAyahEasy",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        9,
+        10,
+        27,
+        37
+      ],
+      "meaningReview": "जिसे हमने तुम्हारी ओर वह्य किया correctly expresses the revelation object and direction, preserving the explicit revelation modality. The established religion, instructions to the named prophets and prohibition of division remain intact.",
+      "bidirectionalMappingReview": "Alladhi now owns जिसे rather than a possessive relative. Awhayna supplies हमने and वह्य किया around ilayka. The other revised relative cards explicitly distinguish their separated जो/वह and जो/उसे spans without changing owners.",
+      "mainHindiChange": {
+        "before": "उसने तुम्हारे लिए दीन की वही बात तय की जिसका नूह को हुक्म दिया था, और जिसकी तुम्हारी ओर हमने वह्य की, और जिसका इब्राहीम, मूसा और ईसा को हमने हुक्म दिया था— कि दीन को क़ायम रखो और उसमें अलग-अलग न हो जाओ। जिस बात की ओर तुम उन्हें बुलाते हो, वह अल्लाह के साथ साझीदार ठहराने वालों पर भारी पड़ती है। अल्लाह जिसे चाहता है अपनी ओर चुन लेता है, और जो उसकी ओर लौटता है उसे अपनी ओर राह दिखाता है।",
+        "after": "उसने तुम्हारे लिए दीन की वही बात तय की जिसका नूह को हुक्म दिया था, और जिसे हमने तुम्हारी ओर वह्य किया, और जिसका इब्राहीम, मूसा और ईसा को हमने हुक्म दिया था— कि दीन को क़ायम रखो और उसमें अलग-अलग न हो जाओ। जिस बात की ओर तुम उन्हें बुलाते हो, वह अल्लाह के साथ साझीदार ठहराने वालों पर भारी पड़ती है। अल्लाह जिसे चाहता है अपनी ओर चुन लेता है, और जो उसकी ओर लौटता है उसे अपनी ओर राह दिखाता है।"
+      },
+      "exactHindiOwnershipChanges": [
+        {
+          "sourceClause": 1,
+          "startWord": 1,
+          "endWord": 17,
+          "before": [
+            [
+              1,
+              "उसने "
+            ],
+            [
+              2,
+              "तुम्हारे लिए "
+            ],
+            [
+              4,
+              "दीन "
+            ],
+            [
+              3,
+              "की "
+            ],
+            [
+              5,
+              "वही बात "
+            ],
+            [
+              1,
+              "तय की "
+            ],
+            [
+              5,
+              "जिसका ",
+              [
+                7
+              ]
+            ],
+            [
+              8,
+              "नूह को "
+            ],
+            [
+              6,
+              "हुक्म दिया था, "
+            ],
+            [
+              9,
+              "और जिसकी "
+            ],
+            [
+              11,
+              "तुम्हारी ओर "
+            ],
+            [
+              10,
+              "हमने वह्य की, "
+            ],
+            [
+              12,
+              "और "
+            ],
+            [
+              12,
+              "जिसका ",
+              [
+                14
+              ]
+            ],
+            [
+              15,
+              "इब्राहीम, "
+            ],
+            [
+              16,
+              "मूसा "
+            ],
+            [
+              17,
+              "और ईसा "
+            ],
+            [
+              17,
+              "को ",
+              [
+                15,
+                16
+              ]
+            ],
+            [
+              13,
+              "हमने हुक्म दिया था—"
+            ]
+          ],
+          "after": [
+            [
+              1,
+              "उसने "
+            ],
+            [
+              2,
+              "तुम्हारे लिए "
+            ],
+            [
+              4,
+              "दीन "
+            ],
+            [
+              3,
+              "की "
+            ],
+            [
+              5,
+              "वही बात "
+            ],
+            [
+              1,
+              "तय की "
+            ],
+            [
+              5,
+              "जिसका ",
+              [
+                7
+              ]
+            ],
+            [
+              8,
+              "नूह को "
+            ],
+            [
+              6,
+              "हुक्म दिया था, "
+            ],
+            [
+              9,
+              "और जिसे "
+            ],
+            [
+              10,
+              "हमने "
+            ],
+            [
+              11,
+              "तुम्हारी ओर "
+            ],
+            [
+              10,
+              "वह्य किया, "
+            ],
+            [
+              12,
+              "और "
+            ],
+            [
+              12,
+              "जिसका ",
+              [
+                14
+              ]
+            ],
+            [
+              15,
+              "इब्राहीम, "
+            ],
+            [
+              16,
+              "मूसा "
+            ],
+            [
+              17,
+              "और ईसा "
+            ],
+            [
+              17,
+              "को ",
+              [
+                15,
+                16
+              ]
+            ],
+            [
+              13,
+              "हमने हुक्म दिया था—"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "42:14",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "03baea430cb4e2cc917ff8184ff5e0bb00c45328f8d26009c0c827ff0ba15a16",
+      "sourceRowAfterSha256": "c140ea27de0547acd25aed763dd2f96c2b84f0cfda6eee40c05a796cbf23a38d",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        9,
+        22
+      ],
+      "meaningReview": "ज़्यादती, जलन conveys baghyan as hostile, jealous overstepping in the context of division after knowledge. The revision does not convert the cause to innocent disagreement.",
+      "bidirectionalMappingReview": "The inheritors relative card identifies जिन्हें … वे as the same recipients of the Book. No earlier community pronoun is added to that selection."
+    },
+    {
+      "ref": "42:15",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "f55783bac8e2c812ed79a0e02172de586ea001eb679936b2ba00d38f2c688146",
+      "sourceRowAfterSha256": "777d4b33aa14d63c3f82a08476bafe334a974d0805df086fc0c39664172543ca",
+      "changedSourceFields": [
+        "clauses",
+        "teacherSummary",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        11
+      ],
+      "meaningReview": "The card order उस पर जो is grammatical and retains the reference to the Book Allah sent. No change is made to belief in revelation, commanded justice or the common Lord.",
+      "bidirectionalMappingReview": "Bima still owns its two separated relative and oblique spans; intervening words for revelation and Allah remain separate."
+    },
+    {
+      "ref": "42:18",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "091062bbfa4fcf11846b72bf725b83d82c81601f9174973a701b8c51104a0cca",
+      "sourceRowAfterSha256": "483765e281df65cf18b336c41456443ac7a5561563564878572907d1c34ea00f",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        3,
+        7,
+        16
+      ],
+      "meaningReview": "The three revised relative-card explanations correctly distinguish those who do not believe in the Hour, believers fearful of it, and disputants far astray.",
+      "bidirectionalMappingReview": "Each जो … वे card refers only to its own relative construction. The revision describes existing disjoint spans rather than merging the three groups."
+    },
+    {
+      "ref": "42:22",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "63319ce4c60eb5ed5e821e654d57885b5a12c5244fef8ec9449d68f9f5a1ad3b",
+      "sourceRowAfterSha256": "39b642a4097af1a67fd541c608c59cfa733ad6a650376c48332695e1f8a643bf",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        9
+      ],
+      "meaningReview": "The believers who perform good deeds remain the people in the gardens; the contrast with wrongdoers fearful of what they earned is unchanged.",
+      "bidirectionalMappingReview": "और जो … वे makes the coordinated relative and resumptive pronoun explicit. The selected spans do not include the earlier wrongdoers."
+    },
+    {
+      "ref": "42:25",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "e9e35bcd45f2d7304bdbfa00177c0f1e227568e611f89b141c71f41856fbe636",
+      "sourceRowAfterSha256": "b120c2c23636031ceef4d2054ce3006bd54629e7a15da0cfef12748b5b18610a",
+      "changedSourceFields": [
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        5
+      ],
+      "meaningReview": "Accepting repentance from His servants is preserved. The updated an note explains the natural Hindi possessive construction अपने बंदों की तौबा rather than implying departure from the servants.",
+      "bidirectionalMappingReview": "The case marker remains tied to an in its contextual function; servants and repentance keep their own lexical selections."
+    },
+    {
+      "ref": "42:26",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "815a1c2be6b9ede0ad16537d203f8305f813427372c9dc826a1c675e035f58f2",
+      "sourceRowAfterSha256": "8da97805d051a6112369f24a3c6bd6ad4483f21da91290dd9290c7daa71424aa",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        2
+      ],
+      "meaningReview": "The relative card continues to identify believers who perform good deeds as the recipients of the answer and added bounty.",
+      "bidirectionalMappingReview": "उनकी … जो makes the two separated references intelligible while preserving the existing mapping and the separate unbelievers clause."
+    },
+    {
+      "ref": "42:30",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "0bec7ef6277f0fbab68241ae0d5fa11aab2326b03de81bf30265e3833e8fc6c7",
+      "sourceRowAfterSha256": "4eb704e91dd748f1fbba0d8713427a05d7d165189450975d34da5b395275fce1",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        5
+      ],
+      "meaningReview": "The revised fabima card keeps the result connection, causal bi, and relative ma: the affliction is because of what the hands earned. The following statement that He pardons much is unchanged.",
+      "bidirectionalMappingReview": "वह … की वजह से है names the actual separated context fragments; the hands and earned action remain owned by their own Arabic words."
+    },
+    {
+      "ref": "42:35",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "3bf6083451c83ed8474fa24dfcae4a80fb8cbcaa9e3b2e997a60b13ab1da4070",
+      "sourceRowAfterSha256": "91add40de0e757c4fe0cd8f3c4aa55bc9f99fda6e9be2856f66771404a8763d1",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        2
+      ],
+      "meaningReview": "The relative card correctly identifies those disputing the signs as the people who learn there is no escape.",
+      "bidirectionalMappingReview": "जो … वे makes the split relative/resumptive spans explicit, without attributing them to the people on the ships mentioned earlier."
+    },
+    {
+      "ref": "42:36",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "2d6a3e86da2cfe849bac2d26544865d0e065a6b0f783977e3176a116e5085b4f",
+      "sourceRowAfterSha256": "07e7205d46fe0e922ab760038853f168e8cee7c14e33903ca8c87af1ee40c5c1",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        8
+      ],
+      "meaningReview": "The second relative still refers to what is with Allah, in contrast to the temporary enjoyment given in worldly life.",
+      "bidirectionalMappingReview": "और जो … वह correctly lists its conjunction, relative and resumptive fragments; better, lasting, belief and reliance remain separate."
+    },
+    {
+      "ref": "42:38",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "ad2ef7014781ae203edad59f41857a13135aa182aea463101b9bbf7a1a31cb67",
+      "sourceRowAfterSha256": "63f7c3f9b963561ba57b9e6d28009fc6f95e6311c9649086e8cef08225b4abf0",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        9
+      ],
+      "meaningReview": "Wa-mimma retains both the source-from meaning and the relative reference to what He has provided. Spending remains from that provision.",
+      "bidirectionalMappingReview": "और जो … उसमें से matches the separated conjunction/relative and partitive spans, without taking the provision verb or spending verb."
+    },
+    {
+      "ref": "42:42",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "7d87fc6772526a96c7eb56a18ec6c23d763a6204f618e4f6eaca1c68e1aded02",
+      "sourceRowAfterSha256": "6460715ec040cd76547208fb8cbf17c2220d28df54be771b38d4f890dedd6000",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        4
+      ],
+      "meaningReview": "The relative identifies people who wrong others and act unjustly on earth, preserving the grounds for blame.",
+      "bidirectionalMappingReview": "उन लोगों … जो identifies the two pieces of the same relative construction. No righteous self-defense wording from the preceding verse is reassigned."
+    },
+    {
+      "ref": "42:45",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "1bb717abbf35e7a7c3b84e1a805ca14c86d9cd39f5d9cf121372c897ca183d42",
+      "sourceRowAfterSha256": "cb2016de7a9ac16fd200c4f900253eb648064da1bdeff5df324c7af89dcf4871",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        12
+      ],
+      "meaningReview": "The speakers reporting the true loss on Judgment Day remain the believers. The losers and their families are the objects of that report.",
+      "bidirectionalMappingReview": "जो … वे belongs to the believer relative clause and its subject resumption, not to the wrongdoers shown the punishment."
+    },
+    {
+      "ref": "42:51",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "cdd6582560a1c5c4c9bfd2e1e352c6fdfeffcf7f42020057575782a77fae7db2",
+      "sourceRowAfterSha256": "e43800f1d8e606dbdb942e0decb1411b6ccf79cf6a02668fd687649c63679e1d",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        18
+      ],
+      "meaningReview": "The relative card denotes the message God wills to communicate through a messenger. The three stated modes of divine communication remain distinct.",
+      "bidirectionalMappingReview": "वह बात … जो belongs to ma; willing, permission, sending and communicating retain their own Arabic selections."
+    },
+    {
+      "ref": "44:7",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "642daedfc9319b7f15dabeb78a9b811f94892b834c5e7db0b2551be31bbe9fcf",
+      "sourceRowAfterSha256": "0f60251ca6ffb8af979e78e9cf7c726f5788a32ec40631d0bfbd7e5366a92ca8",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        2,
+        3
+      ],
+      "meaningReview": "The Lordship relation applies to both the heavens and earth, as well as what is between them. Only a shared Hindi case marker is added.",
+      "bidirectionalMappingReview": "The shared का is primary w3 earth and additionally w2 heavens. Tapping either noun includes the needed case marker; tapping का reverses to its documented primary w3. The conjunction and nouns themselves are not shared.",
+      "exactHindiOwnershipChanges": [
+        {
+          "sourceClause": 1,
+          "startWord": 1,
+          "endWord": 8,
+          "before": [
+            [
+              2,
+              "आसमानों "
+            ],
+            [
+              3,
+              "और ज़मीन का "
+            ],
+            [
+              1,
+              "रब, "
+            ],
+            [
+              4,
+              "और जो कुछ "
+            ],
+            [
+              5,
+              "उन दोनों के बीच है "
+            ],
+            [
+              4,
+              "उसका भी, "
+            ],
+            [
+              6,
+              "अगर "
+            ],
+            [
+              7,
+              "तुम "
+            ],
+            [
+              8,
+              "यक़ीन रखने वाले "
+            ],
+            [
+              7,
+              "हो।"
+            ]
+          ],
+          "after": [
+            [
+              2,
+              "आसमानों "
+            ],
+            [
+              3,
+              "और ज़मीन "
+            ],
+            [
+              3,
+              "का ",
+              [
+                2
+              ]
+            ],
+            [
+              1,
+              "रब, "
+            ],
+            [
+              4,
+              "और जो कुछ "
+            ],
+            [
+              5,
+              "उन दोनों के बीच है "
+            ],
+            [
+              4,
+              "उसका भी, "
+            ],
+            [
+              6,
+              "अगर "
+            ],
+            [
+              7,
+              "तुम "
+            ],
+            [
+              8,
+              "यक़ीन रखने वाले "
+            ],
+            [
+              7,
+              "हो।"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "44:20",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "b6305918eab10bd447590ceef7871f94fe3063d2e431bda251fb18f76a797235",
+      "sourceRowAfterSha256": "4d9aa570dc435b9452328f66ce839b5808c73b2839f3be9eeece0e4930c7937f",
+      "changedSourceFields": [
+        "clauses",
+        "editorialNotes",
+        "fullAyahEasy",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        5,
+        6
+      ],
+      "meaningReview": "The nominalized Hindi तुम्हारे मुझे पत्थरों से मारने preserves the threatened act, the second-person plural agents and first-person object. Seeking refuge in my Lord and your Lord remains Musa’s statement in the surrounding exchange.",
+      "bidirectionalMappingReview": "An is a subordinating/masdari particle, not a new lexical min. Its base कि is retained while its note explains Hindi nominalization with final से. Tarjumuni owns the complete inflected act phrase, and the two Lord phrases retain their existing shared की.",
+      "mainHindiChange": {
+        "before": "और बेशक मैंने इस बात से कि तुम मुझे पत्थरों से मारो, अपने रब और तुम्हारे रब की पनाह ली है।",
+        "after": "और बेशक मैंने तुम्हारे मुझे पत्थरों से मारने से अपने रब और तुम्हारे रब की पनाह ली है।"
+      },
+      "exactHindiOwnershipChanges": [
+        {
+          "sourceClause": 1,
+          "startWord": 1,
+          "endWord": 6,
+          "before": [
+            [
+              1,
+              "और बेशक मैंने "
+            ],
+            [
+              5,
+              "इस बात से कि "
+            ],
+            [
+              6,
+              "तुम मुझे पत्थरों से मारो, "
+            ],
+            [
+              3,
+              "अपने रब "
+            ],
+            [
+              4,
+              "और तुम्हारे रब "
+            ],
+            [
+              3,
+              "की ",
+              [
+                4
+              ]
+            ],
+            [
+              2,
+              "पनाह ली है।"
+            ]
+          ],
+          "after": [
+            [
+              1,
+              "और बेशक मैंने "
+            ],
+            [
+              6,
+              "तुम्हारे मुझे पत्थरों से मारने "
+            ],
+            [
+              5,
+              "से "
+            ],
+            [
+              3,
+              "अपने रब "
+            ],
+            [
+              4,
+              "और तुम्हारे रब "
+            ],
+            [
+              3,
+              "की ",
+              [
+                4
+              ]
+            ],
+            [
+              2,
+              "पनाह ली है।"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "44:24",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "17db51961f203fbcdf9c003e2a47720b038c887ed310abb81b727710b616f74d",
+      "sourceRowAfterSha256": "784a728c5ccb30d10a139681ad5a305b7db0c14fc8675ab0f54c9ee45605b280",
+      "changedSourceFields": [
+        "clauses",
+        "editorialNotes",
+        "fullAyahEasy",
+        "teacherSummary",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        5,
+        6
+      ],
+      "meaningReview": "ऐसी फ़ौज हैं जो डुबो दी जाएगी is valid collective agreement: Arabic jund is a singular collective and mughraqun describes its plural members. The Hindi feminine singular predicate agrees with फ़ौज and preserves passive drowning.",
+      "bidirectionalMappingReview": "Jund owns ऐसी फ़ौज and mughraqun owns जो डुबो दी जाएगी. The sea left still/open for the pursuing people and the plural they remain intact; no army member or action is omitted.",
+      "mainHindiChange": {
+        "before": "और समंदर को थमा हुआ छोड़ दो। बेशक वे डुबोए जाने वाले लश्कर हैं।",
+        "after": "और समंदर को थमा हुआ छोड़ दो। बेशक वे ऐसी फ़ौज हैं जो डुबो दी जाएगी।"
+      },
+      "exactHindiOwnershipChanges": [
+        {
+          "sourceClause": 1,
+          "startWord": 1,
+          "endWord": 6,
+          "before": [
+            [
+              1,
+              "और "
+            ],
+            [
+              2,
+              "समंदर को "
+            ],
+            [
+              3,
+              "थमा हुआ "
+            ],
+            [
+              1,
+              "छोड़ दो। "
+            ],
+            [
+              4,
+              "बेशक वे "
+            ],
+            [
+              6,
+              "डुबोए जाने वाले "
+            ],
+            [
+              5,
+              "लश्कर हैं।"
+            ]
+          ],
+          "after": [
+            [
+              1,
+              "और "
+            ],
+            [
+              2,
+              "समंदर को "
+            ],
+            [
+              3,
+              "थमा हुआ "
+            ],
+            [
+              1,
+              "छोड़ दो। "
+            ],
+            [
+              4,
+              "बेशक वे "
+            ],
+            [
+              5,
+              "ऐसी फ़ौज हैं "
+            ],
+            [
+              6,
+              "जो डुबो दी जाएगी।"
+            ]
+          ]
+        }
+      ],
+      "finalNoteFollowup": "Independently checked root’s final w3 teacherNote simplification लश्कर → फ़ौज in source and current runtime. It still explains leaving the opened dry sea path for the pursuing army. No stale quoted main wording remains in a displayed card; the old लश्कर हैं survives only in the intentional editorial change history. No further semantic or mapping change."
+    },
+    {
+      "ref": "44:39",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "4a33f0aec63b1115879fea5b7e616d43fd463c41ab4a62d808132c3e13f94154",
+      "sourceRowAfterSha256": "dcd50ee8b17b8de7cb4ec987c105fa058d81c77b63db33729df3e5bc33de1a61",
+      "changedSourceFields": [
+        "clauses",
+        "editorialNotes",
+        "fullAyahEasy",
+        "teacherSummary",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        4
+      ],
+      "meaningReview": "सही मक़सद से is an established contextual rendering of bil-haqq in creation, immediately following the denial that creation was play. The literal truth/right dimension remains in the base card and explanatory note.",
+      "bidirectionalMappingReview": "Only bil-haqq’s contextual phrase changes. The negation-plus-exception limitation and the created heavens/earth/between them remain separately mapped.",
+      "mainHindiChange": {
+        "before": "हमने उन दोनों को सिर्फ़ सच्चाई के साथ बनाया है, लेकिन उनमें से ज़्यादातर जानते नहीं।",
+        "after": "हमने उन दोनों को सिर्फ़ सही मक़सद से बनाया है, लेकिन उनमें से ज़्यादातर जानते नहीं।"
+      },
+      "exactHindiOwnershipChanges": [
+        {
+          "sourceClause": 1,
+          "startWord": 1,
+          "endWord": 8,
+          "before": [
+            [
+              2,
+              "हमने उन दोनों को "
+            ],
+            [
+              3,
+              "सिर्फ़ ",
+              [
+                1
+              ]
+            ],
+            [
+              4,
+              "सच्चाई के साथ "
+            ],
+            [
+              2,
+              "बनाया है, "
+            ],
+            [
+              5,
+              "लेकिन "
+            ],
+            [
+              6,
+              "उनमें से ज़्यादातर "
+            ],
+            [
+              8,
+              "जानते "
+            ],
+            [
+              7,
+              "नहीं।"
+            ]
+          ],
+          "after": [
+            [
+              2,
+              "हमने उन दोनों को "
+            ],
+            [
+              3,
+              "सिर्फ़ ",
+              [
+                1
+              ]
+            ],
+            [
+              4,
+              "सही मक़सद से "
+            ],
+            [
+              2,
+              "बनाया है, "
+            ],
+            [
+              5,
+              "लेकिन "
+            ],
+            [
+              6,
+              "उनमें से ज़्यादातर "
+            ],
+            [
+              8,
+              "जानते "
+            ],
+            [
+              7,
+              "नहीं।"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "44:49",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "36e7c3924d6f4fdb7eea93444e4497d7c130250dcc4eb362ed98dd56631bf35b",
+      "sourceRowAfterSha256": "accb612c0f03a7c71c93d58ff883ac857bc5d0e3e6498746b018072fbf8710d2",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        3
+      ],
+      "meaningReview": "The taunting address to the supposedly mighty and noble person remains intact; the shared pronoun does not turn the statement into narrator endorsement.",
+      "bidirectionalMappingReview": "तू is primary w2 inna-ka and additionally w3 anta. W2 retains बेशक, w3 retains ही तो, and only the common pronoun is shared. Reverse selection of तू remains w2.",
+      "exactHindiOwnershipChanges": [
+        {
+          "sourceClause": 1,
+          "startWord": 1,
+          "endWord": 5,
+          "before": [
+            [
+              1,
+              "चख! "
+            ],
+            [
+              2,
+              "बेशक तू "
+            ],
+            [
+              3,
+              "ही तो "
+            ],
+            [
+              4,
+              "बड़ा ताक़त वाला, "
+            ],
+            [
+              5,
+              "इज़्ज़त वाला है!"
+            ]
+          ],
+          "after": [
+            [
+              1,
+              "चख! "
+            ],
+            [
+              2,
+              "बेशक "
+            ],
+            [
+              2,
+              "तू ",
+              [
+                3
+              ]
+            ],
+            [
+              3,
+              "ही तो "
+            ],
+            [
+              4,
+              "बड़ा ताक़त वाला, "
+            ],
+            [
+              5,
+              "इज़्ज़त वाला है!"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "45:5",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "4225c439706f2e21aff3a7a4a8d0b4423e88fd3b0212edd47da302559abd4789",
+      "sourceRowAfterSha256": "17132fa8154b8815418813e3cb144b5b2d6b8a0e4b5650580086efb095aeb63a",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        2,
+        3
+      ],
+      "meaningReview": "The shared genitive correctly relates both night and day to their alternation. The separate rain/provision, revival of earth and winds signs remain unchanged.",
+      "bidirectionalMappingReview": "के is primary w3 day and additionally w2 night; और and the two nouns are not shared. The inherited locative construction from 45:4 is preserved.",
+      "exactHindiOwnershipChanges": [
+        {
+          "sourceClause": 1,
+          "startWord": 1,
+          "endWord": 10,
+          "before": [
+            [
+              1,
+              "और "
+            ],
+            [
+              2,
+              "रात "
+            ],
+            [
+              3,
+              "और दिन के "
+            ],
+            [
+              1,
+              "आने-जाने "
+            ],
+            [
+              0,
+              "में, ",
+              "Q:45:4:W:1"
+            ],
+            [
+              4,
+              "और "
+            ],
+            [
+              4,
+              "उस "
+            ],
+            [
+              10,
+              "रोज़ी ",
+              [
+                9
+              ]
+            ],
+            [
+              0,
+              "में ",
+              "Q:45:4:W:1"
+            ],
+            [
+              4,
+              "जो "
+            ],
+            [
+              6,
+              "अल्लाह ने "
+            ],
+            [
+              8,
+              "आसमान "
+            ],
+            [
+              7,
+              "से "
+            ],
+            [
+              5,
+              "उतारी,"
+            ]
+          ],
+          "after": [
+            [
+              1,
+              "और "
+            ],
+            [
+              2,
+              "रात "
+            ],
+            [
+              3,
+              "और दिन "
+            ],
+            [
+              3,
+              "के ",
+              [
+                2
+              ]
+            ],
+            [
+              1,
+              "आने-जाने "
+            ],
+            [
+              0,
+              "में, ",
+              "Q:45:4:W:1"
+            ],
+            [
+              4,
+              "और "
+            ],
+            [
+              4,
+              "उस "
+            ],
+            [
+              10,
+              "रोज़ी ",
+              [
+                9
+              ]
+            ],
+            [
+              0,
+              "में ",
+              "Q:45:4:W:1"
+            ],
+            [
+              4,
+              "जो "
+            ],
+            [
+              6,
+              "अल्लाह ने "
+            ],
+            [
+              8,
+              "आसमान "
+            ],
+            [
+              7,
+              "से "
+            ],
+            [
+              5,
+              "उतारी,"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "45:22",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "e0038afac74094f4d57b8a724bf1e7a264f8fbeb3657feee286fe708dcaff209",
+      "sourceRowAfterSha256": "7255354b949ea850530382c30b2cef96f9dae6c4aed23fb567ffb6aa45d21f9e",
+      "changedSourceFields": [
+        "clauses",
+        "editorialNotes",
+        "fullAyahEasy",
+        "teacherSummary",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        3,
+        4,
+        5
+      ],
+      "meaningReview": "The contextual सही मक़सद से for bil-haqq is supported by the justice/recompense setting and preserves purposeful, rightful creation. The purpose of recompensing each soul for what it earned remains separately expressed.",
+      "bidirectionalMappingReview": "The objective को is primary w4 earth and additionally w3 heavens. Only that common postposition is shared. Bil-haqq owns the revised purpose phrase; the recompense clause is not absorbed into it.",
+      "mainHindiChange": {
+        "before": "और अल्लाह ने आसमानों और ज़मीन को सच्चाई के साथ बनाया, और ताकि हर जान को उसका बदला दिया जाए जो उसने कमाया, और उन पर ज़ुल्म न हो।",
+        "after": "और अल्लाह ने आसमानों और ज़मीन को सही मक़सद से बनाया, और ताकि हर जान को उसका बदला दिया जाए जो उसने कमाया, और उन पर ज़ुल्म न हो।"
+      },
+      "exactHindiOwnershipChanges": [
+        {
+          "sourceClause": 1,
+          "startWord": 1,
+          "endWord": 5,
+          "before": [
+            [
+              1,
+              "और "
+            ],
+            [
+              2,
+              "अल्लाह ने "
+            ],
+            [
+              3,
+              "आसमानों "
+            ],
+            [
+              4,
+              "और ज़मीन को "
+            ],
+            [
+              5,
+              "सच्चाई के साथ "
+            ],
+            [
+              1,
+              "बनाया,"
+            ]
+          ],
+          "after": [
+            [
+              1,
+              "और "
+            ],
+            [
+              2,
+              "अल्लाह ने "
+            ],
+            [
+              3,
+              "आसमानों "
+            ],
+            [
+              4,
+              "और ज़मीन "
+            ],
+            [
+              4,
+              "को ",
+              [
+                3
+              ]
+            ],
+            [
+              5,
+              "सही मक़सद से "
+            ],
+            [
+              1,
+              "बनाया,"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "45:24",
+      "result": "accepted_after_finding_resolved",
+      "sourceRowBeforeSha256": "90f7264da876ff3d4a7f526b9c8aa3e924be8c5a38ef125fd3f5921214277b9a",
+      "sourceRowAfterSha256": "0ad212768dd8f6db2213159e912f8d7b392b2adc56439c2e2915be21d9b95716",
+      "changedSourceFields": [
+        "clauses",
+        "editorialNotes",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        7,
+        8
+      ],
+      "meaningReview": "The notes correctly explain the quoted denial of resurrection: some people die while others live. They do not teach that the same deceased speakers are already resurrected. The base meanings retain the actual first-person plural verbs.",
+      "bidirectionalMappingReview": "The initial cross-review found that w8 wa-nahya omitted the common हम from its highlight. The integrated fix splits [7, हम, shared 8] from [7, मरते हैं]. W8 now selects हम plus और जीते हैं; reverse हम remains w7. Both card notes describe the shared subject.",
+      "exactHindiOwnershipChanges": [
+        {
+          "sourceClause": 1,
+          "startWord": 1,
+          "endWord": 12,
+          "before": [
+            [
+              1,
+              "और उन्होंने कहा, “"
+            ],
+            [
+              3,
+              "यह "
+            ],
+            [
+              4,
+              "तो बस ",
+              [
+                2
+              ]
+            ],
+            [
+              6,
+              "दुनिया की "
+            ],
+            [
+              5,
+              "हमारी ज़िंदगी है। "
+            ],
+            [
+              7,
+              "हम मरते हैं "
+            ],
+            [
+              8,
+              "और जीते हैं। "
+            ],
+            [
+              9,
+              "और "
+            ],
+            [
+              10,
+              "हमें "
+            ],
+            [
+              11,
+              "सिर्फ़ ",
+              [
+                9
+              ]
+            ],
+            [
+              12,
+              "समय "
+            ],
+            [
+              10,
+              "मिटाता है।”"
+            ]
+          ],
+          "after": [
+            [
+              1,
+              "और उन्होंने कहा, “"
+            ],
+            [
+              3,
+              "यह "
+            ],
+            [
+              4,
+              "तो बस ",
+              [
+                2
+              ]
+            ],
+            [
+              6,
+              "दुनिया की "
+            ],
+            [
+              5,
+              "हमारी ज़िंदगी है। "
+            ],
+            [
+              7,
+              "हम ",
+              [
+                8
+              ]
+            ],
+            [
+              7,
+              "मरते हैं "
+            ],
+            [
+              8,
+              "और जीते हैं। "
+            ],
+            [
+              9,
+              "और "
+            ],
+            [
+              10,
+              "हमें "
+            ],
+            [
+              11,
+              "सिर्फ़ ",
+              [
+                9
+              ]
+            ],
+            [
+              12,
+              "समय "
+            ],
+            [
+              10,
+              "मिटाता है।”"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "45:27",
+      "result": "accepted",
+      "sourceRowBeforeSha256": "7f71575c65769c544e06124413ef6b96e30b3d0732920df968792979455a0337",
+      "sourceRowAfterSha256": "ea112153ae13fcff01da53888c37224408d8a6b1733182fd320cd66f9f663b71",
+      "changedSourceFields": [
+        "clauses",
+        "wordMeanings"
+      ],
+      "changedCardWordIndexes": [
+        3,
+        4
+      ],
+      "meaningReview": "The sovereignty relation applies to both heavens and earth. The Hour and loss of the falsifiers remain untouched.",
+      "bidirectionalMappingReview": "की is primary w4 earth and additionally w3 heavens. Tapping either noun includes the common genitive; reverse की stays with w4. Neither noun nor और is overselected.",
+      "exactHindiOwnershipChanges": [
+        {
+          "sourceClause": 1,
+          "startWord": 1,
+          "endWord": 4,
+          "before": [
+            [
+              1,
+              "और "
+            ],
+            [
+              3,
+              "आसमानों "
+            ],
+            [
+              4,
+              "और ज़मीन की "
+            ],
+            [
+              2,
+              "बादशाहत "
+            ],
+            [
+              1,
+              "अल्लाह की है।"
+            ]
+          ],
+          "after": [
+            [
+              1,
+              "और "
+            ],
+            [
+              3,
+              "आसमानों "
+            ],
+            [
+              4,
+              "और ज़मीन "
+            ],
+            [
+              4,
+              "की ",
+              [
+                3
+              ]
+            ],
+            [
+              2,
+              "बादशाहत "
+            ],
+            [
+              1,
+              "अल्लाह की है।"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
