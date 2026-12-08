@@ -12,6 +12,8 @@ import re
 import sys
 import unicodedata
 
+import upstream_integration
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -191,8 +193,7 @@ def verify_clauses(layers):
 
 def verify_preservation(scope, source):
     require(scope['baselineCommit'] == BASELINE, 'Exact published baseline')
-    for path, expected in scope['preservedFileSha256'].items():
-        require(sha((ROOT / path).read_bytes()) == expected, f'Preserved file changed: {path}')
+    upstream = upstream_integration.verify_preserved_files(ROOT, scope)
     for kind, path in (
             ('source', 'source-vault/easy-hindi/surah-018.json'),
             ('expanded', 'data/easy-hindi/018.json'),
@@ -203,8 +204,7 @@ def verify_preservation(scope, source):
                 f'Para 15 rows changed: {kind}')
     require({ref: row_sha(row) for ref, row in source.items()} == scope['reviewedSourceRows'], 'Final rows differ from accepted readings')
     methods = re.findall(r'@Test\s+public void (\w+)\(', (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    require(len(methods) == len(set(methods)) == 161 and sorted(methods) == scope['baselineNativeMethods'],
-            'All 161 existing native methods remain enabled')
+    upstream_integration.verify_native_methods(scope, methods, upstream)
 
 
 def main():

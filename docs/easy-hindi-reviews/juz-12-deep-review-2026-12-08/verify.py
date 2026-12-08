@@ -6,6 +6,7 @@ semantic reading. The verse-specific first and independent readings are kept
 separately, with their actual authors and the source rows they accepted.
 """
 import hashlib
+import importlib.util
 import itertools
 import json
 from pathlib import Path
@@ -224,19 +225,32 @@ def verify_implied_clauses(source, runtime):
 def main():
     check_runtime_pack(ROOT)
     verified_baseline_inputs(ROOT)
+    successor_path = HERE.parent / 'juz-13-deep-review-2026-12-08/retained_identity.py'
+    spec = importlib.util.spec_from_file_location('para13_retained_identity', successor_path)
+    successor = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(successor)
+    retained_inputs = successor.verified_baseline_inputs(ROOT)
+
+    def historical_input(path):
+        return retained_inputs.get(path, (ROOT / path).read_bytes())
+
+    def expected_file(path, expected):
+        # Historical bytes keep their original pins; only live Para 15 inputs advance.
+        return expected if path in retained_inputs else published_digest(path, expected)
+
     identity = json.loads((HERE / 'baseline-identity.json').read_text())
     require(identity['baseCommit'] == BASELINE and identity['baselineArchiveSha256'] == ARCHIVE_SHA256,
             'Baseline identity mismatch')
     for path, expected in identity['fileSha256'].items():
         if path not in CONTENT_FILES and not path.endswith('/easy-hindi/manifest.json'):
-            require(sha((ROOT / path).read_bytes()) == published_digest(path, expected), 'Preserved content changed: ' + path)
+            require(sha(historical_input(path)) == expected_file(path, expected), 'Preserved content changed: ' + path)
     scope = json.loads((HERE / 'scope.json').read_text())
     for path, expected in scope['finalFileSha256'].items():
-        require(sha((ROOT / path).read_bytes()) == published_digest(path, expected), 'Final reviewed input changed: ' + path)
+        require(sha(historical_input(path)) == expected_file(path, expected), 'Final reviewed input changed: ' + path)
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    require(len(methods) == len(set(methods)) == 161 and set(methods) == set(identity['baselineNativeMethods']),
-            'All 161 prior native methods must remain; Para 12 methods extend their assertions')
+    require(len(methods) == len(set(methods)) and set(identity['baselineNativeMethods']).issubset(methods),
+            'All 161 prior native methods must remain; later reviews may add methods')
     selected = {'source': {}, 'runtime': {}, 'expanded': {}}
     for surah in (11, 12):
         for kind, path in (

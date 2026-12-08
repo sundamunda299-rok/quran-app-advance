@@ -1,0 +1,39 @@
+{
+  "scope": "Pre-integration original Para 13 publication only",
+  "head": "30766ca4471fefc100c2faa9134a4fea65959f43",
+  "tree": "d68de9370cbcdbdc2fe189587b62ae774da3a8af",
+  "base": "23160b24a604aee734f07bf6cd612562a80125a8",
+  "syntheticMerge": "34e704cdc48783dd12a3642f9393265606cec43c",
+  "runId": 47966151750,
+  "url": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47966151750",
+  "readerJobId": 147140395729,
+  "verifyJobId": 147140396088,
+  "reader": {
+    "conclusion": "success",
+    "batches": 47,
+    "tests": 165,
+    "passed": 165,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exactCoverage": true,
+    "inputsUnchanged": true,
+    "completedUtc": "2026-12-08T02:20:09Z",
+    "evidence": "Completed reader job log summary and independently fetched synthetic commit tree"
+  },
+  "verify": {
+    "conclusion": "success",
+    "completedUtc": "2026-12-08T01:57:20Z",
+    "evidence": "Completed verify job log; all offline data gates, host checks, debug/release APK, lint and release AAB",
+    "hostCoreChecks": 163,
+    "appLintErrors": 0,
+    "appLintWarningsPerVariant": 45
+  },
+  "readerArtifact": {
+    "id": 16126994899,
+    "sha256": "0477607b13fa50ae07fb6224e98f4d1abe6e779900d2c20b31206b637f172497",
+    "files": 143
+  },
+  "limitation": "This run does not certify the later Para 15 integration; both CI jobs are required again for the merged candidate."
+}
+

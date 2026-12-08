@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "scope": "Post-merge Para13+Para15 focused local API35 verification; full165-method suite remains the CI gate",
+  "runner": "Robolectric4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "expectedMethods": [
+    "paraThirteenWordReviewLiteralSelectionsAtBothWidths",
+    "paraThirteenWordReviewIndependentReverseTargetsAtBothWidths",
+    "paraThirteenWordReviewIndividualMeaningsAndNotesAtBothWidths",
+    "paraThirteenOpeningWordsKeepTheirOwnIdentities",
+    "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+    "paraThirteenSeparatesNeighboursAndCaseMarkers",
+    "productionTapsForEveryJuzThirteenAndFourteenWord",
+    "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+    "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+    "productionTapsForEveryJuzFifteenAndSixteenWord",
+    "juzFifteenAndSixteenSelectPreciseHindiPhrases"
+  ],
+  "expectedCount": 11,
+  "availableSuiteCount": 165,
+  "startedUtc": "2026-12-08T02:18:47.241650+00:00",
+  "command": [
+    "/workspace/scratch/ae3d25330b6a/tooling/apache-maven-3.9.9/bin/mvn",
+    "-B",
+    "--no-transfer-progress",
+    "-o",
+    "-s",
+    "/workspace/scratch/ae3d25330b6a/tooling/maven-settings.xml",
+    "-f",
+    "/workspace/scratch/c294d11d4b59/native-integration-focused/pom.xml",
+    "-Dmaven.repo.local=/workspace/scratch/ae3d25330b6a/tooling/maven-repository",
+    "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+    "-Daaris.repo=/workspace/scratch/c294d11d4b59/quran-app-advance",
+    "-DargLine=-Xmx1536m",
+    "-DforkCount=1",
+    "-DreuseForks=false",
+    "-Dsurefire.rerunFailingTestsCount=0",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-Dtest=ReaderHitTest#paraThirteenWordReviewLiteralSelectionsAtBothWidths+paraThirteenWordReviewIndependentReverseTargetsAtBothWidths+paraThirteenWordReviewIndividualMeaningsAndNotesAtBothWidths+paraThirteenOpeningWordsKeepTheirOwnIdentities+juzThirteenAndFourteenSelectPreciseHindiPhrases+paraThirteenSeparatesNeighboursAndCaseMarkers+productionTapsForEveryJuzThirteenAndFourteenWord+juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords+reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings+productionTapsForEveryJuzFifteenAndSixteenWord+juzFifteenAndSixteenSelectPreciseHindiPhrases",
+    "test"
+  ],
+  "status": "passed",
+  "inputCount": 235,
+  "readerSha256": "ac78c2fc57747849f19e254ab0dad3571b42050f8cc4775edc84e11aa6d80da3",
+  "manifestBefore": {
+    "app/src/main/assets/easy-hindi/manifest.json": "323375a959b97bd8430e3f771245c31d8770ebad3a2fd7e80bd4632a3f4dea8a",
+    "data/easy-hindi/manifest.json": "323375a959b97bd8430e3f771245c31d8770ebad3a2fd7e80bd4632a3f4dea8a"
+  },
+  "mavenExit": 0,
+  "wallSeconds": 81.501,
+  "finishedUtc": "2026-12-08T02:20:08.742856+00:00",
+  "methods": [
+    {
+      "name": "paraThirteenSeparatesNeighboursAndCaseMarkers",
+      "outcome": "passed",
+      "seconds": 8.168
+    },
+    {
+      "name": "productionTapsForEveryJuzFifteenAndSixteenWord",
+      "outcome": "passed",
+      "seconds": 25.344
+    },
+    {
+      "name": "paraThirteenWordReviewLiteralSelectionsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 4.435
+    },
+    {
+      "name": "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+      "outcome": "passed",
+      "seconds": 0.496
+    },
+    {
+      "name": "paraThirteenWordReviewIndependentReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 4.321
+    },
+    {
+      "name": "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+      "outcome": "passed",
+      "seconds": 0.579
+    },
+    {
+      "name": "productionTapsForEveryJuzThirteenAndFourteenWord",
+      "outcome": "passed",
+      "seconds": 27.151
+    },
+    {
+      "name": "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+      "outcome": "passed",
+      "seconds": 0.337
+    },
+    {
+      "name": "paraThirteenOpeningWordsKeepTheirOwnIdentities",
+      "outcome": "passed",
+      "seconds": 0.167
+    },
+    {
+      "name": "juzFifteenAndSixteenSelectPreciseHindiPhrases",
+      "outcome": "passed",
+      "seconds": 0.406
+    },
+    {
+      "name": "paraThirteenWordReviewIndividualMeaningsAndNotesAtBothWidths",
+      "outcome": "passed",
+      "seconds": 3.156
+    }
+  ],
+  "counts": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "exactCoverage": true,
+  "inputsUnchanged": true,
+  "manifestAfter": {
+    "app/src/main/assets/easy-hindi/manifest.json": "323375a959b97bd8430e3f771245c31d8770ebad3a2fd7e80bd4632a3f4dea8a",
+    "data/easy-hindi/manifest.json": "323375a959b97bd8430e3f771245c31d8770ebad3a2fd7e80bd4632a3f4dea8a"
+  },
+  "manifestsUnchanged": true
+}

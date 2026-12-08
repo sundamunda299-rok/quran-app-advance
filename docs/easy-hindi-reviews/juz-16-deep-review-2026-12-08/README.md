@@ -2,7 +2,7 @@
 
 Reviewed on **8 December 2026**, continuing the published Para 15–16 work in
 PR #110. Baseline: `df9bf2f7464056d071d3d8cd7e30392a1a50b47b`, including the
-subsequent Para 15 review. This publication is Hindi edition **1.3.50**.
+subsequent Para 15 review. The combined publication is Hindi edition **1.3.51**.
 
 The initial local comparison commit `6763c2f1a45a624e42101b5e4173bf72e93674db`
 was published as `16661d50661a72afd4249bdbfe73465029d7a275`; both have the exact
@@ -19,8 +19,8 @@ follow-up ledgers identify that same initial content, before the final carry-ove
 | **Para 16** | **269** | **2,747** | **181** | **77** | **43** | **34** |
 
 The two opening Bismillah sequences add eight Arabic words. Canonical Arabic,
-the pinned reference translations, and every source/export/runtime row before
-18:75 remain unchanged. Full-paragraph counts include quotation punctuation;
+the pinned reference translations, and every shared Kahf source/export/runtime
+row before 18:75 remain unchanged. Full-paragraph counts include quotation punctuation;
 the separate wording column avoids presenting punctuation as a new translation.
 
 Three AI readers read disjoint continuous assignments, inspecting every Arabic
@@ -83,6 +83,19 @@ Every follow-up row was read completely by its owner and independently by the
 coordinating reader. The detailed ledgers preserve the earlier state and record
 the final accepted hashes. The other PR's branch was left unchanged.
 
+## Integration with the accepted Para 13 publication
+
+While final CI was running, main advanced to
+`0fbb5720d13e34e6971e7b9830facc9f908377b1` through Para 13 PR 150. The merge
+retains all nine accepted Para 13 source/export/runtime files and all nine
+accepted Para 16 files byte for byte. Shared build metadata now records edition
+1.3.51, Para 16 as the latest audit and the complete prior Para 13 audit.
+
+Both sets of CI commands and native assertions are retained. The combined native
+suite has exactly **165 methods**: the original 161 plus the four accepted Para
+13 additions. Both Para 13 and Para 16 test Arabic selection from clear and
+expanded starting states. The final combined CI must pass before merge.
+
 ## Reader and data gates
 
 The complete traversal uses the production Android classes, bundled font,
@@ -94,7 +107,8 @@ from both a clear reader and a different selected word. Hindi coverage includes
 **5,877 local body targets plus 24 opening targets = 5,901 per width/layout**,
 in both collapsed and expanded layouts. Six continuation spans contain another
 nine lexical targets, tested separately against their remote Arabic identities.
-All 161 existing native test methods remain enabled; the existing Para 15–16
+All 161 original native test methods remain enabled, alongside the four accepted
+upstream Para 13 methods; the existing Para 15–16
 methods now include the stronger traversal and independent expectations.
 
 | Independent fixture | Cases |
@@ -121,7 +135,7 @@ The current [verifier](verify.py) authenticates all 269 accepted source-row
 identities, all 2,747 runtime/export card triplets, canonical words, local Hindi
 ownership, the six precisely documented continuation spans, and every authored
 fixture. It separately protects the 74 neighbouring Kahf rows in all three
-layers, earlier publications and original reference files. Eight gate tests
+layers, earlier publications and original reference files. Gate tests
 include mutation controls that reject changed reading identities, lost links, merged Arabic neighbours, lost
 runtime meanings and wrong remote continuation owners.
 
@@ -132,14 +146,22 @@ method is disabled to accommodate the publication.
 
 ## Execution and merge gate
 
-The final local [focused receipt](tests/local-focused.json) records four passing
+The pre-integration local [focused receipt](tests/local-focused.json) records four passing
 native methods with no failures, errors or skips. Its 235 authenticated inputs
 were identical before and after execution. This includes the exhaustive Para
-15–16 traversal and all 72 Para 16 continuation tap/hold gestures. The local
+15–16 traversal and all 72 Para 16 continuation tap/hold gestures. The pre-integration local
 [data-gate receipt](tests/local-data-gates.json) records 19 passing data,
 historical-review, native-runner and core gate commands. The initially trimmed
 local JRE lacked `ct.sym`; a checksum-verified complete Temurin 17 JDK resolved
 that environment problem without changing the required compiler flag or checks.
+
+The combined [integration-focused receipt](tests/integration-focused.json)
+records nine passing native methods across three separate JVM batches, with
+243 authenticated inputs unchanged during execution. It covers both complete
+Para 13–14 and Para 15–16 traversals, all four upstream methods and the changed
+legacy oracles. The combined [data-gate receipt](tests/integration-data-gates.json)
+records the full local data/history/core sequence including the accepted Para 13
+verifier and its adversarial integration controls.
 
 The PR must pass both **reader-taps** and **verify** on the published revision.
 These retain the complete native suite, Hindi and mapping regressions, prior

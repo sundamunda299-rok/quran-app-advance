@@ -9,6 +9,7 @@ The separate Para 12 verifier checks the current content and reading evidence.
 """
 import gzip
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -65,7 +66,7 @@ def rows_by_ref(raw, path):
 def validate_current_file(path, before, current, receipt):
     require(path in FILES, 'Known Para 12 transition path')
     require(sha(before) == receipt['beforeSha256'], 'Original prior-audit input identity: ' + path)
-    require(sha(current) == published_digest(path, receipt['afterSha256']), 'Exact Para 12 publication identity: ' + path)
+    require(sha(current) == receipt['afterSha256'], 'Exact Para 12 publication identity: ' + path)
     if path in CONTENT_FILES:
         original, published = rows_by_ref(before, path), rows_by_ref(current, path)
         require(list(original) == list(published), 'Unchanged canonical row order: ' + path)
@@ -100,5 +101,10 @@ def verified_baseline_inputs(repo):
     require(transition['baseCommit'] == BASELINE
             and transition['baselineArchiveSha256'] == ARCHIVE_SHA256
             and set(transition['files']) == set(FILES), 'Exact Para 12 transition ancestry and paths')
-    return {path: validate_current_file(path, originals[path], (repo / path).read_bytes(),
+    successor_path = Path(__file__).resolve().parent.parent / 'juz-13-deep-review-2026-12-08/retained_identity.py'
+    spec = importlib.util.spec_from_file_location('para13_retained_identity', successor_path)
+    successor = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(successor)
+    retained = successor.verified_baseline_inputs(repo)
+    return {path: validate_current_file(path, originals[path], retained.get(path, (repo / path).read_bytes()),
                                        transition['files'][path]) for path in FILES}

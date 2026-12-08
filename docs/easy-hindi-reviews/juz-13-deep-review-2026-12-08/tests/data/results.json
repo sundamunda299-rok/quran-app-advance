@@ -1,0 +1,302 @@
+{
+  "status": "passed",
+  "startedUtc": "2026-12-08T01:42:48.880005+00:00",
+  "networkNamespace": false,
+  "commands": [
+    {
+      "name": "build-content",
+      "command": [
+        "python3",
+        "tools/build_content.py"
+      ],
+      "exitCode": 0,
+      "seconds": 7.841
+    },
+    {
+      "name": "validate-hindi",
+      "command": [
+        "python3",
+        "tools/validate_easy_hindi.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.791
+    },
+    {
+      "name": "hindi-validation-tests",
+      "command": [
+        "python3",
+        "tools/test_easy_hindi_validation.py"
+      ],
+      "exitCode": 0,
+      "seconds": 18.882
+    },
+    {
+      "name": "para13-review",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 3.627
+    },
+    {
+      "name": "para13-adversarial",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.98
+    },
+    {
+      "name": "para12-review",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 3.481
+    },
+    {
+      "name": "para12-adversarial",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.62
+    },
+    {
+      "name": "para11-review",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 3.174
+    },
+    {
+      "name": "para11-identity-tests",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/test_retained_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.549
+    },
+    {
+      "name": "para3-review",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 2.901
+    },
+    {
+      "name": "para1-2-review",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 3.429
+    },
+    {
+      "name": "para2-review",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 3.631
+    },
+    {
+      "name": "para2-adversarial",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py",
+        "--report",
+        "/workspace/scratch/c294d11d4b59/final-data-checks/para2-independent-review.json"
+      ],
+      "exitCode": 0,
+      "seconds": 6.358
+    },
+    {
+      "name": "para2-identity-tests",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.434
+    },
+    {
+      "name": "para2-upstream-tests",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.405
+    },
+    {
+      "name": "para6-7-review",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 2.583
+    },
+    {
+      "name": "para6-overlay-tests",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py"
+      ],
+      "exitCode": 0,
+      "seconds": 5.87
+    },
+    {
+      "name": "native-runner-tests",
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/native-reader/test_run_all.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.123
+    },
+    {
+      "name": "content-host-core",
+      "command": [
+        "python3",
+        "tools/check.py",
+        "--android-jar",
+        "/workspace/scratch/ae3d25330b6a/tooling/android-sdk/platforms/android-35/android.jar",
+        "--aapt2",
+        "/workspace/scratch/ae3d25330b6a/tooling/android-sdk/build-tools/35.0.0/aapt2"
+      ],
+      "exitCode": 0,
+      "seconds": 20.199
+    },
+    {
+      "name": "hadith-data",
+      "command": [
+        "python3",
+        "tools/check_hadith.py"
+      ],
+      "exitCode": 0,
+      "seconds": 64.742
+    },
+    {
+      "name": "hadith-production-runtime",
+      "command": [
+        "python3",
+        "tools/check_hadith_runtime.py",
+        "--dependencies",
+        "/workspace/scratch/ae3d25330b6a/tooling/host-search"
+      ],
+      "exitCode": 0,
+      "seconds": 7.686
+    }
+  ],
+  "inputSha256Before": {
+    ".github/workflows/verify-offline-content.yml": "4ef709ca8b90c8de34ba702cf9392a7901b6ab6cc2fc5eff410f28bf7c5ef3d3",
+    "app/src/main/assets/easy-hindi/012.json": "9c83349389cf728ce274e8f7475de9bdb42ce4f84bc0a107c0371a1fa909aaff",
+    "app/src/main/assets/easy-hindi/013.json": "4ac5edad7b51cd4317f9f51158754b73a773a00b0bc0c45a1051e358e9e213a8",
+    "app/src/main/assets/easy-hindi/014.json": "8c8d42b109cbe39b2b03c0442ba0d7e036bdfa0171ad9920165d1413cf9881aa",
+    "app/src/main/assets/easy-hindi/manifest.json": "36ed0cabd855be1cee0577207ba3f9970b231c42c93f43888acf413941124ea8",
+    "data/easy-hindi/012.json": "ce3fdfbad2a38dc9fcfe1506945292cf6b20909c73a11c5d11110e9e4a97280b",
+    "data/easy-hindi/013.json": "d72853cd6aacbc5d32aa1865ec63538c61044c1ea79a697456201b18c98b4670",
+    "data/easy-hindi/014.json": "a2223a4b5a43d5f7203fa383733243c00afaefd4d39e0f5c8c5df234faa24c73",
+    "data/easy-hindi/manifest.json": "36ed0cabd855be1cee0577207ba3f9970b231c42c93f43888acf413941124ea8",
+    "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py": "763f078d1b8f1851b24c97a56f71efd509eba392944331b3b2fe294256f6dcfd",
+    "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py": "7d1d4848b6586f8adba332a6cb1a66cc46327b7e33c55d4faaf425652632ce4a",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/retained_identity.py": "ae451f6ca7b0e5b7d15dcda4a3949e03c4f57d66383c4356d621c63fb163919c",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py": "d393286175b3132395d97888cf67f469b3687b1aebf5e59bb0bdc34955b26503",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/baseline-identity.json": "74a2221b355356f506b05d74c7964e1674dfb7352cfc1dac85a207473839860e",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/baseline.json.gz": "3c0db1bba6c9adf2f7619ea5f2319889c180be2cb9f0f43dfffd328fa71978cb",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/boundary-cases.json": "2599acd72b8f9b90c4788c13d8620b35833b285561fe547d02705186e815a29e",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/change-inventory.json": "7de525b16340b7a9a3a7c38d9be6c8ed82b61fd7892ceafb8ce6ab4dbd08699f",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/clause-cases.json": "304b089eaef823c7053a9e490028d788266e614e5e8042f1a294fc4fa0b46e0f",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/ellipsis-cases.json": "837c6ed0251042a705e69402b51965a3a221fdc51e5f87f0317b56de85fa7ce9",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/fixture-provenance.json": "eea0540b471270a4c35d642114de6f243457f660ea5602f40deb8fd0e9ff4e1e",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/legacy-oracle-reconciliation.json": "7d3011594d8f7949639acd2243e7b4c644e12d0697361cbf04f40c8e91477bc9",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/literal-cases.json": "c9118fb20290b7bbad6e295d1859c754dab8b995431ce012b12df6bafbd38228",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/note-cases.json": "bd24d8d843325d34a762765731f80118af9396836555046571fd0b52f20f8101",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/publication-transition.json": "d3331b5ff5cf963d1953e587178d6d12dee630ac6cd43558af51163ad0df824e",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/quotation-cases.json": "7bc0b3d9fd107bd8dc9c2cccfbb6756fff6c6dbec4a04aac63831aa2b2b53725",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/reading-ledger.json": "c35b483497ad36aec5bb82b20256c8d1e04d609f4d96a3f93ad67bb7bb1a35ad",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/ibrahim-independent.json": "be9e78ef42f2f20057cd4eb210cbb021528dbcd0f5bfd9e59df824cca2616778",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/ibrahim-primary.json": "07bf86b732d606846ac32271078b5d42a237e8cd46a1e7e65354bbe9bee3e79e",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/initial-integrated-inputs.json.gz": "f4c80b8d88434251c3e7c2bee05ac674813091afb5b89ca3bf287db7c012890b",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/rad-independent.json": "a0c2769b08b8299adb0894c3ca0f6a60cd04c5ca6c42e6b517996290b95ef14d",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/rad-primary.json": "23332eabd5cd7a4e43c821e47a76d1934a9785519b9a6d08cbe447f01cfa2b9a",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/reading-history.json.gz": "abcf4e2d95a72bda2fec87a1e9965f5965d6c52ee1589c159f353573f2f438b3",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/yusuf-independent.json": "f13dc0c07858100a409f84f9e7279c57d7850ac22c70bc4cdd3d72e256381299",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/yusuf-primary.json": "6fec211ff33947904b5449a9bf96abcc3ed3eb05caddd277edad226608b64502",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/retained_identity.py": "cb1ba6b9f34c79cc62cfddf8f65b56d69930e7a30f5d5520f9b54b135f611094",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/reverse-cases.json": "b0c58c44d56f7f4ac5d6c79a635525890a2aa96902ca1b0cbca67faf8c7121a2",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/shared-cases.json": "635491ca0579ad96bb26da650d6e07644d0ab21b0e45f73d728d89e4c81e75c3",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/source-references.json": "b5b536a26b356daa416c6e69d5db75b78d2ba847faadad198a3c998f8f862731",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py": "5f71ba4fd0f7e34b0d4a1ed228ddbffa2f6c288bad2ad176cdf27e9f18499625",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py": "6e976736c58a0d84f285f3ad96aaf3238cdcff910465ae6c5e1585a079a9f7d4",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "f6b787594558ec5d09cb9a0bca12e0c20bd228d418a1cd464fd280bf13cbe946",
+    "source-vault/easy-hindi/surah-012.json": "18c89b2ead7d6dc93608f920159bcc4e90c463e1a331b582c69269c4cc3ab1ee",
+    "source-vault/easy-hindi/surah-013.json": "1768a020d8dd5aac30097b25d1c5f69f55ef7acc38727d4f524c312c9adb4811",
+    "source-vault/easy-hindi/surah-014.json": "0cdbb17acf536f12c672b8eb6496b374335284afeb782256992a62a27c120236",
+    "tools/build_easy_hindi.py": "af5f79c95f3b9ebc06877c36e691817b22e6f0c0b2552ab409962408111a9024",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/scope.json": "998183d3dcd6c6b4fcd3fdb334acada06d56c952689bcd98cb1a8bdd14a41882"
+  },
+  "inputSha256After": {
+    ".github/workflows/verify-offline-content.yml": "4ef709ca8b90c8de34ba702cf9392a7901b6ab6cc2fc5eff410f28bf7c5ef3d3",
+    "app/src/main/assets/easy-hindi/012.json": "9c83349389cf728ce274e8f7475de9bdb42ce4f84bc0a107c0371a1fa909aaff",
+    "app/src/main/assets/easy-hindi/013.json": "4ac5edad7b51cd4317f9f51158754b73a773a00b0bc0c45a1051e358e9e213a8",
+    "app/src/main/assets/easy-hindi/014.json": "8c8d42b109cbe39b2b03c0442ba0d7e036bdfa0171ad9920165d1413cf9881aa",
+    "app/src/main/assets/easy-hindi/manifest.json": "36ed0cabd855be1cee0577207ba3f9970b231c42c93f43888acf413941124ea8",
+    "data/easy-hindi/012.json": "ce3fdfbad2a38dc9fcfe1506945292cf6b20909c73a11c5d11110e9e4a97280b",
+    "data/easy-hindi/013.json": "d72853cd6aacbc5d32aa1865ec63538c61044c1ea79a697456201b18c98b4670",
+    "data/easy-hindi/014.json": "a2223a4b5a43d5f7203fa383733243c00afaefd4d39e0f5c8c5df234faa24c73",
+    "data/easy-hindi/manifest.json": "36ed0cabd855be1cee0577207ba3f9970b231c42c93f43888acf413941124ea8",
+    "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py": "763f078d1b8f1851b24c97a56f71efd509eba392944331b3b2fe294256f6dcfd",
+    "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py": "7d1d4848b6586f8adba332a6cb1a66cc46327b7e33c55d4faaf425652632ce4a",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/retained_identity.py": "ae451f6ca7b0e5b7d15dcda4a3949e03c4f57d66383c4356d621c63fb163919c",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py": "d393286175b3132395d97888cf67f469b3687b1aebf5e59bb0bdc34955b26503",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/baseline-identity.json": "74a2221b355356f506b05d74c7964e1674dfb7352cfc1dac85a207473839860e",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/baseline.json.gz": "3c0db1bba6c9adf2f7619ea5f2319889c180be2cb9f0f43dfffd328fa71978cb",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/boundary-cases.json": "2599acd72b8f9b90c4788c13d8620b35833b285561fe547d02705186e815a29e",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/change-inventory.json": "7de525b16340b7a9a3a7c38d9be6c8ed82b61fd7892ceafb8ce6ab4dbd08699f",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/clause-cases.json": "304b089eaef823c7053a9e490028d788266e614e5e8042f1a294fc4fa0b46e0f",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/ellipsis-cases.json": "837c6ed0251042a705e69402b51965a3a221fdc51e5f87f0317b56de85fa7ce9",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/fixture-provenance.json": "eea0540b471270a4c35d642114de6f243457f660ea5602f40deb8fd0e9ff4e1e",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/legacy-oracle-reconciliation.json": "7d3011594d8f7949639acd2243e7b4c644e12d0697361cbf04f40c8e91477bc9",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/literal-cases.json": "c9118fb20290b7bbad6e295d1859c754dab8b995431ce012b12df6bafbd38228",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/note-cases.json": "bd24d8d843325d34a762765731f80118af9396836555046571fd0b52f20f8101",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/publication-transition.json": "d3331b5ff5cf963d1953e587178d6d12dee630ac6cd43558af51163ad0df824e",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/quotation-cases.json": "7bc0b3d9fd107bd8dc9c2cccfbb6756fff6c6dbec4a04aac63831aa2b2b53725",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/reading-ledger.json": "c35b483497ad36aec5bb82b20256c8d1e04d609f4d96a3f93ad67bb7bb1a35ad",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/ibrahim-independent.json": "be9e78ef42f2f20057cd4eb210cbb021528dbcd0f5bfd9e59df824cca2616778",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/ibrahim-primary.json": "07bf86b732d606846ac32271078b5d42a237e8cd46a1e7e65354bbe9bee3e79e",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/initial-integrated-inputs.json.gz": "f4c80b8d88434251c3e7c2bee05ac674813091afb5b89ca3bf287db7c012890b",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/rad-independent.json": "a0c2769b08b8299adb0894c3ca0f6a60cd04c5ca6c42e6b517996290b95ef14d",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/rad-primary.json": "23332eabd5cd7a4e43c821e47a76d1934a9785519b9a6d08cbe447f01cfa2b9a",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/reading-history.json.gz": "abcf4e2d95a72bda2fec87a1e9965f5965d6c52ee1589c159f353573f2f438b3",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/yusuf-independent.json": "f13dc0c07858100a409f84f9e7279c57d7850ac22c70bc4cdd3d72e256381299",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/readings/yusuf-primary.json": "6fec211ff33947904b5449a9bf96abcc3ed3eb05caddd277edad226608b64502",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/retained_identity.py": "cb1ba6b9f34c79cc62cfddf8f65b56d69930e7a30f5d5520f9b54b135f611094",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/reverse-cases.json": "b0c58c44d56f7f4ac5d6c79a635525890a2aa96902ca1b0cbca67faf8c7121a2",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/shared-cases.json": "635491ca0579ad96bb26da650d6e07644d0ab21b0e45f73d728d89e4c81e75c3",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/source-references.json": "b5b536a26b356daa416c6e69d5db75b78d2ba847faadad198a3c998f8f862731",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py": "5f71ba4fd0f7e34b0d4a1ed228ddbffa2f6c288bad2ad176cdf27e9f18499625",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py": "6e976736c58a0d84f285f3ad96aaf3238cdcff910465ae6c5e1585a079a9f7d4",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "f6b787594558ec5d09cb9a0bca12e0c20bd228d418a1cd464fd280bf13cbe946",
+    "source-vault/easy-hindi/surah-012.json": "18c89b2ead7d6dc93608f920159bcc4e90c463e1a331b582c69269c4cc3ab1ee",
+    "source-vault/easy-hindi/surah-013.json": "1768a020d8dd5aac30097b25d1c5f69f55ef7acc38727d4f524c312c9adb4811",
+    "source-vault/easy-hindi/surah-014.json": "0cdbb17acf536f12c672b8eb6496b374335284afeb782256992a62a27c120236",
+    "tools/build_easy_hindi.py": "af5f79c95f3b9ebc06877c36e691817b22e6f0c0b2552ab409962408111a9024",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/scope.json": "998183d3dcd6c6b4fcd3fdb334acada06d56c952689bcd98cb1a8bdd14a41882"
+  },
+  "inputsUnchanged": true,
+  "finishedUtc": "2026-12-08T01:45:29.209187+00:00"
+}
