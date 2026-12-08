@@ -1,0 +1,107 @@
+[
+  {
+    "path": "docs/easy-hindi-reviews/juz-29-30-review/literal-cases.json",
+    "index": 641,
+    "before": {
+      "ref": "69:42",
+      "word": 1,
+      "pieces": [
+        {
+          "anchor": "और न किसी",
+          "text": "और न"
+        }
+      ]
+    },
+    "after": {
+      "ref": "69:42",
+      "word": 1,
+      "pieces": [
+        {
+          "anchor": "और न भविष्य",
+          "text": "और न"
+        }
+      ]
+    },
+    "reason": "The new plain-Hindi definition follows the unchanged negation; only its adjacent anchor changes."
+  },
+  {
+    "path": "docs/easy-hindi-reviews/juz-29-30-review/literal-cases.json",
+    "index": 643,
+    "before": {
+      "ref": "69:42",
+      "word": 3,
+      "pieces": [
+        {
+          "anchor": "किसी काहिन की",
+          "text": "किसी काहिन की"
+        }
+      ]
+    },
+    "after": {
+      "ref": "69:42",
+      "word": 3,
+      "pieces": [
+        {
+          "anchor": "भविष्य या छिपी बातें बताने का दावा करने वाले किसी व्यक्ति की",
+          "text": "भविष्य या छिपी बातें बताने का दावा करने वाले किसी व्यक्ति की"
+        }
+      ]
+    },
+    "reason": "All words of the independently reviewed plain-Hindi definition belong to kāhin, Arabic word3; preserve complete forward selection."
+  },
+  {
+    "path": "docs/easy-hindi-reviews/juz-29-30-review/reverse-cases.json",
+    "index": 714,
+    "before": {
+      "ref": "69:42",
+      "anchor": "किसी काहिन की",
+      "text": "की",
+      "word": 3
+    },
+    "after": {
+      "ref": "69:42",
+      "anchor": "किसी व्यक्ति की",
+      "text": "की",
+      "word": 3
+    },
+    "reason": "Preserve the same genitive Hindi reverse target and Arabic identity after replacing the unfamiliar noun with its definition."
+  },
+  {
+    "path": "docs/easy-hindi-reviews/juz-29-30-review/note-cases.json",
+    "index": 491,
+    "before": {
+      "ref": "69:42",
+      "word": 3,
+      "base": "काहिन",
+      "context": "किसी काहिन की",
+      "noteContains": "छिपी या भविष्य की बातों"
+    },
+    "after": {
+      "ref": "69:42",
+      "word": 3,
+      "base": "भविष्य या छिपी बातें बताने का दावा करने वाला",
+      "context": "भविष्य या छिपी बातें बताने का दावा करने वाले किसी व्यक्ति की",
+      "noteContains": "ग़ैब जानने के उस दावे"
+    },
+    "reason": "The independently reread card now explains kāhin in ordinary Hindi and distinguishes the supernatural claim from an ordinary prediction."
+  },
+  {
+    "path": "docs/easy-hindi-reviews/juz-29-30-review/note-cases.json",
+    "index": 953,
+    "before": {
+      "ref": "76:28",
+      "word": 7,
+      "base": "हमने बदल दिया",
+      "context": "हम उनकी जगह ले आएँगे",
+      "noteContains": "दूसरे लोग लाना"
+    },
+    "after": {
+      "ref": "76:28",
+      "word": 7,
+      "base": "हमने बदल दिया",
+      "context": "हम ... जगह ले आएँगे",
+      "noteContains": "दूसरे लोग लाना"
+    },
+    "reason": "Remove their from the verb card because that pronoun is supplied by the following amthālahum, Arabic word8; existing forward/reverse expectations already have the correct ownership."
+  }
+]
