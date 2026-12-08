@@ -1,0 +1,46 @@
+[
+  {
+    "name": "para2-retained",
+    "command": [
+      "python3",
+      "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py"
+    ],
+    "exitCode": 0,
+    "seconds": 1.356,
+    "log": "para2-retained.log",
+    "logSha256": "c0a6e8b02b97a8bde6d470e5473e2841c3f92e9b6b1b9952013eb6a1a0b5d170"
+  },
+  {
+    "name": "para3-upstream",
+    "command": [
+      "python3",
+      "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py"
+    ],
+    "exitCode": 0,
+    "seconds": 1.269,
+    "log": "para3-upstream.log",
+    "logSha256": "9f87cf7d6ecb30c90d5d21a97567c66ce22285f1f54c2f58be3ccf8be97abef3"
+  },
+  {
+    "name": "para6-verify",
+    "command": [
+      "python3",
+      "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+    ],
+    "exitCode": 0,
+    "seconds": 1.802,
+    "log": "para6-verify.log",
+    "logSha256": "c1c4ac9b9bfca758481bc43435d686ba1bfe55b9444bc48889d8b48df810dd9f"
+  },
+  {
+    "name": "para6-controls",
+    "command": [
+      "python3",
+      "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py"
+    ],
+    "exitCode": 0,
+    "seconds": 5.506,
+    "log": "para6-controls.log",
+    "logSha256": "cae59f6a36fc5b6a839e2187224dba81a612b49e781f03d0d86ffebf8da2ee08"
+  }
+]

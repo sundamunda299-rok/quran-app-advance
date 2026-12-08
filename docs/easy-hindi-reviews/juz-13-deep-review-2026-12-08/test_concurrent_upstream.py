@@ -15,6 +15,7 @@ import unittest
 from unittest.mock import patch
 
 import concurrent_upstream as publication
+import para15_rereview_publication as successor
 
 
 HERE = Path(__file__).resolve().parent
@@ -34,6 +35,11 @@ class ConcurrentPublicationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.fixture_directory = tempfile.TemporaryDirectory()
         cls.fixture = Path(cls.fixture_directory.name)
+        # These tests concern the original sibling publication. Use its exact
+        # predecessor bytes after authenticating the pinned rereview archive;
+        # the separate successor tests exercise all live rereview mutations.
+        from para15_rereview_integration import archive, version_inputs
+        predecessors = version_inputs(archive(ROOT), 'baseline')
         paths = set(publication.ORIGINAL_FILES + publication.INTEGRATION_FILES
                     + publication.PARA15_CONTENT + (publication.UPSTREAM_MODULE, publication.ORIGINAL_TRANSITION))
         paths.update(str(publication.DIRECTORY / name) for name in (
@@ -41,7 +47,10 @@ class ConcurrentPublicationTests(unittest.TestCase):
         for path in paths:
             destination = cls.fixture / path
             destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / path, destination)
+            if path in predecessors:
+                destination.write_bytes(predecessors[path])
+            else:
+                shutil.copyfile(ROOT / path, destination)
         first = json.loads(gzip.decompress((HERE / 'readings/pre-integration-publication.json.gz').read_bytes()))
         upstream = json.loads(gzip.decompress((HERE / 'concurrent-upstream.json.gz').read_bytes()))
         original = json.loads(first['files'][publication.ORIGINAL_TRANSITION])
@@ -80,7 +89,7 @@ class ConcurrentPublicationTests(unittest.TestCase):
 
     def verify(self):
         with patch.object(publication, 'INTEGRATION_SHA256', self.pin):
-            return publication.verified_publication(self.repo)
+            return publication._verified_original_publication(self.repo)
 
     def change_receipt(self, change, repin=False):
         path = self.repo / publication.DIRECTORY / 'integration-publication.json'

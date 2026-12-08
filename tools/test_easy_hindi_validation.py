@@ -15,6 +15,93 @@ from build_easy_hindi import ROOT, expanded
 from easy_hindi_notes import lexical, enrich, key
 from easy_hindi_clauses import refine
 
+class ContinuationCoordinatesGate(unittest.TestCase):
+    """Continuation coordinates can span clauses without inventing word IDs.
+
+These fixtures check structural preservation only. The separately authored
+review gates decide whether each fragment actually has this semantic owner.
+"""
+    @classmethod
+    def setUpClass(cls):
+        cls.canonical = canonical_words()
+
+    def fixture(self, target='Q:18:1:W:4'):
+        ref = '18:4'
+        words = len(self.canonical[ref])
+        hindi = [[0, 'पहले का संदर्भ ', target]]
+        hindi.extend([position, f'अर्थ {position}' + ('।' if position == words else ' ')]
+                     for position in range(1, words + 1))
+        paragraph = ''.join(part[1] for part in hindi)
+        clause = {'startWord': 1, 'endWord': words, 'connector': None,
+                  'note': 'यह कड़ियों की जाँच का उदाहरण है।', 'clauseHindi': paragraph,
+                  'links': [[position, position, f'अर्थ {position}']
+                            for position in range(1, words + 1)], 'hindi': hindi}
+        return {'ref': ref, 'fullAyahEasy': paragraph,
+                'teacherSummary': 'यह कड़ियों की जाँच का उदाहरण है।', 'clauses': [clause]}
+
+    def test_nonadjacent_reference_survives_source_export_and_compact_roundtrip(self):
+        source = self.fixture()
+        check_row(source, self.canonical)
+        export = expanded(copy.deepcopy(source), self.canonical[source['ref']])
+        check_row(export, self.canonical)
+        remote = export['clauses'][0]['hiTokens'][0]
+        self.assertEqual(remote, {'text': 'पहले का संदर्भ ', 'linkId': None,
+                                 'color': None, 'continuedFrom': 'Q:18:1:W:4'})
+        self.assertEqual(export['fullAyahEasy'], source['fullAyahEasy'])
+        restored = copy.deepcopy(source)
+        restored['clauses'][0]['hindi'][0] = [0, remote['text'], remote['continuedFrom']]
+        check_row(restored, self.canonical)
+        self.assertEqual(restored, source)
+
+    def test_adjacent_reference_remains_valid(self):
+        row = self.fixture('Q:18:3:W:1')
+        check_row(row, self.canonical)
+        check_row(expanded(copy.deepcopy(row), self.canonical[row['ref']]), self.canonical)
+
+    def test_self_future_and_cross_surah_references_are_rejected_in_both_forms(self):
+        for target in ('Q:18:4:W:1', 'Q:18:5:W:1', 'Q:17:1:W:1'):
+            source = self.fixture(target)
+            for row in (source, expanded(copy.deepcopy(source), self.canonical[source['ref']])):
+                with self.subTest(target=target, form='source' if 'hindi' in row['clauses'][0] else 'export'):
+                    with self.assertRaisesRegex(InvalidContent, 'earlier ayah of the same surah'):
+                        check_row(row, self.canonical)
+
+    def test_missing_earlier_coordinate_and_word_are_rejected(self):
+        incomplete = dict(self.canonical)
+        del incomplete['18:1']
+        with self.assertRaisesRegex(InvalidContent, 'existing word'):
+            check_row(self.fixture(), incomplete)
+        for target in ('Q:18:1:W:999', 'Q:18:999:W:1', 'Q:115:1:W:1'):
+            with self.subTest(target=target), self.assertRaises(InvalidContent):
+                check_continuation(target, '18:4', self.canonical, 'पाठ ', 'fixture')
+
+    def test_noncanonical_current_coordinate_is_rejected(self):
+        for ref in ('18:999', '18:0', '0:4', '018:4', None):
+            with self.subTest(ref=ref), self.assertRaisesRegex(InvalidContent, 'unknown current Quran coordinate'):
+                check_continuation('Q:18:1:W:4', ref, self.canonical, 'पाठ ', 'fixture')
+
+    def test_malformed_and_noncanonical_ids_are_rejected(self):
+        for target in (None, 4, '', '18:1:4', 'Q:18:1:W:0', 'Q:0:1:W:1',
+                       'Q:18:0:W:1', 'Q:018:1:W:4', 'Q:18:01:W:4', 'Q:18:1:W:04',
+                       'Q:18:1:W:-1', 'Q:१८:1:W:4', 'Q:18:1:W:4 trailing'):
+            with self.subTest(target=target), self.assertRaisesRegex(InvalidContent, 'invalid continuation word ID'):
+                check_continuation(target, '18:4', self.canonical, 'पाठ ', 'fixture')
+
+    def test_empty_punctuation_and_nontext_fragments_are_rejected(self):
+        for fragment in ('', ' ', '। —', '123', None):
+            with self.subTest(fragment=fragment), self.assertRaises(InvalidContent):
+                check_continuation('Q:18:1:W:4', '18:4', self.canonical, fragment, 'fixture')
+
+    def test_continuation_cannot_also_claim_a_local_owner(self):
+        source = self.fixture()
+        export = expanded(source, self.canonical[source['ref']])
+        target = export['clauses'][0]['hiTokens'][0]
+        local = export['clauses'][0]['hiTokens'][1]
+        target.update(linkId=local['linkId'], color=local['color'])
+        with self.assertRaisesRegex(InvalidContent, 'continuation also has a local link'):
+            check_row(export, self.canonical)
+
+
 class AlignmentReleaseGate(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

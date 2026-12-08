@@ -26,6 +26,10 @@ def main():
     V = importlib.util.module_from_spec(SPEC)
     SPEC.loader.exec_module(V)
     V.check_runtime_pack = lambda root: None
+    # Authenticate the complete real publication before private test overlays.
+    import para15_rereview_publication as current_publication
+    REAL_PUBLICATION = current_publication.verified_publication
+    AUTHENTICATED_PUBLICATION = REAL_PUBLICATION(ROOT)
     ORIGINAL_BYTES = Path.read_bytes
     ORIGINAL_TEXT = Path.read_text
     SOURCE_PATH = 'source-vault/easy-hindi/surah-002.json'
@@ -50,7 +54,6 @@ def main():
             raw = payload(obj)
             overrides[(ROOT / relative).resolve()] = raw
             scope['finalFileSha256'][relative] = hashlib.sha256(raw).hexdigest()
-        overrides[(HERE / 'scope.json').resolve()] = payload(scope)
 
         def read_bytes(path):
             resolved = path.resolve()
@@ -61,8 +64,21 @@ def main():
                 return overrides[path.resolve()].decode(kwargs.get('encoding') or 'utf-8')
             return ORIGINAL_TEXT(path, *args, **kwargs)
 
+        # Exercise live integrity with only the altered data file. The actual
+        # scope remains untouched so its hash cannot mask the intended path.
+        if changes:
+            assert len(changes) == 1
+            relative = next(iter(changes))
+            with patch.object(Path, 'read_bytes', read_bytes), patch.object(Path, 'read_text', read_text):
+                rejected(name + ' - live publication identity',
+                         lambda: REAL_PUBLICATION(ROOT),
+                         'Preserved upstream/review input changed: ' + relative)
+        # Then reach the original semantic guard using the original private
+        # scope refresh and only a previously authenticated successor view.
+        overrides[(HERE / 'scope.json').resolve()] = payload(scope)
         output = io.StringIO()
-        with patch.object(Path, 'read_bytes', read_bytes), patch.object(Path, 'read_text', read_text):
+        with patch.object(current_publication, 'verified_publication', return_value=AUTHENTICATED_PUBLICATION), \
+                patch.object(Path, 'read_bytes', read_bytes), patch.object(Path, 'read_text', read_text):
             try:
                 with contextlib.redirect_stdout(output):
                     V.main()
@@ -151,6 +167,9 @@ def main():
               'scopeSha256': hashlib.sha256(ORIGINAL_BYTES(HERE / 'scope.json')).hexdigest(),
               'method': 'Independent code review and isolated in-memory negative controls. Production files remained unchanged; the existing whole-Quran check_runtime_pack call was stubbed only in this test process to avoid duplicating root-owned broad checks. Outer file digests were refreshed only in the in-memory scope so semantic and preservation guards were directly exercised.',
               'results': RESULTS,
+              'publicationIsolation': {'realPublicationAuthenticatedBeforeOverlays': True,
+                                       'liveDataOnlyRejections': 6,
+                                       'cachedSuccessorUsedOnlyForPrivateSemanticControls': True},
               'productionFilesMutated': False}
     OUT = args.report
     OUT.parent.mkdir(parents=True, exist_ok=True)

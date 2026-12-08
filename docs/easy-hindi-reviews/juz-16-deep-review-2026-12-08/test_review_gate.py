@@ -83,32 +83,27 @@ class ScopeControls(unittest.TestCase):
 
 class PublicationControls(unittest.TestCase):
     def run_with_preserved_drift(self, rewrite_identity):
-        # Explicitly refresh only the allowlisted publication transition hashes
-        # in this isolated process. The guard must still reject a preserved file.
-        # This avoids depending on publication generation while work is ongoing.
-        archive = json.loads(gzip.decompress((HERE / 'baseline.json.gz').read_bytes()))
-        transitions = {path: (hashlib.sha256(before.encode()).hexdigest(),
-                              hashlib.sha256((ROOT / path).read_bytes()).hexdigest())
-                       for path, before in archive['files'].items()}
-        module = types.ModuleType('para16_publication')
-        module.TRANSITIONS = transitions
+        # The exact committed sibling bytes retain the original publication's
+        # identity checks. The separate integration controls mutate live inputs.
+        from para15_rereview_integration import archive, version_inputs
+        original_inputs = version_inputs(archive(ROOT), 'para16')
+        from para16_publication import TRANSITIONS
         identity_path = HERE / 'baseline-identity.json'
         identity = json.loads(identity_path.read_text())
-        relative = 'source-vault/easy-hindi/surah-021.json'
+        relative = 'source-vault/easy-hindi/surah-023.json'
         self.assertIn(relative, identity['fileSha256'])
-        self.assertNotIn(relative, transitions)
+        self.assertNotIn(relative, TRANSITIONS)
         changed = (ROOT / relative).read_bytes() + b'\n'
         overrides = {ROOT / relative: changed}
         if rewrite_identity:
             identity['fileSha256'][relative] = hashlib.sha256(changed).hexdigest()
             overrides[identity_path] = payload(identity)
-        with patch.dict(sys.modules, {'para16_publication': module}), \
-                patch.object(V, 'check_runtime_pack'), override_bytes(overrides), \
+        with override_bytes(overrides), \
                 contextlib.redirect_stdout(io.StringIO()):
-            V.main()
+            V.verify_original_identity(original_inputs)
 
     def test_preserved_input_drift_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, 'Preserved input changed: source-vault/easy-hindi/surah-021.json'):
+        with self.assertRaisesRegex(ValueError, 'Preserved input changed: source-vault/easy-hindi/surah-023.json'):
             self.run_with_preserved_drift(False)
 
     def test_rehashing_the_preservation_list_does_not_authorize_drift(self):

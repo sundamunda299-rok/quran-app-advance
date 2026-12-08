@@ -1,0 +1,98 @@
+{
+  "phase": "04-bundle-release",
+  "verificationStage": "final-latest-main",
+  "publicationEligible": true,
+  "gitHeadAtStart": "f5fc9db06dbf396318e4dc66fa00f4806fa750a2",
+  "inputManifestSha256": "72830cb0f334a6cfd6b5081d2002c98a4327eb8daa413462d9ef4b7e5973b434",
+  "assetInputManifestSha256": "b72e09f555f40726f605d59bb97b169b1ca1dd8ec3364173e25f72d1c38322aa",
+  "assetInputCount": 137,
+  "changedAssetInputs": [],
+  "reviewedSourceFileSha256": {
+    "source-vault/easy-hindi/surah-017.json": "206d172276ad6afde5b11776fe3563b7614e267ecfcb092a8c86646ea5e27344",
+    "source-vault/easy-hindi/surah-018.json": "94b04873eb75a64e4b01cef7369b616b73a8992bee1038dd03fe02bfe9a198ff"
+  },
+  "attempt": 1,
+  "workingDirectory": "/workspace/scratch/749105721ee8/quran-app-advance",
+  "environmentFile": "/workspace/scratch/749105721ee8/verification-environment.sh",
+  "environmentFileSha256": "043abfc1fdf5ae82400c9342a04697b73e914ac3c1f27654cee075d0bcb43faf",
+  "argv": [
+    "gradle",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=1",
+    ":app:bundleRelease"
+  ],
+  "exactShellCommand": "source /workspace/scratch/749105721ee8/verification-environment.sh\nexec gradle --offline --no-daemon --no-parallel --max-workers=1 :app:bundleRelease",
+  "startedUtc": "2026-12-08T04:34:09.246115+00:00",
+  "finishedUtc": "2026-12-08T04:34:39.962554+00:00",
+  "elapsedSeconds": 30.173,
+  "exitCode": 0,
+  "logFile": "/workspace/scratch/749105721ee8/final-android-gates-latest-main/04-bundle-release-attempt-1.log",
+  "logBytes": 3550,
+  "logSha256": "cbc08aa6d1edef6135d607713fc7d29a1747befb1a800bb19b4fb16a8c869084",
+  "freshGradleInvocation": true,
+  "parallelGradleInvocations": false,
+  "configuredJvmMaxHeapMiB": 4096,
+  "minimumAvailableMemoryKiB": 8502544,
+  "memorySamples": [
+    {
+      "utc": "2026-12-08T04:34:09.247027+00:00",
+      "MemTotalKiB": 10206448,
+      "MemAvailableKiB": 9068820,
+      "SwapTotalKiB": 0,
+      "SwapFreeKiB": 0
+    },
+    {
+      "utc": "2026-12-08T04:34:14.247568+00:00",
+      "MemTotalKiB": 10206448,
+      "MemAvailableKiB": 8656796,
+      "SwapTotalKiB": 0,
+      "SwapFreeKiB": 0
+    },
+    {
+      "utc": "2026-12-08T04:34:19.250913+00:00",
+      "MemTotalKiB": 10206448,
+      "MemAvailableKiB": 8502544,
+      "SwapTotalKiB": 0,
+      "SwapFreeKiB": 0
+    },
+    {
+      "utc": "2026-12-08T04:34:24.251917+00:00",
+      "MemTotalKiB": 10206448,
+      "MemAvailableKiB": 8504948,
+      "SwapTotalKiB": 0,
+      "SwapFreeKiB": 0
+    },
+    {
+      "utc": "2026-12-08T04:34:29.252498+00:00",
+      "MemTotalKiB": 10206448,
+      "MemAvailableKiB": 8538476,
+      "SwapTotalKiB": 0,
+      "SwapFreeKiB": 0
+    },
+    {
+      "utc": "2026-12-08T04:34:34.261247+00:00",
+      "MemTotalKiB": 10206448,
+      "MemAvailableKiB": 8561936,
+      "SwapTotalKiB": 0,
+      "SwapFreeKiB": 0
+    },
+    {
+      "utc": "2026-12-08T04:34:39.261885+00:00",
+      "MemTotalKiB": 10206448,
+      "MemAvailableKiB": 8558012,
+      "SwapTotalKiB": 0,
+      "SwapFreeKiB": 0
+    },
+    {
+      "utc": "2026-12-08T04:34:39.418974+00:00",
+      "MemTotalKiB": 10206448,
+      "MemAvailableKiB": 9183192,
+      "SwapTotalKiB": 0,
+      "SwapFreeKiB": 0
+    }
+  ],
+  "watchedInputCount": 203,
+  "changedWatchedInputs": []
+}

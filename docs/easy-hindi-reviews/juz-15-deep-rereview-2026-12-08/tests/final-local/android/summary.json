@@ -1,0 +1,542 @@
+{
+  "verificationStage": "final-latest-main",
+  "allFourPhasesPassed": true,
+  "preIntegrationAndPreLatestMainAttemptsExcluded": true,
+  "phases": [
+    {
+      "phase": "01-assemble-debug",
+      "verificationStage": "final-latest-main",
+      "publicationEligible": true,
+      "gitHeadAtStart": "f5fc9db06dbf396318e4dc66fa00f4806fa750a2",
+      "inputManifestSha256": "72830cb0f334a6cfd6b5081d2002c98a4327eb8daa413462d9ef4b7e5973b434",
+      "assetInputManifestSha256": "b72e09f555f40726f605d59bb97b169b1ca1dd8ec3364173e25f72d1c38322aa",
+      "assetInputCount": 137,
+      "changedAssetInputs": [],
+      "reviewedSourceFileSha256": {
+        "source-vault/easy-hindi/surah-017.json": "206d172276ad6afde5b11776fe3563b7614e267ecfcb092a8c86646ea5e27344",
+        "source-vault/easy-hindi/surah-018.json": "94b04873eb75a64e4b01cef7369b616b73a8992bee1038dd03fe02bfe9a198ff"
+      },
+      "attempt": 1,
+      "workingDirectory": "/workspace/scratch/749105721ee8/quran-app-advance",
+      "environmentFile": "/workspace/scratch/749105721ee8/verification-environment.sh",
+      "environmentFileSha256": "043abfc1fdf5ae82400c9342a04697b73e914ac3c1f27654cee075d0bcb43faf",
+      "argv": [
+        "gradle",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        ":app:assembleDebug"
+      ],
+      "exactShellCommand": "source /workspace/scratch/749105721ee8/verification-environment.sh\nexec gradle --offline --no-daemon --no-parallel --max-workers=1 :app:assembleDebug",
+      "startedUtc": "2026-12-08T04:32:58.176263+00:00",
+      "finishedUtc": "2026-12-08T04:33:18.612223+00:00",
+      "elapsedSeconds": 20.12,
+      "exitCode": 0,
+      "logFile": "/workspace/scratch/749105721ee8/final-android-gates-latest-main/01-assemble-debug-attempt-1.log",
+      "logBytes": 3184,
+      "logSha256": "27f996f031edf565cf650b95c7c452d534a467e537f581b6263cd86952ead47c",
+      "freshGradleInvocation": true,
+      "parallelGradleInvocations": false,
+      "configuredJvmMaxHeapMiB": 4096,
+      "minimumAvailableMemoryKiB": 8524884,
+      "memorySamples": [
+        {
+          "utc": "2026-12-08T04:32:58.177126+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 9218104,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:33:03.179008+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8769832,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:33:08.179980+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8638484,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:33:13.181342+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8529416,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:33:18.182216+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8524884,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:33:18.296293+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 9142764,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        }
+      ],
+      "watchedInputCount": 203,
+      "changedWatchedInputs": []
+    },
+    {
+      "phase": "02-assemble-release",
+      "verificationStage": "final-latest-main",
+      "publicationEligible": true,
+      "gitHeadAtStart": "f5fc9db06dbf396318e4dc66fa00f4806fa750a2",
+      "inputManifestSha256": "72830cb0f334a6cfd6b5081d2002c98a4327eb8daa413462d9ef4b7e5973b434",
+      "assetInputManifestSha256": "b72e09f555f40726f605d59bb97b169b1ca1dd8ec3364173e25f72d1c38322aa",
+      "assetInputCount": 137,
+      "changedAssetInputs": [],
+      "reviewedSourceFileSha256": {
+        "source-vault/easy-hindi/surah-017.json": "206d172276ad6afde5b11776fe3563b7614e267ecfcb092a8c86646ea5e27344",
+        "source-vault/easy-hindi/surah-018.json": "94b04873eb75a64e4b01cef7369b616b73a8992bee1038dd03fe02bfe9a198ff"
+      },
+      "attempt": 1,
+      "workingDirectory": "/workspace/scratch/749105721ee8/quran-app-advance",
+      "environmentFile": "/workspace/scratch/749105721ee8/verification-environment.sh",
+      "environmentFileSha256": "043abfc1fdf5ae82400c9342a04697b73e914ac3c1f27654cee075d0bcb43faf",
+      "argv": [
+        "gradle",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        ":app:assembleRelease"
+      ],
+      "exactShellCommand": "source /workspace/scratch/749105721ee8/verification-environment.sh\nexec gradle --offline --no-daemon --no-parallel --max-workers=1 :app:assembleRelease",
+      "startedUtc": "2026-12-08T04:33:23.762970+00:00",
+      "finishedUtc": "2026-12-08T04:33:39.645573+00:00",
+      "elapsedSeconds": 15.427,
+      "exitCode": 0,
+      "logFile": "/workspace/scratch/749105721ee8/final-android-gates-latest-main/02-assemble-release-attempt-1.log",
+      "logBytes": 3415,
+      "logSha256": "cf6054f0219a54e77eb4228fa7a1aee890aa61d029bc83f152da1012935d9363",
+      "freshGradleInvocation": true,
+      "parallelGradleInvocations": false,
+      "configuredJvmMaxHeapMiB": 4096,
+      "minimumAvailableMemoryKiB": 8274252,
+      "memorySamples": [
+        {
+          "utc": "2026-12-08T04:33:23.763631+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 9200768,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:33:28.764692+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8647188,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:33:33.765006+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8297352,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:33:38.765706+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8274252,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:33:39.190127+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 9187484,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        }
+      ],
+      "watchedInputCount": 203,
+      "changedWatchedInputs": []
+    },
+    {
+      "phase": "03-lint",
+      "verificationStage": "final-latest-main",
+      "publicationEligible": true,
+      "gitHeadAtStart": "f5fc9db06dbf396318e4dc66fa00f4806fa750a2",
+      "inputManifestSha256": "72830cb0f334a6cfd6b5081d2002c98a4327eb8daa413462d9ef4b7e5973b434",
+      "assetInputManifestSha256": "b72e09f555f40726f605d59bb97b169b1ca1dd8ec3364173e25f72d1c38322aa",
+      "assetInputCount": 137,
+      "changedAssetInputs": [],
+      "reviewedSourceFileSha256": {
+        "source-vault/easy-hindi/surah-017.json": "206d172276ad6afde5b11776fe3563b7614e267ecfcb092a8c86646ea5e27344",
+        "source-vault/easy-hindi/surah-018.json": "94b04873eb75a64e4b01cef7369b616b73a8992bee1038dd03fe02bfe9a198ff"
+      },
+      "attempt": 1,
+      "workingDirectory": "/workspace/scratch/749105721ee8/quran-app-advance",
+      "environmentFile": "/workspace/scratch/749105721ee8/verification-environment.sh",
+      "environmentFileSha256": "043abfc1fdf5ae82400c9342a04697b73e914ac3c1f27654cee075d0bcb43faf",
+      "argv": [
+        "gradle",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        ":core:lint",
+        ":app:lintDebug",
+        ":app:lintRelease"
+      ],
+      "exactShellCommand": "source /workspace/scratch/749105721ee8/verification-environment.sh\nexec gradle --offline --no-daemon --no-parallel --max-workers=1 :core:lint :app:lintDebug :app:lintRelease",
+      "startedUtc": "2026-12-08T04:33:42.234416+00:00",
+      "finishedUtc": "2026-12-08T04:34:06.096295+00:00",
+      "elapsedSeconds": 23.561,
+      "exitCode": 0,
+      "logFile": "/workspace/scratch/749105721ee8/final-android-gates-latest-main/03-lint-attempt-1.log",
+      "logBytes": 47869,
+      "logSha256": "0e1b494d48c175770f458d46545ec439556013f499330fac81a7ca4f377ab016",
+      "freshGradleInvocation": true,
+      "parallelGradleInvocations": false,
+      "configuredJvmMaxHeapMiB": 4096,
+      "minimumAvailableMemoryKiB": 8056136,
+      "memorySamples": [
+        {
+          "utc": "2026-12-08T04:33:42.234968+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 9204280,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:33:47.238833+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8599116,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:33:52.239179+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8337788,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:33:57.239500+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8113792,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:34:02.239853+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8056136,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:34:05.795292+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 9137660,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        }
+      ],
+      "watchedInputCount": 203,
+      "changedWatchedInputs": []
+    },
+    {
+      "phase": "04-bundle-release",
+      "verificationStage": "final-latest-main",
+      "publicationEligible": true,
+      "gitHeadAtStart": "f5fc9db06dbf396318e4dc66fa00f4806fa750a2",
+      "inputManifestSha256": "72830cb0f334a6cfd6b5081d2002c98a4327eb8daa413462d9ef4b7e5973b434",
+      "assetInputManifestSha256": "b72e09f555f40726f605d59bb97b169b1ca1dd8ec3364173e25f72d1c38322aa",
+      "assetInputCount": 137,
+      "changedAssetInputs": [],
+      "reviewedSourceFileSha256": {
+        "source-vault/easy-hindi/surah-017.json": "206d172276ad6afde5b11776fe3563b7614e267ecfcb092a8c86646ea5e27344",
+        "source-vault/easy-hindi/surah-018.json": "94b04873eb75a64e4b01cef7369b616b73a8992bee1038dd03fe02bfe9a198ff"
+      },
+      "attempt": 1,
+      "workingDirectory": "/workspace/scratch/749105721ee8/quran-app-advance",
+      "environmentFile": "/workspace/scratch/749105721ee8/verification-environment.sh",
+      "environmentFileSha256": "043abfc1fdf5ae82400c9342a04697b73e914ac3c1f27654cee075d0bcb43faf",
+      "argv": [
+        "gradle",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        ":app:bundleRelease"
+      ],
+      "exactShellCommand": "source /workspace/scratch/749105721ee8/verification-environment.sh\nexec gradle --offline --no-daemon --no-parallel --max-workers=1 :app:bundleRelease",
+      "startedUtc": "2026-12-08T04:34:09.246115+00:00",
+      "finishedUtc": "2026-12-08T04:34:39.962554+00:00",
+      "elapsedSeconds": 30.173,
+      "exitCode": 0,
+      "logFile": "/workspace/scratch/749105721ee8/final-android-gates-latest-main/04-bundle-release-attempt-1.log",
+      "logBytes": 3550,
+      "logSha256": "cbc08aa6d1edef6135d607713fc7d29a1747befb1a800bb19b4fb16a8c869084",
+      "freshGradleInvocation": true,
+      "parallelGradleInvocations": false,
+      "configuredJvmMaxHeapMiB": 4096,
+      "minimumAvailableMemoryKiB": 8502544,
+      "memorySamples": [
+        {
+          "utc": "2026-12-08T04:34:09.247027+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 9068820,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:34:14.247568+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8656796,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:34:19.250913+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8502544,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:34:24.251917+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8504948,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:34:29.252498+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8538476,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:34:34.261247+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8561936,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:34:39.261885+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 8558012,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        },
+        {
+          "utc": "2026-12-08T04:34:39.418974+00:00",
+          "MemTotalKiB": 10206448,
+          "MemAvailableKiB": 9183192,
+          "SwapTotalKiB": 0,
+          "SwapFreeKiB": 0
+        }
+      ],
+      "watchedInputCount": 203,
+      "changedWatchedInputs": []
+    }
+  ],
+  "executionPolicy": {
+    "freshJvmEachPhase": true,
+    "parallelGradleInvocations": false,
+    "offline": true,
+    "workers": 1,
+    "configuredJvmMaxHeapMiB": 4096
+  },
+  "allWatchedProductionInputsUnchanged": true,
+  "allGeneratedAndTrackedAssetInputsUnchanged": true,
+  "identicalInputManifestAcrossAllFourPhases": true,
+  "inputManifestSha256": "72830cb0f334a6cfd6b5081d2002c98a4327eb8daa413462d9ef4b7e5973b434",
+  "assetInputManifestSha256": "b72e09f555f40726f605d59bb97b169b1ca1dd8ec3364173e25f72d1c38322aa",
+  "productionInputCount": 203,
+  "allAssetInputCount": 137,
+  "reviewedSourceFileSha256": {
+    "source-vault/easy-hindi/surah-017.json": "206d172276ad6afde5b11776fe3563b7614e267ecfcb092a8c86646ea5e27344",
+    "source-vault/easy-hindi/surah-018.json": "94b04873eb75a64e4b01cef7369b616b73a8992bee1038dd03fe02bfe9a198ff"
+  },
+  "gitHeadsAtExecution": [
+    "f5fc9db06dbf396318e4dc66fa00f4806fa750a2"
+  ],
+  "minimumAvailableMemoryKiB": 8056136,
+  "sumGateElapsedSeconds": 89.281,
+  "artifacts": [
+    {
+      "path": "/workspace/scratch/749105721ee8/quran-app-advance/app/build/outputs/apk/debug/app-debug.apk",
+      "relativePath": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 102213125,
+      "mebibytes": 97.478,
+      "sha256": "868fc55397d1879cd94ef47afc939828c18fb8e4534e1b1a4e95082a06f6add4"
+    },
+    {
+      "path": "/workspace/scratch/749105721ee8/quran-app-advance/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "relativePath": "app/build/outputs/apk/release/app-release-unsigned.apk",
+      "bytes": 81760678,
+      "mebibytes": 77.973,
+      "sha256": "341d8a93772ea2d3f91522dfcb858b3ee3050d74d7f6bc9d51fd1923df1558de"
+    },
+    {
+      "path": "/workspace/scratch/749105721ee8/quran-app-advance/app/build/outputs/bundle/release/app-release.aab",
+      "relativePath": "app/build/outputs/bundle/release/app-release.aab",
+      "bytes": 81768121,
+      "mebibytes": 77.98,
+      "sha256": "3e959669f48004622435648354e98135090a62d3056bec8a54ee169cbefd02c8"
+    }
+  ],
+  "lint": {
+    "reports": [
+      {
+        "path": "/workspace/scratch/749105721ee8/quran-app-advance/core/build/reports/lint-results.xml",
+        "relativePath": "core/build/reports/lint-results.xml",
+        "sha256": "e0084deba797ee4aeb11b4c5e4b8b4eb15516734b3f48648edb36fd23de6938e",
+        "issueCount": 0,
+        "severityCounts": {},
+        "issueIds": {}
+      },
+      {
+        "path": "/workspace/scratch/749105721ee8/quran-app-advance/app/build/reports/lint-results-debug.xml",
+        "relativePath": "app/build/reports/lint-results-debug.xml",
+        "sha256": "6919d10347513a416717a5e02a9a9d4b947e4c3a3a436db5ea75c347943e4de6",
+        "issueCount": 45,
+        "severityCounts": {
+          "Warning": 45
+        },
+        "issueIds": {
+          "InlinedApi": 1,
+          "DataExtractionRules": 1,
+          "DrawAllocation": 38,
+          "UsableSpace": 2,
+          "ViewConstructor": 3
+        }
+      },
+      {
+        "path": "/workspace/scratch/749105721ee8/quran-app-advance/app/build/reports/lint-results-release.xml",
+        "relativePath": "app/build/reports/lint-results-release.xml",
+        "sha256": "6919d10347513a416717a5e02a9a9d4b947e4c3a3a436db5ea75c347943e4de6",
+        "issueCount": 45,
+        "severityCounts": {
+          "Warning": 45
+        },
+        "issueIds": {
+          "InlinedApi": 1,
+          "DataExtractionRules": 1,
+          "DrawAllocation": 38,
+          "UsableSpace": 2,
+          "ViewConstructor": 3
+        }
+      }
+    ],
+    "warningLocationFiles": [
+      {
+        "file": "app/src/main/AndroidManifest.xml",
+        "unchangedFromReviewBaseline": true,
+        "currentSha256": "3dab946f23afd2f9bd1574461a05456cf76f19d58557b0add26639cf8f2df3ad",
+        "baselineSha256": "3dab946f23afd2f9bd1574461a05456cf76f19d58557b0add26639cf8f2df3ad"
+      },
+      {
+        "file": "app/src/main/java/com/aaris/quran/AppearanceStudio.java",
+        "unchangedFromReviewBaseline": true,
+        "currentSha256": "6ecbbc54f65616e8336c8f1d3860b2c306a8e831b7056ba9526393d99d929486",
+        "baselineSha256": "6ecbbc54f65616e8336c8f1d3860b2c306a8e831b7056ba9526393d99d929486"
+      },
+      {
+        "file": "app/src/main/java/com/aaris/quran/ArabicText.java",
+        "unchangedFromReviewBaseline": true,
+        "currentSha256": "265388a2763c6585e1fba09918a8fd8496ed94096e5c008722e9ccde34ed01e5",
+        "baselineSha256": "265388a2763c6585e1fba09918a8fd8496ed94096e5c008722e9ccde34ed01e5"
+      },
+      {
+        "file": "app/src/main/java/com/aaris/quran/Glass.java",
+        "unchangedFromReviewBaseline": true,
+        "currentSha256": "2dad91cf6d110aa068495733f3244c4d434a7a4f8591a986dc15803cd9e11177",
+        "baselineSha256": "2dad91cf6d110aa068495733f3244c4d434a7a4f8591a986dc15803cd9e11177"
+      },
+      {
+        "file": "app/src/main/java/com/aaris/quran/HadithStore.java",
+        "unchangedFromReviewBaseline": true,
+        "currentSha256": "32edbbdac7a6cdca3bab885250f45e1da350d63bf1e60c5eb77fae4be103f4a1",
+        "baselineSha256": "32edbbdac7a6cdca3bab885250f45e1da350d63bf1e60c5eb77fae4be103f4a1"
+      },
+      {
+        "file": "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+        "unchangedFromReviewBaseline": true,
+        "currentSha256": "3ffc4bd3065b3ad645a614b31d4e0f99c59a24c40c20424d2a9fe986b07d0ea2",
+        "baselineSha256": "3ffc4bd3065b3ad645a614b31d4e0f99c59a24c40c20424d2a9fe986b07d0ea2"
+      },
+      {
+        "file": "app/src/main/java/com/aaris/quran/QuranAudioDownloadManager.java",
+        "unchangedFromReviewBaseline": true,
+        "currentSha256": "49d29955ecd9c8c2082b80a731002db5de3d298a3f8c97c7cde827b677d9f0f0",
+        "baselineSha256": "49d29955ecd9c8c2082b80a731002db5de3d298a3f8c97c7cde827b677d9f0f0"
+      },
+      {
+        "file": "app/src/main/java/com/aaris/quran/QuranText.java",
+        "unchangedFromReviewBaseline": true,
+        "currentSha256": "5d0ea6b8cc091636d61a18c5c9450ee8c9a1cf304a18cc00865da961f2df78fb",
+        "baselineSha256": "5d0ea6b8cc091636d61a18c5c9450ee8c9a1cf304a18cc00865da961f2df78fb"
+      },
+      {
+        "file": "app/src/main/java/com/aaris/quran/RecitationDownloads.java",
+        "unchangedFromReviewBaseline": true,
+        "currentSha256": "8950ba7e57d1079510ba66663d541e0073185ce9c9ce32bd3dd60bdcbac2524c",
+        "baselineSha256": "8950ba7e57d1079510ba66663d541e0073185ce9c9ce32bd3dd60bdcbac2524c"
+      }
+    ],
+    "allReportedFilesUnchangedFromReviewBaseline": true,
+    "noLintSuppressionOrSourceChangeApplied": true,
+    "debugAndReleaseReportsByteIdentical": true
+  },
+  "fullPackagedAssetByteComparison": {
+    "status": "passed",
+    "resultFile": "final-packaged-asset-parity.json",
+    "resultSha256": "9d4eacf566dc54ed9443a64e54376d34dee892a5dfd277cf89331826652ccd4c",
+    "completedUtc": "2026-12-08T04:35:35.827832+00:00",
+    "sourceAssetCount": 137,
+    "sourceAssetUncompressedBytes": 368482397,
+    "artifactCount": 3,
+    "totalAssetComparisons": 411,
+    "allAssetBytesEqual": true,
+    "allArchiveHashesAndSizesMatchRecordedBuilds": true,
+    "all203ProductionInputsMatchRecordedBuilds": true,
+    "missingAssets": 0,
+    "unexpectedAssets": 0,
+    "duplicateAssetEntries": 0,
+    "mismatches": 0,
+    "readErrors": 0,
+    "streamChunkBytes": 262144,
+    "elapsedSeconds": 4.94,
+    "maximumResidentMemoryKiB": 14816
+  },
+  "rawLintEvidenceCopies": [
+    {
+      "relativeEvidencePath": "raw-lint/core.xml",
+      "originalReportRelativePath": "core/build/reports/lint-results.xml",
+      "bytes": 86,
+      "sha256": "e0084deba797ee4aeb11b4c5e4b8b4eb15516734b3f48648edb36fd23de6938e"
+    },
+    {
+      "relativeEvidencePath": "raw-lint/app-debug.xml",
+      "originalReportRelativePath": "app/build/reports/lint-results-debug.xml",
+      "bytes": 55647,
+      "sha256": "6919d10347513a416717a5e02a9a9d4b947e4c3a3a436db5ea75c347943e4de6"
+    },
+    {
+      "relativeEvidencePath": "raw-lint/app-release.xml",
+      "originalReportRelativePath": "app/build/reports/lint-results-release.xml",
+      "bytes": 55647,
+      "sha256": "6919d10347513a416717a5e02a9a9d4b947e4c3a3a436db5ea75c347943e4de6"
+    }
+  ]
+}

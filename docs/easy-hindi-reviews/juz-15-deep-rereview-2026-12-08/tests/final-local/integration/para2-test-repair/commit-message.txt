@@ -1,0 +1,15 @@
+Keep Para2 semantic controls behind authenticated publication isolation
+
+The new complete publication guard rejects private corruption overlays before
+the existing Para2 tests reach their specific semantic errors. Authenticate the
+real publication first, then reuse that identity only inside those private
+semantic tests. Keep all eleven original cases and exact expectations.
+
+Add six direct live-identity checks using only each changed data file and its
+exact rejected path. Pin this test adapter and its five original snapshots in
+the integration gate, and reject any repinned weakening of the old assertions
+or the new identity checks. Production inputs and verifiers remain unchanged.
+
+Validation: 17 Para2 controls, 35 integration adversaries, remaining historical
+controls, and independent review passed. Full29-phase attempt2 follows this
+commit; failed attempt1 remains recorded with unchanged input identities.

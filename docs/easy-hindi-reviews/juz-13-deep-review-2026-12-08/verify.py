@@ -22,7 +22,8 @@ from retained_identity import (ARCHIVE_SHA256, BASELINE, CONTENT_FILES, METADATA
                                verified_baseline_inputs)
 from validate_easy_hindi import canonical_words, check_runtime_pack
 from concurrent_upstream import verified_publication
-from para16_publication import published_digest, ADDED_METHODS, PARA13_ADDED_METHODS
+from para15_rereview_publication import (published_digest as rereview_digest,
+                                        verified_publication as verified_rereview)
 
 REFS = [f'12:{n}' for n in range(53, 112)] + [f'13:{n}' for n in range(1, 44)] + [f'14:{n}' for n in range(1, 53)]
 
@@ -272,6 +273,7 @@ def verify_readings(scope, rows):
 def main():
     check_runtime_pack(ROOT)
     verified_baseline_inputs(ROOT)
+    rereview = verified_rereview(ROOT)
     identity, scope = read_json('baseline-identity.json'), read_json('scope.json')
     require(identity['baseCommit'] == BASELINE and identity['baselineArchiveSha256'] == ARCHIVE_SHA256,
             'Baseline identity and archive')
@@ -282,13 +284,17 @@ def main():
                 require(expected == concurrent[path]['beforeSha256'],
                         'Exact concurrent Para 15 predecessor: ' + path)
                 expected = concurrent[path]['afterSha256']
-            require(sha((ROOT / path).read_bytes()) == published_digest(path, expected), 'Preserved content changed: ' + path)
+            require(sha((ROOT / path).read_bytes()) == rereview_digest(path, expected, ROOT),
+                    'Preserved content changed: ' + path)
     for path, expected in scope['finalFileSha256'].items():
-        require(sha((ROOT / path).read_bytes()) == published_digest(path, expected), 'Final reviewed input changed: ' + path)
+        require(sha((ROOT / path).read_bytes()) == rereview_digest(path, expected, ROOT),
+                'Final reviewed input changed: ' + path)
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    require(len(methods) == len(set(methods)) == scope['nativeMethods'] + len(ADDED_METHODS)
-            and set(methods) == set(identity['baselineNativeMethods']) | PARA13_ADDED_METHODS | ADDED_METHODS,
+    require(len(rereview['beforeNativeMethods']) == scope['nativeMethods']
+            and methods == rereview['nativeMethods']
+            and len(methods) == len(set(methods))
+            and set(identity['baselineNativeMethods']).issubset(methods),
             'Every prior native method retained, every new method discovered')
     all_layers = {name: {} for name in ('source', 'runtime', 'expanded')}
     for surah in (12, 13, 14):

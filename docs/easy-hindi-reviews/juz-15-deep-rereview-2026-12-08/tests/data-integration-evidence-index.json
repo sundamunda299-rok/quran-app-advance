@@ -1,0 +1,817 @@
+{
+  "schemaVersion": 1,
+  "createdUtc": "2026-12-08T04:34:08.820495+00:00",
+  "scope": "Final local data and publication-integration evidence. Android packages, focused native parity, final GitHub CI and merge are recorded separately.",
+  "finalDataStatus": "passed",
+  "actualLocalExecutionHead": "f5fc9db06dbf396318e4dc66fa00f4806fa750a2",
+  "actualLocalExecutionTree": "97b45490a70f10b0eef627a449fb2e1554cb149f",
+  "deliveryEdition": "1.3.54",
+  "originalPara15ReadingEdition": "1.3.52",
+  "productionFilesChangedByTestRepair": false,
+  "repositoryWritesWhileBuildingThisIndex": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "executionHead": "a7d51602d42100de0fb0faa2c7c963959a2bf6c0",
+      "seconds": 234.716,
+      "plannedPhases": 29,
+      "executedPhases": 20,
+      "successfulPhases": 19,
+      "exactCommandCoverage": false,
+      "inputsUnchanged": true,
+      "snapshottedFiles": 2047,
+      "changedPaths": [],
+      "localNetworkNamespace": false,
+      "results": {
+        "path": "/workspace/scratch/749105721ee8/final-data-gates-combined-attempt-1/results.json",
+        "relativeToScratch": "final-data-gates-combined-attempt-1/results.json",
+        "sha256": "a1680b9c1564a8a698b30d64589985f11fc6ad25d1da3972f70744d3dcf191b2",
+        "bytes": 10930
+      },
+      "inputSnapshot": {
+        "path": "/workspace/scratch/749105721ee8/final-data-gates-combined-attempt-1/inputs.json",
+        "relativeToScratch": "final-data-gates-combined-attempt-1/inputs.json",
+        "sha256": "ee155d98b41f0535015a6a458eefe5fad584db79537732594cfa39b215a52521",
+        "bytes": 620616
+      },
+      "failedPhases": [
+        {
+          "name": "20-test_review_gate",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py",
+            "--report",
+            "/workspace/scratch/749105721ee8/final-data-gates-combined/para2-verifier-independent-review.json"
+          ],
+          "exitCode": 1,
+          "seconds": 9.111,
+          "log": "20-test_review_gate.log",
+          "logSha256": "775593f3756f740dbdb49ff5ce14ab7ea2fc86bc61561cec50491b7870285bba"
+        }
+      ],
+      "phases": [
+        {
+          "name": "01-build_content",
+          "command": [
+            "python3",
+            "tools/build_content.py"
+          ],
+          "exitCode": 0,
+          "seconds": 6.378,
+          "log": "01-build_content.log",
+          "logSha256": "46a6a12c7864d2831f7e85ac30381f337283d6869ebf5ec47381ba280564084d"
+        },
+        {
+          "name": "02-validate_easy_hindi",
+          "command": [
+            "python3",
+            "tools/validate_easy_hindi.py"
+          ],
+          "exitCode": 0,
+          "seconds": 0.793,
+          "log": "02-validate_easy_hindi.log",
+          "logSha256": "b5c6950be1b72a84a7a540986ec52f97dba371a4e7d822558060d4c30197c6f1"
+        },
+        {
+          "name": "03-test_easy_hindi_validation",
+          "command": [
+            "python3",
+            "tools/test_easy_hindi_validation.py"
+          ],
+          "exitCode": 0,
+          "seconds": 18.327,
+          "log": "03-test_easy_hindi_validation.log",
+          "logSha256": "29071804d0344c97083075a7cd003e3d0368a251003ae101763e4fda6d3aa608"
+        },
+        {
+          "name": "04-para15_rereview_publication",
+          "command": [
+            "python3",
+            "tools/para15_rereview_publication.py"
+          ],
+          "exitCode": 0,
+          "seconds": 2.411,
+          "log": "04-para15_rereview_publication.log",
+          "logSha256": "139bfdd4c1e3be8936a0613d395356c3fe60833ef2ab71a98c437da5749e5fd2"
+        },
+        {
+          "name": "05-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 3.174,
+          "log": "05-verify.log",
+          "logSha256": "c4dda6b2e7a9e180fc21a3317372330ab3428843709e564ca404bd6c069d61d7"
+        },
+        {
+          "name": "06-test_publication",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/test_publication.py"
+          ],
+          "exitCode": 0,
+          "seconds": 2.052,
+          "log": "06-test_publication.log",
+          "logSha256": "092ad970708cc78c7be2c18f0e28e9f0ff14822a6962042360c911c0b6a05378"
+        },
+        {
+          "name": "07-test_concurrent_publication",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/test_concurrent_publication.py"
+          ],
+          "exitCode": 0,
+          "seconds": 127.722,
+          "log": "07-test_concurrent_publication.log",
+          "logSha256": "906e0dcf3872f3b6abfb0678e50c16b57178734da1a41b18a7b9e0bf08154f0e"
+        },
+        {
+          "name": "08-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 10.47,
+          "log": "08-verify.log",
+          "logSha256": "9fa5ac97281a475cd42c76633bb18270469ea87da74616e6a523c691604742f8"
+        },
+        {
+          "name": "09-test_review_gate",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py"
+          ],
+          "exitCode": 0,
+          "seconds": 2.965,
+          "log": "09-test_review_gate.log",
+          "logSha256": "c2ae167ecabb489f99f27e0c9b6f7ad804ffc582a600a3c8facd7fb6c9ebe249"
+        },
+        {
+          "name": "10-test_concurrent_upstream",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py"
+          ],
+          "exitCode": 0,
+          "seconds": 3.011,
+          "log": "10-test_concurrent_upstream.log",
+          "logSha256": "c290cc1347c8f1221ae3f1ef3d5a0002213f9c56a4526766315b1d2cbbb807f2"
+        },
+        {
+          "name": "11-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 6.035,
+          "log": "11-verify.log",
+          "logSha256": "c9964cb8f0fbf56c98408cd10565bd414f4cc4cc5cf3eed44cae58326fe98270"
+        },
+        {
+          "name": "12-test_review_gate",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/test_review_gate.py"
+          ],
+          "exitCode": 0,
+          "seconds": 1.934,
+          "log": "12-test_review_gate.log",
+          "logSha256": "6fd9e4fa0418b2cd6dd9a72b1be459aaca5b2eca9433aa8c04a0b58598b1f647"
+        },
+        {
+          "name": "13-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 8.474,
+          "log": "13-verify.log",
+          "logSha256": "855aeceedf91ce9a3d7c78ca531cb48308b15b732dfd6630c18dce46b5050dca"
+        },
+        {
+          "name": "14-test_review_gate",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py"
+          ],
+          "exitCode": 0,
+          "seconds": 2.958,
+          "log": "14-test_review_gate.log",
+          "logSha256": "58f90752f2a1f82dcbb7c55c722604ae67c8b9ac67d7bdccd9eb2296868e1ce2"
+        },
+        {
+          "name": "15-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 8.308,
+          "log": "15-verify.log",
+          "logSha256": "cc299dde0a8c1a5427418fe2693feddee30aeebb66b9349c1daba443e473ac6c"
+        },
+        {
+          "name": "16-test_retained_identity",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/test_retained_identity.py"
+          ],
+          "exitCode": 0,
+          "seconds": 2.822,
+          "log": "16-test_retained_identity.log",
+          "logSha256": "e2ce538cff13d35ecb78fab7e59153731c0b45dfb024fef27ff66a2af3d39960"
+        },
+        {
+          "name": "17-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 3.214,
+          "log": "17-verify.log",
+          "logSha256": "4a22f21d2b51fff3da5cb8c510dfc4dcedf7a81512f01a0317a07b9d55d0bc61"
+        },
+        {
+          "name": "18-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 3.221,
+          "log": "18-verify.log",
+          "logSha256": "f3a35c6798e410e46ac379b9837727954c74d11fb5cdbe7bd7768678bd7b97fb"
+        },
+        {
+          "name": "19-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 10.945,
+          "log": "19-verify.log",
+          "logSha256": "55373201cb8ffce773860c5de5a7b37bf14e8504e2e4e7b6bd06d15f3d066270"
+        },
+        {
+          "name": "20-test_review_gate",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py",
+            "--report",
+            "/workspace/scratch/749105721ee8/final-data-gates-combined/para2-verifier-independent-review.json"
+          ],
+          "exitCode": 1,
+          "seconds": 9.111,
+          "log": "20-test_review_gate.log",
+          "logSha256": "775593f3756f740dbdb49ff5ce14ab7ea2fc86bc61561cec50491b7870285bba"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "passed",
+      "executionHead": "f5fc9db06dbf396318e4dc66fa00f4806fa750a2",
+      "seconds": 382.328,
+      "plannedPhases": 29,
+      "executedPhases": 29,
+      "successfulPhases": 29,
+      "exactCommandCoverage": true,
+      "inputsUnchanged": true,
+      "snapshottedFiles": 2047,
+      "changedPaths": [],
+      "localNetworkNamespace": false,
+      "results": {
+        "path": "/workspace/scratch/749105721ee8/final-data-gates-combined-attempt-2/results.json",
+        "relativeToScratch": "final-data-gates-combined-attempt-2/results.json",
+        "sha256": "7b2ba795aee40dba416bb29e6e10ba999d6ae92819f308687fffc7625794d7fa",
+        "bytes": 14259
+      },
+      "inputSnapshot": {
+        "path": "/workspace/scratch/749105721ee8/final-data-gates-combined-attempt-2/inputs.json",
+        "relativeToScratch": "final-data-gates-combined-attempt-2/inputs.json",
+        "sha256": "b3f998805aec268ce3495d930ee903abdd2d256e20cdecbd30c7f79869ae9353",
+        "bytes": 620616
+      },
+      "failedPhases": [],
+      "phases": [
+        {
+          "name": "01-build_content",
+          "command": [
+            "python3",
+            "tools/build_content.py"
+          ],
+          "exitCode": 0,
+          "seconds": 6.309,
+          "log": "01-build_content.log",
+          "logSha256": "46a6a12c7864d2831f7e85ac30381f337283d6869ebf5ec47381ba280564084d"
+        },
+        {
+          "name": "02-validate_easy_hindi",
+          "command": [
+            "python3",
+            "tools/validate_easy_hindi.py"
+          ],
+          "exitCode": 0,
+          "seconds": 0.847,
+          "log": "02-validate_easy_hindi.log",
+          "logSha256": "b5c6950be1b72a84a7a540986ec52f97dba371a4e7d822558060d4c30197c6f1"
+        },
+        {
+          "name": "03-test_easy_hindi_validation",
+          "command": [
+            "python3",
+            "tools/test_easy_hindi_validation.py"
+          ],
+          "exitCode": 0,
+          "seconds": 15.889,
+          "log": "03-test_easy_hindi_validation.log",
+          "logSha256": "0e5e2e7ba6229dd40f3ce4f7ab5ecdb6adadf2a43da978f796cc8f99bf95c9e6"
+        },
+        {
+          "name": "04-para15_rereview_publication",
+          "command": [
+            "python3",
+            "tools/para15_rereview_publication.py"
+          ],
+          "exitCode": 0,
+          "seconds": 2.321,
+          "log": "04-para15_rereview_publication.log",
+          "logSha256": "2d39f9329d30236b99b49084b8784a009a9ae2086dbba68541830d56d5774974"
+        },
+        {
+          "name": "05-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 3.145,
+          "log": "05-verify.log",
+          "logSha256": "c4dda6b2e7a9e180fc21a3317372330ab3428843709e564ca404bd6c069d61d7"
+        },
+        {
+          "name": "06-test_publication",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/test_publication.py"
+          ],
+          "exitCode": 0,
+          "seconds": 1.898,
+          "log": "06-test_publication.log",
+          "logSha256": "6246f3e2c5fcc13efe45802fab26628deddcdfc469c0184d513f93db02d96f55"
+        },
+        {
+          "name": "07-test_concurrent_publication",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/test_concurrent_publication.py"
+          ],
+          "exitCode": 0,
+          "seconds": 122.038,
+          "log": "07-test_concurrent_publication.log",
+          "logSha256": "a09da37252188c34ac010a87e2d5055133a0213ea7b54287d3336f70e2fe800f"
+        },
+        {
+          "name": "08-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 9.64,
+          "log": "08-verify.log",
+          "logSha256": "9fa5ac97281a475cd42c76633bb18270469ea87da74616e6a523c691604742f8"
+        },
+        {
+          "name": "09-test_review_gate",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py"
+          ],
+          "exitCode": 0,
+          "seconds": 2.967,
+          "log": "09-test_review_gate.log",
+          "logSha256": "6bc867fb541578071236556acbd822991f790b0e8374d6aa0552d8a266a39bf4"
+        },
+        {
+          "name": "10-test_concurrent_upstream",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py"
+          ],
+          "exitCode": 0,
+          "seconds": 2.961,
+          "log": "10-test_concurrent_upstream.log",
+          "logSha256": "ed03776757e701ccb848eb51941c515c796b6a57cf4ee5197c6c216626981db7"
+        },
+        {
+          "name": "11-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 4.996,
+          "log": "11-verify.log",
+          "logSha256": "c9964cb8f0fbf56c98408cd10565bd414f4cc4cc5cf3eed44cae58326fe98270"
+        },
+        {
+          "name": "12-test_review_gate",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/test_review_gate.py"
+          ],
+          "exitCode": 0,
+          "seconds": 1.703,
+          "log": "12-test_review_gate.log",
+          "logSha256": "fa4988c60d6d7617c979c99d18813066f55f8d65957020003eb00385b429f277"
+        },
+        {
+          "name": "13-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 7.977,
+          "log": "13-verify.log",
+          "logSha256": "855aeceedf91ce9a3d7c78ca531cb48308b15b732dfd6630c18dce46b5050dca"
+        },
+        {
+          "name": "14-test_review_gate",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py"
+          ],
+          "exitCode": 0,
+          "seconds": 2.586,
+          "log": "14-test_review_gate.log",
+          "logSha256": "62f6a68b31ca46e61a84ffa7ecd4e485a6cc3e18620b413a6c379405233dec03"
+        },
+        {
+          "name": "15-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 7.99,
+          "log": "15-verify.log",
+          "logSha256": "cc299dde0a8c1a5427418fe2693feddee30aeebb66b9349c1daba443e473ac6c"
+        },
+        {
+          "name": "16-test_retained_identity",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/test_retained_identity.py"
+          ],
+          "exitCode": 0,
+          "seconds": 2.766,
+          "log": "16-test_retained_identity.log",
+          "logSha256": "0aee2df6612505962847f153bdf8834bbfddf333ff76fd02f5731444427af619"
+        },
+        {
+          "name": "17-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 3.252,
+          "log": "17-verify.log",
+          "logSha256": "4a22f21d2b51fff3da5cb8c510dfc4dcedf7a81512f01a0317a07b9d55d0bc61"
+        },
+        {
+          "name": "18-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 3.433,
+          "log": "18-verify.log",
+          "logSha256": "f3a35c6798e410e46ac379b9837727954c74d11fb5cdbe7bd7768678bd7b97fb"
+        },
+        {
+          "name": "19-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 10.799,
+          "log": "19-verify.log",
+          "logSha256": "55373201cb8ffce773860c5de5a7b37bf14e8504e2e4e7b6bd06d15f3d066270"
+        },
+        {
+          "name": "20-test_review_gate",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py",
+            "--report",
+            "/workspace/scratch/749105721ee8/final-data-gates-combined-attempt-2/para2-verifier-independent-review.json"
+          ],
+          "exitCode": 0,
+          "seconds": 15.219,
+          "log": "20-test_review_gate.log",
+          "logSha256": "2daf857bd0ecda06f43ba1cb8e688228821201d62af1238fbe5150614d6e801b"
+        },
+        {
+          "name": "21-test_retained_identity",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py"
+          ],
+          "exitCode": 0,
+          "seconds": 1.33,
+          "log": "21-test_retained_identity.log",
+          "logSha256": "5ecb55cdd1eeec0e95b4a3b188547c435cc3b9c8e43894c0dafd843b8d6c397e"
+        },
+        {
+          "name": "22-test_upstream_para3_identity",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py"
+          ],
+          "exitCode": 0,
+          "seconds": 1.199,
+          "log": "22-test_upstream_para3_identity.log",
+          "logSha256": "795bb78b800cff2cca287505f5bb96981159394a6aa811caff804859db1a7f56"
+        },
+        {
+          "name": "23-verify",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+          ],
+          "exitCode": 0,
+          "seconds": 1.832,
+          "log": "23-verify.log",
+          "logSha256": "c1c4ac9b9bfca758481bc43435d686ba1bfe55b9444bc48889d8b48df810dd9f"
+        },
+        {
+          "name": "24-test_para6_overlay",
+          "command": [
+            "python3",
+            "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py"
+          ],
+          "exitCode": 0,
+          "seconds": 5.387,
+          "log": "24-test_para6_overlay.log",
+          "logSha256": "f07da3252a43aa7595586d28c76bd52e298977dc037d208182024b6ac4397f63"
+        },
+        {
+          "name": "25-prepare_open_hadith_data",
+          "command": [
+            "python3",
+            "tools/prepare_open_hadith_data.py"
+          ],
+          "exitCode": 0,
+          "seconds": 10.203,
+          "log": "25-prepare_open_hadith_data.log",
+          "logSha256": "ba9d2e03c1719089e44131398aad8ee123bd505849ad7034f81327c89189fb4d"
+        },
+        {
+          "name": "26-build_hadith",
+          "command": [
+            "python3",
+            "tools/build_hadith.py",
+            "--source",
+            "build/generated/hadith-source"
+          ],
+          "exitCode": 0,
+          "seconds": 43.765,
+          "log": "26-build_hadith.log",
+          "logSha256": "5b2c94886628792f156d26807192d30f98eab2c9b56e8a8f27d7523322e7cbeb"
+        },
+        {
+          "name": "27-check",
+          "command": [
+            "python3",
+            "tools/check.py",
+            "--android-jar",
+            "/workspace/scratch/749105721ee8/tooling/android-sdk/platforms/android-35/android.jar",
+            "--aapt2",
+            "/workspace/scratch/749105721ee8/tooling/android-sdk/build-tools/35.0.0/aapt2"
+          ],
+          "exitCode": 0,
+          "seconds": 20.47,
+          "log": "27-check.log",
+          "logSha256": "b5ee279b52725a497e2277ed5343dc72b203026a96f35bd6d1437de2436cbd02"
+        },
+        {
+          "name": "28-check_hadith",
+          "command": [
+            "python3",
+            "tools/check_hadith.py"
+          ],
+          "exitCode": 0,
+          "seconds": 61.669,
+          "log": "28-check_hadith.log",
+          "logSha256": "e9f623fbd2dd31eda420eaf00d39fd5a3f28a443e2c3bf7561be48fa07c9bd4c"
+        },
+        {
+          "name": "29-check_hadith_runtime",
+          "command": [
+            "python3",
+            "tools/check_hadith_runtime.py",
+            "--dependencies",
+            "/workspace/scratch/ae3d25330b6a/tooling/host-search"
+          ],
+          "exitCode": 0,
+          "seconds": 7.318,
+          "log": "29-check_hadith_runtime.log",
+          "logSha256": "776e62daa54eab16c83e66a3b25561db49b8ba960915a77c8fe05f246a8a2e78"
+        }
+      ]
+    }
+  ],
+  "failureAndRepair": {
+    "attempt1Failure": "Phase20 private Para2 corruption overlay was rejected by the new full live identity guard before the exact expected semantic guard. Attempt1 is retained as failed with unchanged production inputs.",
+    "repairCommit": "f5fc9db06dbf396318e4dc66fa00f4806fa750a2",
+    "changedFiles": {
+      "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py": {
+        "beforeSha256": "a1fd51cddc4e6b790f48a3e660512c4748bed396f02b3660fae41966e901299c",
+        "afterSha256": "2b26ffe55a4cdd9c4b4b11843445d1d8c1a71ce78c7e057e3fd43b7095e8ddcb"
+      },
+      "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/concurrent-publications.json.gz": {
+        "beforeSha256": "5e17d28eb8fcc8e518d1464ad1ffb9ef314efeffc2bcb1922973a4168d07532e",
+        "afterSha256": "19db991764098bc02b276e0eccb552ad981694fe8466825f96c0728d4b57e46d"
+      },
+      "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/integration-publication.json": {
+        "beforeSha256": "b42fca7832178e4a07fa9212c6ebf85efdcbe5a6b4c4da3dd08a7e45d7a8c95c",
+        "afterSha256": "efe9f21a3166bbb03df25fc4d802281ca9bee87df1a3738c441851e057f2551b"
+      },
+      "docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/test_concurrent_publication.py": {
+        "beforeSha256": "9f1c0ddb6a1e60f47bcac991bb84bae36d1c6f35c1a6965c942f5b77140cba4f",
+        "afterSha256": "3b4eb640f065df373c0461e623d0e9f2c2728478307278338852589618f0c247"
+      },
+      "tools/para15_rereview_integration.py": {
+        "beforeSha256": "9e70484479e6c58fb8d1e68aabc1b031ea6960b12142dca264e06d142c4e0379",
+        "afterSha256": "ddc7f8794455e690805f35d32788f7f6a167cd43d974d8ca0a2aafbf6f0b73b1"
+      }
+    },
+    "originalCasesPreserved": 11,
+    "newDataOnlyLiveIdentityRejections": 6,
+    "actualFinalChecks": 17,
+    "scopeUnchangedDuringDirectIdentityChecks": true,
+    "originalSixSemanticErrorsPreserved": true,
+    "productionVerifierValidatorDataAndJavaUnchanged": true,
+    "independentApproval": {
+      "path": "/workspace/scratch/749105721ee8/para2-test-isolation-controls/independent-review.json",
+      "relativeToScratch": "para2-test-isolation-controls/independent-review.json",
+      "sha256": "f8aca9717257b9842456b6ea7af5befe3269f42750638a2ca27b49764856ad45",
+      "bytes": 4147
+    },
+    "preservationProof": {
+      "path": "/workspace/scratch/749105721ee8/para2-test-isolation-controls/preservation.json",
+      "relativeToScratch": "para2-test-isolation-controls/preservation.json",
+      "sha256": "6e76bebef765b33f7eedfa398259a178560691c029d3d96dc70c6a8505b47a8f",
+      "bytes": 290
+    },
+    "actualFinalReport": {
+      "path": "/workspace/scratch/749105721ee8/final-data-gates-combined-attempt-2/para2-verifier-independent-review.json",
+      "relativeToScratch": "final-data-gates-combined-attempt-2/para2-verifier-independent-review.json",
+      "sha256": "47e81653f3b04a7c3c17436318f2b22f44a28f92554928b1b92d04bdabc0e4b8",
+      "bytes": 4333
+    }
+  },
+  "currentIntegration": {
+    "paths": 47,
+    "preservedInputs": 621,
+    "archivedVersions": 235,
+    "archiveSha256": "19db991764098bc02b276e0eccb552ad981694fe8466825f96c0728d4b57e46d",
+    "transitionSha256": "efe9f21a3166bbb03df25fc4d802281ca9bee87df1a3738c441851e057f2551b",
+    "originalPublicationAndReadingReceiptsSha256": {
+      "publication-transition.json": "907e306bc9bf8cf53191815929cd6882072e5b6c15af17f1b1f6a36a863ac3a5",
+      "baseline-inputs.json.gz": "ccbce8aa10991e51fb1bc2ba919331bf6543d5d5c31d1cf8803fd45c81981434",
+      "scope.json": "d198ed53269ae0758af17996adfb3888952b9faca8dce3e51b5db2468325f652",
+      "reading-ledger.json": "7f15fd4b9a99dcf69b53a9fe9c0770058de0edd5e4a899578c71d7163b53f0ad",
+      "reading-receipts/root.json": "28964106f286dab6d45ae1836c67d7ad1c61063089c891c26f594e9efc2a21ca",
+      "reading-receipts/independent.json": "6346e39e798572182121f990b7ae5b227318b7d8da7b64d2c011d15c62938951"
+    },
+    "gitProof": {
+      "path": "/workspace/scratch/749105721ee8/final-archived-version-git-proof.json",
+      "relativeToScratch": "final-archived-version-git-proof.json",
+      "sha256": "3def78fd47db93dda430ad3c5ceb944120f36e484dda098d084480a0db82d808",
+      "bytes": 241050
+    },
+    "preRepair46PathApproval": {
+      "path": "/workspace/scratch/749105721ee8/latest-publication-independent-review/approval.json",
+      "relativeToScratch": "latest-publication-independent-review/approval.json",
+      "sha256": "e5e8415238e1a3e270f5821084103798f93475db3fc235acefaa2f054263fd9a",
+      "bytes": 6973
+    },
+    "preRepairApprovalScopeNote": "Authenticates the46-path a7 stage; the separate Para2 addendum authenticates the47th path. Neither record is relabeled retroactively."
+  },
+  "observedFinalTests": {
+    "hindiUnitTests": 103,
+    "integrationAdversaries": 35,
+    "historicalPara2Controls": 17,
+    "all29ExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "integrationAdversaryLog": {
+      "path": "/workspace/scratch/749105721ee8/final-data-gates-combined-attempt-2/07-test_concurrent_publication.log",
+      "relativeToScratch": "final-data-gates-combined-attempt-2/07-test_concurrent_publication.log",
+      "sha256": "a09da37252188c34ac010a87e2d5055133a0213ea7b54287d3336f70e2fe800f",
+      "bytes": 136
+    },
+    "focused35ControlReceipt": {
+      "path": "/workspace/scratch/749105721ee8/para2-test-isolation-controls/results.json",
+      "relativeToScratch": "para2-test-isolation-controls/results.json",
+      "sha256": "ff910ee63860b760287ca57e6649a256a8c2000a6640fa9efe049d4789a4852e",
+      "bytes": 1088
+    }
+  },
+  "localPublicCommitMappings": [
+    {
+      "mapping": {
+        "localCodeCommit": "a7d51602d42100de0fb0faa2c7c963959a2bf6c0",
+        "publicCodeCommit": "5552d9a2f8d418e3990b6b6da70f4584651d7f9b",
+        "tree": "59930e3f375c867f8eb93aa8ea725345c8dc1b81",
+        "parents": [
+          "7dca9b12140301a0a38a7bfe92ac44950de6b2d8",
+          "7c424a436025a85fb3f4b3a94ca7425663fa7b84"
+        ],
+        "sameTreeAndParents": true,
+        "verifiedUsingGitHubGitCommitEndpoint": true,
+        "localTestHeadKeptUnchanged": true
+      },
+      "receipt": {
+        "path": "/workspace/scratch/749105721ee8/github-public-latest-code.json",
+        "relativeToScratch": "github-public-latest-code.json",
+        "sha256": "65778788da503c6b715879b64b97cb76fcda182c35d0302833415408fbde3d1b",
+        "bytes": 419
+      },
+      "independentlyCheckedLocalTree": true,
+      "publicIdentityAuthority": "Root-verified GitHub Git Commit endpoint receipt; local execution HEAD was not rewritten."
+    },
+    {
+      "mapping": {
+        "localCodeCommit": "f5fc9db06dbf396318e4dc66fa00f4806fa750a2",
+        "publicCodeCommit": "3f93ab494b6d237dbb67bd26655d78e3b5947887",
+        "tree": "97b45490a70f10b0eef627a449fb2e1554cb149f",
+        "sameTree": true,
+        "localParent": "a7d51602d42100de0fb0faa2c7c963959a2bf6c0",
+        "publicParent": "5552d9a2f8d418e3990b6b6da70f4584651d7f9b",
+        "parentTree": "59930e3f375c867f8eb93aa8ea725345c8dc1b81",
+        "equivalentParentTrees": true,
+        "verifiedUsingGitHubGitCommitEndpoint": true,
+        "localTestHeadKeptUnchanged": true
+      },
+      "receipt": {
+        "path": "/workspace/scratch/749105721ee8/github-public-repair-code.json",
+        "relativeToScratch": "github-public-repair-code.json",
+        "sha256": "2d60b4c9a2275ca430276d961c185e3c8008a535abe6034b9f7b0ad26bef716c",
+        "bytes": 510
+      },
+      "independentlyCheckedLocalTree": true,
+      "publicIdentityAuthority": "Root-verified GitHub Git Commit endpoint receipt; local execution HEAD was not rewritten."
+    }
+  ],
+  "handoff": {
+    "freshAndroidBuildsAuthorizedAfterDataFreeze": true,
+    "buildOwner": "/root/independent_para15_review",
+    "nativeInputParityOwner": "/root/verification_setup",
+    "rootWorktreeWasCleanAtDataCompletion": true,
+    "temporarySQLiteAssetsAbsentAtDataCompletion": true,
+    "nativeAndAndroidResultsAreSeparateEvidence": true
+  }
+}

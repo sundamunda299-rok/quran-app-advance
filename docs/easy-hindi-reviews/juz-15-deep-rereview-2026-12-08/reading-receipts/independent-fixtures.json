@@ -1,0 +1,62 @@
+{
+  "reviewer": "independent_para15_review",
+  "agentTask": "/root/independent_para15_review",
+  "reviewDate": "2026-12-08",
+  "method": "Each independently authored expected fragment, reverse primary owner, card/note expectation and continuation ID was read against the reviewed Arabic/Hindi meaning; this is not an export-to-expectation copy. A text-anchor uniqueness scan was used only after semantic reading.",
+  "fixtures": {
+    "literal-cases.json": {
+      "caseCount": 93,
+      "sha256": "d00a069bcb2187eb29fb3675073d68c4636435a37c925cb23389df4e06ae477f"
+    },
+    "reverse-cases.json": {
+      "caseCount": 91,
+      "sha256": "6e60b8c39c3672c99bcbfd1af65d13a01b46a6d8955f10b05466b2c76a8c3b1b"
+    },
+    "note-cases.json": {
+      "caseCount": 145,
+      "sha256": "79db268c11d93651d1f69aaebb4fd4d7b7e7d12dc039d592221ea3d1da2b79a8"
+    },
+    "neutral-cases.json": {
+      "caseCount": 5,
+      "sha256": "1f3be28f347c8f424ffdd014d657c4b0f0eb5a569aa273352d2f4798c037d438"
+    },
+    "continuation-cases.json": {
+      "caseCount": 8,
+      "sha256": "6b95bedb5ce7c536c6300fbe92370d8907856fe80585affcc23956352899885e"
+    }
+  },
+  "formerGrouping": {
+    "groupCount": 11,
+    "arabicWordsInThoseGroups": 22,
+    "currentGroupCount": 0,
+    "review": "All eleven former groups were reread. Retained shared spans express the smallest genuine Hindi construction: kinship, traveller, turning back, conditional link, entry/exit cognate nouns, relative pronoun, after, deliberate pace, following traces, and escape/refuge."
+  },
+  "continuationReview": {
+    "caseCount": 8,
+    "observation": "17:10 uses17:9:8,17:51 uses17:50:2,18:2 uses18:1:4/7,18:4 uses18:1:4/7,18:24 uses18:23:2. Book/descent, warning, becoming and saying are carried from actual earlier Arabic words."
+  },
+  "foundAndResolved": [
+    {
+      "ref": "17:60",
+      "finding": "The fixture put याद करो before और and required contiguous और जब; the source correctly has और याद करो, जब.",
+      "resolution": "Neutral/reverse anchors corrected to और याद करो, जब; literal w1 explicitly selects separate और and जब pieces. Corrected fixtures reread."
+    },
+    {
+      "ref": "17:6",
+      "finding": "हमने and तुम्हें each occur twice; bare anchors did not identify the intended first clause uniquely.",
+      "resolution": "Both literal/reverse fixtures now anchor the first clause with फिर हमने तुम्हें. Corrected fixtures reread."
+    }
+  ],
+  "remainingSemanticObjections": [],
+  "limitations": "This records fixture semantic review and anchor checks. It does not replace the separate mechanical/source/runtime/native execution receipts.",
+  "scopeSemanticFixtureReview": {
+    "counts": {
+      "clauseCases": 24,
+      "quotationCases": 13,
+      "translationCases": 7
+    },
+    "projectionSha256": "0eecb87863b6fe15c3a1cab00bb1a860ba785ae03d4b7a7f52bf1b6f3e05a1b3",
+    "hashDefinition": "Sorted-key compact UTF-8 JSON of clauseCases/quotationCases/translationCases only; receipt hash bindings are excluded.",
+    "observation": "All24 clause boundaries and their dependency notes,13 quotation/continuation expectations and7 complete Hindi translations were independently read. The corrected17:6 fixture uses the already reviewed source sentence, preserving धन and the full pronoun/aid clauses. No semantic objection remains."
+  }
+}

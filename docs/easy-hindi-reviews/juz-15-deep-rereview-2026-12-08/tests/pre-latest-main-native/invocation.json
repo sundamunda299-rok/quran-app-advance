@@ -1,0 +1,22 @@
+{
+  "startedUtc": "2026-12-08T03:30:36.920852+00:00",
+  "cwd": "/workspace/scratch/749105721ee8/quran-app-advance",
+  "environmentFile": "/workspace/scratch/749105721ee8/verification-environment.sh",
+  "command": [
+    "python3",
+    "docs/easy-hindi-reviews/native-reader/run_all.py",
+    "--repo",
+    "/workspace/scratch/749105721ee8/quran-app-advance",
+    "--workdir",
+    "/workspace/scratch/749105721ee8/native-merged-final",
+    "--results-dir",
+    "/workspace/scratch/749105721ee8/native-merged-final-results",
+    "--maven-arg=-o",
+    "--maven-arg=-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+    "--maven-arg=-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling"
+  ],
+  "finalHarnessSha256": "87bcb5ce2ea01785f4bee6763cb9b8f5a38b5d3522531f1ba51febe96e00ef76",
+  "upstreamIntegrated": "ae1e0f0353ec198cfe7c187e5ac1bcc74e98a217",
+  "purpose": "complete final merged API35 native suite; no skips or reruns",
+  "previousRun": "native-final-results/interruption.json"
+}

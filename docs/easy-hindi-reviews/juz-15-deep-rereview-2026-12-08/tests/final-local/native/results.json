@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "repoAtExecution": "/workspace/scratch/749105721ee8/para15-upstream17",
+  "gitHeadAtStart": "a7d51602d42100de0fb0faa2c7c963959a2bf6c0",
+  "gitTreeAtStart": "59930e3f375c867f8eb93aa8ea725345c8dc1b81",
+  "coverageScope": "focused impact and Para 15 union guards",
+  "fullSuiteExecuted": false,
+  "fullSuiteMethodCount": 173,
+  "expectedMethods": [
+    "juzFifteenAndSixteenSelectPreciseHindiPhrases",
+    "juzFiveRoutingKeepsNeighboringRangesUnchanged",
+    "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+    "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas",
+    "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+    "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+    "paraFifteenDeepReviewIndependentReverseTargetsAtBothWidths",
+    "paraFifteenDeepReviewIndividualMeaningsAndNotesAtBothWidths",
+    "paraFifteenDeepReviewLiteralSelectionsAtBothWidths",
+    "paraFifteenDeepReviewSourceCompletionsKeepExactActions",
+    "paraFourteenSeparatesParticlesAndPredicates",
+    "productionTapAndLinkedSpansForEveryJuzTenToTwentyBodyAndOpeningWord",
+    "productionTapsForEveryJuzEighteenWord",
+    "productionTapsForEveryJuzFifteenAndSixteenWord",
+    "productionTapsForEveryJuzSeventeenWord",
+    "productionTapsForEveryJuzThirteenAndFourteenWord",
+    "regressionTapsForJuzSeventeenThroughTwenty",
+    "reviewedBaseMeaningsAndOriginalNotesStayVisible",
+    "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings"
+  ],
+  "expectedCount": 19,
+  "methodReasons": {
+    "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords": "Inline independent Surah 15/16/21/22 phrase expectations.",
+    "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings": "Exact published Para 14 method update plus Surah 21/22 phrase expectations.",
+    "juzFiveRoutingKeepsNeighboringRangesUnchanged": "Explicit Surah 15/16/21 opening and end routing boundaries.",
+    "productionTapsForEveryJuzSeventeenWord": "Every updated Surah 21/22 Arabic and Hindi target at both widths/layouts.",
+    "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas": "Explicit Surah 21/22 and adjacent para routing boundaries.",
+    "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds": "The expanded juz-17-20-literal-cases.json consumer.",
+    "regressionTapsForJuzSeventeenThroughTwenty": "Full Surah 21:1 through 29:45 retained traversal at both widths.",
+    "productionTapsForEveryJuzEighteenWord": "Adjacent Para 18 full traversal guard.",
+    "productionTapsForEveryJuzFifteenAndSixteenWord": "Full Para 15/16 integration guard, including Para 15 tap/hold traversal.",
+    "paraFifteenDeepReviewIndividualMeaningsAndNotesAtBothWidths": "Para 15 independent cards and opening identities.",
+    "paraFifteenDeepReviewIndependentReverseTargetsAtBothWidths": "Para 15 independent reverse gestures.",
+    "paraFifteenDeepReviewLiteralSelectionsAtBothWidths": "Para 15 independent exact literal selections.",
+    "paraFifteenDeepReviewSourceCompletionsKeepExactActions": "Para 15 neutral and earlier-ayah continuation actions.",
+    "productionTapAndLinkedSpansForEveryJuzTenToTwentyBodyAndOpeningWord": "Broad 8:41 through 29:45 body/opening traversal includes every changed surah.",
+    "reviewedBaseMeaningsAndOriginalNotesStayVisible": "Independent original note/base expectations include Surah 16:76.",
+    "juzFifteenAndSixteenSelectPreciseHindiPhrases": "Caller of the published stronger generic Para 15 continuation helper.",
+    "juzThirteenAndFourteenSelectPreciseHindiPhrases": "Independent inline Surah 15/16 literal expectations.",
+    "paraFourteenSeparatesParticlesAndPredicates": "Exact updated method invokes new Para 14 particle and continuation helper.",
+    "productionTapsForEveryJuzThirteenAndFourteenWord": "Complete Para 13/14 traversal exercises the reviewed 5,679-target assertion."
+  },
+  "batchCount": 14,
+  "startedUtc": "2026-12-08T04:16:27.405135+00:00",
+  "repositoryRunnerSha256": "0cd890adba8e45fd73326c4b3b683a678bd6f1a551256ccc91c06f218aab9ee0",
+  "focusedRunnerSha256": "c0b99d2c6c0f2e1175e01a750dd3304e81184bca09ee3062234049d667593297",
+  "harnessSha256": "4db49563c048e97e9116fe872417707d6fbe4181583e8cd430a21ffd851ab473",
+  "priorFullResultsSha256": "6dc3428038455b2faab19f66e1ff22340a3f932271453558584f816840407b7d",
+  "integratedUpstream": "7c424a436025a85fb3f4b3a94ca7425663fa7b84",
+  "batches": [
+    {
+      "id": "batch-001",
+      "originalFullBatch": 2,
+      "selected": [
+        "juzFifteenAndSixteenSelectPreciseHindiPhrases"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#juzFifteenAndSixteenSelectPreciseHindiPhrases",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 12.697,
+      "methods": [
+        {
+          "name": "juzFifteenAndSixteenSelectPreciseHindiPhrases",
+          "outcome": "passed",
+          "seconds": 8.845
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-002",
+      "originalFullBatch": 3,
+      "selected": [
+        "juzFiveRoutingKeepsNeighboringRangesUnchanged"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#juzFiveRoutingKeepsNeighboringRangesUnchanged",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 7.04,
+      "methods": [
+        {
+          "name": "juzFiveRoutingKeepsNeighboringRangesUnchanged",
+          "outcome": "passed",
+          "seconds": 4.69
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-003",
+      "originalFullBatch": 4,
+      "selected": [
+        "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+        "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#juzSeventeenToTwentyIndependentMeaningsAndHindiHolds+juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 43.447,
+      "methods": [
+        {
+          "name": "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas",
+          "outcome": "passed",
+          "seconds": 4.536
+        },
+        {
+          "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+          "outcome": "passed",
+          "seconds": 35.949
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-004",
+      "originalFullBatch": 6,
+      "selected": [
+        "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+        "juzThirteenAndFourteenSelectPreciseHindiPhrases"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords+juzThirteenAndFourteenSelectPreciseHindiPhrases",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 9.408,
+      "methods": [
+        {
+          "name": "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+          "outcome": "passed",
+          "seconds": 6.314
+        },
+        {
+          "name": "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+          "outcome": "passed",
+          "seconds": 0.669
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-005",
+      "originalFullBatch": 11,
+      "selected": [
+        "paraFifteenDeepReviewIndependentReverseTargetsAtBothWidths",
+        "paraFifteenDeepReviewIndividualMeaningsAndNotesAtBothWidths"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#paraFifteenDeepReviewIndependentReverseTargetsAtBothWidths+paraFifteenDeepReviewIndividualMeaningsAndNotesAtBothWidths",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 14.677,
+      "methods": [
+        {
+          "name": "paraFifteenDeepReviewIndividualMeaningsAndNotesAtBothWidths",
+          "outcome": "passed",
+          "seconds": 9.568
+        },
+        {
+          "name": "paraFifteenDeepReviewIndependentReverseTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.682
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-006",
+      "originalFullBatch": 12,
+      "selected": [
+        "paraFifteenDeepReviewLiteralSelectionsAtBothWidths",
+        "paraFifteenDeepReviewSourceCompletionsKeepExactActions"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#paraFifteenDeepReviewLiteralSelectionsAtBothWidths+paraFifteenDeepReviewSourceCompletionsKeepExactActions",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 12.802,
+      "methods": [
+        {
+          "name": "paraFifteenDeepReviewSourceCompletionsKeepExactActions",
+          "outcome": "passed",
+          "seconds": 7.194
+        },
+        {
+          "name": "paraFifteenDeepReviewLiteralSelectionsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.684
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-007",
+      "originalFullBatch": 14,
+      "selected": [
+        "paraFourteenSeparatesParticlesAndPredicates"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#paraFourteenSeparatesParticlesAndPredicates",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 11.602,
+      "methods": [
+        {
+          "name": "paraFourteenSeparatesParticlesAndPredicates",
+          "outcome": "passed",
+          "seconds": 8.657
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-008",
+      "originalFullBatch": 21,
+      "selected": [
+        "productionTapAndLinkedSpansForEveryJuzTenToTwentyBodyAndOpeningWord"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#productionTapAndLinkedSpansForEveryJuzTenToTwentyBodyAndOpeningWord",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 28.228,
+      "methods": [
+        {
+          "name": "productionTapAndLinkedSpansForEveryJuzTenToTwentyBodyAndOpeningWord",
+          "outcome": "passed",
+          "seconds": 25.157
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-009",
+      "originalFullBatch": 25,
+      "selected": [
+        "productionTapsForEveryJuzEighteenWord"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#productionTapsForEveryJuzEighteenWord",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 25.863,
+      "methods": [
+        {
+          "name": "productionTapsForEveryJuzEighteenWord",
+          "outcome": "passed",
+          "seconds": 22.991
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-010",
+      "originalFullBatch": 27,
+      "selected": [
+        "productionTapsForEveryJuzFifteenAndSixteenWord"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#productionTapsForEveryJuzFifteenAndSixteenWord",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 48.164,
+      "methods": [
+        {
+          "name": "productionTapsForEveryJuzFifteenAndSixteenWord",
+          "outcome": "passed",
+          "seconds": 45.29
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-011",
+      "originalFullBatch": 33,
+      "selected": [
+        "productionTapsForEveryJuzSeventeenWord"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#productionTapsForEveryJuzSeventeenWord",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 24.05,
+      "methods": [
+        {
+          "name": "productionTapsForEveryJuzSeventeenWord",
+          "outcome": "passed",
+          "seconds": 20.94
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-012",
+      "originalFullBatch": 36,
+      "selected": [
+        "productionTapsForEveryJuzThirteenAndFourteenWord"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#productionTapsForEveryJuzThirteenAndFourteenWord",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 39.537,
+      "methods": [
+        {
+          "name": "productionTapsForEveryJuzThirteenAndFourteenWord",
+          "outcome": "passed",
+          "seconds": 36.942
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-013",
+      "originalFullBatch": 46,
+      "selected": [
+        "regressionTapsForJuzSeventeenThroughTwenty",
+        "reviewedBaseMeaningsAndOriginalNotesStayVisible"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#regressionTapsForJuzSeventeenThroughTwenty+reviewedBaseMeaningsAndOriginalNotesStayVisible",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 43.044,
+      "methods": [
+        {
+          "name": "regressionTapsForJuzSeventeenThroughTwenty",
+          "outcome": "passed",
+          "seconds": 40.33
+        },
+        {
+          "name": "reviewedBaseMeaningsAndOriginalNotesStayVisible",
+          "outcome": "passed",
+          "seconds": 0.324
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-014",
+      "originalFullBatch": 47,
+      "selected": [
+        "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings"
+      ],
+      "command": [
+        "mvn",
+        "-o",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/749105721ee8/native-post-upstream/pom.xml",
+        "-Dmaven.repo.local=/workspace/scratch/749105721ee8/tooling/maven-repository",
+        "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+        "-Daaris.repo=/workspace/scratch/749105721ee8/para15-upstream17",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 9.246,
+      "methods": [
+        {
+          "name": "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+          "outcome": "passed",
+          "seconds": 6.922
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "counts": {
+    "tests": 19,
+    "passed": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "exactCoverage": true,
+  "inputsUnchanged": true,
+  "finishedUtc": "2026-12-08T04:21:57.299160+00:00",
+  "wallSeconds": 329.893,
+  "testSeconds": 290.684
+}

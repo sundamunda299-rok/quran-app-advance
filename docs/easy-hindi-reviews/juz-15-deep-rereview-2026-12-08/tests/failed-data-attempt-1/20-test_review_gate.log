@@ -1,0 +1,39 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/749105721ee8/quran-app-advance/docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py", line 68, in run_main
+    V.main()
+  File "/workspace/scratch/749105721ee8/quran-app-advance/docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py", line 92, in main
+    retained_inputs = overlay.verified_baseline_inputs(ROOT)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/749105721ee8/quran-app-advance/docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/retained_identity.py", line 107, in verified_baseline_inputs
+    retained = successor.verified_baseline_inputs(repo)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/749105721ee8/quran-app-advance/docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/retained_identity.py", line 114, in verified_baseline_inputs
+    retained = successor.verified_baseline_inputs(repo)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/749105721ee8/quran-app-advance/docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/retained_identity.py", line 110, in verified_baseline_inputs
+    integration = helper.verified_publication(repo)['integration']
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/749105721ee8/quran-app-advance/docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/concurrent_upstream.py", line 198, in verified_publication
+    successor = verified_rereview(repo)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/749105721ee8/quran-app-advance/tools/para15_rereview_publication.py", line 180, in verified_publication
+    result = integrated_publication(repo)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/749105721ee8/quran-app-advance/tools/para15_rereview_integration.py", line 369, in verified_publication
+    verify_preserved_inputs(repo, value)
+  File "/workspace/scratch/749105721ee8/quran-app-advance/tools/para15_rereview_integration.py", line 261, in verify_preserved_inputs
+    require(sha((repo / path).read_bytes()) == expected, 'Preserved upstream/review input changed: ' + path)
+  File "/workspace/scratch/749105721ee8/quran-app-advance/tools/para15_rereview_publication.py", line 51, in require
+    raise ValueError(message)
+ValueError: Preserved upstream/review input changed: app/src/main/assets/easy-hindi/002.json
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/749105721ee8/quran-app-advance/docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py", line 163, in <module>
+    main()
+  File "/workspace/scratch/749105721ee8/quran-app-advance/docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py", line 99, in main
+    run_main('generated-only wrong genitive owner', {RUNTIME_PATH: bad_runtime},
+  File "/workspace/scratch/749105721ee8/quran-app-advance/docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py", line 71, in run_main
+    raise AssertionError((name, expected, str(error))) from error
+AssertionError: ('generated-only wrong genitive owner', 'Wrong shipped full literal selection: 2:190 w4', 'Preserved upstream/review input changed: app/src/main/assets/easy-hindi/002.json')

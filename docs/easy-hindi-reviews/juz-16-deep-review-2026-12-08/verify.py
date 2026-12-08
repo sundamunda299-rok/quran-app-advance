@@ -17,7 +17,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
-from para17_publication import published_digest
 
 BASELINE = '0fbb5720d13e34e6971e7b9830facc9f908377b1'
 ARCHIVE_SHA256 = '70fbbf671141c243a7a347755566983687ccf78ea36473a3f26b669e5d2e5bab'
@@ -268,8 +267,17 @@ def verify_quotation_continuity(layers, cases):
     return len(cases)
 
 
-def main():
-    check_runtime_pack(ROOT)
+def verify_original_identity(original_inputs=None):
+    """Authenticate the unchanged Para 16 publication against its committed bytes.
+
+The combined gate authenticates every live file before supplying these original
+identity inputs. Semantic and reading checks below continue to use live content.
+"""
+    original_inputs = original_inputs or {}
+
+    def original_input(path):
+        return original_inputs[path] if path in original_inputs else (ROOT / path).read_bytes()
+
     raw = (HERE / 'baseline.json.gz').read_bytes()
     require(sha(raw) == ARCHIVE_SHA256, 'Pinned baseline archive changed')
     archive = json.loads(gzip.decompress(raw))
@@ -283,20 +291,31 @@ def main():
     require(set(TRANSITIONS) == set(archive['files']), 'Unexpected publication transition scope')
     changed = {}
     for path, (before_digest, after_digest) in TRANSITIONS.items():
-        before, after = archive['files'][path].encode(), (ROOT / path).read_bytes()
-        require(sha(before) == before_digest and sha(after) == published_digest(path, after_digest),
+        before, after = archive['files'][path].encode(), original_input(path)
+        require(sha(before) == before_digest and sha(after) == after_digest,
                 'Wrong exact publication transition: ' + path)
         if path in CONTENT_FILES:
             changed[path] = verify_scope(before, after, path)
     for path, expected in identity['fileSha256'].items():
         if path not in TRANSITIONS:
-            require(sha((ROOT / path).read_bytes()) == published_digest(path, expected),
-                    'Preserved input changed: ' + path)
+            require(sha(original_input(path)) == expected, 'Preserved input changed: ' + path)
     methods = re.findall(r'@Test\s+public void (\w+)\(',
-                         (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
+                         original_input('docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').decode())
     require(len(methods) == len(set(methods)) == 169
             and set(methods) == set(identity['baselineNativeMethods']) | ADDED_METHODS,
             'Every previous native method plus exactly four new methods must remain')
+    return changed
+
+
+def main():
+    check_runtime_pack(ROOT)
+    from para15_rereview_integration import verified_publication
+    integrated = verified_publication(ROOT)
+    changed = verify_original_identity(integrated['para16Inputs'])
+    methods = re.findall(r'@Test\s+public void (\w+)\(',
+                         (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
+    require(len(methods) == len(set(methods)) == 173 and methods == integrated['nativeMethods'],
+            'Exact live union of all prior methods and both sibling additions')
     selected = {'source': {}, 'runtime': {}, 'expanded': {}}
     for surah in (18, 19, 20):
         for kind, path in (

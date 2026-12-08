@@ -249,10 +249,11 @@ def main():
         require(sha(historical_input(path)) == expected_file(path, expected), 'Final reviewed input changed: ' + path)
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    from para16_publication import ADDED_METHODS, PARA13_ADDED_METHODS
-    require(len(methods) == len(set(methods)) == 161 + len(PARA13_ADDED_METHODS) + len(ADDED_METHODS)
-            and set(methods) == set(identity['baselineNativeMethods']) | PARA13_ADDED_METHODS | ADDED_METHODS,
-            'All 161 prior native methods and exactly four additions from each of Para 13 and 16 must remain')
+    from para15_rereview_integration import transition as integrated_transition
+    require(len(methods) == len(set(methods)) == 173
+            and methods == integrated_transition(ROOT)['nativeMethods']['current']
+            and set(identity['baselineNativeMethods']).issubset(methods),
+            'All 161 prior native methods and the exact authenticated later additions must remain')
     selected = {'source': {}, 'runtime': {}, 'expanded': {}}
     for surah in (11, 12):
         for kind, path in (
