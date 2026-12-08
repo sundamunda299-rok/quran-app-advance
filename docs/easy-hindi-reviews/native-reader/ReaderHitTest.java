@@ -2643,6 +2643,7 @@ public class ReaderHitTest {
 
     @Test public void productionTapsForEveryJuzTwentyWord() throws Exception {
         verifyTanzilJuz(20, 171, 2554, 8);
+        verifyNeutralHindiTouches(new int[][] {{29, 36, 36}, {29, 38, 39}}, "Para 20");
     }
 
     private void verifyTanzilJuz(int juz, int ayahs, int bodyWords, int openingWords) throws Exception {
@@ -3426,10 +3427,6 @@ public class ReaderHitTest {
         };
         return suppliedVerb && clause.links.get(0).firstWord == 1
                 && clause.note.contains("अलग अरबी शब्द");
-    }
-
-    @Test public void paraTwentyImpliedVerbsDoNotSelectNeighboringNames() throws Exception {
-        verifyNeutralHindiTouches(new int[][] {{29, 36, 36}, {29, 38, 39}}, "Para 20");
     }
 
     @Test public void regressionTapsForJuzSeventeenThroughTwenty() throws Exception {
