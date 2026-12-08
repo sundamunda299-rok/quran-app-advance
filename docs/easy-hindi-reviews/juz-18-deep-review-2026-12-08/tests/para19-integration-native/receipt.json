@@ -1,0 +1,71 @@
+{
+  "selected": [
+    "productionTapsForEveryJuzNineteenWord",
+    "productionTapsForEveryJuzEighteenWord",
+    "juzEighteenContinuedVerbsOpenTheirExactArabicWord",
+    "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+    "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings"
+  ],
+  "command": [
+    "/workspace/scratch/5197b48958c7/test-tools/apache-maven-3.9.12/bin/mvn",
+    "-o",
+    "-B",
+    "--no-transfer-progress",
+    "-f",
+    "/workspace/scratch/5197b48958c7/native-reader-integrated-para19/pom.xml",
+    "-Dmaven.repo.local=/workspace/scratch/5197b48958c7/test-tools/m2",
+    "-Drobolectric.dependency.dir=/workspace/scratch/5197b48958c7/test-tools/sdk",
+    "-Daaris.repo=/workspace/scratch/5197b48958c7/quran",
+    "-DargLine=-Xmx1536m",
+    "-DforkCount=1",
+    "-DreuseForks=false",
+    "-Dsurefire.rerunFailingTestsCount=0",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-Dtest=ReaderHitTest#productionTapsForEveryJuzNineteenWord+productionTapsForEveryJuzEighteenWord+juzEighteenContinuedVerbsOpenTheirExactArabicWord+juzSeventeenToTwentyIndependentMeaningsAndHindiHolds+reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+    "test"
+  ],
+  "apiLevel": 35,
+  "graphicsMode": "NATIVE",
+  "fullHarnessMethodCount": 175,
+  "fullHarnessBatchCount": 48,
+  "startedUtc": "2026-12-08T05:48:25.435907+00:00",
+  "finishedUtc": "2026-12-08T05:50:23.199206+00:00",
+  "mavenExit": 0,
+  "inputsUnchanged": true,
+  "methods": [
+    {
+      "name": "productionTapsForEveryJuzNineteenWord",
+      "outcome": "passed",
+      "seconds": 41.369
+    },
+    {
+      "name": "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+      "outcome": "passed",
+      "seconds": 0.937
+    },
+    {
+      "name": "juzEighteenContinuedVerbsOpenTheirExactArabicWord",
+      "outcome": "passed",
+      "seconds": 0.094
+    },
+    {
+      "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+      "outcome": "passed",
+      "seconds": 41.097
+    },
+    {
+      "name": "productionTapsForEveryJuzEighteenWord",
+      "outcome": "passed",
+      "seconds": 24.331
+    }
+  ],
+  "exactSelectedMethodsExecuted": true,
+  "counts": {
+    "passed": 5,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "outcome": "passed"
+}

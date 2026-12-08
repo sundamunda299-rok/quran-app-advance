@@ -146,19 +146,22 @@ def git_blob(raw):
 def published_digest(path, expected):
     entry = TRANSITIONS.get(path)
     if entry and any(expected == before[0] for before in entry['before']):
-        return entry['after'][0]
-    return expected
+        expected = entry['after'][0]
+    from para18_29_publication import published_digest as successor
+    return successor(path, expected)
 
 
 def published_identity(path, digest, blob):
     entry = TRANSITIONS.get(path)
     if entry and (digest, blob) in entry['before']:
-        return entry['after']
-    return digest, blob
+        digest, blob = entry['after']
+    from para18_29_publication import published_identity as successor
+    return successor(path, digest, blob)
 
 
 def published_edition(expected):
-    return '1.3.59' if expected == '1.3.58' else expected
+    from para18_29_publication import published_edition as successor
+    return successor('1.3.59' if expected == '1.3.58' else expected)
 
 
 def merge_historical_inputs(prior, additional):
@@ -185,6 +188,7 @@ def historical_inputs(repo=ROOT):
 
 
 def validate_publication(repo=ROOT):
+    from para18_29_publication import published_identity as successor_identity, validate_publication as validate_successor
     from para22_29_publication import TRANSITIONS as previous, ARCHIVE as previous_archive
     from para30_publication import transitions, ARCHIVE as upstream_archive
     for name, mapping, archive in (('para22_29', previous, previous_archive), ('para30', transitions(), upstream_archive)):
@@ -195,10 +199,11 @@ def validate_publication(repo=ROOT):
     require(TRANSITIONS, 'Reviewed Para 30 integration transitions are required')
     for path, entry in TRANSITIONS.items():
         raw = (Path(repo) / path).read_bytes()
-        require((sha(raw), git_blob(raw)) == entry['after'], 'Reviewed Para 30 integration input changed: ' + path)
+        require((sha(raw), git_blob(raw)) == successor_identity(path, *entry['after']), 'Reviewed Para 30 integration input changed: ' + path)
     require(set(NEW_INPUT_SHA256) == {'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/clause-note-cases.json'},
             'Exactly the independently authored clause-note fixture is required')
     for path, expected in NEW_INPUT_SHA256.items():
         require(sha((Path(repo) / path).read_bytes()) == expected, 'Reviewed clause-note fixture changed: ' + path)
     historical_inputs(repo)
+    validate_successor(repo)
     return len(TRANSITIONS)

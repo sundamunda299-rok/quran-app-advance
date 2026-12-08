@@ -100,4 +100,8 @@ def archived_predecessors(repo):
     app_predecessor = clause_note_inputs(repo)
     if merged.keys() & app_predecessor.keys():
         raise ValueError('Clause-note app archive must not replace an existing predecessor')
-    return merged | app_predecessor
+    from para18_29_publication import earlier_historical_inputs
+    para18_predecessors = earlier_historical_inputs(repo)
+    if (merged.keys() | app_predecessor.keys()) & para18_predecessors.keys():
+        raise ValueError('Para18 earlier archive must not replace an existing predecessor')
+    return merged | app_predecessor | para18_predecessors

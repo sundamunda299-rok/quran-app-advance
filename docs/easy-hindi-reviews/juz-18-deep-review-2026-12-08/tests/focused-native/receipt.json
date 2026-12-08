@@ -1,0 +1,92 @@
+{
+  "selected": [
+    "juzEighteenContinuedVerbsOpenTheirExactArabicWord",
+    "juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+    "juzEighteenOpeningWordsKeepTheirOwnIdentities",
+    "juzEighteenReviewedClausesKeepTheirBoundariesAndNotes",
+    "juzEighteenReviewedLiteralTargetsAtBothWidths",
+    "juzEighteenReviewedWordMeaningsAtBothWidths",
+    "productionTapsForEveryJuzEighteenWord",
+    "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds"
+  ],
+  "command": [
+    "/workspace/scratch/5197b48958c7/test-tools/apache-maven-3.9.12/bin/mvn",
+    "-o",
+    "-B",
+    "--no-transfer-progress",
+    "-f",
+    "/workspace/scratch/5197b48958c7/native-reader-final-focused/pom.xml",
+    "-Dmaven.repo.local=/workspace/scratch/5197b48958c7/test-tools/m2",
+    "-Drobolectric.dependency.dir=/workspace/scratch/5197b48958c7/test-tools/sdk",
+    "-Daaris.repo=/workspace/scratch/5197b48958c7/quran",
+    "-DargLine=-Xmx1536m",
+    "-DforkCount=1",
+    "-DreuseForks=false",
+    "-Dsurefire.rerunFailingTestsCount=0",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-Dtest=ReaderHitTest#juzEighteenContinuedVerbsOpenTheirExactArabicWord+juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts+juzEighteenOpeningWordsKeepTheirOwnIdentities+juzEighteenReviewedClausesKeepTheirBoundariesAndNotes+juzEighteenReviewedLiteralTargetsAtBothWidths+juzEighteenReviewedWordMeaningsAtBothWidths+productionTapsForEveryJuzEighteenWord+juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+    "test"
+  ],
+  "javaHome": "/workspace/scratch/5197b48958c7/test-tools/jdk-17.0.17+10",
+  "apiLevel": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "startedUtc": "2026-12-08T04:19:23.927279+00:00",
+  "finishedUtc": "2026-12-08T04:21:05.061092+00:00",
+  "mavenExit": 0,
+  "inputsUnchanged": true,
+  "methods": [
+    {
+      "name": "juzEighteenReviewedWordMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 19.384
+    },
+    {
+      "name": "juzEighteenReviewedClausesKeepTheirBoundariesAndNotes",
+      "outcome": "passed",
+      "seconds": 1.932
+    },
+    {
+      "name": "juzEighteenOpeningWordsKeepTheirOwnIdentities",
+      "outcome": "passed",
+      "seconds": 1.175
+    },
+    {
+      "name": "juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 6.444
+    },
+    {
+      "name": "juzEighteenReviewedLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 4.989
+    },
+    {
+      "name": "juzEighteenContinuedVerbsOpenTheirExactArabicWord",
+      "outcome": "passed",
+      "seconds": 0.065
+    },
+    {
+      "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+      "outcome": "passed",
+      "seconds": 41.392
+    },
+    {
+      "name": "productionTapsForEveryJuzEighteenWord",
+      "outcome": "passed",
+      "seconds": 21.663
+    }
+  ],
+  "exactSelectedMethodsExecuted": true,
+  "counts": {
+    "passed": 8,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "outcome": "passed"
+}

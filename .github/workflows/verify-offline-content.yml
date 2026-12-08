@@ -32,6 +32,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
@@ -80,6 +81,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
@@ -249,6 +251,13 @@ jobs:
           python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py
           python3 tools/test_para29_publication.py
+          python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/verify.py
+          python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/test_review_gate.py
+          python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/test_prior_review.py
+          # Authenticate every live accepted-main input, then replay unchanged
+          # Para16 precision/original gates and Para22 verifier/controls at the
+          # exact accepted snapshot. Native taps below use the live merged app.
+          python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/prior_review.py
           python3 tools/build_content.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py

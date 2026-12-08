@@ -20,6 +20,8 @@ sys.path.insert(0,str(ROOT/'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
 from para29_publication import CURRENT_ADDED_METHODS as PARA29_ADDED_METHODS, published_digest, validate_publication as validate_successor_publication
 from para22_29_publication import published_edition
+from para18_publication import ADDED_METHODS as PARA18_ADDED_METHODS
+CURRENT_ADDED_METHODS = PARA29_ADDED_METHODS | PARA18_ADDED_METHODS
 
 REFS=([f'33:{v}' for v in range(31,74)]+[f'34:{v}' for v in range(1,55)]
       +[f'35:{v}' for v in range(1,46)]+[f'36:{v}' for v in range(1,28)])
@@ -186,8 +188,8 @@ def verify_publication(layers):
         require(entry['readers']==['root','para22_second_review'],'Two actual independent readers required')
     native=(ROOT/'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text()
     methods=re.findall(r'@Test(?:\s*\([^)]*\))?\s+public\s+void\s+(\w+)\s*\(',native)
-    require(len(methods)==len(set(methods))==len(scope['nativeMethodNames'])+len(PARA29_ADDED_METHODS)
-            and set(methods)==set(scope['nativeMethodNames'])|PARA29_ADDED_METHODS,'Complete enabled native inventory')
+    require(len(methods)==len(set(methods))==len(scope['nativeMethodNames'])+len(CURRENT_ADDED_METHODS)
+            and set(methods)==set(scope['nativeMethodNames'])|CURRENT_ADDED_METHODS,'Complete enabled native inventory')
     manifest=json.loads((ROOT/'app/src/main/assets/easy-hindi/manifest.json').read_text())
     require(manifest['version']==published_edition(scope['edition'])
             and manifest['paraTwentyTwoWordReview']['edition']==scope['edition'],'Published Hindi edition')
@@ -208,7 +210,7 @@ def main():
     scope,rejected=verify_publication(layers)
     require(result==scope['coverage'],'Frozen coverage differs')
     result.update(baselineLiteralFailures=rejected,acceptedPara22NativeMethods=len(scope['nativeMethodNames']),
-                  nativeMethods=len(scope['nativeMethodNames'])+len(PARA29_ADDED_METHODS))
+                  nativeMethods=len(scope['nativeMethodNames'])+len(CURRENT_ADDED_METHODS))
     print(json.dumps(result,ensure_ascii=False,sort_keys=True))
     print('PASS: Para 22 reviewed words, exact selections, continuations, quotations and preservation')
 

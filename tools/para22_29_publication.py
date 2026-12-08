@@ -134,7 +134,8 @@ def verify_native_source(source, predecessor, repo=ROOT):
     baseline = native_method_bodies(predecessor)
     ours = native_method_bodies(record['para29']['nativeSource'])
     upstream = native_method_bodies(record['para22']['nativeSource'])
-    current = native_method_bodies(source)
+    from para18_29_publication import accepted_para29_native, verify_native_source as verify_successor
+    current = native_method_bodies(accepted_para29_native(repo))
     require(len(baseline) == 169 and set(ours) == set(baseline) | added29 and len(ours) == 173
             and set(upstream) == set(baseline) | added22 and len(upstream) == 174,
             'Exact original branch inventories required')
@@ -152,7 +153,7 @@ def verify_native_source(source, predecessor, repo=ROOT):
             'All 178 accepted native methods and the named clause-note regression are required')
     for name, body in expected.items():
         require(current[name] == body, 'Accepted native test body changed: ' + name)
-    return len(current)
+    return verify_successor(source, repo)
 
 
 def validate_publication(repo=ROOT):

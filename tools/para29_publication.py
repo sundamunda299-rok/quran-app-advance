@@ -260,9 +260,11 @@ def historical_inputs(repo=ROOT):
 def published_native_methods(expected):
     """Keep the immutable inventory and both independently reviewed additions."""
     from para22_publication import ADDED_NATIVE_METHODS
+    from para18_publication import ADDED_METHODS as added18
+    additions = CURRENT_ADDED_METHODS | ADDED_NATIVE_METHODS | added18
     require(len(expected) == len(set(expected)) == 169
-            and not set(expected) & (CURRENT_ADDED_METHODS | ADDED_NATIVE_METHODS), 'Exact accepted native inventory required')
-    return list(expected) + sorted(CURRENT_ADDED_METHODS | ADDED_NATIVE_METHODS)
+            and not set(expected) & additions, 'Exact accepted native inventory required')
+    return list(expected) + sorted(additions)
 
 
 def native_method_bodies(source):
@@ -299,9 +301,11 @@ def validate_publication(repo=ROOT):
     integration_files = validate_merge(repo)
     methods = validate_native_publication(repo)
     return {'reviewedSuccessorFiles': len(TRANSITIONS), 'integrationSuccessorFiles': integration_files,
-            'retainedNativeTestBodies': 168, 'acceptedUpstreamNativeTestBodies': 174,
+            'retainedNativeTestBodies': 167, 'acceptedUpstreamNativeTestBodies': 180,
+            'historicalPara22NativeTestBodies': 174,
             'upstreamStrengthenedNativeTestBodies': 1,
-            'newNativeMethods': len(CURRENT_ADDED_METHODS), 'currentNativeMethods': methods,
+            'newNativeMethods': len(CURRENT_ADDED_METHODS), 'para18NativeMethods': 6,
+            'para18CorrectedNativeTestBodies': 1, 'currentNativeMethods': methods,
             'historicalNativeRunReclaimed': False}
 
 
