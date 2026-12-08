@@ -1,5 +1,7 @@
 # Para 28: independent Arabic–Hindi word review
 
+> Edition 1.3.66 historical review. The fresh 1.3.67 rereading and explicitly recorded live-fixture migrations are documented in the [Para 28 follow-up](../juz-28-followup-2026-12-08/README.md).
+
 Edition **1.3.66**, reviewed on **2026-12-08**, starting from accepted main
 `34142914ab2f95f38af8b7becf1dd761d3ae3e87` and integrated with the accepted Para 27
 review at `b15599933db3cbecf4119ad4fbb7fb2b535c7391`.

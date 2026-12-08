@@ -1,0 +1,3332 @@
+{
+  "reviewer": "review_65_66",
+  "baselineCommit": "a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e",
+  "scope": "65:1–66:12",
+  "method": "Actual sequential reading of every canonical Arabic word displayed in the expanded export, every effective base/context/teacher-note card, whole Hindi paragraph, source clause note, runtime clause, primary/shared Hindi ownership, and editorial note; followed by full archived comparison translations in Hindi, Urdu and English. Formatter scripts only exposed text; they were not the semantic review. Every changed paragraph/span/card was reread through an in-memory compiled representation. No physical-device claim.",
+  "counts": {
+    "ayahs": 24,
+    "arabicBodyWords": 536,
+    "sourceClauses": 44,
+    "runtimeClauses": 68,
+    "changedSourceRows": 6,
+    "changedParagraphs": 5,
+    "changedWordCards": 5
+  },
+  "findingsSummary": "No additional demonstrable Arabic mistranslation or preexisting wrong tap owner found in these two surahs. Six source rows receive bounded Hindi readability or teaching-card clarity improvements.",
+  "sources": {
+    "canonicalArabic": "source-vault/tanzil/quran-uthmani.txt",
+    "completeComparisonEditions": [
+      "source-vault/translations/hindi_omari.json",
+      "source-vault/translations/urdu_jalandhari.json",
+      "source-vault/translations/english_saheeh.json"
+    ],
+    "targetedPrimaryReferences": [
+      {
+        "url": "https://corpus.quran.com/treebank.jsp?chapter=65&verse=7",
+        "purpose": "65:7 ذو is the overt nominative subject; new Hindi correlative वह maps there, not to an invented pronoun in the verb."
+      },
+      {
+        "url": "https://corpus.quran.com/wordmorphology.jsp?location=(65:7:2)",
+        "purpose": "Nominative masculine singular owner noun."
+      },
+      {
+        "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura65-aya11.html",
+        "purpose": "Retain documented reminder/messenger construction and darkness/light interpretation."
+      }
+    ]
+  },
+  "readings": [
+    {
+      "ref": "65:1",
+      "arabicBodyWordsRead": 41,
+      "effectiveWordCardsRead": 41,
+      "sourceClauseNotesRead": 4,
+      "runtimeClausesRead": 6,
+      "sourceRowSha256": "15cd930d236c162f8d620c66da73235e4df4ec220e4bb6a6a3127d5f9698a064",
+      "baselineRowSha256": "15cd930d236c162f8d620c66da73235e4df4ec220e4bb6a6a3127d5f9698a064",
+      "semanticReadingNote": "Read the divorce-timing instruction, count of iddah, expulsion exception, divine limits and possible later change. Each negative/exception/condition has its own owner. The chosen beginning-of-iddah interpretation and alternatives in notes are retained; no new ruling inserted.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "65:2",
+      "arabicBodyWordsRead": 30,
+      "effectiveWordCardsRead": 30,
+      "sourceClauseNotesRead": 2,
+      "runtimeClausesRead": 4,
+      "sourceRowSha256": "f4b50249d335f143abbae29b132f6b8f5f1d4e123daab4bc463ee9df2ddb409d",
+      "baselineRowSha256": "f4b50249d335f143abbae29b132f6b8f5f1d4e123daab4bc463ee9df2ddb409d",
+      "semanticReadingNote": "Read near-completion of iddah rather than completion, retain/separate alternatives, two just witnesses, testimony, shared पर for belief in Allah and Last Day, and conditional escape. Explicit/shared pronouns and the continuing next-ayah consequence retained.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "65:3",
+      "arabicBodyWordsRead": 21,
+      "effectiveWordCardsRead": 21,
+      "sourceClauseNotesRead": 1,
+      "runtimeClausesRead": 4,
+      "sourceRowSha256": "9a8244eafa70c3e0d8eaf2a5cf2f8c70962995315e5d426caf806c077c097136",
+      "baselineRowSha256": "9a8244eafa70c3e0d8eaf2a5cf2f8c70962995315e5d426caf806c077c097136",
+      "semanticReadingNote": "Read continuing provision, unanticipated source, separate reliance condition, Allah versus believer pronoun antecedents, accomplishment and allotted extent. Each preposition, negative and relative target preserved.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "65:4",
+      "arabicBodyWordsRead": 28,
+      "effectiveWordCardsRead": 28,
+      "sourceClauseNotesRead": 2,
+      "runtimeClausesRead": 3,
+      "sourceRowSha256": "330c51a978e0927b1d71fc6f40ae1f600ec91481e3345da793a0042855d2571c",
+      "baselineRowSha256": "330c51a978e0927b1d71fc6f40ae1f600ec91481e3345da793a0042855d2571c",
+      "semanticReadingNote": "Read both menstruation categories, doubt explanation, three months, pregnancy term and ease. Checked उलात/अह्माल shared गर्भवती, अन/यज़अ्न shared nominalization and explanation of comparative time. No doctrinal reinterpretation.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "65:5",
+      "arabicBodyWordsRead": 14,
+      "effectiveWordCardsRead": 14,
+      "sourceClauseNotesRead": 1,
+      "runtimeClausesRead": 2,
+      "sourceRowSha256": "21cf177c86ca2105b5a497868392a9427a574b7c03aaf03fda77bb2b824613ac",
+      "baselineRowSha256": "0890a8c8acb7bc06ca2d3b33d7f76e205889d024f8a085957a18c37ad616bd5e",
+      "semanticReadingNote": "Arabic and comparison editions identify Allah as the expiating/rewarding actor. After independent peer feedback, use contextual अल्लाह rather than an ambiguous जो...,वह... correlative. Existing literal bases retained, named actor primary w9/shared w12. Reread final paragraph, notes and exact owners.",
+      "status": "changed-and-reread"
+    },
+    {
+      "ref": "65:6",
+      "arabicBodyWordsRead": 32,
+      "effectiveWordCardsRead": 32,
+      "sourceClauseNotesRead": 3,
+      "runtimeClausesRead": 4,
+      "sourceRowSha256": "a6bbd0c6f719d3bf631d2b90fdae7acb9e51ca65c830c520cd54f45e8633cd7e",
+      "baselineRowSha256": "a6bbd0c6f719d3bf631d2b90fdae7acb9e51ca65c830c520cd54f45e8633cd7e",
+      "semanticReadingNote": "Read lodging by means, no harm to constrain, pregnancy support until birth, breastfeeding payment, reciprocal consultation and alternative nurse. Checked shared आपस में and the supplied Hindi न from हत्ता rather than inventing an Arabic negation.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "65:7",
+      "arabicBodyWordsRead": 25,
+      "effectiveWordCardsRead": 25,
+      "sourceClauseNotesRead": 2,
+      "runtimeClausesRead": 4,
+      "sourceRowSha256": "95861ab800f93146d7eac6f05b3b5a187ca9b6367d5653940b53540b01ddb771",
+      "baselineRowSha256": "47b6d23a5ad6334686313f29769fef659793dcc6c105040c392d0f10bcdaab6c",
+      "semanticReadingNote": "Read means-based expenditure, restricted provision, spending only from given resources and later relief. Added natural Hindi correlative वह after जिसके पास गुंजाइश है; it resumes overt nominative ذو, so primary w2 only. Clarified मिम्मा card as उसमें से जो without changing the split main-text ownership.",
+      "status": "changed-and-reread"
+    },
+    {
+      "ref": "65:8",
+      "arabicBodyWordsRead": 14,
+      "effectiveWordCardsRead": 14,
+      "sourceClauseNotesRead": 1,
+      "runtimeClausesRead": 1,
+      "sourceRowSha256": "e2468119ae2462d9b0b23bc40b7af6316378d0489219d0e505dfefe86db4d31c",
+      "baselineRowSha256": "e2468119ae2462d9b0b23bc40b7af6316378d0489219d0e505dfefe86db4d31c",
+      "semanticReadingNote": "Read settlements as their people, rebellious refusal, severe accounting and terrible punishment. Verified साझा के across Lord/messengers and cognate-object हिसाब/सज़ा with their verbs.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "65:9",
+      "arabicBodyWordsRead": 7,
+      "effectiveWordCardsRead": 7,
+      "sourceClauseNotesRead": 1,
+      "runtimeClausesRead": 1,
+      "sourceRowSha256": "963021f03ec9c6a40e023b5e646d7fa7ddec1dd2cebd0b564eab30be9dfa1322",
+      "baselineRowSha256": "963021f03ec9c6a40e023b5e646d7fa7ddec1dd2cebd0b564eab30be9dfa1322",
+      "semanticReadingNote": "Read tasting the bad consequence as experiencing it and loss as final outcome. Feminine Arabic settlement referents legitimately render its people in Hindi plural; no new defect.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "65:10",
+      "arabicBodyWordsRead": 16,
+      "effectiveWordCardsRead": 16,
+      "sourceClauseNotesRead": 1,
+      "runtimeClausesRead": 3,
+      "sourceRowSha256": "e97c9ea331b9b2e91b35ca6b7e716c1f99d02bb6fd6596c66fe52654a9ca9fa7",
+      "baselineRowSha256": "e97c9ea331b9b2e91b35ca6b7e716c1f99d02bb6fd6596c66fe52654a9ca9fa7",
+      "semanticReadingNote": "Read prepared punishment, vocative attached to fear instruction, and reminder leading into 65:11. The colon and reminder/messenger explanation preserve the continuing construction.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "65:11",
+      "arabicBodyWordsRead": 34,
+      "effectiveWordCardsRead": 34,
+      "sourceClauseNotesRead": 2,
+      "runtimeClausesRead": 4,
+      "sourceRowSha256": "c630940d1aa7c4c03d7194e87697c1bb63bd6255e8d39e2db9039fc738d92e1a",
+      "baselineRowSha256": "bc8d704506396296d8c8e9d78148b07b571f6a648c97080017c8149d76b88662",
+      "semanticReadingNote": "Read messenger as continuation of reminder, illumination purpose, faith/deeds condition, gardens, permanent residence and good provision. Moved existing उन्हें ahead of the darkness-to-light phrase for normal Hindi order; same relative-word owner.",
+      "status": "changed-and-reread"
+    },
+    {
+      "ref": "65:12",
+      "arabicBodyWordsRead": 25,
+      "effectiveWordCardsRead": 25,
+      "sourceClauseNotesRead": 1,
+      "runtimeClausesRead": 2,
+      "sourceRowSha256": "abc1139bf0696dfe60ef461f4c6fb9215271549dd618c839f3458f5ba8224599",
+      "baselineRowSha256": "abc1139bf0696dfe60ef461f4c6fb9215271549dd618c839f3458f5ba8224599",
+      "semanticReadingNote": "Read seven heavens and corresponding earths, descending command, purpose of knowing omnipotence and comprehensive knowledge. Retained number explanation without adding modern cosmology; purpose stays with governing clause.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "66:1",
+      "arabicBodyWordsRead": 14,
+      "effectiveWordCardsRead": 14,
+      "sourceClauseNotesRead": 2,
+      "runtimeClausesRead": 2,
+      "sourceRowSha256": "d9ea8808ef4715653d6a752b22bfbf3ed5eb281d8406427a135e541272e720c8",
+      "baselineRowSha256": "d9ea8808ef4715653d6a752b22bfbf3ed5eb281d8406427a135e541272e720c8",
+      "semanticReadingNote": "Read vocative, why personal restriction of a lawful thing, wives approval and divine attributes. Checked supplied अपने ऊपर as contextual limitation rather than a separate lexical source. No historical secret invented.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "66:2",
+      "arabicBodyWordsRead": 11,
+      "effectiveWordCardsRead": 11,
+      "sourceClauseNotesRead": 1,
+      "runtimeClausesRead": 2,
+      "sourceRowSha256": "52a4528100186c791639253832c90be21e2ff99830e2c4b1b83c11159fcd0b21",
+      "baselineRowSha256": "52a4528100186c791639253832c90be21e2ff99830e2c4b1b83c11159fcd0b21",
+      "semanticReadingNote": "Read prescribed release from oaths, its kaffarah note, divine patronage and knowledge/wisdom. Oath versus right-hand homonym distinguished from 66:8; shared है maintained.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "66:3",
+      "arabicBodyWordsRead": 29,
+      "effectiveWordCardsRead": 29,
+      "sourceClauseNotesRead": 2,
+      "runtimeClausesRead": 3,
+      "sourceRowSha256": "7077a8966db8e485db875b70c88af19b5e833771453a08571cd851696011e631",
+      "baselineRowSha256": "399eb07407e5e2a0b10e145bc8e288ba6d91b3d0b5cd6d62e4f811e498447da3",
+      "semanticReadingNote": "Read confidential statement, disclosure, divine notification, partial disclosure/forbearance and quoted question/answer. Preserved wife/Prophet referents and honorific number. Reordered existing actor/object fragments to improve Hindi without moving their ownership.",
+      "status": "changed-and-reread"
+    },
+    {
+      "ref": "66:4",
+      "arabicBodyWordsRead": 21,
+      "effectiveWordCardsRead": 21,
+      "sourceClauseNotesRead": 3,
+      "runtimeClausesRead": 3,
+      "sourceRowSha256": "50ae6d990db7344864ffc8ceeeaa43b78d6d8609042f81ad33efdd6d8c15bee2",
+      "baselineRowSha256": "50ae6d990db7344864ffc8ceeeaa43b78d6d8609042f81ad33efdd6d8c15bee2",
+      "semanticReadingNote": "Read dual repentance condition and deviation, cooperation against Prophet, protection/support. Retained explained neutral तो बेहतर है (no invented Arabic word), distinct conditional emphasis and pronoun antecedents.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "66:5",
+      "arabicBodyWordsRead": 17,
+      "effectiveWordCardsRead": 17,
+      "sourceClauseNotesRead": 1,
+      "runtimeClausesRead": 1,
+      "sourceRowSha256": "60ac852559b04eab544c7fd7461a1f72d3bc4ea669b837cc0f781d7630a8a6ef",
+      "baselineRowSha256": "60ac852559b04eab544c7fd7461a1f72d3bc4ea669b837cc0f781d7630a8a6ef",
+      "semanticReadingNote": "Read divorce condition, divine substitution and entire attribute list, formerly married versus unmarried women. Retained fasting interpretation of سائحات with documented alternative; supplied named subject नबी remains context only.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "66:6",
+      "arabicBodyWordsRead": 22,
+      "effectiveWordCardsRead": 22,
+      "sourceClauseNotesRead": 2,
+      "runtimeClausesRead": 3,
+      "sourceRowSha256": "42689f7baac824979c1d883a9cf56f06f151681350f64399bc7db001d730e524",
+      "baselineRowSha256": "0581395533543eade048e697bf4035ffe5708acb5b09f54907f8ca4eb93d1a56",
+      "semanticReadingNote": "Read protect selves/family, fuel, appointed stern angels and complete obedience. Checked negative versus imperative, passive commanded and shared subjects. Fixed only the note that referred to the actual plural Hindi हैं as है.",
+      "status": "changed-and-reread"
+    },
+    {
+      "ref": "66:7",
+      "arabicBodyWordsRead": 11,
+      "effectiveWordCardsRead": 11,
+      "sourceClauseNotesRead": 2,
+      "runtimeClausesRead": 2,
+      "sourceRowSha256": "e9e2a4d5cac0b16a6ea0f1a3649640e466315f6966f84826681e5c2919e4685a",
+      "baselineRowSha256": "e9e2a4d5cac0b16a6ea0f1a3649640e466315f6966f84826681e5c2919e4685a",
+      "semanticReadingNote": "Read address to disbelievers on judgment day, prohibition of excuses, restricted recompense and habitual past deeds. Precise negative, habitual auxiliary and relative/repeated object targets retained.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "66:8",
+      "arabicBodyWordsRead": 45,
+      "effectiveWordCardsRead": 45,
+      "sourceClauseNotesRead": 4,
+      "runtimeClausesRead": 5,
+      "sourceRowSha256": "3e8fba90e107454efc92a9e164940fd0340f4b8fc8ccad9c8ff96e711c20b4e1",
+      "baselineRowSha256": "3e8fba90e107454efc92a9e164940fd0340f4b8fc8ccad9c8ff96e711c20b4e1",
+      "semanticReadingNote": "Read sincere repentance, hope of expiation/gardens, no disgrace on that day, forward/rightward light and entire prayer. Checked cognate repentance sharing, hand-front idiom, right side rather than oaths, complete quoted prayer.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "66:9",
+      "arabicBodyWordsRead": 11,
+      "effectiveWordCardsRead": 11,
+      "sourceClauseNotesRead": 2,
+      "runtimeClausesRead": 2,
+      "sourceRowSha256": "9f41f21faedac0faf1e28d662cf24e506ece920159acd0af0d2e09ccbfe4ffe7",
+      "baselineRowSha256": "9f41f21faedac0faf1e28d662cf24e506ece920159acd0af0d2e09ccbfe4ffe7",
+      "semanticReadingNote": "Read historical prophetic jihad/firmness instruction, note explaining the tafsir scope, and hell as destination. Shared के ख़िलाफ़ correctly covers both coordinated objects; no euphemistic removal or new application.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "66:10",
+      "arabicBodyWordsRead": 27,
+      "effectiveWordCardsRead": 27,
+      "sourceClauseNotesRead": 1,
+      "runtimeClausesRead": 3,
+      "sourceRowSha256": "21fc55f9a9333f7da32e7189f9e86c22c53b609ba07125b73c418a83a763d7a3",
+      "baselineRowSha256": "21fc55f9a9333f7da32e7189f9e86c22c53b609ba07125b73c418a83a763d7a3",
+      "semanticReadingNote": "Read examples of Noah/Lot wives, marriage relation, betrayal in religion, inability of husbands to save and dual command to wives. Kept every antecedent and betrayal/consequence together; no sexual betrayal claim added.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "66:11",
+      "arabicBodyWordsRead": 24,
+      "effectiveWordCardsRead": 24,
+      "sourceClauseNotesRead": 2,
+      "runtimeClausesRead": 2,
+      "sourceRowSha256": "440c15dc3664113eac548f2d76a1740524ac7815d25759ae7d57313006d0fb6c",
+      "baselineRowSha256": "440c15dc3664113eac548f2d76a1740524ac7815d25759ae7d57313006d0fb6c",
+      "semanticReadingNote": "Read Pharaoh wife example and complete prayer for house near God in paradise, rescue from Pharaoh/deeds and wrongdoers. Two separate save-me and from targets remain precise.",
+      "status": "read-retained"
+    },
+    {
+      "ref": "66:12",
+      "arabicBodyWordsRead": 17,
+      "effectiveWordCardsRead": 17,
+      "sourceClauseNotesRead": 1,
+      "runtimeClausesRead": 2,
+      "sourceRowSha256": "8d328269d6019873a667e36df34a30b6a8a13d7067f33d95f319114167d264b8",
+      "baselineRowSha256": "dcc0ea31361d2f9effaa575e80489ea4e66dc0f9db04cf636937cd03d04e6dbb",
+      "semanticReadingNote": "Read Mary continuation, chastity, spirit, belief in words/books and obedience. Existing continuation targets for मिसाल/दी retained exactly. Moved existing उसने before object phrase for ordinary Hindi; shared को and spirit interpretation notes retained.",
+      "status": "changed-and-reread"
+    }
+  ],
+  "changes": [
+    {
+      "ref": "65:5",
+      "classification": "readability-and-card-note-clarity",
+      "reason": "Readability and explicit agency: ordinary Hindi order; name the understood divine actor so जो..., वह... cannot assign forgiveness/reward to the fearing person. No extra Arabic noun asserted; literal bases retained.",
+      "beforeParagraph": "यह अल्लाह का हुक्म है, तुम्हारी ओर उसने इसे उतारा है। और जो अल्लाह से डरे, उससे उसकी बुराइयाँ वह दूर कर देगा और उसके लिए इनाम बड़ा कर देगा।",
+      "afterParagraph": "यह अल्लाह का हुक्म है, उसने इसे तुम्हारी ओर उतारा है। और जो अल्लाह से डरे, अल्लाह उसकी बुराइयाँ उससे दूर कर देगा और उसके लिए इनाम बड़ा कर देगा।",
+      "fieldChanges": [
+        {
+          "path": "/clauses",
+          "before": [
+            {
+              "startWord": 1,
+              "endWord": 14,
+              "connector": null,
+              "note": "यह अल्लाह का उतारा हुआ हुक्म है; उससे डरने वाले की बुराइयाँ मिटेंगी और इनाम बढ़ेगा।",
+              "links": [
+                [
+                  1,
+                  1,
+                  "यह"
+                ],
+                [
+                  2,
+                  2,
+                  "हुक्म है"
+                ],
+                [
+                  3,
+                  3,
+                  "अल्लाह का"
+                ],
+                [
+                  4,
+                  4,
+                  "उसने इसे उतारा है"
+                ],
+                [
+                  5,
+                  5,
+                  "तुम्हारी ओर"
+                ],
+                [
+                  6,
+                  6,
+                  "और जो"
+                ],
+                [
+                  7,
+                  7,
+                  "डरे"
+                ],
+                [
+                  8,
+                  8,
+                  "अल्लाह से"
+                ],
+                [
+                  9,
+                  9,
+                  "वह दूर कर देगा"
+                ],
+                [
+                  10,
+                  10,
+                  "उससे"
+                ],
+                [
+                  11,
+                  11,
+                  "उसकी बुराइयाँ"
+                ],
+                [
+                  12,
+                  12,
+                  "और वह बड़ा कर देगा"
+                ],
+                [
+                  13,
+                  13,
+                  "उसके लिए"
+                ],
+                [
+                  14,
+                  14,
+                  "इनाम"
+                ]
+              ],
+              "hindi": [
+                [
+                  1,
+                  "यह "
+                ],
+                [
+                  3,
+                  "अल्लाह का "
+                ],
+                [
+                  2,
+                  "हुक्म है, "
+                ],
+                [
+                  5,
+                  "तुम्हारी ओर "
+                ],
+                [
+                  4,
+                  "उसने इसे उतारा है। "
+                ],
+                [
+                  6,
+                  "और जो "
+                ],
+                [
+                  8,
+                  "अल्लाह से "
+                ],
+                [
+                  7,
+                  "डरे, "
+                ],
+                [
+                  10,
+                  "उससे "
+                ],
+                [
+                  11,
+                  "उसकी बुराइयाँ "
+                ],
+                [
+                  9,
+                  "वह ",
+                  [
+                    12
+                  ]
+                ],
+                [
+                  9,
+                  "दूर कर देगा "
+                ],
+                [
+                  12,
+                  "और "
+                ],
+                [
+                  13,
+                  "उसके लिए "
+                ],
+                [
+                  14,
+                  "इनाम "
+                ],
+                [
+                  12,
+                  "बड़ा कर देगा।"
+                ]
+              ],
+              "clauseHindi": "यह अल्लाह का हुक्म है, तुम्हारी ओर उसने इसे उतारा है। और जो अल्लाह से डरे, उससे उसकी बुराइयाँ वह दूर कर देगा और उसके लिए इनाम बड़ा कर देगा।"
+            }
+          ],
+          "after": [
+            {
+              "startWord": 1,
+              "endWord": 14,
+              "connector": null,
+              "note": "यह अल्लाह का उतारा हुआ हुक्म है; उससे डरने वाले की बुराइयाँ मिटेंगी और इनाम बढ़ेगा।",
+              "links": [
+                [
+                  1,
+                  1,
+                  "यह"
+                ],
+                [
+                  2,
+                  2,
+                  "हुक्म है"
+                ],
+                [
+                  3,
+                  3,
+                  "अल्लाह का"
+                ],
+                [
+                  4,
+                  4,
+                  "उसने इसे उतारा है"
+                ],
+                [
+                  5,
+                  5,
+                  "तुम्हारी ओर"
+                ],
+                [
+                  6,
+                  6,
+                  "और जो"
+                ],
+                [
+                  7,
+                  7,
+                  "डरे"
+                ],
+                [
+                  8,
+                  8,
+                  "अल्लाह से"
+                ],
+                [
+                  9,
+                  9,
+                  "अल्लाह दूर कर देगा"
+                ],
+                [
+                  10,
+                  10,
+                  "उससे"
+                ],
+                [
+                  11,
+                  11,
+                  "उसकी बुराइयाँ"
+                ],
+                [
+                  12,
+                  12,
+                  "और अल्लाह बड़ा कर देगा"
+                ],
+                [
+                  13,
+                  13,
+                  "उसके लिए"
+                ],
+                [
+                  14,
+                  14,
+                  "इनाम"
+                ]
+              ],
+              "hindi": [
+                [
+                  1,
+                  "यह "
+                ],
+                [
+                  3,
+                  "अल्लाह का "
+                ],
+                [
+                  2,
+                  "हुक्म है, "
+                ],
+                [
+                  4,
+                  "उसने इसे "
+                ],
+                [
+                  5,
+                  "तुम्हारी ओर "
+                ],
+                [
+                  4,
+                  "उतारा है। "
+                ],
+                [
+                  6,
+                  "और जो "
+                ],
+                [
+                  8,
+                  "अल्लाह से "
+                ],
+                [
+                  7,
+                  "डरे, "
+                ],
+                [
+                  9,
+                  "अल्लाह ",
+                  [
+                    12
+                  ]
+                ],
+                [
+                  11,
+                  "उसकी बुराइयाँ "
+                ],
+                [
+                  10,
+                  "उससे "
+                ],
+                [
+                  9,
+                  "दूर कर देगा "
+                ],
+                [
+                  12,
+                  "और "
+                ],
+                [
+                  13,
+                  "उसके लिए "
+                ],
+                [
+                  14,
+                  "इनाम "
+                ],
+                [
+                  12,
+                  "बड़ा कर देगा।"
+                ]
+              ],
+              "clauseHindi": "यह अल्लाह का हुक्म है, उसने इसे तुम्हारी ओर उतारा है। और जो अल्लाह से डरे, अल्लाह उसकी बुराइयाँ उससे दूर कर देगा और उसके लिए इनाम बड़ा कर देगा।"
+            }
+          ]
+        },
+        {
+          "path": "/fullAyahEasy",
+          "before": "यह अल्लाह का हुक्म है, तुम्हारी ओर उसने इसे उतारा है। और जो अल्लाह से डरे, उससे उसकी बुराइयाँ वह दूर कर देगा और उसके लिए इनाम बड़ा कर देगा।",
+          "after": "यह अल्लाह का हुक्म है, उसने इसे तुम्हारी ओर उतारा है। और जो अल्लाह से डरे, अल्लाह उसकी बुराइयाँ उससे दूर कर देगा और उसके लिए इनाम बड़ा कर देगा।"
+        },
+        {
+          "path": "/wordMeanings/12/contextMeaning",
+          "before": "और वह बड़ा कर देगा",
+          "after": "और अल्लाह बड़ा कर देगा"
+        },
+        {
+          "path": "/wordMeanings/12/teacherNote",
+          "before": "अल्लाह ही बुराइयाँ दूर करता और इनाम बढ़ाता है। हिंदी में वह दोनों क्रियाओं के लिए एक बार आया है।",
+          "after": "अल्लाह ही बुराइयाँ दूर करता और इनाम बढ़ाता है। हिंदी में पहले दोहराया अल्लाह दोनों क्रियाओं का साझा समझा हुआ कर्ता है; इस पद में अलग अल्लाह शब्द नहीं लिखा है।"
+        },
+        {
+          "path": "/wordMeanings/9/contextMeaning",
+          "before": "वह दूर कर देगा",
+          "after": "अल्लाह दूर कर देगा"
+        },
+        {
+          "path": "/wordMeanings/9/teacherNote",
+          "before": "यह बुरे कामों की माफ़ी और उनका बोझ दूर करना है। वह अगले इनाम बढ़ाने वाले काम का भी कर्ता है।",
+          "after": "यह बुरे कामों की माफ़ी और उनका बोझ दूर करना है। क्रिया का समझा हुआ कर्ता अल्लाह है; हिंदी में नाम दोहराकर साफ़ किया है कि बुराइयाँ दूर करने वाला वही है, डरने वाला व्यक्ति नहीं। यही नाम अगले इनाम बढ़ाने वाले काम का भी साझा कर्ता है।"
+        }
+      ],
+      "effectiveWordCardChanges": [
+        {
+          "wordId": "w9",
+          "arabic": "يُكَفِّرْ",
+          "before": {
+            "baseMeaning": "बुराइयों को ढककर माफ़ करे",
+            "contextMeaning": "वह दूर कर देगा",
+            "teacherNote": "यह बुरे कामों की माफ़ी और उनका बोझ दूर करना है। वह अगले इनाम बढ़ाने वाले काम का भी कर्ता है।"
+          },
+          "after": {
+            "baseMeaning": "बुराइयों को ढककर माफ़ करे",
+            "contextMeaning": "अल्लाह दूर कर देगा",
+            "teacherNote": "यह बुरे कामों की माफ़ी और उनका बोझ दूर करना है। क्रिया का समझा हुआ कर्ता अल्लाह है; हिंदी में नाम दोहराकर साफ़ किया है कि बुराइयाँ दूर करने वाला वही है, डरने वाला व्यक्ति नहीं। यही नाम अगले इनाम बढ़ाने वाले काम का भी साझा कर्ता है।"
+          }
+        },
+        {
+          "wordId": "w12",
+          "arabic": "وَيُعْظِمْ",
+          "before": {
+            "baseMeaning": "और वह बड़ा करे",
+            "contextMeaning": "और वह बड़ा कर देगा",
+            "teacherNote": "अल्लाह ही बुराइयाँ दूर करता और इनाम बढ़ाता है। हिंदी में वह दोनों क्रियाओं के लिए एक बार आया है।"
+          },
+          "after": {
+            "baseMeaning": "और वह बड़ा करे",
+            "contextMeaning": "और अल्लाह बड़ा कर देगा",
+            "teacherNote": "अल्लाह ही बुराइयाँ दूर करता और इनाम बढ़ाता है। हिंदी में पहले दोहराया अल्लाह दोनों क्रियाओं का साझा समझा हुआ कर्ता है; इस पद में अलग अल्लाह शब्द नहीं लिखा है।"
+          }
+        }
+      ],
+      "draftHistory": [
+        {
+          "stage": "initial readability reorder",
+          "paragraph": "यह अल्लाह का हुक्म है, उसने इसे तुम्हारी ओर उतारा है। और जो अल्लाह से डरे, वह उसकी बुराइयाँ उससे दूर कर देगा और उसके लिए इनाम बड़ा कर देगा।",
+          "peerFinding": "The जो..., वह... sequence can be mistaken for the fearing person as actor. Name the understood Allah subject contextually."
+        }
+      ]
+    },
+    {
+      "ref": "65:7",
+      "classification": "readability-and-card-note-clarity",
+      "reason": "Readability and word-card clarity: complete जिसके पास ... है, वह ...; bind वह to the explicit ذو subject; express मिम्मा standalone base coherently.",
+      "beforeParagraph": "जिसके पास गुंजाइश है अपनी गुंजाइश के मुताबिक़ खर्च करे। और जिस पर उसकी रोज़ी तंग कर दी गई, जो अल्लाह ने उसे दिया है उसी में से वह खर्च करे। अल्लाह किसी पर सिर्फ़ उतना बोझ डालता है जितना उसे दिया है। अल्लाह तंगी के बाद आसानी पैदा कर देगा।",
+      "afterParagraph": "जिसके पास गुंजाइश है, वह अपनी गुंजाइश के मुताबिक़ खर्च करे। और जिस पर उसकी रोज़ी तंग कर दी गई, जो अल्लाह ने उसे दिया है उसी में से वह खर्च करे। अल्लाह किसी पर सिर्फ़ उतना बोझ डालता है जितना उसे दिया है। अल्लाह तंगी के बाद आसानी पैदा कर देगा।",
+      "fieldChanges": [
+        {
+          "path": "/clauses",
+          "before": [
+            {
+              "startWord": 1,
+              "endWord": 13,
+              "connector": null,
+              "note": "खर्च अपनी हैसियत के अनुसार हो; अल्लाह किसी पर दिए हुए से बाहर का बोझ नहीं डालता।",
+              "links": [
+                [
+                  1,
+                  1,
+                  "खर्च करे"
+                ],
+                [
+                  2,
+                  2,
+                  "जिसके पास है"
+                ],
+                [
+                  3,
+                  3,
+                  "गुंजाइश"
+                ],
+                [
+                  4,
+                  4,
+                  "के मुताबिक़"
+                ],
+                [
+                  5,
+                  5,
+                  "अपनी गुंजाइश"
+                ],
+                [
+                  6,
+                  6,
+                  "और जिस / वह"
+                ],
+                [
+                  7,
+                  7,
+                  "तंग कर दी गई"
+                ],
+                [
+                  8,
+                  8,
+                  "जिस पर"
+                ],
+                [
+                  9,
+                  9,
+                  "उसकी रोज़ी"
+                ],
+                [
+                  10,
+                  10,
+                  "वह खर्च करे"
+                ],
+                [
+                  11,
+                  11,
+                  "जो उसी में से"
+                ],
+                [
+                  12,
+                  12,
+                  "उसे दिया है"
+                ],
+                [
+                  13,
+                  13,
+                  "अल्लाह ने"
+                ]
+              ],
+              "hindi": [
+                [
+                  2,
+                  "जिसके पास "
+                ],
+                [
+                  3,
+                  "गुंजाइश "
+                ],
+                [
+                  2,
+                  "है "
+                ],
+                [
+                  5,
+                  "अपनी गुंजाइश "
+                ],
+                [
+                  4,
+                  "के मुताबिक़ "
+                ],
+                [
+                  1,
+                  "खर्च करे। "
+                ],
+                [
+                  6,
+                  "और "
+                ],
+                [
+                  6,
+                  "जिस ",
+                  [
+                    8
+                  ]
+                ],
+                [
+                  8,
+                  "पर "
+                ],
+                [
+                  9,
+                  "उसकी रोज़ी "
+                ],
+                [
+                  7,
+                  "तंग कर दी गई, "
+                ],
+                [
+                  11,
+                  "जो "
+                ],
+                [
+                  13,
+                  "अल्लाह ने "
+                ],
+                [
+                  12,
+                  "उसे दिया है "
+                ],
+                [
+                  11,
+                  "उसी में से "
+                ],
+                [
+                  6,
+                  "वह ",
+                  [
+                    10
+                  ]
+                ],
+                [
+                  10,
+                  "खर्च करे।"
+                ]
+              ],
+              "clauseHindi": "जिसके पास गुंजाइश है अपनी गुंजाइश के मुताबिक़ खर्च करे। और जिस पर उसकी रोज़ी तंग कर दी गई, जो अल्लाह ने उसे दिया है उसी में से वह खर्च करे।"
+            },
+            {
+              "startWord": 14,
+              "endWord": 25,
+              "connector": null,
+              "note": "खर्च अपनी हैसियत के अनुसार हो; अल्लाह किसी पर दिए हुए से बाहर का बोझ नहीं डालता।",
+              "links": [
+                [
+                  14,
+                  14,
+                  "सिर्फ़"
+                ],
+                [
+                  15,
+                  15,
+                  "बोझ डालता है"
+                ],
+                [
+                  16,
+                  16,
+                  "अल्लाह"
+                ],
+                [
+                  17,
+                  17,
+                  "किसी पर"
+                ],
+                [
+                  18,
+                  18,
+                  "सिर्फ़"
+                ],
+                [
+                  19,
+                  19,
+                  "उतना / जितना"
+                ],
+                [
+                  20,
+                  20,
+                  "उसे दिया है"
+                ],
+                [
+                  21,
+                  21,
+                  "पैदा कर देगा"
+                ],
+                [
+                  22,
+                  22,
+                  "अल्लाह"
+                ],
+                [
+                  23,
+                  23,
+                  "के बाद"
+                ],
+                [
+                  24,
+                  24,
+                  "तंगी"
+                ],
+                [
+                  25,
+                  25,
+                  "आसानी"
+                ]
+              ],
+              "hindi": [
+                [
+                  16,
+                  "अल्लाह "
+                ],
+                [
+                  17,
+                  "किसी पर "
+                ],
+                [
+                  18,
+                  "सिर्फ़ ",
+                  [
+                    14
+                  ]
+                ],
+                [
+                  19,
+                  "उतना "
+                ],
+                [
+                  15,
+                  "बोझ डालता है "
+                ],
+                [
+                  19,
+                  "जितना "
+                ],
+                [
+                  20,
+                  "उसे दिया है। "
+                ],
+                [
+                  22,
+                  "अल्लाह "
+                ],
+                [
+                  24,
+                  "तंगी "
+                ],
+                [
+                  23,
+                  "के बाद "
+                ],
+                [
+                  25,
+                  "आसानी "
+                ],
+                [
+                  21,
+                  "पैदा कर देगा।"
+                ]
+              ],
+              "clauseHindi": "अल्लाह किसी पर सिर्फ़ उतना बोझ डालता है जितना उसे दिया है। अल्लाह तंगी के बाद आसानी पैदा कर देगा।"
+            }
+          ],
+          "after": [
+            {
+              "startWord": 1,
+              "endWord": 13,
+              "connector": null,
+              "note": "खर्च अपनी हैसियत के अनुसार हो; अल्लाह किसी पर दिए हुए से बाहर का बोझ नहीं डालता।",
+              "links": [
+                [
+                  1,
+                  1,
+                  "खर्च करे"
+                ],
+                [
+                  2,
+                  2,
+                  "जिसके पास है / वह"
+                ],
+                [
+                  3,
+                  3,
+                  "गुंजाइश"
+                ],
+                [
+                  4,
+                  4,
+                  "के मुताबिक़"
+                ],
+                [
+                  5,
+                  5,
+                  "अपनी गुंजाइश"
+                ],
+                [
+                  6,
+                  6,
+                  "और जिस / वह"
+                ],
+                [
+                  7,
+                  7,
+                  "तंग कर दी गई"
+                ],
+                [
+                  8,
+                  8,
+                  "जिस पर"
+                ],
+                [
+                  9,
+                  9,
+                  "उसकी रोज़ी"
+                ],
+                [
+                  10,
+                  10,
+                  "वह खर्च करे"
+                ],
+                [
+                  11,
+                  11,
+                  "जो / उसी में से"
+                ],
+                [
+                  12,
+                  12,
+                  "उसे दिया है"
+                ],
+                [
+                  13,
+                  13,
+                  "अल्लाह ने"
+                ]
+              ],
+              "hindi": [
+                [
+                  2,
+                  "जिसके पास "
+                ],
+                [
+                  3,
+                  "गुंजाइश "
+                ],
+                [
+                  2,
+                  "है, "
+                ],
+                [
+                  2,
+                  "वह "
+                ],
+                [
+                  5,
+                  "अपनी गुंजाइश "
+                ],
+                [
+                  4,
+                  "के मुताबिक़ "
+                ],
+                [
+                  1,
+                  "खर्च करे। "
+                ],
+                [
+                  6,
+                  "और "
+                ],
+                [
+                  6,
+                  "जिस ",
+                  [
+                    8
+                  ]
+                ],
+                [
+                  8,
+                  "पर "
+                ],
+                [
+                  9,
+                  "उसकी रोज़ी "
+                ],
+                [
+                  7,
+                  "तंग कर दी गई, "
+                ],
+                [
+                  11,
+                  "जो "
+                ],
+                [
+                  13,
+                  "अल्लाह ने "
+                ],
+                [
+                  12,
+                  "उसे दिया है "
+                ],
+                [
+                  11,
+                  "उसी में से "
+                ],
+                [
+                  6,
+                  "वह ",
+                  [
+                    10
+                  ]
+                ],
+                [
+                  10,
+                  "खर्च करे।"
+                ]
+              ],
+              "clauseHindi": "जिसके पास गुंजाइश है, वह अपनी गुंजाइश के मुताबिक़ खर्च करे। और जिस पर उसकी रोज़ी तंग कर दी गई, जो अल्लाह ने उसे दिया है उसी में से वह खर्च करे।"
+            },
+            {
+              "startWord": 14,
+              "endWord": 25,
+              "connector": null,
+              "note": "खर्च अपनी हैसियत के अनुसार हो; अल्लाह किसी पर दिए हुए से बाहर का बोझ नहीं डालता।",
+              "links": [
+                [
+                  14,
+                  14,
+                  "सिर्फ़"
+                ],
+                [
+                  15,
+                  15,
+                  "बोझ डालता है"
+                ],
+                [
+                  16,
+                  16,
+                  "अल्लाह"
+                ],
+                [
+                  17,
+                  17,
+                  "किसी पर"
+                ],
+                [
+                  18,
+                  18,
+                  "सिर्फ़"
+                ],
+                [
+                  19,
+                  19,
+                  "उतना / जितना"
+                ],
+                [
+                  20,
+                  20,
+                  "उसे दिया है"
+                ],
+                [
+                  21,
+                  21,
+                  "पैदा कर देगा"
+                ],
+                [
+                  22,
+                  22,
+                  "अल्लाह"
+                ],
+                [
+                  23,
+                  23,
+                  "के बाद"
+                ],
+                [
+                  24,
+                  24,
+                  "तंगी"
+                ],
+                [
+                  25,
+                  25,
+                  "आसानी"
+                ]
+              ],
+              "hindi": [
+                [
+                  16,
+                  "अल्लाह "
+                ],
+                [
+                  17,
+                  "किसी पर "
+                ],
+                [
+                  18,
+                  "सिर्फ़ ",
+                  [
+                    14
+                  ]
+                ],
+                [
+                  19,
+                  "उतना "
+                ],
+                [
+                  15,
+                  "बोझ डालता है "
+                ],
+                [
+                  19,
+                  "जितना "
+                ],
+                [
+                  20,
+                  "उसे दिया है। "
+                ],
+                [
+                  22,
+                  "अल्लाह "
+                ],
+                [
+                  24,
+                  "तंगी "
+                ],
+                [
+                  23,
+                  "के बाद "
+                ],
+                [
+                  25,
+                  "आसानी "
+                ],
+                [
+                  21,
+                  "पैदा कर देगा।"
+                ]
+              ],
+              "clauseHindi": "अल्लाह किसी पर सिर्फ़ उतना बोझ डालता है जितना उसे दिया है। अल्लाह तंगी के बाद आसानी पैदा कर देगा।"
+            }
+          ]
+        },
+        {
+          "path": "/wordMeanings/2/contextMeaning",
+          "before": "जिसके पास है",
+          "after": "जिसके पास है / वह"
+        },
+        {
+          "path": "/wordMeanings/2/teacherNote",
+          "before": "ज़ू अगले गुण या चीज़ के होने को बताता है। गुंजाइश अलग सअह है; हिंदी में जिसके पास है उसका अपना भाव है।",
+          "after": "ज़ू अगले गुण या चीज़ के होने को बताता है और यहाँ खर्च करने वाला व्यक्ति है। हिंदी में जिसके पास है के बाद वह उसी व्यक्ति का दोहराव है। गुंजाइश अलग सअह है और खर्च करने का निर्देश अलग लियुनफ़िक़ में है।"
+        },
+        {
+          "path": "/wordMeanings/11",
+          "before": null,
+          "after": {
+            "baseMeaning": "उसमें से जो",
+            "contextMeaning": "जो / उसी में से",
+            "teacherNote": "मिम्मा में मिन का में से और मा का जो जुड़ा है। हिंदी में जो अल्लाह ने उसे दिया है उसी में से कहकर दोनों हिस्से अलग जगह आए हैं।"
+          }
+        },
+        {
+          "path": "/fullAyahEasy",
+          "before": "जिसके पास गुंजाइश है अपनी गुंजाइश के मुताबिक़ खर्च करे। और जिस पर उसकी रोज़ी तंग कर दी गई, जो अल्लाह ने उसे दिया है उसी में से वह खर्च करे। अल्लाह किसी पर सिर्फ़ उतना बोझ डालता है जितना उसे दिया है। अल्लाह तंगी के बाद आसानी पैदा कर देगा।",
+          "after": "जिसके पास गुंजाइश है, वह अपनी गुंजाइश के मुताबिक़ खर्च करे। और जिस पर उसकी रोज़ी तंग कर दी गई, जो अल्लाह ने उसे दिया है उसी में से वह खर्च करे। अल्लाह किसी पर सिर्फ़ उतना बोझ डालता है जितना उसे दिया है। अल्लाह तंगी के बाद आसानी पैदा कर देगा।"
+        }
+      ],
+      "effectiveWordCardChanges": [
+        {
+          "wordId": "w2",
+          "arabic": "ذُو",
+          "before": {
+            "baseMeaning": "वाला / जिसके पास हो",
+            "contextMeaning": "जिसके पास है",
+            "teacherNote": "ज़ू अगले गुण या चीज़ के होने को बताता है। गुंजाइश अलग सअह है; हिंदी में जिसके पास है उसका अपना भाव है।"
+          },
+          "after": {
+            "baseMeaning": "वाला / जिसके पास हो",
+            "contextMeaning": "जिसके पास है / वह",
+            "teacherNote": "ज़ू अगले गुण या चीज़ के होने को बताता है और यहाँ खर्च करने वाला व्यक्ति है। हिंदी में जिसके पास है के बाद वह उसी व्यक्ति का दोहराव है। गुंजाइश अलग सअह है और खर्च करने का निर्देश अलग लियुनफ़िक़ में है।"
+          }
+        },
+        {
+          "wordId": "w11",
+          "arabic": "مِمَّآ",
+          "before": {
+            "baseMeaning": "जो उसी में से",
+            "contextMeaning": "जो उसी में से",
+            "teacherNote": "यहाँ इस शब्द का मतलब है: जो उसी में से।"
+          },
+          "after": {
+            "baseMeaning": "उसमें से जो",
+            "contextMeaning": "जो / उसी में से",
+            "teacherNote": "मिम्मा में मिन का में से और मा का जो जुड़ा है। हिंदी में जो अल्लाह ने उसे दिया है उसी में से कहकर दोनों हिस्से अलग जगह आए हैं।"
+          }
+        }
+      ]
+    },
+    {
+      "ref": "65:11",
+      "classification": "readability-and-card-note-clarity",
+      "reason": "Readability: place the already linked object उन्हें before its source/destination modifiers.",
+      "beforeParagraph": "एक रसूल, जो तुम्हें अल्लाह की साफ़ आयतें पढ़कर सुनाता है, ताकि जो लोग ईमान लाए और जिन्होंने नेक काम किए, अँधेरों से रोशनी की ओर उन्हें निकाल लाए। और जो अल्लाह पर ईमान लाए और नेक काम करे, अल्लाह उसे ऐसी जन्नतों में दाख़िल करेगा जिनके नीचे से नहरें बहती हैं। वे उनमें हमेशा रहेंगे। यक़ीनन अल्लाह ने उसे अच्छी रोज़ी दी है।",
+      "afterParagraph": "एक रसूल, जो तुम्हें अल्लाह की साफ़ आयतें पढ़कर सुनाता है, ताकि जो लोग ईमान लाए और जिन्होंने नेक काम किए, उन्हें अँधेरों से रोशनी की ओर निकाल लाए। और जो अल्लाह पर ईमान लाए और नेक काम करे, अल्लाह उसे ऐसी जन्नतों में दाख़िल करेगा जिनके नीचे से नहरें बहती हैं। वे उनमें हमेशा रहेंगे। यक़ीनन अल्लाह ने उसे अच्छी रोज़ी दी है।",
+      "fieldChanges": [
+        {
+          "path": "/clauses",
+          "before": [
+            {
+              "startWord": 1,
+              "endWord": 15,
+              "connector": null,
+              "note": "पिछली आयत 65:10 की नसीहत का कथन यहाँ रसूल से जुड़ता है। वह साफ़ आयतें सुनाकर ईमान वालों को अँधेरों से रोशनी की ओर लाता है; आगे ईमान और नेक काम पर जन्नत का वादा है।",
+              "links": [
+                [
+                  1,
+                  1,
+                  "एक रसूल"
+                ],
+                [
+                  2,
+                  2,
+                  "जो पढ़कर सुनाता है"
+                ],
+                [
+                  3,
+                  3,
+                  "तुम्हें"
+                ],
+                [
+                  4,
+                  4,
+                  "आयतें"
+                ],
+                [
+                  5,
+                  5,
+                  "अल्लाह की"
+                ],
+                [
+                  6,
+                  6,
+                  "साफ़"
+                ],
+                [
+                  7,
+                  7,
+                  "ताकि निकाल लाए"
+                ],
+                [
+                  8,
+                  8,
+                  "जो लोग / जिन्होंने / उन्हें"
+                ],
+                [
+                  9,
+                  9,
+                  "ईमान लाए"
+                ],
+                [
+                  10,
+                  10,
+                  "और किए"
+                ],
+                [
+                  11,
+                  11,
+                  "नेक काम"
+                ],
+                [
+                  12,
+                  12,
+                  "से"
+                ],
+                [
+                  13,
+                  13,
+                  "अँधेरों"
+                ],
+                [
+                  14,
+                  14,
+                  "की ओर"
+                ],
+                [
+                  15,
+                  15,
+                  "रोशनी"
+                ]
+              ],
+              "hindi": [
+                [
+                  1,
+                  "एक रसूल, "
+                ],
+                [
+                  2,
+                  "जो "
+                ],
+                [
+                  3,
+                  "तुम्हें "
+                ],
+                [
+                  5,
+                  "अल्लाह की "
+                ],
+                [
+                  6,
+                  "साफ़ "
+                ],
+                [
+                  4,
+                  "आयतें "
+                ],
+                [
+                  2,
+                  "पढ़कर सुनाता है, "
+                ],
+                [
+                  7,
+                  "ताकि "
+                ],
+                [
+                  8,
+                  "जो लोग "
+                ],
+                [
+                  9,
+                  "ईमान लाए "
+                ],
+                [
+                  10,
+                  "और "
+                ],
+                [
+                  8,
+                  "जिन्होंने "
+                ],
+                [
+                  11,
+                  "नेक काम "
+                ],
+                [
+                  10,
+                  "किए, "
+                ],
+                [
+                  13,
+                  "अँधेरों "
+                ],
+                [
+                  12,
+                  "से "
+                ],
+                [
+                  15,
+                  "रोशनी "
+                ],
+                [
+                  14,
+                  "की ओर "
+                ],
+                [
+                  8,
+                  "उन्हें "
+                ],
+                [
+                  7,
+                  "निकाल लाए।"
+                ]
+              ],
+              "clauseHindi": "एक रसूल, जो तुम्हें अल्लाह की साफ़ आयतें पढ़कर सुनाता है, ताकि जो लोग ईमान लाए और जिन्होंने नेक काम किए, अँधेरों से रोशनी की ओर उन्हें निकाल लाए।"
+            },
+            {
+              "startWord": 16,
+              "endWord": 34,
+              "connector": null,
+              "note": "पिछली आयत 65:10 की नसीहत का कथन यहाँ रसूल से जुड़ता है। वह साफ़ आयतें सुनाकर ईमान वालों को अँधेरों से रोशनी की ओर लाता है; आगे ईमान और नेक काम पर जन्नत का वादा है।",
+              "links": [
+                [
+                  16,
+                  16,
+                  "और जो"
+                ],
+                [
+                  17,
+                  17,
+                  "ईमान लाए"
+                ],
+                [
+                  18,
+                  18,
+                  "अल्लाह पर"
+                ],
+                [
+                  19,
+                  19,
+                  "और करे"
+                ],
+                [
+                  20,
+                  20,
+                  "नेक काम"
+                ],
+                [
+                  21,
+                  21,
+                  "अल्लाह उसे दाख़िल करेगा"
+                ],
+                [
+                  22,
+                  22,
+                  "ऐसी जन्नतों में"
+                ],
+                [
+                  23,
+                  23,
+                  "बहती हैं"
+                ],
+                [
+                  24,
+                  24,
+                  "से"
+                ],
+                [
+                  25,
+                  25,
+                  "जिनके नीचे"
+                ],
+                [
+                  26,
+                  26,
+                  "नहरें"
+                ],
+                [
+                  27,
+                  27,
+                  "वे हमेशा रहेंगे"
+                ],
+                [
+                  28,
+                  28,
+                  "उनमें"
+                ],
+                [
+                  29,
+                  29,
+                  "हमेशा"
+                ],
+                [
+                  30,
+                  30,
+                  "यक़ीनन"
+                ],
+                [
+                  31,
+                  31,
+                  "अच्छी दी है"
+                ],
+                [
+                  32,
+                  32,
+                  "अल्लाह ने"
+                ],
+                [
+                  33,
+                  33,
+                  "उसे"
+                ],
+                [
+                  34,
+                  34,
+                  "रोज़ी"
+                ]
+              ],
+              "hindi": [
+                [
+                  16,
+                  "और जो "
+                ],
+                [
+                  18,
+                  "अल्लाह पर "
+                ],
+                [
+                  17,
+                  "ईमान लाए "
+                ],
+                [
+                  19,
+                  "और "
+                ],
+                [
+                  20,
+                  "नेक काम "
+                ],
+                [
+                  19,
+                  "करे, "
+                ],
+                [
+                  21,
+                  "अल्लाह उसे "
+                ],
+                [
+                  22,
+                  "ऐसी जन्नतों में "
+                ],
+                [
+                  21,
+                  "दाख़िल करेगा "
+                ],
+                [
+                  25,
+                  "जिनके नीचे "
+                ],
+                [
+                  24,
+                  "से "
+                ],
+                [
+                  26,
+                  "नहरें "
+                ],
+                [
+                  23,
+                  "बहती हैं। "
+                ],
+                [
+                  27,
+                  "वे "
+                ],
+                [
+                  28,
+                  "उनमें "
+                ],
+                [
+                  29,
+                  "हमेशा ",
+                  [
+                    27
+                  ]
+                ],
+                [
+                  27,
+                  "रहेंगे। "
+                ],
+                [
+                  30,
+                  "यक़ीनन "
+                ],
+                [
+                  32,
+                  "अल्लाह ने "
+                ],
+                [
+                  33,
+                  "उसे "
+                ],
+                [
+                  31,
+                  "अच्छी "
+                ],
+                [
+                  34,
+                  "रोज़ी "
+                ],
+                [
+                  31,
+                  "दी है।"
+                ]
+              ],
+              "clauseHindi": "और जो अल्लाह पर ईमान लाए और नेक काम करे, अल्लाह उसे ऐसी जन्नतों में दाख़िल करेगा जिनके नीचे से नहरें बहती हैं। वे उनमें हमेशा रहेंगे। यक़ीनन अल्लाह ने उसे अच्छी रोज़ी दी है।"
+            }
+          ],
+          "after": [
+            {
+              "startWord": 1,
+              "endWord": 15,
+              "connector": null,
+              "note": "पिछली आयत 65:10 की नसीहत का कथन यहाँ रसूल से जुड़ता है। वह साफ़ आयतें सुनाकर ईमान वालों को अँधेरों से रोशनी की ओर लाता है; आगे ईमान और नेक काम पर जन्नत का वादा है।",
+              "links": [
+                [
+                  1,
+                  1,
+                  "एक रसूल"
+                ],
+                [
+                  2,
+                  2,
+                  "जो पढ़कर सुनाता है"
+                ],
+                [
+                  3,
+                  3,
+                  "तुम्हें"
+                ],
+                [
+                  4,
+                  4,
+                  "आयतें"
+                ],
+                [
+                  5,
+                  5,
+                  "अल्लाह की"
+                ],
+                [
+                  6,
+                  6,
+                  "साफ़"
+                ],
+                [
+                  7,
+                  7,
+                  "ताकि निकाल लाए"
+                ],
+                [
+                  8,
+                  8,
+                  "जो लोग / जिन्होंने / उन्हें"
+                ],
+                [
+                  9,
+                  9,
+                  "ईमान लाए"
+                ],
+                [
+                  10,
+                  10,
+                  "और किए"
+                ],
+                [
+                  11,
+                  11,
+                  "नेक काम"
+                ],
+                [
+                  12,
+                  12,
+                  "से"
+                ],
+                [
+                  13,
+                  13,
+                  "अँधेरों"
+                ],
+                [
+                  14,
+                  14,
+                  "की ओर"
+                ],
+                [
+                  15,
+                  15,
+                  "रोशनी"
+                ]
+              ],
+              "hindi": [
+                [
+                  1,
+                  "एक रसूल, "
+                ],
+                [
+                  2,
+                  "जो "
+                ],
+                [
+                  3,
+                  "तुम्हें "
+                ],
+                [
+                  5,
+                  "अल्लाह की "
+                ],
+                [
+                  6,
+                  "साफ़ "
+                ],
+                [
+                  4,
+                  "आयतें "
+                ],
+                [
+                  2,
+                  "पढ़कर सुनाता है, "
+                ],
+                [
+                  7,
+                  "ताकि "
+                ],
+                [
+                  8,
+                  "जो लोग "
+                ],
+                [
+                  9,
+                  "ईमान लाए "
+                ],
+                [
+                  10,
+                  "और "
+                ],
+                [
+                  8,
+                  "जिन्होंने "
+                ],
+                [
+                  11,
+                  "नेक काम "
+                ],
+                [
+                  10,
+                  "किए, "
+                ],
+                [
+                  8,
+                  "उन्हें "
+                ],
+                [
+                  13,
+                  "अँधेरों "
+                ],
+                [
+                  12,
+                  "से "
+                ],
+                [
+                  15,
+                  "रोशनी "
+                ],
+                [
+                  14,
+                  "की ओर "
+                ],
+                [
+                  7,
+                  "निकाल लाए।"
+                ]
+              ],
+              "clauseHindi": "एक रसूल, जो तुम्हें अल्लाह की साफ़ आयतें पढ़कर सुनाता है, ताकि जो लोग ईमान लाए और जिन्होंने नेक काम किए, उन्हें अँधेरों से रोशनी की ओर निकाल लाए।"
+            },
+            {
+              "startWord": 16,
+              "endWord": 34,
+              "connector": null,
+              "note": "पिछली आयत 65:10 की नसीहत का कथन यहाँ रसूल से जुड़ता है। वह साफ़ आयतें सुनाकर ईमान वालों को अँधेरों से रोशनी की ओर लाता है; आगे ईमान और नेक काम पर जन्नत का वादा है।",
+              "links": [
+                [
+                  16,
+                  16,
+                  "और जो"
+                ],
+                [
+                  17,
+                  17,
+                  "ईमान लाए"
+                ],
+                [
+                  18,
+                  18,
+                  "अल्लाह पर"
+                ],
+                [
+                  19,
+                  19,
+                  "और करे"
+                ],
+                [
+                  20,
+                  20,
+                  "नेक काम"
+                ],
+                [
+                  21,
+                  21,
+                  "अल्लाह उसे दाख़िल करेगा"
+                ],
+                [
+                  22,
+                  22,
+                  "ऐसी जन्नतों में"
+                ],
+                [
+                  23,
+                  23,
+                  "बहती हैं"
+                ],
+                [
+                  24,
+                  24,
+                  "से"
+                ],
+                [
+                  25,
+                  25,
+                  "जिनके नीचे"
+                ],
+                [
+                  26,
+                  26,
+                  "नहरें"
+                ],
+                [
+                  27,
+                  27,
+                  "वे हमेशा रहेंगे"
+                ],
+                [
+                  28,
+                  28,
+                  "उनमें"
+                ],
+                [
+                  29,
+                  29,
+                  "हमेशा"
+                ],
+                [
+                  30,
+                  30,
+                  "यक़ीनन"
+                ],
+                [
+                  31,
+                  31,
+                  "अच्छी दी है"
+                ],
+                [
+                  32,
+                  32,
+                  "अल्लाह ने"
+                ],
+                [
+                  33,
+                  33,
+                  "उसे"
+                ],
+                [
+                  34,
+                  34,
+                  "रोज़ी"
+                ]
+              ],
+              "hindi": [
+                [
+                  16,
+                  "और जो "
+                ],
+                [
+                  18,
+                  "अल्लाह पर "
+                ],
+                [
+                  17,
+                  "ईमान लाए "
+                ],
+                [
+                  19,
+                  "और "
+                ],
+                [
+                  20,
+                  "नेक काम "
+                ],
+                [
+                  19,
+                  "करे, "
+                ],
+                [
+                  21,
+                  "अल्लाह उसे "
+                ],
+                [
+                  22,
+                  "ऐसी जन्नतों में "
+                ],
+                [
+                  21,
+                  "दाख़िल करेगा "
+                ],
+                [
+                  25,
+                  "जिनके नीचे "
+                ],
+                [
+                  24,
+                  "से "
+                ],
+                [
+                  26,
+                  "नहरें "
+                ],
+                [
+                  23,
+                  "बहती हैं। "
+                ],
+                [
+                  27,
+                  "वे "
+                ],
+                [
+                  28,
+                  "उनमें "
+                ],
+                [
+                  29,
+                  "हमेशा ",
+                  [
+                    27
+                  ]
+                ],
+                [
+                  27,
+                  "रहेंगे। "
+                ],
+                [
+                  30,
+                  "यक़ीनन "
+                ],
+                [
+                  32,
+                  "अल्लाह ने "
+                ],
+                [
+                  33,
+                  "उसे "
+                ],
+                [
+                  31,
+                  "अच्छी "
+                ],
+                [
+                  34,
+                  "रोज़ी "
+                ],
+                [
+                  31,
+                  "दी है।"
+                ]
+              ],
+              "clauseHindi": "और जो अल्लाह पर ईमान लाए और नेक काम करे, अल्लाह उसे ऐसी जन्नतों में दाख़िल करेगा जिनके नीचे से नहरें बहती हैं। वे उनमें हमेशा रहेंगे। यक़ीनन अल्लाह ने उसे अच्छी रोज़ी दी है।"
+            }
+          ]
+        },
+        {
+          "path": "/fullAyahEasy",
+          "before": "एक रसूल, जो तुम्हें अल्लाह की साफ़ आयतें पढ़कर सुनाता है, ताकि जो लोग ईमान लाए और जिन्होंने नेक काम किए, अँधेरों से रोशनी की ओर उन्हें निकाल लाए। और जो अल्लाह पर ईमान लाए और नेक काम करे, अल्लाह उसे ऐसी जन्नतों में दाख़िल करेगा जिनके नीचे से नहरें बहती हैं। वे उनमें हमेशा रहेंगे। यक़ीनन अल्लाह ने उसे अच्छी रोज़ी दी है।",
+          "after": "एक रसूल, जो तुम्हें अल्लाह की साफ़ आयतें पढ़कर सुनाता है, ताकि जो लोग ईमान लाए और जिन्होंने नेक काम किए, उन्हें अँधेरों से रोशनी की ओर निकाल लाए। और जो अल्लाह पर ईमान लाए और नेक काम करे, अल्लाह उसे ऐसी जन्नतों में दाख़िल करेगा जिनके नीचे से नहरें बहती हैं। वे उनमें हमेशा रहेंगे। यक़ीनन अल्लाह ने उसे अच्छी रोज़ी दी है।"
+        }
+      ],
+      "effectiveWordCardChanges": []
+    },
+    {
+      "ref": "66:3",
+      "classification": "readability-and-card-note-clarity",
+      "reason": "Readability: place existing honorific subject/object pronouns ahead of complements without changing their source targets.",
+      "beforeParagraph": "और जब नबी ने अपनी बीवियों में से एक को कोई बात राज़ में बताई, फिर जब उसने वह बात आगे बता दी और अल्लाह ने उस बात की उन्हें ख़बर दे दी, तो उसका कुछ हिस्सा उन्होंने जता दिया और कुछ का ज़िक्र छोड़ दिया। फिर जब वह बात उन्होंने उसे बताई, तो उसने कहा, “यह आपको किसने बताया?” उन्होंने कहा, “सब जानने वाले, पूरी ख़बर रखने वाले ने मुझे बताया।”",
+      "afterParagraph": "और जब नबी ने अपनी बीवियों में से एक को कोई बात राज़ में बताई, फिर जब उसने वह बात आगे बता दी और अल्लाह ने उन्हें उस बात की ख़बर दे दी, तो उन्होंने उसका कुछ हिस्सा जता दिया और कुछ का ज़िक्र छोड़ दिया। फिर जब उन्होंने उसे वह बात बताई, तो उसने कहा, “यह आपको किसने बताया?” उन्होंने कहा, “सब जानने वाले, पूरी ख़बर रखने वाले ने मुझे बताया।”",
+      "fieldChanges": [
+        {
+          "path": "/clauses",
+          "before": [
+            {
+              "startWord": 1,
+              "endWord": 18,
+              "connector": null,
+              "note": "नबी की बताई राज़ की बात आगे पहुँचाई गई; अल्लाह ने उन्हें उसकी ख़बर दे दी।",
+              "links": [
+                [
+                  1,
+                  1,
+                  "और जब"
+                ],
+                [
+                  2,
+                  2,
+                  "राज़ में बताई"
+                ],
+                [
+                  3,
+                  3,
+                  "नबी ने"
+                ],
+                [
+                  4,
+                  4,
+                  "को"
+                ],
+                [
+                  5,
+                  5,
+                  "में से एक"
+                ],
+                [
+                  6,
+                  6,
+                  "अपनी बीवियों"
+                ],
+                [
+                  7,
+                  7,
+                  "कोई बात"
+                ],
+                [
+                  8,
+                  8,
+                  "फिर जब"
+                ],
+                [
+                  9,
+                  9,
+                  "उसने आगे बता दी"
+                ],
+                [
+                  10,
+                  10,
+                  "वह बात"
+                ],
+                [
+                  11,
+                  11,
+                  "और उन्हें ख़बर दे दी"
+                ],
+                [
+                  12,
+                  12,
+                  "अल्लाह ने"
+                ],
+                [
+                  13,
+                  13,
+                  "उस बात की"
+                ],
+                [
+                  14,
+                  14,
+                  "तो उन्होंने जता दिया"
+                ],
+                [
+                  15,
+                  15,
+                  "उसका कुछ हिस्सा"
+                ],
+                [
+                  16,
+                  16,
+                  "और उन्होंने ज़िक्र छोड़ दिया"
+                ],
+                [
+                  17,
+                  17,
+                  "का"
+                ],
+                [
+                  18,
+                  18,
+                  "कुछ"
+                ]
+              ],
+              "hindi": [
+                [
+                  1,
+                  "और जब "
+                ],
+                [
+                  3,
+                  "नबी ने "
+                ],
+                [
+                  6,
+                  "अपनी बीवियों "
+                ],
+                [
+                  5,
+                  "में से एक "
+                ],
+                [
+                  4,
+                  "को "
+                ],
+                [
+                  7,
+                  "कोई बात "
+                ],
+                [
+                  2,
+                  "राज़ में बताई, "
+                ],
+                [
+                  8,
+                  "फिर जब "
+                ],
+                [
+                  9,
+                  "उसने "
+                ],
+                [
+                  10,
+                  "वह बात "
+                ],
+                [
+                  9,
+                  "आगे बता दी "
+                ],
+                [
+                  11,
+                  "और "
+                ],
+                [
+                  12,
+                  "अल्लाह ने "
+                ],
+                [
+                  13,
+                  "उस बात की "
+                ],
+                [
+                  11,
+                  "उन्हें ख़बर दे दी, "
+                ],
+                [
+                  14,
+                  "तो "
+                ],
+                [
+                  15,
+                  "उसका कुछ हिस्सा "
+                ],
+                [
+                  14,
+                  "उन्होंने ",
+                  [
+                    16
+                  ]
+                ],
+                [
+                  14,
+                  "जता दिया "
+                ],
+                [
+                  16,
+                  "और "
+                ],
+                [
+                  18,
+                  "कुछ "
+                ],
+                [
+                  17,
+                  "का "
+                ],
+                [
+                  16,
+                  "ज़िक्र छोड़ दिया।"
+                ]
+              ],
+              "clauseHindi": "और जब नबी ने अपनी बीवियों में से एक को कोई बात राज़ में बताई, फिर जब उसने वह बात आगे बता दी और अल्लाह ने उस बात की उन्हें ख़बर दे दी, तो उसका कुछ हिस्सा उन्होंने जता दिया और कुछ का ज़िक्र छोड़ दिया।"
+            },
+            {
+              "startWord": 19,
+              "endWord": 29,
+              "connector": null,
+              "note": "नबी की बताई राज़ की बात आगे पहुँचाई गई; अल्लाह ने उन्हें उसकी ख़बर दे दी।",
+              "links": [
+                [
+                  19,
+                  19,
+                  "फिर जब"
+                ],
+                [
+                  20,
+                  20,
+                  "उन्होंने उसे बताई"
+                ],
+                [
+                  21,
+                  21,
+                  "वह बात"
+                ],
+                [
+                  22,
+                  22,
+                  "तो उसने कहा"
+                ],
+                [
+                  23,
+                  23,
+                  "किसने"
+                ],
+                [
+                  24,
+                  24,
+                  "आपको बताया"
+                ],
+                [
+                  25,
+                  25,
+                  "यह"
+                ],
+                [
+                  26,
+                  26,
+                  "उन्होंने कहा"
+                ],
+                [
+                  27,
+                  27,
+                  "मुझे बताया"
+                ],
+                [
+                  28,
+                  28,
+                  "सब जानने वाले ने"
+                ],
+                [
+                  29,
+                  29,
+                  "पूरी ख़बर रखने वाले ने"
+                ]
+              ],
+              "hindi": [
+                [
+                  19,
+                  "फिर जब "
+                ],
+                [
+                  21,
+                  "वह बात "
+                ],
+                [
+                  20,
+                  "उन्होंने उसे बताई, "
+                ],
+                [
+                  22,
+                  "तो उसने कहा, “"
+                ],
+                [
+                  25,
+                  "यह "
+                ],
+                [
+                  24,
+                  "आपको "
+                ],
+                [
+                  23,
+                  "किसने "
+                ],
+                [
+                  24,
+                  "बताया?” "
+                ],
+                [
+                  26,
+                  "उन्होंने कहा, “"
+                ],
+                [
+                  28,
+                  "सब जानने वाले, "
+                ],
+                [
+                  29,
+                  "पूरी ख़बर रखने वाले "
+                ],
+                [
+                  29,
+                  "ने ",
+                  [
+                    28
+                  ]
+                ],
+                [
+                  27,
+                  "मुझे बताया।”"
+                ]
+              ],
+              "clauseHindi": "फिर जब वह बात उन्होंने उसे बताई, तो उसने कहा, “यह आपको किसने बताया?” उन्होंने कहा, “सब जानने वाले, पूरी ख़बर रखने वाले ने मुझे बताया।”"
+            }
+          ],
+          "after": [
+            {
+              "startWord": 1,
+              "endWord": 18,
+              "connector": null,
+              "note": "नबी की बताई राज़ की बात आगे पहुँचाई गई; अल्लाह ने उन्हें उसकी ख़बर दे दी।",
+              "links": [
+                [
+                  1,
+                  1,
+                  "और जब"
+                ],
+                [
+                  2,
+                  2,
+                  "राज़ में बताई"
+                ],
+                [
+                  3,
+                  3,
+                  "नबी ने"
+                ],
+                [
+                  4,
+                  4,
+                  "को"
+                ],
+                [
+                  5,
+                  5,
+                  "में से एक"
+                ],
+                [
+                  6,
+                  6,
+                  "अपनी बीवियों"
+                ],
+                [
+                  7,
+                  7,
+                  "कोई बात"
+                ],
+                [
+                  8,
+                  8,
+                  "फिर जब"
+                ],
+                [
+                  9,
+                  9,
+                  "उसने आगे बता दी"
+                ],
+                [
+                  10,
+                  10,
+                  "वह बात"
+                ],
+                [
+                  11,
+                  11,
+                  "और उन्हें ख़बर दे दी"
+                ],
+                [
+                  12,
+                  12,
+                  "अल्लाह ने"
+                ],
+                [
+                  13,
+                  13,
+                  "उस बात की"
+                ],
+                [
+                  14,
+                  14,
+                  "तो उन्होंने जता दिया"
+                ],
+                [
+                  15,
+                  15,
+                  "उसका कुछ हिस्सा"
+                ],
+                [
+                  16,
+                  16,
+                  "और उन्होंने ज़िक्र छोड़ दिया"
+                ],
+                [
+                  17,
+                  17,
+                  "का"
+                ],
+                [
+                  18,
+                  18,
+                  "कुछ"
+                ]
+              ],
+              "hindi": [
+                [
+                  1,
+                  "और जब "
+                ],
+                [
+                  3,
+                  "नबी ने "
+                ],
+                [
+                  6,
+                  "अपनी बीवियों "
+                ],
+                [
+                  5,
+                  "में से एक "
+                ],
+                [
+                  4,
+                  "को "
+                ],
+                [
+                  7,
+                  "कोई बात "
+                ],
+                [
+                  2,
+                  "राज़ में बताई, "
+                ],
+                [
+                  8,
+                  "फिर जब "
+                ],
+                [
+                  9,
+                  "उसने "
+                ],
+                [
+                  10,
+                  "वह बात "
+                ],
+                [
+                  9,
+                  "आगे बता दी "
+                ],
+                [
+                  11,
+                  "और "
+                ],
+                [
+                  12,
+                  "अल्लाह ने "
+                ],
+                [
+                  11,
+                  "उन्हें "
+                ],
+                [
+                  13,
+                  "उस बात की "
+                ],
+                [
+                  11,
+                  "ख़बर दे दी, "
+                ],
+                [
+                  14,
+                  "तो "
+                ],
+                [
+                  14,
+                  "उन्होंने ",
+                  [
+                    16
+                  ]
+                ],
+                [
+                  15,
+                  "उसका कुछ हिस्सा "
+                ],
+                [
+                  14,
+                  "जता दिया "
+                ],
+                [
+                  16,
+                  "और "
+                ],
+                [
+                  18,
+                  "कुछ "
+                ],
+                [
+                  17,
+                  "का "
+                ],
+                [
+                  16,
+                  "ज़िक्र छोड़ दिया।"
+                ]
+              ],
+              "clauseHindi": "और जब नबी ने अपनी बीवियों में से एक को कोई बात राज़ में बताई, फिर जब उसने वह बात आगे बता दी और अल्लाह ने उन्हें उस बात की ख़बर दे दी, तो उन्होंने उसका कुछ हिस्सा जता दिया और कुछ का ज़िक्र छोड़ दिया।"
+            },
+            {
+              "startWord": 19,
+              "endWord": 29,
+              "connector": null,
+              "note": "नबी की बताई राज़ की बात आगे पहुँचाई गई; अल्लाह ने उन्हें उसकी ख़बर दे दी।",
+              "links": [
+                [
+                  19,
+                  19,
+                  "फिर जब"
+                ],
+                [
+                  20,
+                  20,
+                  "उन्होंने उसे बताई"
+                ],
+                [
+                  21,
+                  21,
+                  "वह बात"
+                ],
+                [
+                  22,
+                  22,
+                  "तो उसने कहा"
+                ],
+                [
+                  23,
+                  23,
+                  "किसने"
+                ],
+                [
+                  24,
+                  24,
+                  "आपको बताया"
+                ],
+                [
+                  25,
+                  25,
+                  "यह"
+                ],
+                [
+                  26,
+                  26,
+                  "उन्होंने कहा"
+                ],
+                [
+                  27,
+                  27,
+                  "मुझे बताया"
+                ],
+                [
+                  28,
+                  28,
+                  "सब जानने वाले ने"
+                ],
+                [
+                  29,
+                  29,
+                  "पूरी ख़बर रखने वाले ने"
+                ]
+              ],
+              "hindi": [
+                [
+                  19,
+                  "फिर जब "
+                ],
+                [
+                  20,
+                  "उन्होंने उसे "
+                ],
+                [
+                  21,
+                  "वह बात "
+                ],
+                [
+                  20,
+                  "बताई, "
+                ],
+                [
+                  22,
+                  "तो उसने कहा, “"
+                ],
+                [
+                  25,
+                  "यह "
+                ],
+                [
+                  24,
+                  "आपको "
+                ],
+                [
+                  23,
+                  "किसने "
+                ],
+                [
+                  24,
+                  "बताया?” "
+                ],
+                [
+                  26,
+                  "उन्होंने कहा, “"
+                ],
+                [
+                  28,
+                  "सब जानने वाले, "
+                ],
+                [
+                  29,
+                  "पूरी ख़बर रखने वाले "
+                ],
+                [
+                  29,
+                  "ने ",
+                  [
+                    28
+                  ]
+                ],
+                [
+                  27,
+                  "मुझे बताया।”"
+                ]
+              ],
+              "clauseHindi": "फिर जब उन्होंने उसे वह बात बताई, तो उसने कहा, “यह आपको किसने बताया?” उन्होंने कहा, “सब जानने वाले, पूरी ख़बर रखने वाले ने मुझे बताया।”"
+            }
+          ]
+        },
+        {
+          "path": "/fullAyahEasy",
+          "before": "और जब नबी ने अपनी बीवियों में से एक को कोई बात राज़ में बताई, फिर जब उसने वह बात आगे बता दी और अल्लाह ने उस बात की उन्हें ख़बर दे दी, तो उसका कुछ हिस्सा उन्होंने जता दिया और कुछ का ज़िक्र छोड़ दिया। फिर जब वह बात उन्होंने उसे बताई, तो उसने कहा, “यह आपको किसने बताया?” उन्होंने कहा, “सब जानने वाले, पूरी ख़बर रखने वाले ने मुझे बताया।”",
+          "after": "और जब नबी ने अपनी बीवियों में से एक को कोई बात राज़ में बताई, फिर जब उसने वह बात आगे बता दी और अल्लाह ने उन्हें उस बात की ख़बर दे दी, तो उन्होंने उसका कुछ हिस्सा जता दिया और कुछ का ज़िक्र छोड़ दिया। फिर जब उन्होंने उसे वह बात बताई, तो उसने कहा, “यह आपको किसने बताया?” उन्होंने कहा, “सब जानने वाले, पूरी ख़बर रखने वाले ने मुझे बताया।”"
+        }
+      ],
+      "effectiveWordCardChanges": []
+    },
+    {
+      "ref": "66:6",
+      "classification": "readability-and-card-note-clarity",
+      "reason": "Teacher-note accuracy: explain the actual plural copula हैं, not है.",
+      "beforeParagraph": "ऐ ईमान लाने वालो! अपने आपको और अपने घरवालों को ऐसी आग से बचाओ जिसका ईंधन इंसान और पत्थर हैं। उस पर सख़्त मिज़ाज, ताक़तवर फ़रिश्ते हैं। अल्लाह जो उन्हें हुक्म देता है, वे उसमें नाफ़रमानी नहीं करते और जो हुक्म उन्हें मिलता है, वही करते हैं।",
+      "afterParagraph": "ऐ ईमान लाने वालो! अपने आपको और अपने घरवालों को ऐसी आग से बचाओ जिसका ईंधन इंसान और पत्थर हैं। उस पर सख़्त मिज़ाज, ताक़तवर फ़रिश्ते हैं। अल्लाह जो उन्हें हुक्म देता है, वे उसमें नाफ़रमानी नहीं करते और जो हुक्म उन्हें मिलता है, वही करते हैं।",
+      "fieldChanges": [
+        {
+          "path": "/wordMeanings/12/teacherNote",
+          "before": "यह उस आग पर तैनात होने वाले फ़रिश्ते हैं। उस पर होने का है पहले अलैहा से जुड़ता है।",
+          "after": "यह उस आग पर तैनात होने वाले फ़रिश्ते हैं। हिंदी का हैं पहले अलैहा के उस पर होने वाले कथन को पूरा करता है।"
+        }
+      ],
+      "effectiveWordCardChanges": [
+        {
+          "wordId": "w12",
+          "arabic": "مَلَٰٓئِكَةٌ",
+          "before": {
+            "baseMeaning": "फ़रिश्ते",
+            "contextMeaning": "फ़रिश्ते",
+            "teacherNote": "यह उस आग पर तैनात होने वाले फ़रिश्ते हैं। उस पर होने का है पहले अलैहा से जुड़ता है।"
+          },
+          "after": {
+            "baseMeaning": "फ़रिश्ते",
+            "contextMeaning": "फ़रिश्ते",
+            "teacherNote": "यह उस आग पर तैनात होने वाले फ़रिश्ते हैं। हिंदी का हैं पहले अलैहा के उस पर होने वाले कथन को पूरा करता है।"
+          }
+        }
+      ]
+    },
+    {
+      "ref": "66:12",
+      "classification": "readability-and-card-note-clarity",
+      "reason": "Readability: place existing actor उसने before its objects while preserving shared को and prior-ayah continuations.",
+      "beforeParagraph": "और इमरान की बेटी मरयम की मिसाल दी, जिसने अपनी शर्मगाह की हिफ़ाज़त की। तो हमने उसमें अपनी ओर से रूह फूँकी, और अपने रब की बातों और उसकी किताबों को उसने सच माना, और वह हुक्म मानने वालों में से थी।",
+      "afterParagraph": "और इमरान की बेटी मरयम की मिसाल दी, जिसने अपनी शर्मगाह की हिफ़ाज़त की। तो हमने उसमें अपनी ओर से रूह फूँकी, और उसने अपने रब की बातों और उसकी किताबों को सच माना, और वह हुक्म मानने वालों में से थी।",
+      "fieldChanges": [
+        {
+          "path": "/clauses",
+          "before": [
+            {
+              "startWord": 1,
+              "endWord": 17,
+              "connector": null,
+              "note": "यह पिछली आयत 66:11 की मिसालों का सिलसिला है। मरयम की मिसाल भी दी गई, जिन्होंने अपनी पाकदामनी की हिफ़ाज़त की और अपने रब की बातों और किताबों को सच माना।",
+              "links": [
+                [
+                  1,
+                  1,
+                  "और मरयम की"
+                ],
+                [
+                  2,
+                  2,
+                  "बेटी"
+                ],
+                [
+                  3,
+                  3,
+                  "इमरान की"
+                ],
+                [
+                  4,
+                  4,
+                  "जिसने"
+                ],
+                [
+                  5,
+                  5,
+                  "हिफ़ाज़त की"
+                ],
+                [
+                  6,
+                  6,
+                  "अपनी शर्मगाह की"
+                ],
+                [
+                  7,
+                  7,
+                  "तो हमने फूँकी"
+                ],
+                [
+                  8,
+                  8,
+                  "उसमें"
+                ],
+                [
+                  9,
+                  9,
+                  "ओर से"
+                ],
+                [
+                  10,
+                  10,
+                  "अपनी रूह"
+                ],
+                [
+                  11,
+                  11,
+                  "और उसने सच माना"
+                ],
+                [
+                  12,
+                  12,
+                  "बातों को"
+                ],
+                [
+                  13,
+                  13,
+                  "अपने रब की"
+                ],
+                [
+                  14,
+                  14,
+                  "और उसकी किताबों को"
+                ],
+                [
+                  15,
+                  15,
+                  "और वह थी"
+                ],
+                [
+                  16,
+                  16,
+                  "में से"
+                ],
+                [
+                  17,
+                  17,
+                  "हुक्म मानने वालों"
+                ]
+              ],
+              "hindi": [
+                [
+                  1,
+                  "और "
+                ],
+                [
+                  3,
+                  "इमरान की "
+                ],
+                [
+                  2,
+                  "बेटी "
+                ],
+                [
+                  1,
+                  "मरयम की "
+                ],
+                [
+                  0,
+                  "मिसाल ",
+                  "Q:66:11:W:3"
+                ],
+                [
+                  0,
+                  "दी, ",
+                  "Q:66:11:W:1"
+                ],
+                [
+                  4,
+                  "जिसने "
+                ],
+                [
+                  6,
+                  "अपनी शर्मगाह की "
+                ],
+                [
+                  5,
+                  "हिफ़ाज़त की। "
+                ],
+                [
+                  7,
+                  "तो हमने "
+                ],
+                [
+                  8,
+                  "उसमें "
+                ],
+                [
+                  10,
+                  "अपनी "
+                ],
+                [
+                  9,
+                  "ओर से "
+                ],
+                [
+                  10,
+                  "रूह "
+                ],
+                [
+                  7,
+                  "फूँकी, "
+                ],
+                [
+                  11,
+                  "और "
+                ],
+                [
+                  13,
+                  "अपने रब की "
+                ],
+                [
+                  12,
+                  "बातों "
+                ],
+                [
+                  14,
+                  "और उसकी किताबों "
+                ],
+                [
+                  12,
+                  "को ",
+                  [
+                    14
+                  ]
+                ],
+                [
+                  11,
+                  "उसने सच माना, "
+                ],
+                [
+                  15,
+                  "और वह "
+                ],
+                [
+                  17,
+                  "हुक्म मानने वालों "
+                ],
+                [
+                  16,
+                  "में से "
+                ],
+                [
+                  15,
+                  "थी।"
+                ]
+              ],
+              "clauseHindi": "और इमरान की बेटी मरयम की मिसाल दी, जिसने अपनी शर्मगाह की हिफ़ाज़त की। तो हमने उसमें अपनी ओर से रूह फूँकी, और अपने रब की बातों और उसकी किताबों को उसने सच माना, और वह हुक्म मानने वालों में से थी।"
+            }
+          ],
+          "after": [
+            {
+              "startWord": 1,
+              "endWord": 17,
+              "connector": null,
+              "note": "यह पिछली आयत 66:11 की मिसालों का सिलसिला है। मरयम की मिसाल भी दी गई, जिन्होंने अपनी पाकदामनी की हिफ़ाज़त की और अपने रब की बातों और किताबों को सच माना।",
+              "links": [
+                [
+                  1,
+                  1,
+                  "और मरयम की"
+                ],
+                [
+                  2,
+                  2,
+                  "बेटी"
+                ],
+                [
+                  3,
+                  3,
+                  "इमरान की"
+                ],
+                [
+                  4,
+                  4,
+                  "जिसने"
+                ],
+                [
+                  5,
+                  5,
+                  "हिफ़ाज़त की"
+                ],
+                [
+                  6,
+                  6,
+                  "अपनी शर्मगाह की"
+                ],
+                [
+                  7,
+                  7,
+                  "तो हमने फूँकी"
+                ],
+                [
+                  8,
+                  8,
+                  "उसमें"
+                ],
+                [
+                  9,
+                  9,
+                  "ओर से"
+                ],
+                [
+                  10,
+                  10,
+                  "अपनी रूह"
+                ],
+                [
+                  11,
+                  11,
+                  "और उसने सच माना"
+                ],
+                [
+                  12,
+                  12,
+                  "बातों को"
+                ],
+                [
+                  13,
+                  13,
+                  "अपने रब की"
+                ],
+                [
+                  14,
+                  14,
+                  "और उसकी किताबों को"
+                ],
+                [
+                  15,
+                  15,
+                  "और वह थी"
+                ],
+                [
+                  16,
+                  16,
+                  "में से"
+                ],
+                [
+                  17,
+                  17,
+                  "हुक्म मानने वालों"
+                ]
+              ],
+              "hindi": [
+                [
+                  1,
+                  "और "
+                ],
+                [
+                  3,
+                  "इमरान की "
+                ],
+                [
+                  2,
+                  "बेटी "
+                ],
+                [
+                  1,
+                  "मरयम की "
+                ],
+                [
+                  0,
+                  "मिसाल ",
+                  "Q:66:11:W:3"
+                ],
+                [
+                  0,
+                  "दी, ",
+                  "Q:66:11:W:1"
+                ],
+                [
+                  4,
+                  "जिसने "
+                ],
+                [
+                  6,
+                  "अपनी शर्मगाह की "
+                ],
+                [
+                  5,
+                  "हिफ़ाज़त की। "
+                ],
+                [
+                  7,
+                  "तो हमने "
+                ],
+                [
+                  8,
+                  "उसमें "
+                ],
+                [
+                  10,
+                  "अपनी "
+                ],
+                [
+                  9,
+                  "ओर से "
+                ],
+                [
+                  10,
+                  "रूह "
+                ],
+                [
+                  7,
+                  "फूँकी, "
+                ],
+                [
+                  11,
+                  "और उसने "
+                ],
+                [
+                  13,
+                  "अपने रब की "
+                ],
+                [
+                  12,
+                  "बातों "
+                ],
+                [
+                  14,
+                  "और उसकी किताबों "
+                ],
+                [
+                  12,
+                  "को ",
+                  [
+                    14
+                  ]
+                ],
+                [
+                  11,
+                  "सच माना, "
+                ],
+                [
+                  15,
+                  "और वह "
+                ],
+                [
+                  17,
+                  "हुक्म मानने वालों "
+                ],
+                [
+                  16,
+                  "में से "
+                ],
+                [
+                  15,
+                  "थी।"
+                ]
+              ],
+              "clauseHindi": "और इमरान की बेटी मरयम की मिसाल दी, जिसने अपनी शर्मगाह की हिफ़ाज़त की। तो हमने उसमें अपनी ओर से रूह फूँकी, और उसने अपने रब की बातों और उसकी किताबों को सच माना, और वह हुक्म मानने वालों में से थी।"
+            }
+          ]
+        },
+        {
+          "path": "/fullAyahEasy",
+          "before": "और इमरान की बेटी मरयम की मिसाल दी, जिसने अपनी शर्मगाह की हिफ़ाज़त की। तो हमने उसमें अपनी ओर से रूह फूँकी, और अपने रब की बातों और उसकी किताबों को उसने सच माना, और वह हुक्म मानने वालों में से थी।",
+          "after": "और इमरान की बेटी मरयम की मिसाल दी, जिसने अपनी शर्मगाह की हिफ़ाज़त की। तो हमने उसमें अपनी ओर से रूह फूँकी, और उसने अपने रब की बातों और उसकी किताबों को सच माना, और वह हुक्म मानने वालों में से थी।"
+        }
+      ],
+      "effectiveWordCardChanges": []
+    }
+  ],
+  "localValidation": {
+    "method": "check_row on all source/refined/export rows for 65 and 66, using canonical_words and enrich/refine/expanded in memory",
+    "status": "passed",
+    "runtimeClauseBoundariesUnchanged": true,
+    "newHindiTarget": {
+      "ref": "65:7",
+      "text": "वह",
+      "anchor": "गुंजाइश है, वह अपनी",
+      "primaryWord": 2,
+      "sharedWords": [],
+      "reason": "Resumes the explicit nominative ذو subject. The imperative verb is a separate word."
+    }
+  },
+  "integrationNotes": [
+    "Generated assets and manifests intentionally left to root integration.",
+    "Existing accepted Para28 full-text/card/reading-hash expectations need explicit versioned reconciliation for these bounded changes.",
+    "Separate independent cross-review requested by root."
+  ],
+  "peerFollowup": {
+    "reviewer": "review_61_64",
+    "ref": "65:5",
+    "accepted": true,
+    "decision": "Root and primary reviewer accepted explicit contextual divine actor. Owner applied it; independent reviewer reread final65:5 and accepted. See peer-65-66-by-61-64.json."
+  },
+  "independentExpectedSelections": [
+    {
+      "ref": "65:5",
+      "word": 4,
+      "hindiParts": [
+        "उसने इसे",
+        "उतारा है"
+      ],
+      "excludes": [
+        "तुम्हारी ओर"
+      ],
+      "reason": "Pronoun/object and verb remain the single Arabic anzalahu word after splitting the Hindi span."
+    },
+    {
+      "ref": "65:5",
+      "word": 9,
+      "hindiParts": [
+        "अल्लाह",
+        "दूर कर देगा"
+      ],
+      "reason": "Named contextual actor is shared with w12; only the second named Allah after डरे belongs here."
+    },
+    {
+      "ref": "65:5",
+      "fragment": "अल्लाह",
+      "anchor": "डरे, अल्लाह उसकी",
+      "reversePrimary": 9,
+      "forwardOwners": [
+        9,
+        12
+      ]
+    },
+    {
+      "ref": "65:7",
+      "word": 2,
+      "hindiParts": [
+        "जिसके पास",
+        "है",
+        "वह"
+      ],
+      "excludes": [
+        "गुंजाइश",
+        "खर्च करे"
+      ],
+      "reason": "The explicit dhu subject includes its Hindi correlative resumption."
+    },
+    {
+      "ref": "65:7",
+      "fragment": "वह",
+      "anchor": "गुंजाइश है, वह अपनी",
+      "reversePrimary": 2,
+      "forwardOwners": [
+        2
+      ]
+    },
+    {
+      "ref": "65:7",
+      "fragment": "वह",
+      "anchor": "उसी में से वह खर्च",
+      "reversePrimary": 6,
+      "forwardOwners": [
+        6,
+        10
+      ],
+      "reason": "The second वह resumes the conditional man and the following verb; it must not be confused with the new first वह."
+    },
+    {
+      "ref": "65:7",
+      "word": 11,
+      "hindiParts": [
+        "जो",
+        "उसी में से"
+      ],
+      "excludes": [
+        "अल्लाह ने",
+        "उसे दिया है"
+      ],
+      "reason": "Mimma is from what; separate giving clause stays independent."
+    },
+    {
+      "ref": "65:11",
+      "word": 8,
+      "hindiParts": [
+        "जो लोग",
+        "जिन्होंने",
+        "उन्हें"
+      ],
+      "excludes": [
+        "अँधेरों",
+        "से",
+        "रोशनी",
+        "की ओर"
+      ]
+    },
+    {
+      "ref": "66:3",
+      "word": 11,
+      "hindiParts": [
+        "और",
+        "उन्हें",
+        "ख़बर दे दी"
+      ],
+      "excludes": [
+        "अल्लाह ने",
+        "उस बात की"
+      ]
+    },
+    {
+      "ref": "66:3",
+      "fragment": "उन्होंने",
+      "anchor": "तो उन्होंने उसका कुछ",
+      "reversePrimary": 14,
+      "forwardOwners": [
+        14,
+        16
+      ]
+    },
+    {
+      "ref": "66:12",
+      "word": 11,
+      "hindiParts": [
+        "और उसने",
+        "सच माना"
+      ],
+      "excludes": [
+        "अपने रब की",
+        "बातों",
+        "और उसकी किताबों",
+        "को"
+      ]
+    }
+  ]
+}

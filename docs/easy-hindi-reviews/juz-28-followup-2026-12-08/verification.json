@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-08",
+  "baselineCommit": "a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e",
+  "edition": "1.3.67",
+  "results": [
+    {
+      "command": "python3 tools/build_content.py",
+      "result": "passed",
+      "detail": "Pinned canonical Quran, five archived translations and complete easy-Hindi layer rebuilt offline; no tracked assets outside easy-hindi changed."
+    },
+    {
+      "command": "python3 tools/validate_easy_hindi.py",
+      "result": "passed",
+      "authoredAyahs": 6229,
+      "missingAyahs": 0,
+      "pendingClauses": 0
+    },
+    {
+      "command": "python3 tools/test_easy_hindi_validation.py",
+      "result": "passed",
+      "tests": 110,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py",
+      "result": "passed",
+      "ayahs": 137,
+      "bodyWords": 2618,
+      "retainedCases": {
+        "literal": 934,
+        "reverse": 835,
+        "note": 530
+      }
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_review_gate.py",
+      "result": "passed",
+      "testMethods": 4,
+      "detail": "Includes independent negative swaps of both62:3continuation targets."
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_preserve_main.py",
+      "result": "passed",
+      "testMethods": 22
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-28-followup-2026-12-08/verify_review.py",
+      "result": "passed",
+      "cases": {
+        "literal": 27,
+        "reverse": 28,
+        "note": 20
+      }
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-28-followup-2026-12-08/test_review_gate.py",
+      "result": "passed",
+      "testMethods": 4,
+      "sharedOmissionSubcases": 3
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/verify_review.py",
+      "result": "passed"
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/verify.py --current",
+      "result": "passed"
+    },
+    {
+      "command": "15 focused native reader methods",
+      "result": "passed",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "receipt": "native-results.json",
+      "testedInputsUnchanged": true
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "localEnvironmentLimitation": {
+    "command": "python3 tools/check.py",
+    "result": "blocked by incomplete host JDK",
+    "detail": "Installed javac21 has no supported --release targets (ct.sym absent), so compiling --release17 failed. This did not affect the Maven native harness. Complete-JDK core/build/lint checks remain required in GitHub CI; no production check was weakened."
+  },
+  "publicationPolicy": "Full207-method native suite and repository CI/build/lint must pass on the PR head before merge. Local selected-suite results do not claim the full207-method run.",
+  "physicalDeviceTestPerformed": false,
+  "humanScholarReviewPerformed": false
+}

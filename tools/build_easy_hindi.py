@@ -157,7 +157,7 @@ def main():
     canonical = canonical_words(ROOT)
     staged = []
     manifest = {
-        'schema': 1, 'editionId': 'aaris_easy_hindi', 'version': '1.3.67',
+        'schema': 1, 'editionId': 'aaris_easy_hindi', 'version': '1.3.68',
         'title': 'आसान हिंदी · Aaris', 'language': 'hi', 'ayahCount': AYAH_COUNT,
         'newAyahCount': AUTHORED_AYAH_COUNT, 'surahRange': [SURAHS[0], SURAHS[-1]],
         'reviewStatus': 'AI_AUTHORED_SOURCE_COMPARED; BASELINE_INDEPENDENT_AI_REVIEW_COMPLETED; JUZ_10_20_PARALLEL_SOURCE_REVIEW_COMPLETED; JUZ_01_10_WORD_NOTE_FIXES_INDEPENDENT_AI_REVIEW_COMPLETED; JUZ_20_30_FULL_WORD_AND_NOTE_REVIEW_COMPLETED; JUZ_10_20_FULL_SINGLE_AGENT_WORD_TAP_REVIEW_COMPLETED; JUZ_01_FULL_SINGLE_AGENT_WORD_TAP_REVIEW_COMPLETED; JUZ_03_PARALLEL_SOURCE_REVIEW_COMPLETED; JUZ_04_PARALLEL_SOURCE_REVIEW_COMPLETED; JUZ_05_PARALLEL_SOURCE_REVIEW_COMPLETED; JUZ_06_PARALLEL_SOURCE_REVIEW_COMPLETED; JUZ_07_FULL_SINGLE_AGENT_WORD_TAP_REVIEW_COMPLETED; JUZ_08_FULL_SINGLE_AGENT_WORD_TAP_REVIEW_COMPLETED; SURAH_31_FULL_WORD_TAP_REVIEW_COMPLETED; SURAH_32_FULL_WORD_TAP_REVIEW_COMPLETED; JUZ_13_14_FOCUSED_READER_REVIEW_COMPLETED; JUZ_15_16_FOCUSED_READER_REVIEW_COMPLETED; JUZ_17_20_FOCUSED_READER_REVIEW_COMPLETED; JUZ_25_26_FOCUSED_READER_REVIEW_COMPLETED; JUZ_27_28_FOCUSED_READER_REVIEW_COMPLETED; JUZ_29_30_FOCUSED_READER_REVIEW_COMPLETED; JUZ_01_02_THREE_FINAL_READS_AND_FULL_NATIVE_REGRESSIONS_COMPLETED; JUZ_03_04_FIVE_ITERATIVE_CONTENT_READS_AND_NATIVE_REGRESSIONS_COMPLETED; JUZ_05_FIVE_ITERATIVE_CONTENT_READS_AND_NATIVE_REGRESSIONS_COMPLETED; JUZ_05_TWO_COMPLETE_AI_READS_AND_INDEPENDENT_WORD_NOTE_RECHECK_COMPLETED; JUZ_05_VERSE_WORD_AND_TAP_REREVIEW_COMPLETED; JUZ_08_10_COMPLETE_WORD_NOTE_AND_ALIGNMENT_REVIEW_WITH_INDEPENDENT_CORRECTION_REVIEW_COMPLETED; JUZ_06_07_TWO_COMPLETE_AI_READS_AND_FINAL_CARD_DELTA_REREADS_COMPLETED; JUZ_08_10_FIVE_SEQUENTIAL_COMPLETE_TEAM_MANUAL_READ_FIX_LOOPS_COMPLETED; JUZ_05_10_TWO_INDEPENDENT_COMPLETE_MANUAL_READINGS_AND_ITERATIVE_CORRECTION_REREADS_COMPLETED; JUZ_04_TWO_INDEPENDENT_AI_WORD_LEVEL_READINGS_WITH_CHANGED_AYAH_REREADS_COMPLETED; JUZ_03_COMPLETE_ARABIC_HINDI_WORD_REVIEW_WITH_INDEPENDENT_CHANGE_CROSS_REVIEW_COMPLETED; JUZ_02_TWO_INDEPENDENT_AI_WORD_READINGS_WITH_CHANGED_ROW_REREADS_COMPLETED; JUZ_11_TWO_INDEPENDENT_AI_WORD_READINGS_WITH_CHANGED_ROW_REREADS_COMPLETED; JUZ_12_TWO_INDEPENDENT_AI_WORD_READINGS_WITH_CHANGED_ROW_REREADS_COMPLETED; JUZ_13_TWO_INDEPENDENT_AI_WORD_READINGS_WITH_CHANGED_ROW_REREADS_COMPLETED; JUZ_16_COMPLETE_ARABIC_HINDI_WORD_REVIEW_WITH_INDEPENDENT_CORRECTION_REVIEW_COMPLETED; JUZ_18_COMPLETE_ARABIC_HINDI_WORD_REVIEW_WITH_INDEPENDENT_CORRECTION_REVIEW_COMPLETED; JUZ_25_TWO_INDEPENDENT_ARABIC_HINDI_READINGS_COMPLETED; JUZ_16_TWO_REVIEWS_RECONCILED_WITH_PRECISE_SINGLE_WORD_TAPS; JUZ_24_TWO_INDEPENDENT_COMPLETE_WORD_READINGS_AND_CHANGED_ROW_CROSS_REVIEW_COMPLETED; JUZ_27_TWO_INDEPENDENT_COMPLETE_AI_WORD_READINGS_AND_CHANGED_ROW_CROSS_REVIEW_COMPLETED; JUZ_28_TWO_INDEPENDENT_ARABIC_HINDI_WORD_READINGS_WITH_EXACT_CONTINUATIONS; JUZ_29_TWO_COMPLETE_INDEPENDENT_READINGS_AND_PRECISE_WORD_LINK_REREVIEW; HUMAN_SCHOLAR_REVIEW_NOT_PERFORMED',
@@ -185,6 +185,21 @@ def main():
             'humanScholarReviewPerformed': False,
             'physicalDeviceTestPerformed': False,
             'report': 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/README.md',
+        },
+        'paraTwentyEightFollowupReview': {
+            'edition': '1.3.68', 'date': '2026-12-08',
+            'firstRef': '58:1', 'lastRef': '66:12',
+            'ayahCount': 137, 'wordCount': 2618, 'openingWordCount': 36,
+            'primaryCoverage': 'EVERY_ARABIC_WORD_HINDI_PARAGRAPH_CARD_NOTE_AND_CLAUSE',
+            'rootSecondCoverage': 'EVERY_ARABIC_WORD_HINDI_PARAGRAPH_CARD_MEANING_AND_TAP_OWNER; ALL_CHANGED_NOTES',
+            'readerWidthsPx': [360, 510], 'androidApi': 35,
+            'hindiLayouts': ['collapsed', 'expanded'],
+            'arabicWordLinksAreSingletons': True,
+            'previousAyahContinuationFragments': 5,
+            'documentedMainTextEllipses': ['66:4'],
+            'humanScholarReviewPerformed': False,
+            'physicalDeviceTestPerformed': False,
+            'report': 'docs/easy-hindi-reviews/juz-28-followup-2026-12-08/README.md',
         },
         'paraTwentyFourWordReview': {
             'edition': '1.3.64', 'date': '2026-12-08',
@@ -312,7 +327,7 @@ def main():
             'ayahCount': 227, 'wordCount': 2499, 'openingWordCount': 8,
             'readerWidthsPx': [360, 510], 'humanScholarlyReview': False,
         },
-        'latestAudit': {
+        'priorJuzTwentyNineLineReviewAudit': {
             'date': '2026-12-08', 'juzRange': [29, 29],
             'firstRef': '67:1', 'lastRef': '77:50', 'ayahCount': 431,
             'wordCount': 2661, 'openingWordCount': 44, 'changedAyahCount': 46,
@@ -327,6 +342,21 @@ def main():
             'fullNativeCiRequiredBeforeMerge': True,
             'humanScholarReviewPerformed': False, 'physicalDeviceTestPerformed': False,
             'report': 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/README.md',
+        },
+        'latestAudit': {
+            'date': '2026-12-08', 'juzRange': [28, 28],
+            'firstRef': '58:1', 'lastRef': '66:12', 'ayahCount': 137,
+            'wordCount': 2618, 'openingWordCount': 36,
+            'method': 'COMPLETE_PARA_28_FRESH_READ_WITH_INDEPENDENT_MAPPING_AND_CHANGED_NOTE_RECHECK',
+            'readingCoverage': 'PRIMARY_READERS_READ_ALL_WORDS_MEANINGS_NOTES_AND_LINKS; ROOT_INDEPENDENTLY_READ_ALL_ARABIC_WORDS_EFFECTIVE_MEANINGS_HINDI_OWNERS_AND_CLAUSES; CHANGED_NOTES_CROSS_REVIEWED',
+            'independentReadings': 2, 'automatedSemanticReadingUsed': False,
+            'nativeFocusedWidths': [360, 510], 'nativeHindiLayouts': ['collapsed', 'expanded'],
+            'runtimeWordCardsComparedToReviewedExport': 2618,
+            'remainingGroupedArabicLinks': 0, 'previousAyahContinuationFragments': 5,
+            'documentedMainTextEllipses': ['66:4'],
+            'fullNativeCiRequiredBeforeMerge': True,
+            'humanScholarReviewPerformed': False, 'physicalDeviceTestPerformed': False,
+            'report': 'docs/easy-hindi-reviews/juz-28-followup-2026-12-08/README.md',
         },
         'priorJuzTwentyEightWordReviewAudit': {
             'date': '2026-12-08', 'juzRange': [28, 28],

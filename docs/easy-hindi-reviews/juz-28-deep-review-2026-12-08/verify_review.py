@@ -26,7 +26,8 @@ from validate_easy_hindi import canonical_words, check_row
 COUNTS = {58: 22, 59: 24, 60: 13, 61: 14, 62: 11, 63: 11, 64: 18, 65: 12, 66: 12}
 REFS = [f'{surah}:{number}' for surah, count in COUNTS.items() for number in range(1, count + 1)]
 CONTINUATIONS = {
-    ('62:3', 'उसे भेजा है'): 'Q:62:2:W:3',
+    ('62:3', 'उसे'): 'Q:62:2:W:6',
+    ('62:3', 'भेजा है'): 'Q:62:2:W:3',
     ('64:18', 'वह'): 'Q:64:17:W:10',
     ('66:12', 'मिसाल'): 'Q:66:11:W:3',
     ('66:12', 'दी'): 'Q:66:11:W:1',
@@ -35,7 +36,7 @@ NEUTRAL = {('66:4', 'तो बेहतर है')}
 NEUTRAL_EXPLANATIONS = ('शर्त का परिणाम अरबी में छोड़ा गया है',
                         'किसी पास के अरबी शब्द से नहीं')
 CASE_COUNTS = {'literal': 54, 'reverse': 55, 'note': 46, 'clause': 49,
-               'continuation': 4, 'full-text': 10, 'neutral': 1}
+               'continuation': 5, 'full-text': 10, 'neutral': 1}
 
 
 def require(value, message):
@@ -178,7 +179,7 @@ def verify_layers(layers, canonical):
     require(report['arabicBodyWords'] == 2618, 'Exactly 2,618 body Arabic words required')
     require(report['runtimeWordCardsComparedToReviewedExport'] == 2618,
             'All 2,618 actual runtime cards must agree with the reviewed export')
-    require(seen_continuations == CONTINUATIONS, 'All four exact previous-ayah continuations required')
+    require(seen_continuations == CONTINUATIONS, 'All five exact previous-ayah continuation fragments required')
     require(seen_neutral == NEUTRAL, 'Exactly the documented 66:4 supplied consequent is neutral')
     return report, cards
 
