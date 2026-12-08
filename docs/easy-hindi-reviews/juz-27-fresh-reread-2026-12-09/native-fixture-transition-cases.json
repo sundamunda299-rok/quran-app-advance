@@ -1,0 +1,455 @@
+{
+  "baselineCommit": "78d1f837bf302a1491d2b22427d06a97987ff960",
+  "appliesAfter": "juz-27-second-review-2026-12-08/native-fixture-transition-cases.json",
+  "files": {
+    "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json": "c6419e7f9075bf78882bf7333ab978bd7417015e245fa29c1b6ca3729ce16441",
+    "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json": "5647d6f4525ee2745232de9591a6b46c9316836875fc765df7f226a168c59d93",
+    "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json": "5ac8ca892873355f2cc23cb3a40a18df7eda015904ec9d9dbe6c2d2cc6a10729"
+  },
+  "transitions": [
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "literal-cases.json",
+      "index": 607,
+      "identity": {
+        "ref": "56:79",
+        "word": 1
+      },
+      "before": {
+        "ref": "56:79",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "उसे कोई छूता नहीं",
+            "text": "कोई"
+          },
+          {
+            "anchor": "छूता नहीं",
+            "text": "नहीं"
+          }
+        ]
+      },
+      "after": {
+        "ref": "56:79",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "उसे सिर्फ़ वही छूते हैं",
+            "text": "सिर्फ़"
+          }
+        ]
+      },
+      "reason": "Natural Hindi keeps passive purification; negation and exception share सिर्फ़ while touching and the purified referents retain their own exact spans."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "literal-cases.json",
+      "index": 608,
+      "identity": {
+        "ref": "56:79",
+        "word": 2
+      },
+      "before": {
+        "ref": "56:79",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "उसे कोई छूता",
+            "text": "उसे"
+          },
+          {
+            "anchor": "कोई छूता नहीं",
+            "text": "छूता"
+          }
+        ]
+      },
+      "after": {
+        "ref": "56:79",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "उसे सिर्फ़ वही छूते हैं",
+            "text": "उसे"
+          },
+          {
+            "anchor": "वही छूते हैं जिन्हें",
+            "text": "छूते हैं"
+          }
+        ]
+      },
+      "reason": "Natural Hindi keeps passive purification; negation and exception share सिर्फ़ while touching and the purified referents retain their own exact spans."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "literal-cases.json",
+      "index": 609,
+      "identity": {
+        "ref": "56:79",
+        "word": 3
+      },
+      "before": {
+        "ref": "56:79",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "हुओं के सिवा उसे",
+            "text": "के सिवा"
+          },
+          {
+            "anchor": "उसे कोई छूता",
+            "text": "कोई"
+          }
+        ]
+      },
+      "after": {
+        "ref": "56:79",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "उसे सिर्फ़ वही छूते हैं",
+            "text": "सिर्फ़"
+          }
+        ]
+      },
+      "reason": "Natural Hindi keeps passive purification; negation and exception share सिर्फ़ while touching and the purified referents retain their own exact spans."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "literal-cases.json",
+      "index": 610,
+      "identity": {
+        "ref": "56:79",
+        "word": 4
+      },
+      "before": {
+        "ref": "56:79",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "पाक किए हुओं के सिवा",
+            "text": "पाक किए हुओं"
+          }
+        ]
+      },
+      "after": {
+        "ref": "56:79",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "सिर्फ़ वही छूते हैं",
+            "text": "वही"
+          },
+          {
+            "anchor": "जिन्हें पाक किया गया है",
+            "text": "जिन्हें पाक किया गया है"
+          }
+        ]
+      },
+      "reason": "Natural Hindi keeps passive purification; negation and exception share सिर्फ़ while touching and the purified referents retain their own exact spans."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "literal-cases.json",
+      "index": 617,
+      "identity": {
+        "ref": "56:89",
+        "word": 1
+      },
+      "before": {
+        "ref": "56:89",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "तो आराम और",
+            "text": "तो आराम"
+          }
+        ]
+      },
+      "after": {
+        "ref": "56:89",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "तो आराम और खुशबूदार",
+            "text": "तो आराम"
+          },
+          {
+            "anchor": "जन्नत है",
+            "text": "है"
+          }
+        ]
+      },
+      "reason": "The final copula completes all three coordinated nominal predicates; only है is newly shared, never the neighboring जन्नत or नेमतों भरी."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "literal-cases.json",
+      "index": 618,
+      "identity": {
+        "ref": "56:89",
+        "word": 2
+      },
+      "before": {
+        "ref": "56:89",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "और खुशबूदार पौधे और",
+            "text": "और खुशबूदार पौधे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "56:89",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "आराम और खुशबूदार पौधे और नेमतों",
+            "text": "और खुशबूदार पौधे"
+          },
+          {
+            "anchor": "जन्नत है",
+            "text": "है"
+          }
+        ]
+      },
+      "reason": "The final copula completes all three coordinated nominal predicates; only है is newly shared, never the neighboring जन्नत or नेमतों भरी."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "literal-cases.json",
+      "index": 715,
+      "identity": {
+        "ref": "57:21",
+        "word": 4
+      },
+      "before": {
+        "ref": "57:21",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "अपने रब की ओर से माफ़ी",
+            "text": "की ओर से"
+          }
+        ]
+      },
+      "after": {
+        "ref": "57:21",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "अपने रब से मिलने वाली माफ़ी",
+            "text": "से मिलने वाली"
+          }
+        ]
+      },
+      "reason": "Min remains the source relation, now expressed naturally as से मिलने वाली; repeated direction phrases remain exclusively on ila."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "reverse-cases.json",
+      "index": 389,
+      "identity": {
+        "ref": "56:79",
+        "word": 1
+      },
+      "before": {
+        "ref": "56:79",
+        "anchor": "उसे कोई छूता",
+        "text": "कोई",
+        "word": 1
+      },
+      "after": {
+        "ref": "56:79",
+        "word": 3,
+        "anchor": "उसे सिर्फ़ वही छूते हैं",
+        "text": "सिर्फ़"
+      },
+      "reason": "The old negative-exception wording is replaced by equivalent सिर्फ़; its explicit primary owner is illa and la remains a shared forward owner. No historical test is removed."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "reverse-cases.json",
+      "index": 390,
+      "identity": {
+        "ref": "56:79",
+        "word": 1
+      },
+      "before": {
+        "ref": "56:79",
+        "anchor": "छूता नहीं",
+        "text": "नहीं",
+        "word": 1
+      },
+      "after": {
+        "ref": "56:79",
+        "word": 3,
+        "anchor": "उसे सिर्फ़ वही छूते हैं",
+        "text": "सिर्फ़"
+      },
+      "reason": "The old negative-exception wording is replaced by equivalent सिर्फ़; its explicit primary owner is illa and la remains a shared forward owner. No historical test is removed."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "reverse-cases.json",
+      "index": 391,
+      "identity": {
+        "ref": "56:79",
+        "word": 2
+      },
+      "before": {
+        "ref": "56:79",
+        "anchor": "उसे कोई छूता",
+        "text": "उसे",
+        "word": 2
+      },
+      "after": {
+        "ref": "56:79",
+        "word": 2,
+        "anchor": "उसे सिर्फ़ वही छूते हैं",
+        "text": "उसे"
+      },
+      "reason": "The old negative-exception wording is replaced by equivalent सिर्फ़; its explicit primary owner is illa and la remains a shared forward owner. No historical test is removed."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "reverse-cases.json",
+      "index": 392,
+      "identity": {
+        "ref": "56:79",
+        "word": 3
+      },
+      "before": {
+        "ref": "56:79",
+        "anchor": "हुओं के सिवा",
+        "text": "के सिवा",
+        "word": 3
+      },
+      "after": {
+        "ref": "56:79",
+        "word": 3,
+        "anchor": "उसे सिर्फ़ वही छूते हैं",
+        "text": "सिर्फ़"
+      },
+      "reason": "The old negative-exception wording is replaced by equivalent सिर्फ़; its explicit primary owner is illa and la remains a shared forward owner. No historical test is removed."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "reverse-cases.json",
+      "index": 471,
+      "identity": {
+        "ref": "57:21",
+        "word": 4
+      },
+      "before": {
+        "ref": "57:21",
+        "anchor": "अपने रब की ओर से माफ़ी",
+        "text": "की ओर से",
+        "word": 4
+      },
+      "after": {
+        "ref": "57:21",
+        "word": 4,
+        "anchor": "अपने रब से मिलने वाली माफ़ी",
+        "text": "से मिलने वाली"
+      },
+      "reason": "The source relation remains word 4 min in smoother Hindi; directional ila stays a different target."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "note-cases.json",
+      "index": 234,
+      "identity": {
+        "ref": "56:79",
+        "word": 1
+      },
+      "before": {
+        "ref": "56:79",
+        "word": 1,
+        "base": "नहीं",
+        "context": "कोई ... नहीं",
+        "noteContains": "ला और इल्ला"
+      },
+      "after": {
+        "ref": "56:79",
+        "word": 1,
+        "base": "नहीं",
+        "context": "सिर्फ़",
+        "noteContains": "ला और इल्ला"
+      },
+      "reason": "Visible card now explains the natural exclusively/purified wording, with original Arabic lexical meaning and passive interpretation retained."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "note-cases.json",
+      "index": 235,
+      "identity": {
+        "ref": "56:79",
+        "word": 2
+      },
+      "before": {
+        "ref": "56:79",
+        "word": 2,
+        "base": "वह उसे छूता है",
+        "context": "उसे छूता",
+        "noteContains": "छूने वाले आगे के मुतह्हरून"
+      },
+      "after": {
+        "ref": "56:79",
+        "word": 2,
+        "base": "वह उसे छूता है",
+        "context": "उसे छूते हैं",
+        "noteContains": "छूने वाले आगे के मुतह्हरून"
+      },
+      "reason": "Visible card now explains the natural exclusively/purified wording, with original Arabic lexical meaning and passive interpretation retained."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "note-cases.json",
+      "index": 236,
+      "identity": {
+        "ref": "56:79",
+        "word": 3
+      },
+      "before": {
+        "ref": "56:79",
+        "word": 3,
+        "base": "सिवा / केवल",
+        "context": "के सिवा",
+        "noteContains": "कोई भी पूरे"
+      },
+      "after": {
+        "ref": "56:79",
+        "word": 3,
+        "base": "सिवा / केवल",
+        "context": "सिर्फ़",
+        "noteContains": "पहले आए ला के साथ"
+      },
+      "reason": "Visible card now explains the natural exclusively/purified wording, with original Arabic lexical meaning and passive interpretation retained."
+    },
+    {
+      "directory": "juz-27-28-focused-audit-2026-12-06",
+      "file": "note-cases.json",
+      "index": 237,
+      "identity": {
+        "ref": "56:79",
+        "word": 4
+      },
+      "before": {
+        "ref": "56:79",
+        "word": 4,
+        "base": "पाक किए हुए",
+        "context": "पाक किए हुओं",
+        "noteContains": "फ़रिश्ते"
+      },
+      "after": {
+        "ref": "56:79",
+        "word": 4,
+        "base": "पाक किए हुए",
+        "context": "वही जिन्हें पाक किया गया है",
+        "noteContains": "जिन्हें पाक किया गया है"
+      },
+      "reason": "Visible card now explains the natural exclusively/purified wording, with original Arabic lexical meaning and passive interpretation retained."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+Accepted 78d1f837: tools/build_easy_hindi.py
+PASS: 6,229 authored ayahs + 7 existing Fatiha ayahs; complete offline Hindi layer
+Accepted 78d1f837: docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/verify_semantics.py
+{
+  "result": "PASS",
+  "scope": [
+    "51:31",
+    "57:29"
+  ],
+  "ayahs": 399,
+  "bodyWords": 2528,
+  "clauses": 534,
+  "local": 5671,
+  "continued": 15,
+  "continuedFragments": 9,
+  "neutral": 6,
+  "neutralFragments": 3,
+  "openingOccurrences": 6,
+  "openingWords": 24,
+  "openingHindiTargets": 72,
+  "changedSourceRows": 56,
+  "substantiveRows": 50,
+  "editorialOnlyRows": 6,
+  "changedEffectiveCards": 53,
+  "mainHindiChangedRows": 4,
+  "independentFixtures": {
+    "card": 53,
+    "continued": 14,
+    "literal": 63,
+    "neutral": 4,
+    "reverse": 88,
+    "note": 2,
+    "clause-note": 4,
+    "text": 4
+  },
+  "physicalDeviceTestPerformed": false,
+  "humanScholarReviewPerformed": false
+}
+Accepted 78d1f837: docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/test_semantics.py
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 3.033s
+
+OK
+Accepted 78d1f837: docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/prior_review.py --snapshot /tmp/quran-j27-prior-baseline-0e39094e
+Accepted 0e39094e: tools/build_easy_hindi.py
+PASS: 6,229 authored ayahs + 7 existing Fatiha ayahs; complete offline Hindi layer
+Accepted 0e39094e: docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/verify.py --current
+{
+  "ayahs": 399,
+  "bodyWords": 2528,
+  "openingWords": 24,
+  "clauses": 534,
+  "bodyHindiTargets": 5687,
+  "sharedHindiSegments": 201,
+  "fixtures": {
+    "literal": 72,
+    "reverse": 95,
+    "note": 96,
+    "clause": 11,
+    "clause-note": 44
+  },
+  "individualReadings": {
+    "a": 196,
+    "b": 203,
+    "root": 399
+  },
+  "changedSourceRows": 122,
+  "status": "passed"
+}
+Accepted 0e39094e: docs/easy-hindi-reviews/juz-28-followup-2026-12-08/test_integration.py
+................
+----------------------------------------------------------------------
+Ran 16 tests in 1.428s
+
+OK
+Accepted 0e39094e: tools/build_content.py
+{"surahs": 114, "ayahs": 6236, "words": 77881, "source_aligned_words": 77795, "audio_alignment_words": 77326, "audio_deferred_text_aligned_words": 21, "unmapped_ayah_count": 6, "backup_quran_verified_ayahs": 6230, "backup_quran_unverified_ayahs": 6, "source_gloss_spans": 30, "reviewed_source_alignment_ayahs": 1}
+Pack SHA-256: 539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57
+PASS: 5 complete attributed Quran translations, 31,180 coordinates; no runtime network
+PASS: 6,229 authored ayahs + 7 existing Fatiha ayahs; complete offline Hindi layer
+Accepted 0e39094e: docs/easy-hindi-reviews/juz-28-followup-2026-12-08/verify_integration.py
+{
+  "status": "PASS",
+  "acceptedMain": "2b1a19b373ae9ee49368608422a9e580db32d74c",
+  "acceptedMainTree": "5fe989b97328eb7f00a254573fd13afe75259316",
+  "publishedPara28": "4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a",
+  "publishedPara28Tree": "231fbb299dd88977307323cb0e4fb332cdf7aaee",
+  "preservedPublicationFiles": 2660,
+  "exactChangedPara28Ayahs": 16,
+  "unchangedAcceptedNativeMethods": 207,
+  "exactReplacedContinuationMethods": 1,
+  "exactAdditionalNativeMethods": 3,
+  "nativeMethods": 211,
+  "integratedEdition": "1.3.68"
+}
+{
+  "status": "PASS",
+  "acceptedCommit": "0e39094e8b8f3c1006e3576400538d4b74d915b2",
+  "acceptedTree": "45e1149da22c172c2cb18152144a42c2a1c4cb4e",
+  "exactReplayCommands": [
+    [
+      "tools/build_easy_hindi.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/verify.py",
+      "--current"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-28-followup-2026-12-08/test_integration.py"
+    ],
+    [
+      "tools/build_content.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-28-followup-2026-12-08/verify_integration.py"
+    ]
+  ],
+  "liveAndAcceptedTreesAuthenticatedBeforeAndAfter": true
+}
+Accepted 78d1f837: tools/build_content.py
+{"surahs": 114, "ayahs": 6236, "words": 77881, "source_aligned_words": 77795, "audio_alignment_words": 77326, "audio_deferred_text_aligned_words": 21, "unmapped_ayah_count": 6, "backup_quran_verified_ayahs": 6230, "backup_quran_unverified_ayahs": 6, "source_gloss_spans": 30, "reviewed_source_alignment_ayahs": 1}
+Pack SHA-256: 539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57
+PASS: 5 complete attributed Quran translations, 31,180 coordinates; no runtime network
+PASS: 6,229 authored ayahs + 7 existing Fatiha ayahs; complete offline Hindi layer
+Accepted 78d1f837: docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py
+{
+  "status": "PASS",
+  "baselineCommit": "0e39094e8b8f3c1006e3576400538d4b74d915b2",
+  "baselineTree": "45e1149da22c172c2cb18152144a42c2a1c4cb4e",
+  "preservedBaselineFiles": 2635,
+  "exactTransitionFiles": 27,
+  "newReviewFiles": 42,
+  "changedSourceRows": 56,
+  "substantiveRows": 50,
+  "editorialOnlyRows": 6,
+  "changedHindiParagraphs": 4,
+  "baselineNativeMethods": 211,
+  "nativeMethods": 217,
+  "baselinePythonTests": 110,
+  "pythonTests": 110,
+  "edition": "1.3.69"
+}
+Accepted 78d1f837: docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/test_publication.py
+..............................
+----------------------------------------------------------------------
+Ran 30 tests in 2.660s
+
+OK
+{
+  "status": "PASS",
+  "acceptedCommit": "78d1f837bf302a1491d2b22427d06a97987ff960",
+  "acceptedTree": "a3dc9ef6eb18cdee903fbfb5e034f5054d83d911",
+  "historicalCommands": [
+    [
+      "tools/build_easy_hindi.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/verify_semantics.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/test_semantics.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/prior_review.py",
+      "--snapshot",
+      "/tmp/quran-j27-prior-baseline-0e39094e"
+    ],
+    [
+      "tools/build_content.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/test_publication.py"
+    ]
+  ],
+  "liveAndHistoricalInputsAuthenticatedBeforeAndAfter": true
+}
