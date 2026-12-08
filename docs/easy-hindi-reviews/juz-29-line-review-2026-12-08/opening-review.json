@@ -1,0 +1,2073 @@
+{
+  "scope": "Para29 unnumbered openings only, Surahs67–77; separate from all numbered-ayah/body-token ledgers.",
+  "openingInstances": 11,
+  "reviewedOpeningArabicWords": 44,
+  "uniqueCardsRead": 4,
+  "verdict": "All 44 opening words match the canonical Arabic exactly. All 11 instances share identical cards/owner patterns; only surah/ayah-specific IDs differ. No production change recommended.",
+  "fullHindi": "अल्लाह के नाम से, जो बहुत मेहरबान, बेहद रहम करने वाला है।",
+  "commonClauseNote": "अल्लाह का नाम लेकर शुरू करते हैं। आगे उसकी मेहरबानी और रहम का ज़िक्र है।",
+  "sourceRuntimePath": "Fatiha is authored directly in app/src/main/assets/fatiha-hindi.json; there is no separate easy-hindi/001.json runtime. data/easy-hindi/001.json is its expanded export. MainActivity supplies Fatiha1:1 clauses to the 11 first-ayah prefixes; EasyHindiStore resolves B:N card IDs through surah1,ayah1,wordN.",
+  "preservedSharing": "जो and है are a common Hindi subject/copula for the two mercy attributes; reverse primary owners are B3 and B4 respectively. Each attribute excludes the other attribute lexical phrase.",
+  "rawImportedGlossObservation": "The raw source gloss of B1 is साथ नाम. ContentStore.Word.usesAuthoredHindi and EasyHindiStore.wordMeaning resolve the active Hindi card to the accepted नाम से; the raw publisher gloss is not the authored reader card.",
+  "limits": "Data/code path and semantic review; no device coordinate simulation performed by this reviewer. Parent engineering owns 360/510-pixel API35 tests.",
+  "hashes": {
+    "source-vault/tanzil/quran-uthmani.txt": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f",
+    "app/src/main/assets/fatiha-hindi.json": "6697e2932cbeb85503b378f73c8a13f762a4445c31452ac069d1fe6b28c6903a",
+    "data/easy-hindi/001.json": "2c5c2a3f14659cc0aa30ae13a77cf158060dc1598c630201e91775ab18828dc8",
+    "app/src/main/assets/quran.sqlite": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57"
+  },
+  "uniqueCards": [
+    {
+      "openingPosition": 1,
+      "arabic": "بِسْمِ",
+      "baseMeaning": "नाम से",
+      "contextMeaning": "नाम से",
+      "teacherNote": "यहाँ अल्लाह का नाम लेकर शुरुआत करने की बात है।",
+      "selectedHindiFragments": [
+        " नाम से"
+      ],
+      "manualReview": "بِسْمِ combines the preposition with name. नाम से is natural contextual Hindi. Both नाम and से reverse-select B1; no adjacent divine name is selected."
+    },
+    {
+      "openingPosition": 2,
+      "arabic": "ٱللَّهِ",
+      "baseMeaning": "अल्लाह",
+      "contextMeaning": "अल्लाह",
+      "teacherNote": "अल्लाह ही का नाम लेकर शुरू किया जा रहा है।",
+      "selectedHindiFragments": [
+        "अल्लाह के"
+      ],
+      "manualReview": "ٱللَّهِ is the genitive divine name in the name-of-Allah construction. अल्लाह के is correctly owned by B2; the card label अल्लाह retains the lexical name."
+    },
+    {
+      "openingPosition": 3,
+      "arabic": "ٱلرَّحْمَٰنِ",
+      "baseMeaning": "बहुत मेहरबान",
+      "contextMeaning": "बहुत मेहरबान",
+      "teacherNote": "यह अल्लाह की बहुत बड़ी मेहरबानी बताता है।",
+      "selectedHindiFragments": [
+        "जो ",
+        "बहुत मेहरबान",
+        "है"
+      ],
+      "manualReview": "ٱلرَّحْمَٰنِ is the intense mercy attribute. बहुत मेहरबान is clear Hindi. Common जो and है are shared with the second coordinated attribute, without selecting its lexical meaning."
+    },
+    {
+      "openingPosition": 4,
+      "arabic": "ٱلرَّحِيمِ",
+      "baseMeaning": "बहुत रहम करने वाला",
+      "contextMeaning": "बेहद रहम करने वाला",
+      "teacherNote": "यह अल्लाह के बेहद रहम करने की बात है।",
+      "selectedHindiFragments": [
+        "जो ",
+        "बेहद रहम करने वाला ",
+        "है"
+      ],
+      "manualReview": "ٱلرَّحِيمِ is the mercy attribute. Base बहुत रहम करने वाला and context बेहद रहम करने वाला are compatible. Common जो and है are shared, while the distinctive phrase remains B4 only."
+    }
+  ],
+  "instances": [
+    {
+      "surah": 67,
+      "ayahRef": "67:1",
+      "manualOpeningReview": "All four unique cards read; all four instance identities, canonical offsets and forward/reverse ownership mappings checked. No instance variation or actionable defect found.",
+      "words": [
+        {
+          "id": "Q:67:1:B:1",
+          "ayah_id": "Q:67:1",
+          "position": -3,
+          "start_cp": 0,
+          "end_cp": 6,
+          "arabic": "بِسْمِ",
+          "surface_key": "بسم",
+          "gloss_en": "In (the) name",
+          "gloss_hi": "साथ नाम",
+          "gloss_ur": "ساتھ نام",
+          "transliteration": "bis'mi",
+          "source_ref": "data-quran:023b2f59:1",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:67:1:B:2",
+          "ayah_id": "Q:67:1",
+          "position": -2,
+          "start_cp": 7,
+          "end_cp": 14,
+          "arabic": "ٱللَّهِ",
+          "surface_key": "الله",
+          "gloss_en": "(of) Allah",
+          "gloss_hi": "अल्लाह के",
+          "gloss_ur": "اللہ کے",
+          "transliteration": "l-lahi",
+          "source_ref": "data-quran:023b2f59:2",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:67:1:B:3",
+          "ayah_id": "Q:67:1",
+          "position": -1,
+          "start_cp": 15,
+          "end_cp": 27,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "surface_key": "الرحمن",
+          "gloss_en": "the Most Gracious",
+          "gloss_hi": "जो बहुत मेहरबान",
+          "gloss_ur": "جو بے حد مہربان ہے",
+          "transliteration": "l-raḥmāni",
+          "source_ref": "data-quran:023b2f59:3",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:67:1:B:4",
+          "ayah_id": "Q:67:1",
+          "position": 0,
+          "start_cp": 28,
+          "end_cp": 38,
+          "arabic": "ٱلرَّحِيمِ",
+          "surface_key": "الرحيم",
+          "gloss_en": "the Most Merciful",
+          "gloss_hi": "निहायत रहम करने वाला है",
+          "gloss_ur": "بار بار رحم فرمانے والا ہے",
+          "transliteration": "l-raḥīmi",
+          "source_ref": "data-quran:023b2f59:4",
+          "mapping_state": "SOURCE_ALIGNED"
+        }
+      ],
+      "resolvedCards": [
+        {
+          "openingPosition": 1,
+          "arabic": "بِسْمِ",
+          "baseMeaning": "नाम से",
+          "contextMeaning": "नाम से",
+          "teacherNote": "यहाँ अल्लाह का नाम लेकर शुरुआत करने की बात है।",
+          "selectedHindiFragments": [
+            " नाम से"
+          ],
+          "manualReview": "بِسْمِ combines the preposition with name. नाम से is natural contextual Hindi. Both नाम and से reverse-select B1; no adjacent divine name is selected.",
+          "id": "Q:67:1:B:1"
+        },
+        {
+          "openingPosition": 2,
+          "arabic": "ٱللَّهِ",
+          "baseMeaning": "अल्लाह",
+          "contextMeaning": "अल्लाह",
+          "teacherNote": "अल्लाह ही का नाम लेकर शुरू किया जा रहा है।",
+          "selectedHindiFragments": [
+            "अल्लाह के"
+          ],
+          "manualReview": "ٱللَّهِ is the genitive divine name in the name-of-Allah construction. अल्लाह के is correctly owned by B2; the card label अल्लाह retains the lexical name.",
+          "id": "Q:67:1:B:2"
+        },
+        {
+          "openingPosition": 3,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "baseMeaning": "बहुत मेहरबान",
+          "contextMeaning": "बहुत मेहरबान",
+          "teacherNote": "यह अल्लाह की बहुत बड़ी मेहरबानी बताता है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बहुत मेहरबान",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحْمَٰنِ is the intense mercy attribute. बहुत मेहरबान is clear Hindi. Common जो and है are shared with the second coordinated attribute, without selecting its lexical meaning.",
+          "id": "Q:67:1:B:3"
+        },
+        {
+          "openingPosition": 4,
+          "arabic": "ٱلرَّحِيمِ",
+          "baseMeaning": "बहुत रहम करने वाला",
+          "contextMeaning": "बेहद रहम करने वाला",
+          "teacherNote": "यह अल्लाह के बेहद रहम करने की बात है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बेहद रहम करने वाला ",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحِيمِ is the mercy attribute. Base बहुत रहम करने वाला and context बेहद रहम करने वाला are compatible. Common जो and है are shared, while the distinctive phrase remains B4 only.",
+          "id": "Q:67:1:B:4"
+        }
+      ],
+      "hindiReverseTrace": [
+        {
+          "hindi": "अल्लाह के",
+          "primaryArabicId": "Q:67:1:B:2",
+          "allOwnerIds": [
+            "Q:67:1:B:2"
+          ]
+        },
+        {
+          "hindi": " नाम से",
+          "primaryArabicId": "Q:67:1:B:1",
+          "allOwnerIds": [
+            "Q:67:1:B:1"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "जो ",
+          "primaryArabicId": "Q:67:1:B:3",
+          "allOwnerIds": [
+            "Q:67:1:B:3",
+            "Q:67:1:B:4"
+          ]
+        },
+        {
+          "hindi": "बहुत मेहरबान",
+          "primaryArabicId": "Q:67:1:B:3",
+          "allOwnerIds": [
+            "Q:67:1:B:3"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "बेहद रहम करने वाला ",
+          "primaryArabicId": "Q:67:1:B:4",
+          "allOwnerIds": [
+            "Q:67:1:B:4"
+          ]
+        },
+        {
+          "hindi": "है",
+          "primaryArabicId": "Q:67:1:B:4",
+          "allOwnerIds": [
+            "Q:67:1:B:4",
+            "Q:67:1:B:3"
+          ]
+        },
+        {
+          "hindi": "।",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        }
+      ]
+    },
+    {
+      "surah": 68,
+      "ayahRef": "68:1",
+      "manualOpeningReview": "All four unique cards read; all four instance identities, canonical offsets and forward/reverse ownership mappings checked. No instance variation or actionable defect found.",
+      "words": [
+        {
+          "id": "Q:68:1:B:1",
+          "ayah_id": "Q:68:1",
+          "position": -3,
+          "start_cp": 0,
+          "end_cp": 6,
+          "arabic": "بِسْمِ",
+          "surface_key": "بسم",
+          "gloss_en": "In (the) name",
+          "gloss_hi": "साथ नाम",
+          "gloss_ur": "ساتھ نام",
+          "transliteration": "bis'mi",
+          "source_ref": "data-quran:023b2f59:1",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:68:1:B:2",
+          "ayah_id": "Q:68:1",
+          "position": -2,
+          "start_cp": 7,
+          "end_cp": 14,
+          "arabic": "ٱللَّهِ",
+          "surface_key": "الله",
+          "gloss_en": "(of) Allah",
+          "gloss_hi": "अल्लाह के",
+          "gloss_ur": "اللہ کے",
+          "transliteration": "l-lahi",
+          "source_ref": "data-quran:023b2f59:2",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:68:1:B:3",
+          "ayah_id": "Q:68:1",
+          "position": -1,
+          "start_cp": 15,
+          "end_cp": 27,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "surface_key": "الرحمن",
+          "gloss_en": "the Most Gracious",
+          "gloss_hi": "जो बहुत मेहरबान",
+          "gloss_ur": "جو بے حد مہربان ہے",
+          "transliteration": "l-raḥmāni",
+          "source_ref": "data-quran:023b2f59:3",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:68:1:B:4",
+          "ayah_id": "Q:68:1",
+          "position": 0,
+          "start_cp": 28,
+          "end_cp": 38,
+          "arabic": "ٱلرَّحِيمِ",
+          "surface_key": "الرحيم",
+          "gloss_en": "the Most Merciful",
+          "gloss_hi": "निहायत रहम करने वाला है",
+          "gloss_ur": "بار بار رحم فرمانے والا ہے",
+          "transliteration": "l-raḥīmi",
+          "source_ref": "data-quran:023b2f59:4",
+          "mapping_state": "SOURCE_ALIGNED"
+        }
+      ],
+      "resolvedCards": [
+        {
+          "openingPosition": 1,
+          "arabic": "بِسْمِ",
+          "baseMeaning": "नाम से",
+          "contextMeaning": "नाम से",
+          "teacherNote": "यहाँ अल्लाह का नाम लेकर शुरुआत करने की बात है।",
+          "selectedHindiFragments": [
+            " नाम से"
+          ],
+          "manualReview": "بِسْمِ combines the preposition with name. नाम से is natural contextual Hindi. Both नाम and से reverse-select B1; no adjacent divine name is selected.",
+          "id": "Q:68:1:B:1"
+        },
+        {
+          "openingPosition": 2,
+          "arabic": "ٱللَّهِ",
+          "baseMeaning": "अल्लाह",
+          "contextMeaning": "अल्लाह",
+          "teacherNote": "अल्लाह ही का नाम लेकर शुरू किया जा रहा है।",
+          "selectedHindiFragments": [
+            "अल्लाह के"
+          ],
+          "manualReview": "ٱللَّهِ is the genitive divine name in the name-of-Allah construction. अल्लाह के is correctly owned by B2; the card label अल्लाह retains the lexical name.",
+          "id": "Q:68:1:B:2"
+        },
+        {
+          "openingPosition": 3,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "baseMeaning": "बहुत मेहरबान",
+          "contextMeaning": "बहुत मेहरबान",
+          "teacherNote": "यह अल्लाह की बहुत बड़ी मेहरबानी बताता है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बहुत मेहरबान",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحْمَٰنِ is the intense mercy attribute. बहुत मेहरबान is clear Hindi. Common जो and है are shared with the second coordinated attribute, without selecting its lexical meaning.",
+          "id": "Q:68:1:B:3"
+        },
+        {
+          "openingPosition": 4,
+          "arabic": "ٱلرَّحِيمِ",
+          "baseMeaning": "बहुत रहम करने वाला",
+          "contextMeaning": "बेहद रहम करने वाला",
+          "teacherNote": "यह अल्लाह के बेहद रहम करने की बात है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बेहद रहम करने वाला ",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحِيمِ is the mercy attribute. Base बहुत रहम करने वाला and context बेहद रहम करने वाला are compatible. Common जो and है are shared, while the distinctive phrase remains B4 only.",
+          "id": "Q:68:1:B:4"
+        }
+      ],
+      "hindiReverseTrace": [
+        {
+          "hindi": "अल्लाह के",
+          "primaryArabicId": "Q:68:1:B:2",
+          "allOwnerIds": [
+            "Q:68:1:B:2"
+          ]
+        },
+        {
+          "hindi": " नाम से",
+          "primaryArabicId": "Q:68:1:B:1",
+          "allOwnerIds": [
+            "Q:68:1:B:1"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "जो ",
+          "primaryArabicId": "Q:68:1:B:3",
+          "allOwnerIds": [
+            "Q:68:1:B:3",
+            "Q:68:1:B:4"
+          ]
+        },
+        {
+          "hindi": "बहुत मेहरबान",
+          "primaryArabicId": "Q:68:1:B:3",
+          "allOwnerIds": [
+            "Q:68:1:B:3"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "बेहद रहम करने वाला ",
+          "primaryArabicId": "Q:68:1:B:4",
+          "allOwnerIds": [
+            "Q:68:1:B:4"
+          ]
+        },
+        {
+          "hindi": "है",
+          "primaryArabicId": "Q:68:1:B:4",
+          "allOwnerIds": [
+            "Q:68:1:B:4",
+            "Q:68:1:B:3"
+          ]
+        },
+        {
+          "hindi": "।",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        }
+      ]
+    },
+    {
+      "surah": 69,
+      "ayahRef": "69:1",
+      "manualOpeningReview": "All four unique cards read; all four instance identities, canonical offsets and forward/reverse ownership mappings checked. No instance variation or actionable defect found.",
+      "words": [
+        {
+          "id": "Q:69:1:B:1",
+          "ayah_id": "Q:69:1",
+          "position": -3,
+          "start_cp": 0,
+          "end_cp": 6,
+          "arabic": "بِسْمِ",
+          "surface_key": "بسم",
+          "gloss_en": "In (the) name",
+          "gloss_hi": "साथ नाम",
+          "gloss_ur": "ساتھ نام",
+          "transliteration": "bis'mi",
+          "source_ref": "data-quran:023b2f59:1",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:69:1:B:2",
+          "ayah_id": "Q:69:1",
+          "position": -2,
+          "start_cp": 7,
+          "end_cp": 14,
+          "arabic": "ٱللَّهِ",
+          "surface_key": "الله",
+          "gloss_en": "(of) Allah",
+          "gloss_hi": "अल्लाह के",
+          "gloss_ur": "اللہ کے",
+          "transliteration": "l-lahi",
+          "source_ref": "data-quran:023b2f59:2",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:69:1:B:3",
+          "ayah_id": "Q:69:1",
+          "position": -1,
+          "start_cp": 15,
+          "end_cp": 27,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "surface_key": "الرحمن",
+          "gloss_en": "the Most Gracious",
+          "gloss_hi": "जो बहुत मेहरबान",
+          "gloss_ur": "جو بے حد مہربان ہے",
+          "transliteration": "l-raḥmāni",
+          "source_ref": "data-quran:023b2f59:3",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:69:1:B:4",
+          "ayah_id": "Q:69:1",
+          "position": 0,
+          "start_cp": 28,
+          "end_cp": 38,
+          "arabic": "ٱلرَّحِيمِ",
+          "surface_key": "الرحيم",
+          "gloss_en": "the Most Merciful",
+          "gloss_hi": "निहायत रहम करने वाला है",
+          "gloss_ur": "بار بار رحم فرمانے والا ہے",
+          "transliteration": "l-raḥīmi",
+          "source_ref": "data-quran:023b2f59:4",
+          "mapping_state": "SOURCE_ALIGNED"
+        }
+      ],
+      "resolvedCards": [
+        {
+          "openingPosition": 1,
+          "arabic": "بِسْمِ",
+          "baseMeaning": "नाम से",
+          "contextMeaning": "नाम से",
+          "teacherNote": "यहाँ अल्लाह का नाम लेकर शुरुआत करने की बात है।",
+          "selectedHindiFragments": [
+            " नाम से"
+          ],
+          "manualReview": "بِسْمِ combines the preposition with name. नाम से is natural contextual Hindi. Both नाम and से reverse-select B1; no adjacent divine name is selected.",
+          "id": "Q:69:1:B:1"
+        },
+        {
+          "openingPosition": 2,
+          "arabic": "ٱللَّهِ",
+          "baseMeaning": "अल्लाह",
+          "contextMeaning": "अल्लाह",
+          "teacherNote": "अल्लाह ही का नाम लेकर शुरू किया जा रहा है।",
+          "selectedHindiFragments": [
+            "अल्लाह के"
+          ],
+          "manualReview": "ٱللَّهِ is the genitive divine name in the name-of-Allah construction. अल्लाह के is correctly owned by B2; the card label अल्लाह retains the lexical name.",
+          "id": "Q:69:1:B:2"
+        },
+        {
+          "openingPosition": 3,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "baseMeaning": "बहुत मेहरबान",
+          "contextMeaning": "बहुत मेहरबान",
+          "teacherNote": "यह अल्लाह की बहुत बड़ी मेहरबानी बताता है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बहुत मेहरबान",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحْمَٰنِ is the intense mercy attribute. बहुत मेहरबान is clear Hindi. Common जो and है are shared with the second coordinated attribute, without selecting its lexical meaning.",
+          "id": "Q:69:1:B:3"
+        },
+        {
+          "openingPosition": 4,
+          "arabic": "ٱلرَّحِيمِ",
+          "baseMeaning": "बहुत रहम करने वाला",
+          "contextMeaning": "बेहद रहम करने वाला",
+          "teacherNote": "यह अल्लाह के बेहद रहम करने की बात है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बेहद रहम करने वाला ",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحِيمِ is the mercy attribute. Base बहुत रहम करने वाला and context बेहद रहम करने वाला are compatible. Common जो and है are shared, while the distinctive phrase remains B4 only.",
+          "id": "Q:69:1:B:4"
+        }
+      ],
+      "hindiReverseTrace": [
+        {
+          "hindi": "अल्लाह के",
+          "primaryArabicId": "Q:69:1:B:2",
+          "allOwnerIds": [
+            "Q:69:1:B:2"
+          ]
+        },
+        {
+          "hindi": " नाम से",
+          "primaryArabicId": "Q:69:1:B:1",
+          "allOwnerIds": [
+            "Q:69:1:B:1"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "जो ",
+          "primaryArabicId": "Q:69:1:B:3",
+          "allOwnerIds": [
+            "Q:69:1:B:3",
+            "Q:69:1:B:4"
+          ]
+        },
+        {
+          "hindi": "बहुत मेहरबान",
+          "primaryArabicId": "Q:69:1:B:3",
+          "allOwnerIds": [
+            "Q:69:1:B:3"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "बेहद रहम करने वाला ",
+          "primaryArabicId": "Q:69:1:B:4",
+          "allOwnerIds": [
+            "Q:69:1:B:4"
+          ]
+        },
+        {
+          "hindi": "है",
+          "primaryArabicId": "Q:69:1:B:4",
+          "allOwnerIds": [
+            "Q:69:1:B:4",
+            "Q:69:1:B:3"
+          ]
+        },
+        {
+          "hindi": "।",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        }
+      ]
+    },
+    {
+      "surah": 70,
+      "ayahRef": "70:1",
+      "manualOpeningReview": "All four unique cards read; all four instance identities, canonical offsets and forward/reverse ownership mappings checked. No instance variation or actionable defect found.",
+      "words": [
+        {
+          "id": "Q:70:1:B:1",
+          "ayah_id": "Q:70:1",
+          "position": -3,
+          "start_cp": 0,
+          "end_cp": 6,
+          "arabic": "بِسْمِ",
+          "surface_key": "بسم",
+          "gloss_en": "In (the) name",
+          "gloss_hi": "साथ नाम",
+          "gloss_ur": "ساتھ نام",
+          "transliteration": "bis'mi",
+          "source_ref": "data-quran:023b2f59:1",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:70:1:B:2",
+          "ayah_id": "Q:70:1",
+          "position": -2,
+          "start_cp": 7,
+          "end_cp": 14,
+          "arabic": "ٱللَّهِ",
+          "surface_key": "الله",
+          "gloss_en": "(of) Allah",
+          "gloss_hi": "अल्लाह के",
+          "gloss_ur": "اللہ کے",
+          "transliteration": "l-lahi",
+          "source_ref": "data-quran:023b2f59:2",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:70:1:B:3",
+          "ayah_id": "Q:70:1",
+          "position": -1,
+          "start_cp": 15,
+          "end_cp": 27,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "surface_key": "الرحمن",
+          "gloss_en": "the Most Gracious",
+          "gloss_hi": "जो बहुत मेहरबान",
+          "gloss_ur": "جو بے حد مہربان ہے",
+          "transliteration": "l-raḥmāni",
+          "source_ref": "data-quran:023b2f59:3",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:70:1:B:4",
+          "ayah_id": "Q:70:1",
+          "position": 0,
+          "start_cp": 28,
+          "end_cp": 38,
+          "arabic": "ٱلرَّحِيمِ",
+          "surface_key": "الرحيم",
+          "gloss_en": "the Most Merciful",
+          "gloss_hi": "निहायत रहम करने वाला है",
+          "gloss_ur": "بار بار رحم فرمانے والا ہے",
+          "transliteration": "l-raḥīmi",
+          "source_ref": "data-quran:023b2f59:4",
+          "mapping_state": "SOURCE_ALIGNED"
+        }
+      ],
+      "resolvedCards": [
+        {
+          "openingPosition": 1,
+          "arabic": "بِسْمِ",
+          "baseMeaning": "नाम से",
+          "contextMeaning": "नाम से",
+          "teacherNote": "यहाँ अल्लाह का नाम लेकर शुरुआत करने की बात है।",
+          "selectedHindiFragments": [
+            " नाम से"
+          ],
+          "manualReview": "بِسْمِ combines the preposition with name. नाम से is natural contextual Hindi. Both नाम and से reverse-select B1; no adjacent divine name is selected.",
+          "id": "Q:70:1:B:1"
+        },
+        {
+          "openingPosition": 2,
+          "arabic": "ٱللَّهِ",
+          "baseMeaning": "अल्लाह",
+          "contextMeaning": "अल्लाह",
+          "teacherNote": "अल्लाह ही का नाम लेकर शुरू किया जा रहा है।",
+          "selectedHindiFragments": [
+            "अल्लाह के"
+          ],
+          "manualReview": "ٱللَّهِ is the genitive divine name in the name-of-Allah construction. अल्लाह के is correctly owned by B2; the card label अल्लाह retains the lexical name.",
+          "id": "Q:70:1:B:2"
+        },
+        {
+          "openingPosition": 3,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "baseMeaning": "बहुत मेहरबान",
+          "contextMeaning": "बहुत मेहरबान",
+          "teacherNote": "यह अल्लाह की बहुत बड़ी मेहरबानी बताता है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बहुत मेहरबान",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحْمَٰنِ is the intense mercy attribute. बहुत मेहरबान is clear Hindi. Common जो and है are shared with the second coordinated attribute, without selecting its lexical meaning.",
+          "id": "Q:70:1:B:3"
+        },
+        {
+          "openingPosition": 4,
+          "arabic": "ٱلرَّحِيمِ",
+          "baseMeaning": "बहुत रहम करने वाला",
+          "contextMeaning": "बेहद रहम करने वाला",
+          "teacherNote": "यह अल्लाह के बेहद रहम करने की बात है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बेहद रहम करने वाला ",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحِيمِ is the mercy attribute. Base बहुत रहम करने वाला and context बेहद रहम करने वाला are compatible. Common जो and है are shared, while the distinctive phrase remains B4 only.",
+          "id": "Q:70:1:B:4"
+        }
+      ],
+      "hindiReverseTrace": [
+        {
+          "hindi": "अल्लाह के",
+          "primaryArabicId": "Q:70:1:B:2",
+          "allOwnerIds": [
+            "Q:70:1:B:2"
+          ]
+        },
+        {
+          "hindi": " नाम से",
+          "primaryArabicId": "Q:70:1:B:1",
+          "allOwnerIds": [
+            "Q:70:1:B:1"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "जो ",
+          "primaryArabicId": "Q:70:1:B:3",
+          "allOwnerIds": [
+            "Q:70:1:B:3",
+            "Q:70:1:B:4"
+          ]
+        },
+        {
+          "hindi": "बहुत मेहरबान",
+          "primaryArabicId": "Q:70:1:B:3",
+          "allOwnerIds": [
+            "Q:70:1:B:3"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "बेहद रहम करने वाला ",
+          "primaryArabicId": "Q:70:1:B:4",
+          "allOwnerIds": [
+            "Q:70:1:B:4"
+          ]
+        },
+        {
+          "hindi": "है",
+          "primaryArabicId": "Q:70:1:B:4",
+          "allOwnerIds": [
+            "Q:70:1:B:4",
+            "Q:70:1:B:3"
+          ]
+        },
+        {
+          "hindi": "।",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        }
+      ]
+    },
+    {
+      "surah": 71,
+      "ayahRef": "71:1",
+      "manualOpeningReview": "All four unique cards read; all four instance identities, canonical offsets and forward/reverse ownership mappings checked. No instance variation or actionable defect found.",
+      "words": [
+        {
+          "id": "Q:71:1:B:1",
+          "ayah_id": "Q:71:1",
+          "position": -3,
+          "start_cp": 0,
+          "end_cp": 6,
+          "arabic": "بِسْمِ",
+          "surface_key": "بسم",
+          "gloss_en": "In (the) name",
+          "gloss_hi": "साथ नाम",
+          "gloss_ur": "ساتھ نام",
+          "transliteration": "bis'mi",
+          "source_ref": "data-quran:023b2f59:1",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:71:1:B:2",
+          "ayah_id": "Q:71:1",
+          "position": -2,
+          "start_cp": 7,
+          "end_cp": 14,
+          "arabic": "ٱللَّهِ",
+          "surface_key": "الله",
+          "gloss_en": "(of) Allah",
+          "gloss_hi": "अल्लाह के",
+          "gloss_ur": "اللہ کے",
+          "transliteration": "l-lahi",
+          "source_ref": "data-quran:023b2f59:2",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:71:1:B:3",
+          "ayah_id": "Q:71:1",
+          "position": -1,
+          "start_cp": 15,
+          "end_cp": 27,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "surface_key": "الرحمن",
+          "gloss_en": "the Most Gracious",
+          "gloss_hi": "जो बहुत मेहरबान",
+          "gloss_ur": "جو بے حد مہربان ہے",
+          "transliteration": "l-raḥmāni",
+          "source_ref": "data-quran:023b2f59:3",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:71:1:B:4",
+          "ayah_id": "Q:71:1",
+          "position": 0,
+          "start_cp": 28,
+          "end_cp": 38,
+          "arabic": "ٱلرَّحِيمِ",
+          "surface_key": "الرحيم",
+          "gloss_en": "the Most Merciful",
+          "gloss_hi": "निहायत रहम करने वाला है",
+          "gloss_ur": "بار بار رحم فرمانے والا ہے",
+          "transliteration": "l-raḥīmi",
+          "source_ref": "data-quran:023b2f59:4",
+          "mapping_state": "SOURCE_ALIGNED"
+        }
+      ],
+      "resolvedCards": [
+        {
+          "openingPosition": 1,
+          "arabic": "بِسْمِ",
+          "baseMeaning": "नाम से",
+          "contextMeaning": "नाम से",
+          "teacherNote": "यहाँ अल्लाह का नाम लेकर शुरुआत करने की बात है।",
+          "selectedHindiFragments": [
+            " नाम से"
+          ],
+          "manualReview": "بِسْمِ combines the preposition with name. नाम से is natural contextual Hindi. Both नाम and से reverse-select B1; no adjacent divine name is selected.",
+          "id": "Q:71:1:B:1"
+        },
+        {
+          "openingPosition": 2,
+          "arabic": "ٱللَّهِ",
+          "baseMeaning": "अल्लाह",
+          "contextMeaning": "अल्लाह",
+          "teacherNote": "अल्लाह ही का नाम लेकर शुरू किया जा रहा है।",
+          "selectedHindiFragments": [
+            "अल्लाह के"
+          ],
+          "manualReview": "ٱللَّهِ is the genitive divine name in the name-of-Allah construction. अल्लाह के is correctly owned by B2; the card label अल्लाह retains the lexical name.",
+          "id": "Q:71:1:B:2"
+        },
+        {
+          "openingPosition": 3,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "baseMeaning": "बहुत मेहरबान",
+          "contextMeaning": "बहुत मेहरबान",
+          "teacherNote": "यह अल्लाह की बहुत बड़ी मेहरबानी बताता है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बहुत मेहरबान",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحْمَٰنِ is the intense mercy attribute. बहुत मेहरबान is clear Hindi. Common जो and है are shared with the second coordinated attribute, without selecting its lexical meaning.",
+          "id": "Q:71:1:B:3"
+        },
+        {
+          "openingPosition": 4,
+          "arabic": "ٱلرَّحِيمِ",
+          "baseMeaning": "बहुत रहम करने वाला",
+          "contextMeaning": "बेहद रहम करने वाला",
+          "teacherNote": "यह अल्लाह के बेहद रहम करने की बात है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बेहद रहम करने वाला ",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحِيمِ is the mercy attribute. Base बहुत रहम करने वाला and context बेहद रहम करने वाला are compatible. Common जो and है are shared, while the distinctive phrase remains B4 only.",
+          "id": "Q:71:1:B:4"
+        }
+      ],
+      "hindiReverseTrace": [
+        {
+          "hindi": "अल्लाह के",
+          "primaryArabicId": "Q:71:1:B:2",
+          "allOwnerIds": [
+            "Q:71:1:B:2"
+          ]
+        },
+        {
+          "hindi": " नाम से",
+          "primaryArabicId": "Q:71:1:B:1",
+          "allOwnerIds": [
+            "Q:71:1:B:1"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "जो ",
+          "primaryArabicId": "Q:71:1:B:3",
+          "allOwnerIds": [
+            "Q:71:1:B:3",
+            "Q:71:1:B:4"
+          ]
+        },
+        {
+          "hindi": "बहुत मेहरबान",
+          "primaryArabicId": "Q:71:1:B:3",
+          "allOwnerIds": [
+            "Q:71:1:B:3"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "बेहद रहम करने वाला ",
+          "primaryArabicId": "Q:71:1:B:4",
+          "allOwnerIds": [
+            "Q:71:1:B:4"
+          ]
+        },
+        {
+          "hindi": "है",
+          "primaryArabicId": "Q:71:1:B:4",
+          "allOwnerIds": [
+            "Q:71:1:B:4",
+            "Q:71:1:B:3"
+          ]
+        },
+        {
+          "hindi": "।",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        }
+      ]
+    },
+    {
+      "surah": 72,
+      "ayahRef": "72:1",
+      "manualOpeningReview": "All four unique cards read; all four instance identities, canonical offsets and forward/reverse ownership mappings checked. No instance variation or actionable defect found.",
+      "words": [
+        {
+          "id": "Q:72:1:B:1",
+          "ayah_id": "Q:72:1",
+          "position": -3,
+          "start_cp": 0,
+          "end_cp": 6,
+          "arabic": "بِسْمِ",
+          "surface_key": "بسم",
+          "gloss_en": "In (the) name",
+          "gloss_hi": "साथ नाम",
+          "gloss_ur": "ساتھ نام",
+          "transliteration": "bis'mi",
+          "source_ref": "data-quran:023b2f59:1",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:72:1:B:2",
+          "ayah_id": "Q:72:1",
+          "position": -2,
+          "start_cp": 7,
+          "end_cp": 14,
+          "arabic": "ٱللَّهِ",
+          "surface_key": "الله",
+          "gloss_en": "(of) Allah",
+          "gloss_hi": "अल्लाह के",
+          "gloss_ur": "اللہ کے",
+          "transliteration": "l-lahi",
+          "source_ref": "data-quran:023b2f59:2",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:72:1:B:3",
+          "ayah_id": "Q:72:1",
+          "position": -1,
+          "start_cp": 15,
+          "end_cp": 27,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "surface_key": "الرحمن",
+          "gloss_en": "the Most Gracious",
+          "gloss_hi": "जो बहुत मेहरबान",
+          "gloss_ur": "جو بے حد مہربان ہے",
+          "transliteration": "l-raḥmāni",
+          "source_ref": "data-quran:023b2f59:3",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:72:1:B:4",
+          "ayah_id": "Q:72:1",
+          "position": 0,
+          "start_cp": 28,
+          "end_cp": 38,
+          "arabic": "ٱلرَّحِيمِ",
+          "surface_key": "الرحيم",
+          "gloss_en": "the Most Merciful",
+          "gloss_hi": "निहायत रहम करने वाला है",
+          "gloss_ur": "بار بار رحم فرمانے والا ہے",
+          "transliteration": "l-raḥīmi",
+          "source_ref": "data-quran:023b2f59:4",
+          "mapping_state": "SOURCE_ALIGNED"
+        }
+      ],
+      "resolvedCards": [
+        {
+          "openingPosition": 1,
+          "arabic": "بِسْمِ",
+          "baseMeaning": "नाम से",
+          "contextMeaning": "नाम से",
+          "teacherNote": "यहाँ अल्लाह का नाम लेकर शुरुआत करने की बात है।",
+          "selectedHindiFragments": [
+            " नाम से"
+          ],
+          "manualReview": "بِسْمِ combines the preposition with name. नाम से is natural contextual Hindi. Both नाम and से reverse-select B1; no adjacent divine name is selected.",
+          "id": "Q:72:1:B:1"
+        },
+        {
+          "openingPosition": 2,
+          "arabic": "ٱللَّهِ",
+          "baseMeaning": "अल्लाह",
+          "contextMeaning": "अल्लाह",
+          "teacherNote": "अल्लाह ही का नाम लेकर शुरू किया जा रहा है।",
+          "selectedHindiFragments": [
+            "अल्लाह के"
+          ],
+          "manualReview": "ٱللَّهِ is the genitive divine name in the name-of-Allah construction. अल्लाह के is correctly owned by B2; the card label अल्लाह retains the lexical name.",
+          "id": "Q:72:1:B:2"
+        },
+        {
+          "openingPosition": 3,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "baseMeaning": "बहुत मेहरबान",
+          "contextMeaning": "बहुत मेहरबान",
+          "teacherNote": "यह अल्लाह की बहुत बड़ी मेहरबानी बताता है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बहुत मेहरबान",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحْمَٰنِ is the intense mercy attribute. बहुत मेहरबान is clear Hindi. Common जो and है are shared with the second coordinated attribute, without selecting its lexical meaning.",
+          "id": "Q:72:1:B:3"
+        },
+        {
+          "openingPosition": 4,
+          "arabic": "ٱلرَّحِيمِ",
+          "baseMeaning": "बहुत रहम करने वाला",
+          "contextMeaning": "बेहद रहम करने वाला",
+          "teacherNote": "यह अल्लाह के बेहद रहम करने की बात है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बेहद रहम करने वाला ",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحِيمِ is the mercy attribute. Base बहुत रहम करने वाला and context बेहद रहम करने वाला are compatible. Common जो and है are shared, while the distinctive phrase remains B4 only.",
+          "id": "Q:72:1:B:4"
+        }
+      ],
+      "hindiReverseTrace": [
+        {
+          "hindi": "अल्लाह के",
+          "primaryArabicId": "Q:72:1:B:2",
+          "allOwnerIds": [
+            "Q:72:1:B:2"
+          ]
+        },
+        {
+          "hindi": " नाम से",
+          "primaryArabicId": "Q:72:1:B:1",
+          "allOwnerIds": [
+            "Q:72:1:B:1"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "जो ",
+          "primaryArabicId": "Q:72:1:B:3",
+          "allOwnerIds": [
+            "Q:72:1:B:3",
+            "Q:72:1:B:4"
+          ]
+        },
+        {
+          "hindi": "बहुत मेहरबान",
+          "primaryArabicId": "Q:72:1:B:3",
+          "allOwnerIds": [
+            "Q:72:1:B:3"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "बेहद रहम करने वाला ",
+          "primaryArabicId": "Q:72:1:B:4",
+          "allOwnerIds": [
+            "Q:72:1:B:4"
+          ]
+        },
+        {
+          "hindi": "है",
+          "primaryArabicId": "Q:72:1:B:4",
+          "allOwnerIds": [
+            "Q:72:1:B:4",
+            "Q:72:1:B:3"
+          ]
+        },
+        {
+          "hindi": "।",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        }
+      ]
+    },
+    {
+      "surah": 73,
+      "ayahRef": "73:1",
+      "manualOpeningReview": "All four unique cards read; all four instance identities, canonical offsets and forward/reverse ownership mappings checked. No instance variation or actionable defect found.",
+      "words": [
+        {
+          "id": "Q:73:1:B:1",
+          "ayah_id": "Q:73:1",
+          "position": -3,
+          "start_cp": 0,
+          "end_cp": 6,
+          "arabic": "بِسْمِ",
+          "surface_key": "بسم",
+          "gloss_en": "In (the) name",
+          "gloss_hi": "साथ नाम",
+          "gloss_ur": "ساتھ نام",
+          "transliteration": "bis'mi",
+          "source_ref": "data-quran:023b2f59:1",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:73:1:B:2",
+          "ayah_id": "Q:73:1",
+          "position": -2,
+          "start_cp": 7,
+          "end_cp": 14,
+          "arabic": "ٱللَّهِ",
+          "surface_key": "الله",
+          "gloss_en": "(of) Allah",
+          "gloss_hi": "अल्लाह के",
+          "gloss_ur": "اللہ کے",
+          "transliteration": "l-lahi",
+          "source_ref": "data-quran:023b2f59:2",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:73:1:B:3",
+          "ayah_id": "Q:73:1",
+          "position": -1,
+          "start_cp": 15,
+          "end_cp": 27,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "surface_key": "الرحمن",
+          "gloss_en": "the Most Gracious",
+          "gloss_hi": "जो बहुत मेहरबान",
+          "gloss_ur": "جو بے حد مہربان ہے",
+          "transliteration": "l-raḥmāni",
+          "source_ref": "data-quran:023b2f59:3",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:73:1:B:4",
+          "ayah_id": "Q:73:1",
+          "position": 0,
+          "start_cp": 28,
+          "end_cp": 38,
+          "arabic": "ٱلرَّحِيمِ",
+          "surface_key": "الرحيم",
+          "gloss_en": "the Most Merciful",
+          "gloss_hi": "निहायत रहम करने वाला है",
+          "gloss_ur": "بار بار رحم فرمانے والا ہے",
+          "transliteration": "l-raḥīmi",
+          "source_ref": "data-quran:023b2f59:4",
+          "mapping_state": "SOURCE_ALIGNED"
+        }
+      ],
+      "resolvedCards": [
+        {
+          "openingPosition": 1,
+          "arabic": "بِسْمِ",
+          "baseMeaning": "नाम से",
+          "contextMeaning": "नाम से",
+          "teacherNote": "यहाँ अल्लाह का नाम लेकर शुरुआत करने की बात है।",
+          "selectedHindiFragments": [
+            " नाम से"
+          ],
+          "manualReview": "بِسْمِ combines the preposition with name. नाम से is natural contextual Hindi. Both नाम and से reverse-select B1; no adjacent divine name is selected.",
+          "id": "Q:73:1:B:1"
+        },
+        {
+          "openingPosition": 2,
+          "arabic": "ٱللَّهِ",
+          "baseMeaning": "अल्लाह",
+          "contextMeaning": "अल्लाह",
+          "teacherNote": "अल्लाह ही का नाम लेकर शुरू किया जा रहा है।",
+          "selectedHindiFragments": [
+            "अल्लाह के"
+          ],
+          "manualReview": "ٱللَّهِ is the genitive divine name in the name-of-Allah construction. अल्लाह के is correctly owned by B2; the card label अल्लाह retains the lexical name.",
+          "id": "Q:73:1:B:2"
+        },
+        {
+          "openingPosition": 3,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "baseMeaning": "बहुत मेहरबान",
+          "contextMeaning": "बहुत मेहरबान",
+          "teacherNote": "यह अल्लाह की बहुत बड़ी मेहरबानी बताता है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बहुत मेहरबान",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحْمَٰنِ is the intense mercy attribute. बहुत मेहरबान is clear Hindi. Common जो and है are shared with the second coordinated attribute, without selecting its lexical meaning.",
+          "id": "Q:73:1:B:3"
+        },
+        {
+          "openingPosition": 4,
+          "arabic": "ٱلرَّحِيمِ",
+          "baseMeaning": "बहुत रहम करने वाला",
+          "contextMeaning": "बेहद रहम करने वाला",
+          "teacherNote": "यह अल्लाह के बेहद रहम करने की बात है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बेहद रहम करने वाला ",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحِيمِ is the mercy attribute. Base बहुत रहम करने वाला and context बेहद रहम करने वाला are compatible. Common जो and है are shared, while the distinctive phrase remains B4 only.",
+          "id": "Q:73:1:B:4"
+        }
+      ],
+      "hindiReverseTrace": [
+        {
+          "hindi": "अल्लाह के",
+          "primaryArabicId": "Q:73:1:B:2",
+          "allOwnerIds": [
+            "Q:73:1:B:2"
+          ]
+        },
+        {
+          "hindi": " नाम से",
+          "primaryArabicId": "Q:73:1:B:1",
+          "allOwnerIds": [
+            "Q:73:1:B:1"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "जो ",
+          "primaryArabicId": "Q:73:1:B:3",
+          "allOwnerIds": [
+            "Q:73:1:B:3",
+            "Q:73:1:B:4"
+          ]
+        },
+        {
+          "hindi": "बहुत मेहरबान",
+          "primaryArabicId": "Q:73:1:B:3",
+          "allOwnerIds": [
+            "Q:73:1:B:3"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "बेहद रहम करने वाला ",
+          "primaryArabicId": "Q:73:1:B:4",
+          "allOwnerIds": [
+            "Q:73:1:B:4"
+          ]
+        },
+        {
+          "hindi": "है",
+          "primaryArabicId": "Q:73:1:B:4",
+          "allOwnerIds": [
+            "Q:73:1:B:4",
+            "Q:73:1:B:3"
+          ]
+        },
+        {
+          "hindi": "।",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        }
+      ]
+    },
+    {
+      "surah": 74,
+      "ayahRef": "74:1",
+      "manualOpeningReview": "All four unique cards read; all four instance identities, canonical offsets and forward/reverse ownership mappings checked. No instance variation or actionable defect found.",
+      "words": [
+        {
+          "id": "Q:74:1:B:1",
+          "ayah_id": "Q:74:1",
+          "position": -3,
+          "start_cp": 0,
+          "end_cp": 6,
+          "arabic": "بِسْمِ",
+          "surface_key": "بسم",
+          "gloss_en": "In (the) name",
+          "gloss_hi": "साथ नाम",
+          "gloss_ur": "ساتھ نام",
+          "transliteration": "bis'mi",
+          "source_ref": "data-quran:023b2f59:1",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:74:1:B:2",
+          "ayah_id": "Q:74:1",
+          "position": -2,
+          "start_cp": 7,
+          "end_cp": 14,
+          "arabic": "ٱللَّهِ",
+          "surface_key": "الله",
+          "gloss_en": "(of) Allah",
+          "gloss_hi": "अल्लाह के",
+          "gloss_ur": "اللہ کے",
+          "transliteration": "l-lahi",
+          "source_ref": "data-quran:023b2f59:2",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:74:1:B:3",
+          "ayah_id": "Q:74:1",
+          "position": -1,
+          "start_cp": 15,
+          "end_cp": 27,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "surface_key": "الرحمن",
+          "gloss_en": "the Most Gracious",
+          "gloss_hi": "जो बहुत मेहरबान",
+          "gloss_ur": "جو بے حد مہربان ہے",
+          "transliteration": "l-raḥmāni",
+          "source_ref": "data-quran:023b2f59:3",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:74:1:B:4",
+          "ayah_id": "Q:74:1",
+          "position": 0,
+          "start_cp": 28,
+          "end_cp": 38,
+          "arabic": "ٱلرَّحِيمِ",
+          "surface_key": "الرحيم",
+          "gloss_en": "the Most Merciful",
+          "gloss_hi": "निहायत रहम करने वाला है",
+          "gloss_ur": "بار بار رحم فرمانے والا ہے",
+          "transliteration": "l-raḥīmi",
+          "source_ref": "data-quran:023b2f59:4",
+          "mapping_state": "SOURCE_ALIGNED"
+        }
+      ],
+      "resolvedCards": [
+        {
+          "openingPosition": 1,
+          "arabic": "بِسْمِ",
+          "baseMeaning": "नाम से",
+          "contextMeaning": "नाम से",
+          "teacherNote": "यहाँ अल्लाह का नाम लेकर शुरुआत करने की बात है।",
+          "selectedHindiFragments": [
+            " नाम से"
+          ],
+          "manualReview": "بِسْمِ combines the preposition with name. नाम से is natural contextual Hindi. Both नाम and से reverse-select B1; no adjacent divine name is selected.",
+          "id": "Q:74:1:B:1"
+        },
+        {
+          "openingPosition": 2,
+          "arabic": "ٱللَّهِ",
+          "baseMeaning": "अल्लाह",
+          "contextMeaning": "अल्लाह",
+          "teacherNote": "अल्लाह ही का नाम लेकर शुरू किया जा रहा है।",
+          "selectedHindiFragments": [
+            "अल्लाह के"
+          ],
+          "manualReview": "ٱللَّهِ is the genitive divine name in the name-of-Allah construction. अल्लाह के is correctly owned by B2; the card label अल्लाह retains the lexical name.",
+          "id": "Q:74:1:B:2"
+        },
+        {
+          "openingPosition": 3,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "baseMeaning": "बहुत मेहरबान",
+          "contextMeaning": "बहुत मेहरबान",
+          "teacherNote": "यह अल्लाह की बहुत बड़ी मेहरबानी बताता है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बहुत मेहरबान",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحْمَٰنِ is the intense mercy attribute. बहुत मेहरबान is clear Hindi. Common जो and है are shared with the second coordinated attribute, without selecting its lexical meaning.",
+          "id": "Q:74:1:B:3"
+        },
+        {
+          "openingPosition": 4,
+          "arabic": "ٱلرَّحِيمِ",
+          "baseMeaning": "बहुत रहम करने वाला",
+          "contextMeaning": "बेहद रहम करने वाला",
+          "teacherNote": "यह अल्लाह के बेहद रहम करने की बात है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बेहद रहम करने वाला ",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحِيمِ is the mercy attribute. Base बहुत रहम करने वाला and context बेहद रहम करने वाला are compatible. Common जो and है are shared, while the distinctive phrase remains B4 only.",
+          "id": "Q:74:1:B:4"
+        }
+      ],
+      "hindiReverseTrace": [
+        {
+          "hindi": "अल्लाह के",
+          "primaryArabicId": "Q:74:1:B:2",
+          "allOwnerIds": [
+            "Q:74:1:B:2"
+          ]
+        },
+        {
+          "hindi": " नाम से",
+          "primaryArabicId": "Q:74:1:B:1",
+          "allOwnerIds": [
+            "Q:74:1:B:1"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "जो ",
+          "primaryArabicId": "Q:74:1:B:3",
+          "allOwnerIds": [
+            "Q:74:1:B:3",
+            "Q:74:1:B:4"
+          ]
+        },
+        {
+          "hindi": "बहुत मेहरबान",
+          "primaryArabicId": "Q:74:1:B:3",
+          "allOwnerIds": [
+            "Q:74:1:B:3"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "बेहद रहम करने वाला ",
+          "primaryArabicId": "Q:74:1:B:4",
+          "allOwnerIds": [
+            "Q:74:1:B:4"
+          ]
+        },
+        {
+          "hindi": "है",
+          "primaryArabicId": "Q:74:1:B:4",
+          "allOwnerIds": [
+            "Q:74:1:B:4",
+            "Q:74:1:B:3"
+          ]
+        },
+        {
+          "hindi": "।",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        }
+      ]
+    },
+    {
+      "surah": 75,
+      "ayahRef": "75:1",
+      "manualOpeningReview": "All four unique cards read; all four instance identities, canonical offsets and forward/reverse ownership mappings checked. No instance variation or actionable defect found.",
+      "words": [
+        {
+          "id": "Q:75:1:B:1",
+          "ayah_id": "Q:75:1",
+          "position": -3,
+          "start_cp": 0,
+          "end_cp": 6,
+          "arabic": "بِسْمِ",
+          "surface_key": "بسم",
+          "gloss_en": "In (the) name",
+          "gloss_hi": "साथ नाम",
+          "gloss_ur": "ساتھ نام",
+          "transliteration": "bis'mi",
+          "source_ref": "data-quran:023b2f59:1",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:75:1:B:2",
+          "ayah_id": "Q:75:1",
+          "position": -2,
+          "start_cp": 7,
+          "end_cp": 14,
+          "arabic": "ٱللَّهِ",
+          "surface_key": "الله",
+          "gloss_en": "(of) Allah",
+          "gloss_hi": "अल्लाह के",
+          "gloss_ur": "اللہ کے",
+          "transliteration": "l-lahi",
+          "source_ref": "data-quran:023b2f59:2",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:75:1:B:3",
+          "ayah_id": "Q:75:1",
+          "position": -1,
+          "start_cp": 15,
+          "end_cp": 27,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "surface_key": "الرحمن",
+          "gloss_en": "the Most Gracious",
+          "gloss_hi": "जो बहुत मेहरबान",
+          "gloss_ur": "جو بے حد مہربان ہے",
+          "transliteration": "l-raḥmāni",
+          "source_ref": "data-quran:023b2f59:3",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:75:1:B:4",
+          "ayah_id": "Q:75:1",
+          "position": 0,
+          "start_cp": 28,
+          "end_cp": 38,
+          "arabic": "ٱلرَّحِيمِ",
+          "surface_key": "الرحيم",
+          "gloss_en": "the Most Merciful",
+          "gloss_hi": "निहायत रहम करने वाला है",
+          "gloss_ur": "بار بار رحم فرمانے والا ہے",
+          "transliteration": "l-raḥīmi",
+          "source_ref": "data-quran:023b2f59:4",
+          "mapping_state": "SOURCE_ALIGNED"
+        }
+      ],
+      "resolvedCards": [
+        {
+          "openingPosition": 1,
+          "arabic": "بِسْمِ",
+          "baseMeaning": "नाम से",
+          "contextMeaning": "नाम से",
+          "teacherNote": "यहाँ अल्लाह का नाम लेकर शुरुआत करने की बात है।",
+          "selectedHindiFragments": [
+            " नाम से"
+          ],
+          "manualReview": "بِسْمِ combines the preposition with name. नाम से is natural contextual Hindi. Both नाम and से reverse-select B1; no adjacent divine name is selected.",
+          "id": "Q:75:1:B:1"
+        },
+        {
+          "openingPosition": 2,
+          "arabic": "ٱللَّهِ",
+          "baseMeaning": "अल्लाह",
+          "contextMeaning": "अल्लाह",
+          "teacherNote": "अल्लाह ही का नाम लेकर शुरू किया जा रहा है।",
+          "selectedHindiFragments": [
+            "अल्लाह के"
+          ],
+          "manualReview": "ٱللَّهِ is the genitive divine name in the name-of-Allah construction. अल्लाह के is correctly owned by B2; the card label अल्लाह retains the lexical name.",
+          "id": "Q:75:1:B:2"
+        },
+        {
+          "openingPosition": 3,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "baseMeaning": "बहुत मेहरबान",
+          "contextMeaning": "बहुत मेहरबान",
+          "teacherNote": "यह अल्लाह की बहुत बड़ी मेहरबानी बताता है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बहुत मेहरबान",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحْمَٰنِ is the intense mercy attribute. बहुत मेहरबान is clear Hindi. Common जो and है are shared with the second coordinated attribute, without selecting its lexical meaning.",
+          "id": "Q:75:1:B:3"
+        },
+        {
+          "openingPosition": 4,
+          "arabic": "ٱلرَّحِيمِ",
+          "baseMeaning": "बहुत रहम करने वाला",
+          "contextMeaning": "बेहद रहम करने वाला",
+          "teacherNote": "यह अल्लाह के बेहद रहम करने की बात है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बेहद रहम करने वाला ",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحِيمِ is the mercy attribute. Base बहुत रहम करने वाला and context बेहद रहम करने वाला are compatible. Common जो and है are shared, while the distinctive phrase remains B4 only.",
+          "id": "Q:75:1:B:4"
+        }
+      ],
+      "hindiReverseTrace": [
+        {
+          "hindi": "अल्लाह के",
+          "primaryArabicId": "Q:75:1:B:2",
+          "allOwnerIds": [
+            "Q:75:1:B:2"
+          ]
+        },
+        {
+          "hindi": " नाम से",
+          "primaryArabicId": "Q:75:1:B:1",
+          "allOwnerIds": [
+            "Q:75:1:B:1"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "जो ",
+          "primaryArabicId": "Q:75:1:B:3",
+          "allOwnerIds": [
+            "Q:75:1:B:3",
+            "Q:75:1:B:4"
+          ]
+        },
+        {
+          "hindi": "बहुत मेहरबान",
+          "primaryArabicId": "Q:75:1:B:3",
+          "allOwnerIds": [
+            "Q:75:1:B:3"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "बेहद रहम करने वाला ",
+          "primaryArabicId": "Q:75:1:B:4",
+          "allOwnerIds": [
+            "Q:75:1:B:4"
+          ]
+        },
+        {
+          "hindi": "है",
+          "primaryArabicId": "Q:75:1:B:4",
+          "allOwnerIds": [
+            "Q:75:1:B:4",
+            "Q:75:1:B:3"
+          ]
+        },
+        {
+          "hindi": "।",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        }
+      ]
+    },
+    {
+      "surah": 76,
+      "ayahRef": "76:1",
+      "manualOpeningReview": "All four unique cards read; all four instance identities, canonical offsets and forward/reverse ownership mappings checked. No instance variation or actionable defect found.",
+      "words": [
+        {
+          "id": "Q:76:1:B:1",
+          "ayah_id": "Q:76:1",
+          "position": -3,
+          "start_cp": 0,
+          "end_cp": 6,
+          "arabic": "بِسْمِ",
+          "surface_key": "بسم",
+          "gloss_en": "In (the) name",
+          "gloss_hi": "साथ नाम",
+          "gloss_ur": "ساتھ نام",
+          "transliteration": "bis'mi",
+          "source_ref": "data-quran:023b2f59:1",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:76:1:B:2",
+          "ayah_id": "Q:76:1",
+          "position": -2,
+          "start_cp": 7,
+          "end_cp": 14,
+          "arabic": "ٱللَّهِ",
+          "surface_key": "الله",
+          "gloss_en": "(of) Allah",
+          "gloss_hi": "अल्लाह के",
+          "gloss_ur": "اللہ کے",
+          "transliteration": "l-lahi",
+          "source_ref": "data-quran:023b2f59:2",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:76:1:B:3",
+          "ayah_id": "Q:76:1",
+          "position": -1,
+          "start_cp": 15,
+          "end_cp": 27,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "surface_key": "الرحمن",
+          "gloss_en": "the Most Gracious",
+          "gloss_hi": "जो बहुत मेहरबान",
+          "gloss_ur": "جو بے حد مہربان ہے",
+          "transliteration": "l-raḥmāni",
+          "source_ref": "data-quran:023b2f59:3",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:76:1:B:4",
+          "ayah_id": "Q:76:1",
+          "position": 0,
+          "start_cp": 28,
+          "end_cp": 38,
+          "arabic": "ٱلرَّحِيمِ",
+          "surface_key": "الرحيم",
+          "gloss_en": "the Most Merciful",
+          "gloss_hi": "निहायत रहम करने वाला है",
+          "gloss_ur": "بار بار رحم فرمانے والا ہے",
+          "transliteration": "l-raḥīmi",
+          "source_ref": "data-quran:023b2f59:4",
+          "mapping_state": "SOURCE_ALIGNED"
+        }
+      ],
+      "resolvedCards": [
+        {
+          "openingPosition": 1,
+          "arabic": "بِسْمِ",
+          "baseMeaning": "नाम से",
+          "contextMeaning": "नाम से",
+          "teacherNote": "यहाँ अल्लाह का नाम लेकर शुरुआत करने की बात है।",
+          "selectedHindiFragments": [
+            " नाम से"
+          ],
+          "manualReview": "بِسْمِ combines the preposition with name. नाम से is natural contextual Hindi. Both नाम and से reverse-select B1; no adjacent divine name is selected.",
+          "id": "Q:76:1:B:1"
+        },
+        {
+          "openingPosition": 2,
+          "arabic": "ٱللَّهِ",
+          "baseMeaning": "अल्लाह",
+          "contextMeaning": "अल्लाह",
+          "teacherNote": "अल्लाह ही का नाम लेकर शुरू किया जा रहा है।",
+          "selectedHindiFragments": [
+            "अल्लाह के"
+          ],
+          "manualReview": "ٱللَّهِ is the genitive divine name in the name-of-Allah construction. अल्लाह के is correctly owned by B2; the card label अल्लाह retains the lexical name.",
+          "id": "Q:76:1:B:2"
+        },
+        {
+          "openingPosition": 3,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "baseMeaning": "बहुत मेहरबान",
+          "contextMeaning": "बहुत मेहरबान",
+          "teacherNote": "यह अल्लाह की बहुत बड़ी मेहरबानी बताता है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बहुत मेहरबान",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحْمَٰنِ is the intense mercy attribute. बहुत मेहरबान is clear Hindi. Common जो and है are shared with the second coordinated attribute, without selecting its lexical meaning.",
+          "id": "Q:76:1:B:3"
+        },
+        {
+          "openingPosition": 4,
+          "arabic": "ٱلرَّحِيمِ",
+          "baseMeaning": "बहुत रहम करने वाला",
+          "contextMeaning": "बेहद रहम करने वाला",
+          "teacherNote": "यह अल्लाह के बेहद रहम करने की बात है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बेहद रहम करने वाला ",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحِيمِ is the mercy attribute. Base बहुत रहम करने वाला and context बेहद रहम करने वाला are compatible. Common जो and है are shared, while the distinctive phrase remains B4 only.",
+          "id": "Q:76:1:B:4"
+        }
+      ],
+      "hindiReverseTrace": [
+        {
+          "hindi": "अल्लाह के",
+          "primaryArabicId": "Q:76:1:B:2",
+          "allOwnerIds": [
+            "Q:76:1:B:2"
+          ]
+        },
+        {
+          "hindi": " नाम से",
+          "primaryArabicId": "Q:76:1:B:1",
+          "allOwnerIds": [
+            "Q:76:1:B:1"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "जो ",
+          "primaryArabicId": "Q:76:1:B:3",
+          "allOwnerIds": [
+            "Q:76:1:B:3",
+            "Q:76:1:B:4"
+          ]
+        },
+        {
+          "hindi": "बहुत मेहरबान",
+          "primaryArabicId": "Q:76:1:B:3",
+          "allOwnerIds": [
+            "Q:76:1:B:3"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "बेहद रहम करने वाला ",
+          "primaryArabicId": "Q:76:1:B:4",
+          "allOwnerIds": [
+            "Q:76:1:B:4"
+          ]
+        },
+        {
+          "hindi": "है",
+          "primaryArabicId": "Q:76:1:B:4",
+          "allOwnerIds": [
+            "Q:76:1:B:4",
+            "Q:76:1:B:3"
+          ]
+        },
+        {
+          "hindi": "।",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        }
+      ]
+    },
+    {
+      "surah": 77,
+      "ayahRef": "77:1",
+      "manualOpeningReview": "All four unique cards read; all four instance identities, canonical offsets and forward/reverse ownership mappings checked. No instance variation or actionable defect found.",
+      "words": [
+        {
+          "id": "Q:77:1:B:1",
+          "ayah_id": "Q:77:1",
+          "position": -3,
+          "start_cp": 0,
+          "end_cp": 6,
+          "arabic": "بِسْمِ",
+          "surface_key": "بسم",
+          "gloss_en": "In (the) name",
+          "gloss_hi": "साथ नाम",
+          "gloss_ur": "ساتھ نام",
+          "transliteration": "bis'mi",
+          "source_ref": "data-quran:023b2f59:1",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:77:1:B:2",
+          "ayah_id": "Q:77:1",
+          "position": -2,
+          "start_cp": 7,
+          "end_cp": 14,
+          "arabic": "ٱللَّهِ",
+          "surface_key": "الله",
+          "gloss_en": "(of) Allah",
+          "gloss_hi": "अल्लाह के",
+          "gloss_ur": "اللہ کے",
+          "transliteration": "l-lahi",
+          "source_ref": "data-quran:023b2f59:2",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:77:1:B:3",
+          "ayah_id": "Q:77:1",
+          "position": -1,
+          "start_cp": 15,
+          "end_cp": 27,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "surface_key": "الرحمن",
+          "gloss_en": "the Most Gracious",
+          "gloss_hi": "जो बहुत मेहरबान",
+          "gloss_ur": "جو بے حد مہربان ہے",
+          "transliteration": "l-raḥmāni",
+          "source_ref": "data-quran:023b2f59:3",
+          "mapping_state": "SOURCE_ALIGNED"
+        },
+        {
+          "id": "Q:77:1:B:4",
+          "ayah_id": "Q:77:1",
+          "position": 0,
+          "start_cp": 28,
+          "end_cp": 38,
+          "arabic": "ٱلرَّحِيمِ",
+          "surface_key": "الرحيم",
+          "gloss_en": "the Most Merciful",
+          "gloss_hi": "निहायत रहम करने वाला है",
+          "gloss_ur": "بار بار رحم فرمانے والا ہے",
+          "transliteration": "l-raḥīmi",
+          "source_ref": "data-quran:023b2f59:4",
+          "mapping_state": "SOURCE_ALIGNED"
+        }
+      ],
+      "resolvedCards": [
+        {
+          "openingPosition": 1,
+          "arabic": "بِسْمِ",
+          "baseMeaning": "नाम से",
+          "contextMeaning": "नाम से",
+          "teacherNote": "यहाँ अल्लाह का नाम लेकर शुरुआत करने की बात है।",
+          "selectedHindiFragments": [
+            " नाम से"
+          ],
+          "manualReview": "بِسْمِ combines the preposition with name. नाम से is natural contextual Hindi. Both नाम and से reverse-select B1; no adjacent divine name is selected.",
+          "id": "Q:77:1:B:1"
+        },
+        {
+          "openingPosition": 2,
+          "arabic": "ٱللَّهِ",
+          "baseMeaning": "अल्लाह",
+          "contextMeaning": "अल्लाह",
+          "teacherNote": "अल्लाह ही का नाम लेकर शुरू किया जा रहा है।",
+          "selectedHindiFragments": [
+            "अल्लाह के"
+          ],
+          "manualReview": "ٱللَّهِ is the genitive divine name in the name-of-Allah construction. अल्लाह के is correctly owned by B2; the card label अल्लाह retains the lexical name.",
+          "id": "Q:77:1:B:2"
+        },
+        {
+          "openingPosition": 3,
+          "arabic": "ٱلرَّحْمَٰنِ",
+          "baseMeaning": "बहुत मेहरबान",
+          "contextMeaning": "बहुत मेहरबान",
+          "teacherNote": "यह अल्लाह की बहुत बड़ी मेहरबानी बताता है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बहुत मेहरबान",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحْمَٰنِ is the intense mercy attribute. बहुत मेहरबान is clear Hindi. Common जो and है are shared with the second coordinated attribute, without selecting its lexical meaning.",
+          "id": "Q:77:1:B:3"
+        },
+        {
+          "openingPosition": 4,
+          "arabic": "ٱلرَّحِيمِ",
+          "baseMeaning": "बहुत रहम करने वाला",
+          "contextMeaning": "बेहद रहम करने वाला",
+          "teacherNote": "यह अल्लाह के बेहद रहम करने की बात है।",
+          "selectedHindiFragments": [
+            "जो ",
+            "बेहद रहम करने वाला ",
+            "है"
+          ],
+          "manualReview": "ٱلرَّحِيمِ is the mercy attribute. Base बहुत रहम करने वाला and context बेहद रहम करने वाला are compatible. Common जो and है are shared, while the distinctive phrase remains B4 only.",
+          "id": "Q:77:1:B:4"
+        }
+      ],
+      "hindiReverseTrace": [
+        {
+          "hindi": "अल्लाह के",
+          "primaryArabicId": "Q:77:1:B:2",
+          "allOwnerIds": [
+            "Q:77:1:B:2"
+          ]
+        },
+        {
+          "hindi": " नाम से",
+          "primaryArabicId": "Q:77:1:B:1",
+          "allOwnerIds": [
+            "Q:77:1:B:1"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "जो ",
+          "primaryArabicId": "Q:77:1:B:3",
+          "allOwnerIds": [
+            "Q:77:1:B:3",
+            "Q:77:1:B:4"
+          ]
+        },
+        {
+          "hindi": "बहुत मेहरबान",
+          "primaryArabicId": "Q:77:1:B:3",
+          "allOwnerIds": [
+            "Q:77:1:B:3"
+          ]
+        },
+        {
+          "hindi": ", ",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        },
+        {
+          "hindi": "बेहद रहम करने वाला ",
+          "primaryArabicId": "Q:77:1:B:4",
+          "allOwnerIds": [
+            "Q:77:1:B:4"
+          ]
+        },
+        {
+          "hindi": "है",
+          "primaryArabicId": "Q:77:1:B:4",
+          "allOwnerIds": [
+            "Q:77:1:B:4",
+            "Q:77:1:B:3"
+          ]
+        },
+        {
+          "hindi": "।",
+          "primaryArabicId": null,
+          "allOwnerIds": []
+        }
+      ]
+    }
+  ]
+}

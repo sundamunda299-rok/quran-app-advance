@@ -1,0 +1,50 @@
+{
+  "baselineTests": 204,
+  "currentTests": 208,
+  "unchangedOldBodies": 203,
+  "changedOldBodies": [
+    "juzTwentyToThirtyKeepsCompleteHindiMeanings"
+  ],
+  "addedTests": [
+    "paraTwentyNineLineReviewLiteralTargetsAtBothWidths",
+    "paraTwentyNineLineReviewReverseTargetsAtBothWidthsAndLayouts",
+    "paraTwentyNineLineReviewWordMeaningsAtBothWidths",
+    "paraTwentyNineLineReviewClausesKeepBoundariesAndVisibleNotes"
+  ],
+  "removedTests": [],
+  "changedOldBodyExactlyFourApprovedExpressions": true,
+  "baselineFileSha256": "f35c3ad492c670bd5a80beaad8a5c3503a890761772c5e06918f23697ec2f663",
+  "currentFileSha256": "4a4437663854f3284e8e62d1d1fd5d066e187d14729c686c55a7b2bf0ff9a7e3",
+  "oldBodyExpressionReplacements": [
+    {
+      "before": "o(74,45,2,p(\"और हम\",\"हम\"),p(\"बेबुनियाद बातों में\"),p(\"साथ पड़ते थे\",\"पड़ते\"))",
+      "after": "o(74,45,2,p(\"और हम\",\"हम\"),p(\"ऐसी ही बातें करते\"))"
+    },
+    {
+      "before": "o(74,45,1,p(\"और हम\"),p(\"साथ पड़ते थे\",\"थे\"))",
+      "after": "o(74,45,1,p(\"और हम\"),p(\"बातें करते थे\",\"थे\"))"
+    },
+    {
+      "before": "o(74,45,3,p(\"पड़ने वालों के साथ\",\"के साथ\"))",
+      "after": "o(74,45,3,p(\"करने वालों के साथ\",\"के साथ\"))"
+    },
+    {
+      "before": "o(74,45,4,p(\"बेबुनियाद बातों में पड़ने वालों\"))",
+      "after": "o(74,45,4,p(\"बेबुनियाद बातें करने वालों\"))"
+    }
+  ],
+  "blockers": [],
+  "reviewFindings": [
+    "No old @Test method removed or renamed; 203 original method bodies byte-identical, one old method differs only by four approved 74:45 oracle expressions, four new methods added.",
+    "API35 class configuration retained. verifyTanzilJuz29 invokes exhaustive traversal at both360 and510 pixels with431 ayahs,2661 body Arabic words and44 opening Arabic words.",
+    "All Para29 local Hindi runs execute fresh tap and long press in both collapsed and expanded layouts. Before each gesture selection is cleared; expanded starts seed a different word. Actual down/up events and timed looper idling are used.",
+    "HindiSelectionProbe requires exactly one new Hindi callback with expected object identity and hold flag, plus selectedWord and pin-state assertions. Passing cannot rely solely on a previously selected expected word.",
+    "clearSelection calls renderTranslation(false); first selecting a valid seed calls renderTranslation(true). Therefore the layout-state setup exercises actual collapsed/expanded text, not merely a naming convention.",
+    "Independent reverse fixtures have externally supplied expected word IDs; Para29 additionally asserts sole Arabic character-position underline and exactly one details word.",
+    "Forward exhaustive taps begin clear and, where another word exists, from a distinct selected seed. selectedHindi must exactly equal the owner fragments; Para29 sole-underline assertion covers both numbered body and opening words.",
+    "Independent literal fixtures compare the exact set of selected Hindi letter/mark/number character positions against reviewed fixture strings, detecting extra lexical neighbour highlights.",
+    "New clause test checks independently listed range endpoints, gestures on first/last words at both widths and both starting states, exact Arabic clause paint endpoints, paragraph order and visible note excerpts.",
+    "No new Ignore/Assume/skip/exclusion and no production Java change. Existing tightly scoped supplied-predicate/continuation exceptions are unchanged and retain their separate gesture tests.",
+    "No suite rerun was performed for this read-only code review."
+  ]
+}

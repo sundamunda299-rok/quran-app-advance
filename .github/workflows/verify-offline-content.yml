@@ -41,6 +41,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/**'
@@ -95,6 +96,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/**'
@@ -251,6 +253,12 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para27"
           mkdir -p "$snapshot"
           git archive "$accepted" | tar -x -C "$snapshot"
+      - name: Fetch the accepted Para 29 review base
+        run: |
+          set -euo pipefail
+          accepted=a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = c0ae4f6645de433da1baa0b2beeade9f15a5f0e9
       - name: Rebuild and verify all evidence with networking disabled
         run: |
           set -euo pipefail
@@ -264,6 +272,8 @@ jobs:
             bash -euo pipefail <<'OFFLINE'
           # Current data and semantic regressions always exercise the live checkout.
           python3 tools/build_easy_hindi.py
+          python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/verify_review.py
+          python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/verify.py --current
@@ -283,6 +293,7 @@ jobs:
           # SQLite serialization varies by host; core checks authenticate the
           # current generated pack and manifest together after this rebuild.
           python3 tools/build_content.py
+          python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/preserve_main.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
