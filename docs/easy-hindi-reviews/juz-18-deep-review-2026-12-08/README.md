@@ -1,6 +1,6 @@
 # Para 18: Arabic/Hindi word review and exact reader selection
 
-Reviewed on **8 December 2026**. Publication: **Easy Hindi 1.3.54**.
+Reviewed on **8 December 2026**. Publication: **Easy Hindi 1.3.55**.
 
 ## Scope and reading evidence
 
@@ -10,7 +10,7 @@ Two AI readers divided the complete word-level reading: `review_muminun` read al
 
 `reading-ledger.json` links all 202 final source hashes to actual verse-specific reading receipts. Every one of the **142 changed rows** has a different second reviewer. Hash validation authenticates what was read; it does not turn an automated data check into a linguistic reading. Human scholarly certification is not claimed.
 
-The initial reading began from `74f9135e608088e5083c45640a0d89f04fc62560`. While work continued, Para 14 PR #154 was merged upstream. Its changes were integrated and preserved; the publication baseline is **`7c424a436025a85fb3f4b3a94ca7425663fa7b84`**. The earlier native negative-control evidence still records its actual original baseline rather than being relabeled.
+The initial reading began from `74f9135e608088e5083c45640a0d89f04fc62560`. While work continued, Para 14 PR #154 and then the Para 16 precision reconciliation PR #152 were merged upstream. Both are integrated and preserved; the publication baseline is **`3dd322ccb2c6f54fca1732102c8e862259aaf796`**, Git tree **`b22458a2a05dc38a322cc1fcdb78d401111a494c`**. The earlier `7c424a4` baseline archive and identity remain immutable separate receipts. Earlier native evidence records the actual inputs it tested rather than being relabeled as a later run.
 
 ## What changed
 
@@ -75,20 +75,25 @@ The native environment is **Robolectric Android API 35**, running the production
 - `tests/local/receipt.json` records commands, exit codes, durations and compressed-log hashes for the retained review gates. The new Para 18 verifier checks the publication baseline, all preserved inputs, source/export/runtime scope, exact ownership, the complete reading ledger and independent expectations.
 - The **15 mutation controls** reject wrong Arabic neighbors, Hindi primary owners, base/context/note meanings, clause boundaries, unlinked Hindi, wrong previous-ayah targets, altered content outside this para, changed historical cases, ambiguous short-particle anchors, unknown publication predecessors and swallowed quotation boundaries.
 
-The final local native receipt records **8/8 selected methods passed, zero failures/errors/skips, Maven exit 0, and all 270 captured inputs unchanged**. It includes the full Para 18 traversal and the historical Para 17–20 fixture sweep. All **95 Hindi validation tests**, all **19 retained/new review-gate commands**, and the final core/corpus/source checks also passed locally; their actual output is retained in `tests/local/`.
+Before the latest main integration, the final focused local native receipt recorded **8/8 selected methods passed, zero failures/errors/skips, Maven exit 0, and all 270 captured inputs unchanged**. It includes the full Para 18 traversal and the historical Para 17–20 fixture sweep. All **95 Hindi validation tests**, all **19 retained/new review-gate commands**, and the final core/corpus/source checks also passed locally; their actual output is retained in `tests/local/`.
 
 The first full CI run subsequently found one older hard-coded oracle in `reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings`: it still expected **पहले भी** for **23:83 word 6**. The reviewed source assigns the shared temporal **पहले** to words 6/7 and contextual **भी** only to word 7. That oracle now checks the exact **पहले** fragment, and a paired word-7 oracle protects **पहले भी**. This is an expectation correction with no production or translation change. The earlier focused receipt predates this small harness-only follow-up; the final PR CI authenticates the current harness.
+
+After integrating accepted main `3dd322c`, a fresh focused native run passed **5/5 methods, zero failures/errors/skips, with every captured input unchanged**. It exercised the complete Para 15/16 traversal at both widths, the current precision literal/reverse/card fixtures and continuations, and the repaired historical oracle. Exact output and input identities are in `tests/integrated-native/`. This focused preflight supplements the required full 175-method CI run. The integrated publication also passed all 95 Hindi validation tests, 21 native-runner controls, 17 live review-gate commands, 10 new adapter controls, and the unchanged replayed precision/original review gates with their 36 and 20 controls. Actual review-gate output is retained in `tests/integrated-local/`.
 
 The required GitHub workflow is [Verify offline content](https://github.com/sundamunda299-rok/quran-app-advance/actions/workflows/verify-offline-content.yml). Its jobs run the full native suite, all Hindi and retained review tests, offline content/core/Hadith checks, Debug APK, Release APK, core/debug/release lint, and Release AAB. The PR's checks and their uploaded artifacts are the authoritative record of the exact tested commit; this report does not substitute a requested check for an executed one.
 
 ### Run the Para 18 checks
 
 ```bash
+python3 tools/build_easy_hindi.py
+python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/verify.py
+python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/test_review_gate.py
+python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/test_prior_review.py
+python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/prior_review.py
 python3 tools/build_content.py
 python3 tools/validate_easy_hindi.py
 python3 tools/test_easy_hindi_validation.py
-python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/verify.py
-python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/test_review_gate.py
 ```
 
 The full native runner, pinned Android/Maven dependencies and packaging commands are specified in the existing workflow and `docs/easy-hindi-reviews/native-reader/`. No production network dependency was added.
@@ -101,4 +106,8 @@ The original Arabic comes from `source-vault/tanzil/quran-uthmani.txt`. The Sura
 - [Arabic Corpus, 24:30](https://corpus.quran.com/wordbyword.jsp?chapter=24&verse=30), [24:40](https://corpus.quran.com/wordbyword.jsp?chapter=24&verse=40), [24:41](https://corpus.quran.com/wordbyword.jsp?chapter=24&verse=41), [24:55](https://corpus.quran.com/wordbyword.jsp?chapter=24&verse=55), and [25:20](https://corpus.quran.com/wordbyword.jsp?chapter=25&verse=20).
 - Quran.com comparisons for [24:10](https://quran.com/24/10), [24:20](https://quran.com/24/20), [24:26](https://quran.com/24/26) and [24:33](https://quran.com/24/33), and the [Ibn Kathir note on 23:67](https://quran.com/al-muminun/67/tafsirs/en-tafisr-ibn-kathir).
 
-The frozen baseline archive and identity file authenticate 570 existing inputs. `tools/para18_publication.py` lists 20 exact predecessor/successor transitions needed for the scoped data publication, retained-test integration and visible-clause-note fix. Unknown predecessor hashes do not inherit authorization. Historical receipts and the integrated Para 14/16/17 work remain intact.
+The frozen baseline archive and identity authenticate **all 2,055 tracked accepted-main files**, reconstructing their fixed Git tree from modes and Git blob identities as well as checking SHA-256. `tools/para18_publication.py` lists **18 exact predecessor/successor transitions** for the scoped data publication, retained-test integration and visible-clause-note fix. Unknown predecessor hashes do not inherit authorization. Historical receipts and the integrated Para 14/16/17 work remain intact.
+
+The Para 16 precision review deliberately pins its original 169-method publication and cannot accept the later 175-method reader directly. `prior_review.py` first authenticates every live accepted-main input and the 18 permitted transitions, reconstructs the exact accepted `3dd322c` snapshot, and runs its **unchanged precision verifier, all 36 mutation controls, and historical replay of the original deep review**. It checks the live checkout again afterwards. All nine live Para 16 source/export/runtime files, every precision fixture and reading record, and both upstream verifier generations remain byte-identical to accepted main. The production native suite continues to use the **live merged app**, including Para 16's corrected 5,903 local Hindi targets and Para 18's 5,491 targets; no native test is replaced by historical replay.
+
+The publication chain applies the accepted Para 16, Para 17, Para 14, Para 16 precision and Para 18 transitions in chronological order. Both Para 16 audit generations have distinct manifest keys; the precision audit is not silently overwritten by the earlier word-review audit. Full checkout authentication and historical replay run **before SQLite regeneration**, preserving upstream's treatment of host-dependent SQLite serialization. The subsequent existing core and corpus checks validate the rebuilt pack and its manifest together.

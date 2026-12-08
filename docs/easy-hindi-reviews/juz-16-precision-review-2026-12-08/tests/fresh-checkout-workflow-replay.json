@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "snapshotCommit": "ef2c6d9fcb73e16c078f14a88b81acddb8b08726",
+  "expectedTree": "352d5a98401956876051cbbe8ae205bbfcdaec54",
+  "worktree": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+  "outputDirectory": "/tmp/para16-clean-workflow-ef2c6d9",
+  "pythonExecutable": "/usr/bin/python3",
+  "pythonVersion": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "sqliteVersion": "3.46.1",
+  "javaHome": "/tmp/para16-tools/jdk-17.0.21.1+2",
+  "stage": "passed",
+  "commands": [
+    {
+      "name": "fresh-detached-checkout",
+      "command": [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        "/tmp/quran-para16-clean-workflow-ef2c6d9",
+        "ef2c6d9fcb73e16c078f14a88b81acddb8b08726"
+      ],
+      "cwd": "/tmp/quran-para16-reconcile",
+      "exitCode": 0,
+      "wallSeconds": 2.166,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/01-fresh-detached-checkout.log",
+      "logSha256": "8c2b3104139a44c1723b3002a8e6ce0359f20ba07c8ce381e2e7b33cfd3970f7",
+      "unittestCounts": []
+    },
+    {
+      "name": "standalone-hindi-build",
+      "command": [
+        "/usr/bin/python3",
+        "tools/build_easy_hindi.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 5.047,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/02-standalone-hindi-build.log",
+      "logSha256": "02bb376c41fb20c53f99e7e20b8a81ec51b4699569a3dfc16b220e683948bab3",
+      "unittestCounts": []
+    },
+    {
+      "name": "prebuild-para16-verify",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/verify.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 5.316,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/03-prebuild-para16-verify.log",
+      "logSha256": "91c77517f3627b50448ad3b3682d1491b44f23c0e49be0c1cfcd9dcb114b8562",
+      "unittestCounts": []
+    },
+    {
+      "name": "prebuild-para16-test_review_gate",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/test_review_gate.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 9.326,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/04-prebuild-para16-test_review_gate.log",
+      "logSha256": "289bc8af7cfbb48b71979e2c71729e01f7c1d1b88c4a7e008b5f42d4cc181b74",
+      "unittestCounts": [
+        36
+      ]
+    },
+    {
+      "name": "prebuild-para16-historical_review",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 7.662,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/05-prebuild-para16-historical_review.log",
+      "logSha256": "4accc6fcf1ce38bfca5fda084c424764b8371e96a05321aa4a1b2d6e5afdf667",
+      "unittestCounts": [
+        20
+      ]
+    },
+    {
+      "name": "full-content-build",
+      "command": [
+        "/usr/bin/python3",
+        "tools/build_content.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 9.558,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/06-full-content-build.log",
+      "logSha256": "2cc3dc2ad14d61f8afb631fcc901d6395f4a0eb5c3b74b9314ea95fe8f68e6bf",
+      "unittestCounts": []
+    },
+    {
+      "name": "rebuilt-hindi-exact-head-diff",
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        "source-vault/easy-hindi",
+        "data/easy-hindi",
+        "app/src/main/assets/easy-hindi",
+        "app/src/main/assets/fatiha-hindi.json"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 0.796,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/07-rebuilt-hindi-exact-head-diff.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unittestCounts": []
+    },
+    {
+      "name": "postbuild-01-validate_easy_hindi",
+      "command": [
+        "/usr/bin/python3",
+        "tools/validate_easy_hindi.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 1.081,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/08-postbuild-01-validate_easy_hindi.log",
+      "logSha256": "6b07088b57f937d15ee3086ba9a8528f19c5108d6599da9939a82dbd7d4429fd",
+      "unittestCounts": []
+    },
+    {
+      "name": "postbuild-02-test_easy_hindi_validation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/test_easy_hindi_validation.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 18.229,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/09-postbuild-02-test_easy_hindi_validation.log",
+      "logSha256": "f39e48bab21339141452e720ee897ab7fd605f7900465f76d5f12e3a05e77279",
+      "unittestCounts": [
+        95
+      ]
+    },
+    {
+      "name": "postbuild-03-test_quran_gloss_mapping",
+      "command": [
+        "/usr/bin/python3",
+        "tools/test_quran_gloss_mapping.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 0.675,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/10-postbuild-03-test_quran_gloss_mapping.log",
+      "logSha256": "5977a114b71be27e7d9f1cd851262d4b9aa8dcd5c1df521f3234a93f9702ef59",
+      "unittestCounts": [
+        7
+      ]
+    },
+    {
+      "name": "postbuild-04-verify",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 4.98,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/11-postbuild-04-verify.log",
+      "logSha256": "9fa5ac97281a475cd42c76633bb18270469ea87da74616e6a523c691604742f8",
+      "unittestCounts": []
+    },
+    {
+      "name": "postbuild-05-test_review_gate",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 1.451,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/12-postbuild-05-test_review_gate.log",
+      "logSha256": "9d6f4870bf4c7518cb4291dcf317330bfa1e572159aa028045d90af1b8832976",
+      "unittestCounts": [
+        18
+      ]
+    },
+    {
+      "name": "postbuild-06-test_concurrent_upstream",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 3.972,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/13-postbuild-06-test_concurrent_upstream.log",
+      "logSha256": "6dbaa297655252137dc63bcb0ed1a6e24d211f59540294fd335ac5b2c6e33017",
+      "unittestCounts": [
+        15
+      ]
+    },
+    {
+      "name": "postbuild-07-verify",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 5.042,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/14-postbuild-07-verify.log",
+      "logSha256": "855aeceedf91ce9a3d7c78ca531cb48308b15b732dfd6630c18dce46b5050dca",
+      "unittestCounts": []
+    },
+    {
+      "name": "postbuild-08-test_review_gate",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 1.12,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/15-postbuild-08-test_review_gate.log",
+      "logSha256": "1ba10fc5d0212fa01671c435882c5d0961025d11c00c94fe5bbd533aa1885783",
+      "unittestCounts": [
+        12
+      ]
+    },
+    {
+      "name": "postbuild-09-verify",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 4.999,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/16-postbuild-09-verify.log",
+      "logSha256": "cc299dde0a8c1a5427418fe2693feddee30aeebb66b9349c1daba443e473ac6c",
+      "unittestCounts": []
+    },
+    {
+      "name": "postbuild-10-test_retained_identity",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/test_retained_identity.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 1.062,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/17-postbuild-10-test_retained_identity.log",
+      "logSha256": "9ef30b4ca6a675e200e879387421d5625f87a9231c044c4dbf06ee02d1c56110",
+      "unittestCounts": [
+        9
+      ]
+    },
+    {
+      "name": "postbuild-11-verify",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 3.897,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/18-postbuild-11-verify.log",
+      "logSha256": "4a22f21d2b51fff3da5cb8c510dfc4dcedf7a81512f01a0317a07b9d55d0bc61",
+      "unittestCounts": []
+    },
+    {
+      "name": "postbuild-12-verify",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 5.196,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/19-postbuild-12-verify.log",
+      "logSha256": "f3a35c6798e410e46ac379b9837727954c74d11fb5cdbe7bd7768678bd7b97fb",
+      "unittestCounts": []
+    },
+    {
+      "name": "postbuild-13-verify",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 5.94,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/20-postbuild-13-verify.log",
+      "logSha256": "55373201cb8ffce773860c5de5a7b37bf14e8504e2e4e7b6bd06d15f3d066270",
+      "unittestCounts": []
+    },
+    {
+      "name": "postbuild-14-test_review_gate",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py",
+        "--report",
+        "/tmp/para16-clean-workflow-ef2c6d9/para2-independent-review.json"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 12.773,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/21-postbuild-14-test_review_gate.log",
+      "logSha256": "b5eb20c09c66bb121584a47d4b3048f80c814908e442d46dfc5f3176e16557da",
+      "unittestCounts": []
+    },
+    {
+      "name": "postbuild-15-test_retained_identity",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 1.866,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/22-postbuild-15-test_retained_identity.log",
+      "logSha256": "143ee6612c26c23ddd66c52cb5a1faea82348d7f66f0ad7aad02a335030037f3",
+      "unittestCounts": [
+        9
+      ]
+    },
+    {
+      "name": "postbuild-16-test_upstream_para3_identity",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 1.677,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/23-postbuild-16-test_upstream_para3_identity.log",
+      "logSha256": "eccd75458c0be4a628186fa8b2088d8ee349a8ddbe19e8692f13bae22b974365",
+      "unittestCounts": [
+        11
+      ]
+    },
+    {
+      "name": "postbuild-17-verify",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 2.349,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/24-postbuild-17-verify.log",
+      "logSha256": "c1c4ac9b9bfca758481bc43435d686ba1bfe55b9444bc48889d8b48df810dd9f",
+      "unittestCounts": []
+    },
+    {
+      "name": "postbuild-18-test_para6_overlay",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 10.028,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/25-postbuild-18-test_para6_overlay.log",
+      "logSha256": "d642322ca4941af9cf21cd1d79257b3fed3fdb7c2977893272d0ccd97932cc19",
+      "unittestCounts": [
+        26
+      ]
+    },
+    {
+      "name": "postbuild-19-test_run_all",
+      "command": [
+        "/usr/bin/python3",
+        "docs/easy-hindi-reviews/native-reader/test_run_all.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 0.172,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/26-postbuild-19-test_run_all.log",
+      "logSha256": "96bd44db0229346ab3dbeb1b62f05f1b47caf780104e0dfaa626036594c430b9",
+      "unittestCounts": [
+        21
+      ]
+    },
+    {
+      "name": "postbuild-20-check",
+      "command": [
+        "/usr/bin/python3",
+        "tools/check.py"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 19.07,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/27-postbuild-20-check.log",
+      "logSha256": "4af03670850721e5a45e9c33df1bf717523d0fc9aacd885034f98a07a639dd7d",
+      "unittestCounts": [
+        7
+      ]
+    },
+    {
+      "name": "final-hindi-exact-head-diff",
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        "source-vault/easy-hindi",
+        "data/easy-hindi",
+        "app/src/main/assets/easy-hindi",
+        "app/src/main/assets/fatiha-hindi.json"
+      ],
+      "cwd": "/tmp/quran-para16-clean-workflow-ef2c6d9",
+      "exitCode": 0,
+      "wallSeconds": 0.007,
+      "log": "/tmp/para16-clean-workflow-ef2c6d9/28-final-hindi-exact-head-diff.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unittestCounts": []
+    }
+  ],
+  "hadithPackGenerated": false,
+  "androidNativeReexecuted": false,
+  "freshCheckout": {
+    "head": "ef2c6d9fcb73e16c078f14a88b81acddb8b08726",
+    "tree": "352d5a98401956876051cbbe8ae205bbfcdaec54",
+    "initiallyClean": true,
+    "absentGeneratedDatabases": [
+      "app/src/main/assets/quran.sqlite",
+      "app/src/main/assets/translations.sqlite",
+      "app/src/main/assets/hadith.sqlite"
+    ],
+    "checkedInQuranDatabaseSha256": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57"
+  },
+  "strictTripletPassedBeforeAnyQuranDatabase": true,
+  "rebuiltQuranPack": {
+    "sqliteSha256": "a683dd0a5da0159d9a1250ad99218d6d389e18bc48ab92778629c8fc15751c5a",
+    "manifestChangedFields": [
+      "sqlite_sha256"
+    ],
+    "integrityCheck": "ok",
+    "foreignKeyViolations": 0,
+    "all6236CanonicalArabicAyahsExact": true,
+    "allWordOffsetsExact": true,
+    "tableRowCounts": {
+      "ayah": 6236,
+      "grade_assertion": 0,
+      "hadith_record": 0,
+      "provenance": 12,
+      "source_gloss_span": 30,
+      "surah": 114,
+      "word": 77881
+    },
+    "logicalTablesSha256": "e04fb6e8e494f4195dc027cc732e632b23d7517110147c62880ceceb6bea8446",
+    "matchesPreviouslyObservedCiSqliteHash": true
+  },
+  "dataGateCount": 23,
+  "remainingPostbuildGatesPassed": 20,
+  "commandCount": 28,
+  "wallSeconds": 147.135,
+  "finishedUtc": "2026-12-08T04:28:16.571299+00:00",
+  "finalTrackedChanges": [
+    " M app/src/main/assets/content-manifest.json"
+  ],
+  "coreChecksPassed": 163,
+  "coreGateUnittestCounts": [
+    7
+  ],
+  "runnerScript": "/tmp/replay_para16_clean_workflow.py",
+  "runnerScriptSha256": "238f0ec4e9c962a8effe7cc01342cbf9fc0d11ec724de9eef3cdb8d2b0e97ace"
+}

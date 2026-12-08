@@ -19,9 +19,10 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
 from para18_publication import ADDED_METHODS, TRANSITIONS
 
-BASELINE = '7c424a436025a85fb3f4b3a94ca7425663fa7b84'
-ARCHIVE_SHA256 = '6640bd305c75174c68181d1fe9011893c89663fe84abba2ad4fb84ca5aa0e40b'
-IDENTITY_SHA256 = '2b2563128283f5e315f0464709521c8ba0c603ca1bfd8055790dff28f7f7e57f'
+BASELINE = '3dd322ccb2c6f54fca1732102c8e862259aaf796'
+BASELINE_TREE = 'b22458a2a05dc38a322cc1fcdb78d401111a494c'
+ARCHIVE_SHA256 = '9194ff82884d9939818868ac21c622965308419a5d8a69db90ec11a4a25b40b2'
+IDENTITY_SHA256 = 'a32f0569751e61fbf7726e2571c5487f13e26bdee8b8252f787591f5bda304a2'
 REFS = ([f'23:{n}' for n in range(1, 119)]
         + [f'24:{n}' for n in range(1, 65)]
         + [f'25:{n}' for n in range(1, 21)])
@@ -41,6 +42,39 @@ def require(condition, message):
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def git_blob(raw):
+    return hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+
+
+def tree_sha(files):
+    """Reconstruct the accepted Git tree without requiring Git at verification."""
+    tree = {}
+    for path, entry in files.items():
+        parts = Path(path).parts
+        require(parts and not Path(path).is_absolute() and '..' not in parts,
+                'Unsafe baseline path')
+        require(entry['mode'] in ('100644', '100755'), 'Unexpected baseline mode')
+        node = tree
+        for part in parts[:-1]:
+            node = node.setdefault(part, {})
+        require(parts[-1] not in node, 'Duplicate baseline path')
+        node[parts[-1]] = (entry['mode'], entry['gitBlob'])
+
+    def digest(node):
+        entries = []
+        for name, child in node.items():
+            if isinstance(child, dict):
+                entries.append((name + '/', b'40000 ' + name.encode() + b'\0'
+                                + bytes.fromhex(digest(child))))
+            else:
+                mode, blob = child
+                entries.append((name, mode.encode() + b' ' + name.encode() + b'\0'
+                                + bytes.fromhex(blob)))
+        raw = b''.join(value for _, value in sorted(entries))
+        return hashlib.sha1(b'tree ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+    return digest(tree)
 
 
 def row_sha(row):
@@ -306,35 +340,81 @@ def verify_legacy_case_scope(before, after):
                 'Historical case outside Para 18 changed: ' + old['ref'])
 
 
-def main():
-    check_runtime_pack(ROOT)
-    raw = (HERE / 'baseline.json.gz').read_bytes()
+def authenticate_publication(repo=ROOT):
+    """Check the live successor before any retained review can be replayed.
+
+    All accepted-main files, including Para16's nine content layers and every
+    precision fixture and verifier, are authenticated against its fixed Git
+    tree. Only the 18 explicitly reviewed transitions may differ.
+    """
+    repo = Path(repo)
+    directory = repo / HERE.relative_to(ROOT)
+    for name, expected in (
+            ('baseline-7c424a.json.gz',
+             '6640bd305c75174c68181d1fe9011893c89663fe84abba2ad4fb84ca5aa0e40b'),
+            ('baseline-7c424a-identity.json',
+             '2b2563128283f5e315f0464709521c8ba0c603ca1bfd8055790dff28f7f7e57f')):
+        require(sha((directory / name).read_bytes()) == expected,
+                'Retained earlier publication evidence changed: ' + name)
+    raw = (directory / 'baseline.json.gz').read_bytes()
     require(sha(raw) == ARCHIVE_SHA256, 'Pinned baseline archive changed')
     archive = json.loads(gzip.decompress(raw))
-    require(archive['baseCommit'] == BASELINE, 'Wrong baseline commit')
-    raw_identity = (HERE / 'baseline-identity.json').read_bytes()
+    require(archive['baseCommit'] == BASELINE and archive['baseTree'] == BASELINE_TREE,
+            'Wrong baseline commit or tree')
+    raw_identity = (directory / 'baseline-identity.json').read_bytes()
     require(sha(raw_identity) == IDENTITY_SHA256, 'Pinned baseline identity changed')
     identity = json.loads(raw_identity)
     require(identity['baseCommit'] == BASELINE
+            and identity['baseTree'] == BASELINE_TREE
             and identity['baselineArchiveSha256'] == ARCHIVE_SHA256, 'Wrong baseline identity')
+    require(tree_sha(identity['files']) == BASELINE_TREE,
+            'Baseline identity differs from the fixed accepted Git tree')
+    require(identity['fileSha256'] == {path: entry['sha256']
+                                      for path, entry in identity['files'].items()},
+            'Baseline hash inventories disagree')
     require(set(TRANSITIONS) == set(archive['files']), 'Unexpected publication transition scope')
-    changed = {}
+    restored = {}
     for path, (before_digest, after_digest) in TRANSITIONS.items():
-        before, after = archive['files'][path].encode(), (ROOT / path).read_bytes()
-        require(sha(before) == before_digest and sha(after) == after_digest,
+        before, after = archive['files'][path].encode(), (repo / path).read_bytes()
+        entry = identity['files'][path]
+        require(sha(before) == before_digest == entry['sha256']
+                and git_blob(before) == entry['gitBlob'] and sha(after) == after_digest,
                 'Wrong exact publication transition: ' + path)
+        restored[path] = before
         if path in CONTENT_FILES:
-            changed[path] = verify_scope(before, after, path)
+            verify_scope(before, after, path)
         if path.endswith('juz-17-20-literal-cases.json'):
             verify_legacy_case_scope(before, after)
-    for path, expected in identity['fileSha256'].items():
+    for path, entry in identity['files'].items():
+        actual = repo / path
+        require(actual.is_file() and not actual.is_symlink(),
+                'Missing or redirected accepted-main input: ' + path)
+        mode = '100755' if actual.stat().st_mode & 0o111 else '100644'
+        require(mode == entry['mode'], 'Accepted-main file mode changed: ' + path)
         if path not in TRANSITIONS:
-            require(sha((ROOT / path).read_bytes()) == expected, 'Preserved input changed: ' + path)
-    methods = re.findall(r'@Test\s+public void (\w+)\(',
-                         (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    require(len(methods) == len(set(methods)) == 175
+            raw = actual.read_bytes()
+            require(sha(raw) == entry['sha256'] and git_blob(raw) == entry['gitBlob'],
+                    'Preserved input changed: ' + path)
+    native_path = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
+    baseline_source = re.sub(r'/\*.*?\*/|//[^\n]*', '', restored[native_path].decode(), flags=re.S)
+    baseline_methods = re.findall(r'@Test(?:\s*\([^)]*\))?\s+public\s+void\s+(\w+)\s*\(', baseline_source)
+    require(len(baseline_methods) == len(re.findall(r'@Test\b', baseline_source))
+            == len(set(baseline_methods)) == 169
+            and identity['baselineNativeMethods'] == baseline_methods,
+            'Accepted native inventory differs from its authenticated Git object')
+    source = re.sub(r'/\*.*?\*/|//[^\n]*', '', (repo / native_path).read_text(), flags=re.S)
+    methods = re.findall(r'@Test(?:\s*\([^)]*\))?\s+public\s+void\s+(\w+)\s*\(', source)
+    require(len(methods) == len(re.findall(r'@Test\b', source)) == len(set(methods)) == 175
             and set(methods) == set(identity['baselineNativeMethods']) | ADDED_METHODS,
             'All 169 previous native methods and six named additions must remain')
+    return identity, archive, restored
+
+
+def main():
+    check_runtime_pack(ROOT)
+    identity, archive, restored = authenticate_publication()
+    changed = {path: verify_scope(restored[path], (ROOT / path).read_bytes(), path)
+               for path in CONTENT_FILES}
     selected = {'source': {}, 'runtime': {}, 'expanded': {}}
     for surah in (23, 24, 25):
         for kind, path in (
@@ -375,7 +455,9 @@ def main():
                       'continuedHindiTargetsPerWidthAndLayout': continued,
                       'runtimeClauses': len(clauses), 'changedAyahs': len(changed_refs),
                       'sharedHindiFragments': len(shared_source),
-                      'unlinkedHindiLexicalFragments': 0, 'nativeMethods': len(methods),
+                      'unlinkedHindiLexicalFragments': 0,
+                      'nativeMethods': len(identity['baselineNativeMethods']) + len(ADDED_METHODS),
+                      'authenticatedAcceptedMainFiles': len(identity['files']),
                       'automatedSemanticReadingUsed': False, **counts}, indent=2))
 
 

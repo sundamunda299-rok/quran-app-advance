@@ -18,7 +18,6 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
 from para17_publication import published_digest
-from para18_publication import ADDED_METHODS as PARA18_ADDED_METHODS
 
 BASELINE = '0fbb5720d13e34e6971e7b9830facc9f908377b1'
 ARCHIVE_SHA256 = '70fbbf671141c243a7a347755566983687ccf78ea36473a3f26b669e5d2e5bab'
@@ -295,9 +294,9 @@ def main():
                     'Preserved input changed: ' + path)
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    require(len(methods) == len(set(methods)) == 169 + len(PARA18_ADDED_METHODS)
-            and set(methods) == set(identity['baselineNativeMethods']) | ADDED_METHODS | PARA18_ADDED_METHODS,
-            'Every previous native method and all named Para 16/18 additions must remain')
+    require(len(methods) == len(set(methods)) == 169
+            and set(methods) == set(identity['baselineNativeMethods']) | ADDED_METHODS,
+            'Every previous native method plus exactly four new methods must remain')
     selected = {'source': {}, 'runtime': {}, 'expanded': {}}
     for surah in (18, 19, 20):
         for kind, path in (

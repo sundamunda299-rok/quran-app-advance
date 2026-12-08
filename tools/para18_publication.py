@@ -16,8 +16,8 @@ ADDED_METHODS = {
 # Exact reviewed predecessor and successor bytes; never inferred at verification.
 TRANSITIONS = {
     '.github/workflows/verify-offline-content.yml': (
-        '1bdef75f5047b6b77351cd0c379699c191ba4ae993b67d85d56568a20a789bb8',
-        'acc5b33139d36a01504a2d9ee0262e4965888b71b0cb1279cd6cae622f813be3'),
+        'f8b105c4282aa38f07a1f78bb7d8d17d35104b6cc9531123f7de676231c7c76a',
+        'b26a33c516a8c5898b26af6d030705b903073f6a071516eda7c2f2eedf09faea'),
     'app/src/main/assets/easy-hindi/023.json': (
         '3b59fb75fd8fcf9e91ec0460fcc7e0b507aff4356fdab7845efb0f250b6726b7',
         '237f56103ca9ab84be90366cf7057e54938c848b0f1558ae4fbb792402c7e1da'),
@@ -28,8 +28,8 @@ TRANSITIONS = {
         '775f773beb029b87f8006d03e975c93c977b078ccdf42c5700813867f360dcd7',
         'ac1a2d1682fa4d198c1ee10fe88be3780c79fd19a093650a2baeb4bcd2525b30'),
     'app/src/main/assets/easy-hindi/manifest.json': (
-        '966204139c9159f4a6dd4be09e5fad81967527eacf7990b9ad0bb7933475ba64',
-        'ddf95eb8a6a9783aa37eca1eebfbe4f1e88e162ce09396ff17028383bfb2169f'),
+        '8dc882212dff68380a0f647c6b1d12e1a0e72fc3bf2213261908c910076656aa',
+        '06fc8329bf85980d0f2cfd549165d682383dcb4a1b273d3c37b69d7ef1e114b6'),
     'app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java': (
         '3ffc4bd3065b3ad645a614b31d4e0f99c59a24c40c20424d2a9fe986b07d0ea2',
         '57d001edcdbed0e1c2bde883e1d8564fa7cf380db3da7bd5e53a0552a690befa'),
@@ -43,17 +43,14 @@ TRANSITIONS = {
         'f117b019ed6e251740d6d3dfcef0f7bae21a46664cf28ef04c53d36dfc9d89d4',
         '15e24c74155305016c7101219e71420295fdec70832f4224c5220e9b12373858'),
     'data/easy-hindi/manifest.json': (
-        '966204139c9159f4a6dd4be09e5fad81967527eacf7990b9ad0bb7933475ba64',
-        'ddf95eb8a6a9783aa37eca1eebfbe4f1e88e162ce09396ff17028383bfb2169f'),
-    'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/verify.py': (
-        'b4e0dca9c7ad9654a5f598f833bec75f3c86494656a8a8bbb97934ca46b78c50',
-        'b10bef12a7d033193157b4e205bf2ad1fdd0efb56ad17ffffff00142c661036f'),
+        '8dc882212dff68380a0f647c6b1d12e1a0e72fc3bf2213261908c910076656aa',
+        '06fc8329bf85980d0f2cfd549165d682383dcb4a1b273d3c37b69d7ef1e114b6'),
     'docs/easy-hindi-reviews/juz-17-20-literal-cases.json': (
         'c7d7323d7a0e8a9f3403f7f88727f173590513e424622d533e62b74aa01824ff',
         '91540959a2d33095f1d2e758fed2280a8729065288a84b6e9960865e44b4b5cd'),
     'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java': (
-        'ae36e1e3a88171f284640adc5268e2a7f1d9fffdc3384ee7a0b4205710c0f179',
-        '885993e45793fdce682d1f9b8206811c132d436b4801251119674da1a7d913e5'),
+        '855a174ccd44a6bc22d06853db57b4ff2b69f3d77d636502f511e2a41cd58456',
+        'fe535dc1737f65fbabdde438cdf7c22886dd938630a403439913612020d3f516'),
     'source-vault/easy-hindi/surah-023.json': (
         '00d70cb0c51731764a0b6a4d14a40781ed82f42d76ba0181cda2c8a581e73543',
         '1e2a90e5e55101c039b69138d3534587f0ff8f46b87df5658c591b9dd7fa1a58'),
@@ -64,14 +61,11 @@ TRANSITIONS = {
         'ea8d5a3d57c400dd7bee625fc8dc6335a40f5bd91262fcb0d74247fb31be2207',
         '0bada11c21210e5432ae720d6206c6def26094b77d2efab58165368d9b8718e3'),
     'tools/build_easy_hindi.py': (
-        '42797af19515e241b73fa3641ccbed0817c77aaa90211d1f0e04ba436edad9df',
-        '317d6cb50e98920806f8497eae46267a722cce51dbafc3b7cdbf94a9a5c70c94'),
+        '203893078877411856834d1ccf94b932bca835bacf609ae7fdfc4417d2dbfc1b',
+        'b3ce5c402be6ee67e4b9fa5a4f0664b05362879203ded7c09a82fab2648b6c8a'),
     'tools/para16_publication.py': (
-        'c706f6fa57df3a9a34a8ac226f5cd174eb44c83f0a4979103708ed3510be5061',
-        'd1d48a9a36d3efc28c692aeb093d88c30de082715d5e0c639f70a1af11e884c8'),
-    'tools/para17_publication.py': (
-        'ac943d5382d532ae21d6a8d2d54e9c84faf4bc440cdc17cb816b1362ddefe39b',
-        '49e23acf2c0c09211e1779373062451e944f1dea7ac1b4496eb2c839420b72ca'),
+        'fbfdac2503512de55ec888b60e319be5675b82b3cbc5f83ce28e72f0e0afa366',
+        '4f1a8e536b463fa11ab533b51cd2baa5c30226904e23ddf3acdaa637fc057c89'),
     'tools/test_easy_hindi_validation.py': (
         '8ba63dd126492e1fcd0abe61e6d65036319acb3b8d214fc6af5f9f4a795f3453',
         '766d118bf4085c9d9430a173bdd8b85a57e6391fa97bd47cc3eb0172d2103eca'),

@@ -2457,16 +2457,16 @@ public class ReaderHitTest {
     }
 
     @Test public void juzSixteenReviewedLiteralTargetsAtBothWidths() throws Exception {
-        verifyReviewedLiteralTargets("juz-16-deep-review-2026-12-08", 16, 16);
+        verifyReviewedLiteralTargets("juz-16-precision-review-2026-12-08", 16, 16);
     }
 
     @Test public void juzSixteenIndependentReverseTargetsAtBothWidthsAndLayouts() throws Exception {
-        verifyReviewedReverseTargets("juz-16-deep-review-2026-12-08", 16, 16);
+        verifyReviewedReverseTargets("juz-16-precision-review-2026-12-08", 16, 16);
         verifyParaSixteenContinuations();
     }
 
     @Test public void juzSixteenReviewedWordMeaningsAtBothWidths() throws Exception {
-        verifyReviewedWordMeanings("juz-16-deep-review-2026-12-08", 16, 16);
+        verifyReviewedWordMeanings("juz-16-precision-review-2026-12-08", 16, 16);
     }
 
     @Test public void juzSixteenOpeningWordsKeepTheirOwnIdentities() throws Exception {
@@ -2475,7 +2475,7 @@ public class ReaderHitTest {
     }
 
     private void verifyParaSixteenContinuations() throws Exception {
-        verifyReviewedContinuations("juz-16-deep-review-2026-12-08", 16, 16);
+        verifyReviewedContinuations("juz-16-precision-review-2026-12-08", 16, 16);
     }
 
     private void verifyReviewedContinuations(String directory, int firstJuz, int lastJuz) throws Exception {
@@ -2531,6 +2531,9 @@ public class ReaderHitTest {
                         while (tokens.find()) {
                             linked.clearSelection();
                             if (expanded) assertTrue("Open the current reading clauses", linked.select(words.get(0), true, false));
+                            assertEquals("Continuation starts in the requested layout", expanded, linked.hasSelection());
+                            if (expanded) assertSame("Expanded layout starts with the local seed",
+                                    words.get(0), privateField(linked, "selectedWord"));
                             opened.clear();
                             int callbacks = selection.totalCallbacks;
                             int first = hindiFragmentStart(hindi, anchor, tokens.group(), within + tokens.start());
@@ -4142,7 +4145,7 @@ public class ReaderHitTest {
                 Layout layout = text.getLayout();
                 List<ReadingAlignment.Clause> body = store.clauses(surah, number);
                 List<ReadingAlignment.Clause> opening = number == 1 && surah != 1 && surah != 9 ? store.clauses(1, 1) : List.of();
-                if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || eighteenthJuzOnly) {
+                if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly) {
                     for (ReadingAlignment.Clause clause : body) {
                         for (ReadingAlignment.Link link : clause.links) {
                             assertEquals("One Arabic owner in " + ayah.id, link.firstWord, link.lastWord);
@@ -4287,7 +4290,7 @@ public class ReaderHitTest {
                 5679, hindiTouches);
         // Nine repeated-verb runs navigate to their previous-ayah word and have
         // separate tap/hold expectations; this count covers only local owners.
-        if (sixteenthJuzOnly) assertEquals("5,833 local body runs and two openings in the sixteenth juz", 5857, hindiTouches);
+        if (sixteenthJuzOnly) assertEquals("5,879 reviewed local body runs and two openings in the sixteenth juz", 5903, hindiTouches);
         // The two Hindi words in the continued verb at 23:20 navigate to 23:19
         // and have separate tap/hold checks; these are all local Hindi targets.
         if (eighteenthJuzOnly) assertEquals("5,455 local body targets and three openings in the eighteenth juz",
