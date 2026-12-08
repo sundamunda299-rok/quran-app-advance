@@ -1,8 +1,8 @@
 # Para 24: complete word, Hindi and reader review
 
-Review date: **2026-12-08**. Edition: **1.3.60**.
+Review date: **2026-12-08**. Edition: **1.3.61**.
 Only **39:32–75, 40:1–85 and 41:1–46** were edited for this review.
-Two independent AI reviewers each read the entire range, then cross-reviewed all changed rows. The initial reading used `f13af502`; accepted main `ff72bb15` was integrated before final verification, preserving its Para 18 work.
+Two independent AI reviewers each read the entire range, then cross-reviewed all changed rows. The initial reading used `f13af502`; accepted main `ff72bb15` was integrated before the first complete verification. While PR #164 was running, main advanced to `6a36f6e8` with the separately accepted Para 29 changes. That newer main was integrated without changing the reviewed Para 24 wording or links. Its production reader, historical evidence and 185 native test bodies are preserved.
 
 ## Coverage and resulting changes
 
@@ -65,7 +65,9 @@ The inherited Para 24 **284 literal, 1 reverse and 49 note cases** remain in the
 
 The production reader is tested with **Robolectric Android API 35 native graphics**, at **360 px and 510 px**, in **collapsed and expanded** Hindi layouts. The complete para traversal verifies every Arabic word from a cleared state and from a different selected word; every Hindi lexical target receives fresh tap and long-press gestures. Assertions check callback identity, exact selected Hindi characters, the sole Arabic underline, clause selection, and visible meaning/note ownership. Separate opening checks cover both Bismillahs, including the shared `जो/है` behavior.
 
-The focused local run completed **5/5 methods with no failures, errors or skips**. Its **292 input hashes** were unchanged. Independent reverse fixtures produced **1,044 fresh tap/hold checks per width**, and each full-para traversal covered **2,528 Arabic and 5,315 Hindi targets** per width, with the additional states/layouts verified. The full suite contains **184 methods: all 180 accepted methods plus four named Para 24 methods**. Existing test-method bodies remain byte-for-byte unchanged; the helper strengthening applies to Para 24.
+The first reviewed tree (`8e2923a4`) completed the focused **5/5 methods** and then the complete **184/184 methods in 50 batches**, with no failures, errors, skips or retries. Its **292 input hashes** were unchanged. Independent reverse fixtures produced **1,044 fresh tap/hold checks per width**, and each full-para traversal covered **2,528 Arabic and 5,315 Hindi targets** per width, with the additional states/layouts verified.
+
+After the concurrent main integration, the final suite contains **189 methods: all 185 newly accepted methods plus four named Para 24 methods**. All 185 accepted test-method bodies and all four Para 24 additions remain byte-for-byte unchanged. The helper strengthening applies to Para 24. The integrated run freezes **310 native inputs** and is verified again against the combined production reader; the earlier 184-method result is evidence only for its original tree.
 
 The complete suite is a mandatory merge check. Its `run_all.py` result must report exact method coverage, zero failures/errors/skips and unchanged inputs; the GitHub Actions run attached to the PR provides the final full-suite and packaging artifacts. API-level simulation is distinct from a booted AVD or a physical phone.
 
@@ -89,7 +91,13 @@ The repository's global pipeline additionally runs Quran gloss/core/corpus/resou
 
 The initial host Java installation lacked the full compiler/`ct.sym` files. The affected host compilation and packaging checks were rerun using the complete checksum-verified Temurin **17.0.17+10** JDK, with their original `--release 17` requirements intact. Native simulations use the separately recorded Java 21 runtime and target-17 classes. This environment repair does not change production code or relax tests.
 
-## Recorded local checks on the reviewed data
+## Integrated checks before final full-suite completion
+
+The combined checkout passed **5/5 focused Para 24 methods**, with **310 unchanged native inputs**, on the complete Temurin 17 JDK. Both widths retain the exhaustive target, fresh gesture, layout, opening and visible-note assertions. Its native runner controls passed **21/21**. The live data-gate controls passed **16/16**, and the updated publication/replay controls passed **20/20**. The latter also protects both generations of immutable baseline evidence and the newly accepted Para 29 files.
+
+See the [integrated focused results](tests/integrated-focused-native/results.json) and [integrated engineering controls](tests/integrated-engineering-controls.json). The final 189-method suite and packaging checks run on the integrated commit; their completion is recorded by PR #164 and its exact-commit GitHub Actions run.
+
+## Recorded checks on the first reviewed tree
 
 | Check | Executed result |
 |---|---|
@@ -101,16 +109,17 @@ The initial host Java installation lacked the full compiler/`ct.sym` files. The 
 | Actual inherited review replay | **All 19 commands passed**, including their nested Para 16/22 checks |
 | Native runner controls | **21/21 passed** |
 | Focused API 35 Para 24 methods | **5/5 passed**, both widths and all requested states/layouts |
+| Complete original API 35 suite | **184/184 passed**, 50 batches, 0 failures/errors/skips, 292 unchanged inputs |
 | Offline corpus, content, Hadith data and production runtime | **Passed** |
 | Debug APK / Release APK / Release AAB | **All built successfully** |
 | Core Lint / app Debug and Release Lint | **Passed; 0 errors**. Each app variant reports the same 45 pre-existing warning count recorded by the inherited review. |
 
-The compressed executed logs and structured receipts are in [tests](tests/), including [build/global results](tests/build-and-global-checks.json), [independent engineering review](tests/independent-engineering-review.json), and [focused native proof](tests/focused-native/results.json). Full native completion is reported by the PR's exact commit workflow; a smaller focused run is not substituted for it.
+The compressed executed logs and structured receipts are in [tests](tests/), including [build/global results](tests/build-and-global-checks.json), [independent engineering review](tests/independent-engineering-review.json), [focused native proof](tests/focused-native/results.json), and the [complete original 184-method receipt](tests/original-full-native/receipt.json). These initial receipts retain their original tree identities. The [independent integration review](tests/integrated-native-review.json) verifies preservation of all 185 accepted methods and the four Para 24 additions. The final integrated 189-method completion and current 108-test Hindi suite are reported by the PR's exact commit workflow; neither an earlier tree nor a smaller focused run substitutes for that result.
 
 ## Preserving accepted work
 
-`publication.py` authenticates **2,286 accepted-main files**, their executable modes and the fixed Git tree of `ff72bb15`. Only **16 explicit existing-file transitions** are allowed. It checks the Para 24 row boundary, all unrelated rows, previous manifest history, all retained fixture identities, the 180 unchanged native test bodies, and the four named additions. Unexpected new source/tool files or redirected inputs are rejected.
+`publication.py` authenticates **2,326 accepted-main files**, their executable modes and the fixed Git tree of `6a36f6e8`. Only **16 explicit existing-file transitions** are allowed. It checks the Para 24 row boundary, all unrelated rows, previous manifest history, all retained fixture identities, the 185 unchanged native test bodies, and the four named additions. Unexpected new source/tool files or redirected inputs are rejected. The original `ff72bb15` snapshot and receipts remain available as historical evidence; the active publication baseline is the newer accepted main.
 
-Earlier whole-tree review gates correctly describe their own accepted snapshot; they cannot directly accept a new para's changed bytes. `prior_review.py` therefore authenticates the live publication, reconstructs exact accepted-main files from the pinned Git identity, runs **all 19 inherited review commands unchanged**, and authenticates the live publication again in `finally`. Para 18's inherited replay also preserves its Para 16/22 checks. The authenticated old content builder runs at its original workflow position to recreate the ignored SQLite pack needed by earlier gates. Global Hindi, core checks and every native gesture run on the live app. No previous verifier, baseline archive or review boundary was weakened.
+Earlier whole-tree review gates correctly describe their own accepted snapshot; they cannot directly accept a new para's changed bytes. `prior_review.py` therefore authenticates the live publication, reconstructs exact accepted-main files from the pinned Git identity, runs **all 25 inherited review commands unchanged**, and authenticates the live publication again in `finally`. This includes the newer main's direct Para 16, Para 22 and Para 29 publication checks, as well as its nested historical checks. The authenticated old content builder runs at its original workflow position to recreate the ignored SQLite pack needed by earlier gates. Global Hindi, core checks and every native gesture run on the live app. No accepted verifier, baseline archive or review boundary is changed by the Para 24 integration.
 
 Specific linguistic references and decisions are recorded in the two complete-reading documents. They distinguish direct Arabic meanings, contextual Hindi grammar, justified shared idioms and explanatory notes.

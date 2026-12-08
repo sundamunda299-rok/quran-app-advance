@@ -439,28 +439,42 @@ final class LinkedAyahTranslation extends LinearLayout {
     private String learningNote(Target target, ContentStore.Word word, boolean fromArabic) {
         ReadingAlignment.Link link = target.link;
         ReadingAlignment.Clause clause = target.passage.clause;
-        String result = link.teacherNote.isEmpty() ? clause.note : link.teacherNote;
+        ReadingAlignment.WordMeaning specific = fromArabic ? clause.wordMeanings.get(word.position) : null;
+        String result = mergeLearningNotes(specific == null ? "" : specific.teacherNote,
+                link.teacherNote, clause.note);
         String context = link.gloss;
         String base = link.firstWord == link.lastWord ? link.baseMeaning : "";
-        ReadingAlignment.WordMeaning specific = fromArabic ? clause.wordMeanings.get(word.position) : null;
         if (specific != null) {
-            if (!specific.teacherNote.isEmpty() && !specific.teacherNote.equals(result)) {
-                result = specific.teacherNote.contains(result)
-                        ? specific.teacherNote : specific.teacherNote + "\n" + result;
-            }
             if (!specific.contextMeaning.isEmpty() && !specific.contextMeaning.equals(context)) {
                 context = specific.contextMeaning;
                 result = "इस शब्द का संदर्भ में अर्थ है " + context + "।\n" + result;
             }
             base = specific.baseMeaning;
         }
-        // Word notes and the clause's continuation or idiom explain different levels.
-        // Keep both visible, without repeating a note already contained in the other.
-        if (!clause.note.isEmpty() && !result.contains(clause.note)) {
-            result = clause.note.contains(result) ? clause.note : result + "\n" + clause.note;
-        }
         if (!base.isEmpty() && !base.equals(context)) result = "आम अर्थ: " + base + "\n" + result;
         return result;
+    }
+
+    private static String mergeLearningNotes(String... candidates) {
+        List<String> notes = new ArrayList<>();
+        for (String candidate : candidates) {
+            String next = candidate.trim();
+            if (next.isEmpty()) continue;
+            boolean covered = false;
+            for (String existing : notes) if (existing.contains(next)) { covered = true; break; }
+            if (covered) continue;
+            // Prefer the complete explanation when one note already contains another.
+            for (int i = notes.size() - 1; i >= 0; i--) {
+                if (next.contains(notes.get(i))) notes.remove(i);
+            }
+            notes.add(next);
+        }
+        StringBuilder result = new StringBuilder();
+        for (String value : notes) {
+            if (result.length() > 0) result.append('\n');
+            result.append(value);
+        }
+        return result.toString();
     }
 
     private void scheduleClear() {

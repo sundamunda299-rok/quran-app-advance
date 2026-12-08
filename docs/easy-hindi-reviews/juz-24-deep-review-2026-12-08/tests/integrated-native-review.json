@@ -1,0 +1,28 @@
+{
+  "review": "Para 24 integration native and production-note review",
+  "reviewer": "/root/para24_second_review",
+  "status": "APPROVED",
+  "latestAcceptedMain": "6a36f6e8c7b39085a868179df40db60900ca5509",
+  "worktree": "/workspace/scratch/c52b56bec121/para24-integrated",
+  "resolvedAndStagedFiles": [
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java"
+  ],
+  "native": {
+    "upstreamMethods": 185,
+    "mergedMethods": 189,
+    "all185UpstreamCompleteMethodBodiesByteIdentical": true,
+    "all4Para24CompleteMethodBodiesByteIdenticalToAda746ba": true,
+    "para24FreshTapHoldAndDifferentPriorSelectionChecksRetained": true,
+    "para29SuppliedPredicateAndDifferentPriorSelectionChecksRetained": true,
+    "mergedSha256": "276f618a07ca5a6ff206e4cd3fc723ae933d38523b45b4c71354d06754904e7b"
+  },
+  "productionNoteDelta": {
+    "file": "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+    "byteIdenticalToLatestMain": true,
+    "sha256": "e14d7fcbee09ac6c0eeef2f1056c2532f02cb2cc3253ac8babf4812a65c84f66",
+    "review": "The latest-main delta only merges nonempty specific-word, link and clause teaching notes, removes notes contained in a fuller note, and keeps contextual/base-meaning prefixes. Every retained or removed candidate remains contained in the visible result. Arabic/Hindi ownership, geometry, offsets, touch handling, pinning and selection are unchanged. No Para 24 regression identified by code review; no production edit made.",
+    "runtimeStatus": "Merged 189-test native execution belongs to parent/test agent; this receipt does not claim that run has completed."
+  },
+  "originalFrozenWorktreeMutated": false,
+  "unresolvedFindings": []
+}

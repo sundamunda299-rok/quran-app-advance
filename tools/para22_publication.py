@@ -4,8 +4,6 @@ import hashlib
 import json
 
 from para30_publication import historical_inputs as para30_inputs
-from para30_publication import published_digest as para30_digest
-from para30_publication import published_identity as para30_identity
 
 ADDED_NATIVE_METHODS = {
     'juzTwentyTwoReviewedLiteralTargetsAtBothWidths',
@@ -231,15 +229,15 @@ ARCHIVE_SHA256 = '4c232b5cbe1dea98f81533cec51584ef6b0ada3a7b7c56ba07734cdd8b8d24
 
 def published_digest(path, expected):
     entry = TRANSITIONS.get(path)
-    if entry and expected == entry[0][0]:
-        expected = entry[1][0]
-    return para30_digest(path, expected)
+    expected = entry[1][0] if entry and expected == entry[0][0] else expected
+    from para22_29_publication import published_digest as merged_digest
+    return merged_digest(path, expected)
 
 def published_identity(path, digest, blob):
     entry = TRANSITIONS.get(path)
-    if entry and (digest, blob) == tuple(entry[0]):
-        digest, blob = entry[1]
-    return para30_identity(path, digest, blob)
+    digest, blob = tuple(entry[1]) if entry and (digest, blob) == tuple(entry[0]) else (digest, blob)
+    from para22_29_publication import published_identity as merged_identity
+    return merged_identity(path, digest, blob)
 
 def archived_predecessors(repo):
     raw = (repo / 'tools/para22-predecessors.json.gz').read_bytes()

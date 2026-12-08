@@ -47,9 +47,9 @@ class PublicationControls(unittest.TestCase):
     def test_live_publication_and_complete_historical_reconstruction_pass(self):
         workflow = self.archive['files']['.github/workflows/verify-offline-content.yml']
         commands = tuple(path for path in re.findall(
-            r'^\s+python3 (docs/easy-hindi-reviews/[^\s]+\.py)', workflow, re.M)
+            r'^\s+python3 (docs/easy-hindi-reviews/[^\s]+\.py|tools/test_para29_publication\.py)', workflow, re.M)
             if '/native-reader/' not in path)
-        self.assertEqual(len(commands), 19)
+        self.assertEqual(len(commands), 25)
         self.assertEqual(R.COMMANDS, commands)
         events = []
         authenticate = P.authenticate_publication
@@ -86,8 +86,8 @@ class PublicationControls(unittest.TestCase):
                 patch.object(R.subprocess, 'run', side_effect=child), \
                 contextlib.redirect_stdout(io.StringIO()):
             R.replay()
-        self.assertEqual(events, ['authenticate', *commands[:4], R.CONTENT_BUILDER,
-                                  *commands[4:], 'authenticate'])
+        self.assertEqual(events, ['authenticate', *commands[:8], R.CONTENT_BUILDER,
+                                  *commands[8:], 'authenticate'])
 
     def test_unrelated_accepted_data_code_and_history_cannot_change(self):
         paths = (
@@ -100,6 +100,10 @@ class PublicationControls(unittest.TestCase):
             'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/baseline.json.gz',
             'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/literal-cases.json',
             'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/reading-ledger.json',
+            'source-vault/easy-hindi/surah-069.json',
+            'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/literal-cases.json',
+            'tools/para29_publication.py',
+            'tools/test_para29_publication.py',
         )
         for relative in paths:
             with self.subTest(path=relative):
@@ -152,7 +156,7 @@ class PublicationControls(unittest.TestCase):
         self.assertNotEqual(raw, path.read_bytes())
         with override_bytes({path: raw}), \
                 patch.dict(P.TRANSITIONS, {P.NATIVE_PATH: [P.TRANSITIONS[P.NATIVE_PATH][0], P.sha(raw)]}):
-            with self.assertRaisesRegex(ValueError, 'All 180 accepted native methods'):
+            with self.assertRaisesRegex(ValueError, 'All 185 accepted native methods'):
                 P.authenticate_publication()
 
     def test_rehashed_native_source_cannot_weaken_an_existing_test_body(self):
@@ -168,7 +172,7 @@ class PublicationControls(unittest.TestCase):
                 P.authenticate_publication()
 
     def test_rehashing_identity_cannot_smuggle_new_tests_into_the_baseline(self):
-        path = HERE / 'baseline-ff72bb15-identity.json'
+        path = HERE / 'baseline-6a36f6e8-identity.json'
         identity = copy.deepcopy(self.identity)
         identity['baselineNativeMethods'].append(sorted(P.ADDED_METHODS)[0])
         raw = payload(identity)
@@ -177,7 +181,7 @@ class PublicationControls(unittest.TestCase):
                 P.authenticate_publication()
 
     def test_archive_tampering_blocks_replay_before_any_child(self):
-        path = HERE / 'baseline-ff72bb15.json.gz'
+        path = HERE / 'baseline-6a36f6e8.json.gz'
         with override_bytes({path: path.read_bytes() + b'ALTERED ARCHIVE'}), \
                 patch.object(R.subprocess, 'run') as child:
             with self.assertRaisesRegex(ValueError, 'Pinned baseline archive changed'):
@@ -185,7 +189,7 @@ class PublicationControls(unittest.TestCase):
             child.assert_not_called()
 
     def test_rehashing_identity_cannot_drop_an_authenticated_file(self):
-        path = HERE / 'baseline-ff72bb15-identity.json'
+        path = HERE / 'baseline-6a36f6e8-identity.json'
         identity = copy.deepcopy(self.identity)
         identity['files'].pop('source-vault/easy-hindi/surah-023.json')
         raw = payload(identity)
@@ -198,6 +202,14 @@ class PublicationControls(unittest.TestCase):
         with patch.dict(P.TRANSITIONS, {relative: ['0' * 64, P.TRANSITIONS[relative][1]]}):
             with self.assertRaisesRegex(ValueError, 'Wrong exact publication transition'):
                 P.authenticate_publication()
+
+    def test_previous_ff72_evidence_cannot_be_rewritten_during_integration(self):
+        for name in P.RETAINED_EVIDENCE:
+            with self.subTest(name=name):
+                path = HERE / name
+                with override_bytes({path: path.read_bytes() + b'CHANGED OLD EVIDENCE'}):
+                    with self.assertRaisesRegex(ValueError, 'Retained ff72 baseline evidence changed'):
+                        P.authenticate_publication()
 
     def test_rehashed_snapshot_bytes_still_require_the_original_git_blob(self):
         identity, restored = copy.deepcopy(self.identity), dict(self.restored)
@@ -235,7 +247,7 @@ class PublicationControls(unittest.TestCase):
     def test_only_named_generated_sqlite_journals_and_real_python_bytecode_are_exempt(self):
         with tempfile.TemporaryDirectory(prefix='para24-generated-sidecars-') as temporary:
             root = Path(temporary)
-            accepted = ('app/src/main/assets/hadith.sqlite.tmp-journal',
+            accepted = ('.git', 'app/src/main/assets/hadith.sqlite.tmp-journal',
                         'app/src/main/assets/quran.sqlite-wal',
                         'tools/__pycache__/build_easy_hindi.cpython-311.pyc')
             for relative in accepted:

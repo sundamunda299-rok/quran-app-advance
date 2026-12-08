@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay every inherited review command on exact accepted-main ff72bb15 bytes.
+"""Replay every inherited review command on exact accepted-main 6a36f6e8 bytes.
 
 Current Para 24 content, global Hindi/data checks and native Android interactions
 run in the live checkout. This isolated replay preserves the old reviews and
@@ -19,10 +19,16 @@ sys.path.insert(0, str(HERE))
 import publication as P
 
 COMMANDS = (
+    'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/verify.py',
+    'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/test_review_gate.py',
+    'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py',
+    'tools/test_para29_publication.py',
     'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/verify.py',
     'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/test_review_gate.py',
     'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/test_prior_review.py',
     'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/prior_review.py',
+    'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/verify.py',
+    'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/test_review_gate.py',
     'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py',
     'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py',
     'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py',
@@ -40,6 +46,7 @@ COMMANDS = (
     'docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py',
 )
 CONTENT_BUILDER = 'tools/build_content.py'
+CONTENT_BUILDER_POSITION = 8
 
 
 def reconstruct(repo, snapshot, identity, archive, restored):
@@ -49,7 +56,7 @@ def reconstruct(repo, snapshot, identity, archive, restored):
               and P.tree_sha(identity['files']) == P.BASELINE_TREE,
               'Replay requires the exact accepted-main commit and tree')
     P.require(set(COMMANDS) | {CONTENT_BUILDER} <= set(identity['files']),
-              'All nineteen unchanged historical commands and the content builder are required')
+              'All twenty-five unchanged historical commands and the content builder are required')
     P.require(set(restored) == set(archive['files']) == set(P.TRANSITIONS),
               'Replay predecessor inventory differs from the authenticated archive')
     for relative, entry in identity['files'].items():
@@ -76,7 +83,7 @@ def replay(repo=ROOT):
             environment = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}
             environment.pop('PYTHONPATH', None)
             for index, relative in enumerate(COMMANDS):
-                if index == 4:
+                if index == CONTENT_BUILDER_POSITION:
                     # This is also its position in the authenticated old workflow.
                     # quran.sqlite is generated and therefore is absent from Git.
                     print('Accepted main ' + P.BASELINE[:8] + ': ' + CONTENT_BUILDER, flush=True)
@@ -89,7 +96,7 @@ def replay(repo=ROOT):
                 subprocess.run(command, cwd=snapshot, env=environment, check=True)
     finally:
         P.authenticate_publication(repo)
-    print('PASS: all nineteen unchanged historical review commands replayed on accepted main ff72bb15; '
+    print('PASS: all twenty-five unchanged historical review commands replayed on accepted main 6a36f6e8; '
           'Para18 also replayed its unchanged Para16/Para22 commands; '
           'the live Para24 publication was authenticated before and after', flush=True)
 
