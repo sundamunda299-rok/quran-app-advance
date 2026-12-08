@@ -298,12 +298,21 @@ class AlignmentReleaseGate(unittest.TestCase):
         self.assertEqual({juz: tuple(row) for juz, row in observed.items()}, expected)
 
     def test_focused_juz_seventeen_to_twenty_have_no_unselectable_hindi(self):
+        continuations = []
         for juz, ref, row in self.focused_juz_rows():
             for clause in row['clauses']:
-                for owner, fragment, *_ in clause['hindi']:
-                    if any(ch.isalpha() or ch.isdigit() for ch in fragment):
-                        with self.subTest(juz=juz, ref=ref, fragment=fragment):
-                            self.assertGreater(owner, 0)
+                for owner, fragment, *targets in clause['hindi']:
+                    if owner == 0 and any(unicodedata.category(ch)[0] in 'LMN' for ch in fragment):
+                        self.assertEqual(juz, 19, (ref, fragment))
+                        self.assertEqual(len(targets), 1, (ref, fragment))
+                        continuations.append((ref, fragment.strip(), targets[0]))
+        self.assertCountEqual(continuations, [
+            ('26:30', 'मुझे क़ैद करोगे', 'Q:26:29:W:6'),
+            ('26:58', 'से', 'Q:26:57:W:2'),
+            ('26:134', 'से', 'Q:26:133:W:2'),
+            ('26:148', 'में,', 'Q:26:147:W:1'),
+            ('26:219', 'देखता है।', 'Q:26:218:W:2'),
+        ])
 
     def test_focused_juz_seventeen_to_twenty_phrase_members_keep_own_meanings(self):
         for juz, ref, row in self.focused_juz_rows():
@@ -314,6 +323,8 @@ class AlignmentReleaseGate(unittest.TestCase):
                         self.assertTrue(gloss.strip())
                         self.assertTrue(base.strip())
                         self.assertTrue(note.strip())
+                        if juz == 19:
+                            self.assertEqual(first, last, 'Para 19 uses individual Arabic word links')
                         if first == last:
                             continue
                         for position in range(first, last+1):

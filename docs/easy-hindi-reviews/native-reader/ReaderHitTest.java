@@ -2639,6 +2639,14 @@ public class ReaderHitTest {
 
     @Test public void productionTapsForEveryJuzNineteenWord() throws Exception {
         verifyTanzilJuz(19, 339, 2611, 8);
+        verifyOpeningBismillah(26, 27);
+        verifyContinuedHindiOpensArabic(26, 30, "Q:26:29:W:6",
+                "तब भी मुझे क़ैद करोगे अगर", "मुझे", "क़ैद", "करोगे");
+        verifyContinuedHindiOpensArabic(26, 58, "Q:26:57:W:2", "ठिकानों से भी", "से");
+        verifyContinuedHindiOpensArabic(26, 134, "Q:26:133:W:2", "सोतों से भी", "से");
+        verifyContinuedHindiOpensArabic(26, 148, "Q:26:147:W:1", "पेड़ों में", "में");
+        verifyContinuedHindiOpensArabic(26, 219, "Q:26:218:W:2",
+                "को भी देखता है", "देखता", "है");
     }
 
     @Test public void productionTapsForEveryJuzTwentyWord() throws Exception {
@@ -3947,6 +3955,7 @@ public class ReaderHitTest {
                 "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/shared-cases.json"))) : null;
         boolean fourteenthJuzOnly = firstSurah == 15 && firstAyah == 1 && lastSurah == 16 && lastAyah == 128;
         boolean sixteenthJuzOnly = firstSurah == 18 && firstAyah == 75 && lastSurah == 20 && lastAyah == 135;
+        boolean nineteenthJuzOnly = firstSurah == 25 && firstAyah == 21 && lastSurah == 27 && lastAyah == 55;
         boolean fifteenOrSixteen = (firstSurah == 17 && firstAyah == 1 && lastSurah == 18 && lastAyah == 74)
                 || sixteenthJuzOnly;
         boolean juz17through20 = firstSurah == 21 && firstAyah == 1 && lastSurah == 29 && lastAyah == 45;
@@ -3970,7 +3979,7 @@ public class ReaderHitTest {
                 Layout layout = text.getLayout();
                 List<ReadingAlignment.Clause> body = store.clauses(surah, number);
                 List<ReadingAlignment.Clause> opening = number == 1 && surah != 1 && surah != 9 ? store.clauses(1, 1) : List.of();
-                if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly) {
+                if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || nineteenthJuzOnly) {
                     for (ReadingAlignment.Clause clause : body) {
                         for (ReadingAlignment.Link link : clause.links) {
                             assertEquals("One Arabic owner in " + ayah.id, link.firstWord, link.lastWord);
@@ -4016,7 +4025,11 @@ public class ReaderHitTest {
                     }
                     // Test each Arabic identity both from a clear reader and from a
                     // different selected word with its reading clause already expanded.
-                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly ? new boolean[]{false, true} : new boolean[]{false}) {
+                    boolean bothArabicStates = secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly
+                            || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly
+                            || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || nineteenthJuzOnly;
+                    for (boolean expandedStart : bothArabicStates && words.size() > 1
+                            ? new boolean[]{false, true} : new boolean[]{false}) {
                         if (expandedStart) {
                             ContentStore.Word seed = words.get((index + 1) % words.size());
                             assertNotSame("Expanded start uses another Arabic word", word, seed);
