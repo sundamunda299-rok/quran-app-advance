@@ -58,7 +58,7 @@ class ConcurrentPara15Para16PublicationTests(unittest.TestCase):
 
     def test_exact_live_union_succeeds(self):
         result = self.verify()
-        self.assertEqual(46, len(result['files']))
+        self.assertEqual(47, len(result['files']))
         self.assertEqual(621, result['preservedInputs'])
         self.assertEqual(165, len(result['baselineNativeMethods']))
         self.assertEqual(173, len(result['nativeMethods']))
@@ -223,6 +223,26 @@ class ConcurrentPara15Para16PublicationTests(unittest.TestCase):
         changed = body.replace('{', '{\n        if (true) return;', 1)
         self.edit_file(publication.READER, raw.replace(body.encode(), changed.encode(), 1), repin=True)
         with self.assertRaisesRegex(ValueError, 'Exact published strengthened continuation wrapper'):
+            self.verify()
+
+    def test_repinned_weakened_para2_semantic_expectation_is_rejected(self):
+        path = publication.PARA2_TEST_ADAPTER
+        raw = (ROOT / path).read_bytes()
+        original = b'Wrong shipped full literal selection: 2:190 w4'
+        self.assertEqual(1, raw.count(original))
+        changed = raw.replace(original, b'Preserved upstream/review input changed', 1)
+        self.edit_file(path, changed, repin=True)
+        with self.assertRaisesRegex(ValueError, 'Exact original Para 2 controls with isolated successor authentication'):
+            self.verify()
+
+    def test_repinned_disabled_para2_live_identity_check_is_rejected(self):
+        path = publication.PARA2_TEST_ADAPTER
+        raw = (ROOT / path).read_bytes()
+        original = b'lambda: REAL_PUBLICATION(ROOT)'
+        self.assertEqual(1, raw.count(original))
+        changed = raw.replace(original, b'lambda: None', 1)
+        self.edit_file(path, changed, repin=True)
+        with self.assertRaisesRegex(ValueError, 'Exact original Para 2 controls with isolated successor authentication'):
             self.verify()
 
     def test_unrelated_content_and_both_reading_ledgers_are_preserved(self):

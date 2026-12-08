@@ -30,8 +30,8 @@ FOURTH_HEAD = '7c424a436025a85fb3f4b3a94ca7425663fa7b84'
 FOURTH_TREE = '9f4319cc7b06fd46f2ca426e8af9890069f39048'
 PRIOR_INTEGRATION_HEAD = '7dca9b12140301a0a38a7bfe92ac44950de6b2d8'
 PRIOR_INTEGRATION_TREE = 'eff7e30e778c4d2390b6d94aeac98f4299687c6c'
-ARCHIVE_SHA256 = '5e17d28eb8fcc8e518d1464ad1ffb9ef314efeffc2bcb1922973a4168d07532e'
-TRANSITION_SHA256 = 'b42fca7832178e4a07fa9212c6ebf85efdcbe5a6b4c4da3dd08a7e45d7a8c95c'
+ARCHIVE_SHA256 = '19db991764098bc02b276e0eccb552ad981694fe8466825f96c0728d4b57e46d'
+TRANSITION_SHA256 = 'efe9f21a3166bbb03df25fc4d802281ca9bee87df1a3738c441851e057f2551b'
 SECOND_DIRECTORY = Path('docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08')
 SECOND_ARCHIVE_SHA256 = '70fbbf671141c243a7a347755566983687ccf78ea36473a3f26b669e5d2e5bab'
 SECOND_IDENTITY_SHA256 = '9641924dca1bc987d24e7fa2daad101cb16bcf02056e62ff2f86252efa0260d7'
@@ -40,6 +40,7 @@ ADAPTER_FILES = (
     str(DIRECTORY / 'test_publication.py'),
     str(SECOND_DIRECTORY / 'verify.py'),
     str(SECOND_DIRECTORY / 'test_review_gate.py'),
+    'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py',
 )
 FILES = tuple(sorted(set(first.FILES) | set(SECOND_TRANSITIONS) | set(THIRD_TRANSITIONS)
                      | set(FOURTH_TRANSITIONS) | set(ADAPTER_FILES)))
@@ -53,6 +54,7 @@ METADATA_FILES = first.METADATA_FILES
 READER = first.READER
 HINDI_TESTS = 'tools/test_easy_hindi_validation.py'
 PARA17_FIXTURES = 'docs/easy-hindi-reviews/juz-17-20-literal-cases.json'
+PARA2_TEST_ADAPTER = 'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py'
 require, sha, native_methods, rows = first.require, first.sha, first.native_methods, first.rows
 MERGED_TRAVERSAL_SIGNATURE = ('verifyTraversal(int firstSurah, int firstAyah, int lastSurah, int lastAyah, '
                               'int expectedAyahs, int expectedBody, int expectedOpening, int width, '
@@ -363,6 +365,55 @@ def verify_metadata(repo, value):
                 'Exact combined review-status markers: ' + path)
 
 
+def verify_para2_test_adapter(versions, current):
+    """Permit only the explicit test-process isolation around unchanged controls."""
+    original = versions['baseline']
+    require(isinstance(original, str) and set(versions.values()) == {original},
+            'Exact original Para 2 negative-control snapshots')
+    edits = (('    V.check_runtime_pack = lambda root: None\n',
+      '    V.check_runtime_pack = lambda root: None\n'
+      '    # Authenticate the complete real publication before private test overlays.\n'
+      '    import para15_rereview_publication as current_publication\n'
+      '    REAL_PUBLICATION = current_publication.verified_publication\n'
+      '    AUTHENTICATED_PUBLICATION = REAL_PUBLICATION(ROOT)\n'),
+     ("        overrides[(HERE / 'scope.json').resolve()] = payload(scope)\n", ''),
+     ('        output = io.StringIO()\n'
+      "        with patch.object(Path, 'read_bytes', read_bytes), patch.object(Path, 'read_text', "
+      'read_text):\n',
+      '        # Exercise live integrity with only the altered data file. The actual\n'
+      '        # scope remains untouched so its hash cannot mask the intended path.\n'
+      '        if changes:\n'
+      '            assert len(changes) == 1\n'
+      '            relative = next(iter(changes))\n'
+      "            with patch.object(Path, 'read_bytes', read_bytes), patch.object(Path, 'read_text', "
+      'read_text):\n'
+      "                rejected(name + ' - live publication identity',\n"
+      '                         lambda: REAL_PUBLICATION(ROOT),\n'
+      "                         'Preserved upstream/review input changed: ' + relative)\n"
+      '        # Then reach the original semantic guard using the original private\n'
+      '        # scope refresh and only a previously authenticated successor view.\n'
+      "        overrides[(HERE / 'scope.json').resolve()] = payload(scope)\n"
+      '        output = io.StringIO()\n'
+      "        with patch.object(current_publication, 'verified_publication', "
+      'return_value=AUTHENTICATED_PUBLICATION), \\\n'
+      "                patch.object(Path, 'read_bytes', read_bytes), patch.object(Path, 'read_text', "
+      'read_text):\n'),
+     ("              'productionFilesMutated': False}",
+      "              'publicationIsolation': {'realPublicationAuthenticatedBeforeOverlays': True,\n"
+      "                                       'liveDataOnlyRejections': 6,\n"
+      "                                       'cachedSuccessorUsedOnlyForPrivateSemanticControls': "
+      'True},\n'
+      "              'productionFilesMutated': False}"))
+    expected = original
+    for before, after in edits:
+        require(expected.count(before) == 1, 'Exact Para 2 test-isolation edit anchor')
+        expected = expected.replace(before, after, 1)
+    require(current == expected.encode(),
+            'Exact original Para 2 controls with isolated successor authentication')
+    return {'originalCases': 11, 'newDataOnlyIdentityRejections': 6,
+            'originalMutationsAndAssertionsUnchanged': True}
+
+
 def verified_publication(repo=ROOT):
     repo = Path(repo)
     value, receipt = archive(repo), transition(repo)
@@ -431,12 +482,13 @@ def verified_publication(repo=ROOT):
                                       'para16': para16[READER], 'para17': para17[READER], 'para14': para14[READER],
                                       'current': (repo / READER).read_bytes()})
     hindi_tests = verify_hindi_test_union(value['files'][HINDI_TESTS], (repo / HINDI_TESTS).read_bytes())
+    para2_controls = verify_para2_test_adapter(value['files'][PARA2_TEST_ADAPTER], (repo / PARA2_TEST_ADAPTER).read_bytes())
     verify_metadata(repo, value)
     return {'files': receipt['files'], 'baselineInputs': before, 'para15Inputs': para15,
             'para16Inputs': para16, 'para17Inputs': para17, 'para14Inputs': para14,
             'baselineNativeMethods': native['baseline'],
             'nativeMethods': native['current'], 'nativeBodyChecks': body_checks,
-            'hindiTestChecks': hindi_tests,
+            'hindiTestChecks': hindi_tests, 'para2TestIsolationChecks': para2_controls,
             'preservedInputs': len(value['preservedSha256'])}
 
 
@@ -445,4 +497,5 @@ if __name__ == '__main__':
     print(json.dumps({'integrationFiles': len(result['files']), 'preservedInputs': result['preservedInputs'],
                       'nativeMethods': len(result['nativeMethods']), 'nativeBodyChecks': result['nativeBodyChecks'],
                       'hindiTestChecks': result['hindiTestChecks'],
+                      'para2TestIsolationChecks': result['para2TestIsolationChecks'],
                       **ancestry()}, indent=2))
