@@ -3,6 +3,8 @@ import gzip
 import hashlib
 import json
 
+from para30_publication import historical_inputs as para30_inputs
+
 ADDED_NATIVE_METHODS = {
     'juzTwentyTwoReviewedLiteralTargetsAtBothWidths',
     'juzTwentyTwoIndependentReverseTargetsAtBothWidthsAndLayouts',
@@ -241,4 +243,8 @@ def archived_predecessors(repo):
     raw = (repo / 'tools/para22-predecessors.json.gz').read_bytes()
     if hashlib.sha256(raw).hexdigest() != ARCHIVE_SHA256:
         raise ValueError('Para 22 predecessor archive changed')
-    return {path: text.encode() for path, text in json.loads(gzip.decompress(raw)).items()}
+    predecessors = {path: text.encode() for path, text in json.loads(gzip.decompress(raw)).items()}
+    additions = para30_inputs(repo)
+    if predecessors.keys() & additions.keys():
+        raise ValueError('Overlapping Hindi publication archives')
+    return predecessors | additions

@@ -18,7 +18,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
-from para29_publication import ADDED_METHODS as PARA29_ADDED_METHODS, published_digest, validate_publication as validate_successor_publication
+from para29_publication import CURRENT_ADDED_METHODS as PARA29_ADDED_METHODS, published_digest, validate_publication as validate_successor_publication
 from para22_29_publication import published_edition
 
 REFS=([f'33:{v}' for v in range(31,74)]+[f'34:{v}' for v in range(1,55)]

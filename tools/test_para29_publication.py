@@ -6,6 +6,7 @@ import unittest
 
 import para29_publication as P
 import para22_29_publication as M
+import para29_30_publication as N
 
 
 class Para29PublicationControls(unittest.TestCase):
@@ -20,8 +21,8 @@ class Para29PublicationControls(unittest.TestCase):
         self.assertEqual(result['retainedNativeTestBodies'], 168)
         self.assertEqual(result['acceptedUpstreamNativeTestBodies'], 174)
         self.assertEqual(result['upstreamStrengthenedNativeTestBodies'], 1)
-        self.assertEqual(result['newNativeMethods'], 4)
-        self.assertEqual(result['currentNativeMethods'], 178)
+        self.assertEqual(result['newNativeMethods'], 5)
+        self.assertEqual(result['currentNativeMethods'], 179)
 
     def test_only_the_exact_predecessor_receives_successor_credit(self):
         for path, (before, after) in P.TRANSITIONS.items():
@@ -33,10 +34,17 @@ class Para29PublicationControls(unittest.TestCase):
         for path, entry in M.TRANSITIONS.items():
             for before in entry['before']:
                 with self.subTest(integratedPath=path, predecessor=before):
-                    self.assertEqual(M.published_identity(path, *before), entry['after'])
-                    self.assertEqual(M.published_digest(path, before[0]), entry['after'][0])
+                    self.assertEqual(M.published_identity(path, *before), N.published_identity(path, *entry['after']))
+                    self.assertEqual(M.published_digest(path, before[0]), N.published_digest(path, entry['after'][0]))
                     self.assertEqual(M.published_identity(path, before[0], '0' * 40), (before[0], '0' * 40))
                     self.assertEqual(M.published_digest(path, '0' * 64), '0' * 64)
+        for path, entry in N.TRANSITIONS.items():
+            for before in entry['before']:
+                with self.subTest(para30Path=path, predecessor=before):
+                    self.assertEqual(N.published_identity(path, *before), entry['after'])
+                    self.assertEqual(N.published_digest(path, before[0]), entry['after'][0])
+                    self.assertEqual(N.published_identity(path, before[0], '0' * 40), (before[0], '0' * 40))
+                    self.assertEqual(N.published_digest(path, '0' * 64), '0' * 64)
 
     def test_an_accepted_native_assertion_cannot_be_changed(self):
         bodies = P.native_method_bodies(self.before)
@@ -52,9 +60,10 @@ class Para29PublicationControls(unittest.TestCase):
         unknown = self.live.rsplit('}', 1)[0] + extra + '}\n'
         bodies = P.native_method_bodies(self.live)
         missing = self.live.replace(bodies[sorted(P.ADDED_METHODS)[0]], '', 1)
-        for source in (unknown, missing):
+        missing_clause_note = self.live.replace(bodies[sorted(N.ADDED_NATIVE_METHODS)[0]], '', 1)
+        for source in (unknown, missing, missing_clause_note):
             with self.subTest(extra='unreviewedFutureNativeMethod' in source):
-                with self.assertRaisesRegex(ValueError, 'exactly four Para 29 additions'):
+                with self.assertRaisesRegex(ValueError, 'All 178 accepted native methods and the named clause-note regression'):
                     P.verify_native_source(source, self.before)
 
     def test_predecessor_archive_cannot_be_refreshed_silently(self):
@@ -88,6 +97,36 @@ class Para29PublicationControls(unittest.TestCase):
             target.write_bytes((P.ROOT / M.ARCHIVE).read_bytes() + b'\n')
             with self.assertRaisesRegex(ValueError, 'Immutable Para 22/29 integration archive changed'):
                 M.read_archive(directory)
+
+    def test_only_exact_shared_historical_fixture_bytes_can_be_deduplicated(self):
+        from para30_publication import historical_inputs
+        left, right = P.historical_inputs(), historical_inputs(P.ROOT)
+        merged = N.merge_historical_inputs(left, right)
+        self.assertEqual(set(merged), set(left) | set(right))
+        wrong = dict(right)
+        path = sorted(N.SHARED_HISTORICAL_SHA256)[0]
+        wrong[path] += b'\n'
+        with self.assertRaisesRegex(ValueError, 'Shared historical fixture bytes differ'):
+            N.merge_historical_inputs(left, wrong)
+
+    def test_unknown_historical_overlap_is_rejected_even_if_bytes_match(self):
+        from para30_publication import historical_inputs
+        left, right = P.historical_inputs(), historical_inputs(P.ROOT)
+        left['unreviewed/path'] = right['unreviewed/path'] = b'same bytes'
+        with self.assertRaisesRegex(ValueError, 'Only the three reviewed historical fixture overlaps'):
+            N.merge_historical_inputs(left, right)
+
+    def test_clause_note_app_archive_restores_only_the_exact_accepted_git_object(self):
+        originals = N.historical_inputs()
+        self.assertEqual(set(originals), {N.APP})
+        raw = originals[N.APP]
+        self.assertEqual((N.sha(raw), N.git_blob(raw)), N.APP_PREDECESSOR)
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / N.APP_ARCHIVE
+            target.parent.mkdir(parents=True)
+            target.write_bytes((P.ROOT / N.APP_ARCHIVE).read_bytes() + b'\n')
+            with self.assertRaisesRegex(ValueError, 'Immutable clause-note app predecessor archive changed'):
+                N.historical_inputs(directory)
 
 
 if __name__ == '__main__':

@@ -1,7 +1,7 @@
 # Para 29: complete Arabic, Hindi and reader review
 
 Review date: **2026-12-08**. Baseline: `da72868e700a417f613155590fb3a2441bf17ccb`.
-Hindi edition: **1.3.58**. The concurrently merged Para 22 update at `f977b4f` is retained in the final integration; the Para 29 reading baseline and accepted source rows remain unchanged.
+Hindi edition: **1.3.59**. The concurrently merged Para 22 update at `f977b4f` and Para 30 update at `f13af50` are retained in the final integration; the Para 29 reading baseline and accepted source rows remain unchanged.
 
 ## Scope and actual reading
 
@@ -32,6 +32,7 @@ The reading records identify each accepted authored row and record retain/change
 | 76:4 | Correct plural agreement to **तैयार कर रखी हैं**. |
 | 76:14–16 | Use natural wording for the low/near shade and clarify the cups as **चाँदी के शीशे जैसे साफ़ प्याले**. The base cards preserve the literal sense and the notes explain the tafsir basis. |
 | 77:42 | `में` continues `فِي` at **77:41, word 3**. It no longer belongs to the current **और फलों** noun. |
+| Reader explanation panel; 23 changed-clause rows | A nonempty word note previously hid a distinct clause explanation. The panel now displays the word, group and clause explanations together, removing exact or contained duplication. For example, 70:9 now exposes its connection to 70:8–10. Word selection, context/base prefixes and pin behavior are preserved. |
 
 The supplied predicate in 72:23 is the only reviewed lexical neutral phrase in this para. Assigning it to `إِلَّا` would incorrectly teach that “except/but” means “is my responsibility.” It is therefore an explicit, tested explanation, not an unnoticed missing link. Every other displayed lexical segment has a local owner or one of the two exact, reviewed previous-ayah owners.
 
@@ -57,15 +58,16 @@ Interpretive alternatives are distinguished from grammatical errors. The notes e
 | `continuation-cases.json` | 2 | The exact earlier Arabic owner for **था** and **में**. |
 | `neutral-cases.json` | 1 | The explained supplied predicate cannot select or replace an Arabic neighbor. |
 | `clause-cases.json` | 18 | The corrected punctuation, clause boundary and continuing sentence explanations. |
+| `clause-note-cases.json` | 23 | Actual visible word and clause explanations together after selection in both directions and at both widths. |
 
-The aggregate fixtures preserve the separate reviewers' authored expectations. The old Para 29/30 regression set remains active, with changed expectations reconciled to the corrected content. No historical case is removed to make the new content pass.
+The aggregate fixtures preserve the separate reviewers' authored expectations. The old Para 29/30 regression set remains active, with changed expectations reconciled to the corrected content. After retaining the concurrent Para 30 additions, that combined set contains **2,914 literal, 3,062 reverse and 2,247 card cases**. No historical case is removed to make the new content pass.
 
 ## Reader and release verification
 
 The production-reader harness uses **Android API 35 through Robolectric 4.16.1 with native graphics and actual `MotionEvent` dispatch**, at **360 px and 510 px**. It is an Android simulation, not a physical-device or emulator-AVD claim.
 
-The exhaustive Para 29 traversal covers all body and opening words, both an initially clear selection and selection of another word, plus Hindi touches in collapsed and expanded clause layouts. It asserts single-word Arabic link cardinality. The independent cases separately verify exact complete highlights, Hindi reverse owners, word cards, earlier-ayah continuations and neutral tap/hold behavior. The four new test methods extend the retained native suite to **178 methods**, run in 49 bounded batches: all 174 methods from the concurrently merged Para 22 revision plus the four Para 29 additions. Before that upstream integration, the suite contained 173 methods.
+The exhaustive Para 29 traversal covers all body and opening words, both an initially clear selection and selection of another word, plus Hindi touches in collapsed and expanded clause layouts. It asserts single-word Arabic link cardinality. The independent cases separately verify exact complete highlights, Hindi reverse owners, word cards, earlier-ayah continuations, neutral tap/hold behavior and visible clause explanations. The five new test methods extend the retained native suite to **179 methods in 49 isolated batches**: all 174 upstream methods, the four initial Para 29 additions and the dedicated clause-note visibility test. Before upstream integration and the newly identified display fix, the suite contained 173 methods.
 
 The release gate requires the complete Hindi validator and data tests, all retained review checks, the full native reader suite, core checks, debug/release APK builds, debug/release lint and the release app bundle on the final PR revision. `.github/workflows/verify-offline-content.yml` records the run and publishes the native receipts, inputs, logs and XML. Local focused runs are diagnostic evidence; they do not substitute for the complete CI gate.
 
-The publication successor preserves immutable earlier reading scopes and run receipts. The initial Para 29 transition kept all 169 previous native test bodies intact and added four named methods. The explicit integration with Para 22 also preserves its five new methods and authenticated strengthened Para 22 traversal. The final guard requires all 174 upstream method bodies plus the four Para 29 methods, and accepts only the reviewed file transitions. Mutation tests reject a wrong predecessor, altered retained body and unrecognized extra method. Historical receipts continue to describe their original runs; no old receipt is relabeled as a run of the combined revision.
+The publication successor preserves immutable earlier reading scopes and run receipts. The initial Para 29 transition kept all 169 previous native test bodies intact and added four named methods. The explicit integration with Para 22 also preserves its five new methods and authenticated strengthened Para 22 traversal. The subsequent Para 30 integration retains its stronger single-word and alternate-selection traversal conditions and all its updated meanings and fixtures. The final guard retains all 178 previously accepted method bodies and allows only the named new clause-note test, giving 179 methods. It also authenticates the minimal production display change and its independent fixtures. Mutation tests reject a wrong predecessor, altered retained body and unrecognized extra method. Historical receipts continue to describe their original runs; no old receipt is relabeled as a run of the combined revision.

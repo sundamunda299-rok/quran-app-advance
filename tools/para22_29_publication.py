@@ -94,19 +94,22 @@ def git_blob(raw):
 def published_digest(path, expected):
     entry = TRANSITIONS.get(path)
     if entry and any(expected == before[0] for before in entry['before']):
-        return entry['after'][0]
-    return expected
+        expected = entry['after'][0]
+    from para30_publication import published_digest as successor
+    return successor(path, expected)
 
 
 def published_identity(path, digest, blob):
     entry = TRANSITIONS.get(path)
     if entry and (digest, blob) in entry['before']:
-        return entry['after']
-    return digest, blob
+        digest, blob = entry['after']
+    from para30_publication import published_identity as successor
+    return successor(path, digest, blob)
 
 
 def published_edition(expected):
-    return '1.3.58' if expected == '1.3.57' else expected
+    from para29_30_publication import published_edition as successor
+    return successor('1.3.58' if expected == '1.3.57' else expected)
 
 
 def read_archive(repo=ROOT):
@@ -126,6 +129,7 @@ def read_archive(repo=ROOT):
 def verify_native_source(source, predecessor, repo=ROOT):
     from para22_publication import ADDED_NATIVE_METHODS as added22
     from para29_publication import ADDED_METHODS as added29, native_method_bodies
+    from para29_30_publication import ADDED_NATIVE_METHODS as clause_note_additions
     record = read_archive(repo)
     baseline = native_method_bodies(predecessor)
     ours = native_method_bodies(record['para29']['nativeSource'])
@@ -144,14 +148,15 @@ def verify_native_source(source, predecessor, repo=ROOT):
             and upstream[STRENGTHENED_METHOD] == baseline[STRENGTHENED_METHOD].replace(old_call, new_call),
             'Exact accepted Para 22 exhaustive traversal change required')
     expected = ours | upstream
-    require(set(current) == set(expected) and len(current) == 178,
-            'All 174 upstream native methods and exactly four Para 29 additions are required')
+    require(len(expected) == 178 and set(current) == set(expected) | clause_note_additions and len(current) == 179,
+            'All 178 accepted native methods and the named clause-note regression are required')
     for name, body in expected.items():
         require(current[name] == body, 'Accepted native test body changed: ' + name)
     return len(current)
 
 
 def validate_publication(repo=ROOT):
+    from para29_30_publication import published_identity as successor_identity, validate_publication as validate_successor
     from para22_publication import TRANSITIONS as transitions22, ARCHIVE_SHA256 as archive22
     from para29_publication import TRANSITIONS as transitions29, ARCHIVE_SHA256 as archive29
     record = read_archive(repo)
@@ -163,5 +168,6 @@ def validate_publication(repo=ROOT):
     require(TRANSITIONS, 'Reviewed merge transitions are required')
     for path, entry in TRANSITIONS.items():
         raw = (Path(repo) / path).read_bytes()
-        require((sha(raw), git_blob(raw)) == entry['after'], 'Reviewed integration input changed: ' + path)
+        require((sha(raw), git_blob(raw)) == successor_identity(path, *entry['after']), 'Reviewed integration input changed: ' + path)
+    validate_successor(repo)
     return len(TRANSITIONS)

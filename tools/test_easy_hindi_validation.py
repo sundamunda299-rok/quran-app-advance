@@ -1324,12 +1324,31 @@ class JuzTwentyNineAndThirtyGate(JuzTwentyNineNonlocalOwners, JuzTwentyThreeAndF
     AYAH_TOTALS = [431, 564]
 
     def test_retained_review_fixture_counts(self):
-        for name, count in (('literal-cases.json', 2913), ('reverse-cases.json', 3053),
+        for name, count in (('literal-cases.json', 2914), ('reverse-cases.json', 3062),
                             ('note-cases.json', 2247)):
             cases = json.loads((self.AUDIT / name).read_text())
             self.assertEqual(len(cases), count, 'Keep every inherited review case after reconciliation')
             for case in cases:
                 self.assertTrue(self.BOUNDARIES[0] <= self.coordinate(case['ref']) < self.BOUNDARIES[-1])
+
+    def test_para_thirty_dependent_clauses_keep_their_own_words(self):
+        cases = (
+            (80, 24, 'नज़र डाले,', 'कि हमने पानी'),
+            (90, 8, 'नहीं दीं,', 'और एक ज़बान और दो होंठ?'),
+            (92, 9, 'झुठलाया,', 'तो हम'),
+            (96, 9, 'रोकता है,', 'एक बंदे को,'),
+            (106, 1, 'की वजह से,', 'यानी सर्दी और गर्मी'),
+            (110, 2, 'देखो,', 'तो अपने रब'),
+        )
+        for surah, ayah, ending, next_start in cases:
+            path = ROOT / f'app/src/main/assets/easy-hindi/{surah:03}.json'
+            verses = json.loads(path.read_text())['verses']
+            with self.subTest(ref=f'{surah}:{ayah}'):
+                self.assertTrue(verses[str(ayah)]['fullAyahEasy'].endswith(ending))
+                self.assertTrue(verses[str(ayah + 1)]['fullAyahEasy'].startswith(next_start))
+                if surah in (90, 106):
+                    continuation = verses[str(ayah + 1)]['fullAyahEasy']
+                    self.assertNotIn('दिए' if surah == 90 else 'की वजह से', continuation)
 
 
 class JuzTwentySevenAndEightGate(JuzTwentyThreeAndFourGate):
@@ -1443,7 +1462,8 @@ class JuzTwentyNineDeepGate(JuzTwentyNineNonlocalOwners, JuzTwentyThreeAndFourGa
     def test_independent_fixture_scope_and_counts(self):
         for name, count in (('literal-cases.json', 95), ('reverse-cases.json', 109),
                             ('note-cases.json', 35), ('continuation-cases.json', 2),
-                            ('neutral-cases.json', 1), ('clause-cases.json', 18)):
+                            ('neutral-cases.json', 1), ('clause-cases.json', 18),
+                            ('clause-note-cases.json', 23)):
             cases = json.loads((self.AUDIT / name).read_text())
             self.assertEqual(len(cases), count, name)
             for case in cases:

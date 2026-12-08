@@ -22,6 +22,8 @@ ADDED_METHODS = {
     'juzTwentyNineDeepReviewWordMeaningsAtBothWidths',
     'juzTwentyNineSuppliedPredicateDoesNotSelectANeighbor',
 }
+from para29_30_publication import ADDED_NATIVE_METHODS as CLAUSE_NOTE_ADDED_METHODS
+CURRENT_ADDED_METHODS = ADDED_METHODS | CLAUSE_NOTE_ADDED_METHODS
 
 # The publication map below is frozen only after the reviewed inputs settle.
 # BEGIN FROZEN PARA29 IDENTITIES
@@ -259,8 +261,8 @@ def published_native_methods(expected):
     """Keep the immutable inventory and both independently reviewed additions."""
     from para22_publication import ADDED_NATIVE_METHODS
     require(len(expected) == len(set(expected)) == 169
-            and not set(expected) & (ADDED_METHODS | ADDED_NATIVE_METHODS), 'Exact accepted native inventory required')
-    return list(expected) + sorted(ADDED_METHODS | ADDED_NATIVE_METHODS)
+            and not set(expected) & (CURRENT_ADDED_METHODS | ADDED_NATIVE_METHODS), 'Exact accepted native inventory required')
+    return list(expected) + sorted(CURRENT_ADDED_METHODS | ADDED_NATIVE_METHODS)
 
 
 def native_method_bodies(source):
@@ -299,7 +301,7 @@ def validate_publication(repo=ROOT):
     return {'reviewedSuccessorFiles': len(TRANSITIONS), 'integrationSuccessorFiles': integration_files,
             'retainedNativeTestBodies': 168, 'acceptedUpstreamNativeTestBodies': 174,
             'upstreamStrengthenedNativeTestBodies': 1,
-            'newNativeMethods': 4, 'currentNativeMethods': methods,
+            'newNativeMethods': len(CURRENT_ADDED_METHODS), 'currentNativeMethods': methods,
             'historicalNativeRunReclaimed': False}
 
 
