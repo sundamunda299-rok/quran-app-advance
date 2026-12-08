@@ -278,7 +278,8 @@ def main():
     identity = json.loads(identity_raw)
     require(identity['baseCommit'] == BASELINE and identity['baselineArchiveSha256'] == ARCHIVE_SHA256,
             'Wrong baseline identity')
-    from para16_publication import TRANSITIONS, published_digest
+    from para16_publication import TRANSITIONS
+    from para14_publication import published_digest
     require(set(TRANSITIONS) == set(archive['files']), 'Unexpected publication transition scope')
     changed = {}
     for path, (before_digest, after_digest) in TRANSITIONS.items():

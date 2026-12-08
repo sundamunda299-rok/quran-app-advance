@@ -25,7 +25,7 @@ TRANSITIONS = {
         'b15471cc0dc08eb043113461726dc1a3f0df2ec2727d4ef57c8e1154d3a1c15d'),
     'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/verify.py': (
         '458ecdc063c966e94bc5120c616c6b501c662199c1e8b1221be324ab4d9afca2',
-        '36c97a683ac46002b5eac8c99d0244ae8fe6a7cb05f7363b83de9a6ce73ca28d'),
+        '17445eb769f4108f26dd25bcbcb0b8be55806d24f96d46037c96fe01498373c6'),
     'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java': (
         '26da484c69a510e9c48e8857a18988943b1b51d4de10ad94b2b96f6c2fed3924',
         'ae36e1e3a88171f284640adc5268e2a7f1d9fffdc3384ee7a0b4205710c0f179'),
