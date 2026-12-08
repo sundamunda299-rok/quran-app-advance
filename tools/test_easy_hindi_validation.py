@@ -55,6 +55,44 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
         assert index < len(rows) and rows[index] == before, 'Immutable fixture row no longer matches the reviewed before value'
         result[index] = copy.deepcopy(after)
     assert len(result) == len(rows), 'A fixture transition must not drop a case'
+    return fresh_reviewed_fixture_rows(path, raw, result)
+
+
+def fresh_reviewed_fixture_rows(path, raw, rows):
+    """Replay the five-row reread only after every older assertion was checked."""
+    audit = ROOT / 'docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09'
+    contract = json.loads((audit / 'native-fixture-transition-cases.json').read_text())
+    assert contract['baselineCommit'] == '78d1f837bf302a1491d2b22427d06a97987ff960', 'Unknown fresh fixture baseline'
+    assert contract['appliesAfter'] == 'juz-27-second-review-2026-12-08/native-fixture-transition-cases.json', 'Fresh fixtures must follow the second review'
+    known_files = {
+        'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json',
+        'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json',
+        'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json',
+    }
+    assert set(contract['files']) == known_files, 'Only three immutable fixture files have fresh transitions'
+    assert len(contract['transitions']) == 16, 'Exactly sixteen fresh assertions were independently reviewed'
+    relative = path.relative_to(ROOT).as_posix()
+    if relative not in known_files:
+        return rows
+    assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Fresh reread cannot edit historical fixture bytes'
+    result, seen = copy.deepcopy(rows), set()
+    for item in contract['transitions']:
+        file = f'docs/easy-hindi-reviews/{item["directory"]}/{item["file"]}'
+        assert file in known_files, 'Unreviewed fresh fixture path'
+        identity, before, after, index = item['identity'], item['before'], item['after'], item['index']
+        assert identity == {'ref': before['ref'], 'word': before['word']}, 'Fresh fixture identity changed'
+        assert identity['ref'] in {'56:79', '56:89', '57:21'}, 'Fresh fixture transition outside changed selections'
+        assert after['ref'] == identity['ref'] and item['reason'].strip(), 'Missing fresh transition identity/reason'
+        assert 'kind' not in after and type(after.get('word')) is int, 'Fresh cases retain a local Arabic target'
+        if after['word'] != identity['word']:
+            assert item['file'] == 'reverse-cases.json' and index in {389, 390} and identity == {'ref': '56:79', 'word': 1} and after['word'] == 3, 'Only the reviewed exclusive-word reverse target changes from la to illa'
+        assert type(index) is int and index >= 0 and (file, index) not in seen, 'Duplicate/invalid fresh fixture transition'
+        seen.add((file, index))
+        if file != relative:
+            continue
+        assert index < len(rows) and rows[index] == before, 'Fresh predecessor must exactly match the post-second-review assertion'
+        result[index] = copy.deepcopy(after)
+    assert len(result) == len(rows), 'Fresh reread must retain every inherited case'
     return result
 
 

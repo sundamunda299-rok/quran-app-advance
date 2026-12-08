@@ -1,0 +1,155 @@
+{
+  "reviewer": "review_56_57 / reviewer C",
+  "checkedAtUtc": "2026-12-08T22:28:45.428507+00:00",
+  "scope": [
+    "56:79",
+    "56:89",
+    "57:21"
+  ],
+  "status": "PASS",
+  "manualReread": "Complete final Hindi paragraphs, all changed card base/context/note triplets, all clause strings and forward/reverse token selections reread after root simplified notes.",
+  "changedCardsChecked": 8,
+  "allRuntimeExportCardsChecked": 33,
+  "allHindiOwnershipTuplesChecked": 44,
+  "independentSemanticAssessment": {
+    "56:79": "Final main Hindi reads naturally and retains passive purification, with no added named group or ritual command. The simplified visible notes explain ordinary नहीं versus contextual shared सिर्फ़ accurately. The verb honors the plural purified referent in Hindi without changing the Arabic agreement.",
+    "56:89": "Main Hindi unchanged. The exact final copula alone is shared across the coordinated list; जन्नत remains exclusive to w3. Noun-phrase contexts avoid manufacturing a malformed standalone पौधे है sentence. Simplified notes accurately describe the whole-list function.",
+    "57:21": "The new source phrase से मिलने वाली distinguishes forgiveness from the Lord from the two destinations indicated by की ओर. No additional receiving action is asserted independently; it paraphrases مِن as source. Remaining clauses and pronoun ownership reread intact."
+  },
+  "results": [
+    {
+      "ref": "56:79",
+      "fullHindi": "उसे सिर्फ़ वही छूते हैं जिन्हें पाक किया गया है।",
+      "sourceRuntimeExportFullHindiEqual": true,
+      "sourceRuntimeExportSummaryEqual": true,
+      "reportBeforeMatchesBaseline": true,
+      "reportAfterMatchesCurrentSource": true,
+      "changedCardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "changedCardTripletsMatchAcrossAllThreeLayers": true,
+      "allRuntimeExportCardTripletsChecked": 4,
+      "runtimeClausesChecked": 1,
+      "sourceRuntimeOwnershipTuplesChecked": 5,
+      "runtimeExportTokenTextAndOwnershipExactlyEqual": true,
+      "sourceRuntimeTokenEquality": "Exact text after trimming only token boundary whitespace introduced by clause splitting; all primary/shared IDs exact. Full text exact.",
+      "manualExpectedForwardSelectionsPassed": {
+        "1": [
+          "सिर्फ़"
+        ],
+        "2": [
+          "उसे",
+          "छूते हैं"
+        ],
+        "3": [
+          "सिर्फ़"
+        ],
+        "4": [
+          "वही",
+          "जिन्हें पाक किया गया है।"
+        ]
+      },
+      "sourceRowSha256": "4c67c55df91d82e157c04b43382d1666b1242030e9e3d6f92d81bc43fc26a434",
+      "runtimeRowSha256": "9f4a24c0d3b592b799213c13400876442958cb06930dfd437280d66e82034592",
+      "exportRowSha256": "e12a346fe205988f8a2e100318a51db2b29dd0637717247c595aff70ec5fadaa",
+      "files": {
+        "source-vault/easy-hindi/surah-056.json": "5f7cfab01709ddf6bfdb3774d76bf2aa43c245df5aeca38ecb3527a84b0e878a",
+        "app/src/main/assets/easy-hindi/056.json": "d346a7e6c0a1b0b740854e9acbb7a5f4b5ad0ebc730a0a91af27145c3cd571fe",
+        "data/easy-hindi/056.json": "5042dbe06de7e21e8defd80ce5f78b6827d76f0cf974534496d0e0056713b1d3"
+      }
+    },
+    {
+      "ref": "56:89",
+      "fullHindi": "तो आराम और खुशबूदार पौधे और नेमतों भरी जन्नत है।",
+      "sourceRuntimeExportFullHindiEqual": true,
+      "sourceRuntimeExportSummaryEqual": true,
+      "reportBeforeMatchesBaseline": true,
+      "reportAfterMatchesCurrentSource": true,
+      "changedCardIds": [
+        1,
+        2,
+        3
+      ],
+      "changedCardTripletsMatchAcrossAllThreeLayers": true,
+      "allRuntimeExportCardTripletsChecked": 4,
+      "runtimeClausesChecked": 1,
+      "sourceRuntimeOwnershipTuplesChecked": 7,
+      "runtimeExportTokenTextAndOwnershipExactlyEqual": true,
+      "sourceRuntimeTokenEquality": "Exact text after trimming only token boundary whitespace introduced by clause splitting; all primary/shared IDs exact. Full text exact.",
+      "manualExpectedForwardSelectionsPassed": {
+        "1": [
+          "तो आराम",
+          "है"
+        ],
+        "2": [
+          "और खुशबूदार पौधे",
+          "है"
+        ],
+        "3": [
+          "और",
+          "जन्नत",
+          "है",
+          "।"
+        ],
+        "4": [
+          "नेमतों भरी"
+        ]
+      },
+      "sourceRowSha256": "6fda1de06062991e9b9bd2eda5b5cdd92c67d3fa3b5712e44bba3b46acfdd40c",
+      "runtimeRowSha256": "b7fe1aee0bfca3f305b48eb0e233dd7286bfd87f003e980c695089b846fb61f7",
+      "exportRowSha256": "3b35f632ea731f7d9a0069e2a56cd14845a88d8c39fa76ce57ae718a2ba0e39d",
+      "files": {
+        "source-vault/easy-hindi/surah-056.json": "5f7cfab01709ddf6bfdb3774d76bf2aa43c245df5aeca38ecb3527a84b0e878a",
+        "app/src/main/assets/easy-hindi/056.json": "d346a7e6c0a1b0b740854e9acbb7a5f4b5ad0ebc730a0a91af27145c3cd571fe",
+        "data/easy-hindi/056.json": "5042dbe06de7e21e8defd80ce5f78b6827d76f0cf974534496d0e0056713b1d3"
+      }
+    },
+    {
+      "ref": "57:21",
+      "fullHindi": "अपने रब से मिलने वाली माफ़ी की ओर एक-दूसरे से आगे बढ़ो, और उस जन्नत की ओर जिसकी चौड़ाई आसमान और ज़मीन की चौड़ाई जैसी है। यह उन लोगों के लिए तैयार की गई है जो अल्लाह और उसके रसूलों पर ईमान लाए। यह अल्लाह का फ़ज़्ल है। वह जिसे चाहता है, उसे यह फ़ज़्ल देता है। और अल्लाह बड़े फ़ज़्ल का मालिक है।",
+      "sourceRuntimeExportFullHindiEqual": true,
+      "sourceRuntimeExportSummaryEqual": true,
+      "reportBeforeMatchesBaseline": true,
+      "reportAfterMatchesCurrentSource": true,
+      "changedCardIds": [
+        4
+      ],
+      "changedCardTripletsMatchAcrossAllThreeLayers": true,
+      "allRuntimeExportCardTripletsChecked": 25,
+      "runtimeClausesChecked": 5,
+      "sourceRuntimeOwnershipTuplesChecked": 32,
+      "runtimeExportTokenTextAndOwnershipExactlyEqual": true,
+      "sourceRuntimeTokenEquality": "Exact text after trimming only token boundary whitespace introduced by clause splitting; all primary/shared IDs exact. Full text exact.",
+      "manualExpectedForwardSelectionsPassed": {
+        "2": [
+          "की ओर",
+          "की ओर"
+        ],
+        "3": [
+          "माफ़ी"
+        ],
+        "4": [
+          "से मिलने वाली"
+        ],
+        "5": [
+          "अपने रब"
+        ]
+      },
+      "sourceRowSha256": "d611655ed1bfbda28c0668c9999539683774992c4c998833f141a11a2c173b5e",
+      "runtimeRowSha256": "298497572d071a172c20e844e08c1d5b22065d8afe22b565afd65570e0f7f078",
+      "exportRowSha256": "0d6abf16aa35c4471d589b45b080f97316762ec9267a201ace60003b99559354",
+      "files": {
+        "source-vault/easy-hindi/surah-057.json": "4bdf0df339b533a2bb8198dbfab8de062f9a2a27853778a7ac47c50764df90c3",
+        "app/src/main/assets/easy-hindi/057.json": "edaed9e8bea292e7728aa9b67e530403be188fea362acb8a03ca2d29256d023b",
+        "data/easy-hindi/057.json": "4077188ebd470c44f21244b1fa7308162fb2a82ffe33beded9fdbef50e425222"
+      }
+    }
+  ],
+  "errors": [],
+  "newAmbiguitiesOrGrammarDefectsIntroduced": [],
+  "productFilesModified": false,
+  "nativeGestureExecutionClaimed": false
+}
