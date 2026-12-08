@@ -1,0 +1,62 @@
+{
+  "reviewer": "review_56_57",
+  "status": "NO_SUBSTANTIVE_ISSUE_FOUND",
+  "reviewType": "Independent read-only engineering review of current final diffs and inherited assertion implementations",
+  "findings": [],
+  "evidence": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/verify.py",
+      "lines": "94-168, 172-194, 287-323",
+      "observation": "Pinned accepted Git tree, byte preservation outside the exact allowlist, five independently reviewed successor row hashes, complete before/after ledger checks, exactly two main-Hindi changes and ten effective card identities. All 399 rows compile and match runtime/export through preserved semantic verifier."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/verify.py",
+      "lines": "230-284, 294-310",
+      "observation": "All 217 inherited native test bodies and every inherited Python test body remain exact; whole-file SHA seals authenticate helpers, and four fixture SHA seals authenticate 44 independent new cases plus 16 exact historical assertion transitions. 232 inherited semantic cases remain live."
+    },
+    {
+      "path": "tools/test_easy_hindi_validation.py",
+      "lines": "20-98",
+      "observation": "Fresh three-file transition scope is a strict subset of the older four-file scope, so early return cannot bypass a fresh transition. The older contract is applied first; current before-values then match post-second-review rows. Original fixture bytes, indices, identities, allowed owner change and case counts are checked."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "lines": "4822-4894",
+      "observation": "Java applies older then fresh overlays without dropping cases; exact original fixture hashes and predecessor objects are checked before replacement. New methods reuse strict exact-selection, exact reverse-target and visible-card helpers."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "lines": "4592-4628, 4657-4706, 4727-4784, 5769-5773",
+      "observation": "New fixtures execute at widths 360 and 510; reverse fixtures cover tap/hold and collapsed/expanded layouts. Adjusted total 5744 equals 5672 local body lexical runs plus 72 opening runs, without weakening continued/neutral independent checks."
+    },
+    {
+      "path": ".github/workflows/verify-offline-content.yml",
+      "lines": "137-171, 289-316, 344-350",
+      "observation": "Unchanged native job runs every discovered test against the live checkout. New live gate runs before/after content rebuild; exact historical publication gates replay a pinned accepted worktree. No native test is routed onto historical content."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/verify.py",
+      "lines": "326-367",
+      "observation": "Historical worktree identity, HEAD, file bytes and extra inputs are authenticated before/after replay. The final nested try/finally independently runs live validation even when post-replay historical authentication raises."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/native-fixture-transition-cases.json",
+      "lines": "all 16 transitions",
+      "observation": "Each transition was read against its exact predecessor and intended current wording. The only changed Arabic identity is the two obsolete negative-word reverse targets becoming illa word 3 for shared sirf; no inherited case is removed."
+    }
+  ],
+  "limitations": [
+    "This is a read-only code/assertion review, not an additional native or physical-device execution. Historical replay and mutation-control execution are owned by reviewer B; their results are not claimed here."
+  ],
+  "productFilesEdited": false,
+  "sha256": {
+    "docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/verify.py": "fa2bef0576abf3de29f42f8c73f4001865b577115be5b5d36dca29d5237472d0",
+    ".github/workflows/verify-offline-content.yml": "e319eccae96392ce74900d9928693ae282585a527ff7a16d18ae755b345f21b3",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "301fa91a5376e0385332ecd5f5203191c4ab69c0c0f9de6931ff2baa6754019b",
+    "tools/test_easy_hindi_validation.py": "ccd58e86172feec08f05808150458c0a17e2d80a37ee9a707827a5cceef2463f",
+    "docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/native-literal-cases.json": "829d3cb4431046f89ee70d50810d8f6794d1d1de36ca5aa06704ff4f80b390e5",
+    "docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/native-reverse-cases.json": "7166eecab9fac4592967c1d2f0aff5276ccf6f4a627cac81cafe2bcbcced0ee3",
+    "docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/native-card-cases.json": "da9df6a9be6166cf27d07dddfc5f9db01070294db0115df3c61d030573cd0b18",
+    "docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/native-fixture-transition-cases.json": "9865a502d143f5e34ff74ccae6952338118ebc234350f31996e93c8d358acbb3"
+  }
+}

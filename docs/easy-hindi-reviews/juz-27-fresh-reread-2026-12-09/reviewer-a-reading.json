@@ -1,0 +1,1523 @@
+{
+  "reviewer": "/root/review_51_53",
+  "date": "2026-12-09",
+  "scope": "51:31–60; 52:1–49; 53:1–62",
+  "baselineCommit": "78d1f837bf302a1491d2b22427d06a97987ff960",
+  "status": "complete",
+  "findings": [],
+  "proposedProductEdits": [],
+  "counts": {
+    "rows": 141,
+    "clauses": 180,
+    "arabic_words": 882,
+    "hindi_fragments": 1082,
+    "local_hindi_fragments": 1074,
+    "continued_hindi_fragments": 6,
+    "neutral_hindi_fragments": 2
+  },
+  "method": [
+    "First complete read of each current expanded ayah, Arabic token, base/context meaning, real teaching note and Hindi primary/shared owner. Generic notes repeating the exact contextual gloss were omitted from the compact transcript but their gloss was read.",
+    "Source clause notes and continuations independently inspected.",
+    "Second complete read of the exact Arabic-to-Hindi span trace for all 882 words, including shared pronoun/case/copula ownership. Reverse Hindi ownership had been read from each actual token in the first pass.",
+    "Source validator, canonical Arabic identity, complete Hindi reconstruction, valid owners, full Arabic coverage and actual compact Android asset meanings verified."
+  ],
+  "neutralFragments": [
+    {
+      "ref": "51:46",
+      "texts": [
+        "हमने ",
+        "तबाह किया।"
+      ],
+      "reason": "Explicitly supplied ellipsis; no written local Arabic verb exists to assign these fragments to."
+    }
+  ],
+  "continuations": [
+    {
+      "refs": [
+        "51:38",
+        "51:41",
+        "51:43"
+      ],
+      "target": "Q:51:37:W:3",
+      "meaning": "निशानी है"
+    },
+    {
+      "refs": [
+        "53:37"
+      ],
+      "target": "Q:53:36:W:6",
+      "meaning": "सहीफ़ों की"
+    },
+    {
+      "refs": [
+        "53:52"
+      ],
+      "target": "Q:53:50:W:2",
+      "meaning": "उसने / तबाह किया"
+    }
+  ],
+  "primaryReferencesConsulted": [
+    {
+      "ref": "51:47",
+      "url": "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya47.html",
+      "conclusion": "Ability interpretation explicitly attested; keep current meaning."
+    },
+    {
+      "ref": "52:6",
+      "url": "https://quran.ksu.edu.sa/tafseer/tabary/sura52-aya6.html",
+      "conclusion": "Heated and filled alternatives both recorded; current note accurately distinguishes them."
+    },
+    {
+      "ref": "52:45",
+      "url": "https://quran.ksu.edu.sa/tafseer/baghawy/sura52-aya45.html",
+      "conclusion": "Death/destruction interpretation matches current alternative note; main swooning reading checked in archived Jalandhari."
+    },
+    {
+      "ref": "53:10",
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura53-aya10.html",
+      "conclusion": "Both Allah-through-Jibril and Jibril-to-Allah's-servant subject readings explicitly called valid."
+    },
+    {
+      "ref": "53:20",
+      "url": "https://quran.ksu.edu.sa/tafseer/qortobi/sura53-aya20.html",
+      "conclusion": "After Lat/Uzza ranking interpretation is recorded; current main ordering is defensible."
+    },
+    {
+      "ref": "53:39",
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura53-aya39.html",
+      "conclusion": "Effort and earned reward interpretation agrees with main text in context and summary."
+    },
+    {
+      "ref": "53:56",
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura53-aya56.html",
+      "conclusion": "Same type as earlier messengers; current note explains precisely."
+    }
+  ],
+  "limits": [
+    "This subagent performed content and deterministic data tracing, not physical-device or emulator taps.",
+    "No claim of absolute scholarly infallibility; no additional confirmed defect found in this reread."
+  ],
+  "ledger": [
+    {
+      "ref": "51:31",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 8,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Ibrahim is the understood speaker; the vocative and question retain separate precise owners."
+    },
+    {
+      "ref": "51:32",
+      "wordCount": 6,
+      "clauseCount": 1,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "The angels are sent passively; हम is genuinely shared by इन्ना and उर्सिल्ना; purpose continues in 33."
+    },
+    {
+      "ref": "51:33",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Sending stones naturally becomes बरसाना; मिट्टी, के and पत्थर retain their separate Arabic positions."
+    },
+    {
+      "ref": "51:34",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Marked is a description of the preceding stones; जिन पर belongs to the adjectival opening."
+    },
+    {
+      "ref": "51:35",
+      "wordCount": 6,
+      "clauseCount": 1,
+      "hindiFragmentCount": 9,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "जो and उन्हें both refer to मन; extraction, believers and location are separately linked."
+    },
+    {
+      "ref": "51:36",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 10,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "The exception is one household; repeated घर is legitimate Hindi and not an extra Arabic noun."
+    },
+    {
+      "ref": "51:37",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 9,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "The sign, painful punishment, relative people and fear all have correct separate owners."
+    },
+    {
+      "ref": "51:38",
+      "wordCount": 8,
+      "clauseCount": 1,
+      "hindiFragmentCount": 11,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Musa event supplied noun is explained; निशानी है continues 51:37:3 rather than being assigned to वफ़ी."
+    },
+    {
+      "ref": "51:39",
+      "wordCount": 6,
+      "clauseCount": 1,
+      "hindiFragmentCount": 9,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Firawn speaks the accusation; his shared subject and the shared copula exclude the conjunction."
+    },
+    {
+      "ref": "51:40",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 11,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "First and second actions share only हमने; उसे and उन्हें remain attached to their respective verbs."
+    },
+    {
+      "ref": "51:41",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 10,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "The destructive barren wind is explained as bringing no benefit; sign points to 51:37:3."
+    },
+    {
+      "ref": "51:42",
+      "wordCount": 9,
+      "clauseCount": 1,
+      "hindiFragmentCount": 12,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "No/except idiom is sound; जिस पर and shared wind subject trace to their correct grammatical sources."
+    },
+    {
+      "ref": "51:43",
+      "wordCount": 8,
+      "clauseCount": 1,
+      "hindiFragmentCount": 10,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Thamud name, time limit and invitation remain distinct; implied sign points to 51:37:3."
+    },
+    {
+      "ref": "51:44",
+      "wordCount": 8,
+      "clauseCount": 1,
+      "hindiFragmentCount": 11,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Rebellion against the command and lethal blast are accurately distinguished; वे shared across hum/verb."
+    },
+    {
+      "ref": "51:45",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 10,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "No ability to rise or defend; ज़रा भी belongs to emphatic min, उठ to qiyam."
+    },
+    {
+      "ref": "51:46",
+      "wordCount": 8,
+      "clauseCount": 2,
+      "hindiFragmentCount": 12,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Implied destruction has no local written verb; हमने and तबाह किया correctly remain neutral."
+    },
+    {
+      "ref": "51:47",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Ability reading of musiun is attested; baynaynaha shares sky referent without sharing initial conjunction."
+    },
+    {
+      "ref": "51:48",
+      "wordCount": 4,
+      "clauseCount": 2,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Ground object is legitimately shared with suffix; praise formula and supplied हम are explained."
+    },
+    {
+      "ref": "51:49",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 10,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Two paired kinds is contextually defensible; min relation की and shared तुम are correctly separated."
+    },
+    {
+      "ref": "51:50",
+      "wordCount": 8,
+      "clauseCount": 2,
+      "hindiFragmentCount": 9,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Flight towards Allah is an idiom of refuge; clear-warning adjective excludes warning noun."
+    },
+    {
+      "ref": "51:51",
+      "wordCount": 11,
+      "clauseCount": 2,
+      "hindiFragmentCount": 12,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Prohibition and second object are distinct; repeated warning sentence retains the same sound mapping."
+    },
+    {
+      "ref": "51:52",
+      "wordCount": 13,
+      "clauseCount": 1,
+      "hindiFragmentCount": 14,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Negative-except construction becomes जब भी; min कोई and the separate before/them construction are sound."
+    },
+    {
+      "ref": "51:53",
+      "wordCount": 6,
+      "clauseCount": 2,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Reciprocal instruction question is rhetorical; इसके pronoun points to prior accusations."
+    },
+    {
+      "ref": "51:54",
+      "wordCount": 5,
+      "clauseCount": 2,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Turning away and absence of blame are distinct clauses; no unsupported command meaning inserted."
+    },
+    {
+      "ref": "51:55",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Reminder benefits believers; emphatic causal फ़इन्ना and verb/object ownership are intact."
+    },
+    {
+      "ref": "51:56",
+      "wordCount": 6,
+      "clauseCount": 1,
+      "hindiFragmentCount": 9,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Creation exclusively for worship; सिर्फ़ correctly shares negation and exception, को both coordinated objects."
+    },
+    {
+      "ref": "51:57",
+      "wordCount": 9,
+      "clauseCount": 1,
+      "hindiFragmentCount": 12,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Two wanting verbs share मैं; negation, livelihood, कि and feeding retain precise owners."
+    },
+    {
+      "ref": "51:58",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 8,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Emphatic hu is ही; provision, strength possessor and firm attribute remain distinct with shared copula."
+    },
+    {
+      "ref": "51:59",
+      "wordCount": 9,
+      "clauseCount": 2,
+      "hindiFragmentCount": 12,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Dhanub is allotted share, not sins; haste is about the preceding promised punishment."
+    },
+    {
+      "ref": "51:60",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 9,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Min denotes cause of woe here; relative day and passive promise maintain their respective owners."
+    },
+    {
+      "ref": "52:1",
+      "wordCount": 1,
+      "clauseCount": 1,
+      "hindiFragmentCount": 1,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Oath begins with Tur; continuation through verse 6 and response at 7 are explained."
+    },
+    {
+      "ref": "52:2",
+      "wordCount": 2,
+      "clauseCount": 1,
+      "hindiFragmentCount": 3,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Written book, conjunction and genitive oath relationship are correctly distinguished."
+    },
+    {
+      "ref": "52:3",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 3,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Unrolled writing parchment describes preceding book; Hindi पर naturally renders the writing surface."
+    },
+    {
+      "ref": "52:4",
+      "wordCount": 2,
+      "clauseCount": 1,
+      "hindiFragmentCount": 3,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Inhabited House meaning and angelic context are stated; adjective and noun remain separate."
+    },
+    {
+      "ref": "52:5",
+      "wordCount": 2,
+      "clauseCount": 1,
+      "hindiFragmentCount": 3,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Raised roof denotes sky in note; ऊँची उठी stays with marfu."
+    },
+    {
+      "ref": "52:6",
+      "wordCount": 2,
+      "clauseCount": 1,
+      "hindiFragmentCount": 3,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Heated/boiling and filled readings are attested; current note explicitly preserves the alternatives."
+    },
+    {
+      "ref": "52:7",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Punishment inevitably comes; rab ownership and emphatic occurrence remain separate."
+    },
+    {
+      "ref": "52:8",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "No preventer; negative min supplies कोई, not the noun रोकने वाला."
+    },
+    {
+      "ref": "52:9",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Sky movement and intensifying cognate noun are separately represented by काँप and खूब."
+    },
+    {
+      "ref": "52:10",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Mountain movement continues preceding scene; intensifier does not absorb the motion verb."
+    },
+    {
+      "ref": "52:11",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 3,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Woe on that day is for deniers; all three Arabic components have precise Hindi spans."
+    },
+    {
+      "ref": "52:12",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Hollow diversion is contextual khawd; pronoun खुद, location and playing are separate."
+    },
+    {
+      "ref": "52:13",
+      "wordCount": 6,
+      "clauseCount": 1,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Yudaaun is driven/pushed, not called; cognate noun supplies धक्के देकर."
+    },
+    {
+      "ref": "52:14",
+      "wordCount": 6,
+      "clauseCount": 1,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "The fire relative shares जिसे with biha; past tense थे belongs only to kuntum."
+    },
+    {
+      "ref": "52:15",
+      "wordCount": 6,
+      "clauseCount": 1,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Rhetorical magic-or-not-seeing question is intact; तुम shared by explicit pronoun and verb."
+    },
+    {
+      "ref": "52:16",
+      "wordCount": 12,
+      "clauseCount": 3,
+      "hindiFragmentCount": 15,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Patience or impatience cannot alter punishment; deeds are relation, past tense and action separately."
+    },
+    {
+      "ref": "52:17",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Those mindful of Allah in gardens/bliss; copular Hindi supplied with locative is linguistically sound."
+    },
+    {
+      "ref": "52:18",
+      "wordCount": 8,
+      "clauseCount": 2,
+      "hindiFragmentCount": 10,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Rejoicing describes verse 17 group; the two gifts/rescue clauses preserve respective pronouns."
+    },
+    {
+      "ref": "52:19",
+      "wordCount": 6,
+      "clauseCount": 1,
+      "hindiFragmentCount": 8,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Enjoy food and drink for deeds; तुम is shared while थे remains on kuntum."
+    },
+    {
+      "ref": "52:20",
+      "wordCount": 7,
+      "clauseCount": 2,
+      "hindiFragmentCount": 8,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Reclining resumes verse 17 scene; hur and large-eye attribute remain separate."
+    },
+    {
+      "ref": "52:21",
+      "wordCount": 19,
+      "clauseCount": 3,
+      "hindiFragmentCount": 26,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Believing descendants are joined without reducing reward; their action and binding accountability remain distinct."
+    },
+    {
+      "ref": "52:22",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Continuing fruit/meat provision follows desire; चाहत is the nominalized verb, के the relative relation."
+    },
+    {
+      "ref": "52:23",
+      "wordCount": 8,
+      "clauseCount": 1,
+      "hindiFragmentCount": 9,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Cup is exchanged, not fought over; neither idle talk nor sin follows its drink."
+    },
+    {
+      "ref": "52:24",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 8,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Young attendants and protected pearls are correctly compared; their ownership and proximity remain separate."
+    },
+    {
+      "ref": "52:25",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Some turn to others, questioning; pronouns and mutual question verb remain properly scoped."
+    },
+    {
+      "ref": "52:26",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 8,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Former fear within family is past; shared हम does not improperly share the emphatic particle."
+    },
+    {
+      "ref": "52:27",
+      "wordCount": 6,
+      "clauseCount": 1,
+      "hindiFragmentCount": 8,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Grace and rescue from scorching wind punishment are accurate; first and second action objects are distinct."
+    },
+    {
+      "ref": "52:28",
+      "wordCount": 9,
+      "clauseCount": 2,
+      "hindiFragmentCount": 11,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Former invocation; emphatic वही shares only the pronouns, and final है both divine descriptions."
+    },
+    {
+      "ref": "52:29",
+      "wordCount": 8,
+      "clauseCount": 2,
+      "hindiFragmentCount": 9,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Soothsayer charge is explained as claimed jinn information; denial and separate madness accusation remain sound."
+    },
+    {
+      "ref": "52:30",
+      "wordCount": 7,
+      "clauseCount": 2,
+      "hindiFragmentCount": 8,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Rayb al-manun means calamity of time/death, not doubt; quoted accusation is clearly attributed."
+    },
+    {
+      "ref": "52:31",
+      "wordCount": 6,
+      "clauseCount": 2,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Wait command and response are distinct; min al-mutarabbisin naturally becomes वालों में हूँ."
+    },
+    {
+      "ref": "52:32",
+      "wordCount": 8,
+      "clauseCount": 1,
+      "hindiFragmentCount": 9,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Ahlam here is intellect, not dreams; contrast with transgression is correctly maintained."
+    },
+    {
+      "ref": "52:33",
+      "wordCount": 6,
+      "clauseCount": 2,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Invented revelation is opponents' accusation; ensuing denial of belief has its own negative owner."
+    },
+    {
+      "ref": "52:34",
+      "wordCount": 6,
+      "clauseCount": 1,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Challenge to bring similar speech is conditional; ले belongs to accompanying speech, आएँ to coming verb."
+    },
+    {
+      "ref": "52:35",
+      "wordCount": 8,
+      "clauseCount": 1,
+      "hindiFragmentCount": 9,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Creator interpretation of min ghayr shay is explained, with literal कोई चीज़ retained in base meaning."
+    },
+    {
+      "ref": "52:36",
+      "wordCount": 7,
+      "clauseCount": 2,
+      "hindiFragmentCount": 10,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Creation question and lack of certainty are intact; को shared between sky and earth objects."
+    },
+    {
+      "ref": "52:37",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Treasures and control challenge are distinct; emphasis on वे ही reflects pronoun."
+    },
+    {
+      "ref": "52:38",
+      "wordCount": 9,
+      "clauseCount": 2,
+      "hindiFragmentCount": 10,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Ladder listening is contextual; evidence-taking Hindi separates लेकर relation from coming verb."
+    },
+    {
+      "ref": "52:39",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Question challenges attributed daughters versus sons; common copula is genuinely shared."
+    },
+    {
+      "ref": "52:40",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 8,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Payment burden is not unrelated debt; request, payment and burden are linked separately."
+    },
+    {
+      "ref": "52:41",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Knowledge of unseen is implied relation; वे correctly shares explicit pronoun and writing verb."
+    },
+    {
+      "ref": "52:42",
+      "wordCount": 7,
+      "clauseCount": 2,
+      "hindiFragmentCount": 8,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Desired plotting and being ensnared are distinguished; चलना belongs to Hindi चाल चलना idiom."
+    },
+    {
+      "ref": "52:43",
+      "wordCount": 9,
+      "clauseCount": 2,
+      "hindiFragmentCount": 10,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "No deity besides Allah; transcendence and partner-attribution clause ownership is intact."
+    },
+    {
+      "ref": "52:44",
+      "wordCount": 9,
+      "clauseCount": 1,
+      "hindiFragmentCount": 10,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Conditional reply correctly shares Hindi तो with अगर; stacked cloud image and falling fragment are precise."
+    },
+    {
+      "ref": "52:45",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 8,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Swooning reading matches archived Jalandhari; note openly distinguishes dying/destroyed interpretation."
+    },
+    {
+      "ref": "52:46",
+      "wordCount": 9,
+      "clauseCount": 1,
+      "hindiFragmentCount": 12,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Plot provides no benefit and no rescue; उन्हें is shared with passive assistance verb."
+    },
+    {
+      "ref": "52:47",
+      "wordCount": 10,
+      "clauseCount": 1,
+      "hindiFragmentCount": 11,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Prior/additional punishment is a documented dun interpretation; इससे splits this from temporal relation."
+    },
+    {
+      "ref": "52:48",
+      "wordCount": 10,
+      "clauseCount": 3,
+      "hindiFragmentCount": 13,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Patience, protected oversight and praise at rising are distinct; उसकी correctly refers to rab word."
+    },
+    {
+      "ref": "52:49",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Part of night and setting stars are two times; supplied time phrase belongs to partial min."
+    },
+    {
+      "ref": "53:1",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 3,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Star descending/setting is distinct from later desire noun hawa; oath and when are separate."
+    },
+    {
+      "ref": "53:2",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Companion is Muhammad; straying/erring are denied separately and common copula is shared."
+    },
+    {
+      "ref": "53:3",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Speech is not from desire; an denotes source here, not speech about desire."
+    },
+    {
+      "ref": "53:4",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "In is negative, not conditional; only shares in/illa and passive revelation remains separate."
+    },
+    {
+      "ref": "53:5",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Strong angel interpretation is disclosed; strength noun retains its own highlight."
+    },
+    {
+      "ref": "53:6",
+      "wordCount": 3,
+      "clauseCount": 2,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Strength/form quality and full appearance are acceptable attested readings; supplied subject is explained."
+    },
+    {
+      "ref": "53:7",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Highest horizon is sound; highest adjective excludes the horizon noun/preposition."
+    },
+    {
+      "ref": "53:8",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Nearness and descending closeness concern same understood angel; shared subject excludes conjunction."
+    },
+    {
+      "ref": "53:9",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Two bow-length distance or closer is preserved; comparative does not absorb measurement."
+    },
+    {
+      "ref": "53:10",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 8,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Allah revelation through Jibril is attested alongside alternate subject analysis; second wahi shares only noun."
+    },
+    {
+      "ref": "53:11",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "First ma is negation, second ma relation; seen object and denying heart are distinct."
+    },
+    {
+      "ref": "53:12",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Disputing what he sees is intact; उस/जो comes from ma, पर only from ala."
+    },
+    {
+      "ref": "53:13",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Another descent/sighting is explained; مرة-type Hindi बार and another adjective remain separate."
+    },
+    {
+      "ref": "53:14",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 3,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Sidrat boundary tree gives location for verse 13; no new seeing event added."
+    },
+    {
+      "ref": "53:15",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 3,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Abode garden by the tree; place relation, garden and abode attribute are separate."
+    },
+    {
+      "ref": "53:16",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Unnamed covering is kept deliberately open; two repeated covering verbs have their own spans."
+    },
+    {
+      "ref": "53:17",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Gaze neither swerved nor overstepped; negations and two respective verbs are precise."
+    },
+    {
+      "ref": "53:18",
+      "wordCount": 6,
+      "clauseCount": 1,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Some great signs seen; partial min, signs and greatness are separately linked."
+    },
+    {
+      "ref": "53:19",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Consideration question about Lat and Uzza; common about relation is shared by both objects."
+    },
+    {
+      "ref": "53:20",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Manat following the two names is attested order analysis; no fictitious fourth name introduced."
+    },
+    {
+      "ref": "53:21",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Male/female as sons/daughters reflects challenged claim; shared copula does not conflate gender words."
+    },
+    {
+      "ref": "53:22",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Unequal allocation criticizes their inconsistent attribution; qisma is division, not destiny."
+    },
+    {
+      "ref": "53:23",
+      "wordCount": 25,
+      "clauseCount": 3,
+      "hindiFragmentCount": 27,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Names, inherited naming, no authority, conjecture/desire and received guidance all retain exact clause ownership."
+    },
+    {
+      "ref": "53:24",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Human wishes do not guarantee possession; Hindi मिल जाता expands the possession relation."
+    },
+    {
+      "ref": "53:25",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "First life and afterlife belong to Allah; ula is not a reincarnation count."
+    },
+    {
+      "ref": "53:26",
+      "wordCount": 18,
+      "clauseCount": 2,
+      "hindiFragmentCount": 19,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Angelic intercession depends on permission and acceptance; parts of exception and temporal relation are distinct."
+    },
+    {
+      "ref": "53:27",
+      "wordCount": 9,
+      "clauseCount": 1,
+      "hindiFragmentCount": 10,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Female naming of angels is correctly represented; naming noun shares नाम with the verb."
+    },
+    {
+      "ref": "53:28",
+      "wordCount": 16,
+      "clauseCount": 3,
+      "hindiFragmentCount": 18,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "No knowledge and only conjecture; repeated negative/exclusive constructions and truth comparison remain separate."
+    },
+    {
+      "ref": "53:29",
+      "wordCount": 11,
+      "clauseCount": 1,
+      "hindiFragmentCount": 13,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Turn away from one turning away from remembrance; उससे and only-world restriction are precisely divided."
+    },
+    {
+      "ref": "53:30",
+      "wordCount": 16,
+      "clauseCount": 3,
+      "hindiFragmentCount": 19,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Limit of knowledge and Allah's superior knowledge of guidance/error are distinct and semantically complete."
+    },
+    {
+      "ref": "53:31",
+      "wordCount": 16,
+      "clauseCount": 2,
+      "hindiFragmentCount": 24,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Universal ownership, requital for evil and best reward for good; relative/pronoun recurrence is preserved."
+    },
+    {
+      "ref": "53:32",
+      "wordCount": 31,
+      "clauseCount": 5,
+      "hindiFragmentCount": 37,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Major sins, minor lapses, vast forgiveness, creation/gestation and self-praise prohibition are all preserved."
+    },
+    {
+      "ref": "53:33",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Rhetorical question begins description of the one turning away; उसे/जिसने are same relative."
+    },
+    {
+      "ref": "53:34",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Stopping giving is a digging metaphor; हाथ is Hindi idiom, not a fictitious Arabic noun."
+    },
+    {
+      "ref": "53:35",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Unseen knowledge rhetorical question; pronoun and seeing predicate have sound primary targets."
+    },
+    {
+      "ref": "53:36",
+      "wordCount": 7,
+      "clauseCount": 1,
+      "hindiFragmentCount": 9,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Information in Musa's scriptures; relation, passive informing and negative remain distinct."
+    },
+    {
+      "ref": "53:37",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Ibrahim fully fulfilled duty; repeated scriptures explicitly continue 53:36:6 rather than name word."
+    },
+    {
+      "ref": "53:38",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "No bearer bears another's burden; opening an-la divides introductory relation and negation correctly."
+    },
+    {
+      "ref": "53:39",
+      "wordCount": 6,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Entitlement for one's effort is understood with adjoining reward clauses; negation/exception share सिर्फ."
+    },
+    {
+      "ref": "53:40",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Effort will be seen passively; future signal आगे has its own owner."
+    },
+    {
+      "ref": "53:41",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Person is recompensed for effort; हु points to effort and reward noun is shared with reward verb."
+    },
+    {
+      "ref": "53:42",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Final return to Lord; destination and endpoint stay separate."
+    },
+    {
+      "ref": "53:43",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "He causes laughter and tears; emphatic pronouns and common है share only their real grammatical contributions."
+    },
+    {
+      "ref": "53:44",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Death and revival are causative; shared emphasis/copula is analogous and accurate."
+    },
+    {
+      "ref": "53:45",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 7,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Pair consists of male and female; creation subject and common का are genuinely shared."
+    },
+    {
+      "ref": "53:46",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Drop is emitted passively; biological referent is explained and phrase continues creation in 45."
+    },
+    {
+      "ref": "53:47",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Second creation is resurrection; again, creation and responsibility relationship remain separate."
+    },
+    {
+      "ref": "53:48",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Aghna enriches and aqna gives property; alternate interpretation recorded without forced replacement."
+    },
+    {
+      "ref": "53:49",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Shira is a star; supplied तारे clarifies proper name and sole divine lordship remains intact."
+    },
+    {
+      "ref": "53:50",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "First Ad people destroyed; emphatic subject shared with creation/destruction verb as appropriate."
+    },
+    {
+      "ref": "53:51",
+      "wordCount": 3,
+      "clauseCount": 2,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Thamud continues preceding destruction verb; leaving none is separately negated."
+    },
+    {
+      "ref": "53:52",
+      "wordCount": 9,
+      "clauseCount": 2,
+      "hindiFragmentCount": 13,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Earlier Nuh destruction continues 53:50:2; comparative wrongdoing and rebellion remain distinct."
+    },
+    {
+      "ref": "53:53",
+      "wordCount": 2,
+      "clauseCount": 1,
+      "hindiFragmentCount": 2,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Overturned settlements refer to Lut people; causing fall and settlements are separate."
+    },
+    {
+      "ref": "53:54",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 3,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Unnamed covering is deliberately open rhetorical description; repeated verbs remain distinct."
+    },
+    {
+      "ref": "53:55",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Which blessing doubt question; किस/पर linked to prefixed interrogative, blessing and Lord separate."
+    },
+    {
+      "ref": "53:56",
+      "wordCount": 5,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Earlier warners means same prophetic type; note prevents mistaken historical co-presence reading."
+    },
+    {
+      "ref": "53:57",
+      "wordCount": 2,
+      "clauseCount": 1,
+      "hindiFragmentCount": 2,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Approaching event denotes resurrection hour; event noun and approach verb are separate."
+    },
+    {
+      "ref": "53:58",
+      "wordCount": 6,
+      "clauseCount": 1,
+      "hindiFragmentCount": 6,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Removing/revealing that hour is an acknowledged interpretive range; min/dun relation is separated."
+    },
+    {
+      "ref": "53:59",
+      "wordCount": 4,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "This speech refers to Quran; question continues through 61 with shared context, not missing sentence."
+    },
+    {
+      "ref": "53:60",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 5,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Laughing and not weeping remain separate; common auxiliary हो correctly shared with second verb."
+    },
+    {
+      "ref": "53:61",
+      "wordCount": 2,
+      "clauseCount": 1,
+      "hindiFragmentCount": 2,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Heedlessness/diversion meaning is attested; question begun at 59 closes here."
+    },
+    {
+      "ref": "53:62",
+      "wordCount": 3,
+      "clauseCount": 1,
+      "hindiFragmentCount": 4,
+      "meaningPass": "read",
+      "tapOwnershipPass": "read",
+      "result": "no_new_confirmed_defect",
+      "reviewNote": "Command prostrate to Allah and worship; coordination and each imperative remain exact."
+    }
+  ],
+  "inputHashes": {
+    "source-vault/easy-hindi/surah-051.json": "8effba8a98b30caae0d1592d91b65d15f3cd89b12baef2908939be9e921535d4",
+    "data/easy-hindi/051.json": "8110edc86869220335bacb2748a22f535bd7b9267e3d853b551d3669cfbe78d7",
+    "app/src/main/assets/easy-hindi/051.json": "2ef57c6ae4a92f095d589625c1c6a30a065f1eb4db3242becc570e7a8b783891",
+    "source-vault/easy-hindi/surah-052.json": "ec255e0aefa19fbebc4cd56878040a26ea1a776919571e346c43d958fd9d2cdb",
+    "data/easy-hindi/052.json": "a6dc224c8988b11a63029f929523cac7e7315732a8dc7ec918467e9e4c59b9b2",
+    "app/src/main/assets/easy-hindi/052.json": "f1e6d6a42bccd329819fe3a7eb30b70c520c9fac16c370bb5be414fe2bfda611",
+    "source-vault/easy-hindi/surah-053.json": "2d7e63ace59290c9187ddb4f2c9f8a337e5bb0ab9da49af6818b819faf80cf6e",
+    "data/easy-hindi/053.json": "dd405225a606fd5852b93f78a72044fd1550a4ce7610d4bacca748f4e3d24c39",
+    "app/src/main/assets/easy-hindi/053.json": "af5a8270cf5cc05bb8164117855333eaffd2bf0ce07e1b949da986c68fbc34fa"
+  }
+}

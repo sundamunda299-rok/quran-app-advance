@@ -1,0 +1,2648 @@
+{
+  "scope": {
+    "refs": [
+      "56:1–96",
+      "57:1–29"
+    ],
+    "ayahs": 125,
+    "arabic_body_words": 953,
+    "runtime_clauses": 196,
+    "linked_hindi_tokens": 1209,
+    "reviewed_input_commit": "78d1f837bf302a1491d2b22427d06a97987ff960"
+  },
+  "reviewer": "independent review_56_57 agent",
+  "review_status": "completed two textual/data-level readings; no device/UI execution claimed",
+  "definite_new_mistranslations": [],
+  "wrong_primary_hindi_targets": [],
+  "structural_checks": {
+    "fullAyah_reconstructed_from_clauses": 125,
+    "all_clause_text_reconstructed_from_hiTokens": 196,
+    "all_Arabic_body_words_have_forward_targets": 953,
+    "all_reverse_primary_ids_resolve": 1209,
+    "errors": []
+  },
+  "intentional_neutral_lexical_fragments": [
+    {
+      "ref": "56:29",
+      "text": "के बीच।",
+      "source_relation": "फ़ी in56:28"
+    },
+    {
+      "ref": "56:30",
+      "text": "में।",
+      "source_relation": "फ़ी in56:28"
+    },
+    {
+      "ref": "56:43",
+      "text": "में।",
+      "source_relation": "फ़ी in56:42"
+    }
+  ],
+  "proposals": [
+    {
+      "ref": "56:79",
+      "kind": "plain_hindi_readability",
+      "severity": "minor",
+      "semantic_error": false,
+      "reason": "पाक किए हुओं का संक्षिप्त नामवाची रूप सामान्य हिंदी में अटपटा है। स्पष्ट कर्मवाच्य संबंध-वाक्य वही अर्थ रखता है। لا+إلا का नकार/अपवाद सकारात्मक सिर्फ़ के साझा लक्ष्य में सुरक्षित है।",
+      "before_source_row": {
+        "ref": "56:79",
+        "fullAyahEasy": "पाक किए हुओं के सिवा उसे कोई छूता नहीं।",
+        "teacherSummary": "उसे पाक किए हुए ही छूते हैं।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 4,
+            "connector": null,
+            "note": "उसे पाक किए हुए ही छूते हैं।",
+            "links": [
+              [
+                1,
+                1,
+                "कोई ... नहीं"
+              ],
+              [
+                2,
+                2,
+                "उसे छूता"
+              ],
+              [
+                3,
+                3,
+                "के सिवा"
+              ],
+              [
+                4,
+                4,
+                "पाक किए हुओं"
+              ]
+            ],
+            "hindi": [
+              [
+                4,
+                "पाक किए हुओं "
+              ],
+              [
+                3,
+                "के सिवा "
+              ],
+              [
+                2,
+                "उसे "
+              ],
+              [
+                1,
+                "कोई ",
+                [
+                  3
+                ]
+              ],
+              [
+                2,
+                "छूता "
+              ],
+              [
+                1,
+                "नहीं।"
+              ]
+            ],
+            "clauseHindi": "पाक किए हुओं के सिवा उसे कोई छूता नहीं।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "4": {
+            "baseMeaning": "पाक किए हुए",
+            "contextMeaning": "पाक किए हुओं",
+            "teacherNote": "इब्न कसीर में एक स्थापित व्याख्या इनसे फ़रिश्ते मुराद लेती है; पिछली आयत में सुरक्षित किताब का ज़िक्र है।"
+          },
+          "1": {
+            "baseMeaning": "नहीं",
+            "contextMeaning": "कोई ... नहीं",
+            "teacherNote": "ला और इल्ला मिलकर छूने वालों को पाक किए हुओं तक सीमित करते हैं। हिंदी का कोई ... नहीं उसी नकार का हिस्सा है।"
+          },
+          "2": {
+            "baseMeaning": "वह उसे छूता है",
+            "contextMeaning": "उसे छूता",
+            "teacherNote": "यमस्सु में छूने की क्रिया और हु में उस किताब का सर्वनाम है। छूने वाले आगे के मुतह्हरून हैं।"
+          },
+          "3": {
+            "baseMeaning": "सिवा / केवल",
+            "contextMeaning": "के सिवा",
+            "teacherNote": "इल्ला पहले ला के साथ अपवाद बनाता है। इसलिए हिंदी का कोई भी पूरे कोई ... नहीं ... के सिवा वाले कथन में साझा है।"
+          }
+        },
+        "editorialNotes": [
+          "कथन का वर्तमान रूप और المطهرون का पाक किए हुए वाला कर्मवाच्य रखा है। मुख्य में किसी अतिरिक्त रस्मी शर्त का आदेश नहीं जोड़ा। इब्न कसीर में किताब और फ़रिश्तों का संदर्भ: https://quran.com/al-waqiah/79/tafsirs/en-tafisr-ibn-kathir"
+        ]
+      },
+      "proposed_source_row": {
+        "ref": "56:79",
+        "fullAyahEasy": "उसे सिर्फ़ वही छूते हैं जिन्हें पाक किया गया है।",
+        "teacherSummary": "उसे वही छूते हैं जिन्हें पाक किया गया है।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 4,
+            "connector": null,
+            "note": "उसे वही छूते हैं जिन्हें पाक किया गया है।",
+            "links": [
+              [
+                1,
+                1,
+                "सिर्फ़"
+              ],
+              [
+                2,
+                2,
+                "उसे छूते हैं"
+              ],
+              [
+                3,
+                3,
+                "सिर्फ़"
+              ],
+              [
+                4,
+                4,
+                "वही जिन्हें पाक किया गया है"
+              ]
+            ],
+            "hindi": [
+              [
+                2,
+                "उसे "
+              ],
+              [
+                3,
+                "सिर्फ़ ",
+                [
+                  1
+                ]
+              ],
+              [
+                4,
+                "वही "
+              ],
+              [
+                2,
+                "छूते हैं "
+              ],
+              [
+                4,
+                "जिन्हें पाक किया गया है।"
+              ]
+            ],
+            "clauseHindi": "उसे सिर्फ़ वही छूते हैं जिन्हें पाक किया गया है।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "1": {
+            "baseMeaning": "नहीं",
+            "contextMeaning": "सिर्फ़",
+            "teacherNote": "ला और इल्ला मिलकर बताते हैं कि उसे केवल वे ही छूते हैं जिन्हें पाक किया गया है। सहज हिंदी में अलग नहीं कहने के बजाय सिर्फ़ से यही सीमित करने वाला भाव आया है; सिर्फ़ दोनों शब्दों का साझा लक्ष्य है।"
+          },
+          "2": {
+            "baseMeaning": "वह उसे छूता है",
+            "contextMeaning": "उसे छूते हैं",
+            "teacherNote": "यमस्सु में छूने की क्रिया और हु में उस किताब का सर्वनाम है। छूने वाले आगे के मुतह्हरून हैं; हिंदी में उनके लिए छूते हैं कहा गया है।"
+          },
+          "3": {
+            "baseMeaning": "सिवा / केवल",
+            "contextMeaning": "सिर्फ़",
+            "teacherNote": "इल्ला पहले ला के साथ अपवाद और सीमा बनाता है। सिर्फ़ पर हिंदी टैप का मुख्य लक्ष्य यही इल्ला है; वही चयन ला से भी साझा है।"
+          },
+          "4": {
+            "baseMeaning": "पाक किए हुए",
+            "contextMeaning": "वही जिन्हें पाक किया गया है",
+            "teacherNote": "मुतह्हरून कर्मवाच्य है: जिन्हें पाक किया गया है। इब्न कसीर में एक स्थापित व्याख्या इनसे फ़रिश्ते मुराद लेती है; पिछली आयत में सुरक्षित किताब का ज़िक्र है। मुख्य हिंदी में किसी खास समूह का नाम नहीं जोड़ा गया है।"
+          }
+        },
+        "editorialNotes": [
+          "कथन का वर्तमान रूप और المطهرون का पाक किए हुए वाला कर्मवाच्य रखा है। मुख्य में किसी अतिरिक्त रस्मी शर्त का आदेश नहीं जोड़ा। इब्न कसीर में किताब और फ़रिश्तों का संदर्भ: https://quran.com/al-waqiah/79/tafsirs/en-tafisr-ibn-kathir"
+        ]
+      },
+      "independent_expectations": {
+        "forward": {
+          "w1": [
+            "सिर्फ़"
+          ],
+          "w2": [
+            "उसे",
+            "छूते हैं"
+          ],
+          "w3": [
+            "सिर्फ़"
+          ],
+          "w4": [
+            "वही",
+            "जिन्हें पाक किया गया है।"
+          ]
+        },
+        "reverse": [
+          {
+            "text": "सिर्फ़",
+            "primary": "w3",
+            "shared": [
+              "w1"
+            ]
+          },
+          {
+            "text": "उसे",
+            "primary": "w2"
+          },
+          {
+            "text": "वही",
+            "primary": "w4"
+          },
+          {
+            "text": "छूते हैं",
+            "primary": "w2"
+          },
+          {
+            "text": "जिन्हें पाक किया गया है",
+            "primary": "w4"
+          }
+        ],
+        "unchanged_arabic": true,
+        "passive_preserved": true
+      }
+    },
+    {
+      "ref": "56:89",
+      "kind": "shared_hindi_copula_precision",
+      "severity": "minor",
+      "semantic_error": false,
+      "reason": "पूरा सूची-वाक्य पूरा करने वाला अंतिम है केवल जन्नत में समेटा हुआ था। अन्य समन्वित नामों की तरह यहाँ आराम और खुशबूदार पौधों को भी वही छोटा व्याकरणिक अंश साझा होना चाहिए; जन्नत स्वयं पड़ोसी शब्दों में साझा न हो।",
+      "before_source_row": {
+        "ref": "56:89",
+        "fullAyahEasy": "तो आराम और खुशबूदार पौधे और नेमतों भरी जन्नत है।",
+        "teacherSummary": "उसके लिए आराम, खुशबूदार पौधे और नेमतों भरी जन्नत है।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 4,
+            "connector": null,
+            "note": "उसके लिए आराम, खुशबूदार पौधे और नेमतों भरी जन्नत है।",
+            "links": [
+              [
+                1,
+                1,
+                "तो आराम"
+              ],
+              [
+                2,
+                2,
+                "और खुशबूदार पौधे"
+              ],
+              [
+                3,
+                3,
+                "और जन्नत है"
+              ],
+              [
+                4,
+                4,
+                "नेमतों भरी"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "तो आराम "
+              ],
+              [
+                2,
+                "और खुशबूदार पौधे "
+              ],
+              [
+                3,
+                "और "
+              ],
+              [
+                4,
+                "नेमतों भरी "
+              ],
+              [
+                3,
+                "जन्नत है।"
+              ]
+            ],
+            "clauseHindi": "तो आराम और खुशबूदार पौधे और नेमतों भरी जन्नत है।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "1": {
+            "baseMeaning": "तो आराम / राहत",
+            "contextMeaning": "तो आराम",
+            "teacherNote": "रौह में यहाँ मरने वाले के लिए आराम और राहत का भाव है; इसे रूह यानी जान वाले शब्द से अलग पढ़ें।"
+          },
+          "2": {
+            "baseMeaning": "और खुशबूदार पौधे / रोज़ी",
+            "contextMeaning": "और खुशबूदार पौधे",
+            "teacherNote": "यहाँ रैहान की सुगंधित पौधों वाली व्याख्या ली गई है। इस जगह रोज़ी या अच्छा भोजन मिलने की व्याख्या भी मिलती है।"
+          }
+        }
+      },
+      "proposed_source_row": {
+        "ref": "56:89",
+        "fullAyahEasy": "तो आराम और खुशबूदार पौधे और नेमतों भरी जन्नत है।",
+        "teacherSummary": "उसके लिए आराम, खुशबूदार पौधे और नेमतों भरी जन्नत है।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 4,
+            "connector": null,
+            "note": "उसके लिए आराम, खुशबूदार पौधे और नेमतों भरी जन्नत है।",
+            "links": [
+              [
+                1,
+                1,
+                "तो आराम"
+              ],
+              [
+                2,
+                2,
+                "और खुशबूदार पौधे"
+              ],
+              [
+                3,
+                3,
+                "और जन्नत है"
+              ],
+              [
+                4,
+                4,
+                "नेमतों भरी"
+              ]
+            ],
+            "hindi": [
+              [
+                1,
+                "तो आराम "
+              ],
+              [
+                2,
+                "और खुशबूदार पौधे "
+              ],
+              [
+                3,
+                "और "
+              ],
+              [
+                4,
+                "नेमतों भरी "
+              ],
+              [
+                3,
+                "जन्नत "
+              ],
+              [
+                3,
+                "है",
+                [
+                  1,
+                  2
+                ]
+              ],
+              [
+                3,
+                "।"
+              ]
+            ],
+            "clauseHindi": "तो आराम और खुशबूदार पौधे और नेमतों भरी जन्नत है।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "1": {
+            "baseMeaning": "तो आराम / राहत",
+            "contextMeaning": "तो आराम",
+            "teacherNote": "रौह में यहाँ मरने वाले के लिए आराम और राहत का भाव है; इसे रूह यानी जान वाले शब्द से अलग पढ़ें। अंतिम है आराम, खुशबूदार पौधों और जन्नत की पूरी सूची का कथन पूरा करता है, इसलिए उसका चयन तीनों नामों से साझा है।"
+          },
+          "2": {
+            "baseMeaning": "और खुशबूदार पौधे / रोज़ी",
+            "contextMeaning": "और खुशबूदार पौधे",
+            "teacherNote": "यहाँ रैहान की सुगंधित पौधों वाली व्याख्या ली गई है। इस जगह रोज़ी या अच्छा भोजन मिलने की व्याख्या भी मिलती है। अंतिम है पूरी सूची का कथन पूरा करता है और इस शब्द से भी साझा है।"
+          },
+          "3": {
+            "baseMeaning": "और जन्नत",
+            "contextMeaning": "और जन्नत है",
+            "teacherNote": "जन्नत इस शब्द की अपनी संज्ञा है। अंतिम है आराम, खुशबूदार पौधों और जन्नत की पूरी सूची का साझा कथन पूरा करता है; हिंदी में है पर टैप का मुख्य लक्ष्य यह शब्द रहता है।"
+          }
+        }
+      },
+      "independent_expectations": {
+        "forward": {
+          "w1": [
+            "तो आराम",
+            "है"
+          ],
+          "w2": [
+            "और खुशबूदार पौधे",
+            "है"
+          ],
+          "w3": [
+            "और",
+            "जन्नत",
+            "है",
+            "।"
+          ],
+          "w4": [
+            "नेमतों भरी"
+          ]
+        },
+        "reverse": [
+          {
+            "text": "है",
+            "primary": "w3",
+            "shared": [
+              "w1",
+              "w2"
+            ]
+          },
+          {
+            "text": "जन्नत",
+            "primary": "w3",
+            "shared": []
+          },
+          {
+            "text": "खुशबूदार पौधे",
+            "primary": "w2",
+            "shared": []
+          },
+          {
+            "text": "नेमतों भरी",
+            "primary": "w4",
+            "shared": []
+          }
+        ],
+        "main_translation_unchanged": true
+      },
+      "integration_note": "The proposed patch keeps existing main Hindi and existing w1/w2 context phrasing. It extends visible notes and only shares the final copula; do not let a raw selection become a new standalone sentence with forced singular/plural agreement."
+    },
+    {
+      "ref": "57:21",
+      "kind": "plain_hindi_readability",
+      "severity": "minor",
+      "semantic_error": false,
+      "reason": "लगातार की ओर से ... की ओर कहने से दो अलग संबंधों को पढ़ना कठिन होता है। से मिलने वाली स्रोत को स्पष्ट करता है; की ओर दोनों लक्ष्यों के लिए इला का ही अंश रहता है।",
+      "before_source_row": {
+        "ref": "57:21",
+        "fullAyahEasy": "अपने रब की ओर से माफ़ी की ओर एक-दूसरे से आगे बढ़ो, और उस जन्नत की ओर जिसकी चौड़ाई आसमान और ज़मीन की चौड़ाई जैसी है। यह उन लोगों के लिए तैयार की गई है जो अल्लाह और उसके रसूलों पर ईमान लाए। यह अल्लाह का फ़ज़्ल है। वह जिसे चाहता है, उसे यह फ़ज़्ल देता है। और अल्लाह बड़े फ़ज़्ल का मालिक है।",
+        "teacherSummary": "अपने रब की माफ़ी और बड़ी जन्नत की ओर आगे बढ़ो; यह ईमान वालों के लिए अल्लाह का फ़ज़्ल है।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 15,
+            "connector": null,
+            "note": "अपने रब की माफ़ी और बड़ी जन्नत की ओर आगे बढ़ो; यह ईमान वालों के लिए अल्लाह का फ़ज़्ल है।",
+            "links": [
+              [
+                1,
+                1,
+                "एक-दूसरे से आगे बढ़ो"
+              ],
+              [
+                2,
+                2,
+                "की ओर"
+              ],
+              [
+                3,
+                3,
+                "माफ़ी"
+              ],
+              [
+                4,
+                4,
+                "की ओर से"
+              ],
+              [
+                5,
+                5,
+                "अपने रब"
+              ],
+              [
+                6,
+                6,
+                "और उस जन्नत"
+              ],
+              [
+                7,
+                7,
+                "जिसकी चौड़ाई"
+              ],
+              [
+                8,
+                8,
+                "चौड़ाई जैसी है"
+              ],
+              [
+                9,
+                9,
+                "आसमान की"
+              ],
+              [
+                10,
+                10,
+                "और ज़मीन की"
+              ],
+              [
+                11,
+                11,
+                "यह तैयार की गई है"
+              ],
+              [
+                12,
+                12,
+                "उन लोगों के लिए जो"
+              ],
+              [
+                13,
+                13,
+                "ईमान लाए"
+              ],
+              [
+                14,
+                14,
+                "अल्लाह पर"
+              ],
+              [
+                15,
+                15,
+                "और उसके रसूलों"
+              ]
+            ],
+            "hindi": [
+              [
+                5,
+                "अपने रब "
+              ],
+              [
+                4,
+                "की ओर से "
+              ],
+              [
+                3,
+                "माफ़ी "
+              ],
+              [
+                2,
+                "की ओर "
+              ],
+              [
+                1,
+                "एक-दूसरे से आगे बढ़ो, "
+              ],
+              [
+                6,
+                "और उस जन्नत "
+              ],
+              [
+                2,
+                "की ओर "
+              ],
+              [
+                7,
+                "जिसकी चौड़ाई "
+              ],
+              [
+                9,
+                "आसमान "
+              ],
+              [
+                10,
+                "और ज़मीन "
+              ],
+              [
+                10,
+                "की ",
+                [
+                  9
+                ]
+              ],
+              [
+                8,
+                "चौड़ाई जैसी है। "
+              ],
+              [
+                11,
+                "यह "
+              ],
+              [
+                12,
+                "उन लोगों के लिए "
+              ],
+              [
+                11,
+                "तैयार की गई है "
+              ],
+              [
+                12,
+                "जो "
+              ],
+              [
+                14,
+                "अल्लाह "
+              ],
+              [
+                15,
+                "और उसके रसूलों "
+              ],
+              [
+                14,
+                "पर "
+              ],
+              [
+                13,
+                "ईमान लाए।"
+              ]
+            ],
+            "clauseHindi": "अपने रब की ओर से माफ़ी की ओर एक-दूसरे से आगे बढ़ो, और उस जन्नत की ओर जिसकी चौड़ाई आसमान और ज़मीन की चौड़ाई जैसी है। यह उन लोगों के लिए तैयार की गई है जो अल्लाह और उसके रसूलों पर ईमान लाए।"
+          },
+          {
+            "startWord": 16,
+            "endWord": 25,
+            "connector": null,
+            "note": "अपने रब की माफ़ी और बड़ी जन्नत की ओर आगे बढ़ो; यह ईमान वालों के लिए अल्लाह का फ़ज़्ल है।",
+            "links": [
+              [
+                16,
+                16,
+                "यह"
+              ],
+              [
+                17,
+                17,
+                "फ़ज़्ल है"
+              ],
+              [
+                18,
+                18,
+                "अल्लाह का"
+              ],
+              [
+                19,
+                19,
+                "वह यह फ़ज़्ल देता है"
+              ],
+              [
+                20,
+                20,
+                "जिसे ... उसे"
+              ],
+              [
+                21,
+                21,
+                "वह चाहता है"
+              ],
+              [
+                22,
+                22,
+                "और अल्लाह"
+              ],
+              [
+                23,
+                23,
+                "मालिक है"
+              ],
+              [
+                24,
+                24,
+                "फ़ज़्ल का"
+              ],
+              [
+                25,
+                25,
+                "बड़े"
+              ]
+            ],
+            "hindi": [
+              [
+                16,
+                "यह "
+              ],
+              [
+                18,
+                "अल्लाह का "
+              ],
+              [
+                17,
+                "फ़ज़्ल है। "
+              ],
+              [
+                21,
+                "वह ",
+                [
+                  19
+                ]
+              ],
+              [
+                20,
+                "जिसे "
+              ],
+              [
+                21,
+                "चाहता है, "
+              ],
+              [
+                20,
+                "उसे "
+              ],
+              [
+                19,
+                "यह फ़ज़्ल देता है। "
+              ],
+              [
+                22,
+                "और अल्लाह "
+              ],
+              [
+                25,
+                "बड़े "
+              ],
+              [
+                24,
+                "फ़ज़्ल का "
+              ],
+              [
+                23,
+                "मालिक है।"
+              ]
+            ],
+            "clauseHindi": "यह अल्लाह का फ़ज़्ल है। वह जिसे चाहता है, उसे यह फ़ज़्ल देता है। और अल्लाह बड़े फ़ज़्ल का मालिक है।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "2": {
+            "baseMeaning": "की ओर",
+            "contextMeaning": "की ओर",
+            "teacherNote": "इला माफ़ी और आगे समन्वित जन्नत, दोनों की ओर बढ़ने का संबंध देता है। हिंदी में दोहराया गया की ओर इसी शब्द का है।"
+          },
+          "9": {
+            "baseMeaning": "आसमान",
+            "contextMeaning": "आसमान की",
+            "teacherNote": "चौड़ाई आसमान और ज़मीन दोनों की कही गई है। हिंदी का एक की दोनों समन्वित संज्ञाओं से साझा है।"
+          },
+          "11": {
+            "baseMeaning": "तैयार की गई",
+            "contextMeaning": "यह तैयार की गई है",
+            "teacherNote": "इस कर्मवाच्य क्रिया का समझा हुआ स्त्रीलिंग कर्ता जन्नत है। हिंदी का यह उसी जन्नत को दोहराता है।"
+          },
+          "14": {
+            "baseMeaning": "अल्लाह पर",
+            "contextMeaning": "अल्लाह पर",
+            "teacherNote": "बि का पर अल्लाह और उसके रसूलों, दोनों पर ईमान के संबंध में है।"
+          },
+          "15": {
+            "baseMeaning": "और उसके रसूलों",
+            "contextMeaning": "और उसके रसूलों",
+            "teacherNote": "यह रसूलों का अलग समन्वित नाम है। पर वाला बि पिछले अल्लाह शब्द का है।"
+          },
+          "17": {
+            "baseMeaning": "मेहरबानी / नेमत",
+            "contextMeaning": "फ़ज़्ल है",
+            "teacherNote": "फ़ज़्ल अल्लाह की मेहरबानी और उसके दिए हुए बड़े उपहार का नाम है।"
+          },
+          "19": {
+            "baseMeaning": "वह उसे देता है",
+            "contextMeaning": "वह यह फ़ज़्ल देता है",
+            "teacherNote": "युतीहि में हि पहले बताए फ़ज़्ल का कर्म-सर्वनाम है। देने वाले और पाने वाले व्यक्ति से इसे अलग करके हिंदी में यह फ़ज़्ल कहा गया है। एक बार आया वह देने और चाहने, दोनों क्रियाओं का साझा कर्ता है।"
+          },
+          "20": {
+            "baseMeaning": "जिसको",
+            "contextMeaning": "जिसे ... उसे",
+            "teacherNote": "मन पाने वाले व्यक्ति का संबंध है। हिंदी में जिसे और उसे उसी प्राप्तकर्ता को कहते हैं।"
+          },
+          "24": {
+            "baseMeaning": "मेहरबानी / नेमत",
+            "contextMeaning": "फ़ज़्ल का",
+            "teacherNote": "यह पहले बताए अल्लाह के फ़ज़्ल का ही दोहराया नाम है।"
+          },
+          "21": {
+            "baseMeaning": "वह चाहता है",
+            "contextMeaning": "वह चाहता है",
+            "teacherNote": "चाहने वाला अल्लाह है। हिंदी का वह देने की पिछली क्रिया और इस चाहने की क्रिया से साझा है।"
+          }
+        }
+      },
+      "proposed_source_row": {
+        "ref": "57:21",
+        "fullAyahEasy": "अपने रब से मिलने वाली माफ़ी की ओर एक-दूसरे से आगे बढ़ो, और उस जन्नत की ओर जिसकी चौड़ाई आसमान और ज़मीन की चौड़ाई जैसी है। यह उन लोगों के लिए तैयार की गई है जो अल्लाह और उसके रसूलों पर ईमान लाए। यह अल्लाह का फ़ज़्ल है। वह जिसे चाहता है, उसे यह फ़ज़्ल देता है। और अल्लाह बड़े फ़ज़्ल का मालिक है।",
+        "teacherSummary": "अपने रब की माफ़ी और बड़ी जन्नत की ओर आगे बढ़ो; यह ईमान वालों के लिए अल्लाह का फ़ज़्ल है।",
+        "clauses": [
+          {
+            "startWord": 1,
+            "endWord": 15,
+            "connector": null,
+            "note": "अपने रब की माफ़ी और बड़ी जन्नत की ओर आगे बढ़ो; यह ईमान वालों के लिए अल्लाह का फ़ज़्ल है।",
+            "links": [
+              [
+                1,
+                1,
+                "एक-दूसरे से आगे बढ़ो"
+              ],
+              [
+                2,
+                2,
+                "की ओर"
+              ],
+              [
+                3,
+                3,
+                "माफ़ी"
+              ],
+              [
+                4,
+                4,
+                "से मिलने वाली"
+              ],
+              [
+                5,
+                5,
+                "अपने रब"
+              ],
+              [
+                6,
+                6,
+                "और उस जन्नत"
+              ],
+              [
+                7,
+                7,
+                "जिसकी चौड़ाई"
+              ],
+              [
+                8,
+                8,
+                "चौड़ाई जैसी है"
+              ],
+              [
+                9,
+                9,
+                "आसमान की"
+              ],
+              [
+                10,
+                10,
+                "और ज़मीन की"
+              ],
+              [
+                11,
+                11,
+                "यह तैयार की गई है"
+              ],
+              [
+                12,
+                12,
+                "उन लोगों के लिए जो"
+              ],
+              [
+                13,
+                13,
+                "ईमान लाए"
+              ],
+              [
+                14,
+                14,
+                "अल्लाह पर"
+              ],
+              [
+                15,
+                15,
+                "और उसके रसूलों"
+              ]
+            ],
+            "hindi": [
+              [
+                5,
+                "अपने रब "
+              ],
+              [
+                4,
+                "से मिलने वाली "
+              ],
+              [
+                3,
+                "माफ़ी "
+              ],
+              [
+                2,
+                "की ओर "
+              ],
+              [
+                1,
+                "एक-दूसरे से आगे बढ़ो, "
+              ],
+              [
+                6,
+                "और उस जन्नत "
+              ],
+              [
+                2,
+                "की ओर "
+              ],
+              [
+                7,
+                "जिसकी चौड़ाई "
+              ],
+              [
+                9,
+                "आसमान "
+              ],
+              [
+                10,
+                "और ज़मीन "
+              ],
+              [
+                10,
+                "की ",
+                [
+                  9
+                ]
+              ],
+              [
+                8,
+                "चौड़ाई जैसी है। "
+              ],
+              [
+                11,
+                "यह "
+              ],
+              [
+                12,
+                "उन लोगों के लिए "
+              ],
+              [
+                11,
+                "तैयार की गई है "
+              ],
+              [
+                12,
+                "जो "
+              ],
+              [
+                14,
+                "अल्लाह "
+              ],
+              [
+                15,
+                "और उसके रसूलों "
+              ],
+              [
+                14,
+                "पर "
+              ],
+              [
+                13,
+                "ईमान लाए।"
+              ]
+            ],
+            "clauseHindi": "अपने रब से मिलने वाली माफ़ी की ओर एक-दूसरे से आगे बढ़ो, और उस जन्नत की ओर जिसकी चौड़ाई आसमान और ज़मीन की चौड़ाई जैसी है। यह उन लोगों के लिए तैयार की गई है जो अल्लाह और उसके रसूलों पर ईमान लाए।"
+          },
+          {
+            "startWord": 16,
+            "endWord": 25,
+            "connector": null,
+            "note": "अपने रब की माफ़ी और बड़ी जन्नत की ओर आगे बढ़ो; यह ईमान वालों के लिए अल्लाह का फ़ज़्ल है।",
+            "links": [
+              [
+                16,
+                16,
+                "यह"
+              ],
+              [
+                17,
+                17,
+                "फ़ज़्ल है"
+              ],
+              [
+                18,
+                18,
+                "अल्लाह का"
+              ],
+              [
+                19,
+                19,
+                "वह यह फ़ज़्ल देता है"
+              ],
+              [
+                20,
+                20,
+                "जिसे ... उसे"
+              ],
+              [
+                21,
+                21,
+                "वह चाहता है"
+              ],
+              [
+                22,
+                22,
+                "और अल्लाह"
+              ],
+              [
+                23,
+                23,
+                "मालिक है"
+              ],
+              [
+                24,
+                24,
+                "फ़ज़्ल का"
+              ],
+              [
+                25,
+                25,
+                "बड़े"
+              ]
+            ],
+            "hindi": [
+              [
+                16,
+                "यह "
+              ],
+              [
+                18,
+                "अल्लाह का "
+              ],
+              [
+                17,
+                "फ़ज़्ल है। "
+              ],
+              [
+                21,
+                "वह ",
+                [
+                  19
+                ]
+              ],
+              [
+                20,
+                "जिसे "
+              ],
+              [
+                21,
+                "चाहता है, "
+              ],
+              [
+                20,
+                "उसे "
+              ],
+              [
+                19,
+                "यह फ़ज़्ल देता है। "
+              ],
+              [
+                22,
+                "और अल्लाह "
+              ],
+              [
+                25,
+                "बड़े "
+              ],
+              [
+                24,
+                "फ़ज़्ल का "
+              ],
+              [
+                23,
+                "मालिक है।"
+              ]
+            ],
+            "clauseHindi": "यह अल्लाह का फ़ज़्ल है। वह जिसे चाहता है, उसे यह फ़ज़्ल देता है। और अल्लाह बड़े फ़ज़्ल का मालिक है।"
+          }
+        ],
+        "authoringStatus": "AI_SOURCE_COMPARED_MANUALLY_ALIGNED",
+        "wordMeanings": {
+          "2": {
+            "baseMeaning": "की ओर",
+            "contextMeaning": "की ओर",
+            "teacherNote": "इला माफ़ी और आगे समन्वित जन्नत, दोनों की ओर बढ़ने का संबंध देता है। हिंदी में दोहराया गया की ओर इसी शब्द का है।"
+          },
+          "9": {
+            "baseMeaning": "आसमान",
+            "contextMeaning": "आसमान की",
+            "teacherNote": "चौड़ाई आसमान और ज़मीन दोनों की कही गई है। हिंदी का एक की दोनों समन्वित संज्ञाओं से साझा है।"
+          },
+          "11": {
+            "baseMeaning": "तैयार की गई",
+            "contextMeaning": "यह तैयार की गई है",
+            "teacherNote": "इस कर्मवाच्य क्रिया का समझा हुआ स्त्रीलिंग कर्ता जन्नत है। हिंदी का यह उसी जन्नत को दोहराता है।"
+          },
+          "14": {
+            "baseMeaning": "अल्लाह पर",
+            "contextMeaning": "अल्लाह पर",
+            "teacherNote": "बि का पर अल्लाह और उसके रसूलों, दोनों पर ईमान के संबंध में है।"
+          },
+          "15": {
+            "baseMeaning": "और उसके रसूलों",
+            "contextMeaning": "और उसके रसूलों",
+            "teacherNote": "यह रसूलों का अलग समन्वित नाम है। पर वाला बि पिछले अल्लाह शब्द का है।"
+          },
+          "17": {
+            "baseMeaning": "मेहरबानी / नेमत",
+            "contextMeaning": "फ़ज़्ल है",
+            "teacherNote": "फ़ज़्ल अल्लाह की मेहरबानी और उसके दिए हुए बड़े उपहार का नाम है।"
+          },
+          "19": {
+            "baseMeaning": "वह उसे देता है",
+            "contextMeaning": "वह यह फ़ज़्ल देता है",
+            "teacherNote": "युतीहि में हि पहले बताए फ़ज़्ल का कर्म-सर्वनाम है। देने वाले और पाने वाले व्यक्ति से इसे अलग करके हिंदी में यह फ़ज़्ल कहा गया है। एक बार आया वह देने और चाहने, दोनों क्रियाओं का साझा कर्ता है।"
+          },
+          "20": {
+            "baseMeaning": "जिसको",
+            "contextMeaning": "जिसे ... उसे",
+            "teacherNote": "मन पाने वाले व्यक्ति का संबंध है। हिंदी में जिसे और उसे उसी प्राप्तकर्ता को कहते हैं।"
+          },
+          "24": {
+            "baseMeaning": "मेहरबानी / नेमत",
+            "contextMeaning": "फ़ज़्ल का",
+            "teacherNote": "यह पहले बताए अल्लाह के फ़ज़्ल का ही दोहराया नाम है।"
+          },
+          "21": {
+            "baseMeaning": "वह चाहता है",
+            "contextMeaning": "वह चाहता है",
+            "teacherNote": "चाहने वाला अल्लाह है। हिंदी का वह देने की पिछली क्रिया और इस चाहने की क्रिया से साझा है।"
+          },
+          "4": {
+            "baseMeaning": "से",
+            "contextMeaning": "से मिलने वाली",
+            "teacherNote": "मिन यहाँ माफ़ी के स्रोत को बताता है: अपने रब से मिलने वाली माफ़ी। मिलने वाली उसी स्रोत-संबंध का सहज हिंदी रूप है; आगे माफ़ी और जन्नत की ओर बढ़ने का की ओर अलग इला से आता है।"
+          }
+        }
+      },
+      "independent_expectations": {
+        "forward": {
+          "w2": [
+            "की ओर",
+            "की ओर"
+          ],
+          "w3": [
+            "माफ़ी"
+          ],
+          "w4": [
+            "से मिलने वाली"
+          ],
+          "w5": [
+            "अपने रब"
+          ]
+        },
+        "reverse": [
+          {
+            "text": "से मिलने वाली",
+            "primary": "w4"
+          },
+          {
+            "text": "माफ़ी",
+            "primary": "w3"
+          },
+          {
+            "text": "की ओर",
+            "occurrences": 2,
+            "primary": "w2"
+          }
+        ],
+        "meaning_preserved": true
+      }
+    }
+  ],
+  "accepted_interpretations": [
+    {
+      "ref": "56:2",
+      "url": "https://quran.ksu.edu.sa/tafseer/qortobi/sura56-aya2.html",
+      "retrieval_ref": "turn156582727view0",
+      "finding": "No-one-denying reading explicitly recorded by Qurtubi; do not falsely mark current Hindi."
+    },
+    {
+      "ref": "56:82",
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura56-aya82.html",
+      "retrieval_ref": "turn156582727view1",
+      "finding": "Ibn Kathir records share-from-the-book-as-denial as well as provision/thanks reading."
+    },
+    {
+      "ref": "57:19",
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura57-aya19.html",
+      "retrieval_ref": "turn704612582search4",
+      "finding": "Search retrieval confirms separated siddiq and martyr classes; full open failed."
+    },
+    {
+      "ref": "57:27",
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura57-aya27.html",
+      "retrieval_ref": "turn156582727search0",
+      "finding": "Ibn Kathir records both exception readings; current Hindi chooses intended divine pleasure in self-created asceticism."
+    },
+    {
+      "ref": "57:29",
+      "url": "https://quran.ksu.edu.sa/tafseer/tabary/sura57-aya29.html",
+      "retrieval_ref": "turn156582727view3",
+      "finding": "Tabari explains first la as connective/emphatic and li-yalam; current positive जान लें is supported."
+    }
+  ],
+  "ayah_ledger": [
+    {
+      "ref": "56:1",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "क़ियामत का भविष्य दृश्य; पूरा हो चुका रूप निश्चित घटना व्यक्त करता है।",
+      "row_sha256": "0027b4974c3a591d7058d1fa18fa65471873cd7d51356c89e5f45b2c7b18fb85"
+    },
+    {
+      "ref": "56:2",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "काज़िबा के झुठलाने वाला अर्थ को क़ुर्तुबी से पुष्ट किया; झूठ वाली व्याख्या भी नोट में है।",
+      "row_sha256": "54ae6959fb77b8c3fcb9229d8948d954712ed16c989da74bc7d063802c8e6752"
+    },
+    {
+      "ref": "56:3",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 2,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "7719e15e7378acc40691057760d8ad5e1f6ee8d28034551fc0be0534d8355687"
+    },
+    {
+      "ref": "56:4",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "23ab34dac5941d964b038d765c01950bcbd49b9864de5fde542bbf45dc065a8c"
+    },
+    {
+      "ref": "56:5",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "चूर-चूर में क्रिया और ताकीद वाले बस्सन का साझा चयन सही है।",
+      "row_sha256": "f2820c0835c47b9077d84b8ae2630e2aec73f8da34d1a9c10f6280811a4fe33f"
+    },
+    {
+      "ref": "56:6",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "c10f86b670b5dc1d909eca12ad7a4cf72059f4d610d0c06f8ad7dd9c38069b97"
+    },
+    {
+      "ref": "56:7",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "091b9ba4b76c2be065aae32643966af51c3f128cdcb73a47f6ebac58c19bc29d"
+    },
+    {
+      "ref": "56:8",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "दोहराए दाईं ओर और असहाब अपने-अपने क्रम के लक्ष्य रखते हैं।",
+      "row_sha256": "3650ef428f7e0d1eca1e053d4130cf1593fc2db2a5674fa7fcd6861bda137316"
+    },
+    {
+      "ref": "56:9",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "ff91f3d5a0159fc8f34f841f7f505cbb2703878b4c7807ce448afe67cc7dad94"
+    },
+    {
+      "ref": "56:10",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 2,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "आगे बढ़ने वालों का दोहराव अलग-अलग शब्द लक्ष्यों में सुरक्षित है।",
+      "row_sha256": "db045c3db32f2cfdfabeee8e5f3838f611c1b363b3a6f764e4ac9294eb1494f7"
+    },
+    {
+      "ref": "56:11",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 2,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "45416c3fbe94a1b7d16a5fce59b5573f45b4d9978ff98cf4bca9af18845f952a"
+    },
+    {
+      "ref": "56:12",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "d38bdc02da941a8155804883cefc5eefefbde3a2a146aa62af8f1466571de385"
+    },
+    {
+      "ref": "56:13",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "fdd96fb04f257d5d58fcb92b9b93d139f2d4e354b0693f6595b3cc4e8ad81464"
+    },
+    {
+      "ref": "56:14",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "20fab633b98cb342ed592785d4964b4fe015b036c3c1150f4b51889c62f81678"
+    },
+    {
+      "ref": "56:15",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "59a949490fc139eb2531aed6dfe75deec0f50f4f61602dacf87832c747471a36"
+    },
+    {
+      "ref": "56:16",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "e03f35c7fc828301858e1af9e3a290fbe651adb5d3e2b5f538508c3dcfd37398"
+    },
+    {
+      "ref": "56:17",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "480664256c6aa0c0f69a603c9537a1ac85af2d05d5b95d26b34884177d528296"
+    },
+    {
+      "ref": "56:18",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 7,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "लिए हुए बि-अक्वाब का स्थानांतरित संबंध है; पेय का स्रोत अलग मिन है।",
+      "row_sha256": "5eee4ebe46cb2a51755578575df216c6cdea4bbe8c4993815367df24b78bc68f"
+    },
+    {
+      "ref": "56:19",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "f65d09e0b0b1532df48b142e94b2e97db628af9c9aa228cd184ef9425165d441"
+    },
+    {
+      "ref": "56:20",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "4f9f9bde5bfa13eb551ff1f9f68de6ec94e1a56add613625aea6e2a6c239282c"
+    },
+    {
+      "ref": "56:21",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 5,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "d9d9c2799132a0e013d36020833b3ad34a727f6c1193282c711f1d7a484ff1c0"
+    },
+    {
+      "ref": "56:22",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "d6f9dfdfaabb3f538b568c2a2f1e62f6c749ff9b383fbbd1ca32cc7120077ea2"
+    },
+    {
+      "ref": "56:23",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "cdefe2f28f6c7758e5f5eabf819f2a1fbf987b78b8b18596a2f3d16de9eacafd"
+    },
+    {
+      "ref": "56:24",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "काम करते और थे अलग; वे दो अरबी क्रियाओं से सीमित साझा है।",
+      "row_sha256": "00c21f44508491fd746575fb7bc820d01c181bd7b621ce3698acf75868a1da6a"
+    },
+    {
+      "ref": "56:25",
+      "arabic_word_count": 6,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 7,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "e26ae4346007d6d535579f89a85ad83920e59c94005d1bfa77accc37b5e6216b"
+    },
+    {
+      "ref": "56:26",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "aba533a824977b9161010956d0b17427e4e827f72755e5b6b8893d6649f17888"
+    },
+    {
+      "ref": "56:27",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "97ba904055d90ccfc70c012e04699a11cdc70a427269cf04e74c086f40b90d61"
+    },
+    {
+      "ref": "56:28",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "642cea6449e140f13afe1251fb53b1aa11d7ce08ecb6b1b28ab450c692d605d7"
+    },
+    {
+      "ref": "56:29",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "के बीच पिछले आयत के फ़ी का विस्तार है; असंबंधित स्थानीय अरबी शब्द से न जोड़ें।",
+      "row_sha256": "9b9d08f8bc680c8ad63ad92dbc53d1c595eb403c5a898e625e1c020591120e62"
+    },
+    {
+      "ref": "56:30",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "में पिछले आयत के फ़ी का विस्तार है; इरादतन स्थानीय neutral अंश है।",
+      "row_sha256": "0b5dd2b98307639f13e9a0944f70ef6db6cf370d09ae7b51768b2f38109f13c5"
+    },
+    {
+      "ref": "56:31",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "b0d3b4998de28ff33299b9a23539033fb9c431828c4bb9e207508ffe272079fc"
+    },
+    {
+      "ref": "56:32",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "2de5d0d4f5024ea7e43eb683addb1533762155ffdbe14443cd50ba8ff474745f"
+    },
+    {
+      "ref": "56:33",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "e0802acb5c1d71b2c6c080526a6b1c064c79add138c53cebe4fc6152e11fddec"
+    },
+    {
+      "ref": "56:34",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "f15fde3a09bbc19a884960e6a4718ca32c0494c67fb87cee7ddbece68551811e"
+    },
+    {
+      "ref": "56:35",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 5,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "हमने इन्ना और अन्शअ्नाहुन्ना से साझा; हुन्न से साथिनों का विषय स्पष्ट है।",
+      "row_sha256": "55ed6a118486e25e734eb046251ad531735cd2dd8db364349fec529f6bbec181"
+    },
+    {
+      "ref": "56:36",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "39480537fd157d32b492c2cf908fe81d9bc6e34cf5207e5169f6f4d028847b2c"
+    },
+    {
+      "ref": "56:37",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 2,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "उरुब में प्यार/अपनापन, अत्राब में समान उम्र; मनमानी उम्र नहीं जोड़ी।",
+      "row_sha256": "08efb4778c9072efeba04b5dc64a93c15b59c24a7b0af10e274634e90d801d55"
+    },
+    {
+      "ref": "56:38",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 2,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "16ee4d2cc341d27ae55444907e9d5b71c85f425f685a8e5302421e115ac29b35"
+    },
+    {
+      "ref": "56:39",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "6aa2cc3ef9c50e5f77fe2630dc4121108c98dbfa81893ec8dc9a8cc098784b41"
+    },
+    {
+      "ref": "56:40",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "7a169d067ace31a5a37e3b2c1073315d628e3898eb13e4164bcde2f4f8f13703"
+    },
+    {
+      "ref": "56:41",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "57527f3a2457817cb5a4ea312d6232cdc07b01e83b2855f5fa649d66fed99c6d"
+    },
+    {
+      "ref": "56:42",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "6271529b89d0a1412a27f6c35221edbbbb9c9567cb8354a40f8adb374f21ea6a"
+    },
+    {
+      "ref": "56:43",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "में पिछली आयत के फ़ी का विस्तार है; काले धुएँ और उसका की अलग सही लक्ष्य हैं।",
+      "row_sha256": "ec3d76e330aa5a73ff4e073320efaee185eb8a4e255f222a55eafd7ae2222219"
+    },
+    {
+      "ref": "56:44",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "014d24d6ff4855a147fc458280dc1194c4316da61117a3de31c0b7233e4cbfae"
+    },
+    {
+      "ref": "56:45",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "इस / से पहले सही स्थानों में अलग हैं; वे कानू से साझा है।",
+      "row_sha256": "0fa69d13a7fa638bcc7784becff39ec422a718368a02f5fdcd3726dd7d5beebb"
+    },
+    {
+      "ref": "56:46",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 7,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "b65b7e3d94899cceaa3b8981a26373454637fa12253bb9acd0898395e15fa22f"
+    },
+    {
+      "ref": "56:47",
+      "arabic_word_count": 9,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 13,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य कहते और भूतकाल थे अलग; सवाल अगली आयत में पूरा होता है।",
+      "row_sha256": "ff034654db6cdc2a0ff44526260a61b9cd4d952a3b23c1c42d9781e2888fd1a1"
+    },
+    {
+      "ref": "56:48",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "303b0b33b626c25eee6e90068d10d7a8639bc6eb444f6104898a79bc1d79c7a2"
+    },
+    {
+      "ref": "56:49",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 5,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "पहले और बाद के साझा के लोग सुरक्षित; कथन अगले वाक्य तक जारी है।",
+      "row_sha256": "a8b4cc36ce360b3588980bf71eaab5c8c708ed040a7466b840549c0c1ce27a31"
+    },
+    {
+      "ref": "56:50",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "5947c5925f7d452167514ea38641a2df888e0573bfeca0a68480afe0e6eb3b3b"
+    },
+    {
+      "ref": "56:51",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 5,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "बेशक तुम अगली आयत के खाओगे से पूरा होता है; पुकार अलग शब्द लक्ष्य है।",
+      "row_sha256": "5ef433670d245093ed090779760ff8c3c2561b872df7206817c817b02fe77cc3"
+    },
+    {
+      "ref": "56:52",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 5,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "1793762573620760b5be1526fac8a0a0dfaac4c1ce4ebc3cf80a8550223b029d"
+    },
+    {
+      "ref": "56:53",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "b2bc2016cda70a218096ec543884b8c6a22d9da6c2ad9cfbb7cbb7be7afa9fca"
+    },
+    {
+      "ref": "56:54",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मिन का लेने वाला संबंध खौलते पानी से साझा है; मुख्य Hindi tap हमीम है।",
+      "row_sha256": "d6337f8c9f8e7ddcebe11484b116f44264b34e63ee3b7f92cf3efd785f0eb8d9"
+    },
+    {
+      "ref": "56:55",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "70a1ca50add14afc985c9752e2528db007dbc022a7e6f61e8b0c5f14e2a782e8"
+    },
+    {
+      "ref": "56:56",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "14f659b85c8047409f1c3101e01334c3585ed3a4003e503f23c73937b2ee3b5e"
+    },
+    {
+      "ref": "56:57",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "हमने नह्नु/खलक्नाकुम से साझा; सच और नकार अलग हैं।",
+      "row_sha256": "8db15a8260baf363fb4e68ea5189ab3b595bca10ac03127213c67ac7287f1283"
+    },
+    {
+      "ref": "56:58",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 7,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "वीर्य तुम्नून की क्रिया के अर्थ से आता है; मा का संबंध अलग है।",
+      "row_sha256": "c8712a3dbcb9de01c32df414b522027511260806eadf2952793a10bb17225d08"
+    },
+    {
+      "ref": "56:59",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "593d1490ed2f2cfa1065d7c98397c04ee831c9449cd6dbb52345ce62df260a60"
+    },
+    {
+      "ref": "56:60",
+      "arabic_word_count": 7,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 9,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "eb140e4ba41852389ef17f04dd8b0464e394c8afe9adaaa4f81f2e79aa05e658"
+    },
+    {
+      "ref": "56:61",
+      "arabic_word_count": 9,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 15,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "बदलना और पैदा करना अलग; हम साझा है; अन/आला/फ़ी और मा अलग हैं।",
+      "row_sha256": "5aaf8560ddcd94ebb857d9aa63e73b9077fc72c43551934317144a245df4a41b"
+    },
+    {
+      "ref": "56:62",
+      "arabic_word_count": 6,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 9,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "07e5c0e84992492e4bc94b486f2f0aa179b9898d451b88a7fb8add0084995493"
+    },
+    {
+      "ref": "56:63",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 5,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "4548ed7c375887958ac397e4da1c87170fe4e42c327e19efe04c6783aa5622d1"
+    },
+    {
+      "ref": "56:64",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "759cf5e8a48bc70940b7a752f047163890f2b0f7a09bf33f8af2a2673667dff6"
+    },
+    {
+      "ref": "56:65",
+      "arabic_word_count": 6,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 10,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "हम दोनों इच्छानुसार क्रियाओं में साझा; तुम ज़ल्तुम/तफ़क्कहून से साझा; न पड़ोसी चाहें, न रह जाओ गलत फैलते हैं।",
+      "row_sha256": "88638e72c2443455daafdea8d41dee7f3e4cc7e6748d3780fd35796acd5b5786"
+    },
+    {
+      "ref": "56:66",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 2,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "fe9fe64ec3c3dcbea59765b2bfdfb79ef24db0872525da7545941ed58a8833f6"
+    },
+    {
+      "ref": "56:67",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "नह्नु यहाँ फसल खोने वालों का हम है; अल्लाह का हम नहीं।",
+      "row_sha256": "c94171cb3ca2a4c3db98d55f02612c30ba45324e3939f31bd029d099826171ea"
+    },
+    {
+      "ref": "56:68",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 5,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "cc078bb84392e86a291ce4717f0a5145355f37044922fcc9cec33ca769fdb2da"
+    },
+    {
+      "ref": "56:69",
+      "arabic_word_count": 7,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 9,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "1a90e084e78fd4bd3d4410db23f873933a9ad07a768060203038e55fae74b8f1"
+    },
+    {
+      "ref": "56:70",
+      "arabic_word_count": 6,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 10,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "c7018772be4096114a8ffa348ccc7221e1b16df207b0d86a7acd7ce97fec563a"
+    },
+    {
+      "ref": "56:71",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 5,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "e49efe7d852f572a1a565f44976fd9f42a6a53645102d2fa0c46bc5c2c4b3008"
+    },
+    {
+      "ref": "56:72",
+      "arabic_word_count": 6,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 8,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "शजरतहा में आग से संबंधित पेड़ का विस्तार उचित; हमने/तुमने अलग हैं।",
+      "row_sha256": "16a38d556dc75d17ca34c43878d7063609843b2624d19b248dd3465ece2baf82"
+    },
+    {
+      "ref": "56:73",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 7,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "db916f5b8dfade0d79546451a816f0f4ceab8524a9cf7707d40f8678ed8d0748"
+    },
+    {
+      "ref": "56:74",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "c88b9404345cac0be1ac7a3703ed109b5c7e1666d3ce9a9f45b0c40f20af8c05"
+    },
+    {
+      "ref": "56:75",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 5,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "फला की खंडन-व्याख्या और उसके बाद क़सम मान्य; केवल एक अर्थ थोपकर न बदलें।",
+      "row_sha256": "b4269ee2d7942194b74692c85fe2e506981e8125e43c120b19810f997c0d68dc"
+    },
+    {
+      "ref": "56:76",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 8,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "लाम की ताकीद बेशक से साझा; एक संज्ञा क़सम के साथ है, अज़ीम के साथ नहीं।",
+      "row_sha256": "fb8c6405b0eb4387168fae653fe48e8b20dc48636345c295467c2e6b881507e6"
+    },
+    {
+      "ref": "56:77",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "21e6327933d60329b7f786c154cb98a5c5606b0d3286519670bdbd0a1634967f"
+    },
+    {
+      "ref": "56:78",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "ad423a9acc16a8e01ed7bdc1226788e7b3b07f486a96683e24b2c7b43e2614b8"
+    },
+    {
+      "ref": "56:79",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [
+        "plain_hindi_readability"
+      ],
+      "observation": "कर्मवाच्य सही है; आसान हिंदी में स्पष्ट सापेक्ष वाक्य की सिफारिश।",
+      "row_sha256": "3bfd15151608fd43382bf4f15b05d580dc6a21922a8c4c0ccb9b8f12c0405501"
+    },
+    {
+      "ref": "56:80",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "c02ceb9c2a35c873ae7890c435b6ec985d2164f43d013210818d61ea97696466"
+    },
+    {
+      "ref": "56:81",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "e217d977362d5b7b18a0b675527ea6bf7850d6f8197ebbfa2757797e56053fd8"
+    },
+    {
+      "ref": "56:82",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "किताब से हिस्सा केवल झुठलाना वाला अर्थ इब्न कसीर में दर्ज है; रोज़ी/शुक्र का विकल्प नोट में।",
+      "row_sha256": "0c84dc57f0d91b5f39a458da55747718418581717fc5fba864202aacbdfc11bc"
+    },
+    {
+      "ref": "56:83",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 5,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "जान बलग़त के समझे कर्ता को स्पष्ट करती है; प्रश्न56:87 में पूरा होता है।",
+      "row_sha256": "46e7fbaa96de0101ee717b82e1c0bfae6b5d5a246b744aa2ffe1f6c801df32e2"
+    },
+    {
+      "ref": "56:84",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "c66369d073ab5b200b5ece0dc43c10e97dd473a9a29163ab2cd59c23d8781290"
+    },
+    {
+      "ref": "56:85",
+      "arabic_word_count": 7,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 8,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "अल्लाह के भेजे फ़रिश्तों की व्याख्या नोट तक सीमित रखी है।",
+      "row_sha256": "bec9ac7b6531dc3be75981ed40525ca840d05373d317b4523e318caeb1adfd0c"
+    },
+    {
+      "ref": "56:86",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "9f84d19e07fabee2c8be855d9f82af6b43d131b954315855f78fd1b8dd335b9c"
+    },
+    {
+      "ref": "56:87",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 5,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "7550d82322ca7febd2b74907e046f6ff72babb755ad4714596c405c884f83d66"
+    },
+    {
+      "ref": "56:88",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "9942a2a1eadd96fd44d3a72de88d9d3a247c2896ae3913649c6ab9188857277c"
+    },
+    {
+      "ref": "56:89",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 5,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [
+        "shared_hindi_copula_precision"
+      ],
+      "observation": "चयन समीक्षा में अंतिम है को पूरी सूची के साथ साझा करने का सीमित सुधार सुझाया।",
+      "row_sha256": "5b9ae510d528e2b8c766944ef5f59be02562bb25a5c4fa25e1bfb40684517328"
+    },
+    {
+      "ref": "56:90",
+      "arabic_word_count": 6,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 7,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "a06e883b75ece88ae93bf8c0dcdca8d6adbdf0b8aa9f26b99361eebfc3cd9e68"
+    },
+    {
+      "ref": "56:91",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "की ओर से वाला मिन और वैकल्पिक उनमें से अर्थ अलग समझाए गए हैं।",
+      "row_sha256": "8c8a3f83c100ec92a6fa9e702950c9c07f4e1885bcbe9411e7959c2cc2a47fa2"
+    },
+    {
+      "ref": "56:92",
+      "arabic_word_count": 6,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 7,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "2b00474b8541e904f85a60370ba92fe7cc01a03ba296223e4c85aedc26084dae"
+    },
+    {
+      "ref": "56:93",
+      "arabic_word_count": 3,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 4,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "405c7db00a123a2e3617c37b618bafed7ab513709016e28bd2c1a491d69a0ef1"
+    },
+    {
+      "ref": "56:94",
+      "arabic_word_count": 2,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 3,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "f5be2e48416c6161237fccf4a22fa2b7d03ce3c482232b67a32b81de31e3a353"
+    },
+    {
+      "ref": "56:95",
+      "arabic_word_count": 5,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "सच हक़्क़, पक्का यक़ीन, बिल्कुल/है लहुवा के लक्ष्य अलग हैं।",
+      "row_sha256": "fd4cd27ee8409dc4862c0dab9560c65a1248680563b4037ab53fee78d92cfef8"
+    },
+    {
+      "ref": "56:96",
+      "arabic_word_count": 4,
+      "runtime_clause_count": 1,
+      "linked_hindi_token_count": 6,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "मुख्य अर्थ, शब्द-कार्ड, क्लॉज़ क्रम और हर प्रत्यक्ष/साझा हिंदी लक्ष्य में नया निश्चित दोष नहीं मिला।",
+      "row_sha256": "fc287d33a3208ffe4d87dc614d87935cd7737cdf6c1d8de0c14809344b73b6c8"
+    },
+    {
+      "ref": "57:1",
+      "arabic_word_count": 9,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 11,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "जो कुछ और उसे वापस उठाता उसने मा के हैं; संयुक्त गुणों का है साझा है।",
+      "row_sha256": "d2b05a3b9e2f9e02da08175b4f391b604edf1d556ecbcacd75c91b222a357cae"
+    },
+    {
+      "ref": "57:2",
+      "arabic_word_count": 11,
+      "runtime_clause_count": 3,
+      "linked_hindi_token_count": 13,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "आसमान/ज़मीन का साझा का; जीवित करने और मौत देने का वह साझा।",
+      "row_sha256": "f8946fdf3e8f7d6c41300c5b657200f93a3755731c2c0e131ee9399731cf8a79"
+    },
+    {
+      "ref": "57:3",
+      "arabic_word_count": 9,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 12,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "चार गुणों का है साझा; बि-कुल्लि का को सही है।",
+      "row_sha256": "7fa09531781479937506e035c69dee91463144a22fe35db7c10bb8b8c8a671d4"
+    },
+    {
+      "ref": "57:4",
+      "arabic_word_count": 36,
+      "runtime_clause_count": 4,
+      "linked_hindi_token_count": 40,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "चार संबंधसूचक जो का यह सब साझा; ऐन/मा के जहाँ/कहीं सही; पूरा36शब्द पढ़ा।",
+      "row_sha256": "4a64ef0f30be4e75963e3e4eee6c8a076bf8e4aa05c84316ce54e18e1be72394"
+    },
+    {
+      "ref": "57:5",
+      "arabic_word_count": 8,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 10,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "समन्वित आसमान/ज़मीन का कारक का साझा।",
+      "row_sha256": "94bf8a26404c1264a632b29b46a006f0ac20436751896ca8e3f0c6e376d5aed1"
+    },
+    {
+      "ref": "57:6",
+      "arabic_word_count": 12,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 13,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "रात/दिन दोनों दिशाएँ सही; दिल और भीतर की बात का संयुक्त भाव अलग अर्थों में सुरक्षित।",
+      "row_sha256": "8aceff9bd9e4e46c59e9ed78d6adc291a5f86d6932870c901ef3b06616d593fb"
+    },
+    {
+      "ref": "57:7",
+      "arabic_word_count": 15,
+      "runtime_clause_count": 3,
+      "linked_hindi_token_count": 22,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "वारिस को अस्थायी प्राप्त ज़िम्मेदारी समझाया गया; पर वास्तविक बि-अल्लाह का लक्ष्य है।",
+      "row_sha256": "d99b1f1d3270bfb23d78f8f4f21541e2b1bf211e797e471588fd92dda5d4af9a"
+    },
+    {
+      "ref": "57:8",
+      "arabic_word_count": 15,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 23,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "हो गया है प्रश्न मा लकुम में साझा; अहद लेने का विषय अल्लाह नोट में स्पष्ट।",
+      "row_sha256": "a2fa21db8ea59bc90da6d7c2e533b69a02286371c3d2ee02a53a3ebb3a297d48"
+    },
+    {
+      "ref": "57:9",
+      "arabic_word_count": 17,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 22,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "अँधेरों/रोशनी के रूपक स्पष्ट; दो दैवी गुणों का है और लाम/इन्न का बेशक साझा।",
+      "row_sha256": "921d25c4ecf8bc42121ca3532ed790f2fcbd535f609a537e0d02f045a4d9d32b"
+    },
+    {
+      "ref": "57:10",
+      "arabic_word_count": 37,
+      "runtime_clause_count": 5,
+      "linked_hindi_token_count": 50,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "फ़तह से पहले/बाद के दोनों पक्ष पूरे; हुस्ना इनाम का लक्ष्य; सभी37शब्द जाँचे।",
+      "row_sha256": "06da1ae97e62857720c32b1c0869aa3467833bea4b4e93bb960cacc2cb3332b9"
+    },
+    {
+      "ref": "57:11",
+      "arabic_word_count": 12,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 13,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "क़र्ज़ देना/क़र्ज़ संज्ञा साझा; उसे फ़ज़्ल/क़र्ज़ का कर्म और व्यक्ति के लिए अलग है।",
+      "row_sha256": "8b5d96232d4170f45e194ba59c49f62ca93de69d4043ad0127e5800976cc0fc2"
+    },
+    {
+      "ref": "57:12",
+      "arabic_word_count": 22,
+      "runtime_clause_count": 5,
+      "linked_hindi_token_count": 24,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "दो gender nouns का को साझा; बैन/अैदीहिम आगे मुहावरा; खुशखबरी का उद्धरण पूरा।",
+      "row_sha256": "6bab1ce97322d8de8c2397daa78a654c2d21cc3185e2c9ab5a56aed0427783b0"
+    },
+    {
+      "ref": "57:13",
+      "arabic_word_count": 27,
+      "runtime_clause_count": 4,
+      "linked_hindi_token_count": 30,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "इंतज़ार मान्य; पीछे लौटो और रोशनी तलाशो अलग; दीवार भीतर/बाहर दिशा अलग।",
+      "row_sha256": "220854010922e223c07d819142dcdea99cd302b87472b84c96aaa54a7a426139"
+    },
+    {
+      "ref": "57:14",
+      "arabic_word_count": 20,
+      "runtime_clause_count": 4,
+      "linked_hindi_token_count": 26,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "तुम / ने सूक्ष्म विभाजन, इंतज़ार में केवल तुम साझा; कहा गया उद्धरण15तक चलता है।",
+      "row_sha256": "290caa8b1e3998b387903b9b51c3b0ad0fe0ed14f8588cf06db29ac8e3acc149"
+    },
+    {
+      "ref": "57:15",
+      "arabic_word_count": 15,
+      "runtime_clause_count": 4,
+      "linked_hindi_token_count": 16,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "फिद्या छुटकारे की कीमत; मौला का लायक़ ठिकाना अर्थ मान्य; नकार सही।",
+      "row_sha256": "7b1bb24654df5ec25835774ee1a3e5b0d31641d94a2d4a4b4ff4a01644d5c46c"
+    },
+    {
+      "ref": "57:16",
+      "arabic_word_count": 28,
+      "runtime_clause_count": 4,
+      "linked_hindi_token_count": 38,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "नरम दिल, किताबवाले, अवधि और सख़्ती सभी clauses; पहले में मिन/क़ब्ल और सच में मिन-संज्ञा साझा।",
+      "row_sha256": "7e210c7c2a3b5b23af2d206133d59eed477a6270504b8a5cfd5ea4a3a1d196f5"
+    },
+    {
+      "ref": "57:17",
+      "arabic_word_count": 13,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 15,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "ज़मीन की मौत के रूपक की व्याख्या ठीक; तुम लअल्लकुम/तअकिलून से साझा।",
+      "row_sha256": "2362caad84d22a764cca7aabd0d448ef2cb42012ef98379bf27989af7703197a"
+    },
+    {
+      "ref": "57:18",
+      "arabic_word_count": 12,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 15,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "दान देने वाले दो लिंगों का दान देते हैं साझा; क़र्ज़ का क्रिया-संज्ञा साझा।",
+      "row_sha256": "b5ae22b110e7102e4ec01b5b42ac6b2f10e19f7a64fc27096c2df631bad709f7"
+    },
+    {
+      "ref": "57:19",
+      "arabic_word_count": 20,
+      "runtime_clause_count": 4,
+      "linked_hindi_token_count": 23,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "सिद्दीक़/शहीद अलग वाक्य वाली व्याख्या इब्न कसीर में मान्य; इनाम/रोशनी का है साझा।",
+      "row_sha256": "2b81cde7becb5a8d91ad9e06b36ebd76b10f00a52697d32ec13ecd6252b20135"
+    },
+    {
+      "ref": "57:20",
+      "arabic_word_count": 39,
+      "runtime_clause_count": 5,
+      "linked_hindi_token_count": 50,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "कुफ़्फ़ार किसान संदर्भ में सही; फसल जीवनचक्र और आख़िरत दोनों पक्ष सही;39शब्द पढ़े।",
+      "row_sha256": "aaf46a6e7b72a3e6e90b801e2e38864a48e4defb8dbd31904752634c2a589364"
+    },
+    {
+      "ref": "57:21",
+      "arabic_word_count": 25,
+      "runtime_clause_count": 5,
+      "linked_hindi_token_count": 32,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [
+        "plain_hindi_readability"
+      ],
+      "observation": "दो दिशात्मक वाक्यांशों की पुनरावृत्ति सुधार की सिफारिश; देने वाले और पाने वाले pronouns अलग।",
+      "row_sha256": "02fbca225c0b103934f583150e632ab36b91473d2490cf71ae99cb832efbf2cd"
+    },
+    {
+      "ref": "57:22",
+      "arabic_word_count": 21,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 23,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "नकार/अपवाद सुरक्षित; मुसीबत का वह और फ़ी/किताब लिखी होती है साझा; सर्वनाम की व्याख्या नहीं थोपी।",
+      "row_sha256": "f9f73af075a82cdc50af6d97b96c9533cc139de0e7ad800e18d4da920dc77ade"
+    },
+    {
+      "ref": "57:23",
+      "arabic_word_count": 15,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 23,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "दुख और घमंड का नैतिक संदर्भ स्पष्ट; तुम केवल दोनों verbs के कर्ता से साझा।",
+      "row_sha256": "efb964ab0630512fa0dff53a4a9405d231134b850f5b77d363458eae22a31064"
+    },
+    {
+      "ref": "57:24",
+      "arabic_word_count": 12,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 15,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "पूर्व आयत के घमंडी लोगों का जो जारी; बेनियाज़ी और हमीद का है साझा।",
+      "row_sha256": "7e74a9b0aeeb62575092440d0dd3e20467df268640fa8fd74bc3353ae9efeaf1"
+    },
+    {
+      "ref": "57:25",
+      "arabic_word_count": 28,
+      "runtime_clause_count": 5,
+      "linked_hindi_token_count": 40,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "तीन उद्देश्यों का क्रम; तराज़ू इंसाफ़, लोहा ताक़त और उपयोग; अल्लाह पहचान सामने लाता है।",
+      "row_sha256": "152081e0939a4aaca8576a5901d44078fe53b35c628f05f0723e757dabc315e4"
+    },
+    {
+      "ref": "57:26",
+      "arabic_word_count": 14,
+      "runtime_clause_count": 2,
+      "linked_hindi_token_count": 18,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "हमने दो क्रियाओं में साझा, नूह/इब्राहीम का को साझा; दोनों की औलाद का dual सही।",
+      "row_sha256": "74e836015a86e37c18ae5eafdcfc8547baf90151eb73a39fdecc1d3fef9aaedf"
+    },
+    {
+      "ref": "57:27",
+      "arabic_word_count": 39,
+      "runtime_clause_count": 6,
+      "linked_hindi_token_count": 55,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "ईसा का सम्मानवाचक एकवचन और self-created asceticism; इल्ला की चुनी व्याख्या इब्न कसीर से पुष्ट।",
+      "row_sha256": "1f81165bac50c44cb61e91f90c9949117afb651c7ada745a3691e4d4cf9e3fd6"
+    },
+    {
+      "ref": "57:28",
+      "arabic_word_count": 21,
+      "runtime_clause_count": 4,
+      "linked_hindi_token_count": 28,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "दो हिस्से, रोशनी और माफ़ी तीन promises; साझा वह, लेकिन दो तुम्हें अलग owners।",
+      "row_sha256": "dbc34827cfb6e95a51af2a39900018dfb8abf9fd4df6e95baddf32078091e41c"
+    },
+    {
+      "ref": "57:29",
+      "arabic_word_count": 22,
+      "runtime_clause_count": 4,
+      "linked_hindi_token_count": 27,
+      "pass_1": "read current Arabic, full Hindi, every effective base/context/note, all source clause notes",
+      "pass_2": "reread complete Hindi and every Arabic-to-Hindi selection; mentally trace reverse primary targets using explicit hiTokens",
+      "finding_refs": [],
+      "observation": "पहले ला की emphasis व्याख्या तबरी से पुष्ट; दूसरे अल्ला में वास्तविक नकार सुरक्षित।",
+      "row_sha256": "2541a98aa7279ad549dea5afdfc3c8876555fe50bae27169f2f41f1f04ee39b8"
+    }
+  ],
+  "limits": [
+    "These passes are AI textual/editorial review, not a certified scholarly approval.",
+    "Mental/data tap tracing is not physical-device or emulator gesture execution.",
+    "Proposals need root adjudication, integration and regeneration; this agent did not mutate product files."
+  ],
+  "post_edit_reread": {
+    "refs": [
+      "56:79",
+      "56:89",
+      "57:21"
+    ],
+    "status": "reread complete changed clauses, each changed word card, and all Hindi ownership after source edits",
+    "main_paragraphs_changed": [
+      "56:79",
+      "57:21"
+    ],
+    "main_paragraph_preserved": "56:89",
+    "source_only": true
+  }
+}

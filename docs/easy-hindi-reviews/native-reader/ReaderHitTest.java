@@ -4858,6 +4858,7 @@ public class ReaderHitTest {
     }
 
     private static final String PARA_27_SECOND_REVIEW = "juz-27-second-review-2026-12-08";
+    private static final String PARA_27_FRESH_REREAD = "juz-27-fresh-reread-2026-12-09";
 
     private static boolean sameReviewedJson(Object before, Object actual) throws JSONException {
         if (before instanceof JSONObject left && actual instanceof JSONObject right) {
@@ -4903,7 +4904,51 @@ public class ReaderHitTest {
                     sameReviewedJson(before, rows.getJSONObject(index)));
             rows.put(index, after);
         }
+        return applyPara27FreshFixtureTransitions(directory, file, relative, bytes, rows);
+    }
+
+    private static JSONArray applyPara27FreshFixtureTransitions(String directory, String file,
+            Path relative, byte[] bytes, JSONArray rows) throws Exception {
+        JSONObject overlay = new JSONObject(Files.readString(REPO.resolve(
+                "docs/easy-hindi-reviews/" + PARA_27_FRESH_REREAD + "/native-fixture-transition-cases.json")));
+        assertEquals("Fresh transitions follow the preserved second-review overlay",
+                PARA_27_SECOND_REVIEW + "/native-fixture-transition-cases.json", overlay.getString("appliesAfter"));
+        JSONArray transitions = overlay.getJSONArray("transitions");
+        Set<Integer> replaced = new HashSet<>();
+        for (int i = 0; i < transitions.length(); i++) {
+            JSONObject change = transitions.getJSONObject(i);
+            if (!directory.equals(change.getString("directory")) || !file.equals(change.getString("file"))) continue;
+            String actualHash = java.util.HexFormat.of().formatHex(
+                    java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+            assertEquals("Fresh reread preserves inherited fixture bytes: " + relative,
+                    overlay.getJSONObject("files").getString(relative.toString()), actualHash);
+            int index = change.getInt("index");
+            assertTrue("Each inherited assertion has one fresh transition", replaced.add(index));
+            JSONObject before = change.getJSONObject("before"), after = change.getJSONObject("after");
+            JSONObject identity = change.getJSONObject("identity");
+            assertEquals(identity.getString("ref"), before.getString("ref"));
+            assertEquals(identity.getInt("word"), before.getInt("word"));
+            assertEquals("Fresh transition preserves the reviewed ayah", before.getString("ref"), after.getString("ref"));
+            assertFalse("Fresh assertion transition has a specific reason", change.getString("reason").isBlank());
+            assertTrue("Post-second-review assertion must match its exact documented predecessor: " + relative + " #" + index,
+                    sameReviewedJson(before, rows.getJSONObject(index)));
+            rows.put(index, after);
+        }
         return rows;
+    }
+
+    @Test public void juzTwentySevenFreshRereadLiteralTargetsAtBothWidths() throws Exception {
+        // Full selected-character equality rejects every unlisted neighboring Hindi fragment.
+        verifyReviewedLiteralTargets(PARA_27_FRESH_REREAD, 27, 27, "native-literal-cases.json");
+    }
+
+    @Test public void juzTwentySevenFreshRereadReverseTargetsAtBothWidths() throws Exception {
+        // Para 27 requires one exact Arabic underline/details target for every fresh tap and hold.
+        verifyReviewedReverseTargets(PARA_27_FRESH_REREAD, 27, 27, "native-reverse-cases.json");
+    }
+
+    @Test public void juzTwentySevenFreshRereadWordCardsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings(PARA_27_FRESH_REREAD, 27, 27, "native-card-cases.json");
     }
 
     @Test public void juzTwentySevenSecondReviewLiteralTargetsAtBothWidths() throws Exception {
@@ -5779,11 +5824,11 @@ public class ReaderHitTest {
         // prior-ayah words in the separate continuation gesture test above.
         if (twentyFifthJuzOnly) assertEquals("5,684 local body runs and four openings in Para 25",
                 5732, hindiTouches);
-        // Fresh Para 27 review: 5,671 local body runs plus six twelve-run
+        // Fresh Para 27 reread: 5,672 local body runs plus six twelve-run
         // openings. Fifteen continued and six neutral lexical runs have their
         // own independent exact callback/no-op gesture checks above.
-        if (twentySeventhJuzOnly) assertEquals("5,671 local body targets and six openings in Para 27",
-                5743, hindiTouches);
+        if (twentySeventhJuzOnly) assertEquals("5,672 local body targets and six openings in Para 27",
+                5744, hindiTouches);
         // Fresh Para 28 review: 5,729 locally owned body runs plus nine
         // twelve-run Bismillahs. Six continued runs and three neutral runs
         // have independent exact callback/no-op gesture checks.
