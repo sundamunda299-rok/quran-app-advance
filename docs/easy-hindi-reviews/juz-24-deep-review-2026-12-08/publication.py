@@ -17,13 +17,15 @@ import re
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BASELINE = '6a36f6e8c7b39085a868179df40db60900ca5509'
-BASELINE_TREE = 'ca13e60048ccfdb28d0f591574be1fab929b5b55'
-ARCHIVE_SHA256 = 'd72473df2fdba09e6fbb2db93c60eb1de5ac2b5abb3c1fef7709b3dc5a9ef82c'
-IDENTITY_SHA256 = '96ca277805e035bf02729ff2f7c0258ff2d0fd5d1f78fad014e5a74f98748b6e'
+BASELINE = '3550508d6b5e428d8e3413bb3f0bc05988b783b0'
+BASELINE_TREE = '605651e22146a1f31b806b358d7fcc37062aff5e'
+ARCHIVE_SHA256 = 'a21724f2f91c226467c4187182bb72cc9106598513ca01c63e9eed7eca717a35'
+IDENTITY_SHA256 = '716538eaf3d70196373e8b7ffbf4f4ab594d7e164b9479750ec8ae3f6fb582e6'
 RETAINED_EVIDENCE = {
     'baseline-ff72bb15.json.gz': '141d0e6134ed2f65e864d54d34cc1431b26a82969fa2ff02b45bc37884c9d0e5',
     'baseline-ff72bb15-identity.json': 'eb238d28db752cfef9da20336860bf1c58420ad6302461b29c2c7197ee715f59',
+    'baseline-6a36f6e8.json.gz': 'd72473df2fdba09e6fbb2db93c60eb1de5ac2b5abb3c1fef7709b3dc5a9ef82c',
+    'baseline-6a36f6e8-identity.json': '96ca277805e035bf02729ff2f7c0258ff2d0fd5d1f78fad014e5a74f98748b6e',
 }
 REFS = ([f'39:{n}' for n in range(32, 76)] + [f'40:{n}' for n in range(1, 86)] +
         [f'41:{n}' for n in range(1, 47)])
@@ -56,8 +58,8 @@ LOCAL_DIRECTORIES = {'.git', '.gradle', '.idea', 'build', 'app/build', 'core/bui
                      'source-vault/quran-audio/active.tmp', 'source-vault/quran-audio/active.old'}
 TRANSITIONS = {
     ".github/workflows/verify-offline-content.yml": [
-        "6016acca137c994e51cff5aa2ceae6953e06473a91a137dcc8ccfa590279ce9d",
-        "59bd3e52515903f58019a199a7ae850a351a4876b38e0b37649e92ee4438f05e"
+        "c0cd92927662940403394568158ea1bf3ba7023fcaba2a1665bc935c516f30a2",
+        "83e452256af2d294c323e4fbce4e4afee36035f8b93f9b1e45741c857f016493"
     ],
     "app/src/main/assets/easy-hindi/039.json": [
         "c65e652f2fab965f37c633717f98859858c5ae143ee2c250dfce79383ada3086",
@@ -68,12 +70,12 @@ TRANSITIONS = {
         "439af31308586974f8ad1d14d8625209cac144c36952ffaf853437e1f630f58d"
     ],
     "app/src/main/assets/easy-hindi/041.json": [
-        "7fad2bac8b52851f3d5e823dbd75c8026643bf0d4f0f5c1eae52f8dfee037466",
-        "ac383da7d306f1f39d662b090b5986f828bfd82ee75fd7b6429b9a93f5918e3d"
+        "0551dfcbed0b596a53528b5502593a993bf544c8f8cd4ed5208f3056c0430d45",
+        "4b21777cbb0e1cd52dd2575bbb9992780458254724728e098c40b01332f72090"
     ],
     "app/src/main/assets/easy-hindi/manifest.json": [
-        "dce55d036e51a473c87f34cd99d64fcf53cb25e73ded52db76340a888dcd6490",
-        "5044267672a7499bd259f366f0a2be7bb25c427a165771c419ac236e8df3f278"
+        "2774462706056db2d13cddf0646dd6f0df3e31f650f77911f6009a3778785b80",
+        "c9a8548ae8f1299818717e90109e0522ee0c9f270729403781eda33bcaed35c6"
     ],
     "data/easy-hindi/039.json": [
         "bd88134bcde3539fbed3dd7c99864823e002e237fd1075fa9f94b92db956b977",
@@ -84,12 +86,12 @@ TRANSITIONS = {
         "7b6b5af162dd55a3a6043430fdf66895b7e56da61a93b8020f69488f192e638d"
     ],
     "data/easy-hindi/041.json": [
-        "98f3bc335bdb6fe1d5723093a8d5746cb570b72d827eb98b4503690672c60ff7",
-        "3336673bd9792e370cf6e924ff3c26a266d11103bc3985be1782f4c893608bfc"
+        "4f59a1275a99d5876810dc0d99cfd2aa99d6ea9e6999456e10bcf97486be3db8",
+        "7d5893e06c63fed5324f2afb0095990d1289efbe5f4073aa82ad543c71d84027"
     ],
     "data/easy-hindi/manifest.json": [
-        "dce55d036e51a473c87f34cd99d64fcf53cb25e73ded52db76340a888dcd6490",
-        "5044267672a7499bd259f366f0a2be7bb25c427a165771c419ac236e8df3f278"
+        "2774462706056db2d13cddf0646dd6f0df3e31f650f77911f6009a3778785b80",
+        "c9a8548ae8f1299818717e90109e0522ee0c9f270729403781eda33bcaed35c6"
     ],
     "docs/easy-hindi-reviews/juz-23-24-review/literal-cases.json": [
         "f3b6b5a1c02e983d45450f033e0adebb0585710d25b65e0ee4542a02f6b735f6",
@@ -100,8 +102,8 @@ TRANSITIONS = {
         "39305f58041f60e5a6c5cddc246e605c2c51100d27ca4dcc96f4cb2037a89b76"
     ],
     "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": [
-        "5f53b74e4b61eaffd88e0343c3821241a7bf403951f5cc312a20b6431ecb270e",
-        "276f618a07ca5a6ff206e4cd3fc723ae933d38523b45b4c71354d06754904e7b"
+        "2e21bca025df6780c540509b6169bb4f43efe8dfdb9e32f33ceae106be1b56fb",
+        "baeb8c5f7f22acd69cf9643a2618cb2e6f090076e5868baa98e998a94ad58663"
     ],
     "source-vault/easy-hindi/surah-039.json": [
         "380068f6f4792c5a26d033c780445a42bacff54df11372963e3e7ff5dd53e595",
@@ -112,12 +114,12 @@ TRANSITIONS = {
         "218fa838f8015a036aff52c093d3ad8a292f40bf0f79a9f87540544897da7fc4"
     ],
     "source-vault/easy-hindi/surah-041.json": [
-        "43f963d8f618be719cd4f5f0a090ad00210b7fd7baa75e55b26e13d82e5d7324",
-        "2d547f8c5bbba278c21835a5e0de45769e7026c18e7c8c8d5b2d609f07d76c6f"
+        "e47a2086b611e75d9c1e810ccd257767e80e082fb84b0407429576de2a30985d",
+        "d4f38ff648eb502b395c3718ea161054a5b196cecdecb3ad3d2e0801adc15fae"
     ],
     "tools/build_easy_hindi.py": [
-        "62f9bc99a1c7b001b21aef86552f548049f662c7fefdd1f6a6060f803951bc80",
-        "d084015ba08a5907018b1e1d9450608b8fd661ed4de2086b7a3c798c26ce10c3"
+        "6578b8836dcb65c71df58f6c831d26605489f1a1290d1cdc8876e70658a78500",
+        "c5779cfd44617003c57dd31a5bbcd1b977457e2709baca7cd082238104fd66ae"
     ]
 }
 
@@ -209,7 +211,7 @@ def verify_manifest(before, after):
             'Prior Para 18 audit metadata changed')
     require(set(original['reviewStatus'].split('; ')) <= set(current['reviewStatus'].split('; ')),
             'Prior review status was dropped')
-    require(original['version'] == '1.3.60' and current['version'] == '1.3.61',
+    require(original['version'] == '1.3.61' and current['version'] == '1.3.62',
             'Unexpected edition transition')
     require(len(original['surahs']) == len(current['surahs']), 'Manifest surah count changed')
     for old, new in zip(original['surahs'], current['surahs']):
@@ -251,11 +253,11 @@ def native_test_bodies(raw):
 def load_baseline(repo=ROOT):
     directory = Path(repo) / HERE.relative_to(ROOT)
     for name, expected in RETAINED_EVIDENCE.items():
-        require(sha((directory / name).read_bytes()) == expected, 'Retained ff72 baseline evidence changed: ' + name)
-    archive_raw = (directory / 'baseline-6a36f6e8.json.gz').read_bytes()
+        require(sha((directory / name).read_bytes()) == expected, 'Retained baseline evidence changed: ' + name)
+    archive_raw = (directory / 'baseline-3550508d.json.gz').read_bytes()
     require(sha(archive_raw) == ARCHIVE_SHA256, 'Pinned baseline archive changed')
     archive = json.loads(gzip.decompress(archive_raw))
-    identity_raw = (directory / 'baseline-6a36f6e8-identity.json').read_bytes()
+    identity_raw = (directory / 'baseline-3550508d-identity.json').read_bytes()
     require(sha(identity_raw) == IDENTITY_SHA256, 'Pinned baseline identity changed')
     identity = json.loads(identity_raw)
     require(identity['baseCommit'] == archive['baseCommit'] == BASELINE and
@@ -263,7 +265,7 @@ def load_baseline(repo=ROOT):
             identity['baselineArchiveSha256'] == ARCHIVE_SHA256, 'Wrong accepted-main commit/tree')
     require(tree_sha(identity['files']) == BASELINE_TREE,
             'Baseline identity differs from the fixed accepted Git tree')
-    require(len(identity['files']) == 2326, 'Accepted-main inventory count differs')
+    require(len(identity['files']) == 2351, 'Accepted-main inventory count differs')
     require(set(archive['files']) == set(TRANSITIONS) and len(TRANSITIONS) == 16,
             'Unexpected publication transition inventory')
     return identity, archive
@@ -339,11 +341,11 @@ def authenticate_publication(repo=ROOT):
         before = restored.get(path, (repo / path).read_bytes())
         verify_legacy_cases(before, (repo / path).read_bytes(), kind)
     baseline_methods = native_methods(restored[NATIVE_PATH])
-    require(len(baseline_methods) == 185 and identity['baselineNativeMethods'] == baseline_methods,
+    require(len(baseline_methods) == 189 and identity['baselineNativeMethods'] == baseline_methods,
             'Accepted native inventory differs from its authenticated Git object')
     current_methods = native_methods((repo / NATIVE_PATH).read_bytes())
-    require(len(current_methods) == 189 and set(current_methods) == set(baseline_methods) | ADDED_METHODS,
-            'All 185 accepted native methods and four named Para 24 additions must remain')
+    require(len(current_methods) == 193 and set(current_methods) == set(baseline_methods) | ADDED_METHODS,
+            'All 189 accepted native methods and four named Para 24 additions must remain')
     baseline_bodies = native_test_bodies(restored[NATIVE_PATH])
     current_bodies = native_test_bodies((repo / NATIVE_PATH).read_bytes())
     require(set(baseline_bodies) == set(baseline_methods) and set(current_bodies) == set(current_methods),
@@ -360,9 +362,10 @@ def main():
                       'authenticatedAcceptedMainFiles': len(identity['files']),
                       'reviewedExistingFileTransitions': len(restored),
                       'allOtherAcceptedFilesPreserved': True,
-                      'nativeMethods': 189, 'preservedNativeMethods': 185,
-                      'preservedNativeMethodBodies': 185,
+                      'nativeMethods': 193, 'preservedNativeMethods': 189,
+                      'preservedNativeMethodBodies': 189,
                       'previousFf72BaselineEvidencePreserved': True,
+                      'previous6aBaselineEvidencePreserved': True,
                       'retainedPara24Cases': {kind: count[1] for kind, count in LEGACY_COUNTS.items()}}, indent=2))
 
 

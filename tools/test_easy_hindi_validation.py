@@ -1129,6 +1129,7 @@ class JuzTwentyThreeAndFourGate(unittest.TestCase):
                                 if any(map(self.visible, part[1])):
                                     if part[0] == 0:
                                         self.assert_reviewed_owner_zero(row, clause, part)
+
                                         continue
                                     visible_owners.add(part[0])
                                     if len(part) == 3 and isinstance(part[2], list):
@@ -1285,6 +1286,16 @@ class JuzTwentyFiveAndSixGate(JuzTwentyThreeAndFourGate):
     JUZ = (25, 26)
     BOUNDARIES = [(41, 47), (46, 1), (51, 31)]
     AYAH_TOTALS = [246, 195]
+    CONTINUATIONS = {
+        ('42:53', 'की ओर,', 'Q:42:52:W:25'),
+        ('45:5', 'में,', 'Q:45:4:W:1'),
+        ('45:5', 'में', 'Q:45:4:W:1'),
+    }
+
+    def assert_reviewed_owner_zero(self, row, clause, part):
+        self.assertEqual(len(part), 3, 'Meaningful Hindi needs a real source word')
+        self.assertIn((row['ref'], part[1].strip(), part[2]), self.CONTINUATIONS,
+                      'Only an independently reviewed exact continuation is allowed')
 
     def test_reviewed_literal_base_meanings_reach_the_reader(self):
         self.assert_meaning_cases('base-cases.json', base_only=True)

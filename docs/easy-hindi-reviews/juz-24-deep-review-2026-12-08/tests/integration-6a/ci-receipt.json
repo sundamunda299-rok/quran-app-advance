@@ -1,0 +1,105 @@
+{
+  "repository": "sundamunda299-rok/quran-app-advance",
+  "pullRequest": 164,
+  "run": 48012241689,
+  "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48012241689",
+  "workflowConclusion": "success",
+  "head": "33959df82681e6f1dfef35fb5ab5dff2d5305599",
+  "testedMergeCommit": "68ab5f5b65aa0175997b2539781f0a779bed2e72",
+  "testedTree": "5f7579b5bb0b70f979af88b6fd8569c705ae8b75",
+  "acceptedMainAtCompletion": "6a36f6e8c7b39085a868179df40db60900ca5509",
+  "prAtCompletion": {
+    "mergeable": true,
+    "mergeableState": "clean",
+    "headUnchanged": true,
+    "baseUnchanged": true
+  },
+  "jobs": {
+    "verify": {
+      "id": 147292820895,
+      "conclusion": "success"
+    },
+    "reader-taps": {
+      "id": 147292821221,
+      "conclusion": "success"
+    }
+  },
+  "verifyChecks": {
+    "para24Gate": true,
+    "reviewControls": true,
+    "publicationControls": true,
+    "historicalCommands": true,
+    "globalHindi108": true,
+    "productionHadith": true,
+    "contentCore": true,
+    "gradleSuccesses": 4,
+    "gradleTasks": [
+      "> Task :app:assembleDebug",
+      "> Task :app:assembleRelease",
+      "> Task :core:lint",
+      "> Task :app:lintDebug",
+      "> Task :app:lintRelease",
+      "> Task :app:bundleRelease"
+    ],
+    "lintSummaries": [
+      "0 errors, 45 warnings",
+      "0 errors, 45 warnings"
+    ],
+    "failureMarkers": []
+  },
+  "reader": {
+    "runner": "Robolectric 4.16.1",
+    "androidApi": 35,
+    "graphicsMode": "NATIVE",
+    "juzSixWidthsPx": [
+      360,
+      510
+    ],
+    "juzSixLayouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "startedUtc": "2026-12-08T07:38:10.986505+00:00",
+    "finishedUtc": "2026-12-08T08:06:49.573703+00:00",
+    "expectedCount": 189,
+    "batchCount": 50,
+    "status": "passed",
+    "counts": {
+      "tests": 189,
+      "passed": 189,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "exactCoverage": true,
+    "inputsUnchanged": true
+  },
+  "readerIndependentArtifactChecks": {
+    "all189UniqueExpectedMethodsPassed": true,
+    "all50BatchExitCodesZero": true,
+    "beforeAfterInputCount": 310,
+    "beforeAfterHashesIdentical": true,
+    "changedPaths": [],
+    "localMatchingInputs": 308,
+    "localGeneratedBinaryHashDifferences": [
+      "app/src/main/assets/content-manifest.json",
+      "app/src/main/assets/quran.sqlite"
+    ],
+    "generatedOutputComparisonNote": "The two generated SQLite outputs are unchanged within each test run but have different bytes between the local and GitHub build environments; no cross-environment binary identity is claimed."
+  },
+  "artifact": {
+    "id": 16147791772,
+    "name": "native-reader-verification-68ab5f5b65aa0175997b2539781f0a779bed2e72",
+    "sizeBytes": 253836,
+    "sha256": "c226b00a585028aad7f925d2c85aff5a2c0d62289c0358e9c1cd1e34db5f1ebc",
+    "downloadedSha256Verified": true,
+    "zipMembers": 152
+  },
+  "files": {
+    "para24-6a-ci-verify.log": "/workspace/scratch/c52b56bec121/para24-6a-ci-verify.log",
+    "para24-6a-ci-reader.log": "/workspace/scratch/c52b56bec121/para24-6a-ci-reader.log",
+    "para24-6a-ci-native-reader.zip": "/workspace/scratch/c52b56bec121/para24-6a-ci-native-reader.zip",
+    "para24-6a-ci-native-results.json": "/workspace/scratch/c52b56bec121/para24-6a-ci-native-results.json",
+    "para24-6a-ci-native-inputs.json": "/workspace/scratch/c52b56bec121/para24-6a-ci-native-inputs.json"
+  }
+}

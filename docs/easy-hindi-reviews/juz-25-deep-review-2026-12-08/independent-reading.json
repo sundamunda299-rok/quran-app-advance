@@ -1,0 +1,4039 @@
+{
+  "reviewer": "para25_independent_review",
+  "reviewDate": "2026-12-08",
+  "baseline": "f13af502fe8d548843f4d1f4b8dbe600d68237b4",
+  "scope": {
+    "firstRef": "41:47",
+    "lastRef": "45:37",
+    "ayahs": 246,
+    "bodyWords": 2668,
+    "openingWords": 16
+  },
+  "completedRanges": [
+    {
+      "range": "41:47–54",
+      "ayahs": 8,
+      "bodyWords": 144
+    },
+    {
+      "range": "42:1–53",
+      "ayahs": 53,
+      "bodyWords": 860
+    },
+    {
+      "range": "43:1–89",
+      "ayahs": 89,
+      "bodyWords": 830
+    },
+    {
+      "range": "44:1–59",
+      "ayahs": 59,
+      "bodyWords": 346
+    },
+    {
+      "range": "45:1–37",
+      "ayahs": 37,
+      "bodyWords": 488
+    }
+  ],
+  "status": "independent_semantic_and_alignment_review_complete",
+  "decision": "APPROVED_CONTENT_AND_EXPLICIT_ALIGNMENT_EXPECTATIONS_AT_RECORDED_HASHES",
+  "remainingSemanticFindings": [],
+  "method": [
+    "One complete independent sequential reading of every ayah and every Arabic body word at the frozen baseline, separate from the root reviewer’s first complete reading.",
+    "Read the actual full Hindi translation, Arabic token, baseMeaning, contextMeaning, meaningful teacher notes, Hindi primary/shared owners, summary, source clause notes and editorial notes. No blanket semantic approval from validators.",
+    "The temporary view script omits only a note that exactly repeats the displayed context in the form यहाँ इस शब्द का मतलब है: …।; the exact context itself is displayed and read.",
+    "Truncated outputs were reopened, including 42:22 and 42:48–49. All ranges were completed through 45:37 before source changes began.",
+    "Read the four unnumbered openings in the canonical text and the actual shared Fatiha-1 asset/cards: 16 Arabic opening tokens. No opening changes were needed.",
+    "Independently proposed 32 group splits and 211 scoped lexical choices; the root reviewed and applied them. Narrow shared fragments express real joint grammar/idioms rather than forcing invented standalone Hindi words.",
+    "After application, reread the complete semantic delta: all 165 changed source rows, 142 changed expanded rows, 294 changed word cards, changed Hindi owners and two changed full translations, plus all 48 changed clause-note ayahs.",
+    "The final reread caught and corrected the relative-man note agency error. The final 42:53 note explicitly names 42:52.",
+    "Expected forward and reverse fixtures were written from Arabic/Hindi reasoning before or separately from reading actual final owner IDs. Exact meaningful-character checks compare complete selections, not merely substring presence.",
+    "A data-level parity check confirms all 2668 final runtime word cards equal their expanded equivalents, all Arabic links are singleton identities, runtime Hindi primary/shared owners equal source, and runtime clause notes retain the appropriate source note after normal clause splitting."
+  ],
+  "findings": [
+    {
+      "id": "P25-01",
+      "ref": "41:51",
+      "words": [
+        11
+      ],
+      "type": "literal_card",
+      "finding": "ذو denotes possession; prayer and doing belong to the larger context.",
+      "resolution": "Base तो … वाला, with an explicit distinction between literal possession and contextual praying.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-02",
+      "ref": "42:53",
+      "words": [
+        1
+      ],
+      "type": "cross_ayah_owner",
+      "finding": "Repeated की ओर was attached to the current noun صراط instead of the inherited preposition.",
+      "resolution": "की ओर navigates to Q:42:52:W:25; current صراط selects रास्ते. The clause note names 42:52.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-03",
+      "ref": "43:7",
+      "words": [
+        6,
+        8
+      ],
+      "type": "auxiliary_owner",
+      "finding": "The mocking verb incorrectly shared थे supplied by كانوا.",
+      "resolution": "थे belongs only to W6; the subject वे remains narrowly shared with W8.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-04",
+      "ref": "43:18",
+      "words": [
+        1,
+        5,
+        8,
+        9
+      ],
+      "type": "ellipsis_and_prose",
+      "finding": "An explanatory predicate अल्लाह की औलाद ठहराया जाए was wholly attributed to أَوَمَن without those Arabic words.",
+      "resolution": "The dependent rhetorical question is retained without the supplied predicate. The note explains its connection to 43:16–17; वह is shared only between W1/W5; न belongs to W8 and its predicate to W9.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-05",
+      "ref": "43:57",
+      "words": [
+        2,
+        5
+      ],
+      "type": "verb_noun_precision",
+      "finding": "ضُرِبَ also highlighted मिसाल even though the separate مَثَلًا supplies it.",
+      "resolution": "W2 selects दी गई and has literal base पेश की गई; only W5 owns मिसाल. The ضرب مثلا idiom is explained.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-06",
+      "ref": "44:5",
+      "words": [
+        2,
+        3
+      ],
+      "type": "preposition_source_precision",
+      "finding": "ओर was bundled into min instead of indana.",
+      "resolution": "W3 owns हमारी ओर; W2 owns से.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-07",
+      "ref": "44:20",
+      "words": [
+        3,
+        4
+      ],
+      "type": "coordinated_preposition",
+      "finding": "The shared final की was assigned only to the second noun phrase.",
+      "resolution": "की has primary W3 بِرَبِّي and shared W4 وَرَبِّكُمْ; the separate nouns stay separate.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-08",
+      "ref": "44:29",
+      "words": [
+        7,
+        8
+      ],
+      "type": "auxiliary_and_participle",
+      "finding": "The retained two-word group combined the past auxiliary with the passive participle.",
+      "resolution": "Natural Hindi now uses उन्हें मोहलत मिली थी; W7 owns उन्हें and थी, W8 owns मोहलत मिली.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-09",
+      "ref": "44:51",
+      "words": [
+        3,
+        4
+      ],
+      "type": "supplied_copula",
+      "finding": "होंगे was attributed to مقام as though it were part of the place noun.",
+      "resolution": "W3 owns में होंगे with a note explaining the supplied Hindi copula; W4 selects only जगह.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-10",
+      "ref": "45:5",
+      "words": [
+        1,
+        9,
+        10,
+        16
+      ],
+      "type": "three_cross_ayah_prepositions",
+      "finding": "Three coordinated Hindi में fragments were attached to local nouns, despite the continuing preposition from 45:4.",
+      "resolution": "All three navigate to Q:45:4:W:1. रोज़ी remains primary W10, narrowly shared with min W9.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-11",
+      "ref": "45:14",
+      "words": [
+        12,
+        14
+      ],
+      "type": "nominalized_action",
+      "finding": "कामों was owned by relative/prepositional بِمَا rather than the earning/action verb.",
+      "resolution": "कामों moves to W14 يَكْسِبُونَ; W12 retains the relative and recompense connection.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-12",
+      "ref": "45:15",
+      "words": [
+        7
+      ],
+      "type": "literal_context_distinction",
+      "finding": "A full explanation of the burden of bad deeds appeared as the literal base of فعليها.",
+      "resolution": "Literal base is तो उसी पर; contextual बोझ remains explained as supplied meaning.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-13",
+      "ref": "45:23",
+      "words": [
+        12,
+        13
+      ],
+      "type": "coordinated_possessive",
+      "finding": "The single Hindi possessive उसके represented only the first of two Arabic possessive suffixes.",
+      "resolution": "उसके is primary W12 and shared W13; कान and दिल remain separate.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-14",
+      "ref": "45:36",
+      "words": [
+        1,
+        7
+      ],
+      "type": "repeated_preposition",
+      "finding": "The final के लिए was assigned to رب, although its relation repeats the ل in فلله.",
+      "resolution": "The final के लिए belongs to W1; W7 selects रब only.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-15",
+      "ref": "41:47–45:37",
+      "words": [],
+      "type": "singleton_links",
+      "finding": "32 retained two-Arabic-word identities prevented exact selection of their 64 members.",
+      "resolution": "All 32 groups split into singleton Arabic links. Shared Hindi is restricted to the smallest semantically necessary fragment, with word-specific literal/contextual notes.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-16",
+      "ref": "41:47–45:37",
+      "words": [],
+      "type": "local_lexical_roles",
+      "finding": "211 generic base cards offered unrelated alternatives instead of the role actually used in that sentence.",
+      "resolution": "Local meanings resolve ma, man, la, inna/anna, ila, illa, min, an, kull, ayat, hatta and qad. Three overlaps use the separately reviewed idiom-specific base से. Genuine interpretive alternatives were preserved.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-17",
+      "ref": "42:33–45:35",
+      "words": [],
+      "type": "clause_continuity",
+      "finding": "Sentence continuations, quoted speech, conditional lists and comparisons needed explicit visible explanation.",
+      "resolution": "48 ayahs receive reviewed clause-note corrections. All changed notes and their corresponding runtime notes were reread.",
+      "status": "resolved_and_reread"
+    },
+    {
+      "id": "P25-18",
+      "ref": "relative man_role occurrences",
+      "words": [],
+      "type": "final_note_reread",
+      "finding": "A proposed generic man note wrongly described every relative referent as performing the following action; object uses such as whom He wills require neutral wording.",
+      "resolution": "Twelve relative-man notes now say यहाँ मन किसी व्यक्ति से संबंध जोड़ता है। उसके बारे में आगे की बात पूरा अर्थ बताती है। The three interrogative-man notes remain specific questions.",
+      "status": "resolved_and_reread"
+    }
+  ],
+  "openingReview": {
+    "surahs": [
+      42,
+      43,
+      44,
+      45
+    ],
+    "wordsPerOpening": 4,
+    "reviewedMeanings": {
+      "بسم": "नाम से",
+      "الله": "अल्लाह",
+      "الرحمن": "बहुत मेहरबान",
+      "الرحيم": "बेहद रहम करने वाला"
+    },
+    "sharedHindi": "The shared जो and है apply to the two adjectival opening words, with the existing deterministic primary owner retained.",
+    "asset": "app/src/main/assets/fatiha-hindi.json",
+    "assetSha256": "6697e2932cbeb85503b378f73c8a13f762a4445c31452ac069d1fe6b28c6903a"
+  },
+  "finalReviewStats": {
+    "changedSourceRows": 165,
+    "changedExpandedRows": 142,
+    "changedWordCards": 294,
+    "changedClauseNoteAyahs": 48
+  },
+  "independentDataChecks": {
+    "independentExactForwardCases": 93,
+    "independentReverseCases": 94,
+    "independentLocalBaseCases": 211,
+    "failures": [],
+    "runtimeSourceExpandedParityWords": 2668,
+    "allArabicLinkIdentitiesAreSingletons": true
+  },
+  "checkBoundaries": "These are independent source/export/runtime-data checks and content judgments. This child did not execute Android API 35 simulation, the complete reader suite, lint, the Gradle build, or a GitHub merge. Those gates and merge belong to the root agent; this receipt does not claim they have passed.",
+  "hashMethod": "UTF-8 JSON, ensure_ascii=False, sort_keys=True, separators=(comma, colon). Row hashes encode the complete corresponding row; scope hashes encode the list of rows in increasing surah/ayah order. File hashes are raw-byte SHA-256.",
+  "scopeHashes": {
+    "scopeSourceHash": "a86e56e10642191f43476e3bb55a7afc61d7b7d24546e6ed6b619790e4abe2f8",
+    "scopeExpandedHash": "fe87e78f8f6965ab7b6806dba927e10a4876facdedc5f45339c39d617d8c05ce",
+    "scopeRuntimeHash": "b310b4f815de890b11488f45cbe60611e96b22a362799da032669ecfea52bf61"
+  },
+  "fileSha256": {
+    "source-vault/easy-hindi/surah-041.json": "e47a2086b611e75d9c1e810ccd257767e80e082fb84b0407429576de2a30985d",
+    "data/easy-hindi/041.json": "4f59a1275a99d5876810dc0d99cfd2aa99d6ea9e6999456e10bcf97486be3db8",
+    "app/src/main/assets/easy-hindi/041.json": "0551dfcbed0b596a53528b5502593a993bf544c8f8cd4ed5208f3056c0430d45",
+    "source-vault/easy-hindi/surah-042.json": "a79ec120968c8fc9a8f031b25fa6b8a0d46cc0fb9d504bd5062685e3e1ec986b",
+    "data/easy-hindi/042.json": "0d21775b8e831e93d18bccbbbf6c1c2b8d32563b629591f9bd7e8ceafd220946",
+    "app/src/main/assets/easy-hindi/042.json": "ac702073087be5056b874f6a8a6e196b90a76b5b85c348defdbe37ac1cfa6b85",
+    "source-vault/easy-hindi/surah-043.json": "480cc626e4754f7576c247ce954cffe24c4b62ffc8893d41b5bac5d0d0491e50",
+    "data/easy-hindi/043.json": "7b64ac76f44978bdfb0bc047ab2350e86e8dfe128b71a5470426325dfeef8df2",
+    "app/src/main/assets/easy-hindi/043.json": "2b26f272a7609f88b550fac3fc12c6085602984bb986c67f9b3c84ce6408cd7c",
+    "source-vault/easy-hindi/surah-044.json": "3493ea16c94f9957a37f14af04e281d32dcb4223c26804481ec7960247a49aef",
+    "data/easy-hindi/044.json": "62b2ac2ff0eba253dc18ecaef657b0561ed9881a4736158ede00cbdb771cc506",
+    "app/src/main/assets/easy-hindi/044.json": "42a9d7448cb2e383b5b4bf7827319ada74334a73199dfcc8f42547f62c2abcbb",
+    "source-vault/easy-hindi/surah-045.json": "0b93feab70f81a45a1d0532a0cd33956a68a8c0be25510f8cf1b2addaa0279b7",
+    "data/easy-hindi/045.json": "f667e0fab7d1fd031e38b6f5e834c728faabd5c87de57298120ec563ce983b1f",
+    "app/src/main/assets/easy-hindi/045.json": "f4fba49b356484fb07dcab88896cfa437e9d1f1f40300042d79fed3515726323"
+  },
+  "primaryReferencesConsulted": [
+    {
+      "source": "Bundled Tanzil Arabic corpus and canonical_words tokenizer",
+      "use": "All 246 ayahs, exact Arabic word positions and scope counts; unnumbered openings checked separately."
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=45&verse=11",
+      "use": "Separate min preposition and rijz noun; retain contextually severe punishment rather than an isolated generic gloss."
+    },
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/tabary/sura44-aya32.html",
+      "use": "على علم and the knowing selection of Bani Israel."
+    },
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura42-aya29.html",
+      "use": "Living beings and gathering them; preserve the selected interpretation without added speculation."
+    },
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/tabary/sura43-aya88.html",
+      "use": "Genitive وَقِيلِهِ and its relation to divine knowledge at 43:85; recognized reading/grammar alternatives."
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=43&verse=88",
+      "use": "Genitive noun plus attached pronoun in وَقِيلِهِ."
+    },
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura43-aya88.html",
+      "use": "The Messenger’s complaint and contextual clause connections."
+    }
+  ],
+  "coverage": [
+    {
+      "ref": "41:47",
+      "bodyWords": 28,
+      "readPositions": [
+        1,
+        28
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "86c63fdc83ae9fb6571a2dd89397763664a3240c4430125e4ff3d7a2ba1ae888",
+      "expandedRowSha256": "539892f1d3a1121a6863d251e774593f74f099c37bc661decef55deaf8082e1b",
+      "runtimeRowSha256": "6e8c53a7735b1279a687234ae06a09401a6894f47bdf6a15dd6cc6f12e41cc38"
+    },
+    {
+      "ref": "41:48",
+      "bodyWords": 12,
+      "readPositions": [
+        1,
+        12
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "d5c97d60e332fb01c56c64cd500b26ec67577ba79e97f0061873d36e1b067723",
+      "expandedRowSha256": "c738b09bfac2cfeaadb6c406ef8ef1ad7fe5c89e3163ee606d999d913ff8a5f3",
+      "runtimeRowSha256": "d47d029dc7a79d3afef632074b4380a6334ae7ed24587688f966bb3d2d5562e1"
+    },
+    {
+      "ref": "41:49",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "d4b77f0a3dc6b5f96c2991365c74611efc09436d96e2e6537ba553d75f79c41b",
+      "expandedRowSha256": "5460fd723c868d311e305216015d1b3a3bd7ee63121a4651edfc28dd7f0178f9",
+      "runtimeRowSha256": "f0ae5fc85b5058ff14986fe48b1e06330aff207f70f57b572524ff42bd13ad5c"
+    },
+    {
+      "ref": "41:50",
+      "bodyWords": 32,
+      "readPositions": [
+        1,
+        32
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "b30f9c4c5a001697c6a4480c493da36848563fa79ceca4c3a5fe85032cb888a9",
+      "expandedRowSha256": "b75d8106d9194033aa892d29825df6bb20f714bf521d4531ba3a7e98afd88007",
+      "runtimeRowSha256": "f71b25c88644d0679dcb1b70b6527c10d99b055652d81acc7c26b070fb6048c9"
+    },
+    {
+      "ref": "41:51",
+      "bodyWords": 13,
+      "readPositions": [
+        1,
+        13
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "6cff5fb46622c9b810f4973bf3fc56cf1d28f0eae45a94643bc218c1fdeaf0ed",
+      "expandedRowSha256": "65498caa97a34d8f208aa8297092e195840414b02767898b81f5e8f9758abc59",
+      "runtimeRowSha256": "fc785337f9ecb29352668937e021095e3ea644be0a9bdb566dc1737506865360"
+    },
+    {
+      "ref": "41:52",
+      "bodyWords": 17,
+      "readPositions": [
+        1,
+        17
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "ac8ea36331c5e4d093577eb994822757d99a29a20383fee2143b5f9b79c085ac",
+      "expandedRowSha256": "da2493284906cea4c0165cd71e0668d2ab75c001a6b579739034da441eec66ec",
+      "runtimeRowSha256": "4fc17f3aaec3da9b88fcc24076e3c5e3d844d3cec624f823a06dbf3a7b2e2e2c"
+    },
+    {
+      "ref": "41:53",
+      "bodyWords": 19,
+      "readPositions": [
+        1,
+        19
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "f979b25169c6298e7c48be6dfb50ecdc3f98478832f2aa17dfda4050db0bbab2",
+      "expandedRowSha256": "4be3f1f64e3e37d9026ab232b08b751eb21961fc818151f7ee1a0be716eff83a",
+      "runtimeRowSha256": "92adf19655a12d7e9e932c3244b30c89b763c269134e78915bc852ca9633b0ae"
+    },
+    {
+      "ref": "41:54",
+      "bodyWords": 12,
+      "readPositions": [
+        1,
+        12
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "acffd3f031d7db487bb5a7875fe2d251fe2ec3f6592238c2f42f8e3c21a9a599",
+      "expandedRowSha256": "6b1e67680fc8fac3a0f6ef250749f9cbd5515a1534c9243cf5cf83158f30e395",
+      "runtimeRowSha256": "bb82c4d76641badf79a302d459b6e963161bc55853c6ad3f3ccbc1c049325934"
+    },
+    {
+      "ref": "42:1",
+      "bodyWords": 1,
+      "readPositions": [
+        1,
+        1
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "be1bbdbea7da713a9a94f0413f3cf88f61bcb2d94c130cc9bf0977b6bf1fb188",
+      "expandedRowSha256": "419ebeeae0c1f84e579f5b7d58e63c2d00aae3ab916a928eaeb6d3ae63c5ff0d",
+      "runtimeRowSha256": "2ce69e9e7195f6730ea6de52a7a8d64a97c2a12d8cbc0a40f2c7bc3f730d9da1"
+    },
+    {
+      "ref": "42:2",
+      "bodyWords": 1,
+      "readPositions": [
+        1,
+        1
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "9fa174a188e04fcc7ef4cd1fbc2ef9f92fd452747d73be085c276b1ec4fe4a3e",
+      "expandedRowSha256": "d02fa06457a6bdc6f838a77840ba3ed1414b3fadeec7b6ff17af1632a28d2a54",
+      "runtimeRowSha256": "0f5f1f4bc2fdb88755e8d737d5a0457c5912a805332d66cf449c16c125cab374"
+    },
+    {
+      "ref": "42:3",
+      "bodyWords": 10,
+      "readPositions": [
+        1,
+        10
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "dd32d181aca059d9828663e327ee661e18a33644c558561b00a12181d7ad77e7",
+      "expandedRowSha256": "40ba004343ecc3386ad69cb3398d5a5b20b479aae5f4556be470affeec9684f6",
+      "runtimeRowSha256": "245fb86cf46e5a0ed33069edf280eaf8cb28fc9012738c5ec022ac549b1b8e1d"
+    },
+    {
+      "ref": "42:4",
+      "bodyWords": 10,
+      "readPositions": [
+        1,
+        10
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "e9378721eb7e4465ab79a39ecb70c5eccb188b9f2db14ee9465bea0361279b0f",
+      "expandedRowSha256": "d13eafdc16df761d131513f4a51451b493302d17766ef7ae3957a1df4731254b",
+      "runtimeRowSha256": "2c80fda1ff3ed1786d32003096e3e920bd98df99c2f948ba991797c0ed606043"
+    },
+    {
+      "ref": "42:5",
+      "bodyWords": 19,
+      "readPositions": [
+        1,
+        19
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "a0db50588a0ab3ba1440daa0a812f168a00bed1cc719cd4c4317337c2f2ac298",
+      "expandedRowSha256": "f333b36a3848fa85608a5677976cd196f0ba21490d246b04bce36e1f25be9861",
+      "runtimeRowSha256": "01b76df87d7991254f39a93ccbef006290ee5ae50886e397cfb2e38a13b208ac"
+    },
+    {
+      "ref": "42:6",
+      "bodyWords": 12,
+      "readPositions": [
+        1,
+        12
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "ae7a9e877e3c13fd0e97fb0262fc3a5f7c7579410263e849f4960d8cb542ad13",
+      "expandedRowSha256": "c1f7c66c7253bed0d02a80ffbd6f508074927ad781854e00ea56ee02c669f319",
+      "runtimeRowSha256": "2bb747c4255058bb9a43ee11be5552e85be47e94530d11960fa4c484efba314a"
+    },
+    {
+      "ref": "42:7",
+      "bodyWords": 22,
+      "readPositions": [
+        1,
+        22
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "4338a73ea312c9b36d9b286be07ed33791dbf3bc5b1158404deebce8f21332de",
+      "expandedRowSha256": "0a3650a8518338c423a663f2cf08c0bdc06c8b23c67040ba0a03101641c543b5",
+      "runtimeRowSha256": "4701ec61b5db58f382bd3227f9e665edc0d2e321146bc1d622bcbab2ff165068"
+    },
+    {
+      "ref": "42:8",
+      "bodyWords": 19,
+      "readPositions": [
+        1,
+        19
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "493b53dba548816e876e61e64400d16f4d0da88984a5d514df38bfbf1393ee11",
+      "expandedRowSha256": "d5487641835df4e1a826ad21f83a97cd305cb654769f4017314748020866c600",
+      "runtimeRowSha256": "456683666bcb1fe1386ca9afc668e7d52cdd74d1115b18f717cff801eea5d4d6"
+    },
+    {
+      "ref": "42:9",
+      "bodyWords": 16,
+      "readPositions": [
+        1,
+        16
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "a8ac85210ed6826236b8e5e33e605c6aebfcc3e9e9253adce15fb18fb5ea41ea",
+      "expandedRowSha256": "57e4e9a0ae8fc9f1c60cacb3c6c73b70b3a83c4bd926e2811d36cbf63a6d4fad",
+      "runtimeRowSha256": "d2d3dcf674c8cd90c1a727d82819d1c0af31080a733aacb751e45797afac8c33"
+    },
+    {
+      "ref": "42:10",
+      "bodyWords": 15,
+      "readPositions": [
+        1,
+        15
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "b88cfdfb8b0203fef70e0c2fd7e0b4840e666d5e5061c5ac1ec81bd32d19f332",
+      "expandedRowSha256": "05d68ca0ed3e3f2db21c0878e4687e645852e760a2b05fda8caaf9a10f64d3f3",
+      "runtimeRowSha256": "c16486e93e314e387e064fc5b8199bd3621615276a550bb0bd49b0506bcdf11e"
+    },
+    {
+      "ref": "42:11",
+      "bodyWords": 19,
+      "readPositions": [
+        1,
+        19
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "e9e0cc0550513b5f2cd8f91044d5e1d80fd4cccc3c4ca5d6a591a181f4dad1e2",
+      "expandedRowSha256": "cbb6f3b19e10f5d394bb3a98b9ce1a28f18751c4d13468f72ecb9ed8a6a0ae6e",
+      "runtimeRowSha256": "1e23470b04f1114e3634079c2c23f0a76b106656dbd86d6024db04415035eb8a"
+    },
+    {
+      "ref": "42:12",
+      "bodyWords": 13,
+      "readPositions": [
+        1,
+        13
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "8732d2c814725ce54d2b5645e1722a4d10ba0ac99d62503e0fd9cade7764ef00",
+      "expandedRowSha256": "21bfa8272c8ad3236b847b81697f4857c8af85c742b3c792d9fe2ce365de6929",
+      "runtimeRowSha256": "f2d6d5ab1ad1bb43c36f31afccfa097494c497aa27feba111278865d7fa9c64d"
+    },
+    {
+      "ref": "42:13",
+      "bodyWords": 38,
+      "readPositions": [
+        1,
+        38
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "3458a9d9aa0f49a056b3714ecc8714c8c4b0854e74e5f34eb4ed5dafde246d1b",
+      "expandedRowSha256": "eb4bf4b5843db40712519308e9452725a8ca800c797bd780c7a4ae5e6b598a50",
+      "runtimeRowSha256": "6416a10e5769c92fa55539de7cfaaace57f731e1262f2b06a72c4f34988b251e"
+    },
+    {
+      "ref": "42:14",
+      "bodyWords": 30,
+      "readPositions": [
+        1,
+        30
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "03baea430cb4e2cc917ff8184ff5e0bb00c45328f8d26009c0c827ff0ba15a16",
+      "expandedRowSha256": "4d0a8cd4c696dbe7fbaef616d6b0b8fbd81c05d2926cc3cd4d4497631165e0f0",
+      "runtimeRowSha256": "e8cd639f04860f0cbdf71c798db2a49f2d795668064be2c30cfefeece0e0f053"
+    },
+    {
+      "ref": "42:15",
+      "bodyWords": 34,
+      "readPositions": [
+        1,
+        34
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "f55783bac8e2c812ed79a0e02172de586ea001eb679936b2ba00d38f2c688146",
+      "expandedRowSha256": "d2e62cd21195ce336d34194577a45839b137ddf53b22304b5b0504df3cacc6c6",
+      "runtimeRowSha256": "908ad5e079eb62f2620ef7f7ee6229e8c49973b149386c92d5b2c007ed2e33e7"
+    },
+    {
+      "ref": "42:16",
+      "bodyWords": 18,
+      "readPositions": [
+        1,
+        18
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "42b0165a5e591d8495dbb14a950b7b3c3ca366e5bc7bd4b925a15b6cd9ecb143",
+      "expandedRowSha256": "392dc68b73399ffa00b9dd2b03f18e371f69d23054a99523a67aa2e7f6f6d8b6",
+      "runtimeRowSha256": "c42a606da8f17304fa9bf15f3a045b68f9df448074a3b2b5f83035e8565d7c68"
+    },
+    {
+      "ref": "42:17",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "7041dd939fa342f5785634cecc56bb13b7ddd76654ab3ea6a8cbd696b453d747",
+      "expandedRowSha256": "da218e87734c4c80157cfbb7af35ab52a450b8410817a78024a7f57894fa3a0e",
+      "runtimeRowSha256": "e6a59d3b5c3916495d023d41d524aee9cae7c578ea8a1b8265d786b2839b2cba"
+    },
+    {
+      "ref": "42:18",
+      "bodyWords": 22,
+      "readPositions": [
+        1,
+        22
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "091062bbfa4fcf11846b72bf725b83d82c81601f9174973a701b8c51104a0cca",
+      "expandedRowSha256": "bc662fdbd5a0ace31ad738fcbf745c6c580a67776b4891dc0ab719b5a0037cd8",
+      "runtimeRowSha256": "4defcce2f1a6e236cfaae4ee505fb8fc7df9d9466ae013ec60f5a5da530d76a3"
+    },
+    {
+      "ref": "42:19",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "2bb0debac9959939764e5b281f17eca4cf8e48b7abc40784f98b334f4be2a4f8",
+      "expandedRowSha256": "a6be62916002b97f1b3e7d218c64259d039d7853426e6d5ee9f0dcbbd01c1ec2",
+      "runtimeRowSha256": "702d214073d754afe851df7798278b4787c6319517c1af3e51f62b9407ffaad7"
+    },
+    {
+      "ref": "42:20",
+      "bodyWords": 22,
+      "readPositions": [
+        1,
+        22
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "b73c896df005b141a9766100941a0cab48250b207529e3ba0a3faddacb977396",
+      "expandedRowSha256": "9f7c3bdb9f971fd58803b4d3ec77d5f8868d4b1e4a7ac42735e454c19f0d2114",
+      "runtimeRowSha256": "d94aaf1a0d5870c0c1bcbdb0a14dd88b5e123ea6ed17336effb9586e66658e78"
+    },
+    {
+      "ref": "42:21",
+      "bodyWords": 22,
+      "readPositions": [
+        1,
+        22
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "23cf9fbe7bedbad2dce42cfa3d2d4a5e3a4f03b462f03b21ee348e1d9cb075d7",
+      "expandedRowSha256": "9323ed466ee7225b6db1549f271268a544d633c97f0ba2f79cb5d8b86da5ba8c",
+      "runtimeRowSha256": "b7fb26e5e437e086401b5b00d7adc603394863704911b05ac1eee6f5f235e20b"
+    },
+    {
+      "ref": "42:22",
+      "bodyWords": 24,
+      "readPositions": [
+        1,
+        24
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "63319ce4c60eb5ed5e821e654d57885b5a12c5244fef8ec9449d68f9f5a1ad3b",
+      "expandedRowSha256": "c08c49824e9a80f1bbe515b3ec94fa03b271e1938791273a1af78cf37a7bfaee",
+      "runtimeRowSha256": "93d8cee9947546d625c326ddb85c63ca53ece9186cadc4fdad4078f492c6b65f"
+    },
+    {
+      "ref": "42:23",
+      "bodyWords": 29,
+      "readPositions": [
+        1,
+        29
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "dd5df06316141cd638e8fcd81f48f295fa70b8984fdf948e88f040bf290d4a52",
+      "expandedRowSha256": "ea87f05fd5450ab2fd5cfe77bf4263a6b1a3aa01ad8f1b97e165cd672a9e43ff",
+      "runtimeRowSha256": "15f026f14030040aa0c5332efc114a724bb55291d0358b944d8ce0d4a5d94a5a"
+    },
+    {
+      "ref": "42:24",
+      "bodyWords": 22,
+      "readPositions": [
+        1,
+        22
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "625646142687411a93acb4f96ed7d016d0975048581fab90b4c89451a43348de",
+      "expandedRowSha256": "7f987209f3361bb43a8a67817e0b40631f84f2d1ea97dea8a67d59ed4b431163",
+      "runtimeRowSha256": "2068a83067350a1dd78b0bab053fc7d4ca4580b3fbd8a318e6a3da6fcfbd636e"
+    },
+    {
+      "ref": "42:25",
+      "bodyWords": 12,
+      "readPositions": [
+        1,
+        12
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "e9e35bcd45f2d7304bdbfa00177c0f1e227568e611f89b141c71f41856fbe636",
+      "expandedRowSha256": "fff02108c747ebce4f92241636edb056500949bc9ddf9bdcb520844ae9cdece1",
+      "runtimeRowSha256": "3b4c3a48835e991211c2cd5e4a8486011bd9abb6db52b8ef15e9922853fb2b1c"
+    },
+    {
+      "ref": "42:26",
+      "bodyWords": 12,
+      "readPositions": [
+        1,
+        12
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "815a1c2be6b9ede0ad16537d203f8305f813427372c9dc826a1c675e035f58f2",
+      "expandedRowSha256": "1d1607756d7253fc99213571de4d03780bd6834e50dbd57b9cac10bc4f2f43e4",
+      "runtimeRowSha256": "ca0b6583aa7bc63d3ec7f4521f992a9559c16598f89b1498cd11d5640a21fa46"
+    },
+    {
+      "ref": "42:27",
+      "bodyWords": 17,
+      "readPositions": [
+        1,
+        17
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "b141655f67540923c874c48b0b38fac51834e5bca5280619120d0fd94f3e71db",
+      "expandedRowSha256": "e0de9ac1242848580d9dd904548f70acfd2732bfedb41ec40d34b43a9fa2e0d7",
+      "runtimeRowSha256": "254a28756a212655e06a58e5552658842b0ef047941f61284274da9929ded4cc"
+    },
+    {
+      "ref": "42:28",
+      "bodyWords": 13,
+      "readPositions": [
+        1,
+        13
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "f7a0a6304657994a95bfd861c403f369ab9fd1de299d957e6c9f7069e7355af2",
+      "expandedRowSha256": "ea42008e3c817e8a35e67431db3a8749f55051d5fb05b53cfbd7ce93f15153df",
+      "runtimeRowSha256": "1235869918fc7d7971f70db9951e53dcefb1a9719c16de0f680510f1ea4771c5"
+    },
+    {
+      "ref": "42:29",
+      "bodyWords": 16,
+      "readPositions": [
+        1,
+        16
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "56634fb9ab58509d6e39f6a70a0b8a2e0cd8941fdef8701262675eb136ec4cbf",
+      "expandedRowSha256": "76e8aebdd1b2482c9d09dd3f489205dd4861e5ecd74e7664e612aa0112163ec9",
+      "runtimeRowSha256": "9c46769122a5b5c82e451cfe4f6821f7d02b07d56b06d7d1a967049780fa9b4f"
+    },
+    {
+      "ref": "42:30",
+      "bodyWords": 10,
+      "readPositions": [
+        1,
+        10
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "0bec7ef6277f0fbab68241ae0d5fa11aab2326b03de81bf30265e3833e8fc6c7",
+      "expandedRowSha256": "5d8b4b4b0e1c8c072ca032ab6d4cbf6cd8b789f06bb495ea58037cbfd0c549cd",
+      "runtimeRowSha256": "166b137cebf68723cc63ade43cd9cc5301ae6c0d223817510daeebed7f559167"
+    },
+    {
+      "ref": "42:31",
+      "bodyWords": 14,
+      "readPositions": [
+        1,
+        14
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "feedb05b4c2e79fae12c7d56484e00243f5afd503d191cf571ff279931c001be",
+      "expandedRowSha256": "269ba0d747722e6dff2ec9d3db8f82c1677c146439a2ec5ada77423279f92028",
+      "runtimeRowSha256": "2c3a066e19b773d69f28206c94bf5f34e08101c79d882b9604fde07568b37f13"
+    },
+    {
+      "ref": "42:32",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "200321891f965747a472f4cb98d890bddf89e6e12961f70ef06cbace44d7755d",
+      "expandedRowSha256": "c2b4a45e7c4813592552d8f41756a64edfae5f33ed2ff8ffb9ee297c200e885a",
+      "runtimeRowSha256": "5f56474d308e97f797de99dbfc57cca3e5de93779427ea3ced142cbf607a1df2"
+    },
+    {
+      "ref": "42:33",
+      "bodyWords": 15,
+      "readPositions": [
+        1,
+        15
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "ccb3cbcfe2b1bc42a95bd211aa15969ce3fff81ffd5e70689b65bbd4479168f3",
+      "expandedRowSha256": "46f19e4abdb3499911e0e42909be98ef216cceeb6eed78e9c5705ce044978a8f",
+      "runtimeRowSha256": "3dbebd91b77ea7e5d312c271be2ae8bbed02ea2b42bb6507566bc2b714665ce6"
+    },
+    {
+      "ref": "42:34",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "82da3fa56eb3746b3d70da270c5a44a4d1d91aac9315197885ee937ae64750e2",
+      "expandedRowSha256": "f1b06099895c347f0e09ba76f43525fcb762608519261d5e25e0dcbcce64f81e",
+      "runtimeRowSha256": "bd3c74e6223534fbea663d7abba886619345b9aca56ccb7ae160c6eeaf3bcf63"
+    },
+    {
+      "ref": "42:35",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "3bf6083451c83ed8474fa24dfcae4a80fb8cbcaa9e3b2e997a60b13ab1da4070",
+      "expandedRowSha256": "8062e1d6627fc42fcda67f2d7048595f0bba85242a45472f9d546a9664b58111",
+      "runtimeRowSha256": "5dd78a4b172d05f8bd71e424f14f611a196ea271672433608c1a76286db90051"
+    },
+    {
+      "ref": "42:36",
+      "bodyWords": 17,
+      "readPositions": [
+        1,
+        17
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "2d6a3e86da2cfe849bac2d26544865d0e065a6b0f783977e3176a116e5085b4f",
+      "expandedRowSha256": "eddc332f30c09275a84bb1bd3dd7b7d525b842d644fc5234b6cd00ba1c8be5b8",
+      "runtimeRowSha256": "b47f09f2b2102f1f4d1a446c2c8b1976e5f42d7bafb75e0d1ca0ddae222e595b"
+    },
+    {
+      "ref": "42:37",
+      "bodyWords": 10,
+      "readPositions": [
+        1,
+        10
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "0dab54aa82a8b58a415eda60fd5c2818ed7be633703505269112dc11775d791f",
+      "expandedRowSha256": "769f5a86b8c89b83b7715f8bfe2ed8d0b3bf5139e4b94f9498b85396bda42322",
+      "runtimeRowSha256": "b7cfcc6c040f52a74e37740e18f419c127b63b32571f152394fdb93fe9cd6a11"
+    },
+    {
+      "ref": "42:38",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "ad2ef7014781ae203edad59f41857a13135aa182aea463101b9bbf7a1a31cb67",
+      "expandedRowSha256": "860a283e2c5d65986601605c7617a44feaaaa406d215a7f3308f4b81c4a539ea",
+      "runtimeRowSha256": "7814271cb258b6ce8c4e9881f60826979b5fe6932d78caa8c86d2ca5c86643a3"
+    },
+    {
+      "ref": "42:39",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "9c34545168a527f51fdf9df0a68d2f1e8ff5cb058d3a60005cb69c8adca6c93e",
+      "expandedRowSha256": "dde487d5cbe9ce5998a0fffa84cd47d958ad94272a4cf4b45fe30995ef6ed8c5",
+      "runtimeRowSha256": "ebaad13f434fe063c94709ead97e470dc4c6ee82132cca5cf3219e789eae04cb"
+    },
+    {
+      "ref": "42:40",
+      "bodyWords": 14,
+      "readPositions": [
+        1,
+        14
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "64bae2ebd69fe76eca049c9844430be5f1a5b85f8706cb89ce682a11be0aacb9",
+      "expandedRowSha256": "0a726828b6eb27890a5b3266a243e0bdf73bd59b9f2e5d9b54b484abbdd6ca52",
+      "runtimeRowSha256": "ca6100347cefb7fa588dba8fcc5956cc250f25f46d472743765c738d358187f4"
+    },
+    {
+      "ref": "42:41",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "28408c66b73ad39aa7f30f2f8541efe45c482f54cb5b653e8dd341f7622c2cf2",
+      "expandedRowSha256": "c8cb5de6623f1c357e88855b5adfc10dcaf5dc1929b81e39c44aa04685aa3375",
+      "runtimeRowSha256": "6a03cc6d80374119562fcbe5e110fb693455b61a754b98cba73d4af50b12d1fd"
+    },
+    {
+      "ref": "42:42",
+      "bodyWords": 15,
+      "readPositions": [
+        1,
+        15
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "7d87fc6772526a96c7eb56a18ec6c23d763a6204f618e4f6eaca1c68e1aded02",
+      "expandedRowSha256": "bc308e9d6ed8f14cc546e43afaf24954abe9da19124c133db676c5ef6673f86e",
+      "runtimeRowSha256": "17392478a12dc632e56ec655863fb4919e201e7c31dfae0b5b84197d48bee63e"
+    },
+    {
+      "ref": "42:43",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "38b61b1ecb208547a1ceceac822a87ff461f19239f50b2138e683ee28ca64dc9",
+      "expandedRowSha256": "582b1656948c13577e03f4dbea2ea369474271d7fd7fa6bbb6fef8b84e381164",
+      "runtimeRowSha256": "7a704b9c3ad06aa6103378eae2289ee5fba337099f88c97e8e835f6b385752a1"
+    },
+    {
+      "ref": "42:44",
+      "bodyWords": 20,
+      "readPositions": [
+        1,
+        20
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "8d29b1347ec6eaa06548758cdd33f45fe3c081c0b9e0a0546c6a88a371e8e42f",
+      "expandedRowSha256": "7056ca1efe013038739e0b2b464a78e2dda865c42e7bffc4c87eedf0724dac09",
+      "runtimeRowSha256": "1662a9cf4352e86a809b715c5a688c470a79b3f3d6b1c5c088732eb029d15d84"
+    },
+    {
+      "ref": "42:45",
+      "bodyWords": 27,
+      "readPositions": [
+        1,
+        27
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "1bb717abbf35e7a7c3b84e1a805ca14c86d9cd39f5d9cf121372c897ca183d42",
+      "expandedRowSha256": "044614212bb2ddd8282ad6a54dbdc8fa44b8ea80d3f691497d9372462535bddd",
+      "runtimeRowSha256": "1eba45f55ed6ac0c75b40c7961b728ade35275b3d5c8ba12f16d7e575989053a"
+    },
+    {
+      "ref": "42:46",
+      "bodyWords": 16,
+      "readPositions": [
+        1,
+        16
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "a4fe5db3f5e59d5fd313d2556c3867522ec2ac8a499d01988b2ece78185066bb",
+      "expandedRowSha256": "ddfaf2d7e06ebb0635f8186cfa611d66f6ef93ffb928f0d4370be07a6a370908",
+      "runtimeRowSha256": "91830a67d74e5aacb818fa54908d4b3f29fb7eebed190829d5514519dcb45e00"
+    },
+    {
+      "ref": "42:47",
+      "bodyWords": 21,
+      "readPositions": [
+        1,
+        21
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "04ae3df6e9cefe7e8913dd8c167738b07bc8d052e2dc62887f579f37e128774c",
+      "expandedRowSha256": "b75741c3f0cdbf02adc9da23c6d0afb8a66aaddeda14a47b10e4071b4b1629de",
+      "runtimeRowSha256": "b93f4ffb0ef7bf399474e0c2b5ef6faadcd92056fa81665d50b7da0af07dfe66"
+    },
+    {
+      "ref": "42:48",
+      "bodyWords": 27,
+      "readPositions": [
+        1,
+        27
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "011963bd83a25bc07317dc6649eaa10369f37709babdff38d44fedc59663dad0",
+      "expandedRowSha256": "f98cc792d06fd0ccf64d691a78f871ece3034114b627a9d245b358807b4bd372",
+      "runtimeRowSha256": "fa06ea0f7f865eb3a44a4c5b0e93a5a6b5cd089ed3eab2b10bad8c474837653e"
+    },
+    {
+      "ref": "42:49",
+      "bodyWords": 15,
+      "readPositions": [
+        1,
+        15
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "52cedf3ef9ffecd1fb8817e0bd943cfc53c8f340389fe93f80e272993f9d5dae",
+      "expandedRowSha256": "7aff2970583ae11aa2584aacba89070aff3ccbb010ddcf2ecafa573981a5c725",
+      "runtimeRowSha256": "334e517e3c2a23f7b61f3cb2d41df0a650a91073489c3e2f4fdaa69d724d09fd"
+    },
+    {
+      "ref": "42:50",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "90e8a67befb6c1a7d60a82440b5191bb48f6d87a0a3cddfcfa77d278d4dc558d",
+      "expandedRowSha256": "8e324176899a418c1b9fa43b7232378bd143b371522750bd611cfb1ba404be17",
+      "runtimeRowSha256": "ff24d669430ebc025b23d036c8dca30c9062336396d8668236f92861a09e6051"
+    },
+    {
+      "ref": "42:51",
+      "bodyWords": 22,
+      "readPositions": [
+        1,
+        22
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "cdd6582560a1c5c4c9bfd2e1e352c6fdfeffcf7f42020057575782a77fae7db2",
+      "expandedRowSha256": "0829db594454cdf16cf450853b4438b51af00a01f36cfe05ffc4b2d28188e54d",
+      "runtimeRowSha256": "f99d31162eff7ec03139d87acccc6af756f91daadb529d7295230522846cc413"
+    },
+    {
+      "ref": "42:52",
+      "bodyWords": 27,
+      "readPositions": [
+        1,
+        27
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "3f553a1116b36b3d886d0707edb3d8a135ec6c45e27320c1d4f9388967e59321",
+      "expandedRowSha256": "2fdf40161ab54713d637fa202bc6517f36c9dec42ef82e2e1837d41646edcad9",
+      "runtimeRowSha256": "563851edd1dd92735105226416c73b2cb7a569f2ab36df5b342c640a2702d92b"
+    },
+    {
+      "ref": "42:53",
+      "bodyWords": 15,
+      "readPositions": [
+        1,
+        15
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "6e706a491b2c1c960dcc862c601789cf831efb857471d16adc7caa1339bcda85",
+      "expandedRowSha256": "2ddd5b36df66764cb5b64888cf2fadb2ce42518c163ac51335e8c5e1686c26b7",
+      "runtimeRowSha256": "ce53d3f3d6e1fc6b4ee7d796dd23c7ebb74d22cffead57dadac5f41dec723ff6"
+    },
+    {
+      "ref": "43:1",
+      "bodyWords": 1,
+      "readPositions": [
+        1,
+        1
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "204367836d30f06667097416195293082767a4da9ffe3c19dc7ef45b6c1693a3",
+      "expandedRowSha256": "9ab3a58e51a22fde6af765c852d605a86501b7572dbb908255133739bad0a0d6",
+      "runtimeRowSha256": "2ce69e9e7195f6730ea6de52a7a8d64a97c2a12d8cbc0a40f2c7bc3f730d9da1"
+    },
+    {
+      "ref": "43:2",
+      "bodyWords": 2,
+      "readPositions": [
+        1,
+        2
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "c76db35bca0c53db93218b65454f0f27ed60c0566448a74bd8f6a6eff19ade27",
+      "expandedRowSha256": "66f2be1f7772f730e3700c5b950d0f58c531fb2012bbc10e4c45d1a5c5f72933",
+      "runtimeRowSha256": "f195707ebafaf8571c21fdfabfdb7d52f24062c6aedf62995c47255273f17675"
+    },
+    {
+      "ref": "43:3",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "2323d15d3035973847c13e347d47951b20136a0b332891680bf42229d556375c",
+      "expandedRowSha256": "84f1392ae898470ade4004a679458cdec708f6836d0a677af4fc37ee14dc2e4d",
+      "runtimeRowSha256": "e6776971f224ef0a92db90d1a09e75102426af8469a0f0b94a03fbe4d2ed00cb"
+    },
+    {
+      "ref": "43:4",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "2463f13c2993831f62e1830715d8a883ace87d7c146920a7110e2df6b9769bab",
+      "expandedRowSha256": "0ab8e95e5d978a2340403396326175931578e1af4492a3abb62d9d5f0c37680a",
+      "runtimeRowSha256": "62297a208c15ad123af14ddc26bd041f6a3480952fc05bd1bb9ce4114f38a136"
+    },
+    {
+      "ref": "43:5",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "44bb184cb0ac089cdede2406ce875ab83b35b5d76f3685230eac8e0ed9831aa2",
+      "expandedRowSha256": "a4a45b1db9758a5685dc13093d2e97f12c78d0e0f99874a08dcb5f70ff8da212",
+      "runtimeRowSha256": "2e348d46fd559264c44cb56e32085c76b5655af5e4e5a0396201bc8c2cd63215"
+    },
+    {
+      "ref": "43:6",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "dca2f0352d522efeb5b7c7ad8e1029bcc57a2590305a8a9d13d2e470f79ebd60",
+      "expandedRowSha256": "d0b3e581e63ebd1d7244ce0c218c75e81cd3f9e1cab678fa87d43d8b90b52b27",
+      "runtimeRowSha256": "a3781d757193a3d2fb6cae87b53f0a17d2a630562c4562c90695aa8a98003aea"
+    },
+    {
+      "ref": "43:7",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "67b82f85864575a7d9162ada25d4f6c0fe2057a18575a3ee353549e64e866383",
+      "expandedRowSha256": "b59ab3e690cf2e834d55b84137deb185444dce60861d34ba982b2261462bdfa6",
+      "runtimeRowSha256": "060ef905bf79779efe5712a0f2c634f26ca7f8eff022767555b4e73e95887bfc"
+    },
+    {
+      "ref": "43:8",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "be24228a43a1c7c4a68c390ebab99aa551d2ec535b698ab3ea1636d1b3a9c687",
+      "expandedRowSha256": "92fd6928e69dc3dbe29e3cd0f029ae4442186284e758d41ff0def8970244d164",
+      "runtimeRowSha256": "88a1999d211da8dbee790336a917a154ee2f74ee452ee678970d9e436cbb4333"
+    },
+    {
+      "ref": "43:9",
+      "bodyWords": 10,
+      "readPositions": [
+        1,
+        10
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "529626233525140d1588480a99b3fc6d2dde0f130bb7b6fd98e77e89f2404df7",
+      "expandedRowSha256": "f97922bcf1e94884ad498a332a3a928b09baed92e70445b1edbdb1ee2c4ba432",
+      "runtimeRowSha256": "10dcfcb5c5bac9e23dfb688e5ef08ac3ad6d8afea4eef5d8cf56c1cbcb90a343"
+    },
+    {
+      "ref": "43:10",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "42be37858d7508692cd82ccc8b7e535c038165a785437ad4490d953dfe4e70fa",
+      "expandedRowSha256": "38def7c2031c6dc55fb76a1e03507f9b26b0ced8ac1dd1b82e42791ddf53d997",
+      "runtimeRowSha256": "7b8454d31dda55ca40501c6637f9b74114832b004aac75001072a777130a4e0f"
+    },
+    {
+      "ref": "43:11",
+      "bodyWords": 12,
+      "readPositions": [
+        1,
+        12
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "75d34ae0197b8c679cae9c1a9bf64edb250bd0822397a70e15c7bd8f744a7bd2",
+      "expandedRowSha256": "75bc1436f53b20150c507adce65f511fc1107dfb5fc9a02d8d6de46a1a74e948",
+      "runtimeRowSha256": "db0a5f62264a7424f57ee5d97c24d4b8d1ac9f5b4d261abbd38a864937fdda9f"
+    },
+    {
+      "ref": "43:12",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "865efd39139a3d8468e62d9c83f5b1d1f2ac153531d877b7fe274dc4a53dbb9c",
+      "expandedRowSha256": "ef907430eeda9103639b8fed05b240c82777f17a5df241d34af13ade65f86ae8",
+      "runtimeRowSha256": "03607a7a04a93eea2c3d49db16481ed9b6c97083978034949030f5879dce4c7b"
+    },
+    {
+      "ref": "43:13",
+      "bodyWords": 20,
+      "readPositions": [
+        1,
+        20
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "2ca49f16215804d589ea419eebc8f1f3ff4674c177d5bc375aad40244ceaff6d",
+      "expandedRowSha256": "4480d96bf0db2192cce0c6b9742476cdd16e4acfa8aaa1f9daff9918c3866f02",
+      "runtimeRowSha256": "e2a24163b031feb239eafdae9236ac51850406e2cad581f804471f92a39109c3"
+    },
+    {
+      "ref": "43:14",
+      "bodyWords": 4,
+      "readPositions": [
+        1,
+        4
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "5e357b87c4c7da25258b407269185238e63d5cf212dd5554458ad367b0c5746c",
+      "expandedRowSha256": "ef48357ac4d8a51deb3fa6c1ffe460101209eec6a23b1c038782f051139b2ae2",
+      "runtimeRowSha256": "411c2afa2902dd8b2b78bcaf78ca629341751ae7f4c568147ef9e2763e427a98"
+    },
+    {
+      "ref": "43:15",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "8676a7309e781a954214ce1b475ee42fa025a12f76e418acf75295c62cf96bc9",
+      "expandedRowSha256": "3bd8181a4bc01f8b57a6dd4ec5acd47321039c478920d202e37fd3df0a972915",
+      "runtimeRowSha256": "c003c925b20203033ebd58f4aee4baffbd83665f86bda1ae73de3e7426957df3"
+    },
+    {
+      "ref": "43:16",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "d665728feb4b3c2413ea0c16add04dd48228049037715a958323a0815a8f78a5",
+      "expandedRowSha256": "69222b9fa1e4e31b3e2606c318da2435ed4595fd716dc3aedfc656b085429c70",
+      "runtimeRowSha256": "ec179330aa567c08792453de661a609e901946417b24ce048b08c32158f4897b"
+    },
+    {
+      "ref": "43:17",
+      "bodyWords": 12,
+      "readPositions": [
+        1,
+        12
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "1765b58cea480dfe35db8c77dc91de1ac76469ab2103515933b467c1e8980831",
+      "expandedRowSha256": "d25a1a467fd022042d0762cf499be217a05e77df49e019e1466337a1c72b9186",
+      "runtimeRowSha256": "db00c93cedc257c1f070f2e21dd171804a3cf8e687008ed3878116575e1a7218"
+    },
+    {
+      "ref": "43:18",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "a1a2731ffcf271b250dcc2b2099390d49d40f06609577f25e728201ba90f6137",
+      "expandedRowSha256": "e0b73f7c91d4cab4ab798fcfb552dcddbb2cca50c637c93a6c7e9842c62cb651",
+      "runtimeRowSha256": "3481c19c5f4e8f23fe1f86b714d7c2fdb01daff902178c30f16c9d821cd5cc1f"
+    },
+    {
+      "ref": "43:19",
+      "bodyWords": 12,
+      "readPositions": [
+        1,
+        12
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "3e9dadf90a74186fc2443f4ebadecfb09855d35087becdd275d1d7e1609d3e46",
+      "expandedRowSha256": "6065c5f075c6c1457d3cacbb00b6d4f714c16f1b2c521d6d7683c912672121de",
+      "runtimeRowSha256": "e0353d7f15430c42092c12dec43250ec3e913d464d1c4be35f01b5f8434f24c4"
+    },
+    {
+      "ref": "43:20",
+      "bodyWords": 15,
+      "readPositions": [
+        1,
+        15
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "8476ae816fc40cfc1b8aee5c2ebe8d8364b566f965d57e65415e08a61c9f9bbc",
+      "expandedRowSha256": "feb4ace73578d9856d12b4a22b5831c9939d2f63f0b3f4d18dbe22192be7ec4f",
+      "runtimeRowSha256": "db87736f9d806239c61ab1d547bf8fe204c7ad38d579d915a79cbb2cd3f0280d"
+    },
+    {
+      "ref": "43:21",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "7e4707a78fa3610c90192b2407d1f44bf163d1cfc62df76ab00b539d91d0db2e",
+      "expandedRowSha256": "4ba86554dc52895262181564fec260e61f78b59d3c13b3e15d0079c275ea81b1",
+      "runtimeRowSha256": "2906d9c9e75e3e521bca62fa67ca1683da1a4d9919be84e727e5404cf129cf7d"
+    },
+    {
+      "ref": "43:22",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "7703c61cb8d69caa6496c66755f1fdd6488efa363ae525590da6b0eee785800e",
+      "expandedRowSha256": "7138da2345c99e822e99b7493d74c73e734db28cd736beed1d4399a669570938",
+      "runtimeRowSha256": "ac594313703b6ea73b7d2498ac26ed69dca31cfe216562d373d041db0bab06c3"
+    },
+    {
+      "ref": "43:23",
+      "bodyWords": 21,
+      "readPositions": [
+        1,
+        21
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "931c98d5b65204dfafc1401d589b926683784960c63ba305573da4aa61d395c6",
+      "expandedRowSha256": "b2603374a8e98e4996d1698b885e425a60eb6c78aa853b3bcb1a374f398ac3b3",
+      "runtimeRowSha256": "2eceafa85a4b64c6f7ca77577e8dbb2c86b7802820368b99cce29de217159a00"
+    },
+    {
+      "ref": "43:24",
+      "bodyWords": 14,
+      "readPositions": [
+        1,
+        14
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "2211460994bb660a9d2c6a4ec1983034298d03eaae7e7959397fdd4bd3cf1ec3",
+      "expandedRowSha256": "c7a1d7ab266934beef709fed447f1d0f24a5b3aa7a4184866ad0a9761cd3acea",
+      "runtimeRowSha256": "18ca76afb32a8fbc44c5128b507e02e3e394de86b03a43c46c76ce3c813527d3"
+    },
+    {
+      "ref": "43:25",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "40f9bfbe0f1243e410466e2cad9920b768f4cb99fcb59b33d76f20a07bb02fa3",
+      "expandedRowSha256": "e28677c768037032183ba57d66f776640dff011b8a3b1f5637349639c9830669",
+      "runtimeRowSha256": "b964da3845d2183547035f444472c2bbc4cbf77b223654fa78eb14ca829fa5be"
+    },
+    {
+      "ref": "43:26",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "4158c929620f8baa24a2fc740e1b7d36dc2405bfdb27c2cd82d67fb3d45ffc98",
+      "expandedRowSha256": "9b046cf0600756a477235bfaa0ae3d35e29c9bf842f4c457abbf59d8f297549a",
+      "runtimeRowSha256": "8333509d3997057e5bdb1a8ff041eb94c585672d7ece76753c1c13ee40db7bb8"
+    },
+    {
+      "ref": "43:27",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "835e757c50669aa8945e04d26ad7d81ae5c5c9a894e8f3a9ea720331917df377",
+      "expandedRowSha256": "a903291f5090f3b85f3cd33103f8ec9d6db9254854aa3d3c06b07d5fdb22c6b2",
+      "runtimeRowSha256": "978b47fc79e9c5c5236cba8dd20ad28faea90dd5f6df94fc3e3f839de85d6387"
+    },
+    {
+      "ref": "43:28",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "8389a6be7e21a5a539f8ea9e8b932c17d62e4aa0e4a6b541dbf957aac73059f9",
+      "expandedRowSha256": "68a4740731b6a779f1c8046c6644741af62a724daebd4f65b3bbb88cc45b7962",
+      "runtimeRowSha256": "f80b40e019d60955ec52057aa982ba2181c093510f3392c18c7fc7d7cf390f08"
+    },
+    {
+      "ref": "43:29",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "3e7cb74113d85166d9c8d24817cac1227eb42ca7aa3acf76531dfd50312aa80b",
+      "expandedRowSha256": "7ce5735471e658b413da29e7d7c56a29e011a7605d9e5fe776eb803aa998cbd8",
+      "runtimeRowSha256": "f16bf034f72a43166ea41c469a43e245bbd6e3b34fbb2a3019229178eb9cdbc4"
+    },
+    {
+      "ref": "43:30",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "b92a0761139f48c908712eac38d290aaf71639beec596cc20168879a9a92f6d3",
+      "expandedRowSha256": "56d42f5d4b4265b7bb1360c869cc1a23c9d7e8ac874fe4ded5de6c260cb384ff",
+      "runtimeRowSha256": "587c0239ea766e6ec4ba5304a2cee7082e4e690b887a70e8d2482d8ad531bf67"
+    },
+    {
+      "ref": "43:31",
+      "bodyWords": 10,
+      "readPositions": [
+        1,
+        10
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "44203b5d8dc548b3b87cbe8a14eccbbb43a157ed983d7b386dcf5640700b77f8",
+      "expandedRowSha256": "142a328573e109b340cb4d829072a8d79f98faa980d92bf7f692e34f7481e3b9",
+      "runtimeRowSha256": "4be52899950c43edd24f34548c7cbfcd1f3cd727d78e7524451b86da706b3258"
+    },
+    {
+      "ref": "43:32",
+      "bodyWords": 25,
+      "readPositions": [
+        1,
+        25
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "001ac2e30592da5e63b2305ce1b4b92f401e7d87107b3b387c51675da0671cc6",
+      "expandedRowSha256": "5831b5a5f9b8e40dfa4ad16a7c39dbb901b1e3eb7c3060946ed2a6154040d9e3",
+      "runtimeRowSha256": "114a12f98d50357a7141be24ffae419de308c03a14361691907632f4c45dc471"
+    },
+    {
+      "ref": "43:33",
+      "bodyWords": 17,
+      "readPositions": [
+        1,
+        17
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "b810553e640da2c83b8561d47255a45da20049e012f73f5147bda47580c856fd",
+      "expandedRowSha256": "3d6d9575c7be86e9a68366920fc7d015a7544282e536f7ef8a126daaebe33051",
+      "runtimeRowSha256": "49375dbffa95f398a92430b03b3d8de486eff546de70941f2d0ff5656da22808"
+    },
+    {
+      "ref": "43:34",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "f23daaaeeb9f4fbccc67d8bb5335c163b4b1d447423877ea8cbfb9bd03c24f2f",
+      "expandedRowSha256": "ac9b97ddfd21c17c991cd91f5b51da99d5c357ff2cd2e290628981d3ec34cc6f",
+      "runtimeRowSha256": "3c109393f810df6b7c64732816d5a1b348ed3c9d5b0ce0b0765ef155a8418976"
+    },
+    {
+      "ref": "43:35",
+      "bodyWords": 12,
+      "readPositions": [
+        1,
+        12
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "e32b2639afd67eee377fb9f24caf77f3acb5b4eb13f06a93f0a63ee066b66bec",
+      "expandedRowSha256": "bdb8f63d4b5c0ce357ee6be1221b04a5d5ec7612715c8daf3358cc510cfcf176",
+      "runtimeRowSha256": "a5550b11b0456bf594f80f2d4d60a1ff1f184b7eb581397427fcfb1d95d99d58"
+    },
+    {
+      "ref": "43:36",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "bfbaabd64a0dfd7d6aaa018d15d005c1327fc979c3f74c2c7d1dda03e892c749",
+      "expandedRowSha256": "bcd11ffb48cfdf1f4fd9e4bfbd3829bc5b105caecf24c5daa97e251ce185fefc",
+      "runtimeRowSha256": "b2c4508c50f69cdab40abdda07b7b82d268616718cef23ed10194530911daf19"
+    },
+    {
+      "ref": "43:37",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "9cefc1633649c911686bc94e78a2a536e38676feaef2acb87dc468c56e9dfdb3",
+      "expandedRowSha256": "0143bf1185a2c424a4714facd555d7e9d4c58951130f7b0f7de7c07d7fb27b91",
+      "runtimeRowSha256": "0a11a2e6815eba47c382cbc8e816fa134e8783b80049b83b30c5d40bcdf1a996"
+    },
+    {
+      "ref": "43:38",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "dc33dbace0c1137448a9c5fd2017d405a3bbf057770e39897330cbcb4038c8f7",
+      "expandedRowSha256": "24a578658381c536f7ea621b8a6dbbbd045d591ece72eb720a5c7fa0058be7ee",
+      "runtimeRowSha256": "a5f64c6ae5b19bd2a04e129a92f857ce327e94773bc569535bd3c686d9ab7853"
+    },
+    {
+      "ref": "43:39",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "7fe1fc61955ca12a53ba900e9c76b95458ee7e86320a84eeb8426ba01f0fe1af",
+      "expandedRowSha256": "a8ad347c726487c5f7904c2e9c335f3bf8a1c00e8352a993f2219a26cbb14525",
+      "runtimeRowSha256": "b5f3f1f823a27f6364dba01e66f8b56b4e2102e1a12d087266efc231d40d3be1"
+    },
+    {
+      "ref": "43:40",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "3e101dc7da51f62ef4497ec43534862aa443c5c4ed060a002ded276c0c3e43c4",
+      "expandedRowSha256": "6b97e399e565873d1dad48c68814f5e2489acb0f285ee6f42d255a996b720994",
+      "runtimeRowSha256": "24b718c9e1b8142403e589b1bf2c95ba18defbb9b0d8ace0062518f1fca4e8e0"
+    },
+    {
+      "ref": "43:41",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "ef6a2c0f440249f340efce34f316a0f6839ba8e0e3b40a38a9edd2eca5adf767",
+      "expandedRowSha256": "f95200ae979923e8bbbe21f6a02a83f7594d84e38788673b8de82ff14fae2cd2",
+      "runtimeRowSha256": "dbb13a5fd6571695cae471ce773f5d69c5168240b0cac01540bdd6eef18dfd9b"
+    },
+    {
+      "ref": "43:42",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "5963795e0f01aa5ecb58096b6de369742d8d31b6b5b6e14693fe69be3b1fb04f",
+      "expandedRowSha256": "be052fb36edf8b5daa86e9e3c4d11736be4c58b4f66bec6acee911774d0edc51",
+      "runtimeRowSha256": "0a4a160e736caef7b9a85c8e2cc0593b557899980fe9ca3f8aa6f5133d1d2a1a"
+    },
+    {
+      "ref": "43:43",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "61182b17b7928bb046cd623821e63155b1f79df17c7560a6f92b802e63c5faf1",
+      "expandedRowSha256": "8e084617d06b8d0bcd5f9fd171d72e1c95959e219d83f0771514797fe7d219ec",
+      "runtimeRowSha256": "3437e7425a7e94b8832cf3ce2c12c721c964e9e5474b55718e9ffe202a916f1f"
+    },
+    {
+      "ref": "43:44",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "874b3440aa8281687799a380d51d82174848abbf4549d5d0d946f638a7c8cce2",
+      "expandedRowSha256": "08dafdaa4c79f642357ee7e1509899e7e791a5f18999cd2cd8c220bbe43360cd",
+      "runtimeRowSha256": "7347446b2bc05aee4c113a027688d4c7e1f664bf95291ef4e7d9eca29df7c67c"
+    },
+    {
+      "ref": "43:45",
+      "bodyWords": 13,
+      "readPositions": [
+        1,
+        13
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "c05393da463080f3747f4a1ae883e4d1f4d1c357b87c34575fa00ba292d73c2a",
+      "expandedRowSha256": "014f034ccac70a59939b29cf591410e5780f186b13f722ddbef37587c1f16e38",
+      "runtimeRowSha256": "0c012a71325652d561e1e3a7e43450b705c14c92b98e5196f7e10c3cd6129dfd"
+    },
+    {
+      "ref": "43:46",
+      "bodyWords": 12,
+      "readPositions": [
+        1,
+        12
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "6afd9c90086f02aa8a5daa472ee7a970fe4cab356c234c65778c4d04b65aa8d5",
+      "expandedRowSha256": "af8de42935d6fab2f0c4a2496a7245cddc4a0a6d0e825feddd3e9b6162e82377",
+      "runtimeRowSha256": "6bb6e8ad8b4390baf832730afb596e26574604a6d35b52ad4e68e4f648d7d761"
+    },
+    {
+      "ref": "43:47",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "06ffb7d89c353fe3c78d6c7a84e53aab8e1462d9c493816df836962204c68e3f",
+      "expandedRowSha256": "b33a4de2369f54a71ff43f2a9a7057de282716f177fe50e7b43fe17de19b4caf",
+      "runtimeRowSha256": "4bc040d39d935084e65a1075f9c1819f72867804d06f5ab1ddb28f101e3b7641"
+    },
+    {
+      "ref": "43:48",
+      "bodyWords": 13,
+      "readPositions": [
+        1,
+        13
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "e586e1b971ec6a24fbda50c428cccfa88a1e13ed5d123d8502a239aa22900add",
+      "expandedRowSha256": "d735766b99d2fcc6e36d1c41b98e079029d474d469ed69244ee4ba791d562c73",
+      "runtimeRowSha256": "388a3e70a69d503b303740be41ab53a8949e07b3af50a45c5711ada9db1097e7"
+    },
+    {
+      "ref": "43:49",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "87130e940e4fae657f0742e80cd7850699298c556f1ea6451e9a1f1b1e86fa2b",
+      "expandedRowSha256": "9f317a5a9847ad2452419515f09623900b3f40b0f6a30ef41ca4b2bc6bb192f4",
+      "runtimeRowSha256": "87bace8487c3634cbcd41a74fe32b4d01d36a74884fce1f18fab4565d2197490"
+    },
+    {
+      "ref": "43:50",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "80a28c739042e200da89d416c631aa67119f07fcd8435589ade5df31201bc761",
+      "expandedRowSha256": "5c14898d840e6c8a5c9b2f8a4ab05d98c1db9ffb23d64112b0fdbb6528880ebd",
+      "runtimeRowSha256": "312156462713ce3940d51332b362f370472eefca7a776ba7779369e7ae9fe1e5"
+    },
+    {
+      "ref": "43:51",
+      "bodyWords": 17,
+      "readPositions": [
+        1,
+        17
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "daeba053079e944b39faf5383b05256a828a9154c6c30d19b3835a197aea6d34",
+      "expandedRowSha256": "af538e0a2cd3a7550124ef9a1f7bd645d89572796a519817ef2155e4d2a0ae12",
+      "runtimeRowSha256": "56bb2d9bb57b755849219f0112d3698bb3f5e8effb5c40411b80b7ccba2f3cdf"
+    },
+    {
+      "ref": "43:52",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "0f2168e31806d275a3a2554dedb9ab7a1b767bb2dad6eec4eb5f11a21fbc6db4",
+      "expandedRowSha256": "6951ac83a587cc52174f12238f667f51ba4f5c9a075a5001be7c252db09b0522",
+      "runtimeRowSha256": "bebf43e18b5ee25788baf9386eba53fdf689d91e628fde165b0267eb6c23d35b"
+    },
+    {
+      "ref": "43:53",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "d370036142cfae0cbfeed8cf079098414cd427f6fc90dcdef141f9155448716c",
+      "expandedRowSha256": "a8ae3818ceccfe2d92bd1148391073017d59a231707c2d141a5769f7f2af38b9",
+      "runtimeRowSha256": "e9fe84c4f848073ea81e1f15abfb6e046164e0b52779b23627808c8f1c71360e"
+    },
+    {
+      "ref": "43:54",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "d51e276e8d228b567ebab678cc05acb4c4ddac7f52ac3ffb7706ab404597a7d6",
+      "expandedRowSha256": "f831250d39ce2e885e4f582f87a6db0ec88012274ce60d61168e8c06deb28d18",
+      "runtimeRowSha256": "626178f009d89e2888cec8808db0b55b38a43e52c5ec1fd5ddb35ef9c4ae5a28"
+    },
+    {
+      "ref": "43:55",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "e8d05bd51017eaeef48039934bdff32fca8b14532485be2553223304f82ebef0",
+      "expandedRowSha256": "1a7e8ce5e9fdc174afcb804c84f6a84c3f061abffa0c041af7399271c383ca00",
+      "runtimeRowSha256": "99e1952553828c44080fd618adc181e591c23077fbfae110d968c50114aeec88"
+    },
+    {
+      "ref": "43:56",
+      "bodyWords": 4,
+      "readPositions": [
+        1,
+        4
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "da78fb9618504203bcbd3e3901098c24494d3ec2d6f82f7f475c87548ff4404c",
+      "expandedRowSha256": "776d93dca094cffa5a962f15c820cb757165b072fa1276822ea978f76d813275",
+      "runtimeRowSha256": "f36f6aee8a0c51b9f2a8bebccfb8cb1102c6c15ee128b8f3ec2d37aac3c29469"
+    },
+    {
+      "ref": "43:57",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "d77fc554666940884baeb7d01bad7ffaa0faf242efe588e94e5850212bcc1eec",
+      "expandedRowSha256": "aa3dba5c37e166c71789271c2a45f1f106c5042544f653336aa6b1998684d8bb",
+      "runtimeRowSha256": "b24215443594ccb1eded062eb6fbe3cb207aaac2430f0053a81ce9a2ff53652e"
+    },
+    {
+      "ref": "43:58",
+      "bodyWords": 14,
+      "readPositions": [
+        1,
+        14
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "455eb4d7317ef3712f1e03099ce4b67e91a4c15eab3a6e86d8b298f1946961d4",
+      "expandedRowSha256": "e7f596d2d34a7c4ef324368fdf1c138f1bff143210dd79004ca39d8ebb4cebef",
+      "runtimeRowSha256": "cb70a3d3dd52d432fb946efe096103f50df03ca8b07c98afb7f1858b16a0d137"
+    },
+    {
+      "ref": "43:59",
+      "bodyWords": 10,
+      "readPositions": [
+        1,
+        10
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "fabbddc61aeb883cb6cab59793308b548cc54d75ece06ec92d259583e2f9664f",
+      "expandedRowSha256": "ca6215c81787d7430c4a340e1429585213e6518093cd94fb06b0611fbac3d1e9",
+      "runtimeRowSha256": "f3b16b6139d9af30d9a5f4b7e78b583e905fe38df5e2f1aa458518b8a473ecc5"
+    },
+    {
+      "ref": "43:60",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "b09dd23737c8d12b1ef155617e94f375158b8af68cbdb8402f060c0a9b1c878e",
+      "expandedRowSha256": "c494c9660860902f3b64eac59697fd5c36bda2862139953abb76e99f8e1a9e83",
+      "runtimeRowSha256": "14928e99130150d27084486044dc1e11e14d24e4efb62deaaef11f6ec98a0830"
+    },
+    {
+      "ref": "43:61",
+      "bodyWords": 10,
+      "readPositions": [
+        1,
+        10
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "dcdad5a30a1872d9becada7a771daecc8cd324ef41277f45eef0501d6d46fdb0",
+      "expandedRowSha256": "c86d309458f7d61a0909740bab4fc840140b6064b44022b0c35c443e3014db8f",
+      "runtimeRowSha256": "f3787314fea0777edc3c82ce44b6c91fe4c584a2dd0bff59317a39e9a2632861"
+    },
+    {
+      "ref": "43:62",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "921720f80f543a04c68261c7cfe5366f18c1bde06937b2850a33164a147e0961",
+      "expandedRowSha256": "a1239651969c9b8c409861a4a13d3160fa8e0963ae70efe882599345706d2bb5",
+      "runtimeRowSha256": "fb954a737944f690a2d0bb52eec7fda333ad6c15f2573d60e91ed6a207eeecb8"
+    },
+    {
+      "ref": "43:63",
+      "bodyWords": 17,
+      "readPositions": [
+        1,
+        17
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "aabf81ff3a7f62fcf21edd4e74e1efbba9c4c69446b391236ac7096c587010f0",
+      "expandedRowSha256": "54cb6aecfb736f3be9770b1b207610647adfd1b6a43da61e1b6225aef870e29a",
+      "runtimeRowSha256": "b377ec13a67dae7a32d19ea07e65ac066456accc33d50ddd8062f8cb753f7180"
+    },
+    {
+      "ref": "43:64",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "4635cf6850b341a1eb05916a080139f409320ab793922fd7470ef7921a1d792d",
+      "expandedRowSha256": "2c7580d8c1e3eea07f4f03b3449926898a58b14fab00fd8f09bafe98e4749d72",
+      "runtimeRowSha256": "2eca0b7ee77500609bbc64162913da0b185f1e22897399c90193c223bf6e9ff5"
+    },
+    {
+      "ref": "43:65",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "c4bf45ad097d033857ff7f2e69526d0d7dbedd1c843eeef7b65b2731bede50a1",
+      "expandedRowSha256": "9ef796084f7fc0b0ec2fe76a148c2fdd335f591f278a816b317648865f982f40",
+      "runtimeRowSha256": "ca28481881f5f579e840dd9265b37c1aedcc5a21662f1cb91a4e3abff6c57650"
+    },
+    {
+      "ref": "43:66",
+      "bodyWords": 10,
+      "readPositions": [
+        1,
+        10
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "c834abd54f8493f59d1172a169d6ece26b557e176a9fbd4a70fe95b823efb960",
+      "expandedRowSha256": "402ff012017163407622e53eb5f36c34751d6802d8556f0702f4e223fdf511af",
+      "runtimeRowSha256": "5f9f91670eca0b2f40695f7289e497f65bae9a8808f5f417cc3c107d9a2decb1"
+    },
+    {
+      "ref": "43:67",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "127291605d5d5323f6055e4128f88bacd895558d414f26356a6a7a64f5d18885",
+      "expandedRowSha256": "1476cc402b719845e0677a90af22d585992820b900b07c778cbbe49e9bc8a8ac",
+      "runtimeRowSha256": "b0036b2d6394f1db099dc4f9dc30583e0bcd980ce3bef23f8e9232aae741400a"
+    },
+    {
+      "ref": "43:68",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "284839fda2f362e41412fe00ce6e9160cb95570aadb420a992c1718221849d35",
+      "expandedRowSha256": "6cedea03258746f03bac8cda4b5b98c96110d0cca9924c1f522d8e2972b4edd3",
+      "runtimeRowSha256": "c39f075dfe15159712fea5b55f9d45ae7790b494727eadad9aa0485961449676"
+    },
+    {
+      "ref": "43:69",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "158fa8464b816dac8b59d983b4c6cbaf2502b7eade49b5f943029cafef1757f1",
+      "expandedRowSha256": "fd57cbb4d63b04adb1590a04ce6967fbf2133ee508892e0f4cdb74bae9cd54d9",
+      "runtimeRowSha256": "5aad5cda8bbe78632f01abd2b14788654e326e39d3a188b070baeac7ddc6c09f"
+    },
+    {
+      "ref": "43:70",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "8b63bdfcc3adbcc2b0b40e57d93abb272416efb0e85c4e560c15306c1425123c",
+      "expandedRowSha256": "96458a8d980b7269c7b6073b19da9f67150a6afad27e1a540d0c99a44d412ce3",
+      "runtimeRowSha256": "e6767d03dffc1807cd94ab692845cdc1710545069370c984d00189d0967c8c3e"
+    },
+    {
+      "ref": "43:71",
+      "bodyWords": 15,
+      "readPositions": [
+        1,
+        15
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "2cb7342f439517e703b3095d7b35208dd08c4a2c56764ae70da478a4fb4ab930",
+      "expandedRowSha256": "f4cbbcda7b584ff6a2e3b99bfb5e279ef9b4ffc067dd9e46e83fe52910ed3049",
+      "runtimeRowSha256": "5bf75be1c998014bd20c364820f7d58d5c607c271496c5d2c9ba050032f34c22"
+    },
+    {
+      "ref": "43:72",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "a61b918a42aa7687a22da8e3ed1c925fb1f414d375f5e4cdb2542ff05e5c1943",
+      "expandedRowSha256": "bbafcdc75147719ff870d02454b483b319e2f775a473ce21c3a53c6d489c5ba4",
+      "runtimeRowSha256": "965fc9452876c82e3e0324186e487cc3e132c9f3dc56a22090f5daacb5c44b3d"
+    },
+    {
+      "ref": "43:73",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "e3db2f0dbcc119110ba692979faea2b55f9663ec7de7d7dc8bf82fcb017bb803",
+      "expandedRowSha256": "c87cc5d31ff77e910182601550a2d807afb3d4cb1df1df12548358e41e11a935",
+      "runtimeRowSha256": "ca6931c1891bb110c1b8194744bf6f56023f1062f811c7dd97ffef747d67c058"
+    },
+    {
+      "ref": "43:74",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "46d843f3777f4e6f647eecf5104cfe28212ebc6bba649707f0d2aa86dea79d41",
+      "expandedRowSha256": "fea95e385e1352bede987230efea537984ada155f58d494105d37ffedb2419b3",
+      "runtimeRowSha256": "124872b119a559fae943dedbeb8b29031323a5d387c4c017582520fef62c1ea5"
+    },
+    {
+      "ref": "43:75",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "d8527cd522b04712c5591772efcae76ee43238455fea2a8f35f6c7c4e7622e20",
+      "expandedRowSha256": "3b90bbed184561770d5759ec4ddc8e6378ccbef7593c68e1ceb6c3616ce8f1b2",
+      "runtimeRowSha256": "44e75684936bea5fdfce24bbc7c65eb4851e1afa4f653afa929889446be6c267"
+    },
+    {
+      "ref": "43:76",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "c882dd6992ecfef048894f7a1f8f1b58097f9d6fde7202c0e25e03993b8a098a",
+      "expandedRowSha256": "4fa79c46cfe80c2b33dd57b0ef60f470b98132f8c1902c78a2784f3306c29975",
+      "runtimeRowSha256": "c508f6064a54fd33797cb2c1209f49a0cb54d816473b70f4c2bd421542277472"
+    },
+    {
+      "ref": "43:77",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "b5ae14560552bfb864b31127b66a49a78605d8269774b76d9213c93369e18a81",
+      "expandedRowSha256": "e6aa5048bb47b66fcda2c0947874bc1e2fc2181f5544b610b61e8406e034a61c",
+      "runtimeRowSha256": "53cbc2efb72af9e72b9025d0809f6aea59df68f030875a0f700165f1505d2e0c"
+    },
+    {
+      "ref": "43:78",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "1f407f6ea49a419844dfb5ae94cade299016f4b4378e18d75af63bd410d2c6af",
+      "expandedRowSha256": "6b2948ae1ed2c24a4b5f111878ae0d70ff877eabae5320e40b7003877d4a5aae",
+      "runtimeRowSha256": "fb332c7775aabb778bcd5201060a81e86595f004efa0a3662bcc0ceaf4e3569d"
+    },
+    {
+      "ref": "43:79",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "15dadb67b6964fc34e703a43de7eef652533959a588dd0f7e5f925bd51b025f1",
+      "expandedRowSha256": "590f2bc29c0aa1b4c51b25a981fb5154fac3dd3e551873d18fa40970be037294",
+      "runtimeRowSha256": "7cf48be3b8403d39cfc0360c18eed4eba765dcfd00a0f231927c26584045fe7e"
+    },
+    {
+      "ref": "43:80",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "5064405b0bf6629d96e40012e4c4455441da944b94a8ee18e7cd9ba7c3655db4",
+      "expandedRowSha256": "27446b9a5ecec54a8be136d712290277f93d7458e47b32cc0d898a53c1a4b89b",
+      "runtimeRowSha256": "238dcec47f75404a931167abde3723776e6f3206fa633dbcd25dd916141671e8"
+    },
+    {
+      "ref": "43:81",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "65d53e342739df84b9661723a17b25e34de9d82b74d5ab3de6056f2459fcf998",
+      "expandedRowSha256": "5b97d5738596f6ca7edd169d5c3d98e891269ff02ffc754c801c5e0a6220f08b",
+      "runtimeRowSha256": "bed47dffcea97fb21b5c2c2087dd1cb9b57efb61b50b2e5df85a079372ba5629"
+    },
+    {
+      "ref": "43:82",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "90c4153def04609286c0a5b3548e99ecfcb4658efeab989d7ce2916720473157",
+      "expandedRowSha256": "62b28c4f800f26f8e3b712e6551b1e813356e9d9f2df0bc08182971efa0e4e8e",
+      "runtimeRowSha256": "b95b341b52de113cdff0c0786f32dba79f6242eb657ad5f47f0a8695ae0512f3"
+    },
+    {
+      "ref": "43:83",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "6fadc65a75eba7ffbb35fd3c099965e2985a73053c8d6276bb1c17b3e6ad9660",
+      "expandedRowSha256": "1fd311b9b3495c82bd120b2c43da16af4540354b8b30f53adf453882655ad217",
+      "runtimeRowSha256": "3239019cadb2d672a72bad487a948095071f18e718f8ad4f39eb63de1c7dde7b"
+    },
+    {
+      "ref": "43:84",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "991d2f80b2c52ceae8845543a39f931ec9f9496c69714befdfd06b040ef2083c",
+      "expandedRowSha256": "34659e2ef119deb60968362609ee7275dd58f3e4607ddb22e47a36732f0c6cc8",
+      "runtimeRowSha256": "d74f5f4388bb3770f6ec09b74e30ddc16d144e3f2677a22d6f68cd1c93184e00"
+    },
+    {
+      "ref": "43:85",
+      "bodyWords": 13,
+      "readPositions": [
+        1,
+        13
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "b82e9405471ca22cbe394d60b2c62c28a1356f90cca69529c1f1820cb4a388ff",
+      "expandedRowSha256": "c7f92760f5e99bedf5e0f7de6c1b45815386976e738ca984c9b88223662512a3",
+      "runtimeRowSha256": "a956d7c195f7131fd2ebcf0030da4ee470afa22a3d800f14296503d1184feb9d"
+    },
+    {
+      "ref": "43:86",
+      "bodyWords": 13,
+      "readPositions": [
+        1,
+        13
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "a82a31797b7d338b6c1d604d7c8370e9ed0a0357f38166d3ab638d684e6969d7",
+      "expandedRowSha256": "69f5507c468ee7342aece99858cb6569790fd716cc8b3b3c86856fec462c3712",
+      "runtimeRowSha256": "809efb0515e6ac3c517be899f34b647e1cf90e83c2064b41a998b805acaa9d82"
+    },
+    {
+      "ref": "43:87",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "1e7db70355cd961e1f87dee588317bbedf528a041023b1b33d7c9041b2c9d5ac",
+      "expandedRowSha256": "a46b00d149023cbdae858043f109f30fcfcef723c0d6ae1e2229d3cd8897c1d9",
+      "runtimeRowSha256": "dec53c7d243baed98ef6be11ac0e900b974ef1c16c5b45121cea621ee1c56f29"
+    },
+    {
+      "ref": "43:88",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "667115c217ab5d52144d0131421d0e77a542ccfdaf64210253fa41026ef3ab35",
+      "expandedRowSha256": "933a7fca02ad723ce23b3104aa1f7e899f2d7b1a6014578ed6d5605d49e83f21",
+      "runtimeRowSha256": "8ad38092b21aa5469e46f836309719dfec93f65f95c74bf20e7987e5df82a426"
+    },
+    {
+      "ref": "43:89",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "c369fde9318a3d905be4c8cc5818351872b4fd9417b1d514ce260d3c9b671750",
+      "expandedRowSha256": "5c1e3283c0b599c4a7bcda8032dd9e6f4f9fd03a3b8f34cf0b992c9ca1be1d48",
+      "runtimeRowSha256": "6c230b92d054ff781de9da30d26839407fd05ee80fe51a7d1fd01de59f9ab3ac"
+    },
+    {
+      "ref": "44:1",
+      "bodyWords": 1,
+      "readPositions": [
+        1,
+        1
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "1b6a014f29ea1d32ac55cbbba46c7f0d5c264905cc277a62265bde9fd975729c",
+      "expandedRowSha256": "3d8619014c169a25d6dcfd20973ca9ab4c25be4e6e98159792206649cf65aaa6",
+      "runtimeRowSha256": "7fb7f8e6570dc1e9a0e7319a80bcda6b26ba4638d40ca7a1e6573834a26f3fe8"
+    },
+    {
+      "ref": "44:2",
+      "bodyWords": 2,
+      "readPositions": [
+        1,
+        2
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "62aa04dc0238b55be44430f4681bdeb18c3f5a937f1c10c22fb9b7ed0fd48742",
+      "expandedRowSha256": "0b2aaa08a21258b6b75b5bc9a3fc756f2b0822ed5de11a7f6a9357b5e4861c80",
+      "runtimeRowSha256": "f195707ebafaf8571c21fdfabfdb7d52f24062c6aedf62995c47255273f17675"
+    },
+    {
+      "ref": "44:3",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "341fe49918f9ab108a4871310eb03482b271de2fe091bb908ffd4e6e3da4b266",
+      "expandedRowSha256": "285ccce30307071ecc6661c959ce30a8916d18a66a135d154e1a1c77b04914e8",
+      "runtimeRowSha256": "38fc5976088c13531cd3b1c0f1a2190712fd3e4ef436e042ad74898debde99a8"
+    },
+    {
+      "ref": "44:4",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "6be0e09d07f79c9d765e29d133bd0937237a4ab1f13e92aeb42c387ea4cefd39",
+      "expandedRowSha256": "ce35bb5c5f92f0925d7ced91209fdb2b3473257581d5281bae0fd009c45f651c",
+      "runtimeRowSha256": "97732678212e015075d8ca9f9ed60e4496b6fac5b1d370e2df705b1081f0b8bf"
+    },
+    {
+      "ref": "44:5",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "2fa989b18e73ebdacc6339046378ac90cac24bc75c4e8dbd5b4f0d02e4ec4c32",
+      "expandedRowSha256": "7cb631e5dee2dbb4bca0112c6135fcaad66d99a191768181bb69a0b8443008bd",
+      "runtimeRowSha256": "4bde8650f6d5cff63f32e274e869e57bd70cc5d47bbc62662bea1044002ce65d"
+    },
+    {
+      "ref": "44:6",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "d12185c90388b465b1248236f7cc1d6cabc5d0c2f02200634f2c7b719213ea3f",
+      "expandedRowSha256": "ad74580c0dbddf3508ceaa6c4e7d41d563582e35913d3561071bcb8b8444e313",
+      "runtimeRowSha256": "cb02e299cd16ec4cbd90b39c09d44d1c11e3118f1946535d421dc0dc77030d0c"
+    },
+    {
+      "ref": "44:7",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "642daedfc9319b7f15dabeb78a9b811f94892b834c5e7db0b2551be31bbe9fcf",
+      "expandedRowSha256": "e5ea628d5768007f2bc4eacde34eb43fc70e667642a32b06b89cff1f293e89b2",
+      "runtimeRowSha256": "baef0a87e2173fe0af926bf8d5884f322ff131b998b73d0e4f90ec24980dd94a"
+    },
+    {
+      "ref": "44:8",
+      "bodyWords": 10,
+      "readPositions": [
+        1,
+        10
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "c52b1075f969cf6fc862f6ab4e272362672fecae19175cfb3497cbafd9409242",
+      "expandedRowSha256": "46b7041d9a2a81e33edf4902988a93be94f4408624de3cd436b2238565215dd8",
+      "runtimeRowSha256": "84cca1a79cdbb5c974185dfee50fa9dba2fb765381705cdb46bf0179818e95c4"
+    },
+    {
+      "ref": "44:9",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "3aea8b7102dbe55117e1b86b51b9793099ea351b9a980fac855e7713a932fd2e",
+      "expandedRowSha256": "4a3816dba1bb529c3771994ad8cb5e4f36104353a501b712cb5c8d707350d36d",
+      "runtimeRowSha256": "ef32490b59cf8850675e02851a7a7c6ac27e79819fd4b43e6c684bfbf6af5440"
+    },
+    {
+      "ref": "44:10",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "866f72f2fcfa986884d469a13531b160badffe4d0bc4c5b85c51e6b8cc2cd603",
+      "expandedRowSha256": "b00eef65dfa90283060e078c0779790e414cdbe64f20a94a1785d8ac119b71cf",
+      "runtimeRowSha256": "0716e8d4d4d6130c597b1cdda138825bdf36b457c003ff7ef365e3ba521a0b32"
+    },
+    {
+      "ref": "44:11",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "73676659d99bcc246ed960f79bfe3e11250068921adbc3b51579565714cab39d",
+      "expandedRowSha256": "b4810e861f38981f2c2f0f279b9f1f803dc611be5cf277760dcc105df4c8cde4",
+      "runtimeRowSha256": "9efac0c99cde91cfce6a1102dafdc0e6abed66858b0c64b4270a62096819c766"
+    },
+    {
+      "ref": "44:12",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "731aa4690f5258de4d4697b16e30a884f6824a65adc841192c1ed27c13044cc0",
+      "expandedRowSha256": "78e52e5ff26bf8759979bae4339c915c37b80cfeca564e1bf887891a61adb428",
+      "runtimeRowSha256": "79c693931ba6044742bf66fc776633290373c7b7768695a51a5c80bf3649c43d"
+    },
+    {
+      "ref": "44:13",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "9c3769db7f6fba79691faa2cc1d7c650a9fa1a2d66c18526b9f910f48ff4bf8c",
+      "expandedRowSha256": "b0e8d1ce47aca9b1f717c0eeb9fb2e92848f73af3aebd72989fab0ac0f120c9b",
+      "runtimeRowSha256": "981ce7cfd4d2a87ddbda7b9ccf482d4beefcb59b1428df9a2f090331bf20048a"
+    },
+    {
+      "ref": "44:14",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "4aa1f73287cde8716a648a3879b637fba2235f0cdfc8c1f9aa3e21568658e8a2",
+      "expandedRowSha256": "9af35402c6121e17242184f436d90189e3f91d425ef70a222e4736901264eb20",
+      "runtimeRowSha256": "c43739439fda67ff5f4c2af8a8394e3ef0e96cae31398c77c19e537e46fcc0f4"
+    },
+    {
+      "ref": "44:15",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "f19d38e10928d369775a20005dc23d23fabe11e9aaca6962147d98dd40c50882",
+      "expandedRowSha256": "e07845b10ea06bc88b24bec06f29436083b188fab71b17b28c62715ac1754e17",
+      "runtimeRowSha256": "a0827d2de5a4072904d20c490eaf6a59b7e89381288c74de8c29dd8eae70b4ff"
+    },
+    {
+      "ref": "44:16",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "b6c7e692bc3378d2e7abcf0267c07a4cf9d7a65e2b957f0684217df2473131ec",
+      "expandedRowSha256": "d9e1c9cd196fc6a0f7d255d5aaedb72d9d805d584856674e97a2970dfabe5db1",
+      "runtimeRowSha256": "f7eee9e6bc388787d88c5901abd1279768af5f0a4cab85d82c1a2d565e1c4132"
+    },
+    {
+      "ref": "44:17",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "f650b51af0c7bfdd014118197ca74b96fbe7918bf2886d203777b2924727e9d4",
+      "expandedRowSha256": "2716c11a28ad2008197f1d5417e1ac91d13b4201edfb180dd96c38c7ac80e8c1",
+      "runtimeRowSha256": "f889e626607aad2e10b83448783ea815f2140d83a70d8f938bfa1b02fb01b5f0"
+    },
+    {
+      "ref": "44:18",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "ba7f3c6daf7f1bd68a097b23da2f1d72dc1be7f9a83833ee98857e0d5b81fa4b",
+      "expandedRowSha256": "6c7879c8572ba9a2532a88a120d40ef9b08274471dfe087b390f5e88de2aed1c",
+      "runtimeRowSha256": "d93cdda2a3131128991e008358ae717c6defc67d4853e4c00fe472894bff9e94"
+    },
+    {
+      "ref": "44:19",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "9522d6769446791c2e0a02d7ae73e48cfd2193a9b0b4ec95c93df3d8e8b716e7",
+      "expandedRowSha256": "b37835e48b7384d2925277de1f60910b94e95a748003796d383a71c3739dac30",
+      "runtimeRowSha256": "dfc1451bc247e341619528025bcf7523482c689a81406631d9a87d082f643d66"
+    },
+    {
+      "ref": "44:20",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "b6305918eab10bd447590ceef7871f94fe3063d2e431bda251fb18f76a797235",
+      "expandedRowSha256": "7f6fcd4e4ce332a65c9e8c4117e096a2f4bd9b6a86ee0d92410e598906069d38",
+      "runtimeRowSha256": "440644d1cf0a72f15e7ecdc43146ce9b91c4ad51d6a3c62a59390bf64880420e"
+    },
+    {
+      "ref": "44:21",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "7780662782cf7e73256260ec1e9fbd4e3b59d176ebcc20f9d0c1b8c5feb939c1",
+      "expandedRowSha256": "2a818288c11c41f98df4fcfdc01e554102075735da82b5be3b1fcefe30428acb",
+      "runtimeRowSha256": "bd21c13a4baa7c45c84872cef1b04c647944889965c5e5e17637411b62f95af9"
+    },
+    {
+      "ref": "44:22",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "66b4cea2a81c4ee998bfa3a8c4e4b20b3a45fc453933ce8be04be8f6ec6d8496",
+      "expandedRowSha256": "9215c9b8879886e773a4f50b280428b101856d205779496cb1bfdfd2277e04d8",
+      "runtimeRowSha256": "26212ea9ac0e455494e6f40f18f3a9dfb0f7b2d486c637f604c95289c55b895a"
+    },
+    {
+      "ref": "44:23",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "14709d5ea7b6da1fed0a5fa3d5ffc5fd20027f3449d95e5f3b76e256c60c7ca8",
+      "expandedRowSha256": "c3f93782100070f26f10a38ac53b92224fb7dbdf5096d68c9b2b2fec67361449",
+      "runtimeRowSha256": "8254f7aaf102f8e3df42f03fe66de6049f368dce73a676f7bdb601bb7cb8c88a"
+    },
+    {
+      "ref": "44:24",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "17db51961f203fbcdf9c003e2a47720b038c887ed310abb81b727710b616f74d",
+      "expandedRowSha256": "66935391e848b57d91d15f492ef21a4e43a4ea2ea6db7595e2073b2ede531e9f",
+      "runtimeRowSha256": "597ad78e262428cd62e08209416ea7a72e1c578d09cd8f5686ad101eef31810a"
+    },
+    {
+      "ref": "44:25",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "886030a30d210a8087d73516df5ba673dc881b3237bda6d1c1a2b25198cb7bab",
+      "expandedRowSha256": "abea244fcf788b67ea6c99cf742830bfb3524d9ce1ff30b73bacf5742b5d8a5f",
+      "runtimeRowSha256": "97e050f85010f86d7b484999f293a8abfc6e9a50563d18ef9e9ca13f0737e9ca"
+    },
+    {
+      "ref": "44:26",
+      "bodyWords": 3,
+      "readPositions": [
+        1,
+        3
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "0cfd3e383e6f07751d4cd5b4a9003006e41307e57ceab13fae1767a8e404b7ee",
+      "expandedRowSha256": "c4e33fcfafdae6ac58a97bc8acafe1128213b5037ad36c03e012e1acecb550b4",
+      "runtimeRowSha256": "3e0309d8d2535425d0bb6a775d4709dab0dd4c8ef5762bab86ac2d08e4492b7c"
+    },
+    {
+      "ref": "44:27",
+      "bodyWords": 4,
+      "readPositions": [
+        1,
+        4
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "4612b351bbe9d159de5fb390526f964e981a46eb3de48fabf440dd8b681ab349",
+      "expandedRowSha256": "59980096ba41399ed8fae96fc3e7b5e757a6d66d4e0c9c5492133b6c7a73bf53",
+      "runtimeRowSha256": "2db992465b0af6f063ea822b29dd89217e2c62b83ef5106bcb78cf680b99edfa"
+    },
+    {
+      "ref": "44:28",
+      "bodyWords": 4,
+      "readPositions": [
+        1,
+        4
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "5dbeae122950a9c6d0be6f64933ee4683db3376abc075501d4b2fd771982a602",
+      "expandedRowSha256": "9a07b1013632d6833d386723a031ad984c4ffe7eb374991844c0c81e6b6183dc",
+      "runtimeRowSha256": "41f46a7a0466ac69278f885ba89b8e3ebfb72ddd1f77d93596ae1b11e74e6189"
+    },
+    {
+      "ref": "44:29",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "86334cd619c475c5ca06013a3a2dade8166fbd67562d64075381ddad61c828db",
+      "expandedRowSha256": "8c653486d2397b58553753bb4af18707a60c62b1609371d959760d14932159d8",
+      "runtimeRowSha256": "2f1cbe8a99ebd1f9ec69ba748629ba6c9c660d9bdf992cc7a18ecd82291e6951"
+    },
+    {
+      "ref": "44:30",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "e05b602e56f9e0e0b75ef6ede481080783d835a03797be96702eadd7c1caae32",
+      "expandedRowSha256": "14f9af8cdce7ef1ecae048a1fea2f933303af4f76b2dcf7bfbf34eef48cf6ee9",
+      "runtimeRowSha256": "bc2c7e15c787ace54ebbd96bc0402d5c26fa044760a220ec3d444237aae83956"
+    },
+    {
+      "ref": "44:31",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "9c3b70c6a632b9ccdc56cdcfdcb19db4847d13d08fcc3e1809c68be42ebb8e82",
+      "expandedRowSha256": "0749b9521c087e3585a0d12490763e61e0b0cd72852c8d8b0d446df8ed642e6f",
+      "runtimeRowSha256": "38a73184e7e4122d766c8adc3d8b47405488f160eab2682736b57530805fe6d5"
+    },
+    {
+      "ref": "44:32",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "50eb6bbf9dba3d0ba388a2a3954bd02e41d43c29f6ee1876217cf63d99dd1fc5",
+      "expandedRowSha256": "dab1f25d808348ea4a911120b4eb003a2ca92cfe0ef3511da1114e63c24c3a21",
+      "runtimeRowSha256": "a37985c9ee7811b42bb99b4bb7a00f12dc63df6df84fc516c67520b89cece4c1"
+    },
+    {
+      "ref": "44:33",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "21aefb0da45c8edd9807737feef9d260279e1ad90c1fa265c3a82c441b09b917",
+      "expandedRowSha256": "adb2f1e0763a59edb6c118d3957eceeb15dc834eb9ee445a969ea98652395a3f",
+      "runtimeRowSha256": "4c240e66907122adea3583820fcf9e6936fab39c2eec77232fca584a8bed14b4"
+    },
+    {
+      "ref": "44:34",
+      "bodyWords": 3,
+      "readPositions": [
+        1,
+        3
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "39f7a6aa8276fcbc07906fdf3e8c76284778afbf01b0e56a76b32c7d8d9518f0",
+      "expandedRowSha256": "8f987ab676597c5b054052afcc080cca1a7c562f3fc5d93b9ccae24e3283e45a",
+      "runtimeRowSha256": "05a86c7f646caf54962d9ac3a047c3c4a9e351ef2c3b296ae1eb9c6dbcccb92d"
+    },
+    {
+      "ref": "44:35",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "0377d4f3a01803befec4195dadc1e23b257363b2a59b4ea83437e9d2c514f477",
+      "expandedRowSha256": "c73e70c9379b001b34d5b6e096bc450fb545b97cac86475b8d4cd7702a122a3d",
+      "runtimeRowSha256": "72657312e3bc474b957dc1ac8d99e75a897c1ba1aa0d16ca03a405f31c53d32c"
+    },
+    {
+      "ref": "44:36",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "286dc46fd06ab2d6920551b275408da16d7ad1eb3ac738d3b6249c4db1befcdc",
+      "expandedRowSha256": "e52d58c2339b108456f6a6f221bfe8f1aad6aeeedb0fab2857dcffb57f3b629f",
+      "runtimeRowSha256": "0bee43312d1d1691c0dc0214b6ac3f3f732692aa05a6cc32c6d68c1c147ebd66"
+    },
+    {
+      "ref": "44:37",
+      "bodyWords": 12,
+      "readPositions": [
+        1,
+        12
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "08f6344e9d61dc8ab105902aabafb7921fb4fcdb69a4cc33e1a2cef7d8e3c8ee",
+      "expandedRowSha256": "877964f66b5e8d80796fd481f7c05e50f9925f8a26e776aceaef11efbdc95042",
+      "runtimeRowSha256": "36bf3b98f7703ec561039d54c6ed9145a1677afc34ee3d1b1fb98e2990587900"
+    },
+    {
+      "ref": "44:38",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "b361f0b8de8deadd64212499722910a00614235a861953a4229b51e1ca396a7a",
+      "expandedRowSha256": "a61ce69c0e4b73589113b00c187b0096f003ba5bdc8edbb5dbe626331c290f57",
+      "runtimeRowSha256": "85f5b248b15375d2aa317b02aabcb48677caee9512d6375a3bbba6c7673cb364"
+    },
+    {
+      "ref": "44:39",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "4a33f0aec63b1115879fea5b7e616d43fd463c41ab4a62d808132c3e13f94154",
+      "expandedRowSha256": "1cc908745e43787f7b7690483acef01b69dad7ec8cfff2adeab5d5938783d405",
+      "runtimeRowSha256": "e837617ad0df48e7ecdd367014f5663e744d922fd04602fc2ca4c5eedcac604c"
+    },
+    {
+      "ref": "44:40",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "f9419a0a35d81ecc9f343ec9bc13ad5e37fa0127ae95b168be01b4c4308ea536",
+      "expandedRowSha256": "7ce8ea1e337835752009a15852ffe851c55cd9d9c1b7f99dbfa5edc8fdab1da5",
+      "runtimeRowSha256": "b13d747ea424db7f76bb4cd4ec240959e3e5f42f0a50d1eda09b8f983469393f"
+    },
+    {
+      "ref": "44:41",
+      "bodyWords": 10,
+      "readPositions": [
+        1,
+        10
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "4e0915af501a6354301ffed42c73d59dfff5168aad97a20359e9b904bedd2978",
+      "expandedRowSha256": "ae206fdefdbf14da01ae510e0ac20a2074435f64f9f0ecf4c1dcadbd435c79b7",
+      "runtimeRowSha256": "1803d0eadf333826a3c37cf1e5764c3b1a914dd3488b507760e88b0f9183be85"
+    },
+    {
+      "ref": "44:42",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "9d3b56e4fba418c63a07c186cd9703e4d4ffdf6a6ece39633e0b8eaa4ba6d16a",
+      "expandedRowSha256": "7162fcfe35eccc26ed3b6b1a69263880b8166b5a323d958e40b144e7e574bad6",
+      "runtimeRowSha256": "af1e76a81f4d5e837541a986dd5f45f4eb0175c714b6c95e2526975a7433a55d"
+    },
+    {
+      "ref": "44:43",
+      "bodyWords": 3,
+      "readPositions": [
+        1,
+        3
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "68b3794f15d42217cf3fd8c7a789232216c8ff91cc9dc33fc8caa4ad1ecd25a6",
+      "expandedRowSha256": "9b3a6ca7aa29306091a7eeca639a5728e25c406b71e684892920c0a0840087b6",
+      "runtimeRowSha256": "68f649a97decb85324036b7880ae0a189f1319c41a0af425882a9d763158073f"
+    },
+    {
+      "ref": "44:44",
+      "bodyWords": 2,
+      "readPositions": [
+        1,
+        2
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "69b06be0ce65bf6147fb4604f2ace6a06819e282ab4ec293a1f1e35d6513c621",
+      "expandedRowSha256": "2bcbd0110fbda8460598cebef54edb47e6d45b711c2b96e49899b34ed6b1abba",
+      "runtimeRowSha256": "392d1d2f0ab715ba3c19c1a1936539daccdacf2d4fd2a8a727a7fc85621c3fc1"
+    },
+    {
+      "ref": "44:45",
+      "bodyWords": 4,
+      "readPositions": [
+        1,
+        4
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "ea0f4f8409b009bfb2b0ee39743521e901eac304739bef2c90c37fdfe47ce20c",
+      "expandedRowSha256": "e7dd086eebdedc47e316f763486ad186c36e581f4d8a94dd6e823129efd33c98",
+      "runtimeRowSha256": "dd67ee9fda0c17527129cd1dd8f11922ee930dfed68ab69ccffc092759c6c7cd"
+    },
+    {
+      "ref": "44:46",
+      "bodyWords": 2,
+      "readPositions": [
+        1,
+        2
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "20b03f432f0a9012bffbe3dc3c9e64816ebdfae0d6c6e2f02e6f678b265fd87f",
+      "expandedRowSha256": "63809edf9311c61374cbf7e58e83d9e911a6a9d6a676f11644ca2457e12bbc25",
+      "runtimeRowSha256": "7c65703d912c3c3c241644fc1601ff15699ca9f36346235b8ec1ccc5c2c15f69"
+    },
+    {
+      "ref": "44:47",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "a33da3ce9f9580b5f03530fe4ce979f5e1ce9febdc80e6285e78caaf46ef2807",
+      "expandedRowSha256": "e0108b5bf869131ba0604012ec84072ccca2f5aa285b4cc9900ee739e57960db",
+      "runtimeRowSha256": "b5a28647759a9ffa177743bd85ba620262604bf6587457069d72e9d5ca7d4320"
+    },
+    {
+      "ref": "44:48",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "663a9785d8012ddfbb68628c3586af4782bcd63fc1576d69220e38ac25478cdb",
+      "expandedRowSha256": "735f2984e41ec471725c1c093c6f189ba1befb1526946e721aec0be7c7670461",
+      "runtimeRowSha256": "67937147997919f20f431b010b05b55dd32979b8fab68ddd279bfe65f0a97f95"
+    },
+    {
+      "ref": "44:49",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "36e7c3924d6f4fdb7eea93444e4497d7c130250dcc4eb362ed98dd56631bf35b",
+      "expandedRowSha256": "53b83ab0c0b900d8faf61d7a7d4764bb629e4741e0ce29b18b233d93a84b07fa",
+      "runtimeRowSha256": "b36d20887169b652b5e524c553b770ccad3efd6b32a048a7db83a1cd3f07ebcf"
+    },
+    {
+      "ref": "44:50",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "2455227ba08930fd342df3be024eced4a413953730a6b45d585ad7d7e6ec0f9e",
+      "expandedRowSha256": "37de8c37a726c53a7c6acdd4bd6d57d2fecb6b43fb63de20548b3e3b3c18dbd8",
+      "runtimeRowSha256": "bda6e47511875b2205141debe3fc374ca348de945ac1b66949a4ae35cf21c9fd"
+    },
+    {
+      "ref": "44:51",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "79ceee992d36dd673775fdb206ec11cccd2bbf014ddf9600aa34b8192aac2374",
+      "expandedRowSha256": "399d69480e759fa99bd25314cb485c6cd5157d50e4319bef5917a39dd6e4e92d",
+      "runtimeRowSha256": "126eb74a035ff10b51a664a622afce420e341f76667b4ab201253a16d4cfcf07"
+    },
+    {
+      "ref": "44:52",
+      "bodyWords": 3,
+      "readPositions": [
+        1,
+        3
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "a79f8314a3d00132b82efc0cbea4854a48854d0f92536c264f72704e394c646a",
+      "expandedRowSha256": "fd01e3e388496fa6c49a8b04d0243f27adda5967ff65469fb5538a462bf77be6",
+      "runtimeRowSha256": "c086b7cd5b91bc3ea66bc137db7e9ac3c492ae40b95052ee6e9331e7f37f66f8"
+    },
+    {
+      "ref": "44:53",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "eecf0113057d469e9da21021d287243b16d1e2f776e3057a3c0a139e71976201",
+      "expandedRowSha256": "ce2665fe9fc9ce4c5c51fb9a5ade1da30ff95eeda56d43655f2a55ff687504fd",
+      "runtimeRowSha256": "e033c6410263b816c6a84dd5bdc33191897c4c69085b1f885c2509ee03112909"
+    },
+    {
+      "ref": "44:54",
+      "bodyWords": 4,
+      "readPositions": [
+        1,
+        4
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "872ad652d2552b8d5188ff5cd6c1c25ee8cbbd87f151d80de5bdcda68663b18b",
+      "expandedRowSha256": "30bfb582dcb143c6d1bbca17b4e59c93943805910905384396495ba94f7bd91f",
+      "runtimeRowSha256": "98f463be444948b373eb08f664af1758b8f5faa70928fa7c00295ad17c587d8c"
+    },
+    {
+      "ref": "44:55",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "72d1312b4101ce2abd2525079f1a3ea8cb281ea0374679e3ad0446e2f9f39dfa",
+      "expandedRowSha256": "99d1ebc0bc5539a1c2eeb36f143811e60d4ff9469c5694b6d344b5c39c5a8d24",
+      "runtimeRowSha256": "f0b7ca5c5eb58223a7128d7f3727b64ff47c4744590c3d1d9b28638ea9c6ec42"
+    },
+    {
+      "ref": "44:56",
+      "bodyWords": 10,
+      "readPositions": [
+        1,
+        10
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "0bd4339bb66550bffaa3c0e93c7331e4b8736279e20f1532c17056957bfe6361",
+      "expandedRowSha256": "dc0924c24c2f7eb2e5d1f403cc6a5a757f117484763735ed049f5f9d7ad77bc1",
+      "runtimeRowSha256": "cbcfab2912c8a729295e1483d5f3a6aea15c9bfe9f95615ee2a0302cddd91797"
+    },
+    {
+      "ref": "44:57",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "745aa8b9493d5db18ea1e0d08eb555b885725d7961e3d0741fd3829547f3c82e",
+      "expandedRowSha256": "71dc26de601bddb7bf25865d6459f9a511cc969d1fcd6d60cb267ffcb3c21fb3",
+      "runtimeRowSha256": "357148742730743d06ac49622cddaea19262c1fb6d713d19754d9510b953df2e"
+    },
+    {
+      "ref": "44:58",
+      "bodyWords": 5,
+      "readPositions": [
+        1,
+        5
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "076e743d42bb044c8284bc02612314ab1fb796f4b513ace507460dd9f524ec08",
+      "expandedRowSha256": "65e1b2613329a807a257e1dfed02d4b0c18674a15acb9e296d51d39d54a91628",
+      "runtimeRowSha256": "d797fa773fdf873443315e4d79b09916c7423b6effcc4bdf82628e9af7b3abdd"
+    },
+    {
+      "ref": "44:59",
+      "bodyWords": 3,
+      "readPositions": [
+        1,
+        3
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "5fe1c9ea44b95ead4a938cf7dcb94e56f264ab878f78b6ac703d2a0aaf2fb7a0",
+      "expandedRowSha256": "4a0f9cca8b0aadf807e51e377fb26171f368ee4d4a48fb01ebc157c05b48a43d",
+      "runtimeRowSha256": "6dd134ff943627898a62254c1b45cf0dc5c1ca1d4b7c2366914084d876f01d4f"
+    },
+    {
+      "ref": "45:1",
+      "bodyWords": 1,
+      "readPositions": [
+        1,
+        1
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "a6ba52eecf8bdb148f4893b7394b7e6f8c7e70c69ebe5aaa964e999bf4a88ee9",
+      "expandedRowSha256": "7b085b92a78d673fa8fef0ba9b5fe3ba80206814b5e3ee9a2c75ee346cad1ed7",
+      "runtimeRowSha256": "7fb7f8e6570dc1e9a0e7319a80bcda6b26ba4638d40ca7a1e6573834a26f3fe8"
+    },
+    {
+      "ref": "45:2",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "4ac69e4e4d8f6362a623df838a5b0e2ebd2f31d295fbf9eb2d45fedab5a45b47",
+      "expandedRowSha256": "63e22c7321c8b25f438ad159d0fb9e5d1597c58be17846880e686249aa85cbbb",
+      "runtimeRowSha256": "9fc294414c5de732a74fd60b62dbe1b7515b7eae58f24b6b76fcf1c15047eea8"
+    },
+    {
+      "ref": "45:3",
+      "bodyWords": 6,
+      "readPositions": [
+        1,
+        6
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "84995c6800547756b1f952450f92381dfd187d3e33be9e716b5563bd6c0395ff",
+      "expandedRowSha256": "1864a3aaf88174b2979a0bdaba8aa9b4175bf523eefc8b7f7f8a0766e7c94689",
+      "runtimeRowSha256": "564441f0552c303e2ee941d60d88c32c4b12c0f7b60c50488c3ebc2f6b872e68"
+    },
+    {
+      "ref": "45:4",
+      "bodyWords": 9,
+      "readPositions": [
+        1,
+        9
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "28d614ad7a465c101ba350c06ad28ec8859f9f6b9f68bd89e314b349e24cd668",
+      "expandedRowSha256": "9d053fc5b80e11ddff12279c5f2eb717a2d9d743a7cf709203b63c33c103fe6b",
+      "runtimeRowSha256": "691d74c17b159008fda3951eec31346363a6ec258aa7a81942bb3931831ebe75"
+    },
+    {
+      "ref": "45:5",
+      "bodyWords": 20,
+      "readPositions": [
+        1,
+        20
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "4225c439706f2e21aff3a7a4a8d0b4423e88fd3b0212edd47da302559abd4789",
+      "expandedRowSha256": "4c931fe10c0bc7dd0f5dc644860c8a12962ef284bac5d976fcf1842b0b0a8e36",
+      "runtimeRowSha256": "b31ac9eec5655b082fe83dd46739acaf2f8ebedb0cd4350309edb034e818cdcf"
+    },
+    {
+      "ref": "45:6",
+      "bodyWords": 12,
+      "readPositions": [
+        1,
+        12
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "0b9a007f599cc0b11662da38b19699454f1b8dd498d5d9605e936b2171bbe224",
+      "expandedRowSha256": "e1ab9ad5dd17458abb16518561efa7f96fe84e6f9ebd959836359615007690ce",
+      "runtimeRowSha256": "f5e53f1c05d6f910cc16e499f132ac909b9041965707de71da9a9dffdccc8f16"
+    },
+    {
+      "ref": "45:7",
+      "bodyWords": 4,
+      "readPositions": [
+        1,
+        4
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "10a0ab1f47f4e14d57272b6624dcce08a76b5bedc17e96e91a6e5c4af60401d8",
+      "expandedRowSha256": "214c6be194686e55075a1a81c84ac9af5862d21b4c2e0a7e69d55d9648c0bf92",
+      "runtimeRowSha256": "ffe010c18a9c1c99da5950175ff46b4a96a45cf924c0d0392840c501e32cb0c8"
+    },
+    {
+      "ref": "45:8",
+      "bodyWords": 14,
+      "readPositions": [
+        1,
+        14
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "6e7642d29782c687d4dcbe97e7fd8440a635e22861ef72fc483170c9b0e3594d",
+      "expandedRowSha256": "276b7d6158cc1581d203160e93669d312e903e3ac526dee254bf66070a786105",
+      "runtimeRowSha256": "35ff95f4d43e57135a951835988cd22eb49e357e2544e23657c6e15422523810"
+    },
+    {
+      "ref": "45:9",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "685fe5aa4ca687f882ec8652cd03488700c97426529d842caeb05971c5019934",
+      "expandedRowSha256": "9c9889998beb41db3727505de30ac21c7638dff73d572ee10d353be21a27491a",
+      "runtimeRowSha256": "98ea74aded97788809be03fceb481142875b43d211d5c4f9e8c16d1b21f0fe39"
+    },
+    {
+      "ref": "45:10",
+      "bodyWords": 19,
+      "readPositions": [
+        1,
+        19
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "cc88d01d418ff4a7943b098058d7a9ccac11faee66280c4bfcd8f9d4cbba7e88",
+      "expandedRowSha256": "0508b909824325ebb869085faf0dee426a323f6c3388ab384ffa6507067cf5ef",
+      "runtimeRowSha256": "f1ae560345a69f826847c6e698763fafa08d24f2ab9445938afb1e2c2542b92a"
+    },
+    {
+      "ref": "45:11",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "eea527323fb9fd9c203cdb0e8cee5bf4cb72abd73e4b1f4287a1ff5c63a8299b",
+      "expandedRowSha256": "319d78bd6b7a5abb4932d2cb8fab84b57d6e088c27c7466088cd2f9d3182cc95",
+      "runtimeRowSha256": "4fae049eeb2a2fd880f054d53a3a84d363308ba719da55c3d2504404570600c9"
+    },
+    {
+      "ref": "45:12",
+      "bodyWords": 14,
+      "readPositions": [
+        1,
+        14
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "4417d3b6e761095dd8f15302b6d039ec9b15e118bef0540caa36f35f54e5cad4",
+      "expandedRowSha256": "63ba5f38da11473bc6d2930a25e9c19eee0c8233aa1cce85ce4f47a0ca113379",
+      "runtimeRowSha256": "16ea1a655937b759813d5ee75c371764cb7fff80b73d7bab6f58cbd92bce6679"
+    },
+    {
+      "ref": "45:13",
+      "bodyWords": 16,
+      "readPositions": [
+        1,
+        16
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "9b3fd21de5c7e2813e428bfdc6b8ab81ef50860d9273cd1e5fb05d20bf45e9e0",
+      "expandedRowSha256": "4a6368e62387ade5dbf8f9726550d619b3adaa99915f763aa61b69850ffdc832",
+      "runtimeRowSha256": "af8cd0b39e4b913256ffee13558fa6bf1c8f52db7a9c28446d146f31b3a0f084"
+    },
+    {
+      "ref": "45:14",
+      "bodyWords": 14,
+      "readPositions": [
+        1,
+        14
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "50d1967549b18f34815f6458b7f98da3f8765a9ada6a371c4bb580356b77bd4d",
+      "expandedRowSha256": "18c39fe6c9efb484af65173c8531c611026399cc4b0ccb5e2c86327eb66a5bd2",
+      "runtimeRowSha256": "c2b81f61fc0aded0bd692accccfe2fd9b7c9929fe5661e21d733cadece391829"
+    },
+    {
+      "ref": "45:15",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "67ececc9526f91eddedb7509bb2c4d44af04ef97fab06dac33454d18ef4b4458",
+      "expandedRowSha256": "9a3d9b6232dee9bdfac117e82b774f38e9ef14783bf3964a099dabb1f5c1fb61",
+      "runtimeRowSha256": "e0e2b78170335da8c7cb514a3b8068ceedcc1ef1aa2460bc0ccd9902e2c623bb"
+    },
+    {
+      "ref": "45:16",
+      "bodyWords": 13,
+      "readPositions": [
+        1,
+        13
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "8399303e4171a9ccdf750df2bd1a99117eae9f01c71e026537ee5ddaf47af7b9",
+      "expandedRowSha256": "f1f3cf09869e1c92f561a4449f33eb0a3bd90d9c6b6e28dd24e0a3161ba1c9d8",
+      "runtimeRowSha256": "df98bb5011bd7849f694f3315459371ba4884d4efaf4fd64f9126748c4294720"
+    },
+    {
+      "ref": "45:17",
+      "bodyWords": 24,
+      "readPositions": [
+        1,
+        24
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "27bf02975eb1d7e3fd06031689d99d90f00d1e3d5dcfaf586f34e7cec6072371",
+      "expandedRowSha256": "e210ab27c633de69dd85a560e41a374fa595f65d7f24d3d01618369b2aaf9334",
+      "runtimeRowSha256": "120674a5c651bf96b4637992255b55f5eb1abff72a2b3c2d2825e75222df0e75"
+    },
+    {
+      "ref": "45:18",
+      "bodyWords": 13,
+      "readPositions": [
+        1,
+        13
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "0da7d21a95cfad2e468abfbacb95dc2744d15a02d7c47ff0bf15c4109867955e",
+      "expandedRowSha256": "390222c8cccac542b908e4401668ead6ddaa0f77eb8b0e9440b615e9bc091545",
+      "runtimeRowSha256": "c0e618be9e576f938fe0ae35e141b82dc30250d3dfad2006b9d791b5947cbf77"
+    },
+    {
+      "ref": "45:19",
+      "bodyWords": 15,
+      "readPositions": [
+        1,
+        15
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "6697dedeead7a44ae9707e5b4c222f33faf9f0d9133484bb9bcbca24bcc17f7d",
+      "expandedRowSha256": "5ca62b6609ed237eebb189c7290a2fffd0d0664422e6baf1241ab63b6d8aa714",
+      "runtimeRowSha256": "30d9f78eb0036ea26d999ea61e66d266ede6a53285046b9ceae1b2b018b5721d"
+    },
+    {
+      "ref": "45:20",
+      "bodyWords": 7,
+      "readPositions": [
+        1,
+        7
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "da74e083df7f3fbe88cc9260f18cb9b4fbfdd551590d45e2ac2619fa1b623c56",
+      "expandedRowSha256": "f282583e9a1f167d5338f4157d2dcb871ae389abf8e42704115f397b9e40fe3e",
+      "runtimeRowSha256": "b31b72f88f1bf6203f84b0eaad03a1c2d3552ec3ab684b5cf5b069d651ce6bcd"
+    },
+    {
+      "ref": "45:21",
+      "bodyWords": 17,
+      "readPositions": [
+        1,
+        17
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "e1d2af5238937eb1e63e21c73486b47c42804036dc7274ae8a20960256bf8116",
+      "expandedRowSha256": "b347ae294ef18252f661c201cbb69054c1bbb2a0b3947fec533c2692aaf532a5",
+      "runtimeRowSha256": "636f70a0d4956e5cba28757e05aa1a36a582e501cdc6997946010599ccd533e1"
+    },
+    {
+      "ref": "45:22",
+      "bodyWords": 13,
+      "readPositions": [
+        1,
+        13
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "e0038afac74094f4d57b8a724bf1e7a264f8fbeb3657feee286fe708dcaff209",
+      "expandedRowSha256": "cb4a61f932252b354fc42911475efa499bbf03755844a8033d54396fc844e658",
+      "runtimeRowSha256": "5401dad4137e4b98942fb4ca7e8b7345efffb4425466a5159da15d38c9ad11e5"
+    },
+    {
+      "ref": "45:23",
+      "bodyWords": 24,
+      "readPositions": [
+        1,
+        24
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "2c66ca2b4a6eb778843411ba09b339f6fbb70828299d7dabaad99213959a217c",
+      "expandedRowSha256": "4ef3db12024f08ab85d521dbdf1af302139cccd72561b3fa587e475cd9289756",
+      "runtimeRowSha256": "d8e4161fd4276569bfb3dd5b84adaee0b4e2720dd49855f879f662f1c5e08695"
+    },
+    {
+      "ref": "45:24",
+      "bodyWords": 21,
+      "readPositions": [
+        1,
+        21
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "90f7264da876ff3d4a7f526b9c8aa3e924be8c5a38ef125fd3f5921214277b9a",
+      "expandedRowSha256": "689039a389287eb67da115820d25644d07c4a68bd2ea776d290a7e75d0966c46",
+      "runtimeRowSha256": "34e5ebc21b190d969dc5bfbb20183458f45505afb193be63b178749f92c3b223"
+    },
+    {
+      "ref": "45:25",
+      "bodyWords": 16,
+      "readPositions": [
+        1,
+        16
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "efe7d408c3de29a7faba23119b02e20b85b0cea67c465c7025ef848db838dfe8",
+      "expandedRowSha256": "ac600b5604738a9a1b008e8975172a03d8791641cf6e5016f30580a2bfac87dc",
+      "runtimeRowSha256": "3cd311ddf563e95ef99668701984c0cbb27cfb322cf6a4d004d6f67f0d9176b4"
+    },
+    {
+      "ref": "45:26",
+      "bodyWords": 18,
+      "readPositions": [
+        1,
+        18
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "2e64731a7adfd06057851d59d8a84afe05457cad6782542e084a47728a7fa6c7",
+      "expandedRowSha256": "0cd928526afb98d272db68d767000027b7fed6fbf248f7021e1f4d1cdaa724d6",
+      "runtimeRowSha256": "7a1bc87f8d0c621ffeabe7d47ef70aca6e326d774c8ccfe668711e4d732b649c"
+    },
+    {
+      "ref": "45:27",
+      "bodyWords": 10,
+      "readPositions": [
+        1,
+        10
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "7f71575c65769c544e06124413ef6b96e30b3d0732920df968792979455a0337",
+      "expandedRowSha256": "0561df26d44c114a393de2b69c482981d547c1ad287fbf6f29b2b18aad214b03",
+      "runtimeRowSha256": "851ce187f966bd51d77b6f70eb71a138fe11c27a342d8e54a87e164c19ab8767"
+    },
+    {
+      "ref": "45:28",
+      "bodyWords": 14,
+      "readPositions": [
+        1,
+        14
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "eead6a292e021a09d5aacbceb49ad529e4e8de7c14e31c784774d3b95cee7939",
+      "expandedRowSha256": "4b1619610f1e6ff89205585cea1e1dca4b1072604ac913667ac7110930794774",
+      "runtimeRowSha256": "1596293b47b3cafc4bad048c1f3653e51f1be69b0d3ee3683e39c44096857b73"
+    },
+    {
+      "ref": "45:29",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "947bbbc8057ac1f30af4e6e0cf29b4a7cf8e15c245b7da0c4cf0fff82b285b01",
+      "expandedRowSha256": "7626f7d154e20e7bf0509c663888fb06ec59eadc54e4121c469b25b7c9f9fba3",
+      "runtimeRowSha256": "5c17271c3ffd66350384ef0058514d63b32335bb90171f5f7363fbc76645b059"
+    },
+    {
+      "ref": "45:30",
+      "bodyWords": 13,
+      "readPositions": [
+        1,
+        13
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "c1599b81fa16871922f53c23a0085403c83c32ed09337a964f25ebc6cddd4396",
+      "expandedRowSha256": "cdc20f4be44d01448179c45958dbe9eec64246a38d0c14dca3d93113211fa0bb",
+      "runtimeRowSha256": "b918fbc1e79b3d8c913c7919d24af76164014d44077a7d61cdfe2f3fac45c16e"
+    },
+    {
+      "ref": "45:31",
+      "bodyWords": 12,
+      "readPositions": [
+        1,
+        12
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "eac1a74b2066b2b64744371594c5b1b1de14fb9c95ad14743393a23ba8b687da",
+      "expandedRowSha256": "209d4e27514565c2c7e68600749ed0339e229b1b0ab0170731d027cd8fd5530e",
+      "runtimeRowSha256": "010c362ae3879504aed919e845258f3b2329072c528874bf6d025011d1d5f6c9"
+    },
+    {
+      "ref": "45:32",
+      "bodyWords": 22,
+      "readPositions": [
+        1,
+        22
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "1f8633206abbd41714ab769e525b974c61c7176efed637af73a4c6a8a30d4b96",
+      "expandedRowSha256": "7f430f6110129d989e991a167994f5dcc4382429650f8d0ff1d6fa902eff48b7",
+      "runtimeRowSha256": "957d9564800c542994f97aeb69266fe6a3dcc0597b71dd99b3b4881ba0ca5e2b"
+    },
+    {
+      "ref": "45:33",
+      "bodyWords": 11,
+      "readPositions": [
+        1,
+        11
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "90aefb94e3b256231f63e711ddf5922bc9dfb22ce9b0963d9ff1c4de98b72e81",
+      "expandedRowSha256": "59f35089b4ffca681ec0af54a22151fc5684b2c10881b4fbdeed6acedfb52321",
+      "runtimeRowSha256": "28a9b0778e6e7e4ea04c30a673dba12690047f59f02ca3c92c4baf58c37107b0"
+    },
+    {
+      "ref": "45:34",
+      "bodyWords": 14,
+      "readPositions": [
+        1,
+        14
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "7f7065cf281a5a121f9f0c253a3971b3f8958bf22e7481f7e5391986760f8c72",
+      "expandedRowSha256": "10520e21833980e0cfdca7fea4e006b900eca7311a4bde0c7abdf97b2a90f08b",
+      "runtimeRowSha256": "547a009a53b8b05ae7e1d6173a7ec2fb47b638108fd476c59cc93c47ce8e3727"
+    },
+    {
+      "ref": "45:35",
+      "bodyWords": 16,
+      "readPositions": [
+        1,
+        16
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "f27f38d3eb99519e538a516c1ed246a03b8fae907b08da2f127e4d8b427422a0",
+      "expandedRowSha256": "411e71aff2971462ab6435979a9b5e4142d3cd22abbca46efda678764154a70a",
+      "runtimeRowSha256": "888a048e712803ff715dfc12dfa3df47cbbc81e013393db86128a8047003aaf1"
+    },
+    {
+      "ref": "45:36",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": true,
+      "finalExpandedRowChangedAndReread": true,
+      "sourceRowSha256": "5ef2766ab7e08455eb5ff934bbcd334d4c6f1a4fcf32caaab386f0c46d008a28",
+      "expandedRowSha256": "a28e9abc65a0a0a8505529af4c63176ecd4b5c45e8a2a718c4c53b775b147b44",
+      "runtimeRowSha256": "d820b48db5d4b87954fd59f4a6c0bf369d5e4d1abac8b9dfebff99389ec823df"
+    },
+    {
+      "ref": "45:37",
+      "bodyWords": 8,
+      "readPositions": [
+        1,
+        8
+      ],
+      "initialIndependentSequentialReadingComplete": true,
+      "arabicHindiCardsOwnersSummaryAndNotesRead": true,
+      "finalSourceRowChangedAndReread": false,
+      "finalExpandedRowChangedAndReread": false,
+      "sourceRowSha256": "aac676e043c9e6a4da821a1187a336294b0a81ea4121863eba15e6c3da5aec11",
+      "expandedRowSha256": "1f0a9d2b63795d3b1e2aeef637e8d9285d5eb2a4bfb82e1f5b697fcea0ba02a7",
+      "runtimeRowSha256": "0f2bcfda66446bbf171802d96549603544ff5f8753fc591d630863a54194d555"
+    }
+  ]
+}

@@ -49,8 +49,13 @@ class PublicationControls(unittest.TestCase):
         commands = tuple(path for path in re.findall(
             r'^\s+python3 (docs/easy-hindi-reviews/[^\s]+\.py|tools/test_para29_publication\.py)', workflow, re.M)
             if '/native-reader/' not in path)
-        self.assertEqual(len(commands), 25)
+        self.assertEqual(len(commands), 3)
         self.assertEqual(R.COMMANDS, commands)
+        block = workflow.split("bash -euo pipefail <<'OFFLINE'\n", 1)[1].split('\n          OFFLINE', 1)[0]
+        steps = tuple(re.findall(
+            r'^\s+python3 (docs/easy-hindi-reviews/[^\s]+\.py|tools/build_(?:easy_hindi|content)\.py)', block, re.M))
+        self.assertEqual(steps, ('tools/build_easy_hindi.py', *commands, 'tools/build_content.py'))
+        self.assertEqual(R.REPLAY_STEPS, steps)
         events = []
         authenticate = P.authenticate_publication
 
@@ -67,10 +72,8 @@ class PublicationControls(unittest.TestCase):
             self.assertEqual(env['PYTHONDONTWRITEBYTECODE'], '1')
             self.assertNotIn('PYTHONPATH', env)
             self.assertNotEqual(snapshot, ROOT)
-            if relative.endswith('juz-02-word-review-2026-12-07/test_review_gate.py'):
-                self.assertEqual(command[3], '--report')
-                self.assertEqual(Path(command[4]).parent, snapshot.parent)
-            if relative == R.COMMANDS[0]:
+            self.assertEqual(len(command), 3)
+            if relative == R.REPLAY_STEPS[0]:
                 actual = {str(path.relative_to(snapshot)) for path in snapshot.rglob('*') if path.is_file()}
                 self.assertEqual(actual, set(self.identity['files']))
                 for name, entry in self.identity['files'].items():
@@ -86,8 +89,15 @@ class PublicationControls(unittest.TestCase):
                 patch.object(R.subprocess, 'run', side_effect=child), \
                 contextlib.redirect_stdout(io.StringIO()):
             R.replay()
-        self.assertEqual(events, ['authenticate', *commands[:8], R.CONTENT_BUILDER,
-                                  *commands[8:], 'authenticate'])
+        self.assertEqual(events, ['authenticate', *steps, 'authenticate'])
+
+    def test_trailing_builder_cannot_be_omitted_or_moved_before_review(self):
+        for steps in (R.REPLAY_STEPS[:-1], (R.CONTENT_BUILDER, *R.REPLAY_STEPS[:-1])):
+            with self.subTest(steps=steps), patch.object(R, 'REPLAY_STEPS', steps), \
+                    patch.object(R.subprocess, 'run') as child:
+                with self.assertRaisesRegex(ValueError, 'Inherited setup/review ordering'):
+                    R.replay()
+                child.assert_not_called()
 
     def test_unrelated_accepted_data_code_and_history_cannot_change(self):
         paths = (
@@ -104,6 +114,12 @@ class PublicationControls(unittest.TestCase):
             'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/literal-cases.json',
             'tools/para29_publication.py',
             'tools/test_para29_publication.py',
+            'source-vault/easy-hindi/surah-042.json',
+            'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/verify.py',
+            'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/prior_review.py',
+            'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/prior-commands.json',
+            'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/accepted-main.json.gz',
+            'tools/para25_publication.py',
         )
         for relative in paths:
             with self.subTest(path=relative):
@@ -115,14 +131,26 @@ class PublicationControls(unittest.TestCase):
                     child.assert_not_called()
 
     def test_a_rehashed_transition_cannot_modify_another_para_in_the_same_file(self):
-        relative = 'source-vault/easy-hindi/surah-039.json'
+        for surah, ref in ((39, '39:1'), (41, '41:47')):
+            relative = f'source-vault/easy-hindi/surah-{surah:03}.json'
+            path = ROOT / relative
+            rows = json.loads(path.read_bytes())
+            next(row for row in rows if row['ref'] == ref)['teacherSummary'] += ' OUT OF SCOPE'
+            raw = payload(rows)
+            with self.subTest(ref=ref), override_bytes({path: raw}), \
+                    patch.dict(P.TRANSITIONS, {relative: [P.TRANSITIONS[relative][0], P.sha(raw)]}):
+                with self.assertRaisesRegex(ValueError, 'Outside-Para-24 row changed'):
+                    P.authenticate_publication()
+
+    def test_rehashed_manifest_cannot_rewrite_accepted_para25_metadata(self):
+        relative = 'data/easy-hindi/manifest.json'
         path = ROOT / relative
-        rows = json.loads(path.read_bytes())
-        next(row for row in rows if row['ref'] == '39:1')['teacherSummary'] += ' OUT OF SCOPE'
-        raw = payload(rows)
+        manifest = json.loads(path.read_bytes())
+        manifest['paraTwentyFiveWordReview']['edition'] = 'UNREVIEWED'
+        raw = payload(manifest)
         with override_bytes({path: raw}), \
                 patch.dict(P.TRANSITIONS, {relative: [P.TRANSITIONS[relative][0], P.sha(raw)]}):
-            with self.assertRaisesRegex(ValueError, 'Outside-Para-24 row changed'):
+            with self.assertRaisesRegex(ValueError, 'Unexpected manifest metadata change'):
                 P.authenticate_publication()
 
     def test_rehashed_retained_case_cannot_change_its_identity(self):
@@ -156,7 +184,7 @@ class PublicationControls(unittest.TestCase):
         self.assertNotEqual(raw, path.read_bytes())
         with override_bytes({path: raw}), \
                 patch.dict(P.TRANSITIONS, {P.NATIVE_PATH: [P.TRANSITIONS[P.NATIVE_PATH][0], P.sha(raw)]}):
-            with self.assertRaisesRegex(ValueError, 'All 185 accepted native methods'):
+            with self.assertRaisesRegex(ValueError, 'All 189 accepted native methods'):
                 P.authenticate_publication()
 
     def test_rehashed_native_source_cannot_weaken_an_existing_test_body(self):
@@ -172,7 +200,7 @@ class PublicationControls(unittest.TestCase):
                 P.authenticate_publication()
 
     def test_rehashing_identity_cannot_smuggle_new_tests_into_the_baseline(self):
-        path = HERE / 'baseline-6a36f6e8-identity.json'
+        path = HERE / 'baseline-3550508d-identity.json'
         identity = copy.deepcopy(self.identity)
         identity['baselineNativeMethods'].append(sorted(P.ADDED_METHODS)[0])
         raw = payload(identity)
@@ -181,7 +209,7 @@ class PublicationControls(unittest.TestCase):
                 P.authenticate_publication()
 
     def test_archive_tampering_blocks_replay_before_any_child(self):
-        path = HERE / 'baseline-6a36f6e8.json.gz'
+        path = HERE / 'baseline-3550508d.json.gz'
         with override_bytes({path: path.read_bytes() + b'ALTERED ARCHIVE'}), \
                 patch.object(R.subprocess, 'run') as child:
             with self.assertRaisesRegex(ValueError, 'Pinned baseline archive changed'):
@@ -189,7 +217,7 @@ class PublicationControls(unittest.TestCase):
             child.assert_not_called()
 
     def test_rehashing_identity_cannot_drop_an_authenticated_file(self):
-        path = HERE / 'baseline-6a36f6e8-identity.json'
+        path = HERE / 'baseline-3550508d-identity.json'
         identity = copy.deepcopy(self.identity)
         identity['files'].pop('source-vault/easy-hindi/surah-023.json')
         raw = payload(identity)
@@ -203,12 +231,12 @@ class PublicationControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Wrong exact publication transition'):
                 P.authenticate_publication()
 
-    def test_previous_ff72_evidence_cannot_be_rewritten_during_integration(self):
+    def test_previous_ff72_and_6a_evidence_cannot_be_rewritten_during_integration(self):
         for name in P.RETAINED_EVIDENCE:
             with self.subTest(name=name):
                 path = HERE / name
                 with override_bytes({path: path.read_bytes() + b'CHANGED OLD EVIDENCE'}):
-                    with self.assertRaisesRegex(ValueError, 'Retained ff72 baseline evidence changed'):
+                    with self.assertRaisesRegex(ValueError, 'Retained baseline evidence changed'):
                         P.authenticate_publication()
 
     def test_rehashed_snapshot_bytes_still_require_the_original_git_blob(self):
@@ -284,7 +312,7 @@ class PublicationControls(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()):
             with self.assertRaisesRegex(ValueError, 'Preserved input changed'):
                 R.replay()
-            self.assertEqual(run.call_count, len(R.COMMANDS) + 1)
+            self.assertEqual(run.call_count, len(R.COMMANDS) + 2)
 
     def test_historical_failure_propagates_and_live_inputs_are_rechecked(self):
         authenticate = P.authenticate_publication

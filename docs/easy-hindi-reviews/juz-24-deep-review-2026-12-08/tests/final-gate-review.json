@@ -1,0 +1,42 @@
+{
+  "review": "Independent final 355 accepted-main gate/compiler/workflow integration review",
+  "reviewer": "/root/para24_second_review",
+  "status": "APPROVED",
+  "acceptedMain": "3550508d6b5e428d8e3413bb3f0bc05988b783b0",
+  "independentlyConfirmedGitTree": "605651e22146a1f31b806b358d7fcc37062aff5e",
+  "acceptedFiles": 2351,
+  "unchangedAllowedExistingTransitionPaths": 16,
+  "retainedEvidencePairs": [
+    "ff72bb15",
+    "6a36f6e8"
+  ],
+  "acceptedNativeBodiesPreserved": 189,
+  "finalNativeMethods": 193,
+  "outerReplayOrder": [
+    "tools/build_easy_hindi.py",
+    "juz-25-deep-review-2026-12-08/verify.py",
+    "juz-25-deep-review-2026-12-08/test_review_gate.py",
+    "juz-25-deep-review-2026-12-08/prior_review.py",
+    "tools/build_content.py"
+  ],
+  "outerOrderAuthenticatedAgainstBaselineWorkflow": true,
+  "nestedPara25Replay": "Full preserved prior_review.py and prior-commands.json read independently: all 25 predecessor review commands, both builders, original command arguments and workflow ordering retained, including authenticated nested earlier review chains.",
+  "liveAuthenticationBeforeAndAfterReplayIncludingFailure": true,
+  "adjacentPara25Scope": "41:47 and Para25 manifest metadata have explicit rejecting mutation controls; all rows outside Para24 remain protected.",
+  "compilerDelta": "Edition 1.3.61 to 1.3.62 and Para24 audit metadata only; preserved Para25 review metadata and all compiler/alignment behavior.",
+  "workflowDelta": "Adds Para24 triggers and live gates plus authenticated predecessor replay; current global Hindi/core/native and full Android build/lint tasks remain.",
+  "executionEvidenceReportedByRoot": "16 live controls, 22 publication controls, focused Para24 and Para25 native cases, global 108 Hindi tests, core163 and gloss7 passed; this receipt is the independent read-only integration review.",
+  "repositoryEditsByReviewerDuringThisReview": false,
+  "unresolvedFindings": [],
+  "reviewedFileSha256": {
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/publication.py": "297af485f6f58af630beaa418700bffdd32b8a3ac3691b51805b4dfa07ac4d23",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/prior_review.py": "37316b9f440be66870f0173edc4d6a6684620ab3194a36bfc30b65532ce070b1",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_publication.py": "fe868dcb0af67e74efe7363004ebf317508111f7888e36720e4f0f6345117c3f",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/baseline-3550508d-identity.json": "716538eaf3d70196373e8b7ffbf4f4ab594d7e164b9479750ec8ae3f6fb582e6",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/baseline-3550508d.json.gz": "a21724f2f91c226467c4187182bb72cc9106598513ca01c63e9eed7eca717a35",
+    "tools/build_easy_hindi.py": "c5779cfd44617003c57dd31a5bbcd1b977457e2709baca7cd082238104fd66ae",
+    ".github/workflows/verify-offline-content.yml": "83e452256af2d294c323e4fbce4e4afee36035f8b93f9b1e45741c857f016493",
+    "docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/prior_review.py": "e5429b405548373fbd6e89103dd9bf60ef1c30061f1c18fe16ca560eb3259646",
+    "docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/prior-commands.json": "659d9dc1f25308e5707b6d73ebedb939c379d300c968d1d1c09813e50f40df38"
+  }
+}

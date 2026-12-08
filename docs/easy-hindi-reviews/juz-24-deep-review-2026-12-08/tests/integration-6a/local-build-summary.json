@@ -1,0 +1,314 @@
+{
+  "status": "PASS",
+  "checks": 11,
+  "failures": 0,
+  "frozenInputFiles": 349,
+  "frozenInputEquality": true,
+  "prebuiltQuranPackSha256": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+  "contentPackNote": "Root successfully regenerated build_easy_hindi and build_content before native freeze. Local Gradle invocations exclude only :app:prepareContentPack to prevent concurrent regeneration of frozen inputs. All other tasks run; CI will run the complete unmodified Gradle workflow.",
+  "jdk": "Temurin 17.0.17+10",
+  "checksReceipt": "/workspace/scratch/c52b56bec121/para24-integrated-build-checks/results.json",
+  "acceptedMainIntegrated": "6a36f6e8c7b39085a868179df40db60900ca5509",
+  "gitHeadAtReceipt": "105f66324656c14eee5a9df2115426ffb0e3e479",
+  "hindiStructuralAyahs": 6229,
+  "shippedHindiAyahsIncludingFatiha": 6236,
+  "hindiRegressionTests": 108,
+  "coreChecks": 163,
+  "quranGlossTests": 7,
+  "hadith": {
+    "collections": 10,
+    "records": 65751,
+    "sourcePreparation": "PASS",
+    "packBuild": "PASS",
+    "dataValidation": "PASS",
+    "productionRuntime": "PASS",
+    "coreWithActualBundledPack": "PASS"
+  },
+  "android": {
+    "debugApk": "PASS",
+    "releaseApk": "PASS",
+    "coreLint": "PASS",
+    "debugLint": "PASS",
+    "releaseLint": "PASS",
+    "releaseAab": "PASS"
+  },
+  "lint": [
+    {
+      "report": "core/build/reports/lint-results.xml",
+      "severities": {},
+      "issueCount": 0,
+      "issueKinds": {},
+      "identicalIssueSignaturesToOriginalReview": true
+    },
+    {
+      "report": "app/build/reports/lint-results-debug.xml",
+      "severities": {
+        "Warning": 45
+      },
+      "issueCount": 45,
+      "issueKinds": {
+        "InlinedApi": 1,
+        "DataExtractionRules": 1,
+        "DrawAllocation": 38,
+        "UsableSpace": 2,
+        "ViewConstructor": 3
+      },
+      "identicalIssueSignaturesToOriginalReview": true
+    },
+    {
+      "report": "app/build/reports/lint-results-release.xml",
+      "severities": {
+        "Warning": 45
+      },
+      "issueCount": 45,
+      "issueKinds": {
+        "InlinedApi": 1,
+        "DataExtractionRules": 1,
+        "DrawAllocation": 38,
+        "UsableSpace": 2,
+        "ViewConstructor": 3
+      },
+      "identicalIssueSignaturesToOriginalReview": true
+    }
+  ],
+  "coreWithHadithReceipt": {
+    "name": "core-and-resources-with-hadith",
+    "command": [
+      "python3",
+      "-B",
+      "tools/check.py",
+      "--android-jar",
+      "/workspace/scratch/749105721ee8/tooling/android-sdk/platforms/android-35/android.jar",
+      "--aapt2",
+      "/workspace/scratch/749105721ee8/tooling/android-sdk/build-tools/35.0.0/aapt2"
+    ],
+    "exitCode": 0,
+    "seconds": 25.19,
+    "log": "/workspace/scratch/c52b56bec121/para24-integrated-build-checks/core-and-resources-with-hadith.log",
+    "logSha256": "f14ba18de49c86d56d9da06eeeb9602d02ec17001d7c68bd28f66889756f6465",
+    "reason": "Repeat core checks against the now-generated real Hadith pack; first read-only parallel run preceded Hadith generation."
+  },
+  "commandResults": [
+    {
+      "name": "hindi-structure",
+      "command": [
+        "python3",
+        "-B",
+        "tools/validate_easy_hindi.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.94,
+      "log": "/workspace/scratch/c52b56bec121/para24-integrated-build-checks/hindi-structure.log",
+      "logSha256": "52851aecb4978e49264c4ddc3bc9b835808c65c7bc3f643f4cb8416fac036660"
+    },
+    {
+      "name": "core-and-resources",
+      "command": [
+        "python3",
+        "-B",
+        "tools/check.py",
+        "--android-jar",
+        "/workspace/scratch/749105721ee8/tooling/android-sdk/platforms/android-35/android.jar",
+        "--aapt2",
+        "/workspace/scratch/749105721ee8/tooling/android-sdk/build-tools/35.0.0/aapt2"
+      ],
+      "exitCode": 0,
+      "seconds": 16.79,
+      "log": "/workspace/scratch/c52b56bec121/para24-integrated-build-checks/core-and-resources.log",
+      "logSha256": "6bbb0a2164e2d70674a640f76e31462ad098e5c6a121e6770da7261ed0caeaf4"
+    },
+    {
+      "name": "hindi-data-tests",
+      "command": [
+        "python3",
+        "-B",
+        "tools/test_easy_hindi_validation.py"
+      ],
+      "exitCode": 0,
+      "seconds": 19.87,
+      "log": "/workspace/scratch/c52b56bec121/para24-integrated-build-checks/hindi-data-tests.log",
+      "logSha256": "358e8e702d9bcc03d8cdd1864664b978f7a80824215930e35a7f5cb73154e17d"
+    },
+    {
+      "name": "prepare-hadith",
+      "command": [
+        "python3",
+        "-B",
+        "tools/prepare_open_hadith_data.py"
+      ],
+      "exitCode": 0,
+      "seconds": 11.15,
+      "log": "/workspace/scratch/c52b56bec121/para24-integrated-build-checks/prepare-hadith.log",
+      "logSha256": "76fbc470a48242f6aec2ee1b76a20ffd76f9e20657da86cbde9a8c665129cfec"
+    },
+    {
+      "name": "build-hadith",
+      "command": [
+        "python3",
+        "-B",
+        "tools/build_hadith.py",
+        "--source",
+        "build/generated/hadith-source"
+      ],
+      "exitCode": 0,
+      "seconds": 48.91,
+      "log": "/workspace/scratch/c52b56bec121/para24-integrated-build-checks/build-hadith.log",
+      "logSha256": "5b2c94886628792f156d26807192d30f98eab2c9b56e8a8f27d7523322e7cbeb"
+    },
+    {
+      "name": "hadith-production-runtime",
+      "command": [
+        "python3",
+        "-B",
+        "tools/check_hadith_runtime.py",
+        "--dependencies",
+        "/workspace/scratch/c52b56bec121/para24-build-checks/host-dependencies"
+      ],
+      "exitCode": 0,
+      "seconds": 8.53,
+      "log": "/workspace/scratch/c52b56bec121/para24-integrated-build-checks/hadith-production-runtime.log",
+      "logSha256": "14501cb001a2bbe231855ae69c57ecb82f1295df3234c68a8a22764b3d986e74"
+    },
+    {
+      "name": "hadith-data",
+      "command": [
+        "python3",
+        "-B",
+        "tools/check_hadith.py"
+      ],
+      "exitCode": 0,
+      "seconds": 74.29,
+      "log": "/workspace/scratch/c52b56bec121/para24-integrated-build-checks/hadith-data.log",
+      "logSha256": "c1a793bdc6ea2028a2d2a336948e4d270cae52a6200102284b28cbb8ab8fa179"
+    },
+    {
+      "name": "android-debug",
+      "command": [
+        "gradle",
+        ":app:assembleDebug",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts",
+        "-x",
+        ":app:prepareContentPack"
+      ],
+      "exitCode": 0,
+      "seconds": 89.04,
+      "log": "/workspace/scratch/c52b56bec121/para24-integrated-build-checks/android-debug.log",
+      "logSha256": "e8563b8f0ca853841dac4a25d155d5fa77039cd732597d5290906dcc441fda40"
+    },
+    {
+      "name": "android-release",
+      "command": [
+        "gradle",
+        ":app:assembleRelease",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts",
+        "-x",
+        ":app:prepareContentPack"
+      ],
+      "exitCode": 0,
+      "seconds": 46.39,
+      "log": "/workspace/scratch/c52b56bec121/para24-integrated-build-checks/android-release.log",
+      "logSha256": "b6d9c084b76029abd11eca122299f4be064a01124ce32beb44fc61973cc02355"
+    },
+    {
+      "name": "android-lint",
+      "command": [
+        "gradle",
+        ":core:lint",
+        ":app:lintDebug",
+        ":app:lintRelease",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts",
+        "-x",
+        ":app:prepareContentPack"
+      ],
+      "exitCode": 0,
+      "seconds": 32.0,
+      "log": "/workspace/scratch/c52b56bec121/para24-integrated-build-checks/android-lint.log",
+      "logSha256": "4ce5ebbaac4c513ab7403e148b719b4e2046e29e07b6cc75fdf6e00fa5906e1f"
+    },
+    {
+      "name": "android-bundle",
+      "command": [
+        "gradle",
+        ":app:bundleRelease",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts",
+        "-x",
+        ":app:prepareContentPack"
+      ],
+      "exitCode": 0,
+      "seconds": 30.85,
+      "log": "/workspace/scratch/c52b56bec121/para24-integrated-build-checks/android-bundle.log",
+      "logSha256": "ccb5b93b22b098cbf10886355704664aacfdd7ac12a4b43120c0af8dd7fb7b99"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "debug-apk",
+      "path": "/workspace/scratch/c52b56bec121/para24-integrated/app/build/outputs/apk/debug/app-debug.apk",
+      "repositoryRelativePath": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 102227298,
+      "sha256": "258a84e2672b7fd7036c590aecba4eb0fc411537918c4d909f261599c89fef7e",
+      "packagedFrozenAssetHashes": {
+        "quran.sqlite": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+        "content-manifest.json": "cbf3abbfc641293af2ab9e9063dc42463b8ff1c53c2972622573313157f1f3df",
+        "fatiha-hindi.json": "6697e2932cbeb85503b378f73c8a13f762a4445c31452ac069d1fe6b28c6903a",
+        "easy-hindi/039.json": "8c44385d42b93b42f9157b38dcead74776f6049e6a47d87399a13edfe446e785",
+        "easy-hindi/040.json": "439af31308586974f8ad1d14d8625209cac144c36952ffaf853437e1f630f58d",
+        "easy-hindi/041.json": "ac383da7d306f1f39d662b090b5986f828bfd82ee75fd7b6429b9a93f5918e3d",
+        "easy-hindi/manifest.json": "5044267672a7499bd259f366f0a2be7bb25c427a165771c419ac236e8df3f278"
+      },
+      "packagedFrozenAssetsMatch": true
+    },
+    {
+      "name": "release-apk-unsigned",
+      "path": "/workspace/scratch/c52b56bec121/para24-integrated/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "repositoryRelativePath": "app/build/outputs/apk/release/app-release-unsigned.apk",
+      "bytes": 81793570,
+      "sha256": "6411a40d3ea76c18edeac9628daf144079febca8e4bef3376e76bdfd6a90540b",
+      "packagedFrozenAssetHashes": {
+        "quran.sqlite": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+        "content-manifest.json": "cbf3abbfc641293af2ab9e9063dc42463b8ff1c53c2972622573313157f1f3df",
+        "fatiha-hindi.json": "6697e2932cbeb85503b378f73c8a13f762a4445c31452ac069d1fe6b28c6903a",
+        "easy-hindi/039.json": "8c44385d42b93b42f9157b38dcead74776f6049e6a47d87399a13edfe446e785",
+        "easy-hindi/040.json": "439af31308586974f8ad1d14d8625209cac144c36952ffaf853437e1f630f58d",
+        "easy-hindi/041.json": "ac383da7d306f1f39d662b090b5986f828bfd82ee75fd7b6429b9a93f5918e3d",
+        "easy-hindi/manifest.json": "5044267672a7499bd259f366f0a2be7bb25c427a165771c419ac236e8df3f278"
+      },
+      "packagedFrozenAssetsMatch": true
+    },
+    {
+      "name": "release-aab",
+      "path": "/workspace/scratch/c52b56bec121/para24-integrated/app/build/outputs/bundle/release/app-release.aab",
+      "repositoryRelativePath": "app/build/outputs/bundle/release/app-release.aab",
+      "bytes": 81801013,
+      "sha256": "a39519739818dd091e33703669021e530fceb132ff8f12e6df1c327679222075",
+      "packagedFrozenAssetHashes": {
+        "quran.sqlite": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+        "content-manifest.json": "cbf3abbfc641293af2ab9e9063dc42463b8ff1c53c2972622573313157f1f3df",
+        "fatiha-hindi.json": "6697e2932cbeb85503b378f73c8a13f762a4445c31452ac069d1fe6b28c6903a",
+        "easy-hindi/039.json": "8c44385d42b93b42f9157b38dcead74776f6049e6a47d87399a13edfe446e785",
+        "easy-hindi/040.json": "439af31308586974f8ad1d14d8625209cac144c36952ffaf853437e1f630f58d",
+        "easy-hindi/041.json": "ac383da7d306f1f39d662b090b5986f828bfd82ee75fd7b6429b9a93f5918e3d",
+        "easy-hindi/manifest.json": "5044267672a7499bd259f366f0a2be7bb25c427a165771c419ac236e8df3f278"
+      },
+      "packagedFrozenAssetsMatch": true
+    }
+  ],
+  "trackedSourceChangesByThisAgent": false,
+  "nativeSuite": "Owned by separate agent; not included in this global/build receipt."
+}

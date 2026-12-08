@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "scope": "Integrated Para 24 review preserving the accepted Para 29 main tree at 6a36f6e8c7b39085a868179df40db60900ca5509.",
+  "localCommit": "105f66324656c14eee5a9df2115426ffb0e3e479",
+  "githubCommit": "33959df82681e6f1dfef35fb5ab5dff2d5305599",
+  "tree": "5f7579b5bb0b70f979af88b6fd8569c705ae8b75",
+  "localAndRemoteTreesEqual": true,
+  "githubCommitUrl": "https://github.com/sundamunda299-rok/quran-app-advance/commit/33959df82681e6f1dfef35fb5ab5dff2d5305599",
+  "api": 35,
+  "graphics": "Robolectric native",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "nativeJavaVersion": "17.0.17",
+  "compiledJavaTarget": 17,
+  "counts": {
+    "tests": 189,
+    "passed": 189,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "exactMethodCoverage": true,
+  "batchCount": 50,
+  "wallSeconds": 1584.853,
+  "startedUtc": "2026-12-08T07:35:45.798625+00:00",
+  "finishedUtc": "2026-12-08T08:02:10.651714+00:00",
+  "frozenInputFiles": 310,
+  "allInputHashesEqualBeforeAfter": true,
+  "changedInputs": [],
+  "trackedNativeInputsMatchingCommittedTree": 309,
+  "generatedNativeInputs": {
+    "app/src/main/assets/quran.sqlite": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57"
+  },
+  "nativeHarnessSha256": "276f618a07ca5a6ff206e4cd3fc723ae933d38523b45b4c71354d06754904e7b",
+  "everyBatchUsedSameJdk": true,
+  "focusedResult": {
+    "tests": 5,
+    "passed": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runnerControls": {
+    "tests": 21,
+    "passed": 21
+  },
+  "para24Coverage": {
+    "ayahs": 175,
+    "arabicBodyWords": 2520,
+    "openingArabicWords": 8,
+    "hindiBodyTargetsPerWidthAndLayout": 5291,
+    "openingHindiTargetsPerWidthAndLayout": 24,
+    "allHindiTargetsPerWidthAndLayout": 5315,
+    "literalCases": 149,
+    "reverseCases": 201,
+    "noteCases": 42
+  },
+  "evidenceDirectory": "/workspace/scratch/c52b56bec121/native-para24-integrated-full-results",
+  "files": {
+    "results.json": "1411fec5bbc68e67e78473ce3727850a0154b2635a4e88b645e6b57faba0a781",
+    "inputs.json": "4a35efdf6415cd715c809d1562a38ce855b47c60c5a019c33581b41c01ca6ae4",
+    "environment.json": "801e6117a49c25b1f2a3a55a91a3dba6d759291db02a9be99c295ab7d296d89f",
+    "runner-controls.log": "c4b12b24c6a080999d4b9d2962cb2c8de5d4b47dd118f31953d9685463db8009",
+    "committed-input-proof.json": "93d318e61f5dcaf89145d5b0a7bd47607543b23e83caded9093eb0ffc5610b64",
+    "github-commit-proof.json": "e6d0a42446240fb20af2be37be2e0723edb8cd08779cedd18aa639c80508deeb"
+  }
+}

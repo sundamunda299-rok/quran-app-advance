@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay every inherited review command on exact accepted-main 6a36f6e8 bytes.
+"""Replay every inherited review command on exact accepted-main 3550508d bytes.
 
 Current Para 24 content, global Hindi/data checks and native Android interactions
 run in the live checkout. This isolated replay preserves the old reviews and
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path, PurePosixPath
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -19,34 +20,32 @@ sys.path.insert(0, str(HERE))
 import publication as P
 
 COMMANDS = (
-    'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/verify.py',
-    'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/test_review_gate.py',
-    'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py',
-    'tools/test_para29_publication.py',
-    'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/verify.py',
-    'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/test_review_gate.py',
-    'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/test_prior_review.py',
-    'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/prior_review.py',
-    'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/verify.py',
-    'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/test_review_gate.py',
-    'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py',
-    'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py',
-    'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py',
-    'docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py',
-    'docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py',
-    'docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py',
-    'docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/test_retained_identity.py',
-    'docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py',
-    'docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py',
-    'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py',
-    'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py',
-    'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py',
-    'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py',
-    'docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py',
-    'docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py',
+    'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/verify.py',
+    'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/test_review_gate.py',
+    'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/prior_review.py',
 )
+HINDI_BUILDER = 'tools/build_easy_hindi.py'
 CONTENT_BUILDER = 'tools/build_content.py'
-CONTENT_BUILDER_POSITION = 8
+CONTENT_BUILDER_POSITION = 3
+REPLAY_STEPS = (HINDI_BUILDER, *COMMANDS[:CONTENT_BUILDER_POSITION],
+                CONTENT_BUILDER, *COMMANDS[CONTENT_BUILDER_POSITION:])
+
+
+def verify_command_inventory(archive):
+    """Keep setup and review order identical to the authenticated old workflow."""
+    workflow = archive['files']['.github/workflows/verify-offline-content.yml']
+    block = workflow.split("bash -euo pipefail <<'OFFLINE'\n", 1)[1].split('\n          OFFLINE', 1)[0]
+    lines = [line.strip() for line in block.splitlines()]
+    review_lines = [line for line in lines if line.startswith('python3 docs/easy-hindi-reviews/')
+                    or line.startswith('python3 tools/test_para29_publication.py')]
+    expected_commands = tuple(tuple(shlex.split(line)[1:]) for line in review_lines)
+    P.require(tuple((relative,) for relative in COMMANDS) == expected_commands and len(COMMANDS) == 3,
+              'All three inherited Para25 review commands must remain in order')
+    step_lines = [line for line in lines if line in review_lines or
+                  line in ('python3 ' + HINDI_BUILDER, 'python3 ' + CONTENT_BUILDER)]
+    expected_steps = tuple(tuple(shlex.split(line)[1:]) for line in step_lines)
+    P.require(tuple((relative,) for relative in REPLAY_STEPS) == expected_steps,
+              'Inherited setup/review ordering must include the trailing content builder')
 
 
 def reconstruct(repo, snapshot, identity, archive, restored):
@@ -55,8 +54,9 @@ def reconstruct(repo, snapshot, identity, archive, restored):
     P.require(identity['baseCommit'] == P.BASELINE and identity['baseTree'] == P.BASELINE_TREE
               and P.tree_sha(identity['files']) == P.BASELINE_TREE,
               'Replay requires the exact accepted-main commit and tree')
-    P.require(set(COMMANDS) | {CONTENT_BUILDER} <= set(identity['files']),
-              'All twenty-five unchanged historical commands and the content builder are required')
+    verify_command_inventory(archive)
+    P.require(set(REPLAY_STEPS) <= set(identity['files']),
+              'All three unchanged Para25 commands and both builders are required')
     P.require(set(restored) == set(archive['files']) == set(P.TRANSITIONS),
               'Replay predecessor inventory differs from the authenticated archive')
     for relative, entry in identity['files'].items():
@@ -82,22 +82,14 @@ def replay(repo=ROOT):
             reconstruct(repo, snapshot, identity, archive, restored)
             environment = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}
             environment.pop('PYTHONPATH', None)
-            for index, relative in enumerate(COMMANDS):
-                if index == CONTENT_BUILDER_POSITION:
-                    # This is also its position in the authenticated old workflow.
-                    # quran.sqlite is generated and therefore is absent from Git.
-                    print('Accepted main ' + P.BASELINE[:8] + ': ' + CONTENT_BUILDER, flush=True)
-                    subprocess.run([sys.executable, '-B', str(snapshot / CONTENT_BUILDER)],
-                                   cwd=snapshot, env=environment, check=True)
+            for relative in REPLAY_STEPS:
                 command = [sys.executable, '-B', str(snapshot / relative)]
-                if relative.endswith('juz-02-word-review-2026-12-07/test_review_gate.py'):
-                    command.extend(['--report', str(Path(temporary) / 'para2-verifier-independent-review.json')])
                 print('Accepted main ' + P.BASELINE[:8] + ': ' + relative, flush=True)
                 subprocess.run(command, cwd=snapshot, env=environment, check=True)
     finally:
         P.authenticate_publication(repo)
-    print('PASS: all twenty-five unchanged historical review commands replayed on accepted main 6a36f6e8; '
-          'Para18 also replayed its unchanged Para16/Para22 commands; '
+    print('PASS: all three unchanged Para25 review commands and both setup builders replayed on accepted main 3550508d; '
+          'Para25 replayed its unchanged twenty-five-command predecessor chain, including nested historical gates; '
           'the live Para24 publication was authenticated before and after', flush=True)
 
 
