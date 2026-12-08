@@ -47,7 +47,7 @@ RETAINED_BASELINES = (
 )
 RETAINED_EVIDENCE_NAMES = tuple(entry[key] for entry in RETAINED_BASELINES
                                 for key in ('identityName', 'archiveName'))
-TRANSITION_SHA256 = 'bac83ef5d813506b54540938f29592088f0b08729dbbb7202429c1cffc36b7f1'
+TRANSITION_SHA256 = '62673484d9341cfa6d92fc709a172878948e75bdeafa83fe77ab62dbc8a38622'
 ORIGINAL_DIRECTORY = 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
 REFS = ([f'18:{n}' for n in range(75, 111)] + [f'19:{n}' for n in range(1, 99)]
