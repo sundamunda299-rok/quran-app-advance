@@ -1,4 +1,4 @@
-"""Exact successor hashes for the Para 14 and Para 20 follow-up reviews.
+"""Exact successor hashes for the Para 14 follow-up to PR #145.
 
 Old reading receipts keep their original inputs and digests. Other reviews
 accept a successor only for the same path and exact predecessor bytes.
@@ -47,58 +47,8 @@ TRANSITIONS = {
 }
 
 
-# Para 20 follows 7c424a436025a85fb3f4b3a94ca7425663fa7b84.
-PARA20_TRANSITIONS = {
-    'app/src/main/assets/easy-hindi/027.json': (
-        '6de6d6e9dac9b02742d3cce8150344267acf576b1dfc6c20ecc30d1ae8ba46aa',
-        '29108013465b5946a7437add3703387f41884a5bfcb42f4533a142f02f7ba9cd'),
-    'app/src/main/assets/easy-hindi/028.json': (
-        '8b211040923c315a3f6528b317fb0bb317d3a0bc2d52bc3ef37979e3f238ce4d',
-        'e9b30f6daa64768d0df9310cb9423d40e1921a39a4c7a0b09e56b1cd7d91f4d0'),
-    'app/src/main/assets/easy-hindi/029.json': (
-        '86fdc111731badbad6ce3355203c74160175dc12efc9cc1b028432132740529d',
-        'f9f662e905b40427d4a47a7431fa99b178480e0e92d4fda8baa1c34074f80d0e'),
-    'app/src/main/assets/easy-hindi/manifest.json': (
-        '966204139c9159f4a6dd4be09e5fad81967527eacf7990b9ad0bb7933475ba64',
-        '9e9cd0b229b2f45a3072023fa9f82f8180cab3415900aca5d2fe3938eba9c492'),
-    'data/easy-hindi/027.json': (
-        '714959c10d3476d50ffd02b0767091e8c73007a966da9068d51893edac35e218',
-        'cde4d00f40642d0356f56a446e6b13b15476bf2ce4f652880a3db070a4a2d173'),
-    'data/easy-hindi/028.json': (
-        'f7f6c4d6e8ced71434b2c438f3ecd5821efe81aaef219a9be9c6ff2003856627',
-        'f0b805c17fba4f5d07da763ce4395131ac93386824f4de987a2e72de98266ae6'),
-    'data/easy-hindi/029.json': (
-        '933145d27ce94f36a082120f718a2c55a499e82f0316c84bf6e43b2cf08a2269',
-        'b34c1a38ec4564c35adebe77e4bf0cc0bc818e3dc5829626c2266b6f666ea49c'),
-    'data/easy-hindi/manifest.json': (
-        '966204139c9159f4a6dd4be09e5fad81967527eacf7990b9ad0bb7933475ba64',
-        '9e9cd0b229b2f45a3072023fa9f82f8180cab3415900aca5d2fe3938eba9c492'),
-    'docs/easy-hindi-reviews/juz-17-20-literal-cases.json': (
-        'c7d7323d7a0e8a9f3403f7f88727f173590513e424622d533e62b74aa01824ff',
-        '53130dde3683369481ea8b1889af5e6445d02b9f803696d85c98aea947a68783'),
-    'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java': (
-        'ae36e1e3a88171f284640adc5268e2a7f1d9fffdc3384ee7a0b4205710c0f179',
-        'a61deb21ede3cd4a4a992bb31c235c7ec540eff8ce8933e0ea3da219bf927533'),
-    'source-vault/easy-hindi/surah-027.json': (
-        'b2d6fa09b8fde9cb3b45f573d78fdbc012b65f2c9e792dcfc54969fefc463439',
-        '432ce51ff3acaf63ec721f54a5ba192411dfee8e2c2063626b50828ff936a058'),
-    'source-vault/easy-hindi/surah-028.json': (
-        'df53dd04e32d185dc3df4c9eb8adf9cd3efb03eb9354e438355edbc992eff17a',
-        '90b91df1547f121a2cd8c9d14091040b8c53c5392a68bc73f580b0d80b324a93'),
-    'source-vault/easy-hindi/surah-029.json': (
-        'aafd78ae640f08f07953e21a70cbbc60f56ab3e5eb643c318d22efb064e310dd',
-        'ae2ebe3f05bf7e511f6ec280c1d490bacee4a4d46f2998b18b34ced685e8fc23'),
-    'tools/build_easy_hindi.py': (
-        '42797af19515e241b73fa3641ccbed0817c77aaa90211d1f0e04ba436edad9df',
-        '433cce4e2578726d8e117c387b3e21e57ce84ea705cf45cc62f43d92ac956f6d'),
-    'tools/test_easy_hindi_validation.py': (
-        '8ba63dd126492e1fcd0abe61e6d65036319acb3b8d214fc6af5f9f4a795f3453',
-        'e37eafd8e33130d41ca952bb52a04b919df164133b1ba297afdb2cd2a8652dc7'),
-}
-
 def published_digest(path, expected):
-    for publication in (TRANSITIONS, PARA20_TRANSITIONS):
-        transition = publication.get(path)
-        if transition and expected == transition[0]:
-            expected = transition[1]
+    transition = TRANSITIONS.get(path)
+    if transition and expected == transition[0]:
+        return transition[1]
     return expected
