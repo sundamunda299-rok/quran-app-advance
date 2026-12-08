@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "status": "passed",
+  "allThreeCommandsPassed": true,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "tools/check.py",
+        "--android-jar",
+        "/workspace/scratch/26ce229859e4/para27-tooling/sdk/platforms/android-35/android.jar",
+        "--aapt2",
+        "/workspace/scratch/26ce229859e4/para27-tooling/sdk/build-tools/35.0.0/aapt2"
+      ],
+      "workingDirectory": "/workspace/scratch/26ce229859e4/quran-app-advance",
+      "exitCode": 0,
+      "status": "passed",
+      "startedUtc": "2026-12-08T11:07:13.761672+00:00",
+      "finishedUtc": "2026-12-08T11:08:25.419484+00:00",
+      "seconds": 71.658,
+      "log": "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/core-offline-verification.log",
+      "javaHome": "/workspace/scratch/26ce229859e4/para27-tooling/jdk/jdk-17.0.21.1+2",
+      "androidSdk": "/workspace/scratch/26ce229859e4/para27-tooling/sdk",
+      "kernelNetworkIsolation": false,
+      "logSha256": "d3bcf34c4625e996bad92810a97445252e3de9c5c8220af9c28ae629c80a2090"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_hadith.py"
+      ],
+      "workingDirectory": "/workspace/scratch/26ce229859e4/quran-app-advance",
+      "exitCode": 0,
+      "status": "passed",
+      "startedUtc": "2026-12-08T11:07:13.929987+00:00",
+      "finishedUtc": "2026-12-08T11:09:47.011219+00:00",
+      "seconds": 153.082,
+      "log": "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/hadith-data-verification.log",
+      "javaHome": "/workspace/scratch/26ce229859e4/para27-tooling/jdk/jdk-17.0.21.1+2",
+      "androidSdk": "/workspace/scratch/26ce229859e4/para27-tooling/sdk",
+      "kernelNetworkIsolation": false,
+      "logSha256": "a479c2f7ba1c69b84bc4fa389f089ecd09bcdc3d01c2d51d7d8e1aaaaef54c60"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_hadith_runtime.py",
+        "--dependencies",
+        "/workspace/scratch/26ce229859e4/para27-tooling/host-search"
+      ],
+      "workingDirectory": "/workspace/scratch/26ce229859e4/quran-app-advance",
+      "exitCode": 0,
+      "status": "passed",
+      "startedUtc": "2026-12-08T11:07:35.334784+00:00",
+      "finishedUtc": "2026-12-08T11:08:00.909019+00:00",
+      "seconds": 25.574,
+      "log": "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/hadith-runtime-verification.log",
+      "javaHome": "/workspace/scratch/26ce229859e4/para27-tooling/jdk/jdk-17.0.21.1+2",
+      "androidSdk": "/workspace/scratch/26ce229859e4/para27-tooling/sdk",
+      "kernelNetworkIsolation": false,
+      "logSha256": "1189ada435554a600d3b6ac0cde099e9ffb606679985a41d4f279d62c6f3436b"
+    }
+  ],
+  "dependencyVerification": {
+    "lockFile": "tools/host-search/dependencies.json",
+    "allSha256Verified": true,
+    "artifacts": [
+      {
+        "file": "sqlite-jdbc-3.45.3.0.jar",
+        "sha256": "cd55db695548e9b1ba38070109f809052e9ed377256f6218b9e4cd4ee603ab55",
+        "bytes": 13513352,
+        "status": "downloaded and verified",
+        "source": "https://maven-central.storage-download.googleapis.com/maven2/org/xerial/sqlite-jdbc/3.45.3.0/sqlite-jdbc-3.45.3.0.jar",
+        "attempts": []
+      },
+      {
+        "file": "json-20240303.jar",
+        "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed",
+        "bytes": 78332,
+        "status": "downloaded and verified",
+        "source": "https://maven-central.storage-download.googleapis.com/maven2/org/json/json/20240303/json-20240303.jar",
+        "attempts": []
+      },
+      {
+        "file": "slf4j-api-2.0.12.jar",
+        "sha256": "a79502b8abdfbd722846a27691226a4088682d6d35654f9b80e2a9ccacf7ed47",
+        "bytes": 68115,
+        "status": "downloaded and verified",
+        "source": "https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-api/2.0.12/slf4j-api-2.0.12.jar",
+        "attempts": []
+      }
+    ]
+  },
+  "liveDatabaseIdentityAfterChecks": {
+    "quran.sqlite": {
+      "bytes": 19828736,
+      "sha256": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+      "manifestSha256": "cbf3abbfc641293af2ab9e9063dc42463b8ff1c53c2972622573313157f1f3df"
+    },
+    "hadith.sqlite": {
+      "bytes": 303865856,
+      "sha256": "3ab6dd3f8ea2703cb552dec4342c4cf8a1e2f50864944e3240a4dc8a476d66a0",
+      "manifestSha256": "5b2c94886628792f156d26807192d30f98eab2c9b56e8a8f27d7523322e7cbeb"
+    },
+    "translations.sqlite": {
+      "bytes": 16453632,
+      "sha256": "d6474e62bd2e5b53d0921e9a487e8d53a0e4957bac3285d8ea4081dd25a1fefe",
+      "manifestSha256": "3df01c2dea8001eba5e06215dc36584e102e3c512b2851872093541654f5faa1"
+    }
+  },
+  "coverage": {
+    "offlineContractPassed": true,
+    "shippedHindiAyahs": 6236,
+    "quranGlossMappingTests": 7,
+    "archivedTranslationTextsAndFootnotes": 31180,
+    "coreChecks": 163,
+    "quranAyahs": 6236,
+    "wordRanges": 77881,
+    "sourceTokenCoordinates": 6236,
+    "consecutiveAyahTransitions": 6122,
+    "corpusRetrievalCases": {
+      "passed": 15,
+      "total": 15,
+      "absentQueries": 20,
+      "mrrAt10": 0.967,
+      "hostJvmP95Milliseconds": 785.2
+    },
+    "androidApi": 35,
+    "androidResourceCompileAndManifestLinkPassed": true,
+    "androidJavaCompilePassed": true,
+    "hadithSourceVerification": {
+      "arabic_only": true,
+      "core_records": 62169,
+      "hadeethenc_records": 3582,
+      "total_records": 65751,
+      "language_coverage": [
+        "ar"
+      ]
+    },
+    "hadithCollections": 10,
+    "productionHadithStoreChecks": [
+      "Arabic-only content",
+      "references",
+      "reader navigation",
+      "Arabic search",
+      "pagination",
+      "cancellation"
+    ],
+    "liveDatabaseRebuiltByTheseChecks": false,
+    "hadithDataVerifierRebuild": "An independent temporary source and temporary database only; the live database is read-only to the other checks."
+  },
+  "offlineExecutionLimit": {
+    "repositoryOfflineContract": "passed",
+    "kernelNetworkIsolationPerformed": false,
+    "reason": "The root agent observed unshare --net fail with Operation not permitted in this local environment. These command runs did not claim kernel network isolation.",
+    "requiredCiGate": "The GitHub CI unshare offline gate remains authoritative and is reported separately."
+  },
+  "scopeNote": "These are local source, database, JVM, API-35 Java/resource and production-HadithStore host checks. They do not independently claim an APK/device/emulator execution; those build and reader gates are reported by their owners."
+}
