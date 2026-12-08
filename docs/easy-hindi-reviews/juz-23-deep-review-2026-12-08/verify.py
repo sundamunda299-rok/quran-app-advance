@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
+import para22_23_integration as integration
 
 REFS = ([f'36:{n}' for n in range(28, 84)] + [f'37:{n}' for n in range(1, 183)]
         + [f'38:{n}' for n in range(1, 89)] + [f'39:{n}' for n in range(1, 32)])
@@ -159,11 +160,13 @@ def verify_oracles(layers, cases):
 def verify_scope(all_source, scope, repo=ROOT):
     require(set(scope['finalInputSha256']) == REQUIRED_INPUTS, 'Exact final review/code input inventory')
     for path, digest in scope['finalInputSha256'].items():
-        require(sha((repo / path).read_bytes()) == digest, 'Final reviewed input changed: ' + path)
+        require(sha((repo / path).read_bytes()) == integration.published_digest(path, digest),
+                'Final reviewed input changed: ' + path)
     for path, digest in scope['canonicalFiles'].items():
         require(sha((repo / path).read_bytes()) == digest, 'Canonical Arabic/coordinates changed: ' + path)
     for ref, digest in scope['outsideSourceRows'].items():
-        require(row_sha(all_source[ref]) == digest, 'Outside-Para-23 ayah changed: ' + ref)
+        require(row_sha(all_source[ref]) == integration.para23_neighbor_digest(ref, digest),
+                'Outside-Para-23 ayah changed: ' + ref)
     concurrent = scope['concurrentMain']
     require(concurrent['commit'] == 'da72868e700a417f613155590fb3a2441bf17ccb'
             and concurrent['reviewedBranchCommit'] == '253a1641bfe49a8bf7a560704f80d4158d445c5b',
@@ -177,7 +180,8 @@ def verify_scope(all_source, scope, repo=ROOT):
             entry = concurrent['files'][path]
             require(entry['beforeSha256'] == digest, 'Concurrent integration preserves original predecessor: ' + path)
             digest = entry['acceptedMainSha256']
-        require(sha((repo / path).read_bytes()) == digest, 'Another surah changed: ' + path)
+        require(sha((repo / path).read_bytes()) == integration.published_digest(path, digest),
+                'Another surah changed: ' + path)
     require(list(scope['reviewedSourceRows']) == REFS, 'Two complete reading records cover every ayah')
     for ref, digest in scope['reviewedSourceRows'].items():
         require(row_sha(all_source[ref]) == digest, 'Row changed after both readings: ' + ref)
@@ -211,6 +215,7 @@ def main():
     scope = json.loads((HERE / 'scope.json').read_text())
     layers, all_source = read_layers()
     verify_scope(all_source, scope)
+    integration.verify_integration(ROOT)
     canonical = canonical_words(ROOT)
     require(len(REFS) == 357 and sum(len(canonical[ref]) for ref in REFS) == 2628, 'Canonical Para 23 inventory')
     for ref in REFS:

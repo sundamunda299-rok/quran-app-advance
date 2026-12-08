@@ -91,3 +91,39 @@ See `independent-review.md` and `reading-ledger.json` for the reading record. Al
 While this review was being published, Para 19 merged as `da72868e700a417f613155590fb3a2441bf17ccb`. The combined edition is **1.3.57**. Both Para 19 and Para 23 metadata and native expectations are retained. All 357 reviewed Para 23 source rows and all new independent expectations are unchanged from the independently reviewed tree `f15e09e18d5bd7d6fc6fe91d018bf5ac97ecc607`.
 
 The nine incoming source/runtime/export files for surahs 25–27 have exact original-to-accepted-main identities in `scope.json`; every other preserved Hindi identity remains in force. Three additional negative controls reject an extra exception, a changed predecessor identity or drift from accepted upstream content. No extra semantic-reading credit is claimed for the incoming Para 19 work. Its publication adapters and archives are retained byte-for-byte.
+
+## Resumed integration with accepted Para 22
+
+The existing Para 23 review was resumed from PR #161, commit
+`6ece1299e4cccf9b6d756a67610335b6b8230e5e`. In the meantime, Para 22 was
+accepted on main as `f977b4fb466a6efc5be9717185d7547c04df9a33` (PR #159).
+The combined edition is **1.3.58**. Both original scopes, two-reader ledgers,
+independent fixtures, earlier publication tables, and compressed predecessor
+archives retain their original identities; earlier test receipts still describe
+the generations they actually tested.
+
+Surah 36 is the only intersecting Quran data file. In all three layers, verses
+**36:1–27** come unchanged from accepted Para 22 and **36:28–83** come unchanged
+from the previously reviewed Para 23 branch. Thus the earlier claim that all
+71 neighbors match the original Para 23 baseline is historical: the 27 Para 22
+neighbors now match accepted main. All 357 reviewed Para 23 source rows and all
+independent expected answers remain unchanged. Compared with accepted main,
+there are still exactly **157 changed Para 23 source rows and 30 changed full
+Hindi sentences**, with no source-row changes outside Para 23. Canonical Arabic
+and archived comparison translations are unchanged.
+
+`para22-integration.json` records both exact parent identities, the combined
+successor SHA-256/Git-blob pairs, and every inherited Surah 36 row. The live
+Para 22 and Para 23 gates accept only those narrow authenticated successors.
+Their original scopes are not repinned, and unknown predecessor digests or
+Git blobs are rejected. The two archives share three Surah 36 paths; these
+are merged only after both archived identities and their byte equality pass.
+Additional negative controls cover unknown parents, altered records or reading
+ledgers, both sides of the 36:27/28 boundary, and conflicting archive bytes.
+
+All **174 accepted native methods** are retained exactly once. Para 23's checks
+extend its existing methods, so the integration removes no accepted method and
+adds no substitute inventory. The full native API 35 run, both widths, all Hindi
+and retained gates, lint, APKs and AAB must pass on this combined generation
+before merge. This continuation does not claim a new semantic reading of Para
+22, nor reuse the earlier successful workflow as evidence for the new merge.

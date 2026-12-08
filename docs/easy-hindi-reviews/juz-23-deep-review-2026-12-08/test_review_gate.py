@@ -145,6 +145,59 @@ class ReviewGateTests(unittest.TestCase):
         with patch.object(Path, 'read_bytes', read), self.assertRaises(ValueError):
             publication.archived_predecessors(verify.ROOT)
 
+    def test_combined_publication_authenticates_both_exact_parent_pairs(self):
+        integration = verify.integration
+        for path, entry in integration.record()['files'].items():
+            for before in entry['before']:
+                self.assertEqual(integration.published_digest(path, before[0]), entry['after'][0])
+                self.assertEqual(integration.published_identity(path, *before), tuple(entry['after']))
+                self.assertEqual(integration.published_identity(path, before[0], '0' * 40),
+                                 (before[0], '0' * 40))
+                self.assertEqual(integration.published_digest(path, '0' * 64), '0' * 64)
+
+    def test_combined_publication_record_cannot_be_replaced(self):
+        original = Path.read_bytes
+        def read(path):
+            raw = original(path)
+            return raw + b' ' if str(path).endswith(verify.integration.RECORD) else raw
+        with patch.object(Path, 'read_bytes', read), self.assertRaisesRegex(ValueError, 'integration record changed'):
+            verify.integration.verify_integration()
+
+    def test_combined_publication_keeps_original_reading_receipts(self):
+        original = Path.read_bytes
+        def read(path):
+            raw = original(path)
+            return raw + b' ' if path.name == 'reading-ledger.json' else raw
+        with patch.object(Path, 'read_bytes', read), self.assertRaisesRegex(ValueError, 'reading ledger changed'):
+            verify.integration.verify_integration()
+
+    def test_both_surah36_parent_ranges_are_authenticated(self):
+        for ref in ('36:27', '36:28'):
+            original = Path.read_bytes
+            def read(path):
+                raw = original(path)
+                if path.name == 'surah-036.json':
+                    values = json.loads(raw)
+                    next(row for row in values if row['ref'] == ref)['teacherSummary'] = 'बदला गया।'
+                    return json.dumps(values, ensure_ascii=False).encode()
+                return raw
+            with patch.object(Path, 'read_bytes', read), self.assertRaisesRegex(ValueError, 'Integrated publication input changed'):
+                verify.integration.verify_integration()
+
+    def test_neighbor_integration_never_accepts_an_unknown_predecessor(self):
+        integration = verify.integration
+        for ref in ('36:1', '36:27'):
+            self.assertEqual(integration.para23_neighbor_digest(ref, '0' * 64), '0' * 64)
+        self.assertFalse(integration.para22_neighbor_matches('source-vault/easy-hindi/surah-036.json',
+                                                            '36:28', {}, self.source['36:28']))
+
+    def test_overlapping_archives_must_have_identical_authenticated_bytes(self):
+        import para23_publication as publication
+        predecessors = publication.para20_predecessors(verify.ROOT)
+        predecessors['source-vault/easy-hindi/surah-036.json'] += b' '
+        with patch.object(publication, 'para20_predecessors', return_value=predecessors), self.assertRaisesRegex(ValueError, 'archives disagree'):
+            publication.archived_predecessors(verify.ROOT)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

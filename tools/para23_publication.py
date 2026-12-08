@@ -107,6 +107,12 @@ ARCHIVED_PATHS = frozenset((
 
 
 def published_digest(path, expected):
+    # Keep this original publication receipt's exact parent-to-Para-23 edge.
+    # Para 22 was independently published from the same parent; the integration
+    # adapter authenticates both branches before advancing either to the merge.
+    transition = TRANSITIONS.get(path)
+    if transition and expected == transition[0][0]:
+        return transition[1][0]
     # The accepted Para 20 adapter already chains through the Para 19 publication.
     expected = para20_digest(path, expected)
     transition = TRANSITIONS.get(path)
@@ -116,6 +122,9 @@ def published_digest(path, expected):
 
 
 def published_identity(path, digest, blob):
+    transition = TRANSITIONS.get(path)
+    if transition and (digest, blob) == transition[0]:
+        return transition[1]
     digest, blob = para20_identity(path, digest, blob)
     transition = TRANSITIONS.get(path)
     if transition and (digest, blob) == transition[0]:
@@ -129,7 +138,7 @@ def archived_predecessors(repo):
     if hashlib.sha256(raw).hexdigest() != ARCHIVE_SHA256:
         raise ValueError('Para 23 predecessor archive changed')
     archived = json.loads(gzip.decompress(raw))
-    if set(archived) != ARCHIVED_PATHS or set(archived) & set(retained):
+    if set(archived) != ARCHIVED_PATHS:
         raise ValueError('Para 23 predecessor path inventory changed')
     for path, text in archived.items():
         before = text.encode()
@@ -137,5 +146,7 @@ def archived_predecessors(repo):
         blob = hashlib.sha1(b'blob ' + str(len(before)).encode() + b'\0' + before).hexdigest()
         if (digest, blob) != TRANSITIONS[path][0]:
             raise ValueError('Para 23 predecessor differs from accepted Git object: ' + path)
+        if path in retained and retained[path] != before:
+            raise ValueError('Concurrent publication archives disagree: ' + path)
         retained[path] = before
     return retained

@@ -32,6 +32,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
@@ -79,6 +80,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
@@ -252,6 +254,8 @@ jobs:
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
+          python3 docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/verify.py
+          python3 docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py
           python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py
