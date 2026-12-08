@@ -1,0 +1,65 @@
+{
+  "selected": [
+    "productionTapsForEveryJuzTwentyWord",
+    "productionTapsForEveryJuzEighteenWord",
+    "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+    "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings"
+  ],
+  "command": [
+    "/workspace/scratch/5197b48958c7/test-tools/apache-maven-3.9.12/bin/mvn",
+    "-o",
+    "-B",
+    "--no-transfer-progress",
+    "-f",
+    "/workspace/scratch/5197b48958c7/native-reader-integrated-para20/pom.xml",
+    "-Dmaven.repo.local=/workspace/scratch/5197b48958c7/test-tools/m2",
+    "-Drobolectric.dependency.dir=/workspace/scratch/5197b48958c7/test-tools/sdk",
+    "-Daaris.repo=/workspace/scratch/5197b48958c7/quran",
+    "-DargLine=-Xmx1536m",
+    "-DforkCount=1",
+    "-DreuseForks=false",
+    "-Dsurefire.rerunFailingTestsCount=0",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-Dtest=ReaderHitTest#productionTapsForEveryJuzTwentyWord+productionTapsForEveryJuzEighteenWord+juzSeventeenToTwentyIndependentMeaningsAndHindiHolds+reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+    "test"
+  ],
+  "apiLevel": 35,
+  "graphicsMode": "NATIVE",
+  "fullHarnessMethodCount": 175,
+  "fullHarnessBatchCount": 48,
+  "startedUtc": "2026-12-08T05:15:10.872104+00:00",
+  "finishedUtc": "2026-12-08T05:16:49.432528+00:00",
+  "mavenExit": 0,
+  "inputsUnchanged": true,
+  "methods": [
+    {
+      "name": "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+      "outcome": "passed",
+      "seconds": 10.074
+    },
+    {
+      "name": "productionTapsForEveryJuzTwentyWord",
+      "outcome": "passed",
+      "seconds": 24.284
+    },
+    {
+      "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+      "outcome": "passed",
+      "seconds": 37.944
+    },
+    {
+      "name": "productionTapsForEveryJuzEighteenWord",
+      "outcome": "passed",
+      "seconds": 18.708
+    }
+  ],
+  "exactSelectedMethodsExecuted": true,
+  "counts": {
+    "passed": 4,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "outcome": "passed"
+}

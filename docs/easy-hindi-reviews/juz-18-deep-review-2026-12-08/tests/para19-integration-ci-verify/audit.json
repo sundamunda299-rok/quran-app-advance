@@ -1,0 +1,247 @@
+{
+  "repository": "sundamunda299-rok/quran-app-advance",
+  "pullRequest": 156,
+  "headCommit": "3a627734b51a88eb1b79eb497fbf8b8d70f38847",
+  "ciCheckoutMergeCommit": "14d9abe2a2377b8754fb9e51c4910ff69fe4c0d4",
+  "baseCommit": "da72868e700a417f613155590fb3a2441bf17ccb",
+  "run": 47998039702,
+  "job": 147246128576,
+  "jobConclusion": "success",
+  "jobUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/47998039702/job/147246128576",
+  "rawLog": "/tmp/para18-verify-run47998039702-job147246128576.log",
+  "scope": "Independent audit of completed verify job; reader-taps audited separately by reader agent.",
+  "unittestSuites": [
+    {
+      "label": "Para18 review controls",
+      "count": 15,
+      "actualLogSummary": "Ran 15 tests in 0.246s",
+      "result": "OK"
+    },
+    {
+      "label": "Authenticated replay adapter controls",
+      "count": 10,
+      "actualLogSummary": "Ran 10 tests in 4.666s",
+      "result": "OK"
+    },
+    {
+      "label": "Para16 precision controls",
+      "count": 36,
+      "actualLogSummary": "Ran 36 tests in 3.774s",
+      "result": "OK"
+    },
+    {
+      "label": "Original Para16 deep-review controls",
+      "count": 20,
+      "actualLogSummary": "Ran 20 tests in 0.468s",
+      "result": "OK"
+    },
+    {
+      "label": "Hindi validation",
+      "count": 96,
+      "actualLogSummary": "Ran 96 tests in 7.865s",
+      "result": "OK"
+    },
+    {
+      "label": "Para13 review controls",
+      "count": 18,
+      "actualLogSummary": "Ran 18 tests in 0.464s",
+      "result": "OK"
+    },
+    {
+      "label": "Para13 concurrent-upstream controls",
+      "count": 15,
+      "actualLogSummary": "Ran 15 tests in 1.654s",
+      "result": "OK"
+    },
+    {
+      "label": "Para12 review controls",
+      "count": 12,
+      "actualLogSummary": "Ran 12 tests in 0.395s",
+      "result": "OK"
+    },
+    {
+      "label": "Para11 retained-identity controls",
+      "count": 9,
+      "actualLogSummary": "Ran 9 tests in 0.433s",
+      "result": "OK"
+    },
+    {
+      "label": "Para2 retained-identity controls",
+      "count": 9,
+      "actualLogSummary": "Ran 9 tests in 0.731s",
+      "result": "OK"
+    },
+    {
+      "label": "Para2 upstream-Para3 identity controls",
+      "count": 11,
+      "actualLogSummary": "Ran 11 tests in 0.674s",
+      "result": "OK"
+    },
+    {
+      "label": "Para6 overlay controls",
+      "count": 26,
+      "actualLogSummary": "Ran 26 tests in 3.212s",
+      "result": "OK"
+    },
+    {
+      "label": "Quran gloss-mapping controls",
+      "count": 7,
+      "actualLogSummary": "Ran 7 tests in 0.144s",
+      "result": "OK"
+    }
+  ],
+  "unittestTotal": 284,
+  "para18": {
+    "ayahs": 202,
+    "arabicBodyWords": 2641,
+    "openingWords": 12,
+    "hindiBodyTargetsPerWidthAndLayout": 5455,
+    "hindiOpeningTargetsPerWidthAndLayout": 36,
+    "continuedHindiTargetsPerWidthAndLayout": 2,
+    "runtimeClauses": 407,
+    "changedAyahs": 142,
+    "sharedHindiFragments": 58,
+    "unlinkedHindiLexicalFragments": 0,
+    "nativeMethodInventory": 175,
+    "authenticatedAcceptedMainFiles": 2059,
+    "literalCases": 157,
+    "reverseCases": 171,
+    "noteCases": 205,
+    "clauseCases": 60,
+    "quotationCases": 14
+  },
+  "replayOrderingConfirmedBeforeBuildContent": true,
+  "replay": {
+    "acceptedMain": "da72868e700a417f613155590fb3a2441bf17ccb",
+    "commands": [
+      "precision verify.py",
+      "precision test_review_gate.py (36 controls)",
+      "precision historical_review.py"
+    ],
+    "nestedOriginalReviewCommands": [
+      "deep verify.py",
+      "deep test_review_gate.py (20 controls)"
+    ],
+    "liveAuthenticatedBeforeAndAfter": true,
+    "precision": {
+      "ayahs": 269,
+      "words": 2747,
+      "literalCases": 424,
+      "reverseCases": 450,
+      "noteCases": 351,
+      "clauseCases": 75,
+      "continuationCases": 9,
+      "quotationCases": 7,
+      "retainedOrExplainedOriginalCases": 1168
+    }
+  },
+  "content": {
+    "quranAyahs": 6236,
+    "quranWordRanges": 77881,
+    "completeTranslations": 5,
+    "translationCoordinates": 31180,
+    "hindiValidationTests": 96,
+    "coreChecks": 163,
+    "hadithRecords": 65751,
+    "hadithCollections": 10,
+    "productionHadithStore": "PASS: Arabic-only content, references, reader navigation, Arabic search, pagination and cancellation",
+    "fullCorpusRetrievalCases": "15/15",
+    "missingHindiAyahs": 0,
+    "pendingHindiClauses": 0
+  },
+  "gradle": [
+    {
+      "tasks": [
+        ":app:assembleDebug"
+      ],
+      "result": "BUILD SUCCESSFUL",
+      "duration": "1m 3s"
+    },
+    {
+      "tasks": [
+        ":app:assembleRelease"
+      ],
+      "result": "BUILD SUCCESSFUL",
+      "duration": "29s"
+    },
+    {
+      "tasks": [
+        ":core:lint",
+        ":app:lintDebug",
+        ":app:lintRelease"
+      ],
+      "result": "BUILD SUCCESSFUL",
+      "duration": "21s"
+    },
+    {
+      "tasks": [
+        ":app:bundleRelease"
+      ],
+      "result": "BUILD SUCCESSFUL",
+      "duration": "22s"
+    }
+  ],
+  "lint": {
+    "baselineCommit": "7c424a436025a85fb3f4b3a94ca7425663fa7b84",
+    "baselineRun": 47983387660,
+    "baselineJob": 147198594252,
+    "candidateCommit": "3a627734b51a88eb1b79eb497fbf8b8d70f38847",
+    "candidateRun": 47998039702,
+    "candidateJob": 147246128576,
+    "baselineTotals": [
+      {
+        "phase": "debug",
+        "text": "0 errors, 45 warnings"
+      },
+      {
+        "phase": "release",
+        "text": "0 errors, 45 warnings"
+      }
+    ],
+    "candidateTotals": [
+      {
+        "phase": "debug",
+        "text": "0 errors, 45 warnings"
+      },
+      {
+        "phase": "release",
+        "text": "0 errors, 45 warnings"
+      }
+    ],
+    "variants": {
+      "debug": {
+        "baselineWarnings": 45,
+        "candidateWarnings": 45,
+        "identicalOrderedWarningLocationIssueAndMessage": true,
+        "categories": {
+          "InlinedApi": 1,
+          "DataExtractionRules": 1,
+          "DrawAllocation": 38,
+          "UsableSpace": 2,
+          "ViewConstructor": 3
+        },
+        "added": [],
+        "removed": []
+      },
+      "release": {
+        "baselineWarnings": 45,
+        "candidateWarnings": 45,
+        "identicalOrderedWarningLocationIssueAndMessage": true,
+        "categories": {
+          "InlinedApi": 1,
+          "DataExtractionRules": 1,
+          "DrawAllocation": 38,
+          "UsableSpace": 2,
+          "ViewConstructor": 3
+        },
+        "added": [],
+        "removed": []
+      }
+    }
+  },
+  "otherRunnerWarning": "The checkout action Node.js20-to24 deprecation warning is unchanged from the same successful baseline log.",
+  "repositoryEditsPerformed": false,
+  "editionVersion": "1.3.57",
+  "mainMonitoring": "Read-only git ls-remote origin refs/heads/main watch until reader completion; no fetch or checkout modification.",
+  "rawLogSha256": "d895c2d132797d940a6f8328579877d7318a42b07a3cd4f2259e5757b6866c1f"
+}

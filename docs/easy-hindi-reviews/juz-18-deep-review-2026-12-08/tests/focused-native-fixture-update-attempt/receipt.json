@@ -1,0 +1,100 @@
+{
+  "selected": [
+    "juzEighteenContinuedVerbsOpenTheirExactArabicWord",
+    "juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+    "juzEighteenOpeningWordsKeepTheirOwnIdentities",
+    "juzEighteenReviewedClausesKeepTheirBoundariesAndNotes",
+    "juzEighteenReviewedLiteralTargetsAtBothWidths",
+    "juzEighteenReviewedWordMeaningsAtBothWidths",
+    "productionTapsForEveryJuzEighteenWord",
+    "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds"
+  ],
+  "command": [
+    "/workspace/scratch/5197b48958c7/test-tools/apache-maven-3.9.12/bin/mvn",
+    "-o",
+    "-B",
+    "--no-transfer-progress",
+    "-f",
+    "/workspace/scratch/5197b48958c7/native-reader-final-focused/pom.xml",
+    "-Dmaven.repo.local=/workspace/scratch/5197b48958c7/test-tools/m2",
+    "-Drobolectric.dependency.dir=/workspace/scratch/5197b48958c7/test-tools/sdk",
+    "-Daaris.repo=/workspace/scratch/5197b48958c7/quran",
+    "-DargLine=-Xmx1536m",
+    "-DforkCount=1",
+    "-DreuseForks=false",
+    "-Dsurefire.rerunFailingTestsCount=0",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-Dtest=ReaderHitTest#juzEighteenContinuedVerbsOpenTheirExactArabicWord+juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts+juzEighteenOpeningWordsKeepTheirOwnIdentities+juzEighteenReviewedClausesKeepTheirBoundariesAndNotes+juzEighteenReviewedLiteralTargetsAtBothWidths+juzEighteenReviewedWordMeaningsAtBothWidths+productionTapsForEveryJuzEighteenWord+juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+    "test"
+  ],
+  "javaHome": "/workspace/scratch/5197b48958c7/test-tools/jdk-17.0.17+10",
+  "apiLevel": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "startedUtc": "2026-12-08T04:17:42.058076+00:00",
+  "finishedUtc": "2026-12-08T04:19:12.827123+00:00",
+  "mavenExit": 0,
+  "inputsUnchanged": false,
+  "methods": [
+    {
+      "name": "juzEighteenReviewedWordMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 13.516
+    },
+    {
+      "name": "juzEighteenReviewedClausesKeepTheirBoundariesAndNotes",
+      "outcome": "passed",
+      "seconds": 1.729
+    },
+    {
+      "name": "juzEighteenOpeningWordsKeepTheirOwnIdentities",
+      "outcome": "passed",
+      "seconds": 0.903
+    },
+    {
+      "name": "juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 5.423
+    },
+    {
+      "name": "juzEighteenReviewedLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 2.597
+    },
+    {
+      "name": "juzEighteenContinuedVerbsOpenTheirExactArabicWord",
+      "outcome": "passed",
+      "seconds": 0.092
+    },
+    {
+      "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+      "outcome": "passed",
+      "seconds": 36.747
+    },
+    {
+      "name": "productionTapsForEveryJuzEighteenWord",
+      "outcome": "passed",
+      "seconds": 21.025
+    }
+  ],
+  "exactSelectedMethodsExecuted": true,
+  "counts": {
+    "passed": 8,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "outcome": "failed",
+  "auditReason": "All eight selected tests passed, but this attempt is not accepted as final evidence because four announced fixture-anchor edits occurred after its initial input snapshot. The same eight tests are rerun with unchanged inputs.",
+  "changedInputs": [
+    "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/literal-cases.json",
+    "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/muminun-literal-cases.json",
+    "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/muminun-reverse-cases.json",
+    "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/reverse-cases.json"
+  ],
+  "supersededBy": "focused-native/receipt.json"
+}
