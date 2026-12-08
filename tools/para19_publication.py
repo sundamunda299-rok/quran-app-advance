@@ -1,6 +1,11 @@
-"""Reviewed Para 19 successor hashes for the retained publication checks."""
+"""Reviewed Para 19 successors and the accepted inputs needed for replay."""
+import gzip
+import hashlib
+import json
 
-# Predecessor: 7c424a436025a85fb3f4b3a94ca7425663fa7b84
+
+# Predecessor: 3dd322ccb2c6f54fca1732102c8e862259aaf796
+ARCHIVE_SHA256 = '3fe3c34916f62c5a444806cabf9d3ede3852d749cf89e4cfa9932ab746bd72b5'
 TRANSITIONS = {
     'app/src/main/assets/easy-hindi/025.json': (
         '775f773beb029b87f8006d03e975c93c977b078ccdf42c5700813867f360dcd7',
@@ -12,8 +17,8 @@ TRANSITIONS = {
         '6de6d6e9dac9b02742d3cce8150344267acf576b1dfc6c20ecc30d1ae8ba46aa',
         'ddc272c9e952ea5e5d552f3231cb8a33ed79bf6754d490f00b0c8340080355c9'),
     'app/src/main/assets/easy-hindi/manifest.json': (
-        '966204139c9159f4a6dd4be09e5fad81967527eacf7990b9ad0bb7933475ba64',
-        '08bbf29e20178d7af7a9603da5021db39b808a1cfe8bdd2f74e38ad98c1f18e9'),
+        '8dc882212dff68380a0f647c6b1d12e1a0e72fc3bf2213261908c910076656aa',
+        '6fb4919c078e1b3d9c724c18a2c06103f2a12d24aa91e85669d71ee857744b08'),
     'data/easy-hindi/025.json': (
         'f117b019ed6e251740d6d3dfcef0f7bae21a46664cf28ef04c53d36dfc9d89d4',
         '93f1aa0197b31a610f13204008263b1abe81270ea428b92caefc5664fe978741'),
@@ -24,14 +29,20 @@ TRANSITIONS = {
         '714959c10d3476d50ffd02b0767091e8c73007a966da9068d51893edac35e218',
         '02a0b178c63eef34c1c058e8f592a0e29b688c999c6572ae2958500d467c787b'),
     'data/easy-hindi/manifest.json': (
-        '966204139c9159f4a6dd4be09e5fad81967527eacf7990b9ad0bb7933475ba64',
-        '08bbf29e20178d7af7a9603da5021db39b808a1cfe8bdd2f74e38ad98c1f18e9'),
+        '8dc882212dff68380a0f647c6b1d12e1a0e72fc3bf2213261908c910076656aa',
+        '6fb4919c078e1b3d9c724c18a2c06103f2a12d24aa91e85669d71ee857744b08'),
+    'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py': (
+        'c73c676a32a5ff77c376504be0b450b81afac282f7340557b826e35cb1210207',
+        'e54715c546b43141b9f9b961befedc0cfa8db91cb8d5e2ae2643f4995df8a517'),
+    'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/verify.py': (
+        '5fbe8d76582659011a92cffc53d94aedc6da938e839b5b8f44025d854fc1820f',
+        'e7581bfbbda509e202af9c5ecf3b6b93d5f4e13a2dbc0ed49a728593c3eb921b'),
     'docs/easy-hindi-reviews/juz-17-20-literal-cases.json': (
         'c7d7323d7a0e8a9f3403f7f88727f173590513e424622d533e62b74aa01824ff',
         'd3e262ef1c31d8192dfb6213d3d38fd28d66dcf2ec8cd939ed2f2970f37f2418'),
     'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java': (
-        'ae36e1e3a88171f284640adc5268e2a7f1d9fffdc3384ee7a0b4205710c0f179',
-        'fea1d59049592756937ca0b18c11ba73aa2ff40fbc566ff97b330a0036bd8199'),
+        '855a174ccd44a6bc22d06853db57b4ff2b69f3d77d636502f511e2a41cd58456',
+        '50ba0ae0c96e2a0740a742a30f8805fd3fb3c236c3044473489662f567dc445a'),
     'source-vault/easy-hindi/surah-025.json': (
         'ea8d5a3d57c400dd7bee625fc8dc6335a40f5bd91262fcb0d74247fb31be2207',
         '9d73b142c956cb7667e87422700f5a83c7af3efad1016002f18a1f4e401f407a'),
@@ -42,11 +53,11 @@ TRANSITIONS = {
         'b2d6fa09b8fde9cb3b45f573d78fdbc012b65f2c9e792dcfc54969fefc463439',
         '0389139b0b111cc18648a16d0cfd604290581ded2e4b8193ca537d398a98bff9'),
     'tools/build_easy_hindi.py': (
-        '42797af19515e241b73fa3641ccbed0817c77aaa90211d1f0e04ba436edad9df',
-        '0802193141b6a718c01fc2174e55bea7cd1856c94c999993a12d2e6af50503eb'),
-    'tools/para14_publication.py': (
-        '83ccf87f40e361c32cd3faa54bf935a69be214d526107e381d3dd419a7b57c46',
-        '9780988aeeada6ae2b7da67dc2b61dabfd59e0972a72c30baabc02d0ce33d882'),
+        '203893078877411856834d1ccf94b932bca835bacf609ae7fdfc4417d2dbfc1b',
+        '437f5a59ba91cc83a51f484ba9d6a6e9b66e7420645fd9405f9b8a78bef8b7f3'),
+    'tools/para16_publication.py': (
+        'fbfdac2503512de55ec888b60e319be5675b82b3cbc5f83ce28e72f0e0afa366',
+        '78828e9e1f970dc438315b3c6b318a3655b7b64f1526be7a72b9a70cc2293e20'),
     'tools/test_easy_hindi_validation.py': (
         '8ba63dd126492e1fcd0abe61e6d65036319acb3b8d214fc6af5f9f4a795f3453',
         '3d1226c1b3366be1234f784ebd9b316cc27423309c382adec7603758b4f90184'),
@@ -58,3 +69,11 @@ def published_digest(path, expected):
     if transition and expected == transition[0]:
         return transition[1]
     return expected
+
+
+def historical_inputs(repo):
+    """Read the accepted file bytes replaced by this review for historical replay."""
+    archive = (repo / 'tools/para19_previous_inputs.json.gz').read_bytes()
+    if hashlib.sha256(archive).hexdigest() != ARCHIVE_SHA256:
+        raise ValueError('Immutable Para 19 predecessor archive changed')
+    return {path: contents.encode() for path, contents in json.loads(gzip.decompress(archive)).items()}

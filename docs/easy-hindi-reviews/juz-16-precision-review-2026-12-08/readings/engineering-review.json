@@ -1,0 +1,175 @@
+{
+  "status": "Final read-only engineering review completed; one concrete preservation finding resolved; no remaining material bypass or method-drop found.",
+  "reviewer": "/root/final_evidence_review",
+  "baselineCommit": "7c424a436025a85fb3f4b3a94ca7425663fa7b84",
+  "baselineTree": "9f4319cc7b06fd46f2ca426e8af9890069f39048",
+  "originalReviewCommit": "ae1e0f0353ec198cfe7c187e5ac1bcc74e98a217",
+  "originalReviewTree": "48450c893acc2e68bd00051bcf890d4e70d7e08f",
+  "additionalReviewCommit": "2abfa1a772c07800f036829daa195a827e11058e",
+  "additionalReviewTree": "477623cf2cfd5e682c6c17ff8b70d436f360d20a",
+  "reviewMethod": "Full earlier reading of the four successor Python gate files and original helper/workflow/native/builder diffs, followed by bounded rereviews of the accepted Para17 and Para14 integration deltas. For the final Para14 adaptation, read the complete incoming native diff and the final merged diff, retained-baseline authentication, native-inventory Git-object binding, preserved-file dual-hash guard, changed adversarial subtests, exact publication chain and finalization identities. No new broad audit or test execution by this reviewer.",
+  "fileSha256": {
+    "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/verify.py": "5fbe8d76582659011a92cffc53d94aedc6da938e839b5b8f44025d854fc1820f",
+    "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py": "f029b14283f9dad98d2e1cff2119aeacdc0c54e7b6af4a56be8c841f42def54e",
+    "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/finalize_publication.py": "754c5ebe5e4bcdf788f6df9007ca2decf0e59471e56b5f2d19aea9fc67c54a73",
+    "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/test_review_gate.py": "d63eff9978c3b7c645f8d68cb86ed55015a8712a7dd8dda8fc937b57ba03fb7a",
+    "tools/para16_publication.py": "fbfdac2503512de55ec888b60e319be5675b82b3cbc5f83ce28e72f0e0afa366",
+    "tools/build_easy_hindi.py": "203893078877411856834d1ccf94b932bca835bacf609ae7fdfc4417d2dbfc1b",
+    ".github/workflows/verify-offline-content.yml": "76237df74b5628e179aa7b6dee598a392dec68910ddb6eb18fec35eaa872b634",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "855a174ccd44a6bc22d06853db57b4ff2b69f3d77d636502f511e2a41cd58456",
+    "tools/para17_publication.py": "ac943d5382d532ae21d6a8d2d54e9c84faf4bc440cdc17cb816b1362ddefe39b",
+    "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/README.md": "ee59525c866b0a858b3df2da227b074854a3e7a51f06543844fbb34505bc9501",
+    "tools/para14_publication.py": "83ccf87f40e361c32cd3faa54bf935a69be214d526107e381d3dd419a7b57c46"
+  },
+  "baselineInventory": {
+    "trackedFiles": 2006,
+    "exactAllowedExistingPaths": 15,
+    "preservedTrackedFiles": 1991,
+    "nativeMethods": 169
+  },
+  "priorImmutableProvenance": {
+    "baselineCommit": "ae1e0f0353ec198cfe7c187e5ac1bcc74e98a217",
+    "baselineTree": "48450c893acc2e68bd00051bcf890d4e70d7e08f",
+    "identityFile": "accepted-main-identity.json",
+    "identitySha256": "ae84f8fee8ed38721fb8eb6a97751bb1e62e4341b2758ac4aa3e0a4e3d85bf17",
+    "archiveFile": "accepted-main-overwritten.json.gz",
+    "archiveSha256": "7642d6f71f3337d1f049e157c7bd756fd88c1e503929b887fc2eb448deb29585",
+    "bothOriginalHashesUnchanged": true
+  },
+  "publicationFinalization": {
+    "status": "Final transition file and its pinned constant agree and name the accepted 7c424a baseline; no placeholder remains.",
+    "identityFile": "accepted-main-7c424a-identity.json",
+    "identitySha256": "e6bbc1159eec11bcdc370b085d934e464f8d66785edd17b39136d584fda9d5c8",
+    "archiveFile": "accepted-main-7c424a-overwritten.json.gz",
+    "archiveSha256": "a7ba98b48d2b4328b53a41a7bd2cbdfe5a7af77d2889f2c6618ba89d4b18eb00",
+    "transitionSha256": "bac83ef5d813506b54540938f29592088f0b08729dbbb7202429c1cffc36b7f1",
+    "pinnedTransitionSha256": "bac83ef5d813506b54540938f29592088f0b08729dbbb7202429c1cffc36b7f1",
+    "strictTransitionOrder": [
+      "original Para16 exact predecessor",
+      "accepted Para17 exact predecessor",
+      "accepted Para14 exact predecessor",
+      "this successor exact accepted-main predecessor"
+    ]
+  },
+  "nativeMethodsBefore": 169,
+  "nativeMethodsAfter": 169,
+  "removedNativeMethods": [],
+  "addedNativeMethods": [],
+  "conclusions": [
+    "Native method inventory remains exactly 169 with no deletion, addition or renamed substitution. The inventory is now explicitly authenticated against the archived accepted Java file, whose bytes match the accepted Git blob. The final native diff against 7c424a contains only the previously reviewed Para16 fixture/layout/singleton/count changes, preserving all incoming Para14 behavior.",
+    "The historical snapshot runs the two unchanged original Para16 review programs from the accepted integration baseline; live validation runs before and after replay. The native suite and the new semantic verifier continue reading live source/runtime/export.",
+    "The separately named latest identity is bound to accepted main 7c424a436025a85fb3f4b3a94ca7425663fa7b84 and tree 9f4319cc7b06fd46f2ca426e8af9890069f39048. Both prior ae1e and 74f9135 identity/archive pairs retain their original byte hashes and ancestry.",
+    "Exactly 15 of the 2006 accepted tracked paths may advance. All 1991 other paths must match both their SHA256 receipt and their tree-authenticated Git blob in live validation and finalization. Each of the 15 archived predecessors is also tied to both hashes, and outside-Para16 rows in the nine content files are preserved.",
+    "The original Para16 transition table is preserved. Its adapter applies original Para16, then the accepted Para17 adapter (which delegates to the accepted Para14 adapter), then this successor. Every stage advances only a matching exact predecessor hash; unrelated expected hashes remain unchanged.",
+    "The accepted Para14 and Para17 helpers and source/export/runtime for surahs 015, 016, 021 and 022 lie within the preserved inventory. The Para17 files were inspected against the previous accepted baseline; the incoming Para14 files and both current publication helpers were statically confirmed against the final baseline using both SHA256 and Git blob. Frozen Para16 source018-020 hashes are unchanged.",
+    "Every original fixture needs one unique lineage entry, existing same-ayah replacement and a rationale; literal/card replacements retain the Arabic word. Actual final reading hashes and distinct reviewer identities are required for rows newly reconciled against both predecessors.",
+    "Current live oracles require exact lexical coverage, primary reverse ownership, all card fields, clause notes/ranges and all seven nested or continuous quotation ranges. The reviewed mutation controls address the stated rejection conditions.",
+    "CI continues to invoke the unfiltered full native runner with API35 and both widths, retaining artifacts. Timeout is 60 minutes, and the successor review paths trigger both push and pull_request workflows.",
+    "The final README consistently distinguishes full original scope, the bounded new readings, inherited exact-row credit, API35 simulation, local focused receipts and the separately required complete final CI run."
+  ],
+  "resolvedFindings": [
+    {
+      "finding": "The prior preserved-file branch checked actual bytes only against identity SHA256, while the accepted Git tree authenticated a separate Git blob field. Changing preserved bytes and identity SHA256, then refreshing the outer identity hash, could leave the accepted Git blob/tree unchanged.",
+      "resolution": "historical_review.verify_preserved_file now requires both SHA256 and Git blob agreement for the same bytes. Both validate_live and finalize_publication call this shared guard for every preserved path.",
+      "independentReread": "Read the shared dual-hash guard, both call sites and the added adversarial subtest on the final file identities listed above; the concrete gap is closed.",
+      "regressionControl": "PreservationAndReplay.test_refreshing_identity_hash_cannot_change_the_accepted_git_tree",
+      "regressionDetail": "An added subtest changes preserved Para17-helper bytes and their identity SHA256, refreshes the outer identity hash, retains the old Git blob/tree, authenticates that identity, and requires the shared preserved-file guard to reject the changed bytes. It does not add a new test method."
+    }
+  ],
+  "executionAttribution": [
+    {
+      "executor": "/root/integration_strategy",
+      "kind": "Four existing adversarial test methods adapted to baseline 74 and rerun; not four new methods.",
+      "tests": [
+        "PreservationAndReplay.test_accepted_archive_cannot_be_replaced",
+        "PreservationAndReplay.test_accepted_file_preservation_inventory_cannot_be_dropped",
+        "PreservationAndReplay.test_refreshing_identity_hash_cannot_change_the_accepted_git_tree",
+        "PreservationAndReplay.test_refreshing_archive_hash_cannot_change_an_accepted_blob"
+      ],
+      "result": "4 passed; exit 0; reported output Ran 4 tests / OK.",
+      "reportedDurationSeconds": 1.392,
+      "evidence": "Executor reported its tool output in a collaboration message; no separate saved execution receipt was supplied.",
+      "notes": "The first two methods now additionally cover the retained ae1e archive and identity.",
+      "baselineCommit": "74f9135e608088e5083c45640a0d89f04fc62560"
+    },
+    {
+      "executor": "/root/integration_strategy",
+      "kind": "Focused rerun of one existing method after adding the preservation-finding subtest.",
+      "tests": [
+        "PreservationAndReplay.test_refreshing_identity_hash_cannot_change_the_accepted_git_tree"
+      ],
+      "result": "Focused control passed, as reported by the executor.",
+      "reportedDurationSeconds": 0.35,
+      "evidence": "Executor reported its tool output in a collaboration message; this reviewer did not rerun it.",
+      "notes": "The complete suite still has 36 methods; this is an added subtest, not an added method.",
+      "baselineCommit": "74f9135e608088e5083c45640a0d89f04fc62560"
+    },
+    {
+      "executor": "/root/integration_strategy",
+      "baselineCommit": "7c424a436025a85fb3f4b3a94ca7425663fa7b84",
+      "kind": "Four existing adversarial methods adapted to final baseline 7c424a and rerun; no new methods.",
+      "tests": [
+        "PreservationAndReplay.test_accepted_archive_cannot_be_replaced",
+        "PreservationAndReplay.test_accepted_file_preservation_inventory_cannot_be_dropped",
+        "PreservationAndReplay.test_refreshing_identity_hash_cannot_change_the_accepted_git_tree",
+        "PreservationAndReplay.test_refreshing_archive_hash_cannot_change_an_accepted_blob"
+      ],
+      "result": "4 passed, as reported by the executor.",
+      "reportedDurationSeconds": 2.268,
+      "evidence": "Executor reported its tool output in a collaboration message; this reviewer did not rerun it.",
+      "notes": "Retained snapshot controls cover both ae1e and 74f9135. The existing repinned-identity method also rejects a dropped native-inventory entry against the archived accepted Java file. The complete suite remains 36 methods."
+    }
+  ],
+  "optionalTestsRun": false,
+  "testExecutionByThisReviewer": [],
+  "limitations": "This receipt records independent code reading and static identity inspection, not fresh test execution or a CI success claim. The coordinating reviewer runs the full final live/history controls and the full 169-method CI gate before authorized publication/merge.",
+  "previousEngineeringReceipt": {
+    "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/readings/engineering-review-before-para14-integration.json",
+    "sha256": "921e09c97b38033821986b0657b6552b6112b416af9a3e08b161be8b1aa879ef",
+    "baselineCommit": "74f9135e608088e5083c45640a0d89f04fc62560",
+    "preservedByteIdentical": true
+  },
+  "retainedImmutableProvenance": [
+    {
+      "baselineCommit": "ae1e0f0353ec198cfe7c187e5ac1bcc74e98a217",
+      "baselineTree": "48450c893acc2e68bd00051bcf890d4e70d7e08f",
+      "identityFile": "accepted-main-identity.json",
+      "identitySha256": "ae84f8fee8ed38721fb8eb6a97751bb1e62e4341b2758ac4aa3e0a4e3d85bf17",
+      "archiveFile": "accepted-main-overwritten.json.gz",
+      "archiveSha256": "7642d6f71f3337d1f049e157c7bd756fd88c1e503929b887fc2eb448deb29585",
+      "bothOriginalHashesUnchanged": true
+    },
+    {
+      "baselineCommit": "74f9135e608088e5083c45640a0d89f04fc62560",
+      "baselineTree": "cc3be3b3827134b172d814ebe32cf5fedd8529d5",
+      "identityFile": "accepted-main-74f9135-identity.json",
+      "identitySha256": "3a17fe85277743d52a816ab0d63ead7001c05fb73a70db55c853ba84310a4286",
+      "archiveFile": "accepted-main-74f9135-overwritten.json.gz",
+      "archiveSha256": "db2ca0edaaa6c449a30f4d93ef8aa2fd63c6bc66c5218c3b7e0e204536271fca",
+      "bothOriginalHashesUnchanged": true
+    }
+  ],
+  "nativeMergeReview": {
+    "acceptedMain": "7c424a436025a85fb3f4b3a94ca7425663fa7b84",
+    "originalAndMergedMethodNamesIdentical": true,
+    "incomingBehaviorsRetained": [
+      "16:38 word12/13 phrase expectations",
+      "Generic continuation helper with tap/hold and no phantom local selection",
+      "Para15 delegation to the generic helper",
+      "Para14 helper with 12 literal cases, 9 reverse cases and 6 continuation cases",
+      "Para14 local target count 5679"
+    ],
+    "para16BehaviorsRetained": [
+      "Successor review fixture paths",
+      "Requested continuation layout and expanded seed assertions",
+      "Singleton Arabic owner guard",
+      "Para16 local target count 5903"
+    ]
+  },
+  "coordinatorFormattingOnlyUpdate": {
+    "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/verify.py",
+    "beforeSha256": "796e3a8034690b1d7d2abddb91b327038927ecdf34875424c5c05d6847c3c77a",
+    "afterSha256": "5fbe8d76582659011a92cffc53d94aedc6da938e839b5b8f44025d854fc1820f",
+    "change": "Removed exactly one redundant empty line at EOF after git diff --check flagged it. All other bytes are identical; no semantic code change or additional reading credit."
+  }
+}

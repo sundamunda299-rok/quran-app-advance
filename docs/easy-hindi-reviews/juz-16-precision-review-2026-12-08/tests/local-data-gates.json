@@ -1,0 +1,292 @@
+{
+  "stage": "Final reconciliation on accepted Para14 and Para17 main, Hindi1.3.54",
+  "baselineCommit": "7c424a436025a85fb3f4b3a94ca7425663fa7b84",
+  "status": "passed",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "tools/validate_easy_hindi.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.115,
+      "unittestCounts": [],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/01-validate_easy_hindi.log",
+      "logSha256": "6b07088b57f937d15ee3086ba9a8528f19c5108d6599da9939a82dbd7d4429fd"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/test_easy_hindi_validation.py"
+      ],
+      "exitCode": 0,
+      "seconds": 24.818,
+      "unittestCounts": [
+        95
+      ],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/02-test_easy_hindi_validation.log",
+      "logSha256": "a7882735e0598fe68dcd9f2a3060fb38263279c48764199d39adc2bd12c09031"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/test_quran_gloss_mapping.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.653,
+      "unittestCounts": [
+        7
+      ],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/03-test_quran_gloss_mapping.log",
+      "logSha256": "9c3235b4ef3f50743709d014d3f49ef609f1a3a1f62df546372c78a519c0311d"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 7.155,
+      "unittestCounts": [],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/04-verify.log",
+      "logSha256": "91c77517f3627b50448ad3b3682d1491b44f23c0e49be0c1cfcd9dcb114b8562"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/test_review_gate.py"
+      ],
+      "exitCode": 0,
+      "seconds": 8.769,
+      "unittestCounts": [
+        36
+      ],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/05-test_review_gate.log",
+      "logSha256": "05e4d556a2288247e7af23b5e5d2a40bdd9129161a33fb952f4bba677d24f8a8"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py"
+      ],
+      "exitCode": 0,
+      "seconds": 7.833,
+      "unittestCounts": [
+        20
+      ],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/06-historical_review.log",
+      "logSha256": "690d2fc720290c4db7c15df10ba7fed237e7d146eaa15e481ac92b617c27b3fc"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 5.013,
+      "unittestCounts": [],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/07-verify.log",
+      "logSha256": "9fa5ac97281a475cd42c76633bb18270469ea87da74616e6a523c691604742f8"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.749,
+      "unittestCounts": [
+        18
+      ],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/08-test_review_gate.log",
+      "logSha256": "7045b80044ef93bcc02d8ed4401adf7a0954f689ff1d2d0e11cbd9c31d52ced5"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py"
+      ],
+      "exitCode": 0,
+      "seconds": 4.962,
+      "unittestCounts": [
+        15
+      ],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/09-test_concurrent_upstream.log",
+      "logSha256": "849b5c943863ef101b90b7441d443291f7f7f876e7c03715275b45f899ab4d2c"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 5.804,
+      "unittestCounts": [],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/10-verify.log",
+      "logSha256": "855aeceedf91ce9a3d7c78ca531cb48308b15b732dfd6630c18dce46b5050dca"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.165,
+      "unittestCounts": [
+        12
+      ],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/11-test_review_gate.log",
+      "logSha256": "72837a26360dfbfb852339573817d782a6f6682d26112cdf770784a2f07c8bcc"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 5.437,
+      "unittestCounts": [],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/12-verify.log",
+      "logSha256": "cc299dde0a8c1a5427418fe2693feddee30aeebb66b9349c1daba443e473ac6c"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/test_retained_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.207,
+      "unittestCounts": [
+        9
+      ],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/13-test_retained_identity.log",
+      "logSha256": "5bd11dfce8d670b84de1ab5d98216ef7dafa1756835ae1203f8617e7927a36fa"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 4.346,
+      "unittestCounts": [],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/14-verify.log",
+      "logSha256": "4a22f21d2b51fff3da5cb8c510dfc4dcedf7a81512f01a0317a07b9d55d0bc61"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 4.742,
+      "unittestCounts": [],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/15-verify.log",
+      "logSha256": "f3a35c6798e410e46ac379b9837727954c74d11fb5cdbe7bd7768678bd7b97fb"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 7.61,
+      "unittestCounts": [],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/16-verify.log",
+      "logSha256": "55373201cb8ffce773860c5de5a7b37bf14e8504e2e4e7b6bd06d15f3d066270"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py",
+        "--report",
+        "/tmp/para16-reconciliation-para2-review.json"
+      ],
+      "exitCode": 0,
+      "seconds": 13.668,
+      "unittestCounts": [],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/17-test_review_gate.log",
+      "logSha256": "8be65e1228fea34d17766678f18bac65b64ac11202cc68dfde9dc9a66a02bf0b"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.845,
+      "unittestCounts": [
+        9
+      ],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/18-test_retained_identity.log",
+      "logSha256": "383dfe2360f90a870a27dcf9f081f2e4774759f90f5fdae1caf47731594e318d"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 2.122,
+      "unittestCounts": [
+        11
+      ],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/19-test_upstream_para3_identity.log",
+      "logSha256": "279a1dffec452e5bbfae61b91e55b453bf930d7605c4fefd68615cc28aa5e769"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 2.777,
+      "unittestCounts": [],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/20-verify.log",
+      "logSha256": "c1c4ac9b9bfca758481bc43435d686ba1bfe55b9444bc48889d8b48df810dd9f"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py"
+      ],
+      "exitCode": 0,
+      "seconds": 8.233,
+      "unittestCounts": [
+        26
+      ],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/21-test_para6_overlay.log",
+      "logSha256": "43a8af1606477ee014d2e575e03ff98f6fb70d390cb12f794802b0bb5a78ec64"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/native-reader/test_run_all.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.193,
+      "unittestCounts": [
+        21
+      ],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/22-test_run_all.log",
+      "logSha256": "a045aa9a7229e838fff3de09f2f0f27f4b0251d737342b3a6067fd81dac55e7f"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/check.py"
+      ],
+      "exitCode": 0,
+      "seconds": 20.964,
+      "unittestCounts": [
+        7
+      ],
+      "logFile": "/tmp/para16-reconciliation-data-logs-7c424a/23-check.log",
+      "logSha256": "857210f4cbdbf31ecfb5f98554a06f82f9adf248e966a5f79df2f58015ff8247"
+    }
+  ],
+  "commandCount": 23,
+  "wallSeconds": 142.194,
+  "finishedUtc": "2026-12-08T04:09:42.042988+00:00",
+  "runtime": "Temurin17.0.21.1+2; Python3; host JVM/data gates (not Android packaging)"
+}

@@ -1,0 +1,50 @@
+{
+  "status": "Accepted bounded peer review of the implemented CI build-order repair.",
+  "reviewer": "/root/final_evidence_review",
+  "priorPublishedCommit": "9f5f3851e15a91da0735a9c0ee7cad242df0537a",
+  "baselineCommit": "7c424a436025a85fb3f4b3a94ca7425663fa7b84",
+  "fileSha256": {
+    ".github/workflows/verify-offline-content.yml": "f8b105c4282aa38f07a1f78bb7d8d17d35104b6cc9531123f7de676231c7c76a",
+    "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py": "c73c676a32a5ff77c376504be0b450b81afac282f7340557b826e35cb1210207",
+    "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/publication-transition.json": "62673484d9341cfa6d92fc709a172878948e75bdeafa83fe77ab62dbc8a38622"
+  },
+  "preservedPriorEngineeringReceipt": {
+    "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/readings/engineering-review.json",
+    "sha256": "14e14f2564020ebcbccf1b29bb900fdf5e2d4993daf8d4866c94922302a252d6",
+    "byteIdenticalToPriorPublishedCommit": true
+  },
+  "actualReview": "Read the implemented offline workflow sequence, the legacy Para1/2 verifier SQLite dependency, tools/check.py integrity checks, build_content.py final Hindi invocation, and the helper delta. Compared Python/Gradle command multisets against the prior published workflow; no prior command was removed, and the only added Python command is standalone build_easy_hindi.py. No tests executed by this reviewer.",
+  "approvedSequence": [
+    "Standalone build_easy_hindi.py rebuilds the source-derived Hindi output.",
+    "Only the new Para16 triplet runs before SQLite generation: live semantic/preservation verifier, all 36 successor controls, and historical replay with its 20 original controls.",
+    "Full build_content.py then generates Quran/translation SQLite packages and invokes the same Hindi builder.",
+    "git diff --exit-code HEAD checks source-vault/easy-hindi, data/easy-hindi, app/src/main/assets/easy-hindi and fatiha-hindi.json, binding the rebuilt Hindi files to the authenticated published bytes.",
+    "All legacy gates remain after the full build, followed by Hadith generation, core/runtime checks, real HadithStore checks, Debug/Release APK, Release AAB and all Lint tasks."
+  ],
+  "legacyDependencyPreserved": "The retained juz-01-02-final-audit verifier opens the generated app/src/main/assets/quran.sqlite in read-only mode and checks its schema and gloss rows. Keeping every legacy gate in its original post-build phase avoids a fresh-checkout missing-database failure; the broader initial proposal to move every review gate was narrowed accordingly.",
+  "guardsPreserved": [
+    "All 2006 accepted tracked paths remain authenticated, with the existing 15 exact transition paths and 1991 preserved paths.",
+    "The shared SHA256 plus accepted Git-blob guard is unchanged. The only historical_review.py change against the prior published commit is its exact transition SHA constant for the updated workflow.",
+    "No hash exception, ignored manifest, skipped gate, data-only mode, or native method removal is introduced.",
+    "The post-build Hindi diff prevents later regeneration from silently changing the already reviewed source/export/runtime files.",
+    "tools/check.py validates Hindi runtime/export integrity, actual SQLite pack hashes against generated manifests, database integrity, canonical word offsets, audio identity and archived translation coordinates. All existing packaging and Lint commands remain.",
+    "Failure handling remains set -euo pipefail; any gate or the new Hindi diff failure stops the job."
+  ],
+  "diagnosticEvidenceReviewed": {
+    "executor": "/root/publish_integration",
+    "receiptPath": "/tmp/para16-content-repro-9f8191zf/comparison.json",
+    "receiptSha256": "b0bb806c814dcff0cd57aac18c86e6abb13b30aa34c5b53e74cbb3bf6b185b92",
+    "builderLogPath": "/tmp/para16-content-repro-9f8191zf/build.log",
+    "reproducedSqliteRuntime": "3.46.1",
+    "baselineSqliteHeaderVersion": "3.53.1",
+    "generatedSha256": "a683dd0a5da0159d9a1250ad99218d6d389e18bc48ab92778629c8fc15751c5a",
+    "matchesFailedCiPack": true,
+    "onlyManifestDifference": "sqlite_sha256",
+    "allSevenTableRowsAndSchemasEqual": true,
+    "physicalDifferingBytes": 31990,
+    "checkoutInputsAndOutputsUnchanged": true,
+    "attribution": "I read the saved comparison receipt and the executor report; I did not execute the isolated reproduction."
+  },
+  "limitations": "This is code reading and static identity inspection, not a fresh clean-checkout replay or new CI success claim. The coordinating reviewer runs the clean replay and the complete new 169-method CI on the repaired publication. Para16 linguistic source, native source and fixture inputs are unchanged by this workflow-only repair.",
+  "optionalTestsRun": false
+}
