@@ -38,7 +38,7 @@ TRANSITIONS = {
         '9b53e26226ef5d62972c28358ba6b9822ad2af76713e6a332950c32d5d0b1032'),
     'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java': (
         'ede5946ba94ee010c146ea12ba847af86aeaec29000eccad4e6000efe10620b5',
-        '9ae8786c18c77c98a66bb36ec77ca29c3f710d3884f699b7853b3a3ef4e1a253'),
+        '13fa559f6b0d75404823835b4c3467f99154be01578384a11d9eea3c58744b27'),
     'source-vault/easy-hindi/surah-017.json': (
         '9afab483b34820f82ed23e344d83062c224224b7816b07785715aeb73e5e087b',
         '47c726aa260ab7f531d5778ddef8dd6f4d601b923328db03d20dec1005111aa1'),
