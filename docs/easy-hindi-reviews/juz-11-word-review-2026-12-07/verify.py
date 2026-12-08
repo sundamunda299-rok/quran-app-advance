@@ -87,7 +87,10 @@ def upstream_files(identity):
             'Original Para 13 follow-up receipt changed')
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    require(len(methods) == len(set(methods)) == 161, 'Expected 161 distinct native reader methods')
+    from para16_publication import ADDED_METHODS
+    require(len(methods) == len(set(methods)) == 161 + len(ADDED_METHODS)
+            and ADDED_METHODS.issubset(methods),
+            'Expected all prior methods and the four Para 16 native methods')
     require(len(receipt['nativeMethods']) == 156
             and set(receipt['nativeMethods']).issubset(methods), 'An upstream native method was dropped')
     preserved = {path: entry['afterSha256'] for path, entry in receipt['files'].items()}

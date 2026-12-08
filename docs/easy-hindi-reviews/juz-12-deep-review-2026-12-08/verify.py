@@ -235,8 +235,10 @@ def main():
         require(sha((ROOT / path).read_bytes()) == published_digest(path, expected), 'Final reviewed input changed: ' + path)
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    require(len(methods) == len(set(methods)) == 161 and set(methods) == set(identity['baselineNativeMethods']),
-            'All 161 prior native methods must remain; Para 12 methods extend their assertions')
+    from para16_publication import ADDED_METHODS
+    require(len(methods) == len(set(methods)) == 161 + len(ADDED_METHODS)
+            and set(methods) == set(identity['baselineNativeMethods']) | ADDED_METHODS,
+            'All 161 prior native methods and exactly four Para 16 methods must remain')
     selected = {'source': {}, 'runtime': {}, 'expanded': {}}
     for surah in (11, 12):
         for kind, path in (
