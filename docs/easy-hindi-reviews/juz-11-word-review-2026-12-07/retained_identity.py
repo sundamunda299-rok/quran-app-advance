@@ -9,6 +9,7 @@ all Para 2 semantic assertions remain intact. No production file is rewritten.
 """
 import gzip
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 
@@ -97,6 +98,13 @@ def verified_baseline_inputs(repo):
     require(transition['baseCommit'] == BASELINE
             and transition['baselineArchiveSha256'] == ARCHIVE_SHA256
             and set(transition['files']) == set(FILES), 'Exact prior-audit transition ancestry and paths')
+    # Authenticate the later Para 12 changes before replaying this audit's
+    # original publication. Its out-of-scope row guards remain in force.
+    successor_path = Path(__file__).resolve().parent.parent / 'juz-12-deep-review-2026-12-08/retained_identity.py'
+    spec = importlib.util.spec_from_file_location('para12_retained_identity', successor_path)
+    successor = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(successor)
+    retained = successor.verified_baseline_inputs(repo)
     return {path: validate_current_file(path, archive['files'][path].encode(),
-                                        (repo / path).read_bytes(), transition['files'][path])
+                                        retained.get(path, (repo / path).read_bytes()), transition['files'][path])
             for path in FILES}

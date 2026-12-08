@@ -18,6 +18,7 @@ traversals cover the ranges below. Some ayahs appear in two traversals.
 | 9 (focused audit) | 7:88–8:40 | 159 | 2,487 | 4 | 360 and 510 px |
 | 10 (focused audit) | 8:41–9:92 | 127 | 2,389 | 0 | 360 and 510 px |
 | 11 (complete word review) | 9:93–11:5 | 151 | 2,657 | 8 | 360 and 510 px |
+| 12 (complete word review) | 11:6–12:52 | 170 | 2,693 | 4 | 360 and 510 px |
 | 17 (focused audit) | 21:1–22:78 | 190 | 2,443 | 8 | 360 and 510 px |
 | 18 (focused audit) | 23:1–25:20 | 202 | 2,641 | 12 | 360 and 510 px |
 | 19 (focused audit) | 25:21–27:55 | 339 | 2,611 | 8 | 360 and 510 px |
@@ -33,6 +34,25 @@ traversals cover the ranges below. Some ayahs appear in two traversals.
 | 1–10 | 1:1–9:92 | 1,327 | 25,527 | 28 | 510 px |
 | 10–20 | 8:41–29:45 | 2,185 | 28,532 | 80 | 510 px |
 | 20–30 | 27:56–114:6 | 3,022 | 28,317 | 348 | 360 and 510 px |
+
+## Complete Para 12 word review (edition 1.3.49)
+
+The [Para 12 review](../juz-12-deep-review-2026-12-08/README.md) extends the
+existing Para 12 methods and keeps all **161 native methods**. The complete
+traversal covers 170 ayahs, 2,693 body words, four opening words and **5,925
+Hindi lexical targets per width/layout** at 360 and 510 px. Arabic taps start
+from both clear and different-selected states; Hindi taps cover collapsed and
+expanded layouts. The 231 complete-selection, 187 reverse-owner and 169 visible
+card/note cases come from two actual complete independent readings.
+
+Exactly six supplied **हमने / भेजा** fragments in 11:50, 11:61 and 11:84 remain
+explicitly neutral because their Arabic sending verb is elided. Every other
+Hindi lexical fragment requires a link. The neutral gesture checks preserve
+the selected word, Hindi paint, Arabic underline and pin state, and reject
+callbacks of either origin. Current data checks also protect 37 clause cases,
+29 quotation cases, all 2,693 runtime/expanded card triplets and both reading
+receipts for every ayah. See the linked report for exact execution evidence and
+the explicit retained-oracle reconciliations.
 
 ## Complete Para 11 word review (edition 1.3.47)
 

@@ -1,0 +1,26 @@
+{
+  "stage": "assemble-debug",
+  "tasks": [
+    ":app:assembleDebug"
+  ],
+  "command": [
+    "/workspace/scratch/ae3d25330b6a/tooling/gradle-8.11.1/bin/gradle",
+    ":app:assembleDebug",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=1",
+    "--stacktrace",
+    "-Dhttp.proxyHost=127.0.0.1",
+    "-Dhttp.proxyPort=33863",
+    "-Dhttps.proxyHost=127.0.0.1",
+    "-Dhttps.proxyPort=33863"
+  ],
+  "cwd": "/workspace/scratch/ae3d25330b6a/quran-app-advance",
+  "startedAtUtc": "2026-12-07T23:50:51.176423+00:00",
+  "status": "passed",
+  "log": "/workspace/scratch/ae3d25330b6a/android-final/assemble-debug.log",
+  "finishedAtUtc": "2026-12-07T23:51:27.786632+00:00",
+  "durationSeconds": 36.609,
+  "exitCode": 0,
+  "logSha256": "f088c967da1cf75ccd168902b1f80e96ea3fa0136a4e79b290e6f82f7bd3c11e"
+}

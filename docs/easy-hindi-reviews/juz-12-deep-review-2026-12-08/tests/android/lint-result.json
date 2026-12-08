@@ -1,0 +1,30 @@
+{
+  "stage": "lint",
+  "tasks": [
+    ":core:lint",
+    ":app:lintDebug",
+    ":app:lintRelease"
+  ],
+  "command": [
+    "/workspace/scratch/ae3d25330b6a/tooling/gradle-8.11.1/bin/gradle",
+    ":core:lint",
+    ":app:lintDebug",
+    ":app:lintRelease",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=1",
+    "--stacktrace",
+    "-Dhttp.proxyHost=127.0.0.1",
+    "-Dhttp.proxyPort=40609",
+    "-Dhttps.proxyHost=127.0.0.1",
+    "-Dhttps.proxyPort=40609"
+  ],
+  "cwd": "/workspace/scratch/ae3d25330b6a/quran-app-advance",
+  "startedAtUtc": "2026-12-07T23:52:41.509533+00:00",
+  "status": "passed",
+  "log": "/workspace/scratch/ae3d25330b6a/android-final/lint.log",
+  "finishedAtUtc": "2026-12-07T23:53:10.147495+00:00",
+  "durationSeconds": 28.638,
+  "exitCode": 0,
+  "logSha256": "999d8db85040cbed1d5d111c32cc891009a2c694534be342ae261265d424fe8f"
+}

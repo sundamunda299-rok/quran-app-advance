@@ -438,7 +438,8 @@ public class ReaderHitTest {
                 o(12,10,5,p("मार मत डालो", "मार"),p("मार मत डालो", "डालो")),
                 o(12,18,12,p("अब मैं"),p("सब्र करूँगा")),
                 o(12,23,17,p("मेरे मालिक ने")),
-                o(12,37,8,p("उसका मतलब")),
+                o(12,37,7,p("मैं तुम्हें बता दूँगा")),
+                o(12,37,8,p("मैं तुम्हें बता दूँगा कि वह कैसा होगा", "कि वह कैसा होगा")),
                 o(14,26,6,p("उसे ज़मीन", "उसे"),p("जड़ समेत उखाड़ दिया गया")),
                 o(14,26,8,p("के ऊपर")),
                 o(16,61,20,p("वे उसे"),p("टाल सकते हैं")),
@@ -489,8 +490,10 @@ public class ReaderHitTest {
                 o(29,45,15,p("और अल्लाह को याद", "और"),p("याद करना"),p("तो और भी", "तो")),
                 o(9,97,4,p("और ईमान के दिखावे में")),
                 o(9,97,7,p("हदें वे न जानें", "वे"),p("जानें")),
+                o(11,12,8,p("इस पैगाम को लेकर")),
                 o(11,12,9,p("तुम्हारा दिल")),
-                o(11,12,10,p("उनकी इन बातों से")),
+                o(11,12,10,p("भारी हो जाए, क्योंकि वे कहते हैं", "क्योंकि")),
+                o(11,12,11,p("वे कहते हैं")),
                 o(11,89,3,p("तुम्हें इस पर"),p("ले जाए")),
                 o(16,38,12,p("उसका")),
                 o(16,38,13,p("सच्चा")),
@@ -2547,11 +2550,13 @@ public class ReaderHitTest {
 
     private static final class HindiSelectionProbe implements LinkedAyahTranslation.Selection {
         int callbacks;
+        int totalCallbacks;
         ContentStore.Word lastWord;
         boolean lastHold;
 
         @Override public void choose(LinkedAyahTranslation owner, ContentStore.Word word,
                 boolean fromArabic, boolean hold) {
+            totalCallbacks++;
             if (!fromArabic) {
                 callbacks++;
                 lastWord = word;
@@ -2981,8 +2986,11 @@ public class ReaderHitTest {
                 o(11, 28, 13, p("अपने पास")),
                 o(11, 32, 3, p("सचमुच")),
                 o(11, 69, 12, p("लाने में", "में")),
-                o(11, 71, 6, p("इसहाक़ की और इसहाक़", "और")),
+                // مِن وراء has one natural Hindi temporal realization. Only
+                // "के बाद" is shared; the conjunction and Isaac stay separate.
+                o(11, 71, 6, p("इसहाक़ की और इसहाक़", "और"), p("के बाद")),
                 o(11, 71, 7, p("के बाद")),
+                o(11, 71, 8, p("इसहाक़ के बाद", "इसहाक़")),
                 o(11, 79, 2, p("अच्छी तरह")),
                 o(11, 93, 3, p("अपने तरीके से", "से")),
                 o(11, 111, 3, p("ज़रूर")),
@@ -2993,6 +3001,9 @@ public class ReaderHitTest {
                 o(12, 38, 14, p("चीज़ को")),
                 o(12, 51, 10, p("पाक है")));
         for (int width : new int[]{360, 510}) verifyLiteralPhrases(cases, width);
+        verifyReviewedLiteralTargets("juz-12-deep-review-2026-12-08", 12, 12);
+        verifyReviewedWordMeanings("juz-12-deep-review-2026-12-08", 12, 12);
+        verifyOpeningBismillah(12, 12);
     }
 
     @Test public void juzTwelveHindiParticlesSelectTheirArabicWord() throws Exception {
@@ -3006,6 +3017,9 @@ public class ReaderHitTest {
         verifyParaThreeFourReverseCase(12, 21, 10, "उम्मीद है कि", "कि");
         verifyParaThreeFourReverseCase(12, 37, 10, "इससे पहले कि", "कि");
         verifyParaThreeFourReverseCase(12, 38, 14, "किसी चीज़ को", "को");
+        verifyReviewedReverseTargets("juz-12-deep-review-2026-12-08", 12, 12);
+        verifyNeutralHindiTouches(new int[][] {{11, 50, 50}, {11, 61, 61}, {11, 84, 84}},
+                "Para 12 explicitly supplied sending clauses");
     }
 
     @Test public void juzElevenAndTwelveSelectPreciseHindiPhrases() throws Exception {
@@ -3046,7 +3060,9 @@ public class ReaderHitTest {
                 assertEquals(segment.text, view.getText().subSequence(segmentStart, offset).toString());
                 if (segment.link == null) {
                     if (requireAllWordsLinked && segment.continuedFrom == null) {
-                        assertFalse("Unlinked Hindi text: " + segment.text, hindiWord.matcher(segment.text).find());
+                        assertTrue("Unreviewed unlinked Hindi text: " + segment.text,
+                                !hindiWord.matcher(segment.text).find()
+                                || isReviewedParaTwelveImpliedVerb(words, clauses.get(index), segment));
                     }
                     continue;
                 }
@@ -3106,6 +3122,23 @@ public class ReaderHitTest {
         }
         linked.clearSelection();
         return count;
+    }
+
+    private static boolean isReviewedParaTwelveImpliedVerb(List<ContentStore.Word> words,
+            ReadingAlignment.Clause clause, ReadingAlignment.Segment segment) {
+        // 11:50/61/84 each elide a new إرسال verb. وَإِلَى means only
+        // "and ... towards"; assigning "we sent" to it invents a word meaning.
+        // These six exact supplied fragments have their own independent
+        // fixtures, grammatical notes and neutral tap/hold checks. Every other
+        // Hindi lexical fragment retains the strict complete-traversal gate.
+        String id = words.get(0).id;
+        boolean reviewedVerse = id.equals("Q:11:50:W:1") || id.equals("Q:11:61:W:1")
+                || id.equals("Q:11:84:W:1");
+        return reviewedVerse && clause.links.get(0).firstWord == 1
+                && clause.links.get(clause.links.size() - 1).lastWord == 4
+                && (segment.text.strip().equals("हमने") || segment.text.strip().equals("भेजा।"))
+                && clause.note.contains("हमने") && clause.note.contains("भेजा")
+                && clause.note.contains("अलग") && clause.note.contains("अरबी शब्द");
     }
 
     @Test public void regressionTapsForJuzSeventeenThroughTwenty() throws Exception {
@@ -3710,7 +3743,7 @@ public class ReaderHitTest {
                     }
                     // Test each Arabic identity both from a clear reader and from a
                     // different selected word with its reading clause already expanded.
-                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || fourteenthJuzOnly ? new boolean[]{false, true} : new boolean[]{false}) {
+                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || fourteenthJuzOnly ? new boolean[]{false, true} : new boolean[]{false}) {
                         if (expandedStart) {
                             ContentStore.Word seed = words.get((index + 1) % words.size());
                             assertNotSame("Expanded start uses another Arabic word", word, seed);
@@ -3729,7 +3762,7 @@ public class ReaderHitTest {
                         assertArabicUnderlinedWords(text, specific != null ? List.of(word)
                                 : words.subList(passageOffset + expectedLink.firstWord - 1,
                                         passageOffset + expectedLink.lastWord));
-                        if ((firstJuzOnly || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || juz23or24) && expectedLink.firstWord != expectedLink.lastWord) {
+                        if ((firstJuzOnly || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || juz23or24) && expectedLink.firstWord != expectedLink.lastWord) {
                             assertNotNull("Every Arabic phrase member keeps its own meaning " + word.id, specific);
                             assertFalse("Phrase member base meaning " + word.id, specific.baseMeaning.isBlank());
                             assertFalse("Phrase member context meaning " + word.id, specific.contextMeaning.isBlank());
@@ -3737,7 +3770,7 @@ public class ReaderHitTest {
                         }
                         String expectedVisibleMeaning = specific == null || specific.contextMeaning.isEmpty()
                                 ? expectedLink.gloss : specific.contextMeaning;
-                        if (exhaustiveHindi || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly) {
+                        if (exhaustiveHindi || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly) {
                             assertFalse("Every Arabic word has a meaning " + word.id, expectedVisibleMeaning.isBlank());
                             if (expectedLink.firstWord != expectedLink.lastWord) {
                                 assertNotNull("A phrase member has its own word meaning " + word.id, specific);
@@ -3752,7 +3785,7 @@ public class ReaderHitTest {
                         assertTrue("Inline meaning " + word.id, gloss.getText().toString().endsWith(expectedVisibleMeaning));
                         assertEquals("Note visible on tap " + word.id, TextView.VISIBLE, note.getVisibility());
                         String sharedNote = expectedLink.teacherNote.isEmpty() ? expected.note : expectedLink.teacherNote;
-                        if (exhaustiveHindi || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly) assertFalse("Every Arabic word has a learning note " + word.id, sharedNote.isBlank());
+                        if (exhaustiveHindi || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly) assertFalse("Every Arabic word has a learning note " + word.id, sharedNote.isBlank());
                         assertTrue("Local phrase or word lesson " + word.id, note.getText().toString().contains(sharedNote));
                         if (specific != null) {
                             if (!expandedStart) localGroupNotes++;
@@ -3799,7 +3832,10 @@ public class ReaderHitTest {
         if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5505, hindiTouches);
         if (tenthJuzOnly) assertEquals("Linked Hindi words in the tenth juz", 5369, hindiTouches);
         if (eleventhJuzOnly) assertEquals("Linked Hindi words in the eleventh juz", 5889, hindiTouches);
-        if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5899, hindiTouches);
+        // Six supplied elided-verb fragments have separate neutral gesture
+        // checks. All 5,925 actual word-linked targets, including the opening,
+        // must pass in both Hindi layouts and at each requested width.
+        if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5925, hindiTouches);
         if (thirteenthJuzOnly) assertEquals("5,836 body runs and two openings", 5860, hindiTouches);
         if (fourteenthJuzOnly) assertEquals("5,659 body runs and two openings", 5683, hindiTouches);
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
@@ -3811,8 +3847,8 @@ public class ReaderHitTest {
         if (exhaustiveHindi) assertTrue("Every para includes reverse Hindi touch targets", hindiTouches > 0);
         System.out.printf("Native Android reader at %d px checked %,d ayahs, %,d exact Arabic body touch targets, %,d opening touch targets, %,d Hindi touch targets, and %d group member meanings%n",
                 width, ayahCount, bodyCount, openingCount, hindiTouches, localGroupNotes);
-        if (exhaustiveHindi || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
-        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (exhaustiveHindi || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
+        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
     }
 
     private void verifyParaThreeFourReverseCase(int surah, int number, int position,
@@ -3974,7 +4010,9 @@ public class ReaderHitTest {
                                     assertEquals(segment.text, hindi.getText().subSequence(segmentStart, offset).toString());
                                     Object beforeWord = privateField(linked, "selectedWord");
                                     Set<Integer> beforePaint = selectedHindiCharacters(linked);
-                                    int before = selection.callbacks;
+                                    Object beforeArabicStart = privateField(arabic, "linkedStart");
+                                    Object beforeArabicEnd = privateField(arabic, "linkedEnd");
+                                    int before = selection.totalCallbacks;
                                     int start = segmentStart + tokens.start(), end = segmentStart + tokens.end();
                                     int spec = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY);
                                     hindi.measure(spec, MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
@@ -3999,9 +4037,11 @@ public class ReaderHitTest {
                                     up.recycle();
                                     String label = ayah.id + " neutral " + tokens.group() + " at " + width
                                             + " expanded=" + expanded + " hold=" + hold;
-                                    assertEquals(label + " has no callback", before, selection.callbacks);
+                                    assertEquals(label + " has no callback of either origin", before, selection.totalCallbacks);
                                     assertSame(label + " preserves selection", beforeWord, privateField(linked, "selectedWord"));
                                     assertEquals(label + " preserves painted selection", beforePaint, selectedHindiCharacters(linked));
+                                    assertEquals(label + " preserves Arabic underline start", beforeArabicStart, privateField(arabic, "linkedStart"));
+                                    assertEquals(label + " preserves Arabic underline end", beforeArabicEnd, privateField(arabic, "linkedEnd"));
                                     assertEquals(label + " cannot pin a word", false, privateField(linked, "pinned"));
                                     checks++;
                                 }
