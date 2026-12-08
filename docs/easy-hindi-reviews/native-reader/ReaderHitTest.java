@@ -2463,9 +2463,11 @@ public class ReaderHitTest {
                 o(19, 29, 8, p("पालने में", "में")), o(19, 29, 9, p("पालने")),
                 o(20, 54, 5, p("इसमें", "में")), o(20, 54, 6, p("इसमें", "इस")),
                 o(20, 94, 2, p("मेरी माँ के बेटे"))));
+        paraFifteenReviewedFragmentsAtBothWidths();
+        paraFifteenRepeatedVerbOpensThePreviousAyah();
     }
 
-    @Test public void paraFifteenReviewedFragmentsAtBothWidths() throws Exception {
+    private void paraFifteenReviewedFragmentsAtBothWidths() throws Exception {
         List<PhraseOracle> cases = List.of(
                 o(17, 19, 10, p("होगी")), o(17, 19, 12, p("क़द्र")),
                 o(17, 36, 6, p("जिस बात की", "की")),
@@ -2482,7 +2484,7 @@ public class ReaderHitTest {
         verifyParaThreeFourReverseCase(18, 50, 13, "हुक्म से", "से");
     }
 
-    @Test public void paraFifteenRepeatedVerbOpensThePreviousAyah() throws Exception {
+    private void paraFifteenRepeatedVerbOpensThePreviousAyah() throws Exception {
         Context context = contextWithAssets();
         EasyHindiStore store = new EasyHindiStore(context);
         Ayah ayah = ayah(17, 51);

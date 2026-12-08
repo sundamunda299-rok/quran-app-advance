@@ -268,8 +268,8 @@ def main():
     def published(path, expected):
         if path in para5:
             require(para5[path]['before'] == expected, 'Prior Para 11 publication changed: ' + path)
-            return para5[path]['after']
-        return expected
+            expected = para5[path]['after']
+        return expected if path in retained_inputs else successor.published_digest(path, expected)
 
     for path, expected in identity['unchangedFileSha256'].items():
         require(sha(historical_input(path)) == published(path, preserved_upstream.get(path, expected)),
