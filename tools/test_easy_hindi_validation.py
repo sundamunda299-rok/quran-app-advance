@@ -6,6 +6,7 @@ Hindi reading order, or hide unfinished content. They do not assert theological 
 """
 import unittest
 import copy
+import hashlib
 import json
 import re
 import unicodedata
@@ -14,6 +15,48 @@ from validate_easy_hindi import InvalidContent, canonical_words, check_continuat
 from build_easy_hindi import ROOT, expanded
 from easy_hindi_notes import lexical, enrich, key
 from easy_hindi_clauses import refine
+
+
+def reviewed_fixture_rows(path, *, transitions=None, raw=None):
+    """Apply exact, authenticated Para 27 answers without editing old fixtures."""
+    audit = ROOT / 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08'
+    contract = transitions if transitions is not None else json.loads((audit / 'native-fixture-transition-cases.json').read_text())
+    assert contract['baselineCommit'] == '0e39094e8b8f3c1006e3576400538d4b74d915b2', 'Unknown fixture transition baseline'
+    known_files = {
+        'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/reviewer-b-literal-cases.json',
+        'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json',
+        'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json',
+        'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json',
+    }
+    assert set(contract['files']) == known_files, 'Only the four reviewed immutable fixture files may transition'
+    assert len(contract['transitions']) == 33, 'Exactly 33 individually reviewed fixture transitions are required'
+    relative = path.relative_to(ROOT).as_posix()
+    raw = path.read_bytes() if raw is None else raw
+    rows = json.loads(raw)
+    if relative not in known_files:
+        return rows
+    assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Immutable fixture file hash changed'
+    result, seen = copy.deepcopy(rows), set()
+    for item in contract['transitions']:
+        file = f'docs/easy-hindi-reviews/{item["directory"]}/{item["file"]}'
+        assert file in known_files, 'Unreviewed fixture path'
+        identity, before, after, index = item['identity'], item['before'], item['after'], item['index']
+        assert identity == {'ref': before['ref'], 'word': before['word']}, 'Fixture identity changed'
+        assert (51, 31) <= tuple(map(int, identity['ref'].split(':'))) < (58, 1), 'Transition outside Para 27'
+        assert after['ref'] == identity['ref'] and item['reason'].strip(), 'Missing transition identity/reason'
+        if after.get('kind') in ('continuation', 'neutral'):
+            assert item['file'] == 'reverse-cases.json' and 'word' not in after, 'Nonlocal transition must replace a reverse owner'
+        else:
+            assert 'kind' not in after and after.get('word') == identity['word'], 'Local transition changed its Arabic identity'
+        assert type(index) is int and index >= 0 and (file, index) not in seen, 'Duplicate/invalid fixture transition index'
+        seen.add((file, index))
+        if file != relative:
+            continue
+        assert index < len(rows) and rows[index] == before, 'Immutable fixture row no longer matches the reviewed before value'
+        result[index] = copy.deepcopy(after)
+    assert len(result) == len(rows), 'A fixture transition must not drop a case'
+    return result
+
 
 class AlignmentReleaseGate(unittest.TestCase):
     @classmethod
@@ -1147,7 +1190,7 @@ class JuzTwentyThreeAndFourGate(unittest.TestCase):
         self.assertEqual(totals, self.AYAH_TOTALS)
 
     def test_final_juz_independently_reviewed_literal_selections(self):
-        cases = json.loads((self.AUDIT / 'literal-cases.json').read_text())
+        cases = reviewed_fixture_rows(self.AUDIT / 'literal-cases.json')
         self.assertTrue(cases)
         cache = {}
         for case in cases:
@@ -1186,7 +1229,7 @@ class JuzTwentyThreeAndFourGate(unittest.TestCase):
         self.assert_meaning_cases('note-cases.json')
 
     def assert_meaning_cases(self, name, base_only=False):
-        cases = json.loads((self.AUDIT / name).read_text())
+        cases = reviewed_fixture_rows(self.AUDIT / name)
         self.assertTrue(cases)
         for case in cases:
             surah, number = self.coordinate(case['ref'])
@@ -1215,7 +1258,7 @@ class JuzTwentyThreeAndFourGate(unittest.TestCase):
     def test_final_juz_independently_reviewed_reverse_owners(self):
         # Shared highlight membership does not establish the primary Arabic word
         # selected by a Hindi touch. These targets are separately authored.
-        cases = json.loads((self.AUDIT / 'reverse-cases.json').read_text())
+        cases = reviewed_fixture_rows(self.AUDIT / 'reverse-cases.json')
         self.assertTrue(cases)
         opening = json.loads((ROOT / 'app/src/main/assets/fatiha-hindi.json').read_text())
         opening_text = ''.join(part[1] for clause in opening['verses']['1']
@@ -1251,8 +1294,55 @@ class JuzTwentyThreeAndFourGate(unittest.TestCase):
                         if self.visible(char):
                             owners[offset + i] = part[0]
                     offset += len(part[1])
-            with self.subTest(ref=case['ref'], word=case['word'], text=fragment):
-                self.assertEqual({owners[i] for i in wanted}, {case['word']})
+            with self.subTest(ref=case['ref'], word=case.get('word', case.get('kind')), text=fragment):
+                if case.get('kind') in ('continuation', 'neutral'):
+                    self.assert_nonlocal_reverse_case(case, row, wanted, owners)
+                else:
+                    self.assertEqual({owners[i] for i in wanted}, {case['word']})
+
+    def assert_nonlocal_reverse_case(self, case, row, wanted, owners):
+        """Test the stronger remote/no-owner answer instead of an obsolete local word."""
+        self.assertEqual({owners[i] for i in wanted}, {0}, 'Nonlocal text must not select a local Arabic neighbor')
+        offset, matches = 0, []
+        for ci, clause in enumerate(row['clauses']):
+            if ci:
+                offset += 1
+            for part in clause['hindi']:
+                positions = {offset + i for i, ch in enumerate(part[1]) if self.visible(ch)}
+                if positions & wanted:
+                    matches.append((part, clause))
+                offset += len(part[1])
+        self.assertEqual(len(matches), 1, 'The reviewed reverse text must identify one exact source fragment')
+        part, clause = matches[0]
+        self.assertEqual(part[1].strip(), case['sourceFragment'].strip())
+        if case['kind'] == 'neutral':
+            self.assertEqual(len(part), 2, 'An unwritten introduction must have no local or earlier target')
+            self.assertIn(case['noteContains'], clause['note'])
+            for word in case['seedWords']:
+                self.assertTrue(any(link[0] <= word <= link[1] for c in row['clauses'] for link in c['links']))
+            return
+        self.assertEqual(part, [0, part[1], case['continuedFrom']])
+        check_continuation(part[2], case['ref'], canonical_words(), part[1], case['ref'])
+        _, surah, ayah, _, word = part[2].split(':')
+        self.assertIn(f'{surah}:{ayah}', clause['note'])
+        source = json.loads((ROOT / f'app/src/main/assets/easy-hindi/{int(surah):03}.json').read_text())['verses'][ayah]
+        expected = set()
+        for piece in case['sourcePieces']:
+            anchor, text = piece['anchor'], piece['text']
+            self.assertEqual(source['fullAyahEasy'].count(anchor), 1)
+            self.assertEqual(anchor.count(text), 1)
+            start = source['fullAyahEasy'].index(anchor) + anchor.index(text)
+            expected.update(i for i in range(start, start + len(text)) if self.visible(source['fullAyahEasy'][i]))
+        actual, offset = set(), 0
+        for ci, source_clause in enumerate(source['clauses']):
+            if ci:
+                offset += 1
+            for source_part in source_clause['hindi']:
+                source_owners = {source_part[0]} | (set(source_part[2]) if len(source_part) == 3 and isinstance(source_part[2], list) else set())
+                if int(word) in source_owners:
+                    actual.update(offset + i for i, ch in enumerate(source_part[1]) if self.visible(ch))
+                offset += len(source_part[1])
+        self.assertEqual(actual, expected, 'The earlier Arabic word must return exactly its independently reviewed Hindi meaning')
 
 
     def test_every_reviewed_popup_matches_its_exported_word_meaning(self):
@@ -1407,7 +1497,20 @@ class JuzTwentySevenAndEightGate(JuzTwentyThreeAndFourGate):
     OPENING_TOTALS = [24, 36]
 
     DEEP_AUDIT = ROOT / 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08'
+    SECOND_AUDIT = ROOT / 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08'
     REVIEWED_ZERO_PARTS = {
+        ('51:38', 'निशानी है: '): ([0, 'निशानी है: ', 'Q:51:37:W:3'], 1, 8, '51:37', 'निशानी', 'reviewer-a-continued-cases.json'),
+        ('51:41', 'निशानी है, '): ([0, 'निशानी है, ', 'Q:51:37:W:3'], 1, 7, '51:37', 'निशानी', 'reviewer-a-continued-cases.json'),
+        ('51:43', 'निशानी है, '): ([0, 'निशानी है, ', 'Q:51:37:W:3'], 1, 8, '51:37', 'निशानी', 'reviewer-a-continued-cases.json'),
+        ('51:46', 'हमने '): ([0, 'हमने '], 1, 8, 'अरबी में समझी हुई क्रिया', 'हमने', 'reviewer-a-neutral-cases.json'),
+        ('51:46', 'तबाह किया। '): ([0, 'तबाह किया। '], 1, 8, 'अरबी में समझी हुई क्रिया', 'तबाह', 'reviewer-a-neutral-cases.json'),
+        ('53:37', 'सहीफ़ों की, '): ([0, 'सहीफ़ों की, ', 'Q:53:36:W:6'], 1, 3, '53:36', 'सहीफ़ों', 'reviewer-a-continued-cases.json'),
+        ('53:52', 'उसने '): ([0, 'उसने ', 'Q:53:50:W:2'], 1, 9, '53:50', 'उसने', 'reviewer-a-continued-cases.json'),
+        ('53:52', 'तबाह किया। '): ([0, 'तबाह किया। ', 'Q:53:50:W:2'], 1, 9, '53:50', 'तबाह', 'reviewer-a-continued-cases.json'),
+        ('54:48', 'उनसे कहा जाएगा, “'): ([0, 'उनसे कहा जाएगा, “'], 1, 9, 'अरबी में अलग शब्दों में नहीं लिखा है', 'उनसे कहा जाएगा', 'reviewer-b-neutral-cases.json'),
+        ('56:29', 'के बीच।'): ([0, 'के बीच।', 'Q:56:28:W:1'], 1, 2, '56:28', 'के बीच', 'reviewer-c-continued-cases.json'),
+        ('56:30', 'में।'): ([0, 'में।', 'Q:56:28:W:1'], 1, 2, '56:28', 'में', 'reviewer-c-continued-cases.json'),
+        ('56:43', 'में।'): ([0, 'में।', 'Q:56:42:W:1'], 1, 3, '56:42', 'में', 'reviewer-c-continued-cases.json'),
         ('62:3', 'उसे '): ([0, 'उसे ', 'Q:62:2:W:6'], 1, 8, '62:2', 'उसे'),
         ('62:3', 'भेजा है, '): ([0, 'भेजा है, ', 'Q:62:2:W:3'], 1, 8, '62:2', 'भेजा है'),
         ('64:18', 'वह '): ([0, 'वह ', 'Q:64:17:W:10'], 1, 5, '64:17', 'वह'),
@@ -1421,25 +1524,28 @@ class JuzTwentySevenAndEightGate(JuzTwentyThreeAndFourGate):
         identity = (row['ref'], part[1])
         self.assertIn(identity, self.REVIEWED_ZERO_PARTS,
                       'Every nonlocal Hindi fragment needs its own independent review')
-        expected, first, last, explanation, fragment = self.REVIEWED_ZERO_PARTS[identity]
+        expected, first, last, explanation, fragment, *reviewed_file = self.REVIEWED_ZERO_PARTS[identity]
         self.assertEqual(part, expected, 'Do not substitute an adjacent or different earlier word')
         self.assertEqual((clause['startWord'], clause['endWord']), (first, last))
         self.assertIn(explanation, clause['note'], 'The reader must explain the nonlocal phrase')
         name = 'continuation-cases.json' if len(expected) == 3 else 'neutral-cases.json'
-        cases = [case for case in json.loads((self.DEEP_AUDIT / name).read_text())
+        path = self.SECOND_AUDIT / reviewed_file[0] if reviewed_file else self.DEEP_AUDIT / name
+        cases = [case for case in json.loads(path.read_text())
                  if (case['ref'], case['text']) == (row['ref'], fragment)]
         self.assertEqual(len(cases), 1, 'Exactly one separately authored expectation is required')
         case = cases[0]
-        self.assertEqual(case.get('continuedFrom'), expected[2] if len(expected) == 3 else None)
+        self.assertEqual(case.get('continuedFrom', case.get('target')), expected[2] if len(expected) == 3 else None)
         self.assertEqual(row['fullAyahEasy'].count(case['anchor']), 1)
         self.assertEqual(case['anchor'].count(fragment), 1)
         self.assertIn(case['anchor'], ''.join(item[1] for item in clause['hindi']))
 
     def test_exact_nonlocal_exceptions_reject_neighbor_and_unreviewed_text(self):
         seen = set()
-        for surah in range(58, 67):
+        for surah in range(51, 67):
             rows = json.loads((ROOT / f'source-vault/easy-hindi/surah-{surah:03}.json').read_text())
             for row in rows:
+                if self.coordinate(row['ref']) < self.BOUNDARIES[0]:
+                    continue
                 for clause in row['clauses']:
                     for part in clause['hindi']:
                         if part[0] != 0 or not any(map(self.visible, part[1])):
@@ -1455,7 +1561,7 @@ class JuzTwentySevenAndEightGate(JuzTwentyThreeAndFourGate):
                         with self.subTest(ref=row['ref'], missing_note=True), self.assertRaises(AssertionError):
                             self.assert_reviewed_owner_zero(row, dict(clause, note=''), part)
         self.assertEqual(seen, set(self.REVIEWED_ZERO_PARTS),
-                         'Exactly five earlier-word continuation fragments and one explained neutral phrase')
+                         'Exactly twelve Para 27 fragments plus the six retained Para 28 fragments')
 
     def test_final_reviewed_fixture_scope_and_counts(self):
         # Keep the recovered independent review cases in the release gate.

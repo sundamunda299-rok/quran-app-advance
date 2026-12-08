@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "baselineCommit": "0e39094e8b8f3c1006e3576400538d4b74d915b2",
+  "baselineFilesRead": "Actual source, runtime and expanded files read from the immutable git object; compiler parity verified.",
+  "baselineCounts": {
+    "clauses": 534,
+    "local": 5687,
+    "neutral": 0
+  },
+  "confirmedRegressionCases": 17,
+  "cases": [
+    {
+      "ref": "51:38",
+      "word": 1,
+      "kind": "forward-selection",
+      "fixture": "reviewer-a-literal-cases.json",
+      "baselineSelectedFragments": [
+        "और ",
+        "में भी निशानी है: "
+      ],
+      "independentExpectedPieces": [
+        {
+          "anchor": "और मूसा के क़िस्से",
+          "text": "और"
+        },
+        {
+          "anchor": "क़िस्से में भी निशानी",
+          "text": "में भी"
+        }
+      ],
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "51:46",
+      "word": 1,
+      "kind": "forward-selection",
+      "fixture": "reviewer-a-literal-cases.json",
+      "baselineSelectedFragments": [
+        "और ",
+        "कौम को हमने ",
+        "तबाह किया।"
+      ],
+      "independentExpectedPieces": [
+        {
+          "anchor": "और नूह की",
+          "text": "और"
+        },
+        {
+          "anchor": "नूह की कौम को हमने",
+          "text": "कौम को"
+        }
+      ],
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "53:10",
+      "word": 5,
+      "kind": "forward-selection",
+      "fixture": "reviewer-a-literal-cases.json",
+      "baselineSelectedFragments": [
+        "भेजी।"
+      ],
+      "independentExpectedPieces": [
+        {
+          "anchor": "वह्य भेजी, जो",
+          "text": "वह्य"
+        },
+        {
+          "anchor": "जो भेजी।",
+          "text": "भेजी"
+        }
+      ],
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "54:48",
+      "word": 7,
+      "kind": "forward-selection",
+      "fixture": "reviewer-b-literal-cases.json",
+      "baselineSelectedFragments": [
+        "उनसे कहा जाएगा, “",
+        "चखो।”"
+      ],
+      "independentExpectedPieces": [
+        {
+          "anchor": "जलन चखो।”",
+          "text": "चखो"
+        }
+      ],
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "56:29",
+      "word": 1,
+      "kind": "forward-selection",
+      "fixture": "reviewer-c-literal-cases.json",
+      "baselineSelectedFragments": [
+        "और ",
+        "केले के पेड़ों के बीच।"
+      ],
+      "independentExpectedPieces": [
+        {
+          "anchor": "और गुच्छों",
+          "text": "और"
+        },
+        {
+          "anchor": "लदे केले के पेड़ों के बीच",
+          "text": "केले के पेड़ों"
+        }
+      ],
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "56:30",
+      "word": 1,
+      "kind": "forward-selection",
+      "fixture": "reviewer-c-literal-cases.json",
+      "baselineSelectedFragments": [
+        "और ",
+        "छाँव में।"
+      ],
+      "independentExpectedPieces": [
+        {
+          "anchor": "और दूर तक",
+          "text": "और"
+        },
+        {
+          "anchor": "फैली छाँव में",
+          "text": "छाँव"
+        }
+      ],
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "56:43",
+      "word": 1,
+      "kind": "forward-selection",
+      "fixture": "reviewer-c-literal-cases.json",
+      "baselineSelectedFragments": [
+        "और ",
+        "छाँव में।"
+      ],
+      "independentExpectedPieces": [
+        {
+          "anchor": "और काले धुएँ",
+          "text": "और"
+        },
+        {
+          "anchor": "की छाँव में",
+          "text": "छाँव"
+        }
+      ],
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "51:56",
+      "word": 1,
+      "kind": "word-card",
+      "fixture": "reviewer-a-card-cases.json",
+      "baselineCard": {
+        "base": "और नहीं",
+        "context": "और, नकार के साथ",
+        "note": "नकार और अपवाद मिलकर मक़सद को सिर्फ़ इबादत तक सीमित करते हैं।"
+      },
+      "independentExpectedCard": {
+        "ref": "51:56",
+        "word": 1,
+        "base": "और नहीं",
+        "context": "और ... सिर्फ़",
+        "noteContains": "अकेले मा का अर्थ"
+      },
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "53:8",
+      "word": 3,
+      "kind": "word-card",
+      "fixture": "reviewer-a-card-cases.json",
+      "baselineCard": {
+        "base": "नीचे की ओर आया",
+        "context": "फिर उतरकर और पास आया",
+        "note": "इब्न कसीर में यह जिब्रील का मुहम्मद के पास अपने असली रूप में आना है।"
+      },
+      "independentExpectedCard": {
+        "ref": "53:8",
+        "word": 3,
+        "base": "फिर वह नीचे की ओर आया",
+        "context": "फिर वह उतरकर और पास आया",
+        "noteContains": "वह पिछली दना"
+      },
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "57:8",
+      "word": 11,
+      "kind": "word-card",
+      "fixture": "reviewer-c-card-cases.json",
+      "baselineCard": {
+        "base": "उसने ले लिया",
+        "context": "वह ले चुका है",
+        "note": "यह रब के अहद लेने का संदर्भ है। व्याख्या में रसूल के माध्यम से ईमान की बैअत और पहले लिया हुआ वचन, दोनों अर्थ बताए गए हैं।"
+      },
+      "independentExpectedCard": {
+        "ref": "57:8",
+        "word": 11,
+        "base": "उसने ले लिया",
+        "context": "अल्लाह ले चुका है",
+        "noteContains": "अहद लेने वाला यहाँ अल्लाह है"
+      },
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "57:10",
+      "word": 37,
+      "kind": "word-card",
+      "fixture": "reviewer-c-card-cases.json",
+      "baselineCard": {
+        "base": "ख़बरदार है",
+        "context": "ख़बरदार है",
+        "note": "यहाँ इस शब्द का मतलब है: ख़बरदार है।"
+      },
+      "independentExpectedCard": {
+        "ref": "57:10",
+        "word": 37,
+        "base": "पूरी ख़बर रखने वाला",
+        "context": "पूरी ख़बर रखता है",
+        "noteContains": "हर काम को अल्लाह के जानने"
+      },
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "57:13",
+      "word": 7,
+      "kind": "word-card",
+      "fixture": "reviewer-c-card-cases.json",
+      "baselineCard": {
+        "base": "इंतज़ार करना / देखना",
+        "context": "हमारा इंतज़ार करो",
+        "note": "यहाँ आगे जाते ईमान वालों से रुकने को कहा जा रहा है ताकि उनकी रोशनी में से कुछ लिया जा सके।"
+      },
+      "independentExpectedCard": {
+        "ref": "57:13",
+        "word": 7,
+        "base": "हमारा इंतज़ार करो / हमें देखो",
+        "context": "हमारा इंतज़ार करो",
+        "noteContains": "रुकने को कहा जा रहा है"
+      },
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "57:24",
+      "word": 3,
+      "kind": "word-card",
+      "fixture": "reviewer-c-card-cases.json",
+      "baselineCard": {
+        "base": "और कहते हैं",
+        "context": "और कहते हैं",
+        "note": "यहाँ इस शब्द का मतलब है: और कहते हैं।"
+      },
+      "independentExpectedCard": {
+        "ref": "57:24",
+        "word": 3,
+        "base": "और हुक्म देते हैं",
+        "context": "और कहते हैं",
+        "noteContains": "हुक्म देने की क्रिया"
+      },
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "57:26",
+      "word": 8,
+      "kind": "word-card",
+      "fixture": "reviewer-c-card-cases.json",
+      "baselineCard": {
+        "base": "नबूवत",
+        "context": "नबूवत",
+        "note": "यहाँ इस शब्द का मतलब है: नबूवत।"
+      },
+      "independentExpectedCard": {
+        "ref": "57:26",
+        "word": 8,
+        "base": "नबी होने का दर्जा",
+        "context": "नबूवत",
+        "noteContains": "संदेश लोगों तक पहुँचाने की ज़िम्मेदारी"
+      },
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "57:29",
+      "word": 10,
+      "kind": "word-card",
+      "fixture": "reviewer-c-card-cases.json",
+      "baselineCard": {
+        "base": "फ़ज़्ल",
+        "context": "फ़ज़्ल",
+        "note": "यहाँ इस शब्द का मतलब है: फ़ज़्ल।"
+      },
+      "independentExpectedCard": {
+        "ref": "57:29",
+        "word": 10,
+        "base": "मेहरबानी / नेमत",
+        "context": "फ़ज़्ल",
+        "noteContains": "मेहरबानी और उसकी दी हुई नेमत"
+      },
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "57:7",
+      "kind": "Hindi-grammar",
+      "fixture": "reviewer-c-text-cases.json",
+      "field": "fullAyahEasy",
+      "baseline": "अल्लाह और उसके रसूल पर ईमान लाओ। और जिस माल का उसने तुम्हें वारिस बनाया है, उसमें से खर्च करो। तो तुममें से जो ईमान लाए और खर्च किया, उनके लिए बड़ा इनाम है।",
+      "independentExpected": "अल्लाह और उसके रसूल पर ईमान लाओ। और जिस माल का उसने तुम्हें वारिस बनाया है, उसमें से खर्च करो। तो तुममें से जो लोग ईमान लाए और जिन्होंने खर्च किया, उनके लिए बड़ा इनाम है।",
+      "result": "baseline rejected"
+    },
+    {
+      "ref": "56:67",
+      "kind": "Hindi-grammar",
+      "fixture": "reviewer-c-text-cases.json",
+      "field": "teacherSummary",
+      "baseline": "वे खुद को खाली हाथ रह गया पाएँगे।",
+      "independentExpected": "वे कहेंगे कि वे खाली हाथ रह गए हैं।",
+      "result": "baseline rejected"
+    }
+  ],
+  "nativeBaselineRunPerformed": false,
+  "result": "All selected real baseline defects are rejected by the new independent answers"
+}
