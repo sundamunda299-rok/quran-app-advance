@@ -1,0 +1,41 @@
+{
+  "verdict": "ACCEPTED — no concrete blockers found",
+  "baselineCommit": "a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e",
+  "baselineTree": "c0ae4f6645de433da1baa0b2beeade9f15a5f0e9",
+  "files": {
+    "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/verify_review.py": "8e5153b094af3e2f01d3f94b8cb450c79886f3f98a9d184e59806a0c40150c77",
+    "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/preserve_main.py": "92043ed4a4f4c6a461c2f99485b84b95d2e7ac60d17896a1f6b4c3f17a4a579e",
+    "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py": "8dc0c88c22f90944c43f8764f95ea189d64b09a23ca9818686cfd02411ce62ef",
+    ".github/workflows/verify-offline-content.yml": "a8e9f856ad573a2b93a982fec04415dc1b22ed683303979b9253b7077500244c"
+  },
+  "findings": [
+    "verify_review.py requires exactly431 ordered ayahs and2661 canonical Arabic words/cards, exact canonical Arabic strings and w1..wN positions, source→refine/enrich→expanded/runtime parity, nonempty matching base/context/note fields, singleton links, and Hindi ownership coverage in source and runtime.",
+    "The only lexical nonlocal spans are pinned exactly:69:34 था। →Q:69:33:W:2;72:23 मेरे ज़िम्मे है। remains neutral;77:42 में, →Q:77:41:W:3. Each requires an explanatory note, and the final observed dictionary must equal all three expected entries.",
+    "Independent literal cases compare exact lexical character sets; reverse cases require the prescribed primary owner; note/full-text/clause cases compare independent reviewed values. All five fixture inventory counts are mandatory.",
+    "preserve_main.py authenticates accepted commit a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e, tree c0ae4f6645de433da1baa0b2beeade9f15a5f0e9 and2626 accepted files. Existing paths cannot be removed, redirected to symlinks, mode-changed or changed outside the explicit publication allowlist.",
+    "All non-Para29 source/export/runtime files and inherited review files outside the explicit reconciliation set are byte protected. Legacy inventories retain their counts and order; only recorded Para29 rows may change, retaining ref and word identity. Para30 cannot enter the reconciliation ledger.",
+    "All204 accepted native method names remain;203 bodies are exact and the four approved 74:45 replacements are the only permitted old-body edits. The reviewed shared helper body hash is frozen. Exactly four new method names are permitted.",
+    "Builder program AST must remain identical outside manifest metadata. Earlier audit metadata and every manifest surah entry outside67–77 are retained; previous latest-audit receipt must remain and edition version cannot decrease.",
+    "Workflow verification reconstructs the accepted YAML through exactly two new trigger entries, one pinned-base fetch/tree-check step and three new offline script calls. Any removed or changed historical command, flag, job or gate is rejected.",
+    "The workflow fetches the exact accepted SHA and checks its tree before entering the network-disabled verification block. The live review and mutation controls run after the Hindi rebuild; the scope-preservation gate runs immediately after the existing live content rebuild, when the ignored SQLite artifact exists. All remain inside the set-euo-pipefail offline block. Existing native API35 full suite, offline content/data/Hindi checks, debug/release packaging, lint and release bundle steps remain untouched.",
+    "The negative-control file is test_review_gate.py, not a negative* filename. All25 control methods were read; mutations operate on deep copies, byte strings or temporary directories. They test publication drift, Arabic/card/owner corruption, the neutral/continuation rules, case deletion, native/helper changes, Para30 and legacy-identity corruption, audit loss, builder changes and workflow-gate removal.",
+    "No production files edited. No verification suites rerun; this is read-only code review, not a new execution-success receipt."
+  ],
+  "blockers": [],
+  "controlMethodsRead": 25,
+  "reviewRevision": "Final v2 — supersedes the prior workflow-ordering conclusion after fresh-checkout dependency correction.",
+  "previousReviewedHashes": {
+    "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/verify_review.py": "8e5153b094af3e2f01d3f94b8cb450c79886f3f98a9d184e59806a0c40150c77",
+    "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/preserve_main.py": "2014b65e265e008da8dfe718660e9915b8a2084a0eb71023d1196dc16a8a6e11",
+    "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py": "8dc0c88c22f90944c43f8764f95ea189d64b09a23ca9818686cfd02411ce62ef",
+    ".github/workflows/verify-offline-content.yml": "78fc724e5ef126d8cbbbefc1838b64f3b0fd8159ee94f69cb8a99a5e7af51fb5"
+  },
+  "orderingDeltaReview": {
+    "onlyChangesSincePreviousReview": "Exactly one moved preserve_main workflow call and the corresponding expected_workflow transformation; reversing those exact edits reproduces both prior reviewed SHA-256 hashes. Other two scripts unchanged.",
+    "dependency": "quran.sqlite is ignored and is created by the existing live build_content step. The scope gate may authenticate its bytes, so it now runs immediately after that build.",
+    "earlyControls": "verify_review and test_review_gate remain after the Hindi rebuild. Their inspected code paths do not require the generated SQLite file; pinned baseline Git objects were fetched earlier.",
+    "workflowAnchor": "expected_workflow matches the unique pre-existing SQLite comment block plus live build command, preventing accidental insertion after the reader job build.",
+    "historicalCoverage": "Every inherited workflow command and its order is unchanged. No gate removed, skipped or weakened.",
+    "execution": "Read-only delta and hash reconstruction review only; no scripts or suites rerun."
+  }
+}

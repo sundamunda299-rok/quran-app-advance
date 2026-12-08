@@ -1,6 +1,6 @@
 # Para 28: fresh Arabic–Hindi and tap review
 
-**Edition 1.3.67 · 8 December 2026 · 58:1 through 66:12**
+**Publication edition 1.3.68 · 8 December 2026 · 58:1 through 66:12**
 
 Baseline: [`a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e`](https://github.com/sundamunda299-rok/quran-app-advance/commit/a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e).
 That baseline already contained an earlier Para 28 audit. This review actually reread the current text and mappings; the earlier report was not treated as evidence that the data needed no further corrections.
@@ -66,7 +66,17 @@ The preceding gate additionally rejects both wrong-object/wrong-verb substitutio
 
 The local native receipt is [native-results.json](native-results.json), with input hashes and per-method outcomes. It covers **15 selected native tests** using real production reader classes under **Robolectric 4.16.1, Android API 35, native graphics**, at **360 and 510 pixels**. The traversal exercises all **2,654 Arabic body/opening targets** from both a clear and another-word-selected state. It exercises **5,837 locally linked Hindi targets** (5,729 body + 108 opening) with fresh taps and long presses in collapsed and expanded layouts at both widths. The five continuation fragments and three neutral words have separate exact callback/no-op tests. Existing shared Para 27–28 helpers also exercise the unchanged neighboring para.
 
-[verification.json](verification.json) records the observed local build, structural, 110-test Hindi, review-gate and preservation results. The broader repository CI retains the complete native suite and its no-missing/no-skipped coverage check, offline content verification, Android packaging and lint. Three follow-up native methods raise the full suite from **204 to 207 methods**. Merge is contingent on that complete CI result.
+[verification.json](verification.json) records the original edition 1.3.67 local build, structural, 110-test Hindi, review-gate and preservation results. The broader repository CI retains the complete native suite and its no-missing/no-skipped coverage check, offline content verification, Android packaging and lint. Three follow-up native methods initially raised the full suite from **204 to 207 methods**. The subsequent integration with accepted Para 29 work retains all its additional methods, so the final combined suite contains **211 methods**. Merge is contingent on that complete CI result.
+
+## Resumed publication and integration
+
+The previous chat stopped after local commit `8f6e9efebfe9d3827f80e6e55efecf4fb15c42a3`. Its exact reviewed tree `231fbb299dd88977307323cb0e4fb332cdf7aaee` was recovered and published as `4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a` in [PR #170](https://github.com/sundamunda299-rok/quran-app-advance/pull/170). All 137 final-source row hashes and all 341 original native input hashes matched before integration. Independent resumed readers rechecked all 16 changed rows, all 20 changed cards and the exact forward/reverse ownership; no further semantic change was needed.
+
+While the initial CI was running, [PR #169](https://github.com/sundamunda299-rok/quran-app-advance/pull/169) merged Para 29 work as `2b1a19b373ae9ee49368608422a9e580db32d74c` (tree `5fe989b97328eb7f00a254573fd13afe75259316`). Publication edition 1.3.68 integrates that accepted work without changing its content, fixtures or review evidence. Its named audit and complete previous latest-audit receipt remain in the manifest. The Para 28 source rows and authored semantic expectations remain those of the original reviewed tree.
+
+The historical Para 29 preservation gate deliberately accepts only its original 208-method publication. CI therefore runs that unchanged gate and its full controls in an authenticated detached Git worktree of the accepted Para 29 commit. Its live semantic verifier and `LiveReviewControls` continue to run on the combined checkout. The new [integration verifier](verify_integration.py) and [negative controls](test_integration.py) separately protect the exact accepted-main-to-Para-28 delta, retained metadata, reader methods/helpers and current workflow. Neither historical assertions nor current semantic checks are weakened.
+
+The original 15-method native receipt remains evidence for its recorded pre-integration inputs. The final 211-method CI run is required to validate the combined native harness and edition 1.3.68; the older receipt is not represented as a run of that later tree.
 
 ## Reproduction
 
@@ -78,6 +88,8 @@ python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py
 python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_review_gate.py
 python3 docs/easy-hindi-reviews/juz-28-followup-2026-12-08/verify_review.py
 python3 docs/easy-hindi-reviews/juz-28-followup-2026-12-08/test_review_gate.py
+python3 docs/easy-hindi-reviews/juz-28-followup-2026-12-08/verify_integration.py
+python3 docs/easy-hindi-reviews/juz-28-followup-2026-12-08/test_integration.py
 ```
 
 Prepare and run the native harness using the existing [native-reader instructions](../native-reader/README.md). The CI workflow runs every discovered native test in bounded fresh-JVM batches. Local execution requires a complete JDK and the pinned Maven dependencies.

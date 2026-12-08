@@ -40,7 +40,7 @@ def main():
     V.require((review['edition'], review['firstRef'], review['lastRef'],
                review['ayahCount'], review['wordCount'], review['openingWordCount'],
                review['previousAyahContinuationFragments']) ==
-              ('1.3.67', '58:1', '66:12', 137, 2618, 36, 5),
+              ('1.3.68', '58:1', '66:12', 137, 2618, 36, 5),
               'Expected fresh Para 28 review metadata')
     V.require(manifest['paraTwentyEightWordReview']['edition'] == '1.3.66',
               'The preceding Para 28 review receipt must remain intact')
