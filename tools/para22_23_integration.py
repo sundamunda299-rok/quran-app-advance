@@ -68,6 +68,12 @@ def advance_identity(path, digest, blob):
 
 
 def published_digest(path, expected):
+    # This layer remains an independently testable historical publication edge.
+    # Later accepted main can advance older shared inputs through Para 30, so
+    # recognize our exact recorded parent first, before walking older helpers.
+    entry = record()['files'].get(path)
+    if entry and expected in [before[0] for before in entry['before']]:
+        return entry['after'][0]
     expected = para23_publication.published_digest(path, expected)
     entry = record()['files'].get(path)
     if entry and expected in [before[0] for before in entry['before']]:
@@ -76,6 +82,9 @@ def published_digest(path, expected):
 
 
 def published_identity(path, digest, blob):
+    advanced = advance_identity(path, digest, blob)
+    if advanced != (digest, blob):
+        return advanced
     digest, blob = para23_publication.published_identity(path, digest, blob)
     return advance_identity(path, digest, blob)
 
@@ -104,11 +113,14 @@ def rows(raw, path):
             if path.startswith('app/') else {row['ref']: row for row in value})
 
 
-def verify_integration(repo=ROOT):
+def verify_integration(repo=ROOT, successor=None):
     repo = Path(repo)
     value = record(repo)
     for path, entry in value['files'].items():
-        require(identity((repo / path).read_bytes()) == tuple(entry['after']),
+        expected = tuple(entry['after'])
+        if successor is not None:
+            expected = successor(path, *expected)
+        require(identity((repo / path).read_bytes()) == expected,
                 'Integrated publication input changed: ' + path)
     for path, expected in value['retainedEvidence'].items():
         require(identity((repo / path).read_bytes()) == tuple(expected),

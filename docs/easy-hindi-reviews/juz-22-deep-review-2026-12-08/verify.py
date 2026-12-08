@@ -18,7 +18,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
-import para22_23_integration as integration
+import para23_30_integration as integration
 
 REFS=([f'33:{v}' for v in range(31,74)]+[f'34:{v}' for v in range(1,55)]
       +[f'35:{v}' for v in range(1,46)]+[f'36:{v}' for v in range(1,28)])
@@ -189,8 +189,10 @@ def verify_publication(layers):
     methods=re.findall(r'@Test(?:\s*\([^)]*\))?\s+public\s+void\s+(\w+)\s*\(',native)
     require(len(methods)==len(set(methods)) and set(methods)==set(scope['nativeMethodNames']),'Complete enabled native inventory')
     manifest=json.loads((ROOT/'app/src/main/assets/easy-hindi/manifest.json').read_text())
-    require(scope['edition']=='1.3.57' and manifest['version']==integration.EDITION,'Published Hindi edition')
-    require(manifest['paraTwentyTwoWordReview']['independentReadings']==2,'Review manifest')
+    review=manifest['paraTwentyTwoWordReview']
+    require(review['edition']==scope['edition']=='1.3.57'
+            and manifest['version']==integration.EDITION,'Published Hindi edition')
+    require(review['independentReadings']==2,'Review manifest')
     baseline_source={ref:r for path,text in old.items() if path.startswith('source-vault/') for ref,r in rows(text.encode(),path).items()}
     rejected=0
     for case in json.loads((HERE/'literal-cases.json').read_text()):

@@ -146,22 +146,25 @@ class ReviewGateTests(unittest.TestCase):
             publication.archived_predecessors(verify.ROOT)
 
     def test_combined_publication_authenticates_both_exact_parent_pairs(self):
-        integration = verify.integration
-        for path, entry in integration.record()['files'].items():
-            for before in entry['before']:
-                self.assertEqual(integration.published_digest(path, before[0]), entry['after'][0])
-                self.assertEqual(integration.published_identity(path, *before), tuple(entry['after']))
-                self.assertEqual(integration.published_identity(path, before[0], '0' * 40),
-                                 (before[0], '0' * 40))
-                self.assertEqual(integration.published_digest(path, '0' * 64), '0' * 64)
+        # Keep every original Para 22/23 parent case and also test both new
+        # Para 30 integration parents. Each publication edge remains exact.
+        for integration in (verify.integration.predecessor, verify.integration):
+            for path, entry in integration.record()['files'].items():
+                for before in entry['before']:
+                    self.assertEqual(integration.published_digest(path, before[0]), entry['after'][0])
+                    self.assertEqual(integration.published_identity(path, *before), tuple(entry['after']))
+                    self.assertEqual(integration.published_identity(path, before[0], '0' * 40),
+                                     (before[0], '0' * 40))
+                    self.assertEqual(integration.published_digest(path, '0' * 64), '0' * 64)
 
     def test_combined_publication_record_cannot_be_replaced(self):
-        original = Path.read_bytes
-        def read(path):
-            raw = original(path)
-            return raw + b' ' if str(path).endswith(verify.integration.RECORD) else raw
-        with patch.object(Path, 'read_bytes', read), self.assertRaisesRegex(ValueError, 'integration record changed'):
-            verify.integration.verify_integration()
+        for record_path in (verify.integration.predecessor.RECORD, verify.integration.RECORD):
+            original = Path.read_bytes
+            def read(path):
+                raw = original(path)
+                return raw + b' ' if str(path).endswith(record_path) else raw
+            with patch.object(Path, 'read_bytes', read), self.assertRaisesRegex(ValueError, 'integration record changed'):
+                verify.integration.verify_integration()
 
     def test_combined_publication_keeps_original_reading_receipts(self):
         original = Path.read_bytes
@@ -197,6 +200,24 @@ class ReviewGateTests(unittest.TestCase):
         predecessors['source-vault/easy-hindi/surah-036.json'] += b' '
         with patch.object(publication, 'para20_predecessors', return_value=predecessors), self.assertRaisesRegex(ValueError, 'archives disagree'):
             publication.archived_predecessors(verify.ROOT)
+
+    def test_accepted_para30_data_and_oracles_cannot_drift(self):
+        for target in ('source-vault/easy-hindi/surah-078.json',
+                       'docs/easy-hindi-reviews/juz-29-30-review/reverse-cases.json'):
+            original = Path.read_bytes
+            def read(path):
+                raw = original(path)
+                return raw + b' ' if str(path).endswith(target) else raw
+            with patch.object(Path, 'read_bytes', read), self.assertRaisesRegex(ValueError, 'publication input changed|Para 30 input changed'):
+                verify.integration.verify_integration()
+
+    def test_accepted_para30_archive_is_authenticated(self):
+        original = Path.read_bytes
+        def read(path):
+            raw = original(path)
+            return raw + b' ' if path.name == 'para30_predecessors.json.gz' else raw
+        with patch.object(Path, 'read_bytes', read), self.assertRaisesRegex(ValueError, 'Para 30 publication archive changed'):
+            verify.integration.archived_predecessors(verify.ROOT)
 
 
 if __name__ == '__main__':
