@@ -127,3 +127,13 @@ adds no substitute inventory. The full native API 35 run, both widths, all Hindi
 and retained gates, lint, APKs and AAB must pass on this combined generation
 before merge. This continuation does not claim a new semantic reading of Para
 22, nor reuse the earlier successful workflow as evidence for the new merge.
+
+## Concurrent accepted Para 18 integration
+
+After the complete 174-method Para 23 publication passed GitHub workflow `48003947612`, Para 18 joined main as `ff72bb15fc462d1f83ea4fdd48703e4284871b50`. The next combined Hindi edition is **1.3.60**. Every reviewed Para 23 row remains identical to `f23cec81e910863ea8a7ac65ebd3df587b573b49`; every source row outside Para 23 is inherited unchanged from accepted main. No new semantic-reading credit is claimed for the incoming Para 18 data.
+
+The live renderer retains the complete word/group/clause-note combination and deduplication fix; this includes the narrower incoming Para 18 clause-note correction. All **180** accepted native test methods remain enabled exactly once, including the six new Para 18 methods and all 174 earlier methods.
+
+The Para 18 verifier deliberately authenticates its entire accepted checkout. Its original scopes, reading records, verifier, controls, archives and prior-review replay are preserved verbatim. The new retained-Para-18 wrapper authenticates the current combined inputs and live Para 18/22 word oracles, then reconstructs the exact accepted Para 18 tree to run its original full verification and controls. That unchanged replay also runs all five original Para 16/22 gates against their authenticated predecessor. Para 23 live verification and the complete native suite continue to test the combined production app.
+
+Final API 35, offline verification, lint and APK/AAB results for this generation are recorded in PR #161 before merge.

@@ -32,6 +32,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
@@ -80,6 +81,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
@@ -247,15 +249,16 @@ jobs:
           python3 tools/build_easy_hindi.py
           python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/verify.py
           python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_review_gate.py
-          python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/verify.py
-          python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/test_review_gate.py
-          python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py
+          # Authenticate both published parents and live Para18/22/23 oracles.
+          # Replay the unchanged Para18 full gates at exact accepted main; its
+          # retained replay also runs all original Para16/22 gates at their
+          # authenticated snapshot. All180 native methods use the live app.
+          python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/retained_para18.py
+          python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_retained_para18.py
           python3 tools/build_content.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
-          python3 docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/verify.py
-          python3 docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py
           python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py

@@ -79,14 +79,18 @@ def published_identity(path, digest, blob):
     return advance_identity(path, *predecessor.published_identity(path, digest, blob))
 
 
-def verify_integration(repo=ROOT):
+def verify_integration(repo=ROOT, successor=None):
     repo = Path(repo)
     value = record(repo)
-    predecessor.verify_integration(repo, successor=published_identity)
+    def advance(path, digest, blob):
+        current = published_identity(path, digest, blob)
+        return successor(path, *current) if successor is not None else current
+    predecessor.verify_integration(repo, successor=advance)
     for path, entry in value['files'].items():
-        require(identity((repo / path).read_bytes()) == tuple(entry['after']),
+        expected = advance(path, *entry['after'])
+        require(identity((repo / path).read_bytes()) == expected,
                 'Integrated publication input changed: ' + path)
     for path, expected in value['acceptedPara30Files'].items():
-        require(identity((repo / path).read_bytes()) == tuple(expected),
+        require(identity((repo / path).read_bytes()) == advance(path, *expected),
                 'Accepted Para 30 input changed: ' + path)
     return value

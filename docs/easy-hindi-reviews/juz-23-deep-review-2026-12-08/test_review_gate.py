@@ -148,7 +148,8 @@ class ReviewGateTests(unittest.TestCase):
     def test_combined_publication_authenticates_both_exact_parent_pairs(self):
         # Keep every original Para 22/23 parent case and also test both new
         # Para 30 integration parents. Each publication edge remains exact.
-        for integration in (verify.integration.predecessor, verify.integration):
+        for integration in (verify.integration.predecessor.predecessor,
+                            verify.integration.predecessor, verify.integration):
             for path, entry in integration.record()['files'].items():
                 for before in entry['before']:
                     self.assertEqual(integration.published_digest(path, before[0]), entry['after'][0])
@@ -158,7 +159,8 @@ class ReviewGateTests(unittest.TestCase):
                     self.assertEqual(integration.published_digest(path, '0' * 64), '0' * 64)
 
     def test_combined_publication_record_cannot_be_replaced(self):
-        for record_path in (verify.integration.predecessor.RECORD, verify.integration.RECORD):
+        for record_path in (verify.integration.predecessor.predecessor.RECORD,
+                            verify.integration.predecessor.RECORD, verify.integration.RECORD):
             original = Path.read_bytes
             def read(path):
                 raw = original(path)

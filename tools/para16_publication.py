@@ -6,12 +6,17 @@ file and every outside-Para16 content row before accepting these identities.
 Baseline: 0fbb5720d13e34e6971e7b9830facc9f908377b1.
 """
 
-ADDED_METHODS = {
+PARA16_ADDED_METHODS = {
     'juzSixteenIndependentReverseTargetsAtBothWidthsAndLayouts',
     'juzSixteenOpeningWordsKeepTheirOwnIdentities',
     'juzSixteenReviewedLiteralTargetsAtBothWidths',
     'juzSixteenReviewedWordMeaningsAtBothWidths',
 }
+
+# Earlier gates retain their original method sets and explicitly add all named
+# successors. No prior method is removed or hidden by a minimum-count check.
+from para18_publication import ADDED_METHODS as PARA18_ADDED_METHODS
+ADDED_METHODS = PARA16_ADDED_METHODS | PARA18_ADDED_METHODS
 
 PARA13_ADDED_METHODS = {
     'paraThirteenOpeningWordsKeepTheirOwnIdentities',
@@ -109,4 +114,5 @@ def published_digest(path, expected):
         specification = importlib.util.spec_from_file_location('para16_precision_successor', path_to_helper)
         _precision_successor = importlib.util.module_from_spec(specification)
         specification.loader.exec_module(_precision_successor)
-    return _precision_successor.published_digest(path, expected)
+    from para18_publication import published_digest as para18_digest
+    return para18_digest(path, _precision_successor.published_digest(path, expected))

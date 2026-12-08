@@ -21,7 +21,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-from para23_30_integration import archived_predecessors, published_digest as publication_digest, published_identity
+from para18_23_integration import archived_predecessors, published_digest as publication_digest, published_identity
 from para22_publication import ADDED_NATIVE_METHODS
 
 BASELINE = '7c424a436025a85fb3f4b3a94ca7425663fa7b84'

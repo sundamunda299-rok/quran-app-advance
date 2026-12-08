@@ -18,7 +18,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
-import para23_30_integration as integration
+import para18_23_integration as integration
 
 REFS=([f'33:{v}' for v in range(31,74)]+[f'34:{v}' for v in range(1,55)]
       +[f'35:{v}' for v in range(1,46)]+[f'36:{v}' for v in range(1,28)])

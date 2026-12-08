@@ -1,0 +1,81 @@
+{
+  "reviewer": "review_nur_furqan",
+  "work": "Refresh authenticated publication baseline after accepted Para20 integration",
+  "baselineCommit": "452e5d322be2a7f0f904bad8ca4215003c4c2fe7",
+  "baselineTree": "b75fa08d76498b8b634b273f6092e494940ad827",
+  "baselineFiles": 2057,
+  "transitionPredecessorPaths": 18,
+  "baselineNativeMethods": 169,
+  "mergedNativeMethods": 175,
+  "editionVersion": "1.3.56",
+  "baselineArchiveSha256": "23ab11eb7bd9033438cb1b8f832d6d7ea3ba4662d83352b2347cc2c81521b2e0",
+  "baselineIdentitySha256": "3b7033e28855de2cade0747f073e06d7936fb567ec307732a30c20d7655dc007",
+  "retainedReceipts": [
+    {
+      "name": "baseline-3dd322.json.gz",
+      "sha256": "9194ff82884d9939818868ac21c622965308419a5d8a69db90ec11a4a25b40b2"
+    },
+    {
+      "name": "baseline-3dd322-identity.json",
+      "sha256": "a32f0569751e61fbf7726e2571c5487f13e26bdee8b8252f787591f5bda304a2"
+    },
+    {
+      "name": "baseline-7c424a.json.gz",
+      "sha256": "6640bd305c75174c68181d1fe9011893c89663fe84abba2ad4fb84ca5aa0e40b"
+    },
+    {
+      "name": "baseline-7c424a-identity.json",
+      "sha256": "2b2563128283f5e315f0464709521c8ba0c603ca1bfd8055790dff28f7f7e57f"
+    }
+  ],
+  "publicationOrder": [
+    "Para16",
+    "Para17",
+    "Para14",
+    "Para16 precision",
+    "Para20",
+    "Para18"
+  ],
+  "acceptedUpstream": {
+    "para20TransitionEntries": 17,
+    "para20ArchiveEntries": 11,
+    "para20HelperSha256": "9c5ed66c539cdaf360a7c194890fdbe3a9130b779c831ba4de8e7c62f9ce8439",
+    "para20ArchiveSha256": "fca47f1d5c6da79d2e6c048b16b33400ad9faa0bfdc66de86de670c43a00f7a9",
+    "precisionVerifySha256": "e8097c3b5042978e47f88a2c86d539682fd8960217f4ea5f5414759599425e5c",
+    "precisionHistoricalSha256": "1f306f9eb48692251c06bbf1ba05bc73f9b5cbed9516cc4b49f272565dbcf64d",
+    "upstreamSourceOrHelperEditsPerformed": false
+  },
+  "independentPreservation": {
+    "para16AndPara18SourceExpandedAndRuntimeFilesUnchangedBetween3ddAnd452": 18,
+    "legacyMergedCases": 1510,
+    "para18ChangedLegacyIdentities": 34,
+    "para20ChangedOrAddedLegacyIdentities": 96,
+    "changedLegacyIdentityOverlap": 0,
+    "allBothSetsPreserved": true
+  },
+  "actualRuns": [
+    {
+      "command": "python3 -B docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/test_prior_review.py",
+      "exitCode": 0,
+      "controls": 10,
+      "durationSeconds": 10.038,
+      "log": "/tmp/para18-prior-review-controls-452e5d3.log",
+      "sha256": "d0c93836e7f5250434918ce997ed9dbd8840a1bcf93052effbdf621c26ca1308"
+    },
+    {
+      "command": "python3 -B docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/prior_review.py",
+      "exitCode": 0,
+      "precisionVerifierPassed": true,
+      "precisionControls": 36,
+      "precisionControlsSeconds": 9.733,
+      "originalDeepVerifierPassed": true,
+      "originalDeepControls": 20,
+      "originalDeepControlsSeconds": 1.146,
+      "liveAuthenticatedBeforeAndAfter": true,
+      "log": "/tmp/para18-prior-review-replay-452e5d3.log",
+      "sha256": "a27cc35bfab0b40b70aa521b987d235c8a684eaef3539864e4a10d8299d36550"
+    }
+  ],
+  "nativeRuntimeExecutedByThisAdapter": false,
+  "notes": "The adapter executes the exact accepted 452 precision gates and their nested original review; live native execution remains separate. Existing Quran readings and their receipts were not rewritten."
+}

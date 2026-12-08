@@ -1,0 +1,58 @@
+{
+  "baselineCommit": "7c424a436025a85fb3f4b3a94ca7425663fa7b84",
+  "baselineRun": 47983387660,
+  "baselineJob": 147198594252,
+  "candidateCommit": "3a627734b51a88eb1b79eb497fbf8b8d70f38847",
+  "candidateRun": 47998039702,
+  "candidateJob": 147246128576,
+  "baselineTotals": [
+    {
+      "phase": "debug",
+      "text": "0 errors, 45 warnings"
+    },
+    {
+      "phase": "release",
+      "text": "0 errors, 45 warnings"
+    }
+  ],
+  "candidateTotals": [
+    {
+      "phase": "debug",
+      "text": "0 errors, 45 warnings"
+    },
+    {
+      "phase": "release",
+      "text": "0 errors, 45 warnings"
+    }
+  ],
+  "variants": {
+    "debug": {
+      "baselineWarnings": 45,
+      "candidateWarnings": 45,
+      "identicalOrderedWarningLocationIssueAndMessage": true,
+      "categories": {
+        "InlinedApi": 1,
+        "DataExtractionRules": 1,
+        "DrawAllocation": 38,
+        "UsableSpace": 2,
+        "ViewConstructor": 3
+      },
+      "added": [],
+      "removed": []
+    },
+    "release": {
+      "baselineWarnings": 45,
+      "candidateWarnings": 45,
+      "identicalOrderedWarningLocationIssueAndMessage": true,
+      "categories": {
+        "InlinedApi": 1,
+        "DataExtractionRules": 1,
+        "DrawAllocation": 38,
+        "UsableSpace": 2,
+        "ViewConstructor": 3
+      },
+      "added": [],
+      "removed": []
+    }
+  }
+}

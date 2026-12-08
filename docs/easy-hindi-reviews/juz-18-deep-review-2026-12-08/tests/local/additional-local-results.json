@@ -1,0 +1,23 @@
+{
+  "results": [
+    {
+      "command": "python3 tools/test_easy_hindi_validation.py",
+      "exitCode": 0,
+      "log": "final-hindi-validation.log.gz",
+      "logSha256": "342a2237a11dc2e27a650fe413fc3e582bb1f524846be8d559bb21479c433676"
+    },
+    {
+      "command": "JAVA_HOME=<Temurin 17.0.17+10> python3 tools/check.py",
+      "exitCode": 0,
+      "log": "final-core-check.log.gz",
+      "logSha256": "b432b2b3ea6deb3605f212f315ff1f1fb86427355b6324ddd1cac1ea5c494164"
+    },
+    {
+      "command": "python3 tools/build_easy_hindi.py",
+      "exitCode": 0,
+      "log": "final-hindi-build.log.gz",
+      "logSha256": "0f0ee06650af821f8163cbbd08a9318aa428913d8cd08770539ae8501e5796b7"
+    }
+  ],
+  "note": "Recorded from completed local processes after the final Para18 source freeze. Full workflow execution remains recorded by GitHub Actions."
+}
