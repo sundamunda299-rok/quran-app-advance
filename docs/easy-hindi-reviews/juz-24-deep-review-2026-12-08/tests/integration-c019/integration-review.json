@@ -1,0 +1,97 @@
+{
+  "review": "Independent actual c019 Para 26 / Para 24 integration preservation review",
+  "reviewer": "/root/para24_second_review",
+  "status": "APPROVED",
+  "acceptedMain": "c01971899672866be8432a9c559a67a1c923ce9f",
+  "reviewedPara24Head": "fb6231b86e7d3bbc71b00c298bad76d716f57b63",
+  "all175Para24ObjectsUnchanged": true,
+  "all9Surah39To41LayerFilesByteIdenticalToPriorHead": [
+    {
+      "path": "source-vault/easy-hindi/surah-039.json",
+      "sha256": "7b0a24640244e9c730e3b7f18772bea219176dc95dfba2b1e782aff027a2fc49"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-040.json",
+      "sha256": "218fa838f8015a036aff52c093d3ad8a292f40bf0f79a9f87540544897da7fc4"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-041.json",
+      "sha256": "d4f38ff648eb502b395c3718ea161054a5b196cecdecb3ad3d2e0801adc15fae"
+    },
+    {
+      "path": "data/easy-hindi/039.json",
+      "sha256": "5951decc35660e75835154722b56f1c5151f1917cf434dd4598b9c4f7c076d18"
+    },
+    {
+      "path": "data/easy-hindi/040.json",
+      "sha256": "7b6b5af162dd55a3a6043430fdf66895b7e56da61a93b8020f69488f192e638d"
+    },
+    {
+      "path": "data/easy-hindi/041.json",
+      "sha256": "7d5893e06c63fed5324f2afb0095990d1289efbe5f4073aa82ad543c71d84027"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/039.json",
+      "sha256": "06ef7cfea894e1def60d4748f05b836a7c12fe05a681e4de3307ee22cc534f99"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/040.json",
+      "sha256": "439af31308586974f8ad1d14d8625209cac144c36952ffaf853437e1f630f58d"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/041.json",
+      "sha256": "4b21777cbb0e1cd52dd2575bbb9992780458254724728e098c40b01332f72090"
+    }
+  ],
+  "allSharedPara23Para24FixturesUnchanged": true,
+  "allPriorPara24CaseFilesUnchanged": 6,
+  "acceptedPara26FilesByteIdentical": [
+    "source-vault/easy-hindi/surah-046.json",
+    "source-vault/easy-hindi/surah-047.json",
+    "source-vault/easy-hindi/surah-048.json",
+    "source-vault/easy-hindi/surah-049.json",
+    "source-vault/easy-hindi/surah-050.json",
+    "source-vault/easy-hindi/surah-051.json",
+    "data/easy-hindi/046.json",
+    "data/easy-hindi/047.json",
+    "data/easy-hindi/048.json",
+    "data/easy-hindi/049.json",
+    "data/easy-hindi/050.json",
+    "data/easy-hindi/051.json",
+    "app/src/main/assets/easy-hindi/046.json",
+    "app/src/main/assets/easy-hindi/047.json",
+    "app/src/main/assets/easy-hindi/048.json",
+    "app/src/main/assets/easy-hindi/049.json",
+    "app/src/main/assets/easy-hindi/050.json",
+    "app/src/main/assets/easy-hindi/051.json",
+    "tools/test_easy_hindi_validation.py",
+    "docs/easy-hindi-reviews/juz-25-26-review/README.md",
+    "docs/easy-hindi-reviews/juz-25-26-review/base-cases.json",
+    "docs/easy-hindi-reviews/juz-25-26-review/literal-cases.json",
+    "docs/easy-hindi-reviews/juz-25-26-review/note-cases.json",
+    "docs/easy-hindi-reviews/juz-25-26-review/reverse-cases.json"
+  ],
+  "native": {
+    "acceptedMethods": 190,
+    "integratedMethods": 194,
+    "all190AcceptedCompleteMethodBodiesByteIdentical": true,
+    "all4Para24BodiesByteIdentical": true,
+    "para24HindiTapHoldHelperUnchanged": true,
+    "para23PrivateHelpersUnchanged": true,
+    "para24AndPara26TraversalConditionsRetained": true,
+    "sha256": "653600dc285693b61d9f97c43fea61192db42aaf48f087365b9c9deb9d25fb85"
+  },
+  "productionJavaExactlyMatchesAcceptedMain": true,
+  "compiler": "AST-identical after removing only the permitted edition/review-status/Para 24 audit fields and prior18 audit alias. Edition 1.3.64; all accepted Para 23/25/26 metadata remains unchanged.",
+  "workflow": "Byte-identical to our prior live fb623 workflow. The redundant network-fetch preparation is replaced by the gate agent's forthcoming authenticated two-snapshot replay; that separate review must verify exact 2613 cwd for the Hindi builder/four P23 commands and c019 cwd for the content builder. Global/native/Android build and lint tasks remain.",
+  "repositoryEditsByReviewer": false,
+  "fullSuiteRunByReviewer": false,
+  "unresolvedIntegrationFindings": [],
+  "separateGateReviewPending": true,
+  "reviewedFileSha256": {
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "653600dc285693b61d9f97c43fea61192db42aaf48f087365b9c9deb9d25fb85",
+    "tools/build_easy_hindi.py": "3b5e69fb77f2a00b71c06d0613f7df73dd51344ca44f43f00a5779db4237067f",
+    ".github/workflows/verify-offline-content.yml": "b1f533f89e005592af3d0667d3f9a5ff1ea0068849d9a0748ca22eae66c5525b",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "6d00f0797d5f6c39e89997f0a7061f06663fd83daff15c5b715bdb22660d4aef"
+  }
+}

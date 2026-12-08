@@ -6,6 +6,7 @@ Quran data, the current application, historical reviews or their evidence.
 """
 import contextlib
 import copy
+import gzip
 import io
 import json
 from pathlib import Path
@@ -43,6 +44,7 @@ class PublicationControls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.identity, cls.archive, cls.restored = P.authenticate_publication(ROOT)
+        cls.inherited, cls.restoration, cls.before = R.load_inherited(ROOT, cls.identity)
 
     def test_live_publication_and_complete_historical_reconstruction_pass(self):
         workflow = self.archive['files']['.github/workflows/verify-offline-content.yml']
@@ -55,8 +57,10 @@ class PublicationControls(unittest.TestCase):
         steps = tuple(re.findall(
             r'^\s+python3 (docs/easy-hindi-reviews/[^\s]+\.py|tools/build_(?:easy_hindi|content)\.py)', block, re.M))
         self.assertEqual(steps, ('tools/build_easy_hindi.py', *commands, 'tools/build_content.py'))
-        self.assertEqual(R.REPLAY_STEPS, steps)
+        expected_routes = tuple(('para23', path) for path in steps[:-1]) + (('accepted', steps[-1]),)
+        self.assertEqual(R.REPLAY_STEPS, expected_routes)
         events = []
+        checked = set()
         authenticate = P.authenticate_publication
 
         def authenticated(repo):
@@ -66,17 +70,21 @@ class PublicationControls(unittest.TestCase):
         def child(command, *, cwd, env, check):
             snapshot = Path(cwd)
             relative = str(Path(command[2]).relative_to(snapshot))
-            events.append(relative)
+            self.assertIn(snapshot.name, ('accepted-para23', 'accepted-c019'))
+            context = 'para23' if snapshot.name == 'accepted-para23' else 'accepted'
+            events.append((context, relative))
             self.assertTrue(check)
             self.assertEqual(command[:2], [sys.executable, '-B'])
             self.assertEqual(env['PYTHONDONTWRITEBYTECODE'], '1')
             self.assertNotIn('PYTHONPATH', env)
             self.assertNotEqual(snapshot, ROOT)
             self.assertEqual(len(command), 3)
-            if relative == R.REPLAY_STEPS[0]:
+            if context not in checked:
+                checked.add(context)
+                identity = self.inherited if context == 'para23' else self.identity
                 actual = {str(path.relative_to(snapshot)) for path in snapshot.rglob('*') if path.is_file()}
-                self.assertEqual(actual, set(self.identity['files']))
-                for name, entry in self.identity['files'].items():
+                self.assertEqual(actual, set(identity['files']))
+                for name, entry in identity['files'].items():
                     target = snapshot / name
                     self.assertFalse(target.is_symlink(), name)
                     raw = target.read_bytes()
@@ -89,13 +97,84 @@ class PublicationControls(unittest.TestCase):
                 patch.object(R.subprocess, 'run', side_effect=child), \
                 contextlib.redirect_stdout(io.StringIO()):
             R.replay()
-        self.assertEqual(events, ['authenticate', *steps, 'authenticate'])
+        self.assertEqual(checked, {'para23', 'accepted'})
+        self.assertEqual(events, ['authenticate', *expected_routes, 'authenticate'])
 
     def test_trailing_builder_cannot_be_omitted_or_moved_before_review(self):
-        for steps in (R.REPLAY_STEPS[:-1], (R.CONTENT_BUILDER, *R.REPLAY_STEPS[:-1])):
+        for steps in (R.REPLAY_STEPS[:-1], (R.REPLAY_STEPS[-1], *R.REPLAY_STEPS[:-1])):
             with self.subTest(steps=steps), patch.object(R, 'REPLAY_STEPS', steps), \
                     patch.object(R.subprocess, 'run') as child:
                 with self.assertRaisesRegex(ValueError, 'Inherited setup/review ordering'):
+                    R.replay()
+                child.assert_not_called()
+
+    def test_inherited_working_directories_and_arguments_cannot_change(self):
+        wrong_routes = (('accepted', R.HINDI_BUILDER), *R.REPLAY_STEPS[1:])
+        with patch.object(R, 'REPLAY_STEPS', wrong_routes), patch.object(R.subprocess, 'run') as child:
+            with self.assertRaisesRegex(ValueError, 'working directories'):
+                R.replay()
+            child.assert_not_called()
+        path = '.github/workflows/verify-offline-content.yml'
+        original = self.archive['files'][path]
+        mutations = (
+            (original.replace('cd "$RUNNER_TEMP/accepted-para23"', 'cd "$RUNNER_TEMP/current"'),
+             'working directory'),
+            (original.replace('cd "$RUNNER_TEMP/accepted-para23"', '# lost working directory'),
+             'working directories'),
+            (original.replace('python3 ' + R.COMMANDS[0], 'python3 ' + R.COMMANDS[0] + ' --unreviewed'),
+             'commands and arguments'),
+        )
+        for workflow, message in mutations:
+            archive = copy.deepcopy(self.archive)
+            archive['files'][path] = workflow
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                R.verify_command_inventory(archive)
+
+    def test_inherited_parent_and_git_tree_are_fixed(self):
+        for key in ('baseCommit', 'baseTree'):
+            identity = copy.deepcopy(self.inherited)
+            identity[key] = '0' * 40
+            with self.subTest(identity=key), self.assertRaisesRegex(ValueError, 'fixed inherited parent'):
+                R.validate_inherited(self.identity, identity, self.restoration, self.before)
+        for key in ('fromCommit', 'fromTree', 'toCommit', 'toTree'):
+            archive = copy.deepcopy(self.restoration)
+            archive[key] = '0' * 40
+            with self.subTest(restoration=key), self.assertRaisesRegex(ValueError, 'Wrong restoration parent'):
+                R.validate_inherited(self.identity, self.inherited, archive, self.before)
+        archive = copy.deepcopy(self.archive)
+        path = '.github/workflows/verify-offline-content.yml'
+        archive['files'][path] = archive['files'][path].replace('accepted=' + R.INHERITED_COMMIT,
+                                                               'accepted=' + P.BASELINE)
+        with self.assertRaisesRegex(ValueError, 'exact parent and working directory'):
+            R.verify_command_inventory(archive)
+
+    def test_rehashed_restoration_bytes_still_require_original_git_objects(self):
+        archive = copy.deepcopy(self.restoration)
+        relative = 'source-vault/easy-hindi/surah-046.json'
+        archive['files'][relative] += '\nUNREVIEWED RESTORATION\n'
+        raw = gzip.compress(payload(archive), mtime=0)
+        with override_bytes({HERE / R.RESTORE_ARCHIVE: raw}), patch.object(R, 'RESTORE_SHA256', P.sha(raw)), \
+                patch.object(R.subprocess, 'run') as child:
+            with self.assertRaisesRegex(ValueError, 'Restoration bytes differ from the inherited Git object'):
+                R.replay()
+            child.assert_not_called()
+        identity, restored = copy.deepcopy(self.inherited), dict(self.before)
+        restored[relative] = archive['files'][relative].encode()
+        identity['files'][relative]['sha256'] = P.sha(restored[relative])
+        with self.assertRaisesRegex(ValueError, 'Restoration bytes differ from the inherited Git object'):
+            R.validate_inherited(self.identity, identity, archive, restored)
+
+    def test_restoration_must_include_exactly_all_twenty_nine_predecessors(self):
+        for extra in (False, True):
+            archive = copy.deepcopy(self.restoration)
+            if extra:
+                archive['files']['tools/check.py'] = (ROOT / 'tools/check.py').read_text()
+            else:
+                archive['files'].pop('tools/test_easy_hindi_validation.py')
+            raw = gzip.compress(payload(archive), mtime=0)
+            with self.subTest(extra=extra), override_bytes({HERE / R.RESTORE_ARCHIVE: raw}), \
+                    patch.object(R, 'RESTORE_SHA256', P.sha(raw)), patch.object(R.subprocess, 'run') as child:
+                with self.assertRaisesRegex(ValueError, 'exactly all 29 changed predecessors'):
                     R.replay()
                 child.assert_not_called()
 
@@ -124,6 +203,9 @@ class PublicationControls(unittest.TestCase):
             'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/verify.py',
             'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/retained_para25.py',
             'tools/para23_25_integration.py',
+            'tools/test_easy_hindi_validation.py',
+            'source-vault/easy-hindi/surah-046.json',
+            'docs/easy-hindi-reviews/juz-25-26-review/literal-cases.json',
         )
         for relative in paths:
             with self.subTest(path=relative):
@@ -146,10 +228,10 @@ class PublicationControls(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Outside-Para-24 row changed'):
                     P.authenticate_publication()
 
-    def test_rehashed_manifest_cannot_rewrite_accepted_para23_or_para25_metadata(self):
+    def test_rehashed_manifest_cannot_rewrite_accepted_para23_para25_or_para26_metadata(self):
         relative = 'data/easy-hindi/manifest.json'
         path = ROOT / relative
-        for key in ('paraTwentyThreeWordReview', 'paraTwentyFiveWordReview'):
+        for key in ('paraTwentyThreeWordReview', 'paraTwentyFiveWordReview', 'paraTwentySixWordReview'):
             manifest = json.loads(path.read_bytes())
             manifest[key]['edition'] = 'UNREVIEWED'
             raw = payload(manifest)
@@ -189,14 +271,15 @@ class PublicationControls(unittest.TestCase):
         self.assertNotEqual(raw, path.read_bytes())
         with override_bytes({path: raw}), \
                 patch.dict(P.TRANSITIONS, {P.NATIVE_PATH: [P.TRANSITIONS[P.NATIVE_PATH][0], P.sha(raw)]}):
-            with self.assertRaisesRegex(ValueError, 'All 189 accepted native methods'):
+            with self.assertRaisesRegex(ValueError, 'All 190 accepted native methods'):
                 P.authenticate_publication()
 
     def test_rehashed_native_source_cannot_weaken_an_existing_test_body(self):
         path = ROOT / P.NATIVE_PATH
         raw = path.read_bytes()
         bodies = P.native_test_bodies(raw)
-        for name in dict.fromkeys((next(iter(bodies)), 'juzTwentyThreeShortHindiTapAndHoldKeepExactTarget')):
+        for name in dict.fromkeys((next(iter(bodies)), 'juzTwentyThreeShortHindiTapAndHoldKeepExactTarget',
+                                   'juzTwentySixContinuedHindiOpensTheExactEarlierWord')):
             body = bodies[name]
             changed = body.replace('{', '{ /* UNREVIEWED TEST BODY */', 1)
             mutated = raw.replace(body.encode(), changed.encode(), 1)
@@ -207,7 +290,7 @@ class PublicationControls(unittest.TestCase):
                     P.authenticate_publication()
 
     def test_rehashing_identity_cannot_smuggle_new_tests_into_the_baseline(self):
-        path = HERE / 'baseline-2613a2d9-identity.json'
+        path = HERE / 'baseline-c0197189-identity.json'
         identity = copy.deepcopy(self.identity)
         identity['baselineNativeMethods'].append(sorted(P.ADDED_METHODS)[0])
         raw = payload(identity)
@@ -216,7 +299,7 @@ class PublicationControls(unittest.TestCase):
                 P.authenticate_publication()
 
     def test_archive_tampering_blocks_replay_before_any_child(self):
-        path = HERE / 'baseline-2613a2d9.json.gz'
+        path = HERE / 'baseline-c0197189.json.gz'
         with override_bytes({path: path.read_bytes() + b'ALTERED ARCHIVE'}), \
                 patch.object(R.subprocess, 'run') as child:
             with self.assertRaisesRegex(ValueError, 'Pinned baseline archive changed'):
@@ -224,7 +307,7 @@ class PublicationControls(unittest.TestCase):
             child.assert_not_called()
 
     def test_rehashing_identity_cannot_drop_an_authenticated_file(self):
-        path = HERE / 'baseline-2613a2d9-identity.json'
+        path = HERE / 'baseline-c0197189-identity.json'
         identity = copy.deepcopy(self.identity)
         identity['files'].pop('source-vault/easy-hindi/surah-023.json')
         raw = payload(identity)
@@ -315,6 +398,7 @@ class PublicationControls(unittest.TestCase):
             changed = True
 
         with patch.object(Path, 'read_bytes', read_bytes), patch.object(R, 'reconstruct'), \
+                patch.object(R, 'reconstruct_inherited'), \
                 patch.object(R.subprocess, 'run', side_effect=child) as run, \
                 contextlib.redirect_stdout(io.StringIO()):
             with self.assertRaisesRegex(ValueError, 'Preserved input changed'):
@@ -334,7 +418,8 @@ class PublicationControls(unittest.TestCase):
             raise subprocess.CalledProcessError(1, command)
 
         with patch.object(P, 'authenticate_publication', side_effect=authenticated), \
-                patch.object(R, 'reconstruct'), patch.object(R.subprocess, 'run', side_effect=child), \
+                patch.object(R, 'reconstruct'), patch.object(R, 'reconstruct_inherited'), \
+                patch.object(R.subprocess, 'run', side_effect=child), \
                 contextlib.redirect_stdout(io.StringIO()):
             with self.assertRaises(subprocess.CalledProcessError):
                 R.replay()

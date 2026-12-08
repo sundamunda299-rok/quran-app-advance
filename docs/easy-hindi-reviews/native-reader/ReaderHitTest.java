@@ -4032,6 +4032,12 @@ public class ReaderHitTest {
         verifyTanzilJuz(26, 195, 2612, 24);
     }
 
+    @Test public void juzTwentySixContinuedHindiOpensTheExactEarlierWord() throws Exception {
+        verifyContinuedHindiOpensArabic(46, 25, "Q:46:24:W:15", "वह आँधी अपने", "वह", "आँधी");
+        verifyContinuedHindiOpensArabic(48, 19, "Q:48:18:W:17", "भी इनाम में दिया", "भी", "इनाम", "में", "दिया");
+        verifyContinuedHindiOpensArabic(51, 21, "Q:51:20:W:3", "भी निशानियाँ हैं", "निशानियाँ", "हैं");
+    }
+
     @Test public void juzTwentyFiveShortHindiTapAndHoldKeepExactTarget() throws Exception {
         Context context = contextWithAssets();
         EasyHindiStore store = new EasyHindiStore(context);
@@ -4732,6 +4738,7 @@ public class ReaderHitTest {
         boolean twentyFourthJuzOnly = firstSurah == 39 && firstAyah == 32 && lastSurah == 41 && lastAyah == 46;
         boolean twentyNinthJuzOnly = firstSurah == 67 && firstAyah == 1 && lastSurah == 77 && lastAyah == 50;
         boolean twentyFifthJuzOnly = firstSurah == 41 && firstAyah == 47 && lastSurah == 45 && lastAyah == 37;
+        boolean twentySixthJuzOnly = firstSurah == 46 && firstAyah == 1 && lastSurah == 51 && lastAyah == 30;
         boolean thirtiethJuzOnly = firstSurah == 78 && firstAyah == 1 && lastSurah == 114 && lastAyah == 6;
         boolean juz17through20 = firstSurah == 21 && firstAyah == 1 && lastSurah == 29 && lastAyah == 45;
         boolean juz21or22 = (firstSurah == 29 && firstAyah == 46 && lastSurah == 33 && lastAyah == 30)
@@ -4756,7 +4763,8 @@ public class ReaderHitTest {
                 List<ReadingAlignment.Clause> opening = number == 1 && surah != 1 && surah != 9 ? store.clauses(1, 1) : List.of();
                 if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly
                         || sixteenthJuzOnly || eighteenthJuzOnly || nineteenthJuzOnly
-                        || twentiethJuzOnly || twentySecondJuzOnly || twentyFifthJuzOnly || twentyNinthJuzOnly || thirtiethJuzOnly) {
+                        || twentiethJuzOnly || twentySecondJuzOnly || twentyFifthJuzOnly || twentySixthJuzOnly
+                        || twentyNinthJuzOnly || thirtiethJuzOnly) {
                     for (ReadingAlignment.Clause clause : body) {
                         for (ReadingAlignment.Link link : clause.links) {
                             assertEquals("One Arabic owner in " + ayah.id, link.firstWord, link.lastWord);
@@ -4806,7 +4814,8 @@ public class ReaderHitTest {
                             || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly
                             || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly
                             || eighteenthJuzOnly || nineteenthJuzOnly || twentiethJuzOnly
-                            || twentySecondJuzOnly || twentyFourthJuzOnly || twentyFifthJuzOnly || twentyNinthJuzOnly || thirtiethJuzOnly;
+                            || twentySecondJuzOnly || twentyFourthJuzOnly || twentyFifthJuzOnly || twentySixthJuzOnly
+                            || twentyNinthJuzOnly || thirtiethJuzOnly;
                     for (boolean expandedStart : bothArabicStates && words.size() > 1
                             ? new boolean[]{false, true} : new boolean[]{false}) {
                         if (expandedStart) {
@@ -4827,7 +4836,7 @@ public class ReaderHitTest {
                         assertArabicUnderlinedWords(text, specific != null ? List.of(word)
                                 : words.subList(passageOffset + expectedLink.firstWord - 1,
                                         passageOffset + expectedLink.lastWord));
-                        if (eighteenthJuzOnly) assertArabicUnderlinedWords(text, List.of(word));
+                        if (eighteenthJuzOnly || twentySixthJuzOnly) assertArabicUnderlinedWords(text, List.of(word));
                         if ((firstJuzOnly || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || juz23or24) && expectedLink.firstWord != expectedLink.lastWord) {
                             assertNotNull("Every Arabic phrase member keeps its own meaning " + word.id, specific);
                             assertFalse("Phrase member base meaning " + word.id, specific.baseMeaning.isBlank());
