@@ -44,6 +44,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-28-followup-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-17-20-literal-cases.json'
@@ -100,6 +101,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-28-followup-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-17-20-literal-cases.json'
@@ -273,6 +275,15 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para29"
           git worktree add --detach "$snapshot" "$accepted_para29"
           git -C "$snapshot" diff --exit-code "$accepted_para29" --
+      - name: Prepare the accepted baseline for the second Para 27 review
+        run: |
+          set -euo pipefail
+          accepted=0e39094e8b8f3c1006e3576400538d4b74d915b2
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 45e1149da22c172c2cb18152144a42c2a1c4cb4e
+          snapshot="$RUNNER_TEMP/accepted-para27-second-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Rebuild and verify all evidence with networking disabled
         run: |
           set -euo pipefail
@@ -290,13 +301,14 @@ jobs:
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py LiveReviewControls
           python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_review_gate.py
-          python3 docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/verify.py --current
+          python3 docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/verify_semantics.py
+          python3 docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/test_semantics.py
+          python3 docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/prior_review.py --snapshot "$RUNNER_TEMP/accepted-para27-second-baseline"
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_preserve_main.py
           python3 docs/easy-hindi-reviews/juz-28-followup-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-28-followup-2026-12-08/test_review_gate.py
-          python3 docs/easy-hindi-reviews/juz-28-followup-2026-12-08/test_integration.py
           # The publication and historical review checks use the accepted Para 27 tree.
           (
             cd "$RUNNER_TEMP/accepted-para27"
@@ -322,7 +334,8 @@ jobs:
           # SQLite serialization varies by host; core checks authenticate the
           # current generated pack and manifest together after this rebuild.
           python3 tools/build_content.py
-          python3 docs/easy-hindi-reviews/juz-28-followup-2026-12-08/verify_integration.py
+          python3 docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py
+          python3 docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/test_publication.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
