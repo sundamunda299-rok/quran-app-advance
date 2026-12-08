@@ -87,7 +87,8 @@ def upstream_files(identity):
             'Original Para 13 follow-up receipt changed')
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    require(len(methods) == len(set(methods)) == 161, 'Expected 161 distinct native reader methods')
+    require(len(methods) == len(set(methods)) and len(methods) >= 161,
+            'Retain all original native methods while permitting later review methods')
     require(len(receipt['nativeMethods']) == 156
             and set(receipt['nativeMethods']).issubset(methods), 'An upstream native method was dropped')
     preserved = {path: entry['afterSha256'] for path, entry in receipt['files'].items()}
@@ -248,9 +249,14 @@ def main():
     successor = importlib.util.module_from_spec(successor_spec)
     successor_spec.loader.exec_module(successor)
     retained_inputs = successor.verified_baseline_inputs(ROOT)
+    para13_path = HERE.parent / 'juz-13-deep-review-2026-12-08/retained_identity.py'
+    para13_spec = importlib.util.spec_from_file_location('para13_retained_identity', para13_path)
+    para13 = importlib.util.module_from_spec(para13_spec)
+    para13_spec.loader.exec_module(para13)
+    para13_inputs = para13.verified_baseline_inputs(ROOT)
 
     def historical_input(path):
-        return retained_inputs.get(path, (ROOT / path).read_bytes())
+        return retained_inputs.get(path, para13_inputs.get(path, (ROOT / path).read_bytes()))
 
     baseline = baseline_files()
     identity = json.loads((HERE / 'baseline-identity.json').read_text())

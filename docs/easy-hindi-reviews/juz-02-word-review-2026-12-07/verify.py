@@ -95,9 +95,14 @@ def main():
     successor = importlib.util.module_from_spec(successor_spec)
     successor_spec.loader.exec_module(successor)
     para12_inputs = successor.verified_baseline_inputs(ROOT)
+    para13_path = HERE.parent / 'juz-13-deep-review-2026-12-08/retained_identity.py'
+    para13_spec = importlib.util.spec_from_file_location('para13_retained_identity', para13_path)
+    para13 = importlib.util.module_from_spec(para13_spec)
+    para13_spec.loader.exec_module(para13)
+    para13_inputs = para13.verified_baseline_inputs(ROOT)
 
     def historical_input(path):
-        return retained_inputs.get(path, para12_inputs.get(path, (ROOT / path).read_bytes()))
+        return retained_inputs.get(path, para12_inputs.get(path, para13_inputs.get(path, (ROOT / path).read_bytes())))
 
     scope = json.loads((HERE / 'scope.json').read_text())
     upstream_receipt = scope['upstreamPreservationReceipt']
