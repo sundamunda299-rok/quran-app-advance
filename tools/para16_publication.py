@@ -84,9 +84,24 @@ TRANSITIONS = {
 }
 
 
+_precision_successor = None
+
+
 def published_digest(path, expected):
     transition = TRANSITIONS.get(path)
     if transition and expected == transition[0]:
         expected = transition[1]
     from para17_publication import published_digest as para17_digest
-    return para17_digest(path, expected)
+    expected = para17_digest(path, expected)
+    # Preserve every original publication transition. The next review advances
+    # only the exact post-Para17/Para14 accepted-main predecessor through a pinned map.
+    global _precision_successor
+    if _precision_successor is None:
+        import importlib.util
+        from pathlib import Path
+        path_to_helper = (Path(__file__).resolve().parents[1]
+                          / 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py')
+        specification = importlib.util.spec_from_file_location('para16_precision_successor', path_to_helper)
+        _precision_successor = importlib.util.module_from_spec(specification)
+        specification.loader.exec_module(_precision_successor)
+    return _precision_successor.published_digest(path, expected)

@@ -1,0 +1,1473 @@
+{
+  "reviewer": "/root/publish_integration",
+  "role": "Independent semantic cross-reviewer; did not author or edit source020 in this reconciliation",
+  "acceptedMainCommit": "ae1e0f0353ec198cfe7c187e5ac1bcc74e98a217",
+  "scope": "All final source020 rows changed from accepted main, read as complete rows against canonical Arabic",
+  "sourceFile": "source-vault/easy-hindi/surah-020.json",
+  "sourceSHA256": "f95ee98c72982982657edfb14f0c1b16683d901b06f0b461c1311c3467a194a5",
+  "reviewStatus": "complete_independent_final_semantic_reading",
+  "finalAcceptance": true,
+  "fullRowReadingComplete": true,
+  "ayahCount": 98,
+  "arabicBodyWordCount": 995,
+  "method": "Read every canonical Arabic token, actual effective base/context card computed using the repository refine/enrich/expanded pipeline, all Hindi segments and primary/shared ownership, full clause ranges/notes, and every nontrivial teacher note. Generic template notes were checked through their displayed base/context meaning. The source rows were read in bounded complete-row batches; this receipt is not inferred from a diff or test pass.",
+  "readingBatches": [
+    "20:1–20",
+    "20:21–30",
+    "20:31–40",
+    "20:41–50",
+    "20:51–60",
+    "20:61–70",
+    "20:71–80",
+    "20:81–90",
+    "20:91–100",
+    "20:101–110",
+    "20:111–120",
+    "20:121–135"
+  ],
+  "narrowRelatedSpeakerAudit": {
+    "scope": "Final018/019 effective cards with majestic-plural teacher notes",
+    "finding": "Only19:40w2 has the majestic-plural note and Allah is the speaker.19:64 explicitly identifies the angels. No speaker-note conflict found."
+  },
+  "rows": [
+    {
+      "ref": "20:1",
+      "sourceRowSHA256": "f3b24599469b7309466dd1b9d652508f88195fe89857514396135448213bd6cf",
+      "acceptedMainRowSHA256": "ec9a70dbed1135978987c79f3719f066e622742c5396b0f66a78310b23864769",
+      "arabicBodyWordCount": 1,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The isolated letters are named ta and ha; the card and clause do not invent a lexical interpretation."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "a3aabf99e5c01052771f29f1b4bf0e2ba3946a8d07e1e3f0801196f93e19e313",
+      "exportRowSHA256": "cf4ecb6f662a49d589ba91785257d38a95752881575cccd703c957289ab074df"
+    },
+    {
+      "ref": "20:3",
+      "sourceRowSHA256": "a55f75d8d7267dad9c73d19613d0abe751ff75c32122dea824b911fee62305a7",
+      "acceptedMainRowSHA256": "1c4117874331c6fda0b91ee321c72975eabcc46fadee4d5ed32976b37b04e460",
+      "arabicBodyWordCount": 4,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Illa completes the negated purpose in 20:2. The reminder, its recipient and fearing are separately owned; the continuation is explicit."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "afdf1d2878c79b89f1f83cedd7738dfc0d4a6ba60f58c713cc24cb26d5d6b0cd",
+      "exportRowSHA256": "c9933b33741316181fa6d0c27bc75d84730cfdc07ea60771bd607894bf1d6514"
+    },
+    {
+      "ref": "20:7",
+      "sourceRowSHA256": "3881c34cf1d47e6f4c37a3e4914601f727b249b5716a5266a5c2f106cf3dd12d",
+      "acceptedMainRowSHA256": "760b462b58e9db3d4b57da614c67e3f282b47d24f34ab6a0d6db58ea5a0d0902",
+      "arabicBodyWordCount": 7,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The conditional if and its emphatic result remain distinct. Fa-innahu correctly includes result, emphasis and the returning subject; secret and more hidden remain separate."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "38a87b53460b09700f1effd516fc90348bc2ddce2653e37c68d3e274f8496da0",
+      "exportRowSHA256": "a70a32456b9ec9a7c85d79b4632dda44d5d0692fbda9144a0723e852a9105a13"
+    },
+    {
+      "ref": "20:8",
+      "sourceRowSHA256": "28f1c86fa184b1c112568e31a37e8da96ea202b85e662b3a7102279188cb9441",
+      "acceptedMainRowSHA256": "989308b408bc4198d9e7c1bef8e2a7938bfa93b13361ec43196356430979c4f2",
+      "arabicBodyWordCount": 8,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The pronoun owns us, while illa owns both ke and siva. The exception does not swallow its pronoun; the beautiful names remain separately linked."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "e38c29f1d73e23110ad9631f99e68bde1b1957ac715d20e676094b40f67424c1",
+      "exportRowSHA256": "080fa57525ade68cd44fe9f7ab63b14234eda50f44d7b744ec59878cc2b91f79"
+    },
+    {
+      "ref": "20:10",
+      "sourceRowSHA256": "0639988116e1136dd50cb4fabff6a878c8b56b74f008ec71a47f5b1c550fc771",
+      "acceptedMainRowSHA256": "0b3b34493f774c70f02b293560b77bf94584e547df1185339fb860ce3c4837c4",
+      "arabicBodyWordCount": 18,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The two first-person pairs share only maine (inni/anastu) and main (laalli/atikum). The fire, bringing a brand and finding guidance are separate clauses and lexical targets."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "10a2393d56bdf48aace7620abcc1ad01c1d4289837b05b17cf451860a5384fc1",
+      "exportRowSHA256": "efadcccb1da29eef384888144e0a73cd206692e7cd8591ff6e380fe330b410a3"
+    },
+    {
+      "ref": "20:11",
+      "sourceRowSHA256": "6638fc7a6be547d27f47fc625fd7d6688087d19fa8d2b853530a89a2dfab7637",
+      "acceptedMainRowSHA256": "e940a72d0a3dc68702c28956d708f6d4edc493d51aa7caa9eda2b238e2ca3a88",
+      "arabicBodyWordCount": 4,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The passive call introduces the quotation that continues in 20:12; the ayah boundary does not prematurely close the divine speech."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "464349fda62e8c9f422f677683b4cc2ecec34a54443096597a5875e0db29d9b3",
+      "exportRowSHA256": "1554d356ff9c813a267ccd09145632fd12677efa9a2fbd3606b5f732e53f7f39"
+    },
+    {
+      "ref": "20:12",
+      "sourceRowSHA256": "3e1fcfe74f8d5ba20ef1c78a435b541e7a3f2061e17504a1df12a75a29123686",
+      "acceptedMainRowSHA256": "d668d100879568d3bbf762b25e282e1331c2c695badce6a2bf6e9cfd277f305d",
+      "arabicBodyWordCount": 9,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Inni and ana share only main. The shoes retain their dual sense; sacred, Tuwa and valley remain distinct, and the quotation continues."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "bbb7b2d58d2e0eabb62d393e35128f33f382770e275432cc6c2ee4541020c48f",
+      "exportRowSHA256": "9217239ebf5994bf0492c5ad26b317d82b4316914149c3a2d1aeef3c19da72d4"
+    },
+    {
+      "ref": "20:13",
+      "sourceRowSHA256": "f254033933dd017751be69ec13ab302b2eeb65e4c21d048d0612b08579aeadd5",
+      "acceptedMainRowSHA256": "592d1f3d1a72c42478363e8412f3df2a8176ebd9f45361041860b0dd713d6ce5",
+      "arabicBodyWordCount": 5,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Wa-ana now has the literal and I sense and contextual maine. Only maine is shared with ikhtartuka; choosing, the object and the command to listen remain distinct."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "71e687ab8f085058558452fed47e40f000e907aac55d72b58203ed899cbd6c57",
+      "exportRowSHA256": "8203feeb48f7ac2989cb33425e53774a104f6b59015cecd7679848a00bf284d2"
+    },
+    {
+      "ref": "20:14",
+      "sourceRowSHA256": "95648ce8edccdcb23830c316d05140f4179d774133bd4af620b6151838bf2960",
+      "acceptedMainRowSHA256": "2cbe64afc9bf55d78f7574f64218be2f931928b224fb578ce9e6ccf316699304",
+      "arabicBodyWordCount": 11,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Innani and ana share main, with hi owned by the separate emphatic pronoun. Exclusive worship, prayer and remembering remain separate commands and targets."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "b24c8fed50e81073063d7cdd63f226c0ac9ac387e53a328642a32074ce851baa",
+      "exportRowSHA256": "f8aefecd0add5ed29481429c2780b1bc64fa7405e0cff14b435ac05b3763511c"
+    },
+    {
+      "ref": "20:15",
+      "sourceRowSHA256": "193c29774c68cccb04525ab44124438b9ec97dc7c1037589f69be204c7406e0a",
+      "acceptedMainRowSHA256": "4c96da48b8a4245634e7ed78469850c90f21bb252681fff9bfb49e3f59ffa19f",
+      "arabicBodyWordCount": 10,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Akadu retains its near-action literal sense while the contextual wish to conceal is explicitly identified as the chosen Jalandhari interpretation. Only main is shared with ukhfiha; tasa remains a verb in the base card."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "51754be0e4cc43aecde99c2c563141b11d59b6ecdaf7fd3893f6b6b4c2468647",
+      "exportRowSHA256": "016b1cfa03eba50f805a11c8041cf549dfe226400cbd8b189eeaa2f246cc675c"
+    },
+    {
+      "ref": "20:16",
+      "sourceRowSHA256": "c45151ecd7d6b1079393e4d1bbe1c589d8462f4aeb3a57ca8348aa78156aac02",
+      "acceptedMainRowSHA256": "726119a3054fd4f1913a38b2760291de6a806d9c552b92a61ce241b7a584d30c",
+      "arabicBodyWordCount": 10,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The returning feminine pronouns refer to the Hour in 20:15. The warning, disbelief, following desire and consequent ruin remain distinct; the result is not misread as another command."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "1bdbb856259692f96b8570001b2332866803fd97d9ac699819e25c683035933c",
+      "exportRowSHA256": "1ec8c96079c754ccb5684a36d5a482c036c1c9389ad2f39681d452347e531a99"
+    },
+    {
+      "ref": "20:17",
+      "sourceRowSHA256": "1b2e558dc9f6ea343072629802dfc71c3137d4573ba98021ce260de9af2875e3",
+      "acceptedMainRowSHA256": "31a37225799577991561414cffa5f6e06c6ca69d3f0ef12af1c2c283f66f6eb7",
+      "arabicBodyWordCount": 4,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The demonstrative and right-hand phrase remain distinct. This question closes the divine quotation that began with the call to Moses."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "695b379eea7755fabe4a0b7da1e7a9aa895cb0bad3148841f448749535787044",
+      "exportRowSHA256": "ff1cb848a06dc408c88e8f611613951d9d554787e8718cebea64348e019c3bc4"
+    },
+    {
+      "ref": "20:18",
+      "sourceRowSHA256": "52ae0144c82c29d6ff7385e2a0a168b0a3ddd0403d50ffd21f82391cd1fb0745",
+      "acceptedMainRowSHA256": "987515c6ed9afa0c025de2cad77e8ed207f57ff160b9d327adc5820de5546f56",
+      "arabicBodyWordCount": 13,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The staff, leaning on it, using it to shake leaves and other uses are separately linked. The base for ghanami preserves sheep/goats; its note supports the contextual livestock rendering."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "089397cafaee43a67a3c80be8339b088d25e83bdd3e2fa408d8e1f6521608522",
+      "exportRowSHA256": "a49082cb95f187b56f80cb8a46075171d09d7c549fca0db5385c176e484327ee"
+    },
+    {
+      "ref": "20:21",
+      "sourceRowSHA256": "64aaf1ea31844078a30cf2e55db672698ff3081f9fe4409b3983faad14176e99",
+      "acceptedMainRowSHA256": "75fa7eab151a567cd4b75f17c308501981a229d51d02efeeb86184e5b1e7c58e",
+      "arabicBodyWordCount": 7,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Taking hold and not fearing remain separate; restoration to the first state splits first from its state. The divine quotation remains open for the following signs."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "2d4ca0a711e2c66b5514730e972aa6b845f526744cf670044e7c23d4a71405d5",
+      "exportRowSHA256": "5c511ec5dd1f3fdd9ed27c1c4f6f92a2214c17c565cf08b6d5a0b17f191c3e63"
+    },
+    {
+      "ref": "20:22",
+      "sourceRowSHA256": "b46cd7a6629917a8b080418c269364a3160ab0383dbf8220299b036319e56eb1",
+      "acceptedMainRowSHA256": "8d958421324fda306f4c30dd7a73ed021afdb6a4da937275a05b31fa43f2e319",
+      "arabicBodyWordCount": 11,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The hand, bodily side, whiteness and absence of illness remain distinct. Min ghayr is expressed as bina ... ke with each relation narrowly owned; the next ayah supplies the purpose."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "0e6fd92f297193da54a8a91abac0339c25edd01514cb862638b6d4ddcf31268b",
+      "exportRowSHA256": "394f8d0306e87839d189e044608c0dc397a884548546f87adb970930a9962ef0"
+    },
+    {
+      "ref": "20:23",
+      "sourceRowSHA256": "39aa0ca1291d5821988de24daa319c6b8bee08d5efe12561fd37b6ca8e7d5941",
+      "acceptedMainRowSHA256": "cb03471f1797945763ed6554ea74b257f8006b795b50ff81c859f696878c5436",
+      "arabicBodyWordCount": 4,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Linuriyaka supplies the purpose of the preceding signs, not a new independent command. Min owns the partitive phrase; signs and greatness remain separately selected."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "b2f89f9bafec634cc21a2310386f8df70c39719feab7a426cd6df0bb2ab9ec30",
+      "exportRowSHA256": "627fba280b8e1c7e773a28b2ecd668541a9e503994ba1fddc57996eb01ce2e2e"
+    },
+    {
+      "ref": "20:24",
+      "sourceRowSHA256": "fdfd86530a6e8590e31a4c42a1863a18f773fe525172616bc44839dd42184ae1",
+      "acceptedMainRowSHA256": "3f6d5f26ae2261631650179baa966e616e373ff6549d75dd65b3a52ca15dc084",
+      "arabicBodyWordCount": 5,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The command, destination, emphatic pronoun and transgression are separately owned. The quotation closes after the commission to Pharaoh."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "af80aeaf4968a8e32b8d461da578947a217cc1f1864f6847db70512d5c696280",
+      "exportRowSHA256": "596a43f585713206069b5701a99f8164be6708f52c7af3b1b8dabd4149e1b2dc"
+    },
+    {
+      "ref": "20:25",
+      "sourceRowSHA256": "6ccb493ca5713f3318fe4cc20f529a71e3cc0be6019c868b910c68e427152738",
+      "acceptedMainRowSHA256": "52ba6417a750506b3ae1d12e74bdacbc22623785eb98ee4bf3372c2553d2ffb2",
+      "arabicBodyWordCount": 5,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Opening the chest remains an idiom of courage and capacity; the note explains it without changing the separate chest, beneficiary and verb anchors."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "6ffc904eb08f63c75ec27d0ced1b77ff9dc63901cc15359913c010c564fa0f21",
+      "exportRowSHA256": "dd752cb278c5d9bc6595d0fb64bdc68fc9b2a3e894b615330499cdbef1f2cd16"
+    },
+    {
+      "ref": "20:26",
+      "sourceRowSHA256": "72614c25f2f44c055b5ea0f7ff28c0e23bc8c3ecd1b73a38e5ec85f1376af6df",
+      "acceptedMainRowSHA256": "55b49c12eebc46b6b68e03fbe540d22297775cd72c3a001232eacb61ae495ef5",
+      "arabicBodyWordCount": 3,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Making the task easy, its beneficiary and the task are three distinct word targets within the continuing prayer."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "f9163b048248f320c7a2189917f0a616bde330cd24fa5859d35d82ea4c188e34",
+      "exportRowSHA256": "5a6496bf0a5e3e3c4a54b51b0036d43dd3c5686332c94ed90f2f36e685434afb"
+    },
+    {
+      "ref": "20:27",
+      "sourceRowSHA256": "ea36e59e3f04260dda2522fe9b8d43d76cd79b199cdc4eef7df2217f28d45c30",
+      "acceptedMainRowSHA256": "c4cf9ef5e2562a54d474a95a87cc3e6165b2eff872594131f56c1b800478500b",
+      "arabicBodyWordCount": 4,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The tongue-knot idiom is explained as an impediment to speech. Tongue, relation, knot and loosening remain separate, and the following ayah supplies the purpose."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "0479758f09065f612eebd24c1fbc52374316a18c70e9739396c6e7c2708024a0",
+      "exportRowSHA256": "ce66103d9c53b1405176fff61b9745c5b1d8158acb2328c3078a60b08f0903ea"
+    },
+    {
+      "ref": "20:28",
+      "sourceRowSHA256": "73bcaf948435d86e0e5279235d391a2f181a8a438413989fc9e90ea9f1a4c854",
+      "acceptedMainRowSHA256": "b0786728307c75a9458c623dc184e3edae6b4d3064825528fcbefc2801853f38",
+      "arabicBodyWordCount": 2,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The verb expresses the desired outcome of 20:27; taki is explained as the Hindi realization of that syntactic relation, not an invented separate Arabic word."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "b7aebf4d94073af760ceae34d5fbd6acbdc5eb1a36ae0747540082439147382c",
+      "exportRowSHA256": "45610353e5562818d2acfd22f7f39472b7d645530bc037d1ee9b2e922a509c81"
+    },
+    {
+      "ref": "20:29",
+      "sourceRowSHA256": "f2031d4733fd4495ab971b67fe6f9d17d8ac8881b04a608d21a893dbf9738fec",
+      "acceptedMainRowSHA256": "4df57ccd67c974f753640ca96dc2a365137377186bc4c9c9c8d13767f6b5cb7d",
+      "arabicBodyWordCount": 5,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The request for a helper stays open to the identifying name in 20:30. Household, partitive relation, beneficiary, helper and appointing remain distinct."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "37284772f6dd8d5582fa38d5c67ffa20be228f11a0daf0dedafe7f2d1427d6c0",
+      "exportRowSHA256": "c6dacaf30d2b1756c44b9d8b03b08d457f0262347da2344b8eefd2a8d96739b1"
+    },
+    {
+      "ref": "20:30",
+      "sourceRowSHA256": "e366799ab089bc4d665a0d639fb148bce5d7fd4bcf5a79bf81a66158e908668b",
+      "acceptedMainRowSHA256": "0778510e3e2e832730a4b820ce4ddb343d7c15a0ca7d69f3c9475512270dd5d5",
+      "arabicBodyWordCount": 2,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Harun identifies the helper requested in 20:29. The name does not absorb an invented yani meaning; brother and Harun retain separate targets."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "42483547c57ae26a9fb8e1c595b9e344a40186f1633a80b06eec1464f31f1777",
+      "exportRowSHA256": "aae77ea506da2d44ea39fad194505be9843648759fc046e4620087835266dcac"
+    },
+    {
+      "ref": "20:31",
+      "sourceRowSHA256": "f718eddd0983088bf2da9305734cad609b7a24fc62787e07b67a098100dd5993",
+      "acceptedMainRowSHA256": "1a71831bf9f421c280953dfbf039c8643b59a8e1201ca5a2a324f85c90e3489c",
+      "arabicBodyWordCount": 3,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Strengthening the back is explained as receiving support. The pronoun refers to Harun in 20:30, with through him, my back and strengthen kept separate."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "92a5db8dba0687ab4122b9b8b329b71264875dfef28b578b5cd75a71308fcf4b",
+      "exportRowSHA256": "544fa14a97136d3e5c2c26b2d09046ed9392089b86c394dc3aa758ba9c2ad0ac"
+    },
+    {
+      "ref": "20:32",
+      "sourceRowSHA256": "7d2ead7c56bf7e0dbebc34c9d324100a74fe3a2e2a81cb903df861bce9b9dd75",
+      "acceptedMainRowSHA256": "c6d3833551d2bafa43e84c2d4d20371e6d882dd4bd590d8a7664633dcb9f4f91",
+      "arabicBodyWordCount": 3,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Sharing the mission is tied to Harun, and the purpose continues in 20:33–34. The base retains the joining action while the contextual Hindi expresses making him a partner."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "afeac3c8e99623a255aa1d92f1c45daecfff5918a7169b200fe4d9e544b665c6",
+      "exportRowSHA256": "69d82abe0b0dc53550ccbb33528a0933b4146b3f72c0acfda020ff0b70628332"
+    },
+    {
+      "ref": "20:33",
+      "sourceRowSHA256": "9da173e97a17ec5b7a9678736b15664ebcf35d19140d53b149ee6f86786ece50",
+      "acceptedMainRowSHA256": "7399a611fb7142be6b58d7f78699bf4c36921ff2ce7fcf1496247c8cbb67e62f",
+      "arabicBodyWordCount": 3,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Kay introduces the purpose of the helper request. Glorifying God and abundance are distinct; the coordinated remembering continues in 20:34."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "01c1c19ea3269f981a4049d1c6d6a8086e19105abcf976b4463ee78e83f20d54",
+      "exportRowSHA256": "808216576fc58f1dfad8af5adc3eb7e515aa3af94863da86117f3ec000dc6e34"
+    },
+    {
+      "ref": "20:34",
+      "sourceRowSHA256": "30d4f8eb8840f28fcafb7a16d76c27017db66831bb73aa9475fe3bc11cff2071",
+      "acceptedMainRowSHA256": "391e1c4bccd81c49e233a352a70fccc504a4be8abb1bf1f19e3ae68aa1d07f51",
+      "arabicBodyWordCount": 2,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The second purpose remains linked to the taki ham construction in 20:33. Remembering and abundance have separate anchors."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "d38e12d1d4aea4b8d915c79eb5dd30928358c50aa6186a64f391a9f7f391defc",
+      "exportRowSHA256": "ccc4101a756c1beb4cf0988f05743d8bfe0ba06215aa4a58c0394333420d1afc"
+    },
+    {
+      "ref": "20:35",
+      "sourceRowSHA256": "097c7da1c0cb4d1197280803cdede2aaf950a75a673975a934496626a1b1a83c",
+      "acceptedMainRowSHA256": "0d0b588ebda31e420d430758ac2e1b356daf9e998f78d83a2d96446cb61c7810",
+      "arabicBodyWordCount": 4,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The end of the prayer retains emphasis, continuous awareness, its object and seeing. The note prevents restricting divine awareness to a completed past interval."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "6f5456f7bff4e0666159c472c84e25ceb751407de9cfa8f04835fdf9be0f8bfc",
+      "exportRowSHA256": "0e8ca817759828b61541f746b18128261271620886157359128e4f1688dcb6af"
+    },
+    {
+      "ref": "20:36",
+      "sourceRowSHA256": "a99da1308128de209eefbd14d3b65a947d9b312f7a337335f0c08fed16bd66ec",
+      "acceptedMainRowSHA256": "32cb0a9b5b6028cd23c731fffb77cb4e2733fd1c042db838ce71b18f0087bf1a",
+      "arabicBodyWordCount": 5,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The answered request refers to the whole prayer, not only the last sentence. Qad shares only the completion-bearing di inside the passive granted construction."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "12e7a00df89f168abca67cbf1189149f4ab92756f629ca32738898f0b123bc5b",
+      "exportRowSHA256": "167a82056374a60bc85f7d8aec8c545bee99c9d1678383ba0bde1f4120b9eb22"
+    },
+    {
+      "ref": "20:37",
+      "sourceRowSHA256": "fc1a9bed13ac16a93388222aea7e4e2b8fc86e964637ad33991be3976908e599",
+      "acceptedMainRowSHA256": "85b8c07fd3b5dc1350e63ac5da42b9d1dc7565b1a7787374b966c1b5bc261b60",
+      "arabicBodyWordCount": 5,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The prior favour opens into 20:38–40. Emphasis, the act of favour, beneficiary, occurrence and another occurrence remain distinct."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "d0699e60b44d04da7e2b4b45c2b90445d05e04140e3d00e8d18312558aff2e29",
+      "exportRowSHA256": "0a5be0b3261a72f6d2b652d870cca6d6aaba9c0a03618fb2cea5cb9998d8dc86"
+    },
+    {
+      "ref": "20:38",
+      "sourceRowSHA256": "110b8e16f172f99ea223137344568ccadf044c26a8a4561ab09d01a3da511069",
+      "acceptedMainRowSHA256": "62c305c4234d09e20cbfef6f429621f4b73762891f480ecb8741840a7dfe959f",
+      "arabicBodyWordCount": 6,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The active inspiration to the mother and the subsequent passive revelation are distinct. The note does not claim prophethood for the mother; the content continues into 20:39."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "bcd096f9c299d41312a61fe2f07a0e6a7e9c006f8c8dd577e371286fd9a7d19b",
+      "exportRowSHA256": "9160a65d5b25e9c67b5fbd4ece3282592a7d18cdd45b9feb119452b15d00f9f8"
+    },
+    {
+      "ref": "20:39",
+      "sourceRowSHA256": "dcc2c8ed4ee8fe62473d52e230a9c7d73275dac33d844d76347f002c4d6c0272",
+      "acceptedMainRowSHA256": "39d53aec662e27dc06cf8c5623fe2f0dbd1025fd460ce52deb18c953cf006384",
+      "arabicBodyWordCount": 22,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Three clauses distinguish the instructions to the mother, the enemy taking the child and the direct address to Moses. The second casting concerns the chest; the eye idiom is explained as care and supervision."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "a26c90136a1da70948c020e532dba91cc27edd6b560e18d348ff1fcc7db9505a",
+      "exportRowSHA256": "5e29ef93a1ca0b72fb322097449689a18c28ad1bc1c9cde5f6d4aa82a75e2846"
+    },
+    {
+      "ref": "20:40",
+      "sourceRowSHA256": "f994bf1006e0c572303e3c83d21c4d1f8ac8ce2de2ec7b7798f63f2ee516f02c",
+      "acceptedMainRowSHA256": "5e1df69683f2a12a8382cb29a2f334c5c4fc251f9101e29f1be0850a9b5215a9",
+      "arabicBodyWordCount": 34,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Reread the entire final row and all cards/clauses. Only the later हमने is shared between rescue w20 and testing w23; तुम्हें already appears separately for each action. The sister, maternal relief idiom, trials and Madyan chronology retain their separate clauses and meanings."
+      ],
+      "pendingCorrection": null,
+      "priorReadSourceRowSHA256": "a2b720bcd3e6b2ffaaaf0988876483dd1ab2eda6180f08330284aee86d00652d",
+      "fullRowRereadAfterCorrection": true,
+      "runtimeRowSHA256": "0605fb39ca496f9d863dbf86014e311f0a5cdd0772a04abb2a74d7ec24f2a4eb",
+      "exportRowSHA256": "8ae669343d41bdc3c67ae5f651145b33f32d0cd2418003fe752a0f1b506523cb"
+    },
+    {
+      "ref": "20:41",
+      "sourceRowSHA256": "30cee77f513c3a1b2ae957787d1972c8db0ef909babb860dca1129005f408342",
+      "acceptedMainRowSHA256": "86b35ec45d582cd8c89f1163db2d4290d4fce542734721d1c6b5bf021a92a005",
+      "arabicBodyWordCount": 2,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The preparing action and for Myself relation remain distinct within the continuing divine speech."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "0ca0928c5987a9c4d570144fa610f56a61e928cb3ac13c7b22d2a7b28b2eb902",
+      "exportRowSHA256": "85842136ee7e547528406303967c532772cc6a1686bd57b8ee4e2049ccfd5c36"
+    },
+    {
+      "ref": "20:42",
+      "sourceRowSHA256": "edfbbf1dd0bd80ee831510f9132cdbd08b567c6e28659867e4e766096cb44f50",
+      "acceptedMainRowSHA256": "8d4db83f451bc4d07349c4d4bcb28e99aa54451f66d6da02af92a1582bde9805",
+      "arabicBodyWordCount": 8,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Both brothers receive the commission; taniya retains dual morphology in its base and note. Remembering, in and not slackening remain separate anchors."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "6ce580a0c94b083d145d0c58fd35ce09240afda88029825c9782876b66c4ad25",
+      "exportRowSHA256": "9159a3552eedce214455e16f7b890a1b73c1c6501ead600391791138b2a6d1de"
+    },
+    {
+      "ref": "20:43",
+      "sourceRowSHA256": "04df1ad544ec7a75d75911df69f3807dbfa0d381207212d0bb05d5985e18b0d6",
+      "acceptedMainRowSHA256": "cab887360d9f807730a175b400d6f2cc6cf6157f5b6e6195d0554e0ad515b44a",
+      "arabicBodyWordCount": 5,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The explicit dual command continues the commission of both brothers. Pharaoh, the destination relation, emphasis and transgression remain separately owned."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "a0c5047148969eefd1e70657211e670eee1f3463576e7e24dcf651c380dd115f",
+      "exportRowSHA256": "cd0d56071e73cee47aedbf790eba0019cd7b4ce89fb4ff5a76e2bdd6ac210b22"
+    },
+    {
+      "ref": "20:44",
+      "sourceRowSHA256": "b54268c83d0cb95305eab25b156bf2e9bb7e9057103cf2411fe3699f379b95f0",
+      "acceptedMainRowSHA256": "f2a3e2b69357dc970414f99b66d22e5690bc4eee6671ddbbf61fb87d913cf5c4",
+      "arabicBodyWordCount": 8,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Qawlan owns bat while faqula owns the verbal karna in the natural Hindi expression. Softness and the two possible responses are separate; the command addresses both brothers."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "e5799bc82739f52c1e061d231b1b5243716f13cf56d4ab0154fc4016ae324095",
+      "exportRowSHA256": "16d9d1ad2252f6f2d85b02d480b4d99a5661328685ab4de7cf9468094e9653fd"
+    },
+    {
+      "ref": "20:45",
+      "sourceRowSHA256": "36cd545317b5b2879bcd5f210e4705c06643eb529bffce6972aefca831d49f9a",
+      "acceptedMainRowSHA256": "5957adc6ea34a34e0e0ea80b90e5e31bb952b2b29f3ad2bf89c829bcc6a9407b",
+      "arabicBodyWordCount": 10,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Reread the final complete row. Only वह is shared between the two feared actions of Pharaoh (w6/10). The earlier हमें and repeated कि shares remain narrow; emphasis, alternatives, the object हम पर and both predicates retain their separate ownership."
+      ],
+      "pendingCorrection": null,
+      "priorReadSourceRowSHA256": "8fda3fe84aaef25b686b5fa878338585fc471d4d363ef06210aa77822aa9d3d1",
+      "fullRowRereadAfterCorrection": true,
+      "runtimeRowSHA256": "75484ca71311c1e44ca044794a302b46acb6ba2da45ffa340d95e7eb12093eda",
+      "exportRowSHA256": "95fd6f15a101def3f674c94db8316689b9109425bee357f3e344c30ad42edd5b"
+    },
+    {
+      "ref": "20:46",
+      "sourceRowSHA256": "9d1cca0ab9d4c2f2fb4cca1b3d5fcc4a6bf4c14705e0a17bd31cb23ac8b80996",
+      "acceptedMainRowSHA256": "8d54c82fa766693a6b243a4517bb90a3219d48c35da31ce914873ead892e56c6",
+      "arabicBodyWordCount": 7,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The prohibition addresses both brothers. The reassurance, accompanying relation, hearing and seeing remain distinct words within the reopened divine quotation."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "7f9d562e34413f260fb190853ff15d07bec57b26686a062e9cd1f2b88077496a",
+      "exportRowSHA256": "271c911c9a61e6431f51e07e9328b94a722cefd47b081f12da587fe22821ba7b"
+    },
+    {
+      "ref": "20:47",
+      "sourceRowSHA256": "82333f7cf1b25d9428cef5b36d8fe90ed89b9ee95f781838c45b8618d8536f6a",
+      "acceptedMainRowSHA256": "5a1fb80b5458b2969b2c3bb07d4468c1408608be5f1b7a8366ba8ad7ede52eed",
+      "arabicBodyWordCount": 21,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The two imperatives retain dual meaning in notes. Rasula owns both and messengers, while inna owns confirmation and we. Qad shares only aaye with the coming verb; the message continues into 20:48."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "a3db57fa0eb03ebb6529c7937e50dacd38299d4ceb5df3c4d9258847302e4082",
+      "exportRowSHA256": "ac01a81af6a19a1b11b18ea4980bf8c1c0dea7bf9982dc26ecf61bf93efa551c"
+    },
+    {
+      "ref": "20:48",
+      "sourceRowSHA256": "d7967a6440ae50f8a465f370cf7242ed56ed28ad84373a00d0a01325acaaef09",
+      "acceptedMainRowSHA256": "68ff540bcbf5d31da44f126cba16dc79dcafda66e2eedb9fd743a78594a25351",
+      "arabicBodyWordCount": 10,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Inna/ilayna share only hamare, with pas belonging to ilayna. Qad owns chuka, revelation remains passive in the literal card, and the quoted message closes after the consequence of rejection."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "86c3cdccff7a04d372c7f0dd4cc32633d8bce98b7f383c8c749e9b6e045e2aef",
+      "exportRowSHA256": "55db755d5e456ffe7b4dbbde6119ea725852af9d81abadb66aa8944671ed1e7a"
+    },
+    {
+      "ref": "20:50",
+      "sourceRowSHA256": "47ea7f88a968c40b702a0e0d9a942f0fed618b5a4042173f78114e3feade90a0",
+      "acceptedMainRowSHA256": "759a0488d8339caa2dd3f5288f9fa9bac7b5c33e96c023a6dd71ce9940ef5ea1",
+      "arabicBodyWordCount": 9,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Rabbuna is an answer identifying the Lord, not a vocative prayer. Granting form to every thing and then guiding it remain distinct actions."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "960ae409c4dcdff22f464901b27ed0d59416b8e90a28271d5b8f6903b8d47a6a",
+      "exportRowSHA256": "fe7a2dcf0935d2e28c20da566b0b29724f477d35ad731ea340118eadb215ef48"
+    },
+    {
+      "ref": "20:53",
+      "sourceRowSHA256": "a821dd99f4f32fec517634bc4a09d07795935dbc8d3f4c97eb3085437dd9d20e",
+      "acceptedMainRowSHA256": "a1798ad2c3927c69d39871d22b5995fc7f6200c740513b774fac8bb08ecb5134",
+      "arabicBodyWordCount": 19,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The relative description refers back to the Lord in 20:52. The shift to first-person divine speech at fa-akhrajna is explicit, and the produce connects to the command in 20:54."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "4f76941a969215cfa66820734106c0d24ddd3f020813bbd62be231ebe3dd04d0",
+      "exportRowSHA256": "19dfdd57607e0519827051f1ce50bb807b3a3772a99b8ead95fa4f860673fa8b"
+    },
+    {
+      "ref": "20:55",
+      "sourceRowSHA256": "af9db061a7e30b19e53cf2d5710d39250466d5e377bb14227052f2903126a830",
+      "acceptedMainRowSHA256": "21dda568aa5c2b3594f6b1ec333a4a57e490fad03e983edef9c30c3a2e188e86",
+      "arabicBodyWordCount": 8,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The pronouns return to the earth. Creation, returning and bringing forth again remain separate actions; the card identifies earth as a contextual antecedent rather than an additional Arabic noun."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "20f8022d726c42055e284755a70c446f2f2aa2991c07481f7983c58ee1e46c7f",
+      "exportRowSHA256": "b28ad8659b116d631268532ac1b1e36b8aae3acaab00685e59aa7a14897c3b8e"
+    },
+    {
+      "ref": "20:56",
+      "sourceRowSHA256": "3396ac2d2050b8128cbcf7bc65287990c922197a5f96e9c6a25284d6bfa11bb9",
+      "acceptedMainRowSHA256": "d00cf5819e8ed77544041bf99316d1ce54c8531aad2076ff116b063c84048398",
+      "arabicBodyWordCount": 6,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The object pronoun of araynahu refers to Pharaoh and the named Hindi antecedent is explained. All signs, showing, denying and refusing remain distinct."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "ef5235394553d5d529cafd5befb6322dc19e274a4cd8484ea2633fb8726272ad",
+      "exportRowSHA256": "b37b34169d58348cf2c99891cde34f1bd7709d9c62e3b8212dab6c3f34d5d3ea"
+    },
+    {
+      "ref": "20:57",
+      "sourceRowSHA256": "1b4eba1475fc8c8b93486d6c9cfbe445bc4f0804ce588a8e108b519ac1d8d638",
+      "acceptedMainRowSHA256": "735c45cc369193f07c39e08172ba674db59083a062396e0166a13092d7f49de3",
+      "arabicBodyWordCount": 7,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The accusation is clearly Pharaoh speaking to Moses. The question about coming, its alleged purpose, homeland and means remain separately linked."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "80e079e9e6dc7727a434951dff8900b8d3d8955036445a21de75a1ecce9012f1",
+      "exportRowSHA256": "b7b960b613167390b8d04996e314405ad0cebf6f4110396640d932cf47a8372a"
+    },
+    {
+      "ref": "20:58",
+      "sourceRowSHA256": "938fa6d587fe0d2337f474c7f06798615871a15248a925667a6c0234fbfca82c",
+      "acceptedMainRowSHA256": "a0daa98ba4443496cbe9dd72ecb603f5609eb51ffeb505ce44edc8cd4db38e05",
+      "arabicBodyWordCount": 14,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Pharaoh is correctly identified as the speaker of nahnu. Only ham is shared with nukhlifuhu; only bich is shared between the two party relations. The flat-place interpretation and its alternatives are explained."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "df2e0326c08adc7cf8b13e7c82b90047681ae9b5dab404c0cef00eea78f102e0",
+      "exportRowSHA256": "21609d6253eb06d9fef7476853ede5c9b2bb74f283c967a5e653a96e60430c94"
+    },
+    {
+      "ref": "20:59",
+      "sourceRowSHA256": "160746b833b6987b9ecdd1ef49303c96b66eabce148a54977bc261139811b35b",
+      "acceptedMainRowSHA256": "b9caf8e10041f5924c5fad8fb8c7ebb09d7e43cca7402f21d91ea50e5bed334f",
+      "arabicBodyWordCount": 8,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The appointed day, festival/decoration term and daytime gathering remain distinct. The note avoids assigning an unspecified historical festival name."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "66ff25e042c0a05bd6e6bc5826eac44270ce6df74dc563c0148249e5d24979e8",
+      "exportRowSHA256": "5b0e029ce95b9a6ed19fb9b395445d99d0be6d7d4f7c59d15abfbe890569258c"
+    },
+    {
+      "ref": "20:60",
+      "sourceRowSHA256": "f7b630ac5f18f132e29dffcdf8b3667168a5901187ce16449276a12fe49f4af5",
+      "acceptedMainRowSHA256": "bea4716485d4f8d4bd5d459450665928335ff1d74aad7a578425ef74b163f1d5",
+      "arabicBodyWordCount": 6,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The gathering of his plot is contextualized as assembling its means; the note prevents interpreting the plot itself as an inert object. Returning, gathering and coming remain separate."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "bc2d675e67d8d08d74deaf6549e62184cb5e3245a2b43754c53105ef087594a4",
+      "exportRowSHA256": "00d39ca1a325f0e99d64a7032db2dcf4998f8caf9b92b3ab40346c57e1c2dc9d"
+    },
+    {
+      "ref": "20:63",
+      "sourceRowSHA256": "ce89169cf3280b009fb7153821642a47be746824efbd6415eafebb0d282097c3",
+      "acceptedMainRowSHA256": "50bfe5df544ef43d5eca5f2b3a47ef97740a4618874f70dc3907f8fa292c1484",
+      "arabicBodyWordCount": 13,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Light in is correctly emphatic, not conditional or negative. The two persons and dual verbs are retained. The best way of life is explicitly the accusers own claim."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "2d2303b774975e214a5fb9f47ca2c7e5e54d4ea7fd9c4d4284ba60954eb56809",
+      "exportRowSHA256": "9346822cc3e9f1fafb81ca096ab6b1896f276407af072ee1d0fad2467d9c8f2c"
+    },
+    {
+      "ref": "20:64",
+      "sourceRowSHA256": "d90c28a1a1b873fc25e20b22f0a3be3975cfd0d8d69d169b600cb66fa832ac08",
+      "acceptedMainRowSHA256": "b8911e7a47b783086948cb3625dfa37c836d77552753010392303e85f42754df",
+      "arabicBodyWordCount": 10,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The preparation, rows, coming, day and successful dominance remain distinct. The result is identified as the speakers contest claim rather than universal endorsement."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "66e6ee6c63a7d36037d4d8f703a68a73e17c8cc9cbb2abd49792f58dcefb5a66",
+      "exportRowSHA256": "a28ec53bf5d7984f320e78762b8b388b0540770c8a221f74d089115be58a00f6"
+    },
+    {
+      "ref": "20:65",
+      "sourceRowSHA256": "fce05dfecffc3ad9b7cf36dcfac74b30300977486693757512b2eacbdad2ea95",
+      "acceptedMainRowSHA256": "0b866e45ecf346e977a40f6e1c7aed092c96911118309adbb65a872f8dc5f5e0",
+      "arabicBodyWordCount": 11,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The two alternatives retain separate imma/wa-imma targets. Each an shares only its following verbal form, dalo or hon, while first and the one who casts remain separate."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "b76a874bdb8ad2e37d9a577b4439f3c1dbd5bb7972f164fc1380e81180ce1eaa",
+      "exportRowSHA256": "ca7296eb4a8cdc605f42ed3376ac5d73707fb4a690bddd651bc6809cfad76c9a"
+    },
+    {
+      "ref": "20:67",
+      "sourceRowSHA256": "408a0dfd1d03f11ae8ed4e4d339c429ff4eef9e3a575bc5f2b2fda32e02b47a2",
+      "acceptedMainRowSHA256": "8e2d119b6805d3c672f384f8250dea4615f1573109b1f04df56ed4f36322a3c4",
+      "arabicBodyWordCount": 5,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The literal own self/mind is contextualized as Moses own heart. Fi owns mein separately, preventing the internal relation from being absorbed into nafsihi."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "af62440f3c7a15d86194849e6ff8a0f93f5aab50a987abfafca55e0417c4ad31",
+      "exportRowSHA256": "fb1bcf06c93e549ee1f387e09fb6ab8a6e3e03b92850bbf32412b00278528ea6"
+    },
+    {
+      "ref": "20:68",
+      "sourceRowSHA256": "2f44c48a89fc9d8a490800eec5d580d1bb77927a3fe6818bee3a16cd212985f9",
+      "acceptedMainRowSHA256": "9fd010b8eee80a17aab3d8d160e94802f7ac4f7c4894420746e9afaa5a6aeef9",
+      "arabicBodyWordCount": 6,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Innaka and anta share only tum; hi belongs to anta. The separate prohibition and reassurance retain exact scopes."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "0e45ad813f97fdf85961f25ace1bad118f2e95c32e8e82183dea042093634f8e",
+      "exportRowSHA256": "4da2e5395a8d0cb3182dfb6c8d03503693beaff5c2e31bba7efe0f9aaed74be5"
+    },
+    {
+      "ref": "20:69",
+      "sourceRowSHA256": "a49e80f7ea777b5f67f79ced1e3dd4dbc26b85b693a36d98d058dfcae08a03ff",
+      "acceptedMainRowSHA256": "34bccd21c49f8ed5d17cd9b262086f6368c0266e84ef065e1d85fc97350252d8",
+      "arabicBodyWordCount": 16,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The demonstrative-relative description of the staff, swallowing the crafted objects and the statement about magic form coherent clauses. Inna-ma owns its relative component; sana-u owns making."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "a711025e699e888cfe4a437cfe143745e32c8398c552009920cef9689f59bc8b",
+      "exportRowSHA256": "9b41b9cc1f4aec548f226c1dca6e626cc7bd0e7bd630a86a613192e4c5346431"
+    },
+    {
+      "ref": "20:70",
+      "sourceRowSHA256": "a312a2962d8865ba8970f15d493d46e348c845f7176eaa17aa48c415b1581f2b",
+      "acceptedMainRowSHA256": "3813417baedbbde2e2077a4edc650c6c8f5a0977b25ae81bb60d72e3acd4c8da",
+      "arabicBodyWordCount": 8,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The passive falling construction is distinguished from the idiomatic Hindi gir pade. The note does not invent forcible prostration by another agent; the magicians confession remains quoted."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "59bacd223cdde172c2e460226b27c1d378649fdcf0ebd8e17ff8b5117b63ce0a",
+      "exportRowSHA256": "82ecdfee0eea3f873d0bc508a5ca41b34212c2213b5358fa023aa435d3e3dfc7"
+    },
+    {
+      "ref": "20:71",
+      "sourceRowSHA256": "41683b8f57bbec1917fab30dbaf795dfff2881ebc6184b40b806b45e7104fa1d",
+      "acceptedMainRowSHA256": "88fb50c07913466f1534447ad1a1c291968bd34d51173e136ed86374a789e48d",
+      "arabicBodyWordCount": 26,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The threat remains Pharaohs statement. Tumhare alone is shared by hands and feet; min owns the two ke relations and khilaf owns opposite sides. Permission and its dependent verb keep their precise shared anchor."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "7395ce3fe6efd7d62294d7ca302f6fdf920aa39bd243f28811fc0906fc586ae1",
+      "exportRowSHA256": "ba40086778212b30656862b1e03b4900598c5b509aa1328429fc9bcd0068ef26"
+    },
+    {
+      "ref": "20:72",
+      "sourceRowSHA256": "a3cffccd8abaf2ae45f83b533516991772b165561a6ad7994552d4233221a144",
+      "acceptedMainRowSHA256": "92d19cca25df57d9e024dee83079f32114f90401a11d5bc76553ec0fa684c97b",
+      "arabicBodyWordCount": 19,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Preferring Pharaoh over the signs or the Creator is negated without reversing the claim. The idiom upar rakhna is explained; the relative wale is shared narrowly with the creating description."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "945bc05aedceddb3ed67d1ea4c69b7d6d88914678408e86e5b1a044441947acd",
+      "exportRowSHA256": "0dd83b39713cee7378499dd4d8a055e06f30f154399b7ed48c855db6f8c9496d"
+    },
+    {
+      "ref": "20:73",
+      "sourceRowSHA256": "6af53e8535d1cb8e5c8b1ba677f9bab4520a935bc7da2b9e0c41d7d9cb3e9cb5",
+      "acceptedMainRowSHA256": "817e6c2a78faf0b7dd64859936619a45b54ad2435554987221729c7970340f81",
+      "arabicBodyWordCount": 14,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Reread the complete corrected row. Word11 now explains जादू alone and explicitly assigns भी to वमा. The previously accepted narrow shared pronouns, relative and जादू anchors remain unchanged."
+      ],
+      "pendingCorrection": null,
+      "priorReadSourceRowSHA256": "7d9b05cb6aee1aa4249516c1c2eaeebad9be730b3553075a95ae63b6c0b292af",
+      "fullRowRereadAfterCorrection": true,
+      "fullRowRereadOnFinalSource": true,
+      "runtimeRowSHA256": "a0605a74e36dfe7b714e9c1aa3d51dfd20b7799e019e560f1d960bd9f6cda00c",
+      "exportRowSHA256": "cfb3c1b046430417bc1a6c4781d192c9588ae228aff895db96c022ab535b5209"
+    },
+    {
+      "ref": "20:77",
+      "sourceRowSHA256": "7007c8a234025761d209a0324c70bf82d7d94e447cf396499cc3378441236006",
+      "acceptedMainRowSHA256": "07e0396e989499e1c896a421f71f227eb56581e9500b252e49d3b6d9699bd163",
+      "arabicBodyWordCount": 18,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The nocturnal departure, beneficiary, dry path and sea remain distinct. The negated fear and apprehension are directed to Moses; the direct quotation closes after reassurance."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "99ad2408d7c9d1f95eb1f31030c150cd5cfb3c20fee1e70fa58ec3af5e19f3a2",
+      "exportRowSHA256": "3d454d742b1942cbe7a3ea9cd10d3d1f3dff23658a4afa8477297bcd04d87480"
+    },
+    {
+      "ref": "20:80",
+      "acceptedMainRowSHA256": "dac497f89adc946ceec38cb92fad5c2194eafd1d45977a0fdb0e9ab6250365dc",
+      "arabicBodyWordCount": 14,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "pendingCorrection": null,
+      "sourceRowSHA256": "b4709caa1f441a61e17aad7932da4a04714045c39df4589309381e8194e04fb0",
+      "findings": [
+        "Read the entire newly affected row. The one written हमने is shared by rescue, appointment and sending provisions (w4/7/11); तुम्हें remains with the first verb because the later verbs have their own expressed relations. Qad shares only लिया. The one kept-together clause preserves the shared subject across all three blessings."
+      ],
+      "fullRowRereadAfterCorrection": true,
+      "runtimeRowSHA256": "dfd7892cbc88a07a7d1cb17c25b0b662c3c1cd85faf6d9a34f1834b650efb3e5",
+      "exportRowSHA256": "9f2547d79900f9e765297a5aa2a5fddce4c6cac851c22274555de835a24877c7"
+    },
+    {
+      "ref": "20:81",
+      "sourceRowSHA256": "ab09a7f98e6606319e6833fd6587724b5f802376afe5d66b476d9ac0ad95cdac",
+      "acceptedMainRowSHA256": "234fd27309573aed5c7c03b47461e21d75adcaaaeba91241a19c6378e330ac8e",
+      "arabicBodyWordCount": 17,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The provision and its good things stay distinct. The returning alayhi shares jis with wa-man while par remains its own relation; falling is explained as ruin rather than only physical descent."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "9653fc09b43bf40f003944f0b80232ca66adb47e55688339d2f4565e0db31e97",
+      "exportRowSHA256": "71cf2cc55bb13107ba0cf81add015da3b85f96cfb413b33b9df8700379b2558e"
+    },
+    {
+      "ref": "20:83",
+      "sourceRowSHA256": "2dd8c698ebf5cbd549ad0ebc84e7386d9a6a43e34c3fadb40a11442649a6fab5",
+      "acceptedMainRowSHA256": "25c9eb26b147d3d384ae4c8dfe2c605a73940f245e6226135916a329560f8c6c",
+      "arabicBodyWordCount": 5,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The causal question is naturally rendered as why Moses came so quickly. The relation of leaving the people behind is distinct from the hurried action and the question marker."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "a6f29f05b1da29629c034193c99946c692da864af6dd8b668e9bfcf6898cd3d5",
+      "exportRowSHA256": "6ef312e4ecb94f4f2e73736e3f4ceefcfd3871548161379e578a663e8b88609b"
+    },
+    {
+      "ref": "20:84",
+      "sourceRowSHA256": "c6953465401023357aa20691e5ef3fdf4ff75c92c3bc022249b8f8986bf72e29",
+      "acceptedMainRowSHA256": "4c693c3269a404887cea18cbf579ba191ead6d95eaeef9d66797b969d166fdf1",
+      "arabicBodyWordCount": 9,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The footstep idiom explains following behind. Only pichhe is shared between ala and athari; mere remains the attached pronouns own part."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "e6480ff9529909e22d7d8c6ee9af710c21f9e37eb870c14158fae96342fcd921",
+      "exportRowSHA256": "2a97b1ee6a191b537376978f9a9217f0bd92d5ca84782ee99e47fd05b5c19d66"
+    },
+    {
+      "ref": "20:85",
+      "sourceRowSHA256": "07f31d17ddae9fdfee2558273e65e792463cf6f213143f5f6956cba4f927d3eb",
+      "acceptedMainRowSHA256": "14f0338c6533973558c07690b9a69576703e5b2a5029ceb45535ff6d836fa603",
+      "arabicBodyWordCount": 9,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Fa-inna retains its emphatic first-person form. Hamne is shared narrowly with fatanna, hai carries qad completion, and min/badika share only bad; Samiri remains the distinct misleader."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "c2461d3c04a8a796d283ecad6c39ec94cbf97b3ff6bc50814cd4127d7fff8bbb",
+      "exportRowSHA256": "8a837c58cb57da613d64a2e9a425b53f511e90e923d1e1f56d16257e5810fce9"
+    },
+    {
+      "ref": "20:86",
+      "sourceRowSHA256": "40afddab302a4a1cff6e42d76fbe7fecd891a98cfb5ed22fc9e811ecd1de796a",
+      "acceptedMainRowSHA256": "a0e9bbf2ab7a557b930383df34d008e51adca61a9852e815c2b3871197324272",
+      "arabicBodyWordCount": 26,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Moses anger and sorrow are separate descriptions. The reminder of the promise, duration question, wished-for anger and broken promise remain coherent clauses with exact relations."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "4457ed4ad62474622e36df48779b8abcd3509db3ae9fae1da0425c718af70658",
+      "exportRowSHA256": "0a91617b66b6b3d1af38e884fb0903e61082d24898d61693ee52448c3d825449"
+    },
+    {
+      "ref": "20:87",
+      "sourceRowSHA256": "0eaf362d52808bcb0904a99da0d5fbd8586aad60e005355081faa5dc2385c608",
+      "acceptedMainRowSHA256": "a76fbacecea0f414ce9f145089c5b969ced195758ce730df216c72df8860e190",
+      "arabicBodyWordCount": 15,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Walakinna and the passive hummilna share only ham. The burden, ornaments, people and casting remain separate, and Samiris parallel action is distinct."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "1496d14d76152a4d178d2a9a5df8654b7e92404454eefc9aa26dc13477c0be43",
+      "exportRowSHA256": "df36ad066be4fc9514eb948292c9aa0599459c939b877830d7449a1208fd5afd"
+    },
+    {
+      "ref": "20:88",
+      "sourceRowSHA256": "88792486af002e0bba4169527cb6230051a61267da6e559ec905eb409117ac05",
+      "acceptedMainRowSHA256": "3e9429ec569e3f6c43661a29b8b6a7315271b8e86daf3c0cde23dbe4805f8d65",
+      "arabicBodyWordCount": 12,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Jasad retains the body/frame meaning while the paragraph naturally says shape. Khuwar is a sound noun with contextual existential wording. The claim that Moses forgot is explicitly attributed to the people."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "c879c56ddcaa2f37bc326b34eb9c3692e061e399559c482ceb81b16b93fac98f",
+      "exportRowSHA256": "0331c6ed2979289c1100a2c0031aeb1fbbbdc87d6321c7125b9b515e05233c24"
+    },
+    {
+      "ref": "20:90",
+      "sourceRowSHA256": "1d6b1e7aa074c68c5f9f9271a299815da93b2b1da0c8b7093e971e03b6bd8e37",
+      "acceptedMainRowSHA256": "1ef24102bbfbb0f8b9d6c06d0182e0fbead17adf93fafaf519ecc521295e9129",
+      "arabicBodyWordCount": 16,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Min and qablu remain separate as se and is ... pahle. Haruns earlier warning, the test, the Merciful and the two commands are correctly quoted and separately owned."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "55ca93ba9cdf8626a3227e487e2193d3a47059ae0a799a961d111384537f083a",
+      "exportRowSHA256": "976e7ab108dbb94d3c44e0f4654247da695f5914df00e42f174d5239dcdee54f"
+    },
+    {
+      "ref": "20:92",
+      "sourceRowSHA256": "a26ca7220a6f4f0ce0316d7ae7ffae3e2fc3a26b50e8d3b0ac9babf7dd73db3f",
+      "acceptedMainRowSHA256": "59732ee0b572fd3b19dcfb440397409354875baa346c15e082acbb056795ceb4",
+      "arabicBodyWordCount": 7,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The question intentionally remains incomplete at the ayah boundary. The clause and card point to 20:93 for what Moses says Harun was prevented from doing."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "750e2ded267240cfd94f2a26b281b76470c559abf2e77ed47bcdf3fb7467ccae",
+      "exportRowSHA256": "1ced3739f0b96d15681b8678719eaf3311266bdcfb9e72a8c84dd0a02f392bd5"
+    },
+    {
+      "ref": "20:93",
+      "sourceRowSHA256": "2c8095a1f5dee3ea6063d06646c11606d47530dc8dd65aea9e6afd14a0f6d0ea",
+      "acceptedMainRowSHA256": "d991f3cb34c93aaf7ee823bab4b711f7ec2dd8a504c167fc6c51ba187ab7ea95",
+      "arabicBodyWordCount": 4,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Alla completes the preventing construction from 20:92 without adding a Hindi negative that would reverse it. The following disobedience question remains distinct and closes the quotation."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "e648f0d931e362ef5acf6602633bb35487a290d3d454c464cc1b35554385270b",
+      "exportRowSHA256": "336a41ee81cc632320fbcc067f4e8c295e1dc4726af40f9b744b26660126fab5"
+    },
+    {
+      "ref": "20:94",
+      "sourceRowSHA256": "739d9a24ab77323371bd90821adfb7a419c3af854e1d93ea889120bbd2f8f2c4",
+      "acceptedMainRowSHA256": "bdd6ab8ab83c24851932f1826ca858fca971e0702ce6b12cc243c8f56afff64b",
+      "arabicBodyWordCount": 18,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Haruns appeal through the shared mother, the physical prohibitions and the feared accusation are distinct clauses. Inni/khashitu share only mujhe; the nested quotation is attributed correctly."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "7f7fc75782b6f5860efa16c75cc831cbf08a53160edbe3e411fc813f6e783fd8",
+      "exportRowSHA256": "d8a47d38b0c0fc4e62c7a3be0e51a2883ea937f78a9ee789244f20140edec60f"
+    },
+    {
+      "ref": "20:96",
+      "sourceRowSHA256": "45d5b80260013181ee85057531ff724037ca22be64bacc8cf242e878e5d3a5b4",
+      "acceptedMainRowSHA256": "13d9fb6e9186e7d9b8bb810e34290608740097aab8b4a3eed292011564fae96d",
+      "arabicBodyWordCount": 16,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Samiris account retains his own claim, not narrator endorsement. Bima/bihi share only vah. The messenger-as-angel interpretation is explicit and introduces no unspoken horse or other narrative detail."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "a1acb6bc7b499315ff8b858942af2cb8514d64efb79672a2ba2196ec0ba87f1a",
+      "exportRowSHA256": "41599dd58359466dc3aabe92380226730cf43a8f28c7fabf08f8b7accbd14b40"
+    },
+    {
+      "ref": "20:97",
+      "sourceRowSHA256": "27727e76f656f47b9d04aeba7e446fbf6e44e64a5112f287acbed69d83992043",
+      "acceptedMainRowSHA256": "f046da575e20dae9abda06c5229e3428fb58015bf0efa64ca820d8f3beef88c8",
+      "arabicBodyWordCount": 28,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Reread the entire final row. Only हम and उसे are shared by burning and scattering the same calf (w23/25); each verb retains its own emphatic/predicate text. The no-contact idiom, fixed consequence and separate relative/possessive relations remain correct."
+      ],
+      "pendingCorrection": null,
+      "priorReadSourceRowSHA256": "b800a8c0dd53b683fd826cb3b4d709e4b9f8200401c1c12f67f03b8a0c288415",
+      "fullRowRereadAfterCorrection": true,
+      "runtimeRowSHA256": "cc9c5d39cfb9b2449eb08960064a72dd7d726968ec5278f5042517fb47749350",
+      "exportRowSHA256": "64bd3a7d6f45100f5f1bf8e964d4f85d872015dedd99df65de61091d491bd4b9"
+    },
+    {
+      "ref": "20:98",
+      "sourceRowSHA256": "c5e30c773754ce39248a229ce2c136c8a0244eba508ca5549afd2960ddb18779",
+      "acceptedMainRowSHA256": "34cc70a4fbf16562a326bd9294aa1b580cc29f0dd726f90972aaa88246b79446",
+      "arabicBodyWordCount": 12,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Alladhi and huwa share only jis; illa owns ke ... siva. Knowledge is the respect in which encompassing is expressed, and the card explains the natural Hindi subject transformation."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "d54d3c5d8e2c2b67ad366b829584202a0a529fb4dd8c74aa4b3f89a40bad2516",
+      "exportRowSHA256": "4bd12719c5fdca374d3ff6dee07c8bdf07d3491f2ff168f4e26c4477395e5ac4"
+    },
+    {
+      "ref": "20:100",
+      "sourceRowSHA256": "29b78bf738124dcfb2cad444a2a9447826487eeecbadb47ab08e212326b3d147",
+      "acceptedMainRowSHA256": "5eeb90d42fec2992a4d0b2f32acd9b2a134a94754ad76a1668bc7cedaca1f8bf",
+      "arabicBodyWordCount": 8,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Anhu returns to the reminder in 20:99. The conditional consequence and burden remain distinct; the clause points forward to the enduring punishment in 20:101."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "1b9b6af0ee3367444b4925a4e8b8d5cfc9c57735b6d62e70f23f009e395c8a33",
+      "exportRowSHA256": "37a56b2184b16e7c4f5529e7a718971b61ff041acc343e50ddb5c4eba5751839"
+    },
+    {
+      "ref": "20:101",
+      "sourceRowSHA256": "1fef8c97dde8025681b919cf4f391764f560d11cfe680dc42ca4d8b7d2c98abf",
+      "acceptedMainRowSHA256": "1cd12dcbe05de93d432d02dda063492402aafcbbb829e3be977cf3e8f24afc80",
+      "arabicBodyWordCount": 7,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Fihi returns to the burden in 20:100 and is explained as its punishment. The duration and the evil burden on the day of judgement remain separate."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "0cd00ed2cfef2a2b63f0bc5eaef2b3ec63e8c36c761bce69843454d811dbb7b2",
+      "exportRowSHA256": "3d624d7d788fbace1d11fe5578fdb6983e352499a9722b9d0233886db2a0282d"
+    },
+    {
+      "ref": "20:103",
+      "sourceRowSHA256": "932c8a655a0a0ee8077ffd2c038dc0b71ffb2dff1635b0113f3b2562a6043846",
+      "acceptedMainRowSHA256": "7f13db925665f93b2f5a73ed0d5abfd7687412f57028a30553bbd400694e23a7",
+      "arabicBodyWordCount": 6,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Negative in and exceptive illa share only bas. The number ten retains its literal card, with days identified as a contextual time unit and the estimate attributed to the speakers."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "6c9b69ae4df6ee6114cce0747f6f836586abb1aec932525e0021e77ec8b29c09",
+      "exportRowSHA256": "3c0adcde8842e51f1e366c17c1135a69ff7230b6ae5880d3452d070064aa010e"
+    },
+    {
+      "ref": "20:104",
+      "sourceRowSHA256": "30b68aa94e54ddd4b688f60a8f5f01b6882b699c043295e4bfdcd0729941b0e8",
+      "acceptedMainRowSHA256": "6228967612d6b1218a5f3e58f23ca1a06b15d02f0a1332de3ac1929af1b0679f",
+      "arabicBodyWordCount": 12,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The divine we is correct here. The comparison amthaluhum and specification tariqatan split most from wise; in/illa share only bas, and one day remains a reported estimate."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "9fd4662f17e0d8231aee981bda498b3abe102ff5e3c500784a16b2694f8b6a5e",
+      "exportRowSHA256": "bbeb0aa95e746e73fe64533a539f47553747d45d682570eb6b0148319e0b71b1"
+    },
+    {
+      "ref": "20:105",
+      "sourceRowSHA256": "f4780c5bd8d8e455b6eaa4340e03b4f7834c65b8a076fa28386ed6f4d52c4103",
+      "acceptedMainRowSHA256": "4d002e00c7ba4cef366f767950e4055c3664d3c5364c098eac5ed73ab3464093",
+      "arabicBodyWordCount": 7,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The mountains question and the commanded answer remain distinct. Pulverizing them and its emphatic totality are separately owned, with continuation into 20:106–107."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "e533de9b3c9eaf4603104fc6cd7a2df37da8dffaaebf927c30798d0ab65aa3b7",
+      "exportRowSHA256": "826f3bb992b5ff0252f77159dbc377ec5bbd23a8a99d00e05cbff00ac5591938"
+    },
+    {
+      "ref": "20:106",
+      "sourceRowSHA256": "f7687a88e9150e1170990ecd02357847b7b65a33d449dc59877af4fdfe168bcc",
+      "acceptedMainRowSHA256": "f65c2da7be4bc07c61f40a2811c23a26a94737ecd2e88601f4ccff7b161b2045",
+      "arabicBodyWordCount": 3,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The returned pronoun is explained as the land after the mountains are removed. Plain and flat are distinct, and the next ayah develops the same terrain description."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "7f7eea451b01b08b3e76ff554ebd1e23c95da06f3dbc64fba7c9a619c702f41c",
+      "exportRowSHA256": "0c390eed0041569d0916a893c569732820acebd092f7ea348dfa8365e1d6ac80"
+    },
+    {
+      "ref": "20:107",
+      "sourceRowSHA256": "ba3a5d3c7f4d98d61efdbf9d4561163bfbde4903ccd281c0665347da0a1128b9",
+      "acceptedMainRowSHA256": "1832a73d3db01c11d4c216e302e399b7565663a3ce4eff3e0198aced5298ecc0",
+      "arabicBodyWordCount": 6,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The absence of low and high parts is a physical terrain statement. The note avoids moralizing crookedness, and the quoted answer closes here."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "3b551a6ccf83b5828642120e7fc406450b61b5984cde4d4601c80e4abef3d409",
+      "exportRowSHA256": "173de9a4ff992a761591d0bd04fedfb61083c809a7e107b46b26cda07e58b534"
+    },
+    {
+      "ref": "20:108",
+      "sourceRowSHA256": "7e2641904eff3f931c8971b5f749641a14bb3809cd8070a8d6cbc588cb41c194",
+      "acceptedMainRowSHA256": "0aebf2081de8636550355026d35ccb4e5552420ae033c46541ad17af4762b76d",
+      "arabicBodyWordCount": 13,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Following the caller, not deviating and subdued voices are separate clauses. Awaj retains the noun sense in the base card; the Hindi predicate expresses its absence. The exception relation and faint sound remain distinct."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "45e24ebebc54006f71e376b1dc87ecde89308b46f5a621fb8673bfcd24ea7b38",
+      "exportRowSHA256": "adfd9ce0950ca5745db0a7f26eb2fe8265b1d77c70dbdd40f6bff20e4979cc3f"
+    },
+    {
+      "ref": "20:110",
+      "sourceRowSHA256": "2fe67b834e53b471ae21f2d0be4399e70972c4cc0c9d8f72d5d622374fb8a129",
+      "acceptedMainRowSHA256": "4082c1af586241dbcd7d1c336e8e7a77452d4573427898710a81433a1e2b310f",
+      "arabicBodyWordCount": 10,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Between their hands is explained as before them. Their is owned by aydihim while before is the relational idiom. Divine knowledge and human inability to encompass it remain distinct."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "9b4756b0a0f146e376178ef0494deaea19760b40778abda450ec85c6f13e27d2",
+      "exportRowSHA256": "442ed4042e27304430c340a3c9544c0e8e4d214903c442660ed0e80f61fef17e"
+    },
+    {
+      "ref": "20:111",
+      "sourceRowSHA256": "6e2ee06866d593437f107a412e40ac59bbcf659e125520e0a6e5f268efdd083b",
+      "acceptedMainRowSHA256": "0cd3253928286698d12aba53d84324e91721ef06437fd18d59abe65b314b3822",
+      "arabicBodyWordCount": 9,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The shared ke samne belongs to the two coordinated divine descriptions only. Qayyum retains both self-subsistence and sustaining others in its literal explanation; bearing wrong and failure remain distinct."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "cdd4d878c0f688dba92af36a7a0335546806153333476f287491989f79e3e038",
+      "exportRowSHA256": "3d55de7dbcb8d026de617a671e163b294b146729037a8edb291e9603aa9318b9"
+    },
+    {
+      "ref": "20:113",
+      "acceptedMainRowSHA256": "f366d308278f878eded69ed414a208c69df748a9f19b6bda373bb2683489c0b8",
+      "arabicBodyWordCount": 14,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "pendingCorrection": null,
+      "sourceRowSHA256": "125575fc8531795f05bbef6a4a231963f9430014e8c7ac2cc4ffdf43f96824c1",
+      "findings": [
+        "Read the entire newly affected row. Only हमने is shared by sending down and varying the warnings (w2/5); only वे is shared by laallahum/yattaqun (w9/10), leaving शायद exclusive. The Arabic Quran, warning variety and the two possible responses retain separate lexical and clause ownership."
+      ],
+      "fullRowRereadAfterCorrection": true,
+      "runtimeRowSHA256": "1066423c2dc8b415fd97da4c1d22f8d5754731def4a360f3a11b396f97f5b9cf",
+      "exportRowSHA256": "bf2bb4c6732d227068e433235e1bfdcb8c66b6dd0289ba09c69ffa856b206a8c"
+    },
+    {
+      "ref": "20:114",
+      "sourceRowSHA256": "effd33ffb06fba38d98781266c46fa75efbd1f7e520dc74fae28b5a485d3636b",
+      "acceptedMainRowSHA256": "a2e89d566800bce59b9c621a1b44b5ff7f721323dd2280585021c94d4d534108",
+      "arabicBodyWordCount": 17,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "An shares only the nominalized pahunchne with the passive completion verb. Before, from and the revelation are separate; the prayer separates increasing from knowledge."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "fde18542024cff717b288791d09c775aa2801cba4f0eba198f007cef1882e898",
+      "exportRowSHA256": "7250db49506c58346c8c70fc168a17cf70de121298f21301cff97047e61e27d0"
+    },
+    {
+      "ref": "20:115",
+      "sourceRowSHA256": "668c1d240a0a67e636b32e3f7f3e61ec63f6e64dcd4aa3dcf5510f549d06f4ab",
+      "acceptedMainRowSHA256": "16cec13b458b5b7fb7abc00a170dedad62b53141d7e193d57b721f32fb2615ca",
+      "arabicBodyWordCount": 11,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The covenant/command to Adam, forgetting and lack of firm resolve remain distinct. Min/qablu split se from is ... pahle without an incorrect fused card."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "6236eb49b28a737c7455a0183aace44c30765644c2468a76a3ce1e9a09bdc21e",
+      "exportRowSHA256": "7ac82a7708867cc659a892ba54333b5567bf19c29a00700515e22a6eadea0a5a"
+    },
+    {
+      "ref": "20:117",
+      "sourceRowSHA256": "cc1377086261eb56a95579a6d6cc250a2da63b5977f6c894543bf5e53ff41143",
+      "acceptedMainRowSHA256": "1ec3985ffe776b34c1e0cfda6039c59c5b9780b7e7a3a8f6da4d1579d41c3ab3",
+      "arabicBodyWordCount": 12,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The expulsion verb is dual while the consequent hardship addresses Adam. The enemy of both Adam and his wife remains explicit, and the warning is not reversed by the prohibitive construction."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "88e8ff5add9d0ee43c7102d942bce7d6a972346343663cfc51119a629b88f263",
+      "exportRowSHA256": "12e8a818da944ca50895441f1e6be633db3c2c7512405733d1a9c99bf8527154"
+    },
+    {
+      "ref": "20:118",
+      "sourceRowSHA256": "9f9429fc7c0a3647ee4ee305f529727dd0b16a097fe767e09e6c49c1eefd9798",
+      "acceptedMainRowSHA256": "ed4ed483786089f9d43a6f88a7508e0348465efb77cc79459e202f6354308b94",
+      "arabicBodyWordCount": 7,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The absence of hunger and nakedness describes the Garden already mentioned in 20:117. The linked continuation to thirst and sun in 20:119 is explicit."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "5a297d4e632230a6c97be1792985cb32074544349b0f457bde9c86fc1ade2866",
+      "exportRowSHA256": "defbec56d0f02af5f7dcd7cdfc1e134ca47f4c1b8d28519ddefacf62652b1001"
+    },
+    {
+      "ref": "20:119",
+      "sourceRowSHA256": "8529cfebc70ef83edd8967fa3e43d18406837b23211b12d2670ac14ecb866281",
+      "acceptedMainRowSHA256": "667b96074034f054612da7f76c1e5e36ddf19de6a93aa2366ac8d149614ef51d",
+      "arabicBodyWordCount": 6,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Wa-annaka now retains and, the clause link and you. Tum alone is shared with tazmau; the negative, place and second condition remain distinct."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "47330f3f06c2239257d17810571a79e67418f8a9a2418d7a2d8a9595e1f433c1",
+      "exportRowSHA256": "38f2318d55a3e4b896c13be14b8f3bb5453aceca3f165ca2ab1c096a0deccabb"
+    },
+    {
+      "ref": "20:120",
+      "sourceRowSHA256": "df2de7b8a86ca7d3a170a58d157245b6285e1299205c3e4829bcdcfa59a92dc4",
+      "acceptedMainRowSHA256": "9cf8112e291184306458e8c389f8127553a12e8ce57c2e6466cf7a4f5e49c3d5",
+      "arabicBodyWordCount": 13,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The temptation is identified as Satans claim, not a narrator assertion that the tree grants immortality. The tree, alleged eternity and unfading rule remain separate card targets."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "9e8526448425f3a8bce16d181d1c312a85992da6310afd749453fd4c049a71ca",
+      "exportRowSHA256": "69b7c9c5b8817b9fb62d9df4e191bca60cd505ce72046429e4f3b39755abc145"
+    },
+    {
+      "ref": "20:121",
+      "sourceRowSHA256": "948293b7922cf2636c97548db861b6d55653f93481303e1c17f469b37c08e576",
+      "acceptedMainRowSHA256": "5bab6f80bf502b7ac4e4ec2341094c92e5fa7000a0848828d6bb0f2aade93bc4",
+      "arabicBodyWordCount": 15,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Eating and covering are dual, then Adam is named separately. Fruit is explained as contextual to eating from the tree without inventing a fruit species; the following forgiveness in 20:122 is noted."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "ddecead648c8eaa484c9ccbbae63d4a8464902b90b706771b955ac15e57436df",
+      "exportRowSHA256": "8ed9330a61fc9add50264a4490fe19e90b8aa19c3e204a61411fa6ef6a8c050a"
+    },
+    {
+      "ref": "20:123",
+      "sourceRowSHA256": "e27768ed9a7d85d4f926b6b38106c598819ae5c1180295c0477fe06e441cbcf5",
+      "acceptedMainRowSHA256": "d055f80bc41bc8739197bb52085d2b50be1fd34010d1e7f8f0f1ed3e89dcab53",
+      "arabicBodyWordCount": 18,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The descent command retains its dual form without adding an unsupported identity. The later plural groups and the conditional arrival of guidance remain distinct; following guidance has its own consequence."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "8aabf864b6cf1ddb30b699f4fcbb2b2b62eb899b7316ac1b083764168bda0bbe",
+      "exportRowSHA256": "8ae29f4c658b94ef2239ba2cbc7ead99ca11a24d46b278e6596a6727de9905c3"
+    },
+    {
+      "ref": "20:124",
+      "sourceRowSHA256": "8710b9fe5a9c579813a2a914018ee828b64814621f498fe615a289a37b15c813",
+      "acceptedMainRowSHA256": "bca0128db458df990d225d4d4750f2f20ded8cbfdc5b223b08d720e2e996921c",
+      "arabicBodyWordCount": 12,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Turning from the reminder is contrasted within the narrative with following guidance in 20:123. Blind describes the condition at resurrection; the next question and answer are identified in 20:125–126."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "51718ebe92444b3ac0853424fa9da1ffc4bcb11bfcd6fd7bc6605861cab67a80",
+      "exportRowSHA256": "97c5f0de062fc42556314f04551deb175a831f4409bae5af4b7ce640dd5fe9f3"
+    },
+    {
+      "ref": "20:128",
+      "sourceRowSHA256": "909c409226f86dc2383e2f9e1134cd4c0d5e5c7142faa0e50fb83df1b1e29ef8",
+      "acceptedMainRowSHA256": "ab5fdb2f06f2a52d6b8fe6afb54128962a76d9ff4d20d5029196b10071b506f9",
+      "arabicBodyWordCount": 17,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "The past destroyed generations are the referent of the inhabited sites. Fi owns mein in ismein separately from dhalika; the demonstrative and relation do not share the whole fused Hindi word."
+      ],
+      "pendingCorrection": null,
+      "runtimeRowSHA256": "d11f9e7a52b42e20451c6d96fd82719fab45cdad25886ee6ca1772acfa9cea31",
+      "exportRowSHA256": "681feb0f223da576b62ad7099b875802cb4b05f2f40ae06b2871aec6e32d6ae9"
+    },
+    {
+      "ref": "20:132",
+      "acceptedMainRowSHA256": "44064c8ceda288855b7d4a55d7cba1a490eee690491dda3c8601816a88af7ce1",
+      "arabicBodyWordCount": 12,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "pendingCorrection": null,
+      "sourceRowSHA256": "770276b835e85b66e0f159726b54da3c76fdfbc378ab8195a2e0e5c8b0a33bef",
+      "findings": [
+        "Read the entire newly affected row. Only the second हम is shared by nahnu/narzuquka (w9/10); the first हम remains part of the separate not-requesting predicate. Commands concerning prayer, perseverance, provision and the good end for taqwa remain distinct."
+      ],
+      "fullRowRereadAfterCorrection": true,
+      "runtimeRowSHA256": "66d15906b2c14071b7d2d9cd6e5c2296d07d67e58cb9ed565fe861f296514f86",
+      "exportRowSHA256": "af95ab03ecc91420f191da66bdd93febfc130d65a579a12351294794910df0a0"
+    },
+    {
+      "ref": "20:134",
+      "sourceRowSHA256": "93704a6693162444052c5d63be7bda75c27e13c9bffcfba620518c7adedae484",
+      "acceptedMainRowSHA256": "c74cc9ed6438ad608140ac525e15ecb15dbb5ef98bc04a0e838f8283c6258db2",
+      "arabicBodyWordCount": 19,
+      "completeFinalRowRead": true,
+      "status": "accepted",
+      "findings": [
+        "Reread the final complete row. Only the quoted peoples second हम is shared by following, being humbled and being disgraced (w13/18/19); the earlier divine हम w2/3 is a separate speaker/reference. ताकि remains exclusivew13, and होने keeps its narrow w17/18/19 sharing. The complete verb base and discontinuous context atw13 remain correct."
+      ],
+      "pendingCorrection": null,
+      "priorReadSourceRowSHA256": "15b4e00aaacf4f60a02bb3129e3a7012e4e3af16928cc94a54170e8a15cfabbb",
+      "fullRowRereadAfterCorrection": true,
+      "fullRowRereadOnFinalSource": true,
+      "runtimeRowSHA256": "5370371cd3ca6faeffe931eb37e9fdfd431fd8d8ee01e3a2e6dc2e21b19ed58d",
+      "exportRowSHA256": "08e1a490a849cd0e09e50d5cb44e2c1e48480004e4a81cf206a6dc357f4d17b7"
+    }
+  ],
+  "resolvedCorrections": [
+    {
+      "ref": "20:73",
+      "word": 11,
+      "issue": "Teacher note incorrectly refers to the whole phrase जादू भी although भी belongs only to word7.",
+      "requestedAction": "Explain जादू alone, or explicitly state भी belongs to वमा; no span or paragraph change needed.",
+      "status": "fixed by source owner and independently reread as a complete row"
+    },
+    {
+      "ref": "20:134",
+      "word": 13,
+      "issue": "Effective card displays ताकि हम पर चलते without the object gap, producing an incomplete standalone phrase.",
+      "requestedAction": "Use a complete verb sense for the base and explicit discontinuous context ताकि हम … पर चलते; preserve the separate आयतों object.",
+      "status": "fixed by source owner and independently reread as a complete row"
+    }
+  ],
+  "priorSourceSHA256": "9c794cd374fef793fbe33d150e5c2bce797ac851882ab89468a828dc8ba5b572",
+  "postCorrectionRereadRefs": [
+    "20:40",
+    "20:45",
+    "20:73",
+    "20:80",
+    "20:97",
+    "20:113",
+    "20:132",
+    "20:134"
+  ],
+  "noFurtherMaterialDefectFound": true,
+  "sourceReadHistory": [
+    "9c794cd374fef793fbe33d150e5c2bce797ac851882ab89468a828dc8ba5b572",
+    "9241b64c210536e3c58c70bf3c05de4bbb51969cf752d10a6dddf2c28a85da3b",
+    "8562c039f26b33bea730177e4cf4c0ae322551f64057fd6f9e921eee473431a2",
+    "f95ee98c72982982657edfb14f0c1b16683d901b06f0b461c1311c3467a194a5"
+  ],
+  "newlyAffectedRowsFullyRead": [
+    "20:80",
+    "20:113",
+    "20:132"
+  ],
+  "persistedAssetBindings": [
+    {
+      "surah": 20,
+      "sourcePath": "source-vault/easy-hindi/surah-020.json",
+      "sourceSha256": "f95ee98c72982982657edfb14f0c1b16683d901b06f0b461c1311c3467a194a5",
+      "runtimePath": "app/src/main/assets/easy-hindi/020.json",
+      "runtimeSha256": "73f5d83752f0066cf1bc30abb4b39d38da4af15653beed0f1d415ef3a88109f7",
+      "exportPath": "data/easy-hindi/020.json",
+      "exportSha256": "bda186658f125ac7db678760ae6d847adb72bca8015e6436c5ac8745af6da8c0",
+      "manifestSourceAndRuntimeHashesMatch": true
+    }
+  ],
+  "persistedRowsEqualReadProductionCompilation": 98
+}

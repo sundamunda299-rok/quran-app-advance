@@ -2455,16 +2455,16 @@ public class ReaderHitTest {
     }
 
     @Test public void juzSixteenReviewedLiteralTargetsAtBothWidths() throws Exception {
-        verifyReviewedLiteralTargets("juz-16-deep-review-2026-12-08", 16, 16);
+        verifyReviewedLiteralTargets("juz-16-precision-review-2026-12-08", 16, 16);
     }
 
     @Test public void juzSixteenIndependentReverseTargetsAtBothWidthsAndLayouts() throws Exception {
-        verifyReviewedReverseTargets("juz-16-deep-review-2026-12-08", 16, 16);
+        verifyReviewedReverseTargets("juz-16-precision-review-2026-12-08", 16, 16);
         verifyParaSixteenContinuations();
     }
 
     @Test public void juzSixteenReviewedWordMeaningsAtBothWidths() throws Exception {
-        verifyReviewedWordMeanings("juz-16-deep-review-2026-12-08", 16, 16);
+        verifyReviewedWordMeanings("juz-16-precision-review-2026-12-08", 16, 16);
     }
 
     @Test public void juzSixteenOpeningWordsKeepTheirOwnIdentities() throws Exception {
@@ -2474,7 +2474,7 @@ public class ReaderHitTest {
 
     private void verifyParaSixteenContinuations() throws Exception {
         JSONArray cases = new JSONArray(Files.readString(REPO.resolve(
-                "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/continuation-cases.json")));
+                "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/continuation-cases.json")));
         assertTrue("Independent cross-ayah verb continuations are present", cases.length() > 0);
         Context context = contextWithAssets();
         EasyHindiStore store = new EasyHindiStore(context);
@@ -2517,6 +2517,9 @@ public class ReaderHitTest {
                         while (tokens.find()) {
                             linked.clearSelection();
                             if (expanded) assertTrue("Open the current reading clauses", linked.select(words.get(0), true, false));
+                            assertEquals("Continuation starts in the requested layout", expanded, linked.hasSelection());
+                            if (expanded) assertSame("Expanded layout starts with the local seed",
+                                    words.get(0), privateField(linked, "selectedWord"));
                             opened.clear();
                             int callbacks = selection.totalCallbacks;
                             int first = hindiFragmentStart(hindi, anchor, tokens.group(), within + tokens.start());
@@ -3970,7 +3973,7 @@ public class ReaderHitTest {
                 Layout layout = text.getLayout();
                 List<ReadingAlignment.Clause> body = store.clauses(surah, number);
                 List<ReadingAlignment.Clause> opening = number == 1 && surah != 1 && surah != 9 ? store.clauses(1, 1) : List.of();
-                if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly) {
+                if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly) {
                     for (ReadingAlignment.Clause clause : body) {
                         for (ReadingAlignment.Link link : clause.links) {
                             assertEquals("One Arabic owner in " + ayah.id, link.firstWord, link.lastWord);
@@ -4114,7 +4117,7 @@ public class ReaderHitTest {
                 5679, hindiTouches);
         // Nine repeated-verb runs navigate to their previous-ayah word and have
         // separate tap/hold expectations; this count covers only local owners.
-        if (sixteenthJuzOnly) assertEquals("5,833 local body runs and two openings in the sixteenth juz", 5857, hindiTouches);
+        if (sixteenthJuzOnly) assertEquals("5,879 reviewed local body runs and two openings in the sixteenth juz", 5903, hindiTouches);
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
                 firstSurah == 29 ? 5452 : 5510, hindiTouches);
         assertEquals(expectedAyahs, ayahCount);
