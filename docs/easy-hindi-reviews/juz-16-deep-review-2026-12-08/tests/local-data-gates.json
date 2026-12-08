@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "18 local data, historical-review and native-runner gate commands; Android/core compilation and complete reader suite are separate required CI gates",
+  "successfulCommands": [
+    {
+      "command": [
+        "python3",
+        "tools/validate_easy_hindi.py"
+      ],
+      "exitCode": 0,
+      "seconds": 6.195
+    },
+    {
+      "command": [
+        "python3",
+        "tools/test_easy_hindi_validation.py"
+      ],
+      "exitCode": 0,
+      "seconds": 24.924
+    },
+    {
+      "command": [
+        "python3",
+        "tools/test_quran_gloss_mapping.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.653
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 5.544
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/test_review_gate.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.967
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 10.215
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.318
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 9.665
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/test_retained_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 2.058
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 8.874
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 7.555
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 10.198
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py"
+      ],
+      "exitCode": 0,
+      "seconds": 8.518
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.93
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.631
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 2.381
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py"
+      ],
+      "exitCode": 0,
+      "seconds": 10.116
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/native-reader/test_run_all.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.374
+    }
+  ],
+  "counts": {
+    "easyHindiRegressionTests": 91,
+    "sourceGlossMappingTests": 7,
+    "para16MutationAndPositiveTests": 8,
+    "nativeRunnerRegressionTests": 21
+  },
+  "reviewedSourceFiles": {
+    "source-vault/easy-hindi/surah-020.json": "1b534b4774387b08f0e490a4ac28e63aa4f169ae72e17b1aa1b16d53afb1daf0",
+    "source-vault/easy-hindi/surah-019.json": "986e5fbeca735e1892dca68db2a37fcb3a7a6c21a46fa808fc2a6a9d2733a218",
+    "source-vault/easy-hindi/surah-018.json": "f6bd6ecc22667fe65935cc1ad751384b92c7292b298df5c8994e26d5b3f6967f"
+  },
+  "environmentAttempt": {
+    "command": [
+      "python3",
+      "tools/check.py"
+    ],
+    "outcome": "blocked before core tests by incomplete local JRE",
+    "error": "javac --release 17: release version 17 not supported; installed JRE21 has no lib/ct.sym",
+    "resolutionRequired": "Run unchanged core check with a complete JDK; GitHub workflow provisions Temurin17"
+  },
+  "historicalOutputHandling": "Para2 gate was rerun with --report /tmp/para16-para2-verifier-independent-review.json. Its historical tracked receipt was restored byte-for-byte to df9bf2f. Final Para16 identity verifier then passed."
+}

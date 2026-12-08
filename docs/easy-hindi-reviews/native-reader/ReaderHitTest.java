@@ -406,7 +406,8 @@ public class ReaderHitTest {
                 o(14,6,22,p("इसमें", "इस")),
                 o(15,9,1,p("यक़ीनन हमने")),
                 o(16,114,11,p("तुम उसी की", "तुम")), o(16,114,13,p("इबादत करते हो")),
-                o(20,128,13,p("इसमें")),
+                o(20,128,13,p("इसमें", "में")),
+                o(20,128,14,p("इसमें", "इस")),
                 o(21,64,5,p("असल में तुम")),
                 o(21,64,6,p("तुम ही")),
                 o(22,27,10,p("ये ऊँट"),p("रास्ते से आएँगे", "आएँगे")),
@@ -2448,7 +2449,7 @@ public class ReaderHitTest {
     @Test public void productionTapsForEveryJuzFifteenAndSixteenWord() throws Exception {
         for (int width : new int[] {360, 510}) {
             verifyTraversal(17, 1, 18, 74, 185, 2684, 8, width, true);
-            verifyTraversal(18, 75, 20, 135, 269, 2747, 8, width);
+            verifyTraversal(18, 75, 20, 135, 269, 2747, 8, width, true);
         }
     }
 
@@ -2466,6 +2467,56 @@ public class ReaderHitTest {
                 o(20, 94, 2, p("मेरी माँ के बेटे"))));
         paraFifteenReviewedFragmentsAtBothWidths();
         paraFifteenRepeatedVerbOpensThePreviousAyah();
+        verifyReviewedLiteralTargets("juz-16-deep-review-2026-12-08", 16, 16);
+        verifyReviewedReverseTargets("juz-16-deep-review-2026-12-08", 16, 16);
+        verifyReviewedWordMeanings("juz-16-deep-review-2026-12-08", 16, 16);
+        verifyOpeningBismillah(19, 20);
+        paraSixteenContinuationsOpenTheirAuthoredArabicWords();
+    }
+
+    private void paraSixteenContinuationsOpenTheirAuthoredArabicWords() throws Exception {
+        JSONArray cases = new JSONArray(Files.readString(REPO.resolve(
+                "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/continuation-cases.json")));
+        assertTrue("Reviewed cross-ayah verb targets are present", cases.length() > 0);
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        int gestures = 0;
+        for (int width : new int[] {360, 510}) for (int i = 0; i < cases.length(); i++) {
+            JSONObject expected = cases.getJSONObject(i);
+            String[] ref = expected.getString("ref").split(":");
+            int surah = Integer.parseInt(ref[0]), number = Integer.parseInt(ref[1]);
+            assertTrue("Continuation belongs to Para 16", inTanzilJuzRange(16, 16, surah, number));
+            Ayah source = ayah(surah, number);
+            List<ContentStore.Word> body = words(source);
+            QuranText arabic = reader(source, body, (word, owner) -> fail("Unexpected source fallback"), width);
+            HindiSelectionProbe selected = new HindiSelectionProbe();
+            LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, body,
+                    store.clauses(surah, number), List.of(), new Appearance(), false,
+                    selected, details -> fail("Unexpected word sheet"));
+            assertNotNull("Continuation reader loads", linked);
+            List<String> opened = new ArrayList<>();
+            linked.setContinuationListener(opened::add);
+            TextView translation = (TextView) privateField(linked, "translation");
+            for (boolean expanded : new boolean[] {false, true}) for (boolean held : new boolean[] {false, true}) {
+                linked.clearSelection();
+                if (expanded) linked.select(body.get(0), true, false);
+                assertEquals("Continuation starts in the requested layout", expanded, linked.hasSelection());
+                if (expanded) assertSame("Expanded layout starts with the local seed",
+                        body.get(0), privateField(linked, "selectedWord"));
+                int callbacks = selected.callbacks;
+                opened.clear();
+                touchHindiFragment(translation, expected.getString("anchor"), expected.getString("text"), held, width);
+                assertEquals("Opens only the explicitly authored Arabic word",
+                        List.of(expected.getString("continuedFrom")), opened);
+                assertEquals("Continuation never selects a neighbouring local word", callbacks, selected.callbacks);
+                assertNull("Navigation clears the previous local word", privateField(linked, "selectedWord"));
+                assertFalse("Navigation leaves no local selection", linked.hasSelection());
+                assertTrue("Navigation clears the stale local Hindi highlight", selectedHindi(linked).isEmpty());
+                gestures++;
+            }
+        }
+        assertEquals("Every continuation tap and hold runs at both widths and layouts", cases.length() * 8, gestures);
+        System.out.printf("Para 16 continuation targets: %d independent cases, %d tap/hold gestures%n", cases.length(), gestures);
     }
 
     private void paraFifteenReviewedFragmentsAtBothWidths() throws Exception {
@@ -3716,6 +3767,7 @@ public class ReaderHitTest {
         boolean twelfthJuzOnly = firstSurah == 11 && firstAyah == 6 && lastSurah == 12 && lastAyah == 52;
         boolean thirteenthJuzOnly = firstSurah == 12 && firstAyah == 53 && lastSurah == 14 && lastAyah == 52;
         boolean fourteenthJuzOnly = firstSurah == 15 && firstAyah == 1 && lastSurah == 16 && lastAyah == 128;
+        boolean sixteenthJuzOnly = firstSurah == 18 && firstAyah == 75 && lastSurah == 20 && lastAyah == 135;
         boolean fifteenOrSixteen = (firstSurah == 17 && firstAyah == 1 && lastSurah == 18 && lastAyah == 74)
                 || (firstSurah == 18 && firstAyah == 75 && lastSurah == 20 && lastAyah == 135);
         boolean juz17through20 = firstSurah == 21 && firstAyah == 1 && lastSurah == 29 && lastAyah == 45;
@@ -3739,7 +3791,7 @@ public class ReaderHitTest {
                 Layout layout = text.getLayout();
                 List<ReadingAlignment.Clause> body = store.clauses(surah, number);
                 List<ReadingAlignment.Clause> opening = number == 1 && surah != 1 && surah != 9 ? store.clauses(1, 1) : List.of();
-                if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly) {
+                if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly) {
                     for (ReadingAlignment.Clause clause : body) {
                         if (thirteenthJuzOnly) {
                             for (ReadingAlignment.Segment segment : clause.hindi) {
@@ -3789,7 +3841,7 @@ public class ReaderHitTest {
                     }
                     // Test each Arabic identity both from a clear reader and from a
                     // different selected word with its reading clause already expanded.
-                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || fourteenthJuzOnly ? new boolean[]{false, true} : new boolean[]{false}) {
+                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly ? new boolean[]{false, true} : new boolean[]{false}) {
                         if (expandedStart) {
                             ContentStore.Word seed = words.get((index + 1) % words.size());
                             assertNotSame("Expanded start uses another Arabic word", word, seed);
@@ -3884,6 +3936,7 @@ public class ReaderHitTest {
         if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5925, hindiTouches);
         if (thirteenthJuzOnly) assertEquals("5,836 body runs and two openings", 5860, hindiTouches);
         if (fourteenthJuzOnly) assertEquals("5,659 body runs and two openings", 5683, hindiTouches);
+        if (sixteenthJuzOnly) assertEquals("5,877 reviewed local Hindi runs and two openings", 5901, hindiTouches);
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
                 firstSurah == 29 ? 5452 : 5510, hindiTouches);
         assertEquals(expectedAyahs, ayahCount);
