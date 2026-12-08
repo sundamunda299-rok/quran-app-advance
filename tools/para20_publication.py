@@ -3,6 +3,9 @@
 import gzip
 import hashlib
 import json
+from para19_publication import historical_inputs as para19_inputs
+from para19_publication import published_digest as para19_digest
+from para19_publication import published_identity as para19_identity
 
 
 # Accepted main: 3dd322ccb2c6f54fca1732102c8e862259aaf796
@@ -67,6 +70,7 @@ def published_digest(path, expected):
     transition = TRANSITIONS.get(path)
     if transition and expected == transition[0][0]:
         expected = transition[1][0]
+    expected = para19_digest(path, expected)
     from para22_publication import published_digest as successor
     return successor(path, expected)
 
@@ -75,6 +79,7 @@ def published_identity(path, digest, blob):
     transition = TRANSITIONS.get(path)
     if transition and (digest, blob) == transition[0]:
         digest, blob = transition[1]
+    digest, blob = para19_identity(path, digest, blob)
     from para22_publication import published_identity as successor
     return successor(path, digest, blob)
 
@@ -83,9 +88,13 @@ def archived_predecessors(repo):
     raw = (repo / 'tools/para20-predecessors.json.gz').read_bytes()
     if hashlib.sha256(raw).hexdigest() != ARCHIVE_SHA256:
         raise ValueError('Para 20 predecessor archive changed')
-    original = {path: text.encode() for path, text in json.loads(gzip.decompress(raw)).items()}
+    predecessors = {path: text.encode() for path, text in json.loads(gzip.decompress(raw)).items()}
+    additions = para19_inputs(repo)
+    if predecessors.keys() & additions.keys():
+        raise ValueError('Overlapping Hindi publication archives')
+    predecessors |= additions
     from para22_publication import archived_predecessors as successor
     additional = successor(repo)
-    if set(original) & set(additional):
+    if predecessors.keys() & additional.keys():
         raise ValueError('Para 22 archive must not replace an existing predecessor')
-    return {**original, **additional}
+    return predecessors | additional

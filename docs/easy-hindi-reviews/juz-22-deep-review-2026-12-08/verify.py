@@ -22,6 +22,7 @@ from validate_easy_hindi import canonical_words, check_runtime_pack
 REFS=([f'33:{v}' for v in range(31,74)]+[f'34:{v}' for v in range(1,55)]
       +[f'35:{v}' for v in range(1,46)]+[f'36:{v}' for v in range(1,28)])
 BASELINE='452e5d322be2a7f0f904bad8ca4215003c4c2fe7'
+ACCEPTED_MAIN='da72868e700a417f613155590fb3a2441bf17ccb'
 KINDS=('literal','reverse','note','clause','continuation','ellipsis','quotation')
 
 def require(ok,message):
@@ -164,6 +165,7 @@ def verify_oracles(layers):
 def verify_publication(layers):
     scope=json.loads((HERE/'scope.json').read_text())
     require(scope['baselineCommit']==BASELINE,'Accepted main baseline identity')
+    require(scope['acceptedMainCommit']==ACCEPTED_MAIN,'Exact concurrently accepted Para 19 publication')
     raw=(HERE/'baseline.json.gz').read_bytes()
     require(sha(raw)==scope['baselineArchiveSha256'],'Pinned baseline changed')
     old=json.loads(gzip.decompress(raw))

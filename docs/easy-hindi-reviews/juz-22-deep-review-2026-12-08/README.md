@@ -4,7 +4,7 @@ Scope: **33:31–73, 34:1–54, 35:1–45, 36:1–27**. Baseline: `452e5d322be2a
 
 Two independent complete readings covered **169 ayahs, 2,638 body Arabic words and 12 opening words**. The first reading and rationale are in `first-reading.md`; the independent second reading and correction recheck are in `second-reading.md`. The publication ledger binds each reviewed row to its final content.
 
-The corrected edition is **1.3.56**. Changes are confined to Para 22 in the four affected surahs. The canonical Arabic, neighbouring ayahs and reader production code are preserved.
+The corrected edition is **1.3.57**. Changes are confined to Para 22 in the four affected surahs. The canonical Arabic, neighbouring ayahs and reader production code are preserved. The final publication also preserves the concurrently merged Para 19 review at `da72868e700a417f613155590fb3a2441bf17ccb`; its source rows and independent expectations are retained byte for byte.
 
 ## What changed
 

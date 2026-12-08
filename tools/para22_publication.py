@@ -64,12 +64,12 @@ TRANSITIONS = {
     ],
     "app/src/main/assets/easy-hindi/manifest.json": [
         [
-            "dacb82cd7138bc487c2003ab0b146a796114f8b4501ee65c7f8c4c3d972cdaaf",
-            "a865e1cf614ed9b829b9e8a27ad9a7b9ee4c12d5"
+            "de9c185cd60ea774550d696908aef51b9095ec5443badea0b194cc0a2dc0dab4",
+            "cb52882d210ade9d45505e62b799ac50384408fd"
         ],
         [
-            "65a78ab33860b609ee9b36c0df1c458e64432d80797d731d7620d5cfbd4a7870",
-            "1e7c7a79bd6aa38ac7b77d2cdbe774e19e4b25df"
+            "59aebc4dd57a0cf6e11c16bc7d4723d198869d88c357487bdad31e631463608d",
+            "4e2708e173d746843e0043e55a9bef37d85c2a78"
         ]
     ],
     "data/easy-hindi/033.json": [
@@ -114,12 +114,12 @@ TRANSITIONS = {
     ],
     "data/easy-hindi/manifest.json": [
         [
-            "dacb82cd7138bc487c2003ab0b146a796114f8b4501ee65c7f8c4c3d972cdaaf",
-            "a865e1cf614ed9b829b9e8a27ad9a7b9ee4c12d5"
+            "de9c185cd60ea774550d696908aef51b9095ec5443badea0b194cc0a2dc0dab4",
+            "cb52882d210ade9d45505e62b799ac50384408fd"
         ],
         [
-            "65a78ab33860b609ee9b36c0df1c458e64432d80797d731d7620d5cfbd4a7870",
-            "1e7c7a79bd6aa38ac7b77d2cdbe774e19e4b25df"
+            "59aebc4dd57a0cf6e11c16bc7d4723d198869d88c357487bdad31e631463608d",
+            "4e2708e173d746843e0043e55a9bef37d85c2a78"
         ]
     ],
     "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py": [
@@ -144,12 +144,12 @@ TRANSITIONS = {
     ],
     "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": [
         [
-            "a4bf604bc367989b3e1f4db08ce808a7fc2c5f1be276b5e1c7d6820fddc3ca71",
-            "5e4e2cd82a484d6f133d0e293caa1e57d58ce02d"
+            "90a5f74426ef7712347c3b923545979bd098eedefedd13bd2b5420f05d315b5e",
+            "a72175a45074b2951f6e71fafaf80ef1742c4064"
         ],
         [
-            "225a77d74bfbf2dfddcbfa04f0230307ecc416525b01b91735499f3dcff1a41b",
-            "7999d80c37e1d2a3dda424ba403bb4f30f27db30"
+            "640f4afc5cf3a5e9270f80c3bbb24e5df2ed6f4d69aee71fa848011946fd7073",
+            "718178828b4fb425262592e3b9cc3404184acf05"
         ]
     ],
     "source-vault/easy-hindi/surah-033.json": [
@@ -194,12 +194,12 @@ TRANSITIONS = {
     ],
     "tools/build_easy_hindi.py": [
         [
-            "6323132961330736888222a4668e7fb400bcf1bbec6e0b9dc5c15d0bd30ccab1",
-            "b5bf441e928066f2ee4543bf06990194fc8871be"
+            "f6ba09350a011263c474f424939e627e158553825def0cca2c9a6b943ad20d10",
+            "f189d30394143a7f3acd59088e0903a1d514311a"
         ],
         [
-            "2af0868579a31c402fa98282db6c65133d5762d4ff70feef686965c1eb0e1c80",
-            "60269862adddd40fa92aa16a58cbd4354e1d4885"
+            "bccb565c8c20bb63d816eb1c8876734af3af46bc2452c4fc7a1d8bbe3238e7dc",
+            "cc3d7a49954847d1fc653672616e490e167024ac"
         ]
     ],
     "tools/para16_publication.py": [
@@ -214,12 +214,12 @@ TRANSITIONS = {
     ],
     "tools/para20_publication.py": [
         [
-            "9c5ed66c539cdaf360a7c194890fdbe3a9130b779c831ba4de8e7c62f9ce8439",
-            "a3d5cbc547df850e64e4480b288cde509d289c76"
+            "11befbd17a70ef49849ed8d94d8e5fb7cf665aa6aa06cea49081f07958e9396e",
+            "71e84e1c3fa7ad26bb7235c87817c412fa8568b8"
         ],
         [
-            "0c70965ac36df4110195fbcf66feeed0dfec7a07782907eb73348089c3d27261",
-            "f2b9715578dab2c9d69a1bbd21093e17e2e49d2c"
+            "4f78242564f1c29f847f18a650f53ce1856777090b3b353a552d0273d8a71d8f",
+            "d7a65c3f10059412a75cd66d48e46cc09eb8873d"
         ]
     ]
 }
