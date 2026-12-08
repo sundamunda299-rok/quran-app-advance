@@ -1,0 +1,36 @@
+{
+  "commit": "2b1a19b373ae9ee49368608422a9e580db32d74c",
+  "tree": "5fe989b97328eb7f00a254573fd13afe75259316",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tools/build_content.py"
+      ],
+      "exitCode": 0,
+      "seconds": 9.558,
+      "log": "accepted-para29-01.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py"
+      ],
+      "exitCode": 0,
+      "seconds": 2.516,
+      "log": "accepted-para29-02.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/preserve_main.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.525,
+      "log": "accepted-para29-03.log"
+    }
+  ]
+}

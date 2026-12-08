@@ -1,0 +1,13 @@
+{
+  "ref": "98:1",
+  "word": 1,
+  "location": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+  "method": "juzTwentyToThirtyKeepsCompleteHindiMeanings",
+  "before": "o(98,1,1,p(\"छोड़ने वाले नहीं थे\",\"नहीं\"))",
+  "after": "o(98,1,1,p(\"छोड़ने वाले नहीं थे\",\"नहीं थे\"))",
+  "reason": "The independently reviewed past-negative construction attributes both negation and the shared past force to لَمْ. يَكُنِ retains primary Hindi ownership of थे. This matches the independently authored 98:1 literal/reverse cases; it is an additional inline legacy oracle, not a production change.",
+  "independentReviewer": "audit_95_114 identified and checked this as the only affected additional live Para30 inline expectation among 207 native methods.",
+  "integratorReview": "Accepted after reading the full98:1 source clause, both word cards, exact Hindi segments and prior independent fixtures.",
+  "evidence": "validation/native-retained-before-inline-adjustment.xml",
+  "nativeTestFileAfterSha256": "894e04d38275e853c035f4265176f07fc1d186c236e32806c5c1b1304334aa18"
+}

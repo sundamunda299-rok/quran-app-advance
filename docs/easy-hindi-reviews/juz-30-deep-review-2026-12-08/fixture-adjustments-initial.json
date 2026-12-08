@@ -1,0 +1,2164 @@
+{
+  "purpose": "Reconcile legacy expectations with independently reviewed Para 30 corrections; preserve all Para 29 fixtures and the original inventory/order.",
+  "reviewer": "reviewer-78-82",
+  "date": "2026-12-08",
+  "baselineCommit": "a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e",
+  "indexConvention": "Zero-based JSON array index; physical case line is index + 2.",
+  "scope": "Only the three legacy case files and this receipt; no production data changed by this task.",
+  "authority": "Independent reviewer fixtures and manual Arabic/Hindi meaning review. Production data was used only for verification after explicit expected corrections were authored.",
+  "inventory": {
+    "literal": {
+      "totalBefore": 2914,
+      "totalAfter": 2914,
+      "para29Cases": 1420,
+      "para29CasesAndLinesUnchanged": true,
+      "para30Cases": 1494,
+      "changedCases": 24,
+      "caseOrderPreserved": true,
+      "unchangedCaseLinesByteIdentical": true,
+      "beforeSha256": "6db9970121ac0367372fbc7c3ea5ffe00c76f2b2016cc781a59a65113e43682b",
+      "afterSha256": "6336ff2b53b4fdd3b737875c45cff236cc36b2f4662403522b803420fa070fc5"
+    },
+    "reverse": {
+      "totalBefore": 3062,
+      "totalAfter": 3062,
+      "para29Cases": 1359,
+      "para29CasesAndLinesUnchanged": true,
+      "para30Cases": 1703,
+      "changedCases": 19,
+      "caseOrderPreserved": true,
+      "unchangedCaseLinesByteIdentical": true,
+      "beforeSha256": "ed4fdd8bfe6031ae37bd05a3a0f5d115719fca15d044ea7c954dc75d7cb579da",
+      "afterSha256": "15c52682a0ec8f346266c13d8013479c4976a539ea183c5b5da0abd9b82e8c61"
+    },
+    "note": {
+      "totalBefore": 2247,
+      "totalAfter": 2247,
+      "para29Cases": 1053,
+      "para29CasesAndLinesUnchanged": true,
+      "para30Cases": 1194,
+      "changedCases": 27,
+      "caseOrderPreserved": true,
+      "unchangedCaseLinesByteIdentical": true,
+      "beforeSha256": "68875b0fccccf45d13495dfe269672e9f73529d32db7fb52864580fde910c700",
+      "afterSha256": "e6ef1f5dc523fc80c94ac3c279f30f21d6fe7806672aac12f2935f83568c31e6"
+    }
+  },
+  "verification": {
+    "method": "verify_case on source-built runtime/card layers",
+    "para30CasesPassed": {
+      "literal": 1494,
+      "reverse": 1703,
+      "note": 1194
+    },
+    "allPara30CasesPassed": true,
+    "productionExportsRegenerated": false
+  },
+  "adjustments": [
+    {
+      "kind": "literal",
+      "index": 1578,
+      "indexBase": 0,
+      "ref": "78:40",
+      "before": {
+        "ref": "78:40",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "बेशक हमने",
+            "text": "बेशक हमने"
+          }
+        ]
+      },
+      "after": {
+        "ref": "78:40",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "बेशक हमने",
+            "text": "बेशक हम"
+          }
+        ]
+      },
+      "reason": "इन्ना supplies the emphatic first-person pronoun; ने comes from the following past action. Keep the joined spelling while excluding ने from word 1.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          5
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 1679,
+      "indexBase": 0,
+      "ref": "79:26",
+      "before": {
+        "ref": "79:26",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "इस में",
+            "text": "में"
+          },
+          {
+            "anchor": "सबक़ है",
+            "text": "है"
+          }
+        ]
+      },
+      "after": {
+        "ref": "79:26",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "इसमें",
+            "text": "में"
+          },
+          {
+            "anchor": "सबक़ है",
+            "text": "है"
+          }
+        ]
+      },
+      "reason": "The normal joined spelling इसमें changes the anchor only; the preposition and implied copula remain with word 2.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          8
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 1680,
+      "indexBase": 0,
+      "ref": "79:26",
+      "before": {
+        "ref": "79:26",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "इस में",
+            "text": "इस"
+          }
+        ]
+      },
+      "after": {
+        "ref": "79:26",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "इसमें",
+            "text": "इस"
+          }
+        ]
+      },
+      "reason": "Join इसमें without moving the demonstrative इस away from word 3.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          7
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 1699,
+      "indexBase": 0,
+      "ref": "79:30",
+      "before": {
+        "ref": "79:30",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "उस के",
+            "text": "उस"
+          }
+        ]
+      },
+      "after": {
+        "ref": "79:30",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "उसके",
+            "text": "उस"
+          }
+        ]
+      },
+      "reason": "The normal joined spelling उसके changes the anchor only; the demonstrative remains word 3.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          10
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 1850,
+      "indexBase": 0,
+      "ref": "80:25",
+      "before": {
+        "ref": "80:25",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "कि",
+            "text": "कि"
+          },
+          {
+            "anchor": "हमने",
+            "text": "हमने"
+          }
+        ]
+      },
+      "after": {
+        "ref": "80:25",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "कि",
+            "text": "कि"
+          },
+          {
+            "anchor": "हमने",
+            "text": "हम"
+          }
+        ]
+      },
+      "reason": "अन्ना supplies कि and हम; ने belongs to the following past action, so the word-1 selection ends before ने.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          13
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 1899,
+      "indexBase": 0,
+      "ref": "80:41",
+      "before": {
+        "ref": "80:41",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "उन्हें ढक रही होगी",
+            "text": "उन्हें ढक रही होगी"
+          }
+        ]
+      },
+      "after": {
+        "ref": "80:41",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "उन्हें ढक रहा होगा",
+            "text": "उन्हें ढक रहा होगा"
+          }
+        ]
+      },
+      "reason": "The Hindi predicate agrees with masculine कालापन; the complete predicate and object stay attached to the same Arabic verb.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          15
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2369,
+      "indexBase": 0,
+      "ref": "86:10",
+      "before": {
+        "ref": "86:10",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "ताक़त",
+            "text": "ताक़त"
+          }
+        ]
+      },
+      "after": {
+        "ref": "86:10",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "कोई ताक़त",
+            "text": "कोई ताक़त"
+          }
+        ]
+      },
+      "reason": "The indefinite noun under negation shares कोई with मिन; the noun must select both कोई and ताक़त.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          2
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2407,
+      "indexBase": 0,
+      "ref": "87:7",
+      "before": {
+        "ref": "87:7",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "बेशक वह खुली",
+            "text": "वह"
+          },
+          {
+            "anchor": "है जानता है",
+            "text": "जानता है"
+          }
+        ]
+      },
+      "after": {
+        "ref": "87:7",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "बेशक वह खुली",
+            "text": "वह"
+          },
+          {
+            "anchor": "बात जानता है",
+            "text": "जानता है"
+          }
+        ]
+      },
+      "reason": "The clearer छिपी हुई बात removes the earlier है from the surrounding anchor; the shared subject and जानता है still belong to यअ्लमु.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-literal-cases.json",
+        "sameWordFixtureIndexes": [],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2408,
+      "indexBase": 0,
+      "ref": "87:7",
+      "before": {
+        "ref": "87:7",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "और जो छिपा है",
+            "text": "और जो"
+          }
+        ]
+      },
+      "after": {
+        "ref": "87:7",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "खुली बात और छिपी हुई बात",
+            "text": "और"
+          },
+          {
+            "anchor": "छिपी हुई बात",
+            "text": "बात"
+          }
+        ]
+      },
+      "reason": "वमा gives और and the relative object rendered बात in the smoother छिपी हुई बात phrase.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          4
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2409,
+      "indexBase": 0,
+      "ref": "87:7",
+      "before": {
+        "ref": "87:7",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "जो छिपा है",
+            "text": "छिपा है"
+          }
+        ]
+      },
+      "after": {
+        "ref": "87:7",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "छिपी हुई",
+            "text": "छिपी हुई"
+          }
+        ]
+      },
+      "reason": "यख़्फ़ा is rendered adjectivally as छिपी हुई in the clearer Hindi noun phrase.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          5
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2520,
+      "indexBase": 0,
+      "ref": "89:7",
+      "before": {
+        "ref": "89:7",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "इरम के साथ",
+            "text": "इरम के साथ"
+          }
+        ]
+      },
+      "after": {
+        "ref": "89:7",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "इरम का",
+            "text": "इरम का"
+          }
+        ]
+      },
+      "reason": "The Iram continuation inherits the natural का क्या हाल किया construction from 89:6.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          24
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2526,
+      "indexBase": 0,
+      "ref": "89:9",
+      "before": {
+        "ref": "89:9",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "और समूद के साथ",
+            "text": "और समूद के साथ"
+          }
+        ]
+      },
+      "after": {
+        "ref": "89:9",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "और समूद का",
+            "text": "और समूद का"
+          }
+        ]
+      },
+      "reason": "The Thamud continuation inherits the same का क्या हाल किया construction; the conjunction remains part of word 1.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          25
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2529,
+      "indexBase": 0,
+      "ref": "89:10",
+      "before": {
+        "ref": "89:10",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "और खूँटों",
+            "text": "और"
+          },
+          {
+            "anchor": "फिरऔन के साथ",
+            "text": "फिरऔन के साथ"
+          }
+        ]
+      },
+      "after": {
+        "ref": "89:10",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "और खूँटों",
+            "text": "और"
+          },
+          {
+            "anchor": "फिरऔन का",
+            "text": "फिरऔन का"
+          }
+        ]
+      },
+      "reason": "The Pharaoh continuation inherits का क्या हाल किया; its conjunction and name remain separately displayed parts of the same Arabic word.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          26
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2584,
+      "indexBase": 0,
+      "ref": "89:26",
+      "before": {
+        "ref": "89:26",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "उसकी तरह",
+            "text": "उसकी तरह"
+          }
+        ]
+      },
+      "after": {
+        "ref": "89:26",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "उसकी तरह",
+            "text": "उसकी तरह"
+          },
+          {
+            "anchor": "जकड़ेगा",
+            "text": "जकड़ेगा"
+          }
+        ]
+      },
+      "reason": "वसाक़हु supplies the binding comparison and shares the binding meaning expressed once in जकड़ेगा; the finite-verb primary remains word 2.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          8
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2586,
+      "indexBase": 0,
+      "ref": "89:27",
+      "before": {
+        "ref": "89:27",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "ऐ सुकून पाई",
+            "text": "ऐ"
+          }
+        ]
+      },
+      "after": {
+        "ref": "89:27",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "ऐ सुकून पा चुकी",
+            "text": "ऐ"
+          }
+        ]
+      },
+      "reason": "The smoother सुकून पा चुकी changes the surrounding anchor only; the vocative remains ऐ.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-literal-cases.json",
+        "sameWordFixtureIndexes": [],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2587,
+      "indexBase": 0,
+      "ref": "89:27",
+      "before": {
+        "ref": "89:27",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "सुकून पाई हुई",
+            "text": "सुकून पाई हुई"
+          }
+        ]
+      },
+      "after": {
+        "ref": "89:27",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "सुकून पा चुकी",
+            "text": "सुकून पा चुकी"
+          }
+        ]
+      },
+      "reason": "Replace the awkward सुकून पाई हुई with the natural feminine phrase सुकून पा चुकी, retaining the adjective owner.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          10
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2602,
+      "indexBase": 0,
+      "ref": "90:3",
+      "before": {
+        "ref": "90:3",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "और उसकी भी जिसे",
+            "text": "और उसकी भी जिसे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "90:3",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "क़सम और उसकी भी जिसे",
+            "text": "क़सम और उसकी भी जिसे"
+          }
+        ]
+      },
+      "reason": "The coordinated oath shares the single displayed क़सम with the second sworn object.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          12
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2626,
+      "indexBase": 0,
+      "ref": "91:1",
+      "before": {
+        "ref": "91:1",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "और उसकी रोशनी की",
+            "text": "और उसकी रोशनी की"
+          }
+        ]
+      },
+      "after": {
+        "ref": "91:1",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "क़सम और उसकी रोशनी की",
+            "text": "क़सम और उसकी रोशनी की"
+          }
+        ]
+      },
+      "reason": "The oath by the sunlight shares the single displayed क़सम with the oath by the sun.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          14
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2631,
+      "indexBase": 0,
+      "ref": "91:5",
+      "before": {
+        "ref": "91:5",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "और उसकी जिसने",
+            "text": "और उसकी जिसने"
+          }
+        ]
+      },
+      "after": {
+        "ref": "91:5",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "क़सम और उसकी जिसने",
+            "text": "क़सम और उसकी जिसने"
+          }
+        ]
+      },
+      "reason": "The coordinated oath by the maker shares the single displayed क़सम with the oath by the sky.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          16
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2695,
+      "indexBase": 0,
+      "ref": "95:1",
+      "before": {
+        "ref": "95:1",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "और ज़ैतून की",
+            "text": "और ज़ैतून की"
+          }
+        ]
+      },
+      "after": {
+        "ref": "95:1",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "क़सम और ज़ैतून की",
+            "text": "क़सम और ज़ैतून की"
+          }
+        ]
+      },
+      "reason": "The olive oath shares क़सम with the fig oath; preserve the entire existing olive phrase and add that shared word.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          4
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2738,
+      "indexBase": 0,
+      "ref": "98:1",
+      "before": {
+        "ref": "98:1",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "नहीं",
+            "text": "नहीं"
+          }
+        ]
+      },
+      "after": {
+        "ref": "98:1",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "नहीं थे",
+            "text": "नहीं थे"
+          }
+        ]
+      },
+      "reason": "लम supplies negation and past-time force, so थे is shared with the copular verb while its primary owner stays word 2.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          12
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2769,
+      "indexBase": 0,
+      "ref": "99:1",
+      "before": {
+        "ref": "99:1",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "अपने ज़ोर के झटके से",
+            "text": "अपने ज़ोर के झटके से"
+          }
+        ]
+      },
+      "after": {
+        "ref": "99:1",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "अपने ज़ोरदार झटके से",
+            "text": "अपने ज़ोरदार झटके से"
+          }
+        ]
+      },
+      "reason": "Use the clearer ज़ोरदार adjective while preserving the cognate noun and possessive extent.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          17
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2843,
+      "indexBase": 0,
+      "ref": "106:2",
+      "before": {
+        "ref": "106:2",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "सर्दी",
+            "text": "सर्दी"
+          }
+        ]
+      },
+      "after": {
+        "ref": "106:2",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "सर्दी",
+            "text": "सर्दी"
+          },
+          {
+            "anchor": "गर्मी के सफ़र",
+            "text": "के"
+          }
+        ]
+      },
+      "reason": "The coordinated seasons share the genitive के before सफ़र; winter must select that relation as well as सर्दी.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          27
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "literal",
+      "index": 2858,
+      "indexBase": 0,
+      "ref": "108:1",
+      "before": {
+        "ref": "108:1",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "बेशक हमने",
+            "text": "बेशक हमने"
+          }
+        ]
+      },
+      "after": {
+        "ref": "108:1",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "बेशक हमने",
+            "text": "बेशक हम"
+          }
+        ]
+      },
+      "reason": "इन्ना supplies बेशक हम, while the ergative ने comes from the following past verb; keep the joined spelling.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-literal-cases.json",
+        "sameWordFixtureIndexes": [
+          29
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 1562,
+      "indexBase": 0,
+      "ref": "78:40",
+      "before": {
+        "ref": "78:40",
+        "anchor": "बेशक हमने",
+        "text": "हमने",
+        "word": 1
+      },
+      "after": {
+        "ref": "78:40",
+        "anchor": "बेशक हमने",
+        "text": "हम",
+        "word": 1
+      },
+      "reason": "Narrow the old whole-word हमने reverse test to its pronoun portion; ने is independently tested against the following verb.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          4
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 1709,
+      "indexBase": 0,
+      "ref": "79:26",
+      "before": {
+        "ref": "79:26",
+        "anchor": "इस में",
+        "text": "में",
+        "word": 2
+      },
+      "after": {
+        "ref": "79:26",
+        "anchor": "इसमें",
+        "text": "में",
+        "word": 2
+      },
+      "reason": "The joined इसमें spelling retains the same local में tap target and Arabic owner.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          7
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 1711,
+      "indexBase": 0,
+      "ref": "79:26",
+      "before": {
+        "ref": "79:26",
+        "anchor": "इस में",
+        "text": "इस",
+        "word": 3
+      },
+      "after": {
+        "ref": "79:26",
+        "anchor": "इसमें",
+        "text": "इस",
+        "word": 3
+      },
+      "reason": "The joined इसमें spelling retains the same local इस tap target and Arabic owner.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          6
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 1741,
+      "indexBase": 0,
+      "ref": "79:30",
+      "before": {
+        "ref": "79:30",
+        "anchor": "उस के",
+        "text": "उस",
+        "word": 3
+      },
+      "after": {
+        "ref": "79:30",
+        "anchor": "उसके",
+        "text": "उस",
+        "word": 3
+      },
+      "reason": "The joined उसके spelling retains the same demonstrative उस tap target.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          9
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 1963,
+      "indexBase": 0,
+      "ref": "80:25",
+      "before": {
+        "ref": "80:25",
+        "anchor": "हमने",
+        "text": "हमने",
+        "word": 1
+      },
+      "after": {
+        "ref": "80:25",
+        "anchor": "हमने",
+        "text": "हम",
+        "word": 1
+      },
+      "reason": "Narrow the old whole-word हमने reverse test to हम; ने is covered separately as a verb-owned target.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          14
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 2044,
+      "indexBase": 0,
+      "ref": "80:41",
+      "before": {
+        "ref": "80:41",
+        "anchor": "ढक रही होगी",
+        "text": "होगी",
+        "word": 1
+      },
+      "after": {
+        "ref": "80:41",
+        "anchor": "ढक रहा होगा",
+        "text": "होगा",
+        "word": 1
+      },
+      "reason": "The auxiliary agrees with masculine कालापन and still selects the covering verb.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          17,
+          18
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 2583,
+      "indexBase": 0,
+      "ref": "87:7",
+      "before": {
+        "ref": "87:7",
+        "anchor": "और जो छिपा है",
+        "text": "जो",
+        "word": 8
+      },
+      "after": {
+        "ref": "87:7",
+        "anchor": "छिपी हुई बात",
+        "text": "बात",
+        "word": 8
+      },
+      "reason": "The relative object formerly written जो is rendered naturally as बात; it still belongs to वमा.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          4,
+          5
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 2584,
+      "indexBase": 0,
+      "ref": "87:7",
+      "before": {
+        "ref": "87:7",
+        "anchor": "जो छिपा है",
+        "text": "है",
+        "word": 9
+      },
+      "after": {
+        "ref": "87:7",
+        "anchor": "छिपी हुई",
+        "text": "हुई",
+        "word": 9
+      },
+      "reason": "The auxiliary portion of the revised छिपी हुई phrase belongs to यख़्फ़ा, as did the earlier है in छिपा है.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          6
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 2682,
+      "indexBase": 0,
+      "ref": "89:6",
+      "before": {
+        "ref": "89:6",
+        "anchor": "आद के साथ",
+        "text": "के साथ",
+        "word": 6
+      },
+      "after": {
+        "ref": "89:6",
+        "anchor": "आद का",
+        "text": "का",
+        "word": 6
+      },
+      "reason": "The natural आद का क्या हाल किया idiom renders the Arabic bi relation as का.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          24
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 2683,
+      "indexBase": 0,
+      "ref": "89:7",
+      "before": {
+        "ref": "89:7",
+        "anchor": "इरम के साथ",
+        "text": "के साथ",
+        "word": 1
+      },
+      "after": {
+        "ref": "89:7",
+        "anchor": "इरम का",
+        "text": "का",
+        "word": 1
+      },
+      "reason": "Iram continues the previous आद का question, so its inherited relation is का.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          25
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 2689,
+      "indexBase": 0,
+      "ref": "89:9",
+      "before": {
+        "ref": "89:9",
+        "anchor": "समूद के साथ",
+        "text": "के साथ",
+        "word": 1
+      },
+      "after": {
+        "ref": "89:9",
+        "anchor": "समूद का",
+        "text": "का",
+        "word": 1
+      },
+      "reason": "Thamud continues the same question using का, attached to its coordinated name.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          26
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 2691,
+      "indexBase": 0,
+      "ref": "89:10",
+      "before": {
+        "ref": "89:10",
+        "anchor": "फिरऔन के साथ",
+        "text": "के साथ",
+        "word": 1
+      },
+      "after": {
+        "ref": "89:10",
+        "anchor": "फिरऔन का",
+        "text": "का",
+        "word": 1
+      },
+      "reason": "Pharaoh closes the continued question using का, attached to its coordinated name.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          27
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 2738,
+      "indexBase": 0,
+      "ref": "89:27",
+      "before": {
+        "ref": "89:27",
+        "anchor": "हुई जान",
+        "text": "जान",
+        "word": 2
+      },
+      "after": {
+        "ref": "89:27",
+        "anchor": "चुकी जान",
+        "text": "जान",
+        "word": 2
+      },
+      "reason": "Only the surrounding adjective changes; retain the original जान tap and नफ़्स owner.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-reverse-cases.json",
+        "sameWordFixtureIndexes": [],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 2739,
+      "indexBase": 0,
+      "ref": "89:27",
+      "before": {
+        "ref": "89:27",
+        "anchor": "सुकून पाई हुई",
+        "text": "सुकून",
+        "word": 3
+      },
+      "after": {
+        "ref": "89:27",
+        "anchor": "सुकून पा चुकी",
+        "text": "सुकून",
+        "word": 3
+      },
+      "reason": "Use the natural revised adjective phrase as anchor while retaining the original सुकून tap.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          11
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 2977,
+      "indexBase": 0,
+      "ref": "105:1",
+      "before": {
+        "ref": "105:1",
+        "word": 6,
+        "anchor": "वालों के साथ",
+        "text": "के"
+      },
+      "after": {
+        "ref": "105:1",
+        "word": 6,
+        "anchor": "वालों का",
+        "text": "का"
+      },
+      "reason": "The natural वालों का क्या हाल किया idiom replaces the awkward के साथ क्या हाल किया construction.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          18
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 2985,
+      "indexBase": 0,
+      "ref": "106:2",
+      "before": {
+        "ref": "106:2",
+        "word": 2,
+        "anchor": "के सफ़र",
+        "text": "के सफ़र"
+      },
+      "after": {
+        "ref": "106:2",
+        "word": 2,
+        "anchor": "के सफ़र",
+        "text": "सफ़र"
+      },
+      "reason": "Narrow the old के सफ़र test to सफ़र, the actual noun meaning of रिह्लत; the separate genitive test checks the season owner.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          24
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 3001,
+      "indexBase": 0,
+      "ref": "108:1",
+      "before": {
+        "ref": "108:1",
+        "word": 1,
+        "anchor": "बेशक हमने",
+        "text": "हमने"
+      },
+      "after": {
+        "ref": "108:1",
+        "word": 1,
+        "anchor": "बेशक हमने",
+        "text": "हम"
+      },
+      "reason": "Narrow the original joined हमने tap to the pronoun हम; the independent suite separately tests verb-owned ने.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          26
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 3026,
+      "indexBase": 0,
+      "ref": "111:2",
+      "before": {
+        "ref": "111:2",
+        "word": 1,
+        "anchor": "नहीं आया",
+        "text": "नहीं"
+      },
+      "after": {
+        "ref": "111:2",
+        "word": 1,
+        "anchor": "नहीं आए",
+        "text": "नहीं"
+      },
+      "reason": "The plural subject माल और जो उसने कमाया takes आए; retain the existing नहीं target and negator owner.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-reverse-cases.json",
+        "sameWordFixtureIndexes": [],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "reverse",
+      "index": 3061,
+      "indexBase": 0,
+      "ref": "106:2",
+      "before": {
+        "ref": "106:2",
+        "anchor": "गर्मी के सफ़र",
+        "text": "के",
+        "word": 2
+      },
+      "after": {
+        "ref": "106:2",
+        "anchor": "गर्मी के सफ़र",
+        "text": "के",
+        "word": 4
+      },
+      "reason": "The independent के case now selects summer (word 4), the primary genitive owner; winter shares it and सफ़र does not own it.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-reverse-cases.json",
+        "sameWordFixtureIndexes": [
+          22,
+          23
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1179,
+      "indexBase": 0,
+      "ref": "78:37",
+      "before": {
+        "ref": "78:37",
+        "word": 2,
+        "base": "आसमानों",
+        "context": "आसमानों",
+        "noteContains": "आसमानों, ज़मीन और बीच की चीज़ों को एक साथ"
+      },
+      "after": {
+        "ref": "78:37",
+        "word": 2,
+        "base": "आसमानों",
+        "context": "आसमानों",
+        "noteContains": "उसी रब से संबंध"
+      },
+      "reason": "The revised note correctly connects the heavens to the same Lord without referring to absent painted Hindi.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-note-cases.json",
+        "sameWordFixtureIndexes": [
+          0
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1180,
+      "indexBase": 0,
+      "ref": "78:37",
+      "before": {
+        "ref": "78:37",
+        "word": 3,
+        "base": "और ज़मीन",
+        "context": "और ज़मीन",
+        "noteContains": "“उन सबका” में ज़मीन भी"
+      },
+      "after": {
+        "ref": "78:37",
+        "word": 3,
+        "base": "और ज़मीन",
+        "context": "और ज़मीन",
+        "noteContains": "दोनों के रब"
+      },
+      "reason": "Remove the stale reference to absent उन सबका and verify the heavens-and-earth Lord relation.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-note-cases.json",
+        "sameWordFixtureIndexes": [
+          1
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1181,
+      "indexBase": 0,
+      "ref": "78:37",
+      "before": {
+        "ref": "78:37",
+        "word": 4,
+        "base": "और जो",
+        "context": "और जो कुछ है",
+        "noteContains": "वा अगली चीज़ जोड़ता है और मा दोनों के बीच की हर चीज़ को समेटता है"
+      },
+      "after": {
+        "ref": "78:37",
+        "word": 4,
+        "base": "और जो",
+        "context": "और हर चीज़",
+        "noteContains": "वा अगली चीज़ जोड़ता है और मा दोनों के बीच की हर चीज़ को समेटता है"
+      },
+      "reason": "The card follows the actual और / हर चीज़ expression; retain its existing accurate relative-pronoun note check.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-note-cases.json",
+        "sameWordFixtureIndexes": [
+          2
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1182,
+      "indexBase": 0,
+      "ref": "78:37",
+      "before": {
+        "ref": "78:37",
+        "word": 5,
+        "base": "इन दोनों के बीच",
+        "context": "इन दोनों के बीच की",
+        "noteContains": "हिंदी का “है” इसी बीच होने की बात"
+      },
+      "after": {
+        "ref": "78:37",
+        "word": 5,
+        "base": "इन दोनों के बीच",
+        "context": "इन दोनों के बीच की",
+        "noteContains": "बीच में मौजूद चीज़ों"
+      },
+      "reason": "Remove the stale assertion about absent है and verify the actual between-them relation.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-note-cases.json",
+        "sameWordFixtureIndexes": [
+          3
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1211,
+      "indexBase": 0,
+      "ref": "78:40",
+      "before": {
+        "ref": "78:40",
+        "word": 1,
+        "base": "बेशक हम",
+        "context": "बेशक हमने",
+        "noteContains": "अगले चेतावनी देने वाले हम भी यही"
+      },
+      "after": {
+        "ref": "78:40",
+        "word": 1,
+        "base": "बेशक हम",
+        "context": "बेशक हम",
+        "noteContains": "हिंदी का ने उसी क्रिया की बनावट"
+      },
+      "reason": "The card distinguishes the pronoun हम from the ergative ने provided by the next past verb.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-note-cases.json",
+        "sameWordFixtureIndexes": [
+          4
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1426,
+      "indexBase": 0,
+      "ref": "80:7",
+      "before": {
+        "ref": "80:7",
+        "word": 3,
+        "base": "कि नहीं",
+        "context": "कि वह न",
+        "noteContains": "अल्ला में ‘कि’ और नकार साथ हैं"
+      },
+      "after": {
+        "ref": "80:7",
+        "word": 3,
+        "base": "कि नहीं",
+        "context": "कि नहीं",
+        "noteContains": "व्यक्ति का संकेत अगले यज़्ज़क्क़ा से"
+      },
+      "reason": "अल्ला has कि plus negation; the person comes from the next verb, so वह must not be attributed to this card.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-note-cases.json",
+        "sameWordFixtureIndexes": [
+          5
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1483,
+      "indexBase": 0,
+      "ref": "80:25",
+      "before": {
+        "ref": "80:25",
+        "word": 1,
+        "base": "कि हम",
+        "context": "कि हमने",
+        "noteContains": "अन्ना का ‘कि’ 80:24 में खाने की ओर ध्यान देने की बात खोलता है"
+      },
+      "after": {
+        "ref": "80:25",
+        "word": 1,
+        "base": "कि हम",
+        "context": "कि हम",
+        "noteContains": "हिंदी का ने पानी बरसाने वाली क्रिया"
+      },
+      "reason": "The card attributes हम to अन्ना and ने to the following raining action.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-note-cases.json",
+        "sameWordFixtureIndexes": [
+          6
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1532,
+      "indexBase": 0,
+      "ref": "80:41",
+      "before": {
+        "ref": "80:41",
+        "word": 1,
+        "base": "उन्हें ढकती है",
+        "context": "उन्हें ढक रही होगी",
+        "noteContains": "हा पिछले चेहरों की ओर"
+      },
+      "after": {
+        "ref": "80:41",
+        "word": 1,
+        "base": "उन्हें ढकता है",
+        "context": "उन्हें ढक रहा होगा",
+        "noteContains": "हा पिछले चेहरों की ओर"
+      },
+      "reason": "Use masculine agreement with कालापन; retain the existing accurate pronoun-reference note assertion.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-note-cases.json",
+        "sameWordFixtureIndexes": [
+          7
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1616,
+      "indexBase": 0,
+      "ref": "81:24",
+      "before": {
+        "ref": "81:24",
+        "word": 5,
+        "base": "कंजूस / रोकने वाला",
+        "context": "बताने में कंजूसी करना",
+        "noteContains": "दनीन कंजूस या रोककर रखने वाला है"
+      },
+      "after": {
+        "ref": "81:24",
+        "word": 5,
+        "base": "कंजूस / रोकने वाला",
+        "context": "कंजूसी करते",
+        "noteContains": "दनीन कंजूस या रोककर रखने वाला है"
+      },
+      "reason": "Use the smooth predicate gloss and omit में, which belongs to अला; retain the accurate दनीन base explanation.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-note-cases.json",
+        "sameWordFixtureIndexes": [
+          8
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1656,
+      "indexBase": 0,
+      "ref": "82:5",
+      "before": {
+        "ref": "82:5",
+        "word": 3,
+        "base": "जो कुछ",
+        "context": "कि क्या ... और क्या",
+        "noteContains": "एक ही मा दोनों कामों के बारे में पूछता है"
+      },
+      "after": {
+        "ref": "82:5",
+        "word": 3,
+        "base": "जो कुछ",
+        "context": "कि क्या … क्या",
+        "noteContains": "कोई अलग सवाल नहीं पूछता"
+      },
+      "reason": "मा is relative in the knowing construction, not a new question; और belongs to the final coordinated verb.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-78-82-note-cases.json",
+        "sameWordFixtureIndexes": [
+          9
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1728,
+      "indexBase": 0,
+      "ref": "83:7",
+      "before": {
+        "ref": "83:7",
+        "word": 5,
+        "base": "ज़रूर में",
+        "context": "ज़रूर ... में",
+        "noteContains": "लाम ज़ोर देता है और फ़ी"
+      },
+      "after": {
+        "ref": "83:7",
+        "word": 5,
+        "base": "ज़रूर ... में",
+        "context": "ज़रूर ... में",
+        "noteContains": "लाम ज़ोर देता है और फ़ी"
+      },
+      "reason": "Separate the emphatic particle and preposition with an ellipsis instead of the awkward joined ज़रूर में gloss.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-note-cases.json",
+        "sameWordFixtureIndexes": [
+          0
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1838,
+      "indexBase": 0,
+      "ref": "85:16",
+      "before": {
+        "ref": "85:16",
+        "word": 2,
+        "base": "जो कुछ",
+        "context": "जो भी",
+        "noteContains": "लाम उस काम को करने वाले"
+      },
+      "after": {
+        "ref": "85:16",
+        "word": 2,
+        "base": "जो कुछ",
+        "context": "जो भी",
+        "noteContains": "हिंदी का “जो भी”"
+      },
+      "reason": "The corrected note explains the relative object and lam relation without suggesting a beneficiary reading.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-note-cases.json",
+        "sameWordFixtureIndexes": [
+          1
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1860,
+      "indexBase": 0,
+      "ref": "86:10",
+      "before": {
+        "ref": "86:10",
+        "word": 4,
+        "base": "ताक़त",
+        "context": "ताक़त",
+        "noteContains": "सीधा शब्द ताक़त यही"
+      },
+      "after": {
+        "ref": "86:10",
+        "word": 4,
+        "base": "ताक़त",
+        "context": "कोई ताक़त",
+        "noteContains": "सीधा शब्द ताक़त यही"
+      },
+      "reason": "Include the shared indefiniteness in the noun card; retain the existing accurate ताक़त base explanation.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-note-cases.json",
+        "sameWordFixtureIndexes": [
+          3
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1940,
+      "indexBase": 0,
+      "ref": "89:6",
+      "before": {
+        "ref": "89:6",
+        "word": 3,
+        "base": "कैसा / कैसे",
+        "context": "कि कैसा",
+        "noteContains": "कैफ़ा ‘कैसे’ पूछता है"
+      },
+      "after": {
+        "ref": "89:6",
+        "word": 3,
+        "base": "कैसा / कैसे",
+        "context": "कि ... क्या",
+        "noteContains": "कैफ़ा ‘कैसे’ पूछता है"
+      },
+      "reason": "कैफ़ा maps to the displayed कि and क्या in the question construction; retain the accurate कैसे note assertion.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-note-cases.json",
+        "sameWordFixtureIndexes": [
+          6
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1941,
+      "indexBase": 0,
+      "ref": "89:7",
+      "before": {
+        "ref": "89:7",
+        "word": 1,
+        "base": "इरम",
+        "context": "इरम के साथ",
+        "noteContains": "इस शब्द में अलग बी नहीं"
+      },
+      "after": {
+        "ref": "89:7",
+        "word": 1,
+        "base": "इरम",
+        "context": "इरम का",
+        "noteContains": "इस नाम में अलग बी नहीं है"
+      },
+      "reason": "The continuation uses का inherited from the preceding question; preserve the point that Iram itself has no separate bi.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-note-cases.json",
+        "sameWordFixtureIndexes": [
+          34
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1973,
+      "indexBase": 0,
+      "ref": "89:26",
+      "before": {
+        "ref": "89:26",
+        "word": 3,
+        "base": "उसका जकड़ना / बंधन",
+        "context": "उसकी तरह",
+        "noteContains": "वसाक़ बंधन या जकड़ना है"
+      },
+      "after": {
+        "ref": "89:26",
+        "word": 3,
+        "base": "उसका जकड़ना / बंधन",
+        "context": "उसके जकड़ने की तरह",
+        "noteContains": "वसाक़ बंधन या जकड़ने का नाम है"
+      },
+      "reason": "The card includes the verbal-noun meaning, not only the pronoun comparison; retain a precise noun explanation.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-note-cases.json",
+        "sameWordFixtureIndexes": [
+          8
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1974,
+      "indexBase": 0,
+      "ref": "89:27",
+      "before": {
+        "ref": "89:27",
+        "word": 3,
+        "base": "शांत / सुकून वाली",
+        "context": "सुकून पाई हुई",
+        "noteContains": "मौत के समय और क़ियामत के समय दोनों"
+      },
+      "after": {
+        "ref": "89:27",
+        "word": 3,
+        "base": "शांत / सुकून वाली",
+        "context": "सुकून पा चुकी",
+        "noteContains": "अल्लाह के वादे पर भरोसा रखने वाली जान"
+      },
+      "reason": "Use the natural Hindi adjective and the reviewed faith-context explanation rather than the replaced wording.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-note-cases.json",
+        "sameWordFixtureIndexes": [
+          9
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 1982,
+      "indexBase": 0,
+      "ref": "90:3",
+      "before": {
+        "ref": "90:3",
+        "word": 2,
+        "base": "और जिसे",
+        "context": "और उसकी भी जिसे",
+        "noteContains": "इस दूसरे पक्ष"
+      },
+      "after": {
+        "ref": "90:3",
+        "word": 2,
+        "base": "और जिसे",
+        "context": "और उसकी भी क़सम जिसे",
+        "noteContains": "इस दूसरे पक्ष"
+      },
+      "reason": "The second sworn object includes the shared oath sense; retain the existing explanation of the second party.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-note-cases.json",
+        "sameWordFixtureIndexes": [
+          11
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 2004,
+      "indexBase": 0,
+      "ref": "91:1",
+      "before": {
+        "ref": "91:1",
+        "word": 2,
+        "base": "और उसकी दिन की रोशनी की",
+        "context": "और उसकी रोशनी की",
+        "noteContains": "हा का सर्वनाम सूरज"
+      },
+      "after": {
+        "ref": "91:1",
+        "word": 2,
+        "base": "और उसकी दिन की रोशनी की",
+        "context": "और उसकी रोशनी की क़सम",
+        "noteContains": "हा का सर्वनाम सूरज"
+      },
+      "reason": "Include the shared oath in the sunlight card; preserve the accurate sun-pronoun assertion.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-note-cases.json",
+        "sameWordFixtureIndexes": [
+          13
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 2008,
+      "indexBase": 0,
+      "ref": "91:5",
+      "before": {
+        "ref": "91:5",
+        "word": 2,
+        "base": "और जिसने",
+        "context": "और उसकी जिसने",
+        "noteContains": "उसके बनाए जाने"
+      },
+      "after": {
+        "ref": "91:5",
+        "word": 2,
+        "base": "और जिसने",
+        "context": "और उसकी क़सम जिसने",
+        "noteContains": "उसके बनाए जाने"
+      },
+      "reason": "Include the coordinated oath in the maker card; preserve the accurate alternate verbal-noun reading note.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-85-94-note-cases.json",
+        "sameWordFixtureIndexes": [
+          15
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 2065,
+      "indexBase": 0,
+      "ref": "95:3",
+      "before": {
+        "ref": "95:3",
+        "word": 1,
+        "base": "और इस की क़सम",
+        "context": "और इस ... की क़सम",
+        "noteContains": "वाव क़सम"
+      },
+      "after": {
+        "ref": "95:3",
+        "word": 1,
+        "base": "और इसकी क़सम",
+        "context": "और इस ... की क़सम",
+        "noteContains": "वाव क़सम"
+      },
+      "reason": "Use the normal joined इसकी spelling in the base card; preserve context and oath-note checks.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-note-cases.json",
+        "sameWordFixtureIndexes": [
+          5
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 2078,
+      "indexBase": 0,
+      "ref": "96:5",
+      "before": {
+        "ref": "96:5",
+        "word": 5,
+        "base": "वह जानता है",
+        "context": "वह जानता था",
+        "noteContains": "अलग लिखा काना"
+      },
+      "after": {
+        "ref": "96:5",
+        "word": 5,
+        "base": "वह जानता है",
+        "context": "वह जानता था",
+        "noteContains": "था का बीता समय लम से आता है"
+      },
+      "reason": "The past force belongs to lam; no separately written kana occurs here.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-note-cases.json",
+        "sameWordFixtureIndexes": [
+          8
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 2119,
+      "indexBase": 0,
+      "ref": "99:1",
+      "before": {
+        "ref": "99:1",
+        "word": 4,
+        "base": "उसका हिलना / उसका भूकंप",
+        "context": "अपने ज़ोर के झटके से",
+        "noteContains": "अलग बि शब्द नहीं"
+      },
+      "after": {
+        "ref": "99:1",
+        "word": 4,
+        "base": "उसका हिलना / उसका भूकंप",
+        "context": "अपने ज़ोरदार झटके से",
+        "noteContains": "अलग बि शब्द नहीं"
+      },
+      "reason": "Use clearer Hindi for the emphatic shaking noun; retain the accurate note that से does not require a separate Arabic bi.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-note-cases.json",
+        "sameWordFixtureIndexes": [
+          12
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 2145,
+      "indexBase": 0,
+      "ref": "101:4",
+      "before": {
+        "ref": "101:4",
+        "word": 4,
+        "base": "पतंगों जैसे",
+        "context": "उड़ने वाले छोटे कीड़ों जैसे",
+        "noteContains": "काफ़ जैसे"
+      },
+      "after": {
+        "ref": "101:4",
+        "word": 4,
+        "base": "छोटे उड़ने वाले कीड़ों जैसे",
+        "context": "उड़ने वाले छोटे कीड़ों जैसे",
+        "noteContains": "काफ़ जैसे"
+      },
+      "reason": "Disambiguate the insect meaning from paper kites in the base gloss; retain the kāf-as-like note.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-note-cases.json",
+        "sameWordFixtureIndexes": [
+          15
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 2182,
+      "indexBase": 0,
+      "ref": "105:1",
+      "before": {
+        "ref": "105:1",
+        "word": 6,
+        "base": "वालों के साथ",
+        "context": "वालों के साथ",
+        "noteContains": "बि के साथ"
+      },
+      "after": {
+        "ref": "105:1",
+        "word": 6,
+        "base": "वालों के साथ",
+        "context": "वालों का",
+        "noteContains": "उनका क्या हाल किया वाले ढंग में यहाँ वालों का आता है"
+      },
+      "reason": "The revised idiomatic Hindi renders bi as का while retaining the correct basic relational gloss.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-note-cases.json",
+        "sameWordFixtureIndexes": [
+          18
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 2209,
+      "indexBase": 0,
+      "ref": "109:2",
+      "before": {
+        "ref": "109:2",
+        "word": 3,
+        "base": "जिसकी / जिनकी",
+        "context": "जिनकी उनकी",
+        "noteContains": "यह मा नकार नहीं"
+      },
+      "after": {
+        "ref": "109:2",
+        "word": 3,
+        "base": "जिसकी / जिनकी",
+        "context": "जिनकी ... उनकी",
+        "noteContains": "यह मा नकार नहीं"
+      },
+      "reason": "Separate the relative-correlative parts using an ellipsis, preserving the accurate non-negation explanation.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-note-cases.json",
+        "sameWordFixtureIndexes": [
+          24
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    },
+    {
+      "kind": "note",
+      "index": 2234,
+      "indexBase": 0,
+      "ref": "113:2",
+      "before": {
+        "ref": "113:2",
+        "word": 3,
+        "base": "जो कुछ",
+        "context": "जो कुछ उसकी",
+        "noteContains": "उसे पैदा करने वाले को नहीं"
+      },
+      "after": {
+        "ref": "113:2",
+        "word": 3,
+        "base": "जो कुछ",
+        "context": "जो कुछ ... उसकी",
+        "noteContains": "उसे पैदा करने वाले को नहीं"
+      },
+      "reason": "Separate the relative-correlative parts with an ellipsis; preserve the creator-versus-created note check.",
+      "semanticAuthority": {
+        "independentFixtureFile": "reviewer-83-84-95-114-note-cases.json",
+        "sameWordFixtureIndexes": [
+          29
+        ],
+        "method": "Manual Arabic/Hindi reading and independently authored reviewer fixtures; old exact targets retained where valid."
+      }
+    }
+  ]
+}

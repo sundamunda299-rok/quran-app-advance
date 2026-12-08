@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "python3",
+      "tools/validate_easy_hindi.py"
+    ],
+    "exitCode": 0,
+    "seconds": 1.955,
+    "log": "static-01.log"
+  },
+  {
+    "command": [
+      "python3",
+      "tools/test_easy_hindi_validation.py"
+    ],
+    "exitCode": 1,
+    "seconds": 27.73,
+    "log": "legacy-before-adjustments.log"
+  }
+]
