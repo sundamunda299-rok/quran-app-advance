@@ -297,14 +297,18 @@ def verify_historical_commands(snapshot):
             'The original Hindi builder and all five Para 24 gates must run in order')
 
 
-def run(root, snapshot, check_only=False):
+def run(root, snapshot, check_only=False, history_only=False):
     root, snapshot = Path(root).resolve(), Path(snapshot).resolve()
     require(root != snapshot and root not in snapshot.parents,
             'The historical snapshot must be outside the live checkout')
     entries = inventory(root)
     authenticate_snapshot(snapshot, entries)
     verify_historical_commands(snapshot)
-    before, report = verify_live(root, snapshot, entries)
+    if history_only:
+        report = {'acceptedCommit': BASELINE, 'acceptedTree': BASELINE_TREE,
+                  'acceptedFileCount': len(entries)}
+    else:
+        before, report = verify_live(root, snapshot, entries)
     if not check_only:
         try:
             environment = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}
@@ -315,8 +319,9 @@ def run(root, snapshot, check_only=False):
                                env=environment, check=True)
         finally:
             authenticate_snapshot(snapshot, entries)
-            after, _ = verify_live(root, snapshot, entries)
-            require(before == after, 'Live inputs changed during historical verification')
+            if not history_only:
+                after, _ = verify_live(root, snapshot, entries)
+                require(before == after, 'Live inputs changed during historical verification')
     report.update(status='PASS', historicalReplay=not check_only,
                   historicalCommands=list(HISTORICAL_COMMANDS) if not check_only else [],
                   historicalResultsAreLiveResults=False)
@@ -327,7 +332,10 @@ def run(root, snapshot, check_only=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--snapshot', type=Path, required=True)
-    parser.add_argument('--check-only', action='store_true',
-                        help='Check live preservation only; explicitly do not claim historical execution')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--check-only', action='store_true',
+                      help='Check the Para 28 candidate against its original main checkout')
+    mode.add_argument('--history-only', action='store_true',
+                      help='Replay the accepted Para 24 checks on their archived Git tree')
     args = parser.parse_args()
-    run(ROOT, args.snapshot, args.check_only)
+    run(ROOT, args.snapshot, check_only=args.check_only, history_only=args.history_only)

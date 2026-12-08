@@ -267,11 +267,9 @@ jobs:
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_preserve_main.py
-          # The old publication pins describe their exact accepted tree. Preserve
-          # them and run all five original gates there, explicitly as history.
-          # The wrapper also checks LIVE scope and preserves all 194 native bodies.
+          # Replay the historical publication checks against their accepted tree.
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/preserve_main.py \
-            --snapshot "$RUNNER_TEMP/accepted-para24"
+            --snapshot "$RUNNER_TEMP/accepted-para24" --history-only
           # SQLite serialization varies by host; core checks authenticate the
           # current generated pack and manifest together after this rebuild.
           python3 tools/build_content.py

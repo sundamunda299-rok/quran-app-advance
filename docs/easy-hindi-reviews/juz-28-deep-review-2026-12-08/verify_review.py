@@ -277,8 +277,10 @@ def main():
         ROOT / 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06', inherited=True)
     assets = load_json(ROOT / 'app/src/main/assets/easy-hindi/manifest.json')
     require(assets == load_json(ROOT / 'data/easy-hindi/manifest.json'), 'Manifests differ')
-    require(assets['version'] == '1.3.65' and assets['latestAudit']['juzRange'] == [28, 28],
-            'Expected current Para 28 publication metadata')
+    review = assets['paraTwentyEightWordReview']
+    require((review['edition'], review['firstRef'], review['lastRef'], review['ayahCount'],
+             review['wordCount'], review['openingWordCount']) == ('1.3.65', '58:1', '66:12', 137, 2618, 36),
+            'Expected Para 28 publication metadata')
     print(json.dumps(report, ensure_ascii=False, indent=2))
     print('PASS: live Para 28 publication, all word coordinates and independent expectations')
 

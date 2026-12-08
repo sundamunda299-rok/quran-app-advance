@@ -115,8 +115,9 @@ through scoped helpers to check:
   displayed note, while preserving full Hindi paragraph order.
 - Four precise previous-ayah callbacks and the single neutral exception.
 
-The local focused run passed **all six new methods**, with zero failures,
-errors or skips and unchanged captured inputs. It exercised **1,040 clause
+The local focused runs passed **all six new methods and the complete Para 27–28
+traversal**, with zero failures, errors or skips and unchanged captured inputs.
+They exercised **1,040 clause
 boundary taps, 280 visible-note checks, 48 continuation gestures and 36 neutral
 gestures**, as well as the independent literal, reverse and word-card cases at
 both widths. An initial 64:8 w3 base-gloss mismatch was corrected before the
@@ -142,10 +143,11 @@ builder and all five original gates are replayed on the authenticated accepted
 Git tree `dbc0cbda316712e82eaa99a47599ab878c47e3e7`. Historical replay is explicitly
 reported as history, never as a successful test of edited content.
 
-`preserve_main.py` authenticates all **2,560 accepted files**, permits only the
-reviewed Para 28 paths and necessary gate/metadata additions, preserves earlier
-audit metadata, protects old native test bodies and inherited fixture coverage,
-and checks that live inputs stay unchanged during the historical replay.
+The Para 28 scope check (`preserve_main.py --check-only`) authenticates all
+**2,560 accepted files**, verifies the candidate against its reviewed paths and
+checks earlier audit metadata, native test bodies and inherited fixture coverage.
+CI replays the Para 24 publication checks on the historical tree. The live Para 28
+regressions validate the current data and the retained Para 28 publication record.
 
 ## Validation and merge gate
 

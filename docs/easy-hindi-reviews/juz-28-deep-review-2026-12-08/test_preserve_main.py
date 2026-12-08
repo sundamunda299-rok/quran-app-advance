@@ -187,6 +187,20 @@ class PreserveMainTests(unittest.TestCase):
                     P.run(root, snapshot)
                 self.assertEqual(child.call_count, len(P.HISTORICAL_COMMANDS))
 
+    def test_historical_replay_accepts_newer_live_checkouts(self):
+        with tempfile.TemporaryDirectory(prefix='para28-history-control-') as temporary:
+            root, snapshot = Path(temporary) / 'live', Path(temporary) / 'snapshot'
+            with patch.object(P, 'inventory', return_value={}), \
+                    patch.object(P, 'authenticate_snapshot') as authenticate, \
+                    patch.object(P, 'verify_historical_commands'), \
+                    patch.object(P, 'verify_live') as live, \
+                    patch.object(P.subprocess, 'run') as child, contextlib.redirect_stdout(io.StringIO()):
+                report = P.run(root, snapshot, history_only=True)
+                live.assert_not_called()
+                self.assertEqual(authenticate.call_count, 2)
+                self.assertEqual(child.call_count, len(P.HISTORICAL_COMMANDS))
+                self.assertTrue(report['historicalReplay'])
+
 
 if __name__ == '__main__':
     unittest.main()
