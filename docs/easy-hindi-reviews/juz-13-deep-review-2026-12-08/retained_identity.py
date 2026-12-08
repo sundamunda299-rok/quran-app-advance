@@ -11,6 +11,10 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
+from para17_publication import published_digest
 
 DIRECTORY = Path('docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08')
 BASELINE = '23160b24a604aee734f07bf6cd612562a80125a8'
@@ -63,7 +67,8 @@ def rows_by_ref(raw, path):
 def validate_current_file(path, before, current, receipt):
     require(path in FILES, 'Known Para 13 transition path')
     require(sha(before) == receipt['beforeSha256'], 'Original prior-audit input identity: ' + path)
-    require(sha(current) == receipt['afterSha256'], 'Exact Para 13 publication identity: ' + path)
+    require(sha(current) == published_digest(path, receipt['afterSha256']),
+            'Exact Para 13 publication identity: ' + path)
     if path in CONTENT_FILES:
         original, published = rows_by_ref(before, path), rows_by_ref(current, path)
         require(list(original) == list(published), 'Unchanged canonical row order: ' + path)
