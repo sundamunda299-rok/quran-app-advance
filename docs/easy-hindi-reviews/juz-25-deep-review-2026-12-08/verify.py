@@ -27,8 +27,8 @@ from para25_publication import read_archive,ADDED_NATIVE_METHODS
 REFS=([f'41:{n}' for n in range(47,55)]+[f'42:{n}' for n in range(1,54)]
       +[f'43:{n}' for n in range(1,90)]+[f'44:{n}' for n in range(1,60)]
       +[f'45:{n}' for n in range(1,38)])
-BASELINE='ff72bb15fc462d1f83ea4fdd48703e4284871b50'
-BASELINE_TREE='411b4c66e4a801d13b989202a6bd2546f3325608'
+BASELINE='6a36f6e8c7b39085a868179df40db60900ca5509'
+BASELINE_TREE='ca13e60048ccfdb28d0f591574be1fab929b5b55'
 READING_BASELINE='f13af502fe8d548843f4d1f4b8dbe600d68237b4'
 NATIVE='docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
 

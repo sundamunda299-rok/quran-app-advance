@@ -3,8 +3,8 @@
 The root reviewer and one independent reviewer each read **all 246 ayahs,
 2,668 body Arabic words and 16 opening words**, from **41:47 through 45:37**.
 The first reading used accepted main `f13af502fe8d548843f4d1f4b8dbe600d68237b4`.
-The publication integrates accepted Para 18 main
-`ff72bb15fc462d1f83ea4fdd48703e4284871b50`; its Para 25 content is identical to
+The publication integrates accepted Para 29 main
+`6a36f6e8c7b39085a868179df40db60900ca5509`; its Para 25 content is identical to
 that reading baseline. This is AI editorial review; no human scholar review
 or physical-device test is claimed.
 
@@ -61,8 +61,8 @@ alternatives are retained and explained. The final second reading corrected
 Clause notes explain conditions, alternatives, quotations, descriptions and
 continuations across 42:33–39, 42:52–53, 43:9–14, 43:26–27, 43:33–35,
 43:41–42, 43:63–70, 43:85/88–89, 44:3–7, 44:10–12, 44:22–27,
-44:30–31, 44:40–57 and 45:3–5/28–35. The accepted Para 18 reader fix
-already makes distinct clause and word notes visible together. This review
+44:30–31, 44:40–57 and 45:3–5/28–35. The accepted Para 18/29 reader fixes
+already make distinct clause and word notes visible together. This review
 preserves that implementation and tests its actual visible TextView.
 
 Primary references used for difficult constructions include the
@@ -94,7 +94,7 @@ different-word selections. The four continued fragments also receive taps and
 holds in each layout. These are simulation tests, not an Android hardware or
 emulator-session claim.
 
-All **180 inherited native methods** remain enabled, with exactly **four new
+All **185 inherited native methods** remain enabled, with exactly **four new
 Para 25 methods**. No predecessor fixture is dropped: the 70 revised historical
 JSON expectations are explicit, reasoned transitions (22 literal selections,
 21 literal cases' base metadata, 25 base cases and two note cases).
@@ -111,26 +111,42 @@ inherited method against its accepted predecessor and permits only that
 reviewed replacement. An independent audit of all remaining Para 25 fixture
 inputs also updated two inline note substrings to the final wording at 42:7
 and 45:5, preserving their Mecca and rain explanations. These three exact
-inline transitions affect two inherited methods; the other 178 method bodies
+inline transitions affect two inherited methods; the other 183 method bodies
 are unchanged. The gate now checks all 659 retained Para 25 JSON expectations,
-including their base metadata and embedded reverse targets. All 14 Para 25
+including their base metadata and embedded reverse targets. All 18 Para 25
 negative/coverage controls include rejection of stale inline expectations and
-stale base metadata. The final full native run must pass after these corrections.
+stale base metadata, dropped/changed inherited command arguments, reordered
+setup steps and inconsistent generated SQLite metadata. The final
+full 189-method native run must pass on the combined Para 25/29 app.
 
 ## Publication integrity and verification
 
-Easy Hindi **1.3.60** preserves all canonical/attributed archives, every
-accepted Para 18/22/30 content layer, and every source row outside Para 25.
-The accepted main identity authenticates **2,286 files against its exact Git
+Easy Hindi **1.3.61** preserves all canonical/attributed archives, every
+accepted Para 18/22/29/30 content layer, and every source row outside Para 25.
+The accepted main identity authenticates **2,326 files against its exact Git
 tree**. Only explicit predecessor-to-successor hashes may advance; unknown
 predecessors are rejected. New oracles, reading receipts and verifier inputs
 are pinned in `scope.json`.
 
-`prior_review.py` reconstructs accepted `ff72bb1` byte for byte and runs all
-four unchanged Para 18 commands, including its unchanged five-command Para
-16/22 replay. The live combined checkout is authenticated before and after.
-All Android tests, full Hindi tests, remaining live review gates, core checks,
+`prior_review.py` reconstructs accepted `6a36f6e` byte for byte and runs all
+25 inherited review commands in their original order, including Para 29 gates
+and the Para 18 command that replays its unchanged Para 16/22 checks. Script
+paths and complete arguments are checked against that accepted workflow;
+report outputs go to a temporary build directory. Hindi rebuilding and SQLite
+rebuilding retain their exact positions in the accepted workflow. The rebuilt
+SQLite hash must match its generated manifest, and every other manifest field
+must match accepted input. Both generated output hashes must remain unchanged
+through all gates. After those gates finish, only the accepted manifest input
+is restored, and every accepted snapshot file is checked again. The live
+combined checkout is authenticated before and after. No inherited validator or publication helper
+is rewritten for Para 25.
+
+All 189 Android methods, the complete Hindi data suite, core checks,
 corpus/Hadith checks, Lint and app packaging use the current combined app.
+Every content file outside Para 25 and the production reader implementation
+remain byte-identical to accepted main. Both Para 25 and Para 29 retain their
+single-word traversal checks, opening counts and clear/expanded selection
+states in the shared native harness.
 
 The workflow requires the full native suite and the complete offline/content
 job, followed by Debug APK, Release APK, core/app Lint and Release AAB. Current

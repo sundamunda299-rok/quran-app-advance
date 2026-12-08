@@ -9,7 +9,7 @@ import subprocess
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
-BASELINE='ff72bb15fc462d1f83ea4fdd48703e4284871b50'
+BASELINE='6a36f6e8c7b39085a868179df40db60900ca5509'
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def blob(raw):return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
 
@@ -24,7 +24,7 @@ def main():
         original=subprocess.check_output(['git','show',BASELINE+':'+path],cwd=ROOT)
         assert [sha(original),blob(original)]==previous,path
         transitions[path]=[previous,pair];before[path]=original.decode()
-    archive=dict(baselineCommit=BASELINE,baselineTree='411b4c66e4a801d13b989202a6bd2546f3325608',
+    archive=dict(baselineCommit=BASELINE,baselineTree='ca13e60048ccfdb28d0f591574be1fab929b5b55',
                  transitions=transitions,before=before,historical={})
     packed=gzip.compress(json.dumps(archive,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode(),mtime=0)
     (ROOT/'tools/para25_predecessors.json.gz').write_bytes(packed)
@@ -38,7 +38,7 @@ def main():
     for p in [helper,ROOT/'tools/para25_predecessors.json.gz']:
         new[p.relative_to(ROOT).as_posix()]=sha(p.read_bytes())
     scope=dict(baselineCommit=BASELINE,readingBaseline='f13af502fe8d548843f4d1f4b8dbe600d68237b4',
-               edition='1.3.60',acceptedMainArchiveSha256=sha(raw),changedAcceptedFiles=sorted(transitions),
+               edition='1.3.61',acceptedMainArchiveSha256=sha(raw),changedAcceptedFiles=sorted(transitions),
                newFilesSha256=new)
     (HERE/'scope.json').write_text(json.dumps(scope,ensure_ascii=False,indent=2)+'\n')
     print(f'Sealed {len(transitions)} exact transitions, {len(identity["files"])} accepted files and {len(new)} new review inputs')

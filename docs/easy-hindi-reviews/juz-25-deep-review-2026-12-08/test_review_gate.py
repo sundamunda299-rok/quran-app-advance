@@ -3,6 +3,7 @@
 import copy
 import json
 import unittest
+from unittest.mock import patch
 import verify as gate
 from para25_publication import published_digest,published_identity,read_archive
 
@@ -106,9 +107,58 @@ class ReviewControls(unittest.TestCase):
         workflow=(gate.ROOT/'.github/workflows/verify-offline-content.yml').read_text()
         self.assertEqual(2,workflow.count("- 'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/**'"))
         import prior_review
-        expected=tuple('docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/'+name
-                       for name in ('verify.py','test_review_gate.py','test_prior_review.py','prior_review.py'))
-        self.assertEqual(expected,prior_review.COMMANDS)
+        import gzip
+        identity=json.loads(gzip.decompress((gate.HERE/'accepted-main.json.gz').read_bytes()))
+        prior_review.verify_command_inventory(identity,gate.read_archive())
+        self.assertEqual(25,len(prior_review.COMMANDS))
         self.assertIn('python3 docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/prior_review.py',workflow)
+
+    def test_inherited_review_command_cannot_be_dropped(self):
+        import gzip
+        import prior_review
+        identity=json.loads(gzip.decompress((gate.HERE/'accepted-main.json.gz').read_bytes()))
+        with patch.object(prior_review,'COMMANDS',prior_review.COMMANDS[:-1]):
+            with self.assertRaisesRegex(ValueError,'Every inherited command retained'):
+                prior_review.verify_command_inventory(identity,gate.read_archive())
+
+    def test_inherited_review_command_flags_cannot_change(self):
+        import gzip
+        import prior_review
+        identity=json.loads(gzip.decompress((gate.HERE/'accepted-main.json.gz').read_bytes()))
+        commands=list(prior_review.COMMANDS)
+        index=next(i for i,c in enumerate(commands) if '--report' in c)
+        commands[index]=(commands[index][0],)
+        with patch.object(prior_review,'COMMANDS',tuple(commands)):
+            with self.assertRaisesRegex(ValueError,'Every inherited command retained'):
+                prior_review.verify_command_inventory(identity,gate.read_archive())
+
+    def test_accepted_pack_build_cannot_move_before_identity_gates(self):
+        import gzip
+        import prior_review
+        identity=json.loads(gzip.decompress((gate.HERE/'accepted-main.json.gz').read_bytes()))
+        steps=list(prior_review.REPLAY_STEPS)
+        steps.insert(1,steps.pop(9))
+        with patch.object(prior_review,'REPLAY_STEPS',tuple(steps)):
+            with self.assertRaisesRegex(ValueError,'Accepted setup and review ordering'):
+                prior_review.verify_command_inventory(identity,gate.read_archive())
+
+    def test_generated_pack_allows_only_verified_serialization_hash(self):
+        import tempfile
+        from pathlib import Path
+        import prior_review
+        with tempfile.TemporaryDirectory() as temporary:
+            snapshot=Path(temporary);assets=snapshot/'app/src/main/assets';assets.mkdir(parents=True)
+            pack=b'host-specific SQLite test bytes';(assets/'quran.sqlite').write_bytes(pack)
+            accepted=json.dumps(dict(sqlite_sha256='0'*64,ayahs=6236)).encode()
+            current=dict(sqlite_sha256=gate.sha(pack),ayahs=6236)
+            manifest=assets/'content-manifest.json';manifest.write_text(json.dumps(current))
+            prior_review.validate_generated_pack(snapshot,accepted)
+            current['ayahs']=6235;manifest.write_text(json.dumps(current))
+            with self.assertRaisesRegex(ValueError,'Only host SQLite serialization'):
+                prior_review.validate_generated_pack(snapshot,accepted)
+            current['ayahs']=6236;manifest.write_text(json.dumps(current))
+            (assets/'quran.sqlite').write_bytes(pack+b'changed')
+            with self.assertRaisesRegex(ValueError,'Generated manifest must bind'):
+                prior_review.validate_generated_pack(snapshot,accepted)
 
 if __name__=='__main__':unittest.main()

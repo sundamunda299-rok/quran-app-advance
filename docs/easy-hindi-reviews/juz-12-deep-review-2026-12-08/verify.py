@@ -250,9 +250,10 @@ def main():
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
     from para16_publication import ADDED_METHODS, PARA13_ADDED_METHODS
-    require(len(methods) == len(set(methods)) == 161 + len(PARA13_ADDED_METHODS) + len(ADDED_METHODS)
-            and set(methods) == set(identity['baselineNativeMethods']) | PARA13_ADDED_METHODS | ADDED_METHODS,
-            'All 161 prior native methods and exactly four additions from each of Para 13 and 16 must remain')
+    from para29_publication import CURRENT_ADDED_METHODS as PARA29_ADDED_METHODS
+    require(len(methods) == len(set(methods)) == 161 + len(PARA13_ADDED_METHODS) + len(ADDED_METHODS) + len(PARA29_ADDED_METHODS)
+            and set(methods) == set(identity['baselineNativeMethods']) | PARA13_ADDED_METHODS | ADDED_METHODS | PARA29_ADDED_METHODS,
+            'All 161 prior native methods and every named Para 13, 16, 22 and 29 addition must remain')
     selected = {'source': {}, 'runtime': {}, 'expanded': {}}
     for surah in (11, 12):
         for kind, path in (

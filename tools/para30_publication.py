@@ -56,15 +56,17 @@ def transitions():
 def published_digest(path, expected):
     transition = transitions().get(path)
     if transition and expected == transition[0][0]:
-        return transition[1][0]
-    return expected
+        expected = transition[1][0]
+    from para29_30_publication import published_digest as merged_digest
+    return merged_digest(path, expected)
 
 
 def published_identity(path, digest, blob):
     transition = transitions().get(path)
     if transition and [digest, blob] == transition[0]:
-        return tuple(transition[1])
-    return digest, blob
+        digest, blob = transition[1]
+    from para29_30_publication import published_identity as merged_identity
+    return merged_identity(path, digest, blob)
 
 
 def historical_inputs(repo):

@@ -95,6 +95,13 @@ def archived_predecessors(repo):
     predecessors |= additions
     from para22_publication import archived_predecessors as successor
     additional = successor(repo)
-    if predecessors.keys() & additional.keys():
-        raise ValueError('Para 22 archive must not replace an existing predecessor')
-    return predecessors | additional
+    from para29_30_publication import merge_historical_inputs, historical_inputs as clause_note_inputs
+    merged = merge_historical_inputs(predecessors, additional)
+    app_predecessor = clause_note_inputs(repo)
+    if merged.keys() & app_predecessor.keys():
+        raise ValueError('Clause-note app archive must not replace an existing predecessor')
+    from para18_29_publication import earlier_historical_inputs
+    para18_predecessors = earlier_historical_inputs(repo)
+    if (merged.keys() | app_predecessor.keys()) & para18_predecessors.keys():
+        raise ValueError('Para18 earlier archive must not replace an existing predecessor')
+    return merged | app_predecessor | para18_predecessors
