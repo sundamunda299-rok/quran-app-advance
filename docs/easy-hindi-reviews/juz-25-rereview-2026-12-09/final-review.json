@@ -1,0 +1,2051 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "baselineCommit": "78d1f837bf302a1491d2b22427d06a97987ff960",
+  "identityReceiptNotAnAutomatedSemanticJudgment": true,
+  "readingMethod": "Three primary readers each read every assigned Arabic ayah, Hindi paragraph, source ownership segment and freshly expanded word card/note twice. The lead read all 246 Arabic/main-Hindi/ownership records and all changed effective cards; a separate reader cross-reviewed every changed row outside Surah43. The Surah43 reader reread all nine changed rows and their final cards after integration feedback.",
+  "coverage": {
+    "ayahs": 246,
+    "bodyWords": 2668,
+    "openingWords": 16,
+    "localHindiBodyTargets": 5690,
+    "openingHindiTargets": 48,
+    "totalLocalHindiTargets": 5738,
+    "continuedHindiTargets": 5,
+    "neutralHindiTargets": 0,
+    "literalCases": 93,
+    "reverseCases": 90,
+    "noteCases": 17,
+    "baseCases": 290,
+    "continuationCases": 4
+  },
+  "freshCases": {
+    "literalCases": 43,
+    "reverseCases": 42,
+    "baseCases": 37,
+    "noteCases": 34,
+    "mainHindiCases": 13
+  },
+  "primaryLedgers": [
+    "fussilat-shura-review.json",
+    "zukhruf-review.json",
+    "dukhan-jathiyah-review.json"
+  ],
+  "crossReview": "cross-review.json",
+  "sourceFiles": [
+    {
+      "path": "source-vault/easy-hindi/surah-041.json",
+      "beforeSha256": "d4f38ff648eb502b395c3718ea161054a5b196cecdecb3ad3d2e0801adc15fae",
+      "afterSha256": "6665d323271a8e8fa1f718bb690eeb91f94088e47883ae765cf191891a91f7f6"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-042.json",
+      "beforeSha256": "a79ec120968c8fc9a8f031b25fa6b8a0d46cc0fb9d504bd5062685e3e1ec986b",
+      "afterSha256": "7c3a2148d8bf110a971dbca5a06904b49dc0202cba379c481570f9217cbec5b4"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-043.json",
+      "beforeSha256": "480cc626e4754f7576c247ce954cffe24c4b62ffc8893d41b5bac5d0d0491e50",
+      "afterSha256": "e33bda5b94acab9e8db4a74350683e6b83ad9be9db0327e958f8d428c318971a"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-044.json",
+      "beforeSha256": "3493ea16c94f9957a37f14af04e281d32dcb4223c26804481ec7960247a49aef",
+      "afterSha256": "1b66f0dbe49485f0d667a7c47cf7fce4d740de5c052cdeaba8d9d7181b98b83e"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-045.json",
+      "beforeSha256": "0b93feab70f81a45a1d0532a0cd33956a68a8c0be25510f8cf1b2addaa0279b7",
+      "afterSha256": "2a497bac8ebd205771f078d3fb605a2819894e3bf7acb63f77770b3b21adf7d0"
+    }
+  ],
+  "integrationAdditions": [
+    {
+      "ref": "45:24",
+      "change": "Cross-review found the shared हम must belong to both w7 and w8. Lead applied it; independent reader rechecked both directions and the two notes."
+    },
+    {
+      "ref": "43:52",
+      "change": "Fixture review found an obsolete तुच्छ quotation. Surah43 reader corrected it in link/card and reread all changed cards; contextual comparison and punishment مِن notes were also clarified."
+    },
+    {
+      "ref": "44:24",
+      "change": "Lead made the sea-route word3 note use फ़ौज consistently; cross-reviewer checked the final wording."
+    }
+  ],
+  "limitations": {
+    "humanScholarlyCertification": false,
+    "physicalHandsetTest": false,
+    "automatedTestsEstablish": "Reproducible source/export/runtime agreement and actual Android native layout/callback behavior for saved semantic expectations, not theological infallibility."
+  },
+  "ayahs": [
+    {
+      "ref": "41:47",
+      "canonicalArabicWords": 28,
+      "finalSourceRowSha256": "9d835efda6876f20d5802382a0b5f1b758fb16455c7bfbef117aebbeb3a7777a",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": true,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "41:48",
+      "canonicalArabicWords": 12,
+      "finalSourceRowSha256": "064f87fed8bf479d5e184400872e6c7ba8a1e12103caa7046571232642485b4f",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "41:49",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "d4b77f0a3dc6b5f96c2991365c74611efc09436d96e2e6537ba553d75f79c41b",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "41:50",
+      "canonicalArabicWords": 32,
+      "finalSourceRowSha256": "b30f9c4c5a001697c6a4480c493da36848563fa79ceca4c3a5fe85032cb888a9",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "41:51",
+      "canonicalArabicWords": 13,
+      "finalSourceRowSha256": "41ff7874fb44ba342fff0f87b241df0f43ec094ce8b154968926fadae757e81c",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": true,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "41:52",
+      "canonicalArabicWords": 17,
+      "finalSourceRowSha256": "ac8ea36331c5e4d093577eb994822757d99a29a20383fee2143b5f9b79c085ac",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "41:53",
+      "canonicalArabicWords": 19,
+      "finalSourceRowSha256": "f979b25169c6298e7c48be6dfb50ecdc3f98478832f2aa17dfda4050db0bbab2",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "41:54",
+      "canonicalArabicWords": 12,
+      "finalSourceRowSha256": "654881cb49a801945d295db7400b93aefb26836bdcd645cd24dae11637d18556",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:1",
+      "canonicalArabicWords": 1,
+      "finalSourceRowSha256": "be1bbdbea7da713a9a94f0413f3cf88f61bcb2d94c130cc9bf0977b6bf1fb188",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:2",
+      "canonicalArabicWords": 1,
+      "finalSourceRowSha256": "9fa174a188e04fcc7ef4cd1fbc2ef9f92fd452747d73be085c276b1ec4fe4a3e",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:3",
+      "canonicalArabicWords": 10,
+      "finalSourceRowSha256": "dd32d181aca059d9828663e327ee661e18a33644c558561b00a12181d7ad77e7",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:4",
+      "canonicalArabicWords": 10,
+      "finalSourceRowSha256": "e9378721eb7e4465ab79a39ecb70c5eccb188b9f2db14ee9465bea0361279b0f",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:5",
+      "canonicalArabicWords": 19,
+      "finalSourceRowSha256": "a0db50588a0ab3ba1440daa0a812f168a00bed1cc719cd4c4317337c2f2ac298",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:6",
+      "canonicalArabicWords": 12,
+      "finalSourceRowSha256": "ae7a9e877e3c13fd0e97fb0262fc3a5f7c7579410263e849f4960d8cb542ad13",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:7",
+      "canonicalArabicWords": 22,
+      "finalSourceRowSha256": "3ebfc76dde6c1e3ae910b7e44df34e780274b708a1c0619a906915e5e30e552f",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:8",
+      "canonicalArabicWords": 19,
+      "finalSourceRowSha256": "493b53dba548816e876e61e64400d16f4d0da88984a5d514df38bfbf1393ee11",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:9",
+      "canonicalArabicWords": 16,
+      "finalSourceRowSha256": "a8ac85210ed6826236b8e5e33e605c6aebfcc3e9e9253adce15fb18fb5ea41ea",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:10",
+      "canonicalArabicWords": 15,
+      "finalSourceRowSha256": "b88cfdfb8b0203fef70e0c2fd7e0b4840e666d5e5061c5ac1ec81bd32d19f332",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:11",
+      "canonicalArabicWords": 19,
+      "finalSourceRowSha256": "e9e0cc0550513b5f2cd8f91044d5e1d80fd4cccc3c4ca5d6a591a181f4dad1e2",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:12",
+      "canonicalArabicWords": 13,
+      "finalSourceRowSha256": "8732d2c814725ce54d2b5645e1722a4d10ba0ac99d62503e0fd9cade7764ef00",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:13",
+      "canonicalArabicWords": 38,
+      "finalSourceRowSha256": "144bb4f3b4621cc0f90aab5d99c463f4a9f5154e028fe1dc3cbdd919d0b8dc26",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": true,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:14",
+      "canonicalArabicWords": 30,
+      "finalSourceRowSha256": "c140ea27de0547acd25aed763dd2f96c2b84f0cfda6eee40c05a796cbf23a38d",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:15",
+      "canonicalArabicWords": 34,
+      "finalSourceRowSha256": "777d4b33aa14d63c3f82a08476bafe334a974d0805df086fc0c39664172543ca",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:16",
+      "canonicalArabicWords": 18,
+      "finalSourceRowSha256": "42b0165a5e591d8495dbb14a950b7b3c3ca366e5bc7bd4b925a15b6cd9ecb143",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:17",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "7041dd939fa342f5785634cecc56bb13b7ddd76654ab3ea6a8cbd696b453d747",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:18",
+      "canonicalArabicWords": 22,
+      "finalSourceRowSha256": "483765e281df65cf18b336c41456443ac7a5561563564878572907d1c34ea00f",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:19",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "2bb0debac9959939764e5b281f17eca4cf8e48b7abc40784f98b334f4be2a4f8",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:20",
+      "canonicalArabicWords": 22,
+      "finalSourceRowSha256": "b73c896df005b141a9766100941a0cab48250b207529e3ba0a3faddacb977396",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:21",
+      "canonicalArabicWords": 22,
+      "finalSourceRowSha256": "23cf9fbe7bedbad2dce42cfa3d2d4a5e3a4f03b462f03b21ee348e1d9cb075d7",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:22",
+      "canonicalArabicWords": 24,
+      "finalSourceRowSha256": "39b642a4097af1a67fd541c608c59cfa733ad6a650376c48332695e1f8a643bf",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:23",
+      "canonicalArabicWords": 29,
+      "finalSourceRowSha256": "dd5df06316141cd638e8fcd81f48f295fa70b8984fdf948e88f040bf290d4a52",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:24",
+      "canonicalArabicWords": 22,
+      "finalSourceRowSha256": "625646142687411a93acb4f96ed7d016d0975048581fab90b4c89451a43348de",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:25",
+      "canonicalArabicWords": 12,
+      "finalSourceRowSha256": "b120c2c23636031ceef4d2054ce3006bd54629e7a15da0cfef12748b5b18610a",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:26",
+      "canonicalArabicWords": 12,
+      "finalSourceRowSha256": "8da97805d051a6112369f24a3c6bd6ad4483f21da91290dd9290c7daa71424aa",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:27",
+      "canonicalArabicWords": 17,
+      "finalSourceRowSha256": "b141655f67540923c874c48b0b38fac51834e5bca5280619120d0fd94f3e71db",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:28",
+      "canonicalArabicWords": 13,
+      "finalSourceRowSha256": "f7a0a6304657994a95bfd861c403f369ab9fd1de299d957e6c9f7069e7355af2",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:29",
+      "canonicalArabicWords": 16,
+      "finalSourceRowSha256": "56634fb9ab58509d6e39f6a70a0b8a2e0cd8941fdef8701262675eb136ec4cbf",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:30",
+      "canonicalArabicWords": 10,
+      "finalSourceRowSha256": "4eb704e91dd748f1fbba0d8713427a05d7d165189450975d34da5b395275fce1",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:31",
+      "canonicalArabicWords": 14,
+      "finalSourceRowSha256": "feedb05b4c2e79fae12c7d56484e00243f5afd503d191cf571ff279931c001be",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:32",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "200321891f965747a472f4cb98d890bddf89e6e12961f70ef06cbace44d7755d",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:33",
+      "canonicalArabicWords": 15,
+      "finalSourceRowSha256": "ccb3cbcfe2b1bc42a95bd211aa15969ce3fff81ffd5e70689b65bbd4479168f3",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:34",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "82da3fa56eb3746b3d70da270c5a44a4d1d91aac9315197885ee937ae64750e2",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:35",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "91add40de0e757c4fe0cd8f3c4aa55bc9f99fda6e9be2856f66771404a8763d1",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:36",
+      "canonicalArabicWords": 17,
+      "finalSourceRowSha256": "07e7205d46fe0e922ab760038853f168e8cee7c14e33903ca8c87af1ee40c5c1",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:37",
+      "canonicalArabicWords": 10,
+      "finalSourceRowSha256": "0dab54aa82a8b58a415eda60fd5c2818ed7be633703505269112dc11775d791f",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:38",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "63f7c3f9b963561ba57b9e6d28009fc6f95e6311c9649086e8cef08225b4abf0",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:39",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "9c34545168a527f51fdf9df0a68d2f1e8ff5cb058d3a60005cb69c8adca6c93e",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:40",
+      "canonicalArabicWords": 14,
+      "finalSourceRowSha256": "64bae2ebd69fe76eca049c9844430be5f1a5b85f8706cb89ce682a11be0aacb9",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:41",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "28408c66b73ad39aa7f30f2f8541efe45c482f54cb5b653e8dd341f7622c2cf2",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:42",
+      "canonicalArabicWords": 15,
+      "finalSourceRowSha256": "6460715ec040cd76547208fb8cbf17c2220d28df54be771b38d4f890dedd6000",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:43",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "38b61b1ecb208547a1ceceac822a87ff461f19239f50b2138e683ee28ca64dc9",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:44",
+      "canonicalArabicWords": 20,
+      "finalSourceRowSha256": "8d29b1347ec6eaa06548758cdd33f45fe3c081c0b9e0a0546c6a88a371e8e42f",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:45",
+      "canonicalArabicWords": 27,
+      "finalSourceRowSha256": "cb2016de7a9ac16fd200c4f900253eb648064da1bdeff5df324c7af89dcf4871",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:46",
+      "canonicalArabicWords": 16,
+      "finalSourceRowSha256": "a4fe5db3f5e59d5fd313d2556c3867522ec2ac8a499d01988b2ece78185066bb",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:47",
+      "canonicalArabicWords": 21,
+      "finalSourceRowSha256": "04ae3df6e9cefe7e8913dd8c167738b07bc8d052e2dc62887f579f37e128774c",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:48",
+      "canonicalArabicWords": 27,
+      "finalSourceRowSha256": "011963bd83a25bc07317dc6649eaa10369f37709babdff38d44fedc59663dad0",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:49",
+      "canonicalArabicWords": 15,
+      "finalSourceRowSha256": "52cedf3ef9ffecd1fb8817e0bd943cfc53c8f340389fe93f80e272993f9d5dae",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:50",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "90e8a67befb6c1a7d60a82440b5191bb48f6d87a0a3cddfcfa77d278d4dc558d",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:51",
+      "canonicalArabicWords": 22,
+      "finalSourceRowSha256": "e43800f1d8e606dbdb942e0decb1411b6ccf79cf6a02668fd687649c63679e1d",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:52",
+      "canonicalArabicWords": 27,
+      "finalSourceRowSha256": "3f553a1116b36b3d886d0707edb3d8a135ec6c45e27320c1d4f9388967e59321",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "42:53",
+      "canonicalArabicWords": 15,
+      "finalSourceRowSha256": "6e706a491b2c1c960dcc862c601789cf831efb857471d16adc7caa1339bcda85",
+      "primaryTwoReadingRecord": "fussilat-shura-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:1",
+      "canonicalArabicWords": 1,
+      "finalSourceRowSha256": "204367836d30f06667097416195293082767a4da9ffe3c19dc7ef45b6c1693a3",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:2",
+      "canonicalArabicWords": 2,
+      "finalSourceRowSha256": "c76db35bca0c53db93218b65454f0f27ed60c0566448a74bd8f6a6eff19ade27",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:3",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "2323d15d3035973847c13e347d47951b20136a0b332891680bf42229d556375c",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:4",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "2463f13c2993831f62e1830715d8a883ace87d7c146920a7110e2df6b9769bab",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:5",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "77240085ff1398b9f40c5b7787b4b3f47efec7adad1fe6129e0c3d15d4e9c108",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": true,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:6",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "dca2f0352d522efeb5b7c7ad8e1029bcc57a2590305a8a9d13d2e470f79ebd60",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:7",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "67b82f85864575a7d9162ada25d4f6c0fe2057a18575a3ee353549e64e866383",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:8",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "d3bd47894f2e1dc78395e41a2438e39226b0662090cf10bb8145455d29603c82",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:9",
+      "canonicalArabicWords": 10,
+      "finalSourceRowSha256": "529626233525140d1588480a99b3fc6d2dde0f130bb7b6fd98e77e89f2404df7",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:10",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "42be37858d7508692cd82ccc8b7e535c038165a785437ad4490d953dfe4e70fa",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:11",
+      "canonicalArabicWords": 12,
+      "finalSourceRowSha256": "75d34ae0197b8c679cae9c1a9bf64edb250bd0822397a70e15c7bd8f744a7bd2",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:12",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "865efd39139a3d8468e62d9c83f5b1d1f2ac153531d877b7fe274dc4a53dbb9c",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:13",
+      "canonicalArabicWords": 20,
+      "finalSourceRowSha256": "2ca49f16215804d589ea419eebc8f1f3ff4674c177d5bc375aad40244ceaff6d",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:14",
+      "canonicalArabicWords": 4,
+      "finalSourceRowSha256": "5e357b87c4c7da25258b407269185238e63d5cf212dd5554458ad367b0c5746c",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:15",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "8676a7309e781a954214ce1b475ee42fa025a12f76e418acf75295c62cf96bc9",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:16",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "d665728feb4b3c2413ea0c16add04dd48228049037715a958323a0815a8f78a5",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:17",
+      "canonicalArabicWords": 12,
+      "finalSourceRowSha256": "4db1387192a8197bab48087d6d99f6d73986b22bdcf4cfea36b01c60fe17fa1a",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:18",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "a1a2731ffcf271b250dcc2b2099390d49d40f06609577f25e728201ba90f6137",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:19",
+      "canonicalArabicWords": 12,
+      "finalSourceRowSha256": "3e9dadf90a74186fc2443f4ebadecfb09855d35087becdd275d1d7e1609d3e46",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:20",
+      "canonicalArabicWords": 15,
+      "finalSourceRowSha256": "8476ae816fc40cfc1b8aee5c2ebe8d8364b566f965d57e65415e08a61c9f9bbc",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:21",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "7e4707a78fa3610c90192b2407d1f44bf163d1cfc62df76ab00b539d91d0db2e",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:22",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "7703c61cb8d69caa6496c66755f1fdd6488efa363ae525590da6b0eee785800e",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:23",
+      "canonicalArabicWords": 21,
+      "finalSourceRowSha256": "931c98d5b65204dfafc1401d589b926683784960c63ba305573da4aa61d395c6",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:24",
+      "canonicalArabicWords": 14,
+      "finalSourceRowSha256": "2211460994bb660a9d2c6a4ec1983034298d03eaae7e7959397fdd4bd3cf1ec3",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:25",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "40f9bfbe0f1243e410466e2cad9920b768f4cb99fcb59b33d76f20a07bb02fa3",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:26",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "4158c929620f8baa24a2fc740e1b7d36dc2405bfdb27c2cd82d67fb3d45ffc98",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:27",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "835e757c50669aa8945e04d26ad7d81ae5c5c9a894e8f3a9ea720331917df377",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:28",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "8389a6be7e21a5a539f8ea9e8b932c17d62e4aa0e4a6b541dbf957aac73059f9",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:29",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "3e7cb74113d85166d9c8d24817cac1227eb42ca7aa3acf76531dfd50312aa80b",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:30",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "b92a0761139f48c908712eac38d290aaf71639beec596cc20168879a9a92f6d3",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:31",
+      "canonicalArabicWords": 10,
+      "finalSourceRowSha256": "44203b5d8dc548b3b87cbe8a14eccbbb43a157ed983d7b386dcf5640700b77f8",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:32",
+      "canonicalArabicWords": 25,
+      "finalSourceRowSha256": "001ac2e30592da5e63b2305ce1b4b92f401e7d87107b3b387c51675da0671cc6",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:33",
+      "canonicalArabicWords": 17,
+      "finalSourceRowSha256": "b810553e640da2c83b8561d47255a45da20049e012f73f5147bda47580c856fd",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:34",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "f23daaaeeb9f4fbccc67d8bb5335c163b4b1d447423877ea8cbfb9bd03c24f2f",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:35",
+      "canonicalArabicWords": 12,
+      "finalSourceRowSha256": "e32b2639afd67eee377fb9f24caf77f3acb5b4eb13f06a93f0a63ee066b66bec",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:36",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "bfbaabd64a0dfd7d6aaa018d15d005c1327fc979c3f74c2c7d1dda03e892c749",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:37",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "9cefc1633649c911686bc94e78a2a536e38676feaef2acb87dc468c56e9dfdb3",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:38",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "dc33dbace0c1137448a9c5fd2017d405a3bbf057770e39897330cbcb4038c8f7",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:39",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "7fe1fc61955ca12a53ba900e9c76b95458ee7e86320a84eeb8426ba01f0fe1af",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:40",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "3e101dc7da51f62ef4497ec43534862aa443c5c4ed060a002ded276c0c3e43c4",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:41",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "ef6a2c0f440249f340efce34f316a0f6839ba8e0e3b40a38a9edd2eca5adf767",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:42",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "5963795e0f01aa5ecb58096b6de369742d8d31b6b5b6e14693fe69be3b1fb04f",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:43",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "175fa8f5be8f4234668fb6956c30c55b01fdfb655917d5aba39d30e21f7f6cf5",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": true,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:44",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "874b3440aa8281687799a380d51d82174848abbf4549d5d0d946f638a7c8cce2",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:45",
+      "canonicalArabicWords": 13,
+      "finalSourceRowSha256": "c05393da463080f3747f4a1ae883e4d1f4d1c357b87c34575fa00ba292d73c2a",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:46",
+      "canonicalArabicWords": 12,
+      "finalSourceRowSha256": "6afd9c90086f02aa8a5daa472ee7a970fe4cab356c234c65778c4d04b65aa8d5",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:47",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "06ffb7d89c353fe3c78d6c7a84e53aab8e1462d9c493816df836962204c68e3f",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:48",
+      "canonicalArabicWords": 13,
+      "finalSourceRowSha256": "e586e1b971ec6a24fbda50c428cccfa88a1e13ed5d123d8502a239aa22900add",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:49",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "87130e940e4fae657f0742e80cd7850699298c556f1ea6451e9a1f1b1e86fa2b",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:50",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "80a28c739042e200da89d416c631aa67119f07fcd8435589ade5df31201bc761",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:51",
+      "canonicalArabicWords": 17,
+      "finalSourceRowSha256": "daeba053079e944b39faf5383b05256a828a9154c6c30d19b3835a197aea6d34",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:52",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "06cdb1198365f881ebbadf2481f148f04bcbb255c8cb7dae54c9ed9f209b15af",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": true,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:53",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "d370036142cfae0cbfeed8cf079098414cd427f6fc90dcdef141f9155448716c",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:54",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "d51e276e8d228b567ebab678cc05acb4c4ddac7f52ac3ffb7706ab404597a7d6",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:55",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "e8d05bd51017eaeef48039934bdff32fca8b14532485be2553223304f82ebef0",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:56",
+      "canonicalArabicWords": 4,
+      "finalSourceRowSha256": "da78fb9618504203bcbd3e3901098c24494d3ec2d6f82f7f475c87548ff4404c",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:57",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "d77fc554666940884baeb7d01bad7ffaa0faf242efe588e94e5850212bcc1eec",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:58",
+      "canonicalArabicWords": 14,
+      "finalSourceRowSha256": "455eb4d7317ef3712f1e03099ce4b67e91a4c15eab3a6e86d8b298f1946961d4",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:59",
+      "canonicalArabicWords": 10,
+      "finalSourceRowSha256": "fabbddc61aeb883cb6cab59793308b548cc54d75ece06ec92d259583e2f9664f",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:60",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "b09dd23737c8d12b1ef155617e94f375158b8af68cbdb8402f060c0a9b1c878e",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:61",
+      "canonicalArabicWords": 10,
+      "finalSourceRowSha256": "dcdad5a30a1872d9becada7a771daecc8cd324ef41277f45eef0501d6d46fdb0",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:62",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "921720f80f543a04c68261c7cfe5366f18c1bde06937b2850a33164a147e0961",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:63",
+      "canonicalArabicWords": 17,
+      "finalSourceRowSha256": "9b4c47891318e45f0b9a2361352bbcbefad4a09859e3e88b6e332ab846fc6aed",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": true,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:64",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "4635cf6850b341a1eb05916a080139f409320ab793922fd7470ef7921a1d792d",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:65",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "bf6bf3fe6de6b6d0bf0a30c4a0a2230a65208233c68ef38c552d0ebcef2e88db",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": true,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:66",
+      "canonicalArabicWords": 10,
+      "finalSourceRowSha256": "c834abd54f8493f59d1172a169d6ece26b557e176a9fbd4a70fe95b823efb960",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:67",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "127291605d5d5323f6055e4128f88bacd895558d414f26356a6a7a64f5d18885",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:68",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "284839fda2f362e41412fe00ce6e9160cb95570aadb420a992c1718221849d35",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:69",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "158fa8464b816dac8b59d983b4c6cbaf2502b7eade49b5f943029cafef1757f1",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:70",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "8b63bdfcc3adbcc2b0b40e57d93abb272416efb0e85c4e560c15306c1425123c",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:71",
+      "canonicalArabicWords": 15,
+      "finalSourceRowSha256": "2cb7342f439517e703b3095d7b35208dd08c4a2c56764ae70da478a4fb4ab930",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:72",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "a61b918a42aa7687a22da8e3ed1c925fb1f414d375f5e4cdb2542ff05e5c1943",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:73",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "e3db2f0dbcc119110ba692979faea2b55f9663ec7de7d7dc8bf82fcb017bb803",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:74",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "46d843f3777f4e6f647eecf5104cfe28212ebc6bba649707f0d2aa86dea79d41",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:75",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "d8527cd522b04712c5591772efcae76ee43238455fea2a8f35f6c7c4e7622e20",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:76",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "c882dd6992ecfef048894f7a1f8f1b58097f9d6fde7202c0e25e03993b8a098a",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:77",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "b5ae14560552bfb864b31127b66a49a78605d8269774b76d9213c93369e18a81",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:78",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "1f407f6ea49a419844dfb5ae94cade299016f4b4378e18d75af63bd410d2c6af",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:79",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "b0d47d176d2d3850efa5bc05d98997a9dccaab61e432fded2e0bda5ddfe002d6",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": true,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:80",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "c17dda365c09cdcd45ae3f93180b476256cf77d108b2c752c2cb18e93b79f413",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:81",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "65d53e342739df84b9661723a17b25e34de9d82b74d5ab3de6056f2459fcf998",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:82",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "90c4153def04609286c0a5b3548e99ecfcb4658efeab989d7ce2916720473157",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:83",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "6fadc65a75eba7ffbb35fd3c099965e2985a73053c8d6276bb1c17b3e6ad9660",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:84",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "991d2f80b2c52ceae8845543a39f931ec9f9496c69714befdfd06b040ef2083c",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:85",
+      "canonicalArabicWords": 13,
+      "finalSourceRowSha256": "b82e9405471ca22cbe394d60b2c62c28a1356f90cca69529c1f1820cb4a388ff",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:86",
+      "canonicalArabicWords": 13,
+      "finalSourceRowSha256": "a82a31797b7d338b6c1d604d7c8370e9ed0a0357f38166d3ab638d684e6969d7",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:87",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "1e7db70355cd961e1f87dee588317bbedf528a041023b1b33d7c9041b2c9d5ac",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:88",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "667115c217ab5d52144d0131421d0e77a542ccfdaf64210253fa41026ef3ab35",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "43:89",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "c369fde9318a3d905be4c8cc5818351872b4fd9417b1d514ce260d3c9b671750",
+      "primaryTwoReadingRecord": "zukhruf-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:1",
+      "canonicalArabicWords": 1,
+      "finalSourceRowSha256": "1b6a014f29ea1d32ac55cbbba46c7f0d5c264905cc277a62265bde9fd975729c",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:2",
+      "canonicalArabicWords": 2,
+      "finalSourceRowSha256": "62aa04dc0238b55be44430f4681bdeb18c3f5a937f1c10c22fb9b7ed0fd48742",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:3",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "341fe49918f9ab108a4871310eb03482b271de2fe091bb908ffd4e6e3da4b266",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:4",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "6be0e09d07f79c9d765e29d133bd0937237a4ab1f13e92aeb42c387ea4cefd39",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:5",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "2fa989b18e73ebdacc6339046378ac90cac24bc75c4e8dbd5b4f0d02e4ec4c32",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:6",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "d12185c90388b465b1248236f7cc1d6cabc5d0c2f02200634f2c7b719213ea3f",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:7",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "0f60251ca6ffb8af979e78e9cf7c726f5788a32ec40631d0bfbd7e5366a92ca8",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:8",
+      "canonicalArabicWords": 10,
+      "finalSourceRowSha256": "c52b1075f969cf6fc862f6ab4e272362672fecae19175cfb3497cbafd9409242",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:9",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "3aea8b7102dbe55117e1b86b51b9793099ea351b9a980fac855e7713a932fd2e",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:10",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "866f72f2fcfa986884d469a13531b160badffe4d0bc4c5b85c51e6b8cc2cd603",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:11",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "73676659d99bcc246ed960f79bfe3e11250068921adbc3b51579565714cab39d",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:12",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "731aa4690f5258de4d4697b16e30a884f6824a65adc841192c1ed27c13044cc0",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:13",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "9c3769db7f6fba79691faa2cc1d7c650a9fa1a2d66c18526b9f910f48ff4bf8c",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:14",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "4aa1f73287cde8716a648a3879b637fba2235f0cdfc8c1f9aa3e21568658e8a2",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:15",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "f19d38e10928d369775a20005dc23d23fabe11e9aaca6962147d98dd40c50882",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:16",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "b6c7e692bc3378d2e7abcf0267c07a4cf9d7a65e2b957f0684217df2473131ec",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:17",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "f650b51af0c7bfdd014118197ca74b96fbe7918bf2886d203777b2924727e9d4",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:18",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "ba7f3c6daf7f1bd68a097b23da2f1d72dc1be7f9a83833ee98857e0d5b81fa4b",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:19",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "9522d6769446791c2e0a02d7ae73e48cfd2193a9b0b4ec95c93df3d8e8b716e7",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:20",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "4d9aa570dc435b9452328f66ce839b5808c73b2839f3be9eeece0e4930c7937f",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": true,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:21",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "7780662782cf7e73256260ec1e9fbd4e3b59d176ebcc20f9d0c1b8c5feb939c1",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:22",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "66b4cea2a81c4ee998bfa3a8c4e4b20b3a45fc453933ce8be04be8f6ec6d8496",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:23",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "14709d5ea7b6da1fed0a5fa3d5ffc5fd20027f3449d95e5f3b76e256c60c7ca8",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:24",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "784a728c5ccb30d10a139681ad5a305b7db0c14fc8675ab0f54c9ee45605b280",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": true,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:25",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "886030a30d210a8087d73516df5ba673dc881b3237bda6d1c1a2b25198cb7bab",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:26",
+      "canonicalArabicWords": 3,
+      "finalSourceRowSha256": "0cfd3e383e6f07751d4cd5b4a9003006e41307e57ceab13fae1767a8e404b7ee",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:27",
+      "canonicalArabicWords": 4,
+      "finalSourceRowSha256": "4612b351bbe9d159de5fb390526f964e981a46eb3de48fabf440dd8b681ab349",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:28",
+      "canonicalArabicWords": 4,
+      "finalSourceRowSha256": "5dbeae122950a9c6d0be6f64933ee4683db3376abc075501d4b2fd771982a602",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:29",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "86334cd619c475c5ca06013a3a2dade8166fbd67562d64075381ddad61c828db",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:30",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "e05b602e56f9e0e0b75ef6ede481080783d835a03797be96702eadd7c1caae32",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:31",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "9c3b70c6a632b9ccdc56cdcfdcb19db4847d13d08fcc3e1809c68be42ebb8e82",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:32",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "50eb6bbf9dba3d0ba388a2a3954bd02e41d43c29f6ee1876217cf63d99dd1fc5",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:33",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "21aefb0da45c8edd9807737feef9d260279e1ad90c1fa265c3a82c441b09b917",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:34",
+      "canonicalArabicWords": 3,
+      "finalSourceRowSha256": "39f7a6aa8276fcbc07906fdf3e8c76284778afbf01b0e56a76b32c7d8d9518f0",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:35",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "0377d4f3a01803befec4195dadc1e23b257363b2a59b4ea83437e9d2c514f477",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:36",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "286dc46fd06ab2d6920551b275408da16d7ad1eb3ac738d3b6249c4db1befcdc",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:37",
+      "canonicalArabicWords": 12,
+      "finalSourceRowSha256": "08f6344e9d61dc8ab105902aabafb7921fb4fcdb69a4cc33e1a2cef7d8e3c8ee",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:38",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "b361f0b8de8deadd64212499722910a00614235a861953a4229b51e1ca396a7a",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:39",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "dcd50ee8b17b8de7cb4ec987c105fa058d81c77b63db33729df3e5bc33de1a61",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": true,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:40",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "f9419a0a35d81ecc9f343ec9bc13ad5e37fa0127ae95b168be01b4c4308ea536",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:41",
+      "canonicalArabicWords": 10,
+      "finalSourceRowSha256": "4e0915af501a6354301ffed42c73d59dfff5168aad97a20359e9b904bedd2978",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:42",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "9d3b56e4fba418c63a07c186cd9703e4d4ffdf6a6ece39633e0b8eaa4ba6d16a",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:43",
+      "canonicalArabicWords": 3,
+      "finalSourceRowSha256": "68b3794f15d42217cf3fd8c7a789232216c8ff91cc9dc33fc8caa4ad1ecd25a6",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:44",
+      "canonicalArabicWords": 2,
+      "finalSourceRowSha256": "69b06be0ce65bf6147fb4604f2ace6a06819e282ab4ec293a1f1e35d6513c621",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:45",
+      "canonicalArabicWords": 4,
+      "finalSourceRowSha256": "ea0f4f8409b009bfb2b0ee39743521e901eac304739bef2c90c37fdfe47ce20c",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:46",
+      "canonicalArabicWords": 2,
+      "finalSourceRowSha256": "20b03f432f0a9012bffbe3dc3c9e64816ebdfae0d6c6e2f02e6f678b265fd87f",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:47",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "a33da3ce9f9580b5f03530fe4ce979f5e1ce9febdc80e6285e78caaf46ef2807",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:48",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "663a9785d8012ddfbb68628c3586af4782bcd63fc1576d69220e38ac25478cdb",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:49",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "accb612c0f03a7c71c93d58ff883ac857bc5d0e3e6498746b018072fbf8710d2",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:50",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "2455227ba08930fd342df3be024eced4a413953730a6b45d585ad7d7e6ec0f9e",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:51",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "79ceee992d36dd673775fdb206ec11cccd2bbf014ddf9600aa34b8192aac2374",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:52",
+      "canonicalArabicWords": 3,
+      "finalSourceRowSha256": "a79f8314a3d00132b82efc0cbea4854a48854d0f92536c264f72704e394c646a",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:53",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "eecf0113057d469e9da21021d287243b16d1e2f776e3057a3c0a139e71976201",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:54",
+      "canonicalArabicWords": 4,
+      "finalSourceRowSha256": "872ad652d2552b8d5188ff5cd6c1c25ee8cbbd87f151d80de5bdcda68663b18b",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:55",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "72d1312b4101ce2abd2525079f1a3ea8cb281ea0374679e3ad0446e2f9f39dfa",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:56",
+      "canonicalArabicWords": 10,
+      "finalSourceRowSha256": "0bd4339bb66550bffaa3c0e93c7331e4b8736279e20f1532c17056957bfe6361",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:57",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "745aa8b9493d5db18ea1e0d08eb555b885725d7961e3d0741fd3829547f3c82e",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:58",
+      "canonicalArabicWords": 5,
+      "finalSourceRowSha256": "076e743d42bb044c8284bc02612314ab1fb796f4b513ace507460dd9f524ec08",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "44:59",
+      "canonicalArabicWords": 3,
+      "finalSourceRowSha256": "5fe1c9ea44b95ead4a938cf7dcb94e56f264ab878f78b6ac703d2a0aaf2fb7a0",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:1",
+      "canonicalArabicWords": 1,
+      "finalSourceRowSha256": "a6ba52eecf8bdb148f4893b7394b7e6f8c7e70c69ebe5aaa964e999bf4a88ee9",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:2",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "4ac69e4e4d8f6362a623df838a5b0e2ebd2f31d295fbf9eb2d45fedab5a45b47",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:3",
+      "canonicalArabicWords": 6,
+      "finalSourceRowSha256": "84995c6800547756b1f952450f92381dfd187d3e33be9e716b5563bd6c0395ff",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:4",
+      "canonicalArabicWords": 9,
+      "finalSourceRowSha256": "28d614ad7a465c101ba350c06ad28ec8859f9f6b9f68bd89e314b349e24cd668",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:5",
+      "canonicalArabicWords": 20,
+      "finalSourceRowSha256": "17132fa8154b8815418813e3cb144b5b2d6b8a0e4b5650580086efb095aeb63a",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:6",
+      "canonicalArabicWords": 12,
+      "finalSourceRowSha256": "0b9a007f599cc0b11662da38b19699454f1b8dd498d5d9605e936b2171bbe224",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:7",
+      "canonicalArabicWords": 4,
+      "finalSourceRowSha256": "10a0ab1f47f4e14d57272b6624dcce08a76b5bedc17e96e91a6e5c4af60401d8",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:8",
+      "canonicalArabicWords": 14,
+      "finalSourceRowSha256": "6e7642d29782c687d4dcbe97e7fd8440a635e22861ef72fc483170c9b0e3594d",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:9",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "685fe5aa4ca687f882ec8652cd03488700c97426529d842caeb05971c5019934",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:10",
+      "canonicalArabicWords": 19,
+      "finalSourceRowSha256": "cc88d01d418ff4a7943b098058d7a9ccac11faee66280c4bfcd8f9d4cbba7e88",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:11",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "eea527323fb9fd9c203cdb0e8cee5bf4cb72abd73e4b1f4287a1ff5c63a8299b",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:12",
+      "canonicalArabicWords": 14,
+      "finalSourceRowSha256": "4417d3b6e761095dd8f15302b6d039ec9b15e118bef0540caa36f35f54e5cad4",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:13",
+      "canonicalArabicWords": 16,
+      "finalSourceRowSha256": "9b3fd21de5c7e2813e428bfdc6b8ab81ef50860d9273cd1e5fb05d20bf45e9e0",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:14",
+      "canonicalArabicWords": 14,
+      "finalSourceRowSha256": "50d1967549b18f34815f6458b7f98da3f8765a9ada6a371c4bb580356b77bd4d",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:15",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "67ececc9526f91eddedb7509bb2c4d44af04ef97fab06dac33454d18ef4b4458",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:16",
+      "canonicalArabicWords": 13,
+      "finalSourceRowSha256": "8399303e4171a9ccdf750df2bd1a99117eae9f01c71e026537ee5ddaf47af7b9",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:17",
+      "canonicalArabicWords": 24,
+      "finalSourceRowSha256": "27bf02975eb1d7e3fd06031689d99d90f00d1e3d5dcfaf586f34e7cec6072371",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:18",
+      "canonicalArabicWords": 13,
+      "finalSourceRowSha256": "0da7d21a95cfad2e468abfbacb95dc2744d15a02d7c47ff0bf15c4109867955e",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:19",
+      "canonicalArabicWords": 15,
+      "finalSourceRowSha256": "6697dedeead7a44ae9707e5b4c222f33faf9f0d9133484bb9bcbca24bcc17f7d",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:20",
+      "canonicalArabicWords": 7,
+      "finalSourceRowSha256": "da74e083df7f3fbe88cc9260f18cb9b4fbfdd551590d45e2ac2619fa1b623c56",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:21",
+      "canonicalArabicWords": 17,
+      "finalSourceRowSha256": "e1d2af5238937eb1e63e21c73486b47c42804036dc7274ae8a20960256bf8116",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:22",
+      "canonicalArabicWords": 13,
+      "finalSourceRowSha256": "7255354b949ea850530382c30b2cef96f9dae6c4aed23fb567ffb6aa45d21f9e",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": true,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:23",
+      "canonicalArabicWords": 24,
+      "finalSourceRowSha256": "2c66ca2b4a6eb778843411ba09b339f6fbb70828299d7dabaad99213959a217c",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:24",
+      "canonicalArabicWords": 21,
+      "finalSourceRowSha256": "0ad212768dd8f6db2213159e912f8d7b392b2adc56439c2e2915be21d9b95716",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:25",
+      "canonicalArabicWords": 16,
+      "finalSourceRowSha256": "efe7d408c3de29a7faba23119b02e20b85b0cea67c465c7025ef848db838dfe8",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:26",
+      "canonicalArabicWords": 18,
+      "finalSourceRowSha256": "2e64731a7adfd06057851d59d8a84afe05457cad6782542e084a47728a7fa6c7",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:27",
+      "canonicalArabicWords": 10,
+      "finalSourceRowSha256": "ea112153ae13fcff01da53888c37224408d8a6b1733182fd320cd66f9f663b71",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:28",
+      "canonicalArabicWords": 14,
+      "finalSourceRowSha256": "eead6a292e021a09d5aacbceb49ad529e4e8de7c14e31c784774d3b95cee7939",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:29",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "947bbbc8057ac1f30af4e6e0cf29b4a7cf8e15c245b7da0c4cf0fff82b285b01",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:30",
+      "canonicalArabicWords": 13,
+      "finalSourceRowSha256": "c1599b81fa16871922f53c23a0085403c83c32ed09337a964f25ebc6cddd4396",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:31",
+      "canonicalArabicWords": 12,
+      "finalSourceRowSha256": "eac1a74b2066b2b64744371594c5b1b1de14fb9c95ad14743393a23ba8b687da",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:32",
+      "canonicalArabicWords": 22,
+      "finalSourceRowSha256": "1f8633206abbd41714ab769e525b974c61c7176efed637af73a4c6a8a30d4b96",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:33",
+      "canonicalArabicWords": 11,
+      "finalSourceRowSha256": "90aefb94e3b256231f63e711ddf5922bc9dfb22ce9b0963d9ff1c4de98b72e81",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:34",
+      "canonicalArabicWords": 14,
+      "finalSourceRowSha256": "7f7065cf281a5a121f9f0c253a3971b3f8958bf22e7481f7e5391986760f8c72",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:35",
+      "canonicalArabicWords": 16,
+      "finalSourceRowSha256": "f27f38d3eb99519e538a516c1ed246a03b8fae907b08da2f127e4d8b427422a0",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:36",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "5ef2766ab7e08455eb5ff934bbcd334d4c6f1a4fcf32caaab386f0c46d008a28",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    },
+    {
+      "ref": "45:37",
+      "canonicalArabicWords": 8,
+      "finalSourceRowSha256": "aac676e043c9e6a4da821a1187a336294b0a81ea4121863eba15e6c3da5aec11",
+      "primaryTwoReadingRecord": "dukhan-jathiyah-review.json",
+      "mainHindiChanged": false,
+      "rootReadArabicMainHindiAndOwners": true
+    }
+  ]
+}

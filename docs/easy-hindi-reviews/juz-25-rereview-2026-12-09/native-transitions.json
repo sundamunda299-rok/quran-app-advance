@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "baselineCommit": "78d1f837bf302a1491d2b22427d06a97987ff960",
+  "file": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+  "preservedExistingTestMethods": 217,
+  "addedMethods": [
+    "juzTwentyFiveFreshLiteralTargetsAtBothWidths",
+    "juzTwentyFiveFreshReverseTargetsAtBothWidthsAndLayouts",
+    "juzTwentyFiveFreshWordMeaningsAtBothWidths"
+  ],
+  "existingExpectationChange": {
+    "description": "Exact total of local Hindi lexical targets after thirteen paragraph repairs.",
+    "beforeBody": 5684,
+    "afterBody": 5690,
+    "unchangedOpening": 48,
+    "beforeTotal": 5732,
+    "afterTotal": 5738,
+    "perAyahDeltas": [
+      {
+        "ref": "41:47",
+        "before": 53,
+        "after": 54,
+        "difference": 1
+      },
+      {
+        "ref": "43:43",
+        "before": 19,
+        "after": 20,
+        "difference": 1
+      },
+      {
+        "ref": "43:52",
+        "before": 18,
+        "after": 20,
+        "difference": 2
+      },
+      {
+        "ref": "43:65",
+        "before": 22,
+        "after": 24,
+        "difference": 2
+      },
+      {
+        "ref": "43:79",
+        "before": 16,
+        "after": 17,
+        "difference": 1
+      },
+      {
+        "ref": "44:20",
+        "before": 21,
+        "after": 18,
+        "difference": -3
+      },
+      {
+        "ref": "44:24",
+        "before": 14,
+        "after": 16,
+        "difference": 2
+      }
+    ]
+  },
+  "existingMethodBodiesChanged": [],
+  "productionJavaChanged": false,
+  "existingHelperStrengthening": {
+    "method": "verifyReviewedReverseTargets",
+    "scope": "41:47–54 and42:1–45:37",
+    "change": "Require the independent reverse tap/hold check to assert the visible Arabic underline and a singleton details.words card in addition to exact callback and selectedWord."
+  }
+}

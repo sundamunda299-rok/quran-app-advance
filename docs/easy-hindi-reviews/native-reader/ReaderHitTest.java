@@ -4032,6 +4032,19 @@ public class ReaderHitTest {
         verifyReviewedWordMeanings("juz-25-deep-review-2026-12-08", 25, 25, "base-cases.json");
     }
 
+    @Test public void juzTwentyFiveFreshLiteralTargetsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-25-rereview-2026-12-09", 25, 25);
+    }
+
+    @Test public void juzTwentyFiveFreshReverseTargetsAtBothWidthsAndLayouts() throws Exception {
+        verifyReviewedReverseTargets("juz-25-rereview-2026-12-09", 25, 25);
+    }
+
+    @Test public void juzTwentyFiveFreshWordMeaningsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-25-rereview-2026-12-09", 25, 25);
+        verifyReviewedWordMeanings("juz-25-rereview-2026-12-09", 25, 25, "base-cases.json");
+    }
+
     @Test public void juzTwentyFiveContinuationsAndClauseNotesAtBothWidths() throws Exception {
         verifyContinuedHindiOpensArabic(42, 53, "Q:42:52:W:25", "रास्ते की ओर", "की", "ओर");
         verifyContinuedHindiOpensArabic(45, 5, "Q:45:4:W:1", "आने-जाने में", "में");
@@ -4696,6 +4709,7 @@ public class ReaderHitTest {
                         // fixture, never from span ownership or an Arabic-forward selection.
                         checks += verifyExplicitReverseTouches(linked, words, oracle,
                                 width, expanded, hold, selection, firstJuz == 18 && lastJuz == 18
+                                        || (surah == 41 && number >= 47 || surah >= 42 && surah <= 45)
                                         || (surah > 51 || surah == 51 && number >= 31) && surah < 58
                                         || surah >= 67 && surah <= 77);
                     }
@@ -5719,8 +5733,10 @@ public class ReaderHitTest {
                 firstSurah == 29 ? 5452 : 5494, hindiTouches);
         // Four continued fragments (five Hindi runs) navigate to their real
         // prior-ayah words in the separate continuation gesture test above.
-        if (twentyFifthJuzOnly) assertEquals("5,684 local body runs and four openings in Para 25",
-                5732, hindiTouches);
+        // The 2026-12-09 rereading adds six lexical runs overall through
+        // thirteen reviewed paragraph repairs; all 48 opening runs remain.
+        if (twentyFifthJuzOnly) assertEquals("5,690 local body runs and four openings in Para 25",
+                5738, hindiTouches);
         // Fresh Para 27 review: 5,671 local body runs plus six twelve-run
         // openings. Fifteen continued and six neutral lexical runs have their
         // own independent exact callback/no-op gesture checks above.

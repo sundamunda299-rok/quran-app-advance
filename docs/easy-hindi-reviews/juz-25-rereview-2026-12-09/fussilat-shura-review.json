@@ -1,0 +1,1403 @@
+{
+  "schema": 1,
+  "reviewer": "audit_fussilat_shura",
+  "reviewType": "FRESH_AI_ARABIC_HINDI_AND_BIDIRECTIONAL_ALIGNMENT_REVIEW",
+  "date": "2026-12-09",
+  "baseCommit": "78d1f837bf302a1491d2b22427d06a97987ff960",
+  "scope": [
+    "41:47–54",
+    "42:1–53"
+  ],
+  "method": {
+    "firstPass": "Every canonical Arabic body token, existing base/context card, complete Hindi paragraph, teacher summary, every source clause note and Hindi mapping read. Ambiguities compared with archived translations; 42:14 checked against primary corpus and tafsir references.",
+    "secondPass": "Every final Arabic body token and base/context meaning reread against the full Hindi paragraph; every Hindi target traced to its primary/shared/continued Arabic owner. All changed notes reread after edits.",
+    "simulation": "Editorial traversal of both directions; native width-dependent execution belongs to the root verification, not this ledger.",
+    "claimedHumanScholarReview": false,
+    "claimedPhysicalDeviceExecution": false
+  },
+  "totals": {
+    "ayahs": 61,
+    "arabicBodyWords": 1004,
+    "changedRows": 19,
+    "changedMainParagraphs": 3,
+    "changedWordCards": 30,
+    "unresolvedFindings": 0
+  },
+  "sourceFiles": {
+    "source-vault/easy-hindi/surah-041.json": {
+      "sha256": "6665d323271a8e8fa1f718bb690eeb91f94088e47883ae765cf191891a91f7f6",
+      "unchangedOutsideScope": true
+    },
+    "source-vault/easy-hindi/surah-042.json": {
+      "sha256": "7c3a2148d8bf110a971dbca5a06904b49dc0202cba379c481570f9217cbec5b4",
+      "unchangedOutsideScope": true
+    }
+  },
+  "references": [
+    {
+      "path": "source-vault/tanzil/quran-uthmani.txt",
+      "use": "Canonical Arabic word identities and body text"
+    },
+    {
+      "path": "source-vault/translations/english_saheeh.json",
+      "use": "Full passage comparison for all assigned ayahs"
+    },
+    {
+      "path": "source-vault/translations/hindi_omari.json",
+      "use": "Hindi comparison, especially retained 42:14 interpretation and 41:47–54"
+    },
+    {
+      "path": "source-vault/translations/english_rwwad.json",
+      "use": "42:14 rivalry and delayed-decision comparison"
+    },
+    {
+      "path": "source-vault/translations/urdu_junagarhi.json",
+      "use": "42:14 context and variant interpretation comparison"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=%2842%3A14%3A9%29",
+      "use": "42:14 بغيا noun and rivalry sense; supports clear card wording without changing existing prose interpretation"
+    },
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/saadi/sura42-aya14.html",
+      "use": "42:14 hostility, envy and rivalry context"
+    }
+  ],
+  "manualSelectionExpectations": [
+    {
+      "ref": "41:47",
+      "word": 5,
+      "hindiFragments": [
+        "और",
+        "न"
+      ],
+      "reason": "first conjoined negative"
+    },
+    {
+      "ref": "41:47",
+      "word": 6,
+      "hindiFragments": [
+        "निकलता है"
+      ],
+      "reason": "emergence verb"
+    },
+    {
+      "ref": "41:47",
+      "word": 11,
+      "hindiFragments": [
+        "न"
+      ],
+      "reason": "second conjoined negative"
+    },
+    {
+      "ref": "41:47",
+      "word": 12,
+      "hindiFragments": [
+        "गर्भवती होती है"
+      ],
+      "reason": "conceiving verb"
+    },
+    {
+      "ref": "41:47",
+      "word": 17,
+      "hindiFragments": [
+        "के बिना"
+      ],
+      "baseMeaning": "सिवा",
+      "reason": "negative plus except-with expressed as without plus negative"
+    },
+    {
+      "ref": "41:47",
+      "word": 18,
+      "hindiFragments": [
+        "उसके इल्म"
+      ],
+      "baseMeaning": "उसके इल्म से",
+      "reason": "knowledge and possessive within the exception"
+    },
+    {
+      "ref": "41:51",
+      "word": 2,
+      "hindiFragments": [
+        "हम",
+        "मेहरबानी करते हैं"
+      ],
+      "baseMeaning": "हमने नेमत दी",
+      "reason": "bestowing favor in habitual conditional context"
+    },
+    {
+      "ref": "42:13",
+      "word": 9,
+      "hindiFragments": [
+        "और जिसे"
+      ],
+      "reason": "conjoined relative object"
+    },
+    {
+      "ref": "42:13",
+      "word": 10,
+      "hindiFragments": [
+        "हमने",
+        "वह्य किया"
+      ],
+      "reason": "first-person-plural revelation verb excludes intervening addressee"
+    },
+    {
+      "ref": "42:13",
+      "word": 11,
+      "hindiFragments": [
+        "तुम्हारी ओर"
+      ],
+      "reason": "addressee relation remains separate"
+    },
+    {
+      "ref": "42:7",
+      "word": 9,
+      "hindiFragments": [
+        "और",
+        "के लोगों को"
+      ],
+      "baseMeaning": "और जो लोग",
+      "reason": "relative people excludes W10 surroundings"
+    },
+    {
+      "ref": "42:15",
+      "word": 11,
+      "hindiFragments": [
+        "जो",
+        "उस पर"
+      ],
+      "baseMeaning": "उस पर जो",
+      "reason": "preposition with relative separated in Hindi"
+    },
+    {
+      "ref": "42:30",
+      "word": 5,
+      "hindiFragments": [
+        "वह",
+        "की वजह से है"
+      ],
+      "baseMeaning": "तो उसकी वजह से जो",
+      "reason": "causal relative relation excludes deeds and hands"
+    },
+    {
+      "ref": "42:53",
+      "hindiFragment": "की ओर",
+      "continuedFrom": "Q:42:52:W:25",
+      "reason": "no local Arabic preposition exists for the continued relation"
+    }
+  ],
+  "changedRefs": [
+    "41:47",
+    "41:48",
+    "41:51",
+    "41:54",
+    "42:7",
+    "42:13",
+    "42:14",
+    "42:15",
+    "42:18",
+    "42:22",
+    "42:25",
+    "42:26",
+    "42:30",
+    "42:35",
+    "42:36",
+    "42:38",
+    "42:42",
+    "42:45",
+    "42:51"
+  ],
+  "rows": [
+    {
+      "ref": "41:47",
+      "arabicWordCount": 28,
+      "sourceRowSha256": "df94862e6e05e9546b09064c2030c33fc8165581526f27bc33594b4b8c2778a3",
+      "expandedRowSha256": "80e5caf2f11132556cd40ea8141dc6bac02800b52aefbf9eb7da3896653b5706",
+      "firstPassSemanticDecision": "The knowledge of the Hour belongs solely to Allah; fruit emergence, pregnancy and birth are all within that knowledge. The future dialogue denies witnesses to alleged partners. The old trailing exception was grammatically stiff Hindi.",
+      "secondPassBidirectionalDecision": "Moved the knowledge/exception phrase before all three negatives. W17 selects के बिना, W18 उसके इल्म; W5 owns और and the first न, W11 the second न, W15 और न. Fruit, female and witness universal मिन remain separate from their nouns.",
+      "mainParagraphChanged": true,
+      "wordCardsChanged": [
+        {
+          "word": 5,
+          "arabic": "وَمَا",
+          "changes": {
+            "contextMeaning": {
+              "before": "और नहीं",
+              "after": "और न"
+            },
+            "teacherNote": {
+              "before": "यहाँ इस शब्द का मतलब है: और नहीं।",
+              "after": "व मा यहाँ नकार है। आगे की दोनों बातों के साथ हिंदी में न कोई फल, न कोई मादा का क्रम बनता है।"
+            }
+          }
+        },
+        {
+          "word": 6,
+          "arabic": "تَخْرُجُ",
+          "changes": {
+            "baseMeaning": {
+              "before": "निकलता",
+              "after": "निकलना"
+            },
+            "contextMeaning": {
+              "before": "निकलता",
+              "after": "निकलता है"
+            },
+            "teacherNote": {
+              "before": "यहाँ इस शब्द का मतलब है: निकलता।",
+              "after": "यहाँ इस शब्द का मतलब है: निकलता है।"
+            }
+          }
+        },
+        {
+          "word": 11,
+          "arabic": "وَمَا",
+          "changes": {
+            "contextMeaning": {
+              "before": "और नहीं",
+              "after": "न"
+            },
+            "teacherNote": {
+              "before": "यहाँ इस शब्द का मतलब है: और नहीं।",
+              "after": "यह व मा मादा के गर्भवती होने का दूसरा नकार जोड़ता है। हिंदी में न ... न वाला क्रम दोनों बातों को जोड़ता है।"
+            }
+          }
+        },
+        {
+          "word": 12,
+          "arabic": "تَحْمِلُ",
+          "changes": {
+            "baseMeaning": {
+              "before": "गर्भवती होती",
+              "after": "गर्भवती होना"
+            },
+            "contextMeaning": {
+              "before": "गर्भवती होती",
+              "after": "गर्भवती होती है"
+            },
+            "teacherNote": {
+              "before": "यहाँ इस शब्द का मतलब है: गर्भवती होती।",
+              "after": "यहाँ इस शब्द का मतलब है: गर्भवती होती है।"
+            }
+          }
+        },
+        {
+          "word": 17,
+          "arabic": "إِلَّا",
+          "changes": {
+            "contextMeaning": {
+              "before": "सिवा",
+              "after": "के बिना"
+            },
+            "teacherNote": {
+              "before": "यह अपवाद बताता है। नहीं के साथ मिलकर हिंदी में सिर्फ़ या ही भी बनता है।",
+              "after": "अरबी के नहीं ... सिवा उसके इल्म से का वही भाव हिंदी में उसके इल्म के बिना न ... से दिया गया है। यह अपवाद फल निकलने, गर्भ ठहरने और बच्चा जनने, तीनों पर लागू है।"
+            }
+          }
+        },
+        {
+          "word": 18,
+          "arabic": "بِعِلْمِهِۦ",
+          "changes": {
+            "contextMeaning": {
+              "before": "उसके इल्म से",
+              "after": "उसके इल्म"
+            },
+            "teacherNote": {
+              "before": "यहाँ इस शब्द का मतलब है: उसके इल्म से।",
+              "after": "बि-इल्मिहि का मूल अर्थ उसके इल्म से या उसकी जानकारी में है। नकार और इल्ला के साथ हिंदी में उसके इल्म के बिना न ... कहा गया है; बिना वाला अपवाद इल्ला से जुड़ा है।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "क़यामत की घड़ी का इल्म उसी के पास है। और कोई फल अपने खोलों से नहीं निकलता, और कोई मादा गर्भवती नहीं होती और न बच्चा जनती है, सिवा उसके इल्म से। और जिस दिन वह उन्हें पुकारेगा, “मेरे साझीदार कहाँ हैं?” वे कहेंगे, “हमने तुझे बता दिया, हममें कोई गवाह नहीं है।”",
+      "afterMain": "क़यामत की घड़ी का इल्म उसी के पास है। और उसके इल्म के बिना न कोई फल अपने खोलों से निकलता है, न कोई मादा गर्भवती होती है और न बच्चा जनती है। और जिस दिन वह उन्हें पुकारेगा, “मेरे साझीदार कहाँ हैं?” वे कहेंगे, “हमने तुझे बता दिया, हममें कोई गवाह नहीं है।”"
+    },
+    {
+      "ref": "41:48",
+      "arabicWordCount": 12,
+      "sourceRowSha256": "ecefaadd8f2973bb0c6b0ceb1bb1b3a3691bad9b0fc3b58942b69e4321555218",
+      "expandedRowSha256": "f8cc00399cc82a89201f161e08b0b8a3efd12ede9154201ecd61dedec288f7c3",
+      "firstPassSemanticDecision": "The vanished objects of invocation are distinct from the people who used to invoke them. ظنوا here is becoming certain, not mere suspicion; محيص is an escape.",
+      "secondPassBidirectionalDecision": "W3 owns जिन्हें and the later वे for the invoked objects; W4 owns वे and थे for the invokers. Added an ellipsis and explicit referent note. The combined मिन-क़ब्लु meaning shares only पहले, with W7 its reverse owner.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 3,
+          "arabic": "مَّا",
+          "changes": {
+            "contextMeaning": {
+              "before": "जिन्हें वे",
+              "after": "जिन्हें … वे"
+            },
+            "teacherNote": {
+              "before": "यह मा संबंध जोड़ता है: जो। आगे की बात उस व्यक्ति, चीज़ या काम की पहचान करती है।",
+              "after": "जिन्हें और बाद का वे उन चीज़ों या हस्तियों को बताता है जिन्हें ये लोग पुकारते थे। पुकारने वालों का वे अलग कानू से जुड़ा है।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "जिन्हें पहले वे पुकारते थे, वे उनसे गायब हो जाएँगे। वे समझ लेंगे कि उनके लिए कोई बच निकलने की जगह नहीं है।",
+      "afterMain": "जिन्हें पहले वे पुकारते थे, वे उनसे गायब हो जाएँगे। वे समझ लेंगे कि उनके लिए कोई बच निकलने की जगह नहीं है।"
+    },
+    {
+      "ref": "41:49",
+      "arabicWordCount": 11,
+      "sourceRowSha256": "c2c2c557e11f2d79f4096f57227a02b4fc1122dd6a9dba73d2c90d895b117852",
+      "expandedRowSha256": "6cbf1432c860a2ff05d7901096e64a1e6ba11ed9e62e511fb893033c9d24d67d",
+      "firstPassSemanticDecision": "The contrast is continuing to ask for good, then becoming deeply despairing when adversity arrives. Both intensive despair descriptions are retained.",
+      "secondPassBidirectionalDecision": "नहीं remains only W1, अगर W7. The last हो जाता है is shared by the two despair descriptions, while मायूस and उम्मीद खो देने वाला stay separate.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "41:50",
+      "arabicWordCount": 32,
+      "sourceRowSha256": "0580c16c6f2c094cd55296d20fc3fb80e4a1cd2f72639117ee234fda78002161",
+      "expandedRowSha256": "935cb83e52554f68e90329876f3de40019359daaa3bdee286bcf643801073264",
+      "firstPassSemanticDecision": "Receiving mercy after affliction, claiming entitlement, doubting the Hour, and assuming future good from the Lord are the quoted person’s assertions. The final threat is separate divine speech.",
+      "secondPassBidirectionalDecision": "W2 owns the taste/experience verb and its subject/object; W3 owns रहमत का. Past-time components मिन/बअ्द are separate. W27 owns कि and क्या, W28 उन्होंने and किया; severe punishment adjective W32 does not absorb the noun.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "41:51",
+      "arabicWordCount": 13,
+      "sourceRowSha256": "73b7da1f3e097278d2ab2465d30f8a1be364937d675feedc10bd1684bf4a2415",
+      "expandedRowSha256": "9bf00533121e8de1a8cdf5e4f4b2993e15413fba359dfd94a85fd1e206603ebb",
+      "firstPassSemanticDecision": "The verse contrasts turning away after receiving favor with prolonged supplication under hardship. Replaced the unnatural collocation नेमत करते with मेहरबानी करते while retaining the literal bestow-favor meaning in the card.",
+      "secondPassBidirectionalDecision": "Only W2’s Hindi fragment changed; हम and मेहरबानी करते हैं are its two spans. The idiom of turning aside still shares only किनारा between W6/W7; long supplication adjective W13 remains distinct from दुआएँ W12.",
+      "mainParagraphChanged": true,
+      "wordCardsChanged": [
+        {
+          "word": 2,
+          "arabic": "أَنْعَمْنَا",
+          "changes": {
+            "baseMeaning": {
+              "before": "हम नेमत करते हैं",
+              "after": "हमने नेमत दी"
+            },
+            "contextMeaning": {
+              "before": "हम नेमत करते हैं",
+              "after": "हम मेहरबानी करते हैं"
+            },
+            "teacherNote": {
+              "before": "यहाँ इस शब्द का मतलब है: हम नेमत करते हैं।",
+              "after": "अनअमना नेमत देने या मेहरबानी करने की क्रिया है। जब के साथ यहाँ इंसान की बार-बार की जाने वाली प्रतिक्रिया बताई गई है।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "जब हम इंसान पर नेमत करते हैं, तो वह मुँह फेर लेता है और किनारा कर लेता है। जब तकलीफ़ उसे छूती है, तो लंबी-लंबी दुआएँ करने वाला हो जाता है।",
+      "afterMain": "जब हम इंसान पर मेहरबानी करते हैं, तो वह मुँह फेर लेता है और किनारा कर लेता है। जब तकलीफ़ उसे छूती है, तो लंबी-लंबी दुआएँ करने वाला हो जाता है।"
+    },
+    {
+      "ref": "41:52",
+      "arabicWordCount": 17,
+      "sourceRowSha256": "076fe431406d851b62a9365ef3dd9a059a51c069d3a8bc14445549107e5c32fa",
+      "expandedRowSha256": "8a04e7dc8b027f6478058573031af85980cd05af6274dd1c215a952ae2a0cbe0",
+      "firstPassSemanticDecision": "The question asks who could be further astray if the Quran is from Allah and the hearers reject it. The deep opposition expression is a defensible idiom, not physical distance.",
+      "secondPassBidirectionalDecision": "मिन and इंद separately own से and की ओर. The relative and resumptive हुवा share only जो. कौन is W11, comparative ज़्यादा भटका हुआ W12, विरोध W16 and बहुत गहरे W17.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "41:53",
+      "arabicWordCount": 19,
+      "sourceRowSha256": "e49aa73250f008f3947b3da540dec35e8f448f8399208f23f48891a2844b8890",
+      "expandedRowSha256": "28e17f1c551756d55f48fe413fa32ef41f867e50e91aa20d8fa6c1cfb8756b0c",
+      "firstPassSemanticDecision": "Signs in the horizons and within people establish that the revelation is true; the final question affirms the Lord’s sufficient witness. No modern scientific claim is inserted.",
+      "secondPassBidirectionalDecision": "W5 owns और and भीतर, W6 उनके अपने. W14/W15 share तुम्हारा रब to represent the noun and its resumptive pronoun. W13’s sufficient-predicate text does not absorb the negative W12.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "41:54",
+      "arabicWordCount": 12,
+      "sourceRowSha256": "aef6f678585f89db12aa299940c7c8ef8f8d6a7a76efb2728ff7dbc1ac6bad28",
+      "expandedRowSha256": "68fa3ff8a09f80194f5f246914842eff43c15367e9a8549ace8a23bc742e61c7",
+      "firstPassSemanticDecision": "Doubt concerns meeting the Lord. The second statement says everything is encompassed in His knowledge and control, as the existing note explains.",
+      "secondPassBidirectionalDecision": "Added a local note for मिन W5 as the subject of doubt, rather than a generic origin/distance explanation. सुनो tokens W1/W8, pronouns W2/W9, हर/को W10 and चीज़ W11 remain distinct.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 5,
+          "arabic": "مِّن",
+          "changes": {
+            "teacherNote": {
+              "before": "यह शुरुआत, जगह या किसी समूह में से होने की बात जोड़ता है।",
+              "after": "मिन यहाँ शक का विषय जोड़ता है: अपने रब से मिलने के बारे में। इसका इस जगह दूर जाने वाला से अर्थ नहीं है।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "सुनो! वे अपने रब से मिलने के बारे में शक में हैं। सुनो! वह हर चीज़ को घेरे हुए है।",
+      "afterMain": "सुनो! वे अपने रब से मिलने के बारे में शक में हैं। सुनो! वह हर चीज़ को घेरे हुए है।"
+    },
+    {
+      "ref": "42:1",
+      "arabicWordCount": 1,
+      "sourceRowSha256": "848a6561f99077c96b3ac2361ab3f8ed9857484e11aed0c427e9c5f0f1587256",
+      "expandedRowSha256": "aa361aac08f64c8f4aef72546ea176df6874fb384068d1eb21021a22d75224a6",
+      "firstPassSemanticDecision": "حم is retained as separately read opening letters; no speculative lexical translation is supplied.",
+      "secondPassBidirectionalDecision": "One canonical body token corresponds to हा, मीम।; its entire Hindi reading remains one exact target.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:2",
+      "arabicWordCount": 1,
+      "sourceRowSha256": "9bda9ee33fd0f68addb06044b9f2777e426da216257b808fb67c0fae5ba54ca0",
+      "expandedRowSha256": "24c491ac1a7a89564d95eacc49637d6df140fc1dd6e4b160ad5d27689f9ff6e8",
+      "firstPassSemanticDecision": "عسق is likewise the reading of separate opening letters, without invented meaning.",
+      "secondPassBidirectionalDecision": "One canonical token corresponds to ऐन, सीन, क़ाफ़। and keeps that exact reverse target.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:3",
+      "arabicWordCount": 10,
+      "sourceRowSha256": "7a700b6201c388c86d5790ace3e68e539a166b47cb0c309a81656c8ef0b5ea13",
+      "expandedRowSha256": "49c80624aa3b8e45a2b5e0f1812f8a80415020ba14052c49877edcdf84be53d4",
+      "firstPassSemanticDecision": "Revelation to the Prophet and earlier recipients is attributed to Allah, mighty and wise; the existing note identifies the earlier recipients as prophets.",
+      "secondPassBidirectionalDecision": "तुम and पहले belong to क़ब्लिक, से to मिन. The two pieces of और … की ओर belong to W4; divine name and the two qualities remain separate.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:4",
+      "arabicWordCount": 10,
+      "sourceRowSha256": "2f04d5168674e93a254add12dc0c8756bba612362a5da3176dc355516e9063c2",
+      "expandedRowSha256": "6c0fdf091a31b6e2661e5f4cb041b4251db90ced2b8e45faef9debc6ca9d89e9",
+      "firstPassSemanticDecision": "Everything in heavens and earth belongs to Him, followed by His exalted greatness.",
+      "secondPassBidirectionalDecision": "The two location prepositions and the two relative expressions remain distinct despite parallel Hindi order; final ownership is W1 and both divine qualities keep individual targets.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:5",
+      "arabicWordCount": 19,
+      "sourceRowSha256": "3206060bf5486bcfc3a3c3f1e5563486b00007fcc7345fa7eb4f4bf365449789",
+      "expandedRowSha256": "eebdb44f4b105d7301c8b0c53816bd548499e06cd9b8e1933ec227b03ba74c1d",
+      "firstPassSemanticDecision": "Heavens almost split above; angels praise and seek forgiveness for those on earth; Allah is forgiving and merciful. Existing scope is retained.",
+      "secondPassBidirectionalDecision": "ऊपर is W5 and से W4. The praise phrase, Lord-possessive, forgiveness verb, residents and earth remain separate. W17 supplies the identifying emphasis ही rather than absorbing either divine quality.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:6",
+      "arabicWordCount": 12,
+      "sourceRowSha256": "aeabcbc27e659f879c94f38bf8034d4d415d790f99c997d9d1bf6645101b0208",
+      "expandedRowSha256": "ae9da6c0f955045c55e3a097e4e1d0b0da5a05fb40fb1393158bcb830a2c96b4",
+      "firstPassSemanticDecision": "Allah watches those who choose other protectors; the messenger is not their manager.",
+      "secondPassBidirectionalDecision": "मिन-दूनिहि is split into के versus उस/सिवा; no whole-phrase Arabic group. In the second clause तुम, उनके, ज़िम्मेदार and नहीं हो keep their respective owners.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:7",
+      "arabicWordCount": 22,
+      "sourceRowSha256": "97b36a08d9a9d87229c20fa7ea42525de98c029d2069e0fe14a331b76ac9ba30",
+      "expandedRowSha256": "4014ada47db156f50cbf0bcfb6fd2b7ddbb75d61b3f88f256f7e048139b782b7",
+      "firstPassSemanticDecision": "Arabic revelation warns Mecca and its surroundings of the gathering day, then distinguishes the two final groups. The compound city-name explanation is retained.",
+      "secondPassBidirectionalDecision": "Replaced the malformed card base और के लोगों को with और जो लोग and natural context और उन लोगों को. W9 still owns only और and के लोगों को; उसके आसपास is W10. मक्का alone is narrowly shared by उम्म/क़ुरा.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 9,
+          "arabic": "وَمَنْ",
+          "changes": {
+            "baseMeaning": {
+              "before": "और के लोगों को",
+              "after": "और जो लोग"
+            },
+            "contextMeaning": {
+              "before": "और के लोगों को",
+              "after": "और उन लोगों को"
+            },
+            "teacherNote": {
+              "before": "यहाँ इस शब्द का मतलब है: और के लोगों को।",
+              "after": "व मन यहाँ मक्का के आसपास के लोगों को जोड़ता है। हिंदी में इसके दो हिस्से हैं: “और” और “के लोगों को”। हौलहा का अलग अर्थ उसके आसपास है।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "और इसी तरह हमने तुम्हारी ओर अरबी क़ुरआन वह्य किया, ताकि तुम मक्का के लोगों को और उसके आसपास के लोगों को ख़बरदार करो, और जमा होने के दिन से ख़बरदार करो, जिसमें कोई शक नहीं। एक दल जन्नत में होगा और एक दल भड़कती आग में।",
+      "afterMain": "और इसी तरह हमने तुम्हारी ओर अरबी क़ुरआन वह्य किया, ताकि तुम मक्का के लोगों को और उसके आसपास के लोगों को ख़बरदार करो, और जमा होने के दिन से ख़बरदार करो, जिसमें कोई शक नहीं। एक दल जन्नत में होगा और एक दल भड़कती आग में।"
+    },
+    {
+      "ref": "42:8",
+      "arabicWordCount": 19,
+      "sourceRowSha256": "e80c88e3836c95b273dd3e4ca1b96cbac207d9c5b86fb255aaf9889c3dbcb5d6",
+      "expandedRowSha256": "7e9eba76525f85dc25bc73fe32465ce6e011fa115cd41432c6a267053540c554",
+      "firstPassSemanticDecision": "A single community could have been made by divine will; admission to mercy is followed by absence of protectors for wrongdoers.",
+      "secondPassBidirectionalDecision": "The relative whom, will, admission and mercy spans remain separate. The repeated pronoun in लहुम shares only ज़ालिमों, while का is owned by W15 and कोई by W16.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:9",
+      "arabicWordCount": 16,
+      "sourceRowSha256": "10f9e0eb9bb08135780c9321eeb6366804c94e2872615dd1753c3cf4fddc1570",
+      "expandedRowSha256": "e09bb6312601546318367f9da273cd224ffdab94e1321a64ed1d6339afc2e3af",
+      "firstPassSemanticDecision": "The rhetorical question contrasts chosen protectors with Allah as true protector, giver of life and possessor of power.",
+      "secondPassBidirectionalDecision": "The first min/dun compound keeps के separate. रखवाला W8 does not join अल्लाह W6 or ही है W7; resurrection verb and dead recipients remain distinct.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:10",
+      "arabicWordCount": 15,
+      "sourceRowSha256": "877d6616e5d6ddc2304407cfc65a46ef8579aa3e156aa509555f37a0f1b41e6b",
+      "expandedRowSha256": "e386c5d46eaef5b0e995586e052cc03830e97bf8dd03883e5b053a83b395c500",
+      "firstPassSemanticDecision": "All disputed matters are referred to Allah; the speaker then declares reliance and turning back to Him.",
+      "secondPassBidirectionalDecision": "जिस/भी/बात/में each has its precise relative, universal, noun or locative owner. The two references to Allah are separate occurrences; trust and returning are separate verbs.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:11",
+      "arabicWordCount": 19,
+      "sourceRowSha256": "0e3d1a05065173198d776cd95a87ba36622cd4164e205b9e264fde9a6ae777cd",
+      "expandedRowSha256": "9848bd3d1d2e5048ffd71090381f62129859fcfbafd8cd39e3608ce3fce435d4",
+      "firstPassSemanticDecision": "Creation, human mates, animal pairs and multiplication are followed by divine incomparability and hearing/seeing. The reproductive sense of يذرؤكم is clear.",
+      "secondPassBidirectionalDecision": "The two أزواجا occurrences have separate targets. Population increase W12 does not absorb the explanatory therein W13. The final negative, likeness and anything are independently linked.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:12",
+      "arabicWordCount": 13,
+      "sourceRowSha256": "aadf6f7f1408855011fa6d87255e31738fa94f3dd1cd4cc05883872ffd01cae2",
+      "expandedRowSha256": "8f721c79c91f66548a5d7cf75eb22c476f722536f18146dfc29bd287dbd9f5c0",
+      "firstPassSemanticDecision": "Keys denote authority over the treasures; provision can be expanded or restricted, and all is known. The restriction sense of يقدر is retained.",
+      "secondPassBidirectionalDecision": "Key noun, ownership, expanding and restricting are separate. In the final sentence W11 owns हर and को, W12 owns चीज़; no neighboring noun is selected for either relation.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:13",
+      "arabicWordCount": 38,
+      "sourceRowSha256": "d396711b8b9e4ea80e5ae94438ddcea1f8255fa1426db5ea33be69cdf92d6f94",
+      "expandedRowSha256": "f71e1baf28b2ae279ba55c8294eabf2e090932510a69c91b43a71f640579fd5b",
+      "firstPassSemanticDecision": "One religion is enjoined on the named prophets, with establishment and avoiding division. Simplified the awkward relative/revelation wording while preserving the alternation from He to We.",
+      "secondPassBidirectionalDecision": "W9 now gives और जिसे; W10 gives हमने and वह्य किया around W11 तुम्हारी ओर. The three prophets share only final को. Added explicit discontinuity to W27 जिस बात … वह and W37 जो … उसे, retaining exact targets.",
+      "mainParagraphChanged": true,
+      "wordCardsChanged": [
+        {
+          "word": 9,
+          "arabic": "وَٱلَّذِىٓ",
+          "changes": {
+            "baseMeaning": {
+              "before": "और जिसकी",
+              "after": "और जो"
+            },
+            "contextMeaning": {
+              "before": "और जिसकी",
+              "after": "और जिसे"
+            },
+            "teacherNote": {
+              "before": "यहाँ इस शब्द का मतलब है: और जिसकी।",
+              "after": "यह अल्लज़ी उस संदेश को जोड़ता है जिसे अल्लाह ने तुम्हारी ओर वह्य किया।"
+            }
+          }
+        },
+        {
+          "word": 10,
+          "arabic": "أَوْحَيْنَآ",
+          "changes": {
+            "baseMeaning": {
+              "before": "हमने वह्य की",
+              "after": "हमने वह्य किया"
+            },
+            "contextMeaning": {
+              "before": "हमने वह्य की",
+              "after": "हमने वह्य किया"
+            },
+            "teacherNote": {
+              "before": "यहाँ इस शब्द का मतलब है: हमने वह्य की।",
+              "after": "औहैना में वह्य भेजने की क्रिया और हमने, दोनों हैं। हिंदी में हमने और वह्य किया के बीच तुम्हारी ओर आता है; दोनों क्रिया-भाग इसी शब्द के हैं।"
+            }
+          }
+        },
+        {
+          "word": 27,
+          "arabic": "مَا",
+          "changes": {
+            "contextMeaning": {
+              "before": "जिस बात वह",
+              "after": "जिस बात … वह"
+            },
+            "teacherNote": {
+              "before": "यह मा संबंध जोड़ता है: जो। आगे की बात उस व्यक्ति, चीज़ या काम की पहचान करती है।",
+              "after": "यह मा दीन की उस बात को जोड़ता है जिसकी ओर रसूल बुलाते हैं। हिंदी के जिस बात और वह उसी बात की ओर हैं और इसी शब्द से जुड़े हैं।"
+            }
+          }
+        },
+        {
+          "word": 37,
+          "arabic": "مَن",
+          "changes": {
+            "contextMeaning": {
+              "before": "जो उसे",
+              "after": "जो … उसे"
+            },
+            "teacherNote": {
+              "before": "यहाँ मन किसी व्यक्ति से संबंध जोड़ता है। उसके बारे में आगे की बात पूरा अर्थ बताती है।",
+              "after": "यह मन उस व्यक्ति को बताता है जो अल्लाह की ओर लौटता है। हिंदी में जो और बाद का उसे उसी व्यक्ति की ओर हैं, जिसे अल्लाह राह दिखाता है।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "उसने तुम्हारे लिए दीन की वही बात तय की जिसका नूह को हुक्म दिया था, और जिसकी तुम्हारी ओर हमने वह्य की, और जिसका इब्राहीम, मूसा और ईसा को हमने हुक्म दिया था— कि दीन को क़ायम रखो और उसमें अलग-अलग न हो जाओ। जिस बात की ओर तुम उन्हें बुलाते हो, वह अल्लाह के साथ साझीदार ठहराने वालों पर भारी पड़ती है। अल्लाह जिसे चाहता है अपनी ओर चुन लेता है, और जो उसकी ओर लौटता है उसे अपनी ओर राह दिखाता है।",
+      "afterMain": "उसने तुम्हारे लिए दीन की वही बात तय की जिसका नूह को हुक्म दिया था, और जिसे हमने तुम्हारी ओर वह्य किया, और जिसका इब्राहीम, मूसा और ईसा को हमने हुक्म दिया था— कि दीन को क़ायम रखो और उसमें अलग-अलग न हो जाओ। जिस बात की ओर तुम उन्हें बुलाते हो, वह अल्लाह के साथ साझीदार ठहराने वालों पर भारी पड़ती है। अल्लाह जिसे चाहता है अपनी ओर चुन लेता है, और जो उसकी ओर लौटता है उसे अपनी ओर राह दिखाता है।"
+    },
+    {
+      "ref": "42:14",
+      "arabicWordCount": 30,
+      "sourceRowSha256": "63e1b84abb1ac527b53fb2bfcf91e74ba81a804d1cbde3fc149b9dfbf7836436",
+      "expandedRowSha256": "f859422c20c89fb15ddb5693e3a5bcd7fed238fe9ac0b400ae6c6805092ae556",
+      "firstPassSemanticDecision": "Division came after knowledge through hostile rivalry/obstinacy; delayed judgment and troubled later inheritors remain. Retained the existing ज़िद interpretation supported by Omari, while simplifying द्वेष to जलन in the base card and explaining its fuller sense.",
+      "secondPassBidirectionalDecision": "नकार plus exception share only ही; the nominalizing मा shares आ जाने with its verb. W22’s inherited-scripture referents are clearly जिन्हें … वे. Source/time prepositions remain separate from nouns.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 9,
+          "arabic": "بَغْيًۢا",
+          "changes": {
+            "baseMeaning": {
+              "before": "ज़्यादती या आपसी द्वेष",
+              "after": "ज़्यादती, जलन"
+            },
+            "teacherNote": {
+              "before": "बग़्यन यहाँ आपसी ईर्ष्या, दुश्मनी और अन्यायपूर्ण ज़िद का भाव रखता है; केवल जानकारी की कमी नहीं।",
+              "after": "बग़्यन यहाँ आपसी जलन, दुश्मनी और ज़िद में हद पार करने का भाव रखता है।"
+            }
+          }
+        },
+        {
+          "word": 22,
+          "arabic": "ٱلَّذِينَ",
+          "changes": {
+            "contextMeaning": {
+              "before": "जिन्हें वे",
+              "after": "जिन्हें … वे"
+            },
+            "teacherNote": {
+              "before": "यह बताता है कि किन लोगों की बात हो रही है। वाक्य में जो, जिन्होंने या जिन्हें बन सकता है।",
+              "after": "अल्लज़ीन उन लोगों को बताता है जिन्हें पहले वालों के बाद किताब मिली। हिंदी के जिन्हें और वे उन्हीं बाद के लोगों की ओर हैं।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "और वे इल्म आ जाने के बाद ही अलग-अलग हुए, आपस की ज़िद के कारण। और अगर तुम्हारे रब की ओर से एक तय समय तक की बात पहले से ठहर न गई होती, तो उनके बीच फ़ैसला कर दिया जाता। और बेशक जिन्हें उनके बाद किताब का वारिस बनाया गया, वे उसके बारे में उलझन में डालने वाले शक में हैं।",
+      "afterMain": "और वे इल्म आ जाने के बाद ही अलग-अलग हुए, आपस की ज़िद के कारण। और अगर तुम्हारे रब की ओर से एक तय समय तक की बात पहले से ठहर न गई होती, तो उनके बीच फ़ैसला कर दिया जाता। और बेशक जिन्हें उनके बाद किताब का वारिस बनाया गया, वे उसके बारे में उलझन में डालने वाले शक में हैं।"
+    },
+    {
+      "ref": "42:15",
+      "arabicWordCount": 34,
+      "sourceRowSha256": "51dec3bc662561097b7caeb30fb9d79158d19fa463eb70f6d80521e61158f77c",
+      "expandedRowSha256": "e4fd0fe8fb75f32fed5e79d972cd6d7d6a31a4c185248942f23159b172a54907",
+      "firstPassSemanticDecision": "Invitation, steadfastness, justice, belief in revealed books, accountability and final gathering are distinct. The summary now says remain firm on the straight path, avoiding literal-sounding सीधे चलो.",
+      "secondPassBidirectionalDecision": "The malformed बिमा card now reads उस पर जो, explaining its two separated targets. ने and quotation punctuation stay with the intended Hindi units. Only बीच is shared by the two coordinated parties.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 11,
+          "arabic": "بِمَآ",
+          "changes": {
+            "baseMeaning": {
+              "before": "जो उस पर",
+              "after": "उस पर जो"
+            },
+            "contextMeaning": {
+              "before": "जो उस पर",
+              "after": "उस पर जो"
+            },
+            "teacherNote": {
+              "before": "यहाँ इस शब्द का मतलब है: जो उस पर।",
+              "after": "बि ईमान लाने का उस पर संबंध जोड़ता है और मा का अर्थ जो है। हिंदी में जो और उस पर अलग जगह हैं, लेकिन दोनों इसी अरबी शब्द से जुड़े हैं।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "तो इसी की ओर बुलाओ और सीधे रास्ते पर डटे रहो, जैसा तुम्हें हुक्म दिया गया है। और उनकी चाहतों के पीछे मत चलो। और कहो, “अल्लाह ने जो भी किताब उतारी है, उस पर मैं ईमान लाया हूँ। और मुझे हुक्म दिया गया है कि तुम्हारे बीच इंसाफ़ करूँ। अल्लाह हमारा रब और तुम्हारा रब है। हमारे लिए हमारे काम हैं और तुम्हारे लिए तुम्हारे काम। हमारे और तुम्हारे बीच कोई बहस नहीं। अल्लाह हम सबको इकट्ठा करेगा और उसी की ओर लौटना है।”",
+      "afterMain": "तो इसी की ओर बुलाओ और सीधे रास्ते पर डटे रहो, जैसा तुम्हें हुक्म दिया गया है। और उनकी चाहतों के पीछे मत चलो। और कहो, “अल्लाह ने जो भी किताब उतारी है, उस पर मैं ईमान लाया हूँ। और मुझे हुक्म दिया गया है कि तुम्हारे बीच इंसाफ़ करूँ। अल्लाह हमारा रब और तुम्हारा रब है। हमारे लिए हमारे काम हैं और तुम्हारे लिए तुम्हारे काम। हमारे और तुम्हारे बीच कोई बहस नहीं। अल्लाह हम सबको इकट्ठा करेगा और उसी की ओर लौटना है।”",
+      "summaryChange": {
+        "before": "इसी दीन की ओर बुलाओ, सीधे चलो और सबमें इंसाफ़ करो। हर किसी के अपने काम हैं और सबको अल्लाह के पास लौटना है।",
+        "after": "इसी दीन की ओर बुलाओ, सीधे रास्ते पर डटे रहो और सबके बीच इंसाफ़ करो। हर किसी के अपने काम हैं और सबको अल्लाह के पास लौटना है।"
+      }
+    },
+    {
+      "ref": "42:16",
+      "arabicWordCount": 18,
+      "sourceRowSha256": "a6e62d78023699f9f6b640275d3bf7d5346195a7df9b81faf894e05fdee500c4",
+      "expandedRowSha256": "c727bd3516e498c84d789f29afcb2776422166fe99fcced8c891f40f5d60b853",
+      "firstPassSemanticDecision": "Argument after the divine call has been accepted is invalid, followed by wrath and punishment. The existing pronoun-to-Allah interpretation is retained.",
+      "secondPassBidirectionalDecision": "मा and इस्तुजीब share only मान लिए जाने; लहु identifies whose call is accepted. Their argument, the predicate invalid, the Lord, wrath and severe punishment are separately owned.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:17",
+      "arabicWordCount": 11,
+      "sourceRowSha256": "ba5ca0bd3b2a98aa600af57f35db012839f5cf7d79f0e8e1f7fefce5a765e4cc",
+      "expandedRowSha256": "1d89e47d75a6078c74a4bf99b81d681faa93c1348887c49ba26b17c5fcdfe917",
+      "firstPassSemanticDecision": "Truthful scripture and the balance of justice are followed by uncertainty about how near the Hour is. The metaphor’s note is preserved.",
+      "secondPassBidirectionalDecision": "Book and balance are separate; the question’s क्या belongs to W7 while तुम्हें/पता belong to W8. शायद, the Hour and nearness each have one owner.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:18",
+      "arabicWordCount": 22,
+      "sourceRowSha256": "eadd9afc88d81d2d86057d1874c6fa6799c99fa50e4d99eb41f467758f147f0e",
+      "expandedRowSha256": "55b1954938f31ab5c510f8fbf7a21481be235d16b05d7a1ec33fe92c5d5a2141",
+      "firstPassSemanticDecision": "Disbelievers demand haste, believers fear and know the Hour is true, and disputers are far astray. Repeated groups retain distinct referents.",
+      "secondPassBidirectionalDecision": "Added ellipses and verse-specific notes for W3, W7 and W16 so disconnected relative/resumptive fragments no longer read as clumsy contiguous phrases. Neither negative nor hour-reference is absorbed by its neighboring verb.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 3,
+          "arabic": "ٱلَّذِينَ",
+          "changes": {
+            "contextMeaning": {
+              "before": "जो लोग वे",
+              "after": "जो लोग … वे"
+            },
+            "teacherNote": {
+              "before": "यह बताता है कि किन लोगों की बात हो रही है। वाक्य में जो, जिन्होंने या जिन्हें बन सकता है।",
+              "after": "अल्लज़ीन उन लोगों को बताता है जो क़ियामत को नहीं मानते। हिंदी के जो लोग और वे उन्हीं लोगों की ओर हैं जो उसे जल्दी लाने को कहते हैं।"
+            }
+          }
+        },
+        {
+          "word": 7,
+          "arabic": "وَٱلَّذِينَ",
+          "changes": {
+            "contextMeaning": {
+              "before": "और जो वे",
+              "after": "और जो … वे"
+            },
+            "teacherNote": {
+              "before": "यह और लोगों का ज़िक्र जोड़ता है। आगे उनकी पहचान बताई जाती है।",
+              "after": "व अल्लज़ीन ईमान वालों की बात जोड़ता है। हिंदी के “और जो” और “वे” उन्हीं ईमान वालों की ओर हैं, जो क़ियामत से डरते हैं।"
+            }
+          }
+        },
+        {
+          "word": 16,
+          "arabic": "ٱلَّذِينَ",
+          "changes": {
+            "contextMeaning": {
+              "before": "जो वे",
+              "after": "जो … वे"
+            },
+            "teacherNote": {
+              "before": "यह बताता है कि किन लोगों की बात हो रही है। वाक्य में जो, जिन्होंने या जिन्हें बन सकता है।",
+              "after": "अल्लज़ीन क़ियामत के बारे में झगड़ने वालों को बताता है। हिंदी में जो और वे उसी समूह को जोड़ते हैं।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "जो लोग उस पर ईमान नहीं रखते, वे उसे जल्दी लाने को कहते हैं। और जो ईमान लाए हैं, वे उससे डरते हैं और जानते हैं कि वह सच है। सुन लो, बेशक जो क़ियामत के बारे में झगड़ते हैं, वे गुमराही में बहुत दूर निकल गए हैं।",
+      "afterMain": "जो लोग उस पर ईमान नहीं रखते, वे उसे जल्दी लाने को कहते हैं। और जो ईमान लाए हैं, वे उससे डरते हैं और जानते हैं कि वह सच है। सुन लो, बेशक जो क़ियामत के बारे में झगड़ते हैं, वे गुमराही में बहुत दूर निकल गए हैं।"
+    },
+    {
+      "ref": "42:19",
+      "arabicWordCount": 9,
+      "sourceRowSha256": "d88d6f00bcd68e871a477040d864307dd9bc8bdf6b300798554cd7612bc616eb",
+      "expandedRowSha256": "a2848864a2854a780130285fe92c3f6b02df33ff2d88cbbe4856d4ef4d1fdd04",
+      "firstPassSemanticDecision": "Kindness to servants, provision by will, strength and might are all present. لطيف as kindness is contextually defensible.",
+      "secondPassBidirectionalDecision": "Servants with their relation, kindness, provision, relative recipient and divine attributes retain separate targets.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:20",
+      "arabicWordCount": 22,
+      "sourceRowSha256": "764df9db540aa200a2ae4741b5c4f75558ee070d64cc6a12c38432100996143b",
+      "expandedRowSha256": "86255bb3c6a319cbd446c6780af151d55bd5f3afe0e2c305bfa76851a581ba4e",
+      "firstPassSemanticDecision": "The harvest metaphor distinguishes increased hereafter reward from limited worldly benefit without an afterlife share. Both harvest meanings are explained.",
+      "secondPassBidirectionalDecision": "Each كان owns only है and each يريد only चाहता; the two harvest nouns are separate occurrences. The final negation, universal कोई and share noun retain separate links.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:21",
+      "arabicWordCount": 22,
+      "sourceRowSha256": "91507a45bf9930520aa562b3756a28d1d6cdddc2c662b986b7c33711e910e00a",
+      "expandedRowSha256": "e5febe121b627aa7ffde429d120c111cb5bc24f2b2d5c8fc0d3231cde7b52cb3",
+      "firstPassSemanticDecision": "The question challenges unauthorized religious rules, invokes postponed judgment, and ends with painful punishment for wrongdoers.",
+      "secondPassBidirectionalDecision": "The second relative clause shares only जिनकी between ما/به. Religious content and its defining relation are distinct. The wrongdoer noun and its repeated pronoun share only ज़ालिमों, not the punishment.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:22",
+      "arabicWordCount": 24,
+      "sourceRowSha256": "7244ca14ffde297a3f5a38db7dd84011cd62cd69b8f3f135c3daf66c0ddf8999",
+      "expandedRowSha256": "3862fd76b76218b9d0ba43c8c297f234be0296bc25752dd4e5db66cd10319826",
+      "firstPassSemanticDecision": "Wrongdoers fear the earned consequence that will occur; believers enter gardens and receive what they wish. The consequence clarification is already explicit.",
+      "secondPassBidirectionalDecision": "W9 now displays और जो … वे without changing targets. The existing यही split assigns य to the demonstrative and ही to the emphatic pronoun; reward noun and its adjective remain distinct.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 9,
+          "arabic": "وَٱلَّذِينَ",
+          "changes": {
+            "contextMeaning": {
+              "before": "और जो वे",
+              "after": "और जो … वे"
+            },
+            "teacherNote": {
+              "before": "यह और लोगों का ज़िक्र जोड़ता है। आगे उनकी पहचान बताई जाती है।",
+              "after": "व अल्लज़ीन ईमान और नेक काम करने वालों को जोड़ता है। हिंदी के “और जो” और “वे” उन्हीं लोगों की ओर हैं जिनके लिए जन्नत है।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "तुम ज़ालिमों को अपने कामों के नतीजे से डरते हुए देखोगे, और वह उन पर आकर रहेगा। और जो ईमान लाए और नेक काम किए, वे जन्नतों के बाग़ों में होंगे। उनके रब के पास उनके लिए वह सब होगा जो वे चाहेंगे। यही बड़ी मेहरबानी है।",
+      "afterMain": "तुम ज़ालिमों को अपने कामों के नतीजे से डरते हुए देखोगे, और वह उन पर आकर रहेगा। और जो ईमान लाए और नेक काम किए, वे जन्नतों के बाग़ों में होंगे। उनके रब के पास उनके लिए वह सब होगा जो वे चाहेंगे। यही बड़ी मेहरबानी है।"
+    },
+    {
+      "ref": "42:23",
+      "arabicWordCount": 29,
+      "sourceRowSha256": "f4c7ba555d3ae0f85a823e8c538b4c0df931b52d5352b8720595d78a83677109",
+      "expandedRowSha256": "a5ad3e9d2bafae906c55c2d7694fd0c5f53ec6951f3f2aa3ffd53e1423f56ee7",
+      "firstPassSemanticDecision": "Good news, no payment apart from the retained kinship goodwill interpretation, increased reward and divine appreciation are preserved. The existing note acknowledges the other kinship interpretation.",
+      "secondPassBidirectionalDecision": "The good-news verb owns its separated nominal and verbal Hindi parts. Kinship, relation, affection and exception each remain separate. नेकी is W21, the doing verb W20, additional goodness W25.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:24",
+      "arabicWordCount": 22,
+      "sourceRowSha256": "295a9c1b2c164d73399a446c2be4c414bed3b2345755ded7fab63ec7d5d0d8d8",
+      "expandedRowSha256": "d606e982169e06725b7df31b00243b6c0f9fa0b81417339f65c35f4a6a79f410",
+      "firstPassSemanticDecision": "The allegation of fabrication is explicitly a quotation, not a narrator assertion. The conditional sealing is distinct from Allah’s general removal of falsehood and establishment of truth.",
+      "secondPassBidirectionalDecision": "रसूल ने is a supplied subject of W3’s quoted verb. The two occurrences of अल्लाह, the condition, sealing, falsehood, truth and inward thoughts do not share accidental neighbors.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:25",
+      "arabicWordCount": 12,
+      "sourceRowSha256": "a487149bb42d83601b7175f0ce69efe43d9ed7fc95ecd754eb8b21f2c5cd431c",
+      "expandedRowSha256": "67554c9e3880e2efb67f87634204b492b6072dc3fae7ec8e27e9c75ccdcbd162",
+      "firstPassSemanticDecision": "Acceptance of repentance, forgiveness of misdeeds and knowledge of action are all present.",
+      "secondPassBidirectionalDecision": "W5 عن now explains repentance coming from servants rather than generic distancing; it still owns की. The second عن W8 independently owns को in the forgiveness clause.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 5,
+          "arabic": "عَنْ",
+          "changes": {
+            "teacherNote": {
+              "before": "यह बताता है कि किससे दूर या किसके बारे में बात है।",
+              "after": "अन यहाँ बताता है कि तौबा किनकी ओर से क़बूल की जाती है। हिंदी में अपने बंदों की तौबा कहा गया है; यहाँ दूर होने का अर्थ नहीं है।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "और वही है जो अपने बंदों की तौबा क़बूल करता है, और बुराइयों को माफ़ करता है। जो तुम करते हो, वह जानता है।",
+      "afterMain": "और वही है जो अपने बंदों की तौबा क़बूल करता है, और बुराइयों को माफ़ करता है। जो तुम करते हो, वह जानता है।"
+    },
+    {
+      "ref": "42:26",
+      "arabicWordCount": 12,
+      "sourceRowSha256": "27b44795cf93e604724bebea507bfb76a3eea9ac8580d5720db781c4f4f26e62",
+      "expandedRowSha256": "9743d4c82f1a162b955dd4b7540b6a04536f2b3e0a41062fbf323f7ba0c8faeb",
+      "firstPassSemanticDecision": "Answering believers’ supplication and adding bounty contrasts with punishment for disbelievers; the existing explanatory supplication reading is retained.",
+      "secondPassBidirectionalDecision": "W2’s card now shows उनकी … जो and explains the common referent. दुआ क़बूल करता है belongs to the answer verb, while source bounty and increasing remain separate.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 2,
+          "arabic": "ٱلَّذِينَ",
+          "changes": {
+            "contextMeaning": {
+              "before": "उनकी जो",
+              "after": "उनकी … जो"
+            },
+            "teacherNote": {
+              "before": "यह बताता है कि किन लोगों की बात हो रही है। वाक्य में जो, जिन्होंने या जिन्हें बन सकता है।",
+              "after": "अल्लज़ीन उन ईमान वालों को बताता है जिनकी दुआ क़बूल होती है। हिंदी के उनकी और जो उन्हीं लोगों की ओर लौटते हैं।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "और वह उनकी दुआ क़बूल करता है जो ईमान लाए और नेक काम किए, और उन्हें अपनी मेहरबानी से और ज़्यादा देता है। और इनकार करने वालों के लिए कड़ी सज़ा है।",
+      "afterMain": "और वह उनकी दुआ क़बूल करता है जो ईमान लाए और नेक काम किए, और उन्हें अपनी मेहरबानी से और ज़्यादा देता है। और इनकार करने वालों के लिए कड़ी सज़ा है।"
+    },
+    {
+      "ref": "42:27",
+      "arabicWordCount": 17,
+      "sourceRowSha256": "d53b78683c10f9ca10ab4226845dab815899ab94ea022787b87e23a1017a74c4",
+      "expandedRowSha256": "331a58a792c7bfdc27cb3a6a547610dc0ae0da84828929cabcc3fe413c5c0f32",
+      "firstPassSemanticDecision": "Unrestricted provision would lead to transgression; provision is given by measure with knowledge of servants. Neither transgression nor measurement is mistranslated as ordinary progress.",
+      "secondPassBidirectionalDecision": "Provision noun, expansion, recipients, transgression and location retain distinct owners. The measured amount is W11, the will relation W12/W13; awareness and seeing remain separate.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:28",
+      "arabicWordCount": 13,
+      "sourceRowSha256": "7d700247d2b450d9fa62439ac6af571b74ecc4caf7f1696be8c6abb4c3d3b6ee",
+      "expandedRowSha256": "986a31182419593ffc19fdccf8fef85398eb15e052063e8a29226623638d56bb",
+      "firstPassSemanticDecision": "Rain after despair and the spread of mercy lead to praise of the protector.",
+      "secondPassBidirectionalDecision": "मिन/बअ्द separately own के/बाद; nominalizing मा shares only हो जाने with the despair verb. Rain, sending, mercy and spreading remain independent.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:29",
+      "arabicWordCount": 16,
+      "sourceRowSha256": "b53a230cefb0deb679f63865fcd634acae126e7e10819f7e42d48f9417bf4c37",
+      "expandedRowSha256": "9cc3aa65343309adc18cf11816b96c0205649a535f829eb66d6c7b54c600b5dd",
+      "firstPassSemanticDecision": "Creation and dispersed living creatures are signs; their gathering remains within divine power. No extra claim about kinds or location of life is added.",
+      "secondPassBidirectionalDecision": "The explanatory मिन shares only जीव with दाब्बा. Both-as-regions is W8, their gathering W13, when/will W14/W15; the relation पर is not assigned to gathering.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:30",
+      "arabicWordCount": 10,
+      "sourceRowSha256": "7c86558fcc78070d3c2d59577b02427b7e845aa4fd55e20a5163bae8461bdf01",
+      "expandedRowSha256": "2d1e9bc3eccf7b2e0a07efd134f35299b3e0565b48c60221594df6400e7829f3",
+      "firstPassSemanticDecision": "Calamity is linked to the deeds metaphor, alongside broad pardon. The hand metaphor is already explained as people’s own deeds.",
+      "secondPassBidirectionalDecision": "Corrected malformed fabima card to literal तो उसकी वजह से जो and context वह … की वजह से है. The consequence relation stays separate from hands and earned actions; pardon shares only माफ़ with its an relation.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 5,
+          "arabic": "فَبِمَا",
+          "changes": {
+            "baseMeaning": {
+              "before": "वह की वजह से है",
+              "after": "तो उसकी वजह से जो"
+            },
+            "contextMeaning": {
+              "before": "वह की वजह से है",
+              "after": "वह … की वजह से है"
+            },
+            "teacherNote": {
+              "before": "यहाँ इस शब्द का मतलब है: वह की वजह से है।",
+              "after": "फ़ा नतीजा जोड़ता है, बि वजह का संबंध बताता है और मा किए हुए कामों की ओर इशारा करता है। हिंदी में वह और की वजह से है के बीच उन कामों का ज़िक्र आता है।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "और जो भी मुसीबत तुम पर आती है, वह तुम्हारे हाथों के किए की वजह से है। और वह बहुत कुछ माफ़ कर देता है।",
+      "afterMain": "और जो भी मुसीबत तुम पर आती है, वह तुम्हारे हाथों के किए की वजह से है। और वह बहुत कुछ माफ़ कर देता है।"
+    },
+    {
+      "ref": "42:31",
+      "arabicWordCount": 14,
+      "sourceRowSha256": "7f34416206c2908eba1a833a624f3bdba8a9b15f9ceaad06659d1c95bd6d7239",
+      "expandedRowSha256": "139d0342a53ae69937963a4e3e55923c33188b55b1b2ec055ca780ac9171aafa",
+      "firstPassSemanticDecision": "No escaping divine power on earth and no other protector/helper are the two claims.",
+      "secondPassBidirectionalDecision": "The escape idiom belongs to W3 while नहीं remains W1. In the second clause min/dun/Allah and the universal min are all distinct; protector and helper do not merge.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:32",
+      "arabicWordCount": 6,
+      "sourceRowSha256": "beb415682592d2f7a59a74b8bc2eed67ba4c868c9f16709a3625a40f88c0d5fe",
+      "expandedRowSha256": "c58868eed09beece1335bea5572ad2c0a527c12eba2aa02ea5f75c584246fe77",
+      "firstPassSemanticDecision": "Ships moving on the sea are compared to mountains.",
+      "secondPassBidirectionalDecision": "Sea is W5, in W4, ships W3 and mountain-likeness W6; the initial sign relationship does not absorb the sign noun.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:33",
+      "arabicWordCount": 15,
+      "sourceRowSha256": "1643e3098c61c1a8da1a07b7dc38761d45e9f8c203c3d5635b7f61425c4ba663",
+      "expandedRowSha256": "444adad7d99c2ca258d8c6dd0bfc81bcb8cfda9c50f85811cc600496a8f68782",
+      "firstPassSemanticDecision": "Still wind and immobile ships remain the first conditional possibility; signs are for the patient and grateful.",
+      "secondPassBidirectionalDecision": "Surface is W8 and on W7. Their remaining motionless is split between W5/W6. Every and for belong to W13; patience and gratitude keep separate targets.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:34",
+      "arabicWordCount": 7,
+      "sourceRowSha256": "eee174d1c7507fcc802adb63df7bac17ff132edb2a4e1fcf9f691cdeefe08ea8",
+      "expandedRowSha256": "b4fa2e6f695f0408df652d4f8a24e91e34296d83069fb5221254dca313a64a5d",
+      "firstPassSemanticDecision": "The alternative ship-destruction condition is tied to occupants’ deeds, alongside forgiveness. The note correctly carries forward the preceding condition.",
+      "secondPassBidirectionalDecision": "The female plural ship pronoun is W2 while the plural earners are W4. Pardon and its relation share only माफ़; much is W7.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:35",
+      "arabicWordCount": 9,
+      "sourceRowSha256": "bcb91142929233c32f939ce9e1b8d12843aeccef0cf96079964d91bd0076406c",
+      "expandedRowSha256": "d17344c60264e10906504efffc83668c21cb7d7ddb2e2ef36da0ce375e154691",
+      "firstPassSemanticDecision": "The knowledge of no escape is a consequence of the preceding conditional sequence, not an unrelated command. Its clause note preserves that relation.",
+      "secondPassBidirectionalDecision": "The relative display becomes जो … वे; जान लें remains the knowledge verb. Escaping-place W9 is split around universal कोई W8 without taking that neighbor.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 2,
+          "arabic": "ٱلَّذِينَ",
+          "changes": {
+            "contextMeaning": {
+              "before": "जो वे",
+              "after": "जो … वे"
+            },
+            "teacherNote": {
+              "before": "यह बताता है कि किन लोगों की बात हो रही है। वाक्य में जो, जिन्होंने या जिन्हें बन सकता है।",
+              "after": "अल्लज़ीन हमारी आयतों पर झगड़ने वालों को बताता है। हिंदी के जो और वे उन्हीं लोगों की ओर हैं जिन्हें बचने की जगह न होने का पता चलेगा।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "और जो हमारी आयतों के बारे में झगड़ते हैं, वे जान लें कि उनके लिए बच निकलने की कोई जगह नहीं।",
+      "afterMain": "और जो हमारी आयतों के बारे में झगड़ते हैं, वे जान लें कि उनके लिए बच निकलने की कोई जगह नहीं।"
+    },
+    {
+      "ref": "42:36",
+      "arabicWordCount": 17,
+      "sourceRowSha256": "cef4770518f3c22c4ca2f4906cb001a5aedf65f96a49ccf0bb22d8fbb8be88e3",
+      "expandedRowSha256": "1ca1375c6c4178316aaaaa6c3f37e477d9e2b869db4c7df890608f8d8b301af8",
+      "firstPassSemanticDecision": "Worldly enjoyment contrasts with better lasting reward for believers who rely on their Lord, whose description continues in the next verses.",
+      "secondPassBidirectionalDecision": "वमा now has natural base और जो and explicit context और जो … वह. The worldly enjoyment predicate does not absorb either life or world; reliance and its preposition are separate.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 8,
+          "arabic": "وَمَا",
+          "changes": {
+            "baseMeaning": {
+              "before": "और जो वह",
+              "after": "और जो"
+            },
+            "contextMeaning": {
+              "before": "और जो वह",
+              "after": "और जो … वह"
+            },
+            "teacherNote": {
+              "before": "यहाँ इस शब्द का मतलब है: और जो वह।",
+              "after": "व मा यहाँ अल्लाह के पास मौजूद चीज़ों को जोड़ता है। हिंदी के “और जो” और “वह” इसी संबंध के अलग जगह लिखे भाग हैं।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "तो जो भी चीज़ तुम्हें दी गई है, वह दुनिया की ज़िंदगी का सामान है। और जो अल्लाह के पास है, वह उनके लिए बेहतर और ज़्यादा टिकने वाला है जो ईमान लाए और अपने रब पर भरोसा रखते हैं;",
+      "afterMain": "तो जो भी चीज़ तुम्हें दी गई है, वह दुनिया की ज़िंदगी का सामान है। और जो अल्लाह के पास है, वह उनके लिए बेहतर और ज़्यादा टिकने वाला है जो ईमान लाए और अपने रब पर भरोसा रखते हैं;"
+    },
+    {
+      "ref": "42:37",
+      "arabicWordCount": 10,
+      "sourceRowSha256": "5704ff93218aaaa27f2ff7fc211555abc7175d6167f4352ce24e821ff9e073fa",
+      "expandedRowSha256": "2ebb841579c439a1b12e423fb6058d64e31f0fa07f10efc02e7eb1fbd7a158f7",
+      "firstPassSemanticDecision": "The continuing description avoids major sins and indecencies and forgives when angry. The emphatic temporal मा is not negation.",
+      "secondPassBidirectionalDecision": "बड़े is W3 and गुनाहों W4. W7 owns भी, while the anger verb and subject/result connector keep W8/W9 identities.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:38",
+      "arabicWordCount": 11,
+      "sourceRowSha256": "5f36c219e9ef7e1e77fa4d1ccd816541fa5e91ea20b16513338333aa027556c8",
+      "expandedRowSha256": "2e444a698ead55c9b9b0eeac690f1b7ff0ca53906ce996757f4ecc408ee9ad58",
+      "firstPassSemanticDecision": "Responding to the Lord, prayer, consultation and spending form distinct qualities in the continuing list.",
+      "secondPassBidirectionalDecision": "Clarified वमिम्मा as और उसमें से जो, displaying separated जो … उसमें से. Provided sustenance remains W10, spending W11, consultation W7 and mutuality W8.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 9,
+          "arabic": "وَمِمَّا",
+          "changes": {
+            "baseMeaning": {
+              "before": "और जो उसमें से",
+              "after": "और उसमें से जो"
+            },
+            "contextMeaning": {
+              "before": "और जो उसमें से",
+              "after": "और जो … उसमें से"
+            },
+            "teacherNote": {
+              "before": "यहाँ इस शब्द का मतलब है: और जो उसमें से।",
+              "after": "व मिम्-मा में और, जो और उसमें से का भाव है। हिंदी में जो और उसमें से के बीच हमने उन्हें दिया है आता है; दिया जाना अलग क्रिया का अर्थ है।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "और जो अपने रब की बात मानते हैं, और नमाज़ क़ायम करते हैं, और जिनके काम आपसी सलाह से होते हैं, और जो हमने उन्हें दिया है उसमें से खर्च करते हैं;",
+      "afterMain": "और जो अपने रब की बात मानते हैं, और नमाज़ क़ायम करते हैं, और जिनके काम आपसी सलाह से होते हैं, और जो हमने उन्हें दिया है उसमें से खर्च करते हैं;"
+    },
+    {
+      "ref": "42:39",
+      "arabicWordCount": 6,
+      "sourceRowSha256": "9123182cc117be1afcc7a726e7477f88a47a1ec96b7ca38148ccb5b7e9887f9b",
+      "expandedRowSha256": "a2a231da1a51dd519651519eeb3766117140faa99987ad1dcad42a5c1472e862",
+      "firstPassSemanticDecision": "Standing against oppression completes the continuing list, with the limits of response explained immediately after.",
+      "secondPassBidirectionalDecision": "The arrival of oppression W3 and oppression noun W4 remain separate. हुम owns तो वे and the response verb owns उसका जवाब देते हैं.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:40",
+      "arabicWordCount": 14,
+      "sourceRowSha256": "c74d82511b98564ac09e951f97ca6f05b450f8a8cf9ffc4573c31024eb789429",
+      "expandedRowSha256": "14399f7ac3fed9ebb39d296a8a8219c16fd223ecd04f51ed6d83cd5dd46334e0",
+      "firstPassSemanticDecision": "Proportionate response is followed by praise for pardon and reconciliation, with disapproval of wrongdoers. The second badness word is explained as reciprocal response/punishment.",
+      "secondPassBidirectionalDecision": "The two सय्यिआ occurrences are separate objects with distinct targets. Equal-to W4, pardon W6, reform W7 and reward W8 are individually mapped.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:41",
+      "arabicWordCount": 9,
+      "sourceRowSha256": "d1b5ceaae290be5e2b646a238c3b6d53713605ea16b92f91523d15bcd2f56382",
+      "expandedRowSha256": "aebcb6da0b813bf48ef2f550392904ac7b202931bde8036454ed29a2713a6c1f",
+      "firstPassSemanticDecision": "Those responding after being wronged are not blameworthy; the passage’s preceding proportionality limit remains in context.",
+      "secondPassBidirectionalDecision": "ज़ुल्म होने is W4, after W3, and reply W2. सबील keeps literal route plus context blame/action-ground; universal कोई and negative नहीं stay separate.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:42",
+      "arabicWordCount": 15,
+      "sourceRowSha256": "f118e63020e8c752ff1e83fd00c717e1b9ae89f6aa82470edcc5a30365bdbe48",
+      "expandedRowSha256": "1dbe932733c8efe6482cbfb6badace849312fcc05c9e6e27d06a3681855d347e",
+      "firstPassSemanticDecision": "Blame belongs to oppressive transgressors without right, ending in painful punishment.",
+      "secondPassBidirectionalDecision": "The relative display is now उन लोगों … जो. बिग़ैर owns both बिना and के while हक़ remains the noun. The two relative clauses retain different Arabic owners.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 4,
+          "arabic": "ٱلَّذِينَ",
+          "changes": {
+            "contextMeaning": {
+              "before": "उन लोगों जो",
+              "after": "उन लोगों … जो"
+            },
+            "teacherNote": {
+              "before": "यह बताता है कि किन लोगों की बात हो रही है। वाक्य में जो, जिन्होंने या जिन्हें बन सकता है।",
+              "after": "अल्लज़ीन उन लोगों को बताता है जो दूसरों पर ज़ुल्म करते हैं। हिंदी के उन लोगों और जो उसी समूह को जोड़ते हैं।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "इलज़ाम तो बस उन लोगों पर है जो लोगों पर ज़ुल्म करते हैं और ज़मीन में बिना किसी हक़ के ज़्यादती करते हैं। यही लोग हैं जिनके लिए दुख देने वाली सज़ा है।",
+      "afterMain": "इलज़ाम तो बस उन लोगों पर है जो लोगों पर ज़ुल्म करते हैं और ज़मीन में बिना किसी हक़ के ज़्यादती करते हैं। यही लोग हैं जिनके लिए दुख देने वाली सज़ा है।"
+    },
+    {
+      "ref": "42:43",
+      "arabicWordCount": 8,
+      "sourceRowSha256": "10fc167b73d1f39df423a615dce1d52fdaf1f216bfad3183bc4425477bb0dd67",
+      "expandedRowSha256": "ff2ca675a5a3c22766abc74726a865501598a3f62fab618a7779073828ddecf8",
+      "firstPassSemanticDecision": "Patience and forgiveness are matters requiring resolve; the existing easy हौसला phrasing conveys this.",
+      "secondPassBidirectionalDecision": "Patience, forgiveness, emphasis, demonstrative, source relation, resolve and affairs all remain eight distinct targets.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:44",
+      "arabicWordCount": 20,
+      "sourceRowSha256": "05a15ce669268fac5dc3ea9010ff93e3eef7db853059d607131dcf04ec103190",
+      "expandedRowSha256": "94c6c46b753050cef8b23d2af8f49c9bbe527584bea49a633021edc06bf8bade",
+      "firstPassSemanticDecision": "No protector counters Allah’s judgment; seeing punishment prompts the desire to return to earthly life. The after-Him phrase is explained without spatial speculation.",
+      "secondPassBidirectionalDecision": "मिन/बअ्दिहि still separate के from उस/बाद. The first-person-free question has distinct क्या, लौटने, का, कोई and रास्ता targets.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:45",
+      "arabicWordCount": 27,
+      "sourceRowSha256": "8a71e40a11ee6892ae5cfd172ace120315eff69e3cbe05a36f86f3dc5d9a1841",
+      "expandedRowSha256": "7a5ba61744f4a04b87c11148e4c0c96632babeb931caefba3c57da10bcd7eb5a",
+      "firstPassSemanticDecision": "Humiliation and furtive looking precede believers’ words about self/family loss on the Resurrection Day and lasting punishment.",
+      "secondPassBidirectionalDecision": "W12 now clarifies जो … वे for the believers speaking. Humiliation, the two prepositions, gaze, concealment and seeing are separate; loss verb does not absorb selves or families.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 12,
+          "arabic": "ٱلَّذِينَ",
+          "changes": {
+            "contextMeaning": {
+              "before": "जो वे",
+              "after": "जो … वे"
+            },
+            "teacherNote": {
+              "before": "यह बताता है कि किन लोगों की बात हो रही है। वाक्य में जो, जिन्होंने या जिन्हें बन सकता है।",
+              "after": "अल्लज़ीन ईमान लाने वाले लोगों को बताता है। हिंदी के जो और वे उन्हीं लोगों की ओर हैं जो क़ियामत के दिन घाटे वालों की बात कहेंगे।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "और तुम उन्हें देखोगे कि उसके सामने लाए जा रहे हैं, बेइज़्ज़ती से झुके हुए, छिपी निगाह से देखते हुए। और जो ईमान लाए, वे कहेंगे, “बेशक घाटे में पड़े लोग वही हैं जिन्होंने क़ियामत के दिन अपने आपको और अपने घर वालों को घाटे में डाल दिया।” सुन लो, बेशक ज़ालिम हमेशा रहने वाली सज़ा में होंगे।",
+      "afterMain": "और तुम उन्हें देखोगे कि उसके सामने लाए जा रहे हैं, बेइज़्ज़ती से झुके हुए, छिपी निगाह से देखते हुए। और जो ईमान लाए, वे कहेंगे, “बेशक घाटे में पड़े लोग वही हैं जिन्होंने क़ियामत के दिन अपने आपको और अपने घर वालों को घाटे में डाल दिया।” सुन लो, बेशक ज़ालिम हमेशा रहने वाली सज़ा में होंगे।"
+    },
+    {
+      "ref": "42:46",
+      "arabicWordCount": 16,
+      "sourceRowSha256": "1f47948ba35a1e8a40ff275515fed9e31c8c442c055a73ebaa1f5955029b9459",
+      "expandedRowSha256": "20387edace5d5b76312c28ae236e98e81384dd9dfa51474f2b7ea5f77767bc5e",
+      "firstPassSemanticDecision": "No helpers are available apart from Allah, and no path is found for one led astray.",
+      "secondPassBidirectionalDecision": "The मदद करें clause is attached to the helper verb’s plural subject; the universal min, future copula, min/dun relation and second path noun remain distinct.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:47",
+      "arabicWordCount": 21,
+      "sourceRowSha256": "8e61f91e92ae1220e70cb5651f299908fa470c106e819fece9a689d6fefbee93",
+      "expandedRowSha256": "40e6541d1f2b93179620599a8c2d45a9049616fa2d244c99c46e920c8db24587",
+      "firstPassSemanticDecision": "The summons must be accepted before the irrevocable Day; neither refuge nor denial will remain. The documented alternative for नकीर is preserved.",
+      "secondPassBidirectionalDecision": "The time connector components are separated. टाला जा सकेगा is W9 while नहीं is W8. In the final phrase कोई remains W20 inside the split इनकार की … गुंजाइश W21.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:48",
+      "arabicWordCount": 27,
+      "sourceRowSha256": "9487c7e7c96611c13be1da78726af77114054d96b2d0bd9b80e21fa33221effb",
+      "expandedRowSha256": "6f1d7170076ff8d664ec56256611f130a9bd2c76051719a6cd029384bfcfbde3",
+      "firstPassSemanticDecision": "The messenger conveys the message; human joy at mercy contrasts with ingratitude after consequences of past deeds. The hand/send-ahead metaphor is already explicit in the notes.",
+      "secondPassBidirectionalDecision": "The restrictive इन्/इल्ला share only बस. फ़रिह is a verb, with no false separate fa prefix. The source hands and sent deeds remain separate from their causal relation.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:49",
+      "arabicWordCount": 15,
+      "sourceRowSha256": "e344265cf554b2e58602cdf4404df0ff7ddd1b8ef8abefde4b1d7bf7bca35d06",
+      "expandedRowSha256": "9d590bada9f1d8430adcbfca2a837e0fedf2e805cc1f85ca890ed289575d399d",
+      "firstPassSemanticDecision": "Sovereignty and creation lead to gifts of daughters and sons. Both alternatives are independently present.",
+      "secondPassBidirectionalDecision": "The two recipient-relative, will and gift-verb occurrences are separately linked, preventing same-spelling cross-highlighting; daughters and sons remain distinct.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:50",
+      "arabicWordCount": 11,
+      "sourceRowSha256": "36b8b4ae7cffbcb521b48a5bbce5f306b56f9238b0015eb4ee7ba05a7feca616",
+      "expandedRowSha256": "8a1d26ee9fcf69ea574e7cf4873a0e772f3905e3b623b40b9bc032ae856a0f7c",
+      "firstPassSemanticDecision": "Both types of children may be given together, or a person may remain childless; knowledge and power conclude. The pairing verb is not interpreted as arranging marriage.",
+      "secondPassBidirectionalDecision": "W2 owns them/both/giving while boys and girls are W3/W4. The second condition keeps recipient and will separate from childlessness and the making verb.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:51",
+      "arabicWordCount": 22,
+      "sourceRowSha256": "2e4574e60d2ef90c72f6bfac7554d09c705fb90088104a0b7e76d494e9cf01ba",
+      "expandedRowSha256": "0f6a067d15fd44c2550e6bc762298cdcc24b3a61b67215a21ec0bb6a48815aaa",
+      "firstPassSemanticDecision": "Three ways of divine speech are preserved: revelation, behind a veil, and a messenger authorized to reveal. The will pronoun explicitly refers to Allah.",
+      "secondPassBidirectionalDecision": "The prohibition/exception construction keeps W1/W7 distinct. Behind/veil/from are individually mapped. W18 now displays वह बात … जो, while the messenger’s revealing verb and Allah’s will remain distinct.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [
+        {
+          "word": 18,
+          "arabic": "مَا",
+          "changes": {
+            "contextMeaning": {
+              "before": "वह बात जो",
+              "after": "वह बात … जो"
+            },
+            "teacherNote": {
+              "before": "यह मा संबंध जोड़ता है: जो। आगे की बात उस व्यक्ति, चीज़ या काम की पहचान करती है।",
+              "after": "मा उस बात को जोड़ता है जो अल्लाह संदेशवाहक के ज़रिए वह्य करना चाहता है। हिंदी में वह बात और जो इसी एक बात की ओर हैं।"
+            }
+          }
+        }
+      ],
+      "unresolvedFindings": [],
+      "beforeMain": "और किसी इंसान के लिए यह संभव नहीं कि अल्लाह उससे बात करे, मगर वह्य के ज़रिए, या परदे के पीछे से, या कोई संदेशवाहक भेजे तो वह उसकी इजाज़त से वह बात वह्य करे जो अल्लाह चाहे। बेशक वह सबसे ऊँचा, हिकमत वाला है।",
+      "afterMain": "और किसी इंसान के लिए यह संभव नहीं कि अल्लाह उससे बात करे, मगर वह्य के ज़रिए, या परदे के पीछे से, या कोई संदेशवाहक भेजे तो वह उसकी इजाज़त से वह बात वह्य करे जो अल्लाह चाहे। बेशक वह सबसे ऊँचा, हिकमत वाला है।"
+    },
+    {
+      "ref": "42:52",
+      "arabicWordCount": 27,
+      "sourceRowSha256": "7fb3d5a2a88c75d632cc3b50d5ffb7ccc318b8582e2e1d8cb70c01de1b1360d8",
+      "expandedRowSha256": "f08a1a5cbe68bef4f69ad66b142333fbef68e8db143964e08c8a6f316e7b4b2c",
+      "firstPassSemanticDecision": "The revelation is called spirit/light, with its Quran referent explained. Lack of prior revealed knowledge is distinct from the subsequent guidance and straight-path continuation.",
+      "secondPassBidirectionalDecision": "The first मा is negative and the second interrogative. कुन्त owns तुम/थे, तद्री knows, and repeated क्या है is the shared question construction. The final इला remains available for the next verse’s continuation.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    },
+    {
+      "ref": "42:53",
+      "arabicWordCount": 15,
+      "sourceRowSha256": "8747ad5fcdbc0203b73d6b2f3bd0be310c7913c9ca9f5255571a7270a656edb8",
+      "expandedRowSha256": "4735c64834ebb895a9c445a30d273f960fac72e0cee432602b7063c096dab667",
+      "firstPassSemanticDecision": "The path is identified as Allah’s, followed by ownership of heavens/earth and return of every affair. It completes the preceding verse rather than supplying a new local preposition.",
+      "secondPassBidirectionalDecision": "की ओर explicitly continues Q:42:52:W:25, without being falsely linked to local रास्ते. The local relative, ownership predicate, two locatives and final इला remain distinct.",
+      "mainParagraphChanged": false,
+      "wordCardsChanged": [],
+      "unresolvedFindings": []
+    }
+  ],
+  "checks": {
+    "sourceEnrichedRefinedExpandedRows": "61 passed check_row against canonical Arabic",
+    "manualSelectionExpectations": "14 passed; all local expected fragments have the independently specified reverse primary owner",
+    "outOfScope41Prefix": "byte-identical to HEAD through41:46",
+    "generatedFilesEditedByReviewer": false
+  }
+}

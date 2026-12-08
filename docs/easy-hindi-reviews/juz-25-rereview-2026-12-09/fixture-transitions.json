@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "caseIndexBase": 0,
+  "reviewDate": "2026-12-09",
+  "baselineCommit": "78d1f837bf302a1491d2b22427d06a97987ff960",
+  "scope": {
+    "first": "41:47",
+    "last": "45:37",
+    "excluded": "All cases outside Para 25, historical compressed snapshots, test logic, Java and current-review fixtures remain outside this fixture reconciliation."
+  },
+  "method": "Enumerated every pre-existing *cases.json file under docs/easy-hindi-reviews, excluding juz-25-rereview-2026-12-09. Checked all Para 25 cases against the reviewed canonical source and generated runtime: complete visible-character selections, every nested reverse target, primary reverse owners, all base/context values and each noteContains needle. Changes were reasoned individually from the accepted Arabic/Hindi review, then the unchanged validators were run.",
+  "assertionPolicy": "Keep every case and its order. Change only the stale anchor or exact complete selection affected by the reviewed wording/ownership correction. Preserve independent primary reverse identities and shared forward membership. Do not relax equality, remove cases or modify a case outside Para 25.",
+  "counts": {
+    "para25Cases": 1153,
+    "nestedReverseCases": 22,
+    "baseExpectations": 694,
+    "contextExpectations": 59,
+    "noteNeedles": 61,
+    "literalCases": 458,
+    "reverseCases": 161,
+    "continuationCases": 4,
+    "outsidePara25CasesPreserved": 940,
+    "filesWithPara25Cases": 9,
+    "changedCases": 6,
+    "unchangedPara25Cases": 1147,
+    "changedFiles": 2
+  },
+  "files": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-26-review/base-cases.json",
+      "beforeSha256": "b1ce95be41f548fa1eebe37a387e375a4eda01b3508443226422fa6b7eb41a4e",
+      "afterSha256": "b1ce95be41f548fa1eebe37a387e375a4eda01b3508443226422fa6b7eb41a4e",
+      "totalCases": 310,
+      "para25Cases": 181,
+      "outsidePara25CasesPreserved": 129
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-26-review/literal-cases.json",
+      "beforeSha256": "34fec54273033dee5225098db4a825c5f64694ece0386adc257c3f906ffbda35",
+      "afterSha256": "29533e24668e346b7b353c9a5bcf4b45feb693f2d6b9871d2c102f6ee7ff2701",
+      "totalCases": 817,
+      "para25Cases": 365,
+      "outsidePara25CasesPreserved": 452
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-26-review/note-cases.json",
+      "beforeSha256": "c5136918f2d464826e4b050594b597ac455fec3a086df53689886bc77c8a13bf",
+      "afterSha256": "c5136918f2d464826e4b050594b597ac455fec3a086df53689886bc77c8a13bf",
+      "totalCases": 196,
+      "para25Cases": 42,
+      "outsidePara25CasesPreserved": 154
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-26-review/reverse-cases.json",
+      "beforeSha256": "fad6e4752956abf77bd0c37ee0c3f39e24e597d80d4f2acb08cb10ac8dda7f76",
+      "afterSha256": "b58c7397a272f99aa0804c4123e061f7cc79ecb61965f5954b3497d02b8caf04",
+      "totalCases": 276,
+      "para25Cases": 71,
+      "outsidePara25CasesPreserved": 205
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/base-cases.json",
+      "beforeSha256": "7be8a5de5d25f0b0d1c3261520a7be7474c6582f1b83f4ef45f39b7eb5fb748e",
+      "afterSha256": "7be8a5de5d25f0b0d1c3261520a7be7474c6582f1b83f4ef45f39b7eb5fb748e",
+      "totalCases": 290,
+      "para25Cases": 290,
+      "outsidePara25CasesPreserved": 0
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/continuation-cases.json",
+      "beforeSha256": "9cb3610b889ba06e8fde2d6a62b450200fa0132f637ba67f0fe54a7fff1e6d4a",
+      "afterSha256": "9cb3610b889ba06e8fde2d6a62b450200fa0132f637ba67f0fe54a7fff1e6d4a",
+      "totalCases": 4,
+      "para25Cases": 4,
+      "outsidePara25CasesPreserved": 0
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/literal-cases.json",
+      "beforeSha256": "8c55c3e77ca5fb326601ca94754d7a24e3bd3f0f3e8a3a46b8b7e968ce8262f2",
+      "afterSha256": "8c55c3e77ca5fb326601ca94754d7a24e3bd3f0f3e8a3a46b8b7e968ce8262f2",
+      "totalCases": 93,
+      "para25Cases": 93,
+      "outsidePara25CasesPreserved": 0
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/note-cases.json",
+      "beforeSha256": "6b1736176b0a3fdd51f4cd3bbad773f8243af9d5249b1a088b8fbbd04ec28aaa",
+      "afterSha256": "6b1736176b0a3fdd51f4cd3bbad773f8243af9d5249b1a088b8fbbd04ec28aaa",
+      "totalCases": 17,
+      "para25Cases": 17,
+      "outsidePara25CasesPreserved": 0
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/reverse-cases.json",
+      "beforeSha256": "0d7587c2f44665b08e95eb9aef96322a00c604f593af5ca7eee1d8ed6d1fdbd1",
+      "afterSha256": "0d7587c2f44665b08e95eb9aef96322a00c604f593af5ca7eee1d8ed6d1fdbd1",
+      "totalCases": 90,
+      "para25Cases": 90,
+      "outsidePara25CasesPreserved": 0
+    }
+  ],
+  "changes": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-26-review/literal-cases.json",
+      "index": 4,
+      "kind": "literal",
+      "ref": "41:47",
+      "word": 9,
+      "before": {
+        "ref": "41:47",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "अपने खोलों से नहीं",
+            "text": "से"
+          }
+        ],
+        "reverse": [
+          {
+            "anchor": "अपने खोलों से नहीं निकलता",
+            "text": "से",
+            "word": 9
+          }
+        ]
+      },
+      "after": {
+        "ref": "41:47",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "अपने खोलों से",
+            "text": "से"
+          }
+        ],
+        "reverse": [
+          {
+            "anchor": "अपने खोलों से",
+            "text": "से",
+            "word": 9
+          }
+        ]
+      },
+      "reason": "The reviewed negative-exception sentence now says न कोई फल अपने खोलों से निकलता है. مِنْ remains the exclusive owner of से. Use the unique current shell phrase for both the complete forward selection and its embedded independent reverse target; retain word 9 and the exact selected text.",
+      "finalSourceRowSha256": "9d835efda6876f20d5802382a0b5f1b758fb16455c7bfbef117aebbeb3a7777a"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-26-review/literal-cases.json",
+      "index": 207,
+      "kind": "literal",
+      "ref": "43:8",
+      "word": 2,
+      "before": {
+        "ref": "43:8",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "इनसे भी ज़्यादा ताक़तवर लोगों को",
+            "text": "ज़्यादा"
+          }
+        ]
+      },
+      "after": {
+        "ref": "43:8",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "इनसे भी ज़्यादा ताक़तवर लोगों को",
+            "text": "ज़्यादा"
+          },
+          {
+            "anchor": "इनसे भी ज़्यादा ताक़तवर लोगों को",
+            "text": "लोगों को"
+          }
+        ]
+      },
+      "reason": "أَشَدَّ is the substantival comparative: the stronger people who were destroyed. It must own both ज़्यादा and लोगों को. بَطْشًا supplies the strength specification ताक़तवर, not the people. Add only the missing disjoint people fragment to word 2.",
+      "finalSourceRowSha256": "d3bd47894f2e1dc78395e41a2438e39226b0662090cf10bb8145455d29603c82"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-26-review/literal-cases.json",
+      "index": 209,
+      "kind": "literal",
+      "ref": "43:8",
+      "word": 4,
+      "before": {
+        "ref": "43:8",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "इनसे भी ज़्यादा ताक़तवर लोगों को",
+            "text": "ताक़तवर लोगों को"
+          }
+        ]
+      },
+      "after": {
+        "ref": "43:8",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "इनसे भी ज़्यादा ताक़तवर लोगों को",
+            "text": "ताक़तवर"
+          }
+        ]
+      },
+      "reason": "بَطْشًا specifies strength, so its complete Hindi selection is ताक़तवर. The substantive people/object fragment लोगों को belongs to أَشَدَّ word 2, separately tested in the adjacent retained case. No main text is changed.",
+      "finalSourceRowSha256": "d3bd47894f2e1dc78395e41a2438e39226b0662090cf10bb8145455d29603c82"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-26-review/literal-cases.json",
+      "index": 276,
+      "kind": "literal",
+      "ref": "44:39",
+      "word": 1,
+      "before": {
+        "ref": "44:39",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "को सिर्फ़ सच्चाई",
+            "text": "सिर्फ़"
+          }
+        ]
+      },
+      "after": {
+        "ref": "44:39",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "को सिर्फ़ सही मक़सद से",
+            "text": "सिर्फ़"
+          }
+        ]
+      },
+      "reason": "The reviewed بِالْحَقِّ phrase is now सही मक़सद से. The negative-exception construction still shares only सिर्फ़ between مَا word 1 and إِلَّا word 3. Update the unique surrounding anchor while retaining the exact shared selection.",
+      "finalSourceRowSha256": "dcd50ee8b17b8de7cb4ec987c105fa058d81c77b63db33729df3e5bc33de1a61"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-26-review/literal-cases.json",
+      "index": 278,
+      "kind": "literal",
+      "ref": "44:39",
+      "word": 3,
+      "before": {
+        "ref": "44:39",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "को सिर्फ़ सच्चाई",
+            "text": "सिर्फ़"
+          }
+        ]
+      },
+      "after": {
+        "ref": "44:39",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "को सिर्फ़ सही मक़सद से",
+            "text": "सिर्फ़"
+          }
+        ]
+      },
+      "reason": "The reviewed بِالْحَقِّ phrase is now सही मक़सद से. إِلَّا word 3 remains the primary owner of सिर्फ़ and مَا word 1 its narrow shared owner. Update only the anchor to current wording.",
+      "finalSourceRowSha256": "dcd50ee8b17b8de7cb4ec987c105fa058d81c77b63db33729df3e5bc33de1a61"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-26-review/reverse-cases.json",
+      "index": 0,
+      "kind": "reverse",
+      "ref": "41:47",
+      "word": 9,
+      "before": {
+        "ref": "41:47",
+        "anchor": "अपने खोलों से नहीं निकलता",
+        "text": "से",
+        "word": 9
+      },
+      "after": {
+        "ref": "41:47",
+        "anchor": "अपने खोलों से",
+        "text": "से",
+        "word": 9
+      },
+      "reason": "The revised negative-exception syntax leaves مِنْ as the primary owner of से in अपने खोलों से. Replace the obsolete sentence context; retain the independent reverse identity word 9 and target से.",
+      "finalSourceRowSha256": "9d835efda6876f20d5802382a0b5f1b758fb16455c7bfbef117aebbeb3a7777a"
+    }
+  ],
+  "historicalSnapshots": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/accepted-fixtures.json.gz",
+      "sha256": "94d453d1cbe45509bf898ca5f851e03f275bb5fc24324ce89da841036daaf29d",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/accepted-main.json.gz",
+      "sha256": "ddb00a64de170166160b1dee44fac93f3c0433525b75bec2db9dd13cb403fae3",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/reading-baseline.json.gz",
+      "sha256": "779017057c9cff23106c416c84d79b9205848be5d2c6a6eb7b5583cf7fc2743b",
+      "unchangedFromBaseline": true
+    }
+  ],
+  "targetedRiskChecks": [
+    {
+      "ref": "41:47",
+      "decision": "Updated only the current phrase anchoring w9 से. The forward selection, nested independent reverse target and standalone reverse identity remain exact; the negation/exception reordering does not transfer this shell preposition."
+    },
+    {
+      "ref": "43:8",
+      "decision": "Updated the complete selection of substantival أَشَدَّ w2 to include लोगों को as well as ज़्यादा, and removed only लोगों को from strength noun بَطْشًا w4. w3 इनसे भी remains unchanged."
+    },
+    {
+      "ref": "43:52",
+      "decision": "All old w4/w6/w7/w10/w11 cases remain exact. No old case asserted the changed w8 phrase तुच्छ; current-review fixtures must cover कम हैसियत वाला है. A stale w7 explanatory quotation was reported to the source owner and was not edited in this task."
+    },
+    {
+      "ref": "44:20",
+      "decision": "The reordered stoning sentence leaves old w3/w4 ownership of अपने रब, और तुम्हारे रब and shared की unchanged. All six old base/literal/note/reverse cases pass. The new w6 wording is outside old fixture coverage."
+    },
+    {
+      "ref": "44:24",
+      "decision": "No pre-existing Para 25 fixture names this verse. There is no old expectation to migrate; new current-review fixtures should cover थमा हुआ and its Arabic word."
+    },
+    {
+      "ref": "44:39",
+      "decision": "Changed two surrounding anchors to सही मक़सद से; retained सिर्फ़ shared by w1 and w3, with primary reverse ownership unchanged. Existing w2 complete selection and w7 base remain exact."
+    },
+    {
+      "ref": "45:22",
+      "decision": "The two old cases assert only w7 हर and w12 नहीं; both remain exact. No old case covers purpose w5 or the shared object postposition को between sky and earth nouns; those require current-review fixtures."
+    },
+    {
+      "ref": "45:24",
+      "decision": "All existing cases remain exact. Old fixtures do not cover w7/w8; the newly reviewed shared हम and w8 context और हम जीते हैं need current-review coverage."
+    }
+  ],
+  "nativeInlineInspection": {
+    "status": "No stale Para 25 inline literal/note expectation found in the inspected current Java harness; no Java or test logic was changed by this task. The short 41:47 tap test already anchors अपने खोलों से. Root owns any native harness updates and fresh native execution.",
+    "literalCases": [
+      {
+        "ref": "43:57",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "दी गई",
+            "text": "दी गई"
+          }
+        ]
+      },
+      {
+        "ref": "43:57",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "मिसाल",
+            "text": "मिसाल"
+          }
+        ]
+      },
+      {
+        "ref": "43:72",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "उन कामों की वजह से जो",
+            "text": "उन"
+          },
+          {
+            "anchor": "उन कामों की वजह से जो",
+            "text": "की वजह से जो"
+          }
+        ]
+      },
+      {
+        "ref": "43:72",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "तुम करते थे",
+            "text": "तुम"
+          },
+          {
+            "anchor": "तुम करते थे",
+            "text": "थे"
+          }
+        ]
+      },
+      {
+        "ref": "43:72",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "उन कामों की वजह से जो",
+            "text": "कामों"
+          },
+          {
+            "anchor": "तुम करते थे",
+            "text": "तुम करते"
+          }
+        ]
+      }
+    ],
+    "noteCases": [
+      {
+        "ref": "42:7",
+        "word": 7,
+        "required": "उम्मुल-क़ुरा बस्तियों का केंद्र यानी मक्का का नाम है",
+        "forbidden": ""
+      },
+      {
+        "ref": "45:5",
+        "word": 10,
+        "required": "यहाँ रोज़ी से बारिश मुराद है",
+        "forbidden": ""
+      }
+    ]
+  },
+  "verification": {
+    "allLegacyPara25FixtureExpectations": "PASS: 1,153 cases, including 22 nested reverse targets and every embedded meaning/note assertion.",
+    "outsideScopeCases": "PASS: all 940 outside-Para-25 cases in the nine inspected files are exactly equal to the baseline as parsed JSON; array length and order unchanged.",
+    "unitGate": {
+      "command": "PYTHONPATH=tools python -m unittest tools.test_easy_hindi_validation.JuzTwentyFiveAndSixGate -v",
+      "tests": 7,
+      "result": "PASS"
+    },
+    "legacyVerifyOracles": {
+      "result": "PASS",
+      "entryPoint": "docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/verify.py: verify_oracles(read_layers())",
+      "details": {
+        "ayahs": 246,
+        "bodyWords": 2668,
+        "openingWords": 16,
+        "localHindiBodyTargets": 5690,
+        "openingHindiTargets": 48,
+        "totalLocalHindiTargets": 5738,
+        "continuedHindiTargets": 5,
+        "neutralHindiTargets": 0,
+        "literalCases": 93,
+        "reverseCases": 90,
+        "noteCases": 17,
+        "baseCases": 290,
+        "continuationCases": 4
+      },
+      "initialFreshnessFailureResolved": "The first run encountered a concurrently updated 43:52 source note before regeneration; final source, expanded export and runtime now match exactly. No validator was changed."
+    },
+    "diffCheck": "PASS",
+    "fullHistoricalScopeGate": "Not run: its immutable historical tree is not the current editorial tree; historical snapshots remain unchanged.",
+    "legacyRetainedExpectations": {
+      "result": "PASS",
+      "entryPoint": "docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/verify.py: verify_retained_expectations(read_layers())",
+      "cases": 659
+    }
+  },
+  "sourceFilesAtFinalVerification": [
+    {
+      "path": "source-vault/easy-hindi/surah-041.json",
+      "sha256": "6665d323271a8e8fa1f718bb690eeb91f94088e47883ae765cf191891a91f7f6"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-042.json",
+      "sha256": "7c3a2148d8bf110a971dbca5a06904b49dc0202cba379c481570f9217cbec5b4"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-043.json",
+      "sha256": "e33bda5b94acab9e8db4a74350683e6b83ad9be9db0327e958f8d428c318971a"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-044.json",
+      "sha256": "1b66f0dbe49485f0d667a7c47cf7fce4d740de5c052cdeaba8d9d7181b98b83e"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-045.json",
+      "sha256": "2a497bac8ebd205771f078d3fb605a2819894e3bf7acb63f77770b3b21adf7d0"
+    }
+  ]
+}
