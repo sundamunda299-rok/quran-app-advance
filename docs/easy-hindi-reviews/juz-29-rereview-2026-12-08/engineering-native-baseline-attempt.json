@@ -1,0 +1,26 @@
+{
+  "status": "blocked_before_native_compilation",
+  "baselineCommit": "a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e",
+  "attemptedMethod": "productionTapsForEveryJuzTwentyNineWord",
+  "androidApiRequested": 35,
+  "graphicsModeRequested": "NATIVE",
+  "widthsRequestedPx": [
+    360,
+    510
+  ],
+  "nativeTestsExecuted": 0,
+  "preparedAndFrozenInputs": 338,
+  "trackedInputMismatches": [],
+  "generatedInputs": [
+    "app/src/main/assets/quran.sqlite"
+  ],
+  "generatedQuranSqliteSha256": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+  "jdk": "Temurin 17.0.17+10",
+  "maven": "3.9.9",
+  "reason": "Previous Maven dependency cache no longer exists; Maven Central name resolution is unavailable in this execution environment. maven-resources-plugin 3.3.1 could not resolve, before compilation or test execution.",
+  "log": "engineering-native-baseline-blocked.log",
+  "logSha256": "7403de1e2e927e8fbbe099477394022f7a943eaad6f85c22040dbf5954bbc658",
+  "nextVerification": "The existing full GitHub Actions reader-taps job must execute the final revision; local blocker is not a passing native test.",
+  "originalLogSha256": "92dc97a4cb7d8f93166adb1d7b9966e3f28ac9bf07c1f9d329bc074c4e4619d1",
+  "logNormalization": "Only trailing whitespace was removed from the captured Maven output for the committed log."
+}

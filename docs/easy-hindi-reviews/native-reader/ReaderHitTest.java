@@ -5545,4 +5545,11 @@ public class ReaderHitTest {
             }
         }
     }
+
+    @Test public void paraTwentyNineRereviewClarificationsSelectExactWordsAndNotes() throws Exception {
+        String directory = "juz-29-rereview-2026-12-08";
+        verifyReviewedLiteralTargets(directory, 29, 29);
+        verifyReviewedReverseTargets(directory, 29, 29);
+        verifyReviewedWordMeanings(directory, 29, 29);
+    }
 }

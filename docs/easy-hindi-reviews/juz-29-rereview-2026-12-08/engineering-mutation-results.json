@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "execution": "Actual local unittest run on current generated Para29 assets",
+  "command": [
+    "python3",
+    "docs/easy-hindi-reviews/juz-29-rereview-2026-12-08/test_review_gate.py"
+  ],
+  "exitCode": 0,
+  "focusedMutationControls": {
+    "tests": 11,
+    "passed": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "elapsedSecondsReportedByUnittest": 0.686,
+  "checks": [
+    "current independent cases pass",
+    "neighboring Arabic owner cannot acquire fortune-teller phrase",
+    "context cannot drop reviewed shared postposition",
+    "context cannot borrow explicit neighboring pronoun",
+    "post-reading source edit is rejected",
+    "missing reading ayah is rejected",
+    "frozen baseline cannot refresh silently",
+    "existing native assertion cannot change",
+    "new native method cannot disappear",
+    "unrecorded inherited expectation edit is rejected",
+    "inherited expectation cannot be deleted"
+  ],
+  "reviewInputSha256": {
+    "verify_review.py": "2cd503cfc1db7775bba3257fc92dc0f8f5e82e86552010833aa4673d54350bb6",
+    "test_review_gate.py": "f8c7f6c1360a97073192ec8d988e94b1a25e36e06cd9199c412373df142d9122",
+    "baseline-scope.json": "c37e1bc492a2a46177e544a2ca53b131f6af671194c6a9190b6dbba0bca1fd40",
+    "literal-cases.json": "cada7bbb57a2df7aaf155fa515e19c937c8dddd49730faeee52b47f1b92ec12d",
+    "reverse-cases.json": "d8b8822504eda6a4b9f81292eb0ff0232809a83c64cfcc287c9041cdd3eef80c",
+    "note-cases.json": "f1d221834ed01f69d0131846f4ee60b33b38aeefd341d2c2c8981591b56564b7",
+    "full-text-cases.json": "3ac25787ee4bb7a59b189d785bfd3c18e3b2ab3705042898c9e5ff6a91859d0c",
+    "fixture-adjustments.json": "3fb73e39b4db0e1f488870cfe4938b5033313145dcfb28a4c6bd66aafbc6813b",
+    "reviewer-a-reading-record.json": "f4e364fee290c1fd6e58650146f1c699f596364df0a783bd0145e2dd04fc4fb8",
+    "reviewer-b-reading-record.json": "2cc3e0603563e05e746ad445995150842ce5323cc5f41d185bc3afd5da854307",
+    "lead-reading-record.json": "e151753d929dd921d6b328dfe6098954bc6c42f46281adadca99ac0bdac049ed"
+  },
+  "nativeStatus": "Not executed locally: dependency-resolution blocker recorded separately. Full native CI is required for final execution evidence."
+}
