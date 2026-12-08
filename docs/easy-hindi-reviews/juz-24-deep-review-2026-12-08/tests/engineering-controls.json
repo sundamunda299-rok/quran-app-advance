@@ -1,0 +1,68 @@
+{
+  "checkedAtUtc": "2026-12-08T07:11:38.724477+00:00",
+  "status": "PASS",
+  "semanticReadingCredit": 0,
+  "liveReviewGate": {
+    "check": "STRUCTURAL_AND_AUTHORED_REGRESSIONS_NOT_SCHOLARLY_APPROVAL",
+    "status": "PASS",
+    "ayahs": 175,
+    "arabicBodyWords": 2520,
+    "hindiBodyTargets": 5291,
+    "sharedHindiSpans": 76,
+    "neutralPunctuationSpans": 0,
+    "groupedArabicLinks": 0,
+    "unlinkedHindiLexicalSpans": 0,
+    "literalCases": 149,
+    "reverseCases": 201,
+    "noteCases": 42,
+    "clauseCases": 16,
+    "continuationNoteCases": 58,
+    "fullTextCases": 7,
+    "targetedRegressionFamilies": 6,
+    "openingSurahs": [
+      40,
+      41
+    ],
+    "openingArabicWords": 8,
+    "nativeOpeningGesturesCheckedSeparately": true
+  },
+  "liveGateControls": {
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "logSha256": "ad6e1319e25c2342f357cb66e238591bff9d75e3a1689588eaf6f59c2349b739"
+  },
+  "publication": {
+    "check": "EXACT_PARA_24_PUBLICATION",
+    "status": "PASS",
+    "acceptedMainCommit": "ff72bb15fc462d1f83ea4fdd48703e4284871b50",
+    "acceptedMainTree": "411b4c66e4a801d13b989202a6bd2546f3325608",
+    "authenticatedAcceptedMainFiles": 2286,
+    "reviewedExistingFileTransitions": 16,
+    "allOtherAcceptedFilesPreserved": true,
+    "nativeMethods": 184,
+    "preservedNativeMethods": 180,
+    "preservedNativeMethodBodies": 180,
+    "retainedPara24Cases": {
+      "literal": 284,
+      "reverse": 1,
+      "note": 49
+    }
+  },
+  "publicationControls": {
+    "tests": 19,
+    "failures": 0,
+    "errors": 0,
+    "logSha256": "07e0873e6bf0bceeec5a790bbf620ccd1afc0dd6f483c0b60b7b3f1643d284ab"
+  },
+  "frozenFilesSha256": {
+    "verify_review.py": "cd6ab241eb96ec08279c7952a5dbe51fb656acc9031b7ff73541a1a669bbd353",
+    "test_review_gate.py": "129eb757cd5a189a716e231c52b3ca429df35aeeb39102e278d64a6416c1e7b2",
+    "publication.py": "284d0b7230b4957501e56d39a48d6ad4b3e07a9b632d50de426c0b7d42b0edec",
+    "prior_review.py": "15779963f25dace1f07d43136579d60a3de828605d96cce284e197868adfcb62",
+    "test_publication.py": "089043eab80bba7fb416e7a0088d4cbe5874acaafb07d60c91aeab4bb035b643",
+    "baseline-ff72bb15.json.gz": "141d0e6134ed2f65e864d54d34cc1431b26a82969fa2ff02b45bc37884c9d0e5",
+    "baseline-ff72bb15-identity.json": "eb238d28db752cfef9da20336860bf1c58420ad6302461b29c2c7197ee715f59"
+  },
+  "historicalReplayResultRecordedSeparately": true
+}

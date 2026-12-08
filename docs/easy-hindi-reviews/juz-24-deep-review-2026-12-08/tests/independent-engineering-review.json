@@ -1,0 +1,80 @@
+{
+  "review": "Para 24 independent engineering review",
+  "reviewer": "/root/para24_second_review",
+  "date": "2026-12-08",
+  "status": "APPROVED",
+  "baselineCommit": "ff72bb15fc462d1f83ea4fdd48703e4284871b50",
+  "baselineTree": "411b4c66e4a801d13b989202a6bd2546f3325608",
+  "scope": "Read-only review of final gates, publication authentication, historical replay, native additions and workflow/compiler diff; no repository edits by this reviewer during engineering review.",
+  "resolvedFindings": [
+    "Explicit fourth source-link notes must match runtime/expanded effective notes unless a nonempty authored word-card teacherNote overrides them; 41:4 mutation now rejects.",
+    "New source/data files outside the accepted baseline and the new Para 24 review directory must be inventoried and rejected; Java/tool additions and directory redirects now reject.",
+    "Arbitrary __pycache__ directories must not hide new Java sources; only versioned bytecode paired with an authenticated Python source is exempt, and the reproduced Java bypass now rejects."
+  ],
+  "independentExecutedChecks": [
+    {
+      "command": "python -B docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_review_gate.py",
+      "tests": 16,
+      "status": "PASS",
+      "seconds": 1.742
+    },
+    {
+      "command": "python -B docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_publication.py",
+      "tests": 19,
+      "status": "PASS",
+      "seconds": 13.271
+    }
+  ],
+  "nativeReview": {
+    "api": 35,
+    "widthsPx": [
+      360,
+      510
+    ],
+    "baselineTests": 180,
+    "currentTests": 184,
+    "all180PriorTestMethodBodiesByteIdentical": true,
+    "newTests": 4,
+    "everyPara24ArabicTargetUsesFreshAndDifferentPriorSelections": true,
+    "everyPara24HindiTargetUsesFreshTapAndHoldInCollapsedAndExpandedLayouts": true,
+    "independentSemanticFixtures": {
+      "literal": 149,
+      "reverse": 201,
+      "meaningAndNote": 42
+    },
+    "oracleAssessment": "Complete traversal validates actual geometry and gesture/selection behavior against published links; independently authored literal/reverse/note cases and the two complete semantic readings validate meaning and ownership. These are complementary checks, not a claim that runtime-derived traversal proves semantic correctness."
+  },
+  "publicationReview": {
+    "acceptedFiles": 2286,
+    "explicitExistingFileTransitions": 16,
+    "allOtherAcceptedFilesAndModesPinned": true,
+    "fixedGitTreeRecomputed": true,
+    "outsidePara24RowsRejectedEvenAfterTransitionHashRebound": true,
+    "priorNativeMethodsAndBodiesPreservedEvenAfterHashRebound": true,
+    "legacyCaseIdentityOrderAndCountsPreserved": true,
+    "unexpectedNewSourcesAndSymlinksRejected": true,
+    "generatedSqliteExceptions": "Only named packs and exact -journal/-wal/-shm sidecars, including .tmp variants; source-file lookalikes reject."
+  },
+  "historicalReplayReview": {
+    "unchangedCommands": 19,
+    "commandListExactlyMatchesAcceptedWorkflow": true,
+    "originalAuthenticatedContentBuilderAtOriginalPosition": true,
+    "snapshot": "All accepted files copied as exact authenticated bytes and modes; no links to live checkout.",
+    "authenticateLiveBeforeAndAfter": true,
+    "authenticateAfterChildFailure": true,
+    "childFailurePropagates": true,
+    "executionNote": "Full historical execution and native/build runs are owned by other agents; this receipt records independent code review and the two executed control suites above."
+  },
+  "compilerAndApplicationScope": "No application semantic code change; tools/build_easy_hindi.py changes edition and audit metadata only.",
+  "unresolvedFindings": [],
+  "reviewedFileSha256": {
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/verify_review.py": "cd6ab241eb96ec08279c7952a5dbe51fb656acc9031b7ff73541a1a669bbd353",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_review_gate.py": "129eb757cd5a189a716e231c52b3ca429df35aeeb39102e278d64a6416c1e7b2",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/publication.py": "284d0b7230b4957501e56d39a48d6ad4b3e07a9b632d50de426c0b7d42b0edec",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/prior_review.py": "15779963f25dace1f07d43136579d60a3de828605d96cce284e197868adfcb62",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_publication.py": "089043eab80bba7fb416e7a0088d4cbe5874acaafb07d60c91aeab4bb035b643",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "9417974ae1644dcafe0e1d5f1bd92f1d1f01b74de77ff1c36d72205e479fa737",
+    "tools/build_easy_hindi.py": "0cc4d297ad9bd1698d36c6fba1ee2d278b610f8b57044f5fb7f1cec8723ceac6",
+    ".github/workflows/verify-offline-content.yml": "444b0e613fe144be17dcef4c63fb34cc60ce3581e83e7e554ea764d99a2a6282"
+  }
+}

@@ -1,0 +1,116 @@
+# Para 24: complete word, Hindi and reader review
+
+Review date: **2026-12-08**. Edition: **1.3.60**.
+Only **39:32–75, 40:1–85 and 41:1–46** were edited for this review.
+Two independent AI reviewers each read the entire range, then cross-reviewed all changed rows. The initial reading used `f13af502`; accepted main `ff72bb15` was integrated before final verification, preserving its Para 18 work.
+
+## Coverage and resulting changes
+
+| Range | Ayahs read by each reviewer | Arabic body words |
+|---|---:|---:|
+| 39:32–75 | 44 | 651 |
+| 40:1–85 | 85 | 1,219 |
+| 41:1–46 | 46 | 650 |
+| **Total** | **175** | **2,520** |
+
+The two surah openings contribute another **8 Arabic words**. The reviewed Hindi contains **5,291 body touch targets**, plus **24 opening targets**, in each width/layout. Every canonical Arabic word has an individual link and visible meaning. There are **zero grouped Arabic links** and **zero unlinked lexical Hindi fragments**. The remaining **76 shared Hindi fragments** express actual idioms, pronoun references, grammatical relations or tense/emphasis; each has one reverse primary.
+
+The change affects **95 source rows**, including **20 full paragraphs** when continuation punctuation is counted, and **165 word cards** when meaning/note changes are counted. All Arabic text and token identities remain unchanged. The **39 adjacent ayahs outside Para 24** in the touched files remain unchanged, and the publication gate authenticates the rest of accepted main.
+
+- [First complete reading](first-reading.md) and [first-reading receipt](first-reading-receipt.json)
+- [Independent second complete reading](second-reading.md) and [second-reading receipt](second-reading-receipt.json)
+- [Per-ayah reading ledger](reading-ledger.json), [scope](scope.json), [paragraph changes](main-text-changes.json), and [word-card changes](word-card-changes.json)
+
+The ledger records completed readings and row identities. It is not an automated semantic verdict. No human scholarly certification or physical-device test is claimed.
+
+## Important corrections
+
+| Location | Correction and resulting behavior |
+|---|---|
+| 39:39–40 | The warning now visibly continues into its object clause. `किस` belongs to `مَن`; the coming verb with its object pronoun owns contextual `पर … आएगी`. The disgrace and continuing punishment remain explicit. |
+| 39:56 | Natural Hindi order for regret over neglecting Allah's right; every phrase remains linked individually. Notes connect 39:55–59 and identify the regretting speaker and the response. |
+| 39:61 | Reordered successful-deliverance wording without losing the success meaning. |
+| 40:3; 40:22 | `ٱلْعِقَاب` correctly owns the noun `सज़ा`; it is no longer taught as a person giving punishment. The severe-punishment construction has its own explanation. |
+| 40:3; 40:15 | Split the separable `बहुत नेमतें / देने वाला` and `ऊँचे … वाला / दर्जों` components. Tapping one Arabic member no longer selects the neighboring member through a group ID. |
+| 40:50 | Visible notes distinguish the three `قَالُوا` speakers: keepers, condemned people, keepers. |
+| 40:67 | Removed the extra supplied action `ज़िंदा रखता है` from the direct word-linked paragraph. The purpose verbs now express reaching full strength and becoming old. `बूढ़े` retains its own word/card. |
+| 40:75 | The joined Hindi word `नाहक़` has separate character targets: `ना` → `بِغَيْرِ`, `हक़` → `ٱلْحَقِّ`. Both tap directions are covered. |
+| 40:83; 40:85 | Replaced awkward `इल्म में से जो था` with `जो ज्ञान था`, with the explanatory `مِن` contribution documented. Added the missing completed-past `थे`. |
+| 41:22; 41:31 | Distinguished literal hearing power from contextual `कान`; corrected `हम` to the angels speaking from 41:30, instead of a generic divine-plural note. |
+| 41:38 | `وَهُم` now explicitly includes `और वे`. |
+| 41:41 | Preserved the Arabic ellipsis and explained the understood warning in visible notes. `إِنَّ` owns only `बेशक`, not an added `तबाही है`. |
+
+The review removed **35 grouped links**. Repeated `مِن دُون`, `مِن قَبْل`, `مِن بَعْد`, `بَيْن أَيْدِي` and related expressions were adjudicated individually. Separate suffixes now have separate owners at **39:42, 39:67, 40:29, 40:42, 40:43, 41:14 and 41:34**. For example, tapping `के` in `जिसके साथ` selects the relationship word `بِهِ`, while `जिस` selects its relative-pronoun source.
+
+True shared idioms remain honest: `ला जरम` has a visible whole-idiom explanation, and `चारों ओर`, temporal `पहले/बाद`, and similar indivisible Hindi phrases keep a minimal shared span with one reverse primary. The state expressions `فِي ضَلَال` and `فِي تَبَاب` distinguish a state of futility/destruction from a literal movement verb.
+
+## Clause and cross-ayah behavior
+
+Reviewed calls to the Lord or to a people stay attached to their request/proposition. `keepTogether` prevents punctuation alone from detaching a vocative or the 39:59 rebuttal. Sixteen authored clause expectations protect those units and the 41:41 ellipsis boundary.
+
+Fifty-eight visible-note expectations protect continuation and speaker context, including 39:39→40, 39:55–59, 40:2→3, 40:7–9, 40:23→24, 40:36→37, 40:69–74, 41:2–4, 41:6–7, 41:19–20, 41:30–32, 41:34→35 and 41:41→42. Punctuation now leaves unfinished dependencies open where appropriate.
+
+## Independent expectations and native gestures
+
+| Fixture | Cases | What it verifies |
+|---|---:|---|
+| [Literal](literal-cases.json) | 149 | Complete selected Hindi character sets; neighboring words must not be absorbed. |
+| [Reverse](reverse-cases.json) | 201 | Independently specified primary Arabic identity for Hindi tap/hold, including intra-word suffixes. |
+| [Word cards](note-cases.json) | 42 | Exact base/context meanings and visible note excerpts. |
+| [Clauses](clause-cases.json) | 16 | Reviewed joined ranges and exact ellipsis boundaries. |
+| [Continuation notes](continuation-notes-cases.json) | 58 | Correct visible cross-ayah or speaker explanation. |
+| [Full text](full-text-cases.json) | 7 | Critical complete sentences or independently authored sentence excerpts. |
+
+The inherited Para 24 **284 literal, 1 reverse and 49 note cases** remain in the previous review's fixtures. Their identities/order and every case outside this para are preserved. Only expectations invalidated by the reviewed corrections were reconciled.
+
+The production reader is tested with **Robolectric Android API 35 native graphics**, at **360 px and 510 px**, in **collapsed and expanded** Hindi layouts. The complete para traversal verifies every Arabic word from a cleared state and from a different selected word; every Hindi lexical target receives fresh tap and long-press gestures. Assertions check callback identity, exact selected Hindi characters, the sole Arabic underline, clause selection, and visible meaning/note ownership. Separate opening checks cover both Bismillahs, including the shared `जो/है` behavior.
+
+The focused local run completed **5/5 methods with no failures, errors or skips**. Its **292 input hashes** were unchanged. Independent reverse fixtures produced **1,044 fresh tap/hold checks per width**, and each full-para traversal covered **2,528 Arabic and 5,315 Hindi targets** per width, with the additional states/layouts verified. The full suite contains **184 methods: all 180 accepted methods plus four named Para 24 methods**. Existing test-method bodies remain byte-for-byte unchanged; the helper strengthening applies to Para 24.
+
+The complete suite is a mandatory merge check. Its `run_all.py` result must report exact method coverage, zero failures/errors/skips and unchanged inputs; the GitHub Actions run attached to the PR provides the final full-suite and packaging artifacts. API-level simulation is distinct from a booted AVD or a physical phone.
+
+## Reproducible verification
+
+```bash
+python3 tools/build_easy_hindi.py
+python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/verify_review.py
+python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_review_gate.py
+python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/publication.py
+python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_publication.py
+python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/prior_review.py
+python3 tools/build_content.py
+python3 tools/validate_easy_hindi.py
+python3 tools/test_easy_hindi_validation.py
+```
+
+The live gate checks all 175 rows, canonical Arabic, exact source/runtime/export parity for paragraphs, clause boundaries, word meanings, notes and targets, all authored expectations, and canonical openings. Its mutation controls reject wrong cards, misleading shared owners, extra groups, unlinked Hindi, lost clause/continuation behavior and neighboring selection absorption.
+
+The repository's global pipeline additionally runs Quran gloss/core/corpus/resource checks, offline Hadith generation/data/production-runtime checks, the full API 35 native suite and its runner controls, Debug and Release APK builds, `:core:lint`, `:app:lintDebug`, `:app:lintRelease`, and the Release AAB build. Host dependencies are checksum verified and never enter the APK.
+
+The initial host Java installation lacked the full compiler/`ct.sym` files. The affected host compilation and packaging checks were rerun using the complete checksum-verified Temurin **17.0.17+10** JDK, with their original `--release 17` requirements intact. Native simulations use the separately recorded Java 21 runtime and target-17 classes. This environment repair does not change production code or relax tests.
+
+## Recorded local checks on the reviewed data
+
+| Check | Executed result |
+|---|---|
+| Global Hindi tests | **97/97 passed** |
+| Core checks | **163 passed** |
+| Quran gloss regressions | **7/7 passed** |
+| New live review controls | **16/16 passed** |
+| Publication/replay controls | **19/19 passed**, also independently rerun |
+| Actual inherited review replay | **All 19 commands passed**, including their nested Para 16/22 checks |
+| Native runner controls | **21/21 passed** |
+| Focused API 35 Para 24 methods | **5/5 passed**, both widths and all requested states/layouts |
+| Offline corpus, content, Hadith data and production runtime | **Passed** |
+| Debug APK / Release APK / Release AAB | **All built successfully** |
+| Core Lint / app Debug and Release Lint | **Passed; 0 errors**. Each app variant reports the same 45 pre-existing warning count recorded by the inherited review. |
+
+The compressed executed logs and structured receipts are in [tests](tests/), including [build/global results](tests/build-and-global-checks.json), [independent engineering review](tests/independent-engineering-review.json), and [focused native proof](tests/focused-native/results.json). Full native completion is reported by the PR's exact commit workflow; a smaller focused run is not substituted for it.
+
+## Preserving accepted work
+
+`publication.py` authenticates **2,286 accepted-main files**, their executable modes and the fixed Git tree of `ff72bb15`. Only **16 explicit existing-file transitions** are allowed. It checks the Para 24 row boundary, all unrelated rows, previous manifest history, all retained fixture identities, the 180 unchanged native test bodies, and the four named additions. Unexpected new source/tool files or redirected inputs are rejected.
+
+Earlier whole-tree review gates correctly describe their own accepted snapshot; they cannot directly accept a new para's changed bytes. `prior_review.py` therefore authenticates the live publication, reconstructs exact accepted-main files from the pinned Git identity, runs **all 19 inherited review commands unchanged**, and authenticates the live publication again in `finally`. Para 18's inherited replay also preserves its Para 16/22 checks. The authenticated old content builder runs at its original workflow position to recreate the ignored SQLite pack needed by earlier gates. Global Hindi, core checks and every native gesture run on the live app. No previous verifier, baseline archive or review boundary was weakened.
+
+Specific linguistic references and decisions are recorded in the two complete-reading documents. They distinguish direct Arabic meanings, contextual Hindi grammar, justified shared idioms and explanatory notes.
