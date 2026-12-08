@@ -1,0 +1,925 @@
+{
+  "scope": "43:1–89 only",
+  "baselineCommit": "ae01510318a6ddf82c4bb7d3606fd6d9842864d8",
+  "reviewedExpandedSha256": "7b64ac76f44978bdfb0bc047ab2350e86e8dfe128b71a5470426325dfeef8df2",
+  "reviewer": "juz25_part_b",
+  "actualReadings": {
+    "pass1": "All 89 ayahs, all 830 Arabic word cards including base/context/note, all 150 runtime clauses, all primary/shared owners read from expanded/source data in contiguous ranges.",
+    "pass2": "All 89 ayahs and all 830 Arabic word selections reread against archived English Saheeh; doctrinal/idiomatic choices kept where valid. Specific notes read in pass1 and revisited for interpretation issues.",
+    "notClaimed": "No physical-device testing or human-scholar review performed by this subagent."
+  },
+  "counts": {
+    "ayahs": 89,
+    "arabicWords": 830,
+    "runtimeClauses": 150,
+    "hindiTokens": 944
+  },
+  "structuralChecks": {
+    "arabicWordsWithoutHindiTarget": [],
+    "lexicalHindiTokensWithoutPrimary": [],
+    "allPrimaryAndSharedIdsExist": true
+  },
+  "acceptedFindings": [
+    {
+      "ref": "43:24",
+      "word": 7,
+      "kind": "standalone_base_meaning",
+      "severity": "definite_incomplete_word_card",
+      "arabic": "عَلَيْهِ",
+      "before": "पर",
+      "after": "उस पर",
+      "reason": "The bound ـهِ pronoun belongs to this Arabic word. Main jis/par selection may stay split; note should explain combined जिसपर."
+    },
+    {
+      "ref": "43:24",
+      "word": 13,
+      "kind": "standalone_base_meaning",
+      "severity": "definite_incomplete_word_card",
+      "arabic": "بِهِۦ",
+      "before": "के साथ",
+      "after": "उसके साथ",
+      "reason": "Bi plus bound hi means with it/with that. Contextual ke saath remains valid beside relative jis; base card needs pronoun."
+    },
+    {
+      "ref": "43:63",
+      "word": 14,
+      "kind": "standalone_base_meaning",
+      "severity": "definite_incomplete_word_card",
+      "arabic": "فِيهِ",
+      "before": "में",
+      "after": "उसमें",
+      "reason": "Fi plus bound hi retains its object; relative जिनमें may keep jin primary to alladhi and mein primary to fi-hi."
+    },
+    {
+      "ref": "43:63",
+      "kind": "hindi_fluency",
+      "severity": "accepted_language_correction",
+      "before": "और इसलिए कि कुछ वे बातें तुम्हारे लिए साफ़ कर दूँ जिनमें तुम मतभेद करते हो।",
+      "after": "और इसलिए कि तुम्हारे लिए वे कुछ बातें साफ़ कर दूँ जिनमें तुम मतभेद करते हो।",
+      "reason": "Natural Hindi places वे before कुछ बातें, with lakum before object. Keep bad = कुछ and alladhi = वे बातें/जिन."
+    },
+    {
+      "ref": "43:43",
+      "kind": "hindi_fluency",
+      "severity": "root_proposal_independently_accepted",
+      "before": "तो मज़बूती से पकड़े रहो उसको जो तुम्हारी ओर वह्य की गई है।",
+      "after": "तो तुम्हारी ओर जो वह्य की गई है, उसे मज़बूती से पकड़े रहो।",
+      "reason": "Relative clause and pronoun become natural Hindi; owners w1 तो/मज़बूती से पकड़े रहो, w2 जो/उसे, w4 तुम्हारी ओर, w3 वह्य की गई है stay precise."
+    }
+  ],
+  "sharedMarkerCandidates": [
+    {
+      "ref": "43:9",
+      "kind": "shared_case_marker",
+      "before": "w6:और ज़मीन को",
+      "proposed": "w6:और ज़मीन ; w6:को with shared w5",
+      "reason": "Final object marker को serves coordinated heavens and earth. Do not share the neighboring noun."
+    },
+    {
+      "ref": "43:82",
+      "kind": "shared_case_marker",
+      "before": "w4:और ज़मीन का",
+      "proposed": "w4:और ज़मीन ; w4:का with shared w3",
+      "reason": "Genitive का serves both coordinated nouns before रब; do not share earth noun with heavens."
+    }
+  ],
+  "retainedValidReadings": [
+    {
+      "ref": "43:48",
+      "decision": "Do not count initial wa omission between complete sentences alone as a definite translation error."
+    },
+    {
+      "ref": "43:24,43:63",
+      "decision": "Retain relative-vs-preposition primary highlights; explain bound pronouns in word cards instead of broadening selection unnecessarily."
+    },
+    {
+      "ref": "43:56",
+      "decision": "Salaf as preceding example/precedent is valid; verified Ibn Kathir explanation."
+    },
+    {
+      "ref": "43:86",
+      "decision": "Intercession exception may refer to qualified intercessors or qualified beneficiaries; archived Hindi Omari footnote explicitly recognizes both. Existing chosen reading retained."
+    }
+  ],
+  "sourcesConsulted": [
+    {
+      "path": "source-vault/translations/english_saheeh.json",
+      "scope": "All surah 43 translations, second pass"
+    },
+    {
+      "path": "source-vault/translations/hindi_omari.json",
+      "scope": "43:86 interpretation footnote"
+    },
+    {
+      "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura43-aya56.html",
+      "purpose": "Confirm salaf/precedent is valid; no correction needed"
+    },
+    {
+      "url": "https://quran.com/ar/43%3A63/tafsirs/ar-tafsir-al-tabari",
+      "purpose": "Check bad aladhi means some of matters disputed; fluency edit retains subset meaning"
+    }
+  ],
+  "ayahReview": [
+    {
+      "ref": "43:1",
+      "arabicWordCardsRead": 1,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 1,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Disconnected letters are retained without invented meanings."
+    },
+    {
+      "ref": "43:2",
+      "arabicWordCardsRead": 2,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 2,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Oath is owned by wa-l-kitab; mubin describes the book."
+    },
+    {
+      "ref": "43:3",
+      "arabicWordCardsRead": 6,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 7,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Arabic Quran, making, and purpose of understanding are distinct."
+    },
+    {
+      "ref": "43:4",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 7,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Umm means source/original here; separate kitab and hikmah meanings retained."
+    },
+    {
+      "ref": "43:5",
+      "arabicWordCardsRead": 8,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 10,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Rhetorical question, removal idiom, and reason clause preserve scope."
+    },
+    {
+      "ref": "43:6",
+      "arabicWordCardsRead": 6,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 6,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Kam/min quantitative construction and earlier peoples traced individually."
+    },
+    {
+      "ref": "43:7",
+      "arabicWordCardsRead": 8,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 11,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Negation/exception and shared plural subject of kanu/yastahziun correct."
+    },
+    {
+      "ref": "43:8",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 9,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Comparative ashad/minhum/batshan separates degree, comparison, and power."
+    },
+    {
+      "ref": "43:9",
+      "arabicWordCardsRead": 10,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 10,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Creator question and emphasized answer sound; shared Hindi object marker candidate recorded."
+    },
+    {
+      "ref": "43:10",
+      "arabicWordCardsRead": 11,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 12,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Relative clause continues description of creator; repeated lakum distinct."
+    },
+    {
+      "ref": "43:11",
+      "arabicWordCardsRead": 12,
+      "runtimeClausesRead": 3,
+      "hindiTokensTraced": 14,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Measured water, reviving dead land, and resurrection comparison correct."
+    },
+    {
+      "ref": "43:12",
+      "arabicWordCardsRead": 11,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 13,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "All pairs and riding means retained; next-ayah purpose continuation noted."
+    },
+    {
+      "ref": "43:13",
+      "arabicWordCardsRead": 20,
+      "runtimeClausesRead": 4,
+      "hindiTokensTraced": 23,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Mounting, remembering favor, and riding supplication traced; quotation continues."
+    },
+    {
+      "ref": "43:14",
+      "arabicWordCardsRead": 4,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 4,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Return to Lord completes prior quotation with emphasis retained."
+    },
+    {
+      "ref": "43:15",
+      "arabicWordCardsRead": 9,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 10,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Juz'an remains portion; offspring interpretation explained separately."
+    },
+    {
+      "ref": "43:16",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 9,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Rhetorical daughter/son contrast retained without changing chosen wording."
+    },
+    {
+      "ref": "43:17",
+      "arabicWordCardsRead": 12,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 15,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Good news, darkened face, and suppressed grief sense preserved in card note."
+    },
+    {
+      "ref": "43:18",
+      "arabicWordCardsRead": 9,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 12,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Elliptical question retained with contextual note; ghayr and mubin split correctly."
+    },
+    {
+      "ref": "43:19",
+      "arabicWordCardsRead": 12,
+      "runtimeClausesRead": 3,
+      "hindiTokensTraced": 13,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Angels/servants/females and testimony retained; alladhina/hum shared jo correct."
+    },
+    {
+      "ref": "43:20",
+      "arabicWordCardsRead": 15,
+      "runtimeClausesRead": 3,
+      "hindiTokensTraced": 16,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Two negations and in/illa restriction distinct; conjecture not knowledge."
+    },
+    {
+      "ref": "43:21",
+      "arabicWordCardsRead": 8,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 9,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Min-qablihi split preserves before/this/se; adhering to prior book correct."
+    },
+    {
+      "ref": "43:22",
+      "arabicWordCardsRead": 11,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 11,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Ancestors' religion and claimed guidance remain reported speech."
+    },
+    {
+      "ref": "43:23",
+      "arabicWordCardsRead": 21,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 24,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Affluent speakers, warnings, and imitation retained; unlinked quotation mark neutral."
+    },
+    {
+      "ref": "43:24",
+      "arabicWordCardsRead": 14,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 18,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Two bound pronouns absent from standalone base meanings; corrections required."
+    },
+    {
+      "ref": "43:25",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 8,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Retribution and viewing deniers' end correctly mapped."
+    },
+    {
+      "ref": "43:26",
+      "arabicWordCardsRead": 9,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 11,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Abraham's declaration continues; father/people share only se."
+    },
+    {
+      "ref": "43:27",
+      "arabicWordCardsRead": 5,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 5,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Exception connects to preceding disavowal; creator and guide distinct."
+    },
+    {
+      "ref": "43:28",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 8,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Remaining word among descendants is monotheistic declaration; valid subject retained."
+    },
+    {
+      "ref": "43:29",
+      "arabicWordCardsRead": 9,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 10,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Worldly enjoyment until truth/messenger arrive retained."
+    },
+    {
+      "ref": "43:30",
+      "arabicWordCardsRead": 9,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 9,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Truth called magic in reported speech, with separate disbelief target."
+    },
+    {
+      "ref": "43:31",
+      "arabicWordCardsRead": 10,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 11,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Two cities and great man distinct; no added city names in main text."
+    },
+    {
+      "ref": "43:32",
+      "arabicWordCardsRead": 25,
+      "runtimeClausesRead": 4,
+      "hindiTokensTraced": 29,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Livelihood, ranks, service rather than mockery, and mercy comparison correct."
+    },
+    {
+      "ref": "43:33",
+      "arabicWordCardsRead": 17,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 19,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Counterfactual condition begins list continuing through 35; scope retained."
+    },
+    {
+      "ref": "43:34",
+      "arabicWordCardsRead": 5,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 5,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Doors/couches continue same counterfactual without invented verb word."
+    },
+    {
+      "ref": "43:35",
+      "arabicWordCardsRead": 12,
+      "runtimeClausesRead": 3,
+      "hindiTokensTraced": 12,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Decoration/possible gold remains explained; in/lamma restriction shares bas."
+    },
+    {
+      "ref": "43:36",
+      "arabicWordCardsRead": 11,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 11,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Turning away from remembrance and appointed devil retain contextual sense."
+    },
+    {
+      "ref": "43:37",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 11,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Devils avert people; supplied nouns clarify distinct pronoun antecedents."
+    },
+    {
+      "ref": "43:38",
+      "arabicWordCardsRead": 11,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 12,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Bayni/baynaka share between; mashriqayn idiom and distance retained."
+    },
+    {
+      "ref": "43:39",
+      "arabicWordCardsRead": 9,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 12,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Joint punishment cannot benefit them; causal idh note valid."
+    },
+    {
+      "ref": "43:40",
+      "arabicWordCardsRead": 11,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 11,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Deaf/blind are contextual metaphors; separate guidance/hearing meanings."
+    },
+    {
+      "ref": "43:41",
+      "arabicWordCardsRead": 6,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 6,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Taking messenger away and retribution retain conditional force."
+    },
+    {
+      "ref": "43:42",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 9,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Alternative promise shown during life linked to preceding alternative."
+    },
+    {
+      "ref": "43:43",
+      "arabicWordCardsRead": 8,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 8,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Main Hindi word order can be improved without changing meaning or owners."
+    },
+    {
+      "ref": "43:44",
+      "arabicWordCardsRead": 6,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 6,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Dhikr as reminder is a documented valid reading, not falsely corrected to honor."
+    },
+    {
+      "ref": "43:45",
+      "arabicWordCardsRead": 13,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 18,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Earlier messengers question and worshipped deities correct; relative complement explicit."
+    },
+    {
+      "ref": "43:46",
+      "arabicWordCardsRead": 12,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 13,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Moses sent with signs to Pharaoh/chiefs; Lord of worlds structure correct."
+    },
+    {
+      "ref": "43:47",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 7,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Idha is sudden occurrence here; ridicule refers to signs."
+    },
+    {
+      "ref": "43:48",
+      "arabicWordCardsRead": 13,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 14,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Every greater sign restriction shared; initial conjunction omission is not a definite error."
+    },
+    {
+      "ref": "43:49",
+      "arabicWordCardsRead": 11,
+      "runtimeClausesRead": 3,
+      "hindiTokensTraced": 13,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Supplication, promise and pledge of guidance retained; implied subject explained."
+    },
+    {
+      "ref": "43:50",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 7,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Removing punishment precedes immediate broken pledge."
+    },
+    {
+      "ref": "43:51",
+      "arabicWordCardsRead": 17,
+      "runtimeClausesRead": 4,
+      "hindiTokensTraced": 20,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Pharaoh's Egypt/rivers boast and questions retain referents and continuation."
+    },
+    {
+      "ref": "43:52",
+      "arabicWordCardsRead": 11,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 10,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Am as contrast and la-yakad restriction valid; huwa shares relative jo."
+    },
+    {
+      "ref": "43:53",
+      "arabicWordCardsRead": 11,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 13,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Repeated why-not targets same falawla; gold bracelets and angels separated."
+    },
+    {
+      "ref": "43:54",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 8,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Istakhaffa contextual misleading is valid and obedience follows."
+    },
+    {
+      "ref": "43:55",
+      "arabicWordCardsRead": 6,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 7,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Asafuna means anger here; all drowning remains clear."
+    },
+    {
+      "ref": "43:56",
+      "arabicWordCardsRead": 4,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 6,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Salaf as precedent verified; no false correction of valid interpretation."
+    },
+    {
+      "ref": "43:57",
+      "arabicWordCardsRead": 9,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 9,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Ibn/Maryam/mithal and sudden noisy reaction separately mapped."
+    },
+    {
+      "ref": "43:58",
+      "arabicWordCardsRead": 14,
+      "runtimeClausesRead": 3,
+      "hindiTokensTraced": 15,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Only argumentative purpose maps ma/illa; contrast ends with disputatious people."
+    },
+    {
+      "ref": "43:59",
+      "arabicWordCardsRead": 10,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 11,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Jesus is servant; restriction and bestowed favor distinct; Bani/Israel separated."
+    },
+    {
+      "ref": "43:60",
+      "arabicWordCardsRead": 8,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 10,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Replacement-angel interpretation documented; shared jagah correct."
+    },
+    {
+      "ref": "43:61",
+      "arabicWordCardsRead": 10,
+      "runtimeClausesRead": 4,
+      "hindiTokensTraced": 12,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Jesus/Hour-sign interpretation documented; doubt/prohibition and following distinct."
+    },
+    {
+      "ref": "43:62",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 9,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Negative prohibition prevents Satan from averting; clear enemy wording retained."
+    },
+    {
+      "ref": "43:63",
+      "arabicWordCardsRead": 17,
+      "runtimeClausesRead": 3,
+      "hindiTokensTraced": 20,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Hindi kuch-ve order awkward; fi-hi base needs pronoun; relative/particle targets retained."
+    },
+    {
+      "ref": "43:64",
+      "arabicWordCardsRead": 9,
+      "runtimeClausesRead": 3,
+      "hindiTokensTraced": 9,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Allah/huwa emphasis, two Lord phrases and command complete Jesus quotation."
+    },
+    {
+      "ref": "43:65",
+      "arabicWordCardsRead": 11,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 13,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Parties differ; wrongdoers and painful-day warning retain all semantic content."
+    },
+    {
+      "ref": "43:66",
+      "arabicWordCardsRead": 10,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 12,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Hour arrives suddenly without awareness; no swapped negative or subject."
+    },
+    {
+      "ref": "43:67",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 7,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Friends' reciprocal enmity and exception for righteous correctly separated."
+    },
+    {
+      "ref": "43:68",
+      "arabicWordCardsRead": 8,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 8,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Vocative, fear negation and grief negation are individually linked."
+    },
+    {
+      "ref": "43:69",
+      "arabicWordCardsRead": 5,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 6,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Believers/submission describes preceding servants; continuation explained."
+    },
+    {
+      "ref": "43:70",
+      "arabicWordCardsRead": 5,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 5,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Enter Paradise and being delighted are separate; spouses is valid reading."
+    },
+    {
+      "ref": "43:71",
+      "arabicWordCardsRead": 15,
+      "runtimeClausesRead": 3,
+      "hindiTokensTraced": 17,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Gold vessels, desires, delight and eternity retained; plural souls represented as minds."
+    },
+    {
+      "ref": "43:72",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 10,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Inheritance and deeds reason correct; kuntum/tamalun share only tum."
+    },
+    {
+      "ref": "43:73",
+      "arabicWordCardsRead": 6,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 6,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Many fruit and eating from it retain separate objects and partitive relation."
+    },
+    {
+      "ref": "43:74",
+      "arabicWordCardsRead": 6,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 6,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Criminals/Hell/punishment/eternity mapped; context note avoids indiscriminate claim."
+    },
+    {
+      "ref": "43:75",
+      "arabicWordCardsRead": 6,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 8,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Passive punishment reduction keeps supplied subject in verb; despair distinct."
+    },
+    {
+      "ref": "43:76",
+      "arabicWordCardsRead": 6,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 8,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "God did not wrong them; emphatic hum and their wrongdoing retained."
+    },
+    {
+      "ref": "43:77",
+      "arabicWordCardsRead": 8,
+      "runtimeClausesRead": 3,
+      "hindiTokensTraced": 8,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Malik identified; qada-ala death request preserves literal/context distinction."
+    },
+    {
+      "ref": "43:78",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 7,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Truth brought; majority's aversion correctly mapped."
+    },
+    {
+      "ref": "43:79",
+      "arabicWordCardsRead": 5,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 6,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Devising matter uses fixing idiom; plan explanation present in summary."
+    },
+    {
+      "ref": "43:80",
+      "arabicWordCardsRead": 11,
+      "runtimeClausesRead": 3,
+      "hindiTokensTraced": 12,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Secrets/private talk and recording angels kept distinct; bala affirms hearing."
+    },
+    {
+      "ref": "43:81",
+      "arabicWordCardsRead": 8,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 8,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Hypothetical offspring condition preserved without claiming reality."
+    },
+    {
+      "ref": "43:82",
+      "arabicWordCardsRead": 8,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 9,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Exaltation of creator and throne retained; shared Hindi genitive marker candidate recorded."
+    },
+    {
+      "ref": "43:83",
+      "arabicWordCardsRead": 8,
+      "runtimeClausesRead": 1,
+      "hindiTokensTraced": 9,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Let them indulge until promised day; supplied ki correctly attaches verb."
+    },
+    {
+      "ref": "43:84",
+      "arabicWordCardsRead": 11,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 12,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Deity in heaven/earth and wisdom/knowledge retained; no added locative theology."
+    },
+    {
+      "ref": "43:85",
+      "arabicWordCardsRead": 13,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 14,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Dominion and resumptive Hindi relation documented; Hour and return correct."
+    },
+    {
+      "ref": "43:86",
+      "arabicWordCardsRead": 13,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 18,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Intercession exception is a documented valid interpretation; no false positive against alternative."
+    },
+    {
+      "ref": "43:87",
+      "arabicWordCardsRead": 8,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 8,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Creation admission and passive turning away correctly distinguished."
+    },
+    {
+      "ref": "43:88",
+      "arabicWordCardsRead": 7,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 9,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Prophet complaint remains nominal; relation to knowledge at 85 explained."
+    },
+    {
+      "ref": "43:89",
+      "arabicWordCardsRead": 6,
+      "runtimeClausesRead": 2,
+      "hindiTokensTraced": 8,
+      "pass1": "complete_arabic_hindi_card_context_note_clause_and_owner_read",
+      "pass2": "complete_reread_with_archived_saheeh_cross_comparison_and_each_word_selection_retrace",
+      "reviewNote": "Turn aside/peace/future knowing retained without inventing audience change."
+    }
+  ]
+}

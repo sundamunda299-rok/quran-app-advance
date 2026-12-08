@@ -1,0 +1,1324 @@
+{
+  "reviewer": "juz25_part_c",
+  "scope": {
+    "first": "44:1",
+    "last": "45:37",
+    "ayahCount": 96,
+    "surahs": [
+      44,
+      45
+    ]
+  },
+  "baselineCommit": "ae01510318a6ddf82c4bb7d3606fd6d9842864d8",
+  "baselineFileHashes": {
+    "source-vault/easy-hindi/surah-044.json": "3493ea16c94f9957a37f14af04e281d32dcb4223c26804481ec7960247a49aef",
+    "data/easy-hindi/044.json": "62b2ac2ff0eba253dc18ecaef657b0561ed9881a4736158ede00cbdb771cc506",
+    "source-vault/easy-hindi/surah-045.json": "0b93feab70f81a45a1d0532a0cd33956a68a8c0be25510f8cf1b2addaa0279b7",
+    "data/easy-hindi/045.json": "f667e0fab7d1fd031e38b6f5e834c728faabd5c87de57298120ec563ce983b1f"
+  },
+  "productionFilesEdited": false,
+  "passes": [
+    {
+      "pass": 1,
+      "method": "Manual contiguous reading of expanded paragraphs, every canonical Arabic token, base/context meanings, every teacher note, runtime clause and hiToken primary/shared/continuation owner. Read 44:1-59 and45:1-37 fully; truncated44:35-36 and45:15 separately retrieved."
+    },
+    {
+      "pass": 2,
+      "method": "Second complete manual reading from authored source paragraphs/clauses/links/hindi and source continuation/editorial notes, with all expanded Arabic token base/context rows visible again. Source notes and first-pass notes compared; no prior report used as a substitute."
+    }
+  ],
+  "counts": {
+    "ayahs": 96,
+    "canonicalBodyWords": 834,
+    "sourceClauses": 129,
+    "runtimeClauses": 161,
+    "hindiSegments": 984,
+    "localLinkedSegments": 978,
+    "continuationSegments": 3,
+    "neutralPunctuationSegments": 3,
+    "recommendedChangedAyahs": 9,
+    "standaloneBaseCorrections": 4
+  },
+  "readOnlyStructureCheck": {
+    "issues": [],
+    "description": "Sequential word IDs; complete joined runtime paragraph; primary/shared target existence. This is data validation, not native touchscreen execution."
+  },
+  "nativeTouchTestsRunByThisAgent": false,
+  "mainTranslationConfirmedErrorCount": 0,
+  "findings": [
+    {
+      "id": "C01",
+      "ref": "44:7",
+      "type": "shared_case_marker",
+      "status": "accepted_by_root",
+      "originalHindi": [
+        [
+          2,
+          "आसमानों "
+        ],
+        [
+          3,
+          "और ज़मीन का "
+        ]
+      ],
+      "proposedHindi": [
+        [
+          2,
+          "आसमानों "
+        ],
+        [
+          3,
+          "और ज़मीन "
+        ],
+        [
+          3,
+          "का ",
+          [
+            2
+          ]
+        ]
+      ],
+      "reason": "The common genitive marker modifies both coordinated nouns; share only ka, never the earth noun."
+    },
+    {
+      "id": "C02",
+      "ref": "44:49",
+      "type": "shared_pronoun",
+      "status": "accepted_by_root",
+      "words": [
+        2,
+        3
+      ],
+      "originalHindi": [
+        [
+          2,
+          "बेशक तू "
+        ],
+        [
+          3,
+          "ही तो "
+        ]
+      ],
+      "proposedHindi": [
+        [
+          2,
+          "बेशक "
+        ],
+        [
+          3,
+          "तू ",
+          [
+            2
+          ]
+        ],
+        [
+          3,
+          "ही तो "
+        ]
+      ],
+      "proposedWord3Context": "तू ही तो",
+      "proposedWord3Note": "अंत का अर्थ तू है। यह इन्नक के तू पर ज़ोर देता है; हिंदी में तू दोनों का साझा सर्वनाम है और ही तो उसका ज़ोर दिखाता है। पूरी बात घमंड पर ताना है।",
+      "reason": "Both innaka and anta explicitly denote the same addressee; shared tu retains precise ownership while adjectives stay separate. Existing emphasis reading was valid but omitted this shared-pronoun coverage."
+    },
+    {
+      "id": "C03",
+      "ref": "45:5",
+      "type": "shared_case_marker",
+      "status": "accepted_by_root",
+      "originalHindi": [
+        [
+          2,
+          "रात "
+        ],
+        [
+          3,
+          "और दिन के "
+        ]
+      ],
+      "proposedHindi": [
+        [
+          2,
+          "रात "
+        ],
+        [
+          3,
+          "और दिन "
+        ],
+        [
+          3,
+          "के ",
+          [
+            2
+          ]
+        ]
+      ],
+      "reason": "The common genitive ke connects alternation to both night and day."
+    },
+    {
+      "id": "C04",
+      "ref": "45:9",
+      "type": "word_base_and_shared_pronoun",
+      "status": "accepted_by_root",
+      "word": 9,
+      "arabic": "لَهُمْ",
+      "originalBase": "के लिए",
+      "proposedBase": "उनके लिए",
+      "contextUnchanged": "के लिए",
+      "originalHindi": [
+        [
+          8,
+          "ऐसे लोगों "
+        ],
+        [
+          9,
+          "के लिए "
+        ]
+      ],
+      "proposedHindi": [
+        [
+          8,
+          "ऐसे लोगों ",
+          [
+            9
+          ]
+        ],
+        [
+          9,
+          "के लिए "
+        ]
+      ],
+      "proposedNote": "लहुम में लाम के लिए और हुम उन लोगों का सर्वनाम है। हिंदी में ऐसे लोगों उसी समूह को बताता है; के लिए इस शब्द का संबंध है।",
+      "reason": "The original standalone base drops attached hum. Share the already written referent while preserving ulaika as primary."
+    },
+    {
+      "id": "C05",
+      "ref": "45:12",
+      "type": "word_base",
+      "status": "accepted_by_root",
+      "word": 4,
+      "arabic": "لَكُمُ",
+      "originalBase": "तुम्हारे",
+      "proposedBase": "तुम्हारे लिए",
+      "contextUnchanged": "तुम्हारे",
+      "proposedNote": "लकुम में लाम के लिए और कुम तुम सबका सर्वनाम है। तुम्हारे काम में लगा देना हिंदी में तुम्हारे लिए काम में लगाने का सहज रूप है।",
+      "reason": "Complete the beneficiary relation in the standalone word card without changing natural sentence alignment."
+    },
+    {
+      "id": "C06",
+      "ref": "45:13",
+      "type": "word_base",
+      "status": "accepted_by_root",
+      "word": 2,
+      "arabic": "لَكُم",
+      "originalBase": "तुम्हारे",
+      "proposedBase": "तुम्हारे लिए",
+      "contextUnchanged": "तुम्हारे",
+      "proposedNote": "लकुम में लाम के लिए और कुम तुम सबका सर्वनाम है। तुम्हारे काम में लगा देना हिंदी में तुम्हारे लिए काम में लगाने का सहज रूप है।",
+      "reason": "Same lexical beneficiary relation as45:12:4; no full-sentence change needed."
+    },
+    {
+      "id": "C07",
+      "ref": "45:17",
+      "type": "word_base",
+      "status": "accepted_by_root",
+      "word": 23,
+      "arabic": "فِيهِ",
+      "originalBase": "में",
+      "proposedBase": "उसमें",
+      "contextUnchanged": "में",
+      "proposedNote": "फ़ीहि में फ़ी का अर्थ में है और हि उसी मामले की ओर लौटने वाला सर्वनाम है। हिंदी जिनमें में जिन पिछले फ़ीमा का संबंध बताता है और में इस शब्द से आता है।",
+      "reason": "Restore attached singular pronoun in independent base meaning; contextual relative phrasing remains natural."
+    },
+    {
+      "id": "C08",
+      "ref": "45:22",
+      "type": "shared_case_marker",
+      "status": "accepted_by_root",
+      "originalHindi": [
+        [
+          3,
+          "आसमानों "
+        ],
+        [
+          4,
+          "और ज़मीन को "
+        ]
+      ],
+      "proposedHindi": [
+        [
+          3,
+          "आसमानों "
+        ],
+        [
+          4,
+          "और ज़मीन "
+        ],
+        [
+          4,
+          "को ",
+          [
+            3
+          ]
+        ]
+      ],
+      "reason": "Object ko applies to both things created; share marker only."
+    },
+    {
+      "id": "C09",
+      "ref": "45:27",
+      "type": "shared_case_marker",
+      "status": "accepted_by_root",
+      "originalHindi": [
+        [
+          3,
+          "आसमानों "
+        ],
+        [
+          4,
+          "और ज़मीन की "
+        ]
+      ],
+      "proposedHindi": [
+        [
+          3,
+          "आसमानों "
+        ],
+        [
+          4,
+          "और ज़मीन "
+        ],
+        [
+          4,
+          "की ",
+          [
+            3
+          ]
+        ]
+      ],
+      "reason": "Sovereignty genitive ki applies to both skies and earth; share marker only."
+    }
+  ],
+  "decisions": [
+    {
+      "ref": "45:10",
+      "decision": "DO_NOT_COUNT_AS_ERROR",
+      "detail": "Initial concern about noncontiguous un / ke / aage selection was reconsidered. The explicit min+waraa note and consistent min+dun/min+baad convention explain relational ke; discontinuous highlight alone is not an error."
+    },
+    {
+      "ref": "45:23",
+      "decision": "PRESERVE_SUPPORTED_INTERPRETATION",
+      "detail": "Original Arabic Ibn Kathir expressly records both divine knowledge and knowledge reaching the person. The chosen human-knowing interpretation with both in visible note is valid."
+    },
+    {
+      "refs": [
+        "44:10",
+        "44:45",
+        "44:56"
+      ],
+      "decision": "PRESERVE_EXPLAINED_READINGS",
+      "detail": "Smoke alternatives, molten metal/sediment alternatives, and first earthly death exception are already explained. Do not replace them by a single unsupported reading."
+    },
+    {
+      "refs": [
+        "44:20",
+        "44:24",
+        "44:33",
+        "45:2",
+        "45:36"
+      ],
+      "decision": "NO_MANDATORY_PROSE_REWRITE",
+      "detail": "Considered literal/less conversational wording, but no definite meaning error; avoid rewriting merely for preference, especially where it would weaken min relation or introduce a new predicate."
+    },
+    {
+      "refs": [
+        "44:53",
+        "45:3",
+        "45:6",
+        "45:23",
+        "45:37"
+      ],
+      "decision": "PRESERVE_DEDICATED_RELATION_OWNERS",
+      "detail": "Do not share noun selections onto case markers already owned by explicit min, fi, ala or baad. Only combined noun-owned common markers are in the accepted fixes."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(44:49:3)",
+      "supports": "Anta is explicit second-person singular pronoun."
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=45&verse=9",
+      "supports": "Lahum is lam plus third-person plural pronoun; possessive composition of waraaihim."
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=45&verse=17",
+      "supports": "Fihi is fi plus third-person singular pronoun; fima relative relation."
+    },
+    {
+      "url": "https://quran.com/al-jathiyah/23/tafsirs/ar-tafsir-ibn-kathir",
+      "supports": "Original Arabic commentary records both knowledge interpretations."
+    }
+  ],
+  "ayahReview": [
+    {
+      "ref": "44:1",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 1,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "حم opening retained without invented lexical meaning; one source token.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:2",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 2,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Oath wa belongs to wal-kitab; mubin modifier selects only clear-explaining phrase.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:3",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 8,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Inna/anzalnahu and night/blessing wording complete; warning meaning of mundhirin preserved.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:4",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Yufraq passive decision and every wise matter correctly separated.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:5",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 6,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Min and indana source relation distinct; supplied this and messengers explained.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:6",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 7,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Mercy continues prior sending; innahu/huwa pronoun correctly shared; hearing/knowledge distinct.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:7",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 8,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Continuation of Lord descriptor complete; coordinated sky/earth possessive ka needs shared marker.",
+      "decision": "precision_correction_recommended"
+    },
+    {
+      "ref": "44:8",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 10,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 3,
+      "assessment": "Exclusivity, giving life/death, and first ancestors separate; one-source split us/ke-siwa consistent.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:9",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Play-in-doubt idiom explicitly explained; doubt and playful conduct not interchanged.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:10",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 6,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Clear smoke kept with both recorded interpretations; wait/day/sky/smoke alignment traced.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:11",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Subject is prior smoke; source clause note makes continuation explicit.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:12",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 6,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 3,
+      "assessment": "Vocative, lifting punishment, and claim of belief complete; generated three clauses preserve text.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:13",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 7,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Anna rhetorical remembrance; wa-qad distinguishes previous arrival from verb subject.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:14",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 6,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Accusations taught/mad correctly quoted as opponents speech; subject recoverable from context.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:15",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 6,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Temporary removal then return to rejection correctly differentiated.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:16",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 6,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Greatest seizure and retribution complete; no substitution of an unsupported event.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:17",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 8,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Earlier Pharaoh people and noble messenger aligned individually; narrative continues.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:18",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 9,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Deliver slaves to Moses sense supported in note; ilayya owns my, adduu hand over.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:19",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 9,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Prohibition of arrogance and clear authority remain distinct.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:20",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 6,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Refuge from stoning meaning intact; shared ki correctly sourced to birabbi/wrabbikum.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:21",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Conditional refusal to believe and request to leave speaker alone correctly separated.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:22",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 6,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Moses prayer and criminal people attributed correctly.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:23",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Night departure and passive following correct; clause note identifies reply to Moses.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:24",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 6,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Leave sea as it is, stopped/open path note; collective drowned army sense acceptable.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:25",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Abundance kam/min represented by shared hi; gardens distinct from min.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:26",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 3,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Fields and fine dwelling continue preceding objects; no extra action invented.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:27",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 4,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Comfort, enjoyment and past tense split; continuation of things left behind explicit.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:28",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 4,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Inheritance pronoun refers prior possessions; different people distinguished.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:29",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 8,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Sky/earth not mourning; kanu past/person and munzarin respite correctly split.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:30",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 7,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Bani/Israel separately linked with descendant note; rescue from humiliating punishment.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:31",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 7,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Pharaoh source continuation explicit; arrogance and exceeding limits clear.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:32",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 6,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Ala-ilm shared knowing phrase; time-bound election interpretation preserved in visible note.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:33",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 7,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Signs with open trial; min category/source relation and ma/fihi relative split complete.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:34",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 3,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Introduces disbelievers speech continuing next two ayahs.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:35",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 8,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Negation plus exception shared restriction; first death and denied resurrection quoted correctly.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:36",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Conditional challenge to bring ancestors kept inside same speech.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:37",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 12,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 3,
+      "assessment": "Tubba people and earlier peoples preserve third-person plural; min/qablihim phrase relation clear.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:38",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 7,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Creation without play retains original idiom, explained as not purposeless.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:39",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 8,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Negation/exception share only sirf; truthful purpose clarified in bihalq note.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:40",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "All persons in appointment possessive separated from emphatic ajmaeen.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:41",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 10,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Companion cannot avail or help; next-ayah mercy exception explicitly noted.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:42",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 8,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Mercy exception preserved; pronoun shared between innahu and huwa.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:43",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 3,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Zaqqum tree topic correctly left continuing into predicate in44:44.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:44",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 2,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Food-of-sinner predicate completes prior verse; continuation note present.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:45",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 4,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Molten-metal choice retained with alternate sediment interpretation disclosed.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:46",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 2,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Boiling-water comparison completes earlier boiling clause; no new actor invented.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:47",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Seize then drag to midst of fire; direction and center kept distinct.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:48",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 7,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Boiling-water punishment and partitive min shared only with punishment noun.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:49",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Taunt explicitly explained; anta should share actual tu plus own emphatic hi-to.",
+      "decision": "precision_correction_recommended"
+    },
+    {
+      "ref": "44:50",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 6,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Relative ma/bihi and shared tum between kuntum/tamtarun traced.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:51",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Secure abode adjective distinct; supplied honge attached to locative relation with note.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:52",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 3,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Gardens/springs locative continues safe abode; dedicated fi owner retained.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:53",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Fine/thick silk distinct; min owns material ke and supplied clothes explained.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:54",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 4,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Join with wide-eyed companions; pronouns and eye description complete.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:55",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Demand fruits safely in paradise; every class-of-fruit and safety correctly separated.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:56",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 10,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "First earthly death exception does not imply death in paradise; refuge from fire preserved.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:57",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 7,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Grace from Lord; y/hi spans accurately separate demonstrative from focus.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:58",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 5,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Made easy in prophet language and reminder purpose retained; no unsupported language claim.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "44:59",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 3,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Wait imperative and opponents waiting predicate complete.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:1",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 1,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "حم retains opening-letter treatment, no invented meaning.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:2",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 6,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Descent of book, source in Allah, might/wisdom modifiers complete.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:3",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 6,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Signs in skies/earth for believers; fi is dedicated locative owner.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:4",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 9,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Creation and creatures signs; type-min shares creature noun, fi supplies both locatives.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:5",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 20,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Three men continuations correctly point to45:4:1; night/day shared ke needs precise secondary owner.",
+      "decision": "precision_correction_recommended"
+    },
+    {
+      "ref": "45:6",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 12,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Read verses in truth; pronoun ha in natluha owns relative jinhen; what speech question complete.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:7",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 4,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Every fabricating sinner threatened; affak intensity preserved without weakening sin.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:8",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 14,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 3,
+      "assessment": "Listening, arrogance, pretended non-listening, ironic glad-tidings all correctly attributed.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:9",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 11,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Lahum standalone base omits hum; restore unke-liye and shared referent aise-logon with ulaika primary.",
+      "decision": "precision_correction_recommended"
+    },
+    {
+      "ref": "45:10",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 19,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 3,
+      "assessment": "Frontward future sense of waraa is documented; min relational ke is acceptable contextual convention.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:11",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 11,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Rijz strong torment and category-min differentiated; no impurity mistranslation.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:12",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 14,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Sea subjugation/purpose/sustenance/gratitude complete; lakum full base should include liye.",
+      "decision": "precision_correction_recommended"
+    },
+    {
+      "ref": "45:13",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 16,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "All skies/earth benefits from Him; lakum full base should include liye; thinking sign phrase complete.",
+      "decision": "precision_correction_recommended"
+    },
+    {
+      "ref": "45:14",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 14,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Forgiveness command and recompense clear; days interpretation in note; works/earnings assigned to verb.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:15",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 11,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 3,
+      "assessment": "Good for self/bad burden on self then return; supplied burden explained as idiomatic context.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:16",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 13,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Book/judgment/prophethood/provision/favor complete; historical scope interpretation preserved.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:17",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 24,
+      "sourceClauseCount": 3,
+      "runtimeClauseCount": 3,
+      "assessment": "Dispute after knowledge and envy clear; fihi full base needs usmen, contextual men valid.",
+      "decision": "precision_correction_recommended"
+    },
+    {
+      "ref": "45:18",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 13,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Religious path command and prohibition of following ignorant desires accurately separated.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:19",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 15,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "No availing against Allah; reciprocal badh terms and righteous guardianship correct.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:20",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 7,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Basair eye-opening idiom explained; guidance/mercy restricted to convinced people.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:21",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 17,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 3,
+      "assessment": "Comparison is two groups in life/death; shared donon-ki accurate, not life equal to death.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:22",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 13,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Truthful creation and fair recompense complete; shared object ko needed for skies/earth.",
+      "decision": "precision_correction_recommended"
+    },
+    {
+      "ref": "45:23",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 24,
+      "sourceClauseCount": 3,
+      "runtimeClauseCount": 4,
+      "assessment": "Knowledge interpretation validated in original Ibn Kathir; hearing/sight faculty and heart pronoun precise.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:24",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 21,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 5,
+      "assessment": "Only-worldly-life claim quoted and then rejected; no narrator endorsement of time-only cause.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:25",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 16,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Repeated argument of resurrection opponents; restriction shared and two conditionals distinct.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:26",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 18,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 3,
+      "assessment": "Life/death/gathering and no doubt complete; source address quotation closed correctly.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:27",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 10,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Divine sovereignty and falsehood loss at Hour complete; coordinated ki must cover skies/earth.",
+      "decision": "precision_correction_recommended"
+    },
+    {
+      "ref": "45:28",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 14,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 3,
+      "assessment": "Kneeling communities and records; reward speech and shared tum/verb pronoun correct.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:29",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 11,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Record speaks truth and deeds were written; source continuation establishes day-of-account address.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:30",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 13,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Believers admitted to mercy; demonstrative/focus y-hi split and contrasted next-verse group clear.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:31",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 12,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Disbelievers reproached with hearing verses and arrogance; switch into direct address understood.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:32",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 22,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 3,
+      "assessment": "Past quotation, interrogative ma and negative ma separated; nadhunnu/dhannan verb/noun distinction clear.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:33",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 11,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Evil deeds apparent and mocked outcome surrounds; relative/bihi split and shared ve correctly traced.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:34",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 14,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Forget means abandonment in punishment per note; day/meeting/this individually mapped.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:35",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 16,
+      "sourceClauseCount": 2,
+      "runtimeClauseCount": 2,
+      "assessment": "Reason closes prior quotation; passive no release/no appeasement opportunity accurately explained.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:36",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 8,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 1,
+      "assessment": "Three Lord descriptors and repeated for relation owned by first falillah, not last rabb.",
+      "decision": "no_confirmed_change_needed"
+    },
+    {
+      "ref": "45:37",
+      "pass1": "completed",
+      "pass2": "completed",
+      "arabicWordCount": 8,
+      "sourceClauseCount": 1,
+      "runtimeClauseCount": 2,
+      "assessment": "Majesty in skies/earth then mighty/wise attributes; fi retains dedicated locative.",
+      "decision": "no_confirmed_change_needed"
+    }
+  ]
+}

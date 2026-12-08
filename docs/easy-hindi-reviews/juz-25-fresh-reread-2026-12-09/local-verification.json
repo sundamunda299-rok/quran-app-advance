@@ -1,0 +1,128 @@
+{
+  "reviewDateUserTimezone": "2026-12-09",
+  "baselineCommit": "ae01510318a6ddf82c4bb7d3606fd6d9842864d8",
+  "baselineTree": "1908ce14b7bf2987a21ec963edc336b5b7f86433",
+  "status": "PASS",
+  "integration": {
+    "command": [
+      "python3",
+      "-B",
+      "/workspace/scratch/72314503e625/quran-app-advance/docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/verify_integration.py"
+    ],
+    "exitCode": 0,
+    "logSha256": "097f5590c855cef8bc9ed2fc3b869f673a60d8cf44239c68e96cdbd64fd4610b",
+    "result": {
+      "status": "PASS",
+      "baselineCommit": "ae01510318a6ddf82c4bb7d3606fd6d9842864d8",
+      "baselineTree": "1908ce14b7bf2987a21ec963edc336b5b7f86433",
+      "edition": "1.3.71",
+      "ayahs": 246,
+      "bodyWords": 2668,
+      "openingWords": 16,
+      "authoredClauses": 373,
+      "clauses": 464,
+      "hindiFragments": 3088,
+      "continuedFragments": 4,
+      "localHindiLexicalTargets": 5685,
+      "continuedHindiLexicalTargets": 5,
+      "neutralHindiLexicalTargets": 0,
+      "authenticatedReadingReceipts": 5,
+      "finalCrossReviewedAyahs": 22,
+      "retainedPara25Cases": 659,
+      "retainedPara25DeepCases": 494,
+      "newSemanticCases": 146,
+      "changedWordCards": 27,
+      "changedStandaloneBaseMeanings": 9,
+      "retainedPara27Cases": 276,
+      "retainedPara27Transitions": 16,
+      "nativeMethods": 223,
+      "pythonTests": 110,
+      "changedAyahs": 22,
+      "changedMainHindi": 4,
+      "preservedAcceptedFiles": 2700,
+      "exactInheritedFixtureTransitions": 3,
+      "physicalDeviceTestPerformed": false
+    }
+  },
+  "negativeControls": {
+    "command": [
+      "python3",
+      "-B",
+      "/workspace/scratch/72314503e625/quran-app-advance/docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/test_integration.py"
+    ],
+    "exitCode": 0,
+    "logSha256": "30130f27c953651402a04a65fa27f773349d5ea5dc5b92fe4d00bae3124a065f",
+    "tests": 10,
+    "log": "test_duplicate_fixture_transition_is_rejected (__main__.IntegrationControls.test_duplicate_fixture_transition_is_rejected) ... ok\ntest_fixture_exception_outside_reviewed_rows_is_rejected (__main__.IntegrationControls.test_fixture_exception_outside_reviewed_rows_is_rejected) ... ok\ntest_fixture_retargeting_cannot_replace_another_ayah (__main__.IntegrationControls.test_fixture_retargeting_cannot_replace_another_ayah) ... ok\ntest_forging_both_live_row_and_ledger_cannot_change_reviewed_successor (__main__.IntegrationControls.test_forging_both_live_row_and_ledger_cannot_change_reviewed_successor) ... ok\ntest_outside_para25_source_change_is_rejected (__main__.IntegrationControls.test_outside_para25_source_change_is_rejected) ... ok\ntest_preserved_review_verifier_and_workflow_routing (__main__.IntegrationControls.test_preserved_review_verifier_and_workflow_routing) ... ok\ntest_real_reviewed_transitions_pass (__main__.IntegrationControls.test_real_reviewed_transitions_pass) ... ok\ntest_unexplained_fixture_rewrite_is_rejected (__main__.IntegrationControls.test_unexplained_fixture_rewrite_is_rejected) ... ok\ntest_wrong_accepted_predecessor_is_rejected (__main__.IntegrationControls.test_wrong_accepted_predecessor_is_rejected) ... ok\ntest_wrong_stale_fixture_predecessor_is_rejected (__main__.IntegrationControls.test_wrong_stale_fixture_predecessor_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.056s\n\nOK\n"
+  },
+  "inheritedPython": {
+    "command": [
+      "python3",
+      "tools/test_easy_hindi_validation.py"
+    ],
+    "executedBy": "juz25_part_b",
+    "exitCode": 0,
+    "tests": 110,
+    "seconds": 17.052,
+    "logSha256": "e7acc12a91098c51287489e32564fbf6ddf18464f614a72009e2c269838f2b9a",
+    "log": "..............................................................................................................\n----------------------------------------------------------------------\nRan 110 tests in 17.052s\n\nOK\n"
+  },
+  "authenticatedHistoricalReplay": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/verify_integration.py",
+      "--accepted-snapshot",
+      "/tmp/juz25-accepted-main",
+      "--para27-fresh-snapshot",
+      "/tmp/juz25-accepted-para27-fresh",
+      "--para27-second-snapshot",
+      "/tmp/juz25-accepted-para27-second"
+    ],
+    "exitCode": 0,
+    "logSha256": "1a45e381bf6d592910e77a7de4c80b259faa1924cb2a8e245c00f464c516299a",
+    "result": {
+      "status": "PASS",
+      "acceptedCommit": "ae01510318a6ddf82c4bb7d3606fd6d9842864d8",
+      "acceptedTree": "1908ce14b7bf2987a21ec963edc336b5b7f86433",
+      "historicalCommands": [
+        [
+          "tools/build_easy_hindi.py"
+        ],
+        [
+          "docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/verify.py"
+        ],
+        [
+          "docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/verify.py",
+          "--historical-snapshot",
+          "/tmp/juz25-accepted-para27-fresh",
+          "--prior-snapshot",
+          "/tmp/juz25-accepted-para27-second"
+        ],
+        [
+          "tools/build_content.py"
+        ],
+        [
+          "docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/verify.py"
+        ]
+      ],
+      "liveAndHistoricalInputsAuthenticatedBeforeAndAfter": true
+    },
+    "finalLiveInputsRevalidatedAfterReplay": true
+  },
+  "inputSha256": {
+    "docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/verify_integration.py": "d01fa0c2ba8505d861ff454f36ed098d01c12a1bb687210fe68f33cec59f8d8a",
+    "docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/test_integration.py": "7542f45a68e7125170fe04e86be529f930a11af55ec27053aa648cc8ed9f0b62",
+    ".github/workflows/verify-offline-content.yml": "bf6ddbfb7bbf6ec7ed1b78be24e8eddefa6ef631e37681b77be6aa6374e0275b",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "9f7394eb7ee3aabc1095b20bdb8e8d97bb0e0bf6438bfe4ee6336bbc841026df",
+    "tools/test_easy_hindi_validation.py": "7b51c8278f4a037c1101906ca270ecac84dd3420b0c47c80eb5ca63eef940db5"
+  },
+  "nativeExecution": {
+    "status": "NOT_RUN_LOCALLY",
+    "staticMethodCount": 223,
+    "inheritedMethodBodiesPreserved": 220,
+    "addedMethods": 3,
+    "requiresCurrentCommitCiBeforeMerge": true,
+    "physicalDeviceTestPerformed": false
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "reviewer": "root integrating AI reviewer",
+  "baselineCommit": "ae01510318a6ddf82c4bb7d3606fd6d9842864d8",
+  "scope": {
+    "firstRef": "41:47",
+    "lastRef": "45:37",
+    "ayahCount": 246,
+    "arabicBodyWords": 2668,
+    "runtimeClauses": 464
+  },
+  "actualCoverage": [
+    "Read every Arabic body word alongside the full Hindi paragraph, all base and context card meanings, clause boundaries, and primary/shared/continued Hindi owners in all 246 ayahs.",
+    "Compared candidate findings across all three complete assigned-scope readings and their second word/paragraph/ownership passes.",
+    "Reread all 22 changed main paragraphs and 48 runtime clause texts, all 27 effective changed cards and every newly authored teaching note.",
+    "A different reviewer reread all 286 cards and 48 visible clause notes inside the complete 22 changed ayahs, then checked source/export/runtime correspondence.",
+    "Reread the final four note clarifications at41:51w3,42:11w9,43:24w13,45:17w23; independently reviewed the native/Python fixture-transition changes."
+  ],
+  "notClaimed": [
+    "Root did not independently reread every unchanged teaching note. The assigned primary reviewers read every note in their complete first pass.",
+    "No automatic script substitutes for the linguistic readings. Counts, hashes and selection checks establish data/behavior consistency only.",
+    "No human scholarly approval or physical-device test was performed. Native Android execution must be verified by current-commit CI before merge, separately from these manual readings."
+  ],
+  "decisions": [
+    {
+      "refs": [
+        "41:49",
+        "41:51",
+        "43:43",
+        "43:63"
+      ],
+      "decision": "Improve awkward predicate/order/verb choices while preserving meaning; four main paragraphs changed."
+    },
+    {
+      "refs": [
+        "42:11",
+        "42:12",
+        "42:29",
+        "42:49",
+        "43:9",
+        "43:82",
+        "44:7",
+        "45:5",
+        "45:22",
+        "45:27"
+      ],
+      "decision": "Share only the final coordinated case marker. Keep neighboring nouns separate and keep one primary Hindi-to-Arabic target."
+    },
+    {
+      "refs": [
+        "42:26",
+        "42:41",
+        "45:9",
+        "44:49"
+      ],
+      "decision": "Restore full pronoun contributions where Hindi says the referent once. Keep the other grammatical contributions on their own words."
+    },
+    {
+      "refs": [
+        "43:24",
+        "43:63",
+        "45:9",
+        "45:12",
+        "45:13",
+        "45:17"
+      ],
+      "decision": "Complete seven standalone suffix/preposition glosses while retaining natural relative-clause or idiomatic contextual wording."
+    },
+    {
+      "refs": [
+        "42:23",
+        "43:61",
+        "45:23"
+      ],
+      "decision": "Retain documented valid interpretive readings rather than treating a different accepted rendering as a discovered error."
+    },
+    {
+      "refs": [
+        "42:53",
+        "45:5"
+      ],
+      "decision": "Retain exact earlier-ayah preposition targets: four continued fragments containing five Hindi lexical targets."
+    },
+    {
+      "refs": [
+        "45:10"
+      ],
+      "decision": "Retain the explained split of the pronoun, preposition and directional word; a noncontiguous Hindi contribution alone does not imply an incorrect link."
+    }
+  ],
+  "changedRows": [
+    "41:49",
+    "41:51",
+    "42:11",
+    "42:12",
+    "42:26",
+    "42:29",
+    "42:41",
+    "42:49",
+    "43:9",
+    "43:24",
+    "43:43",
+    "43:63",
+    "43:82",
+    "44:7",
+    "44:49",
+    "45:5",
+    "45:9",
+    "45:12",
+    "45:13",
+    "45:17",
+    "45:22",
+    "45:27"
+  ],
+  "sourcesConsultedDirectly": [
+    "https://corpus.quran.com/wordmorphology.jsp?location=(43:24:7)",
+    "https://corpus.quran.com/wordmorphology.jsp?location=(45:17:23)",
+    "https://corpus.quran.com/wordmorphology.jsp?location=(44:49:3)"
+  ]
+}
