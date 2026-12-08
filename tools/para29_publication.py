@@ -225,15 +225,17 @@ def git_blob(raw):
 def published_digest(path, expected):
     transition = TRANSITIONS.get(path)
     if transition and expected == transition[0][0]:
-        return transition[1][0]
-    return expected
+        expected = transition[1][0]
+    from para22_29_publication import published_digest as merged_digest
+    return merged_digest(path, expected)
 
 
 def published_identity(path, digest, blob):
     transition = TRANSITIONS.get(path)
     if transition and (digest, blob) == transition[0]:
-        return transition[1]
-    return digest, blob
+        digest, blob = transition[1]
+    from para22_29_publication import published_identity as merged_identity
+    return merged_identity(path, digest, blob)
 
 
 def read_archive(repo=ROOT):
@@ -254,10 +256,11 @@ def historical_inputs(repo=ROOT):
 
 
 def published_native_methods(expected):
-    """Keep the immutable 169-method inventory and add exactly four named tests."""
+    """Keep the immutable inventory and both independently reviewed additions."""
+    from para22_publication import ADDED_NATIVE_METHODS
     require(len(expected) == len(set(expected)) == 169
-            and not set(expected) & ADDED_METHODS, 'Exact accepted native inventory required')
-    return list(expected) + sorted(ADDED_METHODS)
+            and not set(expected) & (ADDED_METHODS | ADDED_NATIVE_METHODS), 'Exact accepted native inventory required')
+    return list(expected) + sorted(ADDED_METHODS | ADDED_NATIVE_METHODS)
 
 
 def native_method_bodies(source):
@@ -273,13 +276,8 @@ def native_method_bodies(source):
 
 
 def verify_native_source(source, predecessor):
-    before, current = native_method_bodies(predecessor), native_method_bodies(source)
-    require(len(before) == 169, 'Exact predecessor native suite required')
-    require(set(current) == set(before) | ADDED_METHODS and len(current) == 173,
-            'All 169 prior native methods and exactly four Para 29 additions are required')
-    for name, body in before.items():
-        require(current[name] == body, 'Accepted native test body changed: ' + name)
-    return len(current)
+    from para22_29_publication import verify_native_source as verify_merged_native_source
+    return verify_merged_native_source(source, predecessor)
 
 
 def validate_native_publication(repo=ROOT):
@@ -289,14 +287,18 @@ def validate_native_publication(repo=ROOT):
 
 def validate_publication(repo=ROOT):
     """Check exact current bytes; separate runtime receipts report actual runs."""
+    from para22_29_publication import published_identity as merged_identity, validate_publication as validate_merge
     repo = Path(repo)
     require(TRANSITIONS, 'Para 29 publication identities have not been frozen')
     for path, (before, after) in TRANSITIONS.items():
         raw = (repo / path).read_bytes()
-        require(before != after and (sha(raw), git_blob(raw)) == after,
+        require(before != after and (sha(raw), git_blob(raw)) == merged_identity(path, *after),
                 'Reviewed Para 29 successor changed: ' + path)
+    integration_files = validate_merge(repo)
     methods = validate_native_publication(repo)
-    return {'reviewedSuccessorFiles': len(TRANSITIONS), 'retainedNativeTestBodies': 169,
+    return {'reviewedSuccessorFiles': len(TRANSITIONS), 'integrationSuccessorFiles': integration_files,
+            'retainedNativeTestBodies': 168, 'acceptedUpstreamNativeTestBodies': 174,
+            'upstreamStrengthenedNativeTestBodies': 1,
             'newNativeMethods': 4, 'currentNativeMethods': methods,
             'historicalNativeRunReclaimed': False}
 

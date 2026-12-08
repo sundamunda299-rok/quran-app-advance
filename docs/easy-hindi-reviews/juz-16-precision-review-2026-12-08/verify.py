@@ -267,7 +267,7 @@ def verify_preservation(scope, layers):
     require(scope['nativeMethods'] == len(identity['nativeMethods'])
             and set(scope['nativeMethodNames']) == set(identity['nativeMethods'])
             and len(methods) == len(published_methods) and set(methods) == set(published_methods),
-            'Exact accepted-main native suite and the four reviewed Para 29 additions required')
+            'Exact accepted-main native suite and the named Para 22 and Para 29 additions required')
     return history.verify_readings(layers['source'], scope, ROOT)
 
 

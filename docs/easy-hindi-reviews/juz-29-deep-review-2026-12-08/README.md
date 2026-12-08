@@ -1,7 +1,7 @@
 # Para 29: complete Arabic, Hindi and reader review
 
 Review date: **2026-12-08**. Baseline: `da72868e700a417f613155590fb3a2441bf17ccb`.
-Hindi edition: **1.3.57**.
+Hindi edition: **1.3.58**. The concurrently merged Para 22 update at `f977b4f` is retained in the final integration; the Para 29 reading baseline and accepted source rows remain unchanged.
 
 ## Scope and actual reading
 
@@ -64,8 +64,8 @@ The aggregate fixtures preserve the separate reviewers' authored expectations. T
 
 The production-reader harness uses **Android API 35 through Robolectric 4.16.1 with native graphics and actual `MotionEvent` dispatch**, at **360 px and 510 px**. It is an Android simulation, not a physical-device or emulator-AVD claim.
 
-The exhaustive Para 29 traversal covers all body and opening words, both an initially clear selection and selection of another word, plus Hindi touches in collapsed and expanded clause layouts. It asserts single-word Arabic link cardinality. The independent cases separately verify exact complete highlights, Hindi reverse owners, word cards, earlier-ayah continuations and neutral tap/hold behavior. The four new test methods extend the retained native suite to 173 methods, run in 48 bounded batches.
+The exhaustive Para 29 traversal covers all body and opening words, both an initially clear selection and selection of another word, plus Hindi touches in collapsed and expanded clause layouts. It asserts single-word Arabic link cardinality. The independent cases separately verify exact complete highlights, Hindi reverse owners, word cards, earlier-ayah continuations and neutral tap/hold behavior. The four new test methods extend the retained native suite to **178 methods**, run in 49 bounded batches: all 174 methods from the concurrently merged Para 22 revision plus the four Para 29 additions. Before that upstream integration, the suite contained 173 methods.
 
 The release gate requires the complete Hindi validator and data tests, all retained review checks, the full native reader suite, core checks, debug/release APK builds, debug/release lint and the release app bundle on the final PR revision. `.github/workflows/verify-offline-content.yml` records the run and publishes the native receipts, inputs, logs and XML. Local focused runs are diagnostic evidence; they do not substitute for the complete CI gate.
 
-The publication successor preserves immutable earlier reading scopes and run receipts. It accepts only the explicit reviewed file transitions and four named new native methods, and keeps all 169 previously recorded native test bodies intact. Its mutation tests reject a wrong predecessor, altered old body and unrecognized extra method. Historical receipts continue to describe their original runs; no old receipt is relabeled as a run of this revision.
+The publication successor preserves immutable earlier reading scopes and run receipts. The initial Para 29 transition kept all 169 previous native test bodies intact and added four named methods. The explicit integration with Para 22 also preserves its five new methods and authenticated strengthened Para 22 traversal. The final guard requires all 174 upstream method bodies plus the four Para 29 methods, and accepts only the reviewed file transitions. Mutation tests reject a wrong predecessor, altered retained body and unrecognized extra method. Historical receipts continue to describe their original runs; no old receipt is relabeled as a run of the combined revision.
