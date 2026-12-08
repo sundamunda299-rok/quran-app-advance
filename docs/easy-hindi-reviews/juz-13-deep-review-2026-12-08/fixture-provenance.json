@@ -1,0 +1,2527 @@
+{
+  "method": "Hand-authored semantic expectations from three first readers, revised only after explicit independent peer reading and author acceptance. Scripts concatenate and check expectations; they do not derive expected ownership from runtime output.",
+  "inputs": [
+    {
+      "author": "review_yusuf",
+      "file": "review-yusuf/literal-cases.json",
+      "sha256": "3e9cffb7eb80fa564040845097e45bd22d0fa6fec33c6ecb24faa4e3762963fa",
+      "cases": 187
+    },
+    {
+      "author": "review_rad",
+      "file": "review-rad/literal-cases.json",
+      "sha256": "76e15c44644b13a76feb2f9c8a33be3d3eeda26c75480b47791e562db0696020",
+      "cases": 139
+    },
+    {
+      "author": "review_ibrahim",
+      "file": "review-ibrahim/literal-cases.json",
+      "sha256": "de4171f94089fb710b206b7ac0a2785a8853f00e49e688c0d9eac93a5b00e3f8",
+      "cases": 118
+    },
+    {
+      "author": "review_yusuf",
+      "file": "review-yusuf/reverse-cases.json",
+      "sha256": "eaf9eda095ddb7f579db5c612219fe5e26087a1cde922e22adafd130071fdbb7",
+      "cases": 149
+    },
+    {
+      "author": "review_rad",
+      "file": "review-rad/reverse-cases.json",
+      "sha256": "a780b4dfd48add08a862c8cf08b450b913b222d7e99a2eaf4b8e137d8dcdae71",
+      "cases": 80
+    },
+    {
+      "author": "review_ibrahim",
+      "file": "review-ibrahim/reverse-cases.json",
+      "sha256": "bcb55fe03c8f952238e6be9ee8873f75c8aaa107eca0655f07c6397a245d7d41",
+      "cases": 88
+    },
+    {
+      "author": "review_yusuf",
+      "file": "review-yusuf/note-cases.json",
+      "sha256": "f13b9005b21010aaa467df5e8162ee81660148954bb911e6b39f3b3f8eb16124",
+      "cases": 104
+    },
+    {
+      "author": "review_rad",
+      "file": "review-rad/note-cases.json",
+      "sha256": "9043924aacf0ed9e06fbecc86a3f4f8f9fd99798da53e56dc95dc8c005d92524",
+      "cases": 87
+    },
+    {
+      "author": "review_ibrahim",
+      "file": "review-ibrahim/note-cases.json",
+      "sha256": "f7412b7aca0eca8da54de86d8b85c794d980425790bfb0816ee531b479501056",
+      "cases": 126
+    },
+    {
+      "author": "review_yusuf",
+      "file": "review-yusuf/clause-cases.json",
+      "sha256": "a7852938515fd8a16ba55cd5fdabbf556b1ba06bcc20912f0b8c34a7f86fd9d3",
+      "cases": 20
+    },
+    {
+      "author": "review_rad",
+      "file": "review-rad/clause-cases.json",
+      "sha256": "999a5dc2ddb488f89eea2b5abb4a91491b531897d9286882a53e62ca1f9a57fe",
+      "cases": 14
+    },
+    {
+      "author": "review_ibrahim",
+      "file": "review-ibrahim/clause-cases.json",
+      "sha256": "22b6020aeea1b3658d435ce15e2d7ac247a04058c0449245123d54c6e4c771a8",
+      "cases": 24
+    },
+    {
+      "author": "review_yusuf",
+      "file": "review-yusuf/quotation-cases.json",
+      "sha256": "f4b8f8a165635c278ee8e35d136652104e3bbe4e90da4f56c2e7a3d5c78dbb2c",
+      "cases": 18
+    },
+    {
+      "author": "review_rad",
+      "file": "review-rad/quotation-cases.json",
+      "sha256": "e50efd68f02978b3fe0a0fbf881a801a0abbe9e1e1d4a19d88f05b0833c49c41",
+      "cases": 5
+    },
+    {
+      "author": "review_ibrahim",
+      "file": "review-ibrahim/quotation-cases.json",
+      "sha256": "bf60bca8bf89d514962fb97ed267ed0db52ebaf8685ef5da354b83c0933d8d32",
+      "cases": 15
+    },
+    {
+      "author": "review_yusuf",
+      "file": "review-yusuf/shared-cases.json",
+      "sha256": "d32c3e8ed34a7f5187fe1e1b1a91ec46f48509df9d402b9da758220cbfd5a438",
+      "cases": 16
+    },
+    {
+      "author": "review_rad",
+      "file": "review-rad/shared-cases.json",
+      "sha256": "275ec7c8e7760bd38f84f890ea60e04a6004f91eda4f44011c782f06b3f66c86",
+      "cases": 22
+    },
+    {
+      "author": "review_ibrahim",
+      "file": "review-ibrahim/shared-cases.json",
+      "sha256": "f636daa6634e9f89d2a2c108dee10120876403aa8710646583e88694915971a2",
+      "cases": 18
+    },
+    {
+      "author": "review_rad",
+      "file": "review-rad/ellipsis-cases.json",
+      "sha256": "837c6ed0251042a705e69402b51965a3a221fdc51e5f87f0317b56de85fa7ce9",
+      "cases": 2
+    },
+    {
+      "author": "review_yusuf",
+      "file": "review-yusuf/boundary-cases.json",
+      "sha256": "f62ee341d59641b1378d2c059c399aa8fb5c4191855b7ada1b49f10335d7a7c1",
+      "cases": 1
+    }
+  ],
+  "removedIdenticalDuplicateRecords": [
+    {
+      "input": "review-yusuf/reverse-cases.json",
+      "case": {
+        "ref": "12:91",
+        "word": 7,
+        "anchor": "और बेशक हम दोषी",
+        "text": "बेशक"
+      },
+      "reason": "Identical repeated assertion; preserve one exact expectation and original authored file in reading history."
+    }
+  ],
+  "initialIntegratedSupersessions": {
+    "literal": {
+      "beforeCount": 387,
+      "afterCount": 444,
+      "removed": [
+        {
+          "ref": "12:53",
+          "word": 6,
+          "pieces": [
+            {
+              "anchor": "बार-बार उकसाता है",
+              "text": "बार-बार उकसाता है"
+            }
+          ]
+        },
+        {
+          "ref": "12:68",
+          "word": 22,
+          "pieces": [
+            {
+              "anchor": "रखते थे",
+              "text": "रखते थे"
+            }
+          ]
+        },
+        {
+          "ref": "12:75",
+          "word": 6,
+          "pieces": [
+            {
+              "anchor": "सामान",
+              "text": "सामान"
+            }
+          ]
+        },
+        {
+          "ref": "12:79",
+          "word": 10,
+          "pieces": [
+            {
+              "anchor": "पास",
+              "text": "पास"
+            }
+          ]
+        },
+        {
+          "ref": "12:82",
+          "word": 9,
+          "pieces": [
+            {
+              "anchor": "साथ",
+              "text": "साथ"
+            }
+          ]
+        },
+        {
+          "ref": "12:91",
+          "word": 9,
+          "pieces": [
+            {
+              "anchor": "दोषी",
+              "text": "दोषी"
+            }
+          ]
+        },
+        {
+          "ref": "13:3",
+          "word": 14,
+          "pieces": [
+            {
+              "anchor": "क़िस्में",
+              "text": "क़िस्में"
+            }
+          ]
+        },
+        {
+          "ref": "13:5",
+          "word": 8,
+          "pieces": [
+            {
+              "anchor": "क्या हम",
+              "text": "क्या हम"
+            }
+          ]
+        },
+        {
+          "ref": "13:6",
+          "word": 12,
+          "pieces": [
+            {
+              "anchor": "करने वाला है",
+              "text": "करने वाला है"
+            }
+          ]
+        },
+        {
+          "ref": "13:38",
+          "word": 13,
+          "pieces": [
+            {
+              "anchor": "कोई निशानी लाना मुमकिन",
+              "text": "ना"
+            }
+          ]
+        },
+        {
+          "ref": "13:38",
+          "word": 14,
+          "pieces": [
+            {
+              "anchor": "कोई निशानी लाना मुमकिन",
+              "text": "ला"
+            }
+          ]
+        },
+        {
+          "ref": "13:40",
+          "word": 3,
+          "pieces": [
+            {
+              "anchor": "और हम उनसे जिसका वादा",
+              "text": "हम"
+            },
+            {
+              "anchor": "कुछ तुम्हें दिखा भी दें",
+              "text": "तुम्हें दिखा"
+            },
+            {
+              "anchor": "कुछ तुम्हें दिखा भी दें",
+              "text": "दें"
+            }
+          ]
+        }
+      ],
+      "added": [
+        {
+          "ref": "12:53",
+          "word": 4,
+          "pieces": [
+            {
+              "anchor": "बेशक मन",
+              "text": "बेशक"
+            }
+          ]
+        },
+        {
+          "ref": "12:53",
+          "word": 6,
+          "pieces": [
+            {
+              "anchor": "बेशक मन",
+              "text": "बेशक"
+            },
+            {
+              "anchor": "बार-बार उकसाता है",
+              "text": "बार-बार उकसाता है"
+            }
+          ]
+        },
+        {
+          "ref": "12:61",
+          "word": 5,
+          "pieces": [
+            {
+              "anchor": "और हम",
+              "text": "और हम"
+            },
+            {
+              "anchor": "ज़रूर",
+              "text": "ज़रूर"
+            }
+          ]
+        },
+        {
+          "ref": "12:61",
+          "word": 6,
+          "pieces": [
+            {
+              "anchor": "ऐसा ज़रूर करेंगे",
+              "text": "ऐसा ज़रूर करेंगे"
+            }
+          ]
+        },
+        {
+          "ref": "12:63",
+          "word": 14,
+          "pieces": [
+            {
+              "anchor": "और हम",
+              "text": "और हम"
+            },
+            {
+              "anchor": "ज़रूर",
+              "text": "ज़रूर"
+            }
+          ]
+        },
+        {
+          "ref": "12:63",
+          "word": 16,
+          "pieces": [
+            {
+              "anchor": "ज़रूर हिफ़ाज़त करेंगे",
+              "text": "ज़रूर हिफ़ाज़त करेंगे"
+            }
+          ]
+        },
+        {
+          "ref": "12:68",
+          "word": 21,
+          "pieces": [
+            {
+              "anchor": "और बेशक वे",
+              "text": "और बेशक वे"
+            }
+          ]
+        },
+        {
+          "ref": "12:68",
+          "word": 22,
+          "pieces": [
+            {
+              "anchor": "बेशक",
+              "text": "बेशक"
+            },
+            {
+              "anchor": "रखते थे",
+              "text": "रखते थे"
+            }
+          ]
+        },
+        {
+          "ref": "12:75",
+          "word": 3,
+          "pieces": [
+            {
+              "anchor": "कि जिस",
+              "text": "कि जिस"
+            }
+          ]
+        },
+        {
+          "ref": "12:75",
+          "word": 6,
+          "pieces": [
+            {
+              "anchor": "जिसके सामान",
+              "text": "के सामान"
+            }
+          ]
+        },
+        {
+          "ref": "12:79",
+          "word": 7,
+          "pieces": [
+            {
+              "anchor": "जिसके पास",
+              "text": "जिस"
+            },
+            {
+              "anchor": "उसे",
+              "text": "उसे"
+            }
+          ]
+        },
+        {
+          "ref": "12:79",
+          "word": 10,
+          "pieces": [
+            {
+              "anchor": "जिसके पास",
+              "text": "के पास"
+            }
+          ]
+        },
+        {
+          "ref": "12:82",
+          "word": 7,
+          "pieces": [
+            {
+              "anchor": "जिसके साथ",
+              "text": "जिस"
+            }
+          ]
+        },
+        {
+          "ref": "12:82",
+          "word": 9,
+          "pieces": [
+            {
+              "anchor": "जिसके साथ",
+              "text": "के साथ"
+            }
+          ]
+        },
+        {
+          "ref": "12:82",
+          "word": 10,
+          "pieces": [
+            {
+              "anchor": "और हम बिलकुल",
+              "text": "और हम"
+            },
+            {
+              "anchor": "बिलकुल",
+              "text": "बिलकुल"
+            }
+          ]
+        },
+        {
+          "ref": "12:82",
+          "word": 11,
+          "pieces": [
+            {
+              "anchor": "बिलकुल सच कह रहे हैं",
+              "text": "बिलकुल सच कह रहे हैं"
+            }
+          ]
+        },
+        {
+          "ref": "12:91",
+          "word": 7,
+          "pieces": [
+            {
+              "anchor": "और बेशक",
+              "text": "और बेशक"
+            }
+          ]
+        },
+        {
+          "ref": "12:91",
+          "word": 9,
+          "pieces": [
+            {
+              "anchor": "बेशक",
+              "text": "बेशक"
+            },
+            {
+              "anchor": "दोषी",
+              "text": "दोषी"
+            }
+          ]
+        },
+        {
+          "ref": "13:3",
+          "word": 14,
+          "pieces": [
+            {
+              "anchor": "दो-दो",
+              "text": "दो-दो"
+            },
+            {
+              "anchor": "क़िस्में",
+              "text": "क़िस्में"
+            }
+          ]
+        },
+        {
+          "ref": "13:3",
+          "word": 19,
+          "pieces": [
+            {
+              "anchor": "यक़ीनन",
+              "text": "यक़ीनन"
+            }
+          ]
+        },
+        {
+          "ref": "13:3",
+          "word": 22,
+          "pieces": [
+            {
+              "anchor": "यक़ीनन",
+              "text": "यक़ीनन"
+            },
+            {
+              "anchor": "निशानियाँ हैं",
+              "text": "निशानियाँ हैं"
+            }
+          ]
+        },
+        {
+          "ref": "13:4",
+          "word": 22,
+          "pieces": [
+            {
+              "anchor": "यक़ीनन",
+              "text": "यक़ीनन"
+            }
+          ]
+        },
+        {
+          "ref": "13:4",
+          "word": 25,
+          "pieces": [
+            {
+              "anchor": "यक़ीनन",
+              "text": "यक़ीनन"
+            },
+            {
+              "anchor": "निशानियाँ हैं",
+              "text": "निशानियाँ हैं"
+            }
+          ]
+        },
+        {
+          "ref": "13:5",
+          "word": 8,
+          "pieces": [
+            {
+              "anchor": "क्या हम सचमुच",
+              "text": "क्या हम सचमुच"
+            }
+          ]
+        },
+        {
+          "ref": "13:5",
+          "word": 9,
+          "pieces": [
+            {
+              "anchor": "सचमुच",
+              "text": "सचमुच"
+            }
+          ]
+        },
+        {
+          "ref": "13:6",
+          "word": 5,
+          "pieces": [
+            {
+              "anchor": "जबकि",
+              "text": "जबकि"
+            },
+            {
+              "anchor": "चुकी हैं",
+              "text": "चुकी हैं"
+            }
+          ]
+        },
+        {
+          "ref": "13:6",
+          "word": 6,
+          "pieces": [
+            {
+              "anchor": "गुज़र चुकी हैं",
+              "text": "गुज़र चुकी हैं"
+            }
+          ]
+        },
+        {
+          "ref": "13:6",
+          "word": 10,
+          "pieces": [
+            {
+              "anchor": "और यक़ीनन तुम्हारा रब लोगों को",
+              "text": "और यक़ीनन"
+            }
+          ]
+        },
+        {
+          "ref": "13:6",
+          "word": 12,
+          "pieces": [
+            {
+              "anchor": "और यक़ीनन तुम्हारा रब लोगों को",
+              "text": "यक़ीनन"
+            },
+            {
+              "anchor": "करने वाला है",
+              "text": "करने वाला है"
+            }
+          ]
+        },
+        {
+          "ref": "13:6",
+          "word": 17,
+          "pieces": [
+            {
+              "anchor": "और यक़ीनन तुम्हारा रब सज़ा देने",
+              "text": "और यक़ीनन"
+            }
+          ]
+        },
+        {
+          "ref": "13:6",
+          "word": 19,
+          "pieces": [
+            {
+              "anchor": "और यक़ीनन तुम्हारा रब सज़ा देने",
+              "text": "यक़ीनन"
+            },
+            {
+              "anchor": "बहुत कड़ा है",
+              "text": "बहुत कड़ा है"
+            }
+          ]
+        },
+        {
+          "ref": "13:17",
+          "word": 12,
+          "pieces": [
+            {
+              "anchor": "और जिस चीज़",
+              "text": "और जिस चीज़"
+            },
+            {
+              "anchor": "उसमें भी",
+              "text": "उसमें भी"
+            }
+          ]
+        },
+        {
+          "ref": "13:17",
+          "word": 13,
+          "pieces": [
+            {
+              "anchor": "को वे गहने",
+              "text": "वे"
+            },
+            {
+              "anchor": "तपाते हैं",
+              "text": "तपाते हैं"
+            }
+          ]
+        },
+        {
+          "ref": "13:17",
+          "word": 14,
+          "pieces": [
+            {
+              "anchor": "जिस चीज़ को वे",
+              "text": "को"
+            }
+          ]
+        },
+        {
+          "ref": "13:31",
+          "word": 32,
+          "pieces": [
+            {
+              "anchor": "वालों पर",
+              "text": "वालों पर"
+            }
+          ]
+        },
+        {
+          "ref": "13:31",
+          "word": 34,
+          "pieces": [
+            {
+              "anchor": "वालों पर",
+              "text": "वालों पर"
+            },
+            {
+              "anchor": "आती रहेगी",
+              "text": "आती रहेगी"
+            }
+          ]
+        },
+        {
+          "ref": "13:34",
+          "word": 6,
+          "pieces": [
+            {
+              "anchor": "और यक़ीनन आख़िरत की सज़ा",
+              "text": "और यक़ीनन"
+            },
+            {
+              "anchor": "और यक़ीनन आख़िरत की सज़ा",
+              "text": "सज़ा"
+            }
+          ]
+        },
+        {
+          "ref": "13:38",
+          "word": 10,
+          "pieces": [
+            {
+              "anchor": "और किसी रसूल के लिए यह मुमकिन नहीं था",
+              "text": "और"
+            },
+            {
+              "anchor": "और किसी रसूल के लिए यह मुमकिन नहीं था",
+              "text": "नहीं"
+            }
+          ]
+        },
+        {
+          "ref": "13:38",
+          "word": 11,
+          "pieces": [
+            {
+              "anchor": "यह मुमकिन नहीं था कि वह",
+              "text": "यह मुमकिन"
+            },
+            {
+              "anchor": "यह मुमकिन नहीं था कि वह",
+              "text": "था"
+            }
+          ]
+        },
+        {
+          "ref": "13:38",
+          "word": 13,
+          "pieces": [
+            {
+              "anchor": "नहीं था कि वह",
+              "text": "कि"
+            }
+          ]
+        },
+        {
+          "ref": "13:38",
+          "word": 14,
+          "pieces": [
+            {
+              "anchor": "नहीं था कि वह",
+              "text": "वह"
+            },
+            {
+              "anchor": "लाए",
+              "text": "लाए"
+            }
+          ]
+        },
+        {
+          "ref": "13:40",
+          "word": 2,
+          "pieces": [
+            {
+              "anchor": "कुछ तुम्हें दिखा भी दें",
+              "text": "भी"
+            }
+          ]
+        },
+        {
+          "ref": "13:40",
+          "word": 3,
+          "pieces": [
+            {
+              "anchor": "और हम उनसे जिसका वादा",
+              "text": "हम"
+            },
+            {
+              "anchor": "कुछ तुम्हें दिखा भी दें",
+              "text": "तुम्हें दिखा भी दें"
+            }
+          ]
+        },
+        {
+          "ref": "14:3",
+          "word": 13,
+          "pieces": [
+            {
+              "anchor": "ऐसे लोग",
+              "text": "ऐसे लोग"
+            }
+          ]
+        },
+        {
+          "ref": "14:3",
+          "word": 14,
+          "pieces": [
+            {
+              "anchor": "भटकाव में बहुत",
+              "text": "में"
+            }
+          ]
+        },
+        {
+          "ref": "14:5",
+          "word": 15,
+          "pieces": [
+            {
+              "anchor": "यक़ीनन इसमें",
+              "text": "यक़ीनन"
+            }
+          ]
+        },
+        {
+          "ref": "14:5",
+          "word": 18,
+          "pieces": [
+            {
+              "anchor": "यक़ीनन इसमें",
+              "text": "यक़ीनन"
+            },
+            {
+              "anchor": "निशानियाँ हैं",
+              "text": "निशानियाँ हैं"
+            }
+          ]
+        },
+        {
+          "ref": "14:7",
+          "word": 9,
+          "pieces": [
+            {
+              "anchor": "तो यक़ीनन",
+              "text": "तो यक़ीनन"
+            }
+          ]
+        },
+        {
+          "ref": "14:7",
+          "word": 11,
+          "pieces": [
+            {
+              "anchor": "तो यक़ीनन मेरी सज़ा",
+              "text": "यक़ीनन"
+            },
+            {
+              "anchor": "बहुत कड़ी है",
+              "text": "बहुत कड़ी है"
+            }
+          ]
+        },
+        {
+          "ref": "14:8",
+          "word": 10,
+          "pieces": [
+            {
+              "anchor": "तो यक़ीनन",
+              "text": "तो यक़ीनन"
+            }
+          ]
+        },
+        {
+          "ref": "14:8",
+          "word": 12,
+          "pieces": [
+            {
+              "anchor": "तो यक़ीनन अल्लाह",
+              "text": "यक़ीनन"
+            },
+            {
+              "anchor": "किसी का मोहताज नहीं",
+              "text": "किसी का मोहताज नहीं"
+            }
+          ]
+        },
+        {
+          "ref": "14:9",
+          "word": 31,
+          "pieces": [
+            {
+              "anchor": "और बेशक हम",
+              "text": "और बेशक हम"
+            }
+          ]
+        },
+        {
+          "ref": "14:9",
+          "word": 32,
+          "pieces": [
+            {
+              "anchor": "और बेशक हम",
+              "text": "बेशक"
+            },
+            {
+              "anchor": "में हैं",
+              "text": "में हैं"
+            }
+          ]
+        },
+        {
+          "ref": "14:24",
+          "word": 11,
+          "pieces": [
+            {
+              "anchor": "जिसकी जड़",
+              "text": "जिसकी जड़"
+            }
+          ]
+        },
+        {
+          "ref": "14:24",
+          "word": 13,
+          "pieces": [
+            {
+              "anchor": "जिसकी",
+              "text": "जिसकी"
+            },
+            {
+              "anchor": "और शाखा",
+              "text": "और शाखा"
+            }
+          ]
+        },
+        {
+          "ref": "14:34",
+          "word": 2,
+          "pieces": [
+            {
+              "anchor": "उसमें से उसने",
+              "text": "में से"
+            }
+          ]
+        },
+        {
+          "ref": "14:34",
+          "word": 3,
+          "pieces": [
+            {
+              "anchor": "जो भी माँगा",
+              "text": "भी"
+            }
+          ]
+        },
+        {
+          "ref": "14:34",
+          "word": 4,
+          "pieces": [
+            {
+              "anchor": "जो भी माँगा",
+              "text": "जो"
+            },
+            {
+              "anchor": "माँगा, उसमें से",
+              "text": "उस"
+            }
+          ]
+        },
+        {
+          "ref": "14:34",
+          "word": 12,
+          "pieces": [
+            {
+              "anchor": "यक़ीनन",
+              "text": "यक़ीनन"
+            }
+          ]
+        },
+        {
+          "ref": "14:34",
+          "word": 14,
+          "pieces": [
+            {
+              "anchor": "यक़ीनन",
+              "text": "यक़ीनन"
+            },
+            {
+              "anchor": "बहुत ज़ुल्म करने वाला",
+              "text": "बहुत ज़ुल्म करने वाला"
+            }
+          ]
+        },
+        {
+          "ref": "14:39",
+          "word": 10,
+          "pieces": [
+            {
+              "anchor": "यक़ीनन",
+              "text": "यक़ीनन"
+            }
+          ]
+        },
+        {
+          "ref": "14:39",
+          "word": 12,
+          "pieces": [
+            {
+              "anchor": "यक़ीनन",
+              "text": "यक़ीनन"
+            },
+            {
+              "anchor": "सुनने वाला है",
+              "text": "सुनने वाला है"
+            }
+          ]
+        },
+        {
+          "ref": "14:42",
+          "word": 1,
+          "pieces": [
+            {
+              "anchor": "और ज़ुल्म करने वाले",
+              "text": "और"
+            },
+            {
+              "anchor": "हरगिज़ मत समझो",
+              "text": "मत"
+            }
+          ]
+        },
+        {
+          "ref": "14:42",
+          "word": 2,
+          "pieces": [
+            {
+              "anchor": "हरगिज़",
+              "text": "हरगिज़"
+            },
+            {
+              "anchor": "हरगिज़ मत समझो",
+              "text": "समझो"
+            }
+          ]
+        },
+        {
+          "ref": "14:47",
+          "word": 1,
+          "pieces": [
+            {
+              "anchor": "तो अल्लाह को",
+              "text": "तो"
+            },
+            {
+              "anchor": "हरगिज़ मत समझो",
+              "text": "मत"
+            }
+          ]
+        },
+        {
+          "ref": "14:47",
+          "word": 2,
+          "pieces": [
+            {
+              "anchor": "हरगिज़",
+              "text": "हरगिज़"
+            },
+            {
+              "anchor": "हरगिज़ मत समझो",
+              "text": "समझो"
+            }
+          ]
+        },
+        {
+          "ref": "14:52",
+          "word": 4,
+          "pieces": [
+            {
+              "anchor": "ताकि",
+              "text": "ताकि"
+            },
+            {
+              "anchor": "उन्हें ख़बरदार किया जाए",
+              "text": "उन्हें ख़बरदार किया जाए"
+            }
+          ]
+        },
+        {
+          "ref": "14:52",
+          "word": 6,
+          "pieces": [
+            {
+              "anchor": "ताकि",
+              "text": "ताकि"
+            },
+            {
+              "anchor": "और वे जान लें",
+              "text": "और वे जान लें"
+            }
+          ]
+        },
+        {
+          "ref": "14:52",
+          "word": 11,
+          "pieces": [
+            {
+              "anchor": "ताकि",
+              "text": "ताकि"
+            },
+            {
+              "anchor": "एक ही है और समझ",
+              "text": "और"
+            },
+            {
+              "anchor": "सीख लें",
+              "text": "सीख लें"
+            }
+          ]
+        }
+      ],
+      "reason": "Accepted complete independent peer findings and exact final source/card rereads recorded in the six reading receipts and preserved history."
+    },
+    "reverse": {
+      "beforeCount": 274,
+      "afterCount": 316,
+      "removed": [
+        {
+          "ref": "13:38",
+          "word": 13,
+          "anchor": "कोई निशानी लाना मुमकिन",
+          "text": "ना"
+        }
+      ],
+      "added": [
+        {
+          "ref": "12:75",
+          "word": 3,
+          "anchor": "जिसके सामान",
+          "text": "जिस"
+        },
+        {
+          "ref": "12:75",
+          "word": 6,
+          "anchor": "जिसके सामान",
+          "text": "के"
+        },
+        {
+          "ref": "12:79",
+          "word": 7,
+          "anchor": "जिसके पास",
+          "text": "जिस"
+        },
+        {
+          "ref": "12:79",
+          "word": 10,
+          "anchor": "जिसके पास",
+          "text": "के"
+        },
+        {
+          "ref": "12:82",
+          "word": 7,
+          "anchor": "जिसके साथ हम",
+          "text": "जिस"
+        },
+        {
+          "ref": "12:82",
+          "word": 9,
+          "anchor": "जिसके साथ हम",
+          "text": "के"
+        },
+        {
+          "ref": "12:98",
+          "word": 3,
+          "anchor": "माँगूँगा",
+          "text": "माँगूँ"
+        },
+        {
+          "ref": "12:53",
+          "word": 4,
+          "anchor": "बेशक मन बुराई",
+          "text": "बेशक"
+        },
+        {
+          "ref": "12:61",
+          "word": 6,
+          "anchor": "ऐसा ज़रूर करेंगे",
+          "text": "ज़रूर"
+        },
+        {
+          "ref": "12:63",
+          "word": 16,
+          "anchor": "उसकी ज़रूर हिफ़ाज़त",
+          "text": "ज़रूर"
+        },
+        {
+          "ref": "12:68",
+          "word": 21,
+          "anchor": "और बेशक वे ज्ञान",
+          "text": "बेशक"
+        },
+        {
+          "ref": "12:82",
+          "word": 11,
+          "anchor": "हम बिलकुल सच",
+          "text": "बिलकुल"
+        },
+        {
+          "ref": "13:38",
+          "word": 13,
+          "anchor": "नहीं था कि वह",
+          "text": "कि"
+        },
+        {
+          "ref": "13:38",
+          "word": 14,
+          "anchor": "कोई निशानी लाए",
+          "text": "लाए"
+        },
+        {
+          "ref": "13:3",
+          "word": 15,
+          "anchor": "हर फल की दो-दो क़िस्में",
+          "text": "दो-दो"
+        },
+        {
+          "ref": "13:3",
+          "word": 19,
+          "anchor": "यक़ीनन इसमें",
+          "text": "यक़ीनन"
+        },
+        {
+          "ref": "13:4",
+          "word": 22,
+          "anchor": "यक़ीनन इसमें",
+          "text": "यक़ीनन"
+        },
+        {
+          "ref": "13:5",
+          "word": 9,
+          "anchor": "क्या हम सचमुच",
+          "text": "सचमुच"
+        },
+        {
+          "ref": "13:6",
+          "word": 6,
+          "anchor": "गुज़र चुकी हैं",
+          "text": "चुकी हैं"
+        },
+        {
+          "ref": "13:6",
+          "word": 10,
+          "anchor": "और यक़ीनन तुम्हारा रब लोगों को",
+          "text": "यक़ीनन"
+        },
+        {
+          "ref": "13:6",
+          "word": 17,
+          "anchor": "और यक़ीनन तुम्हारा रब सज़ा देने",
+          "text": "यक़ीनन"
+        },
+        {
+          "ref": "13:17",
+          "word": 14,
+          "anchor": "जिस चीज़ को वे",
+          "text": "को"
+        },
+        {
+          "ref": "13:31",
+          "word": 32,
+          "anchor": "इनकार करने वालों पर",
+          "text": "वालों पर"
+        },
+        {
+          "ref": "13:34",
+          "word": 6,
+          "anchor": "और यक़ीनन आख़िरत",
+          "text": "यक़ीनन"
+        },
+        {
+          "ref": "13:40",
+          "word": 2,
+          "anchor": "तुम्हें दिखा भी दें",
+          "text": "भी"
+        },
+        {
+          "ref": "14:42",
+          "word": 1,
+          "anchor": "हरगिज़ मत समझो",
+          "text": "मत"
+        },
+        {
+          "ref": "14:42",
+          "word": 2,
+          "anchor": "हरगिज़ मत समझो",
+          "text": "हरगिज़"
+        },
+        {
+          "ref": "14:47",
+          "word": 1,
+          "anchor": "हरगिज़ मत समझो",
+          "text": "मत"
+        },
+        {
+          "ref": "14:47",
+          "word": 2,
+          "anchor": "हरगिज़ मत समझो",
+          "text": "हरगिज़"
+        },
+        {
+          "ref": "14:5",
+          "word": 15,
+          "anchor": "यक़ीनन इसमें",
+          "text": "यक़ीनन"
+        },
+        {
+          "ref": "14:7",
+          "word": 9,
+          "anchor": "तो यक़ीनन मेरी सज़ा",
+          "text": "यक़ीनन"
+        },
+        {
+          "ref": "14:8",
+          "word": 10,
+          "anchor": "तो यक़ीनन अल्लाह",
+          "text": "यक़ीनन"
+        },
+        {
+          "ref": "14:9",
+          "word": 31,
+          "anchor": "और बेशक हम",
+          "text": "बेशक"
+        },
+        {
+          "ref": "14:24",
+          "word": 11,
+          "anchor": "जिसकी जड़",
+          "text": "जिसकी"
+        },
+        {
+          "ref": "14:34",
+          "word": 2,
+          "anchor": "उसमें से उसने",
+          "text": "में"
+        },
+        {
+          "ref": "14:34",
+          "word": 2,
+          "anchor": "उसमें से उसने",
+          "text": "से"
+        },
+        {
+          "ref": "14:34",
+          "word": 3,
+          "anchor": "जो भी माँगा",
+          "text": "भी"
+        },
+        {
+          "ref": "14:34",
+          "word": 4,
+          "anchor": "माँगा, उसमें से",
+          "text": "उस"
+        },
+        {
+          "ref": "14:34",
+          "word": 12,
+          "anchor": "यक़ीनन इंसान",
+          "text": "यक़ीनन"
+        },
+        {
+          "ref": "14:39",
+          "word": 10,
+          "anchor": "यक़ीनन मेरा रब",
+          "text": "यक़ीनन"
+        },
+        {
+          "ref": "14:52",
+          "word": 4,
+          "anchor": "ताकि इसके ज़रिए",
+          "text": "ताकि"
+        },
+        {
+          "ref": "14:52",
+          "word": 6,
+          "anchor": "और वे जान लें",
+          "text": "और"
+        },
+        {
+          "ref": "14:52",
+          "word": 11,
+          "anchor": "एक ही है और समझ",
+          "text": "और"
+        }
+      ],
+      "reason": "Accepted complete independent peer findings and exact final source/card rereads recorded in the six reading receipts and preserved history."
+    },
+    "note": {
+      "beforeCount": 215,
+      "afterCount": 317,
+      "removed": [
+        {
+          "ref": "12:53",
+          "word": 6,
+          "base": "बहुत उकसाने वाला / बार-बार आदेश देने वाला",
+          "context": "बार-बार उकसाता है",
+          "noteContains": "बार-बार और ज़ोर से"
+        },
+        {
+          "ref": "12:68",
+          "word": 22,
+          "base": "ज़रूर … वाला",
+          "context": "रखते थे",
+          "noteContains": "धारक होने का अर्थ"
+        },
+        {
+          "ref": "12:91",
+          "word": 9,
+          "base": "ज़रूर दोषी / गुनाह करने वाले",
+          "context": "दोषी",
+          "noteContains": "बुरे काम का दोष"
+        },
+        {
+          "ref": "12:100",
+          "word": 40,
+          "base": "सूक्ष्म बातों को जानने वाला / नर्मी से उपाय करने वाला",
+          "context": "बड़ी बारीकी से पूरा करता है",
+          "noteContains": "शारीरिक पतलापन"
+        },
+        {
+          "ref": "13:3",
+          "word": 14,
+          "base": "जोड़े के दो हिस्से / दो क़िस्में",
+          "context": "क़िस्में",
+          "noteContains": "चार चीज़ें नहीं"
+        },
+        {
+          "ref": "13:6",
+          "word": 12,
+          "base": "ज़रूर … रखने वाला",
+          "context": "करने वाला है",
+          "noteContains": "माफ़ी अगले शब्द"
+        },
+        {
+          "ref": "13:38",
+          "word": 13,
+          "base": "कि",
+          "context": "ना",
+          "noteContains": "लाना में ना"
+        },
+        {
+          "ref": "13:38",
+          "word": 14,
+          "base": "वह लाए",
+          "context": "ला",
+          "noteContains": "अन के साथ"
+        },
+        {
+          "ref": "13:40",
+          "word": 3,
+          "base": "हम तुम्हें ज़रूर दिखाएँ",
+          "context": "हम … तुम्हें दिखा … दें",
+          "noteContains": "तुम्हें का सर्वनाम"
+        }
+      ],
+      "added": [
+        {
+          "ref": "12:53",
+          "word": 4,
+          "base": "बेशक",
+          "context": "बेशक",
+          "noteContains": "अगले लअम्मारा के लाम"
+        },
+        {
+          "ref": "12:53",
+          "word": 6,
+          "base": "बेशक बहुत उकसाने वाला / बार-बार आदेश देने वाला",
+          "context": "बेशक … बार-बार उकसाता है",
+          "noteContains": "बार-बार और ज़ोर से"
+        },
+        {
+          "ref": "12:61",
+          "word": 5,
+          "base": "और बेशक हम",
+          "context": "और हम … ज़रूर",
+          "noteContains": "लफ़ाइलून के लाम"
+        },
+        {
+          "ref": "12:61",
+          "word": 6,
+          "base": "ज़रूर करने वाले",
+          "context": "ऐसा ज़रूर करेंगे",
+          "noteContains": "साझा ज़ोर"
+        },
+        {
+          "ref": "12:63",
+          "word": 14,
+          "base": "और बेशक हम",
+          "context": "और हम … ज़रूर",
+          "noteContains": "लहाफ़िज़ून के लाम"
+        },
+        {
+          "ref": "12:63",
+          "word": 16,
+          "base": "ज़रूर हिफ़ाज़त करने वाले",
+          "context": "ज़रूर हिफ़ाज़त करेंगे",
+          "noteContains": "साझा ज़ोर"
+        },
+        {
+          "ref": "12:68",
+          "word": 21,
+          "base": "और बेशक वह",
+          "context": "और बेशक वे",
+          "noteContains": "आदर से वे"
+        },
+        {
+          "ref": "12:68",
+          "word": 22,
+          "base": "ज़रूर … वाला",
+          "context": "बेशक … रखते थे",
+          "noteContains": "धारक होने का अर्थ"
+        },
+        {
+          "ref": "12:75",
+          "word": 3,
+          "base": "जो व्यक्ति",
+          "context": "कि जिस",
+          "noteContains": "संबंधवाचक शब्द"
+        },
+        {
+          "ref": "12:75",
+          "word": 6,
+          "base": "उसका सामान",
+          "context": "के सामान",
+          "noteContains": "के सामान इस शब्द"
+        },
+        {
+          "ref": "12:79",
+          "word": 7,
+          "base": "जो व्यक्ति",
+          "context": "जिस … उसे",
+          "noteContains": "उसी व्यक्ति की ओर"
+        },
+        {
+          "ref": "12:79",
+          "word": 10,
+          "base": "उसके पास",
+          "context": "के पास",
+          "noteContains": "पास और उसका सर्वनाम"
+        },
+        {
+          "ref": "12:82",
+          "word": 5,
+          "base": "उसमें",
+          "context": "में",
+          "noteContains": "सर्वनाम दोहराया नहीं"
+        },
+        {
+          "ref": "12:82",
+          "word": 7,
+          "base": "जो / जिस",
+          "context": "जिस",
+          "noteContains": "क़ाफ़िले को"
+        },
+        {
+          "ref": "12:82",
+          "word": 9,
+          "base": "उसमें",
+          "context": "के साथ",
+          "noteContains": "क़ाफ़िले में शामिल"
+        },
+        {
+          "ref": "12:82",
+          "word": 10,
+          "base": "और बेशक हम",
+          "context": "और हम … बिलकुल",
+          "noteContains": "लसादिक़ून के लाम"
+        },
+        {
+          "ref": "12:82",
+          "word": 11,
+          "base": "ज़रूर सच कहने वाले",
+          "context": "बिलकुल सच कह रहे हैं",
+          "noteContains": "साझा ज़ोर"
+        },
+        {
+          "ref": "12:91",
+          "word": 9,
+          "base": "ज़रूर दोषी / गुनाह करने वाले",
+          "context": "बेशक … दोषी",
+          "noteContains": "बुरे काम का दोष"
+        },
+        {
+          "ref": "12:100",
+          "word": 40,
+          "base": "बारीक बातों को जानने वाला / नर्मी से उपाय करने वाला",
+          "context": "बड़ी बारीकी से पूरा करता है",
+          "noteContains": "शारीरिक पतलापन"
+        },
+        {
+          "ref": "12:109",
+          "word": 20,
+          "base": "जो लोग",
+          "context": "जो लोग थे",
+          "noteContains": "पहले गुज़र चुके लोगों"
+        },
+        {
+          "ref": "12:109",
+          "word": 22,
+          "base": "इनसे पहले",
+          "context": "इन … पहले",
+          "noteContains": "से ठीक पिछले मिन"
+        },
+        {
+          "ref": "13:3",
+          "word": 14,
+          "base": "जोड़े के दो हिस्से / दो क़िस्में",
+          "context": "दो-दो क़िस्में",
+          "noteContains": "चार चीज़ें नहीं"
+        },
+        {
+          "ref": "13:6",
+          "word": 12,
+          "base": "ज़रूर … रखने वाला",
+          "context": "यक़ीनन … करने वाला है",
+          "noteContains": "माफ़ी अगले शब्द"
+        },
+        {
+          "ref": "13:38",
+          "word": 13,
+          "base": "कि",
+          "context": "कि",
+          "noteContains": "कि अलग पूरा शब्द"
+        },
+        {
+          "ref": "13:38",
+          "word": 14,
+          "base": "वह लाए",
+          "context": "वह … लाए",
+          "noteContains": "वह और लाए"
+        },
+        {
+          "ref": "13:40",
+          "word": 3,
+          "base": "हम तुम्हें ज़रूर दिखाएँ",
+          "context": "हम … तुम्हें दिखा भी दें",
+          "noteContains": "तुम्हें का सर्वनाम"
+        },
+        {
+          "ref": "13:3",
+          "word": 19,
+          "base": "बेशक / यक़ीनन",
+          "context": "यक़ीनन",
+          "noteContains": "साझा ज़ोर"
+        },
+        {
+          "ref": "13:3",
+          "word": 22,
+          "base": "ज़रूर निशानियाँ",
+          "context": "यक़ीनन … निशानियाँ हैं",
+          "noteContains": "लाम ज़ोर"
+        },
+        {
+          "ref": "13:4",
+          "word": 22,
+          "base": "बेशक / यक़ीनन",
+          "context": "यक़ीनन",
+          "noteContains": "एक यक़ीनन"
+        },
+        {
+          "ref": "13:4",
+          "word": 25,
+          "base": "ज़रूर निशानियाँ",
+          "context": "यक़ीनन … निशानियाँ हैं",
+          "noteContains": "साझा जुड़ता है"
+        },
+        {
+          "ref": "13:5",
+          "word": 8,
+          "base": "क्या बेशक हम",
+          "context": "क्या हम सचमुच",
+          "noteContains": "इन्न का ज़ोर"
+        },
+        {
+          "ref": "13:5",
+          "word": 9,
+          "base": "ज़रूर … में",
+          "context": "सचमुच",
+          "noteContains": "इस लाम से साझा"
+        },
+        {
+          "ref": "13:6",
+          "word": 5,
+          "base": "और पहले ही",
+          "context": "जबकि … चुकी हैं",
+          "noteContains": "पूर्ण होने का भाव"
+        },
+        {
+          "ref": "13:6",
+          "word": 6,
+          "base": "गुज़र गईं",
+          "context": "गुज़र चुकी हैं",
+          "noteContains": "गुज़र इसी क्रिया"
+        },
+        {
+          "ref": "13:6",
+          "word": 10,
+          "base": "और बेशक",
+          "context": "और यक़ीनन",
+          "noteContains": "वाव का अर्थ और"
+        },
+        {
+          "ref": "13:6",
+          "word": 17,
+          "base": "और बेशक",
+          "context": "और यक़ीनन",
+          "noteContains": "अगले लशदीद"
+        },
+        {
+          "ref": "13:6",
+          "word": 19,
+          "base": "ज़रूर बहुत कड़ा",
+          "context": "यक़ीनन … बहुत कड़ा है",
+          "noteContains": "लाम उस पर ज़ोर"
+        },
+        {
+          "ref": "13:13",
+          "word": 13,
+          "base": "और वे / जबकि वे",
+          "context": "वे",
+          "noteContains": "साथ चल रही हालत"
+        },
+        {
+          "ref": "13:17",
+          "word": 12,
+          "base": "और जो कुछ / उसमें से",
+          "context": "और जिस चीज़ … उसमें भी",
+          "noteContains": "को अगले अलैहि"
+        },
+        {
+          "ref": "13:17",
+          "word": 14,
+          "base": "उस पर",
+          "context": "को",
+          "noteContains": "केवल को"
+        },
+        {
+          "ref": "13:31",
+          "word": 32,
+          "base": "जो लोग",
+          "context": "वालों पर",
+          "noteContains": "सर्वनाम से साझा"
+        },
+        {
+          "ref": "13:31",
+          "word": 34,
+          "base": "उन्हें पहुँचती है",
+          "context": "वालों पर … आती रहेगी",
+          "noteContains": "हुम यानी उन्हें"
+        },
+        {
+          "ref": "13:34",
+          "word": 6,
+          "base": "और यक़ीनन सज़ा",
+          "context": "और यक़ीनन … सज़ा",
+          "noteContains": "लाम ज़ोर"
+        },
+        {
+          "ref": "13:38",
+          "word": 11,
+          "base": "था / होता था",
+          "context": "यह मुमकिन … था",
+          "noteContains": "मुमकिन न होने"
+        },
+        {
+          "ref": "13:40",
+          "word": 2,
+          "base": "ज़ोर देने वाला शब्द",
+          "context": "भी",
+          "noteContains": "नून भी इसी एक हिंदी भी"
+        },
+        {
+          "ref": "14:5",
+          "word": 18,
+          "base": "ज़रूर निशानियाँ",
+          "context": "यक़ीनन … निशानियाँ हैं",
+          "noteContains": "दोनों से साझा"
+        },
+        {
+          "ref": "14:7",
+          "word": 11,
+          "base": "ज़रूर बहुत कड़ी",
+          "context": "यक़ीनन … बहुत कड़ी है",
+          "noteContains": "दोनों से साझा"
+        },
+        {
+          "ref": "14:8",
+          "word": 12,
+          "base": "ज़रूर किसी का मोहताज नहीं",
+          "context": "यक़ीनन … किसी का मोहताज नहीं",
+          "noteContains": "दोनों से साझा"
+        },
+        {
+          "ref": "14:9",
+          "word": 32,
+          "base": "ज़रूर … में",
+          "context": "बेशक … में हैं",
+          "noteContains": "दोनों से साझा"
+        },
+        {
+          "ref": "14:34",
+          "word": 14,
+          "base": "ज़रूर बहुत ज़ुल्म करने वाला",
+          "context": "यक़ीनन … बहुत ज़ुल्म करने वाला",
+          "noteContains": "दोनों से साझा"
+        },
+        {
+          "ref": "14:39",
+          "word": 12,
+          "base": "ज़रूर सुनने वाला",
+          "context": "यक़ीनन … सुनने वाला है",
+          "noteContains": "दोनों से साझा"
+        },
+        {
+          "ref": "14:3",
+          "word": 13,
+          "base": "वे",
+          "context": "ऐसे लोग",
+          "noteContains": "वे"
+        },
+        {
+          "ref": "14:3",
+          "word": 14,
+          "base": "में",
+          "context": "में",
+          "noteContains": "अंदर होने"
+        },
+        {
+          "ref": "14:6",
+          "word": 2,
+          "base": "उसने कहा",
+          "context": "कहा",
+          "noteContains": "अगली आयत 14:7 तक"
+        },
+        {
+          "ref": "14:7",
+          "word": 1,
+          "base": "और जब",
+          "context": "और … याद करो, … जब",
+          "noteContains": "मूसा का बाहरी कथन पूरा"
+        },
+        {
+          "ref": "14:7",
+          "word": 9,
+          "base": "बेशक",
+          "context": "तो यक़ीनन",
+          "noteContains": "पिछले अगर वाले वाक्य का नतीजा"
+        },
+        {
+          "ref": "14:8",
+          "word": 10,
+          "base": "तो बेशक",
+          "context": "तो यक़ीनन",
+          "noteContains": "«इन्न» बात को ज़ोर"
+        },
+        {
+          "ref": "14:9",
+          "word": 1,
+          "base": "क्या नहीं",
+          "context": "क्या नहीं",
+          "noteContains": "मूसा के पहले कथन"
+        },
+        {
+          "ref": "14:9",
+          "word": 36,
+          "base": "उसकी ओर",
+          "context": "की ओर",
+          "noteContains": "की ओर"
+        },
+        {
+          "ref": "14:10",
+          "word": 28,
+          "base": "था / होता",
+          "context": "करते थे",
+          "noteContains": "करते थे"
+        },
+        {
+          "ref": "14:10",
+          "word": 29,
+          "base": "इबादत करना",
+          "context": "इबादत",
+          "noteContains": "पुरानी आदत"
+        },
+        {
+          "ref": "14:10",
+          "word": 32,
+          "base": "प्रमाण के साथ",
+          "context": "प्रमाण",
+          "noteContains": "सीधे कर्म"
+        },
+        {
+          "ref": "14:11",
+          "word": 1,
+          "base": "कहा",
+          "context": "कहा",
+          "noteContains": "अगली आयत 14:12"
+        },
+        {
+          "ref": "14:11",
+          "word": 22,
+          "base": "प्रमाण के साथ",
+          "context": "कोई प्रमाण",
+          "noteContains": "सीधे कर्म"
+        },
+        {
+          "ref": "14:13",
+          "word": 9,
+          "base": "तुम्हें लौटना ही होगा",
+          "context": "तुम्हें लौटना ही होगा",
+          "noteContains": "उद्धृत धमकी"
+        },
+        {
+          "ref": "14:13",
+          "word": 12,
+          "base": "तो पैगाम भेजा",
+          "context": "तो पैगाम भेजा",
+          "noteContains": "अगली आयत 14:14"
+        },
+        {
+          "ref": "14:18",
+          "word": 2,
+          "base": "जो लोग",
+          "context": "जिन्होंने",
+          "noteContains": "किन लोगों"
+        },
+        {
+          "ref": "14:18",
+          "word": 15,
+          "base": "उसमें से जो",
+          "context": "में से",
+          "noteContains": "उसमें से जो"
+        },
+        {
+          "ref": "14:18",
+          "word": 16,
+          "base": "उन्होंने कमाया",
+          "context": "अपने किए",
+          "noteContains": "उन्होंने कमाया"
+        },
+        {
+          "ref": "14:20",
+          "word": 2,
+          "base": "वह",
+          "context": "यह",
+          "noteContains": "नई सृष्टि लाने"
+        },
+        {
+          "ref": "14:21",
+          "word": 6,
+          "base": "उन लोगों से जिन्होंने",
+          "context": "वालों से",
+          "noteContains": "उन लोगों से जिन्होंने"
+        },
+        {
+          "ref": "14:21",
+          "word": 7,
+          "base": "घमंड किया",
+          "context": "घमंड करने",
+          "noteContains": "घमंड किया"
+        },
+        {
+          "ref": "14:21",
+          "word": 19,
+          "base": "ज़रा भी",
+          "context": "भी",
+          "noteContains": "ज़रा भी"
+        },
+        {
+          "ref": "14:21",
+          "word": 20,
+          "base": "कोई चीज़",
+          "context": "कुछ",
+          "noteContains": "कोई चीज़"
+        },
+        {
+          "ref": "14:21",
+          "word": 33,
+          "base": "कोई भी",
+          "context": "कोई",
+          "noteContains": "कोई भी"
+        },
+        {
+          "ref": "14:21",
+          "word": 34,
+          "base": "बच निकलने की जगह",
+          "context": "बचने की … जगह",
+          "noteContains": "बच निकलने की जगह"
+        },
+        {
+          "ref": "14:22",
+          "word": 17,
+          "base": "कोई भी",
+          "context": "कोई",
+          "noteContains": "कोई भी"
+        },
+        {
+          "ref": "14:23",
+          "word": 16,
+          "base": "उसमें",
+          "context": "वहाँ",
+          "noteContains": "वहाँ"
+        },
+        {
+          "ref": "14:24",
+          "word": 9,
+          "base": "पेड़ की तरह",
+          "context": "वह एक … पेड़ जैसी है",
+          "noteContains": "अगली आयत 14:25"
+        },
+        {
+          "ref": "14:24",
+          "word": 11,
+          "base": "उसकी जड़",
+          "context": "जिसकी जड़",
+          "noteContains": "जड़ और अगली शाखा"
+        },
+        {
+          "ref": "14:24",
+          "word": 13,
+          "base": "और उसकी शाखा",
+          "context": "जिसकी … और शाखा",
+          "noteContains": "जड़ का नाम इस शब्द का हिस्सा नहीं"
+        },
+        {
+          "ref": "14:26",
+          "word": 12,
+          "base": "कोई भी",
+          "context": "कोई",
+          "noteContains": "कोई भी"
+        },
+        {
+          "ref": "14:27",
+          "word": 3,
+          "base": "जो लोग",
+          "context": "वालों को",
+          "noteContains": "जो लोग"
+        },
+        {
+          "ref": "14:27",
+          "word": 4,
+          "base": "ईमान लाए",
+          "context": "ईमान",
+          "noteContains": "ईमान लाए"
+        },
+        {
+          "ref": "14:29",
+          "word": 1,
+          "base": "जहन्नम",
+          "context": "वह ठिकाना … जहन्नम है",
+          "noteContains": "जहन्नम का नाम"
+        },
+        {
+          "ref": "14:30",
+          "word": 4,
+          "base": "ताकि भटका दें",
+          "context": "ताकि लोगों को … भटका दें",
+          "noteContains": "ताकि भटका दें"
+        },
+        {
+          "ref": "14:31",
+          "word": 1,
+          "base": "कह दो",
+          "context": "कह दो कि",
+          "noteContains": "साफ़ पहुँचाने"
+        },
+        {
+          "ref": "14:32",
+          "word": 10,
+          "base": "फिर उसने निकाला",
+          "context": "फिर … निकाली",
+          "noteContains": "रोज़ी के साथ"
+        },
+        {
+          "ref": "14:34",
+          "word": 1,
+          "base": "और उसने तुम्हें दिया",
+          "context": "और उसने तुम्हें दिया",
+          "noteContains": "हर व्यक्ति की हर इच्छा"
+        },
+        {
+          "ref": "14:34",
+          "word": 2,
+          "base": "से या में से",
+          "context": "में से",
+          "noteContains": "पूरा हिंदी «में से»"
+        },
+        {
+          "ref": "14:34",
+          "word": 3,
+          "base": "हर या सब",
+          "context": "भी",
+          "noteContains": "«जो» अलग «मा»"
+        },
+        {
+          "ref": "14:34",
+          "word": 4,
+          "base": "जो कुछ",
+          "context": "जो … उस",
+          "noteContains": "संबंधवाचक «मा»"
+        },
+        {
+          "ref": "14:35",
+          "word": 4,
+          "base": "रब",
+          "context": "मेरे रब",
+          "noteContains": "14:41 के अंत तक"
+        },
+        {
+          "ref": "14:37",
+          "word": 1,
+          "base": "हमारे रब",
+          "context": "हमारे रब",
+          "noteContains": "दो बार हमारे रब"
+        },
+        {
+          "ref": "14:37",
+          "word": 7,
+          "base": "बिना",
+          "context": "नहीं",
+          "noteContains": "जहाँ खेती नहीं होती"
+        },
+        {
+          "ref": "14:37",
+          "word": 16,
+          "base": "तो ऐसा कर दे",
+          "context": "तो ऐसा कर दे कि",
+          "noteContains": "तो ऐसा कर दे"
+        },
+        {
+          "ref": "14:38",
+          "word": 3,
+          "base": "जानता है",
+          "context": "जानता है कि",
+          "noteContains": "जानता है"
+        },
+        {
+          "ref": "14:38",
+          "word": 12,
+          "base": "कोई भी",
+          "context": "कोई",
+          "noteContains": "कोई भी"
+        },
+        {
+          "ref": "14:41",
+          "word": 1,
+          "base": "हमारा रब",
+          "context": "हमारे रब",
+          "noteContains": "दुआ का अंतिम हिस्सा"
+        },
+        {
+          "ref": "14:42",
+          "word": 2,
+          "base": "तुम समझो, ज़ोर के साथ",
+          "context": "हरगिज़ … समझो",
+          "noteContains": "«मत» अलग «ला»"
+        },
+        {
+          "ref": "14:47",
+          "word": 2,
+          "base": "तुम समझो, ज़ोर के साथ",
+          "context": "हरगिज़ … समझो",
+          "noteContains": "«मत» अलग «ला»"
+        },
+        {
+          "ref": "14:44",
+          "word": 22,
+          "base": "इससे पहले",
+          "context": "इस … पहले",
+          "noteContains": "इससे पहले"
+        },
+        {
+          "ref": "14:44",
+          "word": 25,
+          "base": "कोई भी",
+          "context": "कोई",
+          "noteContains": "कोई भी"
+        },
+        {
+          "ref": "14:45",
+          "word": 1,
+          "base": "और तुम रहे",
+          "context": "और तुम रहे",
+          "noteContains": "पिछली आयत के अंत"
+        },
+        {
+          "ref": "14:45",
+          "word": 7,
+          "base": "और यह साफ़ हो गया था",
+          "context": "और यह साफ़ हो गया था कि",
+          "noteContains": "साफ़ हो गया था"
+        },
+        {
+          "ref": "14:48",
+          "word": 10,
+          "base": "सब पर पूरा क़ाबू रखता है",
+          "context": "और सब पर पूरा क़ाबू रखता है",
+          "noteContains": "क़ाबू रखता है"
+        },
+        {
+          "ref": "14:50",
+          "word": 1,
+          "base": "उनके कपड़े",
+          "context": "उनके कपड़े",
+          "noteContains": "पिछली आयत 14:49"
+        },
+        {
+          "ref": "14:51",
+          "word": 1,
+          "base": "इसलिए कि बदला दे",
+          "context": "यह इसलिए होगा कि … बदला दे",
+          "noteContains": "पिछली आयतों में बताए"
+        },
+        {
+          "ref": "14:52",
+          "word": 4,
+          "base": "और ताकि उन्हें ख़बरदार किया जाए",
+          "context": "ताकि … उन्हें ख़बरदार किया जाए",
+          "noteContains": "तीनों अरबी क्रियाओं में उद्देश्य"
+        },
+        {
+          "ref": "14:52",
+          "word": 6,
+          "base": "और ताकि वे जान लें",
+          "context": "ताकि … और वे जान लें",
+          "noteContains": "दूसरे उद्देश्य"
+        },
+        {
+          "ref": "14:52",
+          "word": 11,
+          "base": "और ताकि सीख लें",
+          "context": "ताकि … और … सीख लें",
+          "noteContains": "तीसरा उद्देश्य"
+        }
+      ],
+      "reason": "Accepted complete independent peer findings and exact final source/card rereads recorded in the six reading receipts and preserved history."
+    },
+    "clause": {
+      "beforeCount": 58,
+      "afterCount": 58,
+      "removed": [],
+      "added": [],
+      "reason": "Accepted complete independent peer findings and exact final source/card rereads recorded in the six reading receipts and preserved history."
+    },
+    "quotation": {
+      "beforeCount": 38,
+      "afterCount": 38,
+      "removed": [],
+      "added": [],
+      "reason": "Accepted complete independent peer findings and exact final source/card rereads recorded in the six reading receipts and preserved history."
+    },
+    "shared": {
+      "beforeCount": 33,
+      "afterCount": 56,
+      "removed": [],
+      "added": [
+        {
+          "ref": "12:53",
+          "anchor": "बेशक मन बुराई की ओर",
+          "text": "बेशक",
+          "primary": 4,
+          "owners": [
+            4,
+            6
+          ],
+          "reason": "इन्ना और लअम्मारा का लाम एक बेशक से ज़ोर देते हैं; मन और उकसाना साझा नहीं हैं।"
+        },
+        {
+          "ref": "12:61",
+          "anchor": "और हम ऐसा ज़रूर करेंगे",
+          "text": "ज़रूर",
+          "primary": 6,
+          "owners": [
+            5,
+            6
+          ],
+          "reason": "वइन्ना और लफ़ाइलून का संयुक्त ज़ोर केवल ज़रूर में है; हम और करना अलग हैं।"
+        },
+        {
+          "ref": "12:63",
+          "anchor": "और हम उसकी ज़रूर हिफ़ाज़त करेंगे",
+          "text": "ज़रूर",
+          "primary": 16,
+          "owners": [
+            14,
+            16
+          ],
+          "reason": "वइन्ना और लहाफ़िज़ून का लाम एक ज़रूर से व्यक्त हैं; उसकी और हिफ़ाज़त साझा नहीं।"
+        },
+        {
+          "ref": "12:68",
+          "anchor": "और बेशक वे ज्ञान रखते थे",
+          "text": "बेशक",
+          "primary": 21,
+          "owners": [
+            21,
+            22
+          ],
+          "reason": "वइन्नहु और लज़ू के लाम का संयुक्त ज़ोर है; आदरसूचक वे और धारक होने की क्रिया अलग हैं।"
+        },
+        {
+          "ref": "12:82",
+          "anchor": "और हम बिलकुल सच कह रहे हैं",
+          "text": "बिलकुल",
+          "primary": 11,
+          "owners": [
+            10,
+            11
+          ],
+          "reason": "वइन्ना और लसादिक़ून के दो ज़ोर एक बिलकुल से व्यक्त हैं; सच कहने का पूरा पद साझा नहीं।"
+        },
+        {
+          "ref": "12:91",
+          "anchor": "और बेशक हम दोषी थे",
+          "text": "बेशक",
+          "primary": 7,
+          "owners": [
+            7,
+            9
+          ],
+          "reason": "हल्का इन और लख़ातिईन का भेद दिखाने वाला लाम एक बेशक से ज़ोर देते हैं; दोषी का अर्थ अलग है।"
+        },
+        {
+          "ref": "13:3",
+          "anchor": "हर फल की दो-दो क़िस्में",
+          "text": "दो-दो",
+          "primary": 15,
+          "owners": [
+            14,
+            15
+          ],
+          "reason": "ज़ौजैन का द्विवचन और इस्नैन की स्पष्ट संख्या, हिंदी में एक ही दो-दो से व्यक्त होते हैं।"
+        },
+        {
+          "ref": "13:3",
+          "anchor": "यक़ीनन इसमें उन लोगों के लिए निशानियाँ हैं",
+          "text": "यक़ीनन",
+          "primary": 19,
+          "owners": [
+            19,
+            22
+          ],
+          "reason": "इन्न और लआयात का लाम दोनों ज़ोर देते हैं; एक यक़ीनन दोनों का साझा रूप है।"
+        },
+        {
+          "ref": "13:4",
+          "anchor": "यक़ीनन इसमें उन लोगों के लिए निशानियाँ हैं",
+          "text": "यक़ीनन",
+          "primary": 22,
+          "owners": [
+            22,
+            25
+          ],
+          "reason": "इन्न और लआयात का लाम, हिंदी के एक यक़ीनन में अपना संयुक्त ज़ोर दिखाते हैं।"
+        },
+        {
+          "ref": "13:5",
+          "anchor": "क्या हम सचमुच नए सिरे से पैदा होंगे",
+          "text": "सचमुच",
+          "primary": 9,
+          "owners": [
+            8,
+            9
+          ],
+          "reason": "अइन्ना में इन्न और लफ़ी का लाम दोनों ज़ोर देते हैं; हिंदी में एक सचमुच दोनों का साझा रूप है।"
+        },
+        {
+          "ref": "13:6",
+          "anchor": "मिसाल बनने वाली सज़ाएँ गुज़र चुकी हैं",
+          "text": "चुकी हैं",
+          "primary": 6,
+          "owners": [
+            5,
+            6
+          ],
+          "reason": "क़द का पूर्णता-ज़ोर और खलत का बीत चुका काम हिंदी में चुकी हैं से साथ व्यक्त होते हैं।"
+        },
+        {
+          "ref": "13:6",
+          "anchor": "और यक़ीनन तुम्हारा रब लोगों को",
+          "text": "यक़ीनन",
+          "primary": 10,
+          "owners": [
+            10,
+            12
+          ],
+          "reason": "वइन्न का इन्न और लज़ू का लाम एक यक़ीनन में साझा ज़ोर रखते हैं; और केवल वइन्न का है।"
+        },
+        {
+          "ref": "13:6",
+          "anchor": "और यक़ीनन तुम्हारा रब सज़ा देने",
+          "text": "यक़ीनन",
+          "primary": 17,
+          "owners": [
+            17,
+            19
+          ],
+          "reason": "वइन्न का इन्न और लशदीद का लाम एक यक़ीनन में साझा ज़ोर रखते हैं; और केवल वइन्न का है।"
+        },
+        {
+          "ref": "13:31",
+          "anchor": "और इनकार करने वालों पर",
+          "text": "वालों पर",
+          "primary": 32,
+          "owners": [
+            32,
+            34
+          ],
+          "reason": "अल्लज़ीन का सापेक्ष व्यक्ति और तुसीबुहुम का उन्हें सर्वनाम हिंदी के एक वालों पर में साथ व्यक्त हैं। इनकार करने केवल कफ़रू का अर्थ है।"
+        },
+        {
+          "ref": "13:40",
+          "anchor": "कुछ तुम्हें दिखा भी दें",
+          "text": "भी",
+          "primary": 2,
+          "owners": [
+            2,
+            3
+          ],
+          "reason": "मा और नुरियन्नका के भारी नून, शर्त का ज़ोर हिंदी के एक भी में साझा व्यक्त करते हैं।"
+        },
+        {
+          "ref": "14:5",
+          "anchor": "यक़ीनन इसमें",
+          "text": "यक़ीनन",
+          "primary": 15,
+          "owners": [
+            15,
+            18
+          ],
+          "reason": "One Hindi emphasis expresses both inna and prefixed emphatic lam; neighboring conjunctions and lexical meanings are excluded from sharing."
+        },
+        {
+          "ref": "14:7",
+          "anchor": "तो यक़ीनन मेरी सज़ा",
+          "text": "यक़ीनन",
+          "primary": 9,
+          "owners": [
+            9,
+            11
+          ],
+          "reason": "One Hindi emphasis expresses both inna and prefixed emphatic lam; neighboring conjunctions and lexical meanings are excluded from sharing."
+        },
+        {
+          "ref": "14:8",
+          "anchor": "तो यक़ीनन अल्लाह",
+          "text": "यक़ीनन",
+          "primary": 10,
+          "owners": [
+            10,
+            12
+          ],
+          "reason": "One Hindi emphasis expresses both inna and prefixed emphatic lam; neighboring conjunctions and lexical meanings are excluded from sharing."
+        },
+        {
+          "ref": "14:9",
+          "anchor": "और बेशक हम",
+          "text": "बेशक",
+          "primary": 31,
+          "owners": [
+            31,
+            32
+          ],
+          "reason": "One Hindi emphasis expresses both inna and prefixed emphatic lam; neighboring conjunctions and lexical meanings are excluded from sharing."
+        },
+        {
+          "ref": "14:34",
+          "anchor": "यक़ीनन इंसान",
+          "text": "यक़ीनन",
+          "primary": 12,
+          "owners": [
+            12,
+            14
+          ],
+          "reason": "One Hindi emphasis expresses both inna and prefixed emphatic lam; neighboring conjunctions and lexical meanings are excluded from sharing."
+        },
+        {
+          "ref": "14:39",
+          "anchor": "यक़ीनन मेरा रब",
+          "text": "यक़ीनन",
+          "primary": 10,
+          "owners": [
+            10,
+            12
+          ],
+          "reason": "One Hindi emphasis expresses both inna and prefixed emphatic lam; neighboring conjunctions and lexical meanings are excluded from sharing."
+        },
+        {
+          "ref": "14:24",
+          "anchor": "जिसकी जड़ मज़बूत है और शाखा",
+          "text": "जिसकी",
+          "primary": 11,
+          "owners": [
+            11,
+            13
+          ],
+          "reason": "The one Hindi possessive governs root and branch; both Arabic nouns independently contain the same ha possessor. Root and branch lexemes remain exclusive."
+        },
+        {
+          "ref": "14:52",
+          "anchor": "ताकि इसके ज़रिए",
+          "text": "ताकि",
+          "primary": 4,
+          "owners": [
+            4,
+            6,
+            11
+          ],
+          "reason": "One Hindi ताकि scopes three coordinated purposes, each of which has its own Arabic purpose lam."
+        }
+      ],
+      "reason": "Accepted complete independent peer findings and exact final source/card rereads recorded in the six reading receipts and preserved history."
+    },
+    "ellipsis": {
+      "beforeCount": 2,
+      "afterCount": 2,
+      "removed": [],
+      "added": [],
+      "reason": "Accepted complete independent peer findings and exact final source/card rereads recorded in the six reading receipts and preserved history."
+    },
+    "boundary": {
+      "beforeCount": 1,
+      "afterCount": 1,
+      "removed": [],
+      "added": [],
+      "reason": "Accepted complete independent peer findings and exact final source/card rereads recorded in the six reading receipts and preserved history."
+    }
+  },
+  "boundarySupplement": "Root explicitly requires the52→53 explanation in the visible word2 note as well as the authored clause note."
+}

@@ -399,7 +399,8 @@ public class ReaderHitTest {
                 o(11,103,3,p("इसमें", "इस")),
                 o(11,120,12,p("इसमें", "में")),
                 o(12,17,3,p("हम तो")),
-                o(12,66,23,p("वचन हम दे रहे हैं")),
+                o(12,66,23,p("हम जो कह रहे हैं", "हम"),p("कह रहे हैं")),
+                o(12,66,22,p("हम जो कह रहे हैं", "जो")),
                 o(12,93,8,p("वे देखने", "वे"),p("लगेंगे")),
                 o(12,93,9,p("देखने")),
                 o(14,6,21,p("और इसमें", "और"),p("इसमें", "में")),
@@ -2837,14 +2838,19 @@ public class ReaderHitTest {
                 o(1, 1, 1, p("नाम से")), o(1, 1, 2, p("अल्लाह के")),
                 o(1, 1, 3, p("जो बहुत मेहरबान"), p("बेहद रहम करने वाला है", "है")),
                 o(1, 1, 4, p("जो बहुत मेहरबान", "जो"), p("बेहद रहम करने वाला है")),
-                o(12, 106, 6, p("तो वे")), o(12, 106, 5, p("भी हैं")),
-                o(12, 53, 8, p("मगर")), o(12, 53, 9, p("जिस पर"), p("उसकी बात अलग है")),
+                o(12, 106, 1, p("और उनमें", "और"), p("मानते भी हैं", "भी")),
+                o(12, 106, 2, p("मानते"), p("मानते भी हैं", "हैं")),
+                o(12, 106, 6, p("तो वे", "वे")), o(12, 106, 5, p("तो वे", "तो")),
+                o(12, 53, 8, p("मगर"), p("बात अलग है")),
+                o(12, 53, 9, p("जिस पर"), p("उसकी बात अलग है", "उसकी")),
+                o(12, 53, 10, p("रहम करे")),
                 o(12, 66, 13, p("सिवा इसके कि", "कि")),
                 o(12, 89, 8, p("जब तुम", "जब"), p("तब यूसुफ़", "तब")),
                 o(12, 109, 3, p("तुमसे", "से")), o(12, 109, 21, p("इनसे", "से")),
-                o(13, 3, 14, p("क़िस्में")), o(13, 3, 15, p("दो-दो")),
+                o(13, 3, 14, p("दो-दो"), p("क़िस्में")), o(13, 3, 15, p("दो-दो")),
                 o(13, 3, 20, p("इसमें", "में")), o(13, 3, 21, p("इसमें", "इस")),
-                o(14, 43, 4, p("भी न")), o(14, 43, 7, p("उनकी नज़र"), p("पलक")),
+                o(14, 43, 4, p("नहीं")), o(14, 43, 7, p("उनकी नज़र")),
+                o(14, 43, 5, p("वापस"), p("लौटेगी")), o(14, 43, 6, p("उनकी ओर")),
                 o(15, 2, 3, p("वाले")), o(15, 2, 4, p("इनकार करने")),
                 o(15, 2, 5, p("कि काश")), o(15, 15, 7, p("ऐसे लोग हैं")),
                 o(15, 38, 3, p("जिसका समय")), o(15, 75, 2, p("इसमें", "में")),
@@ -2906,6 +2912,79 @@ public class ReaderHitTest {
             verifyTraversal(12, 53, 14, 52, 154, 2614, 8, width, true);
             verifyTraversal(15, 1, 16, 128, 227, 2499, 8, width, true);
         }
+    }
+
+    @Test public void paraThirteenWordReviewLiteralSelectionsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-13-deep-review-2026-12-08", 13, 13);
+    }
+
+    @Test public void paraThirteenWordReviewIndependentReverseTargetsAtBothWidths() throws Exception {
+        verifyReviewedReverseTargets("juz-13-deep-review-2026-12-08", 13, 13);
+    }
+
+    @Test public void paraThirteenWordReviewIndividualMeaningsAndNotesAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-13-deep-review-2026-12-08", 13, 13);
+    }
+
+    @Test public void paraThirteenOpeningWordsKeepTheirOwnIdentities() throws Exception {
+        verifyOpeningBismillah(13, 14);
+    }
+
+    private static void verifyParaThirteenSharedOwners(Ayah ayah,
+            List<ReadingAlignment.Clause> clauses, JSONArray fixtures) throws Exception {
+        // Arabic suffixes, dual number and repeated emphasis can genuinely share
+        // one written Hindi fragment. A frozen independent grammar fixture
+        // names every such character and its exact primary/additional owners.
+        // This replaces the older blanket ban without allowing extra owners.
+        StringBuilder builder = new StringBuilder();
+        for (ReadingAlignment.Clause clause : clauses) {
+            if (builder.length() > 0) builder.append(' ');
+            for (ReadingAlignment.Segment segment : clause.hindi) builder.append(segment.text);
+        }
+        String text = builder.toString();
+        java.util.Map<Integer, String> expected = new java.util.HashMap<>();
+        for (int i = 0; i < fixtures.length(); i++) {
+            JSONObject fixture = fixtures.getJSONObject(i);
+            if (!fixture.getString("ref").equals(ayah.surah + ":" + ayah.number)) continue;
+            String anchor = fixture.getString("anchor"), fragment = fixture.getString("text");
+            assertEquals("Unique shared anchor in " + ayah.id, text.indexOf(anchor), text.lastIndexOf(anchor));
+            assertTrue("Shared anchor exists in " + ayah.id, text.contains(anchor));
+            assertEquals("Unique shared fragment", anchor.indexOf(fragment), anchor.lastIndexOf(fragment));
+            assertTrue("Shared fragment exists", anchor.contains(fragment));
+            Set<Integer> owners = new HashSet<>();
+            JSONArray positions = fixture.getJSONArray("owners");
+            for (int j = 0; j < positions.length(); j++) owners.add(positions.getInt(j));
+            assertTrue("Genuine shared relation has at least two Arabic identities", owners.size() > 1);
+            assertTrue("Primary belongs to shared owners", owners.contains(fixture.getInt("primary")));
+            assertFalse("Visible sharing has a grammatical reason", fixture.getString("reason").isBlank());
+            String value = fixture.getInt("primary") + ":" + owners.stream().sorted().toList();
+            int start = text.indexOf(anchor) + anchor.indexOf(fragment);
+            Set<Integer> characters = new HashSet<>();
+            addMeaningCharacters(characters, text, start, start + fragment.length());
+            for (int character : characters) assertNull("Nonoverlapping shared fixtures",
+                    expected.put(character, value));
+        }
+        java.util.Map<Integer, String> actual = new java.util.HashMap<>();
+        int offset = 0;
+        for (ReadingAlignment.Clause clause : clauses) {
+            for (ReadingAlignment.Segment segment : clause.hindi) {
+                if (segment.owners.size() > 1) {
+                    assertNotNull("Shared text has a primary owner", segment.link);
+                    Set<Integer> owners = new HashSet<>();
+                    for (ReadingAlignment.Link owner : segment.owners) {
+                        assertEquals("Shared grammar still selects a single Arabic word", owner.firstWord, owner.lastWord);
+                        owners.add(owner.firstWord);
+                    }
+                    String value = segment.link.firstWord + ":" + owners.stream().sorted().toList();
+                    Set<Integer> characters = new HashSet<>();
+                    addMeaningCharacters(characters, text, offset, offset + segment.text.length());
+                    for (int character : characters) actual.put(character, value);
+                }
+                offset += segment.text.length();
+            }
+            offset++;
+        }
+        assertEquals("Only independently reviewed shared grammar in " + ayah.id, expected, actual);
     }
 
     @Test public void productionTapsForEveryJuzElevenAndTwelveWord() throws Exception {
@@ -3715,6 +3794,8 @@ public class ReaderHitTest {
         boolean eleventhJuzOnly = firstSurah == 9 && firstAyah == 93 && lastSurah == 11 && lastAyah == 5;
         boolean twelfthJuzOnly = firstSurah == 11 && firstAyah == 6 && lastSurah == 12 && lastAyah == 52;
         boolean thirteenthJuzOnly = firstSurah == 12 && firstAyah == 53 && lastSurah == 14 && lastAyah == 52;
+        JSONArray paraThirteenShared = thirteenthJuzOnly ? new JSONArray(Files.readString(REPO.resolve(
+                "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/shared-cases.json"))) : null;
         boolean fourteenthJuzOnly = firstSurah == 15 && firstAyah == 1 && lastSurah == 16 && lastAyah == 128;
         boolean fifteenOrSixteen = (firstSurah == 17 && firstAyah == 1 && lastSurah == 18 && lastAyah == 74)
                 || (firstSurah == 18 && firstAyah == 75 && lastSurah == 20 && lastAyah == 135);
@@ -3741,16 +3822,12 @@ public class ReaderHitTest {
                 List<ReadingAlignment.Clause> opening = number == 1 && surah != 1 && surah != 9 ? store.clauses(1, 1) : List.of();
                 if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly) {
                     for (ReadingAlignment.Clause clause : body) {
-                        if (thirteenthJuzOnly) {
-                            for (ReadingAlignment.Segment segment : clause.hindi) {
-                                if (segment.link != null) assertEquals("One Hindi owner in " + ayah.id, 1, segment.owners.size());
-                            }
-                        }
                         for (ReadingAlignment.Link link : clause.links) {
                             assertEquals("One Arabic owner in " + ayah.id, link.firstWord, link.lastWord);
                         }
                     }
                 }
+                if (thirteenthJuzOnly) verifyParaThirteenSharedOwners(ayah, body, paraThirteenShared);
                 Consumer<LinkedAyahTranslation.DetailsSelection> badFallback = selection -> fail("Unexpected word sheet " + selection.words.get(0).id);
                 HindiSelectionProbe hindiSelection = new HindiSelectionProbe();
                 LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, text, words, body, opening, theme,
@@ -3789,7 +3866,7 @@ public class ReaderHitTest {
                     }
                     // Test each Arabic identity both from a clear reader and from a
                     // different selected word with its reading clause already expanded.
-                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || fourteenthJuzOnly ? new boolean[]{false, true} : new boolean[]{false}) {
+                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly ? new boolean[]{false, true} : new boolean[]{false}) {
                         if (expandedStart) {
                             ContentStore.Word seed = words.get((index + 1) % words.size());
                             assertNotSame("Expanded start uses another Arabic word", word, seed);
@@ -3882,7 +3959,7 @@ public class ReaderHitTest {
         // checks. All 5,925 actual word-linked targets, including the opening,
         // must pass in both Hindi layouts and at each requested width.
         if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5925, hindiTouches);
-        if (thirteenthJuzOnly) assertEquals("5,836 body runs and two openings", 5860, hindiTouches);
+        if (thirteenthJuzOnly) assertEquals("5,831 reviewed body runs and two openings", 5855, hindiTouches);
         if (fourteenthJuzOnly) assertEquals("5,659 body runs and two openings", 5683, hindiTouches);
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
                 firstSurah == 29 ? 5452 : 5510, hindiTouches);
@@ -3894,7 +3971,7 @@ public class ReaderHitTest {
         System.out.printf("Native Android reader at %d px checked %,d ayahs, %,d exact Arabic body touch targets, %,d opening touch targets, %,d Hindi touch targets, and %d group member meanings%n",
                 width, ayahCount, bodyCount, openingCount, hindiTouches, localGroupNotes);
         if (exhaustiveHindi || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
-        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
     }
 
     private void verifyParaThreeFourReverseCase(int surah, int number, int position,

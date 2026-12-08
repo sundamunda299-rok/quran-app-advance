@@ -1,0 +1,94 @@
+{
+  "status": "Accepted by the complete first reader, complete independent peer reader and integrating reviewer; final row identities are bound in both reading receipts.",
+  "assertionPolicy": "Exact complete lexical-character equality and fresh reverse callbacks remain. No old method is deleted. New adjacent-word expectations are added.",
+  "cases": [
+    {
+      "ref": "12:53",
+      "words": [
+        8,
+        9,
+        10
+      ],
+      "before": "word8 मगर; word9 जिस पर and उसकी बात अलग है",
+      "after": "word8 मगर and बात अलग है; word9 जिस पर and उसकी; word10 रहम करे",
+      "reason": "إلا provides exception, while ما is the relative referent. The old whole-clause allocation taught the relative word an unrelated exception conclusion.",
+      "finalReadingReceipts": [
+        "readings/yusuf-primary.json",
+        "readings/yusuf-independent.json"
+      ],
+      "finalSourceRowSha256": "4a7d5138358e124a7ed034e5e07302ffc1abdc451df2615166438a8cbf2e96a5"
+    },
+    {
+      "ref": "12:66",
+      "words": [
+        22,
+        23
+      ],
+      "before": "word23 वचन हम दे रहे हैं",
+      "after": "word23 हम and कह रहे हैं; word22 जो",
+      "reason": "نقول is first-person plural we say. The revised sentence retains the promise context without turning this verb into giving a promise. ما keeps its independent relative fragment.",
+      "primaryReference": "https://corpus.quran.com/wordbyword.jsp?chapter=12&verse=66",
+      "finalReadingReceipts": [
+        "readings/yusuf-primary.json",
+        "readings/yusuf-independent.json"
+      ],
+      "finalSourceRowSha256": "98152536df8f038a3fa161cce6689d1e145a16196dc79e01f67d55e404332380"
+    },
+    {
+      "ref": "12:106",
+      "words": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "before": "word5 भी हैं; word6 तो वे",
+      "after": "word1 और and भी; word2 मानते and हैं; word5 तो; word6 वे",
+      "reason": "The Hindi realization of the negative/exclusive construction must not give the Hindi verb auxiliary to إلا or the exclusive connector to the pronoun. Visible notes explain the concessive Hindi construction.",
+      "primaryReference": "https://corpus.quran.com/wordbyword.jsp?chapter=12&verse=106",
+      "finalReadingReceipts": [
+        "readings/yusuf-primary.json",
+        "readings/yusuf-independent.json"
+      ],
+      "finalSourceRowSha256": "e502db443d025c9770d32717a2f7c76fec0735e532b9529b111527071e1453ad"
+    },
+    {
+      "ref": "14:43",
+      "words": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "before": "word4 भी न; word7 उनकी नज़र and पलक",
+      "after": "word4 नहीं; word5 वापस and लौटेगी; word6 उनकी ओर; word7 उनकी नज़र",
+      "reason": "The actual Arabic distinguishes negation, returning, towards them and their gaze. The old paraphrase duplicated gaze as a second eyelid noun and obscured the directional relation. The main text now retains the gaze-returning construction; its visible card explains the staring/blinking idiom.",
+      "primaryReferences": [
+        "https://corpus.quran.com/wordbyword.jsp?chapter=14&verse=43",
+        "https://quran.ksu.edu.sa/tafseer/tabary/sura14-aya43.html"
+      ],
+      "finalReadingReceipts": [
+        "readings/ibrahim-primary.json",
+        "readings/ibrahim-independent.json"
+      ],
+      "finalSourceRowSha256": "acd283f35111791f5c32175d6ba83037ffd576724306d050e0d4cd4a05977ce4"
+    },
+    {
+      "ref": "13:3",
+      "words": [
+        14,
+        15
+      ],
+      "before": "word14 क़िस्में; word15 दो-दो",
+      "after": "word14 दो-दो and क़िस्में; word15 दो-दो",
+      "reason": "زَوْجَيْنِ is itself a dual noun; اثْنَيْنِ reinforces its number. Only the existing Hindi dual fragment दो-दो is genuinely shared. The noun क़िस्में remains exclusive to word14 and reverse दो-दो keeps word15 as primary. This does not express four items.",
+      "primaryReference": "https://corpus.quran.com/wordmorphology.jsp?location=(13:3:14)",
+      "independentFinding": "review_ibrahim; primary accepted by review_rad; integrating reviewer independently read the dual morphology reference",
+      "finalReadingReceipts": [
+        "readings/rad-primary.json",
+        "readings/rad-independent.json"
+      ],
+      "finalSourceRowSha256": "0305ebe663f7094c815a1087a4c55ed552034c9a4865cbcc71c3579fe027d505"
+    }
+  ]
+}

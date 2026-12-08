@@ -1,0 +1,67 @@
+{
+  "reviewer": "review_rad",
+  "status": "Static code review complete; no concrete blocking defect found in the inspected code.",
+  "executedTestsByThisReviewer": [],
+  "inspectedFileSha256": {
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py": "6e976736c58a0d84f285f3ad96aaf3238cdcff910465ae6c5e1585a079a9f7d4",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py": "5f71ba4fd0f7e34b0d4a1ed228ddbffa2f6c288bad2ad176cdf27e9f18499625",
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/retained_identity.py": "601f54221c71c4996d9395f44847befdcff897beca208a74e8cb939cb40c76e5",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "15d49b0c74b6ccfe2eb917b5c8664c8e86efe22e30ff41b75a0d7dbc23c04d38",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/retained_identity.py": "ae451f6ca7b0e5b7d15dcda4a3949e03c4f57d66383c4356d621c63fb163919c",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py": "d393286175b3132395d97888cf67f469b3687b1aebf5e59bb0bdc34955b26503",
+    "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py": "7d1d4848b6586f8adba332a6cb1a66cc46327b7e33c55d4faaf425652632ce4a",
+    "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py": "763f078d1b8f1851b24c97a56f71efd509eba392944331b3b2fe294256f6dcfd",
+    ".github/workflows/verify-offline-content.yml": "4ef709ca8b90c8de34ba702cf9392a7901b6ab6cc2fc5eff410f28bf7c5ef3d3"
+  },
+  "inspectionScope": [
+    "All of the new Para13 verify.py, test_review_gate.py and retained_identity.py.",
+    "All native ReaderHitTest additions and changed assertions, plus the full relevant verifyTraversal, verifyHindiTouches, HindiSelectionProbe, literal comparison, explicit reverse gesture and visible word-card helpers.",
+    "All changed historical gate/retainer code and CI lines; surrounding Para12 transition validation and main gate logic.",
+    "Additional read-only inspection of global check_runtime_pack and the scratch finalize_para13.py assembly script to understand dependencies and final hash coverage."
+  ],
+  "checks": [
+    {
+      "area": "Complete touch coverage",
+      "result": "Para13 calls verifyTraversal with exhaustiveHindi=true, so all linked Hindi lexical runs are exercised in both collapsed and expanded layouts at360/510px. The new thirteenthJuzOnly Arabic seed loop tests both clear state and a different preselected word. This avoids treating an unchanged prior selection as a successful Arabic tap."
+    },
+    {
+      "area": "Real callback and hold identity",
+      "result": "HindiSelectionProbe requires exactly one fresh Hindi callback, the expected word object and the expected hold flag for each gesture. Independent reverse fixtures exercise tap/hold in both layouts; traversal additionally checks selected word, pin state, Arabic underline, Hindi spans and visible lesson."
+    },
+    {
+      "area": "Exact independent meaning spans",
+      "result": "Literal oracles compare complete lexical-character sets, so extra neighboring lexical text fails. They are read from independent fixture strings rather than copied expected owners. Reverse fixtures derive the expected primary identity from the authored oracle. Source/runtime verification repeats exact lexical equality."
+    },
+    {
+      "area": "Genuine sharing only",
+      "result": "Both native and Python gates map every shared lexical character to exact primary and full owner sets. Fixtures require a grammatical reason and at least two distinct owners; every Arabic link must remain singleton. Unlisted, missing or enlarged shared relationships are rejected, while legitimate morphology is no longer banned."
+    },
+    {
+      "area": "Runtime card parity",
+      "result": "New Python gate compares all2614 base/context/note values between compact runtime and expanded export. This specifically covers the singleton context parity hole in the older global validator. Native card fixtures check actual visible text, and full traversal checks nonblank cards/notes and their displayed contents."
+    },
+    {
+      "area": "Reading identity",
+      "result": "The ledger requires the exact ordered154 references, current source-row hashes, one matching verse-specific note from each of two separately named reviewers and pinned receipt bytes. Finalize refuses receipts that do not already identify the actual final row. Hashing is provenance binding, not a substitute for semantic reading."
+    },
+    {
+      "area": "Ellipses and continued speech",
+      "result": "Explicit fixtures cover both omitted Arabic constructions, forbid supplied conclusions in main text and require the key explanation in the visible word note at source/runtime/export layers. Quotation and12:52/53 boundary checks preserve the documented speech continuations."
+    },
+    {
+      "area": "Historical transition safety",
+      "result": "The successor authenticates the compressed baseline and exact publication-transition bytes, verifies before/after digests, unchanged canonical row order, exact changed-reference list and no outside-Para13 row changes, and preserves runtime envelope metadata. Only then does it return prior bytes for older whole-file pins. Para12 still validates its own earlier transition against these authenticated predecessor bytes."
+    },
+    {
+      "area": "Negative controls and CI",
+      "result": "Reviewed18 mutation tests covering altered publication bytes, outside-scope source/runtime/export rows even after outer rehash, loss/expansion of literal selection, reverse identity, runtime base meaning, shared owner removal/addition, unlinked text, speech closures, ellipsis explanation and distinct-reader/current-row checks. CI discovers new gate/tests and older native method names must all remain."
+    }
+  ],
+  "findings": [],
+  "limitations": [
+    "This is a static review of the recorded file hashes, not a claim that the final test suite was executed by this reviewer.",
+    "At inspection, final scope.json/publication-transition.json and some normalized receipts were not yet installed, and TRANSITION_SHA256 was intentionally PENDING_FINAL_PUBLICATION. Therefore final publication authentication and all18 mutation tests remain for the root run after assembly.",
+    "Native Hindi target count was consistent with the then-shipped intermediate pack (5822body runs plus24opening runs=5846). Final accepted content still needs the root rebuild/recount before final native execution; this observation does not certify an intermediate count for the final publication.",
+    "The code review covers semantic fixture enforcement and identity safety, not a fresh whole-repository review or physical-device testing. The independent full Arabic/Hindi readings are documented separately."
+  ]
+}
