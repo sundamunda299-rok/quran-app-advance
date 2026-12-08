@@ -29,8 +29,9 @@ on:
       - 'docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/**'
-      - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
@@ -74,8 +75,9 @@ on:
       - 'docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/**'
-      - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
@@ -110,7 +112,9 @@ permissions:
 jobs:
   reader-taps:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # The complete suite now includes both Para 16 review fixture sets.
+    # Keep all methods and both widths; allow the bounded JVM batches to finish.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
@@ -236,11 +240,12 @@ jobs:
           python3 tools/build_content.py
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
-          python3 docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/verify.py
-          python3 docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py
           python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py
+          python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/verify.py
+          python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/test_review_gate.py
+          python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py
           python3 docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py
           python3 docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py

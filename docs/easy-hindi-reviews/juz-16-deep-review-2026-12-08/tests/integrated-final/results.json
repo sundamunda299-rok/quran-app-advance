@@ -1,0 +1,233 @@
+{
+  "baseline": "0fbb5720d13e34e6971e7b9830facc9f908377b1",
+  "kind": "integrated local data/semantic checks; no native execution claimed",
+  "commands": [
+    {
+      "name": "hindi-validation",
+      "command": [
+        "python",
+        "tools/validate_easy_hindi.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.407,
+      "log": "hindi-validation.log"
+    },
+    {
+      "name": "hindi-regressions",
+      "command": [
+        "python",
+        "tools/test_easy_hindi_validation.py"
+      ],
+      "exitCode": 0,
+      "seconds": 19.956,
+      "log": "hindi-regressions.log"
+    },
+    {
+      "name": "gloss-mapping",
+      "command": [
+        "python",
+        "tools/test_quran_gloss_mapping.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.526,
+      "log": "gloss-mapping.log"
+    },
+    {
+      "name": "offline-contract",
+      "command": [
+        "python",
+        "tools/check_offline_contract.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.061,
+      "log": "offline-contract.log"
+    },
+    {
+      "name": "para16-review",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 4.57,
+      "log": "para16-review.log"
+    },
+    {
+      "name": "para16-controls",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/test_review_gate.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.233,
+      "log": "para16-controls.log"
+    },
+    {
+      "name": "para13-review",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 4.079,
+      "log": "para13-review.log"
+    },
+    {
+      "name": "para13-controls",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py"
+      ],
+      "exitCode": 0,
+      "seconds": 2.297,
+      "log": "para13-controls.log"
+    },
+    {
+      "name": "para13-concurrent",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py"
+      ],
+      "exitCode": 0,
+      "seconds": 5.336,
+      "log": "para13-concurrent.log"
+    },
+    {
+      "name": "para12-review",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 7.314,
+      "log": "para12-review.log"
+    },
+    {
+      "name": "para12-controls",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.878,
+      "log": "para12-controls.log"
+    },
+    {
+      "name": "para11-review",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 7.078,
+      "log": "para11-review.log"
+    },
+    {
+      "name": "para11-retained",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/test_retained_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.956,
+      "log": "para11-retained.log"
+    },
+    {
+      "name": "para3-review",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 5.52,
+      "log": "para3-review.log"
+    },
+    {
+      "name": "para1-2-review",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 6.116,
+      "log": "para1-2-review.log"
+    },
+    {
+      "name": "para2-review",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 7.294,
+      "log": "para2-review.log"
+    },
+    {
+      "name": "para2-controls",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py",
+        "--report",
+        "/workspace/scratch/da9ba1039e8e/quran-para16-integration/docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/tests/integrated-final/para2-independent-review.json"
+      ],
+      "exitCode": 0,
+      "seconds": 13.529,
+      "log": "para2-controls.log"
+    },
+    {
+      "name": "para2-retained",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 2.063,
+      "log": "para2-retained.log"
+    },
+    {
+      "name": "para2-upstream",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py"
+      ],
+      "exitCode": 0,
+      "seconds": 2.179,
+      "log": "para2-upstream.log"
+    },
+    {
+      "name": "para6-7-review",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 2.681,
+      "log": "para6-7-review.log"
+    },
+    {
+      "name": "para6-overlay",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py"
+      ],
+      "exitCode": 0,
+      "seconds": 6.4,
+      "log": "para6-overlay.log"
+    },
+    {
+      "name": "reader-runner-controls",
+      "command": [
+        "python",
+        "docs/easy-hindi-reviews/native-reader/test_run_all.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.31,
+      "log": "reader-runner-controls.log"
+    }
+  ],
+  "passed": 22,
+  "total": 22,
+  "unchangedInputCount": 567,
+  "changedInputs": [],
+  "status": "passed"
+}

@@ -18,10 +18,11 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / 'tools'))
 from retained_identity import (ARCHIVE_SHA256, BASELINE, CONTENT_FILES, METADATA_FILES,
-                               baseline_inputs, publication_inputs, require, rows_by_ref, sha,
+                               baseline_inputs, require, rows_by_ref, sha,
                                verified_baseline_inputs)
 from validate_easy_hindi import canonical_words, check_runtime_pack
 from concurrent_upstream import verified_publication
+from para16_publication import published_digest, ADDED_METHODS, PARA13_ADDED_METHODS
 
 REFS = [f'12:{n}' for n in range(53, 112)] + [f'13:{n}' for n in range(1, 44)] + [f'14:{n}' for n in range(1, 53)]
 
@@ -271,28 +272,23 @@ def verify_readings(scope, rows):
 def main():
     check_runtime_pack(ROOT)
     verified_baseline_inputs(ROOT)
-    retained = publication_inputs(ROOT)
-
-    def historical_input(path):
-        return retained[path] if path in retained else (ROOT / path).read_bytes()
-
     identity, scope = read_json('baseline-identity.json'), read_json('scope.json')
     require(identity['baseCommit'] == BASELINE and identity['baselineArchiveSha256'] == ARCHIVE_SHA256,
             'Baseline identity and archive')
-    concurrent = verified_publication(ROOT, retained)['content']
+    concurrent = verified_publication(ROOT)['content']
     for path, expected in identity['fileSha256'].items():
         if path not in CONTENT_FILES and path not in METADATA_FILES:
             if path in concurrent:
                 require(expected == concurrent[path]['beforeSha256'],
                         'Exact concurrent Para 15 predecessor: ' + path)
                 expected = concurrent[path]['afterSha256']
-            require(sha(historical_input(path)) == expected, 'Preserved content changed: ' + path)
+            require(sha((ROOT / path).read_bytes()) == published_digest(path, expected), 'Preserved content changed: ' + path)
     for path, expected in scope['finalFileSha256'].items():
-        require(sha(historical_input(path)) == expected, 'Final reviewed input changed: ' + path)
+        require(sha((ROOT / path).read_bytes()) == published_digest(path, expected), 'Final reviewed input changed: ' + path)
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    require(len(methods) == len(set(methods)) == scope['nativeMethods']
-            and set(identity['baselineNativeMethods']).issubset(methods),
+    require(len(methods) == len(set(methods)) == scope['nativeMethods'] + len(ADDED_METHODS)
+            and set(methods) == set(identity['baselineNativeMethods']) | PARA13_ADDED_METHODS | ADDED_METHODS,
             'Every prior native method retained, every new method discovered')
     all_layers = {name: {} for name in ('source', 'runtime', 'expanded')}
     for surah in (12, 13, 14):

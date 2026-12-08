@@ -15,7 +15,6 @@ import unittest
 from unittest.mock import patch
 
 import concurrent_upstream as publication
-from retained_identity import publication_inputs
 
 
 HERE = Path(__file__).resolve().parent
@@ -39,14 +38,10 @@ class ConcurrentPublicationTests(unittest.TestCase):
                     + publication.PARA15_CONTENT + (publication.UPSTREAM_MODULE, publication.ORIGINAL_TRANSITION))
         paths.update(str(publication.DIRECTORY / name) for name in (
             'baseline.json.gz', 'concurrent-upstream.json.gz', 'readings/pre-integration-publication.json.gz'))
-        # Exercise the original sibling-publication gate against its original
-        # inputs. Their current successors are authenticated before replay; all
-        # adversarial mutations below still run against isolated fixture bytes.
-        retained = publication_inputs(ROOT)
         for path in paths:
             destination = cls.fixture / path
             destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_bytes(retained[path] if path in retained else (ROOT / path).read_bytes())
+            shutil.copyfile(ROOT / path, destination)
         first = json.loads(gzip.decompress((HERE / 'readings/pre-integration-publication.json.gz').read_bytes()))
         upstream = json.loads(gzip.decompress((HERE / 'concurrent-upstream.json.gz').read_bytes()))
         original = json.loads(first['files'][publication.ORIGINAL_TRANSITION])

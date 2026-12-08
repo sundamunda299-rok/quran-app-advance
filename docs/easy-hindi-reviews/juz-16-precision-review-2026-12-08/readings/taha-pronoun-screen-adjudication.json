@@ -1,0 +1,84 @@
+{
+  "screenSha256": "e7389941f110502e8ef24a22e23319dd8fc994bbf96291a22346d237c5a88319",
+  "scope": "All seven Taha flags in the one bounded14-flag screen; no wider scan claimed.",
+  "sourceSha256": "f95ee98c72982982657edfb14f0c1b16683d901b06f0b461c1311c3467a194a5",
+  "decisions": [
+    {
+      "ref": "20:45",
+      "word": 3,
+      "candidatePronouns": [
+        "हम"
+      ],
+      "result": "no_change_required",
+      "reason": "Hindi डर है uses dative हमें for Arabic हम; the existing exact shared token already covers both words and does not include यक़ीनन.",
+      "acceptedSourceRowSha256": "36cd545317b5b2879bcd5f210e4705c06643eb529bffce6972aefca831d49f9a"
+    },
+    {
+      "ref": "20:45",
+      "word": 4,
+      "candidatePronouns": [
+        "हम"
+      ],
+      "result": "no_change_required",
+      "reason": "Hindi डर है uses dative हमें for Arabic हम; the existing exact shared token already covers both words and does not include यक़ीनन.",
+      "acceptedSourceRowSha256": "36cd545317b5b2879bcd5f210e4705c06643eb529bffce6972aefca831d49f9a"
+    },
+    {
+      "ref": "20:45",
+      "word": 10,
+      "candidatePronouns": [
+        "वह"
+      ],
+      "result": "fixed",
+      "reason": "The same Pharaoh is the subject of both feared actions. Share only वह primary6 to secondary10.",
+      "acceptedSourceRowSha256": "36cd545317b5b2879bcd5f210e4705c06643eb529bffce6972aefca831d49f9a"
+    },
+    {
+      "ref": "20:78",
+      "word": 8,
+      "candidatePronouns": [
+        "उसने",
+        "उन्हें"
+      ],
+      "result": "no_change_required",
+      "reason": "The second repeated covering clause uses oblique उन पर for the object and relative जो पानी for its subject. Its own predicate उन पर आया is separate from the first covering predicate उसने उन्हें ढक लिया; borrowing that other predicate’s pronouns would conflate two clauses.",
+      "acceptedSourceRowSha256": "2d0e3be62e2e94d3794609007ecd395dcad802fa0a0d04ca7eb210626a959d54"
+    },
+    {
+      "ref": "20:86",
+      "word": 24,
+      "candidatePronouns": [
+        "तुम"
+      ],
+      "result": "no_change_required",
+      "reason": "तुम सबका रब becomes the natural possessive तुम्हारे रब. The plural possessor is already represented, not omitted.",
+      "acceptedSourceRowSha256": "40afddab302a4a1cff6e42d76fbe7fecd891a98cfb5ed22fc9e811ecd1de796a"
+    },
+    {
+      "ref": "20:134",
+      "word": 18,
+      "candidatePronouns": [
+        "हम"
+      ],
+      "result": "fixed",
+      "reason": "Only the quoted people’s second हम at primary13 is shared with first-person condition verbs18/19. The earlier divine हम at2/3 has a different speaker/reference and stays separate.",
+      "acceptedSourceRowSha256": "93704a6693162444052c5d63be7bda75c27e13c9bffcfba620518c7adedae484"
+    },
+    {
+      "ref": "20:134",
+      "word": 19,
+      "candidatePronouns": [
+        "हम"
+      ],
+      "result": "fixed",
+      "reason": "Only the quoted people’s second हम at primary13 is shared with first-person condition verbs18/19. The earlier divine हम at2/3 has a different speaker/reference and stays separate.",
+      "acceptedSourceRowSha256": "93704a6693162444052c5d63be7bda75c27e13c9bffcfba620518c7adedae484"
+    }
+  ],
+  "additionalConfirmedCaseForm": {
+    "ref": "19:43",
+    "word": 4,
+    "result": "no_change_required",
+    "reason": "मेरे पास आया and मुझे मिला express the same first-person recipient in different natural Hindi case constructions; the explicit मुझे target is present and precisely shared with इन्नी."
+  }
+}

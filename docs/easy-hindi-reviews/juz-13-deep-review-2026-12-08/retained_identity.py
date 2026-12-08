@@ -11,6 +11,9 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
+from para16_publication import published_digest
 
 DIRECTORY = Path('docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08')
 BASELINE = '23160b24a604aee734f07bf6cd612562a80125a8'
@@ -63,7 +66,7 @@ def rows_by_ref(raw, path):
 def validate_current_file(path, before, current, receipt):
     require(path in FILES, 'Known Para 13 transition path')
     require(sha(before) == receipt['beforeSha256'], 'Original prior-audit input identity: ' + path)
-    require(sha(current) == receipt['afterSha256'], 'Exact Para 13 publication identity: ' + path)
+    require(sha(current) == published_digest(path, receipt['afterSha256']), 'Exact Para 13 publication identity: ' + path)
     if path in CONTENT_FILES:
         original, published = rows_by_ref(before, path), rows_by_ref(current, path)
         require(list(original) == list(published), 'Unchanged canonical row order: ' + path)
@@ -90,15 +93,6 @@ def baseline_inputs(repo):
     return {path: text.encode() for path, text in archive['files'].items()}
 
 
-def publication_inputs(repo):
-    """Authenticate the later Para 16 merge before replaying these identities."""
-    helper_path = repo / 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/upstream_integration.py'
-    spec = importlib.util.spec_from_file_location('para16_upstream_integration', helper_path)
-    helper = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(helper)
-    return helper.publication_inputs(repo)
-
-
 def verified_baseline_inputs(repo):
     originals = baseline_inputs(repo)
     raw = (repo / DIRECTORY / 'publication-transition.json').read_bytes()
@@ -113,8 +107,7 @@ def verified_baseline_inputs(repo):
     spec = importlib.util.spec_from_file_location('para13_concurrent_upstream', helper_path)
     helper = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(helper)
-    retained = publication_inputs(repo)
-    integration = helper.verified_publication(repo, retained)['integration']
+    integration = helper.verified_publication(repo)['integration']
     effective = {}
     for path in FILES:
         receipt = dict(transition['files'][path])
@@ -123,5 +116,5 @@ def verified_baseline_inputs(repo):
                     'Exact original Para 13 predecessor: ' + path)
             receipt['afterSha256'] = integration[path]['afterSha256']
         effective[path] = receipt
-    return {path: validate_current_file(path, originals[path], retained.get(path, (repo / path).read_bytes()),
+    return {path: validate_current_file(path, originals[path], (repo / path).read_bytes(),
                                        effective[path]) for path in FILES}

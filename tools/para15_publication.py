@@ -5,9 +5,6 @@ receipts and the current runtime/data checks keep their original scope.
 The baseline is main at 23160b24a604aee734f07bf6cd612562a80125a8.
 """
 
-from para16_publication import published_digest as para16_digest
-
-
 TRANSITIONS = {
     'app/src/main/assets/easy-hindi/017.json': (
         '0f04aafc1738d384cebf49a5417abe49701b6e0c5bee45288aa658b4428a09a4',
@@ -55,4 +52,7 @@ def published_digest(path, expected):
     transition = TRANSITIONS.get(path)
     if transition and expected == transition[0]:
         expected = transition[1]
+    # The later Para 16 publication has its own exact, scope-checked successor
+    # pins. Keep every historical predecessor intact when following that chain.
+    from para16_publication import published_digest as para16_digest
     return para16_digest(path, expected)

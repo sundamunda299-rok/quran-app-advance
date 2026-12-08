@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/integration_strategy",
+  "scope": {
+    "first": "19:63",
+    "last": "19:98",
+    "ayahCount": 36,
+    "arabicBodyWordCount": 321
+  },
+  "sourcePath": "source-vault/easy-hindi/surah-019.json",
+  "finalSourceSha256": "a8227d090853008db8442bf5191fd7b7246e62df78eb76f051b9f6dec6a4dac2",
+  "completedAtUtc": "2026-12-08T03:54:40.080182+00:00",
+  "method": "Independent reading of every canonical Arabic word, full Hindi paragraph, actual refined/enriched runtime base/context/teacher note, teacher summary, all Hindi owners, clause boundaries and cross-verse continuation explanations. All 13 corrected rows were subsequently read in full on the final source snapshot. Mechanical checks only authenticate the read rows and verify that persisted runtime/export match the read production pipeline.",
+  "pipeline": [
+    "validate_easy_hindi.canonical_words",
+    "easy_hindi_clauses.refine",
+    "easy_hindi_notes.enrich",
+    "build_easy_hindi.runtime_clause"
+  ],
+  "independentRepairAuthor": "/root/publish_integration",
+  "finalCorrectedRowsReread": 13,
+  "persistedRuntimeAndExportMatchReadRows": true,
+  "artifactSha256": {
+    "source-vault/easy-hindi/surah-019.json": "a8227d090853008db8442bf5191fd7b7246e62df78eb76f051b9f6dec6a4dac2",
+    "app/src/main/assets/easy-hindi/019.json": "ff812c8656fe235b5dad76c16b1d9dfc8b90df4ce3eda64169c4ee1e97d2912f",
+    "data/easy-hindi/019.json": "dc587b602e52dcd806d09ba37a2ceff5fb6fc769e5f0a712c84e4b91944fa0d2",
+    "source-vault/tanzil/quran-uthmani.txt": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f"
+  },
+  "entries": [
+    {
+      "ref": "19:63",
+      "arabicWordCount": 9,
+      "finalSourceRowSha256": "aeba0670be29cde2817b35fffc952f707ba80e31d328b749bb150ecd5ffefc33",
+      "initialReadSourceRowSha256": "abc2524e48d7656e2853ab8f6a241b8ee003efa782ff493cb882b109d7e30808",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the demonstrative referring to the previously described Paradise, inheritance, relative clause, servants and piety condition. The complete corrected row was reread after the bounded pronoun screen: yahi vah belongs to tilka; jannat hai belongs to al-jannah. Every card, note, clause, owner and the paragraph was checked against the Arabic.",
+      "fullRowRead": true,
+      "correctedRowReread": true,
+      "findings": [
+        {
+          "description": "Transferred only vah from the al-jannah noun phrase to primary owner tilka; set the demonstrative context to yahi vah and the noun context to jannat hai with explanatory notes.",
+          "status": "resolved; full corrected row reread",
+          "repairAuthorAndIndependentConfirmer": "/root/publish_integration"
+        }
+      ],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:64",
+      "arabicWordCount": 18,
+      "finalSourceRowSha256": "0776d36b9824a3acfe510fdee1f674912faf35691e72f6a8d5c35bd0f017c315",
+      "initialReadSourceRowSha256": "0776d36b9824a3acfe510fdee1f674912faf35691e72f6a8d5c35bd0f017c315",
+      "reader": "/root/integration_strategy",
+      "notes": "The speaking group is the angels. The explanation of before us, behind us and between them preserves the idiom and identifies the Lord without assigning the speech to a different speaker.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:65",
+      "arabicWordCount": 12,
+      "finalSourceRowSha256": "4daa7769f527e0bf8c8b1cf6c983398c5fa1b3b0ed4cfc579cea5bec0e0deef2",
+      "initialReadSourceRowSha256": "4daa7769f527e0bf8c8b1cf6c983398c5fa1b3b0ed4cfc579cea5bec0e0deef2",
+      "reader": "/root/integration_strategy",
+      "notes": "The Lord description continues the preceding verse; worship and patient persistence have distinct imperative owners. Samiyyan here is an equal or peer, distinguished from its naming context at 19:7.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:66",
+      "arabicWordCount": 8,
+      "finalSourceRowSha256": "f488b333386d78ffaf1667537375cc177dbb18e4146be43024e801949897c908",
+      "initialReadSourceRowSha256": "13bf6ce99ef3679fb3bd8e185ab1e775774ddbfe6f74227e80f62bdd4ae31f16",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the complete death/resurrection question, emphatic ma, future emphasis and first-person passive. The final narrow main share links the same speaker to both mittu and ukh-raju; the death predicate remains exclusive to mittu.",
+      "fullRowRead": true,
+      "correctedRowReread": true,
+      "findings": [
+        {
+          "description": "Restored the full first-person passive contextual card at w7 and shared only main from w5 with w7.",
+          "status": "resolved; full corrected row reread",
+          "repairAuthorAndIndependentConfirmer": "/root/publish_integration"
+        }
+      ],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:67",
+      "arabicWordCount": 10,
+      "finalSourceRowSha256": "0c69b0ee781eb705d886a7fbce921e4d82ab579b80610e4de2417135a6ad0ed6",
+      "initialReadSourceRowSha256": "9d05acfdf83b09c31d1c4537c8737a30d0f0faf0739daa8dd30b2cd09ae29bd7",
+      "reader": "/root/integration_strategy",
+      "notes": "Read prior creation from nothing, the relative timing and the separated min/qabl case marker. The final khalaqnahu card restores both agent and object and shares only hamne from anna.",
+      "fullRowRead": true,
+      "correctedRowReread": true,
+      "findings": [
+        {
+          "description": "Restored hamne in the w5 base/context and shared only hamne from w4 with w5.",
+          "status": "resolved; full corrected row reread",
+          "repairAuthorAndIndependentConfirmer": "/root/publish_integration"
+        }
+      ],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:68",
+      "arabicWordCount": 8,
+      "finalSourceRowSha256": "2fe70a63b2d41a7ca2ea9241861d7b049b0d41353d131fa5a98c2b256c7a8a2e",
+      "initialReadSourceRowSha256": "2fe70a63b2d41a7ca2ea9241861d7b049b0d41353d131fa5a98c2b256c7a8a2e",
+      "reader": "/root/integration_strategy",
+      "notes": "The oath, emphatic gathering, presentation around Jahannam and kneeling state retain their subjects, objects and separate locative/state meanings.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:69",
+      "arabicWordCount": 10,
+      "finalSourceRowSha256": "8c3d5e010e9d6e523f190f6fa878455e3697d42cfc89463b1c690905dfeb3af0",
+      "initialReadSourceRowSha256": "8c3d5e010e9d6e523f190f6fa878455e3697d42cfc89463b1c690905dfeb3af0",
+      "reader": "/root/integration_strategy",
+      "notes": "Selection from every group and strongest rebellion are retained; distributive, comparative and relational Hindi pieces remain owned by their relevant Arabic words.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:70",
+      "arabicWordCount": 8,
+      "finalSourceRowSha256": "b9ccafe90f7c08ee1cac33b10bd5f4384f674aaeaedfe3b94732b60c21542cf4",
+      "initialReadSourceRowSha256": "b9ccafe90f7c08ee1cac33b10bd5f4384f674aaeaedfe3b94732b60c21542cf4",
+      "reader": "/root/integration_strategy",
+      "notes": "The explicit hum shares only the relative Hindi jo rather than its complete noun phrase. Knowledge, priority and exposure to the fire retain their separate roles.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:71",
+      "arabicWordCount": 9,
+      "finalSourceRowSha256": "dfcf963060f44bd0e99bb8a6ae3c835dde07fc5b8563644f4c4c50f5fdd9288f",
+      "initialReadSourceRowSha256": "dfcf963060f44bd0e99bb8a6ae3c835dde07fc5b8563644f4c4c50f5fdd9288f",
+      "reader": "/root/integration_strategy",
+      "notes": "The translation and note use neutral reaching-Jahannam language. They do not force the verb to mean entering it or crossing a bridge. The negation/exception construction and the connection to the next verse are explained.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:72",
+      "arabicWordCount": 8,
+      "finalSourceRowSha256": "f37abefed95aa9d58df3a8286bcdd1d5a90b21ac00c7f2a95d0dd62a40808dfd",
+      "initialReadSourceRowSha256": "b517148fa4d3f04fdb20adb272d4909bc48d815e1f5b98d6d6c376838bd09a82",
+      "reader": "/root/integration_strategy",
+      "notes": "Read rescue followed by leaving the wrongdoers there kneeling, including the continuation from 19:71. The final shared ham is limited to the common first-person subject of nunajji and nadharu.",
+      "fullRowRead": true,
+      "correctedRowReread": true,
+      "findings": [
+        {
+          "description": "Restored ham in the w5 base/context and shared only ham from w2 with w5.",
+          "status": "resolved; full corrected row reread",
+          "repairAuthorAndIndependentConfirmer": "/root/publish_integration"
+        }
+      ],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:73",
+      "arabicWordCount": 16,
+      "finalSourceRowSha256": "0a6956980401cb516c395e403d415f24a2e0747c00fb7d829570739b8ba475dd",
+      "initialReadSourceRowSha256": "0a6956980401cb516c395e403d415f24a2e0747c00fb7d829570739b8ba475dd",
+      "reader": "/root/integration_strategy",
+      "notes": "Recited clear signs precede the disbelievers speech. The two groups, place and assembly comparisons and their Hindi case markers retain their roles.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:74",
+      "arabicWordCount": 9,
+      "finalSourceRowSha256": "00e401f436089bca9f4de8a70437d7d03759b3024da93c91e288139eecae1bc9",
+      "initialReadSourceRowSha256": "b6fb053147de9aead6466bb4fe307254442f458b5db1ecdc3fc109577297298c",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the destruction of earlier generations and their better furnishings and appearance. Both Hindi possessives now belong to explicit hum, while the appearance noun and conjunction remain distinct.",
+      "fullRowRead": true,
+      "correctedRowReread": true,
+      "findings": [
+        {
+          "description": "Moved the second unki possessive to w6 hum and retained a literal appearance base for w9.",
+          "status": "resolved; full corrected row reread",
+          "repairAuthorAndIndependentConfirmer": "/root/publish_integration"
+        }
+      ],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:75",
+      "arabicWordCount": 25,
+      "finalSourceRowSha256": "8192471849bd50be17a161caf9f904dc473d22583ea827bec22bd62755db1330",
+      "initialReadSourceRowSha256": "df023cf5b14151466f2da3864e7cc30a6cd77e249448bb90584a3f70531a738d",
+      "reader": "/root/integration_strategy",
+      "notes": "The extension of respite, its warning force, promised punishment or the Hour, and the ensuing comparison were read through both clauses. The final shared ve is restricted to the subject of seeing and subsequently knowing. Bounded follow-up: huwa resumes the interrogative man in kiski; the earlier vah chiz belongs to ma and has a different referent, so no additional share is justified. The existing note already describes this contextual question form.",
+      "fullRowRead": true,
+      "correctedRowReread": true,
+      "findings": [
+        {
+          "description": "Restored ve in the w19 card and shared only ve from w12 with w19.",
+          "status": "resolved; full corrected row reread",
+          "repairAuthorAndIndependentConfirmer": "/root/publish_integration"
+        }
+      ],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:76",
+      "arabicWordCount": 13,
+      "finalSourceRowSha256": "c19fb1103bbca77d0116c39677b4c856ff194c39c139c9f66839058ff7216d05",
+      "initialReadSourceRowSha256": "c19fb1103bbca77d0116c39677b4c856ff194c39c139c9f66839058ff7216d05",
+      "reader": "/root/integration_strategy",
+      "notes": "Increased guidance and lasting good deeds are distinguished; the two comparisons of reward and outcome remain separate.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:77",
+      "arabicWordCount": 8,
+      "finalSourceRowSha256": "fd782fbc12f87627dc5a4b838931939ae821ebf99a082441ce090a6713584ae3",
+      "initialReadSourceRowSha256": "fd782fbc12f87627dc5a4b838931939ae821ebf99a082441ce090a6713584ae3",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the rhetorical reference to the denier and the emphatic passive promise claimed for wealth and offspring. Their respective nouns and the first-person recipient remain intact.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:78",
+      "arabicWordCount": 7,
+      "finalSourceRowSha256": "c2f8fd24202edd6d570a120e663c356b60645175232913b2ba438fec2c643b1d",
+      "initialReadSourceRowSha256": "c2f8fd24202edd6d570a120e663c356b60645175232913b2ba438fec2c643b1d",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the question contrasting access to the unseen with a covenant from the Merciful; the interrogative and alternative remain distinct.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:79",
+      "arabicWordCount": 9,
+      "finalSourceRowSha256": "a3431d7914d30fa4885f0c90a81b1ea709d60545e38c97f606771ddf857b7c94",
+      "initialReadSourceRowSha256": "d99b3bcce946b8ca98a6a40e8f6380ceb3069de7d391e2f60e5b781bc391a9b0",
+      "reader": "/root/integration_strategy",
+      "notes": "The rejection, recording of the claim and emphatic extension of punishment remain separate. The final shared ham connects only the common first-person subject of writing and extending.",
+      "fullRowRead": true,
+      "correctedRowReread": true,
+      "findings": [
+        {
+          "description": "Restored ham in the w5 card and shared only ham from w2 with w5.",
+          "status": "resolved; full corrected row reread",
+          "repairAuthorAndIndependentConfirmer": "/root/publish_integration"
+        }
+      ],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:80",
+      "arabicWordCount": 5,
+      "finalSourceRowSha256": "ceae7b4b4d0d4b51a8feb4b96320f21bf2ff704e782a3023dabaa48b9ba067ee",
+      "initialReadSourceRowSha256": "ceae7b4b4d0d4b51a8feb4b96320f21bf2ff704e782a3023dabaa48b9ba067ee",
+      "reader": "/root/integration_strategy",
+      "notes": "The object inherited is explained from the preceding claim about wealth and offspring; the note distinguishes that contextual reference from the literal relative expression. Solitary arrival remains separate.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:81",
+      "arabicWordCount": 8,
+      "finalSourceRowSha256": "2f0cddf722595090bf440286bb12e23e3a3f76e3f4b18b3322b9615362568038",
+      "initialReadSourceRowSha256": "2f0cddf722595090bf440286bb12e23e3a3f76e3f4b18b3322b9615362568038",
+      "reader": "/root/integration_strategy",
+      "notes": "The adopted deities and intended support are reported as the claim of those adopting them. The adopters and the alleged deities retain distinct pronoun roles.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:82",
+      "arabicWordCount": 6,
+      "finalSourceRowSha256": "fb76dd4ad3f08f1c497685e99522cdde3c1ce084c443c66d0a5971ef650bef86",
+      "initialReadSourceRowSha256": "e1ac329508f838adbfebf1e80c040966eb46eb0b2def2a84a47e71c41a2ece75",
+      "reader": "/root/integration_strategy",
+      "notes": "The note identifies the objects or people worshipped as those rejecting the worship and becoming opponents. The final shared ve connects those two predicates without changing the referent of unki.",
+      "fullRowRead": true,
+      "correctedRowReread": true,
+      "findings": [
+        {
+          "description": "Restored ve in the w4 card and shared only ve from w2 with w4, preserving the worshipped-entity referent note.",
+          "status": "resolved; full corrected row reread",
+          "repairAuthorAndIndependentConfirmer": "/root/publish_integration"
+        }
+      ],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:83",
+      "arabicWordCount": 9,
+      "finalSourceRowSha256": "3ecb044d3bab86c51346c561816e926af7c8d890e4e8a578289edf6affef88c0",
+      "initialReadSourceRowSha256": "6e30503232801a3b9c356f40c46738bc26c2a309e26b4a524362a5adac6e6d36",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the sending or letting loose of devils over disbelievers and their emphatic incitement. The final hamne share is limited to anna/arsalna; the devils remain the agents of the second clause.",
+      "fullRowRead": true,
+      "correctedRowReread": true,
+      "findings": [
+        {
+          "description": "Restored hamne in the w4 card and shared only hamne from w3 with w4, distinguishing literal sending from contextual letting loose.",
+          "status": "resolved; full corrected row reread",
+          "repairAuthorAndIndependentConfirmer": "/root/publish_integration"
+        }
+      ],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:84",
+      "arabicWordCount": 7,
+      "finalSourceRowSha256": "5a73faab644d3adfd439bc1f55890cb0341ef0dbb8c4a6b9589525e2bd0fe4c6",
+      "initialReadSourceRowSha256": "5a73faab644d3adfd439bc1f55890cb0341ef0dbb8c4a6b9589525e2bd0fe4c6",
+      "reader": "/root/integration_strategy",
+      "notes": "The instruction not to hasten punishment and the emphatic counting were read together. The time or respite implication is presented as context rather than as a separate literal noun.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:85",
+      "arabicWordCount": 6,
+      "finalSourceRowSha256": "645508c53d6f0bb7df35f6b9946ad14b8322b2747b6d074d36e7664792ea1f5e",
+      "initialReadSourceRowSha256": "645508c53d6f0bb7df35f6b9946ad14b8322b2747b6d074d36e7664792ea1f5e",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the gathering of the pious as an honoured delegation. The time clause continues into the following verse, preserving the punctuation and continuation explanation.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:86",
+      "arabicWordCount": 5,
+      "finalSourceRowSha256": "0fd93ae179bfe8718c90c4f117b49bd41f72837323ebc62db45526aa24def98d",
+      "initialReadSourceRowSha256": "0fd93ae179bfe8718c90c4f117b49bd41f72837323ebc62db45526aa24def98d",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the continuation contrasting the honoured delegation with thirsty criminals driven to Jahannam. The destination and thirsty state have distinct owners.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:87",
+      "arabicWordCount": 9,
+      "finalSourceRowSha256": "9e184c889d9709c747d5c05a20a597cac66ac085d61078107e92d4a0205f6b93",
+      "initialReadSourceRowSha256": "9e184c889d9709c747d5c05a20a597cac66ac085d61078107e92d4a0205f6b93",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the negation and covenant exception concerning intercession; the nominal object and possession predicate remain separate.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:88",
+      "arabicWordCount": 4,
+      "finalSourceRowSha256": "849141afdcc7642a268cd4ad4410e71babd79c0b499d5076502d4397729917b8",
+      "initialReadSourceRowSha256": "43a55e39ca000895e39f2493e678c4f9266d0702393a721518bb5afa791a7510",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the reported claim of offspring. The final base for waladan is only aulad; the longer natural Hindi construction and its supplied reflexive/adoption wording are explicitly contextual in the note.",
+      "fullRowRead": true,
+      "correctedRowReread": true,
+      "findings": [
+        {
+          "description": "Changed the w4 literal noun base to aulad; kept the full natural contextual phrase with an explicit construction note.",
+          "status": "resolved; full corrected row reread",
+          "repairAuthorAndIndependentConfirmer": "/root/publish_integration"
+        }
+      ],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:89",
+      "arabicWordCount": 4,
+      "finalSourceRowSha256": "fd1d2ec2d2a3575dec54095427dcbc61c4836c4d315ff4f2a43010bfb393c885",
+      "initialReadSourceRowSha256": "fd1d2ec2d2a3575dec54095427dcbc61c4836c4d315ff4f2a43010bfb393c885",
+      "reader": "/root/integration_strategy",
+      "notes": "The direct rebuke and the enormity of the claim are retained; the clause is read with the preceding reported claim.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:90",
+      "arabicWordCount": 9,
+      "finalSourceRowSha256": "d654b8bfec194c7535edd608a650eaf4251ccff1e4e0ff0d3c30a185dd788660",
+      "initialReadSourceRowSha256": "d654b8bfec194c7535edd608a650eaf4251ccff1e4e0ff0d3c30a185dd788660",
+      "reader": "/root/integration_strategy",
+      "notes": "The near-occurrence verb governs all three subsequent events. Sky splitting, earth splitting and mountains collapsing/crushing retain distinct predicates and the explanation continues into 19:91.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:91",
+      "arabicWordCount": 4,
+      "finalSourceRowSha256": "0d6c6624f128ffdb935ce92d4e6c817ee0df4edba3ba1f6166223d5da696d1f1",
+      "initialReadSourceRowSha256": "0d6c6624f128ffdb935ce92d4e6c817ee0df4edba3ba1f6166223d5da696d1f1",
+      "reader": "/root/integration_strategy",
+      "notes": "The reason for the preceding cosmic reaction is their attributing offspring to the Merciful; the cross-verse connection and noun role are preserved.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:92",
+      "arabicWordCount": 6,
+      "finalSourceRowSha256": "77317ccb7b971509880a7f6ee52036a6569b40d29ca36be8943e22321d9f9c63",
+      "initialReadSourceRowSha256": "f13054f09ff4975985df497c0a4fe70717263a410ed0852d7281ed2106220168",
+      "reader": "/root/integration_strategy",
+      "notes": "The negative particle remains separate from the befitting predicate and the infinitival clause. The final waladan base is aulad, with the longer contextual construction explicitly explained.",
+      "fullRowRead": true,
+      "correctedRowReread": true,
+      "findings": [
+        {
+          "description": "Changed the w6 literal noun base to aulad; kept the full natural contextual phrase with an explicit construction note.",
+          "status": "resolved; full corrected row reread",
+          "repairAuthorAndIndependentConfirmer": "/root/publish_integration"
+        }
+      ],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:93",
+      "arabicWordCount": 10,
+      "finalSourceRowSha256": "f3395dbe8821618bec1814c1ddb0a6202fb996fe0fdadc3cef8c84bfdc2cbb9a",
+      "initialReadSourceRowSha256": "f3395dbe8821618bec1814c1ddb0a6202fb996fe0fdadc3cef8c84bfdc2cbb9a",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the negative/exception construction yielding universal servanthood in heaven and earth. The note explains the Hindi double-negative form without treating illa itself as literal negation.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:94",
+      "arabicWordCount": 4,
+      "finalSourceRowSha256": "a0b3c4a073eb48f6376cc4f1a10e3c711638cd57dc5247c13796c56885311026",
+      "initialReadSourceRowSha256": "fd791ca87eeffef65fc33f88aad5de3ffb5630e33ac516021cf471a380713344",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the coordinated reckoning and counting by the same singular agent and the emphatic count. The final shared usne is narrow; ek-ek remains on addan, and the counted-object relation remains with addahum.",
+      "fullRowRead": true,
+      "correctedRowReread": true,
+      "findings": [
+        {
+          "description": "Shared only usne from w2 with w3, preserving the separate counted object and emphatic count.",
+          "status": "resolved; full corrected row reread",
+          "repairAuthorAndIndependentConfirmer": "/root/publish_integration"
+        }
+      ],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:95",
+      "arabicWordCount": 5,
+      "finalSourceRowSha256": "aa5192c55b5ba8cc4f4930f7bd5c761635d0dd988a7dde447a63fc8df6758424",
+      "initialReadSourceRowSha256": "aa5192c55b5ba8cc4f4930f7bd5c761635d0dd988a7dde447a63fc8df6758424",
+      "reader": "/root/integration_strategy",
+      "notes": "The universal individual arrival on the Day of Resurrection and the solitary state remain distinct.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:96",
+      "arabicWordCount": 9,
+      "finalSourceRowSha256": "d5d2e82cbf1e3b11da2d783b0d87bd4d9d8c9fef7fc601047dd365aecffbaaee",
+      "initialReadSourceRowSha256": "d5d2e82cbf1e3b11da2d783b0d87bd4d9d8c9fef7fc601047dd365aecffbaaee",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the believing and righteous-action group and the future creation of affection for them; the relative group, future action and affection noun retain their roles.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:97",
+      "arabicWordCount": 10,
+      "finalSourceRowSha256": "bd3fead4b6292fea9e725ad5b9378239b78c739e65a7fbf2f64c30f6e4d7fc69",
+      "initialReadSourceRowSha256": "bd3fead4b6292fea9e725ad5b9378239b78c739e65a7fbf2f64c30f6e4d7fc69",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the restricted purpose of the easy revelation in the addressed language, good news and warning. The two bihi references and the recipients retain separate roles.",
+      "fullRowRead": true,
+      "correctedRowReread": false,
+      "findings": [],
+      "remainingIdentifiedDefects": []
+    },
+    {
+      "ref": "19:98",
+      "arabicWordCount": 14,
+      "finalSourceRowSha256": "b231690dc2c90dcc0d54dbe751999567f082b2709b78b7203cefd6a5b8743b1d",
+      "initialReadSourceRowSha256": "f529a9a2df6d6d465029c52bdb0fc357db6bdd9988e54f84371828fb4df85565",
+      "reader": "/root/integration_strategy",
+      "notes": "Read the destroyed generations and the sensory rhetorical question with its alternatives. The final shared tum connects perceiving and hearing only; the emphatic min, one/person relation and faint-sound noun remain distinct.",
+      "fullRowRead": true,
+      "correctedRowReread": true,
+      "findings": [
+        {
+          "description": "Restored tum in the w12 card and shared only tum from w7 with w12.",
+          "status": "resolved; full corrected row reread",
+          "repairAuthorAndIndependentConfirmer": "/root/publish_integration"
+        }
+      ],
+      "remainingIdentifiedDefects": []
+    }
+  ],
+  "remainingIdentifiedDefects": [],
+  "boundedPronounScreenDispositions": [
+    {
+      "ref": "19:63",
+      "word": 1,
+      "status": "material issue corrected and full row reread",
+      "rationale": "The demonstrative yahi vah corresponds to tilka, not the following noun al-jannah. Only the primary owner of vah changed; no broad shared phrase was introduced."
+    },
+    {
+      "ref": "19:75",
+      "word": 21,
+      "status": "excluded; no material defect",
+      "rationale": "Huwa resumes interrogative man in the question about whose place is worse. Kis-ki is already shared with w20. The earlier vah chiz belongs to relative ma w13 and is a different referent; sharing it would introduce a false link. The current note explains the contextual phrase."
+    }
+  ]
+}
