@@ -263,9 +263,11 @@ def verify_preservation(scope, layers):
         require(sha((ROOT / path).read_bytes()) == history.para20_digest(path, expected),
                 'Final reviewed input changed: ' + path)
     methods = history.native_methods((ROOT / history.NATIVE).read_text())
-    require(scope['nativeMethods'] == len(methods) == len(identity['nativeMethods'])
-            and set(scope['nativeMethodNames']) == set(methods) == set(identity['nativeMethods']),
-            'Exact accepted-main native suite required')
+    require(scope['nativeMethods'] == len(identity['nativeMethods'])
+            and set(scope['nativeMethodNames']) == set(identity['nativeMethods'])
+            and len(methods) == scope['nativeMethods'] + len(history.ADDED_NATIVE_METHODS)
+            and set(methods) == set(identity['nativeMethods']) | history.ADDED_NATIVE_METHODS,
+            'Exact accepted-main native suite plus named Para 22 additions required')
     return history.verify_readings(layers['source'], scope, ROOT)
 
 
