@@ -297,15 +297,31 @@ class AlignmentReleaseGate(unittest.TestCase):
             item[4] += 4 if ref.endswith(':1') else 0
         self.assertEqual({juz: tuple(row) for juz, row in observed.items()}, expected)
 
-    def test_focused_juz_seventeen_to_twenty_have_no_unselectable_hindi(self):
+    def test_focused_juz_seventeen_to_twenty_link_all_spoken_word_meanings(self):
+        implied = {
+            ('29:36', 'भेजा।'),
+            ('29:38', 'तबाह किया।'),
+            ('29:39', 'तबाह किया।'),
+        }
+        observed = []
         continuations = []
         for juz, ref, row in self.focused_juz_rows():
             for clause in row['clauses']:
-                for owner, fragment, *targets in clause['hindi']:
+                for owner, fragment, *extra in clause['hindi']:
                     if owner == 0 and any(unicodedata.category(ch)[0] in 'LMN' for ch in fragment):
-                        self.assertEqual(juz, 19, (ref, fragment))
-                        self.assertEqual(len(targets), 1, (ref, fragment))
-                        continuations.append((ref, fragment.strip(), targets[0]))
+                        with self.subTest(juz=juz, ref=ref, fragment=fragment):
+                            if extra:
+                                self.assertEqual(juz, 19)
+                                self.assertEqual(len(extra), 1)
+                                continuations.append((ref, fragment.strip(), extra[0]))
+                            else:
+                                self.assertIn((ref, fragment.strip()), implied)
+                                self.assertIn('अलग अरबी शब्द', clause['note'])
+                                observed.append((ref, fragment.strip()))
+                if juz in (19, 20):
+                    for first, last, *_ in clause['links']:
+                        self.assertEqual(first, last, f'{ref} must link one Arabic word at a time')
+        self.assertCountEqual(observed, implied)
         self.assertCountEqual(continuations, [
             ('26:30', 'मुझे क़ैद करोगे', 'Q:26:29:W:6'),
             ('26:58', 'से', 'Q:26:57:W:2'),
@@ -313,6 +329,32 @@ class AlignmentReleaseGate(unittest.TestCase):
             ('26:148', 'में,', 'Q:26:147:W:1'),
             ('26:219', 'देखता है।', 'Q:26:218:W:2'),
         ])
+
+    def test_para_twenty_dialogue_and_dependent_clauses_continue_across_ayahs(self):
+        rows = {ref: row for juz, ref, row in self.focused_juz_rows() if juz == 20}
+        for first, next_ref, continuation in (
+                ('27:91', '27:92', 'और यह कि'),
+                ('28:30', '28:31', 'और यह कि'),
+                ('28:31', '28:32', 'अपना हाथ'),
+                ('28:33', '28:34', 'और मेरे भाई'),
+                ('28:76', '28:77', 'अल्लाह ने'),
+                ('29:16', '29:17', 'अल्लाह को छोड़कर'),
+                ('29:28', '29:29', 'क्या तुम'),
+                ('29:33', '29:34', 'हम इस बस्ती')):
+            with self.subTest(first=first, next_ref=next_ref):
+                opening = rows[first]['fullAyahEasy']
+                resumed = rows[next_ref]['fullAyahEasy']
+                self.assertGreater(opening.rfind('“'), opening.rfind('”'))
+                self.assertTrue(resumed.startswith(continuation))
+                self.assertIn('”', resumed)
+                if '“' in resumed:
+                    self.assertLess(resumed.index('”'), resumed.index('“'))
+        for first, next_ref, continuation in (
+                ('27:83', '27:84', 'यहाँ तक कि'),
+                ('28:5', '28:6', 'और उस देश में')):
+            with self.subTest(first=first, next_ref=next_ref):
+                self.assertTrue(rows[first]['fullAyahEasy'].endswith(','))
+                self.assertTrue(rows[next_ref]['fullAyahEasy'].startswith(continuation))
 
     def test_focused_juz_seventeen_to_twenty_phrase_members_keep_own_meanings(self):
         for juz, ref, row in self.focused_juz_rows():
@@ -323,8 +365,6 @@ class AlignmentReleaseGate(unittest.TestCase):
                         self.assertTrue(gloss.strip())
                         self.assertTrue(base.strip())
                         self.assertTrue(note.strip())
-                        if juz == 19:
-                            self.assertEqual(first, last, 'Para 19 uses individual Arabic word links')
                         if first == last:
                             continue
                         for position in range(first, last+1):
