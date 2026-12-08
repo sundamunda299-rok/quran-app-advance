@@ -28,7 +28,7 @@ TRANSITIONS = {
         '08bbf29e20178d7af7a9603da5021db39b808a1cfe8bdd2f74e38ad98c1f18e9'),
     'docs/easy-hindi-reviews/juz-17-20-literal-cases.json': (
         'c7d7323d7a0e8a9f3403f7f88727f173590513e424622d533e62b74aa01824ff',
-        '69009449e58b8ca248e3534940dcc8656c5969ab53c4cc64843284e9634fa08d'),
+        'd3e262ef1c31d8192dfb6213d3d38fd28d66dcf2ec8cd939ed2f2970f37f2418'),
     'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java': (
         'ae36e1e3a88171f284640adc5268e2a7f1d9fffdc3384ee7a0b4205710c0f179',
         'fea1d59049592756937ca0b18c11ba73aa2ff40fbc566ff97b330a0036bd8199'),
