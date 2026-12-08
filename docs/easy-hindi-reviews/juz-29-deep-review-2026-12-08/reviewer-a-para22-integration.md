@@ -1,0 +1,11 @@
+# Integration with the concurrently published Para 22 review
+
+Main advanced to `f977b4fb466a6efc5be9717185d7547c04df9a33` while the original Para 29 head `b3648ac661afbcfaa67cd6a9efa4a96f8999ac19` was in CI. The merge retains both reviews. The original Para 29 records describe its 173-method checkout; they are not relabeled as runs of the combined 178-method checkout.
+
+`tools/para22_29_publication.py` adds exact integration transitions for 11 shared publication files. Either branch's recorded SHA-256 and Git blob can advance to the reviewed merged bytes. An unknown predecessor cannot advance. The original Para 22 and Para 29 transition maps, predecessor archives, scopes, fixtures and reading ledgers remain unchanged; the integration guard also authenticates the original map and archive identities.
+
+The new pinned native predecessor archive records both complete accepted Java sources. The merged source must preserve all 174 Para 22 method bodies and all four Para 29 additions exactly. The guard independently confirms that the original Para 29 source retained all 169 common baseline bodies and that Para 22 changed exactly one of them: `productionTapsForEveryJuzTwentyOneAndTwentyTwoWord` enables exhaustive Hindi traversal for Para 22. Only the exact accepted extra `true` argument is permitted for that historical body change. The other 168 common bodies remain unchanged.
+
+The Para 22 verifier retains its original row boundaries, fixtures, baseline archive, two-reader ledger and coverage expectations. Its publication checks follow only the exact successor identities; its live native inventory is the original 174 methods plus the four named Para 29 additions. Its original review edition remains `1.3.57`, while the combined manifest edition is explicitly `1.3.58`. No arbitrary later edition is accepted.
+
+The existing publication test command now runs eight controls, including rejection of a reverted upstream exhaustive traversal, a modified upstream test body, an unknown or missing method, a wrong predecessor and either changed predecessor archive. These checks authenticate the integration; native execution and CI outcomes remain separately recorded current-run evidence.

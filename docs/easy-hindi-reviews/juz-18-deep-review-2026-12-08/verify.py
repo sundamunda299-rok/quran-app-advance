@@ -18,6 +18,10 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
 from para18_publication import ADDED_METHODS, TRANSITIONS
+from para18_29_publication import (historical_inputs as integration_predecessors,
+    published_digest as integration_digest, published_identity as integration_identity,
+    validate_publication as validate_integration)
+from para29_publication import CURRENT_ADDED_METHODS as PARA29_ADDED_METHODS
 
 BASELINE = 'f13af502fe8d548843f4d1f4b8dbe600d68237b4'
 BASELINE_TREE = '954d49e145d122ee9b1c875ec2ad08bf2934e79e'
@@ -345,7 +349,9 @@ def authenticate_publication(repo=ROOT):
 
     All accepted-main files, including Para16, Para22 and Para30 content, fixtures,
     reading receipts and verifiers, are authenticated against its fixed Git
-    tree. Only the 18 explicitly reviewed transitions may differ.
+    tree. The original18 transitions and the exact recorded Para29 integration
+    successors are authenticated separately; both predecessor archives remain
+    immutable and the original accepted-main replay is reconstructed exactly.
     """
     repo = Path(repo)
     directory = repo / HERE.relative_to(ROOT)
@@ -394,7 +400,8 @@ def authenticate_publication(repo=ROOT):
         before, after = archive['files'][path].encode(), (repo / path).read_bytes()
         entry = identity['files'][path]
         require(sha(before) == before_digest == entry['sha256']
-                and git_blob(before) == entry['gitBlob'] and sha(after) == after_digest,
+                and git_blob(before) == entry['gitBlob']
+                and sha(after) == integration_digest(path, after_digest),
                 'Wrong exact publication transition: ' + path)
         restored[path] = before
         if path in CONTENT_FILES:
@@ -409,8 +416,16 @@ def authenticate_publication(repo=ROOT):
         require(mode == entry['mode'], 'Accepted-main file mode changed: ' + path)
         if path not in TRANSITIONS:
             raw = actual.read_bytes()
-            require(sha(raw) == entry['sha256'] and git_blob(raw) == entry['gitBlob'],
+            require((sha(raw), git_blob(raw)) == integration_identity(path, entry['sha256'], entry['gitBlob']),
                     'Preserved input changed: ' + path)
+    additional = integration_predecessors(repo)
+    require(not restored.keys() & additional.keys(),
+            'Integration cannot replace an original Para18 archive entry')
+    for path, raw in additional.items():
+        require(path in identity['files']
+                and (sha(raw), git_blob(raw)) == (identity['files'][path]['sha256'], identity['files'][path]['gitBlob']),
+                'Additional replay predecessor differs from accepted Git object: ' + path)
+    restored |= additional
     native_path = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
     baseline_source = re.sub(r'/\*.*?\*/|//[^\n]*', '', restored[native_path].decode(), flags=re.S)
     baseline_methods = re.findall(r'@Test(?:\s*\([^)]*\))?\s+public\s+void\s+(\w+)\s*\(', baseline_source)
@@ -420,9 +435,10 @@ def authenticate_publication(repo=ROOT):
             'Accepted native inventory differs from its authenticated Git object')
     source = re.sub(r'/\*.*?\*/|//[^\n]*', '', (repo / native_path).read_text(), flags=re.S)
     methods = re.findall(r'@Test(?:\s*\([^)]*\))?\s+public\s+void\s+(\w+)\s*\(', source)
-    require(len(methods) == len(re.findall(r'@Test\b', source)) == len(set(methods)) == 180
-            and set(methods) == set(identity['baselineNativeMethods']) | ADDED_METHODS,
-            'All 174 previous native methods and six named additions must remain')
+    require(len(methods) == len(re.findall(r'@Test\b', source)) == len(set(methods)) == 185
+            and set(methods) == set(identity['baselineNativeMethods']) | ADDED_METHODS | PARA29_ADDED_METHODS,
+            'All174 previous native methods, six Para18 additions and five Para29 additions must remain')
+    validate_integration(repo)
     return identity, archive, restored
 
 
@@ -472,7 +488,7 @@ def main():
                       'runtimeClauses': len(clauses), 'changedAyahs': len(changed_refs),
                       'sharedHindiFragments': len(shared_source),
                       'unlinkedHindiLexicalFragments': 0,
-                      'nativeMethods': len(identity['baselineNativeMethods']) + len(ADDED_METHODS),
+                      'nativeMethods': len(identity['baselineNativeMethods']) + len(ADDED_METHODS | PARA29_ADDED_METHODS),
                       'authenticatedAcceptedMainFiles': len(identity['files']),
                       'automatedSemanticReadingUsed': False, **counts}, indent=2))
 

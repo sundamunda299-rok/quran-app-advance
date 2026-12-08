@@ -49,7 +49,12 @@ def reconstruct(repo, snapshot, identity, archive, restored):
             'Replay requires the exact accepted-main commit and tree')
     entries = identity['files']
     require(set(COMMANDS) <= set(entries), 'All five unchanged inherited review commands are required')
-    require(set(restored) == set(archive['files']) and set(restored) <= set(entries),
+    # The original18-file archive remains unchanged. The independently pinned
+    # integration archive supplies only the other overwritten f13 inputs.
+    integration_paths = set(V.integration_predecessors(repo))
+    require(not set(archive['files']) & integration_paths
+            and set(restored) == set(archive['files']) | integration_paths
+            and set(restored) <= set(entries),
             'Replay predecessor inventory differs from the authenticated archive')
     for relative, entry in entries.items():
         path = PurePosixPath(relative)

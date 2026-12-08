@@ -2,6 +2,9 @@
 import gzip
 import hashlib
 import json
+from para29_publication import historical_inputs as para29_inputs
+from para29_publication import published_digest as para29_digest
+from para29_publication import published_identity as para29_identity
 
 
 # Predecessor: 452e5d322be2a7f0f904bad8ca4215003c4c2fe7
@@ -61,15 +64,15 @@ TRANSITIONS = {
 def published_digest(path, expected):
     transition = TRANSITIONS.get(path)
     if transition and expected == transition[0][0]:
-        return transition[1][0]
-    return expected
+        expected = transition[1][0]
+    return para29_digest(path, expected)
 
 
 def published_identity(path, digest, blob):
     transition = TRANSITIONS.get(path)
     if transition and (digest, blob) == transition[0]:
-        return transition[1]
-    return digest, blob
+        digest, blob = transition[1]
+    return para29_identity(path, digest, blob)
 
 
 def historical_inputs(repo):
@@ -77,4 +80,8 @@ def historical_inputs(repo):
     archive = (repo / 'tools/para19_previous_inputs.json.gz').read_bytes()
     if hashlib.sha256(archive).hexdigest() != ARCHIVE_SHA256:
         raise ValueError('Immutable Para 19 predecessor archive changed')
-    return {path: contents.encode() for path, contents in json.loads(gzip.decompress(archive)).items()}
+    predecessors = {path: contents.encode() for path, contents in json.loads(gzip.decompress(archive)).items()}
+    additions = para29_inputs(repo)
+    if predecessors.keys() & additions.keys():
+        raise ValueError('Overlapping Hindi publication archives')
+    return predecessors | additions
