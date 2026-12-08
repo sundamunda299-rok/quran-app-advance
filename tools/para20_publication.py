@@ -66,19 +66,26 @@ ARCHIVE_SHA256 = 'fca47f1d5c6da79d2e6c048b16b33400ad9faa0bfdc66de86de670c43a00f7
 def published_digest(path, expected):
     transition = TRANSITIONS.get(path)
     if transition and expected == transition[0][0]:
-        return transition[1][0]
-    return expected
+        expected = transition[1][0]
+    from para22_publication import published_digest as successor
+    return successor(path, expected)
 
 
 def published_identity(path, digest, blob):
     transition = TRANSITIONS.get(path)
     if transition and (digest, blob) == transition[0]:
-        return transition[1]
-    return digest, blob
+        digest, blob = transition[1]
+    from para22_publication import published_identity as successor
+    return successor(path, digest, blob)
 
 
 def archived_predecessors(repo):
     raw = (repo / 'tools/para20-predecessors.json.gz').read_bytes()
     if hashlib.sha256(raw).hexdigest() != ARCHIVE_SHA256:
         raise ValueError('Para 20 predecessor archive changed')
-    return {path: text.encode() for path, text in json.loads(gzip.decompress(raw)).items()}
+    original = {path: text.encode() for path, text in json.loads(gzip.decompress(raw)).items()}
+    from para22_publication import archived_predecessors as successor
+    additional = successor(repo)
+    if set(original) & set(additional):
+        raise ValueError('Para 22 archive must not replace an existing predecessor')
+    return {**original, **additional}
