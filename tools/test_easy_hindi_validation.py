@@ -1292,6 +1292,25 @@ class JuzTwentyNineAndThirtyGate(JuzTwentyThreeAndFourGate):
     BOUNDARIES = [(67, 1), (78, 1), (115, 1)]
     AYAH_TOTALS = [431, 564]
 
+    def test_para_thirty_dependent_clauses_keep_their_own_words(self):
+        cases = (
+            (80, 24, 'नज़र डाले,', 'कि हमने पानी'),
+            (90, 8, 'नहीं दीं,', 'और एक ज़बान और दो होंठ?'),
+            (92, 9, 'झुठलाया,', 'तो हम'),
+            (96, 9, 'रोकता है,', 'एक बंदे को,'),
+            (106, 1, 'की वजह से,', 'यानी सर्दी और गर्मी'),
+            (110, 2, 'देखो,', 'तो अपने रब'),
+        )
+        for surah, ayah, ending, next_start in cases:
+            path = ROOT / f'app/src/main/assets/easy-hindi/{surah:03}.json'
+            verses = json.loads(path.read_text())['verses']
+            with self.subTest(ref=f'{surah}:{ayah}'):
+                self.assertTrue(verses[str(ayah)]['fullAyahEasy'].endswith(ending))
+                self.assertTrue(verses[str(ayah + 1)]['fullAyahEasy'].startswith(next_start))
+                if surah in (90, 106):
+                    continuation = verses[str(ayah + 1)]['fullAyahEasy']
+                    self.assertNotIn('दिए' if surah == 90 else 'की वजह से', continuation)
+
 
 class JuzTwentySevenAndEightGate(JuzTwentyThreeAndFourGate):
     AUDIT = ROOT / 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06'

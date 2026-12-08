@@ -18,6 +18,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
+from para30_publication import published_digest
 
 REFS=([f'33:{v}' for v in range(31,74)]+[f'34:{v}' for v in range(1,55)]
       +[f'35:{v}' for v in range(1,46)]+[f'36:{v}' for v in range(1,28)])
@@ -174,9 +175,9 @@ def verify_publication(layers):
         require(list(before)==list(after),'Canonical row order changed: '+path)
         require(all(ref in REFS or before[ref]==after[ref] for ref in before),'Outside-Para-22 row changed: '+path)
     for path,expected in scope['preservedFilesSha256'].items():
-        require(sha((ROOT/path).read_bytes())==expected,'Preserved input changed: '+path)
+        require(sha((ROOT/path).read_bytes())==published_digest(path,expected),'Preserved input changed: '+path)
     for path,expected in scope['finalFilesSha256'].items():
-        require(sha((ROOT/path).read_bytes())==expected,'Reviewed input changed: '+path)
+        require(sha((ROOT/path).read_bytes())==published_digest(path,expected),'Reviewed input changed: '+path)
     ledger=json.loads((HERE/'reading-ledger.json').read_text())
     require([entry['ref'] for entry in ledger]==REFS,'Complete two-reader ledger')
     for entry in ledger:
@@ -186,8 +187,9 @@ def verify_publication(layers):
     methods=re.findall(r'@Test(?:\s*\([^)]*\))?\s+public\s+void\s+(\w+)\s*\(',native)
     require(len(methods)==len(set(methods)) and set(methods)==set(scope['nativeMethodNames']),'Complete enabled native inventory')
     manifest=json.loads((ROOT/'app/src/main/assets/easy-hindi/manifest.json').read_text())
-    require(manifest['version']==scope['edition'],'Published Hindi edition')
-    require(manifest['paraTwentyTwoWordReview']['independentReadings']==2,'Review manifest')
+    review=manifest['paraTwentyTwoWordReview']
+    require(review['edition']==scope['edition'],'Published Para 22 Hindi edition')
+    require(review['independentReadings']==2,'Review manifest')
     baseline_source={ref:r for path,text in old.items() if path.startswith('source-vault/') for ref,r in rows(text.encode(),path).items()}
     rejected=0
     for case in json.loads((HERE/'literal-cases.json').read_text()):
