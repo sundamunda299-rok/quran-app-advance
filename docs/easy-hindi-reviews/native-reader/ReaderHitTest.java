@@ -3841,6 +3841,50 @@ public class ReaderHitTest {
         verifyTanzilJuz(25, 246, 2668, 16);
     }
 
+    @Test public void juzTwentyFiveRereviewLiteralTargetsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-25-deep-review-2026-12-08", 25, 25);
+    }
+
+    @Test public void juzTwentyFiveRereviewReverseTargetsAtBothWidths() throws Exception {
+        verifyReviewedReverseTargets("juz-25-deep-review-2026-12-08", 25, 25);
+    }
+
+    @Test public void juzTwentyFiveRereviewWordMeaningsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-25-deep-review-2026-12-08", 25, 25);
+        verifyReviewedWordMeanings("juz-25-deep-review-2026-12-08", 25, 25, "base-cases.json");
+    }
+
+    @Test public void juzTwentyFiveContinuationsAndClauseNotesAtBothWidths() throws Exception {
+        verifyContinuedHindiOpensArabic(42, 53, "Q:42:52:W:25", "रास्ते की ओर", "की", "ओर");
+        verifyContinuedHindiOpensArabic(45, 5, "Q:45:4:W:1", "आने-जाने में", "में");
+        verifyContinuedHindiOpensArabic(45, 5, "Q:45:4:W:1", "रोज़ी में", "में");
+        verifyContinuedHindiOpensArabic(45, 5, "Q:45:4:W:1", "बदलने में", "में");
+        record ClauseCase(int surah, int number, int position, String required) {}
+        List<ClauseCase> cases = List.of(
+                new ClauseCase(42, 53, 1, "42:52"),
+                new ClauseCase(43, 88, 1, "43:85"),
+                new ClauseCase(45, 5, 1, "45:4"));
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        for (int width : new int[]{360, 510}) for (ClauseCase oracle : cases) {
+            Ayah ayah = ayah(oracle.surah, oracle.number);
+            List<ContentStore.Word> words = words(ayah);
+            List<ReadingAlignment.Clause> clauses = store.clauses(oracle.surah, oracle.number);
+            QuranText arabic = reader(ayah, words, (w, owner) -> fail("Unexpected source fallback"), width);
+            LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words,
+                    clauses, List.of(), new Appearance(), false,
+                    (owner, w, ar, held) -> owner.select(w, ar, held), details -> fail("Unexpected details"));
+            ContentStore.Word word = words.stream().filter(w -> w.position == oracle.position).findFirst().orElseThrow();
+            ReadingAlignment.Clause clause = expectedClause(clauses, oracle.position);
+            assertTrue("Independent continuation note source", clause.note.contains(oracle.required));
+            assertTrue(linked.select(word, true, false));
+            String visible = ((TextView) privateField(linked, "note")).getText().toString();
+            assertTrue("The visible word card retains its sentence explanation", visible.contains(clause.note));
+            assertEquals("Sentence explanation appears once", visible.indexOf(clause.note), visible.lastIndexOf(clause.note));
+            linked.clearSelection();
+        }
+    }
+
     @Test public void productionTapsForEveryJuzTwentySixWord() throws Exception {
         verifyTanzilJuz(26, 195, 2612, 24);
     }
@@ -4322,6 +4366,7 @@ public class ReaderHitTest {
                 || sixteenthJuzOnly;
         boolean twentiethJuzOnly = firstSurah == 27 && firstAyah == 56 && lastSurah == 29 && lastAyah == 45;
         boolean twentySecondJuzOnly = firstSurah == 33 && firstAyah == 31 && lastSurah == 36 && lastAyah == 27;
+        boolean twentyFifthJuzOnly = firstSurah == 41 && firstAyah == 47 && lastSurah == 45 && lastAyah == 37;
         boolean thirtiethJuzOnly = firstSurah == 78 && firstAyah == 1 && lastSurah == 114 && lastAyah == 6;
         boolean juz17through20 = firstSurah == 21 && firstAyah == 1 && lastSurah == 29 && lastAyah == 45;
         boolean juz21or22 = (firstSurah == 29 && firstAyah == 46 && lastSurah == 33 && lastAyah == 30)
@@ -4346,7 +4391,7 @@ public class ReaderHitTest {
                 List<ReadingAlignment.Clause> opening = number == 1 && surah != 1 && surah != 9 ? store.clauses(1, 1) : List.of();
                 if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly
                         || sixteenthJuzOnly || eighteenthJuzOnly || nineteenthJuzOnly
-                        || twentiethJuzOnly || twentySecondJuzOnly || thirtiethJuzOnly) {
+                        || twentiethJuzOnly || twentySecondJuzOnly || twentyFifthJuzOnly || thirtiethJuzOnly) {
                     for (ReadingAlignment.Clause clause : body) {
                         for (ReadingAlignment.Link link : clause.links) {
                             assertEquals("One Arabic owner in " + ayah.id, link.firstWord, link.lastWord);
@@ -4395,7 +4440,7 @@ public class ReaderHitTest {
                     boolean bothArabicStates = secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly
                             || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly
                             || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly
-                            || eighteenthJuzOnly || nineteenthJuzOnly || twentiethJuzOnly || twentySecondJuzOnly || thirtiethJuzOnly;
+                            || eighteenthJuzOnly || nineteenthJuzOnly || twentiethJuzOnly || twentySecondJuzOnly || twentyFifthJuzOnly || thirtiethJuzOnly;
                     for (boolean expandedStart : bothArabicStates && words.size() > 1
                             ? new boolean[]{false, true} : new boolean[]{false}) {
                         if (expandedStart) {
@@ -4503,6 +4548,10 @@ public class ReaderHitTest {
                 5491, hindiTouches);
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
                 firstSurah == 29 ? 5452 : 5494, hindiTouches);
+        // Four continued fragments (five Hindi runs) navigate to their real
+        // prior-ayah words in the separate continuation gesture test above.
+        if (twentyFifthJuzOnly) assertEquals("5,684 local body runs and four openings in Para 25",
+                5732, hindiTouches);
         assertEquals(expectedAyahs, ayahCount);
         assertEquals(expectedBody, bodyCount);
         assertEquals(expectedOpening, openingCount);

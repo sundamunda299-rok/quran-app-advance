@@ -1124,9 +1124,14 @@ class JuzTwentyThreeAndFourGate(unittest.TestCase):
                         for part in clause['hindi']:
                             with self.subTest(ref=row['ref'], hindi=part[1]):
                                 if any(map(self.visible, part[1])):
-                                    self.assertNotEqual(part[0], 0, 'Meaningful Hindi has no reviewed Arabic owner')
+                                    if part[0] == 0:
+                                        self.assertEqual(len(part), 3, 'Meaningful Hindi needs a real source word')
+                                        self.assertIn((row['ref'], part[1].strip(), part[2]),
+                                                      getattr(self, 'CONTINUATIONS', set()),
+                                                      'Only an independently reviewed exact continuation is allowed')
+                                        continue
                                     visible_owners.add(part[0])
-                                    if len(part) == 3:
+                                    if len(part) == 3 and isinstance(part[2], list):
                                         visible_owners.update(part[2])
                         for first_word, last_word, *_ in clause['links']:
                             self.assertIn(first_word, visible_owners, (row['ref'], first_word))
@@ -1166,7 +1171,7 @@ class JuzTwentyThreeAndFourGate(unittest.TestCase):
                 groups = {link[0]: set(range(link[0], link[1] + 1)) for link in clause['links']}
                 for part in clause['hindi']:
                     owners = set(groups.get(part[0], set()))
-                    for shared in part[2] if len(part) == 3 else []:
+                    for shared in part[2] if len(part) == 3 and isinstance(part[2], list) else []:
                         owners.update(groups[shared])
                     if case['word'] in owners:
                         actual.update(offset+i for i, char in enumerate(part[1]) if self.visible(char))
@@ -1280,6 +1285,11 @@ class JuzTwentyFiveAndSixGate(JuzTwentyThreeAndFourGate):
     JUZ = (25, 26)
     BOUNDARIES = [(41, 47), (46, 1), (51, 31)]
     AYAH_TOTALS = [246, 195]
+    CONTINUATIONS = {
+        ('42:53', 'की ओर,', 'Q:42:52:W:25'),
+        ('45:5', 'में,', 'Q:45:4:W:1'),
+        ('45:5', 'में', 'Q:45:4:W:1'),
+    }
 
     def test_reviewed_literal_base_meanings_reach_the_reader(self):
         self.assert_meaning_cases('base-cases.json', base_only=True)

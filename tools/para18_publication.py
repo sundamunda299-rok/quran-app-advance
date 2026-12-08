@@ -4,6 +4,9 @@ Only a recorded predecessor may advance to its reviewed successor. The Para 18
 gate independently checks the baseline, every changed row and preserved content.
 """
 
+from para25_publication import ADDED_NATIVE_METHODS as PARA25_METHODS
+from para25_publication import published_digest as para25_digest
+
 ADDED_METHODS = {
     'juzEighteenReviewedLiteralTargetsAtBothWidths',
     'juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts',
@@ -12,6 +15,7 @@ ADDED_METHODS = {
     'juzEighteenOpeningWordsKeepTheirOwnIdentities',
     'juzEighteenReviewedClausesKeepTheirBoundariesAndNotes',
 }
+ADDED_METHODS |= PARA25_METHODS
 
 # Exact reviewed predecessor and successor bytes; never inferred at verification.
 TRANSITIONS = {
@@ -75,5 +79,5 @@ TRANSITIONS = {
 def published_digest(path, expected):
     transition = TRANSITIONS.get(path)
     if transition and expected == transition[0]:
-        return transition[1]
-    return expected
+        expected = transition[1]
+    return para25_digest(path, expected)
