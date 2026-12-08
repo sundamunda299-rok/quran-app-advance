@@ -21,7 +21,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-from para20_publication import archived_predecessors, published_digest as para20_digest, published_identity
+from para23_publication import archived_predecessors, published_digest as publication_digest, published_identity
 
 BASELINE = '7c424a436025a85fb3f4b3a94ca7425663fa7b84'
 BASELINE_TREE = '9f4319cc7b06fd46f2ca426e8af9890069f39048'
@@ -179,7 +179,7 @@ def published_digest(path, expected):
     entry = transition()['files'].get(path)
     if entry and expected == entry['beforeSha256']:
         expected = entry['afterSha256']
-    return para20_digest(path, expected)
+    return publication_digest(path, expected)
 
 
 def rows(raw, path):
@@ -235,7 +235,7 @@ def validate_live(repo=ROOT):
         'continuation-cases.json', 'continuation-segments.json', 'quotation-cases.json', 'case-lineage.json')}
     require(mandatory <= set(scope['finalFileSha256']), 'A required live review pin was dropped')
     for path, expected in scope['finalFileSha256'].items():
-        require(sha((repo / path).read_bytes()) == para20_digest(path, expected),
+        require(sha((repo / path).read_bytes()) == publication_digest(path, expected),
                 'Live reviewed input changed: ' + path)
     identity, archive, restored = authenticated_baseline()
     record = transition()
@@ -246,7 +246,7 @@ def validate_live(repo=ROOT):
             require(entry['beforeSha256'] == before['sha256']
                     and entry['beforeGitBlob'] == before['gitBlob'],
                     'Exact accepted predecessor required: ' + path)
-            require(sha(raw) == para20_digest(path, entry['afterSha256']),
+            require(sha(raw) == publication_digest(path, entry['afterSha256']),
                     'Live successor changed after publication: ' + path)
             if path in CONTENT_FILES:
                 validate_scope(path, restored[path], raw)
@@ -330,10 +330,10 @@ def replay(repo=ROOT):
     identity, _, restored = validate_live(repo)
     for path, raw in archived_predecessors(repo).items():
         require(path in identity['files'] and path not in restored,
-                'Unexpected Para 20 historical path: ' + path)
+                'Unexpected retained historical path: ' + path)
         entry = identity['files'][path]
         require((sha(raw), git_blob(raw)) == (entry['sha256'], entry['gitBlob']),
-                'Para 20 predecessor differs from accepted Git object: ' + path)
+                'Retained predecessor differs from accepted Git object: ' + path)
         restored[path] = raw
     with tempfile.TemporaryDirectory(prefix='para16-accepted-main-') as temporary:
         snapshot = Path(temporary)

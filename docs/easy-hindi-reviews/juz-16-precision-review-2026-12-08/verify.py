@@ -260,7 +260,7 @@ def verify_preservation(scope, layers):
     identity, _, _ = history.validate_live(ROOT)
     require(REQUIRED_PINS <= set(scope['finalFileSha256']), 'A required current review input pin is missing')
     for path, expected in scope['finalFileSha256'].items():
-        require(sha((ROOT / path).read_bytes()) == history.para20_digest(path, expected),
+        require(sha((ROOT / path).read_bytes()) == history.publication_digest(path, expected),
                 'Final reviewed input changed: ' + path)
     methods = history.native_methods((ROOT / history.NATIVE).read_text())
     require(scope['nativeMethods'] == len(methods) == len(identity['nativeMethods'])

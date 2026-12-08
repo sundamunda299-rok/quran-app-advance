@@ -33,6 +33,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
+      - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
@@ -79,6 +80,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
+      - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
@@ -241,6 +243,8 @@ jobs:
           # SQLite serialization varies with the host library; validate its newly
           # generated pack and manifest together in the existing core checks below.
           python3 tools/build_easy_hindi.py
+          python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/verify.py
+          python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/verify.py
           python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py

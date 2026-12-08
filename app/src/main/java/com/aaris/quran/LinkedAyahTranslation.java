@@ -439,23 +439,28 @@ final class LinkedAyahTranslation extends LinearLayout {
     private String learningNote(Target target, ContentStore.Word word, boolean fromArabic) {
         ReadingAlignment.Link link = target.link;
         ReadingAlignment.Clause clause = target.passage.clause;
-        String result = link.teacherNote.isEmpty() ? clause.note : link.teacherNote;
+        String result = link.teacherNote;
         String context = link.gloss;
         String base = link.firstWord == link.lastWord ? link.baseMeaning : "";
         ReadingAlignment.WordMeaning specific = fromArabic ? clause.wordMeanings.get(word.position) : null;
         if (specific != null) {
-            if (!specific.teacherNote.isEmpty() && !specific.teacherNote.equals(result)) {
-                result = specific.teacherNote.contains(result)
-                        ? specific.teacherNote : specific.teacherNote + "\n" + result;
-            }
+            result = combineNotes(specific.teacherNote, result);
             if (!specific.contextMeaning.isEmpty() && !specific.contextMeaning.equals(context)) {
                 context = specific.contextMeaning;
                 result = "इस शब्द का संदर्भ में अर्थ है " + context + "।\n" + result;
             }
             base = specific.baseMeaning;
         }
+        result = combineNotes(result, clause.note);
         if (!base.isEmpty() && !base.equals(context)) result = "आम अर्थ: " + base + "\n" + result;
         return result;
+    }
+
+    private static String combineNotes(String wordNote, String clauseNote) {
+        if (wordNote.isEmpty()) return clauseNote;
+        if (clauseNote.isEmpty() || wordNote.contains(clauseNote)) return wordNote;
+        if (clauseNote.contains(wordNote)) return clauseNote;
+        return wordNote + "\n" + clauseNote;
     }
 
     private void scheduleClear() {
@@ -478,7 +483,7 @@ final class LinkedAyahTranslation extends LinearLayout {
         for (int position = selected.link.firstWord; position <= selected.link.lastWord; position++) {
             members.add(selected.passage.wordAt(position));
         }
-        String groupNote = selected.link.teacherNote.isEmpty() ? selected.passage.clause.note : selected.link.teacherNote;
+        String groupNote = combineNotes(selected.link.teacherNote, selected.passage.clause.note);
         return new DetailsSelection(members, selected.link.gloss, groupNote);
     }
 
