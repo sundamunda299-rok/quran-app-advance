@@ -1,0 +1,173 @@
+{
+  "status": "PASS",
+  "completedChecks": 11,
+  "globalHindiTests": 97,
+  "initialEnvironmentIssue": "Incomplete host JDK: no javac launcher or ct.sym; six affected checks were rerun unchanged using the complete checksum-verified Temurin17.0.17+10.",
+  "initialEnvironmentFailures": 6,
+  "finalFailedChecks": 0,
+  "results": [
+    {
+      "name": "hindi-structure",
+      "command": [
+        "python3",
+        "tools/validate_easy_hindi.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.88,
+      "log": "hindi-structure.log.gz",
+      "logSha256": "b5cfc4ed4da9f144b58c28128ba52ea891d6b7a0b1fcd46a9ec3f270a3c7abb2"
+    },
+    {
+      "name": "hindi-data-tests",
+      "command": [
+        "python3",
+        "tools/test_easy_hindi_validation.py"
+      ],
+      "exitCode": 0,
+      "seconds": 19.27,
+      "log": "hindi-data-tests.log.gz",
+      "logSha256": "47906855c47adecdd37d68bb7f53626196bbe0a44da3338932ebb75c024d9f9b"
+    },
+    {
+      "name": "prepare-hadith",
+      "command": [
+        "python3",
+        "tools/prepare_open_hadith_data.py"
+      ],
+      "exitCode": 0,
+      "seconds": 11.08,
+      "log": "prepare-hadith.log.gz",
+      "logSha256": "51819cdb4f58481889ff06ceae0a8efba981fe8eea47f287c490dd88bc25acbf"
+    },
+    {
+      "name": "build-hadith",
+      "command": [
+        "python3",
+        "tools/build_hadith.py",
+        "--source",
+        "build/generated/hadith-source"
+      ],
+      "exitCode": 0,
+      "seconds": 49.5,
+      "log": "build-hadith.log.gz",
+      "logSha256": "5b2c94886628792f156d26807192d30f98eab2c9b56e8a8f27d7523322e7cbeb"
+    },
+    {
+      "name": "core-and-resources",
+      "command": [
+        "python3",
+        "tools/check.py",
+        "--android-jar",
+        "/workspace/scratch/749105721ee8/tooling/android-sdk/platforms/android-35/android.jar",
+        "--aapt2",
+        "/workspace/scratch/749105721ee8/tooling/android-sdk/build-tools/35.0.0/aapt2"
+      ],
+      "exitCode": 0,
+      "seconds": 24.27,
+      "log": "core-and-resources.log.gz",
+      "logSha256": "4c8d455c7cad63fb3ed8e6e0767f476f0adf5c7df5931bee69d2ca053597db23",
+      "jdk": "Temurin17.0.17+10",
+      "supersedesIncompleteHostJdkAttempt": true
+    },
+    {
+      "name": "hadith-data",
+      "command": [
+        "python3",
+        "tools/check_hadith.py"
+      ],
+      "exitCode": 0,
+      "seconds": 65.45,
+      "log": "hadith-data.log.gz",
+      "logSha256": "8ae81b9d5a95c9c80e12f59eeab6ac9d51b874c1a208bf4c73af0a0635451d96"
+    },
+    {
+      "name": "hadith-production-runtime",
+      "command": [
+        "python3",
+        "tools/check_hadith_runtime.py",
+        "--dependencies",
+        "/workspace/scratch/c52b56bec121/para24-build-checks/host-dependencies"
+      ],
+      "exitCode": 0,
+      "seconds": 7.72,
+      "log": "hadith-production-runtime.log.gz",
+      "logSha256": "769fa0c787160a9456fb49390b99f3dace8335a814de50439f67da879493f6f1",
+      "jdk": "Temurin17.0.17+10",
+      "supersedesIncompleteHostJdkAttempt": true
+    },
+    {
+      "name": "android-debug",
+      "command": [
+        "gradle",
+        ":app:assembleDebug",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts"
+      ],
+      "exitCode": 0,
+      "seconds": 101.48,
+      "log": "android-debug.log.gz",
+      "logSha256": "787aef0b3a6b2585e9ead9a465edb700980d2562fa28477205fbfd67cd846b19",
+      "jdk": "Temurin17.0.17+10",
+      "supersedesIncompleteHostJdkAttempt": true
+    },
+    {
+      "name": "android-release",
+      "command": [
+        "gradle",
+        ":app:assembleRelease",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts"
+      ],
+      "exitCode": 0,
+      "seconds": 49.09,
+      "log": "android-release.log.gz",
+      "logSha256": "50c321567ecff2f7b0a335a676b8a9e2da00f1c81f5056d8028946b3fcf466db",
+      "jdk": "Temurin17.0.17+10",
+      "supersedesIncompleteHostJdkAttempt": true
+    },
+    {
+      "name": "android-lint",
+      "command": [
+        "gradle",
+        ":core:lint",
+        ":app:lintDebug",
+        ":app:lintRelease",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts"
+      ],
+      "exitCode": 0,
+      "seconds": 31.91,
+      "log": "android-lint.log.gz",
+      "logSha256": "5b97b76c155895e9d6dbd788ad2bae394f00ded6f976296736692fc581fc666c",
+      "jdk": "Temurin17.0.17+10",
+      "supersedesIncompleteHostJdkAttempt": true
+    },
+    {
+      "name": "android-bundle",
+      "command": [
+        "gradle",
+        ":app:bundleRelease",
+        "--offline",
+        "--no-daemon",
+        "--no-parallel",
+        "--max-workers=1",
+        "-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts"
+      ],
+      "exitCode": 0,
+      "seconds": 32.26,
+      "log": "android-bundle.log.gz",
+      "logSha256": "e6e61ac86a44703c5598d10ab142d586b501c56467098c98741e40bf132deaa1",
+      "jdk": "Temurin17.0.17+10",
+      "supersedesIncompleteHostJdkAttempt": true
+    }
+  ]
+}

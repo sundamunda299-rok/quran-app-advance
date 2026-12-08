@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "exit": 0,
+  "startedUtc": "2026-12-08T08:15:03.238904+00:00",
+  "finishedUtc": "2026-12-08T08:17:40.974053+00:00",
+  "seconds": 157.735,
+  "acceptedMain": "3550508d6b5e428d8e3413bb3f0bc05988b783b0",
+  "directReviewCommands": 3,
+  "inheritedPredecessorCommands": 25,
+  "originalSetupBuilders": [
+    "tools/build_easy_hindi.py",
+    "tools/build_content.py"
+  ],
+  "log": "/workspace/scratch/c52b56bec121/para24-355-prior-review-replay.log",
+  "tail": [
+    "..........................",
+    "----------------------------------------------------------------------",
+    "Ran 26 tests in 5.706s",
+    "",
+    "OK",
+    "PASS: all inherited publication gates retained; live combined checkout authenticated before/after replay",
+    "Accepted main 3550508d: tools/build_content.py",
+    "{\"surahs\": 114, \"ayahs\": 6236, \"words\": 77881, \"source_aligned_words\": 77795, \"audio_alignment_words\": 77326, \"audio_deferred_text_aligned_words\": 21, \"unmapped_ayah_count\": 6, \"backup_quran_verified_ayahs\": 6230, \"backup_quran_unverified_ayahs\": 6, \"source_gloss_spans\": 30, \"reviewed_source_alignment_ayahs\": 1}",
+    "Pack SHA-256: 539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+    "PASS: 5 complete attributed Quran translations, 31,180 coordinates; no runtime network",
+    "PASS: 6,229 authored ayahs + 7 existing Fatiha ayahs; complete offline Hindi layer",
+    "PASS: all three unchanged Para25 review commands and both setup builders replayed on accepted main 3550508d; Para25 replayed its unchanged twenty-five-command predecessor chain, including nested historical gates; the live Para24 publication was authenticated before and after"
+  ],
+  "unittestExecutionsIncludingNestedReplay": 292,
+  "unittestSuites": [
+    18,
+    36,
+    20,
+    15,
+    15,
+    10,
+    36,
+    20,
+    11,
+    11,
+    18,
+    15,
+    12,
+    9,
+    9,
+    11,
+    26
+  ],
+  "logSha256": "debcbb08275b10620e2b0a4595174ffa5618584e8a6570e2523a87e918dc527f",
+  "para2IndependentCustomChecks": 11
+}

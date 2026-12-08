@@ -1,0 +1,103 @@
+{
+  "status": "APPROVED",
+  "reviewer": "independent second reviewer",
+  "scope": "Read-only c019 publication, historical replay, mutation-control and archive review; no repository edits or duplicate full replay.",
+  "reviewedUtc": "2026-12-08T09:45:46.263113+00:00",
+  "worktree": "/workspace/scratch/c52b56bec121/para24-c019",
+  "acceptedMain": "c01971899672866be8432a9c559a67a1c923ce9f",
+  "acceptedMainTree": "0eb77c78328b0bbe2a7c8294f37c6cc7335258b6",
+  "acceptedFilesAuthenticatedIndependentlyAgainstGit": 2392,
+  "existingFileTransitions": 16,
+  "inheritedSnapshot": {
+    "commit": "2613a2d92ea421d90e00b3da9c08b08aacfc8189",
+    "tree": "d2e7f195342ef06c42f5630ddaeb44e3732ab1b8",
+    "files": 2392,
+    "restoredPredecessors": 29,
+    "restorationMatchesExactGitDelta": true
+  },
+  "preservedBaselinePairs": 4,
+  "allRetainedBaselineFilesByteIdenticalToPreviousHead": true,
+  "nativeInventory": {
+    "accepted": 190,
+    "para24Additions": 4,
+    "total": 194,
+    "exactBodyPreservation": "Verified in para24-c019-integration-review.json; publication guard also checks all 190 accepted bodies."
+  },
+  "replayReview": {
+    "routeOrder": [
+      {
+        "context": "exact 2613 snapshot",
+        "script": "tools/build_easy_hindi.py"
+      },
+      {
+        "context": "exact 2613 snapshot",
+        "script": "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/verify.py"
+      },
+      {
+        "context": "exact 2613 snapshot",
+        "script": "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_review_gate.py"
+      },
+      {
+        "context": "exact 2613 snapshot",
+        "script": "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/retained_para25.py"
+      },
+      {
+        "context": "exact 2613 snapshot",
+        "script": "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_retained_para25.py"
+      },
+      {
+        "context": "exact c019 snapshot",
+        "script": "tools/build_content.py"
+      }
+    ],
+    "exactArgumentsAndWorkingDirectories": true,
+    "independentDirectoriesAndOriginalExecutableModes": true,
+    "exactGitObjectAuthenticationAtMaterialization": true,
+    "liveAuthenticationBeforeAndFinallyAfterReplay": true,
+    "allAcceptedGatesAndNestedAdaptersUnchanged": true,
+    "wrongParentWrongCwdMissingOrReorderedBuilderExtraArgumentsTamperedOrIncompleteRestorationRejected": true
+  },
+  "controlEvidence": {
+    "reviewControls": 16,
+    "publicationReplayControls": 26,
+    "allPassed": true,
+    "logsAndReceiptDigestsIndependentlyChecked": true,
+    "executedBy": "gate agent; independently read code and verified final logs, hashes and artifacts",
+    "fullHistoricalReplay": "Running separately by gate agent at time of review; not duplicated or asserted complete here."
+  },
+  "historical2613CI": {
+    "run": 48025184877,
+    "head": "06d8ef5ac6a000c8afbaeb1b9e54cb67c8452971",
+    "testedMergeCommit": "42ada0e824ee6e813e550fa2d7d3104d3558c921",
+    "testedTree": "2822bf0499e12e625fc36bc81af8ba8d0dc119f9",
+    "historicalOnly": true,
+    "certifiesCurrent194Tree": false,
+    "nativePassed": 193,
+    "batches": 51,
+    "frozenInputs": 320,
+    "allInputHashesIdenticalBeforeAfter": true,
+    "artifactSha256": "d2f760edcc343ed97451a45716a24226d70752742ee6da635f65dd667060745e",
+    "zipMembers": 155,
+    "allSevenArchivedFilesEqualOriginalDownloads": true,
+    "zipCrcAndEmbeddedReceiptsVerified": true
+  },
+  "frozenFiles": {
+    "publication.py": "4f721d5b8eb262e3dffc8da845c5c8f8854d7d9469ceb585ef9831058a2be8c2",
+    "prior_review.py": "b3fdb6fe4a5e7afc855a6a3aa635b8eadf2ca4f306045a806934f55d4aac3222",
+    "test_publication.py": "008f2401ecb105ea4c36f365fdb975cfe2c256dbb5b63fb3fd215c375a7357ec",
+    "baseline-c0197189.json.gz": "6c50318a1daefa99178c5accadf5b784490c9e73a6e9d7ff363924029031b132",
+    "baseline-c0197189-identity.json": "fa5f0ac92607c8f2b645005bb043504a39eaaf77d7c0ae3368f2f82535bd422d",
+    "restore-2613a2d9-from-c0197189.json.gz": "8cddeaa64bfa1cd6661289fa5eaa7021b5f7827813a1ac91519a20ea21ea4464",
+    "tests/integration-2613/ci-receipt.json": "6502db9d79bb38c7752d71a185f90addb95662ca9e913fa58f6cea4e691a1aa6",
+    "tests/integration-2613/ci-verify-receipt.json": "ce036600c0cb952515360962e15539cc90baa4033d66d455d540db12b8e48289",
+    "tests/integration-2613/ci-native-inputs.json": "e1c562c97fca878928be2f5ea9775aed9b98d52c1af658b701c33f82ad6dece4",
+    "tests/integration-2613/ci-native-results.json": "5aa158f861e0c946efe6e654c2adc14139e529477a72824e883e727190c6aad7",
+    "tests/integration-2613/native-reader-artifact.zip": "d2f760edcc343ed97451a45716a24226d70752742ee6da635f65dd667060745e",
+    "tests/integration-2613/ci-verify.log.gz": "db459a8e78e3e26d0f9a9705ca02a0f24b3ac1a4ddbf838aa06396aa35a0704f",
+    "tests/integration-2613/ci-reader.log.gz": "be849d4dc6e3122c0de08f36607221d145d2f2d3befa1ab08dd6fa6c9a5386f9"
+  },
+  "findings": [],
+  "limitations": [
+    "This engineering approval does not substitute for the fresh 194-method native run, current-tree build/CI or final main-head merge guard."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "checkedAtUtc": "2026-12-08T07:35:49.066091+00:00",
+  "status": "PASS",
+  "acceptedMainCommit": "6a36f6e8c7b39085a868179df40db60900ca5509",
+  "semanticReadingCredit": 0,
+  "liveReviewGate": {
+    "check": "STRUCTURAL_AND_AUTHORED_REGRESSIONS_NOT_SCHOLARLY_APPROVAL",
+    "status": "PASS",
+    "ayahs": 175,
+    "arabicBodyWords": 2520,
+    "hindiBodyTargets": 5291,
+    "sharedHindiSpans": 76,
+    "neutralPunctuationSpans": 0,
+    "groupedArabicLinks": 0,
+    "unlinkedHindiLexicalSpans": 0,
+    "literalCases": 149,
+    "reverseCases": 201,
+    "noteCases": 42,
+    "clauseCases": 16,
+    "continuationNoteCases": 58,
+    "fullTextCases": 7,
+    "targetedRegressionFamilies": 6,
+    "openingSurahs": [
+      40,
+      41
+    ],
+    "openingArabicWords": 8,
+    "nativeOpeningGesturesCheckedSeparately": true
+  },
+  "liveGateControls": {
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "logSha256": "9403ea5e0f26ad36c7140b9093a32dc7f64ad9b79fd50ef1b91b645bb9ffd756"
+  },
+  "publication": {
+    "check": "EXACT_PARA_24_PUBLICATION",
+    "status": "PASS",
+    "acceptedMainCommit": "6a36f6e8c7b39085a868179df40db60900ca5509",
+    "acceptedMainTree": "ca13e60048ccfdb28d0f591574be1fab929b5b55",
+    "authenticatedAcceptedMainFiles": 2326,
+    "reviewedExistingFileTransitions": 16,
+    "allOtherAcceptedFilesPreserved": true,
+    "nativeMethods": 189,
+    "preservedNativeMethods": 185,
+    "preservedNativeMethodBodies": 185,
+    "previousFf72BaselineEvidencePreserved": true,
+    "retainedPara24Cases": {
+      "literal": 284,
+      "reverse": 1,
+      "note": 49
+    }
+  },
+  "publicationControls": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "logSha256": "e4e0f9323a6fae6d4805047bc4ac350489c056a8d95b35c24e047b081b249335"
+  },
+  "frozenFilesSha256": {
+    "verify_review.py": "cd6ab241eb96ec08279c7952a5dbe51fb656acc9031b7ff73541a1a669bbd353",
+    "test_review_gate.py": "129eb757cd5a189a716e231c52b3ca429df35aeeb39102e278d64a6416c1e7b2",
+    "publication.py": "e8f28376131df18b1a875534484e64402fb3d1043410ca162f12cf8162c51e10",
+    "prior_review.py": "a6c12c3053b0a6230d6d99b9247fe32e8e1822ce9ec414a69e3d6b1e36fbf446",
+    "test_publication.py": "a3b5998b141be88f7d58b33d013bfd64cce27851b7240ad2a2a2e88d1c36329d",
+    "baseline-ff72bb15.json.gz": "141d0e6134ed2f65e864d54d34cc1431b26a82969fa2ff02b45bc37884c9d0e5",
+    "baseline-ff72bb15-identity.json": "eb238d28db752cfef9da20336860bf1c58420ad6302461b29c2c7197ee715f59",
+    "baseline-6a36f6e8.json.gz": "d72473df2fdba09e6fbb2db93c60eb1de5ac2b5abb3c1fef7709b3dc5a9ef82c",
+    "baseline-6a36f6e8-identity.json": "96ca277805e035bf02729ff2f7c0258ff2d0fd5d1f78fad014e5a74f98748b6e"
+  },
+  "independentIntegrationReview": "APPROVED_BY_PARA24_SECOND_REVIEW",
+  "historicalReplayResultRecordedSeparately": true
+}

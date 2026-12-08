@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "scope": "Candidate integrating accepted Para 26 main c01971899672866be8432a9c559a67a1c923ce9f; two focused native sets and global checks only. Complete 194-method GitHub CI remains required.",
+  "acceptedMain": "c01971899672866be8432a9c559a67a1c923ce9f",
+  "nativeMethodInventory": 194,
+  "acceptedMainBodiesPreserved": 190,
+  "para24BodiesPreserved": 4,
+  "productionJavaEqualsAcceptedMain": true,
+  "entireHarnessEqualsPreviousReviewedPlusExactAcceptedPara26Changes": true,
+  "mergedHelperConditions": {
+    "para24ChangedSelectionRetained": true,
+    "para24FreshHindiHoldLogicUnchanged": true,
+    "para26RangeFlagPresent": true,
+    "para26SingleArabicOwnerEnforced": true,
+    "para26ChangedSelectionEnabled": true,
+    "para26ExactArabicUnderlineEnforced": true
+  },
+  "localNativeTestsExecuted": 13,
+  "nativeCounts": {
+    "tests": 13,
+    "passed": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "focusedGroups": {
+    "para24": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "para26": {
+      "tests": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "nativeInputCount": 320,
+  "allNativeInputHashesUnchanged": true,
+  "runnerControls": {
+    "tests": 21,
+    "passed": 21
+  },
+  "hindiValidation": {
+    "tests": 109,
+    "passed": 109
+  },
+  "coreChecks": {
+    "checks": 163,
+    "passed": 163
+  },
+  "glossTests": {
+    "tests": 7,
+    "passed": 7
+  },
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "java": {
+    "java.home": "/workspace/scratch/c52b56bec121/tooling/jdk-17.0.17+10",
+    "java.version": "17.0.17",
+    "java.vendor": "Eclipse Adoptium",
+    "java.vm.name": "OpenJDK 64-Bit Server VM"
+  },
+  "compiledClassBytecodeMajor": 61,
+  "compiledJavaTarget": 17,
+  "hadithPackPresentInLocalCoreCheck": false,
+  "para24": {
+    "ayahs": 175,
+    "arabicBodyTargets": 2520,
+    "openingArabicTargets": 8,
+    "hindiTargets": 5315,
+    "literalCases": 149,
+    "reverseCases": 201,
+    "noteCases": 42
+  },
+  "para26": {
+    "ayahs": 195,
+    "arabicBodyTargets": 2612,
+    "openingArabicTargets": 24,
+    "hindiTargets": 5838,
+    "continuedAyahCases": 3
+  },
+  "retainedPara25And26Fixtures": {
+    "literalCases": 817,
+    "reverseCases": 276,
+    "noteCases": 196,
+    "baseCases": 310,
+    "openings": 10
+  },
+  "evidenceDirectory": "/workspace/scratch/c52b56bec121/native-para24-after26-results",
+  "files": {
+    "native-inputs.json": "36a1380fe35723404fe0948deba9ab8437fb63bf53a4cd8fc21e31a5321227b0",
+    "check-inputs.json": "b5c9f51f055006dcc2581d9e77c3d2033f55f10f5209a3ebb3a385a8f4f4ff5e",
+    "global-checks.json": "97ffeb235a41182a5a23bde3cc8014caff61cfe096a0df3eb1b0abc01fa04125",
+    "method-preservation-proof.json": "e158be86a744d51573b1eb1042c1d152d7bb2b5d1d26574ca2428c4d06bc1f0c",
+    "para24-focused/results.json": "1317e2aebb6d38a2c861473580ccbd7599f7f41f85f57ab4f2b102d60453a399",
+    "para26-focused/results.json": "76ee212ea630f838c1966b7e4e0a3fe83dcddbfc0abc758bf8b63f9ffe862c8b"
+  }
+}

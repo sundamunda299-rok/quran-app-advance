@@ -3510,6 +3510,11 @@ public class ReaderHitTest {
         clauses.addAll(body);
         int offset = 0, count = 0;
         Pattern hindiWord = Pattern.compile("[\\p{L}\\p{M}\\p{N}]+");
+        String[] firstWordId = words.get(0).id.split(":");
+        int verseSurah = Integer.parseInt(firstWordId[1]);
+        int verseNumber = Integer.parseInt(firstWordId[2]);
+        boolean paraTwentyFour = verseSurah == 39 && verseNumber >= 32
+                || verseSurah == 40 || verseSurah == 41 && verseNumber <= 46;
         for (int index = 0; index < clauses.size(); index++) {
             boolean afterOpening = !opening.isEmpty() && index == opening.size();
             if (index > 0) offset += expanded || afterOpening ? 2 : 1;
@@ -3537,47 +3542,64 @@ public class ReaderHitTest {
                         .map(piece -> piece.text.stripLeading()).toList();
                 Matcher tokens = hindiWord.matcher(segment.text);
                 while (tokens.find()) {
-                    view.measure(widthSpec, heightSpec);
-                    view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                    Layout layout = view.getLayout();
-                    int start = segmentStart + tokens.start();
-                    int line = layout.getLineForOffset(start);
-                    int end = Math.min(segmentStart + tokens.end(), layout.getLineVisibleEnd(line));
-                    // A soft wrap gives its end caret to the next line. Tap the visible Hindi word on this line.
-                    float right = layout.getLineForOffset(end) == line ? layout.getPrimaryHorizontal(end) : layout.getLineRight(line);
-                    float x = (layout.getPrimaryHorizontal(start) + right) / 2f
-                            + view.getTotalPaddingLeft();
-                    float y = (layout.getLineTop(line) + layout.getLineBottom(line)) / 2f + view.getTotalPaddingTop();
-                    long time = SystemClock.uptimeMillis();
-                    int before = hindiSelection.callbacks;
-                    MotionEvent down = MotionEvent.obtain(time, time, MotionEvent.ACTION_DOWN, x, y, 0);
-                    MotionEvent up = MotionEvent.obtain(time, time + 35, MotionEvent.ACTION_UP, x, y, 0);
-                    try {
-                        view.dispatchTouchEvent(down);
-                        view.dispatchTouchEvent(up);
-                    } finally {
-                        down.recycle();
-                        up.recycle();
+                    for (boolean hold : paraTwentyFour ? new boolean[] {false, true} : new boolean[] {false}) {
+                        if (paraTwentyFour) {
+                            linked.clearSelection();
+                            if (expanded) {
+                                ContentStore.Word seed = words.get((words.indexOf(expected) + 1) % words.size());
+                                assertNotSame("Para 24 reverse starts from a different word", expected, seed);
+                                assertTrue("Para 24 reverse opens clauses on a different word", linked.select(seed, true, false));
+                            }
+                        }
+                        view.measure(widthSpec, heightSpec);
+                        view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+                        Layout layout = view.getLayout();
+                        int start = segmentStart + tokens.start();
+                        int line = layout.getLineForOffset(start);
+                        int end = Math.min(segmentStart + tokens.end(), layout.getLineVisibleEnd(line));
+                        // A soft wrap gives its end caret to the next line. Tap the visible Hindi word on this line.
+                        float right = layout.getLineForOffset(end) == line ? layout.getPrimaryHorizontal(end) : layout.getLineRight(line);
+                        float x = (layout.getPrimaryHorizontal(start) + right) / 2f
+                                + view.getTotalPaddingLeft();
+                        float y = (layout.getLineTop(line) + layout.getLineBottom(line)) / 2f + view.getTotalPaddingTop();
+                        long time = SystemClock.uptimeMillis();
+                        int before = hindiSelection.callbacks;
+                        MotionEvent down = MotionEvent.obtain(time, time, MotionEvent.ACTION_DOWN, x, y, 0);
+                        try {
+                            view.dispatchTouchEvent(down);
+                        } finally {
+                            down.recycle();
+                        }
+                        if (hold) org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(
+                                java.time.Duration.ofMillis(android.view.ViewConfiguration.getLongPressTimeout()
+                                        + android.view.ViewConfiguration.getTapTimeout() + 25L));
+                        MotionEvent up = MotionEvent.obtain(time, hold ? SystemClock.uptimeMillis() : time + 35,
+                                MotionEvent.ACTION_UP, x, y, 0);
+                        try {
+                            view.dispatchTouchEvent(up);
+                        } finally {
+                            up.recycle();
+                        }
+                        hindiSelection.assertGesture(before, expected, hold,
+                                "Complete reverse " + expected.id + " at " + width + " expanded=" + expanded + " hold=" + hold);
+                        assertSame(expected.id + " Hindi touch on " + tokens.group(), expected, privateField(linked, "selectedWord"));
+                        assertEquals("Only a Hindi hold pins " + expected.id, hold, privateField(linked, "pinned"));
+                        assertArabicUnderlinedWords((QuranText) privateField(linked, "arabic"), expectedArabic);
+                        assertEquals("Reverse Hindi tap paints only its owner's Hindi spans " + expected.id,
+                                expectedHindi, selectedHindi(linked));
+                        TextView gloss = (TextView) privateField(linked, "gloss");
+                        assertTrue("Reverse Hindi tap exposes its owner's meaning " + expected.id,
+                                gloss.getText().toString().endsWith("  ·  " + segment.link.gloss));
+                        TextView note = (TextView) privateField(linked, "note");
+                        assertEquals("Reverse Hindi tap opens the teaching note " + expected.id,
+                                TextView.VISIBLE, note.getVisibility());
+                        String lesson = segment.link.teacherNote.isEmpty()
+                                ? clauses.get(index).note : segment.link.teacherNote;
+                        assertTrue("Reverse Hindi tap keeps the owner's lesson " + expected.id,
+                                note.getText().toString().contains(lesson));
+                        linked.clearSelection();
+                        if (expanded) linked.select(words.get(0), true, false);
                     }
-                    hindiSelection.assertGesture(before, expected, false,
-                            "Complete reverse " + expected.id + " at " + width + " expanded=" + expanded);
-                    assertSame(expected.id + " Hindi touch on " + tokens.group(), expected, privateField(linked, "selectedWord"));
-                    assertEquals("Hindi tap does not pin " + expected.id, false, privateField(linked, "pinned"));
-                    assertArabicUnderlinedWords((QuranText) privateField(linked, "arabic"), expectedArabic);
-                    assertEquals("Reverse Hindi tap paints only its owner's Hindi spans " + expected.id,
-                            expectedHindi, selectedHindi(linked));
-                    TextView gloss = (TextView) privateField(linked, "gloss");
-                    assertTrue("Reverse Hindi tap exposes its owner's meaning " + expected.id,
-                            gloss.getText().toString().endsWith("  ·  " + segment.link.gloss));
-                    TextView note = (TextView) privateField(linked, "note");
-                    assertEquals("Reverse Hindi tap opens the teaching note " + expected.id,
-                            TextView.VISIBLE, note.getVisibility());
-                    String lesson = segment.link.teacherNote.isEmpty()
-                            ? clauses.get(index).note : segment.link.teacherNote;
-                    assertTrue("Reverse Hindi tap keeps the owner's lesson " + expected.id,
-                            note.getText().toString().contains(lesson));
-                    linked.clearSelection();
-                    if (expanded) linked.select(words.get(0), true, false);
                     count++;
                 }
             }
@@ -3940,6 +3962,22 @@ public class ReaderHitTest {
 
     @Test public void productionTapsForEveryJuzTwentyFourWord() throws Exception {
         verifyTanzilJuz(24, 175, 2520, 8);
+    }
+
+    @Test public void paraTwentyFourReviewedLiteralSelectionsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-24-deep-review-2026-12-08", 24, 24);
+    }
+
+    @Test public void paraTwentyFourIndependentReverseTargetsAtBothWidthsAndLayouts() throws Exception {
+        verifyReviewedReverseTargets("juz-24-deep-review-2026-12-08", 24, 24);
+    }
+
+    @Test public void paraTwentyFourIndividualMeaningsAndNotesAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-24-deep-review-2026-12-08", 24, 24);
+    }
+
+    @Test public void paraTwentyFourOpeningWordsKeepIndependentIdentities() throws Exception {
+        verifyOpeningBismillah(40, 41);
     }
 
     @Test public void productionTapsForEveryJuzTwentyFiveWord() throws Exception {
@@ -4697,6 +4735,7 @@ public class ReaderHitTest {
                 || sixteenthJuzOnly;
         boolean twentiethJuzOnly = firstSurah == 27 && firstAyah == 56 && lastSurah == 29 && lastAyah == 45;
         boolean twentySecondJuzOnly = firstSurah == 33 && firstAyah == 31 && lastSurah == 36 && lastAyah == 27;
+        boolean twentyFourthJuzOnly = firstSurah == 39 && firstAyah == 32 && lastSurah == 41 && lastAyah == 46;
         boolean twentyNinthJuzOnly = firstSurah == 67 && firstAyah == 1 && lastSurah == 77 && lastAyah == 50;
         boolean twentyFifthJuzOnly = firstSurah == 41 && firstAyah == 47 && lastSurah == 45 && lastAyah == 37;
         boolean twentySixthJuzOnly = firstSurah == 46 && firstAyah == 1 && lastSurah == 51 && lastAyah == 30;
@@ -4705,7 +4744,7 @@ public class ReaderHitTest {
         boolean juz21or22 = (firstSurah == 29 && firstAyah == 46 && lastSurah == 33 && lastAyah == 30)
                 || twentySecondJuzOnly;
         boolean juz23or24 = (firstSurah == 36 && firstAyah == 28 && lastSurah == 39 && lastAyah == 31)
-                || (firstSurah == 39 && firstAyah == 32 && lastSurah == 41 && lastAyah == 46);
+                || twentyFourthJuzOnly;
         int hindiTouches = 0;
         int ayahCount = 0, bodyCount = 0, openingCount = 0, localGroupNotes = 0;
         try (var source = Files.lines(REPO.resolve("source-vault/tanzil/quran-uthmani.txt"))) {
@@ -4775,7 +4814,7 @@ public class ReaderHitTest {
                             || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly
                             || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly
                             || eighteenthJuzOnly || nineteenthJuzOnly || twentiethJuzOnly
-                            || twentySecondJuzOnly || twentyFifthJuzOnly || twentySixthJuzOnly
+                            || twentySecondJuzOnly || twentyFourthJuzOnly || twentyFifthJuzOnly || twentySixthJuzOnly
                             || twentyNinthJuzOnly || thirtiethJuzOnly;
                     for (boolean expandedStart : bothArabicStates && words.size() > 1
                             ? new boolean[]{false, true} : new boolean[]{false}) {
@@ -4897,7 +4936,8 @@ public class ReaderHitTest {
                 width, ayahCount, bodyCount, openingCount, hindiTouches, localGroupNotes);
         if (exhaustiveHindi || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
         if (nineteenthJuzOnly || twentySecondJuzOnly || twentyNinthJuzOnly || thirtiethJuzOnly) System.out.printf("All eligible Arabic targets also passed taps from a different selected word at %d px; one-word ayahs use a clear start only%n", width);
-        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly || twentiethJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly || twentiethJuzOnly || twentyFourthJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (twentyFourthJuzOnly) System.out.printf("All %,d Para 24 Hindi targets also passed fresh long presses in collapsed and expanded layouts at %d px%n", hindiTouches, width);
     }
 
     private void verifyParaThreeFourReverseCase(int surah, int number, int position,

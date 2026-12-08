@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "command": "verify_review.py",
+      "exit": 0,
+      "seconds": 0.75,
+      "log": "/workspace/scratch/c52b56bec121/para24-355-review-gate-result.json"
+    },
+    {
+      "command": "test_review_gate.py",
+      "exit": 0,
+      "seconds": 1.617,
+      "log": "/workspace/scratch/c52b56bec121/para24-355-review-gate-controls.log"
+    },
+    {
+      "command": "publication.py",
+      "exit": 0,
+      "seconds": 1.133,
+      "log": "/workspace/scratch/c52b56bec121/para24-355-publication-result.json"
+    },
+    {
+      "command": "test_publication.py",
+      "exit": 0,
+      "seconds": 20.784,
+      "log": "/workspace/scratch/c52b56bec121/para24-355-publication-controls.log"
+    }
+  ],
+  "expectedReviewControls": 16,
+  "expectedPublicationControls": 22
+}

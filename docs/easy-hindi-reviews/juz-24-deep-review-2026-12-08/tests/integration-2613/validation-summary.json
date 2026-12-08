@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "scope": "Candidate incorporating accepted Para 23 main 2613a2d92ea421d90e00b3da9c08b08aacfc8189; focused integration tests and global checks only. The complete 193-method native run remains required in GitHub CI.",
+  "acceptedMain": "2613a2d92ea421d90e00b3da9c08b08aacfc8189",
+  "nativeMethodInventory": 193,
+  "acceptedMainBodiesPreserved": 189,
+  "para24BodiesPreserved": 4,
+  "newPara23HelperBodiesPreserved": 2,
+  "productionJavaEqualsAcceptedMain": true,
+  "localNativeTestsExecuted": 17,
+  "nativeCounts": {
+    "tests": 17,
+    "passed": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "focusedGroups": {
+    "para23": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "para24": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "para25": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "group-notes": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "nativeInputCount": 320,
+  "allNativeInputHashesUnchanged": true,
+  "runnerControls": {
+    "tests": 21,
+    "passed": 21
+  },
+  "hindiValidation": {
+    "tests": 108,
+    "passed": 108
+  },
+  "coreChecks": {
+    "checks": 163,
+    "passed": 163
+  },
+  "glossTests": {
+    "tests": 7,
+    "passed": 7
+  },
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "widthCoverageNote": "All three para sets and group-details checks cover 360/510; the preserved arabicMemberNotes regression is authored for 510 only.",
+  "java": {
+    "java.home": "/workspace/scratch/c52b56bec121/tooling/jdk-17.0.17+10",
+    "java.version": "17.0.17",
+    "java.vendor": "Eclipse Adoptium",
+    "java.vm.name": "OpenJDK 64-Bit Server VM"
+  },
+  "compiledClassBytecodeMajor": 61,
+  "compiledJavaTarget": 17,
+  "hadithPackPresentInLocalCoreCheck": false,
+  "evidenceDirectory": "/workspace/scratch/c52b56bec121/native-para24-after23-results",
+  "files": {
+    "native-inputs.json": "80bb2845dd8c5c8a490a559388b64dd3c695554ba8526538d596bd02b373c88f",
+    "check-inputs.json": "d538753cd2e37a5e24fb493b0b6c97eff4ed6b17e3d660f738de9b5ba426e8a4",
+    "global-checks.json": "2c33f772303e95344664650d2c1c8a5e50bac6dbe27bde5004f2b8e5bb6535e6",
+    "method-preservation-proof.json": "f8ddd4522337fc1acd170346532096f7d71504827b33f9a30153a4fa51daafba",
+    "para23-focused/results.json": "3f198a47d3ce32c84d788d926ff205144e3d87275cf7189a65d08fe793adef32",
+    "para24-focused/results.json": "8f5b2c519253dde66f6c0f153774895d9437c69ba489e4dc99d833f045c8ae4a",
+    "para25-focused/results.json": "c08355acf628a4e2bf19b74692cba91ebde95addc086a194b08ceea2f6c711df",
+    "group-notes-focused/results.json": "a90403b72e2ad1b88725a8a78aa03e246e3e48329bfe3b5ec6d36cb91fac5132"
+  }
+}

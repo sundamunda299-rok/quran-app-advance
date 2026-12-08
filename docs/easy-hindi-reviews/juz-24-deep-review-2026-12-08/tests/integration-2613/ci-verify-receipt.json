@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "repository": "sundamunda299-rok/quran-app-advance",
+  "pullRequest": 164,
+  "run": 48025184877,
+  "job": 147335960428,
+  "jobName": "verify",
+  "conclusion": "success",
+  "head": "06d8ef5ac6a000c8afbaeb1b9e54cb67c8452971",
+  "testedMergeCommit": "42ada0e824ee6e813e550fa2d7d3104d3558c921",
+  "tree": "2822bf0499e12e625fc36bc81af8ba8d0dc119f9",
+  "acceptedMain": "2613a2d92ea421d90e00b3da9c08b08aacfc8189",
+  "para24Gate": {
+    "check": "STRUCTURAL_AND_AUTHORED_REGRESSIONS_NOT_SCHOLARLY_APPROVAL",
+    "status": "PASS",
+    "ayahs": 175,
+    "arabicBodyWords": 2520,
+    "hindiBodyTargets": 5291,
+    "sharedHindiSpans": 76,
+    "neutralPunctuationSpans": 0,
+    "groupedArabicLinks": 0,
+    "unlinkedHindiLexicalSpans": 0,
+    "literalCases": 149,
+    "reverseCases": 201,
+    "noteCases": 42,
+    "clauseCases": 16,
+    "continuationNoteCases": 58,
+    "fullTextCases": 7,
+    "targetedRegressionFamilies": 6,
+    "openingSurahs": [
+      40,
+      41
+    ],
+    "openingArabicWords": 8,
+    "nativeOpeningGesturesCheckedSeparately": true
+  },
+  "publication": {
+    "check": "EXACT_PARA_24_PUBLICATION",
+    "status": "PASS",
+    "acceptedMainCommit": "2613a2d92ea421d90e00b3da9c08b08aacfc8189",
+    "acceptedMainTree": "d2e7f195342ef06c42f5630ddaeb44e3732ab1b8",
+    "authenticatedAcceptedMainFiles": 2392,
+    "reviewedExistingFileTransitions": 16,
+    "allOtherAcceptedFilesPreserved": true,
+    "nativeMethods": 193,
+    "preservedNativeMethods": 189,
+    "preservedNativeMethodBodies": 189,
+    "previousFf72BaselineEvidencePreserved": true,
+    "previous6aBaselineEvidencePreserved": true,
+    "previous355BaselineEvidencePreserved": true,
+    "retainedPara24Cases": {
+      "literal": 284,
+      "reverse": 1,
+      "note": 49
+    }
+  },
+  "reviewControls": 16,
+  "publicationControls": 22,
+  "historicalUnittestExecutions": 775,
+  "inheritedDirectReviewCommands": 4,
+  "unchangedParentWorkflowReviewCommands": {
+    "para23": 19,
+    "para25": 3
+  },
+  "globalHindiTests": 108,
+  "contentCorePassed": true,
+  "productionHadithPassed": true,
+  "hadithDataPassed": true,
+  "gradleSuccesses": [
+    "BUILD SUCCESSFUL in 1m 40s",
+    "BUILD SUCCESSFUL in 43s",
+    "BUILD SUCCESSFUL in 29s",
+    "BUILD SUCCESSFUL in 28s"
+  ],
+  "gradleTasks": [
+    "> Task :app:assembleDebug",
+    "> Task :app:assembleRelease",
+    "> Task :core:lint",
+    "> Task :app:lintDebug",
+    "> Task :app:lintRelease",
+    "> Task :app:bundleRelease"
+  ],
+  "lintSummaries": [
+    "0 errors, 45 warnings",
+    "0 errors, 45 warnings"
+  ],
+  "failureMarkers": [],
+  "log": "/workspace/scratch/c52b56bec121/para24-2613-ci-verify.log",
+  "logSha256": "486852c9baf59a3fe61f2ced412a1846cf2836e22bec3edba18a67ceaed7d4b4",
+  "readerJobStillPending": true
+}
