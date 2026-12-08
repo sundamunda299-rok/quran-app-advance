@@ -77,6 +77,8 @@ The native environment is **Robolectric Android API 35**, running the production
 
 The final local native receipt records **8/8 selected methods passed, zero failures/errors/skips, Maven exit 0, and all 270 captured inputs unchanged**. It includes the full Para 18 traversal and the historical Para 17–20 fixture sweep. All **95 Hindi validation tests**, all **19 retained/new review-gate commands**, and the final core/corpus/source checks also passed locally; their actual output is retained in `tests/local/`.
 
+The first full CI run subsequently found one older hard-coded oracle in `reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings`: it still expected **पहले भी** for **23:83 word 6**. The reviewed source assigns the shared temporal **पहले** to words 6/7 and contextual **भी** only to word 7. That oracle now checks the exact **पहले** fragment, and a paired word-7 oracle protects **पहले भी**. This is an expectation correction with no production or translation change. The earlier focused receipt predates this small harness-only follow-up; the final PR CI authenticates the current harness.
+
 The required GitHub workflow is [Verify offline content](https://github.com/sundamunda299-rok/quran-app-advance/actions/workflows/verify-offline-content.yml). Its jobs run the full native suite, all Hindi and retained review tests, offline content/core/Hadith checks, Debug APK, Release APK, core/debug/release lint, and Release AAB. The PR's checks and their uploaded artifacts are the authoritative record of the exact tested commit; this report does not substitute a requested check for an executed one.
 
 ### Run the Para 18 checks
