@@ -284,7 +284,8 @@ def main():
                 require(expected == concurrent[path]['beforeSha256'],
                         'Exact concurrent Para 15 predecessor: ' + path)
                 expected = concurrent[path]['afterSha256']
-            require(sha((ROOT / path).read_bytes()) == expected, 'Preserved content changed: ' + path)
+            require(sha((ROOT / path).read_bytes()) == rereview_digest(path, expected, ROOT),
+                    'Preserved content changed: ' + path)
     for path, expected in scope['finalFileSha256'].items():
         require(sha((ROOT / path).read_bytes()) == rereview_digest(path, expected, ROOT),
                 'Final reviewed input changed: ' + path)

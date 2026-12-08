@@ -51,5 +51,8 @@ TRANSITIONS = {
 def published_digest(path, expected):
     transition = TRANSITIONS.get(path)
     if transition and expected == transition[0]:
-        return transition[1]
-    return expected
+        expected = transition[1]
+    # The later Para 16 publication has its own exact, scope-checked successor
+    # pins. Keep every historical predecessor intact when following that chain.
+    from para16_publication import published_digest as para16_digest
+    return para16_digest(path, expected)

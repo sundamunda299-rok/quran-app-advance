@@ -146,7 +146,7 @@ live successor first. This internal function never supplies semantic test data.
     require(original['baseCommit'] == BASELINE
             and original['baselineArchiveSha256'] == BASELINE_ARCHIVE_SHA256
             and set(original['files']) == set(ORIGINAL_FILES), 'Exact original transition ancestry and paths')
-    require((repo / UPSTREAM_MODULE).read_bytes() == upstream['files'][UPSTREAM_MODULE].encode(),
+    require(original_input(UPSTREAM_MODULE) == upstream['files'][UPSTREAM_MODULE].encode(),
             'Immutable upstream publication module')
 
     for path, entry in original['files'].items():

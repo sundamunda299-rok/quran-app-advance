@@ -126,14 +126,27 @@ def transition(repo=ROOT):
     return receipt
 
 
-def published_digest(path, expected, repo=ROOT):
-    """Advance only the authenticated predecessor digest of this exact path."""
+def _original_published_digest(path, expected, repo=ROOT):
+    """Authenticate the immutable first-publication digest transition."""
     entry = transition(repo)['files'].get(path)
     return entry['afterSha256'] if entry and expected == entry['beforeSha256'] else expected
 
 
-def verified_publication(repo=ROOT):
+def published_digest(path, expected, repo=ROOT):
+    """Advance only exact original/sibling identities into the combined edition."""
+    expected = _original_published_digest(path, expected, repo)
+    from para15_rereview_integration import published_digest as integrated_digest
+    return integrated_digest(path, expected, repo)
+
+
+def _verified_original_publication(repo=ROOT, original_inputs=None):
+    """Authenticate the unchanged first receipt, using an authenticated sibling snapshot."""
     repo = Path(repo)
+    original_inputs = original_inputs or {}
+
+    def original_input(path):
+        return original_inputs[path] if path in original_inputs else (repo / path).read_bytes()
+
     archive, receipt = baseline_inputs(repo), transition(repo)
     predecessors = {path: value.encode() for path, value in archive['files'].items()}
     for path, entry in receipt['files'].items():
@@ -143,7 +156,7 @@ def verified_publication(repo=ROOT):
         require(set(entry) == expected_fields, 'Exact rereview entry fields: ' + path)
         require(entry['beforeSha256'] == sha(predecessors[path]),
                 'Exact rereview predecessor identity: ' + path)
-        current = (repo / path).read_bytes()
+        current = original_input(path)
         require(entry['afterSha256'] == sha(current), 'Exact current rereview identity: ' + path)
         if path in CONTENT_FILES:
             require(entry['kind'] == 'reviewed_content', 'Reviewed content transition kind')
@@ -152,13 +165,25 @@ def verified_publication(repo=ROOT):
             kind = 'audit_metadata' if path in METADATA_FILES else 'review_integration'
             require(entry['kind'] == kind, 'Exact permitted metadata/review kind: ' + path)
     for path, expected in archive['immutableSha256'].items():
-        require(sha((repo / path).read_bytes()) == expected, 'Immutable Arabic/prior publication changed: ' + path)
+        require(sha(original_input(path)) == expected, 'Immutable Arabic/prior publication changed: ' + path)
     before = archive['nativeMethods']
-    after = native_methods((repo / READER).read_bytes())
+    after = native_methods(original_input(READER))
     require(receipt['nativeMethods'] == {'before': before, 'after': after}
             and set(before).issubset(after), 'Exact current native methods, all prior methods retained')
     return {'files': receipt['files'], 'predecessors': predecessors,
             'beforeNativeMethods': before, 'nativeMethods': after}
+
+
+def verified_publication(repo=ROOT):
+    """Require the complete live sibling union before supplying historical identities."""
+    from para15_rereview_integration import verified_publication as integrated_publication
+    result = integrated_publication(repo)
+    return {'files': {path: {'beforeSha256': entry['baselineSha256'],
+                            'afterSha256': entry['afterSha256']}
+                      for path, entry in result['files'].items()},
+            'predecessors': result['baselineInputs'],
+            'beforeNativeMethods': result['baselineNativeMethods'],
+            'nativeMethods': result['nativeMethods']}
 
 
 if __name__ == '__main__':

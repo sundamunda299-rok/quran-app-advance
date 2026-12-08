@@ -31,6 +31,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
@@ -76,6 +77,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
@@ -239,9 +241,12 @@ jobs:
           python3 tools/para15_rereview_publication.py
           python3 docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/verify.py
           python3 docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/test_publication.py
+          python3 docs/easy-hindi-reviews/juz-15-deep-rereview-2026-12-08/test_concurrent_publication.py
           python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py
           python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py
+          python3 docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/verify.py
+          python3 docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py
           python3 docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py

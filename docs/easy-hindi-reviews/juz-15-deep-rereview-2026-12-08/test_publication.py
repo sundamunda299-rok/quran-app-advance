@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Adversarial tests for the exact current Para 15 rereview publication.
+"""Adversarial tests for the exact original Para 15 rereview publication.
 
 Private fixture receipts can be repinned to test scope checks independently of
-their cryptographic envelope. Production always uses the finalized source pin.
+their cryptographic envelope. The authenticated sibling archive supplies the
+original fixture after integration; the separate concurrent tests check live data.
 """
 import copy
 import json
@@ -17,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 import para15_rereview_publication as publication
+from para15_rereview_integration import archive as integrated_archive, version_inputs
 
 
 def encoded(value):
@@ -31,10 +33,14 @@ class Para15RereviewPublicationTests(unittest.TestCase):
         paths = set(publication.FILES + publication.IMMUTABLE_FILES)
         paths.update(str(publication.DIRECTORY / name) for name in
                      ('baseline-inputs.json.gz', 'publication-transition.json'))
+        original = version_inputs(integrated_archive(ROOT), 'para15')
         for path in paths:
             destination = cls.fixture / path
             destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / path, destination)
+            if path in original:
+                destination.write_bytes(original[path])
+            else:
+                shutil.copyfile(ROOT / path, destination)
 
     @classmethod
     def tearDownClass(cls):
@@ -49,7 +55,7 @@ class Para15RereviewPublicationTests(unittest.TestCase):
 
     def verify(self):
         with patch.object(publication, 'TRANSITION_SHA256', self.pin):
-            return publication.verified_publication(self.repo)
+            return publication._verified_original_publication(self.repo)
 
     def edit_receipt(self, edit, repin=True):
         path = self.repo / publication.DIRECTORY / 'publication-transition.json'
@@ -217,10 +223,10 @@ class Para15RereviewPublicationTests(unittest.TestCase):
     def test_digest_transition_rejects_a_different_predecessor(self):
         path = publication.READER
         with patch.object(publication, 'TRANSITION_SHA256', self.pin):
-            self.assertEqual('0' * 64, publication.published_digest(path, '0' * 64, self.repo))
+            self.assertEqual('0' * 64, publication._original_published_digest(path, '0' * 64, self.repo))
             before = publication.transition(self.repo)['files'][path]['beforeSha256']
             self.assertEqual(publication.sha((self.repo / path).read_bytes()),
-                             publication.published_digest(path, before, self.repo))
+                             publication._original_published_digest(path, before, self.repo))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,73 @@
+{
+  "verifierSha256": "731dbe14f554c3c505213d7dfb4981513a7ff47fa9838fc0ff3e21a52c736df8",
+  "scopeSha256": "9f29fff63898de93c027dc508573d64796a2e29530cd25ee5deb76a4f0013b1e",
+  "method": "Independent code review and isolated in-memory negative controls. Production files remained unchanged; the existing whole-Quran check_runtime_pack call was stubbed only in this test process to avoid duplicating root-owned broad checks. Outer file digests were refreshed only in the in-memory scope so semantic and preservation guards were directly exercised.",
+  "results": [
+    {
+      "case": "frozen verifier positive control without duplicate whole-Quran sweep",
+      "result": "PASSED",
+      "summary": {
+        "ayahs": 111,
+        "arabicWords": 2579,
+        "runtimeClauses": 373,
+        "hindiTargetsPerWidthAndLayout": 5557,
+        "unlinkedHindiLexicalFragments": 0,
+        "literalCases": 110,
+        "reverseCases": 95,
+        "wordCardCases": 40,
+        "distinctReadersPerAyah": 2,
+        "automatedSemanticReadingUsed": false
+      }
+    },
+    {
+      "case": "generated-only wrong genitive owner",
+      "result": "REJECTED_AS_EXPECTED",
+      "message": "Wrong shipped full literal selection: 2:190 w4"
+    },
+    {
+      "case": "authored second prohibition assigned to the positive verb",
+      "result": "REJECTED_AS_EXPECTED",
+      "message": "Wrong authored full literal selection: 2:188 w1"
+    },
+    {
+      "case": "stale disagreement card",
+      "result": "REJECTED_AS_EXPECTED",
+      "message": "Wrong context: 2:213 w21"
+    },
+    {
+      "case": "out-of-range authored drift",
+      "result": "REJECTED_AS_EXPECTED",
+      "message": "Out-of-scope Baqarah source changed"
+    },
+    {
+      "case": "out-of-range shipped drift",
+      "result": "REJECTED_AS_EXPECTED",
+      "message": "Out-of-scope Baqarah runtime changed"
+    },
+    {
+      "case": "out-of-range expanded drift",
+      "result": "REJECTED_AS_EXPECTED",
+      "message": "Out-of-scope Baqarah export changed"
+    },
+    {
+      "case": "ambiguous particle inside another word",
+      "result": "REJECTED_AS_EXPECTED",
+      "message": "Missing/ambiguous independent fragment: से in सेना से लड़ने की"
+    },
+    {
+      "case": "padded particle resolves the intended separate postposition",
+      "result": "PASSED"
+    },
+    {
+      "case": "same receipt disguised with a different reader label",
+      "result": "REJECTED_AS_EXPECTED",
+      "message": "Reader label differs from original receipt: 2:181"
+    },
+    {
+      "case": "stale final row against original reader digest",
+      "result": "REJECTED_AS_EXPECTED",
+      "message": "Final row differs from actually read identity: 2:181 firstReading"
+    }
+  ],
+  "productionFilesMutated": false
+}

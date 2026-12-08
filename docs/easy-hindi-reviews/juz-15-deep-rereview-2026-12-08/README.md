@@ -14,7 +14,7 @@ The changes affect 54 authored ayahs in Al-Isra and 45 in Al-Kahf. Many changes 
 |---|---|
 | Clear main Hindi | 17:6 expresses regained advantage once; 17:29 retains the possessive in “अपनी गर्दन”; 17:34 says reaching a mature age; 17:38 distinguishes the evil in the preceding matters from the good commands; 17:75 clarifies the consequence after death; 18:4 expresses the continuing purpose naturally; 18:8 restores the explicit emphasis. |
 | Word boundaries | 17:39 gives “समझदारी” to हिकमत, rather than मिन; 17:66 gives the contextual “रोज़ी” to फ़ज़्ल, rather than the seeking verb; 18:6 gives “पर” to the prefixed preposition in बिहाज़ा. |
-| Independent Arabic selections | All 11 former multiword groups, covering 22 Arabic words, were split. Each Arabic word now has its own identity and card. A genuinely shared Hindi expression can still belong to more than one individual Arabic word. |
+| Independent Arabic selections | All 11 former multiword groups, covering 22 Arabic words, were split. Each Arabic word now has its own identity and card. A shared Hindi expression can still belong to more than one individual Arabic word. |
 | Minimal shared Hindi | Kinship and traveler expressions in 17:26, conditional syntax in 17:74, action/cognate nouns in 17:80, pronouns in 17:84 and 18:39, “को” in 17:92/104, and “के लिए” in 18:56 are shared only where their actual grammatical contribution requires it. |
 | Base versus context | Negative particles remain negative in their literal cards even when a negative/exception construction is rendered with “सिर्फ़” or “ही”. Possessive suffixes, participles and emphasis are retained in individual meanings. |
 | Idioms | The bird/deeds image in 17:13, the date-pit fiber in 17:71, turning the back in 17:46, hand-wringing in 18:42, support/arm in 18:51, tracing steps in 18:64 and encompassing knowledge in 18:68 are explained without treating every contextual phrase as a separate literal word. |
@@ -78,7 +78,15 @@ The native harness uses production Android text, layout, highlight, pin and sele
 
 The Para 15 publication gate authenticates its predecessor bytes and exact reviewed successor, preserves canonical Arabic/word identities and rejects unauthorized changes outside the reviewed range. Historical review receipts and semantic checks remain active. The new gates are present in the offline CI workflow.
 
-During final verification, main advanced to the separately published Para 16 review in PR #151 (`ae1e0f03`). Its authored content and tests must be incorporated before this branch is finally verified and merged. The first full native run was explicitly interrupted for that integration and is not counted as a completed pass. Final combined verification results and exact publication identities will be recorded below after completion.
+During final verification, main advanced to the separately published Para 16 review in PR #151 (`ae1e0f0353ec198cfe7c187e5ac1bcc74e98a217`). The combined version preserves that publication's exact Surah 18:75–110 and Surah 19–20 rows in all three data layers. The first 74 rows of Surah 18 and all of Surah 17 remain the exact Para 15 rereview. Both siblings' semantic gates remain active.
+
+The published Para 15 checkpoint is `a10e80ee24340dca8bae116825117b30b2a5b168`, with tree `7e3a326cdf37211b8c53bfc70e9d61b5dd78618d` and sole parent `0fbb5720d13e34e6971e7b9830facc9f908377b1`. This is byte-identical to the local `75540600` checkpoint; GitHub assigned different commit metadata. Both checkpoint identities and the parent/tree equivalence were verified from GitHub and the fetched Git object.
+
+`concurrent-publications.json.gz` and `integration-publication.json` bind the exact sibling union, 31 integration paths and 633 preserved inputs. The original Para 15 publication receipt and both original reading receipts remain unchanged. Their complete-Surah-18 file hashes describe the actual pre-integration reading snapshot; per-ayah hashes authenticate the reviewed first 74 rows, and the integration proof authenticates the separately published remainder.
+
+The native harness contains all 165 earlier tests and both independent sets of four new tests, for 173 methods. The integration gate also compares all 232 test/helper declarations: 231 bodies are exact inherited sibling bodies, and the single merged traversal helper has an independently reviewed exact hash. Baseline imports, fields and the API 35/NATIVE configuration are preserved. All 25 integration adversaries pass, including repinned weakened assertions, skipped 510 px traversal, changed API level, wrong boundary rows and altered reading receipts.
+
+The first full native run was explicitly interrupted for the Para 16 integration and is not counted as a completed pass. The fresh combined full-reader run and complete CI data-gate sequence are being finalized. Final results are recorded with their actual commands, timestamps and tested file hashes; the earlier interrupted run and pre-integration build are excluded.
 
 ## Reference material
 

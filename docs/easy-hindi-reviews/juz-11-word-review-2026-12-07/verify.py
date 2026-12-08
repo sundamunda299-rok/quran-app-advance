@@ -87,8 +87,10 @@ def upstream_files(identity):
             'Original Para 13 follow-up receipt changed')
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    require(len(methods) == len(set(methods)) and len(methods) >= 161,
-            'Retain all original native methods while permitting later review methods')
+    from para15_rereview_integration import transition as integrated_transition
+    require(len(methods) == len(set(methods)) == 173
+            and methods == integrated_transition(ROOT)['nativeMethods']['current'],
+            'Expected the authenticated union of all prior methods and both sibling additions')
     require(len(receipt['nativeMethods']) == 156
             and set(receipt['nativeMethods']).issubset(methods), 'An upstream native method was dropped')
     preserved = {path: entry['afterSha256'] for path, entry in receipt['files'].items()}
