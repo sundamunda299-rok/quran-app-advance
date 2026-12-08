@@ -11,7 +11,7 @@ The three fixture files record 2,913 exact Arabic-to-Hindi selections, 3,053 ind
 
 Examples include the speaker and subject of forgiveness at 71:4, the separate action and manner of distancing oneself at 73:10, the upright religious way at 98:5 and the explanation of divine self-sufficiency at 112:2.
 
-## Para 30 follow-up, edition 1.3.56
+## Para 30 follow-up, edition 1.3.57
 
 Two independent readings covered 78:1–114:6, all 564 ayahs and 2,308 Arabic body words.
 The 37 Bismillah openings add 148 Arabic words. The review compared the packaged
