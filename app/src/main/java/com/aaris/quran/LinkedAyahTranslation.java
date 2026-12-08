@@ -454,6 +454,11 @@ final class LinkedAyahTranslation extends LinearLayout {
             }
             base = specific.baseMeaning;
         }
+        // Word notes and the clause's continuation or idiom explain different levels.
+        // Keep both visible, without repeating a note already contained in the other.
+        if (!clause.note.isEmpty() && !result.contains(clause.note)) {
+            result = clause.note.contains(result) ? clause.note : result + "\n" + clause.note;
+        }
         if (!base.isEmpty() && !base.equals(context)) result = "आम अर्थ: " + base + "\n" + result;
         return result;
     }

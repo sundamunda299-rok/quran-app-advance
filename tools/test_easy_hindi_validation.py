@@ -298,12 +298,24 @@ class AlignmentReleaseGate(unittest.TestCase):
         self.assertEqual({juz: tuple(row) for juz, row in observed.items()}, expected)
 
     def test_focused_juz_seventeen_to_twenty_have_no_unselectable_hindi(self):
+        # The olive-tree clause repeats the previous ayah's creation verb in
+        # Hindi. It opens that exact earlier Arabic word instead of selecting a
+        # local noun. No other unowned lexical text is allowed in these paras.
+        expected_continuations = [('23:20', 'हमने बनाया ', 'Q:23:19:W:1')]
+        actual_continuations = []
         for juz, ref, row in self.focused_juz_rows():
             for clause in row['clauses']:
-                for owner, fragment, *_ in clause['hindi']:
+                for owner, fragment, *continuation in clause['hindi']:
                     if any(ch.isalpha() or ch.isdigit() for ch in fragment):
                         with self.subTest(juz=juz, ref=ref, fragment=fragment):
-                            self.assertGreater(owner, 0)
+                            if owner == 0:
+                                self.assertEqual(len(continuation), 1)
+                                target = (ref, fragment, continuation[0])
+                                self.assertIn(target, expected_continuations)
+                                actual_continuations.append(target)
+                            else:
+                                self.assertGreater(owner, 0)
+        self.assertCountEqual(actual_continuations, expected_continuations)
 
     def test_focused_juz_seventeen_to_twenty_phrase_members_keep_own_meanings(self):
         for juz, ref, row in self.focused_juz_rows():

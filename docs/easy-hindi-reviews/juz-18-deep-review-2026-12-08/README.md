@@ -1,0 +1,102 @@
+# Para 18: Arabic/Hindi word review and exact reader selection
+
+Reviewed on **8 December 2026**. Publication: **Easy Hindi 1.3.54**.
+
+## Scope and reading evidence
+
+This review covers **23:1–118, 24:1–64 and 25:1–20**: **202 ayahs, 2,641 Arabic body words and 12 opening Bismillah words**. The canonical Tanzil Arabic text was preserved. Surah 25:21–77 and the other paras' source and generated Hindi data were preserved against the integrated publication baseline.
+
+Two AI readers divided the complete word-level reading: `review_muminun` read all 118 ayahs of Surah 23; `review_nur_furqan` read the other 84 ayahs. Each inspected the Arabic tokens, the effective base and contextual Hindi meanings, word notes, full Hindi paragraphs, every Hindi owner, and clause and quotation boundaries. Separately, `reader_review` read every changed Surah 23 row and `root` read every changed Nur/Furqan row, then reread the requested corrections. Root also read the full Arabic/Hindi paragraphs for all 202 ayahs. This is **one complete word-level reading plus independent review of every changed row**, not two independent complete word-level readings of all unchanged rows.
+
+`reading-ledger.json` links all 202 final source hashes to actual verse-specific reading receipts. Every one of the **142 changed rows** has a different second reviewer. Hash validation authenticates what was read; it does not turn an automated data check into a linguistic reading. Human scholarly certification is not claimed.
+
+The initial reading began from `74f9135e608088e5083c45640a0d89f04fc62560`. While work continued, Para 14 PR #154 was merged upstream. Its changes were integrated and preserved; the publication baseline is **`7c424a436025a85fb3f4b3a94ca7425663fa7b84`**. The earlier native negative-control evidence still records its actual original baseline rather than being relabeled.
+
+## What changed
+
+| Measure | Surah 23 | Nur / Para 18 Furqan | Total |
+|---|---:|---:|---:|
+| Ayahs read | 118 | 84 | 202 |
+| Arabic body words read | 1,050 | 1,591 | 2,641 |
+| Changed source rows | 79 | 63 | 142 |
+| Changed full Hindi paragraphs | 20 | 13 | 33 |
+| Paragraphs with wording changes | 11 | 11 | 22 |
+| Paragraphs with punctuation changes only | 9 | 2 | 11 |
+| Changed effective word cards | 145 | 158 | 303 |
+| Former grouped Arabic links split | 8 | 7 | 15 |
+| Explicitly explained shared Hindi fragments | 30 | 28 | 58 |
+
+All **2,641 Arabic body links are single-word links**. A tap never expands an Arabic selection to a neighboring word. Hindi grammatical expressions that genuinely represent more than one Arabic contributor have a narrow, explicitly recorded shared span and one primary reverse owner. For example, the single Hindi **हमने** can represent both first-person endings in **سمعنا وأطعنا**, while **सुना** and **और माना** remain separate. The 58 cases are individually explained in `shared-cases.json`; they are not blanket phrase grouping.
+
+### Meaning, idiom and word ownership corrections
+
+- **23:20:** The Hindi **हमने बनाया** repeats the creation verb from the previous ayah. It now opens **Q:23:19:W:1** instead of assigning the verb to the local tree noun. Both Hindi words are tested as continuation targets.
+- **23:27:** **ज़ौजैन** and **इस्नैन** select their separate Hindi **जोड़ीदार** and **दो-दो** portions. The note distinguishes two mates from two separate pairs. Relative pronouns and their following case markers also have separate owners.
+- **23:55–56:** The incomplete Hindi relative construction was repaired as a clear **जो कुछ … उससे** relationship continuing into the next ayah.
+- **23:66:** **उलटे** belongs to the turning-back verb. Only the relational **पाँव** fragment is shared by the heel noun and its preposition; the direction does not attach to the preposition.
+- **23:95, 23:98 and 23:102–103:** Infinitive endings and possessive markers are separated from verb stems and relative pronouns. A tap inside the Hindi suffix selects its actual Arabic contributor.
+- **24:10 and 24:20:** The Arabic leaves the result of the counterfactual condition unspoken. The supplied **तो तुम मुश्किल में पड़ जाते** was removed from the main text and the ellipsis is explicitly explained in the note.
+- **24:27–28 and 24:33:** The Hindi negative in **जब तक … न** belongs to the until construction. The following positive Arabic verbs are no longer taught as if they themselves contained a negative.
+- **24:30–31:** Gaze nouns, possessives and the lowering verb have individual links. The limiting **मِن** has its own literal **में से** card and an explicit note explaining the narrow contextual sharing of **नीची**. The note expressly rejects treating **नीची** as its literal meaning.
+- **24:31:** The two nephew expressions were expanded to the natural **अपने भाइयों के बेटों** and **अपनी बहनों के बेटों**, allowing each Arabic kinship noun to select its precise Hindi portion.
+- **24:40–41:** The negative/near construction shares only **मुश्किल से**. Each creature's own prayer and glorification are distinguished from the object of glorification; the possessive tasbih note was corrected.
+- **24:55 and 24:61:** Succession is retained in **استخلف**; **इस** and **के बाद** have separate owners. Kinship cards retain their attached possessive pronouns, and **जिनकी चाबियाँ** separates the relative **जिन** from the possessive **की**.
+- **25:2, 25:16 and 25:19–20:** The relative **वही है जिस** and ownership **की** are separate. Eternal residence stays with its governing provision clause. The speaker/recipient change, negative/exception scope and explicit certainty markers are preserved and explained.
+
+Attached pronouns, conjunctions, emphasis and contextual auxiliaries were checked throughout the complete assigned reading. The detailed before/after records are in `muminun-changes.json` and `nur-furqan-changes.json`.
+
+### Clause and quotation behavior
+
+The published reader has **407 clauses** in this para. Corrected punctuation and visible notes retain dependencies such as **23:45–46**, **23:55–56**, **23:57–61**, **24:14–15**, **24:23–24**, and **24:36–38**. Speech tests cover both continuing quotations and quotations that close in the middle of an ayah: **23:99–100** closes before **हरगिज़ नहीं!**, and **25:7–8** closes before a separate accusation begins. The full **24:54** instruction remains within the speech introduced by **कहो**.
+
+A production reader bug was also fixed: a populated word note previously hid a distinct clause explanation. `LinkedAyahTranslation.learningNote()` now shows both, deduplicating an explanation already contained in the other. The native clause regression actually taps the expected Arabic word and checks the required explanation in the **visible TextView**, in both layouts at both widths. Checking only the stored clause field would not have caught this bug.
+
+## Independent expectations and verification
+
+| Reviewed expectation | Count |
+|---|---:|
+| Exact complete Hindi highlights | 157 |
+| Independently specified primary Hindi-to-Arabic targets | 171 |
+| Exact base/context meanings and required notes | 205 |
+| Exact clause boundary cases | 60 |
+| Required visible clause-note excerpts | 67 |
+| Quotation-boundary cases | 14 |
+| Previous-ayah continuation case | 1, containing 2 Hindi targets |
+| Documented shared Hindi fragments | 58 |
+
+The full traversal covers **2,641 body Arabic targets plus 12 opening targets**, and **5,455 local Hindi body targets plus 36 opening Hindi targets** per width/layout. The two previous-ayah Hindi targets are checked separately for the exact remote word identity, tap/hold callback behavior, cleared stale selection and pin state. Widths are **360 px and 510 px**, with collapsed and expanded Hindi layouts. Arabic reselection starts from a different selected word as well as a clear state.
+
+The native environment is **Robolectric Android API 35**, running the production Java reader and real `MotionEvent` touch paths. It is an Android framework simulation, not a physical-device or booted-AVD test. The retained full suite has **175 test methods in 48 bounded batches**: all 169 previous method identities plus six Para 18 additions. Historical Para 17–20 fixtures retain all **1,499 identities in their original order**; 34 Para 18 expectations were manually reconciled with these reviewed corrections. Their former and replacement values and reasons are recorded in `legacy-case-corrections.json`.
+
+### Reproducible evidence
+
+- `tests/baseline-native/` contains an executed negative control on the original data. It failed as expected at **23:27, word 17, 360 px**, where the selected Arabic group ended at word 18. This is recorded as a failure that demonstrates the bug, never counted as a passing test.
+- The final focused native receipt, compressed Maven output, Surefire XML and production-input hashes are stored under `tests/` by the native runner. Any attempt whose inputs changed during execution is retained separately and is not used as the final exact-input pass.
+- `tests/local/receipt.json` records commands, exit codes, durations and compressed-log hashes for the retained review gates. The new Para 18 verifier checks the publication baseline, all preserved inputs, source/export/runtime scope, exact ownership, the complete reading ledger and independent expectations.
+- The **15 mutation controls** reject wrong Arabic neighbors, Hindi primary owners, base/context/note meanings, clause boundaries, unlinked Hindi, wrong previous-ayah targets, altered content outside this para, changed historical cases, ambiguous short-particle anchors, unknown publication predecessors and swallowed quotation boundaries.
+
+The final local native receipt records **8/8 selected methods passed, zero failures/errors/skips, Maven exit 0, and all 270 captured inputs unchanged**. It includes the full Para 18 traversal and the historical Para 17–20 fixture sweep. All **95 Hindi validation tests**, all **19 retained/new review-gate commands**, and the final core/corpus/source checks also passed locally; their actual output is retained in `tests/local/`.
+
+The required GitHub workflow is [Verify offline content](https://github.com/sundamunda299-rok/quran-app-advance/actions/workflows/verify-offline-content.yml). Its jobs run the full native suite, all Hindi and retained review tests, offline content/core/Hadith checks, Debug APK, Release APK, core/debug/release lint, and Release AAB. The PR's checks and their uploaded artifacts are the authoritative record of the exact tested commit; this report does not substitute a requested check for an executed one.
+
+### Run the Para 18 checks
+
+```bash
+python3 tools/build_content.py
+python3 tools/validate_easy_hindi.py
+python3 tools/test_easy_hindi_validation.py
+python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/verify.py
+python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/test_review_gate.py
+```
+
+The full native runner, pinned Android/Maven dependencies and packaging commands are specified in the existing workflow and `docs/easy-hindi-reviews/native-reader/`. No production network dependency was added.
+
+## Sources and preservation
+
+The original Arabic comes from `source-vault/tanzil/quran-uthmani.txt`. The Surah 23 reader compared every paragraph with `source-vault/translations/english_saheeh.json`, with targeted comparison of the repository's Omari Hindi and Jalandhari Urdu translations. Targeted external morphology and interpretation checks are documented in `muminun-reading.json` and `nur-furqan-sources.json`, including:
+
+- [Arabic Corpus, 23:20](https://corpus.quran.com/wordbyword.jsp?chapter=23&verse=20), [23:27](https://corpus.quran.com/wordbyword.jsp?chapter=23&verse=27), and [23:66](https://corpus.quran.com/wordbyword.jsp?chapter=23&verse=66).
+- [Arabic Corpus, 24:30](https://corpus.quran.com/wordbyword.jsp?chapter=24&verse=30), [24:40](https://corpus.quran.com/wordbyword.jsp?chapter=24&verse=40), [24:41](https://corpus.quran.com/wordbyword.jsp?chapter=24&verse=41), [24:55](https://corpus.quran.com/wordbyword.jsp?chapter=24&verse=55), and [25:20](https://corpus.quran.com/wordbyword.jsp?chapter=25&verse=20).
+- Quran.com comparisons for [24:10](https://quran.com/24/10), [24:20](https://quran.com/24/20), [24:26](https://quran.com/24/26) and [24:33](https://quran.com/24/33), and the [Ibn Kathir note on 23:67](https://quran.com/al-muminun/67/tafsirs/en-tafisr-ibn-kathir).
+
+The frozen baseline archive and identity file authenticate 570 existing inputs. `tools/para18_publication.py` lists 20 exact predecessor/successor transitions needed for the scoped data publication, retained-test integration and visible-clause-note fix. Unknown predecessor hashes do not inherit authorization. Historical receipts and the integrated Para 14/16/17 work remain intact.
