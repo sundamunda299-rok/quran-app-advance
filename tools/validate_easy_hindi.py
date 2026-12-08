@@ -89,10 +89,11 @@ def check_continuation(target, ref, canonical, fragment, where):
     match = re.fullmatch(r'Q:(\d+):(\d+):W:([1-9]\d*)', target) if isinstance(target, str) else None
     require(match is not None, where, 'invalid continuation word ID')
     surah, ayah, word = map(int, match.groups())
-    previous = f'{surah}:{ayah}'
-    require(ref == f'{surah}:{ayah + 1}' and previous in canonical and
-            word <= len(canonical[previous]) and any(ch.isalpha() for ch in fragment),
-            where, 'continuation must identify a word in the previous ayah')
+    source = f'{surah}:{ayah}'
+    current_surah, current_ayah = map(int, ref.split(':'))
+    require(surah == current_surah and ayah < current_ayah and source in canonical and
+            word <= len(canonical[source]) and any(ch.isalpha() for ch in fragment),
+            where, 'continuation must identify a word in an earlier ayah of this surah')
 
 
 def check_compact(clause, start, end, where, ref=None, canonical=None):

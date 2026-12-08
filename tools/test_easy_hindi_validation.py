@@ -10,7 +10,7 @@ import json
 import re
 import unicodedata
 from easy_hindi_markup import parse_clause
-from validate_easy_hindi import InvalidContent, canonical_words, check_row
+from validate_easy_hindi import InvalidContent, canonical_words, check_continuation, check_row
 from build_easy_hindi import ROOT, expanded
 from easy_hindi_notes import lexical, enrich, key
 from easy_hindi_clauses import refine
@@ -36,6 +36,12 @@ class AlignmentReleaseGate(unittest.TestCase):
         self.assertEqual(len(self.canonical['9:1']), 9)
         self.assertEqual(len(self.canonical['8:6']), 12)
         self.assertEqual(len(self.canonical['20:1']), 1)
+
+    def test_continuation_can_identify_an_earlier_word_beyond_the_previous_ayah(self):
+        check_continuation('Q:16:5:W:2', '16:8', self.canonical, 'बनाए', '16:8')
+        for target in ('Q:15:5:W:2', 'Q:16:8:W:2', 'Q:16:9:W:2', 'Q:16:5:W:99'):
+            with self.subTest(target=target), self.assertRaises(InvalidContent):
+                check_continuation(target, '16:8', self.canonical, 'बनाए', '16:8')
 
     def test_previous_extension_keeps_all_1010_ayahs_through_taha(self):
         # A stale ten-surah scope can otherwise pass every old alignment test.

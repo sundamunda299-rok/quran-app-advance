@@ -8,6 +8,10 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
+from para14_publication import published_digest
 
 
 DIRECTORY = Path('docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08')
@@ -144,7 +148,8 @@ def verified_publication(repo):
             require(sha(current) == entry['afterSha256'], 'Exact original Para 13 content: ' + path)
             validate_content(path, before, current, 13, entry['changedRefs'])
         elif path == BUILDER:
-            require(sha((repo / path).read_bytes()) == entry['afterSha256'], 'Original builder identity')
+            require(sha((repo / path).read_bytes()) == published_digest(path, entry['afterSha256']),
+                    'Original builder identity')
         if path in SHARED_FILES:
             require(upstream['beforeFiles'][path].encode() == before,
                     'Common sibling predecessor: ' + path)
@@ -175,6 +180,6 @@ def verified_publication(repo):
         if path in SHARED_FILES:
             require(entry['upstreamSha256'] == sha(upstream['files'][path].encode()),
                     'Exact integration upstream identity: ' + path)
-        require(entry['afterSha256'] == sha((repo / path).read_bytes()),
+        require(published_digest(path, entry['afterSha256']) == sha((repo / path).read_bytes()),
                 'Exact merged publication identity: ' + path)
     return {'content': content, 'integration': integration['files']}
