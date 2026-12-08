@@ -485,10 +485,10 @@ public class ReaderHitTest {
                 o(28,84,8,p("बुराई लेकर आएगा", "आएगा")),
                 o(28,84,11,p("बदला दिया जाएगा")),
                 o(29,3,7,p("अल्लाह")),
-                o(29,3,9,p("सच्चे")),
-                o(29,3,11,p("झूठे लोगों की")),
-                o(29,11,6,p("मुनाफ़िक़ों की")),
-                o(29,38,2,p("और समूद को भी"),p("तबाह किया")),
+                o(29,3,9,p("सच कहा")),
+                o(29,3,11,p("कौन झूठे हैं")),
+                o(29,11,6,p("कौन मुनाफ़िक़ हैं")),
+                o(29,38,2,p("और समूद को भी")),
                 o(29,38,7,p("उनके उजड़े घरों")),
                 o(29,45,15,p("और अल्लाह को याद", "और"),p("याद करना"),p("तो और भी", "तो")),
                 o(9,97,4,p("और ईमान के दिखावे में")),
@@ -2804,6 +2804,7 @@ public class ReaderHitTest {
 
     @Test public void productionTapsForEveryJuzTwentyWord() throws Exception {
         verifyTanzilJuz(20, 171, 2554, 8);
+        verifyNeutralHindiTouches(new int[][] {{29, 36, 36}, {29, 38, 39}}, "Para 20");
     }
 
     private void verifyTanzilJuz(int juz, int ayahs, int bodyWords, int openingWords) throws Exception {
@@ -3510,7 +3511,8 @@ public class ReaderHitTest {
                     if (requireAllWordsLinked && segment.continuedFrom == null) {
                         assertTrue("Unreviewed unlinked Hindi text: " + segment.text,
                                 !hindiWord.matcher(segment.text).find()
-                                || isReviewedParaTwelveImpliedVerb(words, clauses.get(index), segment));
+                                || isReviewedParaTwelveImpliedVerb(words, clauses.get(index), segment)
+                                || isReviewedParaTwentyImpliedVerb(words, clauses.get(index), segment));
                     }
                     continue;
                 }
@@ -3587,6 +3589,18 @@ public class ReaderHitTest {
                 && (segment.text.strip().equals("हमने") || segment.text.strip().equals("भेजा।"))
                 && clause.note.contains("हमने") && clause.note.contains("भेजा")
                 && clause.note.contains("अलग") && clause.note.contains("अरबी शब्द");
+    }
+
+    private static boolean isReviewedParaTwentyImpliedVerb(List<ContentStore.Word> words,
+            ReadingAlignment.Clause clause, ReadingAlignment.Segment segment) {
+        String fragment = segment.text.strip();
+        boolean suppliedVerb = switch (words.get(0).id) {
+            case "Q:29:36:W:1" -> fragment.equals("भेजा।");
+            case "Q:29:38:W:1", "Q:29:39:W:1" -> fragment.equals("तबाह किया।");
+            default -> false;
+        };
+        return suppliedVerb && clause.links.get(0).firstWord == 1
+                && clause.note.contains("अलग अरबी शब्द");
     }
 
     @Test public void regressionTapsForJuzSeventeenThroughTwenty() throws Exception {
@@ -4124,6 +4138,7 @@ public class ReaderHitTest {
         boolean eighteenthJuzOnly = firstSurah == 23 && firstAyah == 1 && lastSurah == 25 && lastAyah == 20;
         boolean fifteenOrSixteen = (firstSurah == 17 && firstAyah == 1 && lastSurah == 18 && lastAyah == 74)
                 || sixteenthJuzOnly;
+        boolean twentiethJuzOnly = firstSurah == 27 && firstAyah == 56 && lastSurah == 29 && lastAyah == 45;
         boolean juz17through20 = firstSurah == 21 && firstAyah == 1 && lastSurah == 29 && lastAyah == 45;
         boolean juz21or22 = (firstSurah == 29 && firstAyah == 46 && lastSurah == 33 && lastAyah == 30)
                 || (firstSurah == 33 && firstAyah == 31 && lastSurah == 36 && lastAyah == 27);
@@ -4145,7 +4160,7 @@ public class ReaderHitTest {
                 Layout layout = text.getLayout();
                 List<ReadingAlignment.Clause> body = store.clauses(surah, number);
                 List<ReadingAlignment.Clause> opening = number == 1 && surah != 1 && surah != 9 ? store.clauses(1, 1) : List.of();
-                if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly) {
+                if (seventhJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly || twentiethJuzOnly) {
                     for (ReadingAlignment.Clause clause : body) {
                         for (ReadingAlignment.Link link : clause.links) {
                             assertEquals("One Arabic owner in " + ayah.id, link.firstWord, link.lastWord);
@@ -4191,7 +4206,7 @@ public class ReaderHitTest {
                     }
                     // Test each Arabic identity both from a clear reader and from a
                     // different selected word with its reading clause already expanded.
-                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly ? new boolean[]{false, true} : new boolean[]{false}) {
+                    for (boolean expandedStart : secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly || twentiethJuzOnly ? new boolean[]{false, true} : new boolean[]{false}) {
                         if (expandedStart) {
                             ContentStore.Word seed = words.get((index + 1) % words.size());
                             assertNotSame("Expanded start uses another Arabic word", word, seed);
@@ -4305,7 +4320,7 @@ public class ReaderHitTest {
         System.out.printf("Native Android reader at %d px checked %,d ayahs, %,d exact Arabic body touch targets, %,d opening touch targets, %,d Hindi touch targets, and %d group member meanings%n",
                 width, ayahCount, bodyCount, openingCount, hindiTouches, localGroupNotes);
         if (exhaustiveHindi || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
-        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly || twentiethJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
     }
 
     private void verifyParaThreeFourReverseCase(int surah, int number, int position,

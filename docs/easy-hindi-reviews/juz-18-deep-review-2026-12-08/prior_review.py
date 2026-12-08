@@ -16,8 +16,8 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BASELINE = '3dd322ccb2c6f54fca1732102c8e862259aaf796'
-BASELINE_TREE = 'b22458a2a05dc38a322cc1fcdb78d401111a494c'
+BASELINE = '452e5d322be2a7f0f904bad8ca4215003c4c2fe7'
+BASELINE_TREE = 'b75fa08d76498b8b634b273f6092e494940ad827'
 PRECISION_DIRECTORY = 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08'
 COMMANDS = tuple(PRECISION_DIRECTORY + '/' + name for name in
                  ('verify.py', 'test_review_gate.py', 'historical_review.py'))
