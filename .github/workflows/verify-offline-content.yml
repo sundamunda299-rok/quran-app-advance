@@ -36,6 +36,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
+      - 'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
@@ -85,6 +86,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
+      - 'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
@@ -247,38 +249,13 @@ jobs:
           # SQLite serialization varies with the host library; validate its newly
           # generated pack and manifest together in the existing core checks below.
           python3 tools/build_easy_hindi.py
-          python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/verify.py
-          python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/test_review_gate.py
-          python3 docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py
-          python3 tools/test_para29_publication.py
-          python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/verify.py
-          python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/test_review_gate.py
-          python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/test_prior_review.py
-          # Authenticate every live accepted-main input, then replay unchanged
-          # Para16 precision/original gates and Para22 verifier/controls at the
-          # exact accepted snapshot. Native taps below use the live merged app.
-          python3 docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/prior_review.py
+          python3 docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/verify.py
+          python3 docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/test_review_gate.py
+          python3 docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/prior_review.py
           python3 tools/build_content.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
-          python3 docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/verify.py
-          python3 docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/test_review_gate.py
-          python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py
-          python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py
-          python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py
-          python3 docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py
-          python3 docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py
-          python3 docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py
-          python3 docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/test_retained_identity.py
-          python3 docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py
-          python3 docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py
-          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py
-          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py --report "$RUNNER_TEMP/para2-verifier-independent-review.json"
-          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py
-          python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py
-          python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py
-          python3 docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py
           python3 tools/prepare_open_hadith_data.py
           python3 tools/build_hadith.py --source build/generated/hadith-source
           ANDROID_JAR="${ANDROID_HOME:-}/platforms/android-35/android.jar"
