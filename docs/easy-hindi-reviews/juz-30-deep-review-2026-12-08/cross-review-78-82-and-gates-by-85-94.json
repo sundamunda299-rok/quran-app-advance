@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "reviewer": "audit_85_94",
+  "method": "Independent reading of every changed leaf, each full changed clause, its canonical Arabic words and bidirectional source owners; independent review of scoped verification-code changes.",
+  "sourceRows": [
+    {
+      "ref": "78:15",
+      "status": "accepted",
+      "sourceRowSha256": "f2d9f2f0bbf22c02edcb41d973910631f446e2875473e7aa91c96f8406c93eba",
+      "assessment": "Plural subjunctive उगें agrees with अनाज और पौधे; full translation and causal Arabic meaning preserved."
+    },
+    {
+      "ref": "78:37",
+      "status": "accepted",
+      "sourceRowSha256": "a2008d00ba42793debdc82cac9dbbd8e3db341936ecd84614b7b0ff93b039fc7",
+      "assessment": "Repaired stale notes for absent उन सबका/है; actual conjunction and general relative map to और / हर चीज़; spatial between-both relation retained."
+    },
+    {
+      "ref": "78:40",
+      "status": "accepted",
+      "sourceRowSha256": "e4495fb318c3c0081c3759970e8d5b8186e9ff9763db952033f835d5578faef9",
+      "assessment": "إِنّا contains emphasis plus हम; أَنذرناكم contains the verbal subject and ergative event. हम remains shared, while ने correctly belongs solely to the warning verb; no grapheme is split."
+    },
+    {
+      "ref": "79:26",
+      "status": "accepted",
+      "sourceRowSha256": "2fb62a480d36122f53c4eefeffd09406d7d1f0f9619fa096928d2b6b84dc7b74",
+      "assessment": "Writing इसमें continuously retains separate इस demonstrative and में preposition owners."
+    },
+    {
+      "ref": "79:28",
+      "status": "accepted",
+      "sourceRowSha256": "92264fd133d62a650614cbc2389ef826435d293f37e3efc5726cbdd685b2ac6c",
+      "assessment": "Summary now explicitly resumes the sky with उसे in the proportioning clause; pronoun is present in فسواها."
+    },
+    {
+      "ref": "79:30",
+      "status": "accepted",
+      "sourceRowSha256": "f6fbba3eed89560f947111d2e4ef83ff70c6f172c31705fb598c5e54783d401a",
+      "assessment": "Writing उसके continuously retains उस demonstrative and के बाद temporal-relation owners."
+    },
+    {
+      "ref": "80:7",
+      "status": "accepted",
+      "sourceRowSha256": "3739a02ec753f9876e0527855687476f7d205080b878ea8e502846dc43c90c22",
+      "assessment": "ألا is complementizer plus negative, not a personal pronoun; removed extraneous वह from context and explained the actual न / की realization."
+    },
+    {
+      "ref": "80:25",
+      "status": "accepted",
+      "sourceRowSha256": "4b26e3baba8e22e0265ced065f79c206ca7a08d3b2964cbecd65d46ca4a7ba64",
+      "assessment": "أنّا contains कि and हम; صببنا is the pouring verb with subject. हम is shared and ने belongs only to the pouring verb; visual text unchanged."
+    },
+    {
+      "ref": "80:41",
+      "status": "accepted",
+      "sourceRowSha256": "8d9fb58c4fe1f271ca71048417ce68d71b67f4238d37cb8670e9aa32546db14f",
+      "assessment": "Hindi predicate agrees with masculine कालापन; canonical Arabic feminine agreement is preserved in Arabic, while Hindi agreement is appropriately contextual."
+    },
+    {
+      "ref": "81:24",
+      "status": "accepted",
+      "sourceRowSha256": "c9e75afbf3df830b83af2c3f478e5bc2f8f8eed37a9ce731ba78dda88fba0a42",
+      "assessment": "बضنين no longer absorbs the separately rendered में from على; negative नहीं stays with ما; selected interpretation of sharing unseen knowledge preserved."
+    },
+    {
+      "ref": "82:5",
+      "status": "accepted",
+      "sourceRowSha256": "6fb9ecd0780986220afcf5813a73d0349c738c554d597fc0b59e6ac9b29b0b73",
+      "assessment": "ما is relative content of knowing, not a separate direct question; conjunction और belongs exclusively to وأخرت."
+    }
+  ],
+  "reviewedCode": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-30-deep-review-2026-12-08/verify_review.py",
+      "sha256": "0cfcdd127cd253f8e046634bf82de4b64f280d53ddef8b2fa309e50953308568"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-30-deep-review-2026-12-08/test_review.py",
+      "sha256": "688a599bfbee10a59626a1c4673732416c3155282140674db0f8064f238d51aa"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "sha256": "d39d849137aff45328e85eaddef4099ed19501964c9c1fed6024a427c2b0830d"
+    },
+    {
+      "path": ".github/workflows/verify-offline-content.yml",
+      "sha256": "f1308d06d180892fac83aefd9bddaee1d033077ba5c1577fc611c97a973fe673"
+    }
+  ],
+  "acceptedGates": [
+    "All 564 ordered source/runtime/export rows; canonical Arabic and singleton source IDs; no lost word or unlinked meaningful Hindi segment.",
+    "Literal fixtures compare the complete exact lexical-character selection, including explicit shared contributors.",
+    "Reverse fixtures independently assert primary owner, so an extra shared alias cannot mask a wrong Hindi-tap primary.",
+    "Runtime/export/source card consistency plus separately authored base/context/note expectations.",
+    "Manifest, out-of-scope hashes and every per-verse reading receipt are checked.",
+    "Recorded baseline-defect regressions and deliberate wrong-neighbor/wrong-primary mutation tests distinguish the old defects from the corrections.",
+    "Native Para 30 traversal now resets selection before each Hindi tap and hold in both layouts, including opening words.",
+    "Native Arabic traversal additionally asserts exact own-clause backdrop boundaries and complete visible clause note.",
+    "New workflow path filters and commands keep this verification enabled on source/report changes."
+  ],
+  "findings": [
+    {
+      "severity": "integration",
+      "status": "resolved in own ledger",
+      "detail": "Root reading-receipt verifier uses sorted JSON keys. Reviewer85–94 ledger was initially hashed in insertion order; normalized all189 hashes to the verifier’s documented sorted compact UTF-8 representation."
+    }
+  ],
+  "blockingIssues": [],
+  "testLimit": "This receipt is a source/code review. Root records actual Android and final publication test outcomes separately."
+}

@@ -567,7 +567,9 @@ public class ReaderHitTest {
                 o(78,27,3,p("उम्मीद नहीं रखते","नहीं")),
                 o(78,35,6,p("झूठ")),
                 o(98,1,9,p("अपना इनकार छोड़ने वाले")),
-                o(98,1,1,p("छोड़ने वाले नहीं थे","नहीं")),
+                // لَمْ contributes the past negation; يَكُنِ keeps the primary
+                // Hindi owner of थे while sharing that past force with لَمْ.
+                o(98,1,1,p("छोड़ने वाले नहीं थे","नहीं थे")),
                 o(98,1,2,p("छोड़ने वाले नहीं थे","थे")),
                 o(98,1,3,p("जिन्होंने इनकार किया","जिन्होंने"),p("किया, वे अपना","वे")),
                 o(101,4,4,p("उड़ने वाले छोटे कीड़ों जैसे")),
@@ -3526,7 +3528,8 @@ public class ReaderHitTest {
                 || verseSurah == 40 || verseSurah == 41 && verseNumber <= 46;
         boolean paraTwentyEight = verseSurah >= 58 && verseSurah <= 66;
         boolean paraTwentyNine = verseSurah >= 67 && verseSurah <= 77;
-        boolean completeFreshGestures = paraTwentyFour || paraTwentyEight || paraTwentyNine;
+        boolean paraThirty = verseSurah >= 78 && verseSurah <= 114;
+        boolean completeFreshGestures = paraTwentyFour || paraTwentyEight || paraTwentyNine || paraThirty;
         for (int index = 0; index < clauses.size(); index++) {
             boolean afterOpening = !opening.isEmpty() && index == opening.size();
             if (index > 0) offset += expanded || afterOpening ? 2 : 1;
@@ -4427,6 +4430,18 @@ public class ReaderHitTest {
         verifyTanzilJuz(30, 564, 2308, 148);
     }
 
+    @Test public void juzThirtyDeepReviewLiteralTargetsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-30-deep-review-2026-12-08", 30, 30);
+    }
+
+    @Test public void juzThirtyDeepReviewReverseTargetsAtBothWidthsAndLayouts() throws Exception {
+        verifyReviewedReverseTargets("juz-30-deep-review-2026-12-08", 30, 30);
+    }
+
+    @Test public void juzThirtyDeepReviewWordCardsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-30-deep-review-2026-12-08", 30, 30);
+    }
+
     @Test public void lastTwoParasOpeningBismillahAtBothWidths() throws Exception {
         verifyOpeningBismillah(67, 114);
     }
@@ -5288,6 +5303,15 @@ public class ReaderHitTest {
                         assertArabicUnderlinedWords(text, specific != null ? List.of(word)
                                 : words.subList(passageOffset + expectedLink.firstWord - 1,
                                         passageOffset + expectedLink.lastWord));
+                        if (thirtiethJuzOnly) {
+                            ContentStore.Word clauseFirst = words.get(passageOffset + expected.links.get(0).firstWord - 1);
+                            ContentStore.Word clauseLast = words.get(passageOffset
+                                    + expected.links.get(expected.links.size() - 1).lastWord - 1);
+                            assertEquals("Para 30 clause backdrop starts at its own first word " + word.id,
+                                    start(ayah, clauseFirst), privateField(text, "clauseStart"));
+                            assertEquals("Para 30 clause backdrop ends at its own last word " + word.id,
+                                    end(ayah, clauseLast), privateField(text, "clauseEnd"));
+                        }
                         if (eighteenthJuzOnly || twentySixthJuzOnly || twentySeventhJuzOnly || twentyEighthJuzOnly || twentyNinthJuzOnly) {
                             assertArabicUnderlinedWords(text, List.of(word));
                         }
@@ -5320,6 +5344,11 @@ public class ReaderHitTest {
                             assertFalse("Every Para 27 reading clause has a sentence explanation " + word.id,
                                     expected.note.isBlank());
                             assertTrue("Every Para 27 word keeps its complete clause explanation visible " + word.id,
+                                    note.getText().toString().contains(expected.note.trim()));
+                        }
+                        if (thirtiethJuzOnly) {
+                            assertFalse("Every Para 30 clause has a teaching note " + word.id, expected.note.isBlank());
+                            assertTrue("Every Para 30 tap keeps its complete clause note visible " + word.id,
                                     note.getText().toString().contains(expected.note.trim()));
                         }
                         if (specific != null) {
@@ -5403,6 +5432,7 @@ public class ReaderHitTest {
         if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly || twentiethJuzOnly || twentyFourthJuzOnly || twentyEighthJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
         if (twentyFourthJuzOnly) System.out.printf("All %,d Para 24 Hindi targets also passed fresh long presses in collapsed and expanded layouts at %d px%n", hindiTouches, width);
         if (twentyEighthJuzOnly) System.out.printf("All %,d Para 28 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px; four continued fragments and the supplied consequence have separate independent gestures%n", hindiTouches, width);
+        if (thirtiethJuzOnly) System.out.printf("All %,d Para 30 Hindi targets passed fresh taps and long presses in both layouts at %d px; every Arabic tap retained its exact clause backdrop and visible clause note%n", hindiTouches, width);
         if (twentyNinthJuzOnly) System.out.printf("All %,d Para 29 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px; continued fragments and the supplied predicate have separate independent gestures%n", hindiTouches, width);
     }
 

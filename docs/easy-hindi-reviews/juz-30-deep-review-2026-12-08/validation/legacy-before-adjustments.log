@@ -1,0 +1,340 @@
+....................................................................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......................................
+======================================================================
+FAIL: test_final_juz_independently_reviewed_literal_selections (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_independently_reviewed_literal_selections) (ref='78:40', word=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1183, in test_final_juz_independently_reviewed_literal_selections
+    self.assertEqual(actual, expected)
+AssertionError: Items in the second set but not the first:
+8
+7
+
+======================================================================
+FAIL: test_final_juz_independently_reviewed_literal_selections (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_independently_reviewed_literal_selections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1162, in test_final_juz_independently_reviewed_literal_selections
+    self.assertEqual(text.count(anchor), 1, (case, 'anchor must identify one occurrence'))
+AssertionError: 0 != 1 : ({'ref': '79:26', 'word': 2, 'pieces': [{'anchor': 'इस में', 'text': 'में'}, {'anchor': 'सबक़ है', 'text': 'है'}]}, 'anchor must identify one occurrence')
+
+======================================================================
+FAIL: test_final_juz_independently_reviewed_reverse_owners (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_independently_reviewed_reverse_owners) (ref='78:40', word=1, text='हमने')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1255, in test_final_juz_independently_reviewed_reverse_owners
+    self.assertEqual({owners[i] for i in wanted}, {case['word']})
+AssertionError: Items in the first set but not the second:
+2
+
+======================================================================
+FAIL: test_final_juz_independently_reviewed_reverse_owners (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_independently_reviewed_reverse_owners)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1231, in test_final_juz_independently_reviewed_reverse_owners
+    self.assertEqual(full.count(anchor), 1, (case, 'unique anchor'))
+AssertionError: 0 != 1 : ({'ref': '79:26', 'anchor': 'इस में', 'text': 'में', 'word': 2}, 'unique anchor')
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='78:37', word=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1211, in assert_meaning_cases
+    self.assertIn(case['noteContains'], actual['teacherNote'])
+AssertionError: 'आसमानों, ज़मीन और बीच की चीज़ों को एक साथ' not found in 'समावात कई आसमानों को बताता है। यहाँ आसमानों का उसी रब से संबंध है जिसका ज़िक्र पिछली आयत में है।'
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='78:37', word=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1211, in assert_meaning_cases
+    self.assertIn(case['noteContains'], actual['teacherNote'])
+AssertionError: '“उन सबका” में ज़मीन भी' not found in 'वा ज़मीन को आसमानों के साथ जोड़ता है। आसमानों और ज़मीन, दोनों के रब का वर्णन जारी है।'
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='78:37', word=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'और हर चीज़' != 'और जो कुछ है'
+- और हर चीज़
++ और जो कुछ है
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='78:37', word=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1211, in assert_meaning_cases
+    self.assertIn(case['noteContains'], actual['teacherNote'])
+AssertionError: 'हिंदी का “है” इसी बीच होने की बात' not found in 'बैन बीच होने को बताता है और हुमा का अर्थ उन दोनों है, यानी आसमान और ज़मीन। हिंदी का की बीच में मौजूद चीज़ों को इस स्थान से जोड़ता है।'
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='78:40', word=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'बेशक हम' != 'बेशक हमने'
+- बेशक हम
++ बेशक हमने
+?        ++
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='80:7', word=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'कि नहीं' != 'कि वह न'
+- कि नहीं
++ कि वह न
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='80:25', word=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'कि हम' != 'कि हमने'
+- कि हम
++ कि हमने
+?      ++
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='80:41', word=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1207, in assert_meaning_cases
+    self.assertEqual(actual['baseMeaning'], case['base'])
+AssertionError: 'उन्हें ढकता है' != 'उन्हें ढकती है'
+- उन्हें ढकता है
+?           ^
++ उन्हें ढकती है
+?           ^
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='81:24', word=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'कंजूसी करते' != 'बताने में कंजूसी करना'
+- कंजूसी करते
++ बताने में कंजूसी करना
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='82:5', word=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'कि क्या … क्या' != 'कि क्या ... और क्या'
+- कि क्या … क्या
+?         ^
++ कि क्या ... और क्या
+?         ^^^^^^
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='83:7', word=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1207, in assert_meaning_cases
+    self.assertEqual(actual['baseMeaning'], case['base'])
+AssertionError: 'ज़रूर ... में' != 'ज़रूर में'
+- ज़रूर ... में
+?       ----
++ ज़रूर में
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='85:16', word=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1211, in assert_meaning_cases
+    self.assertIn(case['noteContains'], actual['teacherNote'])
+AssertionError: 'लाम उस काम को करने वाले' not found in 'मा जो कुछ का संबंधवाचक शब्द है और लाम उसे काम करने वाले से जोड़ता है। यहाँ हिंदी का “जो भी” उसी काम को बताता है जिसे वह चाहता और कर देता है; किसी के फ़ायदे के लिए वाला अर्थ नहीं है।'
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='86:10', word=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'कोई ताक़त' != 'ताक़त'
+- कोई ताक़त
+? ----
++ ताक़त
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='89:6', word=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'कि ... क्या' != 'कि कैसा'
+- कि ... क्या
++ कि कैसा
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='89:7', word=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'इरम का' != 'इरम के साथ'
+- इरम का
++ इरम के साथ
+?      +++ +
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='89:26', word=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'उसके जकड़ने की तरह' != 'उसकी तरह'
+- उसके जकड़ने की तरह
++ उसकी तरह
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='89:27', word=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'सुकून पा चुकी' != 'सुकून पाई हुई'
+- सुकून पा चुकी
++ सुकून पाई हुई
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='90:3', word=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'और उसकी भी क़सम जिसे' != 'और उसकी भी जिसे'
+- और उसकी भी क़सम जिसे
+?           -----
++ और उसकी भी जिसे
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='91:1', word=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'और उसकी रोशनी की क़सम' != 'और उसकी रोशनी की'
+- और उसकी रोशनी की क़सम
+?                 -----
++ और उसकी रोशनी की
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='91:5', word=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'और उसकी क़सम जिसने' != 'और उसकी जिसने'
+- और उसकी क़सम जिसने
+?        -----
++ और उसकी जिसने
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='95:3', word=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1207, in assert_meaning_cases
+    self.assertEqual(actual['baseMeaning'], case['base'])
+AssertionError: 'और इसकी क़सम' != 'और इस की क़सम'
+- और इसकी क़सम
++ और इस की क़सम
+?      +
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='96:5', word=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1211, in assert_meaning_cases
+    self.assertIn(case['noteContains'], actual['teacherNote'])
+AssertionError: 'अलग लिखा काना' not found in 'यअ्लम जानने की क्रिया है और इसका कर्ता इंसान है। लम के साथ वह नहीं जानता था बनता है। जानता इस क्रिया का अर्थ है; था का बीता समय लम से आता है और दोनों मिलकर पूरी क्रिया बनाते हैं।'
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='99:1', word=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'अपने ज़ोरदार झटके से' != 'अपने ज़ोर के झटके से'
+- अपने ज़ोरदार झटके से
+?          ^^^
++ अपने ज़ोर के झटके से
+?          ^^^
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='101:4', word=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1207, in assert_meaning_cases
+    self.assertEqual(actual['baseMeaning'], case['base'])
+AssertionError: 'छोटे उड़ने वाले कीड़ों जैसे' != 'पतंगों जैसे'
+- छोटे उड़ने वाले कीड़ों जैसे
++ पतंगों जैसे
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='105:1', word=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'वालों का' != 'वालों के साथ'
+- वालों का
++ वालों के साथ
+?        +++ +
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='109:2', word=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'जिनकी ... उनकी' != 'जिनकी उनकी'
+- जिनकी ... उनकी
+?       ----
++ जिनकी उनकी
+
+
+======================================================================
+FAIL: test_final_juz_reviewed_meanings_reach_runtime_and_export (__main__.JuzTwentyNineAndThirtyGate.test_final_juz_reviewed_meanings_reach_runtime_and_export) (ref='113:2', word=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4d0cde70996/quran-app-advance/tools/test_easy_hindi_validation.py", line 1209, in assert_meaning_cases
+    self.assertEqual(actual['contextMeaning'], case['context'])
+AssertionError: 'जो कुछ ... उसकी' != 'जो कुछ उसकी'
+- जो कुछ ... उसकी
+?       ----
++ जो कुछ उसकी
+
+
+----------------------------------------------------------------------
+Ran 110 tests in 27.206s
+
+FAILED (failures=31)

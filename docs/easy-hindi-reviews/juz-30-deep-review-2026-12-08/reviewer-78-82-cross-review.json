@@ -1,0 +1,260 @@
+{
+  "reviewer": "audit_78_84 (owner of 78–82), independently cross-reviewing audit_95_114 changes",
+  "reviewType": "Read every changed JSON leaf against git HEAD, Arabic text and full Hindi; additionally read complete source cards/tokens for 84:25,95:1,95:6,96:5,98:1,106:2,108:1,102:2,111:2.",
+  "baselineCommit": "a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e",
+  "changedAyahsReviewed": 30,
+  "changedSourceFilesReviewed": 19,
+  "findings": [],
+  "result": "No new semantic or mapping defect found in the reviewed source changes.",
+  "rowHashEncoding": "SHA-256 of UTF-8 JSON, ensure_ascii=False, sort_keys=True, separators=(comma, colon), no trailing newline",
+  "reviewedSourceFilesSha256": {
+    "source-vault/easy-hindi/surah-083.json": "9f018573bbeb69f18d2b1e1bde032af3632fe9b9ab1c3deddb6d57c4df9dc7db",
+    "source-vault/easy-hindi/surah-084.json": "1349d8438f7ab4d40e81ba1ecf2af1d67cea0e515dac263c59bcfa32fdb1570e",
+    "source-vault/easy-hindi/surah-095.json": "a57dfe904aeb90c8d9459f444476a324041ab1445b6193b425628468ed3ae777",
+    "source-vault/easy-hindi/surah-096.json": "853b2c5cab0371ac44974446b3d35906c0a23aee00e7aa9b78c4b9eeb702090d",
+    "source-vault/easy-hindi/surah-097.json": "2df7e8f75a4f8c3f806b43a924363a19fea467890c5bd42cf7f9badd61232a19",
+    "source-vault/easy-hindi/surah-098.json": "22fd284b8b806f9aae5c8100dd8a93a0ae97c6df8e897e08708102fd62f094bb",
+    "source-vault/easy-hindi/surah-099.json": "7e5840aa35e3a0867a3dce469d22fd31dd8caf4d1e1d665e74ee7728fe870133",
+    "source-vault/easy-hindi/surah-100.json": "d65613d76c8378954d2b27e2b0630c8b1c8c0a6d40448981b9f24052abc3543d",
+    "source-vault/easy-hindi/surah-101.json": "ed5f47998edaf42f8380c2c511b941bb7f13e46aec7768151353489dba5c9bcc",
+    "source-vault/easy-hindi/surah-102.json": "5ca69b7b9468eb6c6355ff936a8e3c716273372b9c33b866a1379e8e95e44e12",
+    "source-vault/easy-hindi/surah-103.json": "6b94d88516afe9f11e2c57eceb2f9b8276dc52440b443750e3bfaa7bf9ff35d6",
+    "source-vault/easy-hindi/surah-105.json": "c1dfc20e4b9a5a2a24e18e6360a1665833ca4a2f158e2193b71f7d022258fe47",
+    "source-vault/easy-hindi/surah-106.json": "78466c38e46170f0d5e14d81937cde0fc2dfe712ec6589963a9b7e4ed6bce26c",
+    "source-vault/easy-hindi/surah-107.json": "49912f4b2703e580a2f074cadcebc436d66091be59be0193d4a32eb1c6c18eac",
+    "source-vault/easy-hindi/surah-108.json": "df18fa7887f6f620ca19c9bfa4c01372b56d1b6e095d773f0e6fa61f329b783a",
+    "source-vault/easy-hindi/surah-109.json": "c58e3ef714aff7c9107da8982274333f69fff969fbe6216491c8369409d22a54",
+    "source-vault/easy-hindi/surah-111.json": "0e9a151b8987c332d4971a605ee531d45ea138b913badb9e7c36319675d2c672",
+    "source-vault/easy-hindi/surah-113.json": "c4a85549f90c024f2d7c8ef193d2a3d0cac98aeb1d909102b655d42aa0dd876c",
+    "source-vault/easy-hindi/surah-114.json": "c1c7b5acc59610517b9c532dacb0bff6f2843e706543d757dd79af4768f12506"
+  },
+  "ayahs": [
+    {
+      "ref": "83:7",
+      "outcome": "accepted",
+      "decision": "Punctuation separates emphatic certainty from the preposition without changing their combined lexical scope.",
+      "beforeRowSha256": "a9e7a84a3e6cdebc04f1221545afc1abd7f0c6d8d66b63ec99f52b29f5572c17",
+      "reviewedFinalRowSha256": "114a307f632c542d6ee97f7fc20097a0c45fe93b205dde0f251c6b41c4a13745"
+    },
+    {
+      "ref": "83:23",
+      "outcome": "accepted",
+      "decision": "Remove repeated बैठे in summary; original seated-viewing meaning retained.",
+      "beforeRowSha256": "d54ec63542b1fac96ea0773d905c73e891195ff2d263915515603489f12e76d1",
+      "reviewedFinalRowSha256": "02171cea354fc4713b5d0998bff9350a4ca1a3f187051b8348d9d887dab2b32d"
+    },
+    {
+      "ref": "84:23",
+      "outcome": "accepted",
+      "decision": "Natural base gloss for بِمَا retains the attached preposition and relative referent.",
+      "beforeRowSha256": "2cb4a5900095ed76c3856e60d6a69026dded3e8a2d3bf4fbb3592435986f78e8",
+      "reviewedFinalRowSha256": "0425a0e9bc45194790d44057725d299323fc04eaca6ad001b79d5f1a51347a71"
+    },
+    {
+      "ref": "84:25",
+      "outcome": "accepted",
+      "decision": "Repeated relative जिन्होंने supplies correct Hindi ergative construction for the second predicate; same Arabic relative owns both occurrences.",
+      "beforeRowSha256": "74d12659a35bcc6344f23245fc5364ba38367ba98342a40689152281d03fe295",
+      "reviewedFinalRowSha256": "bda6d46d0f7e193dfca14c328f54d67e46aa9c61afc2c5ae260e030616071302"
+    },
+    {
+      "ref": "95:1",
+      "outcome": "accepted",
+      "decision": "One visible क़सम belongs to both coordinated oath objects; primary reverse owner remains the first, second Arabic word receives shared forward membership.",
+      "beforeRowSha256": "d0ddf82520740e8ba1206c4d27b8eb39bd9e01405574e7e1911735ba67323abd",
+      "reviewedFinalRowSha256": "08638edf3ba6232879ce54fb6dda8e65acb9b0ce7ab9f9680a132788b42397ad"
+    },
+    {
+      "ref": "95:2",
+      "outcome": "accepted",
+      "decision": "New note correctly explains conjunction and continued oath; replacement of तथा with quoted और was read.",
+      "beforeRowSha256": "66cf5056145782de65555f6945c6ebdaa16cc4762a1f768e6a189d0dfa134631",
+      "reviewedFinalRowSha256": "cd6732ae758def0ab53915e438990928612cf02d64f5055c06581a175a1a7543"
+    },
+    {
+      "ref": "95:3",
+      "outcome": "accepted",
+      "decision": "Joined Hindi इसकी repairs only base-card spelling.",
+      "beforeRowSha256": "02e43a3ab555821efa47993d33309b665618cba50c820564a7ae534d394b2dab",
+      "reviewedFinalRowSha256": "e85150d194b7a337cfc87eaa9ffea02a106bde7a44b4043d3eb6b8bb6837c401"
+    },
+    {
+      "ref": "95:6",
+      "outcome": "accepted",
+      "decision": "The relative pronoun is repeated in Hindi for ergative second predicate; exception relation and postposition remain unchanged.",
+      "beforeRowSha256": "3474472bb4f23a8c81bc683c5b00d57776d7ff22660ce11af14ed4188d96ac1c",
+      "reviewedFinalRowSha256": "79ca667cb13e223e4eb0edcac63d1b1a7d7962e45530594a99fcddcbdff09709"
+    },
+    {
+      "ref": "96:5",
+      "outcome": "accepted",
+      "decision": "लम supplies past negation and owns reverse था; lexical जानता and shared verb membership remain on يعلم. No separate كان invented.",
+      "beforeRowSha256": "8c057e32b3f6f7b393c0548fac85357cec0b6aabd78c402a6823888833b0decf",
+      "reviewedFinalRowSha256": "f1631a4c8091853007894da527f3d479dcebf450130b19c3a010f37dfb747a5f"
+    },
+    {
+      "ref": "97:5",
+      "outcome": "accepted",
+      "decision": "Clause note now uses normal locative Hindi rather than declaring the night itself to be safety.",
+      "beforeRowSha256": "6c5d864d60cab3d955d665b89e8e581841167356f201e41e6594093ded481c38",
+      "reviewedFinalRowSha256": "842d8082ab1bc09c7663cb372d05a75263247786eca9a113d0025e9b9be1f77b"
+    },
+    {
+      "ref": "98:1",
+      "outcome": "accepted",
+      "decision": "लम shares past tense while यकुन keeps primary थे as actual copula; new polytheist base description is accurate and clearer.",
+      "beforeRowSha256": "9e75c5441a6b7408191041c28725a04e78d1370a249ac7d26df222d8131caa28",
+      "reviewedFinalRowSha256": "1b9a54de01e90f94fd23066d9b2feb0792c052ae46a74cba4e1a931fa94a4c25"
+    },
+    {
+      "ref": "98:5",
+      "outcome": "accepted",
+      "decision": "Summary uses the proper verbs for worship, prayer and zakat; glossary note key now matches actual displayed Hindi.",
+      "beforeRowSha256": "cbb52f0b001bab857d355caa68f8f2125f39664d4cc17e28011091169737bf3c",
+      "reviewedFinalRowSha256": "7c8b7edf2debc122bba203b1023323ef4f4e2a2b2cc140d11643bbe636aa19ef"
+    },
+    {
+      "ref": "98:6",
+      "outcome": "accepted",
+      "decision": "The expanded polytheist base gloss preserves the meaning and removes the unclear साझी phrase.",
+      "beforeRowSha256": "d0152945828145607a30ada93edd0d2e6109d308b3aa17fd02b73d1b464db8bf",
+      "reviewedFinalRowSha256": "879390dc575d7e6f68f0d06efc52f62660d1c8cd4597805757730f18093e1c6b"
+    },
+    {
+      "ref": "99:1",
+      "outcome": "accepted",
+      "decision": "ज़ोरदार replaces awkward ज़ोर के without changing quake intensity or ownership.",
+      "beforeRowSha256": "f553723d5783794f0442009d204cafe7366314199cef0b5a6fcacf9e516b9bcd",
+      "reviewedFinalRowSha256": "5d6eea1158542af576c91102d1428117657c4afb2883b57393fe346f94eeb4d3"
+    },
+    {
+      "ref": "100:9",
+      "outcome": "accepted",
+      "decision": "Ellipsis separates nonadjacent relative-correlative pieces; mapping remains unchanged.",
+      "beforeRowSha256": "ef59b370583849f7a77fb1335feaf77ca179bbddc08f63f3d1a6d6c14f67c39b",
+      "reviewedFinalRowSha256": "768dedc1ce6433ae28e50889171380d45ef9f44493588b1afca31aec3585b796"
+    },
+    {
+      "ref": "100:10",
+      "outcome": "accepted",
+      "decision": "Same valid relative-correlative clarification as previous ayah.",
+      "beforeRowSha256": "483b70465cb3689fd84db0fe243820f8ab2964022587c2bd23ec62341a41334e",
+      "reviewedFinalRowSha256": "935157fc4cccb748463a06bf463e6627b2eea64146f81fe3eb820fbabece815e"
+    },
+    {
+      "ref": "101:4",
+      "outcome": "accepted",
+      "decision": "Explicit small flying insects avoid the Hindi kite ambiguity; Arabic simile still maps to same word.",
+      "beforeRowSha256": "8fc2ed383110240a855949b388e162d6d6c8f774fa1f7ba294eb940a5eb63845",
+      "reviewedFinalRowSha256": "442ae72a3866273e725dd8db5f3e96e976120cd418babe268f27ef0a8291fd3d"
+    },
+    {
+      "ref": "102:2",
+      "outcome": "accepted",
+      "decision": "Summary removes repeated तक and gives a normal ongoing-competition sentence; chosen death interpretation is already explicit in word notes.",
+      "beforeRowSha256": "a52b454e7d635d46f8f9bfbc2ccd3df9321d5fc07196d92cb64535194fc89917",
+      "reviewedFinalRowSha256": "0d610aaa7b42403068d7fab2f9f012981078e9f3c8edd82e429bc54e67a7b4b6"
+    },
+    {
+      "ref": "103:3",
+      "outcome": "accepted",
+      "decision": "Ellipses separate three valid nonadjacent relative/correlative parts without changing ownership.",
+      "beforeRowSha256": "16d4fd6cc5298b640bbe59c65e44db13d6e82ed81611735ab93669b7196afc71",
+      "reviewedFinalRowSha256": "56a53d3db183d811ac995297547754c940e5e0db42d64a0aef21f85de1ef8893"
+    },
+    {
+      "ref": "105:1",
+      "outcome": "accepted",
+      "decision": "वालों का क्या हाल किया is natural Hindi for the relation with the elephant people; Arabic बि relation and separate elephant noun retained.",
+      "beforeRowSha256": "162f6a98d8d88b8171299846652d8d04a9ff16bf094555d04f89026ddd5282f5",
+      "reviewedFinalRowSha256": "72be4f57c957ceccd952c0fd4754c27924b3a0de3ba57816abf9c51c698d9899"
+    },
+    {
+      "ref": "106:2",
+      "outcome": "accepted",
+      "decision": "Genitive के belongs to coordinated seasons and is shared, rather than being attached to journey noun; separate की relation to habit/provision retained and stale editorial note corrected.",
+      "beforeRowSha256": "6dcfaa4d2a7e974d772560ce23e6b2d153ac7d6906d2bae1767354cd88993bb3",
+      "reviewedFinalRowSha256": "603f8e533701ec1c94be5ffae4b3fb46de1de5a4b24263e1524a863b7ccbc3db"
+    },
+    {
+      "ref": "107:6",
+      "outcome": "accepted",
+      "decision": "Supplying काम in summary repairs incomplete Hindi description of doing things for show.",
+      "beforeRowSha256": "0bc2d8a238da20798aba58d0851d21ac0f049da42c3067378c83c6a14df6749d",
+      "reviewedFinalRowSha256": "a1cddbf0916a1c06a31a54788625dae1a0f45683edc3c90c0ac4c1464818a4d3"
+    },
+    {
+      "ref": "108:1",
+      "outcome": "accepted",
+      "decision": "Shared हम retains explicit and verbal pronoun ownership; ने belongs to the past transitive giving action. Full display remains unchanged.",
+      "beforeRowSha256": "812a65c5b32183086b7efdc29fab3edd89d9c7cf7a11ec56dbc903d73a341b82",
+      "reviewedFinalRowSha256": "7312c5f5f78a2eb29374f633e622ec1b4c7ac02ff0bca853906b0b13d70a0429"
+    },
+    {
+      "ref": "109:2",
+      "outcome": "accepted",
+      "decision": "Ellipsis makes relative/correlative card clear without changing either object selection.",
+      "beforeRowSha256": "812e9f1de0afd5be00fcc92998d0c68ff437a01548138b36b1c7993b8088a5d7",
+      "reviewedFinalRowSha256": "a69baf703e1fafc0e204b84661110d06901e8c9edd95017b897f4b8148600e6f"
+    },
+    {
+      "ref": "109:3",
+      "outcome": "accepted",
+      "decision": "Same relative/correlative clarity change; divine worship referent retained.",
+      "beforeRowSha256": "a3d842e4a44573355015a5cebb44649add9790f81fc07d6f423755570f7172cf",
+      "reviewedFinalRowSha256": "7374004918fe214f43ac0cfac2cf5c46cb1cc13007b684386fa84eb0c82f250b"
+    },
+    {
+      "ref": "109:4",
+      "outcome": "accepted",
+      "decision": "Same relative/correlative clarity change with past worship retained.",
+      "beforeRowSha256": "275f3c08104cf5f62ea5bef7f4347c26eca866949f22c66348bc16943f019e18",
+      "reviewedFinalRowSha256": "ce16728d2e7ae3fd1dbd67d800bbba7a77cad0549bc59e386ba8315ec69d951f"
+    },
+    {
+      "ref": "109:5",
+      "outcome": "accepted",
+      "decision": "Repeated verse retains identical object meaning and ownership as 109:3.",
+      "beforeRowSha256": "f5d23a410c19722833e7fac8fc336cddbc7299733eb2ff150b97272fa0a7df25",
+      "reviewedFinalRowSha256": "1daa72cc410de96f18cee911bbaf8ccf9a5039065539df214ecd1884cd312769"
+    },
+    {
+      "ref": "111:2",
+      "outcome": "accepted",
+      "decision": "Plural आए agrees with wealth and earnings together; negation remains a separate मा and summary was already plural.",
+      "beforeRowSha256": "80fa8627d9009cc270b8afae5dbfb38e4d50a8fe53ae9f047f71dd0c953db090",
+      "reviewedFinalRowSha256": "4ff48102bc7de95594dfb1f4a819773047329c3b08518da074e6a77e7e8ce6bb"
+    },
+    {
+      "ref": "113:2",
+      "outcome": "accepted",
+      "decision": "Ellipsis makes the relative/possessive card readable without changing creation/evil/from owners.",
+      "beforeRowSha256": "c2922d417b0c5cd132cc0a7e37cbcc8a93d8f066c8863cc0f163df905dd6fe07",
+      "reviewedFinalRowSha256": "fb0678e3d2de8cd42b5741c998bac61a38411c64a0b9104996562ba8e8fc8531"
+    },
+    {
+      "ref": "114:1",
+      "outcome": "accepted",
+      "decision": "Teacher note repairs awkward Hindi case wording while preserving seeking refuge and first-person subject.",
+      "beforeRowSha256": "9e10bb3aaa83f13a7e20956dce701381014f2123d3b15bd0d68403053dbe7de7",
+      "reviewedFinalRowSha256": "69b7c6051f609397201f3d96bf466a9213e63119b10bd9738da884cbcf9177f0"
+    }
+  ],
+  "rootVerifierAndNativeReview": {
+    "reviewedFilesSha256": {
+      "docs/easy-hindi-reviews/juz-30-deep-review-2026-12-08/verify_review.py": "0cfcdd127cd253f8e046634bf82de4b64f280d53ddef8b2fa309e50953308568",
+      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "d39d849137aff45328e85eaddef4099ed19501964c9c1fed6024a427c2b0830d",
+      "tools/build_easy_hindi.py": "081d82440584357116a0715bdf70b60095239260adb6900c1d4a9db966188d12"
+    },
+    "findings": [],
+    "checked": [
+      "Verifier requires all 564 ordered source/runtime/export identities and compares generated fields/cards with canonical words.",
+      "Full-selection fixtures compare every selected lexical position, not a subset; reverse fixtures enforce only the independently expected primary owner.",
+      "New native reverse traversal resets selection, seeds a different word for expanded layout, checks fresh callbacks, both tap and hold, pin state and matching Arabic/Hindi spans.",
+      "Native Para 30 clause backdrop uses correct body/opening offset and asserts the complete visible clause explanation after Arabic taps.",
+      "New test entry points use existing independent literal, reverse and note helpers at both widths; no production app logic changed by harness edit.",
+      "Manifest records AI review and explicitly leaves physical device and human scholar claims false."
+    ],
+    "boundary": "This is read-only review of the recorded code hashes, not a replacement for root native execution or final packaged publication checks."
+  }
+}
