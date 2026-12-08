@@ -1,0 +1,92 @@
+{
+  "javaVersion": "openjdk version \"17.0.17\" 2025-10-21\nOpenJDK Runtime Environment Temurin-17.0.17+10 (build 17.0.17+10)\nOpenJDK 64-Bit Server VM Temurin-17.0.17+10 (build 17.0.17+10, mixed mode, sharing)",
+  "sourceValidation": {
+    "command": "python -u tools/validate_easy_hindi.py",
+    "exitCode": 0,
+    "check": "STRUCTURE_ONLY_NOT_SCHOLARLY_APPROVAL",
+    "ayahs": 6229,
+    "expectedAyahs": 6229,
+    "missingAyahs": 0,
+    "clauses": 9542,
+    "groups": 76933,
+    "pendingClauses": 0,
+    "readyForStructuralRelease": true
+  },
+  "hindiUnitTests": {
+    "command": "python -u tools/test_easy_hindi_validation.py -v",
+    "exitCode": 0,
+    "tests": 110,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 33.813
+  },
+  "coreCheck": {
+    "command": "python -u tools/check.py",
+    "exitCode": 0,
+    "coreChecks": 163,
+    "quranGlossTests": 7,
+    "quranAyahs": 6236,
+    "wordRanges": 77881,
+    "translationTextsAndFootnotes": 31180,
+    "consecutiveAyahTransitions": 6122,
+    "retrievalCasesPassed": 15,
+    "retrievalCasesTotal": 15,
+    "absentQueries": 20,
+    "mrrAt10": 0.967,
+    "jvmP95Ms": 488.6,
+    "androidJarMode": false,
+    "hadithPackBundled": false
+  },
+  "logs": [
+    {
+      "sha256": "0dca516be0e1ec754da785c1ebbb9ebe1dd992c1a9573d928f969bd98cc55374",
+      "localLogName": "live-hindi-validation.log"
+    },
+    {
+      "sha256": "0f04c854713d9ddd8774fa6247ffb105f601c70a9b4e364654e25690928ebfc6",
+      "localLogName": "live-hindi-unittests.log"
+    },
+    {
+      "sha256": "58dbc183014276383909d595daaa99428b0e66fdd94d3cbf1e38c6b4885dcca4",
+      "localLogName": "live-core-check.log"
+    }
+  ],
+  "scope": "Read-only live checks against integrated frozen sources/runtime/fixtures. No source or gate edits. Does not replace Android API35 native runs, lint or APK/AAB builds.",
+  "baselineCommit": "34142914ab2f95f38af8b7becf1dd761d3ae3e87",
+  "testedEdition": "1.3.65",
+  "workingChangesPresent": true,
+  "reviewedInputSha256": {
+    "source-vault/easy-hindi/surah-058.json": "58c0189c7eeb60172a0105adcdc95f47ead27b8f344117f13e546063128fd4d9",
+    "source-vault/easy-hindi/surah-059.json": "465402085b6e9e2eac7247ad2956e3f10fea8e2e877ea46310009ff623bdfca2",
+    "source-vault/easy-hindi/surah-060.json": "5fbb4c542e3a053d82bd72691ebbd65ba60fc6765180bf80d58dd8df36eecb7d",
+    "source-vault/easy-hindi/surah-061.json": "a9328d06880360f2b0d422bbad4fd51f4554c00e3ebf9bff7e9a2317b67059cf",
+    "source-vault/easy-hindi/surah-062.json": "fd0d29a0e87588ad2bf4975fe935e4103e84a28f3918c4b68b4e6a492266ec8c",
+    "source-vault/easy-hindi/surah-063.json": "8094275be2c44d65f6576a78a1dc63a864b14400cca339197930a1a380111ae5",
+    "source-vault/easy-hindi/surah-064.json": "862147a4938e54a245a958e06f802c154fd5a4488a7d8c22f80bdc24d748e649",
+    "source-vault/easy-hindi/surah-065.json": "1cc3f2051cab0ce3644270d8abf1d1616c4830fb1d160a1871df26a8aeb3e159",
+    "source-vault/easy-hindi/surah-066.json": "55eb30eb044f4d3cf8a3b64e2d29a40f2766fc2b9969f263d2d8c3d4de46abb2",
+    "app/src/main/assets/easy-hindi/058.json": "59c5f0081e0d9cc05cfcb6bffd98805170a2d129ffc1b496a70b480f6c467390",
+    "app/src/main/assets/easy-hindi/059.json": "7ff0cc241769c657a5663ee29c5741762d8b4844a8d44c8bf9866be962fe24c2",
+    "app/src/main/assets/easy-hindi/060.json": "f558ffdfd3f3284894e9803995657f4cc24a89a3851cf804df1cfa4e5b483f5b",
+    "app/src/main/assets/easy-hindi/061.json": "ee8ec4ecaa45121e2bdb5f325128fa62d13c173a9e0c9f0dbec93c5e4ee94d66",
+    "app/src/main/assets/easy-hindi/062.json": "80a6fde023d895cabaf94e6a41f7dda27d5fec4f6e9edd74fc7480cf3354f9aa",
+    "app/src/main/assets/easy-hindi/063.json": "f26d7877d87e7910ae433029a022dd3daade91b627d857b4e0a2a43e9a9da550",
+    "app/src/main/assets/easy-hindi/064.json": "30edc6c31020880b0dca457431cc21a54546c25f9cd1ce8424fee58f4f51a5b4",
+    "app/src/main/assets/easy-hindi/065.json": "fb1fb1f7a07632ddae9341617d776e429329aeff358f95f4ac78a7d51f6316ca",
+    "app/src/main/assets/easy-hindi/066.json": "67b459b9c33f6083bca0f1b53c2edd6a1b1f7462426892b624046164fe73dca6",
+    "data/easy-hindi/058.json": "e7c795491388c2616575e9fee03feebccba745b78322a9c7e59befeb8a8aa3a4",
+    "data/easy-hindi/059.json": "01097c5e61ef983d4f203f48bca1c0998cde9ba6675b8723dc933192227b1fa5",
+    "data/easy-hindi/060.json": "f67a714d3435a710a69afd2d754320046b2f57e1bfef0077cbc988f8c16edfc7",
+    "data/easy-hindi/061.json": "343ada12f1e1c2c25f49bb26fc96752916f9589fa3f9901721cc5ed926e0b453",
+    "data/easy-hindi/062.json": "7001930677fee1bd283e8e53259e276c94a662851e83e2093b83cd99b5c5b071",
+    "data/easy-hindi/063.json": "bc2b9409d856b17bc90fc013ba6951e9b42f8d80aa074c12cc6fffe9a9526637",
+    "data/easy-hindi/064.json": "1a85da8b016b309c1d70a258860ecf9aff6e97a13ca46f2fbee020c7a92d25ac",
+    "data/easy-hindi/065.json": "a85ffb94183a20628f0f69efde3418799dfcb6dca0a82df0326d78f9ce1476fd",
+    "data/easy-hindi/066.json": "c8ec5c513b11b96937cb841e81deb434818d0e8cd93709afdec2e3dc81176307",
+    "tools/build_easy_hindi.py": "6900154b82c79c2fb126e0f4d03f247ab3e15a6448fee0bfbe3e76a5158e7133",
+    "tools/test_easy_hindi_validation.py": "601d3c78cc8773d339b8e143d42c03ea7e0757822baa74271d6b7d6f7fe5c09b",
+    "app/src/main/assets/easy-hindi/manifest.json": "e0fc2acd873f39997ecb80da0251e8088d943bcccdafa2a91cb281b6d016c85a",
+    "data/easy-hindi/manifest.json": "e0fc2acd873f39997ecb80da0251e8088d943bcccdafa2a91cb281b6d016c85a"
+  },
+  "logsAreLocalObservations": "Complete exact-revision CI output is retained separately by GitHub Actions; these are truthful local-run receipts, not substitutes for CI."
+}
