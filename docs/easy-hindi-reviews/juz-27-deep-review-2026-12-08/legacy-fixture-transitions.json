@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "baseCommit": "34142914ab2f95f38af8b7becf1dd761d3ae3e87",
+  "method": "Eight individually authored transitions only, after reviewing all contradictions against the corrected Arabic/Hindi ownership and card meanings. All other parsed cases and their order are unchanged; reverse fixture raw bytes are unchanged. No blanket fixture regeneration.",
+  "totalCases": 4146,
+  "changedCases": 8,
+  "unchangedCases": 4138,
+  "files": {
+    "literal-cases.json": {
+      "caseCount": 1784,
+      "changedCases": 6,
+      "para28Cases": 934,
+      "para28CasesUnchanged": true,
+      "allOtherCasesUnchanged": true,
+      "beforeSha256": "9c1d368b18a9bca79cbac648ff815a6b38ed6f7331f62c93591a14db79fa8b76",
+      "afterSha256": "2015d6dd10daa193afedb731f730d8b2136edf697bb006b31aa922620bc79cd0"
+    },
+    "reverse-cases.json": {
+      "caseCount": 1421,
+      "changedCases": 0,
+      "para28Cases": 835,
+      "para28CasesUnchanged": true,
+      "allOtherCasesUnchanged": true,
+      "beforeSha256": "fdf1995a82d10ce5c2f384bba25124915f0324d566740fefaed60d85a9db2058",
+      "afterSha256": "fdf1995a82d10ce5c2f384bba25124915f0324d566740fefaed60d85a9db2058"
+    },
+    "note-cases.json": {
+      "caseCount": 941,
+      "changedCases": 2,
+      "para28Cases": 530,
+      "para28CasesUnchanged": true,
+      "allOtherCasesUnchanged": true,
+      "beforeSha256": "943105ad5f375c90d5ee1f41e8459a9c2b2eb14a4c8576b505fd10f6f42b13ee",
+      "afterSha256": "ef03436661c40b4879047f0a1b4a4c42afb1fb003a223a14c436a370b6505105"
+    }
+  },
+  "transitions": [
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 25,
+      "ref": "51:40",
+      "word": 3,
+      "reason": "فَنَبَذْنَاهُمْ has its own ना subject. The displayed हमने is shared with the preceding verb; add only that subject, keeping फिर उन्हें and फेंक दिया intact.",
+      "before": {
+        "ref": "51:40",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "फिर उन्हें समंदर",
+            "text": "फिर उन्हें"
+          },
+          {
+            "anchor": "फेंक दिया",
+            "text": "फेंक दिया"
+          }
+        ]
+      },
+      "after": {
+        "ref": "51:40",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "तो हमने उसे",
+            "text": "हमने"
+          },
+          {
+            "anchor": "फिर उन्हें समंदर",
+            "text": "फिर उन्हें"
+          },
+          {
+            "anchor": "फेंक दिया",
+            "text": "फेंक दिया"
+          }
+        ]
+      }
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 362,
+      "ref": "54:52",
+      "word": 3,
+      "reason": "فَعَلُوهُ has a हु object referring to चीज़. Add that exact noun fragment as a shared forward highlight; चीज़ retains the noun as its reverse primary owner.",
+      "before": {
+        "ref": "54:52",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "हर चीज़ जो उन्होंने की",
+            "text": "जो उन्होंने की"
+          }
+        ]
+      },
+      "after": {
+        "ref": "54:52",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "हर चीज़ जो उन्होंने की",
+            "text": "चीज़"
+          },
+          {
+            "anchor": "हर चीज़ जो उन्होंने की",
+            "text": "जो उन्होंने की"
+          }
+        ]
+      }
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 407,
+      "ref": "55:33",
+      "word": 7,
+      "reason": "تَنْفُذُوا has the same explicit plural subject represented by तुम in the capability construction. Add only तुम; सकते हो remains with استطعتُم.",
+      "before": {
+        "ref": "55:33",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "बाहर निकल सकते हो",
+            "text": "बाहर निकल"
+          }
+        ]
+      },
+      "after": {
+        "ref": "55:33",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "अगर तुम आसमानों",
+            "text": "तुम"
+          },
+          {
+            "anchor": "बाहर निकल सकते हो",
+            "text": "बाहर निकल"
+          }
+        ]
+      }
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 592,
+      "ref": "56:65",
+      "word": 3,
+      "reason": "لَجَعَلْنَاهُ includes ना, represented by the displayed shared हम. Add only हम; चाहें stays with نَشَاءُ.",
+      "before": {
+        "ref": "56:65",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "तो उसे चूरा",
+            "text": "तो उसे"
+          },
+          {
+            "anchor": "चूरा बना दें",
+            "text": "बना दें"
+          }
+        ]
+      },
+      "after": {
+        "ref": "56:65",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "अगर हम चाहें",
+            "text": "हम"
+          },
+          {
+            "anchor": "तो उसे चूरा",
+            "text": "तो उसे"
+          },
+          {
+            "anchor": "चूरा बना दें",
+            "text": "बना दें"
+          }
+        ]
+      }
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 593,
+      "ref": "56:65",
+      "word": 6,
+      "reason": "تَفَكَّهُونَ contains the plural subject represented by displayed तुम. Add only तुम; फिर and रह जाओ remain with فَظَلْتُمْ.",
+      "before": {
+        "ref": "56:65",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "तुम हैरान रह जाओ",
+            "text": "हैरान"
+          }
+        ]
+      },
+      "after": {
+        "ref": "56:65",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "तुम हैरान रह जाओ",
+            "text": "तुम"
+          },
+          {
+            "anchor": "तुम हैरान रह जाओ",
+            "text": "हैरान"
+          }
+        ]
+      }
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 596,
+      "ref": "56:70",
+      "word": 3,
+      "reason": "جَعَلْنَاهُ includes ना, represented by the displayed shared हम. Add only हम; चाहें stays with نَشَاءُ.",
+      "before": {
+        "ref": "56:70",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "तो उसे खारा",
+            "text": "तो उसे"
+          },
+          {
+            "anchor": "खारा बना दें",
+            "text": "बना दें"
+          }
+        ]
+      },
+      "after": {
+        "ref": "56:70",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "अगर हम चाहें",
+            "text": "हम"
+          },
+          {
+            "anchor": "तो उसे खारा",
+            "text": "तो उसे"
+          },
+          {
+            "anchor": "खारा बना दें",
+            "text": "बना दें"
+          }
+        ]
+      }
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 225,
+      "ref": "56:65",
+      "word": 6,
+      "reason": "The corrected word card includes the verb’s plural subject and the exact shared तुम fragment; retain the existing valid crop-loss note assertion.",
+      "before": {
+        "ref": "56:65",
+        "word": 6,
+        "base": "हैरान होना / अफ़सोस करना",
+        "context": "हैरान",
+        "noteContains": "फसल बरबाद होने"
+      },
+      "after": {
+        "ref": "56:65",
+        "word": 6,
+        "base": "तुम हैरान हो / अफ़सोस करो",
+        "context": "तुम ... हैरान",
+        "noteContains": "फसल बरबाद होने"
+      }
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 265,
+      "ref": "57:19",
+      "word": 8,
+      "reason": "وَالشُّهَدَاءُ includes the prefixed conjunction वाव. Add और to the base meaning, preserving the context and separate-clause interpretation assertion.",
+      "before": {
+        "ref": "57:19",
+        "word": 8,
+        "base": "शहीद",
+        "context": "और शहीद",
+        "noteContains": "अलग वाक्य में लिया गया है"
+      },
+      "after": {
+        "ref": "57:19",
+        "word": 8,
+        "base": "और शहीद",
+        "context": "और शहीद",
+        "noteContains": "अलग वाक्य में लिया गया है"
+      }
+    }
+  ]
+}

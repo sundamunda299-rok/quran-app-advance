@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "reviewer": "reviewer-a",
+  "mutantIsolation": "All regression mutants are copied in-memory values or mocked file reads. The test script does not write source, runtime, fixtures, ledgers or native inputs.",
+  "commands": [
+    {
+      "command": "python tools/validate_easy_hindi.py",
+      "exitCode": 0,
+      "result": {
+        "check": "STRUCTURE_ONLY_NOT_SCHOLARLY_APPROVAL",
+        "ayahs": 6229,
+        "expectedAyahs": 6229,
+        "missingAyahs": 0,
+        "clauses": 9522,
+        "groups": 76933,
+        "pendingClauses": 0,
+        "readyForStructuralRelease": true
+      }
+    },
+    {
+      "command": "python tools/test_easy_hindi_validation.py",
+      "exitCode": 0,
+      "tests": 109,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 22.961,
+      "status": "OK"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/verify.py",
+      "exitCode": 0,
+      "result": {
+        "ayahs": 399,
+        "bodyWords": 2528,
+        "openingWords": 24,
+        "clauses": 534,
+        "bodyHindiTargets": 5687,
+        "sharedHindiSegments": 201,
+        "fixtures": {
+          "literal": 72,
+          "reverse": 95,
+          "note": 96,
+          "clause": 11,
+          "clause-note": 44
+        },
+        "individualReadings": {
+          "a": 196,
+          "b": 203,
+          "root": 399
+        },
+        "changedSourceRows": 122,
+        "protectedSourceFiles": 106,
+        "protectedEarlierSurah51Rows": 30,
+        "protectedArabicAndReferenceInputs": 22,
+        "status": "passed"
+      }
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/test_review_gate.py",
+      "exitCode": 0,
+      "tests": 17,
+      "cleanCandidateControls": 1,
+      "rejectionControls": 16,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 1.356,
+      "status": "OK"
+    }
+  ],
+  "semanticControls": [
+    "The old 52:42 चलना-to-word-2 mapping was reintroduced and all three publication representations regenerated in memory. Publication parity passed and the independent Arabic-to-Hindi oracle rejected it.",
+    "The shared तुम owner for 57:14 word 10 was removed and all three publication representations regenerated in memory. Publication parity passed and the independent Arabic-to-Hindi oracle rejected it.",
+    "Both plain unlinked Hindi and a nonlocal continuation token replacing a local Para 27 owner were rejected.",
+    "Semantic changes and raw-byte-only reformatting of protected 51:30 were separately rejected; an alteration to protected Surah 58 was also rejected.",
+    "Stale 55:33 runtime context and a stale source link hidden by the custom word context were separately rejected.",
+    "Dropped and duplicated reading rows, wrong reviewer final hash and wrong independent root final hash were rejected.",
+    "Canonical Arabic corruption was rejected by the protected input hash, and a same-word-count Arabic identity mutation was rejected by publication parity.",
+    "Changing the independently authored चलना reverse expectation from word 3 to word 2 was rejected by the clean full verifier."
+  ],
+  "readOnlyNativeReview": {
+    "files": [
+      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/verify.py",
+      "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/scope-baseline.json"
+    ],
+    "conclusion": "No actionable regression or weakened inherited assertion found. Existing fixture loaders retain their default filenames. Added tests strengthen Para 27 singleton selection, both Arabic starting states, independent reverse primary identity and complete visible clause notes. Native execution results are reported separately by its owner."
+  },
+  "readOnlyPublicationReview": {
+    "files": [
+      "publication.py",
+      "prior_review.py",
+      "test_publication.py"
+    ],
+    "baselineCommit": "34142914ab2f95f38af8b7becf1dd761d3ae3e87",
+    "baselineTree": "dbc0cbda316712e82eaa99a47599ab878c47e3e7",
+    "independentGitInventoryComparison": {
+      "files": 2560,
+      "identicalPaths": true,
+      "modeMismatches": 0,
+      "gitBlobMismatches": 0,
+      "reconstructedTreeMatchesGit": true
+    },
+    "existingFileTransitions": 28,
+    "legacyTransitions": 8,
+    "legacyCases": 4146,
+    "unchangedPara28Cases": 2299,
+    "nativeBodyComparison": {
+      "baselineBodies": 194,
+      "candidateBodies": 198,
+      "changedPriorBodies": 0
+    },
+    "replayConclusion": "All five immutable Para 24 gates and both builders are checked against the archived workflow for exact arguments/order, reconstructed from the authenticated complete Git tree, and routed to the snapshot. Live publication authentication occurs before replay and in finally after success or child failure. All other live workflow commands remain unchanged.",
+    "limitations": "This is independent code/inventory review. test_publication.py mocks child launches to prove routing and error propagation; actual historical-gate execution is performed and reported by prior_review.py. The expected final native transition-hash refresh is not treated as a review finding.",
+    "actionableFindings": []
+  }
+}

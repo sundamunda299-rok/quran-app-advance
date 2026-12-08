@@ -42,6 +42,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
+      - 'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-17-20-literal-cases.json'
       - 'app/src/main/assets/fatiha-hindi.json'
       - 'data/easy-hindi/**'
@@ -94,6 +95,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
+      - 'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-17-20-literal-cases.json'
       - 'app/src/main/assets/fatiha-hindi.json'
       - 'data/easy-hindi/**'
@@ -253,14 +255,14 @@ jobs:
           # SQLite serialization varies with the host library; validate its newly
           # generated pack and manifest together in the existing core checks below.
           python3 tools/build_easy_hindi.py
-          python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/verify_review.py
-          python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_review_gate.py
-          python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/publication.py
-          python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_publication.py
+          python3 docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/verify.py
+          python3 docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/test_review_gate.py
+          python3 docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/publication.py
+          python3 docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/test_publication.py
           # Authenticate every live accepted-main file, then replay all unchanged
           # prior review gates at their exact accepted snapshot. Global Hindi,
           # core checks and the complete API 35 reader suite use the live app.
-          python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/prior_review.py
+          python3 docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/prior_review.py
           python3 tools/build_content.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py

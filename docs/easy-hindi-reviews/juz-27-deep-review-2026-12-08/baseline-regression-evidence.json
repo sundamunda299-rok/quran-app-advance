@@ -1,0 +1,53 @@
+{
+  "baselineCommit": "34142914ab2f95f38af8b7becf1dd761d3ae3e87",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "newMethods": 4,
+  "expectedSemanticFailures": 4,
+  "setupErrors": 0,
+  "skipped": 0,
+  "readerJavaSha256": "88e3e434dddcd0fd82d79911f363e868f7251e426fe4817844d093091ac2fea9",
+  "fixtureSha256": {
+    "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/reviewer-b-reverse-cases.json": "2f7c676f07b3d0c811256ae4d1852dc9a02e39c66dcde8cb118d837d986511eb",
+    "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/reviewer-a-clause-cases.json": "36fd0e7af31a71884e19ee7b12e2081d9a0b30e97dddf37f7644165affc1fd0c",
+    "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/reviewer-b-clause-cases.json": "af47641313c266e72f03fc0b12835076b09c309006b5799736603065a2502a63",
+    "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/reviewer-b-literal-cases.json": "85678fd96fce19e48d061bfc0f85bdf6eb3392190ed0468633e139c683f79ed6",
+    "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/reviewer-a-clause-note-cases.json": "56b0054a87e33995ebfc0dc8b246c003680b4b18286b72dfdf5015bdaa164039",
+    "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/reviewer-a-note-cases.json": "9870f023e80d964b59025935f1d10bf5578d6b89cd760d8e4d1296ad3e45af42",
+    "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/reviewer-a-literal-cases.json": "1517afba3ed10d0ff4638963bcf4f9b96d47a7a9badb039af5ab9094ee6dde7a",
+    "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/reviewer-b-clause-note-cases.json": "42e9d77d11de7ddf949e22dd5f23b2feb96e1384ca038b2f37ba88f258ac6605",
+    "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/reviewer-b-note-cases.json": "7d8dfa6643fa98fc6323148962600662165f77bcb7b8d4a24eb7d35beebf6884",
+    "docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/reviewer-a-reverse-cases.json": "bf4a30db7edd3578c5ebb4da71b187c664922fe2054774219d5f7bfa272012bf"
+  },
+  "methods": [
+    {
+      "method": "juzTwentySevenRereviewWordMeaningsAtBothWidths",
+      "expectedResult": "semantic assertion failure on old assets",
+      "failureType": "org.junit.ComparisonFailure",
+      "message": "Exact reviewed base meaning Q:51:51:W:1 expected:<और []मत> but was:<और [नहीं या और ]मत>"
+    },
+    {
+      "method": "juzTwentySevenRereviewLiteralTargetsAtBothWidths",
+      "expectedResult": "semantic assertion failure on old assets",
+      "failureType": "java.lang.AssertionError",
+      "message": "Exact independently reviewed Hindi characters Q:51:40:W:3; actual=[फिर उन्हें , फेंक दिया, ] expected:<[64, 65, 3, 4, 36, 5, 37, 6, 38, 40, 41, 42, 43, 44, 45, 57, 58, 59, 60, 62, 63]> but was:<[64, 65, 36, 37, 38, 40, 41, 42, 43, 44, 45, 57, 58, 59, 60, 62, 63]>"
+    },
+    {
+      "method": "juzTwentySevenRereviewClauseNotesAtBothWidths",
+      "expectedResult": "semantic assertion failure on old assets",
+      "failureType": "java.lang.AssertionError",
+      "message": "Visible Para 27 noteContains 51:33: आम अर्थ: ताकि हम भेजें\nलि उद्देश्य बताता है और नुरसिल का मूल अर्थ हम भेजें है। पत्थरों को उन पर भेजने का भाव हिंदी में बरसाएँ है।\nताकि उन पर मिट्टी के पत्थर बरसाएँ।"
+    },
+    {
+      "method": "juzTwentySevenRereviewReverseTargetsAtBothWidths",
+      "expectedResult": "semantic assertion failure on old assets",
+      "failureType": "java.lang.AssertionError",
+      "message": "Explicit reverse Q:52:42:W:3 at 360 expanded=false: expected Q:52:42:W:3, selected Q:52:42:W:2 expected same:<com.aaris.quran.ContentStore$Word@7bbb77fe> was not:<com.aaris.quran.ContentStore$Word@2d365779>"
+    }
+  ],
+  "mavenLogSha256": "f921b539785240796c874484bf704e01185a4ca76ac5aa16cd0f775b9ab44b70",
+  "surefireXmlSha256": "e2577f0e3aad03c31c058470a8ebdf59a4d94655aa38038cbf7fa5c94e55c142",
+  "mavenLogFile": "baseline-regression.log.gz",
+  "mavenLogEncoding": "gzip; mavenLogSha256 authenticates decompressed original console bytes",
+  "mavenLogArchiveSha256": "60413dc25c92295124f61a9d063adc70a9eba3e4843f6390686f84cfc3a458c9"
+}
