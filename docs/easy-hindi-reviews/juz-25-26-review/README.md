@@ -2,7 +2,7 @@
 
 ## Para 26 follow-up
 
-The 1.3.62 review revisits all 195 ayahs from 46:1 through 51:30. The 2,612
+The 1.3.63 review revisits all 195 ayahs from 46:1 through 51:30. The 2,612
 Tanzil words were compared in canonical order with the Quran.com Juz 26 word
 list, allowing orthographic differences such as elongation and vowel marks.
 The Hindi text and word cards were read against the Arabic, with targeted
@@ -24,8 +24,8 @@ The follow-up extends the API 35 traversal to check all Arabic words from a
 clear selection and from another selected word at 360 and 510 px. Hindi
 traversal checks both layouts. Focused cases cover exact Hindi selections,
 reverse taps, contextual meanings and navigation to the three earlier ayahs.
-The original Para 25 publication checks run on its accepted commit, and the
-full reader and data tests run on the current app.
+The original Para 23 and Para 25 publication checks run on their accepted
+commits. The full reader and data tests exercise the combined app.
 
 ## Original joint review
 

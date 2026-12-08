@@ -3847,6 +3847,95 @@ public class ReaderHitTest {
             }
             linked.clearSelection();
         }
+        verifyJuzTwentyThreeClauseConnections();
+    }
+
+    private void verifyJuzTwentyThreeClauseConnections() throws Exception {
+        Path directory = REPO.resolve("docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08");
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        assertTrue(store.available());
+        JSONArray boundaries = new JSONArray(Files.readString(directory.resolve("clause-cases.json")));
+        assertTrue("Independent complete-clause expectations exist", boundaries.length() > 0);
+        for (int i = 0; i < boundaries.length(); i++) {
+            JSONObject oracle = boundaries.getJSONObject(i);
+            String[] ref = oracle.getString("ref").split(":");
+            int surah = Integer.parseInt(ref[0]), number = Integer.parseInt(ref[1]);
+            assertTrue(inTanzilJuzRange(23, 23, surah, number));
+            List<ReadingAlignment.Clause> clauses = store.clauses(surah, number);
+            JSONArray ranges = oracle.getJSONArray("ranges");
+            assertEquals("Complete clause count " + oracle.getString("ref"), ranges.length(), clauses.size());
+            for (int c = 0; c < ranges.length(); c++) {
+                ReadingAlignment.Clause clause = clauses.get(c);
+                assertEquals("Clause start " + oracle.getString("ref"), ranges.getJSONArray(c).getInt(0),
+                        clause.links.get(0).firstWord);
+                assertEquals("Clause end " + oracle.getString("ref"), ranges.getJSONArray(c).getInt(1),
+                        clause.links.get(clause.links.size() - 1).lastWord);
+            }
+        }
+        JSONArray notes = new JSONArray(Files.readString(directory.resolve("clause-note-cases.json")));
+        assertTrue("Independent word plus continuation note expectations exist", notes.length() > 0);
+        Appearance theme = new Appearance();
+        theme.reducedEffects = true;
+        int checks = 0;
+        for (int width : new int[] {360, 510}) {
+            for (int i = 0; i < notes.length(); i++) {
+                JSONObject oracle = notes.getJSONObject(i);
+                String[] ref = oracle.getString("ref").split(":");
+                int surah = Integer.parseInt(ref[0]), number = Integer.parseInt(ref[1]);
+                assertTrue(inTanzilJuzRange(23, 23, surah, number));
+                Ayah ayah = ayah(surah, number);
+                List<ContentStore.Word> words = words(ayah);
+                int position = oracle.getInt("word");
+                ContentStore.Word target = words.stream().filter(w -> w.position == position
+                        && w.id.contains(":W:")).findFirst().orElseThrow();
+                ContentStore.Word seed = words.stream().filter(w -> w != target && w.id.contains(":W:"))
+                        .findFirst().orElseThrow();
+                QuranText arabic = reader(ayah, words, (word, owner) -> fail("Unexpected fallback " + word.id), width);
+                LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words,
+                        store.clauses(surah, number), List.of(), theme, false,
+                        (owner, word, fromArabic, hold) -> owner.select(word, fromArabic, hold),
+                        word -> fail("Unexpected details " + word.words.get(0).id));
+                assertNotNull(linked);
+                TextView hindi = (TextView) privateField(linked, "translation");
+                for (boolean expanded : new boolean[] {false, true}) {
+                    linked.clearSelection();
+                    if (expanded) linked.select(seed, true, false);
+                    Layout layout = arabic.getLayout();
+                    int first = start(ayah, target), line = layout.getLineForOffset(first);
+                    RectF bounds = new RectF();
+                    assertTrue(new RoundedTextHighlight(context).boundsForLine(layout, first,
+                            Math.min(end(ayah, target), layout.getLineVisibleEnd(line)), line, bounds));
+                    assertTrue(tap(arabic, line, bounds.centerX()));
+                    assertSame(target, privateField(linked, "selectedWord"));
+                    assertJuzTwentyThreeNotes(linked, oracle);
+                    checks++;
+                    for (boolean hold : new boolean[] {false, true}) {
+                        linked.clearSelection();
+                        if (expanded) linked.select(seed, true, false);
+                        touchHindiFragment(hindi, oracle.getString("anchor"), oracle.getString("text"), hold, width);
+                        assertSame("Hindi note belongs to the exact primary word", target, privateField(linked, "selectedWord"));
+                        assertEquals(hold, privateField(linked, "pinned"));
+                        assertJuzTwentyThreeNotes(linked, oracle);
+                        checks++;
+                    }
+                }
+                linked.clearSelection();
+            }
+        }
+        System.out.printf("Para 23: %d independent clause boundaries; %d visible word/clause-note native checks at both widths and layouts%n",
+                boundaries.length(), checks);
+    }
+
+    private static void assertJuzTwentyThreeNotes(LinkedAyahTranslation linked, JSONObject oracle) throws Exception {
+        TextView note = (TextView) privateField(linked, "note");
+        assertEquals(TextView.VISIBLE, note.getVisibility());
+        String visible = note.getText().toString();
+        for (String key : new String[] {"wordNoteContains", "noteContains"}) {
+            String expected = oracle.getString(key);
+            assertTrue("Visible " + key + " " + oracle.getString("ref") + ": " + visible, visible.contains(expected));
+            assertEquals("No duplicate note " + oracle.getString("ref"), visible.indexOf(expected), visible.lastIndexOf(expected));
+        }
     }
 
     @Test public void productionTapsForEveryJuzTwentyFourWord() throws Exception {
@@ -4315,6 +4404,7 @@ public class ReaderHitTest {
 
     @Test public void juzTwentyThreeAndFourReviewedLiteralTargetsStayExactAtBothWidths() throws Exception {
         verifyReviewedLiteralTargets("juz-23-24-review", 23, 24);
+        verifyReviewedLiteralTargets("juz-23-deep-review-2026-12-08", 23, 23);
     }
 
     @Test public void juzTwentyFiveAndSixReviewedLiteralTargetsStayExactAtBothWidths() throws Exception {
@@ -4363,6 +4453,7 @@ public class ReaderHitTest {
 
     @Test public void juzTwentyThreeAndFourIndependentHindiReverseTargetsAtBothWidths() throws Exception {
         verifyReviewedReverseTargets("juz-23-24-review", 23, 24);
+        verifyReviewedReverseTargets("juz-23-deep-review-2026-12-08", 23, 23);
     }
 
     @Test public void juzTwentyFiveAndSixIndependentHindiReverseTargetsAtBothWidths() throws Exception {
@@ -4426,6 +4517,7 @@ public class ReaderHitTest {
 
     @Test public void juzTwentyThreeAndFourReviewedWordMeaningsAreVisibleAtBothWidths() throws Exception {
         verifyReviewedWordMeanings("juz-23-24-review", 23, 24);
+        verifyReviewedWordMeanings("juz-23-deep-review-2026-12-08", 23, 23);
     }
 
     @Test public void juzTwentyFiveAndSixReviewedWordMeaningsAreVisibleAtBothWidths() throws Exception {
