@@ -21,6 +21,7 @@ from retained_identity import (ARCHIVE_SHA256, BASELINE, CONTENT_FILES, METADATA
                                baseline_inputs, require, rows_by_ref, sha,
                                verified_baseline_inputs)
 from validate_easy_hindi import canonical_words, check_runtime_pack
+from concurrent_upstream import verified_publication
 
 REFS = [f'12:{n}' for n in range(53, 112)] + [f'13:{n}' for n in range(1, 44)] + [f'14:{n}' for n in range(1, 53)]
 
@@ -273,8 +274,13 @@ def main():
     identity, scope = read_json('baseline-identity.json'), read_json('scope.json')
     require(identity['baseCommit'] == BASELINE and identity['baselineArchiveSha256'] == ARCHIVE_SHA256,
             'Baseline identity and archive')
+    concurrent = verified_publication(ROOT)['content']
     for path, expected in identity['fileSha256'].items():
         if path not in CONTENT_FILES and path not in METADATA_FILES:
+            if path in concurrent:
+                require(expected == concurrent[path]['beforeSha256'],
+                        'Exact concurrent Para 15 predecessor: ' + path)
+                expected = concurrent[path]['afterSha256']
             require(sha((ROOT / path).read_bytes()) == expected, 'Preserved content changed: ' + path)
     for path, expected in scope['finalFileSha256'].items():
         require(sha((ROOT / path).read_bytes()) == expected, 'Final reviewed input changed: ' + path)

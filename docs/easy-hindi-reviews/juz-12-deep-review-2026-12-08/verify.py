@@ -19,7 +19,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / 'tools'))
 from retained_identity import (ARCHIVE_SHA256, BASELINE, CONTENT_FILES,
-                               baseline_inputs, require, rows_by_ref, sha,
+                               baseline_inputs, published_digest, require, rows_by_ref, sha,
                                verified_baseline_inputs)
 from validate_easy_hindi import canonical_words, check_runtime_pack
 
@@ -234,15 +234,19 @@ def main():
     def historical_input(path):
         return retained_inputs.get(path, (ROOT / path).read_bytes())
 
+    def expected_file(path, expected):
+        # Historical bytes keep their original pins; only live Para 15 inputs advance.
+        return expected if path in retained_inputs else published_digest(path, expected)
+
     identity = json.loads((HERE / 'baseline-identity.json').read_text())
     require(identity['baseCommit'] == BASELINE and identity['baselineArchiveSha256'] == ARCHIVE_SHA256,
             'Baseline identity mismatch')
     for path, expected in identity['fileSha256'].items():
         if path not in CONTENT_FILES and not path.endswith('/easy-hindi/manifest.json'):
-            require(sha(historical_input(path)) == expected, 'Preserved content changed: ' + path)
+            require(sha(historical_input(path)) == expected_file(path, expected), 'Preserved content changed: ' + path)
     scope = json.loads((HERE / 'scope.json').read_text())
     for path, expected in scope['finalFileSha256'].items():
-        require(sha(historical_input(path)) == expected, 'Final reviewed input changed: ' + path)
+        require(sha(historical_input(path)) == expected_file(path, expected), 'Final reviewed input changed: ' + path)
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
     require(len(methods) == len(set(methods)) and set(identity['baselineNativeMethods']).issubset(methods),

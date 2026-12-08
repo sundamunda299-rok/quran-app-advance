@@ -8,6 +8,7 @@ checks all published Para 13 rows, reading receipts and semantic expectations.
 """
 import gzip
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 
@@ -97,5 +98,20 @@ def verified_baseline_inputs(repo):
     require(transition['baseCommit'] == BASELINE
             and transition['baselineArchiveSha256'] == ARCHIVE_SHA256
             and set(transition['files']) == set(FILES), 'Exact Para 13 ancestry and paths')
+    # Compose the concurrent main publication through a separate exact receipt;
+    # the original Para 13 archive and transition remain immutable.
+    helper_path = repo / DIRECTORY / 'concurrent_upstream.py'
+    spec = importlib.util.spec_from_file_location('para13_concurrent_upstream', helper_path)
+    helper = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(helper)
+    integration = helper.verified_publication(repo)['integration']
+    effective = {}
+    for path in FILES:
+        receipt = dict(transition['files'][path])
+        if path in integration:
+            require(receipt['afterSha256'] == integration[path]['beforeSha256'],
+                    'Exact original Para 13 predecessor: ' + path)
+            receipt['afterSha256'] = integration[path]['afterSha256']
+        effective[path] = receipt
     return {path: validate_current_file(path, originals[path], (repo / path).read_bytes(),
-                                       transition['files'][path]) for path in FILES}
+                                       effective[path]) for path in FILES}

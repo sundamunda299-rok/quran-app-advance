@@ -446,7 +446,8 @@ public class ReaderHitTest {
                 o(16,61,20,p("वे उसे"),p("टाल सकते हैं")),
                 o(16,61,23,p("वे उसे"),p("पहले ला सकते हैं")),
                 o(16,76,12,p("बोझ है")),
-                o(17,28,8,p("इंतज़ार में")),
+                o(17,28,4,p("क्योंकि तुम"),p("की तलाश में हो")),
+                o(17,28,8,p("जिसकी तुम्हें उम्मीद है")),
                 o(18,12,6,p("ज़्यादा ठीक बता सकता है")),
                 o(18,12,9,p("कितनी देर")),
                 o(19,6,8,p("ऐसा"),p("कि तू उससे राज़ी हो")),
@@ -2447,7 +2448,7 @@ public class ReaderHitTest {
 
     @Test public void productionTapsForEveryJuzFifteenAndSixteenWord() throws Exception {
         for (int width : new int[] {360, 510}) {
-            verifyTraversal(17, 1, 18, 74, 185, 2684, 8, width);
+            verifyTraversal(17, 1, 18, 74, 185, 2684, 8, width, true);
             verifyTraversal(18, 75, 20, 135, 269, 2747, 8, width);
         }
     }
@@ -2464,6 +2465,51 @@ public class ReaderHitTest {
                 o(19, 29, 8, p("पालने में", "में")), o(19, 29, 9, p("पालने")),
                 o(20, 54, 5, p("इसमें", "में")), o(20, 54, 6, p("इसमें", "इस")),
                 o(20, 94, 2, p("मेरी माँ के बेटे"))));
+        paraFifteenReviewedFragmentsAtBothWidths();
+        paraFifteenRepeatedVerbOpensThePreviousAyah();
+    }
+
+    private void paraFifteenReviewedFragmentsAtBothWidths() throws Exception {
+        List<PhraseOracle> cases = List.of(
+                o(17, 19, 10, p("होगी")), o(17, 19, 12, p("क़द्र")),
+                o(17, 36, 6, p("जिस बात की", "की")),
+                o(17, 47, 15, p("तुम तो बस", "तो")), o(17, 47, 17, p("तुम तो बस", "बस")),
+                o(17, 51, 23, p("हो सकता है कि", "कि")),
+                o(17, 53, 5, p("वही")), o(17, 53, 6, p("सबसे अच्छी हो")),
+                o(18, 18, 6, p("दाईं तरफ़", "तरफ़")),
+                o(18, 24, 15, p("इससे भी", "से")), o(18, 24, 16, p("इससे भी", "इस")),
+                o(18, 50, 13, p("हुक्म से", "से")),
+                o(18, 62, 5, p("हमें हमारा", "हमें"), p("लाओ")),
+                o(18, 66, 6, p("इस शर्त पर")), o(18, 66, 7, p("कि")));
+        for (int width : new int[] {360, 510}) verifyLiteralPhrases(cases, width);
+        verifyParaThreeFourReverseCase(17, 36, 6, "जिस बात की", "की");
+        verifyParaThreeFourReverseCase(18, 24, 15, "इससे भी", "से");
+        verifyParaThreeFourReverseCase(18, 50, 13, "हुक्म से", "से");
+    }
+
+    private void paraFifteenRepeatedVerbOpensThePreviousAyah() throws Exception {
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        Ayah ayah = ayah(17, 51);
+        List<ContentStore.Word> words = words(ayah);
+        for (int width : new int[] {360, 510}) {
+            QuranText arabic = reader(ayah, words, (w, owner) -> fail("Unexpected fallback"), width);
+            LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words,
+                    store.clauses(17, 51), List.of(), new Appearance(), false,
+                    (owner, w, ar, held) -> owner.select(w, ar, held), details -> fail("Unexpected details"));
+            List<String> opened = new ArrayList<>();
+            linked.setContinuationListener(opened::add);
+            TextView translation = (TextView) privateField(linked, "translation");
+            for (boolean expanded : new boolean[] {false, true}) {
+                for (String fragment : List.of("बन", "जाओ")) {
+                    linked.clearSelection();
+                    if (expanded) linked.select(words.get(0), true, false);
+                    opened.clear();
+                    touchHindiFragment(translation, "चीज़ बन जाओ", fragment, false, width);
+                    assertEquals(List.of("Q:17:50:W:2"), opened);
+                }
+            }
+        }
     }
 
     @Test public void productionTapsForEveryJuzSeventeenWord() throws Exception {

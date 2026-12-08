@@ -140,7 +140,11 @@ def main():
         # The exact Para 11 transition authenticates combined metadata before
         # returning original bytes for this historical whole-file check. Both
         # upstream follow-up chains are still checked against their predecessors.
-        return original if path in retained_inputs else expected
+        if path in retained_inputs:
+            return original
+        if path in para12_inputs or path in para13_inputs:
+            return expected
+        return successor.published_digest(path, expected)
 
     for path, digest in scope['finalFileSha256'].items():
         require(sha(historical_input(path)) == expected_file(path, digest), f'Changed reviewed input: {path}')

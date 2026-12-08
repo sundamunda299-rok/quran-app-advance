@@ -144,9 +144,10 @@ the specific before/after expectations and final reading receipts.
 ## Scope preservation and reproducibility
 
 The base commit is `23160b24a604aee734f07bf6cd612562a80125a8`.
-Canonical Arabic, the archived translations and every content row outside
-Para 13 remain unchanged, including **Yusuf 12:1–52**. The baseline records
-437 preserved content-file identities and all 161 original native method names.
+Canonical Arabic and the archived translations remain unchanged. This review
+changes only Para 13 rows, preserving **Yusuf 12:1–52**. The baseline records
+437 content-file identities and all 161 original native method names. A concurrent
+Para 15 publication is preserved explicitly as described below.
 
 Historical reviews pin whole Surah files and metadata that also contain this
 para. The successor adapter first authenticates the exact **18-file publication
@@ -169,6 +170,7 @@ Reproduce the current publication check with:
 python3 tools/build_content.py
 python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py
 python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_review_gate.py
+python3 docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py
 ```
 
 The [offline-content workflow](../../../.github/workflows/verify-offline-content.yml)
@@ -178,9 +180,37 @@ Both CI jobs must pass on the final PR head before merge. The native runner
 discovers all 165 methods and rejects missing, additional, duplicated, skipped,
 failed or errored tests and changing input identities.
 
+## Concurrent Para 15 integration
+
+While PR150 was being verified, PR149 merged Para 15 into `main` at
+`df9bf2f7464056d071d3d8cd7e30392a1a50b47b`. Its six source/export/runtime
+files for Surahs 17 and 18 are preserved **byte for byte**. They change 18
+Surah 17 rows and 16 Surah 18 rows relative to the common base, all inside
+Para 15; Surah 18:75–110 and runtime envelopes remain unchanged. All nine
+reviewed Para 13 source/export/runtime files remain byte-identical to the
+accepted first publication `30766ca4471fefc100c2faa9134a4fea65959f43`.
+
+The original [publication transition](publication-transition.json) remains
+unchanged. A separate [integration receipt](integration-publication.json)
+authenticates ten explicitly named merged metadata and verification inputs,
+using the exact original Para 13 predecessor and, for the seven shared inputs,
+the exact incoming Para 15 identity. The authenticated archives preserve the
+first Para 13 publication metadata and the actual concurrent upstream bytes.
+The original Para 15 transition module is also preserved exactly.
+
+Historical byte replay and expected hashes stay aligned: replayed inputs keep
+their original hashes, while the six live Para 15 content files advance only
+from their recorded predecessor to the recorded successor. The current Para 13
+semantic checks still read the actual published data and all final reading
+receipts. The integration tests reject unrecorded bytes, wrong predecessors,
+changed original receipts and edits outside Para 15. Both parents' native
+assertions remain, including the Para 15 exact Hindi traversal and 17:51 →
+17:50 implied-verb continuation. The combined inventory is still **165 methods**.
+
 ## Executed verification
 
-The final local runs completed successfully with unchanged reviewed inputs:
+The following local runs verify the first Para 13 publication before the
+concurrent Para 15 integration. Their original reports remain unchanged:
 
 | Verification | Actual result |
 | --- | --- |
@@ -214,6 +244,31 @@ The full **165-method** result is supplied by the final PR head’s `reader-taps
 Actions job; the separate `verify` job repeats all data checks, lint and builds.
 Both exact-head jobs are required to pass before merge. Their immutable run
 links and outcomes are recorded in the pull request.
+
+### Combined publication verification
+
+After preserving the concurrent Para 15 changes, a fresh local run passed
+**11 native methods**, with **0 failures, 0 errors and 0 skips**, exact method
+coverage and **235 unchanged input identities**. It covered the complete
+Para 13 and Para 15 Arabic/Hindi traversals at both widths and layouts, related
+Para 14/16 regressions and the Para 15 cross-ayah continuation gesture.
+
+The combined data run passed **22/22 commands** and **219 unittest cases**,
+with all **58 pinned inputs unchanged**. This includes all 18 Para 13
+semantic/publication adversarial controls and the 15 additional integration
+controls. The 163 host core checks and retained full-content/Hadith checks also
+passed. Fresh debug/release APKs and release AAB passed, and their manifests and
+all five affected Surahs (12, 13, 14, 17 and 18) matched the reviewed assets
+byte for byte. Lint remained at zero errors and the original 45 app warnings.
+
+[Combined verification summary](tests/integration-verification-summary.json)
+links the recorded identities; detailed reports are in the `integration-*`
+subdirectories. [Independent integration gate review](tests/integration-gate-review.json)
+found no blocking defect. The earlier full CI's **165/165 pass** is recorded
+separately in [pre-integration-ci.json](tests/pre-integration-ci.json); its
+checkout tree equals the first publication. The combined commit must pass a
+fresh full native and offline/build CI run before merge, with the exact run
+and commit identities recorded in PR150.
 
 The native checks use **Robolectric Android API 35 with native graphics** at
 **360 and 510 px**. This is an Android framework simulation, not an AVD boot or

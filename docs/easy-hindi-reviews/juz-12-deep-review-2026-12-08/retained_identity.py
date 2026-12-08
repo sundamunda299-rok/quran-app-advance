@@ -12,6 +12,10 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
+from para15_publication import published_digest
 
 DIRECTORY = Path('docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08')
 BASELINE = 'bac85b8da8e24c829ba4aab88cf76fbda8e28f60'
