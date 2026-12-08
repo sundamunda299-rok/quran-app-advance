@@ -86,13 +86,16 @@ def read_rows(path):
     raise InvalidContent(f'{path}: missing ayah array')
 
 def check_continuation(target, ref, canonical, fragment, where):
-    match = re.fullmatch(r'Q:(\d+):(\d+):W:([1-9]\d*)', target) if isinstance(target, str) else None
+    match = re.fullmatch(r'Q:([1-9][0-9]*):([1-9][0-9]*):W:([1-9][0-9]*)', target) if isinstance(target, str) else None
     require(match is not None, where, 'invalid continuation word ID')
+    require(isinstance(ref, str) and ref in canonical, where, 'continuation has unknown current Quran coordinate')
     surah, ayah, word = map(int, match.groups())
-    previous = f'{surah}:{ayah}'
-    require(ref == f'{surah}:{ayah + 1}' and previous in canonical and
-            word <= len(canonical[previous]) and any(ch.isalpha() for ch in fragment),
-            where, 'continuation must identify a word in the previous ayah')
+    current_surah, current_ayah = map(int, ref.split(':'))
+    earlier = f'{surah}:{ayah}'
+    require(surah == current_surah and ayah < current_ayah and earlier in canonical and
+            word <= len(canonical[earlier]) and isinstance(fragment, str) and
+            any(ch.isalpha() for ch in fragment), where,
+            'continuation must identify an existing word in an earlier ayah of the same surah')
 
 
 def check_compact(clause, start, end, where, ref=None, canonical=None):

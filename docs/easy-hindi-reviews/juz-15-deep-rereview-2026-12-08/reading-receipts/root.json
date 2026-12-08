@@ -1,0 +1,1815 @@
+{
+  "reviewer": "root-complete-word-reread",
+  "date": "2026-12-08",
+  "baseCommit": "0fbb5720d13e34e6971e7b9830facc9f908377b1",
+  "method": "Actual complete visual/textual reading of every baseline Arabic word, Hindi sentence, base/context/teacher-note card and ownership; source clause/editorial notes and changed source rows reread; no automated semantic reading.",
+  "coverage": {
+    "ayahs": 185,
+    "bodyWords": 2684,
+    "openingWordOccurrences": 8,
+    "changedRowsReread": 99,
+    "unchangedBaselineRows": 86
+  },
+  "baselineInputSha256": {
+    "source-vault/easy-hindi/surah-017.json": "47c726aa260ab7f531d5778ddef8dd6f4d601b923328db03d20dec1005111aa1",
+    "data/easy-hindi/017.json": "7753dd2c59912df73c2472002aa51aac6ca4c73b45d4c02438d3297713b7cb4d",
+    "source-vault/easy-hindi/surah-018.json": "1ef69b5e2ba30713d6c69eb01c33b7d3d5aae7a6d276ebbb437dc0aa97b85041",
+    "data/easy-hindi/018.json": "71c3f65fe340e645ae68786b681e2cd41b6a8eb06b6f838f5c845e34d71b745a"
+  },
+  "finalSourceSha256": {
+    "source-vault/easy-hindi/surah-017.json": "206d172276ad6afde5b11776fe3563b7614e267ecfcb092a8c86646ea5e27344",
+    "source-vault/easy-hindi/surah-018.json": "e67fb8675911830692704e0c466809d8642b506276a21f68bb6332e48b2f6aa3"
+  },
+  "openingReading": {
+    "refs": [
+      "17:1:B:1–4",
+      "18:1:B:1–4"
+    ],
+    "arabic": [
+      "بِسْمِ",
+      "ٱللَّهِ",
+      "ٱلرَّحْمَٰنِ",
+      "ٱلرَّحِيمِ"
+    ],
+    "hindi": "अल्लाह के नाम से, जो बहुत मेहरबान, बेहद रहम करने वाला है।",
+    "observation": "Both openings reuse the four reviewed Fatiha meanings; jo/hai are justified shared predicate words with distinct primary reverse owners. Bismillah occurrences remain outside the2,684 body word count."
+  },
+  "truncationRechecks": [
+    "17:5–6",
+    "17:42–46",
+    "17:67",
+    "17:89",
+    "18:18–19",
+    "18:39–46",
+    "18:57",
+    "all truncated source clause/editorial notes reread in bounded blocks"
+  ],
+  "scopeOfFinalReread": "All99 changed source rows and46delivery-gloss replacements reread. The86unchanged source rows retain their actual complete baseline reading identities. This does not claim a second complete post-build semantic rereading of all185generated rows.",
+  "humanScholarReviewPerformed": false,
+  "rows": [
+    {
+      "ref": "17:1",
+      "bodyWordCount": 21,
+      "baselineSourceRowSha256": "2c250b59f73c74bc53ad08e6e07b73514c8fe1f451d1a9338e166915cbc4c3ed",
+      "baselineExpandedRowSha256": "8d7c89a12aa527c2c3173e69774e6196be1e938775ba0cbe52e56ead81423712",
+      "finalSourceRowSha256": "a19b895aff0f0f2151bd9eab3a583c2dcbfe2120f78dc92146fe3eba6704da01",
+      "baselineObservation": "रात का सफ़र, दोनों मस्जिदों का संबंध और निशानियाँ दिखाने का उद्देश्य पढ़ा; असरा और सर्वनामों के मूल अर्थ अधिक साफ़ किए।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: रात का सफ़र, दोनों मस्जिदों का संबंध और निशानियाँ दिखाने का उद्देश्य पढ़ा; असरा और सर्वनामों के मूल अर्थ अधिक साफ़ किए।"
+    },
+    {
+      "ref": "17:2",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "dfd0270d890cb74ca954a118a1c223ba3c5de4742957515365c936e97d6e7f9f",
+      "baselineExpandedRowSha256": "6165f2004a6c1fe9b13ea196484b4bcd20a50cbeff349e480026518362db6f75",
+      "finalSourceRowSha256": "c2fe3060b23cabb06f80843a28e4af885b09404cd9885926279f8cc4be460c94",
+      "baselineObservation": "मूसा को किताब और बनी इस्राईल को हिदायत; मिन-दूनी में सिवा का संबंध और मेरे का सर्वनाम अलग पहचाना।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: मूसा को किताब और बनी इस्राईल को हिदायत; मिन-दूनी में सिवा का संबंध और मेरे का सर्वनाम अलग पहचाना।"
+    },
+    {
+      "ref": "17:3",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "abe95e210398ef9b9fd4f3c9295b061a7f092aaa208b4225ae24871cfff98b90",
+      "baselineExpandedRowSha256": "03fc5c9c3436351552681b557125f9cd3fdf0fb36e3aab0c4dccd14c69c6cdde",
+      "finalSourceRowSha256": "abe95e210398ef9b9fd4f3c9295b061a7f092aaa208b4225ae24871cfff98b90",
+      "baselineObservation": "नूह के साथ सवार किए गए लोगों की औलाद को संबोधन और नूह का शुक्रगुज़ार होना सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:4",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "45b784a2a7e27e735fbd1665c8080ef5219a635a46f2070b1fd2ea51b3087748",
+      "baselineExpandedRowSha256": "bef2785ee122c8d51e4e34feb41800b48501258be975140d43a87af2db45a2ad",
+      "finalSourceRowSha256": "45b784a2a7e27e735fbd1665c8080ef5219a635a46f2070b1fd2ea51b3087748",
+      "baselineObservation": "किताब में दो बार बिगाड़ और बड़ी अकड़ का कथन; दो बार का अर्थ और भविष्य का संबंध सुरक्षित है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:5",
+      "bodyWordCount": 17,
+      "baselineSourceRowSha256": "d9a51472d30cbed3bbd4dac83b5a4f114b5778468220d122090781adc4078a09",
+      "baselineExpandedRowSha256": "3ff952af20b0484015c4b8aeba7d9d9e264e9aaf3d01e709e3a995ad68a6a463",
+      "finalSourceRowSha256": "d9a51472d30cbed3bbd4dac83b5a4f114b5778468220d122090781adc4078a09",
+      "baselineObservation": "पहले वादे पर भेजे बंदे और घरों के बीच घुसना पढ़ा; इस पहले भेजने को17:7 के दूसरे प्रसंग का मालिक नहीं बनाया।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:6",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "72b2fbb57f6da9a1ef013d85edc2d98bfc168a39eb27f2b61646cfe90df94675",
+      "baselineExpandedRowSha256": "a1c3193c3e8fbd47eee59d663c8128dc3014be862f4aaaf1e930aaa8856cb761",
+      "finalSourceRowSha256": "9e7d58c9e29d63a390aca46aff97da39620f5c1529856dbe0bb14712557be7ed",
+      "baselineObservation": "दोबारा बढ़त लौटाने की बात मूल में एक है; दोहराव हटाया और लौटाना, तुम्हारे लिए, बढ़त के हिस्से अलग किए।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: दोबारा बढ़त लौटाने की बात मूल में एक है; दोहराव हटाया और लौटाना, तुम्हारे लिए, बढ़त के हिस्से अलग किए।"
+    },
+    {
+      "ref": "17:7",
+      "bodyWordCount": 23,
+      "baselineSourceRowSha256": "70db5c4a8493cdf8aaeb19b4d410813f5287fa4e165e79c298e2eb660c593771",
+      "baselineExpandedRowSha256": "3ee7b8958747c2052c40c1c229791216d3858306e665f483b6732a2886ff042c",
+      "finalSourceRowSha256": "5e306aaf8b589d8fae6478e0d2bd09cc9181a89ef930b0602f5bb3e9d55b3630",
+      "baselineObservation": "भलाई/बुराई अपने लिए और दूसरे वादे का परिणाम; हमने उन्हें भेजा अलग निहित क्रिया है, लियसूऊ का अर्थ नहीं।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: भलाई/बुराई अपने लिए और दूसरे वादे का परिणाम; हमने उन्हें भेजा अलग निहित क्रिया है, लियसूऊ का अर्थ नहीं। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 12; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:8",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "db48305e87770c1e15c46e91f5ce26f0372c1bddf8fc2f0d6aa5f4886918124d",
+      "baselineExpandedRowSha256": "b1a3c6b38b5b12ba03ac19cff6fcb94e2a22ab1092573ef58ac22fedab29f751",
+      "finalSourceRowSha256": "8afeb14c9295485c9edec0cbd28890a18cebeb251641d420249443eec9256cc7",
+      "baselineObservation": "रहमत की आशा और फिर बुराई पर लौटने की शर्त पढ़ी; लौटने के संदर्भात्मक अर्थों की पुरानी टिप्पणी सुधारी।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: रहमत की आशा और फिर बुराई पर लौटने की शर्त पढ़ी; लौटने के संदर्भात्मक अर्थों की पुरानी टिप्पणी सुधारी।"
+    },
+    {
+      "ref": "17:9",
+      "bodyWordCount": 16,
+      "baselineSourceRowSha256": "f6a825e71c0f6a7e32c994ea4f57927911e76f98556af349a8d943e0f796bb4a",
+      "baselineExpandedRowSha256": "33e6a3d97da46f4368633182540cfa1324f012803ee57aee34cd7cc0bb7e739f",
+      "finalSourceRowSha256": "f6a825e71c0f6a7e32c994ea4f57927911e76f98556af349a8d943e0f796bb4a",
+      "baselineObservation": "सबसे सीधी राह और नेक ईमान वालों की ख़ुशख़बरी; अगली आयत इसी खबर देने की बात आगे बढ़ाती है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:10",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "4f6a3fd0152b4d53f90a7d9f089966c8cceabd30665ccfda6d813806b96a87b4",
+      "baselineExpandedRowSha256": "d73f2a65cfd738811c76947c37dab5cb8d762b69d46544a5e07609b910b56071",
+      "finalSourceRowSha256": "3909d63af408aa1e102e9c0056ed7a32944dc6204e8327743f651ebd9c299e8c",
+      "baselineObservation": "आख़िरत न मानने वालों की सज़ा; यह भी बताता है को17:9 की खबर देने वाली क्रिया से जोड़ा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: आख़िरत न मानने वालों की सज़ा; यह भी बताता है को17:9 की खबर देने वाली क्रिया से जोड़ा।"
+    },
+    {
+      "ref": "17:11",
+      "bodyWordCount": 8,
+      "baselineSourceRowSha256": "a588e0ac731e4d6da541e23d605fa0b1f02a4895271fb03ab095de111ba04dda",
+      "baselineExpandedRowSha256": "a4471ab60ccf4a6a3be2c93a3ac4dd3e71d6a9d1121c8a95249ff1248af920ae",
+      "finalSourceRowSha256": "a588e0ac731e4d6da541e23d605fa0b1f02a4895271fb03ab095de111ba04dda",
+      "baselineObservation": "इंसान का बुराई भी माँग बैठना और जल्दबाज़ी; मुख्य हिंदी तथा हर क्रिया का जोड़ उचित है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:12",
+      "bodyWordCount": 23,
+      "baselineSourceRowSha256": "45f4f05881c9195e6611048e80532c336d9ab7d11242717b353e79c9de72a7db",
+      "baselineExpandedRowSha256": "d2726cf6cd9942938d1d5e600ed62167a1183a10ec98eb6e75b31703c9db7c61",
+      "finalSourceRowSha256": "bd9a9ea1e0e3ab39b21259ab1f2ca39a47efa613a8373d45c0dec2a55e4de21a",
+      "baselineObservation": "रात-दिन की निशानियाँ, रोज़ी और हिसाब; मिटाने का मूल अर्थ और फ़ज़्ल से रोज़ी का संदर्भ अलग समझाया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: रात-दिन की निशानियाँ, रोज़ी और हिसाब; मिटाने का मूल अर्थ और फ़ज़्ल से रोज़ी का संदर्भ अलग समझाया।"
+    },
+    {
+      "ref": "17:13",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "8b2d74c0ec56e6b86eaf7408329aa4ae42cdd9c25aac305e395b86732a07d694",
+      "baselineExpandedRowSha256": "e469dc4d4501109e622901c677a55ddbc470444e1ca3c3c31d0eacad081a90ba",
+      "finalSourceRowSha256": "93823b140fc5cc6412656b9191f03a69db010631d0692a1ba628aff3fbd7ccd3",
+      "baselineObservation": "ताइरहु का पक्षी वाला मूल और कर्मों के अंजाम का मुहावरा, गर्दन में बँधना तथा खुली किताब पढ़ी।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: ताइरहु का पक्षी वाला मूल और कर्मों के अंजाम का मुहावरा, गर्दन में बँधना तथा खुली किताब पढ़ी। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 4; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:14",
+      "bodyWordCount": 7,
+      "baselineSourceRowSha256": "1a81fe3dd2f2995ed15871d9ffadbea1e4745c37bbc0200fc59c48e144f53a22",
+      "baselineExpandedRowSha256": "f22348d1501d8b7bd0aed3bd31b69b14969e04e103da26be4f7f359d48b57881",
+      "finalSourceRowSha256": "1a81fe3dd2f2995ed15871d9ffadbea1e4745c37bbc0200fc59c48e144f53a22",
+      "baselineObservation": "अपनी किताब पढ़ने और ख़ुद हिसाब के लिए काफ़ी होने का संबोधन सही जुड़ा है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:15",
+      "bodyWordCount": 21,
+      "baselineSourceRowSha256": "5d004f572b1da894f712c683af57d1b1e232d7e02b0bf5b31a2a7a7896f36aca",
+      "baselineExpandedRowSha256": "6131ab39748ee73d34949b662becdfb317b48327bb447d9ea2b95e14c504ee7e",
+      "finalSourceRowSha256": "5d004f572b1da894f712c683af57d1b1e232d7e02b0bf5b31a2a7a7896f36aca",
+      "baselineObservation": "हिदायत/भटकाव अपना, दूसरे का बोझ नहीं, रसूल से पहले सज़ा नहीं; चारों बातों का नकार सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:16",
+      "bodyWordCount": 14,
+      "baselineSourceRowSha256": "040ea65fa427b09627983a83a5ef467c123e18c0b8f6804d08e26c7f00f4c5fd",
+      "baselineExpandedRowSha256": "7e2d100d3663348e92c2c41321ef99adce57fffeffb11081bedb5561c20fd3e0",
+      "finalSourceRowSha256": "040ea65fa427b09627983a83a5ef467c123e18c0b8f6804d08e26c7f00f4c5fd",
+      "baselineObservation": "हुक्म के बाद अमीरों की नाफ़रमानी और तबाही; हुक्म को बुराई करने का आदेश नहीं बनाया गया है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:17",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "33bd370a2fbb48bf675924171ef1f3db444d23eb74255f7b53d1bd02738e7226",
+      "baselineExpandedRowSha256": "f9b952ce1a5fc1b222085ec0c35c0551ae7204b597919b22652be2c10c748ca7",
+      "finalSourceRowSha256": "33bd370a2fbb48bf675924171ef1f3db444d23eb74255f7b53d1bd02738e7226",
+      "baselineObservation": "नूह के बाद पीढ़ियों का नाश और रब का जानना/देखना पढ़ा; दोनों विशेषताएँ ठीक हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:18",
+      "bodyWordCount": 18,
+      "baselineSourceRowSha256": "b4d1b342f0aa217f001ece5abeaaa4a9a6a92e79cb14bed5599229b31e95894a",
+      "baselineExpandedRowSha256": "2004f783f7ae333b7aa772b75611fe61adba4b23334b160618d4194416c17839",
+      "finalSourceRowSha256": "dba5e1c0ce08f5d29634fdd84cdd4731207383cac21a04b5af98f962e7be9e7e",
+      "baselineObservation": "जल्दी मिलने वाली दुनिया की चाह, सीमित देन और जहन्नम; निंदित तथा धुत्कारे हुए की व्यक्तिगत दशा सुधारी।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: जल्दी मिलने वाली दुनिया की चाह, सीमित देन और जहन्नम; निंदित तथा धुत्कारे हुए की व्यक्तिगत दशा सुधारी। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 17; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:19",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "3b8b0abc9455c2c0ce1a78efe6f6147a858b219fe20da831408ccd5527c2770e",
+      "baselineExpandedRowSha256": "1aaabdeaa6a85bb4b796535f0c978f599e45d1ae869e62e792069b98b2de0cb2",
+      "finalSourceRowSha256": "8b0cba56d189b2ce2d3c5a98ae7d7293e6605ea5e5a1af248cf7b1181447498a",
+      "baselineObservation": "आख़िरत के लिए ईमान और उचित कोशिश; कोशिश की क्रिया/संज्ञा का साझा हिंदी शब्द और उनका सर्वनाम जाँचा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: आख़िरत के लिए ईमान और उचित कोशिश; कोशिश की क्रिया/संज्ञा का साझा हिंदी शब्द और उनका सर्वनाम जाँचा। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 4, 12; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:20",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "f541de541bf7a29d4fb63618053baa9d940ea6c8ca494d8637bd703c68a3e71f",
+      "baselineExpandedRowSha256": "2ec760772091b736383b279b920e7fa2bd2580232fbb99d4b45b8816051dfd1e",
+      "finalSourceRowSha256": "cb21829119f277a7aefb3840b72697c69ac658126186fffe3e6657a2e925f042",
+      "baselineObservation": "दोनों को रब की देन; रोकी गई कर्मवाच्य महज़ूरन का है और है काना का हिस्सा है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: दोनों को रब की देन; रोकी गई कर्मवाच्य महज़ूरन का है और है काना का हिस्सा है।"
+    },
+    {
+      "ref": "17:21",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "0bd35120c527e6549116a97698009f2f1d2ad45a185f97237e54784d7b85fe00",
+      "baselineExpandedRowSha256": "8a44ac6ea9d9df2f6e085a0610c132d7d6d9993480076ee20e955f7165b1d8dc",
+      "finalSourceRowSha256": "0bd35120c527e6549116a97698009f2f1d2ad45a185f97237e54784d7b85fe00",
+      "baselineObservation": "दुनिया के दर्जों के बाद आख़िरत की और बड़ी श्रेष्ठता; तुलना का क्रम और हिंदी ठीक है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:22",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "ec0c62e438ceaaed8d696fe072bb49a973253cecbc4671ea4d46cb44828c3b5f",
+      "baselineExpandedRowSha256": "490a161706bfcb3f31e267df9909218e0dea965f49feb463206e4727982e5d88",
+      "finalSourceRowSha256": "e4a47c2d66de57eb96ffd3c07bc15591c6eb336d321da38651ee38f1747f6753",
+      "baselineObservation": "दूसरा उपास्य न बनाना; निंदा और बेसहारा छोड़ दिए जाने की दशाओं के मूल अर्थ अलग किए।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: दूसरा उपास्य न बनाना; निंदा और बेसहारा छोड़ दिए जाने की दशाओं के मूल अर्थ अलग किए।"
+    },
+    {
+      "ref": "17:23",
+      "bodyWordCount": 25,
+      "baselineSourceRowSha256": "8805841586fd77e8486cd1a9411557ea8130416bdd6210b5b1114b11bbe13481",
+      "baselineExpandedRowSha256": "5dad14b5ce04e159c37274bd51fc04d4736953112955d7e9c043e5914420d2e8",
+      "finalSourceRowSha256": "659569de577fee13d77586c189110f8698b70eacbe9e9cecba9a1d25e82cbb05",
+      "baselineObservation": "अल्लाह की इबादत और माँ-बाप से भलाई; उफ़, झिड़कना तथा आदरपूर्ण बात की मनाही/आज्ञाएँ जाँचीं।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: अल्लाह की इबादत और माँ-बाप से भलाई; उफ़, झिड़कना तथा आदरपूर्ण बात की मनाही/आज्ञाएँ जाँचीं। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 16; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:24",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "f426a8d0f20269e05e5559954ea2db5b636cb3fe3cbb8df5c068ff173e517ceb",
+      "baselineExpandedRowSha256": "ebedeb2c1c3b9dbbac051bd1f40ee80b672a05d9c08bbb175627b23fc5b92bf2",
+      "finalSourceRowSha256": "f426a8d0f20269e05e5559954ea2db5b636cb3fe3cbb8df5c068ff173e517ceb",
+      "baselineObservation": "नरमी के पंख झुकाने का मुहावरा और माँ-बाप के लिए दुआ; असली पक्षी होने का दावा नहीं है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:25",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "b53dcb75d1ceb0ac64ff204036c7ade93bf914e532e87b7a81536cf5e6b29fab",
+      "baselineExpandedRowSha256": "a3010e3c323399ce1e71246a64905116a579618a56fb1b8c0c611e633d3fc207",
+      "finalSourceRowSha256": "b53dcb75d1ceb0ac64ff204036c7ade93bf914e532e87b7a81536cf5e6b29fab",
+      "baselineObservation": "रब दिलों को जानता है और लौटने वालों को माफ़ करता है; यदि वाली शर्त सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:26",
+      "bodyWordCount": 10,
+      "baselineSourceRowSha256": "89c0137bb23cc317b7c90d424cc9c9c8b0e1873ec5e919adf3c76412abed32bf",
+      "baselineExpandedRowSha256": "37e04e1868707ab51dbde9523e75c8367118702c2816ecac934c2c9f327f3229",
+      "finalSourceRowSha256": "5c49c02efa8db08dfba41cd58274646d16be15ac24f6e74e88544c57e1a51a8a",
+      "baselineObservation": "रिश्तेदार तथा राह के बेटे के मुहावरे पढ़े; व्यक्तिगत अरबी चयन, केवल साझा हिंदी अभिव्यक्ति और अंतिम को का दायरा सुधारा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: रिश्तेदार तथा राह के बेटे के मुहावरे पढ़े; व्यक्तिगत अरबी चयन, केवल साझा हिंदी अभिव्यक्ति और अंतिम को का दायरा सुधारा। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 2, 3, 5, 6, 7; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:27",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "f23bb7a1ebc57131729015bb15b56f6cb5ee00a201db72dbcfd737397c563b8a",
+      "baselineExpandedRowSha256": "8a2813181340d6696beec7a2e8f7e9bc80517827f96501b7f96c6635c459b4f2",
+      "finalSourceRowSha256": "f23bb7a1ebc57131729015bb15b56f6cb5ee00a201db72dbcfd737397c563b8a",
+      "baselineObservation": "फ़िज़ूलखर्च शैतानों के भाई और शैतान का नाशुक्रा होना; बहुवचन/एकवचन और तुलना सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:28",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "bf9e10a6a6d8231bc26eb11ac1cc6bf4b077bc0f4a138bd5a7f34cbbab1a7201",
+      "baselineExpandedRowSha256": "a32cdfa0ce220c5243c852528879c1867eb5b6ff2e5729e7fcef7d8002591aed",
+      "finalSourceRowSha256": "bf9e10a6a6d8231bc26eb11ac1cc6bf4b077bc0f4a138bd5a7f34cbbab1a7201",
+      "baselineObservation": "रहमत की उम्मीद में मदद न कर पाने पर नरम बात; कारण और तलाश की क्रिया का सही बँटवारा रखा।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:29",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "f80f9419e03f4eede2af7764868f4d6c14c848feb86b05f79eec33f4925737c3",
+      "baselineExpandedRowSha256": "e56211cd7508f58a290ec5a2fba17c47251745fd9a5f96de3a15c1dc69c61df1",
+      "finalSourceRowSha256": "1f3ec259bd877ab080d1cecdb6d89b064c2100838a5c4b5801a67bbb3f01c263",
+      "baselineObservation": "गर्दन से हाथ बाँधना तथा पूरा खोल देना खर्च के मुहावरे हैं; अपनी गर्दन और ख़ाली हाथ होने का अर्थ साफ़ किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: गर्दन से हाथ बाँधना तथा पूरा खोल देना खर्च के मुहावरे हैं; अपनी गर्दन और ख़ाली हाथ होने का अर्थ साफ़ किया। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 6; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:30",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "c139dfb3db5faa401bdd7b70a68d2a89a4a364aaabcbef3ace6a239ac2348d72",
+      "baselineExpandedRowSha256": "85e5ad4779408f5836c3c513642301c1746d2c348b4dff59bae175f52bb4f965",
+      "finalSourceRowSha256": "c139dfb3db5faa401bdd7b70a68d2a89a4a364aaabcbef3ace6a239ac2348d72",
+      "baselineObservation": "रब का रोज़ी बढ़ाना/घटाना और बंदों को जानना/देखना; इच्छा का संबंध सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:31",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "14029098cf9a253501a102ae769e8cc3918bed1c82319d2e525a4c393815ebe8",
+      "baselineExpandedRowSha256": "824f5c9739375826695659d090f1142b1087465f51a70de84cd75f0334521b36",
+      "finalSourceRowSha256": "14029098cf9a253501a102ae769e8cc3918bed1c82319d2e525a4c393815ebe8",
+      "baselineObservation": "ग़रीबी के डर से बच्चों की जान न लेना; उन्हें और तुम्हें रोज़ी देने का क्रम सुरक्षित है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:32",
+      "bodyWordCount": 8,
+      "baselineSourceRowSha256": "96528d6a327f66b2123db6f250334756d4ce3faf1b776922dfe92e2a91502380",
+      "baselineExpandedRowSha256": "53f25a44af7cfcb0a039651f7ca4bbec7848b9048a7fefcf6d848c45cb36d556",
+      "finalSourceRowSha256": "96528d6a327f66b2123db6f250334756d4ce3faf1b776922dfe92e2a91502380",
+      "baselineObservation": "ज़िना के पास न जाना, बेशर्मी और बुरा रास्ता; निषेध और कारण दोनों पूरे हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:33",
+      "bodyWordCount": 22,
+      "baselineSourceRowSha256": "f7c9c2c1f9ac20c0ab78761c3de8fa5a0de9258474addc1065fd519d5000e175",
+      "baselineExpandedRowSha256": "3e1e522bdf405ea03db86aa69083abf14eee15bbfa96c4a0d7a18db50d55f6d7",
+      "finalSourceRowSha256": "a5f632ff8af4a37420e7c9d195e7926a2b49b4a12920e77a37f5d29623f4e2fa",
+      "baselineObservation": "नाहक़ जान लेने की मनाही और बदले में हद; मार डालना को जानना समझने की गुंजाइश मूल कार्ड में हटाई।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: नाहक़ जान लेने की मनाही और बदले में हद; मार डालना को जानना समझने की गुंजाइश मूल कार्ड में हटाई। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 2, 8, 12; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:34",
+      "bodyWordCount": 17,
+      "baselineSourceRowSha256": "91840f01bd36cae3733be46f16fe3a555912b21150bdd0533630efad68d905fc",
+      "baselineExpandedRowSha256": "ac18ae547ebcd9c904d38bea3be386b6c82c7dc367182757729dbdb43a6f9d50",
+      "finalSourceRowSha256": "ec22d3d0245a50c54a9798baa4772be54b3b0e943541d7e75c084dc7dbefc349",
+      "baselineObservation": "यतीम की पूरी परिपक्व उम्र तक पहुँचने, माल के सर्वोत्तम तरीके और वादे की पूछताछ को पढ़ा; केवल जवान होना नहीं रखा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: यतीम की पूरी परिपक्व उम्र तक पहुँचने, माल के सर्वोत्तम तरीके और वादे की पूछताछ को पढ़ा; केवल जवान होना नहीं रखा। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 6, 7; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:35",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "3ef32eeb054e63dfba8c46418dc3788ad1e3439c3a1adcc46b4c576e786d96ce",
+      "baselineExpandedRowSha256": "d2051a2fd13573c10f7ef1b78a8aa85019755d2ed6ad720ebcf364536c14aaeb",
+      "finalSourceRowSha256": "3ef32eeb054e63dfba8c46418dc3788ad1e3439c3a1adcc46b4c576e786d96ce",
+      "baselineObservation": "पूरा नाप और सीधी तौल तथा बेहतर परिणाम; दोनों निर्देश और अंजाम सही जुड़े हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:36",
+      "bodyWordCount": 16,
+      "baselineSourceRowSha256": "79126eeb7e3e0fb05ef1b514990c9806e4757b6a4924fe70f97dc73962a79b24",
+      "baselineExpandedRowSha256": "ad2cc564e9c0b2fa90fa701c141ecc2a6178a9f44b115cd1295ad70e5bdc61dd",
+      "finalSourceRowSha256": "27e86d93af144a40a2fc9e11b37a88c62dbfb6f411805415134c52711f0b2bed",
+      "baselineObservation": "बिना ज्ञान पीछा न करना; सुनना/देखना/दिल की जवाबदेही में शक्तियों के मूल और कान/आँख का संदर्भ अलग रखा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: बिना ज्ञान पीछा न करना; सुनना/देखना/दिल की जवाबदेही में शक्तियों के मूल और कान/आँख का संदर्भ अलग रखा। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 6; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:37",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "2d60179f6439252c97f22179949bec53943ebd2ca140650b245c71d65ccf3e3a",
+      "baselineExpandedRowSha256": "20b40727dafbfce487cd0200150ef172c13ea94cabd076f80b34105ad33865fd",
+      "finalSourceRowSha256": "2d60179f6439252c97f22179949bec53943ebd2ca140650b245c71d65ccf3e3a",
+      "baselineObservation": "अकड़कर चलने की मनाही और धरती/पहाड़ों की तुलना; नकार अलग-अलग साफ़ है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:38",
+      "bodyWordCount": 7,
+      "baselineSourceRowSha256": "c7866d6803e01c097f2180beaa9001e5d66f0d8d7f3734a37fabc77fe3fca2ca",
+      "baselineExpandedRowSha256": "e02685326bd6a169c041b7492951ce21d4c07c6452b078f408c8cdba90b1952b",
+      "finalSourceRowSha256": "463f10f8d37a990a2e5e4c3723f0d0fb7de0b940ec2cad20632719fa65c8c233",
+      "baselineObservation": "पिछली सब बातों में बुराई नापसंद है; अच्छे आदेशों को भी बुरा समझाने वाला अस्पष्ट वाक्य सुधारा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: पिछली सब बातों में बुराई नापसंद है; अच्छे आदेशों को भी बुरा समझाने वाला अस्पष्ट वाक्य सुधारा।"
+    },
+    {
+      "ref": "17:39",
+      "bodyWordCount": 18,
+      "baselineSourceRowSha256": "71828c953c3fd67b76d2b38616822d8966e68e72cfca2747f78fb0d181b47e08",
+      "baselineExpandedRowSha256": "49b288c330ea2e161be4af3a20969960c7aae4107d65ea28bd1b60578e5da7a2",
+      "finalSourceRowSha256": "fe794c6ccc63aa8800e5194d90a545a2aa660ba2c9758d44d632c97a933e4ea7",
+      "baselineObservation": "हिकमत से आई बातें तथा दूसरा उपास्य न बनाना; समझदारी को मिन पर गलत हाइलाइट होने से हटाया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: हिकमत से आई बातें तथा दूसरा उपास्य न बनाना; समझदारी को मिन पर गलत हाइलाइट होने से हटाया।"
+    },
+    {
+      "ref": "17:40",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "9e7d5a0c8e567f009f298aebe29778a20b94ecfbaedf2289f60788925e5981dc",
+      "baselineExpandedRowSha256": "9c0b89ced4b90ed64c135c597d879d11917cf9832d14b9e9f09524224ab16daa",
+      "finalSourceRowSha256": "9e7d5a0c8e567f009f298aebe29778a20b94ecfbaedf2289f60788925e5981dc",
+      "baselineObservation": "बेटों के चुनने और फ़रिश्तों को बेटियाँ कहने वाले दावे का प्रतिवाद; कथन को स्वीकृति नहीं बनाया।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:41",
+      "bodyWordCount": 10,
+      "baselineSourceRowSha256": "03ffd4c04231ff4fa19ec7d1421c0f28db11756def7e5f6a5ad475627e8fafc5",
+      "baselineExpandedRowSha256": "ec382e1dce7786a94a5a1449d75ca1a7ecc02a8b95da27e3bddb85188e8570cf",
+      "finalSourceRowSha256": "88c9b1d14fbdafed57902fc1fc5ad20678c602c72bc24357e6f99c7b28e73d6a",
+      "baselineObservation": "अलग-अलग समझाने के बावजूद दूर भागना; नकार-अपवाद का मूल और हिंदी केवल/ही का भाव अलग किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: अलग-अलग समझाने के बावजूद दूर भागना; नकार-अपवाद का मूल और हिंदी केवल/ही का भाव अलग किया।"
+    },
+    {
+      "ref": "17:42",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "d1fdb1e1b446bac2522a3a2bf6cb4c62208459d5d9ba759b395a62d402d0adb6",
+      "baselineExpandedRowSha256": "0c949f74f3450b023182257a535d7a64ca2cc680bc13cdc87861a11adb967e95",
+      "finalSourceRowSha256": "d1fdb1e1b446bac2522a3a2bf6cb4c62208459d5d9ba759b395a62d402d0adb6",
+      "baselineObservation": "दूसरे उपास्य होने की काल्पनिक शर्त और अर्श के मालिक तक राह; इसे वास्तविक दूसरे उपास्यों का दावा नहीं बनाया।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:43",
+      "bodyWordCount": 6,
+      "baselineSourceRowSha256": "fa99c4830db5dd954caa021a1d74a168d23d188d1eb58c0cb9c4c24f0dc5ad84",
+      "baselineExpandedRowSha256": "48b35bbc99673a8cf9358b808d7cb736de55747af56ee249dcbfe1bb09793e59",
+      "finalSourceRowSha256": "fa99c4830db5dd954caa021a1d74a168d23d188d1eb58c0cb9c4c24f0dc5ad84",
+      "baselineObservation": "उनके कथनों से रब की पाकी और बहुत ऊँचा होना; तुलना और ज़ोर सही हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:44",
+      "bodyWordCount": 21,
+      "baselineSourceRowSha256": "58b8f9dac51e6cd9604ac0a8dcea3bda8b6f1ef112bdabf907ec7614ccd11abe",
+      "baselineExpandedRowSha256": "36addeaf41e93b03f7db3a634500bc76f05f308c834683e626e2e910b5f01801",
+      "finalSourceRowSha256": "3b9d9b88d2c88b7097ee5df0a4c053388c3c199f4db00e137aa3f05634af22f4",
+      "baselineObservation": "सात आसमान, धरती और सबकी तस्बीह; नकार/अपवाद और हर चीज़ का दायरा तथा पुराना समूह-नोट सुधारा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: सात आसमान, धरती और सबकी तस्बीह; नकार/अपवाद और हर चीज़ का दायरा तथा पुराना समूह-नोट सुधारा।"
+    },
+    {
+      "ref": "17:45",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "c68f8650195e45cc848606bef447478dc31075fb97ca14e175081fb27fdffb97",
+      "baselineExpandedRowSha256": "beec3f194051dd72cf715c2dcb6602568a48794db67ce14111a5dfceb2ed9285",
+      "finalSourceRowSha256": "c68f8650195e45cc848606bef447478dc31075fb97ca14e175081fb27fdffb97",
+      "baselineObservation": "क़ुरआन पढ़ते समय आख़िरत न मानने वालों के बीच छिपे परदे का अर्थ पढ़ा; कोई नया शारीरिक विवरण नहीं जोड़ा।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:46",
+      "bodyWordCount": 19,
+      "baselineSourceRowSha256": "ad2c4fc2dc15c9906ab6ee0449da06aa44d42d1f03483b57379fbb23f32c5b1e",
+      "baselineExpandedRowSha256": "620694dff1942d0604e7fb6bdf2af74fe74de522c1c17822f6cf071623ae35ef",
+      "finalSourceRowSha256": "31e8a7db779fc88ec62a7f0aebe8bbd3190bba0cf9bbc7b7d034c61e3a3e87db",
+      "baselineObservation": "समझ में रुकावट और केवल रब का ज़िक्र; पीठ का शब्द अलग, मुड़कर जाने की क्रिया तथा अला का मुहावरे वाला जोड़ अलग किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: समझ में रुकावट और केवल रब का ज़िक्र; पीठ का शब्द अलग, मुड़कर जाने की क्रिया तथा अला का मुहावरे वाला जोड़ अलग किया। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 16, 17, 18; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:47",
+      "bodyWordCount": 19,
+      "baselineSourceRowSha256": "feca03d4d756b5c2da832c7a1d2837b4842d71801de71c93a192764687e1c5ae",
+      "baselineExpandedRowSha256": "543d61d0953f70cad555c22949e54b55e70f709688d08e857c807d2bcd0d49c6",
+      "finalSourceRowSha256": "feca03d4d756b5c2da832c7a1d2837b4842d71801de71c93a192764687e1c5ae",
+      "baselineObservation": "सुनते/कानाफूसी करते समय ज़ालिमों का जादू का आरोप; कथन किसका है स्पष्ट है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:48",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "027bb2a7138be14e190cdc4e11a1bdecfb9be915168892cc77ff134ce4d83746",
+      "baselineExpandedRowSha256": "377cf6c09541d155d9c0684f57c52f4e5629267b4c3436830bf72c4a5d1b31cb",
+      "finalSourceRowSha256": "027bb2a7138be14e190cdc4e11a1bdecfb9be915168892cc77ff134ce4d83746",
+      "baselineObservation": "तरह-तरह की मिसालें/आरोप और भटकना; वे रास्ता नहीं पा सकते का नकार सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:49",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "b8867e9cba20f991bd3ee6ae87d4579722aae591794081aa908815e22169a1a7",
+      "baselineExpandedRowSha256": "3795761558c38f03c6bb21c3268732e63c0fec335b7996cf4643bd38740c4010",
+      "finalSourceRowSha256": "b8867e9cba20f991bd3ee6ae87d4579722aae591794081aa908815e22169a1a7",
+      "baselineObservation": "हड्डियों और चूरे के बाद नई पैदाइश पर सवाल; शंका प्रश्न के रूप में ही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:50",
+      "bodyWordCount": 5,
+      "baselineSourceRowSha256": "c45ade58860f9ccb348c4acdede48cefe59d8b3771c40bd885cd930a83668e03",
+      "baselineExpandedRowSha256": "cb6bbe5bcb47f239aeb97a5ed02cd0a3b7b9f8a803e55b03abdbc5264a337c6e",
+      "finalSourceRowSha256": "c45ade58860f9ccb348c4acdede48cefe59d8b3771c40bd885cd930a83668e03",
+      "baselineObservation": "पत्थर या लोहे की चुनौती का उद्धरण अगली आयत तक खुला है; बन जाओ क्रिया आगे भी लागू है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:51",
+      "bodyWordCount": 25,
+      "baselineSourceRowSha256": "2a12a5e5777a1d793e5730445e7b9f457ddfc068c680d120292666b1794c7747",
+      "baselineExpandedRowSha256": "0c933a352a8b6f9f25373d5b525c5a8362eb288761ee4d565e138d78a167fa2b",
+      "finalSourceRowSha256": "d70bd68039eb7adb385881e11bae6cf385b01ba53109a99553a5b829aa0677c5",
+      "baselineObservation": "कठिन समझी जाने वाली रचना और पहली पैदाइश; बन जाओ का पुराना सही continuation रखा तथा बड़ी को कठिन पुनर्जीवन के संदर्भ से समझाया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: कठिन समझी जाने वाली रचना और पहली पैदाइश; बन जाओ का पुराना सही continuation रखा तथा बड़ी को कठिन पुनर्जीवन के संदर्भ से समझाया।"
+    },
+    {
+      "ref": "17:52",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "521cf257ff26cacd36882d74d82b81a8a925369fafbf579e228ea4a8cd1ae396",
+      "baselineExpandedRowSha256": "5464f3f924c064067e2d0067645907e5400d4435c37e2c55bd8f57c67dc57072",
+      "finalSourceRowSha256": "06fcbf80a93a04694a35300689325080d487e80a93fd834f0d81fe3b3bf8fe89",
+      "baselineObservation": "पुकार पर जवाब और थोड़ा समय ठहरने का एहसास; इन नकार है, हिंदी कि समझोगे से जुड़ता है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: पुकार पर जवाब और थोड़ा समय ठहरने का एहसास; इन नकार है, हिंदी कि समझोगे से जुड़ता है।"
+    },
+    {
+      "ref": "17:53",
+      "bodyWordCount": 16,
+      "baselineSourceRowSha256": "b4abf220123fe6dde108dfb928e40917df49b4861c1833bd7e23d0d32f9c8838",
+      "baselineExpandedRowSha256": "b425910333b7436135b753ea363c07aeb675658befbef4d1973c8662d7a88599",
+      "finalSourceRowSha256": "b4abf220123fe6dde108dfb928e40917df49b4861c1833bd7e23d0d32f9c8838",
+      "baselineObservation": "सबसे अच्छी बात कहने का हुक्म और शैतान का बिगाड़; कारण तथा खुला दुश्मन सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:54",
+      "bodyWordCount": 14,
+      "baselineSourceRowSha256": "84d81d22c8f57b82f1d40404b83c578f29eb28cbc4a7018318645c54e4bd03e6",
+      "baselineExpandedRowSha256": "02b76304d07432bf35a70b005e20f71ccbfc48528c53cef72177c503f7ea4756",
+      "finalSourceRowSha256": "84d81d22c8f57b82f1d40404b83c578f29eb28cbc4a7018318645c54e4bd03e6",
+      "baselineObservation": "रब का ज्ञान, रहमत/सज़ा की शर्त और रसूल का वकील न होना; संबोधन नहीं बदला।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:55",
+      "bodyWordCount": 15,
+      "baselineSourceRowSha256": "e73051746fa796b2ac03063db5c9d51d28894ed08d4f5cb7e235476b60a27e69",
+      "baselineExpandedRowSha256": "c54444cf125bd0daa38042d2fcf3d9c15015c0d352d3058a2d73ecaea6714da5",
+      "finalSourceRowSha256": "e73051746fa796b2ac03063db5c9d51d28894ed08d4f5cb7e235476b60a27e69",
+      "baselineObservation": "आकाश-धरती का ज्ञान, नबियों के दर्जे और दाऊद को ज़बूर; व्यक्तिगत नाम/किताब सही हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:56",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "bd0a246189ceea5b5068d62681158976031c283098e8c0c8fee13b7365774d3f",
+      "baselineExpandedRowSha256": "c4f45042e9f4e16a3932f9902ce9d49a2cd12d20d7b8c561cafd021ee919052d",
+      "finalSourceRowSha256": "31c576dcf776f1a809b509da9f13487fab6445b727405452f7f5b7d1ce506dbd",
+      "baselineObservation": "पुकारे जाने वाले दूसरे सहारों की बेबसी; मिन-दूनिही का सिवा साझा और उसका सर्वनाम अलग है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: पुकारे जाने वाले दूसरे सहारों की बेबसी; मिन-दूनिही का सिवा साझा और उसका सर्वनाम अलग है।"
+    },
+    {
+      "ref": "17:57",
+      "bodyWordCount": 18,
+      "baselineSourceRowSha256": "ddd648b1d3cf8f49ce5b74b9ff9f2d7dc0fa67f854eff451ecda83573baa9fe2",
+      "baselineExpandedRowSha256": "1a0aa063b28e414062626fea1bf9231186d4dd87b59ecd7cb8b39f32524ec7cf",
+      "finalSourceRowSha256": "ddd648b1d3cf8f49ce5b74b9ff9f2d7dc0fa67f854eff451ecda83573baa9fe2",
+      "baselineObservation": "जिन्हें पुकारा जाता है वे ख़ुद नज़दीकी/रहमत चाहते और सज़ा से डरते हैं; दो पक्षों के सर्वनाम पढ़े।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:58",
+      "bodyWordCount": 18,
+      "baselineSourceRowSha256": "821e95f0c338e6d9e0757ce382f305357876170e8be0e001466acd552d77a138",
+      "baselineExpandedRowSha256": "e4e8d586cdf8d0c59d4d97de82c79158a322ab1ac94f5c1856ac6e69a4f1bb25",
+      "finalSourceRowSha256": "74f795c183af80b7bdf63d213cde029638ccdcc57e7bd41214f568629ac0c4ff",
+      "baselineObservation": "क़यामत से पहले बस्तियों का अंजाम; नकार-मिन-अपवाद मिलकर हर का दायरा देते हैं, पुराना संयुक्त समूह नहीं है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: क़यामत से पहले बस्तियों का अंजाम; नकार-मिन-अपवाद मिलकर हर का दायरा देते हैं, पुराना संयुक्त समूह नहीं है।"
+    },
+    {
+      "ref": "17:59",
+      "bodyWordCount": 21,
+      "baselineSourceRowSha256": "64449b929f99a5fea0e660c5f82d0b901add3028e5939ff5498225043cd66f7f",
+      "baselineExpandedRowSha256": "2bf8a584be09d0913d0cf487eb6577626db4f529b4afdeae8364cd771fc471e7",
+      "finalSourceRowSha256": "803bd8e16f925276f2dcf29ad852e45faf7cdc6c811cff057f804efb071dbd33",
+      "baselineObservation": "माँगी निशानियाँ न भेजने का कारण, समूद की ऊँटनी और डराना; नकार/अपवाद तथा भूमिका ठीक की।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: माँगी निशानियाँ न भेजने का कारण, समूद की ऊँटनी और डराना; नकार/अपवाद तथा भूमिका ठीक की।"
+    },
+    {
+      "ref": "17:60",
+      "bodyWordCount": 25,
+      "baselineSourceRowSha256": "0f4c6aff4cfbeb8d1a7394f8c2f59fd94445f9d657773d4e9476b9983d04891d",
+      "baselineExpandedRowSha256": "423f7ee55f190ef9f97c4fa6a6e3dab770143b8ac91b691aae74241c0f6e21a6",
+      "finalSourceRowSha256": "a299c30d9063a740fe61a8fe6bfb29f7ebf92a50d79ff2e9c77cc8d9b35da83f",
+      "baselineObservation": "प्रसंग खोलने वाला याद करो निहित है; दृश्य/लानत वाले पेड़ को मुख्य अर्थ से बाहर नई पहचान नहीं दी।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: प्रसंग खोलने वाला याद करो निहित है; दृश्य/लानत वाले पेड़ को मुख्य अर्थ से बाहर नई पहचान नहीं दी।"
+    },
+    {
+      "ref": "17:61",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "c328ab8de58044eeb3a33daa18250ca508b062de694a271942910ba92f973e21",
+      "baselineExpandedRowSha256": "161a670b7a0b384b2b70641a01f1f2b4a737530755fdacf7fc68d9c340381d84",
+      "finalSourceRowSha256": "c328ab8de58044eeb3a33daa18250ca508b062de694a271942910ba92f973e21",
+      "baselineObservation": "आदम को सजदा और इब्लीस का इनकार; मिट्टी का बहाना वक्ता के कथन के रूप में सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:62",
+      "bodyWordCount": 15,
+      "baselineSourceRowSha256": "be0607bb8296274f82f27bc5db6f0e10ccd64685043883f3cf59bec6d886a50c",
+      "baselineExpandedRowSha256": "ecf0c7ff1127b67f3fef24ad614b094fc110850868b1a0f70aa032530e66241d",
+      "finalSourceRowSha256": "be0607bb8296274f82f27bc5db6f0e10ccd64685043883f3cf59bec6d886a50c",
+      "baselineObservation": "मोहलत माँगना और औलाद को क़ाबू करने की धमकी; थोड़े के अपवाद का स्थान सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:63",
+      "bodyWordCount": 10,
+      "baselineSourceRowSha256": "f753232a1e244dbeadd45692d7be4d4b3c412d8b4a6865ef4a442c76f2fb205c",
+      "baselineExpandedRowSha256": "b2b4395e7b7b8df5d839cdb9ae6faedb67245b29ec28bf436c36976bfbe6ea96",
+      "finalSourceRowSha256": "e2f93b7cd27913de1f983e273c0e03f7f9d13b718cb9682ef6ed52f61a8aa40e",
+      "baselineObservation": "इब्लीस को जवाब और अनुयायियों की पूरी सज़ा; उत्तर अगले कथनों तक चलता है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: इब्लीस को जवाब और अनुयायियों की पूरी सज़ा; उत्तर अगले कथनों तक चलता है।"
+    },
+    {
+      "ref": "17:64",
+      "bodyWordCount": 19,
+      "baselineSourceRowSha256": "12e730b9bdc0a18b5aef944e2d5232bdc6e868fbd3c7f289c59cf5b01275b049",
+      "baselineExpandedRowSha256": "d6d8e9a6d4befc18e36a2da7184e1ef3f1cc675fe199e9176ec58c4b0114e18e",
+      "finalSourceRowSha256": "4db0b11cf798fbef4d154c32f34db83d96b72f2b5379d20e0b34dd6d4ec6d5c1",
+      "baselineObservation": "आवाज़/सवार/पैदल/धन/औलाद और धोखे के वादे; कर सके का मूल तथा जारी वक्ता समझाया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: आवाज़/सवार/पैदल/धन/औलाद और धोखे के वादे; कर सके का मूल तथा जारी वक्ता समझाया।"
+    },
+    {
+      "ref": "17:65",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "6b8a2ac6456b13c85b55f2ab50d57300fcf27ab89e7d486572770e87cfdd8c0a",
+      "baselineExpandedRowSha256": "b7fd3d0f287c94a0742ae233ca6aeb0ee55dad7ab5e966e03454680959d3c727",
+      "finalSourceRowSha256": "d7320268b8697e5269c1f16015246a21ddca44bbcfe1b04a8bef0d915666b6a2",
+      "baselineObservation": "बंदों पर ज़ोर न होने और रब के काफ़ी होने का वाक्य; पहली बात पूर्व उत्तर का हिस्सा है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: बंदों पर ज़ोर न होने और रब के काफ़ी होने का वाक्य; पहली बात पूर्व उत्तर का हिस्सा है।"
+    },
+    {
+      "ref": "17:66",
+      "bodyWordCount": 14,
+      "baselineSourceRowSha256": "e09a9c00981e7b3d22781c21c74492d590c0de9a861aca8f99942d4aef45875d",
+      "baselineExpandedRowSha256": "2ac59baea15c4864dc7fd9df57f785f9e0c2ea28f3dc74c14769345e4a5c53a7",
+      "finalSourceRowSha256": "1185d2c0b301873932492bfc46035e3c6fbd821553758b3dd1d26fa4b4ee8fe6",
+      "baselineObservation": "समुद्र में कश्तियाँ और फ़ज़्ल की तलाश; रोज़ी तलाश क्रिया पर नहीं, फ़ज़्ल के संदर्भ-अर्थ पर जोड़ी।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: समुद्र में कश्तियाँ और फ़ज़्ल की तलाश; रोज़ी तलाश क्रिया पर नहीं, फ़ज़्ल के संदर्भ-अर्थ पर जोड़ी। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 10; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:67",
+      "bodyWordCount": 18,
+      "baselineSourceRowSha256": "6bdff32cdfbc7796fb1062f23ef1b4aa2499c8158af1a5a79718e694c4a2eb18",
+      "baselineExpandedRowSha256": "efc59397c841c3a370f68c441111be44e8f9f467a74f0ddf8fc0d4290ceea2d4",
+      "finalSourceRowSha256": "b2f8e14909d64b8762e0d6261e14a84f6934591870c9cf4461fe9263e7f3d330",
+      "baselineObservation": "समुद्र में दूसरे सहारे याद न रहना और बचने के बाद मुँह मोड़ना; दल्ला का मूल खोना अलग बताया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: समुद्र में दूसरे सहारे याद न रहना और बचने के बाद मुँह मोड़ना; दल्ला का मूल खोना अलग बताया।"
+    },
+    {
+      "ref": "17:68",
+      "bodyWordCount": 15,
+      "baselineSourceRowSha256": "62ef2a9a57481414f7e9f6f99584ec4bbf433d4cbd91c62ffff1a5b22ff3889f",
+      "baselineExpandedRowSha256": "2b0677c1eb20312d25da3cb14cd48a1680480f79f8e5dd94df240dde120e7393",
+      "finalSourceRowSha256": "62ef2a9a57481414f7e9f6f99584ec4bbf433d4cbd91c62ffff1a5b22ff3889f",
+      "baselineObservation": "ज़मीन में धँसाना या पत्थर बरसाने वाली हवा; सुरक्षा का प्रश्न और सहारा न मिलने का अर्थ सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:69",
+      "bodyWordCount": 22,
+      "baselineSourceRowSha256": "2d06789eb9473f1cabc0711cb43dac611f964f446f04103281df99a151aec38f",
+      "baselineExpandedRowSha256": "88265632d06cd3065b078d90191a4bef33a331754665cf0e420816bec6d50c69",
+      "finalSourceRowSha256": "2d06789eb9473f1cabc0711cb43dac611f964f446f04103281df99a151aec38f",
+      "baselineObservation": "फिर समुद्र में लौटना, तेज़ हवा और डूबना; बदले की माँग करने वाले तबीयअ का अर्थ संदर्भ से उचित है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:70",
+      "bodyWordCount": 17,
+      "baselineSourceRowSha256": "bd42e62d9306365a8ceea528cac1b7420f0b78fbdbaf9d657a1a0f9b90552a36",
+      "baselineExpandedRowSha256": "d614f995a8b910da5f9b5b0268f63d5da0596abfe4540ca7688d38888910549b",
+      "finalSourceRowSha256": "bd42e62d9306365a8ceea528cac1b7420f0b78fbdbaf9d657a1a0f9b90552a36",
+      "baselineObservation": "आदम की औलाद की इज़्ज़त, सवारी, अच्छी रोज़ी और बहुतों पर श्रेष्ठता; बहुतों को सभी नहीं बनाया।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:71",
+      "bodyWordCount": 15,
+      "baselineSourceRowSha256": "59cd343789231aff566d7aab588f85611a7a15e7e31c878e212365a7f9ceaf2a",
+      "baselineExpandedRowSha256": "0f66bef0f2ca2b0c8d83b7a146b030ce0a23a9804caf55fa9df7f80f1152142d",
+      "finalSourceRowSha256": "dd711447f2453b2d3ad4716043faffdcc7be65d90c122bc48cb050101a0bc7cc",
+      "baselineObservation": "अगुओं के साथ बुलाया जाना और दाएँ हाथ का लेखा; फ़तील का खजूर की गुठली वाला रेशा समझाया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: अगुओं के साथ बुलाया जाना और दाएँ हाथ का लेखा; फ़तील का खजूर की गुठली वाला रेशा समझाया।"
+    },
+    {
+      "ref": "17:72",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "76fe208080c9e0ad2ce5734c01371720f0d60a42e89f072569e702f391b72fd5",
+      "baselineExpandedRowSha256": "b77cbd4e969c2fea22ce48cab6a1fd2f181424502bb44ab34876fb792a25176a",
+      "finalSourceRowSha256": "a680cb74ee1c77f916e2b578e34967aa63218a2c888be21155f6d8d43d1b8769",
+      "baselineObservation": "सच्चाई न पहचानने का अंधापन; शारीरिक दृष्टिहीनता को दोष नहीं बनाया और पुरानी टिप्पणी ठीक की।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: सच्चाई न पहचानने का अंधापन; शारीरिक दृष्टिहीनता को दोष नहीं बनाया और पुरानी टिप्पणी ठीक की।"
+    },
+    {
+      "ref": "17:73",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "b378efe5eaf27b6968d690ff8da402b1cef84852e7820edf303432745c9099f0",
+      "baselineExpandedRowSha256": "c9fb44dc8ff2ea4bedc22d1233d05efc2b0c6ed5ee9936772c48ed452910686b",
+      "finalSourceRowSha256": "b378efe5eaf27b6968d690ff8da402b1cef84852e7820edf303432745c9099f0",
+      "baselineObservation": "पैगाम से हटाकर दूसरी बात जोड़वाने की कोशिश और मित्र बनाने की शर्त; प्रयास को घटना की सफलता नहीं कहा।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:74",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "7e574d5c74a67449b9dd9fda868488dc85698cb7af338b7b1326a5245a07a9d0",
+      "baselineExpandedRowSha256": "6c7a1a3e687c898592859e81384ab1f32598d6a05f3b739969aa02ead0578e21",
+      "finalSourceRowSha256": "d52f2c380af2ccbef6784e6a752593e5a98dd2d16f81535e7321ef1cf0373f51",
+      "baselineObservation": "न हुई काल्पनिक शर्त; अन केवल शर्त जोड़ता है, और/न को उसका अर्थ नहीं बनाया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: न हुई काल्पनिक शर्त; अन केवल शर्त जोड़ता है, और/न को उसका अर्थ नहीं बनाया। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 1, 2; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:75",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "0f16c34f2f4d7fb91200694745d42d5690e519472043fffbe927365cf839f840",
+      "baselineExpandedRowSha256": "caff6097aaf66359618fc7f836d02c4e70c6553f9c87cb8d7ead797abb8fd14e",
+      "finalSourceRowSha256": "11a7c807d1aebe89dc69f68fd51b7b657bb74a4b2cbe6af019d7cb641ad3ff08",
+      "baselineObservation": "पिछली काल्पनिक शर्त का परिणाम; मौत के बाद की सज़ा का आशय मुख्य हिंदी में साफ़ किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: पिछली काल्पनिक शर्त का परिणाम; मौत के बाद की सज़ा का आशय मुख्य हिंदी में साफ़ किया।"
+    },
+    {
+      "ref": "17:76",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "2e7205a0c6a45cf328ab9066605045de5cc2fd5f0e3a18f09849de295d24929a",
+      "baselineExpandedRowSha256": "17ea9644f987224dc94f485453a5b4e086d4145aa83640466ef39ba2057ce198",
+      "finalSourceRowSha256": "2e7205a0c6a45cf328ab9066605045de5cc2fd5f0e3a18f09849de295d24929a",
+      "baselineObservation": "ज़मीन से निकालने की कोशिश और बाद में कम ठहरना; शर्त/परिणाम सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:77",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "eea2785ca8e29068e9f0482ec1209c9c0d08fdb4221603fe0250716b5b5530a2",
+      "baselineExpandedRowSha256": "1d629ccc7b98ffcee77cc9113ca3117801f1e727da8a1883c367cbececed78a0",
+      "finalSourceRowSha256": "eea2785ca8e29068e9f0482ec1209c9c0d08fdb4221603fe0250716b5b5530a2",
+      "baselineObservation": "पहले रसूलों का नियम और बदलाव न होना; पूर्व संदर्भ तथा नकार जुड़ा है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:78",
+      "bodyWordCount": 14,
+      "baselineSourceRowSha256": "43c60828d0c9cdc6181d1a5f0f1cc7844b5e04062b4691a6c02a9ad74d4768aa",
+      "baselineExpandedRowSha256": "b7f22c3534a6b1a388dc08917f64a2e76f518b86e23ff819f551e4350af997c7",
+      "finalSourceRowSha256": "a6a84b9a6840fda012cde1ee2b781193d159fea13a880b0e352bae6e72e590fe",
+      "baselineObservation": "नमाज़ और फ़ज्र की तिलावत; क़ुरआन/फ़ज्र और मशहूद के अपने मूल अर्थ व व्याख्यात्मक गवाह अलग रखे।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: नमाज़ और फ़ज्र की तिलावत; क़ुरआन/फ़ज्र और मशहूद के अपने मूल अर्थ व व्याख्यात्मक गवाह अलग रखे। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 14; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:79",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "45fdce2def73a0bda705f4cf50fbfdfc7365d287a8a213c65e80cc55fe7b5fec",
+      "baselineExpandedRowSha256": "4e3ea864b60835dbb36c0a53170ebece54ef896e06144dba53b041148cd356a9",
+      "finalSourceRowSha256": "45fdce2def73a0bda705f4cf50fbfdfc7365d287a8a213c65e80cc55fe7b5fec",
+      "baselineObservation": "रात की अतिरिक्त नमाज़ और मक़ाम की उम्मीद; उम्मीद को पहले से पूरा हुआ दावा नहीं बनाया।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:80",
+      "bodyWordCount": 14,
+      "baselineSourceRowSha256": "1a11b41dbf612ec6e4f4d7af9e2ef4d28220a6eea41fe72b2bb4818793e5eee9",
+      "baselineExpandedRowSha256": "d309b90ca9c6e5fbac4fada6b116d07422c6f2a32a450782c0072ecb7d03185a",
+      "finalSourceRowSha256": "8f5df4cee35fa4b0db616d73f8b807ed7a2d8ca7e16415c229132423862d254e",
+      "baselineObservation": "प्रवेश/निकास की दुआ; क्रिया और संज्ञा केवल क्रिया-भाग साझा करते हैं, सच्चाई के दोनों शब्द अलग हैं।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: प्रवेश/निकास की दुआ; क्रिया और संज्ञा केवल क्रिया-भाग साझा करते हैं, सच्चाई के दोनों शब्द अलग हैं।"
+    },
+    {
+      "ref": "17:81",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "bd0ab189defed1215e7b169396c2f5061fbbcc6f18b839aac758684252e1fc6e",
+      "baselineExpandedRowSha256": "292b5c45b3df747d468c4ede46afd2e2ef56f860c4638f1744ad23fd697458e3",
+      "finalSourceRowSha256": "bd0ab189defed1215e7b169396c2f5061fbbcc6f18b839aac758684252e1fc6e",
+      "baselineObservation": "सत्य आया और असत्य मिटा; असत्य के स्वभाव तथा क्रियाओं का क्रम सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:82",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "6943918a6b6aaec8adc6e6d1233e9aa134b8be377ae82ab10ade563fb9d66e80",
+      "baselineExpandedRowSha256": "afb64d5b777cfd9545a0e5e138cf7aa2b3ea1585cfe822e301c7c78cda9b6160",
+      "finalSourceRowSha256": "6943918a6b6aaec8adc6e6d1233e9aa134b8be377ae82ab10ade563fb9d66e80",
+      "baselineObservation": "क़ुरआन ईमान वालों की शिफ़ा/रहमत और ज़ालिमों का नुकसान; शिफ़ा पर नया उपचार-दावा नहीं जोड़ा।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:83",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "a85f5991b9b751820932b47ce7d6385701c8341aa2d54b7e71bf68e737525846",
+      "baselineExpandedRowSha256": "ed60c4ad5d580c61f2820d20f68bbcc047d9c66e00afae740e31449a8b78f111",
+      "finalSourceRowSha256": "a85f5991b9b751820932b47ce7d6385701c8341aa2d54b7e71bf68e737525846",
+      "baselineObservation": "नेमत पर मुँह मोड़ना और बुराई पर निराश होना; दो विपरीत दशाएँ सही हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:84",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "5e697eef506cf5da989cd39d64d89dcd383b7049a9f9a20368eefa6d8efd7d35",
+      "baselineExpandedRowSha256": "9e17ae9380fd07263bcdc3122882073337c55bbf86fe927ca694ca363dc9fb1e",
+      "finalSourceRowSha256": "69d07d0fc9766de8d463e38ee214b2443077fa66b29dcdd5f50289102ee8d97b",
+      "baselineObservation": "अपने तरीके पर काम और रब का बेहतर ज्ञान; उसे सर्वनाम साझा है, जो केवल बिमन का अर्थ है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: अपने तरीके पर काम और रब का बेहतर ज्ञान; उसे सर्वनाम साझा है, जो केवल बिमन का अर्थ है। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 8, 9; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:85",
+      "bodyWordCount": 14,
+      "baselineSourceRowSha256": "efd2036e41a57450a1acae7cdc4ee6faa164bc58393f549c90730d4586a82c0b",
+      "baselineExpandedRowSha256": "8746380d086a0be7ac0e2dc00073f2d5588d37f58d4fbb102e4b6ea56b24cf27",
+      "finalSourceRowSha256": "a05c351dfc07dd646b55394b9d1c2a3e8042cf0b3c461b4cc5a71708c144e793",
+      "baselineObservation": "रूह के प्रश्न और थोड़ा ज्ञान; नकार-अपवाद का ही साझा कर अलग ज्ञान शब्द बचाया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: रूह के प्रश्न और थोड़ा ज्ञान; नकार-अपवाद का ही साझा कर अलग ज्ञान शब्द बचाया।"
+    },
+    {
+      "ref": "17:86",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "4e6360e7485881cf18bf6dab27f7e48262fe5eb6ceada9922271eebcaa795821",
+      "baselineExpandedRowSha256": "1fcd58b5a9536e9891b41f62158312fc3b0a0b4ffc884b52bf5ce7c58a7677f3",
+      "finalSourceRowSha256": "4e6360e7485881cf18bf6dab27f7e48262fe5eb6ceada9922271eebcaa795821",
+      "baselineObservation": "भेजा हुआ पैगाम उठा लेने की काल्पनिक शर्त; रुकवाने वाला सहारा न मिलने का अर्थ पूरा है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:87",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "6cfc6cc939703ebe158307d2ced91082ea6f07a25abdf5db2f73326e5846ec4c",
+      "baselineExpandedRowSha256": "5cd0c5120ec3c2f32e8a22391e521953e94d2b3e45928dec32cef4e5d56335ad",
+      "finalSourceRowSha256": "828c918e6a48303e49aaf6aeffe6934933497ee752b598082a6d3c205cc2f85e",
+      "baselineObservation": "पैगाम का बना रहना पिछले प्रसंग की पूर्ति है; उसे रहमत का शाब्दिक अर्थ बनाना हटाया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: पैगाम का बना रहना पिछले प्रसंग की पूर्ति है; उसे रहमत का शाब्दिक अर्थ बनाना हटाया।"
+    },
+    {
+      "ref": "17:88",
+      "bodyWordCount": 19,
+      "baselineSourceRowSha256": "7ff0408d705c3a342cd44cab7f531d039be9fa4c5936aab2aca0d34a7189e75a",
+      "baselineExpandedRowSha256": "3cb46163cd281640c308edde3b731180cc7e1f564a027c3055d1fcdcb9372abf",
+      "finalSourceRowSha256": "7ff0408d705c3a342cd44cab7f531d039be9fa4c5936aab2aca0d34a7189e75a",
+      "baselineObservation": "इंसान-जिन्न मिलकर भी क़ुरआन जैसा न ला सकने का कथन; सहयोग की शर्त तथा नकार सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:89",
+      "bodyWordCount": 14,
+      "baselineSourceRowSha256": "0a5894c5bfe1a61b0883c21f99bb019cd85928cd29211ae4718e52e5d735c3e7",
+      "baselineExpandedRowSha256": "e8116e9b46909795bfe63e5d3d1dfdbe373afc64c162ed24159597c2e9f3c68d",
+      "finalSourceRowSha256": "0a5894c5bfe1a61b0883c21f99bb019cd85928cd29211ae4718e52e5d735c3e7",
+      "baselineObservation": "क़ुरआन की मिसालें और अधिकतर का इनकार; संख्या के ज़्यादातर को सब नहीं बनाया।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:90",
+      "bodyWordCount": 10,
+      "baselineSourceRowSha256": "eb93b7099f80bb1519c3422c2c7450f94b8d64d38aca25dd99fd0c5d51ac501f",
+      "baselineExpandedRowSha256": "4be4d00f96b59d88bab66d359f1657803f02f8fefe83b1da332d2b222129e9e8",
+      "finalSourceRowSha256": "25fbc31051f50fafee148259c644d4fa295edbe278d2c123fbff9dd32078eefe",
+      "baselineObservation": "माँगों का उद्धरण यहाँ शुरू होकर93 तक जाता है; समय से पहले बंद उद्धरण हटाया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: माँगों का उद्धरण यहाँ शुरू होकर93 तक जाता है; समय से पहले बंद उद्धरण हटाया।"
+    },
+    {
+      "ref": "17:91",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "34c7f73e37543e4d43a4cdc76f6f54ce8185e349d971989faecafb609bb23f17",
+      "baselineExpandedRowSha256": "6247496ac522c47e2ebd29421f0f8deb0dab8df7c5cc07c9e83f369105c72cd0",
+      "finalSourceRowSha256": "8b0c2fab1cad69ae4e9ccf5f9ffc0e161a68986e5087165718e283fd0c2922e5",
+      "baselineObservation": "खजूर/अंगूर का बाग़ और नहरें उसी माँग-सूची में हैं; नया वक्ता/नया खुला उद्धरण नहीं।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: खजूर/अंगूर का बाग़ और नहरें उसी माँग-सूची में हैं; नया वक्ता/नया खुला उद्धरण नहीं।"
+    },
+    {
+      "ref": "17:92",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "d398781676876669bc5275963e0011f260a923f1951b11098844fa505d34c1d3",
+      "baselineExpandedRowSha256": "64fc42a29f09286294adb225a0d37d3952bbc65279f2222abdaca4785b61426d",
+      "finalSourceRowSha256": "e065ccd60d29c0e303ad3f615a51ed01b1157ad4c5f5ca516c1948b3f9c56104",
+      "baselineObservation": "आसमान गिराने या सामने लाने की माँग; अल्लाह तथा फ़रिश्तों के साझा को का सही मालिक जाँचा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: आसमान गिराने या सामने लाने की माँग; अल्लाह तथा फ़रिश्तों के साझा को का सही मालिक जाँचा। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 10; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:93",
+      "bodyWordCount": 26,
+      "baselineSourceRowSha256": "1ad9080c17e8135848c8e57609ec09c038e35b03bd346bd5facd4bdbb3b3a014",
+      "baselineExpandedRowSha256": "d07f10d3294a77784e016c8a7081e7e338082748b4868b00018e1e0fa4b5eb1d",
+      "finalSourceRowSha256": "ff7d51209b8499b89f88d009fc35c5761ad3ad3d5e49c9d54307228eee96c43e",
+      "baselineObservation": "माँगें पूरी होने पर भी नई किताब की शर्त और रसूल का उत्तर; माँगों का उद्धरण उत्तर से पहले बंद होता है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: माँगें पूरी होने पर भी नई किताब की शर्त और रसूल का उत्तर; माँगों का उद्धरण उत्तर से पहले बंद होता है।"
+    },
+    {
+      "ref": "17:94",
+      "bodyWordCount": 15,
+      "baselineSourceRowSha256": "6c19b7a1fef74d3e23b2dd1105953ac88dbd7977a6e3234cc01c5f21822be664",
+      "baselineExpandedRowSha256": "37aaac5c0c3137b74d08495c5ce82169f27dea207f9305737dee0e0fbc662a44",
+      "finalSourceRowSha256": "af8b458eac07156874d10d1ed8e0581ca33b9304de238912969ab0d0c2bf1cfb",
+      "baselineObservation": "मानव रसूल पर आपत्ति को ईमान न लाने का कारण बताया; नकार/अपवाद का व्यक्तिगत मूल ठीक किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: मानव रसूल पर आपत्ति को ईमान न लाने का कारण बताया; नकार/अपवाद का व्यक्तिगत मूल ठीक किया।"
+    },
+    {
+      "ref": "17:95",
+      "bodyWordCount": 14,
+      "baselineSourceRowSha256": "25db12f822915cc586026341eb403ef4767418e29cf6f243b886560238a468c1",
+      "baselineExpandedRowSha256": "6e6b4ed732c8b768b385e86f457f3e20915ee355e14d729f0bb70068231ba27d",
+      "finalSourceRowSha256": "25db12f822915cc586026341eb403ef4767418e29cf6f243b886560238a468c1",
+      "baselineObservation": "ज़मीन पर फ़रिश्ते रहने की काल्पनिक तुलना; वास्तविक मानव दूत से संबंध साफ़ है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:96",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "1fe4e8f0e9e80d88bcef7f321945f9fdd5f41ce61cd8204dceb708cc83698ab3",
+      "baselineExpandedRowSha256": "6d2ea44a07b25d5e3294fae986c84e85511396aa37e44219fc05e1d09e08ad2f",
+      "finalSourceRowSha256": "1fe4e8f0e9e80d88bcef7f321945f9fdd5f41ce61cd8204dceb708cc83698ab3",
+      "baselineObservation": "अल्लाह का बीच में गवाह होना और बंदों को जानना/देखना; दोनों गुण सही जुड़े हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:97",
+      "bodyWordCount": 27,
+      "baselineSourceRowSha256": "dd136ab3e58b4b783e1e7374f4888a3bd96aa366e69650f51eda29647b1cf14f",
+      "baselineExpandedRowSha256": "59358415cc5f7353d327861f203821ac913f11f081bf6008668d5528f407335a",
+      "finalSourceRowSha256": "92e6458e4de912d051ae566792ac940854d6423600bf9e1bf73a6170bed14d45",
+      "baselineObservation": "हिदायत/भटकाव और क़यामत का दृश्य; उसके सिवा और उनके चेहरों के सर्वनाम सही किए।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: हिदायत/भटकाव और क़यामत का दृश्य; उसके सिवा और उनके चेहरों के सर्वनाम सही किए।"
+    },
+    {
+      "ref": "17:98",
+      "bodyWordCount": 14,
+      "baselineSourceRowSha256": "1381cb78f284732fefec586d10a7048a204031556f090762b36fab4eb8714d66",
+      "baselineExpandedRowSha256": "e8fa65bc453f8a1f27984cec8b9f2664cdef2497c380029dd262923a030df9de",
+      "finalSourceRowSha256": "1381cb78f284732fefec586d10a7048a204031556f090762b36fab4eb8714d66",
+      "baselineObservation": "सज़ा के कारण के रूप में आयतों और पुनर्जीवन का इनकार; प्रश्न किसका है सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:99",
+      "bodyWordCount": 23,
+      "baselineSourceRowSha256": "3beb37e589a0f69415baabb6c63212caaf37b61dd5bd35e0c349dff7ddae4df9",
+      "baselineExpandedRowSha256": "6f6f6a2d621fbbf31712e07d0198db60db9ac1505c9fb83d3dd79c247ef9e1dd",
+      "finalSourceRowSha256": "3beb37e589a0f69415baabb6c63212caaf37b61dd5bd35e0c349dff7ddae4df9",
+      "baselineObservation": "आकाश-धरती की रचना से पुनर्जीवन और नियत समय; सामर्थ्य का तर्क सुरक्षित है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:100",
+      "bodyWordCount": 14,
+      "baselineSourceRowSha256": "7608ecd74af548f98118c362e3cdacfdfb3179fa5e8fd88555dfbb74f90c9356",
+      "baselineExpandedRowSha256": "2b778ae3b7878631f6ede28165527906f38aa31cbb4daffb6277d66170a19e0c",
+      "finalSourceRowSha256": "7608ecd74af548f98118c362e3cdacfdfb3179fa5e8fd88555dfbb74f90c9356",
+      "baselineObservation": "ख़ज़ाने मिलने पर भी खर्च के डर से रोकना और इंसान की कंजूसी; शर्त और नैतिक टिप्पणी सही हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:101",
+      "bodyWordCount": 18,
+      "baselineSourceRowSha256": "5f3026f26b989471808e83f8ef5e8d70889db68b57970857519917224a25acff",
+      "baselineExpandedRowSha256": "06f4b9b1e916e662bef788526c26b75328fe0c6dc65ac339b0ced649be3b360d",
+      "finalSourceRowSha256": "5f3026f26b989471808e83f8ef5e8d70889db68b57970857519917224a25acff",
+      "baselineObservation": "मूसा की नौ निशानियाँ और फ़िरऔन का जादू का आरोप; गिनती तथा वक्ता सही हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:102",
+      "bodyWordCount": 15,
+      "baselineSourceRowSha256": "4bc189cd42bf70c974650acfb9f3c1dc097b48e6e6d24d570d0737fc0342de56",
+      "baselineExpandedRowSha256": "5fd3b2bb996e2b26e6d9b355aedb26931bd21c436e8bbb6802d476e808c86679",
+      "finalSourceRowSha256": "4bc189cd42bf70c974650acfb9f3c1dc097b48e6e6d24d570d0737fc0342de56",
+      "baselineObservation": "निशानियाँ रब से होने और फ़िरऔन के नाश की बात मूसा का उत्तर है; सर्वनाम सही हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:103",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "d92e12796cb89664659aa335bc616acd9e127882fcd3db8e9e2c58180a4e449d",
+      "baselineExpandedRowSha256": "dec3248a63ea5ed58a956dd80cec97066eb637faa67d5b2d6ce91842c8424f14",
+      "finalSourceRowSha256": "d92e12796cb89664659aa335bc616acd9e127882fcd3db8e9e2c58180a4e449d",
+      "baselineObservation": "निकालने की इच्छा के बाद डुबो देना; फ़िरऔन और साथियों का संबंध सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:104",
+      "bodyWordCount": 14,
+      "baselineSourceRowSha256": "4675270ac155a1a64d241d7a049b85af7be21a9597bc2c2921a4395fb34ecabb",
+      "baselineExpandedRowSha256": "3fef929e797a6a139d8a1d8543851f55f95f6f004b340b8b35e123bfb76e3cdd",
+      "finalSourceRowSha256": "04dd1a5f14b0447fdfd3958b05f7b0397658fec951f4f1c9dd2602a2d267f2d1",
+      "baselineObservation": "उसके बाद और फिर इकट्ठा लाना; मिन केवल बाद में साझा, बिकुम का को तथा लफ़ीफ़ा का इकट्ठा अलग किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: उसके बाद और फिर इकट्ठा लाना; मिन केवल बाद में साझा, बिकुम का को तथा लफ़ीफ़ा का इकट्ठा अलग किया। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 2, 13; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:105",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "f46271d6b01f403de028b9a53d26ddd81abb14b47a42d0f6c28864cddc74a69d",
+      "baselineExpandedRowSha256": "0e6b0b786ec809f6d129aae9188b93e9acf60ca7f6217e77946850d63e653fbe",
+      "finalSourceRowSha256": "51d79a297d6df3e6cbdf43b96af08137687992890d49b7f7c7a6870c23ac4323",
+      "baselineObservation": "सच्चाई के साथ उतरना और रसूल की भूमिका; नकार/अपवाद वाले सिर्फ़ को मूल नहीं बनाया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: सच्चाई के साथ उतरना और रसूल की भूमिका; नकार/अपवाद वाले सिर्फ़ को मूल नहीं बनाया।"
+    },
+    {
+      "ref": "17:106",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "d1774171d4f86cf57b5941420827e40f4d382428f63eabedad29fd6cb7e6c14d",
+      "baselineExpandedRowSha256": "f436bf136b5c2807691dfcd6c0e4fd60b7990dd02e287a7c98215593fc939dab",
+      "finalSourceRowSha256": "2eb1b2ee090467d0bda6bdbecb994cd347440c7509e6ea820e23ab18330ba9bf",
+      "baselineObservation": "हिस्सों में सुनाना, ठहरना और उतारना; अला-मुक्थ के साझा हिंदी में अरबी चयन अलग और तन्ज़ीलन का मूल समझाया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: हिस्सों में सुनाना, ठहरना और उतारना; अला-मुक्थ के साझा हिंदी में अरबी चयन अलग और तन्ज़ीलन का मूल समझाया। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 6, 7; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:107",
+      "bodyWordCount": 18,
+      "baselineSourceRowSha256": "ceb1f8c3448119e3a3a02a44eb55487ff28f98825efc47141c97a6349381f289",
+      "baselineExpandedRowSha256": "7e9780ac30e85db6165565afb43bb26a6ddc5bad47aa8f169143eb33b84f47f9",
+      "finalSourceRowSha256": "9693a65f5162c5a3dfc46677b8750e5f15898f1ea24ce4deda604684acced721",
+      "baselineObservation": "ईमान के विकल्प और पहले ज्ञान वालों का सजदा; इससे पहले का संबंध और ठुड्डियों का विशेष उल्लेख सुधारा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: ईमान के विकल्प और पहले ज्ञान वालों का सजदा; इससे पहले का संबंध और ठुड्डियों का विशेष उल्लेख सुधारा। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 12; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "17:108",
+      "bodyWordCount": 8,
+      "baselineSourceRowSha256": "cf367dec636d5326a08b4c00a62e819e864f0109575d4986f567607d4622ae4d",
+      "baselineExpandedRowSha256": "efb72ec4f111923e17bba6694c9200186697af66924a6f7b38e7839aaddabc5f",
+      "finalSourceRowSha256": "cf367dec636d5326a08b4c00a62e819e864f0109575d4986f567607d4622ae4d",
+      "baselineObservation": "रब की पाकी तथा वादे के पूरा होने की बात सही है और उसी समूह का कथन जारी है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:109",
+      "bodyWordCount": 5,
+      "baselineSourceRowSha256": "aea3847938ebf94a63c4ea6ea858de5ce033566ffeb70c888dfefb0afa71b4ac",
+      "baselineExpandedRowSha256": "0abca1c287db8024c708e95830906388197fbd2018d8aecfb17c6b6c5e82575b",
+      "finalSourceRowSha256": "aea3847938ebf94a63c4ea6ea858de5ce033566ffeb70c888dfefb0afa71b4ac",
+      "baselineObservation": "रोते हुए गिरना और विनम्रता बढ़ना; दोनों क्रियाएँ तथा ठुड्डियों का संबंध पढ़ा।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "17:110",
+      "bodyWordCount": 22,
+      "baselineSourceRowSha256": "8535e413aeed9820fe382dcc66714da8b06f43a17931dd95315d56bdeb0d099d",
+      "baselineExpandedRowSha256": "fd7d1965214f6eb1b53de7410d5739088878f0b35c6e91b4ab96270e249ba738",
+      "finalSourceRowSha256": "2294dbee5ca068e13bbcd15e518b1a93c34973db5b0cfba13e68f7c91440744d",
+      "baselineObservation": "अल्लाह/रहमान के नाम और नमाज़ की मध्यम आवाज़; रहमान का नाम तथा बेहद मेहरबान मूल स्पष्ट किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: अल्लाह/रहमान के नाम और नमाज़ की मध्यम आवाज़; रहमान का नाम तथा बेहद मेहरबान मूल स्पष्ट किया।"
+    },
+    {
+      "ref": "17:111",
+      "bodyWordCount": 21,
+      "baselineSourceRowSha256": "b1d26d86eacb7dbb3aa831af8469f6d64c0b8d6f76ddc7cc513f4d7fa844c742",
+      "baselineExpandedRowSha256": "f5449a77bd92244be56b725d96418a4aa310633e12a225a3e33d65c1885bd538",
+      "finalSourceRowSha256": "b1d26d86eacb7dbb3aa831af8469f6d64c0b8d6f76ddc7cc513f4d7fa844c742",
+      "baselineObservation": "औलाद/साझेदार/कमज़ोरी के कारण सहारे का निषेध; जीवों की संतान पैदा करने से भ्रम नहीं है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:1",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "0d19b5289e34ba7aea8edb5c5e017d7cf44d719e50ad6933f9402cce0842447c",
+      "baselineExpandedRowSha256": "4a8799b3895ba910376315def7ee460daa94ef3bf164bf20e0b91054262ce9bb",
+      "finalSourceRowSha256": "0d19b5289e34ba7aea8edb5c5e017d7cf44d719e50ad6933f9402cce0842447c",
+      "baselineObservation": "तारीफ़, अपने बंदे पर किताब और टेढ़ापन न रखना; किताब और उतारने की क्रिया आगे2/4 में जारी हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:2",
+      "bodyWordCount": 15,
+      "baselineSourceRowSha256": "5ec129dd0c9224764cad2cb6a3a1ab71b37a32e954daccd19d34a97f8e5b6856",
+      "baselineExpandedRowSha256": "1f0db17f62d5aaab297f2dd35470676326abfaf85c416b2bc1ba716864c7a9dc",
+      "finalSourceRowSha256": "3a8d30a50511bcb7526ba136a5732698f098c4284fbdb247912d0ca9b8e933a4",
+      "baselineObservation": "क़य्यिमन केवल सीधा है; उसने/इसे/उतारा है के पहले आयत वाले सही अलग स्रोत जाँचे।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: क़य्यिमन केवल सीधा है; उसने/इसे/उतारा है के पहले आयत वाले सही अलग स्रोत जाँचे।"
+    },
+    {
+      "ref": "18:3",
+      "bodyWordCount": 3,
+      "baselineSourceRowSha256": "63fbc02bb554911e6d08c052554cb2f558bf9b3f15bbc1e06edc2c773fde41ad",
+      "baselineExpandedRowSha256": "8de32d7a31d438876f57d0d6f5647677991573607e29f3af5e953f1b799cc2ea",
+      "finalSourceRowSha256": "63fbc02bb554911e6d08c052554cb2f558bf9b3f15bbc1e06edc2c773fde41ad",
+      "baselineObservation": "अच्छे इनाम में हमेशा रहने का संबंध पिछली ईमान वालों वाली बात से है; हमेशा सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:4",
+      "bodyWordCount": 6,
+      "baselineSourceRowSha256": "ed5ebe2337da90ce4dc98b0d97c77770d7fbb10ddc4943bd2f2f6497988367d8",
+      "baselineExpandedRowSha256": "91d9942905ad8e69ff2afedd12f100ac27cbace79bd2312259fc879e3fea68ce",
+      "finalSourceRowSha256": "4fa77967c8d532fc73c66c779cd56f4438aa6bb0fc81605ef765a79f69ea59ef",
+      "baselineObservation": "चेतावनी किताब उतारने का दूसरा उद्देश्य; किताब और उतारी है को18:1 से जोड़कर मुख्य हिंदी स्वाभाविक की।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: चेतावनी किताब उतारने का दूसरा उद्देश्य; किताब और उतारी है को18:1 से जोड़कर मुख्य हिंदी स्वाभाविक की। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 1; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "18:5",
+      "bodyWordCount": 16,
+      "baselineSourceRowSha256": "0219496225c086b25a3fae3627f3d80d44373a1c0246fe598f07de71e09572f5",
+      "baselineExpandedRowSha256": "534d416b4a28f084657e93aac36b90ed58e08f61bc4eb2d886403f5b4f581666",
+      "finalSourceRowSha256": "0219496225c086b25a3fae3627f3d80d44373a1c0246fe598f07de71e09572f5",
+      "baselineObservation": "औलाद के दावे का ज्ञान नहीं, भारी बात और झूठ; नकार, उनके बाप और उनके मुँह सही हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:6",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "83c16fedb853b8b18060b2195e205d8ddd9d2ad37218c6b84d14d91bba3dd0e1",
+      "baselineExpandedRowSha256": "ea8fa604451169890ee9a5607ae115529e5f4e09dec6bb087a583c2fd030672c",
+      "finalSourceRowSha256": "b90cde83d10e9e4c5daa2bee622fcc9edf86a36ab32f11b3fe60889681529676",
+      "baselineObservation": "दुख से जान खोने का मुहावरा और इस पैगाम पर; पीछे और सर्वनाम अलग, पर बिहाज़ा का अपना भाग है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: दुख से जान खोने का मुहावरा और इस पैगाम पर; पीछे और सर्वनाम अलग, पर बिहाज़ा का अपना भाग है। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 9; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "18:7",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "0c8d15742eafb2527dd87b201c42f8a5e1a754e5335a0a65f0f61c7829ebe177",
+      "baselineExpandedRowSha256": "c751f9f133a31b0ab993ee80acd831fdd6e2ea0a3dfbe09d1addcb2414614b91",
+      "finalSourceRowSha256": "0c8d15742eafb2527dd87b201c42f8a5e1a754e5335a0a65f0f61c7829ebe177",
+      "baselineObservation": "धरती की सजावट और अच्छे कर्म की परीक्षा; किसे और किस बात में जाँचना सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:8",
+      "bodyWordCount": 6,
+      "baselineSourceRowSha256": "3bbc0e82049e73f4d2eb600071d4d004c14aad5d8e90c14d4adada31e679001f",
+      "baselineExpandedRowSha256": "b2aef6da9cb41d31f2947da50d492135c60c6299c19054aaf50d32f485d3ec8b",
+      "finalSourceRowSha256": "23d75026176613931f9967bcdac78b2df0b1f29a73328039069e1634309c5a3d",
+      "baselineObservation": "धरती को बंजर बनाने का ज़ोर; और बेशक को हिंदी में वापस जोड़ा और ल के ज़रूर से अलग रखा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: धरती को बंजर बनाने का ज़ोर; और बेशक को हिंदी में वापस जोड़ा और ल के ज़रूर से अलग रखा। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 1; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "18:9",
+      "bodyWordCount": 10,
+      "baselineSourceRowSha256": "6bbca5006f58d20b890271a5e256ed35640e7d18c19001cd6c7963c9471ba8b9",
+      "baselineExpandedRowSha256": "fca9798f68018b5ddbc91f6711466bae1c425e3f290ae59eb4f6079dab452106",
+      "finalSourceRowSha256": "6bbca5006f58d20b890271a5e256ed35640e7d18c19001cd6c7963c9471ba8b9",
+      "baselineObservation": "ग़ार और तख्ती वालों को विशेष अचरज मानने का सवाल; प्रश्न और निशानियों का संबंध सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:10",
+      "bodyWordCount": 16,
+      "baselineSourceRowSha256": "ca03e8581eea056939fa18a9b0e2633f4c92f89d77582b8d3d277cd99c51b5fc",
+      "baselineExpandedRowSha256": "aa8feccb37d37ec27b6d90600dc46def239107ae3c4e3ed839396782e60ff256",
+      "finalSourceRowSha256": "ca03e8581eea056939fa18a9b0e2633f4c92f89d77582b8d3d277cd99c51b5fc",
+      "baselineObservation": "जवानों का ग़ार में आश्रय और रहमत/रास्ते की दुआ; अपनी ओर और हमारे मामले की दिशा सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:11",
+      "bodyWordCount": 7,
+      "baselineSourceRowSha256": "bb53ea4bb91ad460c9c39a871c975f446ad601552ffecfeb5d2017d775d42c89",
+      "baselineExpandedRowSha256": "591076308df65f09d5dc2b088919e933e2377f4a221871dfaa178a6c39b51463",
+      "finalSourceRowSha256": "bb53ea4bb91ad460c9c39a871c975f446ad601552ffecfeb5d2017d775d42c89",
+      "baselineObservation": "कानों पर प्रहार/परदा गहरी नींद का मुहावरा है; कई वर्षों के समय का अर्थ सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:12",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "4386d6a54c8e60503018af3cffd271b92f95c1935aec7fc2877a1c27e7ed948a",
+      "baselineExpandedRowSha256": "1f9d97d699ab9ff632d8b2dde4e20a2af3bb88fd37bd9d0e42259490fec83c07",
+      "finalSourceRowSha256": "a8073012c6fd7883cb0c2c0a4c9b7f167a90e0ea3386ae5bb527bbeb45618990",
+      "baselineObservation": "जगाने और अवधि के हिसाब का प्रसंग; अह्सा तुलना का संज्ञा-रूप है, केवल बता सकना उसका मूल नहीं।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: जगाने और अवधि के हिसाब का प्रसंग; अह्सा तुलना का संज्ञा-रूप है, केवल बता सकना उसका मूल नहीं।"
+    },
+    {
+      "ref": "18:13",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "65bf43a6fa4d2b94bf680427a95b2cfe1c8ea1e7246343ce36714c5c83aac6bb",
+      "baselineExpandedRowSha256": "b0291e49e9b12057cca962b01c6bfeccf04bfae1f13218c8298df597fb5186b6",
+      "finalSourceRowSha256": "65bf43a6fa4d2b94bf680427a95b2cfe1c8ea1e7246343ce36714c5c83aac6bb",
+      "baselineObservation": "सच्चा वृत्तांत, जवानों का ईमान और बढ़ी हिदायत; बताने वाला और कथित लोग अलग हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:14",
+      "bodyWordCount": 19,
+      "baselineSourceRowSha256": "306e54b3c4a442333cebf666486e989ce25551376d87a79b2531dc32ac8ac8bd",
+      "baselineExpandedRowSha256": "36d26dcb1d8aa2ec96f147c6276c554e2050b76ac98707bb6c365c19052b351d",
+      "finalSourceRowSha256": "e19dae7718e93e998e90f254520fdfaef667bf7395e972097db23295c45cf7f4",
+      "baselineObservation": "दिल मज़बूत करना और रब का इक़रार; मिन-दून का सिवा तथा काल्पनिक तब तो का संबंध ठीक किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: दिल मज़बूत करना और रब का इक़रार; मिन-दून का सिवा तथा काल्पनिक तब तो का संबंध ठीक किया।"
+    },
+    {
+      "ref": "18:15",
+      "bodyWordCount": 18,
+      "baselineSourceRowSha256": "c07cbc9342dbed3743772214ad34e8c3885ee71e25e9c369f8a1fc022fbc5243",
+      "baselineExpandedRowSha256": "591b7cf0999542d69636f380cb571ce9dbb96a5546cba4600c1d954613a6aa78",
+      "finalSourceRowSha256": "af20c632b094fe33e185103d472ec2968d17433dc02a7ed54017db7e8852ec5e",
+      "baselineObservation": "क़ौम की बिना दलील दूसरे उपास्यों की मान्यता; उसके सिवा और झूठ का आरोप सही पढ़ा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: क़ौम की बिना दलील दूसरे उपास्यों की मान्यता; उसके सिवा और झूठ का आरोप सही पढ़ा।"
+    },
+    {
+      "ref": "18:16",
+      "bodyWordCount": 19,
+      "baselineSourceRowSha256": "59467e0aa63cb11c5bf7083b2461945e6c1e753f0f427941a57b2661326ac119",
+      "baselineExpandedRowSha256": "1b4600402cc8541204f7cf530204c7fad6953d449606b8e594c327f92e68e778",
+      "finalSourceRowSha256": "59467e0aa63cb11c5bf7083b2461945e6c1e753f0f427941a57b2661326ac119",
+      "baselineObservation": "अलग होने के बाद ग़ार और रहमत/आसानी की उम्मीद; जवानों के संवाद का जारी पक्ष समझा।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:17",
+      "bodyWordCount": 34,
+      "baselineSourceRowSha256": "c08833c18814170d8755b48a15ff0adb9a3781524cf1df9a42442df083955a4d",
+      "baselineExpandedRowSha256": "62e6f67fcb083682060ecabb7f5b46c7e96918bf5aa402b7732d8aa13316ac14",
+      "finalSourceRowSha256": "c08833c18814170d8755b48a15ff0adb9a3781524cf1df9a42442df083955a4d",
+      "baselineObservation": "सूरज की दिशाएँ और खुली जगह; दाएँ/बाएँ, राह और सहारे के नकार सही हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:18",
+      "bodyWordCount": 22,
+      "baselineSourceRowSha256": "c020efbd5134318e20513f4d3326eacce9f2f048fe9fada02f46b3d88175b9fb",
+      "baselineExpandedRowSha256": "5d4ec44d7115887f3ee4ee94cb7a9be11d357e92e4094f7bc765ed15ef89a34d",
+      "finalSourceRowSha256": "c020efbd5134318e20513f4d3326eacce9f2f048fe9fada02f46b3d88175b9fb",
+      "baselineObservation": "सोते हुए जागे दिखना, करवट, कुत्ता और डर; दोनों दिशा-शब्द तथा देखकर डरने की शर्त सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:19",
+      "bodyWordCount": 38,
+      "baselineSourceRowSha256": "a261184ae3e7fd7948331864c8eec8a48981e8bab296479e663d564c03360afc",
+      "baselineExpandedRowSha256": "acf035911db18dddb8fa68a11435ea138f6d49c68b123b34adb26671d8c5ac1f",
+      "finalSourceRowSha256": "4da7cf35d8ac2686c380ed56bd7f7cc8253cf78a5560d7a58e5d3bbc93def349",
+      "baselineObservation": "जागकर अवधि पर चर्चा और सिक्का देकर भोजन; अज़्का में केवल सफ़ाई नहीं, पाक/अच्छे भोजन का अर्थ स्पष्ट किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: जागकर अवधि पर चर्चा और सिक्का देकर भोजन; अज़्का में केवल सफ़ाई नहीं, पाक/अच्छे भोजन का अर्थ स्पष्ट किया।"
+    },
+    {
+      "ref": "18:20",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "0547cc49d9b9292c38bc45c36932c5d2623b292c6d1440f03e88493c7231a17c",
+      "baselineExpandedRowSha256": "b9961d3d8c77ea02584d761e74457dea92884fb4e0920f798b1d59bf9a1f6350",
+      "finalSourceRowSha256": "0547cc49d9b9292c38bc45c36932c5d2623b292c6d1440f03e88493c7231a17c",
+      "baselineObservation": "पकड़े जाने पर मार डालना या दीन में लौटाना; फिर सफल न होने का परिणाम सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:21",
+      "bodyWordCount": 32,
+      "baselineSourceRowSha256": "085c2a1afa377dd9879150fd78da0f1368441cc7c4562c3cf8ca79a36e2b6591",
+      "baselineExpandedRowSha256": "703e6eac29fc1b14f8f820b30cda22eb3b17ea6b52bcd21bbc84d98c9d7800d0",
+      "finalSourceRowSha256": "085c2a1afa377dd9879150fd78da0f1368441cc7c4562c3cf8ca79a36e2b6591",
+      "baselineObservation": "पता चलना, पुनर्जीवन का वादा और इमारत/मस्जिद की बहस; मस्जिद प्रस्ताव लोगों का कथन ही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:22",
+      "bodyWordCount": 33,
+      "baselineSourceRowSha256": "277ffa60361f581b74f3762b0ea1e4e7eca5c1a71dd4585fa488cf3133fbef30",
+      "baselineExpandedRowSha256": "0663a2dc98fc1ccd60a66f6997c850155b99a5557e881ead414c1292de3a27ae",
+      "finalSourceRowSha256": "e84ed5b3c669954d7a9abf05f4892faf6634f80a6aa2315e1aedbebe8ff148b8",
+      "baselineObservation": "संख्या-दावे, अनदेखे में अटकल और सीमित बहस; कोई ग़ार-गिनती अनावश्यक निश्चित नहीं की।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: संख्या-दावे, अनदेखे में अटकल और सीमित बहस; कोई ग़ार-गिनती अनावश्यक निश्चित नहीं की। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 9; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "18:23",
+      "bodyWordCount": 7,
+      "baselineSourceRowSha256": "49cb4d9a4808b23c3856e3eb09831928fe86188f67dc35d538b0ad95217d4c06",
+      "baselineExpandedRowSha256": "a319afcc67acb35f9e841b419f7bb497c910920f5fe1a23ff694e293cf0eb7d1",
+      "finalSourceRowSha256": "2a102277806a53d4a04a12bb671f4d713e2daecd03758ea1273d8953f9774556",
+      "baselineObservation": "भविष्य के बारे में निश्चित कहने की मनाही; नून का ज़ोर हरगिज़ में साझा है, अपवाद अगली आयत में है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: भविष्य के बारे में निश्चित कहने की मनाही; नून का ज़ोर हरगिज़ में साझा है, अपवाद अगली आयत में है। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 2; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "18:24",
+      "bodyWordCount": 17,
+      "baselineSourceRowSha256": "d6e020ff70f9a4ac631b75bfb216a5bf2b92cbd3a0838b6f7f4894835528f2ca",
+      "baselineExpandedRowSha256": "d2538ff99e9c7a8632a56a30f71a8c5c0aed7b816496a43746ba6881986ee1df",
+      "finalSourceRowSha256": "3b6040cebe9fd4bec5aef6ef808c7782b1dc4f4d0431cf775d3b2c02e9aac161",
+      "baselineObservation": "कहने की क्रिया23 से आती है; सिवाय/कि/अल्लाह/चाहे अलग, भूलने पर याद और बेहतर राह की दुआ सही है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: कहने की क्रिया23 से आती है; सिवाय/कि/अल्लाह/चाहे अलग, भूलने पर याद और बेहतर राह की दुआ सही है।"
+    },
+    {
+      "ref": "18:25",
+      "bodyWordCount": 8,
+      "baselineSourceRowSha256": "7452b2d16bfe540a8c63a8822fdad6c5f07ce4d7052965f20287de2e29b270d1",
+      "baselineExpandedRowSha256": "1a0a96334599999c14e8ab0740bc365095d01d29883ba8193dd548e60ce01964",
+      "finalSourceRowSha256": "7452b2d16bfe540a8c63a8822fdad6c5f07ce4d7052965f20287de2e29b270d1",
+      "baselineObservation": "तीन सौ और नौ वर्षों का कथन; संख्या और अतिरिक्त नौ स्पष्ट हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:26",
+      "bodyWordCount": 23,
+      "baselineSourceRowSha256": "7ff6baff6ea09a8020eeb46faaedc52cf5033104b39cc67ba4764a15a366d389",
+      "baselineExpandedRowSha256": "f7abd78612a14cdaf35c9c088b487e4b070e32b039e110d7c22b7907275bde4d",
+      "finalSourceRowSha256": "a31009877135c8dd00395b06bd27931118d275a7ba205fef736647e9937516d4",
+      "baselineObservation": "अवधि और छिपे का ज्ञान, देखना/सुनना; उसके सिवा और फ़ैसले में साझेदारी का निषेध सही है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: अवधि और छिपे का ज्ञान, देखना/सुनना; उसके सिवा और फ़ैसले में साझेदारी का निषेध सही है।"
+    },
+    {
+      "ref": "18:27",
+      "bodyWordCount": 15,
+      "baselineSourceRowSha256": "b87d23592daf67de188d164bc8644126b9bc32c59d623ef73ba825da5983f3aa",
+      "baselineExpandedRowSha256": "1628611663fe6dc294c6166d0c9ccc2c23b613ee472c6e4c266a88ee0238121e",
+      "finalSourceRowSha256": "eefae71b5ec02615aa33fc1334e56d72bed874c7608bd3c0dcd50912c2e01d4b",
+      "baselineObservation": "उतारी किताब पढ़ना, बातों का बदलना असंभव और पनाह; मिन-दून का सिवा अलग सुधारा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: उतारी किताब पढ़ना, बातों का बदलना असंभव और पनाह; मिन-दून का सिवा अलग सुधारा।"
+    },
+    {
+      "ref": "18:28",
+      "bodyWordCount": 30,
+      "baselineSourceRowSha256": "884d5f3c3b40f4e460fb96b2e95309aaf0d25dc266ba8eeda83ec0dd7a3d9dd2",
+      "baselineExpandedRowSha256": "fc930efc73216d22ca2e707365b3298a37ddf16603e4584369303650a5ef89fc",
+      "finalSourceRowSha256": "fed56c149283969380f0d1f292c58a9ee78a20333d9307d308d78ef653e9a105",
+      "baselineObservation": "सुबह-शाम पुकारने वालों के साथ रहना; चाहत की पैरवी का टूटा कार्ड तथा चेहरा/रज़ा का मुहावरा पढ़ा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: सुबह-शाम पुकारने वालों के साथ रहना; चाहत की पैरवी का टूटा कार्ड तथा चेहरा/रज़ा का मुहावरा पढ़ा।"
+    },
+    {
+      "ref": "18:29",
+      "bodyWordCount": 28,
+      "baselineSourceRowSha256": "d2268cd43b765d5cdce6fa6c87ca98424df1e95a882fed943dbcc1c074ac42b8",
+      "baselineExpandedRowSha256": "6f597cc57bd7da7950eabf7e2734e9f5ff7d46f97072f661f5fd6e6640b5d70c",
+      "finalSourceRowSha256": "56ffdd538354297e0ecca3254959a7fc0fc209d428b0ab3e529dc6aabf0f0d74",
+      "baselineObservation": "सत्य, ईमान/इनकार और आग की चेतावनी; इन्ना के बेशक हम को मूल कार्ड में वापस रखा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: सत्य, ईमान/इनकार और आग की चेतावनी; इन्ना के बेशक हम को मूल कार्ड में वापस रखा।"
+    },
+    {
+      "ref": "18:30",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "ee3766acaca9a09daa3f3b261c79d215c33a927366129f3b7be1abf7e8020edb",
+      "baselineExpandedRowSha256": "fec597b74e8bfec71b0c8f5dbcfb0972f6cc4d2fef9782fd62a35e304540e150",
+      "finalSourceRowSha256": "4b42e485d5e349bd4c0d1ba90bdea7a169422a5f0614b31608087e743b165c60",
+      "baselineObservation": "ईमान/नेक कर्म और इनाम व्यर्थ न करना; अच्छा किया तथा काम की संज्ञा अलग समझाई।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: ईमान/नेक कर्म और इनाम व्यर्थ न करना; अच्छा किया तथा काम की संज्ञा अलग समझाई।"
+    },
+    {
+      "ref": "18:31",
+      "bodyWordCount": 28,
+      "baselineSourceRowSha256": "e1a2c5a5e3e3a77906b24eb3b8bbd92dfaac478860fa38938f36e7fa9791bafa",
+      "baselineExpandedRowSha256": "83c1abe865d3b502f731df5d0c81909034c8d6416b9f42932ea129c18b13bd60",
+      "finalSourceRowSha256": "fa6adc84487721e2f9ad42a129ababd78108b193082e7cea238028892f02f70a",
+      "baselineObservation": "बाग़, नहरें, कंगन, कपड़े और बैठना; लहुम का उनके लिए तथा सुंदर परिणाम पढ़ा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: बाग़, नहरें, कंगन, कपड़े और बैठना; लहुम का उनके लिए तथा सुंदर परिणाम पढ़ा।"
+    },
+    {
+      "ref": "18:32",
+      "bodyWordCount": 14,
+      "baselineSourceRowSha256": "5fe4037779c6bf17b16bd414b33d1db47c045668ead3cc72286e73478032c540",
+      "baselineExpandedRowSha256": "f360ed4d6678e811a3749c45ad264eec0451a211ea0359fb3ade8bb7cf5683c1",
+      "finalSourceRowSha256": "1d11c4a959f00655782d1026373dc5c92391a4d3d8f85a9f149f89d9bc210e25",
+      "baselineObservation": "दो बाग़, खजूर का घेरा और बीच खेती; बैनहुमा में दोनों बाग़ों का सर्वनाम साफ़ किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: दो बाग़, खजूर का घेरा और बीच खेती; बैनहुमा में दोनों बाग़ों का सर्वनाम साफ़ किया।"
+    },
+    {
+      "ref": "18:33",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "cdb0f90b1f3800736efcd71c1d8cf51729c22d8415b1631ee40eaaec67d15bda",
+      "baselineExpandedRowSha256": "302407b97b9645bf093be41c859fa90b3a21880c2728f1c55634bb2c432024bb",
+      "finalSourceRowSha256": "cdb0f90b1f3800736efcd71c1d8cf51729c22d8415b1631ee40eaaec67d15bda",
+      "baselineObservation": "दोनों बाग़ पूरा फल देते और बीच नहर; किसी कमी न होने का नकार उचित है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:34",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "7d3e40fcad4407b226ef9e2ad0ee4d4fdc2c17442725d6c900ae540c173de3f4",
+      "baselineExpandedRowSha256": "cbb8d25ce05230577d2f036c336825a563c06b9519bf0b0c5aa699a322727bb0",
+      "finalSourceRowSha256": "7d3e40fcad4407b226ef9e2ad0ee4d4fdc2c17442725d6c900ae540c173de3f4",
+      "baselineObservation": "धन/लोगों की ताक़त का घमंड साथी से कहा गया; दोनों तुलना-कारक सही हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:35",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "af266c63cccef7fbda5ed9bdfa64fb9dafe7bac34462a34f40d55b85b3c07895",
+      "baselineExpandedRowSha256": "ddc1ac4054b1a8702461a7dfe051996530a9c511462225c60c6d80fe005f4368",
+      "finalSourceRowSha256": "e978edc8d8634789923af67426e08caa4acb84699b22d8d70914073baac3bb24",
+      "baselineObservation": "अपने ऊपर ज़ुल्म करते बाग़ में प्रवेश और न मिटने का घमंड; वक्ता36 में जारी रहता है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: अपने ऊपर ज़ुल्म करते बाग़ में प्रवेश और न मिटने का घमंड; वक्ता36 में जारी रहता है।"
+    },
+    {
+      "ref": "18:36",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "6331b41c473adf17524311ec1a745631e2f7e70f6ae16f5ca7e9c1b8d68a7208",
+      "baselineExpandedRowSha256": "38dfef8bdfa4241c14f91dc16d5b6669a504c210d3b9aaf551644f3a1568f8dd",
+      "finalSourceRowSha256": "7c0a159428c3b59dc20c6353c4ed71cfdf646349d9a267b215cde904b99cee40",
+      "baselineObservation": "क़यामत पर शंका और बेहतर वापसी का दावा; इसे अनुवादक का दावा नहीं बनाया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: क़यामत पर शंका और बेहतर वापसी का दावा; इसे अनुवादक का दावा नहीं बनाया।"
+    },
+    {
+      "ref": "18:37",
+      "bodyWordCount": 16,
+      "baselineSourceRowSha256": "c8c7a90cd3b8355084e6c475ee6b03107e0bdf1883613e0dca9be5caf656d62b",
+      "baselineExpandedRowSha256": "3922b51c15a6017b2519ef4782a91fa72fdb043a26ee08311dc9def07104ce95",
+      "finalSourceRowSha256": "7ab6f5530f51d114f4acd59b1a0ab57b72a7bf49ac6180626b7a010fdf740176",
+      "baselineObservation": "मिट्टी/बूँद/मनुष्य बनाने पर साथी का उत्तर; यह उत्तर41 तक जारी है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: मिट्टी/बूँद/मनुष्य बनाने पर साथी का उत्तर; यह उत्तर41 तक जारी है।"
+    },
+    {
+      "ref": "18:38",
+      "bodyWordCount": 8,
+      "baselineSourceRowSha256": "b819f9192bc6978579041a482f8bb69ae3700417bda2a18cd456524fbf5a15ce",
+      "baselineExpandedRowSha256": "33df86dd987ae7f49c4b20c7cee5307f1852c610fe2cc045d35ba1782e0c1a22",
+      "finalSourceRowSha256": "96e6b044bd6e4aa7e912b8032ee7d41a16df7df9bb43c661e3ec278efc4d0ddb",
+      "baselineObservation": "मगर मैं का संयुक्त मूल और अपना विश्वास बताने का स्वाभाविक हिंदी विस्तार अलग रखा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: मगर मैं का संयुक्त मूल और अपना विश्वास बताने का स्वाभाविक हिंदी विस्तार अलग रखा।"
+    },
+    {
+      "ref": "18:39",
+      "bodyWordCount": 19,
+      "baselineSourceRowSha256": "2f3de6ea4d4e17af3f14793a4f381c4227ab2d6488f76e5124b7cb0b3476bcf5",
+      "baselineExpandedRowSha256": "153e3b57056b174dda722c02f2b72758519e2b0b825b73956c491858a71e072a",
+      "finalSourceRowSha256": "f3d6786a5fa97a2605d4043f017f6ba5a5868be6b4edc75c9d01cd993fa5cf38",
+      "baselineObservation": "माशाअल्लाह, शक्ति और धन/औलाद की तुलना; मुझे की पुनरुक्ति साझा, में दोनों पहलुओं का और शर्त40 में पूरी।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: माशाअल्लाह, शक्ति और धन/औलाद की तुलना; मुझे की पुनरुक्ति साझा, में दोनों पहलुओं का और शर्त40 में पूरी। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 14, 19; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "18:40",
+      "bodyWordCount": 15,
+      "baselineSourceRowSha256": "f6b5adff78fd31a3762ab8b8f3dc7a4a31c68b0027a211121d67b3a1a89af80b",
+      "baselineExpandedRowSha256": "0077c29c31db9d75b6c89fb2f4addec0de47061de9debd601a25bc9eb472acb3",
+      "finalSourceRowSha256": "63eec062ffcd685fe462678f03ea17a857719e321a28f53d19b52d365d00d231",
+      "baselineObservation": "बेहतर बाग़ की आशा या आसमानी विपत्ति पिछली शर्त का परिणाम है; खाली चिकनी ज़मीन सही है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: बेहतर बाग़ की आशा या आसमानी विपत्ति पिछली शर्त का परिणाम है; खाली चिकनी ज़मीन सही है।"
+    },
+    {
+      "ref": "18:41",
+      "bodyWordCount": 8,
+      "baselineSourceRowSha256": "3e75221ed69b2fcfcf838228eb0d2b6f9f96ccc02a5cb166bcd69a84e37ad509",
+      "baselineExpandedRowSha256": "47b3c9043b1bb3d465b2179976c1b43e500d5a6f58ec00d3a4d9dff96e09ee83",
+      "finalSourceRowSha256": "1dc93a677028ce7b57cae0ff7f2dc3729c9988aebb984c51d6b5c03f817fc7e3",
+      "baselineObservation": "पानी नीचे जाने का या वाला दूसरा विकल्प; उसे खोज न पाने की बात40 के साथ जुड़ी है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: पानी नीचे जाने का या वाला दूसरा विकल्प; उसे खोज न पाने की बात40 के साथ जुड़ी है।"
+    },
+    {
+      "ref": "18:42",
+      "bodyWordCount": 19,
+      "baselineSourceRowSha256": "b6a804d8078f85f2409248d56446eb5c44aea1ef9fe7f465b02a0e17cde40633",
+      "baselineExpandedRowSha256": "59c2b96a6b7fa5c271a401d901846755409349908c77c789cc9c7edc5069557c",
+      "finalSourceRowSha256": "b6a804d8078f85f2409248d56446eb5c44aea1ef9fe7f465b02a0e17cde40633",
+      "baselineObservation": "फल नष्ट और हथेलियाँ पलटना पछतावे का मुहावरा; मचान तथा साझेदार बनाने की पछतावे वाली बात सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:43",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "d691423867aff92a2a0cfa7a5b17bd1ababbe2ae6dbd9749e182ade8b3f123db",
+      "baselineExpandedRowSha256": "0cf8c6fab20b0deb65ab5fefb07e90fe29418553f7e82752a049f63547c806c1",
+      "finalSourceRowSha256": "ecfaef620cf2601565a6f93bb2855bbd37f00b3722022e65e4d10764ab4ba69e",
+      "baselineObservation": "मददगार दल न होना और ख़ुद न बच सकना; अल्लाह के सिवा में मिन/दून का सटीक जोड़ ठीक किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: मददगार दल न होना और ख़ुद न बच सकना; अल्लाह के सिवा में मिन/दून का सटीक जोड़ ठीक किया।"
+    },
+    {
+      "ref": "18:44",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "86db1cc22c0ed1bf30fdfb566b3e5a1d76a698ee85353beecf01928e20d78f45",
+      "baselineExpandedRowSha256": "f9978b8ebca268dc71b19aca06f51c25e60df0c3092de3320301be02c38b668f",
+      "finalSourceRowSha256": "7a6908f151234632f9d2160f556dbf717f568ecd765ef614eede433dcdbe3413",
+      "baselineObservation": "सच्चे रब का अधिकार/संरक्षण तथा सबसे अच्छा इनाम/अंजाम; विलाया का मदद वाला संदर्भ जोड़ा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: सच्चे रब का अधिकार/संरक्षण तथा सबसे अच्छा इनाम/अंजाम; विलाया का मदद वाला संदर्भ जोड़ा।"
+    },
+    {
+      "ref": "18:45",
+      "bodyWordCount": 23,
+      "baselineSourceRowSha256": "e01154ed7a4af795ab11e7e384a83af3ed2be94c672c96262b4341d624ee1d32",
+      "baselineExpandedRowSha256": "776949e50d6dbfb60d8af18c1bd1f33c0fd186fc01082cc16b3beb5bf90e3bd8",
+      "finalSourceRowSha256": "e01154ed7a4af795ab11e7e384a83af3ed2be94c672c96262b4341d624ee1d32",
+      "baselineObservation": "पानी/घनी हरियाली/सूखे चूरे की दुनिया वाली मिसाल और हवा; सभी चरण सही हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:46",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "7de55d5f5c42c3ce1747fb196f6908f1fd0612d6f7a146a5f36de25a965c39d6",
+      "baselineExpandedRowSha256": "bd1091d020f1cf776a83d1539a1903272dd9c6dda774875b20bb3b8d07754f9a",
+      "finalSourceRowSha256": "7de55d5f5c42c3ce1747fb196f6908f1fd0612d6f7a146a5f36de25a965c39d6",
+      "baselineObservation": "धन/बेटे सजावट और टिकने वाले नेक कर्म श्रेष्ठ; तुलना इनाम और उम्मीद दोनों में है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:47",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "3a080049072f06709cbd150a38e4657d7de7621976bbd33c91f87bb8ae5b8778",
+      "baselineExpandedRowSha256": "340d9d85c561b92228162680dab8b1c21c334dbe41faa581de8077a3a5000c6b",
+      "finalSourceRowSha256": "3a080049072f06709cbd150a38e4657d7de7621976bbd33c91f87bb8ae5b8778",
+      "baselineObservation": "पहाड़ चलना, धरती खुलना और सभी इकट्ठे; एक को भी न छोड़ने का पूरा नकार सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:48",
+      "bodyWordCount": 16,
+      "baselineSourceRowSha256": "26185b7563591dad92f159f21146569118c7aa72a98882f9b0249ce1ba0d03af",
+      "baselineExpandedRowSha256": "4570572c8a6070640caf77d9a371c1c39048578a20e7b95a980dbfdb1384b794",
+      "finalSourceRowSha256": "36e50060cc2c1d6f9c596e3c71dccaf41876b3bdef872f1566f5fc40956aac48",
+      "baselineObservation": "रब के सामने पेश और सीधा कथन; उनसे कहा जाएगा अलग निहित परिचय, लक़द केवल सचमुच है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: रब के सामने पेश और सीधा कथन; उनसे कहा जाएगा अलग निहित परिचय, लक़द केवल सचमुच है।"
+    },
+    {
+      "ref": "18:49",
+      "bodyWordCount": 27,
+      "baselineSourceRowSha256": "b9789f6f0f54fa3b066ce7c96206b6f7cc34b729680bff782d39f4c2a0ab49e8",
+      "baselineExpandedRowSha256": "41c86626954bf42e6fbd399478d13dcab846f49bb997e50d6f8f7876164feae2",
+      "finalSourceRowSha256": "6026b394a497e422c583e2abb7fcf9a6913b381c073631675011649aff6df411",
+      "baselineObservation": "कर्मों की किताब और छोटी-बड़ी सभी बात; इल्ला मूल सिवा है, हर पूरे नकार/अपवाद का हिंदी परिणाम है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: कर्मों की किताब और छोटी-बड़ी सभी बात; इल्ला मूल सिवा है, हर पूरे नकार/अपवाद का हिंदी परिणाम है।"
+    },
+    {
+      "ref": "18:50",
+      "bodyWordCount": 26,
+      "baselineSourceRowSha256": "3817e699bb1474547a7bd79954d638f6695e9cac33ae640e9659457c4207c4d5",
+      "baselineExpandedRowSha256": "6c13ece6c6940ce27cbe28fe2b56d56ac4fc8f760ea31dae363625c3a8dc6774",
+      "finalSourceRowSha256": "be5b1087837561cc79820d3f26400e6dc4eea8581a4ebb3617f33f7c65349a28",
+      "baselineObservation": "इब्लीस जिन्न और आदेश का उल्लंघन; मेरे सिवा, उसकी औलाद और बुरे विकल्प का मूल कार्ड ठीक किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: इब्लीस जिन्न और आदेश का उल्लंघन; मेरे सिवा, उसकी औलाद और बुरे विकल्प का मूल कार्ड ठीक किया। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 26; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "18:51",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "57e84bec22e7e49627ceaa0cc37da7ef2bbaf4fff7a19eee1511afa190e69fdf",
+      "baselineExpandedRowSha256": "457b35b966aa225324c5c2d68fdd25ab4c72bd6a17e6f1ac2b793785a05fb50f",
+      "finalSourceRowSha256": "3c24cde304d4dcfc77ce5aad9b1289fd4d8eee817a1833eb997c2687ba098eab",
+      "baselineObservation": "सृष्टि में गवाह न बनाना और भटकाने वालों को सहारा न लेना; बाँह से सहारे का मुहावरा स्पष्ट किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: सृष्टि में गवाह न बनाना और भटकाने वालों को सहारा न लेना; बाँह से सहारे का मुहावरा स्पष्ट किया।"
+    },
+    {
+      "ref": "18:52",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "bf1829e13c436e5384c53c36cfcf4090f04dae2e95bbf5992e4e0592d8ce9aeb",
+      "baselineExpandedRowSha256": "909e2c9d2051083249db99883e561b913cce8ef697d391a2d56eea0aa5c69d41",
+      "finalSourceRowSha256": "8f49aef1d7dbe1b57222730433dc62778a23c38d473f3183d572c34762356460",
+      "baselineObservation": "कथित साझेदार पुकारने पर जवाब न देंगे; जवाब देने वाले अरबी कर्ता का मूल कार्ड ठीक किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: कथित साझेदार पुकारने पर जवाब न देंगे; जवाब देने वाले अरबी कर्ता का मूल कार्ड ठीक किया। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 9; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "18:53",
+      "bodyWordCount": 10,
+      "baselineSourceRowSha256": "c3ae2807fd30467fae11e3fee0add5315d378ca6fc1ef3efae7335a225442665",
+      "baselineExpandedRowSha256": "f82ab77916e0e253fd2700e2406f8524279bb7f098962a54e748cf8a8764a09a",
+      "finalSourceRowSha256": "c3ae2807fd30467fae11e3fee0add5315d378ca6fc1ef3efae7335a225442665",
+      "baselineObservation": "आग देखकर गिरने का ज्ञान और बचाव का रास्ता न होना; सर्वनाम और नकार सही हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:54",
+      "bodyWordCount": 14,
+      "baselineSourceRowSha256": "9ea23e25d540ed3d4372f1214f9f7e7ba34f9b4dcc7a256dcbdc19ec46e973ce",
+      "baselineExpandedRowSha256": "c6531b21aa8a77448647811b850fe3a9f22a72bfe7324edb90ca865ff7de1a19",
+      "finalSourceRowSha256": "9ea23e25d540ed3d4372f1214f9f7e7ba34f9b4dcc7a256dcbdc19ec46e973ce",
+      "baselineObservation": "अनेक मिसालें और इंसान की बहस; हर तरह का साझा संबंध तथा बढ़कर की तुलना ठीक है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:55",
+      "bodyWordCount": 19,
+      "baselineSourceRowSha256": "fb4c39f3a23a91b38a879a3172786260f05fdd9be09f08b14a72dbf1070396df",
+      "baselineExpandedRowSha256": "6fbc9b987208dc33fbb12ffb7f713d910d41a96075a12f2f7ea3c01ce0a4de9e",
+      "finalSourceRowSha256": "da3cb18ce18619631c70e0274d4e011fb0cb979a053c2bdb8400568599378469",
+      "baselineObservation": "टालने वालों का पहले जैसा अंजाम/सामने सज़ा आने तक रुकना; सुन्नत और नकार का मूल तथा व्यंग्यार्थ नोट सुधारा।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: टालने वालों का पहले जैसा अंजाम/सामने सज़ा आने तक रुकना; सुन्नत और नकार का मूल तथा व्यंग्यार्थ नोट सुधारा। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 5; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "18:56",
+      "bodyWordCount": 18,
+      "baselineSourceRowSha256": "a9303e033b28ee0617bf17266136f169991f64720ae06360e0e015b180d252fc",
+      "baselineExpandedRowSha256": "c884bb3e8b3468919e20a884b482a2de645ff31a0f80bca59379e356dc89a0d1",
+      "finalSourceRowSha256": "37dff51da26f885b5a126c295594d0d422c9d9b38685033811fcf23d4e331346",
+      "baselineObservation": "रसूलों की दो भूमिकाएँ और सच्चाई मिटाने की बहस; सिर्फ़ और अंतिम के लिए को न्यूनतम साझा किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: रसूलों की दो भूमिकाएँ और सच्चाई मिटाने की बहस; सिर्फ़ और अंतिम के लिए को न्यूनतम साझा किया। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 1, 6; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "18:57",
+      "bodyWordCount": 30,
+      "baselineSourceRowSha256": "33e1d9609a98a075c43edcafa9bdbb239dc90816bd0766c8b9697238f75e01a6",
+      "baselineExpandedRowSha256": "1f408cdce8e26d5d8f58b00bc9ec8f1f2caa75c9fe55511e802c1eea0e6dcb52",
+      "finalSourceRowSha256": "f0a8504115774636a05b05d837f9cc0a499977d56fca09a0c733569dad625723",
+      "baselineObservation": "हाथों ने आगे भेजा कर्मों का मुहावरा; परदे वाली अन रचना का नकार उसके मूल कि से अलग समझाया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: हाथों ने आगे भेजा कर्मों का मुहावरा; परदे वाली अन रचना का नकार उसके मूल कि से अलग समझाया।"
+    },
+    {
+      "ref": "18:58",
+      "bodyWordCount": 19,
+      "baselineSourceRowSha256": "da2b6b494926275e6474e811da68b6f07b666c4e2b94282534ce0d3fad5631c8",
+      "baselineExpandedRowSha256": "26c770285c9f828f123d758465a4cc779560f01ca629faac3e3b720f94f119b8",
+      "finalSourceRowSha256": "0693c04b2546abcb29d4b5380415cfe4079507fa361ff71f8dd42403cb18c8bf",
+      "baselineObservation": "माफ़ी/रहमत, तत्काल सज़ा की शर्त और तय समय; जिस/से और बचने की पनाह अलग सटीक मालिकों में बाँटे।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: माफ़ी/रहमत, तत्काल सज़ा की शर्त और तय समय; जिस/से और बचने की पनाह अलग सटीक मालिकों में बाँटे।"
+    },
+    {
+      "ref": "18:59",
+      "bodyWordCount": 8,
+      "baselineSourceRowSha256": "8bd5e6510f67157d077a6ab8e7ab56a420f944462bdce11be0f2ad1600da1915",
+      "baselineExpandedRowSha256": "98ec21a76836a7e166c2e4aaf32ef79a4721010a42903bec1b1c5283bbe3a429",
+      "finalSourceRowSha256": "8bd5e6510f67157d077a6ab8e7ab56a420f944462bdce11be0f2ad1600da1915",
+      "baselineObservation": "ज़ुल्म पर बस्तियों की तबाही और नियत समय; कारण तथा समय दोनों सही हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:60",
+      "bodyWordCount": 13,
+      "baselineSourceRowSha256": "c2b9212a8b1ea8b299b8f4f89b308c2d5bc1b85a431310660a0211171e1f3a6d",
+      "baselineExpandedRowSha256": "09d945b09dae5fdcebc22f2ac5f847199891fd6778f9967e4beec164c4c2000f",
+      "finalSourceRowSha256": "99bbd85e0b0c8b491e211cccc2a30ae2ecada54ff13367fcc3a86c440c7e4d92",
+      "baselineObservation": "मूसा का दो समुद्रों तक जाना; याद करो निहित परिचय है, व-इज़ का मूल और जब है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: मूसा का दो समुद्रों तक जाना; याद करो निहित परिचय है, व-इज़ का मूल और जब है। ऐप को मिलने वाले लिंक-अर्थ को पहले से समीक्षित संदर्भ-अर्थ से मिलाने के शब्द: 1; इस मिलान की पूरी सूची भी पढ़ी।"
+    },
+    {
+      "ref": "18:61",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "0abce4607e474155c999d45df81083fc8c7da6bb7dfe04034f08657020d5cc56",
+      "baselineExpandedRowSha256": "30dc492b77534b6d9619b8c77b88abecf7d81a90165b01b4e8063f093c0b316a",
+      "finalSourceRowSha256": "05c0d6b39ef7fadd3566c90fdd0a9baf3f7ac04f330029d1069c98ad189d071b",
+      "baselineObservation": "मिलने की जगह पर मछली भूलना और सुरंग जैसा रास्ता; बैनिहिमा मूल उन दोनों के बीच, समुद्र प्रसंग से स्पष्ट हैं।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: मिलने की जगह पर मछली भूलना और सुरंग जैसा रास्ता; बैनिहिमा मूल उन दोनों के बीच, समुद्र प्रसंग से स्पष्ट हैं।"
+    },
+    {
+      "ref": "18:62",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "a21cb5c1330b4ae8f4abc798d2ff62dd65b590c0dcd0d7d8f7ea09a46aeb21a9",
+      "baselineExpandedRowSha256": "9f58e7e950c882d7ea60174bbe7675f258166d43992850abdc21f23e7c28dbcb",
+      "finalSourceRowSha256": "a21cb5c1330b4ae8f4abc798d2ff62dd65b590c0dcd0d7d8f7ea09a46aeb21a9",
+      "baselineObservation": "आगे निकलने पर खाना माँगना और सफ़र की थकान; अपने/इस/सफ़र और सचमुच के जोड़ पढ़े।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:63",
+      "bodyWordCount": 20,
+      "baselineSourceRowSha256": "a7fdfd45bed17a8d5fdc39a949826e9deb81664a4eef3bd673d9a13a60865d39",
+      "baselineExpandedRowSha256": "b157130790afdf9d85445f0393d7652e13ad5e44b94e237e20b167c348920cc6",
+      "finalSourceRowSha256": "7024e5e25beb01d43bb4b63c2724b2e6739b6338cc1f3f613b3758458a0c0cc9",
+      "baselineObservation": "चट्टान का वाक़या याद दिलाना और शैतान से भूल; क्या तुमने देखा मूल/याद है संदर्भ तथा ज़ोर/नकार अलग किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: चट्टान का वाक़या याद दिलाना और शैतान से भूल; क्या तुमने देखा मूल/याद है संदर्भ तथा ज़ोर/नकार अलग किया।"
+    },
+    {
+      "ref": "18:64",
+      "bodyWordCount": 9,
+      "baselineSourceRowSha256": "ec8377c2b696ba7c6013509afd8f69a69c1ec8c8ede5613d86fd2e9f6937ed30",
+      "baselineExpandedRowSha256": "a7bf77fa14b36e2c392076bfab794b86686a4945cef92d2159abcc05c45c32de",
+      "finalSourceRowSha256": "c5480782184b39649a25bea104680a666e6051f86b36648d55ca58c61e6fe9f6",
+      "baselineObservation": "खोजी जगह पहचानकर निशान देखते लौटना; क़ससन का अर्थ केवल चलना नहीं, निशानों का पीछा है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: खोजी जगह पहचानकर निशान देखते लौटना; क़ससन का अर्थ केवल चलना नहीं, निशानों का पीछा है।"
+    },
+    {
+      "ref": "18:65",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "fd825aef9d2849808aeb208fa947e2c1f4e88c95a001b5c634d0e59f0a5a01c0",
+      "baselineExpandedRowSha256": "592bc56ec0fc6564397eb80f9d915bcc9f61122085a26ee87fbd09bf7ea3a65b",
+      "finalSourceRowSha256": "fd825aef9d2849808aeb208fa947e2c1f4e88c95a001b5c634d0e59f0a5a01c0",
+      "baselineObservation": "अपने बंदों में एक, रहमत और सिखाया ज्ञान; अरबी में न बताए नाम को मुख्य हिंदी में नहीं जोड़ा।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:66",
+      "bodyWordCount": 11,
+      "baselineSourceRowSha256": "de37642b7d5f0ce355d1ff460744d3f11055866d6ce50c7992a58fa59055eb49",
+      "baselineExpandedRowSha256": "072b5e979455eb7fc2a6771efb43697388116ecf0c644ffc7daf23df0dde665c",
+      "finalSourceRowSha256": "de37642b7d5f0ce355d1ff460744d3f11055866d6ce50c7992a58fa59055eb49",
+      "baselineObservation": "साथ चलकर सही समझ सीखने की इजाज़त; शर्त, जो उसमें से और सीखने का कर्ता सही है।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:67",
+      "bodyWordCount": 6,
+      "baselineSourceRowSha256": "cae40145f3032f0505dc30ef982ace0ba91fa905736b9fd13f018c669b928992",
+      "baselineExpandedRowSha256": "d7724b22fc0039feceba3463de19ff84a96d9fbc6327be557ddac867bb246b55",
+      "finalSourceRowSha256": "85429f07642aa2784f53375af47b04ec3d1a98e4193baf5ade96e00c8713eb1c",
+      "baselineObservation": "सब्र न कर सकने का उत्तर; इन्नका में ज़ोर है और कारण अगले वाक्य68 में जारी है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: सब्र न कर सकने का उत्तर; इन्नका में ज़ोर है और कारण अगले वाक्य68 में जारी है।"
+    },
+    {
+      "ref": "18:68",
+      "bodyWordCount": 8,
+      "baselineSourceRowSha256": "9a8211d7115c7c6b420771f8cc80a16a21d2a09dcdb6205d5a58bff728dfafcb",
+      "baselineExpandedRowSha256": "b51c38c171dddb511708beca693fc72642ccb93245fbc39a272231e40356612e",
+      "finalSourceRowSha256": "c68337c8ce835323fffe59721d6c436f4ebb0e2e472795ae2194dc8406ace827",
+      "baselineObservation": "बिना पूरी जानकारी सब्र कठिन; तुहित का ज्ञान को पूरी तरह घेरे रहने वाला मुहावरा और लम का नकार अलग किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: बिना पूरी जानकारी सब्र कठिन; तुहित का ज्ञान को पूरी तरह घेरे रहने वाला मुहावरा और लम का नकार अलग किया।"
+    },
+    {
+      "ref": "18:69",
+      "bodyWordCount": 10,
+      "baselineSourceRowSha256": "2fe85fad300b4971c430533504d299fe2b2c9951a5b0eb374d879054a369ae76",
+      "baselineExpandedRowSha256": "ea134b25c565ec96c3cc13934b62ba967049fc23938d2ca049adef438a50a88b",
+      "finalSourceRowSha256": "2fe85fad300b4971c430533504d299fe2b2c9951a5b0eb374d879054a369ae76",
+      "baselineObservation": "अल्लाह चाहे तो सब्र और हुक्म न तोड़ने का वादा; चाहने की शर्त तथा दो वादे सही हैं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:70",
+      "bodyWordCount": 12,
+      "baselineSourceRowSha256": "303527d2816a4a0a143d2dcbcdf98cb2525b126d631b45463194f7094fb8863f",
+      "baselineExpandedRowSha256": "97778aaa29fbaddc0644b20f004de8e6a33b9a4f9597826eceac8702ed873946",
+      "finalSourceRowSha256": "4e05f2f9dfff0877376ba3bb57515996916a14c261f0e6a5edc0799afc314d18",
+      "baselineObservation": "ख़ुद ज़िक्र शुरू करने तक सवाल न करने की शर्त; उह्दिस का शुरू करना और हत्ता का जब तक/न अलग है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: ख़ुद ज़िक्र शुरू करने तक सवाल न करने की शर्त; उह्दिस का शुरू करना और हत्ता का जब तक/न अलग है।"
+    },
+    {
+      "ref": "18:71",
+      "bodyWordCount": 15,
+      "baselineSourceRowSha256": "5734b732862c9b0e25117e4cb80a0e4d5e55d9bb5a00065b68291f9f8e2d65bf",
+      "baselineExpandedRowSha256": "7dadbf421d065116d8d3192b0247a31aca84eb4ff7e8ce2809d1bfb9a6f65552",
+      "finalSourceRowSha256": "5734b732862c9b0e25117e4cb80a0e4d5e55d9bb5a00065b68291f9f8e2d65bf",
+      "baselineObservation": "कश्ती में छेद और मूसा का प्रश्न; डुबाने का उद्देश्य प्रश्न का हिस्सा है, कथाकार का निर्णय नहीं।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:72",
+      "bodyWordCount": 8,
+      "baselineSourceRowSha256": "c158ddc3c5728fc20633f701ae5b7e0e7d3fa1ec0de77a010a4856580c24ba5e",
+      "baselineExpandedRowSha256": "4d8e2b875a44749425d82f19f5320ef4153cdd2c88bc46b1b902b9eb9a6dfd66",
+      "finalSourceRowSha256": "24db367cd121360de344dc2c8eee95718a19d4573b837c54f27bf0dbdb2045b5",
+      "baselineObservation": "पहले कही सब्र वाली बात की याद; इन्नका का बेशक तुम मूल और कथन-जोड़ कि तुम अलग किया।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: पहले कही सब्र वाली बात की याद; इन्नका का बेशक तुम मूल और कथन-जोड़ कि तुम अलग किया।"
+    },
+    {
+      "ref": "18:73",
+      "bodyWordCount": 10,
+      "baselineSourceRowSha256": "1730bb47af6c3b003e6a484d17ed79112f8edc565d57b4dd8fe595d0a7f848f9",
+      "baselineExpandedRowSha256": "c29c86afb0fd2624379fca75d92550174fc41aba553078e3c488e8770bfa63ab",
+      "finalSourceRowSha256": "1730bb47af6c3b003e6a484d17ed79112f8edc565d57b4dd8fe595d0a7f848f9",
+      "baselineObservation": "भूल पर न पकड़ने और मुश्किल न डालने की प्रार्थना; मुझे/मेरे मामले/मुझ पर अलग जोड़े पढ़े।",
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "18:74",
+      "bodyWordCount": 16,
+      "baselineSourceRowSha256": "26d651ae30cbd13770fe42459992539589e030d701646e51aa86ca3308c6bb70",
+      "baselineExpandedRowSha256": "9ac16a8a05277761b28337b31b46163eb99b6eab086e6f7996ab71b302f2dfcc",
+      "finalSourceRowSha256": "90afdd91b2b39ef9306fa60d200d7c234f19754cf426721ac5b8f3aca169c8ad",
+      "baselineObservation": "लड़के की जान लेने पर आपत्ति; बिना किसी जान के बदले का मूल और आसान हिंदी विस्तार सही, उत्तर75 में है।",
+      "finalDeltaReread": true,
+      "finalDeltaObservation": "मूल अरबी और पहले पढ़े संदर्भ के साथ इस आयत के सभी अंतिम बदले हुए अर्थ, नोट, हिंदी अंश और मालिक दोबारा पढ़े: लड़के की जान लेने पर आपत्ति; बिना किसी जान के बदले का मूल और आसान हिंदी विस्तार सही, उत्तर75 में है।"
+    }
+  ]
+}

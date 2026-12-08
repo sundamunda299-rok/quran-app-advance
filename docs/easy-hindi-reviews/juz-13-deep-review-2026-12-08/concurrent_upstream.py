@@ -8,6 +8,10 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
+from para15_rereview_publication import verified_publication as verified_rereview
 
 
 DIRECTORY = Path('docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08')
@@ -107,9 +111,18 @@ def validate_content(path, before, after, para, changed_refs=None):
                 'Runtime envelope changed: ' + path)
 
 
-def verified_publication(repo):
-    """Return exact authenticated content and integration identity transitions."""
+def _verified_original_publication(repo, predecessor_inputs=None):
+    """Authenticate the immutable original sibling publications and receipts.
+
+When a successor supplies predecessor bytes, it must authenticate the complete
+live successor first. This internal function never supplies semantic test data.
+"""
     repo = Path(repo)
+    predecessor_inputs = predecessor_inputs or {}
+
+    def original_input(path):
+        return predecessor_inputs[path] if path in predecessor_inputs else (repo / path).read_bytes()
+
     upstream = archive(repo, 'concurrent-upstream.json.gz', UPSTREAM_ARCHIVE_SHA256)
     first = archive(repo, 'readings/pre-integration-publication.json.gz', FIRST_ARCHIVE_SHA256)
     baseline = archive(repo, 'baseline.json.gz', BASELINE_ARCHIVE_SHA256)
@@ -140,11 +153,11 @@ def verified_publication(repo):
         before = baseline['files'][path].encode()
         require(sha(before) == entry['beforeSha256'], 'Original transition predecessor: ' + path)
         if path in PARA13_CONTENT:
-            current = (repo / path).read_bytes()
+            current = original_input(path)
             require(sha(current) == entry['afterSha256'], 'Exact original Para 13 content: ' + path)
             validate_content(path, before, current, 13, entry['changedRefs'])
         elif path == BUILDER:
-            require(sha((repo / path).read_bytes()) == entry['afterSha256'], 'Original builder identity')
+            require(sha(original_input(path)) == entry['afterSha256'], 'Original builder identity')
         if path in SHARED_FILES:
             require(upstream['beforeFiles'][path].encode() == before,
                     'Common sibling predecessor: ' + path)
@@ -152,7 +165,7 @@ def verified_publication(repo):
     content = {}
     for path in PARA15_CONTENT:
         before, after = (upstream[key][path].encode() for key in ('beforeFiles', 'files'))
-        require((repo / path).read_bytes() == after, 'Exact upstream content: ' + path)
+        require(original_input(path) == after, 'Exact upstream content: ' + path)
         validate_content(path, before, after, 15)
         content[path] = {'beforeSha256': sha(before), 'afterSha256': sha(after)}
 
@@ -175,6 +188,27 @@ def verified_publication(repo):
         if path in SHARED_FILES:
             require(entry['upstreamSha256'] == sha(upstream['files'][path].encode()),
                     'Exact integration upstream identity: ' + path)
-        require(entry['afterSha256'] == sha((repo / path).read_bytes()),
+        require(entry['afterSha256'] == sha(original_input(path)),
                 'Exact merged publication identity: ' + path)
     return {'content': content, 'integration': integration['files']}
+
+
+def verified_publication(repo):
+    """Authenticate current rereview bytes and compose their exact identities."""
+    successor = verified_rereview(repo)
+    original = _verified_original_publication(repo, successor['predecessors'])
+    result = {kind: {path: dict(entry) for path, entry in values.items()}
+              for kind, values in original.items()}
+    for kind in ('content', 'integration'):
+        for path, entry in result[kind].items():
+            if path in successor['files']:
+                followup = successor['files'][path]
+                require(entry['afterSha256'] == followup['beforeSha256'],
+                        'Exact rereview predecessor after sibling publication: ' + path)
+                entry['afterSha256'] = followup['afterSha256']
+    # The original sibling integration did not change the builder. The new
+    # version metadata has its own exact successor identity; original_input()
+    # above has already checked its predecessor against the original receipt.
+    builder = successor['files'][BUILDER]
+    result['integration'][BUILDER] = {key: builder[key] for key in ('beforeSha256', 'afterSha256')}
+    return result
