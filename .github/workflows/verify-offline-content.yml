@@ -38,6 +38,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
+      - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-17-20-literal-cases.json'
       - 'app/src/main/assets/fatiha-hindi.json'
@@ -87,6 +88,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
+      - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-17-20-literal-cases.json'
       - 'app/src/main/assets/fatiha-hindi.json'
@@ -249,12 +251,11 @@ jobs:
           python3 tools/build_easy_hindi.py
           python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/verify.py
           python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_review_gate.py
-          # Authenticate both published parents and live Para18/22/23 oracles.
-          # Replay the unchanged Para18 full gates at exact accepted main; its
-          # retained replay also runs all original Para16/22 gates at their
-          # authenticated snapshot. All180 native methods use the live app.
-          python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/retained_para18.py
-          python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_retained_para18.py
+          # Authenticate both exact published parents and live inherited oracles.
+          # Replay every original Para23/18 and Para29/16/18/22 publication gate
+          # against its immutable parent tree; all185 native tests use the live app.
+          python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/retained_para29.py
+          python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_retained_para29.py
           python3 tools/build_content.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py

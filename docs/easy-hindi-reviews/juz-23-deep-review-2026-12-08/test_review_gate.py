@@ -148,19 +148,36 @@ class ReviewGateTests(unittest.TestCase):
     def test_combined_publication_authenticates_both_exact_parent_pairs(self):
         # Keep every original Para 22/23 parent case and also test both new
         # Para 30 integration parents. Each publication edge remains exact.
-        for integration in (verify.integration.predecessor.predecessor,
-                            verify.integration.predecessor, verify.integration):
+        layers = []
+        layer = verify.integration
+        while layer is not None:
+            layers.append(layer)
+            layer = getattr(layer, 'predecessor', None)
+        for integration in reversed(layers):
+            # Full historical publication functions and their original controls
+            # run unchanged in the exact e2ca replay. Here keep each frozen edge
+            # exact even when a later helper advances an unchanged parent pair;
+            # the newest combined function is exercised against both live parents.
+            identity_function = (integration.published_identity if integration is verify.integration
+                                 else integration.advance_identity)
             for path, entry in integration.record()['files'].items():
                 for before in entry['before']:
-                    self.assertEqual(integration.published_digest(path, before[0]), entry['after'][0])
-                    self.assertEqual(integration.published_identity(path, *before), tuple(entry['after']))
-                    self.assertEqual(integration.published_identity(path, before[0], '0' * 40),
+                    if integration is verify.integration:
+                        self.assertEqual(integration.published_digest(path, before[0]), entry['after'][0])
+                    else:
+                        self.assertEqual(integration.advance_identity(path, *before)[0], entry['after'][0])
+                    self.assertEqual(identity_function(path, *before), tuple(entry['after']))
+                    self.assertEqual(identity_function(path, before[0], '0' * 40),
                                      (before[0], '0' * 40))
                     self.assertEqual(integration.published_digest(path, '0' * 64), '0' * 64)
 
     def test_combined_publication_record_cannot_be_replaced(self):
-        for record_path in (verify.integration.predecessor.predecessor.RECORD,
-                            verify.integration.predecessor.RECORD, verify.integration.RECORD):
+        layers = []
+        layer = verify.integration
+        while layer is not None:
+            layers.append(layer)
+            layer = getattr(layer, 'predecessor', None)
+        for record_path in (layer.RECORD for layer in layers):
             original = Path.read_bytes
             def read(path):
                 raw = original(path)

@@ -115,4 +115,5 @@ def published_digest(path, expected):
         _precision_successor = importlib.util.module_from_spec(specification)
         specification.loader.exec_module(_precision_successor)
     from para18_publication import published_digest as para18_digest
-    return para18_digest(path, _precision_successor.published_digest(path, expected))
+    from para23_29_integration import advance_digest as combined_digest
+    return combined_digest(path, para18_digest(path, _precision_successor.published_digest(path, expected)))

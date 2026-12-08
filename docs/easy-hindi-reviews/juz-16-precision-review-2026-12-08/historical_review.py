@@ -21,8 +21,8 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-from para18_23_integration import archived_predecessors, published_digest as publication_digest, published_identity
-from para22_publication import ADDED_NATIVE_METHODS
+from para20_publication import archived_predecessors, published_digest as para20_digest, published_identity
+from para29_publication import published_native_methods, validate_publication as validate_para29_publication
 
 BASELINE = '7c424a436025a85fb3f4b3a94ca7425663fa7b84'
 BASELINE_TREE = '9f4319cc7b06fd46f2ca426e8af9890069f39048'
@@ -180,7 +180,7 @@ def published_digest(path, expected):
     entry = transition()['files'].get(path)
     if entry and expected == entry['beforeSha256']:
         expected = entry['afterSha256']
-    return publication_digest(path, expected)
+    return para20_digest(path, expected)
 
 
 def rows(raw, path):
@@ -213,9 +213,8 @@ def native_methods(source):
 def verify_native_methods(source, expected):
     methods = native_methods(source)
     require(expected and len(expected) == len(set(expected))
-            and len(methods) == len(expected) + len(ADDED_NATIVE_METHODS)
-            and set(methods) == set(expected) | ADDED_NATIVE_METHODS,
-            f'All {len(expected)} accepted native methods must remain exactly once, with every named Para 22 addition')
+            and len(methods) == len(expected) and set(methods) == set(expected),
+            f'All {len(expected)} accepted native methods must remain exactly once')
     return methods
 
 
@@ -237,7 +236,7 @@ def validate_live(repo=ROOT):
         'continuation-cases.json', 'continuation-segments.json', 'quotation-cases.json', 'case-lineage.json')}
     require(mandatory <= set(scope['finalFileSha256']), 'A required live review pin was dropped')
     for path, expected in scope['finalFileSha256'].items():
-        require(sha((repo / path).read_bytes()) == publication_digest(path, expected),
+        require(sha((repo / path).read_bytes()) == para20_digest(path, expected),
                 'Live reviewed input changed: ' + path)
     identity, archive, restored = authenticated_baseline()
     record = transition()
@@ -248,13 +247,14 @@ def validate_live(repo=ROOT):
             require(entry['beforeSha256'] == before['sha256']
                     and entry['beforeGitBlob'] == before['gitBlob'],
                     'Exact accepted predecessor required: ' + path)
-            require(sha(raw) == publication_digest(path, entry['afterSha256']),
+            require(sha(raw) == para20_digest(path, entry['afterSha256']),
                     'Live successor changed after publication: ' + path)
             if path in CONTENT_FILES:
                 validate_scope(path, restored[path], raw)
         else:
             verify_preserved_file(path, raw, before)
-    verify_native_methods((repo / NATIVE).read_text(), identity['nativeMethods'])
+    verify_native_methods((repo / NATIVE).read_text(), published_native_methods(identity['nativeMethods']))
+    validate_para29_publication(repo)
     return identity, archive, restored
 
 
@@ -332,10 +332,10 @@ def replay(repo=ROOT):
     identity, _, restored = validate_live(repo)
     for path, raw in archived_predecessors(repo).items():
         require(path in identity['files'] and path not in restored,
-                'Unexpected retained historical path: ' + path)
+                'Unexpected Para 20 historical path: ' + path)
         entry = identity['files'][path]
         require((sha(raw), git_blob(raw)) == (entry['sha256'], entry['gitBlob']),
-                'Retained predecessor differs from accepted Git object: ' + path)
+                'Para 20 predecessor differs from accepted Git object: ' + path)
         restored[path] = raw
     with tempfile.TemporaryDirectory(prefix='para16-accepted-main-') as temporary:
         snapshot = Path(temporary)
