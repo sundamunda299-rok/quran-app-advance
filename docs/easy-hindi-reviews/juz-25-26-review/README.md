@@ -1,5 +1,34 @@
 # Para 25–26: Arabic/Hindi and native reader audit
 
+## Para 26 follow-up
+
+The 1.3.62 review revisits all 195 ayahs from 46:1 through 51:30. The 2,612
+Tanzil words were compared in canonical order with the Quran.com Juz 26 word
+list, allowing orthographic differences such as elongation and vowel marks.
+The Hindi text and word cards were read against the Arabic, with targeted
+checks against Arabic grammar and tafsir. Surah 51 from 51:31 onward is outside
+this review. [Quran.com Juz 26](https://quran.com/juz/26)
+
+- Split the 27 remaining Arabic phrase links into individual word links.
+  Hindi grammar that serves several Arabic words has a defined primary tap
+  target and shares only the applicable text. For example, 48:15 gives the
+  direction, the goods and the action their own Hindi spans. In 50:22,
+  “में” selects the preposition and “बेखबरी की हालत” selects the noun.
+- At 46:25, 48:19 and 51:21, the carried-over Hindi points to the exact
+  Arabic word in the earlier ayah. The clause notes explain the connection.
+- In 50:23 and 50:27, the two “companion” cards identify the speaker in that
+  ayah. In 51:17, “ही” marks emphasis and “सोते” belongs to the sleep verb.
+  [Qaf 50:23](https://quran.com/qaf/23) · [51:17 Arabic grammar](https://corpus.quran.com/grammar.jsp?chapter=51&verse=17)
+
+The follow-up extends the API 35 traversal to check all Arabic words from a
+clear selection and from another selected word at 360 and 510 px. Hindi
+traversal checks both layouts. Focused cases cover exact Hindi selections,
+reverse taps, contextual meanings and navigation to the three earlier ayahs.
+The original Para 25 publication checks run on its accepted commit, and the
+full reader and data tests run on the current app.
+
+## Original joint review
+
 Review date: **2026-12-06**. This review covers the app's authored easy-Hindi
 translation, every Arabic word's learning meaning and note, both directions of
 Arabic/Hindi selection, and the reader's precise Hindi touch route.

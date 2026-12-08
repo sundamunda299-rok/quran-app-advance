@@ -1290,6 +1290,9 @@ class JuzTwentyFiveAndSixGate(JuzTwentyThreeAndFourGate):
         ('42:53', 'की ओर,', 'Q:42:52:W:25'),
         ('45:5', 'में,', 'Q:45:4:W:1'),
         ('45:5', 'में', 'Q:45:4:W:1'),
+        ('46:25', 'वह आँधी', 'Q:46:24:W:15'),
+        ('48:19', 'भी इनाम में दिया,', 'Q:48:18:W:17'),
+        ('51:21', 'निशानियाँ हैं।', 'Q:51:20:W:3'),
     }
 
     def assert_reviewed_owner_zero(self, row, clause, part):
@@ -1299,6 +1302,25 @@ class JuzTwentyFiveAndSixGate(JuzTwentyThreeAndFourGate):
 
     def test_reviewed_literal_base_meanings_reach_the_reader(self):
         self.assert_meaning_cases('base-cases.json', base_only=True)
+
+    def test_para_twenty_six_uses_individual_arabic_links_and_keeps_continuations(self):
+        continuations = set()
+        for surah in range(46, 52):
+            pack = json.loads((ROOT / f'app/src/main/assets/easy-hindi/{surah:03}.json').read_text())
+            for number, row in pack['verses'].items():
+                ref = f'{surah}:{number}'
+                if self.coordinate(ref) >= self.BOUNDARIES[-1]:
+                    break
+                for clause in row['clauses']:
+                    for first, last, *_ in clause['links']:
+                        self.assertEqual(first, last, (ref, 'one Arabic identity per link'))
+                    for part in clause['hindi']:
+                        if part[0] == 0 and len(part) == 3:
+                            continuations.add((ref, part[1].strip(), part[2]))
+                            previous_ref = ':'.join(part[2].split(':')[1:3])
+                            self.assertIn(previous_ref, clause['note'], (ref, 'visible continuation note'))
+        self.assertEqual(continuations, {entry for entry in self.CONTINUATIONS
+                                         if self.coordinate(entry[0]) >= self.BOUNDARIES[1]})
 
 
 
