@@ -20,6 +20,9 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from para20_publication import archived_predecessors, published_digest as para20_digest, published_identity
+
 BASELINE = '7c424a436025a85fb3f4b3a94ca7425663fa7b84'
 BASELINE_TREE = '9f4319cc7b06fd46f2ca426e8af9890069f39048'
 ORIGINAL_REVIEW = 'ae1e0f0353ec198cfe7c187e5ac1bcc74e98a217'
@@ -175,8 +178,8 @@ def published_digest(path, expected):
     """Advance only this exact accepted-main identity, never arbitrary hashes."""
     entry = transition()['files'].get(path)
     if entry and expected == entry['beforeSha256']:
-        return entry['afterSha256']
-    return expected
+        expected = entry['afterSha256']
+    return para20_digest(path, expected)
 
 
 def rows(raw, path):
@@ -217,7 +220,7 @@ def verify_native_methods(source, expected):
 def verify_preserved_file(path, raw, expected):
     # The SHA-256 receipt and the tree-authenticated Git object must identify
     # the same actual bytes, even if an outer receipt hash is refreshed.
-    require(sha(raw) == expected['sha256'] and git_blob(raw) == expected['gitBlob'],
+    require((sha(raw), git_blob(raw)) == published_identity(path, expected['sha256'], expected['gitBlob']),
             'Preserved accepted-main file changed: ' + path)
 
 
@@ -232,7 +235,8 @@ def validate_live(repo=ROOT):
         'continuation-cases.json', 'continuation-segments.json', 'quotation-cases.json', 'case-lineage.json')}
     require(mandatory <= set(scope['finalFileSha256']), 'A required live review pin was dropped')
     for path, expected in scope['finalFileSha256'].items():
-        require(sha((repo / path).read_bytes()) == expected, 'Live reviewed input changed: ' + path)
+        require(sha((repo / path).read_bytes()) == para20_digest(path, expected),
+                'Live reviewed input changed: ' + path)
     identity, archive, restored = authenticated_baseline()
     record = transition()
     for path, before in identity['files'].items():
@@ -242,7 +246,8 @@ def validate_live(repo=ROOT):
             require(entry['beforeSha256'] == before['sha256']
                     and entry['beforeGitBlob'] == before['gitBlob'],
                     'Exact accepted predecessor required: ' + path)
-            require(sha(raw) == entry['afterSha256'], 'Live successor changed after publication: ' + path)
+            require(sha(raw) == para20_digest(path, entry['afterSha256']),
+                    'Live successor changed after publication: ' + path)
             if path in CONTENT_FILES:
                 validate_scope(path, restored[path], raw)
         else:
@@ -323,6 +328,13 @@ def verify_readings(source, scope, repo=ROOT):
 def replay(repo=ROOT):
     repo = Path(repo)
     identity, _, restored = validate_live(repo)
+    for path, raw in archived_predecessors(repo).items():
+        require(path in identity['files'] and path not in restored,
+                'Unexpected Para 20 historical path: ' + path)
+        entry = identity['files'][path]
+        require((sha(raw), git_blob(raw)) == (entry['sha256'], entry['gitBlob']),
+                'Para 20 predecessor differs from accepted Git object: ' + path)
+        restored[path] = raw
     with tempfile.TemporaryDirectory(prefix='para16-accepted-main-') as temporary:
         snapshot = Path(temporary)
         for path, entry in identity['files'].items():
