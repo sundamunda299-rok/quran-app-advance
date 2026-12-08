@@ -7,6 +7,7 @@ expected meanings and selected word identities come from reviewer fixtures.
 """
 from __future__ import annotations
 
+import argparse
 import copy
 import hashlib
 import json
@@ -341,8 +342,9 @@ def verify_readings(canonical, sources, baseline):
     return counts
 
 
-def verify():
-    baseline = verify_scope()
+def verify(*, current=False):
+    baseline = read(AUDIT / 'scope-baseline.json') if current else verify_scope()
+    require(baseline['baselineCommit'] == BASELINE_COMMIT, 'Unrecognized scope baseline commit')
     canonical = canonical_words()
     require(set(baseline['reviewedRowsBefore']) == set(canonical), 'Baseline must authenticate every reviewed ayah')
     sources, runtime, exported = load_scope()
@@ -351,12 +353,16 @@ def verify():
     result['individualReadings'] = verify_readings(canonical, sources, baseline)
     result['changedSourceRows'] = sum(row_hash(row) != baseline['reviewedRowsBefore'][ref]
                                       for ref, row in sources.items())
-    result['protectedSourceFiles'] = len(baseline['outOfScopeSourceFiles'])
-    result['protectedEarlierSurah51Rows'] = len(baseline['retainedEarlierSurah51Rows'])
-    result['protectedArabicAndReferenceInputs'] = len(baseline['protectedInputs'])
+    if not current:
+        result['protectedSourceFiles'] = len(baseline['outOfScopeSourceFiles'])
+        result['protectedEarlierSurah51Rows'] = len(baseline['retainedEarlierSurah51Rows'])
+        result['protectedArabicAndReferenceInputs'] = len(baseline['protectedInputs'])
     result['status'] = 'passed'
     return result
 
 
 if __name__ == '__main__':
-    print(json.dumps(verify(), ensure_ascii=False, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--current', action='store_true',
+                        help='Check Para 27 data and fixtures in the current checkout')
+    print(json.dumps(verify(current=parser.parse_args().current), ensure_ascii=False, indent=2))

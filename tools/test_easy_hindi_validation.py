@@ -1406,6 +1406,56 @@ class JuzTwentySevenAndEightGate(JuzTwentyThreeAndFourGate):
     BODY_TOTALS = [2528, 2618]
     OPENING_TOTALS = [24, 36]
 
+    DEEP_AUDIT = ROOT / 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08'
+    REVIEWED_ZERO_PARTS = {
+        ('62:3', 'उसे भेजा है, '): ([0, 'उसे भेजा है, ', 'Q:62:2:W:3'], 1, 8, '62:2', 'उसे भेजा है'),
+        ('64:18', 'वह '): ([0, 'वह ', 'Q:64:17:W:10'], 1, 5, '64:17', 'वह'),
+        ('66:4', 'तो बेहतर है, '): ([0, 'तो बेहतर है, '], 1, 7,
+                                     'शर्त का परिणाम अरबी में छोड़ा गया है', 'तो बेहतर है'),
+        ('66:12', 'मिसाल '): ([0, 'मिसाल ', 'Q:66:11:W:3'], 1, 17, '66:11', 'मिसाल'),
+        ('66:12', 'दी, '): ([0, 'दी, ', 'Q:66:11:W:1'], 1, 17, '66:11', 'दी'),
+    }
+
+    def assert_reviewed_owner_zero(self, row, clause, part):
+        identity = (row['ref'], part[1])
+        self.assertIn(identity, self.REVIEWED_ZERO_PARTS,
+                      'Every nonlocal Hindi fragment needs its own independent review')
+        expected, first, last, explanation, fragment = self.REVIEWED_ZERO_PARTS[identity]
+        self.assertEqual(part, expected, 'Do not substitute an adjacent or different earlier word')
+        self.assertEqual((clause['startWord'], clause['endWord']), (first, last))
+        self.assertIn(explanation, clause['note'], 'The reader must explain the nonlocal phrase')
+        name = 'continuation-cases.json' if len(expected) == 3 else 'neutral-cases.json'
+        cases = [case for case in json.loads((self.DEEP_AUDIT / name).read_text())
+                 if (case['ref'], case['text']) == (row['ref'], fragment)]
+        self.assertEqual(len(cases), 1, 'Exactly one separately authored expectation is required')
+        case = cases[0]
+        self.assertEqual(case.get('continuedFrom'), expected[2] if len(expected) == 3 else None)
+        self.assertEqual(row['fullAyahEasy'].count(case['anchor']), 1)
+        self.assertEqual(case['anchor'].count(fragment), 1)
+        self.assertIn(case['anchor'], ''.join(item[1] for item in clause['hindi']))
+
+    def test_exact_nonlocal_exceptions_reject_neighbor_and_unreviewed_text(self):
+        seen = set()
+        for surah in range(58, 67):
+            rows = json.loads((ROOT / f'source-vault/easy-hindi/surah-{surah:03}.json').read_text())
+            for row in rows:
+                for clause in row['clauses']:
+                    for part in clause['hindi']:
+                        if part[0] != 0 or not any(map(self.visible, part[1])):
+                            continue
+                        self.assert_reviewed_owner_zero(row, clause, part)
+                        identity = (row['ref'], part[1])
+                        self.assertNotIn(identity, seen, 'Do not repeat a reviewed exception')
+                        seen.add(identity)
+                        for mutation in ([1, part[1]], [0, part[1] + ' नया'],
+                                         [0, part[1], f'Q:{surah}:1:W:1']):
+                            with self.subTest(ref=row['ref'], mutation=mutation), self.assertRaises(AssertionError):
+                                self.assert_reviewed_owner_zero(row, clause, mutation)
+                        with self.subTest(ref=row['ref'], missing_note=True), self.assertRaises(AssertionError):
+                            self.assert_reviewed_owner_zero(row, dict(clause, note=''), part)
+        self.assertEqual(seen, set(self.REVIEWED_ZERO_PARTS),
+                         'Exactly four earlier-word continuations and one explained neutral phrase')
+
     def test_final_reviewed_fixture_scope_and_counts(self):
         # Keep the recovered independent review cases in the release gate.
         for name, count in (('literal-cases.json', 1784),

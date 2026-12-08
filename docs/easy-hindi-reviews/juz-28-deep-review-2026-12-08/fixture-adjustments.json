@@ -1,0 +1,1115 @@
+{
+  "baselineCommit": "34142914ab2f95f38af8b7becf1dd761d3ae3e87",
+  "method": "Each proposed expectation was authored from the Arabic/Hindi review, then read and accepted by the integrating reviewer before replacement. This is not blind regeneration of fixtures from the implementation.",
+  "changes": [
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 991,
+      "old": {
+        "ref": "59:1",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "सब पर भारी, हिकमत वाला है",
+            "text": "सब पर भारी"
+          },
+          {
+            "anchor": "हिकमत वाला है",
+            "text": "है"
+          }
+        ]
+      },
+      "new": {
+        "ref": "59:1",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "सब पर भारी, बड़ी समझ वाला है",
+            "text": "सब पर भारी"
+          },
+          {
+            "anchor": "बड़ी समझ वाला है",
+            "text": "है"
+          }
+        ]
+      },
+      "reason": "Root-approved easier Hindi replaces हिकमत वाला with बड़ी समझ वाला for الْحَكِيمُ (w11). الْعَزِيزُ (w10) still owns सब पर भारी and shares the final copula है; only the context anchors change."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 992,
+      "old": {
+        "ref": "59:1",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "हिकमत वाला है",
+            "text": "हिकमत वाला है"
+          }
+        ]
+      },
+      "new": {
+        "ref": "59:1",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "बड़ी समझ वाला है",
+            "text": "बड़ी समझ वाला है"
+          }
+        ]
+      },
+      "reason": "Root-approved easier Hindi for الْحَكِيمُ is बड़ी समझ वाला. This case continues to assert that the complete adjective and copula belong to w11; it is not reduced to a partial match."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1200,
+      "old": {
+        "ref": "60:2",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "अपने हाथ और ज़बानों से",
+            "text": "अपने हाथ"
+          },
+          {
+            "anchor": "ज़बानों से तुम्हें",
+            "text": "से"
+          }
+        ]
+      },
+      "new": {
+        "ref": "60:2",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "अपने हाथों और ज़बानों से",
+            "text": "अपने हाथों"
+          },
+          {
+            "anchor": "ज़बानों से तुम्हें",
+            "text": "से"
+          }
+        ]
+      },
+      "reason": "Root-approved Hindi inflection uses oblique plural हाथों before the coordinated postposition से. أَيْدِيَهُمْ (w8) still owns its full possessive noun phrase and shares से with وَأَلْسِنَتَهُم (w9)."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1314,
+      "old": {
+        "ref": "61:9",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "राह और सच्चे दीन",
+            "text": "और"
+          },
+          {
+            "anchor": "सच्चे दीन के साथ",
+            "text": "दीन"
+          }
+        ]
+      },
+      "new": {
+        "ref": "61:9",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "राह और सच्चे दीन",
+            "text": "और"
+          },
+          {
+            "anchor": "सच्चे दीन के साथ",
+            "text": "दीन के साथ"
+          }
+        ]
+      },
+      "reason": "Root independently found that وَدِينِ (w6) is coordinated with بِالْهُدَىٰ (w5) under the same preposition. The exact forward selection must therefore include के साथ as well as और and दीन, while सच्चे remains exclusively w7 and the reverse primary of के साथ remains w5."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1318,
+      "old": {
+        "ref": "61:11",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "अल्लाह और उसके रसूल पर",
+            "text": "और उसके रसूल"
+          }
+        ]
+      },
+      "new": {
+        "ref": "61:11",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "अल्लाह और उसके रसूल पर",
+            "text": "और उसके रसूल पर"
+          }
+        ]
+      },
+      "reason": "Root independently found coordinated scope in بِاللَّهِ وَرَسُولِهِ (w2–3): faith is in Allah and His messenger. The Hindi postposition पर belongs to both coordinated arguments for forward selection; the reverse primary remains w2."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1320,
+      "old": {
+        "ref": "61:11",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "और अपनी जानों से अल्लाह",
+            "text": "और अपनी जानों"
+          }
+        ]
+      },
+      "new": {
+        "ref": "61:11",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "और अपनी जानों से अल्लाह",
+            "text": "और अपनी जानों से"
+          }
+        ]
+      },
+      "reason": "Root independently found coordinated instrumental scope in بِأَمْوَالِكُمْ وَأَنفُسِكُمْ (w8–9). Striving uses both wealth and lives, so the final से is shared in forward selection; the reverse primary remains w8."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 757,
+      "old": {
+        "ref": "59:1",
+        "anchor": "हिकमत वाला है",
+        "text": "है",
+        "word": 11
+      },
+      "new": {
+        "ref": "59:1",
+        "anchor": "बड़ी समझ वाला है",
+        "text": "है",
+        "word": 11
+      },
+      "reason": "Only the unique anchor changes with the approved easier rendering of الْحَكِيمُ. The final है still reverses to its existing primary owner w11, while both w10 and w11 share it in forward selection."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 644,
+      "old": {
+        "ref": "61:9",
+        "word": 5,
+        "base": "सही राह के साथ",
+        "context": "सही राह के साथ",
+        "noteContains": "असली बि वाले"
+      },
+      "new": {
+        "ref": "61:9",
+        "word": 5,
+        "base": "सही राह के साथ",
+        "context": "सही राह के साथ",
+        "noteContains": "के साथ दोनों से साझा है"
+      },
+      "reason": "The lexical and context meanings stay unchanged. The visible note now explicitly explains the independently confirmed shared preposition over सही राह and सच्चे दीन, replacing the earlier wording that discussed only the original bi-prefixed primary word."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1351,
+      "old": {
+        "ref": "62:3",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "और उन्हीं में से दूसरे",
+            "text": "और"
+          },
+          {
+            "anchor": "दूसरे लोगों के लिए भी उसे भेजा है",
+            "text": "दूसरे लोगों के लिए भी उसे भेजा है"
+          }
+        ]
+      },
+      "new": {
+        "ref": "62:3",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "और उन्हीं में से दूसरे",
+            "text": "और"
+          },
+          {
+            "anchor": "दूसरे लोगों के लिए भी उसे भेजा है",
+            "text": "दूसरे लोगों के लिए भी"
+          }
+        ]
+      },
+      "reason": "आख़रीन names the additional recipients; the supplied sending verb belongs to 62:2 w3 and is independently covered by a previous-ayah continuation case."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1407,
+      "old": {
+        "ref": "63:3",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "इसलिए कि वे",
+            "text": "इसलिए कि वे"
+          }
+        ]
+      },
+      "new": {
+        "ref": "63:3",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "इसलिए है कि वे",
+            "text": "इसलिए है कि वे"
+          }
+        ]
+      },
+      "reason": "The causal expression now includes the natural Hindi copula है; all of इसलिए है कि वे continues to express बिअन्नहुम, with the existing shared pronoun."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1482,
+      "old": {
+        "ref": "64:8",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "और उस रोशनी",
+            "text": "और उस रोशनी"
+          }
+        ]
+      },
+      "new": {
+        "ref": "64:8",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "और उस रोशनी पर",
+            "text": "और उस रोशनी पर"
+          }
+        ]
+      },
+      "reason": "The single final पर applies to all three coordinated objects of belief, including the light; the forward expectation must include that real shared postposition."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1500,
+      "old": {
+        "ref": "64:13",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "सिवा",
+            "text": "सिवा"
+          }
+        ]
+      },
+      "new": {
+        "ref": "64:13",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "अल्लाह के सिवा",
+            "text": "के सिवा"
+          }
+        ]
+      },
+      "reason": "In the natural Hindi exception construction, के सिवा expresses इल्ला; the postposition के is not part of the divine name."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1501,
+      "old": {
+        "ref": "64:13",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "उसके",
+            "text": "उसके"
+          }
+        ]
+      },
+      "new": {
+        "ref": "64:13",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "अल्लाह के सिवा",
+            "text": "अल्लाह"
+          }
+        ]
+      },
+      "reason": "हुआ refers back to the named Allah. The simplified Hindi sentence expresses both through one name; Arabic w5 therefore shares the initial अल्लाह with primary w1."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1521,
+      "old": {
+        "ref": "64:18",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "बारे में जानने वाला",
+            "text": "बारे में जानने वाला"
+          },
+          {
+            "anchor": "हिकमत वाला है",
+            "text": "है"
+          }
+        ]
+      },
+      "new": {
+        "ref": "64:18",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "बातों को जानने वाला",
+            "text": "जानने वाला"
+          },
+          {
+            "anchor": "बड़ी समझ वाला है",
+            "text": "है"
+          }
+        ]
+      },
+      "reason": "The repaired complete predicate uses जानने वाला with a shared final copula; the old बारे में phrase is no longer in the paragraph."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1522,
+      "old": {
+        "ref": "64:18",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "छिपे हुए",
+            "text": "छिपे हुए"
+          },
+          {
+            "anchor": "और सामने के बारे",
+            "text": "के"
+          }
+        ]
+      },
+      "new": {
+        "ref": "64:18",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "वह छिपी और खुली",
+            "text": "छिपी"
+          },
+          {
+            "anchor": "खुली बातों को",
+            "text": "बातों को"
+          }
+        ]
+      },
+      "reason": "ग़ैब is the hidden domain. The natural Hindi छिपी और खुली बातों को shares the noun and object marker between the two domains without sharing the neighboring adjective."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1523,
+      "old": {
+        "ref": "64:18",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "और सामने के",
+            "text": "और सामने के"
+          }
+        ]
+      },
+      "new": {
+        "ref": "64:18",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "और खुली बातों को",
+            "text": "और खुली बातों को"
+          }
+        ]
+      },
+      "reason": "शहादा denotes the open or observable domain here. Its conjunction, adjective and shared noun phrase remain distinct from छिपी."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1524,
+      "old": {
+        "ref": "64:18",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "सब पर भारी",
+            "text": "सब पर भारी"
+          },
+          {
+            "anchor": "हिकमत वाला है",
+            "text": "है"
+          }
+        ]
+      },
+      "new": {
+        "ref": "64:18",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "सब पर भारी",
+            "text": "सब पर भारी"
+          },
+          {
+            "anchor": "बड़ी समझ वाला है",
+            "text": "है"
+          }
+        ]
+      },
+      "reason": "The mighty predicate retains its shared copula; only the obsolete wisdom wording in the disambiguating anchor changes."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1571,
+      "old": {
+        "ref": "65:6",
+        "word": 25,
+        "pieces": [
+          {
+            "anchor": "और आपस में भले तरीके से सलाह कर लो",
+            "text": "और"
+          },
+          {
+            "anchor": "भले तरीके से सलाह कर लो",
+            "text": "सलाह कर लो"
+          }
+        ]
+      },
+      "new": {
+        "ref": "65:6",
+        "word": 25,
+        "pieces": [
+          {
+            "anchor": "और आपस में भले तरीके से सलाह कर लो",
+            "text": "और आपस में"
+          },
+          {
+            "anchor": "भले तरीके से सलाह कर लो",
+            "text": "सलाह कर लो"
+          }
+        ]
+      },
+      "reason": "The reciprocal consultation verb genuinely shares आपस में with बैनकुम; भले तरीके से remains outside this word highlight."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1614,
+      "old": {
+        "ref": "66:2",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "सब जानने वाला",
+            "text": "सब जानने वाला"
+          },
+          {
+            "anchor": "हिकमत वाला है",
+            "text": "है"
+          }
+        ]
+      },
+      "new": {
+        "ref": "66:2",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "सब जानने वाला",
+            "text": "सब जानने वाला"
+          },
+          {
+            "anchor": "बड़ी समझ वाला है",
+            "text": "है"
+          }
+        ]
+      },
+      "reason": "The knowing attribute retains the shared copula after the second attribute was expressed in everyday Hindi."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1623,
+      "old": {
+        "ref": "66:4",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "अगर तुम दोनों अल्लाह",
+            "text": "तुम दोनों"
+          },
+          {
+            "anchor": "तौबा करो, तो बेहतर है",
+            "text": "तौबा करो, तो बेहतर है"
+          }
+        ]
+      },
+      "new": {
+        "ref": "66:4",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "अगर तुम दोनों अल्लाह",
+            "text": "तुम दोनों"
+          },
+          {
+            "anchor": "तौबा करो, तो बेहतर है",
+            "text": "तौबा करो"
+          }
+        ]
+      },
+      "reason": "ततूबा is the dual repentance verb. The omitted conditional consequent तो बेहतर है is an explicitly documented neutral explanation, independently tested for absence of any adjacent Arabic selection."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1683,
+      "old": {
+        "ref": "66:12",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "और उसकी किताबों",
+            "text": "और उसकी किताबों"
+          }
+        ]
+      },
+      "new": {
+        "ref": "66:12",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "और उसकी किताबों को",
+            "text": "और उसकी किताबों को"
+          }
+        ]
+      },
+      "reason": "The final को governs the coordinated books as well as words. Its primary remains the bi-prefixed w12, and w14 receives genuine shared forward ownership."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 1092,
+      "old": {
+        "ref": "62:3",
+        "anchor": "लिए भी उसे भेजा है",
+        "text": "उसे भेजा है",
+        "word": 1
+      },
+      "new": {
+        "ref": "62:3",
+        "anchor": "दूसरे लोगों के लिए भी उसे भेजा है",
+        "text": "दूसरे लोगों के लिए भी",
+        "word": 1
+      },
+      "reason": "Retain reverse identity w1 and test its actual recipient phrase. The previously misattached supplied verb is covered by a separate real continuation to 62:2 w3."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 1212,
+      "old": {
+        "ref": "64:13",
+        "anchor": "माबूद नहीं है",
+        "text": "है",
+        "word": 2
+      },
+      "new": {
+        "ref": "64:13",
+        "anchor": "इबादत के लायक़ नहीं है",
+        "text": "है",
+        "word": 2
+      },
+      "reason": "Retain the negative w2 and its copula while replacing the removed माबूद anchor with the approved everyday Hindi equivalent."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 1213,
+      "old": {
+        "ref": "64:13",
+        "anchor": "उसके सिवा कोई",
+        "text": "सिवा",
+        "word": 4
+      },
+      "new": {
+        "ref": "64:13",
+        "anchor": "अल्लाह के सिवा",
+        "text": "के सिवा",
+        "word": 4
+      },
+      "reason": "Retain इल्ला w4 and assert that both के and सिवा select this exception particle in the natural Hindi construction."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 1214,
+      "old": {
+        "ref": "64:13",
+        "anchor": "उसके सिवा कोई",
+        "text": "उसके",
+        "word": 5
+      },
+      "new": {
+        "ref": "64:13",
+        "anchor": "अल्लाह के सिवा",
+        "text": "अल्लाह",
+        "word": 1
+      },
+      "reason": "The sole parent-approved identity migration: repeated divine referent हुआ w5 is now expressed by the same Hindi अल्लाह as named w1. A Hindi tap must select primary w1; w5 remains covered by the literal shared-target case and an independent note/forward case. No Hindi substring has w5 primary, so preserving the old reverse identity would assert a false interaction."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 1230,
+      "old": {
+        "ref": "64:18",
+        "anchor": "और सामने के बारे",
+        "text": "के",
+        "word": 3
+      },
+      "new": {
+        "ref": "64:18",
+        "anchor": "खुली बातों को",
+        "text": "को",
+        "word": 3
+      },
+      "reason": "Retain primary w3 for the shared object marker in the repaired hidden/open-domain phrase; w2 receives only shared forward ownership."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 1231,
+      "old": {
+        "ref": "64:18",
+        "anchor": "हिकमत वाला है",
+        "text": "है",
+        "word": 5
+      },
+      "new": {
+        "ref": "64:18",
+        "anchor": "बड़ी समझ वाला है",
+        "text": "है",
+        "word": 5
+      },
+      "reason": "Retain the final attribute w5 as primary for है in the repaired natural predicate."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 1278,
+      "old": {
+        "ref": "66:2",
+        "anchor": "हिकमत वाला है",
+        "text": "है",
+        "word": 11
+      },
+      "new": {
+        "ref": "66:2",
+        "anchor": "बड़ी समझ वाला है",
+        "text": "है",
+        "word": 11
+      },
+      "reason": "Retain the wisdom attribute w11 as the primary for है after replacing opaque हिकमत wording."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 1284,
+      "old": {
+        "ref": "66:4",
+        "anchor": "तौबा करो, तो बेहतर है",
+        "text": "बेहतर",
+        "word": 2
+      },
+      "new": {
+        "ref": "66:4",
+        "anchor": "तौबा करो, तो बेहतर है",
+        "text": "तौबा करो",
+        "word": 2
+      },
+      "reason": "Retain reverse identity w2 on its genuine repentance verb. The implied better-result phrase is separately tested as neutral and must no longer select this neighboring verb."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 662,
+      "old": {
+        "ref": "62:3",
+        "word": 1,
+        "base": "और दूसरे लोग",
+        "context": "और दूसरे लोगों के लिए भी उसे भेजा है",
+        "noteContains": "अलग भेजने की क्रिया नहीं"
+      },
+      "new": {
+        "ref": "62:3",
+        "word": 1,
+        "base": "और दूसरे लोग",
+        "context": "और दूसरे लोगों के लिए भी",
+        "noteContains": "आख़रीन में भेजने की क्रिया नहीं है"
+      },
+      "reason": "The context and note must stop attributing the previous-verse sending verb to the plural recipient noun."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 719,
+      "old": {
+        "ref": "64:8",
+        "word": 2,
+        "base": "अल्लाह पर",
+        "context": "अल्लाह पर",
+        "noteContains": "बिल्लाह में"
+      },
+      "new": {
+        "ref": "64:8",
+        "word": 2,
+        "base": "अल्लाह पर",
+        "context": "अल्लाह पर",
+        "noteContains": "तीनों विषयों पर लागू है"
+      },
+      "reason": "Preserve the word meaning and assert the revised explanation of the single postposition governing Allah, the messenger and the light."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 725,
+      "old": {
+        "ref": "64:13",
+        "word": 4,
+        "base": "सिवा",
+        "context": "सिवा",
+        "noteContains": "अपवाद"
+      },
+      "new": {
+        "ref": "64:13",
+        "word": 4,
+        "base": "सिवा",
+        "context": "के सिवा",
+        "noteContains": "अपवाद"
+      },
+      "reason": "Preserve the lexical exception sense and assert the natural contextual postposition as actually rendered."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 726,
+      "old": {
+        "ref": "64:13",
+        "word": 5,
+        "base": "वह",
+        "context": "उसके",
+        "noteContains": "सर्वनाम अल्लाह"
+      },
+      "new": {
+        "ref": "64:13",
+        "word": 5,
+        "base": "वह",
+        "context": "अल्लाह",
+        "noteContains": "दोनों अरबी शब्द उस नाम के साझे लक्ष्य"
+      },
+      "reason": "The pronoun still literally means he; its contextual referent is Allah, now explicitly expressed once and shared with the named subject."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 733,
+      "old": {
+        "ref": "64:18",
+        "word": 3,
+        "base": "और सामने का / देखा जाने वाला",
+        "context": "और सामने के",
+        "noteContains": "गवाही देने की क्रिया नहीं"
+      },
+      "new": {
+        "ref": "64:18",
+        "word": 3,
+        "base": "और खुली / सामने मौजूद बातें",
+        "context": "और खुली बातों को",
+        "noteContains": "यह गवाही देने की घटना नहीं है"
+      },
+      "reason": "Use the approved ordinary Hindi for the observable domain while retaining the explicit guard against interpreting शहादा as an act of giving testimony."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 767,
+      "old": {
+        "ref": "65:11",
+        "word": 1,
+        "base": "रसूल",
+        "context": "एक रसूल",
+        "noteContains": "पिछली आयत के नसीहत"
+      },
+      "new": {
+        "ref": "65:11",
+        "word": 1,
+        "base": "एक रसूल",
+        "context": "एक रसूल",
+        "noteContains": "भेजने की समझी हुई क्रिया"
+      },
+      "reason": "The indefinite messenger and the preceding reminder connection are retained; the note now records the independently attested implicit-sending grammatical reading too."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 782,
+      "old": {
+        "ref": "66:4",
+        "word": 2,
+        "base": "तुम दोनों तौबा करो",
+        "context": "तुम दोनों तौबा करो, तो बेहतर है",
+        "noteContains": "शर्त का परिणाम समझा हुआ"
+      },
+      "new": {
+        "ref": "66:4",
+        "word": 2,
+        "base": "तुम दोनों तौबा करो",
+        "context": "तुम दोनों तौबा करो",
+        "noteContains": "शर्त का परिणाम अरबी में नहीं लिखा गया"
+      },
+      "reason": "Keep the dual repentance meaning and assert why the supplied conditional consequent has no written Arabic word owner."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 807,
+      "old": {
+        "ref": "66:12",
+        "word": 12,
+        "base": "बातों को / बातों पर",
+        "context": "बातों को",
+        "noteContains": "को इसी बि"
+      },
+      "new": {
+        "ref": "66:12",
+        "word": 12,
+        "base": "बातों पर / बातों को",
+        "context": "बातों को",
+        "noteContains": "उसकी किताबों दोनों पर लागू है"
+      },
+      "reason": "The revised note explicitly covers the shared postposition with books; the alternate lexical relation ordering is consistent with the reviewed source card."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 775,
+      "old": {
+        "ref": "58:2",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "वे उनकी माँएँ नहीं हैं",
+            "text": "वे"
+          },
+          {
+            "anchor": "वे उनकी माँएँ नहीं हैं",
+            "text": "हैं"
+          }
+        ]
+      },
+      "new": {
+        "ref": "58:2",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "उनकी बीवियाँ उनकी माँएँ नहीं हैं",
+            "text": "उनकी बीवियाँ"
+          },
+          {
+            "anchor": "उनकी बीवियाँ उनकी माँएँ नहीं हैं",
+            "text": "हैं"
+          }
+        ]
+      },
+      "reason": "The feminine pronoun refers to the wives. The Hindi makes that subject explicit in the negation."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1052,
+      "old": {
+        "ref": "59:8",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "जिन्हें अपने घरों",
+            "text": "जिन्हें"
+          },
+          {
+            "anchor": "माल से निकाल दिया गया",
+            "text": "निकाल दिया गया"
+          }
+        ]
+      },
+      "new": {
+        "ref": "59:8",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "जिन्हें अपने घरों",
+            "text": "जिन्हें"
+          },
+          {
+            "anchor": "घरों से निकाल दिया गया",
+            "text": "निकाल दिया गया"
+          },
+          {
+            "anchor": "अपना माल छोड़ना पड़ा",
+            "text": "छोड़ना पड़ा"
+          }
+        ]
+      },
+      "reason": "The Hindi expresses expulsion from the homes and the resulting loss of the emigrants’ possessions as idiomatic clauses."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1053,
+      "old": {
+        "ref": "59:8",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "अपने घरों और माल",
+            "text": "अपने"
+          },
+          {
+            "anchor": "अपने घरों और माल",
+            "text": "और माल"
+          }
+        ]
+      },
+      "new": {
+        "ref": "59:8",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "और अपना माल छोड़ना पड़ा",
+            "text": "और अपना माल"
+          }
+        ]
+      },
+      "reason": "The Hindi expresses expulsion from the homes and the resulting loss of the emigrants’ possessions as idiomatic clauses."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json",
+      "index": 1602,
+      "old": {
+        "ref": "65:11",
+        "word": 31,
+        "pieces": [
+          {
+            "anchor": "अच्छी रोज़ी बनाई है",
+            "text": "अच्छी"
+          },
+          {
+            "anchor": "अच्छी रोज़ी बनाई है",
+            "text": "बनाई है"
+          }
+        ]
+      },
+      "new": {
+        "ref": "65:11",
+        "word": 31,
+        "pieces": [
+          {
+            "anchor": "अच्छी रोज़ी दी है",
+            "text": "अच्छी"
+          },
+          {
+            "anchor": "अच्छी रोज़ी दी है",
+            "text": "दी है"
+          }
+        ]
+      },
+      "reason": "The Hindi expresses the giving of good provision with the direct verb दी है."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 528,
+      "old": {
+        "ref": "58:2",
+        "anchor": "वे उनकी माँएँ नहीं हैं",
+        "text": "वे",
+        "word": 7
+      },
+      "new": {
+        "ref": "58:2",
+        "anchor": "उनकी बीवियाँ उनकी माँएँ नहीं हैं",
+        "text": "उनकी बीवियाँ",
+        "word": 7
+      },
+      "reason": "The feminine pronoun refers to the wives. The Hindi makes that subject explicit in the negation."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 529,
+      "old": {
+        "ref": "58:2",
+        "anchor": "वे उनकी माँएँ नहीं हैं",
+        "text": "हैं",
+        "word": 7
+      },
+      "new": {
+        "ref": "58:2",
+        "anchor": "उनकी बीवियाँ उनकी माँएँ नहीं हैं",
+        "text": "हैं",
+        "word": 7
+      },
+      "reason": "The feminine pronoun refers to the wives. The Hindi makes that subject explicit in the negation."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 827,
+      "old": {
+        "ref": "59:8",
+        "anchor": "माल से निकाल",
+        "text": "से",
+        "word": 5
+      },
+      "new": {
+        "ref": "59:8",
+        "anchor": "घरों से निकाल",
+        "text": "से",
+        "word": 5
+      },
+      "reason": "The Hindi expresses expulsion from the homes and the resulting loss of the emigrants’ possessions as idiomatic clauses."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json",
+      "index": 828,
+      "old": {
+        "ref": "59:8",
+        "anchor": "अपने घरों और माल",
+        "text": "अपने",
+        "word": 6
+      },
+      "new": {
+        "ref": "59:8",
+        "anchor": "अपने घरों से निकाल",
+        "text": "अपने",
+        "word": 6
+      },
+      "reason": "The Hindi expresses expulsion from the homes and the resulting loss of the emigrants’ possessions as idiomatic clauses."
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json",
+      "index": 298,
+      "old": {
+        "ref": "58:2",
+        "word": 7,
+        "base": "वे स्त्रियाँ",
+        "context": "वे हैं",
+        "noteContains": "स्त्री बहुवचन सर्वनाम"
+      },
+      "new": {
+        "ref": "58:2",
+        "word": 7,
+        "base": "वे स्त्रियाँ",
+        "context": "उनकी बीवियाँ",
+        "noteContains": "स्त्री बहुवचन सर्वनाम"
+      },
+      "reason": "The feminine pronoun refers to the wives. The Hindi makes that subject explicit in the negation."
+    }
+  ],
+  "count": 46,
+  "identityMigrations": [
+    {
+      "file": "reverse-cases.json",
+      "index": 1214,
+      "ref": "64:13",
+      "oldWord": 5,
+      "newWord": 1,
+      "reason": "One Hindi divine name now expresses the named subject and its referring pronoun: primary w1, shared forward w5. The w5 forward and word-note coverage remain."
+    }
+  ]
+}
