@@ -90,7 +90,7 @@ class PublicationControls(unittest.TestCase):
         from para16_publication import TRANSITIONS
         identity_path = HERE / 'baseline-identity.json'
         identity = json.loads(identity_path.read_text())
-        relative = 'source-vault/easy-hindi/surah-021.json'
+        relative = 'source-vault/easy-hindi/surah-023.json'
         self.assertIn(relative, identity['fileSha256'])
         self.assertNotIn(relative, TRANSITIONS)
         changed = (ROOT / relative).read_bytes() + b'\n'
@@ -103,7 +103,7 @@ class PublicationControls(unittest.TestCase):
             V.verify_original_identity(original_inputs)
 
     def test_preserved_input_drift_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, 'Preserved input changed: source-vault/easy-hindi/surah-021.json'):
+        with self.assertRaisesRegex(ValueError, 'Preserved input changed: source-vault/easy-hindi/surah-023.json'):
             self.run_with_preserved_drift(False)
 
     def test_rehashing_the_preservation_list_does_not_authorize_drift(self):

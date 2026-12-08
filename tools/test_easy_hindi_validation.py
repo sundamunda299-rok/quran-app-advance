@@ -124,6 +124,12 @@ class AlignmentReleaseGate(unittest.TestCase):
         self.assertEqual(len(self.canonical['8:6']), 12)
         self.assertEqual(len(self.canonical['20:1']), 1)
 
+    def test_continuation_can_identify_an_earlier_word_beyond_the_previous_ayah(self):
+        check_continuation('Q:16:5:W:2', '16:8', self.canonical, 'बनाए', '16:8')
+        for target in ('Q:15:5:W:2', 'Q:16:8:W:2', 'Q:16:9:W:2', 'Q:16:5:W:99'):
+            with self.subTest(target=target), self.assertRaises(InvalidContent):
+                check_continuation(target, '16:8', self.canonical, 'बनाए', '16:8')
+
     def test_previous_extension_keeps_all_1010_ayahs_through_taha(self):
         # A stale ten-surah scope can otherwise pass every old alignment test.
         extension = {ref for ref in self.canonical if 11 <= int(ref.split(':')[0]) <= 20}
@@ -1477,6 +1483,48 @@ class JuzEightNineTenGate(JuzTwentyThreeAndFourGate):
                 covered.add(next(i+8 for i in range(3)
                                  if self.BOUNDARIES[i] <= coordinate < self.BOUNDARIES[i+1]))
             self.assertEqual(covered, {8, 9, 10}, name)
+
+
+class JuzSeventeenReaderDataGate(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = {}
+        for surah in (21, 22):
+            path = ROOT / 'data/easy-hindi' / f'{surah:03}.json'
+            cls.rows.update((row['ref'], row) for row in json.loads(path.read_text()))
+
+    def test_all_hindi_words_and_word_parts_have_owners(self):
+        expected = {f'{surah}:{ayah}' for surah, last in ((21, 112), (22, 78))
+                    for ayah in range(1, last + 1)}
+        self.assertEqual(set(self.rows), expected)
+        words = 0
+        for ref, row in self.rows.items():
+            for clause in row['clauses']:
+                words += len(clause['arTokens'])
+                for part in clause['hiTokens']:
+                    if any(unicodedata.category(char)[0] in 'LMN' for char in part['text']):
+                        self.assertIsNotNone(part['linkId'], (ref, part['text']))
+        self.assertEqual(words, 2443)
+
+    def test_vocatives_stay_with_their_request_or_instruction(self):
+        for ref, expected in {
+            '21:69': (1, 7), '21:89': (1, 11), '22:1': (1, 4),
+            '22:5': (1, 26), '22:49': (1, 8), '22:73': (1, 6), '22:77': (1, 11),
+        }.items():
+            with self.subTest(ref=ref):
+                clause = self.rows[ref]['clauses'][0]
+                self.assertEqual((clause['startWord'], clause['endWord']), expected)
+
+    def test_dependent_ayahs_render_as_continuous_hindi(self):
+        for previous, following, start in (
+            ('21:96', '21:97', 'और सच्चा वादा'),
+            ('22:6', '22:7', 'और यह कि'),
+            ('22:42', '22:43', 'और इबराहीम'),
+            ('22:43', '22:44', 'और मदयन'),
+        ):
+            with self.subTest(previous=previous, following=following):
+                self.assertTrue(self.rows[previous]['fullAyahEasy'].endswith(','))
+                self.assertTrue(self.rows[following]['fullAyahEasy'].startswith(start))
 
 
 if __name__ == '__main__':

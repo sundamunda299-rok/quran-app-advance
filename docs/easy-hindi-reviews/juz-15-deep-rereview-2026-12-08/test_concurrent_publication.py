@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Negative controls for the exact live Para 15/16 integration.
+"""Negative controls for Para 15 and the exact published Para 16/17/14 succession.
 
 All mutations exist only in private in-memory byte overlays. Republishing a
 private receipt exercises structural guards without changing production pins.
@@ -58,13 +58,13 @@ class ConcurrentPara15Para16PublicationTests(unittest.TestCase):
 
     def test_exact_live_union_succeeds(self):
         result = self.verify()
-        self.assertEqual(31, len(result['files']))
-        self.assertEqual(633, result['preservedInputs'])
+        self.assertEqual(46, len(result['files']))
+        self.assertEqual(621, result['preservedInputs'])
         self.assertEqual(165, len(result['baselineNativeMethods']))
         self.assertEqual(173, len(result['nativeMethods']))
 
     def test_wrong_sibling_head_is_rejected_even_with_a_repinned_receipt(self):
-        for key in ('para15Head', 'para16Head'):
+        for key in ('para15Head', 'para16Head', 'para17Head', 'para14Head'):
             with self.subTest(key=key):
                 self.reset()
                 self.receipt[key] = '0' * 40
@@ -73,7 +73,8 @@ class ConcurrentPara15Para16PublicationTests(unittest.TestCase):
                     self.verify()
 
     def test_wrong_sibling_tree_or_common_parent_is_rejected(self):
-        for key in ('para15Tree', 'para16Tree', 'baseCommit'):
+        for key in ('para15Tree', 'para16Tree', 'para17Tree', 'para14Tree', 'baseCommit',
+                    'para17Parent', 'para14Parent', 'priorIntegrationHead', 'priorIntegrationTree'):
             with self.subTest(key=key):
                 self.reset()
                 self.receipt[key] = '0' * 40
@@ -82,7 +83,7 @@ class ConcurrentPara15Para16PublicationTests(unittest.TestCase):
                     self.verify()
 
     def test_each_predecessor_digest_is_checked(self):
-        for side in ('baseline', 'para15', 'para16'):
+        for side in ('baseline', 'para15', 'para16', 'para17', 'para14'):
             with self.subTest(side=side):
                 self.reset()
                 self.receipt['files'][publication.READER][side + 'Sha256'] = '0' * 64
@@ -102,7 +103,7 @@ class ConcurrentPara15Para16PublicationTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Exact concurrent publication ancestry'):
                     self.verify()
 
-    def test_all_twelve_current_content_files_are_authenticated(self):
+    def test_all_twenty_four_current_content_files_are_authenticated(self):
         for path in publication.CONTENT_FILES:
             with self.subTest(path=path):
                 self.reset()
@@ -149,8 +150,83 @@ class ConcurrentPara15Para16PublicationTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Exact reviewed sibling row union'):
                     self.verify()
 
+    def test_published_para17_rows_remain_exact_in_every_layer(self):
+        for path in publication.CONTENT_FILES:
+            surah = int(Path(path).stem.removeprefix('surah-'))
+            if surah not in (21, 22):
+                continue
+            with self.subTest(path=path):
+                self.reset()
+                self.edit_row(path, f'{surah}:1')
+                with self.assertRaisesRegex(ValueError, 'Exact reviewed sibling row union'):
+                    self.verify()
+
+    def test_published_para14_rows_remain_exact_in_every_layer(self):
+        for path in publication.CONTENT_FILES:
+            surah = int(Path(path).stem.removeprefix('surah-'))
+            if surah not in (15, 16):
+                continue
+            with self.subTest(path=path):
+                self.reset()
+                self.edit_row(path, f'{surah}:1')
+                with self.assertRaisesRegex(ValueError, 'Exact reviewed sibling row union'):
+                    self.verify()
+
+    def test_older_files_cannot_erase_either_later_publication(self):
+        archive = publication.archive(ROOT)
+        for surah in (15, 16, 21, 22):
+            with self.subTest(surah=surah):
+                self.reset()
+                path = f'source-vault/easy-hindi/surah-{surah:03}.json'
+                self.edit_file(path, archive['files'][path]['para16'].encode(), repin=True)
+                with self.assertRaisesRegex(ValueError, 'Exact reviewed sibling row union'):
+                    self.verify()
+
+    def test_repinning_cannot_change_a_neighboring_para_fixture(self):
+        path = publication.PARA17_FIXTURES
+        current = json.loads((ROOT / path).read_bytes())
+        case = next(case for case in current if not publication.in_para17(case['ref']))
+        case['hindi'] += ' UNREVIEWED EXPECTATION'
+        self.edit_file(path, encoded(current), repin=True)
+        with self.assertRaisesRegex(ValueError, 'Exact published Para 17 fixture bytes'):
+            self.verify()
+
+    def test_repinning_cannot_weaken_the_stricter_continuation_validator(self):
+        path = 'tools/validate_easy_hindi.py'
+        raw = (ROOT / path).read_bytes()
+        condition = b'isinstance(ref, str) and ref in canonical'
+        self.assertEqual(1, raw.count(condition))
+        self.edit_file(path, raw.replace(condition, b'True', 1), repin=True)
+        with self.assertRaisesRegex(ValueError, 'Exact stricter reviewed continuation validator'):
+            self.verify()
+
+    def test_repinned_weakened_old_hindi_assertion_is_rejected(self):
+        path = publication.HINDI_TESTS
+        raw = (ROOT / path).read_bytes()
+        self.assertIn(b'self.assertTrue(', raw)
+        changed = raw.replace(b'self.assertTrue(', b'self.assertTrue(True or ', 1)
+        self.edit_file(path, changed, repin=True)
+        with self.assertRaisesRegex(ValueError, 'Exact inherited Hindi assertions plus published test insertions'):
+            self.verify()
+
+    def test_para17_review_edition_cannot_be_relabelled_as_current_delivery(self):
+        path = 'data/easy-hindi/manifest.json'
+        current = json.loads((ROOT / path).read_bytes())
+        current['paraSeventeenWordReview']['edition'] = current['version']
+        self.edit_file(path, encoded(current), repin=True)
+        with self.assertRaisesRegex(ValueError, 'Exact published Para 17 review metadata'):
+            self.verify()
+
+    def test_repinned_weakened_published_continuation_wrapper_is_rejected(self):
+        raw = (ROOT / publication.READER).read_bytes()
+        body = publication.native_declarations(raw)[publication.PUBLISHED_CONTINUATION_WRAPPER]
+        changed = body.replace('{', '{\n        if (true) return;', 1)
+        self.edit_file(publication.READER, raw.replace(body.encode(), changed.encode(), 1), repin=True)
+        with self.assertRaisesRegex(ValueError, 'Exact published strengthened continuation wrapper'):
+            self.verify()
+
     def test_unrelated_content_and_both_reading_ledgers_are_preserved(self):
-        for path in ('source-vault/easy-hindi/surah-021.json',
+        for path in ('source-vault/easy-hindi/surah-023.json',
                      str(publication.DIRECTORY / 'reading-ledger.json'),
                      str(publication.DIRECTORY / 'reading-receipts/root.json'),
                      str(publication.DIRECTORY / 'reading-receipts/independent.json'),
@@ -162,7 +238,8 @@ class ConcurrentPara15Para16PublicationTests(unittest.TestCase):
                     self.verify()
 
     def test_upstream_publication_modules_cannot_be_edited(self):
-        for path in ('tools/para15_publication.py', 'tools/para16_publication.py'):
+        for path in ('tools/para15_publication.py', 'tools/para16_publication.py',
+                     'tools/para17_publication.py', 'tools/para14_publication.py'):
             with self.subTest(path=path):
                 self.reset()
                 self.edit_file(path, (ROOT / path).read_bytes() + b'\n', repin=path in publication.FILES)
@@ -281,7 +358,7 @@ class ConcurrentPara15Para16PublicationTests(unittest.TestCase):
         path = publication.READER
         self.assertEqual('0' * 64, publication.published_digest(path, '0' * 64, ROOT))
         entry = self.receipt['files'][path]
-        for side in ('baseline', 'para15', 'para16'):
+        for side in ('baseline', 'para15', 'para16', 'para17', 'para14'):
             self.assertEqual(entry['afterSha256'], publication.published_digest(path, entry[side + 'Sha256'], ROOT))
         self.assertIsNone(publication.published_digest('tools/para15_rereview_publication.py', None, ROOT))
 

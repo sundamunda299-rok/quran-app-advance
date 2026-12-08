@@ -498,8 +498,8 @@ public class ReaderHitTest {
                 o(11,12,10,p("भारी हो जाए, क्योंकि वे कहते हैं", "क्योंकि")),
                 o(11,12,11,p("वे कहते हैं")),
                 o(11,89,3,p("तुम्हें इस पर"),p("ले जाए")),
-                o(16,38,12,p("उसका")),
-                o(16,38,13,p("सच्चा")),
+                o(16,38,12,p("अल्लाह के ज़िम्मे")),
+                o(16,38,13,p("पक्का")),
                 o(16,43,5,p("मर्दों को ही", "ही")),
                 o(16,43,6,p("मर्दों को")),
                 o(21,67,4,p("जिनकी तुम", "तुम"),p("इबादत करते हो")),
@@ -2731,25 +2731,34 @@ public class ReaderHitTest {
     }
 
     private void paraFifteenRepeatedVerbOpensThePreviousAyah() throws Exception {
+        verifyContinuedHindiOpensArabic(17, 51, "Q:17:50:W:2", "चीज़ बन जाओ", "बन", "जाओ");
+    }
+
+    private void verifyContinuedHindiOpensArabic(int surah, int number, String expectedWordId,
+            String anchor, String... fragments) throws Exception {
         Context context = contextWithAssets();
         EasyHindiStore store = new EasyHindiStore(context);
-        Ayah ayah = ayah(17, 51);
+        Ayah ayah = ayah(surah, number);
         List<ContentStore.Word> words = words(ayah);
         for (int width : new int[] {360, 510}) {
             QuranText arabic = reader(ayah, words, (w, owner) -> fail("Unexpected fallback"), width);
             LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words,
-                    store.clauses(17, 51), List.of(), new Appearance(), false,
+                    store.clauses(surah, number), List.of(), new Appearance(), false,
                     (owner, w, ar, held) -> owner.select(w, ar, held), details -> fail("Unexpected details"));
             List<String> opened = new ArrayList<>();
             linked.setContinuationListener(opened::add);
             TextView translation = (TextView) privateField(linked, "translation");
             for (boolean expanded : new boolean[] {false, true}) {
-                for (boolean held : new boolean[] {false, true}) for (String fragment : List.of("बन", "जाओ")) {
-                    linked.clearSelection();
-                    if (expanded) linked.select(words.get(0), true, false);
-                    opened.clear();
-                    touchHindiFragment(translation, "चीज़ बन जाओ", fragment, held, width);
-                    assertEquals(List.of("Q:17:50:W:2"), opened);
+                for (boolean hold : new boolean[] {false, true}) {
+                    for (String fragment : fragments) {
+                        linked.clearSelection();
+                        if (expanded) linked.select(words.get(0), true, false);
+                        opened.clear();
+                        touchHindiFragment(translation, anchor, fragment, hold, width);
+                        assertEquals(List.of(expectedWordId), opened);
+                        assertNull(privateField(linked, "selectedWord"));
+                        assertTrue(selectedHindiCharacters(linked).isEmpty());
+                    }
                 }
             }
         }
@@ -3148,6 +3157,38 @@ public class ReaderHitTest {
         verifyParaThreeFourReverseCase(16, 59, 8, "बात की", "की");
         verifyParaThreeFourReverseCase(16, 96, 15, "काम करते रहे", "काम");
         verifyParaThreeFourReverseCase(16, 106, 13, "लेकिन जो", "लेकिन");
+        verifyParaFourteenContinuationsAndCaseMarkers();
+    }
+
+    private void verifyParaFourteenContinuationsAndCaseMarkers() throws Exception {
+        List<PhraseOracle> cases = List.of(
+                o(15, 13, 4, p("और पिछले लोगों", "और"), p("पहले ही")),
+                o(15, 26, 7, p("काले गारे")), o(15, 26, 8, p("सड़े हुए")),
+                o(15, 39, 10, p("उन सबको", "सब")),
+                o(15, 43, 4, p("सबके लिए", "सब")),
+                o(15, 50, 1, p("और यह भी"), p("बता दो कि", "कि")),
+                o(15, 95, 3, p("मज़ाक उड़ाने वालों")),
+                o(16, 8, 1, p("और घोड़े")),
+                o(16, 44, 1, p("साफ़ निशानियों"), p("किताबों के साथ", "के साथ")),
+                o(16, 44, 2, p("और किताबों")),
+                o(16, 86, 13, p("तेरे सिवा", "सिवा")),
+                o(16, 86, 14, p("तेरे सिवा")));
+        for (int width : new int[] {360, 510}) verifyLiteralPhrases(cases, width);
+        verifyParaThreeFourReverseCase(15, 39, 9, "उन सबको", "को");
+        verifyParaThreeFourReverseCase(15, 43, 3, "सबके लिए", "के");
+        verifyParaThreeFourReverseCase(16, 44, 1, "किताबों के साथ", "के");
+        verifyParaThreeFourReverseCase(16, 49, 9, "जो भी जीव", "भी");
+        verifyParaThreeFourReverseCase(16, 50, 3, "उनसे ऊपर", "से");
+        verifyParaThreeFourReverseCase(16, 67, 6, "उनसे तुम", "उनसे");
+        verifyParaThreeFourReverseCase(16, 80, 4, "घरों में", "में");
+        verifyParaThreeFourReverseCase(16, 86, 14, "तेरे सिवा", "सिवा");
+        verifyParaThreeFourReverseCase(16, 118, 8, "इससे पहले", "इससे");
+        verifyContinuedHindiOpensArabic(15, 50, "Q:15:49:W:1", "बता दो कि", "बता", "दो");
+        verifyContinuedHindiOpensArabic(16, 8, "Q:16:5:W:2", "भी बनाए", "बनाए");
+        verifyContinuedHindiOpensArabic(16, 13, "Q:16:12:W:1", "काम में लगा दिया", "काम", "में", "लगा", "दिया");
+        verifyContinuedHindiOpensArabic(16, 16, "Q:16:15:W:1", "बनाईं", "बनाईं");
+        verifyContinuedHindiOpensArabic(16, 44, "Q:16:43:W:2", "उन्हें भेजा था", "उन्हें", "भेजा", "था");
+        verifyContinuedHindiOpensArabic(16, 121, "Q:16:120:W:3", "शुक्रगुज़ार थे", "थे");
     }
 
     @Test public void productionTapsForEveryJuzThirteenAndFourteenWord() throws Exception {
@@ -4264,7 +4305,8 @@ public class ReaderHitTest {
         // must pass in both Hindi layouts and at each requested width.
         if (twelfthJuzOnly) assertEquals("Linked Hindi words in the twelfth juz", 5925, hindiTouches);
         if (thirteenthJuzOnly) assertEquals("5,831 reviewed body runs and two openings", 5855, hindiTouches);
-        if (fourteenthJuzOnly) assertEquals("5,659 body runs and two openings", 5683, hindiTouches);
+        if (fourteenthJuzOnly) assertEquals("Para 14 local Hindi targets, including both openings",
+                5679, hindiTouches);
         // Nine repeated-verb runs navigate to their previous-ayah word and have
         // separate tap/hold expectations; this count covers only local owners.
         if (sixteenthJuzOnly) assertEquals("5,833 local body runs and two openings in the sixteenth juz", 5857, hindiTouches);

@@ -87,5 +87,6 @@ TRANSITIONS = {
 def published_digest(path, expected):
     transition = TRANSITIONS.get(path)
     if transition and expected == transition[0]:
-        return transition[1]
-    return expected
+        expected = transition[1]
+    from para17_publication import published_digest as para17_digest
+    return para17_digest(path, expected)
