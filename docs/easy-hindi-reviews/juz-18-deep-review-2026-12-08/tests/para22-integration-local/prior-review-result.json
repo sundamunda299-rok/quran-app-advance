@@ -1,0 +1,105 @@
+{
+  "reviewer": "review_nur_furqan",
+  "generation": "f977b4f",
+  "editionVersion": "1.3.58",
+  "baselineCommit": "f977b4fb466a6efc5be9717185d7547c04df9a33",
+  "baselineTree": "9ebcaa90385df1f718b5f04c159de94ef07ea0d3",
+  "baselineFiles": 2077,
+  "transitionPredecessorPaths": 18,
+  "baselineNativeMethods": 174,
+  "mergedNativeMethods": 180,
+  "baselineArchiveSha256": "d8253e98db1eda778b652e3fe8414ebfe47168acc320ff98adc0372968138729",
+  "baselineIdentitySha256": "e85d922a0b0ecee2941bafeee30c27591cab85befb05c57855a804b9d599b512",
+  "retainedImmutableGenerations": [
+    "7c424a",
+    "3dd322",
+    "452e5d3",
+    "da72868"
+  ],
+  "publicationOrder": [
+    "Para16",
+    "Para17",
+    "Para14",
+    "Para16 precision",
+    "Para20",
+    "Para19",
+    "Para22",
+    "Para18"
+  ],
+  "actualCommands": [
+    "Para16 precision verify.py",
+    "Para16 precision test_review_gate.py",
+    "Para16 precision historical_review.py (original verifier and 20 controls)",
+    "Para22 verify.py",
+    "Para22 test_review_gate.py"
+  ],
+  "controls": [
+    {
+      "suite": "Adapter controls",
+      "passed": 10,
+      "seconds": 18.807
+    },
+    {
+      "suite": "Para16 precision controls",
+      "passed": 36,
+      "seconds": 18.282
+    },
+    {
+      "suite": "Original Para16 deep controls",
+      "passed": 20,
+      "seconds": 1.546
+    },
+    {
+      "suite": "Para22 controls",
+      "passed": 11,
+      "seconds": 3.569
+    }
+  ],
+  "exitCodes": {
+    "adapterControls": 0,
+    "fiveCommandReplay": 0
+  },
+  "allThreeSemanticVerifiersPassed": true,
+  "liveAuthenticatedBeforeAndAfter": true,
+  "para22": {
+    "ayahs": 169,
+    "bodyWords": 2638,
+    "literalCases": 101,
+    "reverseCases": 100,
+    "noteCases": 42,
+    "clauseCases": 16,
+    "continuationCases": 2,
+    "ellipsisCases": 3,
+    "quotationCases": 9,
+    "baselineLiteralFailures": 84
+  },
+  "extendedAdapterChecks": [
+    "Independent literal expectation for all five command paths and execution order",
+    "Live Para22 source/export/runtime/fixture/reading/gate bytes cannot change",
+    "Failure from either Para22 command propagates and still rechecks live inputs"
+  ],
+  "independentPreservationAudit": {
+    "reviewer": "/root/final_reader_audit",
+    "result": "Passed; all 2077 actual Git blobs, exact 18 predecessors, all 12 Para22 content layers and 16 review files, five commands and live 180-method union inspected"
+  },
+  "nativeRuntimeExecutedByThisReplay": false,
+  "upstreamSourceFixtureOrGateEditsPerformed": false,
+  "logs": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/tests/para22-integration-local/prior-review-controls.log",
+      "sourceLog": "/tmp/para18-prior-review-controls-f977b4f.log",
+      "sha256": "05df6bd77ab0c92481d7deb2c441304e7417b76fb2e0f14d4116825cd1dcecfd"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/tests/para22-integration-local/prior-review-replay.log",
+      "sourceLog": "/tmp/para18-prior-review-replay-f977b4f.log",
+      "sha256": "c80b689acf0997a10bb032d406c67c4e92dd251d5f6a40c17ec4b8b00801164d"
+    }
+  ],
+  "inputSha256": {
+    "verify.py": "12449a190f1486aec65a91fe88e358d31624d2818078aed042f38fef64fc3c5d",
+    "prior_review.py": "6d84f335408ca7336e679e19384324af8d3dd437f96a51f3936764ba178a7858",
+    "test_prior_review.py": "0343879a98460e03fef3e2003f6a3c9f1f8767a6b2a6576a30e0f906c0f330fb",
+    "scope.json": "7cb0cb9245cfd3bfbb529996c86142b73ab8244d5bd5eecc40e93431189daeb2"
+  }
+}

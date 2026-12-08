@@ -70,14 +70,18 @@ def published_digest(path, expected):
     transition = TRANSITIONS.get(path)
     if transition and expected == transition[0][0]:
         expected = transition[1][0]
-    return para19_digest(path, expected)
+    expected = para19_digest(path, expected)
+    from para22_publication import published_digest as successor
+    return successor(path, expected)
 
 
 def published_identity(path, digest, blob):
     transition = TRANSITIONS.get(path)
     if transition and (digest, blob) == transition[0]:
         digest, blob = transition[1]
-    return para19_identity(path, digest, blob)
+    digest, blob = para19_identity(path, digest, blob)
+    from para22_publication import published_identity as successor
+    return successor(path, digest, blob)
 
 
 def archived_predecessors(repo):
@@ -88,4 +92,9 @@ def archived_predecessors(repo):
     additions = para19_inputs(repo)
     if predecessors.keys() & additions.keys():
         raise ValueError('Overlapping Hindi publication archives')
-    return predecessors | additions
+    predecessors |= additions
+    from para22_publication import archived_predecessors as successor
+    additional = successor(repo)
+    if predecessors.keys() & additional.keys():
+        raise ValueError('Para 22 archive must not replace an existing predecessor')
+    return predecessors | additional

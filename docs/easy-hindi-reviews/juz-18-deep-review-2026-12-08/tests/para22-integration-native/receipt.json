@@ -1,0 +1,83 @@
+{
+  "selected": [
+    "productionTapsForEveryJuzEighteenWord",
+    "productionTapsForEveryJuzTwentyOneAndTwentyTwoWord",
+    "juzTwentyTwoContinuedComparisonOpensItsSourceWordAtBothWidths",
+    "juzTwentyTwoIndependentReverseTargetsAtBothWidthsAndLayouts",
+    "juzTwentyTwoReviewedLiteralTargetsAtBothWidths",
+    "juzTwentyTwoReviewedWordMeaningsAtBothWidths",
+    "juzTwentyTwoSuppliedContextIgnoresTapsAndHoldsAtBothWidths"
+  ],
+  "command": [
+    "/workspace/scratch/5197b48958c7/test-tools/apache-maven-3.9.12/bin/mvn",
+    "-o",
+    "-B",
+    "--no-transfer-progress",
+    "-f",
+    "/workspace/scratch/5197b48958c7/native-reader-integrated-para22/pom.xml",
+    "-Dmaven.repo.local=/workspace/scratch/5197b48958c7/test-tools/m2",
+    "-Drobolectric.dependency.dir=/workspace/scratch/5197b48958c7/test-tools/sdk",
+    "-Daaris.repo=/workspace/scratch/5197b48958c7/quran",
+    "-DargLine=-Xmx1536m",
+    "-DforkCount=1",
+    "-DreuseForks=false",
+    "-Dsurefire.rerunFailingTestsCount=0",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-Dtest=ReaderHitTest#productionTapsForEveryJuzEighteenWord+productionTapsForEveryJuzTwentyOneAndTwentyTwoWord+juzTwentyTwoContinuedComparisonOpensItsSourceWordAtBothWidths+juzTwentyTwoIndependentReverseTargetsAtBothWidthsAndLayouts+juzTwentyTwoReviewedLiteralTargetsAtBothWidths+juzTwentyTwoReviewedWordMeaningsAtBothWidths+juzTwentyTwoSuppliedContextIgnoresTapsAndHoldsAtBothWidths",
+    "test"
+  ],
+  "apiLevel": 35,
+  "graphicsMode": "NATIVE",
+  "fullHarnessMethodCount": 180,
+  "fullHarnessBatchCount": 49,
+  "startedUtc": "2026-12-08T06:13:42.110235+00:00",
+  "finishedUtc": "2026-12-08T06:15:08.209135+00:00",
+  "mavenExit": 0,
+  "inputsUnchanged": true,
+  "methods": [
+    {
+      "name": "juzTwentyTwoReviewedLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 16.068
+    },
+    {
+      "name": "juzTwentyTwoIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 6.163
+    },
+    {
+      "name": "productionTapsForEveryJuzTwentyOneAndTwentyTwoWord",
+      "outcome": "passed",
+      "seconds": 35.142
+    },
+    {
+      "name": "juzTwentyTwoContinuedComparisonOpensItsSourceWordAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.092
+    },
+    {
+      "name": "juzTwentyTwoSuppliedContextIgnoresTapsAndHoldsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.27
+    },
+    {
+      "name": "juzTwentyTwoReviewedWordMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.95
+    },
+    {
+      "name": "productionTapsForEveryJuzEighteenWord",
+      "outcome": "passed",
+      "seconds": 18.372
+    }
+  ],
+  "exactSelectedMethodsExecuted": true,
+  "counts": {
+    "passed": 7,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "outcome": "passed"
+}

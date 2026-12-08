@@ -19,10 +19,10 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
 from para18_publication import ADDED_METHODS, TRANSITIONS
 
-BASELINE = 'da72868e700a417f613155590fb3a2441bf17ccb'
-BASELINE_TREE = 'a98fd56451abbb45a51c2422be8c7f277a540e22'
-ARCHIVE_SHA256 = '6c9a6bd53e8cfa96e4dcefd708cb69599539f28347facf9c21c58e3635032895'
-IDENTITY_SHA256 = 'ca24c122d094a75a19bb61485b2e4f856218d45a4373147f5e29dc0a0788afc3'
+BASELINE = 'f977b4fb466a6efc5be9717185d7547c04df9a33'
+BASELINE_TREE = '9ebcaa90385df1f718b5f04c159de94ef07ea0d3'
+ARCHIVE_SHA256 = 'd8253e98db1eda778b652e3fe8414ebfe47168acc320ff98adc0372968138729'
+IDENTITY_SHA256 = 'e85d922a0b0ecee2941bafeee30c27591cab85befb05c57855a804b9d599b512'
 REFS = ([f'23:{n}' for n in range(1, 119)]
         + [f'24:{n}' for n in range(1, 65)]
         + [f'25:{n}' for n in range(1, 21)])
@@ -343,8 +343,8 @@ def verify_legacy_case_scope(before, after):
 def authenticate_publication(repo=ROOT):
     """Check the live successor before any retained review can be replayed.
 
-    All accepted-main files, including Para16's nine content layers and every
-    precision fixture and verifier, are authenticated against its fixed Git
+    All accepted-main files, including Para16 and Para22 content, fixtures,
+    reading receipts and verifiers, are authenticated against its fixed Git
     tree. Only the 18 explicitly reviewed transitions may differ.
     """
     repo = Path(repo)
@@ -361,7 +361,11 @@ def authenticate_publication(repo=ROOT):
             ('baseline-452e5d3.json.gz',
              '23ab11eb7bd9033438cb1b8f832d6d7ea3ba4662d83352b2347cc2c81521b2e0'),
             ('baseline-452e5d3-identity.json',
-             '3b7033e28855de2cade0747f073e06d7936fb567ec307732a30c20d7655dc007')):
+             '3b7033e28855de2cade0747f073e06d7936fb567ec307732a30c20d7655dc007'),
+            ('baseline-da72868.json.gz',
+             '6c9a6bd53e8cfa96e4dcefd708cb69599539f28347facf9c21c58e3635032895'),
+            ('baseline-da72868-identity.json',
+             'ca24c122d094a75a19bb61485b2e4f856218d45a4373147f5e29dc0a0788afc3')):
         require(sha((directory / name).read_bytes()) == expected,
                 'Retained earlier publication evidence changed: ' + name)
     raw = (directory / 'baseline.json.gz').read_bytes()
@@ -407,14 +411,14 @@ def authenticate_publication(repo=ROOT):
     baseline_source = re.sub(r'/\*.*?\*/|//[^\n]*', '', restored[native_path].decode(), flags=re.S)
     baseline_methods = re.findall(r'@Test(?:\s*\([^)]*\))?\s+public\s+void\s+(\w+)\s*\(', baseline_source)
     require(len(baseline_methods) == len(re.findall(r'@Test\b', baseline_source))
-            == len(set(baseline_methods)) == 169
+            == len(set(baseline_methods)) == 174
             and identity['baselineNativeMethods'] == baseline_methods,
             'Accepted native inventory differs from its authenticated Git object')
     source = re.sub(r'/\*.*?\*/|//[^\n]*', '', (repo / native_path).read_text(), flags=re.S)
     methods = re.findall(r'@Test(?:\s*\([^)]*\))?\s+public\s+void\s+(\w+)\s*\(', source)
-    require(len(methods) == len(re.findall(r'@Test\b', source)) == len(set(methods)) == 175
+    require(len(methods) == len(re.findall(r'@Test\b', source)) == len(set(methods)) == 180
             and set(methods) == set(identity['baselineNativeMethods']) | ADDED_METHODS,
-            'All 169 previous native methods and six named additions must remain')
+            'All 174 previous native methods and six named additions must remain')
     return identity, archive, restored
 
 

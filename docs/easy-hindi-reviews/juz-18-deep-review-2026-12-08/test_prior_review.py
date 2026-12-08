@@ -22,6 +22,14 @@ SPEC = importlib.util.spec_from_file_location('para18_prior_review', HERE / 'pri
 P = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(P)
 
+EXPECTED_COMMANDS = (
+    'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/verify.py',
+    'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/test_review_gate.py',
+    'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py',
+    'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/verify.py',
+    'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/test_review_gate.py',
+)
+
 
 def payload(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()
@@ -44,6 +52,7 @@ class PriorReviewControls(unittest.TestCase):
         cls.identity, cls.archive, cls.restored = P.V.authenticate_publication(ROOT)
 
     def test_exact_live_publication_and_complete_reconstruction_pass(self):
+        self.assertEqual(P.COMMANDS, EXPECTED_COMMANDS)
         events = []
         authenticate = P.V.authenticate_publication
 
@@ -76,9 +85,9 @@ class PriorReviewControls(unittest.TestCase):
                 patch.object(P.subprocess, 'run', side_effect=child), \
                 contextlib.redirect_stdout(io.StringIO()):
             P.replay()
-        self.assertEqual(events, ['authenticate', *P.COMMANDS, 'authenticate'])
+        self.assertEqual(events, ['authenticate', *EXPECTED_COMMANDS, 'authenticate'])
 
-    def test_live_precision_or_production_changes_block_replay(self):
+    def test_live_inherited_reviews_or_production_changes_block_replay(self):
         protected = (
             'source-vault/easy-hindi/surah-018.json',
             'data/easy-hindi/018.json',
@@ -86,6 +95,14 @@ class PriorReviewControls(unittest.TestCase):
             P.PRECISION_DIRECTORY + '/literal-cases.json',
             P.PRECISION_DIRECTORY + '/scope.json',
             P.PRECISION_DIRECTORY + '/verify.py',
+            'source-vault/easy-hindi/surah-033.json',
+            'data/easy-hindi/033.json',
+            'app/src/main/assets/easy-hindi/033.json',
+            P.PARA22_DIRECTORY + '/literal-cases.json',
+            P.PARA22_DIRECTORY + '/reading-ledger.json',
+            P.PARA22_DIRECTORY + '/scope.json',
+            P.PARA22_DIRECTORY + '/verify.py',
+            P.PARA22_DIRECTORY + '/test_review_gate.py',
             'app/src/main/java/com/aaris/quran/ReadingAlignment.java',
             'app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java',
             'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java',
@@ -188,18 +205,27 @@ class PriorReviewControls(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()):
             with self.assertRaises(ValueError):
                 P.replay()
-            self.assertEqual(run.call_count, len(P.COMMANDS))
+            self.assertEqual(run.call_count, len(EXPECTED_COMMANDS))
 
     def test_child_failure_propagates_and_live_inputs_are_rechecked(self):
         authenticate = P.V.authenticate_publication
-        with patch.object(P.V, 'authenticate_publication', wraps=authenticate) as authenticated, \
-                patch.object(P, 'reconstruct'), \
-                patch.object(P.subprocess, 'run', side_effect=subprocess.CalledProcessError(1, 'precision-gate')) as child, \
-                contextlib.redirect_stdout(io.StringIO()):
-            with self.assertRaises(subprocess.CalledProcessError):
-                P.replay()
-            self.assertEqual(child.call_count, 1)
-            self.assertEqual(authenticated.call_count, 2)
+        for failing in (0, 3, 4):
+            with self.subTest(command=EXPECTED_COMMANDS[failing]):
+                calls = []
+
+                def run(command, **kwargs):
+                    calls.append(command)
+                    if len(calls) == failing + 1:
+                        raise subprocess.CalledProcessError(1, command)
+
+                with patch.object(P.V, 'authenticate_publication', wraps=authenticate) as authenticated, \
+                        patch.object(P, 'reconstruct'), \
+                        patch.object(P.subprocess, 'run', side_effect=run), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        P.replay()
+                    self.assertEqual(len(calls), failing + 1)
+                    self.assertEqual(authenticated.call_count, 2)
 
 
 if __name__ == '__main__':

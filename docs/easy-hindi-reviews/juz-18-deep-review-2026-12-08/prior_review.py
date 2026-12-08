@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Replay the unchanged Para 16 gates on authenticated accepted-main bytes.
+"""Replay unchanged Para 16 and Para 22 gates on authenticated accepted-main bytes.
 
 The live Para 18 publication is authenticated before and after this replay.
-Every unchanged Para 16 source, export, fixture, reading and gate remains bound
-to accepted main. The merged Android suite separately tests live production.
+Every unchanged Para 16 and Para 22 source, export, fixture, reading and gate
+remains bound to accepted main. The Android suite separately tests live production.
 This snapshot preserves historical evidence; it is not a native runtime test.
 """
 import hashlib
@@ -16,11 +16,14 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BASELINE = 'da72868e700a417f613155590fb3a2441bf17ccb'
-BASELINE_TREE = 'a98fd56451abbb45a51c2422be8c7f277a540e22'
+BASELINE = 'f977b4fb466a6efc5be9717185d7547c04df9a33'
+BASELINE_TREE = '9ebcaa90385df1f718b5f04c159de94ef07ea0d3'
 PRECISION_DIRECTORY = 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08'
-COMMANDS = tuple(PRECISION_DIRECTORY + '/' + name for name in
-                 ('verify.py', 'test_review_gate.py', 'historical_review.py'))
+PARA22_DIRECTORY = 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08'
+COMMANDS = (tuple(PRECISION_DIRECTORY + '/' + name for name in
+                  ('verify.py', 'test_review_gate.py', 'historical_review.py'))
+            + tuple(PARA22_DIRECTORY + '/' + name for name in
+                    ('verify.py', 'test_review_gate.py')))
 SPEC = importlib.util.spec_from_file_location('para18_live_publication', HERE / 'verify.py')
 V = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(V)
@@ -45,7 +48,7 @@ def reconstruct(repo, snapshot, identity, archive, restored):
     require(identity['baseCommit'] == BASELINE and identity['baseTree'] == BASELINE_TREE,
             'Replay requires the exact accepted-main commit and tree')
     entries = identity['files']
-    require(set(COMMANDS) <= set(entries), 'All three unchanged precision commands are required')
+    require(set(COMMANDS) <= set(entries), 'All five unchanged inherited review commands are required')
     require(set(restored) == set(archive['files']) and set(restored) <= set(entries),
             'Replay predecessor inventory differs from the authenticated archive')
     for relative, entry in entries.items():
@@ -83,7 +86,7 @@ def replay(repo=ROOT):
         # Historical success cannot conceal a concurrent live change, including
         # a change to the production renderer that is absent from this snapshot.
         V.authenticate_publication(repo)
-    print('PASS: all three unchanged Para16 precision gates replayed against exact accepted main; '
+    print('PASS: all five unchanged Para16/Para22 review commands replayed against exact accepted main; '
           'live publication authenticated before and after')
 
 

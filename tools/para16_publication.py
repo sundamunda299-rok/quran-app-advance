@@ -25,6 +25,11 @@ PARA13_ADDED_METHODS = {
     'paraThirteenWordReviewLiteralSelectionsAtBothWidths',
 }
 
+# All earlier method inventories remain intact; the new review adds these five
+# named checks, and the live Para 22 gate pins their complete source bytes.
+from para22_publication import ADDED_NATIVE_METHODS
+ADDED_METHODS = ADDED_METHODS | ADDED_NATIVE_METHODS
+
 TRANSITIONS = {
     '.github/workflows/verify-offline-content.yml': (
         '790c2f4f75d6c520f97edf317baa58366f00ffc957012c4cd7cf3873a7403cf0',
