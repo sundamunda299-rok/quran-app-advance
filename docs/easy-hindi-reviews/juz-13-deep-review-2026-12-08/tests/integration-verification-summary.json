@@ -1,0 +1,162 @@
+{
+  "scope": "Combined Para 13 and concurrent accepted Para 15 publication before final exact-head CI",
+  "parents": [
+    "30766ca4471fefc100c2faa9134a4fea65959f43",
+    "df9bf2f7464056d071d3d8cd7e30392a1a50b47b"
+  ],
+  "data": {
+    "commands": 22,
+    "passed": 22,
+    "inputFiles": 58,
+    "inputsUnchanged": true,
+    "unittestGroups": [
+      {
+        "log": "para12-adversarial.log",
+        "tests": 12
+      },
+      {
+        "log": "para13-adversarial.log",
+        "tests": 18
+      },
+      {
+        "log": "native-runner-tests.log",
+        "tests": 21
+      },
+      {
+        "log": "para13-concurrent-integration.log",
+        "tests": 15
+      },
+      {
+        "log": "para11-identity-tests.log",
+        "tests": 9
+      },
+      {
+        "log": "para2-identity-tests.log",
+        "tests": 9
+      },
+      {
+        "log": "para2-upstream-tests.log",
+        "tests": 11
+      },
+      {
+        "log": "content-host-core.log",
+        "tests": 7
+      },
+      {
+        "log": "para6-overlay-tests.log",
+        "tests": 26
+      },
+      {
+        "log": "hindi-validation-tests.log",
+        "tests": 91
+      }
+    ],
+    "unittestsPassed": 219
+  },
+  "native": {
+    "androidApi": 35,
+    "graphicsMode": "NATIVE",
+    "widthsPx": [
+      360,
+      510
+    ],
+    "counts": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "exactCoverage": true,
+    "inputsUnchanged": true,
+    "inputCount": 235,
+    "readerSha256": "ac78c2fc57747849f19e254ab0dad3571b42050f8cc4775edc84e11aa6d80da3",
+    "manifestAfter": {
+      "app/src/main/assets/easy-hindi/manifest.json": "323375a959b97bd8430e3f771245c31d8770ebad3a2fd7e80bd4632a3f4dea8a",
+      "data/easy-hindi/manifest.json": "323375a959b97bd8430e3f771245c31d8770ebad3a2fd7e80bd4632a3f4dea8a"
+    }
+  },
+  "packaging": {
+    "status": "passed",
+    "inputsUnchanged": true,
+    "artifacts": [
+      {
+        "file": "app/build/outputs/apk/debug/app-debug.apk",
+        "bytes": 102138791,
+        "sha256": "d1cf48481d5b31cb9c6d87d4041511ee21ba0440098eabc76dfb20e145f0ac61",
+        "hindiEdition": "1.3.50",
+        "packagedAssetsExactlyVerified": [
+          "easy-hindi/manifest.json",
+          "easy-hindi/012.json",
+          "easy-hindi/013.json",
+          "easy-hindi/014.json",
+          "easy-hindi/017.json",
+          "easy-hindi/018.json",
+          "content-manifest.json"
+        ]
+      },
+      {
+        "file": "app/build/outputs/apk/release/app-release-unsigned.apk",
+        "bytes": 81732418,
+        "sha256": "70edfce0e3f603272303f8dafce829cdab719d2322035579a305ff73a1b009dc",
+        "hindiEdition": "1.3.50",
+        "packagedAssetsExactlyVerified": [
+          "easy-hindi/manifest.json",
+          "easy-hindi/012.json",
+          "easy-hindi/013.json",
+          "easy-hindi/014.json",
+          "easy-hindi/017.json",
+          "easy-hindi/018.json",
+          "content-manifest.json"
+        ]
+      },
+      {
+        "file": "app/build/outputs/bundle/release/app-release.aab",
+        "bytes": 81739860,
+        "sha256": "aa611b37c91df5a0ea7c6965e629063de9bd4a278dc38a36851ef6dc75496b83",
+        "hindiEdition": "1.3.50",
+        "packagedAssetsExactlyVerified": [
+          "easy-hindi/manifest.json",
+          "easy-hindi/012.json",
+          "easy-hindi/013.json",
+          "easy-hindi/014.json",
+          "easy-hindi/017.json",
+          "easy-hindi/018.json",
+          "content-manifest.json"
+        ]
+      }
+    ],
+    "lint": [
+      {
+        "variant": "core",
+        "counts": {
+          "Error": 0,
+          "Fatal": 0,
+          "Warning": 0
+        }
+      },
+      {
+        "variant": "debug",
+        "counts": {
+          "Error": 0,
+          "Fatal": 0,
+          "Warning": 45
+        }
+      },
+      {
+        "variant": "release",
+        "counts": {
+          "Error": 0,
+          "Fatal": 0,
+          "Warning": 45
+        }
+      }
+    ]
+  },
+  "fullNativeCiRequired": {
+    "methods": 165,
+    "mustPassOnFinalHead": true,
+    "originalHeadResult": "pre-integration-ci.json"
+  },
+  "editorialContentUnchangedDuringIntegration": true,
+  "separateIntegrationAdversarialTests": 15
+}

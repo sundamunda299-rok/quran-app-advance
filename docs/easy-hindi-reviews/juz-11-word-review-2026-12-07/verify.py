@@ -87,10 +87,10 @@ def upstream_files(identity):
             'Original Para 13 follow-up receipt changed')
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    from para16_publication import ADDED_METHODS
-    require(len(methods) == len(set(methods)) == 161 + len(ADDED_METHODS)
-            and ADDED_METHODS.issubset(methods),
-            'Expected all prior methods and the four Para 16 native methods')
+    from para16_publication import ADDED_METHODS, PARA13_ADDED_METHODS
+    require(len(methods) == len(set(methods)) == 161 + len(PARA13_ADDED_METHODS) + len(ADDED_METHODS)
+            and (PARA13_ADDED_METHODS | ADDED_METHODS).issubset(methods),
+            'Expected all prior methods and exactly the Para 13 and Para 16 additions')
     require(len(receipt['nativeMethods']) == 156
             and set(receipt['nativeMethods']).issubset(methods), 'An upstream native method was dropped')
     preserved = {path: entry['afterSha256'] for path, entry in receipt['files'].items()}
@@ -251,9 +251,14 @@ def main():
     successor = importlib.util.module_from_spec(successor_spec)
     successor_spec.loader.exec_module(successor)
     retained_inputs = successor.verified_baseline_inputs(ROOT)
+    para13_path = HERE.parent / 'juz-13-deep-review-2026-12-08/retained_identity.py'
+    para13_spec = importlib.util.spec_from_file_location('para13_retained_identity', para13_path)
+    para13 = importlib.util.module_from_spec(para13_spec)
+    para13_spec.loader.exec_module(para13)
+    para13_inputs = para13.verified_baseline_inputs(ROOT)
 
     def historical_input(path):
-        return retained_inputs.get(path, (ROOT / path).read_bytes())
+        return retained_inputs.get(path, para13_inputs.get(path, (ROOT / path).read_bytes()))
 
     baseline = baseline_files()
     identity = json.loads((HERE / 'baseline-identity.json').read_text())
@@ -272,7 +277,7 @@ def main():
         if path in para5:
             require(para5[path]['before'] == expected, 'Prior Para 11 publication changed: ' + path)
             expected = para5[path]['after']
-        return expected if path in retained_inputs else successor.published_digest(path, expected)
+        return expected if path in retained_inputs or path in para13_inputs else successor.published_digest(path, expected)
 
     for path, expected in identity['unchangedFileSha256'].items():
         require(sha(historical_input(path)) == published(path, preserved_upstream.get(path, expected)),

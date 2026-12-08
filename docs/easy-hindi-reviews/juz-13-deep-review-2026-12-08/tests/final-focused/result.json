@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "scope": "Final focused local API35 verification; full165-method suite remains the CI gate",
+  "runner": "Robolectric4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "expectedMethods": [
+    "paraThirteenWordReviewLiteralSelectionsAtBothWidths",
+    "paraThirteenWordReviewIndependentReverseTargetsAtBothWidths",
+    "paraThirteenWordReviewIndividualMeaningsAndNotesAtBothWidths",
+    "paraThirteenOpeningWordsKeepTheirOwnIdentities",
+    "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+    "paraThirteenSeparatesNeighboursAndCaseMarkers",
+    "productionTapsForEveryJuzThirteenAndFourteenWord",
+    "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+    "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings"
+  ],
+  "expectedCount": 9,
+  "availableSuiteCount": 165,
+  "startedUtc": "2026-12-08T01:42:49.418973+00:00",
+  "command": [
+    "/workspace/scratch/ae3d25330b6a/tooling/apache-maven-3.9.9/bin/mvn",
+    "-B",
+    "--no-transfer-progress",
+    "-o",
+    "-s",
+    "/workspace/scratch/ae3d25330b6a/tooling/maven-settings.xml",
+    "-f",
+    "/workspace/scratch/c294d11d4b59/native-final-focused/pom.xml",
+    "-Dmaven.repo.local=/workspace/scratch/ae3d25330b6a/tooling/maven-repository",
+    "-Drobolectric.dependency.dir=/workspace/scratch/ae3d25330b6a/tooling",
+    "-Daaris.repo=/workspace/scratch/c294d11d4b59/quran-app-advance",
+    "-DargLine=-Xmx1536m",
+    "-DforkCount=1",
+    "-DreuseForks=false",
+    "-Dsurefire.rerunFailingTestsCount=0",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-Dtest=ReaderHitTest#paraThirteenWordReviewLiteralSelectionsAtBothWidths+paraThirteenWordReviewIndependentReverseTargetsAtBothWidths+paraThirteenWordReviewIndividualMeaningsAndNotesAtBothWidths+paraThirteenOpeningWordsKeepTheirOwnIdentities+juzThirteenAndFourteenSelectPreciseHindiPhrases+paraThirteenSeparatesNeighboursAndCaseMarkers+productionTapsForEveryJuzThirteenAndFourteenWord+juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords+reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+    "test"
+  ],
+  "status": "passed",
+  "inputCount": 235,
+  "mavenExit": 0,
+  "wallSeconds": 59.963,
+  "finishedUtc": "2026-12-08T01:43:49.381687+00:00",
+  "methods": [
+    {
+      "name": "paraThirteenSeparatesNeighboursAndCaseMarkers",
+      "outcome": "passed",
+      "seconds": 8.532
+    },
+    {
+      "name": "paraThirteenWordReviewLiteralSelectionsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 7.581
+    },
+    {
+      "name": "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+      "outcome": "passed",
+      "seconds": 0.433
+    },
+    {
+      "name": "paraThirteenWordReviewIndependentReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 6.19
+    },
+    {
+      "name": "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+      "outcome": "passed",
+      "seconds": 0.607
+    },
+    {
+      "name": "productionTapsForEveryJuzThirteenAndFourteenWord",
+      "outcome": "passed",
+      "seconds": 25.719
+    },
+    {
+      "name": "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+      "outcome": "passed",
+      "seconds": 0.234
+    },
+    {
+      "name": "paraThirteenOpeningWordsKeepTheirOwnIdentities",
+      "outcome": "passed",
+      "seconds": 0.144
+    },
+    {
+      "name": "paraThirteenWordReviewIndividualMeaningsAndNotesAtBothWidths",
+      "outcome": "passed",
+      "seconds": 3.198
+    }
+  ],
+  "counts": {
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "exactCoverage": true,
+  "inputsUnchanged": true
+}

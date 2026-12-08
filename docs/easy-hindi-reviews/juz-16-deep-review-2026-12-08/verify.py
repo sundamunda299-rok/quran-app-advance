@@ -18,9 +18,9 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
 
-BASELINE = 'df9bf2f7464056d071d3d8cd7e30392a1a50b47b'
-ARCHIVE_SHA256 = '734b88079cba9af5e145f0cb6700a304a700a8f131cc27f754aca2c5460a94d0'
-IDENTITY_SHA256 = '0705192266df80ed46e06b193a227cd29a673c446338cfd20cd7a968b9ee2041'
+BASELINE = '0fbb5720d13e34e6971e7b9830facc9f908377b1'
+ARCHIVE_SHA256 = '70fbbf671141c243a7a347755566983687ccf78ea36473a3f26b669e5d2e5bab'
+IDENTITY_SHA256 = '9641924dca1bc987d24e7fa2daad101cb16bcf02056e62ff2f86252efa0260d7'
 REFS = ([f'18:{n}' for n in range(75, 111)]
         + [f'19:{n}' for n in range(1, 99)]
         + [f'20:{n}' for n in range(1, 136)])
@@ -292,7 +292,7 @@ def main():
             require(sha((ROOT / path).read_bytes()) == expected, 'Preserved input changed: ' + path)
     methods = re.findall(r'@Test\s+public void (\w+)\(',
                          (ROOT / 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java').read_text())
-    require(len(methods) == len(set(methods)) == 165
+    require(len(methods) == len(set(methods)) == 169
             and set(methods) == set(identity['baselineNativeMethods']) | ADDED_METHODS,
             'Every previous native method plus exactly four new methods must remain')
     selected = {'source': {}, 'runtime': {}, 'expanded': {}}

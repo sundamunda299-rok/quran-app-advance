@@ -1,0 +1,101 @@
+{
+  "reviewer": "review_rad",
+  "reviewDate": "2026-12-08",
+  "reviewType": "independent static integration review",
+  "result": "no blocking defect found",
+  "blockingFindings": [],
+  "publicationContext": {
+    "commonBaseline": "23160b24a604aee734f07bf6cd612562a80125a8",
+    "firstPara13Head": "30766ca4471fefc100c2faa9134a4fea65959f43",
+    "firstPara13Tree": "d68de9370cbcdbdc2fe189587b62ae774da3a8af",
+    "concurrentUpstreamHead": "df9bf2f7464056d071d3d8cd7e30392a1a50b47b",
+    "concurrentUpstreamTree": "976569d0b5c69f5e86f296334c554d041c10afd9"
+  },
+  "checkedFiles": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/concurrent_upstream.py",
+      "sha256": "1c9d2c8b97c4e29f1da8178c03dd6eeac7bc7a7055f55fa5057d6ad10e55057b",
+      "reading": "Complete helper, including pinned archives, exact ancestry and path sets, predecessor validation, content boundaries and integration identities."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/test_concurrent_upstream.py",
+      "sha256": "5e28eae8f31dae06c2da5306d224485e9160b179cd947b724a1148e3ad5f70b0",
+      "reading": "Complete adversarial test source, including private fixture pins and tests that repin altered receipts to exercise structural checks independently."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/integration-publication.json",
+      "sha256": "8ef0ea13234b58ca1e039bb12353a05fc8500c200319cb4103e8ac856a3007f2",
+      "reading": "Complete ten-entry receipt, ancestry fields, predecessor hashes, seven upstream hashes and final hashes."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/retained_identity.py",
+      "sha256": "b675e0117b7307c9fd598d4aa8be30811e1fcd67c2cf3339654d69387adc321b",
+      "reading": "Complete adapter, including exact original publication checks and composition of the authenticated integration after-hashes without modifying the original receipt."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/verify.py",
+      "sha256": "5e4cad598f0585e81f1c1e3d672d6a99efc7f381f1724f112b1d9e6f372a03bf",
+      "reading": "Integration diff and affected identity/semantic call paths, following the earlier complete review of the original verifier."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py",
+      "sha256": "c3ee87683340ef8d925ce09291399b14fba85a5bc5739b9081776a0de4c1127f",
+      "reading": "Integration diff, adapter imports, historical identity flow, exact follow-up predecessor chain, and live source/export/runtime selections."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py",
+      "sha256": "c41efb3d373ca636b530ba6912d8d7b8117e328ed1741f2269ecc2b3a4b1e17e",
+      "reading": "Integration diff, retained-input composition, prior Para 5 predecessor chain, selected-row construction, semantic expectations and reading-identity flow."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/retained_identity.py",
+      "sha256": "0784480bf30347fe7e27558854a96c439f0e9d047b5de7bca7c2e29271d6cc5b",
+      "reading": "Complete adapter and imported Para 15 digest successor, including exact current-file validation and outside-Para-12 row preservation."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py",
+      "sha256": "5367a99d63407e4451431aa051be83130da59df86ec927ff0b9ed6e60ec12b97",
+      "reading": "Integration diff and complete main flow covering retained-versus-live hash expectations, live selected rows, semantic oracles, quotation cases and reading receipts."
+    },
+    {
+      "path": "tools/para15_publication.py",
+      "sha256": "836ecddc425228a197df15ba212922941aaeb301f8524ebbce6665a4b057c54b",
+      "reading": "Complete exact-path/exact-predecessor transition map and published_digest function."
+    }
+  ],
+  "findings": [
+    {
+      "area": "Original publication preservation",
+      "assessment": "The helper requires the original Para 13 transition hash and exact archived transition bytes. The retained adapter copies each transition entry before substituting an authenticated integration after-hash; it does not rewrite the original receipt or baseline archive."
+    },
+    {
+      "area": "Scope and predecessor rejection",
+      "assessment": "The helper requires exact archive path sets and ancestry fields, the common sibling predecessor for shared files, exactly ten integration paths and exact entry fields. Each integration predecessor must equal the original Para 13 publication hash or the frozen first-publication code hash; all seven shared entries also require the archived upstream hash. Unrelated paths or mismatched predecessors cannot be accepted merely by changing a receipt hash."
+    },
+    {
+      "area": "Content and boundary preservation",
+      "assessment": "The helper requires all nine Para 13 content files to retain their original after-hashes and exact reviewed row deltas. It requires the six Para 15 content files to match the archived upstream bytes and separately checks row order, runtime envelopes and Para 13/15 boundaries, including the boundaries within Surahs 12 and 18."
+    },
+    {
+      "area": "Historical adapter composition",
+      "assessment": "Para 2, Para 11 and Para 12 retain historical hash expectations when authenticated retained bytes are supplied. Only live inputs eligible for an exact Para 15 path/predecessor pair advance through published_digest. Existing Para 2 follow-up and Para 11 Para 5 predecessor checks remain active."
+    },
+    {
+      "area": "Current semantic content",
+      "assessment": "Para 2, Para 12 and Para 13 semantic selections read current source/runtime/export rows. Para 11 constructs its selected Hud 1-5 rows through retained input, but the Para 12 adapter independently requires every outside-Para-12 row to remain identical, proving those selected rows equal the current content. The integration does not substitute changed stale rows into a semantic acceptance check."
+    },
+    {
+      "area": "Adversarial coverage and inspected identities",
+      "assessment": "The reviewed test source covers altered ancestry, unrelated paths, predecessor mismatch, upstream mismatch, altered receipts/archives/modules/shared files/content, para boundaries, row order and runtime envelopes. The inspected helper, test, receipt and adapter/verifier hashes matched the current scope pins. Reading this test source is not a claim that its tests were executed in this review."
+    }
+  ],
+  "limitations": [
+    "This is a static code, receipt and identity review. No new test suite, native simulation, build or lint execution was performed as part of this review.",
+    "The previously completed 165-method CI result belongs to the original pre-integration head and tree. This report does not extend that execution result to the integrated publication.",
+    "Execution of the integrated gates and CI on the newly published commit remains separate evidence."
+  ],
+  "testExecutionsPerformedForThisReview": [],
+  "repositoryChangesByReviewer": [
+    "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/tests/integration-gate-review.json"
+  ]
+}

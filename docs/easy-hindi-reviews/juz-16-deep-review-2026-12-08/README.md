@@ -1,7 +1,8 @@
 # Para 16: Arabic/Hindi word, clause and reader review
 
-Review date: 8 December 2026. Easy Hindi edition: **1.3.50**.
-Baseline: `df9bf2f7464056d071d3d8cd7e30392a1a50b47b`.
+Review date: 8 December 2026. Easy Hindi edition: **1.3.51**.
+Publication baseline: `0fbb5720d13e34e6971e7b9830facc9f908377b1` (observed published main; tree matches the inspected Para 13 publication).
+Semantic reading began on `df9bf2f7464056d071d3d8cd7e30392a1a50b47b`.
 
 ## Scope and actual reading
 
@@ -98,7 +99,7 @@ navigation callback and rejects an incorrect local selection or highlight.
 
 Four additional native methods exercise reviewed literal highlights, reverse
 Hindi ownership, word meanings and opening identities. The suite retains every
-previous test method: **165 methods in 47 bounded batches**. Existing literal
+previous test method: **169 methods in 47 bounded batches**. Existing literal
 expectations for the corrected 20:128 mapping also distinguish “इस” from “में”.
 
 The independent expectations are:
@@ -115,9 +116,36 @@ literal expectations supply linguistic assertions independent of that model.
 Passing automated tests does not establish the correctness of every possible
 interpretation; the reading records supply the semantic review.
 
+## Concurrent Para 13 integration
+
+This isolated integration candidate combines the accepted Para 13 publication
+with Para 16. Its nine Para 13 source/export/runtime files remain byte-identical
+to PR 150; its nine Para 16 content files remain byte-identical to the first
+Para 16 head. The upstream Para 13 publication does not change Surahs 18, 19 or
+20 relative to the original Para 16 reading baseline. Therefore all final row
+hashes, reading ledgers, primary and independent correction receipts, and
+before/after journals retain their original evidence and remain unchanged.
+
+The Para 13 baseline archives, scope, readings and publication receipts also
+remain unchanged. Exact named successor hashes allow its historical verifier
+to recognize the later shared metadata, harness and Surah 18 publication. Its
+live Arabic/Hindi semantic, word-card, span, clause, quotation and shared-owner
+checks still read the current files. The separate Para 16 gate rejects any
+change before 18:75 and checks all 269 accepted rows. The combined identity
+snapshot covers 538 paths, including all retained Para 13 evidence.
+
+The current suite is the exact 165-method upstream set plus four Para 16
+methods. Calling the production runner's discovery and batching functions gives
+169 methods in 47 batches at the default batch size of eight. The saved
+`tests/integrated-final/native-plan.json` records this plan and explicitly does
+not claim execution. Earlier 165-method logs are historical results for their
+original inputs. New integration command receipts are stored separately under
+`tests/integrated-final`; final native/build CI must run on the published
+integration candidate.
+
 ## Preservation and repeatable verification
 
-`baseline.json.gz` contains the exact previous versions of the 16 explicitly
+`baseline.json.gz` contains the exact previous versions of the 20 explicitly
 changed publication inputs. `baseline-identity.json` pins that archive, the
 previous method set and the broader preserved inputs. `verify.py` pins the raw
 identity file itself, checks every row against the baseline, and rejects any
@@ -128,8 +156,8 @@ covered by preservation checks.
 `tools/para16_publication.py` records exact before/after transitions so earlier
 audit verifiers accept this successor publication while retaining their old
 evidence. It does not grant an unrestricted filename exception. Para 11/12's
-native-method checks retain the old method set and require exactly the four
-additional methods. The new gate also rejects stale reading hashes, self-review
+native-method checks retain the old 161-method set, the four Para 13 additions
+and exactly the four Para 16 additions. The new gate also rejects stale reading hashes, self-review
 claimed as independent, wrong span ownership, changed continuation targets and
 broken speech boundaries. Its 20 control tests exercise these rejection paths.
 
@@ -140,7 +168,7 @@ environment limitation, not an Android pass. Java syntax inspection is likewise
 not a substitute for native execution.
 
 The authoritative Android execution is the **Verify offline content** workflow
-on the final PR commit. Its `reader-taps` job executes all 165 native methods and
+on the final PR commit. Its `reader-taps` job executes all 169 native methods and
 uploads per-batch receipts, Surefire XML, logs and input hashes. Its `verify` job
 rebuilds and checks all offline evidence with networking disabled, then runs
 debug/release APK packaging, core/debug/release lint and release AAB packaging.
@@ -159,7 +187,7 @@ python3 docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/test_review_gate.p
 python3 docs/easy-hindi-reviews/native-reader/test_run_all.py
 ```
 
-The workflow also reruns the retained Para 1/2/3/6/7/11/12 audit gates and their
+The workflow also reruns the retained Para 1/2/3/6/7/11/12/13 audit gates and their
 control suites, the complete content/core checks, Hadith data/runtime checks and
 the full native reader suite. Source, readable export and compact app assets are
 regenerated together; `scope.json` and `reading-ledger.json` bind the final
