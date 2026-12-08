@@ -1,0 +1,11 @@
+# Accepted Para29 integration and preserved Para23 publication
+
+Accepted main advanced to `6a36f6e8c7b39085a868179df40db60900ca5509` while the Para23 branch `e2ca740de78f86c55be8c213694cfc7e5fe659bb` was being verified. The combined Hindi edition is **1.3.61**. All 357 reviewed Para23 rows remain identical to that branch; every source/runtime/export row outside Para23 comes unchanged from accepted main. The 31 accepted Para29 review files and its three shared legacy fixtures are preserved verbatim. This integration claims no new semantic reading of Para29.
+
+The renderer retains the accepted note-merging behavior and includes the Para23 group-note clause explanation. All 180 existing native method bodies remain exact Para23-parent bodies, and the five additional Para29 bodies remain exact accepted-main bodies. The new current suite therefore contains 185 uniquely enabled methods, all still exercised at both required widths on API 35.
+
+`tools/para23_29_integration.py` authenticates both complete published Git trees, including file modes, all original records, helpers, transition maps and archives. Only explicitly pinned SHA256/Git-blob parent pairs advance to the combined bytes. Two immutable archives restore only each parent's overwritten paths, and every restored byte must match that parent's pinned Git object. No earlier receipt, original publication table, or historical command is rewritten.
+
+`retained_para29.py` first checks the combined publication and live inherited Para18/22 oracles. It then reconstructs the exact Para23 parent for its original four publication commands, including its unchanged Para18 replay, and the exact accepted Para29 parent for all ten Para16/18/22/29 publication commands. Those commands retain all nested historical gates and their controls. The live publication is authenticated again after the children complete, including when a child fails. The fifteen older review commands, 108 Hindi tests, core/corpus/Hadith checks, Android packaging/lint and complete 185 native suite remain current-tree checks.
+
+Earlier 180-method results apply only to their exact historical inputs. The final combined 185 native run and current GitHub workflow must pass before merge; final receipts and test-tree identity are reported in PR #161.
