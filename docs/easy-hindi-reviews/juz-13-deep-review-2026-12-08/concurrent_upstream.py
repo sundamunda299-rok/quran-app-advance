@@ -8,6 +8,9 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
+from para16_publication import published_digest
 
 
 DIRECTORY = Path('docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08')
@@ -133,7 +136,8 @@ def verified_publication(repo):
     require(original['baseCommit'] == BASELINE
             and original['baselineArchiveSha256'] == BASELINE_ARCHIVE_SHA256
             and set(original['files']) == set(ORIGINAL_FILES), 'Exact original transition ancestry and paths')
-    require((repo / UPSTREAM_MODULE).read_bytes() == upstream['files'][UPSTREAM_MODULE].encode(),
+    require(sha((repo / UPSTREAM_MODULE).read_bytes()) == published_digest(
+        UPSTREAM_MODULE, sha(upstream['files'][UPSTREAM_MODULE].encode())),
             'Immutable upstream publication module')
 
     for path, entry in original['files'].items():
@@ -144,7 +148,7 @@ def verified_publication(repo):
             require(sha(current) == entry['afterSha256'], 'Exact original Para 13 content: ' + path)
             validate_content(path, before, current, 13, entry['changedRefs'])
         elif path == BUILDER:
-            require(sha((repo / path).read_bytes()) == entry['afterSha256'], 'Original builder identity')
+            require(sha((repo / path).read_bytes()) == published_digest(path, entry['afterSha256']), 'Original builder identity')
         if path in SHARED_FILES:
             require(upstream['beforeFiles'][path].encode() == before,
                     'Common sibling predecessor: ' + path)
@@ -152,7 +156,7 @@ def verified_publication(repo):
     content = {}
     for path in PARA15_CONTENT:
         before, after = (upstream[key][path].encode() for key in ('beforeFiles', 'files'))
-        require((repo / path).read_bytes() == after, 'Exact upstream content: ' + path)
+        require(sha((repo / path).read_bytes()) == published_digest(path, sha(after)), 'Exact upstream content: ' + path)
         validate_content(path, before, after, 15)
         content[path] = {'beforeSha256': sha(before), 'afterSha256': sha(after)}
 
@@ -175,6 +179,6 @@ def verified_publication(repo):
         if path in SHARED_FILES:
             require(entry['upstreamSha256'] == sha(upstream['files'][path].encode()),
                     'Exact integration upstream identity: ' + path)
-        require(entry['afterSha256'] == sha((repo / path).read_bytes()),
+        require(published_digest(path, entry['afterSha256']) == sha((repo / path).read_bytes()),
                 'Exact merged publication identity: ' + path)
     return {'content': content, 'integration': integration['files']}

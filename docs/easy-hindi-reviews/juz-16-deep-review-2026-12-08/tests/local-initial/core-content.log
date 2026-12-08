@@ -1,0 +1,12 @@
+PASS: isolated word clips and optional whole-ayah audio have separate boundaries; base content stays offline; audio/staging binaries stay out of the APK
+Traceback (most recent call last):
+  File "/workspace/scratch/da9ba1039e8e/quran/tools/check.py", line 794, in <module>
+    main()
+  File "/workspace/scratch/da9ba1039e8e/quran/tools/check.py", line 93, in main
+    easy_hindi = check_runtime_pack(ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/da9ba1039e8e/quran/tools/validate_easy_hindi.py", line 273, in check_runtime_pack
+    require(hashlib.sha256(authored.read_bytes()).hexdigest()==entry.get('sourceSha256'),
+  File "/workspace/scratch/da9ba1039e8e/quran/tools/validate_easy_hindi.py", line 43, in require
+    raise InvalidContent(f'{where}: {message}')
+validate_easy_hindi.InvalidContent: 18: runtime pack is stale relative to authored text
