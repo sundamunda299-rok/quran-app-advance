@@ -279,7 +279,7 @@ def main():
     require(assets == load_json(ROOT / 'data/easy-hindi/manifest.json'), 'Manifests differ')
     review = assets['paraTwentyEightWordReview']
     require((review['edition'], review['firstRef'], review['lastRef'], review['ayahCount'],
-             review['wordCount'], review['openingWordCount']) == ('1.3.65', '58:1', '66:12', 137, 2618, 36),
+             review['wordCount'], review['openingWordCount']) == ('1.3.66', '58:1', '66:12', 137, 2618, 36),
             'Expected Para 28 publication metadata')
     print(json.dumps(report, ensure_ascii=False, indent=2))
     print('PASS: live Para 28 publication, all word coordinates and independent expectations')

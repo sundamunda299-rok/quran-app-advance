@@ -1,7 +1,8 @@
 # Para 28: independent Arabic–Hindi word review
 
-Edition **1.3.65**, reviewed on **2026-12-08**, starting from accepted main
-`34142914ab2f95f38af8b7becf1dd761d3ae3e87`.
+Edition **1.3.66**, reviewed on **2026-12-08**, starting from accepted main
+`34142914ab2f95f38af8b7becf1dd761d3ae3e87` and integrated with the accepted Para 27
+review at `b15599933db3cbecf4119ad4fbb7fb2b535c7391`.
 
 This is a fresh review of **58:1–66:12: all 137 ayahs, 2,618 Arabic body words
 and 36 opening-word positions**. The earlier Para 27–28 review in PR #115 was
@@ -101,10 +102,11 @@ every other inherited reference/word identity and every case position remains.
 
 ## Native API 35 tests
 
-The complete harness contains **200 methods** in **52 bounded batches**. All
-194 existing `@Test` method bodies are preserved byte-for-byte; six Para 28
-methods were added. The existing complete Para 27–28 traversal is strengthened
-through scoped helpers to check:
+The complete harness contains **204 methods** in **53 bounded batches**. The
+198 accepted `@Test` method bodies include four Para 27 methods added by the
+concurrent Para 27 review. All 198 bodies are preserved, and this review adds
+six Para 28 methods. The complete Para 27–28 traversal now checks both sets of
+precise selections through its shared helpers:
 
 - Every Para 28 Arabic word at 360/510 px, from clear and different-word
   selections, with singleton Arabic underlines and exact Hindi contributions.
@@ -140,17 +142,16 @@ Focused negative controls include a coherent custom-context divergence that the
 old generic compiler-consistency checks could miss. Current content had no such
 divergence; the stronger comparison closes that future regression gap.
 
-All accepted Para 24 semantic regressions continue to run on the **live** tree.
-The old publication gates pin a complete historical checkout, so their unchanged
-builder and all five original gates are replayed on the authenticated accepted
-Git tree `dbc0cbda316712e82eaa99a47599ab878c47e3e7`. Historical replay is explicitly
-reported as history, never as a successful test of edited content.
+The Para 24 and 27 semantic regressions run on the current checkout. CI also
+replays the earlier publication checks on the accepted Para 27 Git tree
+`79ab0aea5a385ac7df37f42150f282e5b95e488c`. Its historical workflow validates
+the earlier Para 24 snapshot.
 
-The Para 28 scope check (`preserve_main.py --check-only`) authenticates all
-**2,560 accepted files**, verifies the candidate against its reviewed paths and
-checks earlier audit metadata, native test bodies and inherited fixture coverage.
-CI replays the Para 24 publication checks on the historical tree. The live Para 28
-regressions validate the current data and the retained Para 28 publication record.
+The Para 28 scope check (`preserve_main.py --check-only`) authenticated all
+**2,560 accepted files** against the original Para 28 candidate. The integration
+keeps the reviewed Para 27 and 28 data and fixtures while preserving both audit
+records. The live Para 28 regressions validate the current data and its
+publication record.
 
 ## Validation and merge gate
 
@@ -161,7 +162,7 @@ used ordinary JDK mode; it is not an Android packaging result.
 
 Before merge, the exact PR revision must pass both GitHub Actions jobs:
 
-1. All 200 API 35 native reader methods at their required widths/layouts.
+1. All 204 API 35 native reader methods at their required widths/layouts.
 2. Live/historical review gates, all Hindi/core/Hadith checks, offline content
    verification, Debug APK, Release APK, Release AAB, and core/debug/release Lint.
 

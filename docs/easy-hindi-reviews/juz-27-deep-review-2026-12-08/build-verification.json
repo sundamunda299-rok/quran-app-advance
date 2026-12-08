@@ -1,0 +1,229 @@
+{
+  "startedUtc": "2026-12-08T11:02:13.002870+00:00",
+  "status": "passed",
+  "baselineCommit": "34142914ab2f95f38af8b7becf1dd761d3ae3e87",
+  "toolchain": {
+    "java": "17.0.21.1+2",
+    "gradle": "8.11.1",
+    "compileSdk": 35,
+    "targetSdk": 35
+  },
+  "maximumGradleWorkers": 1,
+  "maximumGradleHeapMb": 2048,
+  "prerequisites": "Gradle preBuild depends on offline contract, content pack, vendored Hadith source, Hadith pack, and bundled-audio rejection.",
+  "phases": [
+    {
+      "name": "assemble-debug",
+      "tasks": [
+        ":app:assembleDebug"
+      ],
+      "startedUtc": "2026-12-08T11:02:13.004907+00:00",
+      "log": "build-assemble-debug.log.gz",
+      "exitCode": 0,
+      "elapsedSeconds": 155.132,
+      "finishedUtc": "2026-12-08T11:04:48.136953+00:00",
+      "logSha256": "42f07d478b3362d919951101e9e03bbc4efa019885a575cd99249fe49c62735f",
+      "rawLogSha256": "9fe1c02f16186feffbf680c75f96a8b945a939ae1972a30bd02d3bd4a1cb8f9b",
+      "logEncoding": "gzip; decompress to recover exact original console bytes"
+    },
+    {
+      "name": "assemble-release",
+      "tasks": [
+        ":app:assembleRelease"
+      ],
+      "startedUtc": "2026-12-08T11:04:48.138103+00:00",
+      "log": "build-assemble-release.log.gz",
+      "exitCode": 0,
+      "elapsedSeconds": 83.306,
+      "finishedUtc": "2026-12-08T11:06:11.444842+00:00",
+      "logSha256": "d7c46f5b4554b1476fcd3e6b9052991a6937c3cd04ff1f9c1ce2b605968b4470",
+      "rawLogSha256": "892fdb5240bf8715609316276e7bfdc458759e2d30f4c53a728f929fb635c515",
+      "logEncoding": "gzip; decompress to recover exact original console bytes"
+    },
+    {
+      "name": "lint",
+      "tasks": [
+        ":core:lint",
+        ":app:lintDebug",
+        ":app:lintRelease"
+      ],
+      "startedUtc": "2026-12-08T11:06:11.450886+00:00",
+      "log": "build-lint.log.gz",
+      "exitCode": 0,
+      "elapsedSeconds": 74.381,
+      "finishedUtc": "2026-12-08T11:07:25.836995+00:00",
+      "logSha256": "b96b120d3a900e7fff6a0da29435ba726ee117a9782771e8618110b77aaf11f6",
+      "rawLogSha256": "121d7d0469e783697bea106392be07b6fd80541c112cf14c90a97a1628886a9d",
+      "logEncoding": "gzip; decompress to recover exact original console bytes"
+    },
+    {
+      "name": "bundle-release",
+      "tasks": [
+        ":app:bundleRelease"
+      ],
+      "startedUtc": "2026-12-08T11:07:25.845802+00:00",
+      "log": "build-bundle-release.log.gz",
+      "exitCode": 0,
+      "elapsedSeconds": 84.208,
+      "finishedUtc": "2026-12-08T11:08:50.054959+00:00",
+      "logSha256": "95cf5d61288add1fbc4bacef795b1872050cfecc065393b67c365fbd0e4c1671",
+      "rawLogSha256": "0d42920e658742a7a09236f763507ea6d70231fd9e3938d17cd5277d4fc9448f",
+      "logEncoding": "gzip; decompress to recover exact original console bytes"
+    }
+  ],
+  "sourceHashesBefore": {
+    "source-vault/easy-hindi/surah-051.json": "991d029055e9c582d48cca5e8be481f7ddf5f2b35e1426f197c0e99d597b1a89",
+    "source-vault/easy-hindi/surah-052.json": "ee0383d52f5285cff27ca6f398e92ee7d94d557247132bc86e5f096c0fae3eab",
+    "source-vault/easy-hindi/surah-053.json": "368868467ad7ac47a9ef065c8e9e7a77f90964417d5a39931a00f19c0f13c6b5",
+    "source-vault/easy-hindi/surah-054.json": "4906916ad3a7ec87cac83be64e185d4cc5568b8725fa25c30dcb6a0c0e2142b9",
+    "source-vault/easy-hindi/surah-055.json": "ae4af7b3c5a89ec1c80aa94d8bbd826922874054b92068f13d76255358d7c2c4",
+    "source-vault/easy-hindi/surah-056.json": "f0477a9ff0e5d3e4633cb6d841718a18c021ef063aac96669dd4e023ed3b9c31",
+    "source-vault/easy-hindi/surah-057.json": "bad0f312d8adc3bf2e607491d713373b0155d1327ce115e127a263e2bf416ba6"
+  },
+  "sourceHashesAfter": {
+    "source-vault/easy-hindi/surah-051.json": "991d029055e9c582d48cca5e8be481f7ddf5f2b35e1426f197c0e99d597b1a89",
+    "source-vault/easy-hindi/surah-052.json": "ee0383d52f5285cff27ca6f398e92ee7d94d557247132bc86e5f096c0fae3eab",
+    "source-vault/easy-hindi/surah-053.json": "368868467ad7ac47a9ef065c8e9e7a77f90964417d5a39931a00f19c0f13c6b5",
+    "source-vault/easy-hindi/surah-054.json": "4906916ad3a7ec87cac83be64e185d4cc5568b8725fa25c30dcb6a0c0e2142b9",
+    "source-vault/easy-hindi/surah-055.json": "ae4af7b3c5a89ec1c80aa94d8bbd826922874054b92068f13d76255358d7c2c4",
+    "source-vault/easy-hindi/surah-056.json": "f0477a9ff0e5d3e4633cb6d841718a18c021ef063aac96669dd4e023ed3b9c31",
+    "source-vault/easy-hindi/surah-057.json": "bad0f312d8adc3bf2e607491d713373b0155d1327ce115e127a263e2bf416ba6"
+  },
+  "sourceInputsUnchanged": true,
+  "artifacts": [
+    {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 102245966,
+      "sha256": "e19e0226b23f525b7c9103567fedf6b5d648bf815c1e07526715b7bd910603b5",
+      "jarSignatureEntries": []
+    },
+    {
+      "path": "app/build/outputs/apk/release/app-release-unsigned.apk",
+      "bytes": 81805170,
+      "sha256": "bfff5a2a87d64c7f6779ddfca09f5a4cdfa6f703fa9d860e9b520c5fe3c1c105",
+      "jarSignatureEntries": [],
+      "releaseSigningConfigured": false
+    },
+    {
+      "path": "app/build/outputs/bundle/release/app-release.aab",
+      "bytes": 81812615,
+      "sha256": "722c40deb9307ded10a52d9ea68ee91a591e978601d042a64381494af47b4c92",
+      "jarSignatureEntries": [],
+      "releaseSigningConfigured": false
+    }
+  ],
+  "lintReports": [
+    {
+      "path": "core/build/reports/lint-results.txt",
+      "sha256": "a69ecb171bea9d40de22744c85220b4a4ea12f5a25ce7976d67f2c88c9195334"
+    },
+    {
+      "path": "app/build/reports/lint-results-debug.txt",
+      "sha256": "246f53e40089d5265465f4adfa823eb9a6016afada22799e4fff5bd8b0054c33"
+    },
+    {
+      "path": "app/build/reports/lint-results-release.txt",
+      "sha256": "246f53e40089d5265465f4adfa823eb9a6016afada22799e4fff5bd8b0054c33"
+    }
+  ],
+  "finishedUtc": "2026-12-08T11:08:51.351252+00:00",
+  "lintSummary": [
+    {
+      "path": "app/build/reports/lint-results-debug.xml",
+      "sha256": "6f3fa4655f3495725d5a10920045def8b55a6db083cc9a9b94aa17fbd1ee1d9c",
+      "errors": 0,
+      "warnings": 45,
+      "byId": {
+        "InlinedApi": 1,
+        "DataExtractionRules": 1,
+        "DrawAllocation": 38,
+        "UsableSpace": 2,
+        "ViewConstructor": 3
+      }
+    },
+    {
+      "path": "app/build/reports/lint-results-release.xml",
+      "sha256": "6f3fa4655f3495725d5a10920045def8b55a6db083cc9a9b94aa17fbd1ee1d9c",
+      "errors": 0,
+      "warnings": 45,
+      "byId": {
+        "InlinedApi": 1,
+        "DataExtractionRules": 1,
+        "DrawAllocation": 38,
+        "UsableSpace": 2,
+        "ViewConstructor": 3
+      }
+    },
+    {
+      "path": "core/build/reports/lint-results.xml",
+      "sha256": "e0084deba797ee4aeb11b4c5e4b8b4eb15516734b3f48648edb36fd23de6938e",
+      "errors": 0,
+      "warnings": 0,
+      "byId": {}
+    }
+  ],
+  "warningSourceBaselineComparison": [
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "baselineSha256": "3dab946f23afd2f9bd1574461a05456cf76f19d58557b0add26639cf8f2df3ad",
+      "finalSha256": "3dab946f23afd2f9bd1574461a05456cf76f19d58557b0add26639cf8f2df3ad",
+      "byteIdentical": true
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/AppearanceStudio.java",
+      "baselineSha256": "6ecbbc54f65616e8336c8f1d3860b2c306a8e831b7056ba9526393d99d929486",
+      "finalSha256": "6ecbbc54f65616e8336c8f1d3860b2c306a8e831b7056ba9526393d99d929486",
+      "byteIdentical": true
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/ArabicText.java",
+      "baselineSha256": "265388a2763c6585e1fba09918a8fd8496ed94096e5c008722e9ccde34ed01e5",
+      "finalSha256": "265388a2763c6585e1fba09918a8fd8496ed94096e5c008722e9ccde34ed01e5",
+      "byteIdentical": true
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/Glass.java",
+      "baselineSha256": "2dad91cf6d110aa068495733f3244c4d434a7a4f8591a986dc15803cd9e11177",
+      "finalSha256": "2dad91cf6d110aa068495733f3244c4d434a7a4f8591a986dc15803cd9e11177",
+      "byteIdentical": true
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/HadithStore.java",
+      "baselineSha256": "32edbbdac7a6cdca3bab885250f45e1da350d63bf1e60c5eb77fae4be103f4a1",
+      "finalSha256": "32edbbdac7a6cdca3bab885250f45e1da350d63bf1e60c5eb77fae4be103f4a1",
+      "byteIdentical": true
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+      "baselineSha256": "6d00f0797d5f6c39e89997f0a7061f06663fd83daff15c5b715bdb22660d4aef",
+      "finalSha256": "6d00f0797d5f6c39e89997f0a7061f06663fd83daff15c5b715bdb22660d4aef",
+      "byteIdentical": true
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/QuranAudioDownloadManager.java",
+      "baselineSha256": "49d29955ecd9c8c2082b80a731002db5de3d298a3f8c97c7cde827b677d9f0f0",
+      "finalSha256": "49d29955ecd9c8c2082b80a731002db5de3d298a3f8c97c7cde827b677d9f0f0",
+      "byteIdentical": true
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/QuranText.java",
+      "baselineSha256": "5d0ea6b8cc091636d61a18c5c9450ee8c9a1cf304a18cc00865da961f2df78fb",
+      "finalSha256": "5d0ea6b8cc091636d61a18c5c9450ee8c9a1cf304a18cc00865da961f2df78fb",
+      "byteIdentical": true
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/RecitationDownloads.java",
+      "baselineSha256": "8950ba7e57d1079510ba66663d541e0073185ce9c9ce32bd3dd60bdcbac2524c",
+      "finalSha256": "8950ba7e57d1079510ba66663d541e0073185ce9c9ce32bd3dd60bdcbac2524c",
+      "byteIdentical": true
+    }
+  ],
+  "warningsDisposition": "Existing warnings remain visible, without suppression. All nine source files named by app warnings are byte-identical to baseline; each app variant reports 45 warnings and zero errors, and core lint reports no issues.",
+  "totalPhaseSeconds": 397.027,
+  "javaVersionOutput": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+  "sdkPlatformSourceProperties": "Pkg.Desc=Android SDK Platform 15\nPkg.UserSrc=false\nPlatform.Version=15\nPlatform.CodeName=\nPkg.Revision=2\nAndroidVersion.ApiLevel=35\nAndroidVersion.ExtensionLevel=13\nAndroidVersion.IsBaseSdk=true\nLayoutlib.Api=15\nLayoutlib.Revision=1\nPlatform.MinToolsRev=22\n",
+  "sdkBuildTools": [
+    "35.0.0"
+  ],
+  "artifactSigningNote": "Debug APK uses the generated debug signing identity. Release APK is app-release-unsigned.apk; release AAB has no JAR signature entries. These are build-verification artifacts, not a signed publication."
+}

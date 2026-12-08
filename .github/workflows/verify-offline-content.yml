@@ -42,6 +42,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
+      - 'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-17-20-literal-cases.json'
       - 'app/src/main/assets/fatiha-hindi.json'
@@ -95,6 +96,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
+      - 'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-17-20-literal-cases.json'
       - 'app/src/main/assets/fatiha-hindi.json'
@@ -240,13 +242,13 @@ jobs:
               (target / artifact['file']).write_bytes(data)
           print('Verified all pinned host search test dependencies')
           PY
-      - name: Prepare the exact accepted Para 24 snapshot
+      - name: Prepare the accepted Para 27 snapshot
         run: |
           set -euo pipefail
-          accepted=34142914ab2f95f38af8b7becf1dd761d3ae3e87
-          git fetch --no-tags --depth=1 origin "$accepted"
-          test "$(git rev-parse "$accepted^{tree}")" = dbc0cbda316712e82eaa99a47599ab878c47e3e7
-          snapshot="$RUNNER_TEMP/accepted-para24"
+          accepted=b15599933db3cbecf4119ad4fbb7fb2b535c7391
+          git fetch --no-tags --depth=2 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 79ab0aea5a385ac7df37f42150f282e5b95e488c
+          snapshot="$RUNNER_TEMP/accepted-para27"
           mkdir -p "$snapshot"
           git archive "$accepted" | tar -x -C "$snapshot"
       - name: Rebuild and verify all evidence with networking disabled
@@ -264,12 +266,20 @@ jobs:
           python3 tools/build_easy_hindi.py
           python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_review_gate.py
+          python3 docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/verify.py --current
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_preserve_main.py
-          # Replay the historical publication checks against their accepted tree.
-          python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/preserve_main.py \
-            --snapshot "$RUNNER_TEMP/accepted-para24" --history-only
+          # The publication and historical review checks use the accepted Para 27 tree.
+          (
+            cd "$RUNNER_TEMP/accepted-para27"
+            python3 -B tools/build_easy_hindi.py
+            python3 -B docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/verify.py
+            python3 -B docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/test_review_gate.py
+            python3 -B docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/publication.py
+            python3 -B docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/test_publication.py
+            python3 -B docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/prior_review.py
+          )
           # SQLite serialization varies by host; core checks authenticate the
           # current generated pack and manifest together after this rebuild.
           python3 tools/build_content.py
