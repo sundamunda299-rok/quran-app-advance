@@ -19,10 +19,10 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from validate_easy_hindi import canonical_words, check_runtime_pack
 from para18_publication import ADDED_METHODS, TRANSITIONS
 
-BASELINE = '452e5d322be2a7f0f904bad8ca4215003c4c2fe7'
-BASELINE_TREE = 'b75fa08d76498b8b634b273f6092e494940ad827'
-ARCHIVE_SHA256 = '23ab11eb7bd9033438cb1b8f832d6d7ea3ba4662d83352b2347cc2c81521b2e0'
-IDENTITY_SHA256 = '3b7033e28855de2cade0747f073e06d7936fb567ec307732a30c20d7655dc007'
+BASELINE = 'da72868e700a417f613155590fb3a2441bf17ccb'
+BASELINE_TREE = 'a98fd56451abbb45a51c2422be8c7f277a540e22'
+ARCHIVE_SHA256 = '6c9a6bd53e8cfa96e4dcefd708cb69599539f28347facf9c21c58e3635032895'
+IDENTITY_SHA256 = 'ca24c122d094a75a19bb61485b2e4f856218d45a4373147f5e29dc0a0788afc3'
 REFS = ([f'23:{n}' for n in range(1, 119)]
         + [f'24:{n}' for n in range(1, 65)]
         + [f'25:{n}' for n in range(1, 21)])
@@ -357,7 +357,11 @@ def authenticate_publication(repo=ROOT):
             ('baseline-3dd322.json.gz',
              '9194ff82884d9939818868ac21c622965308419a5d8a69db90ec11a4a25b40b2'),
             ('baseline-3dd322-identity.json',
-             'a32f0569751e61fbf7726e2571c5487f13e26bdee8b8252f787591f5bda304a2')):
+             'a32f0569751e61fbf7726e2571c5487f13e26bdee8b8252f787591f5bda304a2'),
+            ('baseline-452e5d3.json.gz',
+             '23ab11eb7bd9033438cb1b8f832d6d7ea3ba4662d83352b2347cc2c81521b2e0'),
+            ('baseline-452e5d3-identity.json',
+             '3b7033e28855de2cade0747f073e06d7936fb567ec307732a30c20d7655dc007')):
         require(sha((directory / name).read_bytes()) == expected,
                 'Retained earlier publication evidence changed: ' + name)
     raw = (directory / 'baseline.json.gz').read_bytes()

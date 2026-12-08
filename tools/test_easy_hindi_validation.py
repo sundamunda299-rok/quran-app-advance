@@ -300,7 +300,8 @@ class AlignmentReleaseGate(unittest.TestCase):
     def test_focused_juz_seventeen_to_twenty_link_all_spoken_word_meanings(self):
         # Para18 repeats an actual previous-ayah verb. Para20's three supplied
         # verbs have no separate Arabic token and must remain neutral. These
-        # distinct grammatical cases have separate, exact closed inventories.
+        # distinct grammatical cases and Para19's five continuations each have
+        # separate, exact closed inventories.
         expected_continuations = [('23:20', 'हमने बनाया ', 'Q:23:19:W:1')]
         actual_continuations = []
         implied = {
@@ -309,27 +310,39 @@ class AlignmentReleaseGate(unittest.TestCase):
             ('29:39', 'तबाह किया।'),
         }
         observed = []
+        continuations = []
         for juz, ref, row in self.focused_juz_rows():
             for clause in row['clauses']:
                 for owner, fragment, *extra in clause['hindi']:
-                    if any(ch.isalpha() or ch.isdigit() for ch in fragment):
+                    if any(unicodedata.category(ch)[0] in 'LMN' for ch in fragment):
                         with self.subTest(juz=juz, ref=ref, fragment=fragment):
                             if owner == 0 and extra:
                                 self.assertEqual(len(extra), 1)
-                                target = (ref, fragment, extra[0])
-                                self.assertIn(target, expected_continuations)
-                                actual_continuations.append(target)
+                                if juz == 18:
+                                    target = (ref, fragment, extra[0])
+                                    self.assertIn(target, expected_continuations)
+                                    actual_continuations.append(target)
+                                else:
+                                    self.assertEqual(juz, 19)
+                                    continuations.append((ref, fragment.strip(), extra[0]))
                             elif owner == 0:
                                 self.assertIn((ref, fragment.strip()), implied)
                                 self.assertIn('अलग अरबी शब्द', clause['note'])
                                 observed.append((ref, fragment.strip()))
                             else:
                                 self.assertGreater(owner, 0)
-                if juz == 20:
+                if juz in (19, 20):
                     for first, last, *_ in clause['links']:
                         self.assertEqual(first, last, f'{ref} must link one Arabic word at a time')
         self.assertCountEqual(actual_continuations, expected_continuations)
         self.assertCountEqual(observed, implied)
+        self.assertCountEqual(continuations, [
+            ('26:30', 'मुझे क़ैद करोगे', 'Q:26:29:W:6'),
+            ('26:58', 'से', 'Q:26:57:W:2'),
+            ('26:134', 'से', 'Q:26:133:W:2'),
+            ('26:148', 'में,', 'Q:26:147:W:1'),
+            ('26:219', 'देखता है।', 'Q:26:218:W:2'),
+        ])
 
     def test_para_twenty_dialogue_and_dependent_clauses_continue_across_ayahs(self):
         rows = {ref: row for juz, ref, row in self.focused_juz_rows() if juz == 20}
