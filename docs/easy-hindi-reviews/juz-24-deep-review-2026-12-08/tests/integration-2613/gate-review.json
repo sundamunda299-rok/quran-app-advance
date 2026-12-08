@@ -1,0 +1,62 @@
+{
+  "review": "Independent 2613 publication/replay/evidence integration review",
+  "reviewer": "/root/para24_second_review",
+  "status": "APPROVED",
+  "acceptedMain": "2613a2d92ea421d90e00b3da9c08b08aacfc8189",
+  "independentlyVerifiedGitTree": "d2e7f195342ef06c42f5630ddaeb44e3732ab1b8",
+  "gitInventoryEntriesCompared": 2392,
+  "same16ExistingTransitionPaths": true,
+  "all16ArchivedPredecessorsExactlyEqualAcceptedGitBlobs": true,
+  "all16PublishedAfterHashesMatchLiveFiles": true,
+  "retainedBaselinePairs": [
+    "ff72bb15",
+    "6a36f6e8",
+    "3550508d"
+  ],
+  "retainedPairsByteIdenticalToOurPreviousHead": true,
+  "nativeBodiesPreserved": 189,
+  "nativeMethods": 193,
+  "outerReplayOrder": [
+    "tools/build_easy_hindi.py",
+    "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/verify.py",
+    "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_review_gate.py",
+    "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/retained_para25.py",
+    "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_retained_para25.py",
+    "tools/build_content.py"
+  ],
+  "outerReplayExactlyMatchesAcceptedWorkflow": true,
+  "acceptedReviewCommandsAndNestedAdaptersByteIdentical": true,
+  "nestedReplayReview": "Read unchanged retained_para25.py: replays both authenticated published parents (19 original Para 23 commands and 3 Para 25 commands), preserving original setup ordering/arguments and nested predecessor chains; no --live-only argument is supplied by the outer replay. Generated parent packs are validated and original accepted evidence is rechecked; live authentication runs before/after including exceptions.",
+  "mutationControlsReviewed": [
+    "39:31 adjacent Para23 row",
+    "41:47 adjacent Para25 row",
+    "Para23 and Para25 audit metadata after hash rebound",
+    "strengthened Para23 native method body after hash rebound",
+    "all previous baseline evidence",
+    "builder omission and reordering",
+    "unrelated accepted gate/source changes"
+  ],
+  "archived355Ci": {
+    "status": "PRESERVED_HISTORICAL_EVIDENCE",
+    "run": 48018529724,
+    "testedHead": "9ff3c8bf77f9a8923d6328bf6ae912f711032b6a",
+    "acceptedMain": "3550508d6b5e428d8e3413bb3f0bc05988b783b0",
+    "all7FilesMatchOriginalDownloads": true,
+    "originalZipSha256": "cd20ab21871be5448cb1cf7686f1239d644e70c90ce04c8e58a05affd1d61c0d",
+    "zipMembers": 155,
+    "zipIntegrity": "PASS",
+    "nativePassed": 193,
+    "frozenInputs": 315,
+    "note": "This is preserved evidence for the earlier 355 integration, not a claim that the 2613 full CI run has completed."
+  },
+  "currentExecutionEvidence": "Gate agent reports live Para 24 gate, 16 review controls and 22 publication controls PASS; full historical replay is owned by that agent and was not run by this reviewer.",
+  "repositoryEditsByReviewer": false,
+  "unresolvedFindings": [],
+  "reviewedFileSha256": {
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/publication.py": "b372f11132483f281481b51c3fbc57498077b44fe58fcdbced31121e223d0db4",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/prior_review.py": "306f7eb23aa52a443440c60dc4bf2f00ab49eadee3d50fee262ee64b7a43db2a",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_publication.py": "393b2cab55a7ac384aa85284249583a5eaa535a553f33cad3a30b6316ce0d040",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/baseline-2613a2d9-identity.json": "9d6542339646dc829f05c6c7717a384348b2d5beec41b06dc5c17e9a91b8caf2",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/baseline-2613a2d9.json.gz": "442448789484990893f3c3dbab88f48d04fbe2b51f0a4f99ce5b62aa48ae2a7f"
+  }
+}

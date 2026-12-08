@@ -49,7 +49,7 @@ class PublicationControls(unittest.TestCase):
         commands = tuple(path for path in re.findall(
             r'^\s+python3 (docs/easy-hindi-reviews/[^\s]+\.py|tools/test_para29_publication\.py)', workflow, re.M)
             if '/native-reader/' not in path)
-        self.assertEqual(len(commands), 3)
+        self.assertEqual(len(commands), 4)
         self.assertEqual(R.COMMANDS, commands)
         block = workflow.split("bash -euo pipefail <<'OFFLINE'\n", 1)[1].split('\n          OFFLINE', 1)[0]
         steps = tuple(re.findall(
@@ -120,6 +120,10 @@ class PublicationControls(unittest.TestCase):
             'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/prior-commands.json',
             'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/accepted-main.json.gz',
             'tools/para25_publication.py',
+            'source-vault/easy-hindi/surah-036.json',
+            'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/verify.py',
+            'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/retained_para25.py',
+            'tools/para23_25_integration.py',
         )
         for relative in paths:
             with self.subTest(path=relative):
@@ -131,7 +135,7 @@ class PublicationControls(unittest.TestCase):
                     child.assert_not_called()
 
     def test_a_rehashed_transition_cannot_modify_another_para_in_the_same_file(self):
-        for surah, ref in ((39, '39:1'), (41, '41:47')):
+        for surah, ref in ((39, '39:1'), (39, '39:31'), (41, '41:47')):
             relative = f'source-vault/easy-hindi/surah-{surah:03}.json'
             path = ROOT / relative
             rows = json.loads(path.read_bytes())
@@ -142,16 +146,17 @@ class PublicationControls(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Outside-Para-24 row changed'):
                     P.authenticate_publication()
 
-    def test_rehashed_manifest_cannot_rewrite_accepted_para25_metadata(self):
+    def test_rehashed_manifest_cannot_rewrite_accepted_para23_or_para25_metadata(self):
         relative = 'data/easy-hindi/manifest.json'
         path = ROOT / relative
-        manifest = json.loads(path.read_bytes())
-        manifest['paraTwentyFiveWordReview']['edition'] = 'UNREVIEWED'
-        raw = payload(manifest)
-        with override_bytes({path: raw}), \
-                patch.dict(P.TRANSITIONS, {relative: [P.TRANSITIONS[relative][0], P.sha(raw)]}):
-            with self.assertRaisesRegex(ValueError, 'Unexpected manifest metadata change'):
-                P.authenticate_publication()
+        for key in ('paraTwentyThreeWordReview', 'paraTwentyFiveWordReview'):
+            manifest = json.loads(path.read_bytes())
+            manifest[key]['edition'] = 'UNREVIEWED'
+            raw = payload(manifest)
+            with self.subTest(metadata=key), override_bytes({path: raw}), \
+                    patch.dict(P.TRANSITIONS, {relative: [P.TRANSITIONS[relative][0], P.sha(raw)]}):
+                with self.assertRaisesRegex(ValueError, 'Unexpected manifest metadata change'):
+                    P.authenticate_publication()
 
     def test_rehashed_retained_case_cannot_change_its_identity(self):
         relative = P.LEGACY_DIRECTORY + '/literal-cases.json'
@@ -190,17 +195,19 @@ class PublicationControls(unittest.TestCase):
     def test_rehashed_native_source_cannot_weaken_an_existing_test_body(self):
         path = ROOT / P.NATIVE_PATH
         raw = path.read_bytes()
-        body = next(iter(P.native_test_bodies(raw).values()))
-        changed = body.replace('{', '{ /* UNREVIEWED TEST BODY */', 1)
-        mutated = raw.replace(body.encode(), changed.encode(), 1)
-        self.assertNotEqual(raw, mutated)
-        with override_bytes({path: mutated}), \
-                patch.dict(P.TRANSITIONS, {P.NATIVE_PATH: [P.TRANSITIONS[P.NATIVE_PATH][0], P.sha(mutated)]}):
-            with self.assertRaisesRegex(ValueError, 'Accepted native test method body changed'):
-                P.authenticate_publication()
+        bodies = P.native_test_bodies(raw)
+        for name in dict.fromkeys((next(iter(bodies)), 'juzTwentyThreeShortHindiTapAndHoldKeepExactTarget')):
+            body = bodies[name]
+            changed = body.replace('{', '{ /* UNREVIEWED TEST BODY */', 1)
+            mutated = raw.replace(body.encode(), changed.encode(), 1)
+            self.assertNotEqual(raw, mutated)
+            with self.subTest(method=name), override_bytes({path: mutated}), \
+                    patch.dict(P.TRANSITIONS, {P.NATIVE_PATH: [P.TRANSITIONS[P.NATIVE_PATH][0], P.sha(mutated)]}):
+                with self.assertRaisesRegex(ValueError, 'Accepted native test method body changed'):
+                    P.authenticate_publication()
 
     def test_rehashing_identity_cannot_smuggle_new_tests_into_the_baseline(self):
-        path = HERE / 'baseline-3550508d-identity.json'
+        path = HERE / 'baseline-2613a2d9-identity.json'
         identity = copy.deepcopy(self.identity)
         identity['baselineNativeMethods'].append(sorted(P.ADDED_METHODS)[0])
         raw = payload(identity)
@@ -209,7 +216,7 @@ class PublicationControls(unittest.TestCase):
                 P.authenticate_publication()
 
     def test_archive_tampering_blocks_replay_before_any_child(self):
-        path = HERE / 'baseline-3550508d.json.gz'
+        path = HERE / 'baseline-2613a2d9.json.gz'
         with override_bytes({path: path.read_bytes() + b'ALTERED ARCHIVE'}), \
                 patch.object(R.subprocess, 'run') as child:
             with self.assertRaisesRegex(ValueError, 'Pinned baseline archive changed'):
@@ -217,7 +224,7 @@ class PublicationControls(unittest.TestCase):
             child.assert_not_called()
 
     def test_rehashing_identity_cannot_drop_an_authenticated_file(self):
-        path = HERE / 'baseline-3550508d-identity.json'
+        path = HERE / 'baseline-2613a2d9-identity.json'
         identity = copy.deepcopy(self.identity)
         identity['files'].pop('source-vault/easy-hindi/surah-023.json')
         raw = payload(identity)
@@ -231,7 +238,7 @@ class PublicationControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Wrong exact publication transition'):
                 P.authenticate_publication()
 
-    def test_previous_ff72_and_6a_evidence_cannot_be_rewritten_during_integration(self):
+    def test_all_previous_baseline_evidence_cannot_be_rewritten_during_integration(self):
         for name in P.RETAINED_EVIDENCE:
             with self.subTest(name=name):
                 path = HERE / name

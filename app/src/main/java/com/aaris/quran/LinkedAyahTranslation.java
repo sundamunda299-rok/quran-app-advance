@@ -497,7 +497,7 @@ final class LinkedAyahTranslation extends LinearLayout {
         for (int position = selected.link.firstWord; position <= selected.link.lastWord; position++) {
             members.add(selected.passage.wordAt(position));
         }
-        String groupNote = selected.link.teacherNote.isEmpty() ? selected.passage.clause.note : selected.link.teacherNote;
+        String groupNote = mergeLearningNotes(selected.link.teacherNote, selected.passage.clause.note);
         return new DetailsSelection(members, selected.link.gloss, groupNote);
     }
 

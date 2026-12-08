@@ -1,0 +1,114 @@
+{
+  "review": "Independent actual 2613 Para23/Para24 integration preservation review",
+  "reviewer": "/root/para24_second_review",
+  "status": "APPROVED",
+  "acceptedMain": "2613a2d92ea421d90e00b3da9c08b08aacfc8189",
+  "reviewedPara24Head": "8fafb692694fde185c5eb707b31cd8077bad3d8d",
+  "expectedAcceptedTree": "d2e7f195342ef06c42f5630ddaeb44e3732ab1b8",
+  "acceptedTreeFiles": 2392,
+  "rowUnion": [
+    {
+      "path": "source-vault/easy-hindi/surah-039.json",
+      "rows": 75,
+      "para24Rows": 44,
+      "exactUnion": true,
+      "sha256": "7b0a24640244e9c730e3b7f18772bea219176dc95dfba2b1e782aff027a2fc49"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-040.json",
+      "rows": 85,
+      "para24Rows": 85,
+      "exactUnion": true,
+      "sha256": "218fa838f8015a036aff52c093d3ad8a292f40bf0f79a9f87540544897da7fc4"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-041.json",
+      "rows": 54,
+      "para24Rows": 46,
+      "exactUnion": true,
+      "sha256": "d4f38ff648eb502b395c3718ea161054a5b196cecdecb3ad3d2e0801adc15fae"
+    },
+    {
+      "path": "data/easy-hindi/039.json",
+      "rows": 75,
+      "para24Rows": 44,
+      "exactUnion": true,
+      "sha256": "5951decc35660e75835154722b56f1c5151f1917cf434dd4598b9c4f7c076d18"
+    },
+    {
+      "path": "data/easy-hindi/040.json",
+      "rows": 85,
+      "para24Rows": 85,
+      "exactUnion": true,
+      "sha256": "7b6b5af162dd55a3a6043430fdf66895b7e56da61a93b8020f69488f192e638d"
+    },
+    {
+      "path": "data/easy-hindi/041.json",
+      "rows": 54,
+      "para24Rows": 46,
+      "exactUnion": true,
+      "sha256": "7d5893e06c63fed5324f2afb0095990d1289efbe5f4073aa82ad543c71d84027"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/039.json",
+      "rows": 75,
+      "para24Rows": 44,
+      "exactUnion": true,
+      "sha256": "06ef7cfea894e1def60d4748f05b836a7c12fe05a681e4de3307ee22cc534f99"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/040.json",
+      "rows": 85,
+      "para24Rows": 85,
+      "exactUnion": true,
+      "sha256": "439af31308586974f8ad1d14d8625209cac144c36952ffaf853437e1f630f58d"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/041.json",
+      "rows": 54,
+      "para24Rows": 46,
+      "exactUnion": true,
+      "sha256": "4b21777cbb0e1cd52dd2575bbb9992780458254724728e098c40b01332f72090"
+    }
+  ],
+  "legacyFixtureUnion": [
+    {
+      "kind": "literal",
+      "count": 443,
+      "identitiesAndOrderPreserved": true,
+      "exactUnion": true
+    },
+    {
+      "kind": "note",
+      "count": 83,
+      "identitiesAndOrderPreserved": true,
+      "exactUnion": true
+    },
+    {
+      "kind": "reverse",
+      "count": 2,
+      "identitiesAndOrderPreserved": true,
+      "exactUnion": true
+    }
+  ],
+  "native": {
+    "acceptedMethods": 189,
+    "integratedMethods": 193,
+    "all189AcceptedBodiesByteIdentical": true,
+    "all4Para24BodiesByteIdentical": true,
+    "newPara23PrivateHelpersByteIdentical": true,
+    "para24StrengthenedPrivateHelpersByteIdentical": true,
+    "sha256": "6b1a3bab22f5c75be05c299cd4128caf553351a3fdfbeac61764df64facd584b"
+  },
+  "allProductionJavaExactlyEqualsAcceptedMain": true,
+  "compiler": "AST-identical after removing only edition/review-status/Para24 audit fields and the preserved prior18 audit alias; version1.3.63. Accepted Para23/Para25 metadata unchanged.",
+  "workflow": "Both Para23 and Para24 trigger paths retained. Only the prior-review block is wrapped by Para24 gates/replay; live builders/global/native/Android build and lint tasks remain. Gate rebind is owned by the gate agent.",
+  "repositoryEditsByReviewer": false,
+  "fullSuiteRunByReviewer": false,
+  "unresolvedFindings": [],
+  "reviewedFileSha256": {
+    "tools/build_easy_hindi.py": "31c992db8a10d4cb099d8b596866f6e89c9911ecf48427b1cccdb62049751613",
+    ".github/workflows/verify-offline-content.yml": "b1f533f89e005592af3d0667d3f9a5ff1ea0068849d9a0748ca22eae66c5525b",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "6d00f0797d5f6c39e89997f0a7061f06663fd83daff15c5b715bdb22660d4aef"
+  }
+}

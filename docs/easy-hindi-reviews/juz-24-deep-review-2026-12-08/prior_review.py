@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay every inherited review command on exact accepted-main 3550508d bytes.
+"""Replay every inherited review command on exact accepted-main 2613a2d9 bytes.
 
 Current Para 24 content, global Hindi/data checks and native Android interactions
 run in the live checkout. This isolated replay preserves the old reviews and
@@ -20,13 +20,14 @@ sys.path.insert(0, str(HERE))
 import publication as P
 
 COMMANDS = (
-    'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/verify.py',
-    'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/test_review_gate.py',
-    'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/prior_review.py',
+    'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/verify.py',
+    'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_review_gate.py',
+    'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/retained_para25.py',
+    'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_retained_para25.py',
 )
 HINDI_BUILDER = 'tools/build_easy_hindi.py'
 CONTENT_BUILDER = 'tools/build_content.py'
-CONTENT_BUILDER_POSITION = 3
+CONTENT_BUILDER_POSITION = 4
 REPLAY_STEPS = (HINDI_BUILDER, *COMMANDS[:CONTENT_BUILDER_POSITION],
                 CONTENT_BUILDER, *COMMANDS[CONTENT_BUILDER_POSITION:])
 
@@ -39,8 +40,8 @@ def verify_command_inventory(archive):
     review_lines = [line for line in lines if line.startswith('python3 docs/easy-hindi-reviews/')
                     or line.startswith('python3 tools/test_para29_publication.py')]
     expected_commands = tuple(tuple(shlex.split(line)[1:]) for line in review_lines)
-    P.require(tuple((relative,) for relative in COMMANDS) == expected_commands and len(COMMANDS) == 3,
-              'All three inherited Para25 review commands must remain in order')
+    P.require(tuple((relative,) for relative in COMMANDS) == expected_commands and len(COMMANDS) == 4,
+              'All four inherited Para23 review commands must remain in order')
     step_lines = [line for line in lines if line in review_lines or
                   line in ('python3 ' + HINDI_BUILDER, 'python3 ' + CONTENT_BUILDER)]
     expected_steps = tuple(tuple(shlex.split(line)[1:]) for line in step_lines)
@@ -56,7 +57,7 @@ def reconstruct(repo, snapshot, identity, archive, restored):
               'Replay requires the exact accepted-main commit and tree')
     verify_command_inventory(archive)
     P.require(set(REPLAY_STEPS) <= set(identity['files']),
-              'All three unchanged Para25 commands and both builders are required')
+              'All four unchanged Para23 commands and both builders are required')
     P.require(set(restored) == set(archive['files']) == set(P.TRANSITIONS),
               'Replay predecessor inventory differs from the authenticated archive')
     for relative, entry in identity['files'].items():
@@ -88,8 +89,8 @@ def replay(repo=ROOT):
                 subprocess.run(command, cwd=snapshot, env=environment, check=True)
     finally:
         P.authenticate_publication(repo)
-    print('PASS: all three unchanged Para25 review commands and both setup builders replayed on accepted main 3550508d; '
-          'Para25 replayed its unchanged twenty-five-command predecessor chain, including nested historical gates; '
+    print('PASS: all four unchanged Para23 review commands and both setup builders replayed on accepted main 2613a2d9; '
+          'both original Para23 and Para25 parent workflow sequences and all nested historical gates were retained; '
           'the live Para24 publication was authenticated before and after', flush=True)
 
 

@@ -17,15 +17,17 @@ import re
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BASELINE = '3550508d6b5e428d8e3413bb3f0bc05988b783b0'
-BASELINE_TREE = '605651e22146a1f31b806b358d7fcc37062aff5e'
-ARCHIVE_SHA256 = 'a21724f2f91c226467c4187182bb72cc9106598513ca01c63e9eed7eca717a35'
-IDENTITY_SHA256 = '716538eaf3d70196373e8b7ffbf4f4ab594d7e164b9479750ec8ae3f6fb582e6'
+BASELINE = '2613a2d92ea421d90e00b3da9c08b08aacfc8189'
+BASELINE_TREE = 'd2e7f195342ef06c42f5630ddaeb44e3732ab1b8'
+ARCHIVE_SHA256 = '442448789484990893f3c3dbab88f48d04fbe2b51f0a4f99ce5b62aa48ae2a7f'
+IDENTITY_SHA256 = '9d6542339646dc829f05c6c7717a384348b2d5beec41b06dc5c17e9a91b8caf2'
 RETAINED_EVIDENCE = {
     'baseline-ff72bb15.json.gz': '141d0e6134ed2f65e864d54d34cc1431b26a82969fa2ff02b45bc37884c9d0e5',
     'baseline-ff72bb15-identity.json': 'eb238d28db752cfef9da20336860bf1c58420ad6302461b29c2c7197ee715f59',
     'baseline-6a36f6e8.json.gz': 'd72473df2fdba09e6fbb2db93c60eb1de5ac2b5abb3c1fef7709b3dc5a9ef82c',
     'baseline-6a36f6e8-identity.json': '96ca277805e035bf02729ff2f7c0258ff2d0fd5d1f78fad014e5a74f98748b6e',
+    'baseline-3550508d.json.gz': 'a21724f2f91c226467c4187182bb72cc9106598513ca01c63e9eed7eca717a35',
+    'baseline-3550508d-identity.json': '716538eaf3d70196373e8b7ffbf4f4ab594d7e164b9479750ec8ae3f6fb582e6',
 }
 REFS = ([f'39:{n}' for n in range(32, 76)] + [f'40:{n}' for n in range(1, 86)] +
         [f'41:{n}' for n in range(1, 47)])
@@ -58,12 +60,12 @@ LOCAL_DIRECTORIES = {'.git', '.gradle', '.idea', 'build', 'app/build', 'core/bui
                      'source-vault/quran-audio/active.tmp', 'source-vault/quran-audio/active.old'}
 TRANSITIONS = {
     ".github/workflows/verify-offline-content.yml": [
-        "c0cd92927662940403394568158ea1bf3ba7023fcaba2a1665bc935c516f30a2",
-        "83e452256af2d294c323e4fbce4e4afee36035f8b93f9b1e45741c857f016493"
+        "09a1ac439c4c7ba8ef8de5227fb96c67d55feb14c4226755ceff9687cabd06db",
+        "b1f533f89e005592af3d0667d3f9a5ff1ea0068849d9a0748ca22eae66c5525b"
     ],
     "app/src/main/assets/easy-hindi/039.json": [
-        "c65e652f2fab965f37c633717f98859858c5ae143ee2c250dfce79383ada3086",
-        "8c44385d42b93b42f9157b38dcead74776f6049e6a47d87399a13edfe446e785"
+        "f067384f6eaf70bf8b7731718c833e11bfba294be13b35d461d1097f9784db2c",
+        "06ef7cfea894e1def60d4748f05b836a7c12fe05a681e4de3307ee22cc534f99"
     ],
     "app/src/main/assets/easy-hindi/040.json": [
         "197218ea6e63966fe03533939169482814806691f26097f0cb21f2c74937f52e",
@@ -74,12 +76,12 @@ TRANSITIONS = {
         "4b21777cbb0e1cd52dd2575bbb9992780458254724728e098c40b01332f72090"
     ],
     "app/src/main/assets/easy-hindi/manifest.json": [
-        "2774462706056db2d13cddf0646dd6f0df3e31f650f77911f6009a3778785b80",
-        "c9a8548ae8f1299818717e90109e0522ee0c9f270729403781eda33bcaed35c6"
+        "f43339ea458f7a4bae0f8c137f2a4c70dc4ad89a2fa1fb9d1dd77be7beaefe91",
+        "4d72c71617caaff6237ffc4aa38d928c995d53404e2033fc33ab4bd27cf4791c"
     ],
     "data/easy-hindi/039.json": [
-        "bd88134bcde3539fbed3dd7c99864823e002e237fd1075fa9f94b92db956b977",
-        "dfc7cebe4e73ef93d0a2b56d539e32563b8daa84de6949f66d1aadb7eec25745"
+        "8b05f9a17f17e95c4de2a28074da0d91c3c7dec42271b8c5a1eba4ee2e4536c4",
+        "5951decc35660e75835154722b56f1c5151f1917cf434dd4598b9c4f7c076d18"
     ],
     "data/easy-hindi/040.json": [
         "a4e849dfb167810447b1b1820a0cd11a2104328b85ebaed1577e3269111f6a79",
@@ -90,24 +92,24 @@ TRANSITIONS = {
         "7d5893e06c63fed5324f2afb0095990d1289efbe5f4073aa82ad543c71d84027"
     ],
     "data/easy-hindi/manifest.json": [
-        "2774462706056db2d13cddf0646dd6f0df3e31f650f77911f6009a3778785b80",
-        "c9a8548ae8f1299818717e90109e0522ee0c9f270729403781eda33bcaed35c6"
+        "f43339ea458f7a4bae0f8c137f2a4c70dc4ad89a2fa1fb9d1dd77be7beaefe91",
+        "4d72c71617caaff6237ffc4aa38d928c995d53404e2033fc33ab4bd27cf4791c"
     ],
     "docs/easy-hindi-reviews/juz-23-24-review/literal-cases.json": [
-        "f3b6b5a1c02e983d45450f033e0adebb0585710d25b65e0ee4542a02f6b735f6",
-        "633aac04c722984c13f1c1a15d00cefb41945473518b8fdeaba89d02339188b8"
+        "20afe55050802618d8f8fbbfc2d5cfab7685d04a7e5d4800ac867eccda0d35b6",
+        "bacc560a7d4e5bb40824f4d15aa85cc68edd26c88dda8b1442183f1903e34334"
     ],
     "docs/easy-hindi-reviews/juz-23-24-review/note-cases.json": [
-        "6c308e7675e9d0e8a17f65debee584cef5d6e80ca4c4e186b578bf8ba97ccd0b",
-        "39305f58041f60e5a6c5cddc246e605c2c51100d27ca4dcc96f4cb2037a89b76"
+        "11de85fbd5e0ee65e6a45bc3a94608a0a2cbd4bc457ec4a648657a3cae6c92fe",
+        "fc2e646e93a204377b85a926335f358f3b109b985d55440ae77a51e4b92849ee"
     ],
     "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": [
-        "2e21bca025df6780c540509b6169bb4f43efe8dfdb9e32f33ceae106be1b56fb",
-        "baeb8c5f7f22acd69cf9643a2618cb2e6f090076e5868baa98e998a94ad58663"
+        "b72998bbccf870633eb591997a68887dd5342bd36ac0b328bbc437630a202969",
+        "6b1a3bab22f5c75be05c299cd4128caf553351a3fdfbeac61764df64facd584b"
     ],
     "source-vault/easy-hindi/surah-039.json": [
-        "380068f6f4792c5a26d033c780445a42bacff54df11372963e3e7ff5dd53e595",
-        "d6fcc9acd0e2643da912b9895e598c799b6ea5a433cdab5f16dd5d7f2ebde175"
+        "249ca82be215aeaa856cc3ef60f6a643411592f49d877be19924bf17c154835b",
+        "7b0a24640244e9c730e3b7f18772bea219176dc95dfba2b1e782aff027a2fc49"
     ],
     "source-vault/easy-hindi/surah-040.json": [
         "a51189d51207c8a21ee5758637bbe823335b9dec13e028364cd77a942c1d3816",
@@ -118,8 +120,8 @@ TRANSITIONS = {
         "d4f38ff648eb502b395c3718ea161054a5b196cecdecb3ad3d2e0801adc15fae"
     ],
     "tools/build_easy_hindi.py": [
-        "6578b8836dcb65c71df58f6c831d26605489f1a1290d1cdc8876e70658a78500",
-        "c5779cfd44617003c57dd31a5bbcd1b977457e2709baca7cd082238104fd66ae"
+        "655f698ffed1f267435bee8e32010eee3284300da4f54e33e00ca8ad9cf767c9",
+        "31c992db8a10d4cb099d8b596866f6e89c9911ecf48427b1cccdb62049751613"
     ]
 }
 
@@ -211,7 +213,7 @@ def verify_manifest(before, after):
             'Prior Para 18 audit metadata changed')
     require(set(original['reviewStatus'].split('; ')) <= set(current['reviewStatus'].split('; ')),
             'Prior review status was dropped')
-    require(original['version'] == '1.3.61' and current['version'] == '1.3.62',
+    require(original['version'] == '1.3.62' and current['version'] == '1.3.63',
             'Unexpected edition transition')
     require(len(original['surahs']) == len(current['surahs']), 'Manifest surah count changed')
     for old, new in zip(original['surahs'], current['surahs']):
@@ -254,10 +256,10 @@ def load_baseline(repo=ROOT):
     directory = Path(repo) / HERE.relative_to(ROOT)
     for name, expected in RETAINED_EVIDENCE.items():
         require(sha((directory / name).read_bytes()) == expected, 'Retained baseline evidence changed: ' + name)
-    archive_raw = (directory / 'baseline-3550508d.json.gz').read_bytes()
+    archive_raw = (directory / 'baseline-2613a2d9.json.gz').read_bytes()
     require(sha(archive_raw) == ARCHIVE_SHA256, 'Pinned baseline archive changed')
     archive = json.loads(gzip.decompress(archive_raw))
-    identity_raw = (directory / 'baseline-3550508d-identity.json').read_bytes()
+    identity_raw = (directory / 'baseline-2613a2d9-identity.json').read_bytes()
     require(sha(identity_raw) == IDENTITY_SHA256, 'Pinned baseline identity changed')
     identity = json.loads(identity_raw)
     require(identity['baseCommit'] == archive['baseCommit'] == BASELINE and
@@ -265,7 +267,7 @@ def load_baseline(repo=ROOT):
             identity['baselineArchiveSha256'] == ARCHIVE_SHA256, 'Wrong accepted-main commit/tree')
     require(tree_sha(identity['files']) == BASELINE_TREE,
             'Baseline identity differs from the fixed accepted Git tree')
-    require(len(identity['files']) == 2351, 'Accepted-main inventory count differs')
+    require(len(identity['files']) == 2392, 'Accepted-main inventory count differs')
     require(set(archive['files']) == set(TRANSITIONS) and len(TRANSITIONS) == 16,
             'Unexpected publication transition inventory')
     return identity, archive
@@ -366,6 +368,7 @@ def main():
                       'preservedNativeMethodBodies': 189,
                       'previousFf72BaselineEvidencePreserved': True,
                       'previous6aBaselineEvidencePreserved': True,
+                      'previous355BaselineEvidencePreserved': True,
                       'retainedPara24Cases': {kind: count[1] for kind, count in LEGACY_COUNTS.items()}}, indent=2))
 
 

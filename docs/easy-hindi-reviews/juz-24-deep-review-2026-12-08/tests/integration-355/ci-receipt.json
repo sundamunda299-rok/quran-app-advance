@@ -1,0 +1,155 @@
+{
+  "status": "PASS",
+  "repository": "sundamunda299-rok/quran-app-advance",
+  "pullRequest": 164,
+  "run": 48018529724,
+  "workflowConclusion": "success",
+  "head": "9ff3c8bf77f9a8923d6328bf6ae912f711032b6a",
+  "testedMergeCommit": "372c6455d5fdb048102e81db16cb92f73aa2023b",
+  "testedTree": "2b219854f28867a7a0b86f06fbdc14e6082eaaeb",
+  "acceptedMainAtCompletion": "3550508d6b5e428d8e3413bb3f0bc05988b783b0",
+  "jobs": {
+    "verify": {
+      "id": 147313536792,
+      "conclusion": "success"
+    },
+    "reader-taps": {
+      "id": 147313536243,
+      "conclusion": "success"
+    }
+  },
+  "reader": {
+    "runner": "Robolectric 4.16.1",
+    "androidApi": 35,
+    "graphicsMode": "NATIVE",
+    "juzSixWidthsPx": [
+      360,
+      510
+    ],
+    "juzSixLayouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "startedUtc": "2026-12-08T08:20:17.131144+00:00",
+    "finishedUtc": "2026-12-08T08:51:26.482174+00:00",
+    "expectedCount": 193,
+    "batchCount": 51,
+    "status": "passed",
+    "counts": {
+      "tests": 193,
+      "passed": 193,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "exactCoverage": true,
+    "inputsUnchanged": true
+  },
+  "readerProof": {
+    "uniquePassedMethods": 193,
+    "beforeAfterInputCount": 315,
+    "beforeAfterHashesIdentical": true,
+    "changedPaths": [],
+    "allBatchExitCodesZero": true
+  },
+  "verify": {
+    "status": "PASS",
+    "repository": "sundamunda299-rok/quran-app-advance",
+    "pullRequest": 164,
+    "run": 48018529724,
+    "job": 147313536792,
+    "jobName": "verify",
+    "conclusion": "success",
+    "head": "9ff3c8bf77f9a8923d6328bf6ae912f711032b6a",
+    "testedMergeCommit": "372c6455d5fdb048102e81db16cb92f73aa2023b",
+    "tree": "2b219854f28867a7a0b86f06fbdc14e6082eaaeb",
+    "acceptedMain": "3550508d6b5e428d8e3413bb3f0bc05988b783b0",
+    "para24Gate": {
+      "check": "STRUCTURAL_AND_AUTHORED_REGRESSIONS_NOT_SCHOLARLY_APPROVAL",
+      "status": "PASS",
+      "ayahs": 175,
+      "arabicBodyWords": 2520,
+      "hindiBodyTargets": 5291,
+      "sharedHindiSpans": 76,
+      "neutralPunctuationSpans": 0,
+      "groupedArabicLinks": 0,
+      "unlinkedHindiLexicalSpans": 0,
+      "literalCases": 149,
+      "reverseCases": 201,
+      "noteCases": 42,
+      "clauseCases": 16,
+      "continuationNoteCases": 58,
+      "fullTextCases": 7,
+      "targetedRegressionFamilies": 6,
+      "openingSurahs": [
+        40,
+        41
+      ],
+      "openingArabicWords": 8,
+      "nativeOpeningGesturesCheckedSeparately": true
+    },
+    "publication": {
+      "check": "EXACT_PARA_24_PUBLICATION",
+      "status": "PASS",
+      "acceptedMainCommit": "3550508d6b5e428d8e3413bb3f0bc05988b783b0",
+      "acceptedMainTree": "605651e22146a1f31b806b358d7fcc37062aff5e",
+      "authenticatedAcceptedMainFiles": 2351,
+      "reviewedExistingFileTransitions": 16,
+      "allOtherAcceptedFilesPreserved": true,
+      "nativeMethods": 193,
+      "preservedNativeMethods": 189,
+      "preservedNativeMethodBodies": 189,
+      "previousFf72BaselineEvidencePreserved": true,
+      "previous6aBaselineEvidencePreserved": true,
+      "retainedPara24Cases": {
+        "literal": 284,
+        "reverse": 1,
+        "note": 49
+      }
+    },
+    "reviewControls": 16,
+    "publicationControls": 22,
+    "historicalUnittestExecutions": 292,
+    "inheritedDirectReviewCommands": 3,
+    "nestedPredecessorReviewCommands": 25,
+    "globalHindiTests": 108,
+    "contentCorePassed": true,
+    "productionHadithPassed": true,
+    "gradleSuccesses": [
+      "BUILD SUCCESSFUL in 1m 56s",
+      "BUILD SUCCESSFUL in 50s",
+      "BUILD SUCCESSFUL in 36s",
+      "BUILD SUCCESSFUL in 31s"
+    ],
+    "gradleTasks": [
+      "> Task :app:assembleDebug",
+      "> Task :app:assembleRelease",
+      "> Task :core:lint",
+      "> Task :app:lintDebug",
+      "> Task :app:lintRelease",
+      "> Task :app:bundleRelease"
+    ],
+    "lintSummaries": [
+      "0 errors, 45 warnings",
+      "0 errors, 45 warnings"
+    ],
+    "failureMarkers": [],
+    "log": "/workspace/scratch/c52b56bec121/para24-355-ci-verify.log",
+    "logSha256": "edba0b155f9a019ba066b828fe88d3be877cbc9c97c39956f0e2165df2454603"
+  },
+  "artifact": {
+    "id": 16149793412,
+    "name": "native-reader-verification-372c6455d5fdb048102e81db16cb92f73aa2023b",
+    "sizeBytes": 258638,
+    "sha256": "cd20ab21871be5448cb1cf7686f1239d644e70c90ce04c8e58a05affd1d61c0d",
+    "downloadedDigestVerified": true,
+    "zipMembers": 155
+  },
+  "files": {
+    "para24-355-ci-verify.log": "/workspace/scratch/c52b56bec121/para24-355-ci-verify.log",
+    "para24-355-ci-reader.log": "/workspace/scratch/c52b56bec121/para24-355-ci-reader.log",
+    "para24-355-ci-native-reader.zip": "/workspace/scratch/c52b56bec121/para24-355-ci-native-reader.zip",
+    "para24-355-ci-native-results.json": "/workspace/scratch/c52b56bec121/para24-355-ci-native-results.json",
+    "para24-355-ci-native-inputs.json": "/workspace/scratch/c52b56bec121/para24-355-ci-native-inputs.json"
+  }
+}
