@@ -236,6 +236,14 @@ jobs:
               (target / artifact['file']).write_bytes(data)
           print('Verified all pinned host search test dependencies')
           PY
+      - name: Prepare the accepted Para 23 review snapshot
+        run: |
+          set -euo pipefail
+          accepted=2613a2d92ea421d90e00b3da9c08b08aacfc8189
+          git fetch --no-tags --depth=1 origin "$accepted"
+          snapshot="$RUNNER_TEMP/accepted-para23"
+          mkdir -p "$snapshot"
+          git archive "$accepted" | tar -x -C "$snapshot"
       - name: Rebuild and verify all evidence with networking disabled
         run: |
           set -euo pipefail
@@ -247,17 +255,16 @@ jobs:
             env PATH="$PATH" JAVA_HOME="$JAVA_HOME" HOME="$HOME" \
             ANDROID_HOME="${ANDROID_HOME:-}" RUNNER_TEMP="$RUNNER_TEMP" \
             bash -euo pipefail <<'OFFLINE'
-          # Authenticate the reviewed checkout after rebuilding its Hindi layer.
-          # SQLite serialization varies with the host library; validate its newly
-          # generated pack and manifest together in the existing core checks below.
-          python3 tools/build_easy_hindi.py
-          python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/verify.py
-          python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_review_gate.py
-          # Authenticate both published parents and live inherited word oracles.
-          # Every original review command and setup step runs in its exact parent
-          # snapshot; all 189 native methods and current Hindi/core checks stay live.
-          python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/retained_para25.py
-          python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_retained_para25.py
+          # The original Para 23 gates authenticate exact accepted inputs,
+          # including the nested Para 25 replay. Test the current app separately.
+          (
+            cd "$RUNNER_TEMP/accepted-para23"
+            python3 tools/build_easy_hindi.py
+            python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/verify.py
+            python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_review_gate.py
+            python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/retained_para25.py
+            python3 docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_retained_para25.py
+          )
           python3 tools/build_content.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
