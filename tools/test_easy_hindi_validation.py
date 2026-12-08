@@ -20,7 +20,7 @@ from easy_hindi_clauses import refine
 def reviewed_fixture_rows(path, *, transitions=None, raw=None):
     """Apply exact, authenticated Para 27 answers without editing old fixtures."""
     audit = ROOT / 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08'
-    contract = transitions if transitions is not None else json.loads((audit / 'native-fixture-transitions.json').read_text())
+    contract = transitions if transitions is not None else json.loads((audit / 'native-fixture-transition-cases.json').read_text())
     assert contract['baselineCommit'] == '0e39094e8b8f3c1006e3576400538d4b74d915b2', 'Unknown fixture transition baseline'
     known_files = {
         'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/reviewer-b-literal-cases.json',

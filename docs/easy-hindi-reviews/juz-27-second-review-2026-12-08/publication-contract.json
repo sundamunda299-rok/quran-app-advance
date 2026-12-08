@@ -74,7 +74,7 @@
     },
     "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": {
       "beforeGitBlob": "331a463067b848f3a2b5ac33dc90443ec561cdc6",
-      "sha256": "3c093792ca50b1f8a20f0cdc7d5b405268da46476fe7283314b9123e837cbd71"
+      "sha256": "256ef5fc7f690fa79498d670b29fbdb7d866b2b35ad8ebdaa94635865b3fb073"
     },
     "source-vault/easy-hindi/surah-051.json": {
       "beforeGitBlob": "e7c1bc66b3d00023116fd55da2f9396f7744b0bf",
@@ -110,13 +110,13 @@
     },
     "tools/test_easy_hindi_validation.py": {
       "beforeGitBlob": "8dbad83ba00edadce59fc3cbac50036a146ea369",
-      "sha256": "f5a8bc1166759e16e63c577ba5b46ee7a751b2942c49291ab8c2342dcfb67057"
+      "sha256": "d31ff84b38ee9dd2c9b2d8af9d1462a457499aa9cfdb6fab2e9d9a663c388ed1"
     }
   },
   "addedFiles": {
     "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/README.md": {
       "mode": "100644",
-      "sha256": "3a2632f78e59521877828b0137e3f8f42a0f9d401e24110773ec8ddac35abfd7"
+      "sha256": "b49f6e5186eb53e0a40b216d553edbf22c7dc61468d84818322bfc2e38ad55cf"
     },
     "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/baseline-regression-evidence.json": {
       "mode": "100644",
@@ -142,7 +142,7 @@
       "mode": "100644",
       "sha256": "ba2d32656a95de5ed9b1b1b4fefdf725adaee9509858bfaf9a980853f0c16daa"
     },
-    "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/native-fixture-transitions.json": {
+    "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/native-fixture-transition-cases.json": {
       "mode": "100644",
       "sha256": "81205ed0e906c8dca84da203daff90664f551a240fc9abff10646fa21d5eabc3"
     },
@@ -152,7 +152,7 @@
     },
     "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/native-preservation-receipt.json": {
       "mode": "100644",
-      "sha256": "5d0d5e2c072031dd1edaea447b3a0e292e934c85611c2ea8787b851bf2060f76"
+      "sha256": "30264008ae0c733b3fddbec10349a144afa8eb85423987a60924cfe169eae743"
     },
     "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/prior_review.py": {
       "mode": "100644",
@@ -168,11 +168,11 @@
     },
     "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/python-alignment-tests.log": {
       "mode": "100644",
-      "sha256": "18fc41411ac65d7da60d8827ec27dad3a420e4996c760a6d0cf2f1e249a96bc9"
+      "sha256": "71442efe033ee2f5b3f2e70b4668779b76d81bd89e922cb503df075e630a1e8f"
     },
     "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/python-compatibility-verification.json": {
       "mode": "100644",
-      "sha256": "64306d07a96da88b08af38c8eaf49ee25161b7dfea947996c2cdcec9790a423c"
+      "sha256": "6010e432796ddfbf777dba08df8960d189eb46945be35fee6d6b0227abd207d4"
     },
     "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/reviewer-a-card-cases.json": {
       "mode": "100644",
@@ -264,7 +264,7 @@
     },
     "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/semantic-mutation-tests.log": {
       "mode": "100644",
-      "sha256": "544cad83b4dd56a385920919df1c1a70354aca9ebf04263181f3198415ab649d"
+      "sha256": "8668da1a233c78adf5ca2d2e0330c542d6698f03012fe2b8b6e5a77f6cdc15fd"
     },
     "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/semantic-verification.json": {
       "mode": "100644",
@@ -276,7 +276,7 @@
     },
     "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/test_semantics.py": {
       "mode": "100644",
-      "sha256": "42206a65613c53557dad0c653523860aa98e162b97d2ee18e0a99f607242f092"
+      "sha256": "50da8c08e463cb5624d53eec3676680ce9acc31da1927599997d262e63de0993"
     },
     "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/verify_semantics.py": {
       "mode": "100644",
@@ -397,7 +397,7 @@
       "juzTwentySevenSecondReviewWordCardsAtBothWidths": "70bbfe1bb4594f3af9ddb4f444589c2bf1b502aba8e457eff08a99733e5fe006"
     },
     "replacements": [],
-    "helpersSha256": "5f9dced459aab8c3b29010bdf9243ba88eabcbe817410acfc79a2c490024c79e"
+    "helpersSha256": "29c55a7186f210bddb1563c0e58b21f01820eca623706d29ac1d09cb178feff9"
   },
   "pythonTests": {
     "baselineMethodCount": 87,
@@ -423,6 +423,6 @@
         "reason": "Route seven formerly local expectations through exact continuation/neutral checks, including independently reviewed returned-source Hindi, rather than accepting an obsolete neighbor or dropping the case."
       }
     ],
-    "helpersSha256": "efe11bc7240aab505e4951960307f9fdf7d139e86e4cefa7b439f6f2a317617c"
+    "helpersSha256": "fb45a02b6aa3cdf48e2b6afcea3c03a78d17e37b8ec3589e6b3f9b220e144b60"
   }
 }

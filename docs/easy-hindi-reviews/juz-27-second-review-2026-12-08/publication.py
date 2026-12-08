@@ -26,7 +26,7 @@ BASELINE_TREE = '45e1149da22c172c2cb18152144a42c2a1c4cb4e'
 EDITION = '1.3.69'
 CONTRACT = DIRECTORY + '/publication-contract.json'
 # Filled only after the lead has reviewed the complete publication contract.
-CONTRACT_SHA256 = '26feb1e783328b7d874ff4f4b46a06458212ac15fd88541376603dfc20207046'
+CONTRACT_SHA256 = 'f251f33be73c2ce61a404e0b6970d1a0eb20a3a89578beb4b6bfbcf85a587904'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
 WORKFLOW = '.github/workflows/verify-offline-content.yml'
 BUILDER = 'tools/build_easy_hindi.py'

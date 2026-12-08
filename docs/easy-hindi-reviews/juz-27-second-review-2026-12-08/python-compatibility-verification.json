@@ -3,7 +3,7 @@
   "baselineCommit": "0e39094e8b8f3c1006e3576400538d4b74d915b2",
   "path": "tools/test_easy_hindi_validation.py",
   "sourceBeforeSha256": "61c407cba33f7acff805fcd192d1bd20e96f62f3cb37324a08700e69e600759f",
-  "sourceAfterSha256": "f5a8bc1166759e16e63c577ba5b46ee7a751b2942c49291ab8c2342dcfb67057",
+  "sourceAfterSha256": "d31ff84b38ee9dd2c9b2d8af9d1462a457499aa9cfdb6fab2e9d9a663c388ed1",
   "baselineTestMethodDefinitions": 87,
   "currentTestMethodDefinitions": 87,
   "runtimeInheritedTestCount": 110,
@@ -34,7 +34,7 @@
     "assert_nonlocal_reverse_case validates source fragment and earlier target/source pieces or a neutral no-owner target.",
     "JuzTwentySevenAndEightGate adds twelve exact REVIEWED_ZERO_PARTS entries and per-reviewer fixture paths, retaining the prior six."
   ],
-  "sharedTransitionTable": "native-fixture-transitions.json",
+  "sharedTransitionTable": "native-fixture-transition-cases.json",
   "mutationTests": {
     "testCount": 19,
     "deliberateCorruptionControls": 16,
@@ -50,7 +50,7 @@
       "exitCode": 0,
       "testCount": 19,
       "log": "semantic-mutation-tests.log",
-      "logSha256": "544cad83b4dd56a385920919df1c1a70354aca9ebf04263181f3198415ab649d"
+      "logSha256": "8668da1a233c78adf5ca2d2e0330c542d6698f03012fe2b8b6e5a77f6cdc15fd"
     },
     {
       "command": [
@@ -61,7 +61,7 @@
       "exitCode": 0,
       "testCount": 110,
       "log": "python-alignment-tests.log",
-      "logSha256": "18fc41411ac65d7da60d8827ec27dad3a420e4996c760a6d0cf2f1e249a96bc9"
+      "logSha256": "71442efe033ee2f5b3f2e70b4668779b76d81bd89e922cb503df075e630a1e8f"
     }
   ]
 }

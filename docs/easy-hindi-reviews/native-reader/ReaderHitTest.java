@@ -3562,8 +3562,14 @@ public class ReaderHitTest {
                             linked.clearSelection();
                             if (expanded) {
                                 ContentStore.Word seed = words.get((words.indexOf(expected) + 1) % words.size());
-                                assertNotSame("Reviewed reverse starts from a different word", expected, seed);
-                                assertTrue("Reviewed reverse opens clauses on a different word", linked.select(seed, true, false));
+                                if (words.size() == 1) {
+                                    assertTrue("Only the reviewed Para 27 one-word ayah has no alternative seed", paraTwentySeven);
+                                    assertEquals("The sole-word expanded start is exactly 55:64", "Q:55:64:W:1", expected.id);
+                                    assertSame("The only available word opens the expanded clause", expected, seed);
+                                } else {
+                                    assertNotSame("Reviewed reverse starts from a different word", expected, seed);
+                                }
+                                assertTrue("Reviewed reverse opens the reading clauses", linked.select(seed, true, false));
                             }
                         }
                         view.measure(widthSpec, heightSpec);
@@ -4817,7 +4823,7 @@ public class ReaderHitTest {
         byte[] bytes = Files.readAllBytes(REPO.resolve(relative));
         JSONArray rows = new JSONArray(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
         JSONObject overlay = new JSONObject(Files.readString(REPO.resolve(
-                "docs/easy-hindi-reviews/" + PARA_27_SECOND_REVIEW + "/native-fixture-transitions.json")));
+                "docs/easy-hindi-reviews/" + PARA_27_SECOND_REVIEW + "/native-fixture-transition-cases.json")));
         JSONArray transitions = overlay.getJSONArray("transitions");
         Set<Integer> replaced = new HashSet<>();
         for (int i = 0; i < transitions.length(); i++) {

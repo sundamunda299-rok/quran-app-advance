@@ -1,7 +1,7 @@
 {
   "baselineCommit": "0e39094e8b8f3c1006e3576400538d4b74d915b2",
   "baselineReaderSha256": "b5406643776d2dd42d1f0f5b68bc8749d560b8243d31e2a21f90b6329b3824c0",
-  "currentReaderSha256": "3c093792ca50b1f8a20f0cdc7d5b405268da46476fe7283314b9123e837cbd71",
+  "currentReaderSha256": "256ef5fc7f690fa79498d670b29fbdb7d866b2b35ad8ebdaa94635865b3fb073",
   "oldMethodCount": 211,
   "currentMethodCount": 217,
   "unchangedOldBodies": 211,
@@ -17,7 +17,7 @@
     "verifyReviewedLiteralTargets(directory, firstJuz, lastJuz, file): load exact fail-closed overlay",
     "verifyReviewedReverseTargets(directory, firstJuz, lastJuz, file): load overlay and execute exact continuation/neutral cases through stronger gesture helpers",
     "verifyReviewedWordMeanings(directory, firstJuz, lastJuz, file): load exact fail-closed overlay",
-    "verifyHindiTouches(... expanded ...): Para27 fresh holds/taps plus exact three-fragment neutral allowlist",
+    "verifyHindiTouches(... expanded ...): Para27 fresh holds/taps, exact three-fragment neutral allowlist, and explicit 55:64 sole-word expanded seed",
     "verifyTraversal(... exhaustiveHindi): Para27 5759→5743 local targets, explanatory comments and progress output"
   ],
   "nativeFixtureTransitionsSha256": "81205ed0e906c8dca84da203daff90664f551a240fc9abff10646fa21d5eabc3",
@@ -242,5 +242,30 @@
     "juzTwentySevenSecondReviewContinuationsOpenExactEarlierWords": "6fe230b299b5a6ecc89e90175176fc3cc41b25e98ec085a40f0dc173a9064b12",
     "juzTwentySevenSecondReviewSuppliedEllipsesNeverSelectNeighbors": "ff42c785949624902f95f79c875b45509c86f518fb134c495e13409abf42da9d",
     "juzTwentySevenSecondReviewClauseNotesAtBothWidths": "5af9ebe034539bbc3a4d0c2e939d0bb14e9bbceb7adf739dff0fbeb93e499ec4"
+  },
+  "overlayInputReceipt": {
+    "check": "Called actual unchanged run_all.input_hashes after the 55:64 seed correction with a freshly prepared production-source harness; no native execution claimed",
+    "runner": "docs/easy-hindi-reviews/native-reader/run_all.py",
+    "runnerSha256": "0cd890adba8e45fd73326c4b3b683a678bd6f1a551256ccc91c06f218aab9ee0",
+    "inputCount": 366,
+    "overlayPath": "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/native-fixture-transition-cases.json",
+    "included": true,
+    "sha256": "81205ed0e906c8dca84da203daff90664f551a240fc9abff10646fa21d5eabc3",
+    "readerTestSha256": "256ef5fc7f690fa79498d670b29fbdb7d866b2b35ad8ebdaa94635865b3fb073"
+  },
+  "nativeSeedCompatibilityCorrection": {
+    "runId": 48087741295,
+    "jobId": 147552944855,
+    "headCommit": "66db2909895247ca5481b0e322309f40d9f9468d",
+    "observedTests": 80,
+    "passed": 79,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "failingMethod": "juzTwentySevenAndTwentyEightBidirectionalWordTaps",
+    "failure": "Reviewed reverse starts from a different word expected not same",
+    "ref": "55:64",
+    "reason": "The only Arabic word cannot have a different seed. Only this exact Para 27 identity may expand from the same word selected from Arabic; the subsequent Hindi gesture has a different origin and still must pass all callback, owner, highlight, pin and note assertions. Both widths and both tap/hold modes remain active; no gesture or layout is skipped.",
+    "fullSuitePassed": false
   }
 }

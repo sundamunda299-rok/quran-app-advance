@@ -118,7 +118,7 @@ class ImmutableFixtureOverlayControls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.path = gate.ROOT / 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json'
-        cls.contract = gate.read(gate.AUDIT / 'native-fixture-transitions.json')
+        cls.contract = gate.read(gate.AUDIT / 'native-fixture-transition-cases.json')
 
     def test_overlay_retains_every_old_case_and_checks_seven_nonlocal_answers(self):
         old = gate.read(self.path)
