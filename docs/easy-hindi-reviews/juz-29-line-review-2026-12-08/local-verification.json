@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Final local focused verification of Para 29 line review; the full 208-method native suite and Android packaging/lint are separate CI gates.",
+  "recordedUtc": "2026-12-08T13:08:24.662562+00:00",
+  "acceptedBaseCommit": "a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e",
+  "acceptedBaseTree": "c0ae4f6645de433da1baa0b2beeade9f15a5f0e9",
+  "hindiEdition": "1.3.67",
+  "readerHarnessSha256": "4a4437663854f3284e8e62d1d1fd5d066e187d14729c686c55a7b2bf0ff9a7e3",
+  "engine": {
+    "runner": "Robolectric 4.16.1",
+    "androidApi": 35,
+    "graphicsMode": "NATIVE",
+    "javaMajor": 17,
+    "widthsPx": [
+      360,
+      510
+    ],
+    "layouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "maximumHeap": "1536m",
+    "reruns": 0,
+    "execution": "Three fresh external harnesses and separate JVM executions; the large inherited reverse method runs alone."
+  },
+  "coverage": {
+    "para": 29,
+    "firstRef": "67:1",
+    "lastRef": "77:50",
+    "ayahs": 431,
+    "bodyArabicWords": 2661,
+    "openingArabicWords": 44,
+    "compiledClauses": 533,
+    "bodyHindiTargets": 5777,
+    "openingHindiTargets": 132,
+    "hindiTargetsPerWidthAndLayout": 5909,
+    "bodyWordCards": 2661,
+    "groupedLinks": 0,
+    "sharedHindiParts": 202,
+    "explainedNonlocalFragments": 3,
+    "arabicStarts": [
+      "clear selection",
+      "a different selected word when the ayah permits it"
+    ],
+    "hindiStarts": [
+      "clear collapsed selection",
+      "expanded on a different selected word"
+    ],
+    "hindiGestures": [
+      "tap",
+      "long press"
+    ],
+    "completeTraversalFreshHindiGestures": 47272,
+    "newReverseFreshGesturesPerWidth": 616,
+    "oldDeepReverseFreshGesturesPerWidth": 440,
+    "oldDeepContinuationGestures": 16,
+    "inheritedPara29And30ReverseFreshGesturesPerWidth": 13360,
+    "newClauseBoundaryTaps": 64,
+    "newVisibleClauseNoteChecks": 48
+  },
+  "independentCaseCounts": {
+    "literal": 63,
+    "reverse": 132,
+    "note": 63,
+    "native-clause": 6,
+    "full-text": 20
+  },
+  "nativeTotals": {
+    "methods": 12,
+    "passed": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "wallSeconds": 209.344,
+    "measuredInputs": 343,
+    "allInputsUnchangedWithinAndAcrossBatches": true
+  },
+  "inputHashes": {
+    "file": "local-native-inputs.sha256.json",
+    "sha256": "da8b8dfffd5b25a861b0d1bd4f1149f8d6adee252278fc73d62651600ad9491d",
+    "entries": 343
+  },
+  "batches": [
+    {
+      "name": "para29-line-native-regressions",
+      "status": "PASS",
+      "methodCount": 4,
+      "wallSeconds": 23.558,
+      "mavenExit": 0,
+      "inputCount": 343,
+      "inputsUnchanged": true,
+      "methods": [
+        {
+          "name": "paraTwentyNineLineReviewLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 8.749
+        },
+        {
+          "name": "paraTwentyNineLineReviewWordMeaningsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 1.886
+        },
+        {
+          "name": "paraTwentyNineLineReviewReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 4.879
+        },
+        {
+          "name": "paraTwentyNineLineReviewClausesKeepBoundariesAndVisibleNotes",
+          "outcome": "passed",
+          "seconds": 0.188
+        }
+      ],
+      "rawLogSha256": "919578cf8d8acc7c459cc09f5edc40b04f62e283caebd9395821d2395b389aa0",
+      "rawSurefireXmlSha256": "df62ba8fc73686c1ac6724b6bedb9fd67e65538c11d512eef2e6c3839eb5b5f5"
+    },
+    {
+      "name": "para29-line-native-legacy",
+      "status": "PASS",
+      "methodCount": 7,
+      "wallSeconds": 110.838,
+      "mavenExit": 0,
+      "inputCount": 343,
+      "inputsUnchanged": true,
+      "methods": [
+        {
+          "name": "juzTwentyToThirtyKeepsCompleteHindiMeanings",
+          "outcome": "passed",
+          "seconds": 7.754
+        },
+        {
+          "name": "lastTwoParasLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 41.093
+        },
+        {
+          "name": "juzTwentyNineDeepReviewLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 1.313
+        },
+        {
+          "name": "juzTwentyNineDeepReviewWordMeaningsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.466
+        },
+        {
+          "name": "productionTapsForEveryJuzTwentyNineWord",
+          "outcome": "passed",
+          "seconds": 23.512
+        },
+        {
+          "name": "lastTwoParasIndividualWordMeaningsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 27.344
+        },
+        {
+          "name": "juzTwentyNineDeepReviewReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 1.888
+        }
+      ],
+      "rawLogSha256": "f74f7f8627b71fa0de42e89eaab17bf87eeecec36f0634e6d489bf269646299f",
+      "rawSurefireXmlSha256": "5c82b8a35aaf7f517055aa09cadc9c9217ec016971a121e51f594305e6149eeb"
+    },
+    {
+      "name": "para29-line-native-legacy-reverse",
+      "status": "PASS",
+      "methodCount": 1,
+      "wallSeconds": 74.948,
+      "mavenExit": 0,
+      "inputCount": 343,
+      "inputsUnchanged": true,
+      "methods": [
+        {
+          "name": "lastTwoParasReverseOwnersAtBothWidths",
+          "outcome": "passed",
+          "seconds": 67.466
+        }
+      ],
+      "rawLogSha256": "889baf415be01fed6eb047a6e311fa14c9a34ceee7a5d355b0cecb468082f39b",
+      "rawSurefireXmlSha256": "74e7b4be180d3e80c30479590c35b9c260a3ac35156f00a669c98f76ed2daa60"
+    }
+  ],
+  "pythonGates": [
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/verify_review.py",
+      "status": "PASS",
+      "logFile": "para29-line-publication-gate-final-v2.log",
+      "logSha256": "752d172f8178e2283acfffef13570680608fe4612179500b0db95065e701289d"
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py",
+      "status": "PASS",
+      "logFile": "para29-line-gate-controls-final-v2.log",
+      "logSha256": "ef51dd13857ea0522a919abc11e772639f37826a81ffd163f3d6180ea509d772",
+      "testCount": 25,
+      "seconds": 2.13
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/preserve_main.py",
+      "status": "PASS",
+      "logFile": "para29-line-preservation-gate-final-v2.log",
+      "logSha256": "6c43e62377fbb7761ae7dbfeb5a523018ac0318bc1cbce87bb1c0f24da322c0c"
+    },
+    {
+      "command": "python3 tools/test_easy_hindi_validation.py",
+      "status": "PASS",
+      "logFile": "para29-all-hindi-validation.log",
+      "logSha256": "67b128bde7c3ac67b759e237989fbc2699056286965da60ddd15e5f49320f6e7",
+      "testCount": 110,
+      "seconds": 17.764
+    }
+  ],
+  "preservation": {
+    "acceptedFilesAuthenticated": 2626,
+    "acceptedNativeMethods": 204,
+    "currentNativeMethods": 208,
+    "unchangedAcceptedMethodBodies": 203,
+    "exactApproved74_45InlineExpressionChanges": 4,
+    "legacyFixtureReconciliations": 124,
+    "para30FixtureBytesUnchanged": true,
+    "diffCheck": "PASS",
+    "historicalWorkflowCommands": "preserved in order; new scope verification runs after the existing live SQLite rebuild"
+  },
+  "fullNativeSuite": {
+    "executedLocally": false,
+    "requiredInCI": true,
+    "methods": 208,
+    "boundedBatches": 53
+  },
+  "sanitization": "Receipt contains stable test outcomes and content hashes; environment properties, proxy settings and credentials are omitted."
+}
