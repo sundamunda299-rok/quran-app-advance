@@ -1386,9 +1386,40 @@ class JuzTwentyFiveAndSixGate(JuzTwentyThreeAndFourGate):
     }
 
     def assert_reviewed_owner_zero(self, row, clause, part):
+        if len(part) == 2:
+            # Only independently read supplied predicates in this new Para 26
+            # review may be neutral. Raw authored clauses can be wider than the
+            # refined reader clause; the exact runtime bounds are checked below.
+            directory = ROOT / 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09'
+            cases = json.loads((directory / 'neutral-cases.json').read_text())
+            matches = [case for case in cases if case['ref'] == row['ref']
+                       and case['sourceFragment'].strip() == part[1].strip()]
+            self.assertEqual(len(matches), 1, 'Only an exact independently reviewed supplied predicate is neutral')
+            expected = matches[0]
+            self.assertTrue(clause['startWord'] <= expected['start'] <= expected['end'] <= clause['endWord'])
+            self.assertIn(expected['noteContains'], clause['note'])
+            return
         self.assertEqual(len(part), 3, 'Meaningful Hindi needs a real source word')
         self.assertIn((row['ref'], part[1].strip(), part[2]), self.CONTINUATIONS,
                       'Only an independently reviewed exact continuation is allowed')
+
+    def test_para_twenty_six_exact_supplied_predicates_remain_neutral(self):
+        directory = ROOT / 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09'
+        cases = json.loads((directory / 'neutral-cases.json').read_text())
+        self.assertTrue(cases)
+        canonical = canonical_words()
+        for case in cases:
+            surah, number = self.coordinate(case['ref'])
+            self.assertTrue(self.BOUNDARIES[1] <= (surah, number) < self.BOUNDARIES[2])
+            source = json.loads((ROOT / f'source-vault/easy-hindi/surah-{surah:03}.json').read_text())
+            row = enrich(refine(copy.deepcopy(source[number - 1])), canonical[case['ref']])
+            matches = [(part, clause) for clause in row['clauses'] for part in clause['hindi']
+                       if part[1].strip() == case['sourceFragment'].strip()]
+            self.assertEqual(len(matches), 1, case)
+            part, clause = matches[0]
+            self.assertEqual(part, [0, part[1]], 'A supplied predicate has neither a false local owner nor a continuation')
+            self.assertEqual((clause['startWord'], clause['endWord']), (case['start'], case['end']))
+            self.assertIn(case['noteContains'], clause['note'])
 
     def test_reviewed_literal_base_meanings_reach_the_reader(self):
         self.assert_meaning_cases('base-cases.json', base_only=True)
