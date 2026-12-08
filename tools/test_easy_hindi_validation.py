@@ -304,19 +304,31 @@ class AlignmentReleaseGate(unittest.TestCase):
             ('29:39', 'तबाह किया।'),
         }
         observed = []
+        continuations = []
         for juz, ref, row in self.focused_juz_rows():
             for clause in row['clauses']:
                 for owner, fragment, *extra in clause['hindi']:
-                    if owner == 0 and any(ch.isalpha() or ch.isdigit() for ch in fragment):
+                    if owner == 0 and any(unicodedata.category(ch)[0] in 'LMN' for ch in fragment):
                         with self.subTest(juz=juz, ref=ref, fragment=fragment):
-                            self.assertIn((ref, fragment.strip()), implied)
-                            self.assertFalse(extra)
-                            self.assertIn('अलग अरबी शब्द', clause['note'])
-                            observed.append((ref, fragment.strip()))
-                if juz == 20:
+                            if extra:
+                                self.assertEqual(juz, 19)
+                                self.assertEqual(len(extra), 1)
+                                continuations.append((ref, fragment.strip(), extra[0]))
+                            else:
+                                self.assertIn((ref, fragment.strip()), implied)
+                                self.assertIn('अलग अरबी शब्द', clause['note'])
+                                observed.append((ref, fragment.strip()))
+                if juz in (19, 20):
                     for first, last, *_ in clause['links']:
                         self.assertEqual(first, last, f'{ref} must link one Arabic word at a time')
         self.assertCountEqual(observed, implied)
+        self.assertCountEqual(continuations, [
+            ('26:30', 'मुझे क़ैद करोगे', 'Q:26:29:W:6'),
+            ('26:58', 'से', 'Q:26:57:W:2'),
+            ('26:134', 'से', 'Q:26:133:W:2'),
+            ('26:148', 'में,', 'Q:26:147:W:1'),
+            ('26:219', 'देखता है।', 'Q:26:218:W:2'),
+        ])
 
     def test_para_twenty_dialogue_and_dependent_clauses_continue_across_ayahs(self):
         rows = {ref: row for juz, ref, row in self.focused_juz_rows() if juz == 20}
