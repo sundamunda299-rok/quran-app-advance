@@ -79,6 +79,27 @@ class ReviewGateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Outside-Para-23'):
             verify.verify_scope(source, self.scope)
 
+    def test_concurrent_main_cannot_exempt_another_file(self):
+        scope = copy.deepcopy(self.scope)
+        scope['concurrentMain']['files']['source-vault/easy-hindi/surah-024.json'] = {
+            'beforeSha256': '0' * 64, 'acceptedMainSha256': '0' * 64}
+        with self.assertRaisesRegex(ValueError, 'integration inventory'):
+            verify.verify_scope(self.source, scope)
+
+    def test_concurrent_main_cannot_replace_the_original_predecessor(self):
+        scope = copy.deepcopy(self.scope)
+        scope['concurrentMain']['files']['source-vault/easy-hindi/surah-025.json']['beforeSha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'original predecessor'):
+            verify.verify_scope(self.source, scope)
+
+    def test_accepted_concurrent_content_cannot_drift(self):
+        original = Path.read_bytes
+        def read(path):
+            raw = original(path)
+            return raw + b' ' if path.name == 'surah-025.json' else raw
+        with patch.object(Path, 'read_bytes', read), self.assertRaisesRegex(ValueError, 'Another surah changed'):
+            verify.verify_scope(self.source, self.scope)
+
     def test_changed_reviewed_row_requires_another_reading(self):
         source = copy.deepcopy(self.source)
         source['39:31']['teacherSummary'] = 'बदला गया।'

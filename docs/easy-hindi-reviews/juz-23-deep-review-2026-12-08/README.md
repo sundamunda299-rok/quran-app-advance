@@ -12,7 +12,7 @@ This is an AI editorial and software review. It does not claim human scholarly c
 
 ## Corrected behavior
 
-**157 source rows** changed. Of these,30 have changed full Hindi prose,96 have changed explicit word-card entries, and152 have clause/link changes; these categories overlap. The other200 rows were read and retained. The71 neighboring source rows in36:1–27 and39:32–75 are pinned unchanged, as are the canonical Arabic text and coordinates and all other surahs' Hindi files.
+**157 source rows** changed. Of these,30 have changed full Hindi prose,96 have changed explicit word-card entries, and152 have clause/link changes; these categories overlap. The other200 rows were read and retained. The71 neighboring source rows in36:1–27 and39:32–75 are pinned unchanged, as are the canonical Arabic text and coordinates. Other surahs retain their accepted-main Hindi files, including the concurrently merged Para 19 publication described below.
 
 All **31 multi-position Arabic groups** in this para now have independently selectable Arabic identities. Genuine indivisible Hindi meaning is shared only over its precise contribution: the single numeral `निन्यानवे` in38:23 still represents nine plus ninety; `बाद`, `जैसी`, and an explicitly repeated subject can have narrow shared ownership. Hindi taps select the reviewed primary Arabic word. A shared Hindi span never causes both adjacent Arabic words to be selected as one group.
 
@@ -64,13 +64,13 @@ The full Para23 traversal checks **357 ayahs,2,628 Arabic body targets,12 openin
 
 The existing169 native test methods are retained. The new independent cases and clause checks extend the existing Para23 methods, so old coverage cannot disappear through a changed test inventory. `run_all.py` uses fresh bounded JVM batches and rejects missing, extra, duplicate, failed, skipped or rerun test results and any input mutation during the full run.
 
-`verify.py` authenticates all reviewed row identities, canonical Arabic, neighboring rows, complete lexical ownership, source/runtime/expanded consistency, all independent cases and every predecessor-oracle replacement. Fifteen negative controls demonstrate that neighboring highlights, wrong reverse owners, multi-word Arabic groups, unlinked text, cross-clause shares, missing suffix meanings, detached vocatives, missing continuation notes, changed Arabic, changed neighbors, stale reading records, removed fixtures and unauthenticated publication transitions/archives are rejected.
+`verify.py` authenticates all reviewed row identities, canonical Arabic, neighboring rows, complete lexical ownership, source/runtime/expanded consistency, all independent cases and every predecessor-oracle replacement. Eighteen negative controls demonstrate that neighboring highlights, wrong reverse owners, multi-word Arabic groups, unlinked text, cross-clause shares, missing suffix meanings, detached vocatives, missing continuation notes, changed Arabic, changed neighbors, stale reading records, removed fixtures and unauthenticated publication transitions/archives are rejected.
 
 The Para23 publication adapter advances only exact accepted SHA256/Git-blob identities. Earlier publication receipts and archives remain unchanged. Authenticated predecessor bytes allow historical checks to replay their original evidence while the live Para23 verifier and native suite always read the current checkout.
 
 ## Verification status
 
-Completed locally: Hindi regeneration and whole-pack structural validation; all96 Hindi validation tests; the new Para23 verifier and15 negative controls; focused complete Para23 traversal and independent fixtures; the note visibility regression and existing group-note deduplication regression. The accepted-main-renderer negative control fails for the intended missing clause note.
+Completed locally: Hindi regeneration and whole-pack structural validation; all96 Hindi validation tests; the new Para23 verifier and18 negative controls; focused complete Para23 traversal and independent fixtures; the note visibility regression and existing group-note deduplication regression. The accepted-main-renderer negative control fails for the intended missing clause note.
 
 The full169-method native suite, retained historical gates, Android lint and debug/release APK/AAB packaging are required before merge. Their final receipts and GitHub Actions result are recorded in the PR after completion.
 
@@ -85,3 +85,9 @@ The full169-method native suite, retained historical gates, Android lint and deb
 - [Ibn Kathir39:29](https://quran.ksu.edu.sa/tafseer/katheer/sura39-aya29.html): the shared ownership analogy.
 
 See `independent-review.md` and `reading-ledger.json` for the reading record. Alternate established interpretations were not replaced merely to force one-to-one word alignment.
+
+## Concurrent main integration
+
+While this review was being published, Para 19 merged as `da72868e700a417f613155590fb3a2441bf17ccb`. The combined edition is **1.3.57**. Both Para 19 and Para 23 metadata and native expectations are retained. All 357 reviewed Para 23 source rows and all new independent expectations are unchanged from the independently reviewed tree `f15e09e18d5bd7d6fc6fe91d018bf5ac97ecc607`.
+
+The nine incoming source/runtime/export files for surahs 25–27 have exact original-to-accepted-main identities in `scope.json`; every other preserved Hindi identity remains in force. Three additional negative controls reject an extra exception, a changed predecessor identity or drift from accepted upstream content. No extra semantic-reading credit is claimed for the incoming Para 19 work. Its publication adapters and archives are retained byte-for-byte.

@@ -936,9 +936,9 @@
   },
   "finalInputSha256": {
     ".github/workflows/verify-offline-content.yml": "22ed490c81801805ecc764881f80487f7ac461ecfadeb4c7442a23016662a1ca",
-    "app/src/main/assets/easy-hindi/manifest.json": "efe47aa7e289d708733f1183c4ff6192e022468678a94c504562b8a824c35695",
+    "app/src/main/assets/easy-hindi/manifest.json": "ec488e2a70fc4ccb3f486a1d2d77ce6f8b813624d4c21f216d8688a98dc13b01",
     "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "cfe5c15c0067614f2281db95ad454da54b782918ff2e13872637e51597900b49",
-    "data/easy-hindi/manifest.json": "efe47aa7e289d708733f1183c4ff6192e022468678a94c504562b8a824c35695",
+    "data/easy-hindi/manifest.json": "ec488e2a70fc4ccb3f486a1d2d77ce6f8b813624d4c21f216d8688a98dc13b01",
     "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py": "62b5aeb92845ae76e1dbc466825f64664805f5544b6909e70003d4c27018992e",
     "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/verify.py": "e240953546b2129857b6d2bfdd7959196b14322043293c18f0d55b7aeb6bd6ae",
     "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/case-lineage.json": "a2038de0d6fd251b3b35cb71003a8885e8145760d271ea887e0e8c7235f83554",
@@ -950,14 +950,70 @@
     "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/prior-fixtures.json": "7c1bcd1d3df33666be605877e5d2f3ff927e49bd103bcac7593df010f220068d",
     "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/reading-ledger.json": "be0385fc01ab58bb057bf442e50b6dcbe42c1f857afa6c1d16ae6d52bf4f481b",
     "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/reverse-cases.json": "c47a003e7048d3c6e5c580c34edc15c51f677013c0726ff75a0fbfb4a48db909",
-    "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_review_gate.py": "96b0e564193ae635e9fb87103aa2faa018a3976a1173d3a7ae81780844f146d3",
-    "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/verify.py": "87b70f8d81a7327d195baf398fbfde8772154c5235d0c0c16eab08f0d698682e",
-    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "7179a61a1bc05bb8152b75599875b672a9d6f8a75ac83e1d14a21bc2c5bda903",
+    "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/test_review_gate.py": "bfe9e958f2c47368bdaa1a979ee5c7f41d3ced85a6091de10264f354cb17315d",
+    "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/verify.py": "3a4a470bac029f2716b5a552021895dd7d4eb7b945b057bcfc49ac38ad232bca",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "8e7f8a21864706effb93f54121bfb6117f52e6d33859159b1a3bbd188247e77a",
     "docs/easy-hindi-reviews/native-reader/pom.xml": "6e76e9f4771d496e4dfd77b916eb91496cef07cc2f41b8e6d5401a09ff78b85b",
     "docs/easy-hindi-reviews/native-reader/prepare.py": "8629485b67240aab3c02683fa3b49d8a2204b485c66ed88eba2c057b75a661e0",
     "docs/easy-hindi-reviews/native-reader/run_all.py": "0cd890adba8e45fd73326c4b3b683a678bd6f1a551256ccc91c06f218aab9ee0",
-    "tools/build_easy_hindi.py": "f1d8b06ab15bc6dcfb56b390fd7989a7e014fadfa2800c9f89695575dc5223f9",
+    "tools/build_easy_hindi.py": "f72ff00868be53d7314395aca3b4d1f6cc6d89f16095379dfbbd804cfaddf25a",
+    "tools/para19_previous_inputs.json.gz": "45ffccbe58be6f8f4076cc220476e06c0975a69b07482b777267891c9e4cbc06",
+    "tools/para19_publication.py": "8c6422ca188865496826fa91e91d129833d30279179fe0554514f05810111eb7",
+    "tools/para20-predecessors.json.gz": "fca47f1d5c6da79d2e6c048b16b33400ad9faa0bfdc66de86de670c43a00f7a9",
+    "tools/para20_publication.py": "11befbd17a70ef49849ed8d94d8e5fb7cf665aa6aa06cea49081f07958e9396e",
     "tools/para23-predecessors.json.gz": "87fa4bb0ae027bfc08ff3d14b02b562d7ebcb294e006c53435330c81f8e520ab",
-    "tools/para23_publication.py": "75b41366913339b61df3c7d4d49cfe7fd397627c5848a3aa061e1b7f5390762d"
+    "tools/para23_publication.py": "f6dcba8c8615194bfb252652ab4a2ed3ff463a8e2841896f596222db9ead65b9"
+  },
+  "concurrentMain": {
+    "commit": "da72868e700a417f613155590fb3a2441bf17ccb",
+    "reviewedBranchCommit": "253a1641bfe49a8bf7a560704f80d4158d445c5b",
+    "reason": "Preserve the independently merged Para 19 publication, without claiming a new Para 19 semantic reading. Para 23 source rows and all independent expectations remain identical.",
+    "files": {
+      "source-vault/easy-hindi/surah-025.json": {
+        "beforeSha256": "ea8d5a3d57c400dd7bee625fc8dc6335a40f5bd91262fcb0d74247fb31be2207",
+        "acceptedMainSha256": "9d73b142c956cb7667e87422700f5a83c7af3efad1016002f18a1f4e401f407a",
+        "acceptedMainGitBlob": "88087f3a04c4957c7068d903331c136e7fd84e34"
+      },
+      "source-vault/easy-hindi/surah-026.json": {
+        "beforeSha256": "9920b6a3a7b908f64ac1e453076d6634249a7d7053fbc900233592ad13ca33d4",
+        "acceptedMainSha256": "fcae69ef8ba18d4c20e5840172761666e6394452c809fafb07b7160d143900c5",
+        "acceptedMainGitBlob": "53f5bcc2d8b7aa2cfc3700ced2ad205029f98d25"
+      },
+      "source-vault/easy-hindi/surah-027.json": {
+        "beforeSha256": "432ce51ff3acaf63ec721f54a5ba192411dfee8e2c2063626b50828ff936a058",
+        "acceptedMainSha256": "1e4bff2f70747b15dbcf149a7f9f15d44a50ed57f8eeceba260cdf6287176b9c",
+        "acceptedMainGitBlob": "2b18608905012db2432b7c6ee4ba16b67a5fe1d1"
+      },
+      "data/easy-hindi/025.json": {
+        "beforeSha256": "f117b019ed6e251740d6d3dfcef0f7bae21a46664cf28ef04c53d36dfc9d89d4",
+        "acceptedMainSha256": "93f1aa0197b31a610f13204008263b1abe81270ea428b92caefc5664fe978741",
+        "acceptedMainGitBlob": "80df95ffd058def1dffd6cba8fbf907d67a68911"
+      },
+      "data/easy-hindi/026.json": {
+        "beforeSha256": "c36339728633567352f184c75c4495095c5aad093ed50cc35cab7c589832c657",
+        "acceptedMainSha256": "299532efad67407cff2ec0ec069a786f1c0c1872f9a789a4dc3e9ed446b16d2f",
+        "acceptedMainGitBlob": "16e1be9809a0be82e0a46e0e9516a7e02c71623a"
+      },
+      "data/easy-hindi/027.json": {
+        "beforeSha256": "cde4d00f40642d0356f56a446e6b13b15476bf2ce4f652880a3db070a4a2d173",
+        "acceptedMainSha256": "836eff4c0bd474bd410280b877e83c9a6e10294709a1eb8bfa5b3711109c3a3f",
+        "acceptedMainGitBlob": "17670e8ea9668c3a2a22a60375fa624c3ae1c0a6"
+      },
+      "app/src/main/assets/easy-hindi/025.json": {
+        "beforeSha256": "775f773beb029b87f8006d03e975c93c977b078ccdf42c5700813867f360dcd7",
+        "acceptedMainSha256": "029c8fd6e929979f23765da05b53c139271b9159b657bf75df41ff2db5b134ec",
+        "acceptedMainGitBlob": "e3e5859d1b6b07d2d8cf1e72f0977c67c1f57f88"
+      },
+      "app/src/main/assets/easy-hindi/026.json": {
+        "beforeSha256": "524509095f6ace5372dc58b62881ecdb062f0f31bd706f6c8c1ba0e76e222e5b",
+        "acceptedMainSha256": "7de4139b5d234fa439995260dc364b7db1a2e90b2ce370fcfbd46eba959ce875",
+        "acceptedMainGitBlob": "041af569dc4a6685a323aeca98ff886e85cc908c"
+      },
+      "app/src/main/assets/easy-hindi/027.json": {
+        "beforeSha256": "29108013465b5946a7437add3703387f41884a5bfcb42f4533a142f02f7ba9cd",
+        "acceptedMainSha256": "24f2b112a502e76712412a889ce0cad4578a6b04338830269e7708541db9e953",
+        "acceptedMainGitBlob": "6ae6d3e1b8536035585b9e05279ff1fbffeade31"
+      }
+    }
   }
 }

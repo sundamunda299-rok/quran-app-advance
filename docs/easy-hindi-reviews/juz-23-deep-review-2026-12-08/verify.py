@@ -22,6 +22,8 @@ KINDS = ('literal', 'reverse', 'note', 'clause', 'clause-note')
 REQUIRED_INPUTS = {
     'app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java',
     'tools/build_easy_hindi.py', 'tools/para23_publication.py', 'tools/para23-predecessors.json.gz',
+    'tools/para19_publication.py', 'tools/para19_previous_inputs.json.gz',
+    'tools/para20_publication.py', 'tools/para20-predecessors.json.gz',
     '.github/workflows/verify-offline-content.yml',
     'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java',
     'docs/easy-hindi-reviews/native-reader/prepare.py',
@@ -162,7 +164,19 @@ def verify_scope(all_source, scope, repo=ROOT):
         require(sha((repo / path).read_bytes()) == digest, 'Canonical Arabic/coordinates changed: ' + path)
     for ref, digest in scope['outsideSourceRows'].items():
         require(row_sha(all_source[ref]) == digest, 'Outside-Para-23 ayah changed: ' + ref)
+    concurrent = scope['concurrentMain']
+    require(concurrent['commit'] == 'da72868e700a417f613155590fb3a2441bf17ccb'
+            and concurrent['reviewedBranchCommit'] == '253a1641bfe49a8bf7a560704f80d4158d445c5b',
+            'Exact accepted concurrent main and previously reviewed branch')
+    allowed = {f'{directory}/{prefix}{surah:03}.json'
+               for directory, prefix in (('source-vault/easy-hindi', 'surah-'), ('data/easy-hindi', ''),
+                                         ('app/src/main/assets/easy-hindi', '')) for surah in (25, 26, 27)}
+    require(set(concurrent['files']) == allowed, 'Exact accepted Para 19 integration inventory')
     for path, digest in scope['otherHindiFiles'].items():
+        if path in concurrent['files']:
+            entry = concurrent['files'][path]
+            require(entry['beforeSha256'] == digest, 'Concurrent integration preserves original predecessor: ' + path)
+            digest = entry['acceptedMainSha256']
         require(sha((repo / path).read_bytes()) == digest, 'Another surah changed: ' + path)
     require(list(scope['reviewedSourceRows']) == REFS, 'Two complete reading records cover every ayah')
     for ref, digest in scope['reviewedSourceRows'].items():

@@ -1,4 +1,4 @@
-"""Exact Para 23 successors for the retained Hindi reviews.
+"""Exact Para 23 successors after the accepted Para 19 publication.
 
 Previous publication receipts and predecessor archives remain unchanged. Only
 these accepted SHA-256/Git-blob pairs may advance to the reviewed successors.
@@ -14,7 +14,8 @@ from para20_publication import (
     published_identity as para20_identity,
 )
 
-BASELINE = '452e5d322be2a7f0f904bad8ca4215003c4c2fe7'
+READING_BASELINE = '452e5d322be2a7f0f904bad8ca4215003c4c2fe7'
+BASELINE = 'da72868e700a417f613155590fb3a2441bf17ccb'
 
 TRANSITIONS = {
     '.github/workflows/verify-offline-content.yml': (
@@ -33,8 +34,8 @@ TRANSITIONS = {
         ('c65e652f2fab965f37c633717f98859858c5ae143ee2c250dfce79383ada3086', 'befb17419f0c3ba8e938df664768d3a50afd6f51'),
         ('f067384f6eaf70bf8b7731718c833e11bfba294be13b35d461d1097f9784db2c', '52ae02b040976b88925e026a6534fe8278175f94')),
     'app/src/main/assets/easy-hindi/manifest.json': (
-        ('dacb82cd7138bc487c2003ab0b146a796114f8b4501ee65c7f8c4c3d972cdaaf', 'a865e1cf614ed9b829b9e8a27ad9a7b9ee4c12d5'),
-        ('efe47aa7e289d708733f1183c4ff6192e022468678a94c504562b8a824c35695', 'd977a2c1d6ee656b352d2650fc5e0626770cf166')),
+        ('de9c185cd60ea774550d696908aef51b9095ec5443badea0b194cc0a2dc0dab4', 'cb52882d210ade9d45505e62b799ac50384408fd'),
+        ('ec488e2a70fc4ccb3f486a1d2d77ce6f8b813624d4c21f216d8688a98dc13b01', '5a40b45e2b08cc6ed91e3d0d7f1c8413635fe7b3')),
     'app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java': (
         ('3ffc4bd3065b3ad645a614b31d4e0f99c59a24c40c20424d2a9fe986b07d0ea2', '600e64e0548edbd262e746a18cfa3b507bc24b75'),
         ('cfe5c15c0067614f2281db95ad454da54b782918ff2e13872637e51597900b49', '3d5a7e7c7770209c274e9da8bd04d93a57bc59dc')),
@@ -51,8 +52,8 @@ TRANSITIONS = {
         ('bd88134bcde3539fbed3dd7c99864823e002e237fd1075fa9f94b92db956b977', '465878d2275496518e1cb17b993fb21250cb8843'),
         ('8b05f9a17f17e95c4de2a28074da0d91c3c7dec42271b8c5a1eba4ee2e4536c4', '00475ac1deed5ebc8210134e7e6e8ec8846bfbc3')),
     'data/easy-hindi/manifest.json': (
-        ('dacb82cd7138bc487c2003ab0b146a796114f8b4501ee65c7f8c4c3d972cdaaf', 'a865e1cf614ed9b829b9e8a27ad9a7b9ee4c12d5'),
-        ('efe47aa7e289d708733f1183c4ff6192e022468678a94c504562b8a824c35695', 'd977a2c1d6ee656b352d2650fc5e0626770cf166')),
+        ('de9c185cd60ea774550d696908aef51b9095ec5443badea0b194cc0a2dc0dab4', 'cb52882d210ade9d45505e62b799ac50384408fd'),
+        ('ec488e2a70fc4ccb3f486a1d2d77ce6f8b813624d4c21f216d8688a98dc13b01', '5a40b45e2b08cc6ed91e3d0d7f1c8413635fe7b3')),
     'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/historical_review.py': (
         ('1f306f9eb48692251c06bbf1ba05bc73f9b5cbed9516cc4b49f272565dbcf64d', 'e1ba23a8005a18eabc0a7c6aca25c4fb9ae42b0c'),
         ('62b5aeb92845ae76e1dbc466825f64664805f5544b6909e70003d4c27018992e', '4a7f453cec597ebad4fc720e9fba8b7ebde74b14')),
@@ -66,8 +67,8 @@ TRANSITIONS = {
         ('6c308e7675e9d0e8a17f65debee584cef5d6e80ca4c4e186b578bf8ba97ccd0b', 'ae9c8b83a55314246031d6a954e6653f6c718095'),
         ('11de85fbd5e0ee65e6a45bc3a94608a0a2cbd4bc457ec4a648657a3cae6c92fe', '9cb97b41557317892ae32084b182d3f827fecf0c')),
     'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java': (
-        ('a4bf604bc367989b3e1f4db08ce808a7fc2c5f1be276b5e1c7d6820fddc3ca71', '5e4e2cd82a484d6f133d0e293caa1e57d58ce02d'),
-        ('7179a61a1bc05bb8152b75599875b672a9d6f8a75ac83e1d14a21bc2c5bda903', '93e7b7765cb897b3ff3239fb449709b830e5061c')),
+        ('90a5f74426ef7712347c3b923545979bd098eedefedd13bd2b5420f05d315b5e', 'a72175a45074b2951f6e71fafaf80ef1742c4064'),
+        ('8e7f8a21864706effb93f54121bfb6117f52e6d33859159b1a3bbd188247e77a', '5aad915e3d13d0ad15f7fa022c5ad9e8ff47ec0b')),
     'source-vault/easy-hindi/surah-036.json': (
         ('563046343d2e2c67778d62656475b68d85a54a6245f36214f8ef49b7d4ef3589', 'b8ee735b5dd199e764e886c4c1d53b25a9689b61'),
         ('d138b780ac57b9101d1edfc768d9f1dffeef251f7a137aee19e17fc0a6528576', 'c3de119692963284cb17d602fe5760826bc27eb9')),
@@ -81,8 +82,8 @@ TRANSITIONS = {
         ('380068f6f4792c5a26d033c780445a42bacff54df11372963e3e7ff5dd53e595', '0b0e9d1134f1e8246ee703a922f761c56490c126'),
         ('249ca82be215aeaa856cc3ef60f6a643411592f49d877be19924bf17c154835b', 'f4195fa3e0e2e69e058811df10255d76c84e2971')),
     'tools/build_easy_hindi.py': (
-        ('6323132961330736888222a4668e7fb400bcf1bbec6e0b9dc5c15d0bd30ccab1', 'b5bf441e928066f2ee4543bf06990194fc8871be'),
-        ('f1d8b06ab15bc6dcfb56b390fd7989a7e014fadfa2800c9f89695575dc5223f9', '9d52156e7b1035835546cdcfcaf86836b362a605')),
+        ('f6ba09350a011263c474f424939e627e158553825def0cca2c9a6b943ad20d10', 'f189d30394143a7f3acd59088e0903a1d514311a'),
+        ('f72ff00868be53d7314395aca3b4d1f6cc6d89f16095379dfbbd804cfaddf25a', '40a4e3270299beaa2e4e57f2e7520eba347bdeab')),
 }
 
 ARCHIVE_SHA256 = '87fa4bb0ae027bfc08ff3d14b02b562d7ebcb294e006c53435330c81f8e520ab'
@@ -106,6 +107,7 @@ ARCHIVED_PATHS = frozenset((
 
 
 def published_digest(path, expected):
+    # The accepted Para 20 adapter already chains through the Para 19 publication.
     expected = para20_digest(path, expected)
     transition = TRANSITIONS.get(path)
     if transition and expected == transition[0][0]:
