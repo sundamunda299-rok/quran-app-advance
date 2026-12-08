@@ -1,0 +1,75 @@
+{
+  "reviewer": "hud_first_review",
+  "role": "independent_final_documentation_and_evidence_cross_check",
+  "recordedAtUtc": "2026-12-08T00:05:25.635092+00:00",
+  "status": "no_actionable_discrepancies_found",
+  "findings": [],
+  "method": "Read documentation and recorded evidence; independently recomputed inventory counts from preserved baseline and current source/expanded rows, checked final reading receipt hashes and reviewer coverage, inspected test log counts, Android stage receipts and lint XML. No optional broad tests were run for this documentation review.",
+  "confirmed": {
+    "sourceAyahsReviewed": 170,
+    "arabicBodyWords": 2693,
+    "openingWords": 4,
+    "runtimeClauses": 425,
+    "changeCounts": {
+      "changedAyahs": 163,
+      "fullHindiChangedAyahs": 41,
+      "quoteOnlyFullHindiChangedAyahs": 27,
+      "wordingFullHindiChangedAyahs": 14,
+      "changedWordCards": 473,
+      "baseMeaningChangedWords": 396,
+      "contextMeaningChangedWords": 196,
+      "teacherNoteChangedWords": 429
+    },
+    "inventoryRowDiscrepancies": [],
+    "readingReceipts": {
+      "receiptFiles": 6,
+      "coveredAyahs": 170,
+      "distinctReviewersPerAyah": 2,
+      "finalSourceRowHashDiscrepancies": 0
+    },
+    "data": {
+      "finalCommandsPassed": 18,
+      "finalCommandsPlanned": 18,
+      "unittestCasesObservedInFinalLogs": 186,
+      "supplementalAssetConsumersPassed": 2,
+      "initialFailurePreserved": true,
+      "noNamespaceIsolationClaim": true
+    },
+    "android": {
+      "assembleDebug": "passed",
+      "assembleRelease": "passed",
+      "bundleRelease": "passed",
+      "lint": "passed",
+      "lintErrors": 0,
+      "lintWarningReportEntries": 90,
+      "distinctRepeatedDebugReleaseWarnings": 45,
+      "coreLintIssues": 0,
+      "debugSignature": "verified",
+      "releaseApkAndAab": "unsigned_as_documented"
+    },
+    "coreChecksPassed": 163,
+    "focusedNative": "4 passed / 0 failures / 0 errors / 0 skips; previously independently checked XML/logs and harness binding in gate-review-closeout.json",
+    "testReconciliation": "The 12:23 note expectation changes only the obsolete phrase and adds explicit alternative-interpretation and word-16 base assertions; original master/emphasis ownership assertions remain.",
+    "wordingAndLimitations": "Documentation distinguishes two AI readings from human scholarly certification, preserves six explained neutral fragments, identifies Robolectric native graphics rather than AVD/physical execution, and reports pre-existing lint warnings and unsigned release packaging."
+  },
+  "intentionalPendingItemsNotCountedAsFindings": [
+    "The complete native 161-method run is still being finalized by root; the current README contains NATIVE_ALL_PENDING / NATIVE_EVIDENCE_PENDING. This review does not claim that full run passed.",
+    "The already disclosed 5,924 versus 5,925 harness comment is scheduled for comment-only finalization after the running suite. Source behavior/assertions use 5,925; exact final-head CI is still required."
+  ],
+  "testExecutionDuringThisDocumentReview": [],
+  "inspectedFileSha256": {
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/README.md": "7c01a7a6aa77ba295457c1c8c5e11d6e424d45cf1753a623760c7fd7cd0019aa",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/scope.json": "249ceb667fb75de9b8836e7b4efc01628db38ba6e43147348964c65023bbee45",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/change-inventory.json": "e8a13572ca655190f0774af85ad9ab94676a1abaa5a589201bedc69a8c868d3a",
+    "docs/easy-hindi.md": "29cba595f007f1d96d362030848a320d61bdc473c41b738e5bfb4a953e65f7a7",
+    "docs/easy-hindi-reviews/native-reader/README.md": "618a0b13f28dc20231153e24d749df70c6898a4ec5f3947056c186441117d6fd",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/tests/data/README.md": "19e8df39da14def729fcf6acc7e7fe206bc4426c03d7ec7e9fe05ae110f8e6be",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/tests/data/summary.json": "8a0965815f2b9e7613601c9aea0570d83c02d4749b9e47ae1b9cb36e04f802e7",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/tests/data/final-pass/results.json.gz": "70f7e278be393bdb31360feec530bf31f6f527cb77011d59bc95f6ddf7d63ba7",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/tests/data/asset-binding/results.json.gz": "e0a68c05ba89f687ed308c17ea564bf0864cca8e3394792a91f7b47f260cc682",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/tests/android/results.json": "3a276aaddf5b4b2abb27162b5ab32290addc0ccdcf907aa1d1e17a0635f7f609",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/tests/core/result.json": "67c2f982c0b5c31bd0913ae941cecbe1c43e66a1e27356523c70b0fbeef01724",
+    "tools/test_easy_hindi_validation.py": "8c5ca1a2d778cc95ce02dc83d6103c33ff02325e8310b4a272309725329f50c8",
+    ".github/workflows/verify-offline-content.yml": "038cffeedad77c5b77af525c89dc8a3491d822f1af0e5b477a345eaa68839f60"
+  }
+}

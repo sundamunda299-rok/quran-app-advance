@@ -1,0 +1,139 @@
+{
+  "reviewer": "hud_first_review",
+  "role": "independent_read_only_gate_finding_closeout",
+  "result": "both_reported_findings_resolved",
+  "scope": "Final targeted rereading of the two previously reported gate findings and associated frozen final-focused evidence. This does not claim execution or completion of the full 161-method native suite.",
+  "reviewedInputSha256": {
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "eb2e84398bcd0188edbfe7f223b0d302ce44d8443786dc00204418e28f62152a",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py": "370b5ab38a97087b2c4efde5db79ccd85e86ce8d581df69125afeed93a701037",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py": "e5168e08a335d15120bde61d1c995b30631086f47497292ae49c5d302df8e1d4",
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/quotation-cases.json": "0b9c767e84d005ef9f7ce011ebb9f1131dc247edbc07b0751ebb1dc70776d4c5"
+  },
+  "findings": [
+    {
+      "id": "neutral_callback_and_arabic_highlight_observation",
+      "status": "resolved",
+      "observedCorrection": "HindiSelectionProbe.totalCallbacks increments on every choose callback before origin filtering. Neutral tests capture it after any expanded-layout seed, require no increment, and preserve selectedWord, Hindi paint, linkedStart, linkedEnd and unpinned state.",
+      "assessment": "The previous blind spot for callbacks incorrectly tagged fromArabic=true is closed. Arabic-only underline changes are now directly observed. Existing selected-word, Hindi-paint, pin and fresh Hindi callback assertions remain in place."
+    },
+    {
+      "id": "unwired_quotation_continuity_oracles",
+      "status": "resolved",
+      "observedCorrection": "verify_quotations is invoked by the main gate and checks 29 typed quotation row/span cases in source, runtime and expanded layers. It checks exact quote counts and prefixes/suffixes, all intervening references, unique anchors and exactly one opening/closing pair inside each specified continuous speech.",
+      "assessment": "The witness anchor correctly starts at the second opening quotation in 12:26, after Joseph’s separate completed answer. The original premature-close regression is rejected in all three layers. A balanced close/reopen corruption inside 12:39 is also rejected in all three layers.",
+      "weakenedAssertionsObserved": false
+    }
+  ],
+  "checksRunByThisReviewer": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py",
+      "tests": 12,
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py",
+      "tests": 9,
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/test_retained_identity.py",
+      "tests": 9,
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "check": "Direct in-memory verify_quotations against final current data",
+      "oracles": 29,
+      "layers": [
+        "source",
+        "runtime",
+        "expanded"
+      ],
+      "result": "passed"
+    },
+    {
+      "check": "Independently repeated original witness regression: premature closing quote at 12:26, with corresponding full/clause/Hindi segment strings coherently changed in memory",
+      "layers": [
+        "source",
+        "runtime",
+        "expanded"
+      ],
+      "result": "all 3 rejected",
+      "exceptions": [
+        "Wrong source quotation count: 12:26",
+        "Wrong runtime quotation count: 12:26",
+        "Wrong expanded quotation count: 12:26"
+      ]
+    },
+    {
+      "check": "Balanced close/reopen added inside continued 12:37–41 speech at 12:39",
+      "layers": [
+        "source",
+        "runtime",
+        "expanded"
+      ],
+      "result": "all 3 rejected",
+      "reason": "Ambiguous continuous quotation anchors at 12:37"
+    }
+  ],
+  "nativeEvidenceInspected": {
+    "directory": "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/tests/final-focused",
+    "executionOwnership": "Run by root; XML and log independently inspected by this reviewer. No second native execution was claimed.",
+    "evidenceSha256": {
+      "reader.xml.gz": "c8bda7e64f5bdc20436cdbfbefaf5b8fead79d448d7bf2ee8b73cc078faeec5a",
+      "maven.log.gz": "5757426e3b95b1bc414cd49e095ba6ab9c3ff065eac86fd7a1cbdd71150e4384",
+      "executed-harness.sha256": "1c0913dc13f1dae20beeb2edb5ed64dc795120bb1234d7ea091d1dfa5b63064b"
+    },
+    "executedHarnessMatchesCurrent": true,
+    "harnessSha256": "eb2e84398bcd0188edbfe7f223b0d302ce44d8443786dc00204418e28f62152a",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "methods": [
+      "productionTapsForEveryJuzElevenAndTwelveWord",
+      "juzElevenAndTwelveSelectPreciseHindiPhrases",
+      "juzTwelveHindiParticlesSelectTheirArabicWord",
+      "juzTwelveSelectsOnlyTheReviewedHindiFragments"
+    ],
+    "observedPara12Coverage": {
+      "widthsPx": [
+        360,
+        510
+      ],
+      "androidApi": 35,
+      "ayahs": 170,
+      "arabicBodyWordsPerWidth": 2693,
+      "openingWordsPerWidth": 4,
+      "hindiTargetsPerWidthPerLayout": 5925,
+      "layouts": [
+        "collapsed",
+        "expanded"
+      ],
+      "arabicSelectedStarts": [
+        "clear",
+        "another selected word"
+      ],
+      "literalCasesPerWidth": 231,
+      "reverseCasesPerWidth": 187,
+      "reverseTapHoldGesturesPerWidth": 768,
+      "visibleBaseContextNoteCasesAtBothWidths": 169,
+      "neutralTapHoldGesturesAcrossBothWidthsAndLayouts": 48,
+      "neutralAyahWidthCombinations": 6,
+      "bismillahSeparateChecks": {
+        "widthLayoutInstances": 4,
+        "arabicTaps": 16,
+        "freshHindiTapHoldChecks": 68,
+        "sharedJoHaiChecks": 16
+      }
+    },
+    "mavenResult": "BUILD SUCCESS"
+  },
+  "fileChangesByThisCloseout": [
+    "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/tests/gate-review-closeout.json"
+  ],
+  "frozenSourceHarnessOraclesModified": false,
+  "remainingFindingsWithinReviewedScope": []
+}

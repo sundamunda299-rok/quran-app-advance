@@ -1,0 +1,78 @@
+{
+  "reviewer": "hud_first_review",
+  "role": "independent_review_of_final_retained_oracle_reconciliation",
+  "recordedAtUtc": "2026-12-08T00:15:53.609914+00:00",
+  "status": "proposed_replacements_and_neighbor_guards_accepted",
+  "method": "Actually reread both full Hindi paragraphs, relevant canonical Arabic words, final source ownership fragments, effective cards/notes and both accepted final reading receipts. Compared the already authored literal/reverse/card fixtures and read the retained test method plus complete-character equality helper.",
+  "retainedMethod": "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+  "cases": [
+    {
+      "ref": "12:37",
+      "word": 8,
+      "arabic": "بِتَأْوِيلِهِۦ",
+      "oldLiteral": "उसका मतलब",
+      "acceptedLiteral": "कि वह कैसा होगा",
+      "sourceRowSha256": "e148a73b39e26e74769e89788be430355ede591ab674578af5efe0edf7034980",
+      "assessment": "The accepted paragraph describes the provided food before it arrives. This contextual wording makes the already chosen interpretation intelligible. The base retains उसकी हक़ीक़त या अर्थ and the visible note acknowledges the dream-interpretation alternative. The new selection belongs only to word 8; the telling verb belongs to word 7. This changes a stale semantic expectation without relaxing highlight equality.",
+      "neighborGuards": [
+        {
+          "word": 7,
+          "arabic": "نَبَّأْتُكُمَا",
+          "exactLiteral": "मैं तुम्हें बता दूँगा"
+        }
+      ],
+      "receipts": [
+        "readings/yusuf-primary.json",
+        "readings/yusuf-independent.json"
+      ]
+    },
+    {
+      "ref": "11:12",
+      "word": 10,
+      "arabic": "أَن",
+      "oldLiteral": "उनकी इन बातों से",
+      "acceptedLiteral": "क्योंकि",
+      "sourceRowSha256": "8326634ed86e2854aa857df2e652213416308918738057b21b2fadac05455685",
+      "assessment": "The causal connector introduces the opponents saying their objection. It is distinct from word 8 بِهِۦ, whose pronoun refers to the revealed message, and from word 11, the verb they say. The final Hindi and source/card notes consistently maintain those distinctions. The former wording is no longer present in the reviewed paragraph.",
+      "neighborGuards": [
+        {
+          "word": 8,
+          "arabic": "بِهِۦ",
+          "exactLiteral": "इस पैगाम को लेकर"
+        },
+        {
+          "word": 9,
+          "arabic": "صَدْرُكَ",
+          "exactLiteral": "तुम्हारा दिल",
+          "action": "retain existing assertion"
+        },
+        {
+          "word": 11,
+          "arabic": "يَقُولُوا۟",
+          "exactLiteral": "वे कहते हैं"
+        }
+      ],
+      "receipts": [
+        "readings/hud-first-primary.json",
+        "readings/hud-first-independent.json"
+      ]
+    }
+  ],
+  "assertionPolicy": "Preserve verifyLiteralPhrases exact lexical-character set equality, unique-anchor checks and all unrelated cases. The retained method runs at 510 px; the independent Para 12 fixtures separately cover both 360 and 510 px.",
+  "existingIndependentOracles": "literal-cases.json already protects 12:37 words 7/8 and 11:12 words 8/9/10; reverse-cases.json and note-cases.json independently protect the changed connector/referent and food-description interpretation.",
+  "commentCorrection": "Accept changing the stale 5,924 comment to 5,925; the executable Hindi traversal assertion already uses 5925.",
+  "executionClaim": "No native test was executed by this review. Root reports the discovery suite stopped at 157 executed: 156 passed, one failed, four unrun. This receipt does not convert that failed run into an all-pass result. Fresh affected/unrun method execution and a complete final-head 161-method CI run remain required.",
+  "filesModifiedByThisReview": [
+    "tests/legacy-final-review.json"
+  ],
+  "dataChangesAuthorizedOrMade": false,
+  "reviewedInputSha256": {
+    "literal-cases.json": "382b0e3e45ff32d191d36a68b7b588281f0bb386e11766e55855b3612fa235db",
+    "reverse-cases.json": "ce7751d5edc2277c52e27a1e23145baae7fb555c7c347550dbbcf23686eabe8e",
+    "note-cases.json": "94989520ad95b4997a001fc765135755c497db4282e63b9e4d794847ba0ae765",
+    "readings/hud-first-primary.json": "d93e910f6b6f4f3058a8b446c7d238791df06848af0fd88932b35a574e55348f",
+    "readings/hud-first-independent.json": "28d50c74fefdbb999da6670f1c4933efea4c8f1c31ff08019d084438859c330b",
+    "readings/yusuf-primary.json": "ed51d3d862b4dd12ca28b84dc530c7f2b7b7a5361047a41060cff2e8f86f71c7",
+    "readings/yusuf-independent.json": "48b511bcd80576834d0e336a503b0ddafcbdf95c55a5574e5e3f51b0c68610fe"
+  }
+}

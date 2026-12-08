@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "latestFinalRun": "post-native-reconciliation",
+  "latestFinalReceipt": "post-native-reconciliation/results.json.gz",
+  "startedAtUtc": "2026-12-08T00:16:23.233248+00:00",
+  "finishedAtUtc": "2026-12-08T00:18:43.276309+00:00",
+  "completeFinalCommands": 18,
+  "completeFinalPasses": 18,
+  "completeFinalFailures": 0,
+  "completeFinalCommandsOmitted": 0,
+  "observedTestSkips": 0,
+  "unittestCounts": {
+    "02-test-easy-hindi-validation": 91,
+    "04-para12-test-review-gate": 12,
+    "06-para11-retained-identity": 9,
+    "11-para2-retained-identity": 9,
+    "12-para2-upstream-para3-identity": 11,
+    "14-para6-overlay": 26,
+    "15-check-content-app": 7,
+    "18-test-native-reader-runner": 21
+  },
+  "unittestTotal": 186,
+  "separatePara2IndependentGateChecks": 11,
+  "separatePara2RejectedCorruptions": 9,
+  "inputFiles": 1065,
+  "toolingFiles": 8,
+  "inputMapIncludesIgnoredGeneratedAssetsFromStart": true,
+  "explicitIgnoredAssets": {
+    "app/src/main/assets/hadith.sqlite": {
+      "sha256": "3ab6dd3f8ea2703cb552dec4342c4cf8a1e2f50864944e3240a4dc8a476d66a0",
+      "bytes": 303865856
+    },
+    "app/src/main/assets/quran.sqlite": {
+      "sha256": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+      "bytes": 19828736
+    },
+    "app/src/main/assets/translations.sqlite": {
+      "sha256": "d6474e62bd2e5b53d0921e9a487e8d53a0e4957bac3285d8ea4081dd25a1fefe",
+      "bytes": 16453632
+    },
+    "app/src/main/assets/hadith-manifest.json": {
+      "sha256": "5b2c94886628792f156d26807192d30f98eab2c9b56e8a8f27d7523322e7cbeb",
+      "bytes": 2724
+    },
+    "app/src/main/assets/translations-manifest.json": {
+      "sha256": "3df01c2dea8001eba5e06215dc36584e102e3c512b2851872093541654f5faa1",
+      "bytes": 850
+    }
+  },
+  "inputTreeSha256": "82355bfc4752168818596eeab524b3f854a2df82a310a1bc99467dddf5feb1ce",
+  "inputTreeBeforeAfterIdentical": true,
+  "inputChangesObserved": [],
+  "previousExecutionsPreserved": [
+    {
+      "receipt": "results.json.gz",
+      "status": "interrupted_after_stale_note_wording_assertion",
+      "commandsExecuted": 2,
+      "failedCommands": 1
+    },
+    {
+      "receipt": "final-pass/results.json.gz",
+      "status": "passed",
+      "commandsPassed": 18,
+      "qualification": "Before the final native-selector reconciliation."
+    },
+    {
+      "receipt": "asset-binding/results.json.gz",
+      "status": "passed",
+      "commandsPassed": 2,
+      "qualification": "Supplemental ignored-asset hash binding for that previous run."
+    }
+  ],
+  "latestRunReason": "Final native selector reconciliation changed harness/legacy receipts/publication transition/retained identity/scope pins, so all 18 non-build gates were executed afresh with explicit ignored-asset hashing.",
+  "networkNamespaceIsolation": false,
+  "networkIsolationReason": "Earlier preflight rejected unshare --net with Operation not permitted. The checks use provided local dependencies and make no namespace-isolation claim.",
+  "sharedContentOrHadithAssetsRegeneratedByThisRunner": false,
+  "nativeCoverageBoundary": {
+    "thisSuite": "Native-reader runner unit controls only; root owns UI simulation and GitHub CI.",
+    "earlierLocalFullRunReportedByRoot": {
+      "executed": 157,
+      "passed": 156,
+      "failed": 1,
+      "unrun": 4,
+      "status": "not_a_complete_pass"
+    },
+    "requiredMergeGateReportedByRoot": "Full 161-method native GitHub CI on the exact published head before merge; no assertion of that CI result is made in this Python receipt."
+  }
+}

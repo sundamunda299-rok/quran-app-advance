@@ -1,0 +1,97 @@
+{
+  "producer": "python-final/run_post_native_reconciliation.py",
+  "status": "passed",
+  "commandCount": 18,
+  "inputTreeSha256Before": "82355bfc4752168818596eeab524b3f854a2df82a310a1bc99467dddf5feb1ce",
+  "inputTreeSha256After": "82355bfc4752168818596eeab524b3f854a2df82a310a1bc99467dddf5feb1ce",
+  "files": {
+    "01-validate-easy-hindi.log.gz": {
+      "sha256": "476ed0eae5afe0fdbbefe91f3c047798353fd2f1e440ff8ecdde16cd0bf8a03e",
+      "bytes": 176
+    },
+    "02-test-easy-hindi-validation.log.gz": {
+      "sha256": "626741f7f260b6d439336c475c66c1416b4d45ed05952455971d3e467bba6cce",
+      "bytes": 57
+    },
+    "03-para12-verify.log.gz": {
+      "sha256": "2cc3bff572381e64b2df6c2a8284c534f11727f3f9636622f110a19ce9b3276e",
+      "bytes": 272
+    },
+    "04-para12-test-review-gate.log.gz": {
+      "sha256": "e99180531101892297adff1d26595a9f09ec984d42ea106c334d686afcb530dc",
+      "bytes": 55
+    },
+    "05-para11-verify.log.gz": {
+      "sha256": "8ffa1802f51066632ab1cf203838c6f1fcb81c6f602eb1c540a971bc3617946e",
+      "bytes": 236
+    },
+    "06-para11-retained-identity.log.gz": {
+      "sha256": "09e096987cb63410ff5af62e1683ce7dfbf2cdca44f8a172d42f9d6194de8822",
+      "bytes": 54
+    },
+    "07-para3-deep-verify.log.gz": {
+      "sha256": "217270f17ad95c427c19f52600cbbd4f67bd896381a8721d926d9db23a606271",
+      "bytes": 191
+    },
+    "08-para1-2-final-verify.log.gz": {
+      "sha256": "f92beb6bbcb2ae5b2a86e7486ee06901fa075f633346c3b47ca8b99657b3c25f",
+      "bytes": 324
+    },
+    "09-para2-verify.log.gz": {
+      "sha256": "3086a1535f029a38bac30f265f9086e4e57cf1565945d05b619e57954015f04c",
+      "bytes": 217
+    },
+    "10-para2-test-review-gate.log.gz": {
+      "sha256": "40f310d73fc1c6e0dc41002dcc6842ec2270f85da9c40ffd80114785e827abf0",
+      "bytes": 153
+    },
+    "11-para2-retained-identity.log.gz": {
+      "sha256": "c9eb7c3f87b27c13ff72fe1e552d29bc662dcd40f4a2e5f6382a242f6fbb34c9",
+      "bytes": 54
+    },
+    "12-para2-upstream-para3-identity.log.gz": {
+      "sha256": "89cd50f36ba32acb88704d6b3980246b8808b2966815fd0172025e7ef82cdaf2",
+      "bytes": 54
+    },
+    "13-para6-7-verify.log.gz": {
+      "sha256": "5a3970fd612bb490fc8589ec2342f9606c565ffcdd1380ffa87d0744d5ce0d69",
+      "bytes": 424
+    },
+    "14-para6-overlay.log.gz": {
+      "sha256": "d1e5b29fa82b6123638793d438aae18390814103580d4de498b589bc77305340",
+      "bytes": 55
+    },
+    "15-check-content-app.log.gz": {
+      "sha256": "0a117b371170bebafac0c02e0d3ad3155bf626dd0be745d5d55327130981a6d3",
+      "bytes": 854
+    },
+    "16-check-hadith.log.gz": {
+      "sha256": "0ab47ecf2887903a6859af0dfe6a3f1be08d78c56baca819c5cace40f8f337e9",
+      "bytes": 1552
+    },
+    "17-check-hadith-runtime.log.gz": {
+      "sha256": "97e171a6134675b375c7420ca563cefef4fa59e3dad9a6ef470097b9760c9865",
+      "bytes": 333
+    },
+    "18-test-native-reader-runner.log.gz": {
+      "sha256": "aa854e3a762eef41956729e3e7a8f0a2e8e5a95a956a43ebf217ba42333b83b3",
+      "bytes": 55
+    },
+    "inputs-after.json.gz": {
+      "sha256": "2a71f63efb124c08d2ffb3bd6a14991cc3d72890430f9338c449f9d67cac96da",
+      "bytes": 56616
+    },
+    "inputs-before.json.gz": {
+      "sha256": "5aeb3bafe71241290bd0ad3ef840fa9700a1ed0e3cf250e257a1174d26b8ede0",
+      "bytes": 56616
+    },
+    "para2-verifier-independent-review.json.gz": {
+      "sha256": "dc95271e585209ee7502fb7661b7638dcbcf83675f9f6eff31a101c8bfb38324",
+      "bytes": 1115
+    },
+    "results.json.gz": {
+      "sha256": "386f30514d7b75a78d6b81759704576f43feccbcccd10c2137a04bcbad0df318",
+      "bytes": 3154
+    }
+  }
+}

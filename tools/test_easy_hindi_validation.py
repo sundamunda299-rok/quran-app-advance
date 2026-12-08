@@ -637,8 +637,10 @@ class AlignmentReleaseGate(unittest.TestCase):
         links = {link[0]: link for link in clause['links']}
         self.assertEqual(links[17][:3], [17, 17, 'मेरे मालिक ने'])
         self.assertEqual(links[17][4], 'मेरा मालिक')
-        self.assertIn('जिसके घर में यूसुफ़ रहते थे', links[17][3])
+        self.assertIn('जिसके घर यूसुफ़ रहते थे', links[17][3])
+        self.assertIn('दूसरी व्याख्या रब को अल्लाह मानती है', links[17][3])
         self.assertEqual(links[16][:3], [16, 16, 'बेशक'])
+        self.assertEqual(links[16][4], 'बेशक वह')
         for owner, expected in [(16, 'बेशक'), (17, 'मेरे मालिक ने')]:
             self.assertEqual(''.join(s[1] for s in clause['hindi'] if s[0] == owner).strip(), expected)
 

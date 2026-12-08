@@ -7,6 +7,7 @@ perform that reading or certify an interpretation.
 """
 import gzip
 import hashlib
+import importlib.util
 import itertools
 import json
 from pathlib import Path
@@ -242,6 +243,15 @@ def verify_readings(scope, rows):
 
 def main():
     check_runtime_pack(ROOT)
+    successor_path = HERE.parent / 'juz-12-deep-review-2026-12-08/retained_identity.py'
+    successor_spec = importlib.util.spec_from_file_location('para12_retained_identity', successor_path)
+    successor = importlib.util.module_from_spec(successor_spec)
+    successor_spec.loader.exec_module(successor)
+    retained_inputs = successor.verified_baseline_inputs(ROOT)
+
+    def historical_input(path):
+        return retained_inputs.get(path, (ROOT / path).read_bytes())
+
     baseline = baseline_files()
     identity = json.loads((HERE / 'baseline-identity.json').read_text())
     require(identity['baseCommit'] == BASELINE
@@ -262,11 +272,11 @@ def main():
         return expected
 
     for path, expected in identity['unchangedFileSha256'].items():
-        require(sha((ROOT / path).read_bytes()) == published(path, preserved_upstream.get(path, expected)),
+        require(sha(historical_input(path)) == published(path, preserved_upstream.get(path, expected)),
                 f'Outside-scope input changed: {path}')
     scope = json.loads((HERE / 'scope.json').read_text())
     for path, expected in scope['finalFileSha256'].items():
-        require(sha((ROOT / path).read_bytes()) == published(path, expected), f'Final reviewed input changed: {path}')
+        require(sha(historical_input(path)) == published(path, expected), f'Final reviewed input changed: {path}')
     selected = {'source': {}, 'runtime': {}, 'expanded': {}}
     for surah in (9, 10, 11):
         for kind, path in (
@@ -274,7 +284,7 @@ def main():
                 ('expanded', f'data/easy-hindi/{surah:03}.json'),
                 ('runtime', f'app/src/main/assets/easy-hindi/{surah:03}.json')):
             before = rows_by_ref(baseline[path], path)
-            after = rows_by_ref((ROOT / path).read_bytes(), path)
+            after = rows_by_ref(historical_input(path), path)
             require(list(before) == list(after), f'Canonical row ordering changed: {path}')
             for ref, row in after.items():
                 if ref in REFS:

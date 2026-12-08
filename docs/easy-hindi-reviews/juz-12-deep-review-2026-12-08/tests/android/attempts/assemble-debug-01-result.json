@@ -1,0 +1,22 @@
+{
+  "stage": "assemble-debug",
+  "tasks": [
+    ":app:assembleDebug"
+  ],
+  "command": [
+    "/workspace/scratch/ae3d25330b6a/tooling/gradle-8.11.1/bin/gradle",
+    ":app:assembleDebug",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=1",
+    "--stacktrace"
+  ],
+  "cwd": "/workspace/scratch/ae3d25330b6a/quran-app-advance",
+  "startedAtUtc": "2026-12-07T23:48:57.561784+00:00",
+  "status": "failed",
+  "log": "/workspace/scratch/ae3d25330b6a/android-final/assemble-debug.log",
+  "finishedAtUtc": "2026-12-07T23:50:15.459825+00:00",
+  "durationSeconds": 77.898,
+  "exitCode": 1,
+  "logSha256": "69fdf9a278ee80d182adee061ac490345eaebf8962bb9b3a312e4e535e07d4df"
+}

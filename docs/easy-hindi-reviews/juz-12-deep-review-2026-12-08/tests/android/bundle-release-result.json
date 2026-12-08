@@ -1,0 +1,26 @@
+{
+  "stage": "bundle-release",
+  "tasks": [
+    ":app:bundleRelease"
+  ],
+  "command": [
+    "/workspace/scratch/ae3d25330b6a/tooling/gradle-8.11.1/bin/gradle",
+    ":app:bundleRelease",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=1",
+    "--stacktrace",
+    "-Dhttp.proxyHost=127.0.0.1",
+    "-Dhttp.proxyPort=33317",
+    "-Dhttps.proxyHost=127.0.0.1",
+    "-Dhttps.proxyPort=33317"
+  ],
+  "cwd": "/workspace/scratch/ae3d25330b6a/quran-app-advance",
+  "startedAtUtc": "2026-12-07T23:53:12.556692+00:00",
+  "status": "passed",
+  "log": "/workspace/scratch/ae3d25330b6a/android-final/bundle-release.log",
+  "finishedAtUtc": "2026-12-07T23:53:42.403524+00:00",
+  "durationSeconds": 29.847,
+  "exitCode": 0,
+  "logSha256": "3719214952bc64ce71d751b06a87f560ec6963b3b877595794b4ed4f2b262657"
+}

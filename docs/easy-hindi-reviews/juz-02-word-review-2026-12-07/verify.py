@@ -90,6 +90,15 @@ def main():
     overlay = importlib.util.module_from_spec(overlay_spec)
     overlay_spec.loader.exec_module(overlay)
     retained_inputs = overlay.verified_baseline_inputs(ROOT)
+    successor_path = HERE.parent / 'juz-12-deep-review-2026-12-08/retained_identity.py'
+    successor_spec = importlib.util.spec_from_file_location('para12_retained_identity', successor_path)
+    successor = importlib.util.module_from_spec(successor_spec)
+    successor_spec.loader.exec_module(successor)
+    para12_inputs = successor.verified_baseline_inputs(ROOT)
+
+    def historical_input(path):
+        return retained_inputs.get(path, para12_inputs.get(path, (ROOT / path).read_bytes()))
+
     scope = json.loads((HERE / 'scope.json').read_text())
     upstream_receipt = scope['upstreamPreservationReceipt']
     require(sha((HERE / upstream_receipt['path']).read_bytes()) == upstream_receipt['sha256'],
@@ -129,11 +138,11 @@ def main():
         return original if path in retained_inputs else expected
 
     for path, digest in scope['finalFileSha256'].items():
-        require(sha(retained_inputs.get(path, (ROOT / path).read_bytes())) == expected_file(path, digest), f'Changed reviewed input: {path}')
+        require(sha(historical_input(path)) == expected_file(path, digest), f'Changed reviewed input: {path}')
     for path, digest in scope['preservedSourceSha256'].items():
         require(sha((ROOT / path).read_bytes()) == digest, f'Canonical/reference source changed: {path}')
     for path, digest in scope['unchangedFileSha256'].items():
-        require(sha(retained_inputs.get(path, (ROOT / path).read_bytes())) == expected_file(path, digest), f'Out-of-scope file changed: {path}')
+        require(sha(historical_input(path)) == expected_file(path, digest), f'Out-of-scope file changed: {path}')
     for path, digest in scope['reviewReceiptSha256'].items():
         require(sha((HERE / path).read_bytes()) == digest, f'Original review receipt changed: {path}')
     source = json.loads((ROOT / 'source-vault/easy-hindi/surah-002.json').read_text())

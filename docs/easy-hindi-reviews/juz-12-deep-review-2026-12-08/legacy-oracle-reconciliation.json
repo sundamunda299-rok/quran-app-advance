@@ -1,0 +1,103 @@
+[
+  {
+    "ref": "11:71",
+    "word": 6,
+    "arabic": "وَمِن",
+    "method": "juzTwelveSelectsOnlyTheReviewedHindiFragments",
+    "oldExpectedPieces": [
+      "और"
+    ],
+    "reviewedExpectedPieces": [
+      "और",
+      "के बाद"
+    ],
+    "decision": "Retain the reviewed shared temporal phrase. MIN governs WARA, and natural Hindi realizes the two-word construction as के बाद. Only that temporal span is shared; और belongs solely to word 6 and the second इसहाक़ solely to word 8. The reverse primary for के बाद remains word 7.",
+    "individualCards": {
+      "6": "और … से",
+      "7": "पीछे / बाद"
+    },
+    "independentReader": "yusuf_review",
+    "primaryReader": "hud_last_review",
+    "integratingReader": "root",
+    "addedNeighborGuard": {
+      "word": 8,
+      "anchor": "इसहाक़ के बाद",
+      "text": "इसहाक़"
+    },
+    "assertionPreserved": "Complete selected-character equality, including rejection of extra neighboring characters; no assertion was removed.",
+    "sources": [
+      "https://corpus.quran.com/wordmorphology.jsp?location=(11:71:6)",
+      "https://corpus.quran.com/wordmorphology.jsp?location=(11:71:7)",
+      "https://quran.ksu.edu.sa/tafseer/tabary/sura11-aya71.html"
+    ]
+  },
+  {
+    "ref": "12:23",
+    "word": 17,
+    "test": "test_yusuf_master_meaning_and_emphasis_have_separate_packaged_targets",
+    "oldExpectedNoteFragment": "जिसके घर में यूसुफ़ रहते थे",
+    "reviewedExpectedNoteFragment": "जिसके घर यूसुफ़ रहते थे",
+    "decision": "The already chosen human-master reading and exact word17 and word16 ownership are unchanged. The two readers accepted a natural note that also acknowledges the established Allah interpretation. Synchronize the old substring expectation and add checks for the acknowledged alternative and the restored word16 bound-pronoun base.",
+    "assertionsPreserved": "All existing exact context, lexical base and distinct Hindi ownership assertions remain; two additional base/note assertions were added.",
+    "primaryReader": "yusuf_review",
+    "independentReader": "hud_first_review",
+    "integratingReader": "root",
+    "beforeTestFileSha256": "609d299ef792a82998145856984436106abda29fb9bbe19c5773cebb0e2666c5"
+  },
+  {
+    "ref": "12:37",
+    "word": 8,
+    "arabic": "بِتَأْوِيلِهِ",
+    "method": "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+    "oldExpectedPieces": [
+      "उसका मतलब"
+    ],
+    "reviewedExpectedPieces": [
+      "कि वह कैसा होगा"
+    ],
+    "decision": "The already selected incoming-food interpretation is expressed naturally and is supported by Zamakhshari. The independent final source fixture already specifies the full new phrase. Preserve exact lexical-character equality and add word7 as an adjacent verb guard. The visible note retains the established dream interpretation as an alternative.",
+    "primaryReader": "yusuf_review",
+    "independentReader": "hud_first_review",
+    "integratingReader": "root",
+    "addedNeighborGuard": {
+      "word": 7,
+      "text": "मैं तुम्हें बता दूँगा"
+    },
+    "sources": [
+      "https://www.greattafsirs.com/Tafsir_Library.aspx?AyahNo=37&FromMainTafsir=1&LanguageID=1&MadhabNo=1&SoraNo=12&TafsirNo=2",
+      "https://quran.ksu.edu.sa/tafseer/tabary/sura12-aya37.html"
+    ],
+    "assertionPreserved": "Complete selected-character equality; no method or semantic selection assertion removed."
+  },
+  {
+    "ref": "11:12",
+    "word": 10,
+    "arabic": "أَن",
+    "method": "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+    "oldExpectedPieces": [
+      "उनकी इन बातों से"
+    ],
+    "reviewedExpectedPieces": [
+      "क्योंकि"
+    ],
+    "decision": "AN introduces the cause, they say. BIHI atword8 separately refers to the revealed message; word9 is your breast/heart. The first and peer readings accepted this distinction before test execution. Preserve the heart assertion and add separate message and speaker guards.",
+    "primaryReader": "hud_first_review",
+    "independentReader": "hud_last_review",
+    "integratingReader": "root",
+    "addedNeighborGuards": [
+      {
+        "word": 8,
+        "text": "इस पैगाम को लेकर"
+      },
+      {
+        "word": 11,
+        "text": "वे कहते हैं"
+      }
+    ],
+    "sources": [
+      "https://corpus.quran.com/wordbyword.jsp?chapter=11&verse=12",
+      "https://quran.ksu.edu.sa/tafseer/tabary/sura11-aya12.html"
+    ],
+    "assertionPreserved": "Complete selected-character equality and existing word9 heart assertion; two additional neighboring-word assertions."
+  }
+]
