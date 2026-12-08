@@ -1,7 +1,9 @@
 {
   "schemaVersion": 1,
   "status": "passed",
-  "execution": "Robolectric 4.16.1 native graphics, Android API 35; focused production reader checks",
+  "execution": "Robolectric 4.16.1 native graphics, Android API 35; final focused production reader checks after concurrent-PR comparison",
+  "javaVersion": "17.0.21.1",
+  "javaVendor": "Eclipse Adoptium",
   "widthsPx": [
     360,
     510
@@ -19,22 +21,22 @@
     {
       "name": "productionTapsForEveryJuzFifteenAndSixteenWord",
       "outcome": "passed",
-      "seconds": 62.286
+      "seconds": 51.227
     },
     {
       "name": "reviewedBaseMeaningsAndOriginalNotesStayVisible",
       "outcome": "passed",
-      "seconds": 0.534
+      "seconds": 0.444
     },
     {
       "name": "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
       "outcome": "passed",
-      "seconds": 0.585
+      "seconds": 0.557
     },
     {
       "name": "juzFifteenAndSixteenSelectPreciseHindiPhrases",
       "outcome": "passed",
-      "seconds": 11.952
+      "seconds": 14.454
     }
   ],
   "inputHashesUnchanged": true,
@@ -57,9 +59,9 @@
     "app/src/main/assets/easy-hindi/015.json": "5b5ab16a09077962aaa7d244b864fdc2f0f143e5534c4c69696bc138af1d0159",
     "app/src/main/assets/easy-hindi/016.json": "deb9972420995e14ff36baae63b72da174877c8faab841ef33872fed0a1fbb4e",
     "app/src/main/assets/easy-hindi/017.json": "7a3674a3edd2694dfb82eef88616e44945d6b0dc3981b5006a496883c01e6263",
-    "app/src/main/assets/easy-hindi/018.json": "50919591d8a1884ef27f427cc5a79ac7e8a48924a78594deb2bbf3e60f053dcc",
-    "app/src/main/assets/easy-hindi/019.json": "1f635377edebd6d0d346399cf358a5bfe271865c45aeb75236c25c271a7d1067",
-    "app/src/main/assets/easy-hindi/020.json": "4a79cd4be3de650ee583f18c17e7dbc3c3e6be2186512f73a530944197a5b462",
+    "app/src/main/assets/easy-hindi/018.json": "9f0b8f0548cc5fbcd6114507d14eaa21814f71f528f78768052cd6feeae2f580",
+    "app/src/main/assets/easy-hindi/019.json": "3cafaeee9fcba718cfbffba0ee870b822899371c810d94e68a63b1ba6a8f8a4b",
+    "app/src/main/assets/easy-hindi/020.json": "3561d9c44fcb97b97c212bf865a92777baf85f5e2732c1b9ca4c1af234f5edf8",
     "app/src/main/assets/easy-hindi/021.json": "3a81833b443d179849faeef25418701bab45657d4022eca8adca00b0c2d58f0c",
     "app/src/main/assets/easy-hindi/022.json": "4652c31285767786c05edc7e03d77e596ade57dc19d01b2253e8c25eccf0095f",
     "app/src/main/assets/easy-hindi/023.json": "3b59fb75fd8fcf9e91ec0460fcc7e0b507aff4356fdab7845efb0f250b6726b7",
@@ -154,7 +156,7 @@
     "app/src/main/assets/easy-hindi/112.json": "6c9e83b8d1ab9037ebd73b2013c037690338014e072d3967e6596b67bf86c899",
     "app/src/main/assets/easy-hindi/113.json": "3877f96eb59401cba81cd519ebc98039243708ad9e4d284294a11d6faa1dc55c",
     "app/src/main/assets/easy-hindi/114.json": "3ed9bab8669dd316850b103c8ff1908487f22d45b7c216e0ced88828d1225db1",
-    "app/src/main/assets/easy-hindi/manifest.json": "c9336743041ee892e1def613cda2219cc0f0c215631f43c1ca07d95678c703a7",
+    "app/src/main/assets/easy-hindi/manifest.json": "31c54f283f73f3ae9ab3d4c026933bc07adc30bbe61b2d4785c154179c5c8af3",
     "app/src/main/assets/fatiha-hindi.json": "6697e2932cbeb85503b378f73c8a13f762a4445c31452ac069d1fe6b28c6903a",
     "app/src/main/assets/fonts/AmiriQuran.ttf": "8fa95faaf7bd18b71789f6f57312003e30c5029218a035e5baf613a0222ab82d",
     "app/src/main/assets/quran.sqlite": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
@@ -250,12 +252,12 @@
     "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/reverse-cases.json": "ce7751d5edc2277c52e27a1e23145baae7fb555c7c347550dbbcf23686eabe8e",
     "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/clause-cases.json": "0207db8762b0ae991d7d2c0a82721339a35b6e0e88ce7c3e1e49afab8dcda520",
     "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/continuation-cases.json": "349a26eaf856454f656a2739d223ebec046e76d5b4784d167e0fb0d88cf016fa",
-    "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/kahf-cases.json": "e12b99f4b139984669a8341bc53475e00264561f7f03ac531ac8f49aaeaaba42",
-    "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/literal-cases.json": "e2ee3a96c604d0f1b2db52b0826cf8a3d24151195c5538f9a051d9910a30d741",
-    "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/maryam-cases.json": "fdd478fff4266e660cb9cf0e3902f3caaae7f10e76eed9dfeb53afc676c05fe5",
-    "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/note-cases.json": "82366521fc22ffca92853fac5f01ca057e72334439ff52fb63098ba10fd660ad",
-    "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/reverse-cases.json": "a9491704b882f7f5f4413d7ac978f1a556e82818469512b4195bee61fbb9039c",
-    "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/taha-cases.json": "4bfe62a0cebdfe59ddd5f6a8950ffefd5cf5f3066af2936a07217ee4b91c5a9c",
+    "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/kahf-cases.json": "747e8be4c30c6cf08a6e628c6a14758284e5c29dcfb43c18191760f81ff001bd",
+    "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/literal-cases.json": "d765e55c6c372c8aeb1909ab254bc76a98171fac9263691d3a851f98cd2d0176",
+    "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/maryam-cases.json": "80065960adb029f3dd408e81108eba6fdf933922052d1ae0b358d59022f0da6f",
+    "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/note-cases.json": "6983cc99710e3693fbab65e46af9d251b99801a0e44109d99b3e5b813b924368",
+    "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/reverse-cases.json": "bfe25693cb53e8d3dd26abff182a5521cf641579cb932e2f721bc054dc1e05af",
+    "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/taha-cases.json": "ac57cfe1ea780b33b3d5f27882adb453dd082a4820398177e019e39e08b36cd1",
     "docs/easy-hindi-reviews/juz-17-20-literal-cases.json": "9d1410e1bb574da55aef24d770aadfc876670744a5dad3e94cc3f3355de0f9f2",
     "docs/easy-hindi-reviews/juz-23-24-review/literal-cases.json": "f3b6b5a1c02e983d45450f033e0adebb0585710d25b65e0ee4542a02f6b735f6",
     "docs/easy-hindi-reviews/juz-23-24-review/note-cases.json": "6c308e7675e9d0e8a17f65debee584cef5d6e80ca4c4e186b578bf8ba97ccd0b",
@@ -276,8 +278,8 @@
     "source-vault/tanzil/quran-data.js": "aaf95d1dee4e7fa66f6d1fc6d08ecabdda334b424772ad128788bb06b6f6d66e",
     "source-vault/tanzil/quran-uthmani.txt": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f"
   },
-  "surefireXmlSha256": "a406ff4a9fa08530f0f0394c9a18ee9b96003a098fde45f86867496f1e2ff044",
-  "mavenLogSha256": "0ecdb1aa522b100c27cff85ad7a8eab7e71c40a7a17dee64c8b4d6edffbfe877",
+  "surefireXmlSha256": "4157c7331aa8735a008aa98a3c20ce08b5ec577b9fa9a885f057448f8d946341",
+  "mavenLogSha256": "d3b452ec2107f433a90e47b5acbe321216cff630071c29ed87b75199d78a6d41",
   "continuationCases": 9,
   "continuationTapHoldGestures": 72
 }

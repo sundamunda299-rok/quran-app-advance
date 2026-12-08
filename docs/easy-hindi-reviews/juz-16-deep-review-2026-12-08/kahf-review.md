@@ -4,7 +4,7 @@
 
 This reviewer read **all 36 consecutive ayahs and all 451 Arabic body words**, from 18:75 through 18:110, against the Arabic in the expanded offline export, every authored Hindi segment, the full Hindi paragraph, the individual base/context meanings and the visible notes. The pinned `english_saheeh.json` and `hindi_omari.json` translations were read alongside each ayah. The established contextual reading of 18:79 was retained after checking the local translation evidence. No opening Bismillah is inside this assigned range.
 
-The first contiguous reading covered 18:75–80, 81–85, 86–91, 92–97, 98–103 and 104–110. After the edits, all 36 final rows were read again in the actual in-memory `refine` → `enrich` → `expanded` representation, including every Arabic token and its effective word card. Later changes to continuation notes, the word order at 18:95, the agreed natural-language refinement at 18:88, and the peer-reported attached pronoun at 18:82 were read again. Display scripts formatted complete records; they did not decide semantic correctness or replace this reading.
+The first contiguous reading covered 18:75–80, 81–85, 86–91, 92–97, 98–103 and 104–110. After the edits, all 36 final rows were read again in the actual in-memory `refine` → `enrich` → `expanded` representation, including every Arabic token and its effective word card. Later changes to continuation notes, the word order at 18:95, the agreed natural-language refinement at 18:88, and the peer-reported attached pronoun at 18:82 were read again. The later comparison with parallel PR 151 led to four accepted precise corrections; the complete final rows 18:78, 18:87 and 18:109 were then read again, including every Arabic token, card, clause and ownership span. Display scripts formatted complete records; they did not decide semantic correctness or replace this reading.
 
 The source baseline is `df9bf2f7464056d071d3d8cd7e30392a1a50b47b`. Only assigned rows **18:75–110** in `source-vault/easy-hindi/surah-018.json` were edited. Rows 18:1–74 remain unchanged, including the upstream Para 15 work. The companion `kahf-cases.json` contains canonical SHA-256 identities for every final row personally read, calculated using sorted keys, compact JSON separators and UTF-8. A digest is an identity receipt, not proof of semantic correctness.
 
@@ -15,7 +15,7 @@ The source baseline is `df9bf2f7464056d071d3d8cd7e30392a1a50b47b`. Only assigned
 | 18:75 | Kept the two separate negative particles and the exact repeated-speech wording. |
 | 18:76 | Distinguished the completed-action particle, the verb and the separate noun for an excuse. The verb card no longer absorbs the neighbouring noun “वजह”. Kept distinct “मेरी ओर” and “से”. |
 | 18:77 | Removed the remaining two-word Arabic group for the wall being about to fall. “जो गिरने के क़रीब थी” has separate targets for the impending-action idiom, the complement marker “के” and the falling action. Explained the personification in the note. |
-| 18:78 | Restored “यह” for the demonstrative previously rendered only as “अब”. The one Hindi “बीच” legitimately serves both repeated Arabic relations. The explanation now remains in the same quotation through 18:82. |
+| 18:78 | Restored “यह” for the demonstrative previously rendered only as “अब”. The one Hindi “बीच” legitimately serves both repeated Arabic relations. The explanation now remains in the same quotation through 18:82. The later comparison restored the attached pronoun in the literal card “उस पर” and moved the correlative “उनकी” to `مَا`, together with “जिन बातों”; “असली वजह” retains its separate owner. |
 | 18:79 | Preserved the accepted “उनके आगे” reading; distinguished the literal/location possibilities from the contextual direction. |
 | 18:80–81 | Kept the supported full translation while clarifying the literal burdening verb, replacement for the two parents, greater closeness, and affection. The word cards no longer present the entire supplied contextual explanation as the literal noun meaning. |
 | 18:82 | Closed the explanation introduced at 18:78, with a visible continuation note. Kept the explicit statement that these acts were not done by the speaker's own decision. The peer check found that the literal card for `عَلَيْهِ` still omitted its attached pronoun; corrected it to “उस पर” and explained the reference, retaining natural contextual “पर”. |
@@ -23,7 +23,7 @@ The source baseline is `df9bf2f7464056d071d3d8cd7e30392a1a50b47b`. Only assigned
 | 18:84 | Restored the emphatic opening and the object pronoun in the second giving verb. “हर”, “तरह” and “के” have distinct owners; the preposition no longer highlights the neighbouring noun “तरह”. |
 | 18:85 | Retained the supported travel-course reading and its contextual note. |
 | 18:86 | Split the title. Preserved the observer's “दिखाई दिया” wording. Each of the two infinitive conjunctions now shares only its own action; it no longer highlights “चाहो” or the alternative conjunction. “या तो” and “या फिर” have separate targets. |
-| 18:87–88 | Restored the two explicitly contrasted topics and the consequence marker. Preserved the same speech across the ayah boundary. The second sentence of 18:88 now says that the person will be told to do easy work in the ruler's command, with distinct pronoun, command, relation, ease and saying-verb targets. |
+| 18:87–88 | Restored the two explicitly contrasted topics and the consequence marker. Preserved the same speech across the ayah boundary. The punishment verb at 18:87 w11 now retains “सज़ा” in its literal card while the separate displayed punishment noun keeps its own tap target. The second sentence of 18:88 now says that the person will be told to do easy work in the ruler's command, with distinct pronoun, command, relation, ease and saying-verb targets. |
 | 18:89–90 | Retained the travel sequence, sunrise description and the already separate “सूरज” / “से” protection wording. |
 | 18:91 | Separated the literal encompassing verb from its contextual idiom of complete knowledge. |
 | 18:92 | Retained the next travel-course statement. |
@@ -39,10 +39,10 @@ The source baseline is `df9bf2f7464056d071d3d8cd7e30392a1a50b47b`. Only assigned
 | 18:103–104 | Preserved the question–answer quotation across the boundary. Removed an unsupported possessive from the bare deeds noun. Split “जिनकी” so that its possessive ending belongs to the effort-with-their-suffix word. |
 | 18:105–106 | Retained the supported text, precise ownership and the visible explanation of the weight idiom. |
 | 18:107–108 | Distinguished the proper name Firdaus from the separate gardens noun. Removed the redundant possessive in the welcome phrase and explicitly connected the continuing residence statement with the preceding gardens. |
-| 18:109 | Retained the complete conditional/comparative sentence while separately expressing “इससे पहले”, “कि” and the second exhaustion verb. Repeated references to the Lord's words remain distinct. |
+| 18:109 | Retained the complete conditional/comparative sentence while separately expressing “इससे पहले”, “कि” and the second exhaustion verb. Repeated references to the Lord's words remain distinct. The literal meaning of w6 is “बातों के लिए”; its note explains that writing is inferred from the ink metaphor, rather than an additional writing verb inside this Arabic word. |
 | 18:110 | Restored the first-person direction in the revelation preposition. Gave both occurrences of the worship noun separate Hindi expression. Assigned exclusivity to its particle and “एक” to the number. Split the hoping verb from the auxiliary “हो”, and retained the prohibition in the complete clause and explanatory note. |
 
-The revision changes **28 authored rows**, including **19 full-text changes** and **93 compiled base/context/note triplets**. The full-text count includes quotation-only continuation repairs. All seven previous multiword Arabic link groups in this range are now single-word links. No verse was skipped because it was unchanged.
+The revision changes **28 authored rows**, including **19 full-text changes** and **97 compiled base/context/note triplets**. The full-text count includes quotation-only continuation repairs. All seven previous multiword Arabic link groups in this range are now single-word links. No verse was skipped because it was unchanged.
 
 ## Reference checks and editorial boundary
 
@@ -54,11 +54,25 @@ Seven explicitly justified shared Hindi fragments remain. They are enumerated in
 
 ## Regression expectations and checks
 
-`kahf-cases.json` contains **107 independent literal-character expectations, 92 reverse-owner expectations, 55 exact base/context/note expectations and 19 clause-range expectations**. Important conjunctions, attached postpositions, both title parts, repeated commands, full shared idioms, auxiliary verbs and cross-ayah notes have explicit cases.
+`kahf-cases.json` contains **110 independent literal-character expectations, 96 reverse-owner expectations, 60 exact base/context/note expectations and 19 clause-range expectations**. Important conjunctions, attached postpositions, both title parts, repeated commands, full shared idioms, auxiliary verbs and cross-ayah notes have explicit cases.
 
 Mechanical fixture sanity checks found no missing or ambiguous anchors, wrong primary reverse owners, mismatched exact character sets, mismatched word-card triplets, or changed clause ranges/required notes. Source, refined source and expanded-export validation pass for all 36 rows. These checks are structural evidence; the parent task separately runs the native Android reader, complete Hindi/data tests, lint and package builds.
 
 This is an AI language and engineering review. No human scholarly certification or physical-device test is asserted by this reading receipt.
+
+## Parallel PR 151 comparison
+
+After this review was committed, a separate Para 16 implementation appeared in [PR 151](https://github.com/sundamunda299-rok/quran-app-advance/pull/151), at commit `f702631177611597ce07e7cbb35ab86387baa2f9`, with the same `df9bf2f` parent. This reviewer compared its Kahf source rows with the independently reviewed current implementation. Four concrete improvements were accepted: the attached pronoun at 18:78 w11, the punishment meaning at 18:87 w11, the literal/context distinction at 18:109 w6, and the ownership of “उनकी” at 18:78 w8. The final wording and notes for these corrections were authored here, without replacing the accepted full translations, quotation continuations or singleton links. All three complete affected ayahs were reread after applying the corrections. Literal, reverse and card expectations were updated and their in-memory anchor/ownership/card/clause checks pass.
+
+Other differing full translations were assessed as alternative wording or as changes already covered by this review. PR 151 still has five multiword Arabic groups in this Kahf range, while this publication retains separate Arabic identities for every word. Its added context notes at 18:75 and 18:100, and richer travel-verb explanations at 18:85, 18:89 and 18:92, do not supply a missing main meaning or repair a further wrong tap owner in this version. This comparison does not claim that the two branches or their evidence bundles are interchangeable.
+
+After those four corrections, root independently read the complete final Arabic, full Hindi, every word card, every link/ownership span and every clause at 18:78, 18:87 and 18:109, and accepted the following exact canonical row identities. Earlier peer receipts remain evidence of their earlier accepted states; this additional receipt covers the later three-row delta.
+
+| Final independently reread row | Canonical SHA-256 |
+| --- | --- |
+| 18:78 | `2e6a8e32e4c40eeac77daa8c89a98bbce699bafa18dfdf4440ca69a23142f296` |
+| 18:87 | `d00470548126ec6957613e1e99283e918f32c1e011903b8f5144be0b4995fa62` |
+| 18:109 | `7203bae585d78f3d941697d008cdc55741d124f9e0f41b4daa6db7a6a42d26d3` |
 
 
 ## Independent Maryam cross-reading
@@ -69,7 +83,9 @@ The peer check found three remaining card issues, all accepted and corrected by 
 
 The author subsequently clarified only the editorial metadata of 19:24 to say that the displayed Hindi leaves the caller unnamed, while the pinned Jalandhari translation identifies an angel and the pinned Saheeh footnote records both angel and child interpretations. This reviewer read that metadata and both cited local references. The rendered paragraph, word spans and cards did not change. The source was restored to the repository's compact per-row formatting.
 
-The final Maryam source file at this acceptance point has SHA-256 `986e5fbeca735e1892dca68db2a37fcb3a7a6c21a46fa808fc2a6a9d2733a218`. The following canonical row hashes identify exactly the 47 independently checked rows (same sorted-key, compact UTF-8 JSON convention as above):
+Following the parallel PR 151 comparison, this reviewer read the complete final rows 19:7, 19:58 and 19:87 again with every Arabic token, clause, ownership span and word card. The name at 19:7 w6 now has the literal card “यह्या”; the metadata at 19:58 correctly identifies the repeated offspring noun as w9; and 19:87 w2 now teaches the possession verb “वे हक़ रखते हैं”. During that reread, root and this reviewer independently identified the remaining attached-pronoun omission at 19:58 w5. The Maryam author corrected its literal card to “उन पर”, retaining contextual “पर” and explaining the favoured-prophet antecedent. This reviewer then reread the complete corrected 19:58 once more and accepted it. The earlier byte receipt `986e5fbeca735e1892dca68db2a37fcb3a7a6c21a46fa808fc2a6a9d2733a218` describes the pre-comparison state; the canonical map below identifies the final accepted state.
+
+The final Maryam source file at this acceptance point has SHA-256 `41638520a3d77982052633be344f74fac709bbcd1c7604684b76081ab4eda10a`. The following canonical row hashes identify exactly the 47 independently checked rows (same sorted-key, compact UTF-8 JSON convention as above):
 
 ```json
 {
@@ -78,7 +94,7 @@ The final Maryam source file at this acceptance point has SHA-256 `986e5fbeca735
   "19:4": "b2c8dcc22963a4aa96ab1d9db6509e8971ccee38f421c4db26636af346e51d44",
   "19:5": "247005bac8907a15c15577c2f5f54785d5713aed3bd9660aa083ba2ab2c6ca2c",
   "19:6": "115e9c58b681d1aadec8af47eeadbbe61389b33c9492b367d277ba91d5ad6992",
-  "19:7": "7c099da5a2ab340df9ca093cc9f8cc60b591d9800f9a73f655304f653b072810",
+  "19:7": "c48c1fea0048d51171aeab49a26d6345b9a75f866c036e576223bd29060bad5c",
   "19:8": "d1342fc41ba03633e286d4c4270b3875af92a9fb2dd98ead5be4cd5eee3c07f8",
   "19:9": "34685fbbc7556da2118682c05cc79185f50f6bb10380325df99e4ad33971c474",
   "19:10": "5e95f4fbc6bf063acc35e9816fc7c049a62dc0d072a64764e82576ed227c5175",
@@ -104,7 +120,7 @@ The final Maryam source file at this acceptance point has SHA-256 `986e5fbeca735
   "19:48": "f4dae12f704a8c13633f71388f71968193a830e865a607dbbbd74d9818841e2e",
   "19:50": "07f76648e339b5ca6898b76b52498bd812614b7b93acad7da9a89aef599684fa",
   "19:53": "483f5ec9c86d428f6758796c1d4e0c0c992116209cc1c361eb2f15ab925ec02f",
-  "19:58": "9281ca4543c149a7199b59a7f96f3dd2482862f1a2ab35c083ea210cbf49a2e1",
+  "19:58": "fdccf3b5a9a524af47571697cf09e2c93aee7dfcf556d85dd549c5e5a8542c5d",
   "19:59": "db7a393e5053c7fca0d472a4f41a74f3b8a42af0be40871678dea276a669a3c3",
   "19:60": "6c07c96e263a4dc9e478456b6fb343e4dfb3e1ef2cb9cc3fe9d4c53324d56040",
   "19:61": "6d297dec5047f88591e91492a0cdb3d91d502efeba3f26fbaef384b1f8ef578c",
@@ -116,7 +132,7 @@ The final Maryam source file at this acceptance point has SHA-256 `986e5fbeca735
   "19:81": "2f0cddf722595090bf440286bb12e23e3a3f76e3f4b18b3322b9615362568038",
   "19:85": "645508c53d6f0bb7df35f6b9946ad14b8322b2747b6d074d36e7664792ea1f5e",
   "19:86": "963c3e57d4eb4a63759dc6d3607b606771ae0d34676b79fc854b265d642d4550",
-  "19:87": "157d1f86d1d438ed9989858f8424b49334243d64df66a17fa39c705f389caecc",
+  "19:87": "9e184c889d9709c747d5c05a20a597cac66ac085d61078107e92d4a0205f6b93",
   "19:91": "1c0073e3dc0a1dfbdfb1f740af00eb4b1ed1f0fea796b69e1491ad7de9a6626c",
   "19:93": "19fd61784a45fc2959c77144b652da11426e6bfc0d5cadf7ea8bab5afd56fde0",
   "19:94": "fd791ca87eeffef65fc33f88aad5de3ffb5630e33ac516021cf471a380713344"

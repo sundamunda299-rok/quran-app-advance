@@ -146,7 +146,21 @@
       "pieces": [
         {
           "anchor": "उनकी असली वजह",
-          "text": "उनकी असली वजह"
+          "text": "असली वजह"
+        }
+      ]
+    },
+    {
+      "ref": "18:78",
+      "word": 8,
+      "pieces": [
+        {
+          "anchor": "जिन बातों पर",
+          "text": "जिन बातों"
+        },
+        {
+          "anchor": "उनकी असली वजह",
+          "text": "उनकी"
         }
       ]
     },
@@ -1185,6 +1199,30 @@
           "text": "उम्मीद रखता"
         }
       ]
+    },
+    {
+      "ref": "18:87",
+      "word": 11,
+      "pieces": [
+        {
+          "anchor": "तो वह उसे बहुत कड़ी",
+          "text": "तो वह उसे"
+        },
+        {
+          "anchor": "बहुत कड़ी सज़ा देगा",
+          "text": "देगा"
+        }
+      ]
+    },
+    {
+      "ref": "18:109",
+      "word": 6,
+      "pieces": [
+        {
+          "anchor": "बातें लिखने के लिए",
+          "text": "बातें लिखने के लिए"
+        }
+      ]
     }
   ],
   "reverse": [
@@ -1739,6 +1777,30 @@
       "word": 14,
       "anchor": "उम्मीद रखता हो",
       "text": "रखता"
+    },
+    {
+      "ref": "18:78",
+      "word": 7,
+      "anchor": "उनकी असली वजह",
+      "text": "असली"
+    },
+    {
+      "ref": "18:78",
+      "word": 8,
+      "anchor": "उनकी असली वजह",
+      "text": "उनकी"
+    },
+    {
+      "ref": "18:87",
+      "word": 12,
+      "anchor": "बहुत कड़ी सज़ा देगा",
+      "text": "सज़ा"
+    },
+    {
+      "ref": "18:109",
+      "word": 6,
+      "anchor": "बातें लिखने के लिए",
+      "text": "लिखने"
     }
   ],
   "notes": [
@@ -2126,6 +2188,41 @@
       "base": "वह उम्मीद रखता है",
       "context": "उम्मीद रखता",
       "noteContains": "केवल उम्मीद नाम की संज्ञा नहीं"
+    },
+    {
+      "ref": "18:78",
+      "word": 7,
+      "base": "असली अर्थ / वजह का खुलासा",
+      "context": "असली वजह",
+      "noteContains": "उनकी का संकेत अलग"
+    },
+    {
+      "ref": "18:78",
+      "word": 8,
+      "base": "जो",
+      "context": "जिन बातों … उनकी",
+      "noteContains": "दोनों संकेत"
+    },
+    {
+      "ref": "18:78",
+      "word": 11,
+      "base": "उस पर",
+      "context": "पर",
+      "noteContains": "उसका सर्वनाम जुड़ा है"
+    },
+    {
+      "ref": "18:87",
+      "word": 11,
+      "base": "तो वह उसे सज़ा देगा",
+      "context": "तो वह उसे देगा",
+      "noteContains": "सज़ा देना शामिल है"
+    },
+    {
+      "ref": "18:109",
+      "word": 6,
+      "base": "बातों के लिए",
+      "context": "बातें लिखने के लिए",
+      "noteContains": "अलग लिखना क्रिया नहीं है"
     }
   ],
   "clauses": [
@@ -2484,12 +2581,12 @@
     "ayahCount": 36,
     "arabicWordCount": 451,
     "baselineCommit": "df9bf2f7464056d071d3d8cd7e30392a1a50b47b",
-    "method": "All 36 ayahs read in order against every Arabic token, authored Hindi spans, full paragraph, base/context cards and notes; then all 36 final refined/exported rows reread, with later note/order-only edits reread separately. Scripts only formatted records and checked structure/identity.",
+    "method": "All 36 ayahs read in order against every Arabic token, authored Hindi spans, full paragraph, base/context cards and notes; then all 36 final refined/exported rows reread, with later note/order-only edits and the accepted PR151 comparison corrections at 18:78, 18:87 and 18:109 reread separately as complete rows. Scripts only formatted records and checked structure/identity.",
     "finalRowSha256": {
       "18:75": "60f7a1ce846a64c27587a82985daadc7b95835181698f8af447ec47643069b2a",
       "18:76": "69cf1772ed3fcaca71fd730215b2172321f707695c38b0ae717573003df5fd93",
       "18:77": "03236fa5611347a6455486da0fdb2b96eca3ef424c621db75db299187a79878c",
-      "18:78": "5eff04799e3460c94553bc24452fb71dc74c8f7ad211b9e0a8cc884588b2b202",
+      "18:78": "2e6a8e32e4c40eeac77daa8c89a98bbce699bafa18dfdf4440ca69a23142f296",
       "18:79": "21ceaacf9b7a0d5412ad7abc131cdd17705a8db90fe9353260f04d531c44f893",
       "18:80": "8c847cca309e6374213d4166d7ad6b325de04b5aa06039806815a6c7cf651d9a",
       "18:81": "a5e1940ee8f80c2533b7b40b14833935be4874e9e5127a250032c99ef12b26ab",
@@ -2498,7 +2595,7 @@
       "18:84": "5e40891d400e4baaa19afc47ba58a9c84939b67b8f1d601cb1829a5337283480",
       "18:85": "d0cff7c74466f1fdbe5b0e235dc2c0e94a8e3ad204f4370153304e196193f0bb",
       "18:86": "e74a646ee3d7d89e9bb7172a2d4ba98597b7cca2201fc6d8470c9a3902ac5cd7",
-      "18:87": "d05e62f3229d5eaa9e606992bb9e67f03a8eb38570e444c52ba745aea7002ce9",
+      "18:87": "d00470548126ec6957613e1e99283e918f32c1e011903b8f5144be0b4995fa62",
       "18:88": "9508fb618374d400be91727179c4d276cc2b02abd62747f4cd263962ea6ef723",
       "18:89": "5a45c675d11726c01fb456f21737417ca85bb6372e55398a85cc8d815762e3a9",
       "18:90": "ff855c3c65ce44e71889bea872910a79e52a994d6ef4eb1acd10004261205ee1",
@@ -2520,7 +2617,7 @@
       "18:106": "35aef0522e22c43489762a06976ba61aa2b3a4bc6f075009c4a5bf524735bf05",
       "18:107": "97bf7fa7e4d48960457add3bbfe090aa2efe61f87c63fdbe700a69671a495a94",
       "18:108": "2a505cd88d1fc511acb4dd41e9dbf043f85e3d482649ea385b2a44bbf6c0ed24",
-      "18:109": "a7d46b7a32ec90c4b41f16b15071b6f4c5c0feac5cb26c6775cb2feaa29c24b6",
+      "18:109": "7203bae585d78f3d941697d008cdc55741d124f9e0f41b4daa6db7a6a42d26d3",
       "18:110": "48e4127d7e9d68a3d747ef5dea047283870ec3998bf08e32de4eb9ba73fade99"
     },
     "changedRefs": [

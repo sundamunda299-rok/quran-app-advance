@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
   "status": "passed",
-  "scope": "18 local data, historical-review and native-runner gate commands; Android/core compilation and complete reader suite are separate required CI gates",
+  "scope": "19 final local data, historical-review, native-runner and core gate commands after follow-up corrections; complete Android reader, Hadith corpus and packaging/Lint remain required CI gates",
+  "javaVersion": "17.0.21.1",
   "successfulCommands": [
     {
       "command": [
@@ -9,7 +10,7 @@
         "tools/validate_easy_hindi.py"
       ],
       "exitCode": 0,
-      "seconds": 6.195
+      "seconds": 1.326
     },
     {
       "command": [
@@ -17,7 +18,7 @@
         "tools/test_easy_hindi_validation.py"
       ],
       "exitCode": 0,
-      "seconds": 24.924
+      "seconds": 21.766
     },
     {
       "command": [
@@ -25,7 +26,7 @@
         "tools/test_quran_gloss_mapping.py"
       ],
       "exitCode": 0,
-      "seconds": 0.653
+      "seconds": 0.35
     },
     {
       "command": [
@@ -33,7 +34,7 @@
         "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/verify.py"
       ],
       "exitCode": 0,
-      "seconds": 5.544
+      "seconds": 6.584
     },
     {
       "command": [
@@ -41,7 +42,7 @@
         "docs/easy-hindi-reviews/juz-16-deep-review-2026-12-08/test_review_gate.py"
       ],
       "exitCode": 0,
-      "seconds": 1.967
+      "seconds": 2.689
     },
     {
       "command": [
@@ -49,7 +50,7 @@
         "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/verify.py"
       ],
       "exitCode": 0,
-      "seconds": 10.215
+      "seconds": 4.622
     },
     {
       "command": [
@@ -57,7 +58,7 @@
         "docs/easy-hindi-reviews/juz-12-deep-review-2026-12-08/test_review_gate.py"
       ],
       "exitCode": 0,
-      "seconds": 1.318
+      "seconds": 0.737
     },
     {
       "command": [
@@ -65,7 +66,7 @@
         "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/verify.py"
       ],
       "exitCode": 0,
-      "seconds": 9.665
+      "seconds": 3.928
     },
     {
       "command": [
@@ -73,7 +74,7 @@
         "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/test_retained_identity.py"
       ],
       "exitCode": 0,
-      "seconds": 2.058
+      "seconds": 0.71
     },
     {
       "command": [
@@ -81,7 +82,7 @@
         "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/verify.py"
       ],
       "exitCode": 0,
-      "seconds": 8.874
+      "seconds": 3.785
     },
     {
       "command": [
@@ -89,7 +90,7 @@
         "docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/verify.py"
       ],
       "exitCode": 0,
-      "seconds": 7.555
+      "seconds": 4.191
     },
     {
       "command": [
@@ -97,15 +98,17 @@
         "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/verify.py"
       ],
       "exitCode": 0,
-      "seconds": 10.198
+      "seconds": 5.125
     },
     {
       "command": [
         "python3",
-        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py"
+        "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_review_gate.py",
+        "--report",
+        "/tmp/para16-para2-verifier-independent-review.json"
       ],
       "exitCode": 0,
-      "seconds": 8.518
+      "seconds": 6.389
     },
     {
       "command": [
@@ -113,7 +116,7 @@
         "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_retained_identity.py"
       ],
       "exitCode": 0,
-      "seconds": 1.93
+      "seconds": 1.921
     },
     {
       "command": [
@@ -121,7 +124,7 @@
         "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/test_upstream_para3_identity.py"
       ],
       "exitCode": 0,
-      "seconds": 1.631
+      "seconds": 1.962
     },
     {
       "command": [
@@ -129,7 +132,7 @@
         "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py"
       ],
       "exitCode": 0,
-      "seconds": 2.381
+      "seconds": 2.461
     },
     {
       "command": [
@@ -137,7 +140,7 @@
         "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py"
       ],
       "exitCode": 0,
-      "seconds": 10.116
+      "seconds": 7.274
     },
     {
       "command": [
@@ -145,28 +148,31 @@
         "docs/easy-hindi-reviews/native-reader/test_run_all.py"
       ],
       "exitCode": 0,
-      "seconds": 0.374
+      "seconds": 0.193
+    },
+    {
+      "command": [
+        "python3",
+        "tools/check.py"
+      ],
+      "exitCode": 0,
+      "seconds": 16.325
     }
   ],
   "counts": {
     "easyHindiRegressionTests": 91,
     "sourceGlossMappingTests": 7,
     "para16MutationAndPositiveTests": 8,
-    "nativeRunnerRegressionTests": 21
+    "nativeRunnerRegressionTests": 21,
+    "coreChecks": 163
   },
   "reviewedSourceFiles": {
-    "source-vault/easy-hindi/surah-020.json": "1b534b4774387b08f0e490a4ac28e63aa4f169ae72e17b1aa1b16d53afb1daf0",
-    "source-vault/easy-hindi/surah-019.json": "986e5fbeca735e1892dca68db2a37fcb3a7a6c21a46fa808fc2a6a9d2733a218",
-    "source-vault/easy-hindi/surah-018.json": "f6bd6ecc22667fe65935cc1ad751384b92c7292b298df5c8994e26d5b3f6967f"
+    "source-vault/easy-hindi/surah-018.json": "9659e42fd5a8f4ab81059f2246ce5466d4e0844452a94824c76fd8b793523f19",
+    "source-vault/easy-hindi/surah-019.json": "41638520a3d77982052633be344f74fac709bbcd1c7604684b76081ab4eda10a",
+    "source-vault/easy-hindi/surah-020.json": "dcc0cac5cf1d95a2ef578fd014574ad1ea35ed0277f2f22a12d17294552ae642"
   },
-  "environmentAttempt": {
-    "command": [
-      "python3",
-      "tools/check.py"
-    ],
-    "outcome": "blocked before core tests by incomplete local JRE",
-    "error": "javac --release 17: release version 17 not supported; installed JRE21 has no lib/ct.sym",
-    "resolutionRequired": "Run unchanged core check with a complete JDK; GitHub workflow provisions Temurin17"
-  },
-  "historicalOutputHandling": "Para2 gate was rerun with --report /tmp/para16-para2-verifier-independent-review.json. Its historical tracked receipt was restored byte-for-byte to df9bf2f. Final Para16 identity verifier then passed."
+  "logSha256": "2ff82750544bb2298a0ff30ec27dae6c92045b2439586915348479be021208a5",
+  "resolvedEnvironmentIssue": "Initial host JRE21 lacked ct.sym; unchanged --release17 command passes with checksum-verified complete Eclipse Temurin17.0.21.1+2. No compiler requirement was weakened.",
+  "historicalOutputHandling": "Para2 gate uses --report /tmp/para16-para2-verifier-independent-review.json; tracked historical receipts remain unchanged.",
+  "hadithCoverage": "Local core SQL fixture passes; full offline Hadith corpus checks run in required CI."
 }

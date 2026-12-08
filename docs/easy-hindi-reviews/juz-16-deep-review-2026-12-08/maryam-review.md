@@ -8,19 +8,19 @@ This is a new review of the current main baseline `df9bf2f7464056d071d3d8cd7e303
 
 The complete first reading proceeded through 19:1–15, 16–30, 31–45, 46–60, 61–78, 79–90 and 91–98. A truncated display at 19:69–70 was reopened before continuing. Formatting scripts displayed the already-authored records; no script made the semantic judgments. Repeated mechanical notes of the form “यहाँ इस शब्द का मतलब है…” were assessed with the meaning they repeat; distinct grammatical, idiomatic and contextual notes were displayed and read.
 
-After editing, all **57 changed source rows** were reread from their actual final full Hindi, Arabic token order, owner spans and changed cards. The 19:17–18 preview was reopened when a result was truncated. A final correction narrowed the 19:31 `मَا` card from the whole expression “जहाँ भी” to its own broadening sense “कहीं भी”. A second reviewer identified an inconsistent inherited 19:71 note; that note was aligned with the accepted neutral “जहन्नम तक पहुँचना” wording and the explicit antecedent “पिछली आयतों की जहन्नम”. These last corrections were read again. A further independent peer check identified three residual card issues: 19:7 `لَهُ` needed the literal pronoun **उसके लिए** and a referent note; 19:24 `قَدْ` needed completed-action **हो चुका है**, without the contradictory temporal **पहले ही**; and 19:59 `فَسَوْفَ` needed its future force in the base meaning and note. Those cards were corrected, their complete final rows and spans were reread, and three authored note cases were added. These corrections did not change any displayed Hindi paragraph or ownership span. The inherited 19:24 editorial metadata was also aligned with the neutral **किसी ने** actually used in the translation; it no longer claims that this rendering explicitly names an angel.
+After editing, all **58 changed source rows** were reread from their actual final full Hindi, Arabic token order, owner spans and changed cards. The 19:17–18 preview was reopened when a result was truncated. A final correction narrowed the 19:31 `मَا` card from the whole expression “जहाँ भी” to its own broadening sense “कहीं भी”. A second reviewer identified an inconsistent inherited 19:71 note; that note was aligned with the accepted neutral “जहन्नम तक पहुँचना” wording and the explicit antecedent “पिछली आयतों की जहन्नम”. These last corrections were read again. A further independent peer check identified three residual card issues: 19:7 `لَهُ` needed the literal pronoun **उसके लिए** and a referent note; 19:24 `قَدْ` needed completed-action **हो चुका है**, without the contradictory temporal **पहले ही**; and 19:59 `فَسَوْفَ` needed its future force in the base meaning and note. Those cards were corrected, their complete final rows and spans were reread, and three authored note cases were added. These corrections did not change any displayed Hindi paragraph or ownership span. The inherited 19:24 editorial metadata was also aligned with the neutral **किसी ने** actually used in the translation; it no longer claims that this rendering explicitly names an angel.
 
-This is **one complete semantic reading plus a complete changed-row reread**, with a separate parent cross-check of selected difficult changes. It is not two independent full readings. The 41 unchanged rows retain their completed first reading.
+This is **one complete semantic reading plus a complete changed-row reread**, with a separate parent cross-check of selected difficult changes. It is not two independent full readings. The 40 unchanged rows retain their completed first reading.
 
-`maryam-cases.json` records the final canonical-JSON SHA-256 for every one of the 98 source rows. The final authored file SHA-256 is `986e5fbeca735e1892dca68db2a37fcb3a7a6c21a46fa808fc2a6a9d2733a218`.
+`maryam-cases.json` records the final canonical-JSON SHA-256 for every one of the 98 source rows. The final authored file SHA-256 is `41638520a3d77982052633be344f74fac709bbcd1c7604684b76081ab4eda10a`.
 
 ## Changes
 
 | Measure | Result |
 | --- | ---: |
-| Source ayahs changed | 57 |
+| Source ayahs changed | 58 |
 | Complete Hindi paragraphs changed | 15 |
-| Explicit word-meaning positions changed | 109 |
+| Explicit word-meaning positions changed | 116 |
 | Old multiword Arabic groups split | 7 groups / 14 words |
 | Remaining multiword Arabic groups | 0 |
 | Unlinked lexical Hindi without a continuation target | 0 |
@@ -58,13 +58,13 @@ These are explicit navigable dependencies, not silently unlinked lexical text. A
 
 The assigned reviewer ran non-writing structural validation of all 98 source rows, their refined clauses and expanded representations against canonical Arabic. The file has no remaining Arabic group wider than one word and no unlinked lexical fragment without an authenticated previous-ayah target. Full Arabic text and references were not edited.
 
-The independent fixture file contains **66 forward literal cases, 68 reverse-owner cases, 64 base/context/note cases, 16 clause cases and 9 continuation cases**. The expected strings were written manually. A mechanical check compared their character positions, primary/shared owners, word cards and clause ranges with a non-writing build preview. Four ambiguous substring anchors were narrowed (`का` inside `ज़कात`, and `न` inside `बनकर`) without changing any expected semantic owner. All final anchors are unique, and all recorded row hashes match the final source file.
+The independent fixture file contains **68 forward literal cases, 70 reverse-owner cases, 71 base/context/note cases, 16 clause cases and 9 continuation cases**. The expected strings were written manually. A mechanical check compared their character positions, primary/shared owners, word cards and clause ranges with a non-writing build preview. Four ambiguous substring anchors were narrowed (`का` inside `ज़कात`, and `न` inside `बनकर`) without changing any expected semantic owner. All final anchors are unique, and all recorded row hashes match the final source file.
 
 Native Android simulation, full-suite integration, lint, package verification and GitHub publication belong to the parent task. This document does not claim those gates ran merely because the authored data checks passed. It also does not claim physical-device testing or a human scholar's certification.
 
 ## Independent secondary review of Taha changes
 
-After completing Maryam, this reviewer independently cross-read **all 92 changed Taha source rows** against their canonical Arabic and the `df9bf2f` baseline. For each changed row, the display included every Arabic body-word position, the full current Hindi paragraph, every current contextual card meaning, the changed Hindi ownership spans, and each changed base/context/note card. This was a secondary review of the changed rows, not another complete semantic reading of all 135 Taha ayahs. It did not re-read every unchanged literal-base card or every unchanged clause note.
+After completing Maryam, this reviewer independently cross-read **the initial 92 changed Taha source rows** against their canonical Arabic and the `df9bf2f` baseline. For each changed row, the display included every Arabic body-word position, the full current Hindi paragraph, every current contextual card meaning, the changed Hindi ownership spans, and each changed base/context/note card. This was a secondary review of the changed rows, not another complete semantic reading of all 135 Taha ayahs. It did not re-read every unchanged literal-base card or every unchanged clause note.
 
 The reading proceeded in batches through 20:1–35, 36–44, 45–60, 63–73, 76–94, 96–111 and 114–134; the display skipped unchanged source rows. A truncated attempt at 36–60 was discarded and those rows were reopened in smaller complete batches. Five findings were sent to the Taha owner, who accepted and applied them:
 
@@ -74,7 +74,7 @@ The reading proceeded in batches through 20:1–35, 36–44, 45–60, 63–73, 7
 - **20:48 `إِنَّا`** shares the recast first-person **हमारे** with `إِلَيْنَا` in the passive Hindi sentence; it does not absorb **पास**.
 - **20:134 `قَبْلِهِ`** replaces the malformed contextual **इस पहले** with the intelligible discontinuous **इस … पहले**, explaining that **से** comes from the separate `مِن`.
 
-The five complete final rows, their Arabic, paragraphs, owner spans and changed cards were read again after the Taha owner applied these fixes. No further definite defect was found in this subset. The final Taha file byte SHA-256 at acceptance was `1b534b4774387b08f0e490a4ac28e63aa4f169ae72e17b1aa1b16d53afb1daf0`. The accepted row hashes below use sorted-key, compact, UTF-8 JSON, independently of file formatting.
+The five complete final rows, their Arabic, paragraphs, owner spans and changed cards were read again after the Taha owner applied these fixes. No further definite defect was found in this subset. After the PR 151 comparison, this reviewer also independently read the six final follow-up rows **20:10,71,72,87,90,115**, including the three newly changed rows 87,90,115. The accepted refinements preserve only the shared first-person **मैंने**, the coordinated **तुम्हारे**, and the first-person **हम** where appropriate; explain the preference idiom at 20:72; and repair the two discontinuous **इस … पहले** cards. No further defect was found in those six final rows. The aggregate secondary coverage is therefore **all 95 finally changed Taha rows**. The final Taha file byte SHA-256 at acceptance was `dcc0cac5cf1d95a2ef578fd014574ad1ea35ed0277f2f22a12d17294552ae642`. The accepted row hashes below use sorted-key, compact, UTF-8 JSON, independently of file formatting.
 
 | Taha reference cross-read | Accepted canonical row SHA-256 |
 | --- | --- |
@@ -82,7 +82,7 @@ The five complete final rows, their Arabic, paragraphs, owner spans and changed 
 | 20:3 | `f94ae1e3e7c264acad0ee70c68efae556e98be12cfb631ecc5544a2c89cee407` |
 | 20:7 | `3881c34cf1d47e6f4c37a3e4914601f727b249b5716a5266a5c2f106cf3dd12d` |
 | 20:8 | `28f1c86fa184b1c112568e31a37e8da96ea202b85e662b3a7102279188cb9441` |
-| 20:10 | `d13476f6fd3700060c94f60c7a6c0ba4162e4d1ba7ea034e9cdf72e0c9e25e61` |
+| 20:10 | `0639988116e1136dd50cb4fabff6a878c8b56b74f008ec71a47f5b1c550fc771` |
 | 20:11 | `479f8c1928a376cc1d7c058fbe91be9fa9d9f86bedc4f3720815600fb57ed63c` |
 | 20:12 | `d658d70c192288394864860eb756370726642c9e56634c8cc24e6d482d2cbaef` |
 | 20:13 | `5199dbe8e3fece59b3f8b77e4f6d27299df95f38e027ab0c75acb85f79788960` |
@@ -133,8 +133,8 @@ The five complete final rows, their Arabic, paragraphs, owner spans and changed 
 | 20:68 | `2f44c48a89fc9d8a490800eec5d580d1bb77927a3fe6818bee3a16cd212985f9` |
 | 20:69 | `a49e80f7ea777b5f67f79ced1e3dd4dbc26b85b693a36d98d058dfcae08a03ff` |
 | 20:70 | `a312a2962d8865ba8970f15d493d46e348c845f7176eaa17aa48c415b1581f2b` |
-| 20:71 | `63d78f8822a45f06c155fce2972b98666c9f4925047c88ca6ca1323c707bf267` |
-| 20:72 | `897c9ef0c24576b337514971a24c2a5cdca96b4a9c376fdb70964d9ad637defd` |
+| 20:71 | `41683b8f57bbec1917fab30dbaf795dfff2881ebc6184b40b806b45e7104fa1d` |
+| 20:72 | `d4724510fb5794f439afcc77579687d6767d5e4ecdbe6f36d80f9e0887cc5c16` |
 | 20:73 | `8abee4fd76e7a41e84de305822e9d55fba43fc10da5a7f44cb118189b48e9546` |
 | 20:76 | `924c0a82f04bd3ef5064d3b9fa8acc3e09dff23b7c2326b7873f062c257c17f6` |
 | 20:77 | `2042d97ccda969d15898fe6e4d29b700bf5b5b29197570f0c77892073bf8e5d1` |
@@ -143,7 +143,9 @@ The five complete final rows, their Arabic, paragraphs, owner spans and changed 
 | 20:84 | `2b52ef2e8fcc84d8ff9e0ba7b6f7c9bb8b9d8a6c120df4491310032f06c6d75f` |
 | 20:85 | `875e68eb44f4195ab481cd2ccd2bd7f676bd3f36374f62baf7337964eb71a696` |
 | 20:86 | `40afddab302a4a1cff6e42d76fbe7fecd891a98cfb5ed22fc9e811ecd1de796a` |
+| 20:87 | `0eaf362d52808bcb0904a99da0d5fbd8586aad60e005355081faa5dc2385c608` |
 | 20:88 | `525027b5d96a4cd4da19886db28851881cf9018cc33db6d60d5a00f512e32d99` |
+| 20:90 | `1d6b1e7aa074c68c5f9f9271a299815da93b2b1da0c8b7093e971e03b6bd8e37` |
 | 20:93 | `6ca23db58c1a70de7cb781a85529d8c18a7b612e3b9653a0d486e3954db07ed1` |
 | 20:94 | `d4b8ca2730054a90b7603fb005385954fde28ebe8a9e3cef290f992d2d0be376` |
 | 20:96 | `45d5b80260013181ee85057531ff724037ca22be64bacc8cf242e878e5d3a5b4` |
@@ -160,6 +162,7 @@ The five complete final rows, their Arabic, paragraphs, owner spans and changed 
 | 20:110 | `2fe67b834e53b471ae21f2d0be4399e70972c4cc0c9d8f72d5d622374fb8a129` |
 | 20:111 | `6e2ee06866d593437f107a412e40ac59bbcf659e125520e0a6e5f268efdd083b` |
 | 20:114 | `effd33ffb06fba38d98781266c46fa75efbd1f7e520dc74fae28b5a485d3636b` |
+| 20:115 | `668c1d240a0a67e636b32e3f7f3e61ec63f6e64dcd4aa3dcf5510f549d06f4ab` |
 | 20:117 | `cc1377086261eb56a95579a6d6cc250a2da63b5977f6c894543bf5e53ff41143` |
 | 20:118 | `a600d9ba59273fe6eb81e84078e15845c65fa1dc936199d9244a0d165be978e8` |
 | 20:119 | `22a7e2e371be4daf2700340fe7b5f0c21b88d433336c10929816e8e83c2968a6` |
@@ -170,3 +173,32 @@ The five complete final rows, their Arabic, paragraphs, owner spans and changed 
 | 20:126 | `517f33b9131ea853d936f41cdcc02dd4ca6e35f6b92b59e2c04b224007eddc44` |
 | 20:128 | `1836c52f359e2c39ef353562083fb6e1d8c10ffaada7a9878ccbd5e98d6f4ca1` |
 | 20:134 | `bf541c0032d7eeedf021ba6467ff87bd21b0e1e4761087976545e3fb7d5add0b` |
+
+## Comparison with the previously open Para 16 review
+
+The later-discovered PR 151 was independently compared read-only against our committed Maryam revision. Its source was commit `f702631177611597ce07e7cbb35ab86387baa2f9`; our comparison source was commit `6763c2f1a45a624e42101b5e4173bf72e93674db`. All **64 differing source rows** were read with canonical Arabic, full Hindi, all differing base/context/note cards, changed spans, refined clause notes and editorial metadata. The other **34 rows** were established as equal by parsed JSON comparison; this is not a claim of another complete 98-ayah independent reading. The first note display did not include source clause notes, so those notes were explicitly reopened and read before accepting the comparison.
+
+The exact differing references were 19:2,3,4,5,6,7,8,9,12,13,14,17,18,19,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,40,42,43,45,48,50,53,55,58,59,60,61,64,65,67,70,71,72,75,80,81,82,84,85,86,87,90,91,92,93,94,97.
+
+The comparison recovered five useful literal-card refinements without changing any complete Hindi paragraph: **यह्या** as the name's base at 19:7; **हुक्म देता है** for the imperfect verb at 19:55, with its habitual-past construction explained; **उस तक पहुँचने वाला** at 19:71, keeping Jahannam as the explicit contextual referent; **उनके ख़िलाफ़** at 19:82; and **वे हक़ रखते हैं** at 19:87. Inherited editorial metadata at 19:13, 19:58, 19:64 and 19:71 was corrected to match the actual continuation target, repeated-noun owner, speaker note and neutral-reaching wording.
+
+The complete follow-up rows **19:7,13,55,58,64,71,82,87** were reread after these changes. During that final reading, 19:55's coordinated **नमाज़ और ज़कात का** was given the same narrow shared case-marker treatment as 19:31: only **का** is shared with the prayer word; its primary reverse owner stays the zakat word. This additional span correction was approved by the parent, reread in the final expanded row, and covered by two forward cases, two reverse cases and an explanatory card case. Every other Hindi span and all full paragraphs remain identical to the pre-comparison accepted revision.
+
+Our accepted changes were retained where the earlier PR still had broader grouped selections at 19:5,26,59,70, the attached **के** ownership at 19:34, missing narrowly shared case markers at 19:31/58, malformed cards at 19:7/9/67/94, or the singular **प्यासा** for plural people at 19:86. Other differences were acceptable contextual alternatives or additional explanation; they were not imported as stylistic rewrites. No refined clause-boundary change was needed from that comparison.
+
+The parent and an independent peer then identified the omitted attached plural pronoun in 19:58 `عَلَيْهِم`. Its final literal base is **उन पर**, while contextual **पर** and the existing **जिन पर** spans stay unchanged. An explicit antecedent note and authored card case were added, and the complete final 19:58 row was read once more.
+
+## Parent independent approval of the final follow-up
+
+On 2026-12-08, the parent reviewer independently read the complete Arabic, Hindi paragraphs, cards, ownership spans and clauses of all eight follow-up rows below. After the final attached-pronoun correction, the parent reread and accepted 19:58 again. The parent explicitly approved all eight final rows at source file SHA-256 `41638520a3d77982052633be344f74fac709bbcd1c7604684b76081ab4eda10a`. This is a separate reported parent review, not a second full-surah reading by this assigned reviewer.
+
+| Final approved row | Canonical JSON SHA-256 |
+| --- | --- |
+| 19:7 | `c48c1fea0048d51171aeab49a26d6345b9a75f866c036e576223bd29060bad5c` |
+| 19:13 | `34e8821d6af80f96d681a39398de4b9a4abd48008d2d62ec40b1b963b40fd7b8` |
+| 19:55 | `6459e4ee13b0cfc0fe4f83508167ac377b67c47628a52dfa389a5ff8fa7cfe2e` |
+| 19:58 | `fdccf3b5a9a524af47571697cf09e2c93aee7dfcf556d85dd549c5e5a8542c5d` |
+| 19:64 | `3d1c9145c38217fd6fce540910ba7031edc24a7c47f92ccd2b09fc77af6f0680` |
+| 19:71 | `fd992135963e7c8441e5478af47cd5cd39413d49c941857a88be5285a92f66ab` |
+| 19:82 | `e1ac329508f838adbfebf1e80c040966eb46eb0b2def2a84a47e71c41a2ece75` |
+| 19:87 | `9e184c889d9709c747d5c05a20a597cac66ac085d61078107e92d4a0205f6b93` |

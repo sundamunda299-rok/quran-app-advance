@@ -4,14 +4,19 @@ Reviewed on **8 December 2026**, continuing the published Para 15–16 work in
 PR #110. Baseline: `df9bf2f7464056d071d3d8cd7e30392a1a50b47b`, including the
 subsequent Para 15 review. This publication is Hindi edition **1.3.50**.
 
+The initial local comparison commit `6763c2f1a45a624e42101b5e4173bf72e93674db`
+was published as `16661d50661a72afd4249bdbfe73465029d7a275`; both have the exact
+tree `942d4054234d2c8ea7e963b2543e8bf7e319eef6`. Local commit references in the
+follow-up ledgers identify that same initial content, before the final carry-overs.
+
 ## Reading coverage
 
 | Assignment | Ayahs | Arabic body words | Changed source rows | Changed full paragraphs | Wording changes | Punctuation/quote-only changes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Al-Kahf 18:75–110 | 36 | 451 | 28 | 19 | 16 | 3 |
-| Maryam 19:1–98 | 98 | 961 | 57 | 15 | 15 | 0 |
-| Taha 20:1–135 | 135 | 1,335 | 92 | 43 | 12 | 31 |
-| **Para 16** | **269** | **2,747** | **177** | **77** | **43** | **34** |
+| Maryam 19:1–98 | 98 | 961 | 58 | 15 | 15 | 0 |
+| Taha 20:1–135 | 135 | 1,335 | 95 | 43 | 12 | 31 |
+| **Para 16** | **269** | **2,747** | **181** | **77** | **43** | **34** |
 
 The two opening Bismillah sequences add eight Arabic words. Canonical Arabic,
 the pinned reference translations, and every source/export/runtime row before
@@ -22,7 +27,7 @@ Three AI readers read disjoint continuous assignments, inspecting every Arabic
 word, Hindi paragraph, base/context meaning, owner span, clause and relevant
 note. Each reread the actual corrected rows. Every changed row then received an
 independent cross-reading: the coordinating reader and another assignment's
-reader covered Kahf and Maryam; Maryam's reader covered all 92 changed Taha rows.
+reader covered Kahf and Maryam; Maryam's reader covered all 95 changed Taha rows.
 Their small additional findings were corrected and reread by the owners.
 
 This is one complete Para 16 reading plus corrected-row rereads and independent
@@ -60,6 +65,24 @@ uses one expression for multiple Arabic contributions. No unrelated neighbour
 is included in the Arabic selection. Individual base meanings and explanatory
 notes distinguish literal language from idiomatic Hindi.
 
+## Follow-up comparison with concurrent PR 151
+
+After the first reviewed tree was published, an independent Para 16 PR appeared
+at `f702631177611597ce07e7cbb35ab86387baa2f9`. Each assignment owner compared
+its source changes with this review. Concrete additional corrections were
+accepted; alternative synonyms and retained broad groups were not substituted
+for the already reviewed text.
+
+The follow-up corrects 17 complete rows across the three assignments, with no
+further full-paragraph changes. It restores attached pronouns and verb meanings,
+separates the relative “उनकी” in 18:78, distinguishes the proper name “यह्या”
+from the supplied copula, repairs two remaining “इस पहले” cards, adds narrowly
+shared first-person/possessive/case-marker spans, and updates stale editorial
+metadata. A final reread also corrected the missing plural pronoun in 19:58.
+Every follow-up row was read completely by its owner and independently by the
+coordinating reader. The detailed ledgers preserve the earlier state and record
+the final accepted hashes. The other PR's branch was left unchanged.
+
 ## Reader and data gates
 
 The complete traversal uses the production Android classes, bundled font,
@@ -76,9 +99,9 @@ methods now include the stronger traversal and independent expectations.
 
 | Independent fixture | Cases |
 | --- | ---: |
-| Complete Arabic-to-Hindi literal selections | 259 |
-| Hindi-to-Arabic primary owners | 238 |
-| Visible base/context/note cards | 189 |
+| Complete Arabic-to-Hindi literal selections | 273 |
+| Hindi-to-Arabic primary owners | 256 |
+| Visible base/context/note cards | 207 |
 | Dependent clauses and explanatory notes | 60 |
 | Cross-ayah lexical targets | 9 |
 
@@ -113,10 +136,10 @@ The final local [focused receipt](tests/local-focused.json) records four passing
 native methods with no failures, errors or skips. Its 235 authenticated inputs
 were identical before and after execution. This includes the exhaustive Para
 15–16 traversal and all 72 Para 16 continuation tap/hold gestures. The local
-[data-gate receipt](tests/local-data-gates.json) records 18 passing data,
-historical-review and native-runner gate commands. It also records a separate
-local core-compilation attempt blocked by the trimmed JRE's missing `ct.sym`;
-the unchanged core check requires a complete JDK, which CI provisions.
+[data-gate receipt](tests/local-data-gates.json) records 19 passing data,
+historical-review, native-runner and core gate commands. The initially trimmed
+local JRE lacked `ct.sym`; a checksum-verified complete Temurin 17 JDK resolved
+that environment problem without changing the required compiler flag or checks.
 
 The PR must pass both **reader-taps** and **verify** on the published revision.
 These retain the complete native suite, Hindi and mapping regressions, prior

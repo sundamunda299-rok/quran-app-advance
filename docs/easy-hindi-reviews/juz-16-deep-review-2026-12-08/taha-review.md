@@ -6,13 +6,13 @@ Reviewed on 2026-12-08 against repository base `df9bf2f7464056d071d3d8cd7e30392a
 
 I personally read all **135 ayahs and all 1,335 canonical Arabic words** in Surah Taha. For every row I read the complete Arabic sequence, the full easy Hindi paragraph, each displayed word's base and contextual meanings and teacher note, the Hindi segment owners and shared owners, the source clause boundaries and notes, and the teacher summary. The reading also followed sentences across ayah boundaries. Scripts formatted these records for reading and performed structural comparisons; they did not decide whether meanings were correct.
 
-The complete first reading proceeded through 20:1–20, 21–40, 41–60, 61–75, 76–87, 88–100, 101–115, 116–125 and 126–135. Clipped previews at 20:51, 70, 95 and 131 were separately reopened and read. After editing, I reread all changed rows in three final groups, 1–45, 46–89 and 90–135. Later corrections to 20:103 and the independent cross-review corrections at 20:10, 23, 47, 48 and 134 were individually reread from the actual final file.
+The complete first reading proceeded through 20:1–20, 21–40, 41–60, 61–75, 76–87, 88–100, 101–115, 116–125 and 126–135. Clipped previews at 20:51, 70, 95 and 131 were separately reopened and read. After editing, I reread all changed rows in three final groups, 1–45, 46–89 and 90–135. Later corrections to 20:103 and the independent cross-review corrections at 20:10, 23, 47, 48 and 134 were individually reread from the actual final file. After inspecting concurrent PR 151, six approved follow-up rows (20:10, 71, 72, 87, 90 and 115) were again completely reread, including their Arabic, full Hindi, all compiled cards, ownership, clauses, summaries and English source.
 
 The companion `taha-cases.json` records a canonical SHA-256 for **every final source row, including unchanged rows**, under `reading.rowSha256`. Hashes identify what was read; they do not substitute for the reading. Canonical row bytes are UTF-8 JSON with sorted keys, no ASCII escaping and compact comma/colon separators.
 
 Final Taha source SHA-256:
 
-`1b534b4774387b08f0e490a4ac28e63aa4f169ae72e17b1aa1b16d53afb1daf0`
+`dcc0cac5cf1d95a2ef578fd014574ad1ea35ed0277f2f22a12d17294552ae642`
 
 The original source backup was checked byte for byte against `git show df9bf2f:source-vault/easy-hindi/surah-020.json` before reporting the change counts.
 
@@ -36,7 +36,7 @@ The Tanzil Arabic was not changed. At interpretive alternatives, the existing Hi
 
 ## Changes and exact scope
 
-**92 of 135 source rows changed.** There are 43 changed full paragraphs, of which 31 are quotation-only changes and 12 contain a wording change beyond quotation marks. Separately, 97 custom word-meaning records changed across 61 rows. These are change counts, not additional verses read.
+**95 of 135 source rows changed.** There are 43 changed full paragraphs, of which 31 are quotation-only changes and 12 contain a wording change beyond quotation marks. Separately, 103 custom word-meaning records changed across 65 rows. These are change counts, not additional verses read. The last six corrections changed cards and ownership only; the three additional changed rows were 20:87, 90 and 115.
 
 The 12 paragraphs with wording changes beyond quotation punctuation are 20:7, 10, 12, 30, 38, 39, 45, 47, 65, 93, 94 and 100. The wording changes restore emphasis, make the passive message in 20:38 visible, clarify the following-clause question in 20:93, remove the unnecessary **यानी** before Harun in 20:30 and give the two alternatives in 20:65 natural Hindi. The much larger changed-row count also includes ownership, card, note and quotation-scope corrections.
 
@@ -86,7 +86,7 @@ Quotation marks now follow the continuous addresses in 20:11–17, 21–24, 25�
 
 ## Independent cases and structural verification
 
-`taha-cases.json` contains **86 literal highlight cases, 78 Hindi reverse-target cases, 70 base/context/note cases and 25 clause cases**. Their Hindi strings and expectations were manually authored from the review, rather than extracted from generated target lists. They cover all seven separated groups, important discontinuous selections, attached case markers, shared pronouns, both kinds of negation/exception constructions and the independent cross-review corrections.
+`taha-cases.json` contains **95 literal highlight cases, 90 Hindi reverse-target cases, 76 base/context/note cases and 25 clause cases**. Their Hindi strings and expectations were manually authored from the review, rather than extracted from generated target lists. They cover all seven separated groups, important discontinuous selections, attached case markers, shared pronouns, both kinds of negation/exception constructions and the independent cross-review corrections, including the six accepted findings from the concurrent-PR comparison.
 
 A read-only local check confirmed the complete expected character sets for the literal cases, the primary reverse owner of each expected Hindi fragment, the exact base/context pairs and note substrings, and the expected refined clause ranges and notes. This is a structural fixture check; actual Android hit testing is performed by the coordinating task.
 
@@ -96,17 +96,38 @@ The following final-source checks passed locally:
 - All **1,335** compiled runtime/export `(contextMeaning, teacherNote, baseMeaning)` triples agree.
 - All Arabic links are singletons; zero Taha multiword groups remain.
 - No unlinked Hindi span contains letters, marks or digits. Neutral spans contain only punctuation or spacing.
-- The final source has 166 authored clauses and 245 refined clauses. Its 38 shared Hindi spans retain explicit ownership.
+- The final source has 166 authored clauses and 245 refined clauses. Its 41 shared Hindi spans retain explicit ownership.
 
 The expanded export schema does not have a clause-level `note` field. Clause ranges can be checked in both export and runtime; clause-note expectations are checked against the refined source and the compact runtime `note`. This report does not claim that a nonexistent export field was tested.
 
 ## Independent Taha cross-review
 
-The Maryam reviewer independently read all **92 changed Taha rows**, including the Arabic, full Hindi, changed ownership and compiled cards. That review led to the final five refinements at 20:10, 23, 47, 48 and 134. I accepted and applied them, reread the actual final rows, and the independent reviewer reread all five again. Their exact final-row hashes and findings are recorded in `maryam-review.md`.
+The Maryam reviewer independently read all **92 initially changed Taha rows**, including the Arabic, full Hindi, changed ownership and compiled cards. That review led to five refinements at 20:10, 23, 47, 48 and 134. I accepted and applied them, reread the actual final rows, and the independent reviewer reread all five again. Their exact row hashes and findings are recorded in `maryam-review.md`. The six subsequent corrections from the concurrent-PR comparison were independently reread and accepted by the coordinator from source `dcc0cac5…`; their separate current-hash receipt below distinguishes that later reading from the initial receipt. Together these readings cover every one of the final 95 changed rows at its accepted content.
 
 The coordinator also independently read 14 particularly sensitive verses, including 20:15, 22, 38, 40, 69, 71, 84, 85, 96, 103, 104, 110, 126 and 128. The additional literal-number correction at 20:103 came from that cross-check.
 
-This coverage should not be described as two independent complete readings of all 135 Taha rows. It is one complete reading of every row, final changed-row rereads, an independent reading of every changed row and the coordinator's targeted independent checks.
+This coverage should not be described as two independent complete readings of all 135 Taha rows. It is one complete reading of every row, final changed-row rereads, independent coverage of every final changed row and the coordinator's targeted independent checks, including the separately documented concurrent-change comparison and final six-row cross-reading.
+
+## Concurrent PR 151 comparison and six retained fixes
+
+A concurrent change was inspected read-only against the same baseline: PR 151 at `f702631177611597ce07e7cbb35ab86387baa2f9`, compared with our accepted tree at `6763c2f1` and baseline `df9bf2f7464056d071d3d8cd7e30392a1a50b47b`. Its Taha source changed 99 rows; 26 of these were rows our initial review left unchanged. I read the changed Hindi spans, compiled base/context/notes and clause-note changes, starting with those 26 rows. Mechanical extraction identified deltas; the decisions to retain them were made by reading the Arabic and Hindi.
+
+The coordinator approved these six concrete follow-up corrections:
+
+| Ref / word | Accepted correction |
+| --- | --- |
+| 20:10:8 **آنَسْتُ** | Restore the first-person base **मैंने देखा**. Share only **मैंने** with **إِنِّي** (primary 7, secondary 8); **यक़ीनन** remains exclusive to word 7. The contextual card is **मैंने … देखी है**. |
+| 20:71:15 **وَأَرْجُلَكُمْ** | Restore **और तुम्हारे पाँव** and share only **तुम्हारे** with **أَيْدِيَكُمْ** (primary 14, secondary 15). The opposite-side words and case markers retain their accepted singleton ownership. |
+| 20:72:3 **نُؤْثِرَكَ** | Replace the duplicated contextual phrase used as the base with **हम तुम्हें तरजीह देंगे**. The new note explains **ज़्यादा अहमियत देना** and the figurative meaning of **ऊपर रखना**. The paragraph and its existing exact highlight regions are unchanged. |
+| 20:87:6 **وَلَكِنَّا** | Restore the attached first-person plural: base **लेकिन हम**, context **लेकिन … हम**. Only **हम** is shared with **حُمِّلْنَا** (primary 7, secondary 6); **पर** remains with the passive construction. |
+| 20:90:6 **قَبْلُ** | Repair the malformed contextual card **इस पहले** to **इस … पहले**, explicitly explaining that the intervening **से** belongs to the separate **مِنْ**. |
+| 20:115:6 **قَبْلُ** | Apply the same precise discontinuous-card correction and separate-preposition explanation. |
+
+These findings were integrated into our accepted source, then all six actual final rows were completely reread. All 135 source/expanded validations and all 1,335 runtime/export card comparisons passed afterward. Nine independently authored literal cases, twelve reverse cases and six card-note cases were added; all old and new static fixture comparisons passed. All 135 canonical reading hashes were refreshed after these final rereads.
+
+The concurrent source retains all seven older multiword Arabic groups, and does not contain several exact-ownership repairs already present in our version. It was therefore not substituted wholesale for our source. The remaining examined differences were alternative wording, extra explanatory notes or literal-base refinements without a further established material defect in our contextual rendering. No additional paragraph or clause changes were approved from this comparison.
+
+The coordinator independently read the complete final Arabic, Hindi, every link/span, word card, clause and editorial note for 20:10, 71, 72, 87, 90 and 115 from the frozen `dcc0cac5…` source, and accepted all six without a further issue. The final six-row receipt is recorded at the end of this ledger.
 
 ## Read-only independent cross-review of Kahf
 
@@ -148,3 +169,16 @@ This is an AI-authored and independently cross-reviewed source audit. It does no
 | 18:107 | `97bf7fa7e4d48960457add3bbfe090aa2efe61f87c63fdbe700a69671a495a94` |
 | 18:108 | `2a505cd88d1fc511acb4dd41e9dbf043f85e3d482649ea385b2a44bbf6c0ed24` |
 | 18:109 | `a7d46b7a32ec90c4b41f16b15071b6f4c5c0feac5cb26c6775cb2feaa29c24b6` |
+
+### Coordinator final six-row Taha cross-review receipt
+
+Source SHA-256: `dcc0cac5cf1d95a2ef578fd014574ad1ea35ed0277f2f22a12d17294552ae642`. The coordinator read and accepted each complete final row on 2026-12-08 after the PR 151 comparison corrections.
+
+| Ref | Canonical final row SHA-256 |
+| --- | --- |
+| 20:10 | `0639988116e1136dd50cb4fabff6a878c8b56b74f008ec71a47f5b1c550fc771` |
+| 20:71 | `41683b8f57bbec1917fab30dbaf795dfff2881ebc6184b40b806b45e7104fa1d` |
+| 20:72 | `d4724510fb5794f439afcc77579687d6767d5e4ecdbe6f36d80f9e0887cc5c16` |
+| 20:87 | `0eaf362d52808bcb0904a99da0d5fbd8586aad60e005355081faa5dc2385c608` |
+| 20:90 | `1d6b1e7aa074c68c5f9f9271a299815da93b2b1da0c8b7093e971e03b6bd8e37` |
+| 20:115 | `668c1d240a0a67e636b32e3f7f3e61ec63f6e64dcd4aa3dcf5510f549d06f4ab` |
