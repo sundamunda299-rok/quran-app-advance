@@ -101,10 +101,20 @@
         "w23"
       ],
       "baselineSourceRowSha256": "4805180e1b4623c9eca15b5b92fa91bda1d5ef16e49fe6fe46db8546c05fe906",
-      "reviewedSourceRowSha256": "186b638a05d6254b5fdc5a5712fbb4b40b1b000d85a986e1121216827e1a485f",
+      "reviewedSourceRowSha256": "530627319fd47c9c80fe6f2282c6a2f3a45744374b67ab1453eee580696f3719",
       "sourceChanged": true,
-      "fullHindiChanged": false,
-      "readingNote": "Zihar does not make wives mothers. Maternal relative pronouns, negation plus exception, speech category and emphatic lam are retained. The effective وَإِنَّ card needs its conjunction and assurance."
+      "fullHindiChanged": true,
+      "readingNote": "Read all 23 Arabic words, the full revised Hindi, every effective base/context/note and all primary/shared owners again. هُنَّ refers to the previously mentioned wives; उनकी बीवियाँ makes that antecedent explicit without assigning a new Arabic noun. The negation remains w6, mothers w8, and the supplied Hindi copula remains with w7. The literal base वे स्त्रियाँ and the updated pronoun note preserve this distinction. Accepted the revised sentence and the corresponding literal, reverse and note expectations.",
+      "reviewHistory": [
+        {
+          "stage": "Initial complete 73-ayah reading, before the later wording change",
+          "reviewedSourceRowSha256": "186b638a05d6254b5fdc5a5712fbb4b40b1b000d85a986e1121216827e1a485f",
+          "sourceChanged": true,
+          "fullHindiChanged": false,
+          "readingNote": "Zihar does not make wives mothers. Maternal relative pronouns, negation plus exception, speech category and emphatic lam are retained. The effective وَإِنَّ card needs its conjunction and assurance."
+        }
+      ],
+      "latestReviewCommit": "211b5b75e109f7df9156d589eeb15bb6b98ef496"
     },
     {
       "ref": "58:3",
@@ -1010,10 +1020,20 @@
         "w18"
       ],
       "baselineSourceRowSha256": "ce453d6a4ee2ec43a98f38e5b6c544e8eff8480223de9d12d172dc712f8e0135",
-      "reviewedSourceRowSha256": "cfa3c049881f75b450741318b8bab0602fd6ea5ab5ef63c1bc23deab08b364e1",
+      "reviewedSourceRowSha256": "dbaac8776dd92bac6b6463229f7ee153a8b5533394fc3d8cc4ef5926fb7f48ac",
       "sourceChanged": true,
-      "fullHindiChanged": false,
-      "readingNote": "For poor emigrants continues the previous fay distribution. Expulsion, their homes/wealth, seeking bounty/approval and supporting Allah’s cause are correctly connected; add visible cross-ayah explanation."
+      "fullHindiChanged": true,
+      "readingNote": "Read all 18 Arabic words, the full revised Hindi, every effective base/context/note and all primary/shared owners again. The passive expulsion verb أُخْرِجُوا applies to separation from both homes and possessions. निकाल दिया गया and छोड़ना पड़ा are two idiomatic Hindi contributions of w4; और अपना माल belongs to w7, अपने घरों to w6, and से to w5. A separate possessive for wealth replaces the former shared अपने span. The connection to 59:7 remains explained. Accepted the revised sentence and exact updated owner expectations.",
+      "reviewHistory": [
+        {
+          "stage": "Initial complete 73-ayah reading, before the later wording change",
+          "reviewedSourceRowSha256": "cfa3c049881f75b450741318b8bab0602fd6ea5ab5ef63c1bc23deab08b364e1",
+          "sourceChanged": true,
+          "fullHindiChanged": false,
+          "readingNote": "For poor emigrants continues the previous fay distribution. Expulsion, their homes/wealth, seeking bounty/approval and supporting Allah’s cause are correctly connected; add visible cross-ayah explanation."
+        }
+      ],
+      "latestReviewCommit": "211b5b75e109f7df9156d589eeb15bb6b98ef496"
     },
     {
       "ref": "59:9",
@@ -2356,5 +2376,46 @@
       "url": "https://quran.com/al-mumtahanah/13/tafsirs/en-tafisr-ibn-kathir",
       "disposition": "Retained. Although the selected ayah is 13, the page contains grouped tafsir including the 60:12 false parentage explanation under the hands-and-feet expression, followed by the scope of obedience in what is right. Verified directly on 2026-12-08; not merely inferred from the URL."
     }
-  ]
+  ],
+  "followUpReview": {
+    "reviewer": "review_58_61",
+    "date": "2026-12-08",
+    "reviewedCommit": "211b5b75e109f7df9156d589eeb15bb6b98ef496",
+    "reviewedTree": "a3774993fc1aa2cd827cc526299035cfc218fc5c",
+    "scope": [
+      "58:2",
+      "59:8"
+    ],
+    "bodyWordsRead": 41,
+    "method": "Actual second reading of the complete changed ayahs: Arabic tokens, full revised Hindi, every effective base/context meaning and teacher note, clause notes, and primary/shared Hindi ownership. The original reading records and hashes are retained in each affected ayah’s reviewHistory. This follow-up covers these two changed ayahs; the earlier complete reading covers all 73 ayahs.",
+    "primaryReferences": [
+      "https://quran.com/al-mujadila/2",
+      "https://quran.com/al-hashr/8/tafsirs/en-tafisr-ibn-kathir",
+      "https://corpus.quran.com/treebank.jsp?chapter=59&verse=8"
+    ],
+    "ayahs": [
+      {
+        "ref": "58:2",
+        "bodyWordsRead": 23,
+        "previousReviewedSourceRowSha256": "186b638a05d6254b5fdc5a5712fbb4b40b1b000d85a986e1121216827e1a485f",
+        "reviewedSourceRowSha256": "530627319fd47c9c80fe6f2282c6a2f3a45744374b67ab1453eee580696f3719",
+        "assessment": "Read all 23 Arabic words, the full revised Hindi, every effective base/context/note and all primary/shared owners again. هُنَّ refers to the previously mentioned wives; उनकी बीवियाँ makes that antecedent explicit without assigning a new Arabic noun. The negation remains w6, mothers w8, and the supplied Hindi copula remains with w7. The literal base वे स्त्रियाँ and the updated pronoun note preserve this distinction. Accepted the revised sentence and the corresponding literal, reverse and note expectations."
+      },
+      {
+        "ref": "59:8",
+        "bodyWordsRead": 18,
+        "previousReviewedSourceRowSha256": "cfa3c049881f75b450741318b8bab0602fd6ea5ab5ef63c1bc23deab08b364e1",
+        "reviewedSourceRowSha256": "dbaac8776dd92bac6b6463229f7ee153a8b5533394fc3d8cc4ef5926fb7f48ac",
+        "assessment": "Read all 18 Arabic words, the full revised Hindi, every effective base/context/note and all primary/shared owners again. The passive expulsion verb أُخْرِجُوا applies to separation from both homes and possessions. निकाल दिया गया and छोड़ना पड़ा are two idiomatic Hindi contributions of w4; और अपना माल belongs to w7, अपने घरों to w6, and से to w5. A separate possessive for wealth replaces the former shared अपने span. The connection to 59:7 remains explained. Accepted the revised sentence and exact updated owner expectations."
+      }
+    ],
+    "fixtureVerification": "All 46 documented historical adjustments match their accepted-baseline old values and reviewed-commit new values, with unique file/index pairs. Eight adjustments concern 58:2 or 59:8 and were read independently against the Arabic and revised Hindi.",
+    "checksOnReviewedCommit": {
+      "liveReview": "PASS",
+      "candidateScopeCheck": "PASS",
+      "focusedGateControls": 4,
+      "preservationControls": 22
+    },
+    "androidExecution": "No Android execution by this reviewer; final-head native CI remains a separate release gate."
+  }
 }

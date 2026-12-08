@@ -62,6 +62,7 @@
     "66:2",
     "66:3",
     "66:4",
+    "66:5",
     "66:6",
     "66:7",
     "66:8",
@@ -75,14 +76,19 @@
     "64:6",
     "64:13",
     "64:18",
+    "65:11",
     "66:2",
+    "66:5",
     "66:12"
   ],
-  "changedEffectiveWordCardCount": 85,
+  "changedEffectiveWordCardCount": 88,
   "targetedPrimaryReferences": [
     "https://corpus.quran.com/grammar.jsp?chapter=62&verse=3",
     "https://corpus.quran.com/translation.jsp?chapter=64&verse=18",
-    "https://quran.com/ar/65%3A11/tafsirs/ar-tafseer-al-qurtubi"
+    "https://quran.com/ar/65%3A11/tafsirs/ar-tafseer-al-qurtubi",
+    "https://corpus.quran.com/wordmorphology.jsp?location=(65:11:31)",
+    "https://corpus.quran.com/wordmorphology.jsp?location=(65:11:33)",
+    "https://corpus.quran.com/wordmorphology.jsp?location=(66:5:4)"
   ],
   "sourcePreservation": "Canonical Arabic and archived translations were read only. This reviewer changed only source-vault/easy-hindi/surah-062..066.json and new review evidence/fixture files. Runtime/export rebuilding and native executions belong to the parent task.",
   "exception": {
@@ -2599,9 +2605,9 @@
         "رِزْقًا"
       ],
       "beforeSourceRowSha256": "d9bbca0adaf86f88ba439f2be89e9fe80bf9e457bb12b06a355000f58a2cac79",
-      "finalSourceRowSha256": "a991c4de0e6bf4ceb78fb3de64c5ce975b1ceaf9b57fbfaab41f4f6897ca1f49",
+      "finalSourceRowSha256": "018e148bf2d0993f1ef932ae1de43cacfec342bd66d9eaf974c80f918a534efe",
       "sourceChanged": true,
-      "paragraphChanged": false,
+      "paragraphChanged": true,
       "changedEffectiveWordCards": [
         1,
         4,
@@ -2609,9 +2615,11 @@
         14,
         18,
         24,
-        30
+        30,
+        31,
+        33
       ],
-      "reviewNote": "Read messenger continuation of reminder, recitation, clarifying ayahs, darkness/light purpose and conditional eternal reward. Note both attested grammatical analyses rather than claiming a single analysis as exclusive."
+      "reviewNote": "Read messenger continuation of reminder, recitation, clarifying ayahs, darkness/light purpose and conditional eternal reward. Note both attested grammatical analyses rather than claiming a single analysis as exclusive. Follow-up reread accepted the natural giving expression: ahsana owns achchhi and di hai, lahu owns use, and rizqan remains separately owned rozi; all previous clause and messenger notes remain sound."
     },
     {
       "ref": "65:12",
@@ -2939,11 +2947,13 @@
         "وَأَبْكَارًا"
       ],
       "beforeSourceRowSha256": "a5167a9949d9c140fa09b9eebf3902e1b0a9e84c3ec31dcd7e2e9c97b6e88274",
-      "finalSourceRowSha256": "a5167a9949d9c140fa09b9eebf3902e1b0a9e84c3ec31dcd7e2e9c97b6e88274",
-      "sourceChanged": false,
-      "paragraphChanged": false,
-      "changedEffectiveWordCards": [],
-      "reviewNote": "Read conditional replacement wives and all separate qualities, including fasting interpretation with migration alternative and previously married/virgin classes. Existing context notes and single-word links are sound."
+      "finalSourceRowSha256": "cada4ba1d61e78c395bf5fada41aa8fad21707149ed6b4de59c777b8db8ece04",
+      "sourceChanged": true,
+      "paragraphChanged": true,
+      "changedEffectiveWordCards": [
+        4
+      ],
+      "reviewNote": "Read conditional replacement wives and all separate qualities, including fasting interpretation with migration alternative and previously married/virgin classes. Existing context notes and single-word links are sound. Follow-up reread accepted the explicitly identified Prophet subject in the Hindi sentence, then corrected the word card to retain literal he and explain the implied subject and the feminine plural object pronoun."
     },
     {
       "ref": "66:6",
@@ -4323,6 +4333,36 @@
       }
     },
     {
+      "ref": "65:11",
+      "word": 31,
+      "arabic": "أَحْسَنَ",
+      "before": {
+        "baseMeaning": "अच्छा किया / अच्छा बनाया",
+        "contextMeaning": "अच्छी बनाई है",
+        "teacherNote": "यहाँ अच्छी रोज़ी और अच्छा इनाम उपलब्ध करने का भाव है। रोज़ी अगला अलग शब्द है।"
+      },
+      "after": {
+        "baseMeaning": "अच्छा किया / अच्छा बनाया",
+        "contextMeaning": "अच्छी दी है",
+        "teacherNote": "यहाँ अच्छी रोज़ी और अच्छा इनाम उपलब्ध करने का भाव है। रोज़ी अगला अलग शब्द है।"
+      }
+    },
+    {
+      "ref": "65:11",
+      "word": 33,
+      "arabic": "لَهُۥ",
+      "before": {
+        "baseMeaning": "उसके लिए",
+        "contextMeaning": "उसके लिए",
+        "teacherNote": "यहाँ इस शब्द का मतलब है: उसके लिए।"
+      },
+      "after": {
+        "baseMeaning": "उसे",
+        "contextMeaning": "उसे",
+        "teacherNote": "यहाँ इस शब्द का मतलब है: उसे।"
+      }
+    },
+    {
       "ref": "65:12",
       "word": 13,
       "arabic": "أَنَّ",
@@ -4470,6 +4510,21 @@
         "baseMeaning": "तो बेशक",
         "contextMeaning": "तो यक़ीनन",
         "teacherNote": "फ़ा पिछली शर्त का नतीजा और इन्न कथन की ताकीद देता है। हिंदी के तो यक़ीनन दोनों इसी शब्द से हैं।"
+      }
+    },
+    {
+      "ref": "66:5",
+      "word": 4,
+      "arabic": "طَلَّقَكُنَّ",
+      "before": {
+        "baseMeaning": "वह तुम्हें तलाक़ दे दें",
+        "contextMeaning": "वह तुम्हें तलाक़ दे दें",
+        "teacherNote": "यहाँ इस शब्द का मतलब है: वह तुम्हें तलाक़ दे दें।"
+      },
+      "after": {
+        "baseMeaning": "वह तुम्हें तलाक़ दे दें",
+        "contextMeaning": "नबी तुम्हें तलाक़ दे दें",
+        "teacherNote": "यहाँ तलाक़ देने वाले नबी हैं। अरबी क्रिया में वह कर्ता समझा जाता है; अलग नबी शब्द नहीं लिखा है। हिंदी में उस कर्ता का संदर्भ नबी कहकर साफ़ किया गया है। जुड़ा हुआ कुन्न कई औरतों को संबोधित करता है; यहाँ तुम्हें नबी की बीवियों के लिए है।"
       }
     },
     {
@@ -4652,5 +4707,445 @@
         "teacherNote": "मिन यहाँ पहले बताए समूह या दी हुई चीज़ में से होने का संबंध देता है। इसका सटीक हिंदी रूप में से है।"
       }
     }
-  ]
+  ],
+  "history": [
+    {
+      "phase": "Initial independent review before the 211b5b75 follow-up",
+      "baselineCommit": "34142914ab2f95f38af8b7becf1dd761d3ae3e87",
+      "preservation": "These are the original values of every previously recorded field superseded by the follow-up. All other original per-ayah readings and word-card deltas remain unchanged in the current receipt.",
+      "changedRows": [
+        "62:3",
+        "62:5",
+        "62:6",
+        "62:8",
+        "62:9",
+        "63:2",
+        "63:3",
+        "63:6",
+        "63:7",
+        "63:8",
+        "63:9",
+        "63:10",
+        "64:1",
+        "64:4",
+        "64:6",
+        "64:7",
+        "64:8",
+        "64:9",
+        "64:11",
+        "64:13",
+        "64:14",
+        "64:18",
+        "65:1",
+        "65:2",
+        "65:3",
+        "65:4",
+        "65:6",
+        "65:8",
+        "65:10",
+        "65:11",
+        "65:12",
+        "66:1",
+        "66:2",
+        "66:3",
+        "66:4",
+        "66:6",
+        "66:7",
+        "66:8",
+        "66:9",
+        "66:10",
+        "66:11",
+        "66:12"
+      ],
+      "changedParagraphs": [
+        "63:3",
+        "64:6",
+        "64:13",
+        "64:18",
+        "66:2",
+        "66:12"
+      ],
+      "changedEffectiveWordCardCount": 85,
+      "targetedPrimaryReferences": [
+        "https://corpus.quran.com/grammar.jsp?chapter=62&verse=3",
+        "https://corpus.quran.com/translation.jsp?chapter=64&verse=18",
+        "https://quran.com/ar/65%3A11/tafsirs/ar-tafseer-al-qurtubi"
+      ],
+      "affectedReadings": [
+        {
+          "ref": "65:11",
+          "bodyWordCount": 34,
+          "reviewedBodyPositions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "canonicalWords": [
+            "رَّسُولًا",
+            "يَتْلُوا۟",
+            "عَلَيْكُمْ",
+            "ءَايَٰتِ",
+            "ٱللَّهِ",
+            "مُبَيِّنَٰتٍ",
+            "لِّيُخْرِجَ",
+            "ٱلَّذِينَ",
+            "ءَامَنُوا۟",
+            "وَعَمِلُوا۟",
+            "ٱلصَّٰلِحَٰتِ",
+            "مِنَ",
+            "ٱلظُّلُمَٰتِ",
+            "إِلَى",
+            "ٱلنُّورِ",
+            "وَمَن",
+            "يُؤْمِنۢ",
+            "بِٱللَّهِ",
+            "وَيَعْمَلْ",
+            "صَٰلِحًا",
+            "يُدْخِلْهُ",
+            "جَنَّٰتٍ",
+            "تَجْرِى",
+            "مِن",
+            "تَحْتِهَا",
+            "ٱلْأَنْهَٰرُ",
+            "خَٰلِدِينَ",
+            "فِيهَآ",
+            "أَبَدًا",
+            "قَدْ",
+            "أَحْسَنَ",
+            "ٱللَّهُ",
+            "لَهُۥ",
+            "رِزْقًا"
+          ],
+          "beforeSourceRowSha256": "d9bbca0adaf86f88ba439f2be89e9fe80bf9e457bb12b06a355000f58a2cac79",
+          "finalSourceRowSha256": "a991c4de0e6bf4ceb78fb3de64c5ce975b1ceaf9b57fbfaab41f4f6897ca1f49",
+          "sourceChanged": true,
+          "paragraphChanged": false,
+          "changedEffectiveWordCards": [
+            1,
+            4,
+            12,
+            14,
+            18,
+            24,
+            30
+          ],
+          "reviewNote": "Read messenger continuation of reminder, recitation, clarifying ayahs, darkness/light purpose and conditional eternal reward. Note both attested grammatical analyses rather than claiming a single analysis as exclusive."
+        },
+        {
+          "ref": "66:5",
+          "bodyWordCount": 17,
+          "reviewedBodyPositions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "canonicalWords": [
+            "عَسَىٰ",
+            "رَبُّهُۥٓ",
+            "إِن",
+            "طَلَّقَكُنَّ",
+            "أَن",
+            "يُبْدِلَهُۥٓ",
+            "أَزْوَٰجًا",
+            "خَيْرًا",
+            "مِّنكُنَّ",
+            "مُسْلِمَٰتٍ",
+            "مُّؤْمِنَٰتٍ",
+            "قَٰنِتَٰتٍ",
+            "تَٰٓئِبَٰتٍ",
+            "عَٰبِدَٰتٍ",
+            "سَٰٓئِحَٰتٍ",
+            "ثَيِّبَٰتٍ",
+            "وَأَبْكَارًا"
+          ],
+          "beforeSourceRowSha256": "a5167a9949d9c140fa09b9eebf3902e1b0a9e84c3ec31dcd7e2e9c97b6e88274",
+          "finalSourceRowSha256": "a5167a9949d9c140fa09b9eebf3902e1b0a9e84c3ec31dcd7e2e9c97b6e88274",
+          "sourceChanged": false,
+          "paragraphChanged": false,
+          "changedEffectiveWordCards": [],
+          "reviewNote": "Read conditional replacement wives and all separate qualities, including fasting interpretation with migration alternative and previously married/virgin classes. Existing context notes and single-word links are sound."
+        }
+      ],
+      "affectedWordCardChanges": [
+        {
+          "ref": "65:11",
+          "word": 1,
+          "arabic": "رَّسُولًا",
+          "before": {
+            "baseMeaning": "रसूल",
+            "contextMeaning": "एक रसूल",
+            "teacherNote": "यह पिछली आयत के नसीहत वाले ज़िक्र से जुड़ा हुआ पद है। व्याकरण में यह उसका खुलासा करता है; रसूल ही उस नसीहत को पहुँचाता है।"
+          },
+          "after": {
+            "baseMeaning": "एक रसूल",
+            "contextMeaning": "एक रसूल",
+            "teacherNote": "यह पिछली आयत 65:10 के नसीहत वाले कथन से जुड़ा है। यहाँ नसीहत पहुँचाने वाले रसूल को उस ज़िक्र का खुलासा मानकर पढ़ा गया है। तफ़सीर में भेजने की समझी हुई क्रिया का कर्म मानने की व्याख्या भी दर्ज है।"
+          }
+        },
+        {
+          "ref": "65:11",
+          "word": 4,
+          "arabic": "ءَايَٰتِ",
+          "before": {
+            "baseMeaning": "आयतें या निशानियाँ",
+            "contextMeaning": "आयतें",
+            "teacherNote": "यह कहीं किताब की आयतें और कहीं अल्लाह की निशानियाँ बताता है। यहाँ वाला रूप वाक्य में देखो।"
+          },
+          "after": {
+            "baseMeaning": "आयतें",
+            "contextMeaning": "आयतें",
+            "teacherNote": "यहाँ रसूल की पढ़कर सुनाई जाने वाली अल्लाह की आयतें हैं। इनके ज़रिए ईमान वालों को अँधेरों से रोशनी की ओर लाया जाता है।"
+          }
+        },
+        {
+          "ref": "65:11",
+          "word": 12,
+          "arabic": "مِنَ",
+          "before": {
+            "baseMeaning": "से या में से",
+            "contextMeaning": "से",
+            "teacherNote": "यह शुरुआत, जगह या किसी समूह में से होने की बात जोड़ता है।"
+          },
+          "after": {
+            "baseMeaning": "से",
+            "contextMeaning": "से",
+            "teacherNote": "मिन यहाँ निकलने, बहने या बचाए जाने के आरंभिक स्थान या स्रोत का संबंध देता है। इस संदर्भ में उसका हिंदी हिस्सा से है।"
+          }
+        },
+        {
+          "ref": "65:11",
+          "word": 14,
+          "arabic": "إِلَى",
+          "before": {
+            "baseMeaning": "की ओर या तक",
+            "contextMeaning": "की ओर",
+            "teacherNote": "यह बताता है कि बात किस तरफ़ जा रही है या कहाँ तक है।"
+          },
+          "after": {
+            "baseMeaning": "की ओर",
+            "contextMeaning": "की ओर",
+            "teacherNote": "इला यहाँ दिशा या लक्ष्य बताता है। हिंदी का की ओर उसी संबंध का हिस्सा है; यहाँ समय की अंतिम सीमा तक वाला प्रयोग नहीं है।"
+          }
+        },
+        {
+          "ref": "65:11",
+          "word": 18,
+          "arabic": "بِٱللَّهِ",
+          "before": {
+            "baseMeaning": "अल्लाह पर या अल्लाह से",
+            "contextMeaning": "अल्लाह पर",
+            "teacherNote": "यहाँ अल्लाह के साथ रिश्ता बताने वाला छोटा शब्द भी जुड़ा है। सही रूप वाक्य से समझो।"
+          },
+          "after": {
+            "baseMeaning": "अल्लाह पर",
+            "contextMeaning": "अल्लाह पर",
+            "teacherNote": "बि यहाँ ईमान रखने का विषय जोड़ता है। इस संदर्भ में सही हिंदी अल्लाह पर है, अल्लाह से वाला दूसरा संबंध नहीं।"
+          }
+        },
+        {
+          "ref": "65:11",
+          "word": 24,
+          "arabic": "مِن",
+          "before": {
+            "baseMeaning": "से या में से",
+            "contextMeaning": "से",
+            "teacherNote": "यह शुरुआत, जगह या किसी समूह में से होने की बात जोड़ता है।"
+          },
+          "after": {
+            "baseMeaning": "से",
+            "contextMeaning": "से",
+            "teacherNote": "मिन यहाँ निकलने, बहने या बचाए जाने के आरंभिक स्थान या स्रोत का संबंध देता है। इस संदर्भ में उसका हिंदी हिस्सा से है।"
+          }
+        },
+        {
+          "ref": "65:11",
+          "word": 30,
+          "arabic": "قَدْ",
+          "before": {
+            "baseMeaning": "बेशक या हो चुका है",
+            "contextMeaning": "यक़ीनन",
+            "teacherNote": "यह बात हो जाने या उसके पक्का होने पर ज़ोर देता है।"
+          },
+          "after": {
+            "baseMeaning": "यक़ीनन / हो चुका है",
+            "contextMeaning": "यक़ीनन",
+            "teacherNote": "क़द आगे बताई पूरी हो चुकी क्रिया को पक्का करता है। हिंदी में यक़ीनन उसी ताकीद का रूप है।"
+          }
+        }
+      ]
+    }
+  ],
+  "followUpReview": {
+    "date": "2026-12-08",
+    "comparedCommits": {
+      "before": "c96be69701ca428993e6e1ab5f98d049e9846f39",
+      "after": "211b5b75e109f7df9156d589eeb15bb6b98ef496"
+    },
+    "finalAuthoringCorrectionParent": "211b5b75e109f7df9156d589eeb15bb6b98ef496",
+    "scope": {
+      "ayahs": [
+        "65:11",
+        "66:5"
+      ],
+      "bodyWordCount": 51,
+      "reviewedPositions": {
+        "65:11": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "66:5": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    "method": "Read the immutable source rows and effective exported Arabic cards, full Hindi sentences, all primary/shared Hindi spans and clause boundaries for both ayahs; compare their actual legacy and new fixture expectations. The unchanged words were read with the existing original review. Targeted Quranic Arabic Corpus morphology checked ahsana, lahu and tallaqakunna. This records an actual 51-word reread, not a new reread of all 64 ayahs. No native test execution is claimed here.",
+    "findings": [
+      {
+        "ref": "65:11",
+        "decision": "Accepted the natural Hindi provision sentence: यक़ीनन अल्लाह ने उसे अच्छी रोज़ी दी है।",
+        "ownership": "w31 ahsana owns अच्छी and दी है; w33 lahu owns उसे; w34 rizqan owns रोज़ी. No neighboring word is absorbed. The four runtime clause ranges remain 1–15, 16–26, 27–29, 30–34."
+      },
+      {
+        "ref": "66:5",
+        "decision": "Accepted नबी as the explicit contextual subject, retained on the verb w4, then corrected the exported literal word card and explanation.",
+        "ownership": "w4 owns नबी तुम्हें तलाक़ दे दें. The written Arabic contains the verb and feminine plural object pronoun; its implied subject is the Prophet. No separate Arabic noun नबी is present. The complete condition/result remains one 1–17 clause.",
+        "interimCard": {
+          "baseMeaning": "नबी तुम्हें तलाक़ दे दें",
+          "contextMeaning": "नबी तुम्हें तलाक़ दे दें",
+          "teacherNote": "यहाँ इस शब्द का मतलब है: नबी तुम्हें तलाक़ दे दें।"
+        },
+        "finalCard": {
+          "baseMeaning": "वह तुम्हें तलाक़ दे दें",
+          "contextMeaning": "नबी तुम्हें तलाक़ दे दें",
+          "teacherNote": "यहाँ तलाक़ देने वाले नबी हैं। अरबी क्रिया में वह कर्ता समझा जाता है; अलग नबी शब्द नहीं लिखा है। हिंदी में उस कर्ता का संदर्भ नबी कहकर साफ़ किया गया है। जुड़ा हुआ कुन्न कई औरतों को संबोधित करता है; यहाँ तुम्हें नबी की बीवियों के लिए है।"
+        }
+      }
+    ],
+    "fixtureInspectionAt211": {
+      "legacyLiteralCases": 14,
+      "legacyReverseCases": 7,
+      "legacyNoteCases": 6,
+      "newLiteralCases": 1,
+      "newReverseCases": 2,
+      "newNoteCases": 1,
+      "assessment": "All existing expectations for the two ayahs match their current semantics and exact owners. The changed legacy 65:11 w31 highlight excludes the separately owned provision noun."
+    },
+    "newIndependentlyAuthoredNoteCase": {
+      "ref": "66:5",
+      "word": 4,
+      "base": "वह तुम्हें तलाक़ दे दें",
+      "context": "नबी तुम्हें तलाक़ दे दें",
+      "noteContains": "अलग नबी शब्द नहीं लिखा है"
+    },
+    "authoredFilesForWordCardCorrection": [
+      "source-vault/easy-hindi/surah-066.json",
+      "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/note-cases.json",
+      "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py"
+    ],
+    "parentReview": "Parent independently read and accepted the 66:5 literal-base/context distinction and explanatory note, then regenerated runtime/export files.",
+    "recomputedTotalsAgainstOriginalBaseline": {
+      "changedRows": 43,
+      "changedParagraphs": 8,
+      "changedEffectiveWordCards": 88
+    },
+    "arabicPreserved": true,
+    "primaryReferences": [
+      "https://corpus.quran.com/wordmorphology.jsp?location=(65:11:31)",
+      "https://corpus.quran.com/wordmorphology.jsp?location=(65:11:33)",
+      "https://corpus.quran.com/wordmorphology.jsp?location=(66:5:4)"
+    ]
+  }
 }

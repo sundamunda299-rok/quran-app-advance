@@ -33,8 +33,8 @@ and real MotionEvent dispatch, not a physical-device run.
 
 **97 authored ayah rows changed, including 14 complete Hindi paragraphs and
 169 effective word cards.** These counts include clearer notes, contextual
-glosses, shared grammar and clause corrections; they do not mean 96 mistranslated
-ayahs or 163 independent mistranslations. Canonical Arabic and archived
+glosses, shared grammar and clause corrections; they do not mean 97 mistranslated
+ayahs or 169 independent mistranslations. Canonical Arabic and archived
 translations remain unchanged. No production Java reader behavior was changed.
 
 | Area | Examples and intended behavior |
@@ -46,6 +46,17 @@ translations remain unchanged. No production Java reader behavior was changed.
 | Reciprocal expression | 65:6 आपस में belongs to both the consultation verb and बैनकुम; neighboring भले तरीके से stays separate. |
 | Clause scope | Vocatives remain attached to their instructions; prayers and quotations remain coherent; 60:12 keeps the pledge condition with its response; 65:12 keeps the purpose clause with its governing statement; 66:10 keeps betrayal with its consequence. |
 | Cross-ayah explanations | Clarify 58:5–6, 59:7–10, 60:4–5, 61:10–13, 65:2–3 and 65:10–11 without inventing local Arabic word owners. |
+
+### Final wording follow-up
+
+After commit `211b5b75e109f7df9156d589eeb15bb6b98ef496`, the 58–61 reviewer
+reread all **41 Arabic words in 58:2 and 59:8**, their revised Hindi, word cards
+and ownership spans. The ledger records this follow-up and retains the original
+reading notes and hashes in each affected row’s history. At **66:5**, the word-card
+base keeps the literal third-person verb meaning, while the context and note
+explain that **नबी** identifies its understood subject; it is not a separately
+written Arabic noun in that word. The additional word-note case checks this
+literal/context distinction.
 
 ### Four exact previous-ayah word targets
 
@@ -80,7 +91,7 @@ phrase have separate independent gesture tests.
 | --- | ---: |
 | `literal-cases.json` | 54 |
 | `reverse-cases.json` | 55 |
-| `note-cases.json` | 45 |
+| `note-cases.json` | 46 |
 | `clause-cases.json` | 49 |
 | `continuation-cases.json` | 4 |
 | `neutral-cases.json` | 1 |

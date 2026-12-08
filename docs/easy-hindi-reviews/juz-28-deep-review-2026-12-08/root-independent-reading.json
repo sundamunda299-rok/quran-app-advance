@@ -12,17 +12,17 @@
   "humanScholarApproval": false,
   "openingAssessment": "Read the shared canonical Bismillah opening and all four Hindi meanings/owners; the shared relative pronoun and copula are intentional. All nine openings are unchanged and separately covered by native tests.",
   "finalSourceFileSha256": {
-    "source-vault/easy-hindi/surah-058.json": "58c0189c7eeb60172a0105adcdc95f47ead27b8f344117f13e546063128fd4d9",
-    "source-vault/easy-hindi/surah-059.json": "465402085b6e9e2eac7247ad2956e3f10fea8e2e877ea46310009ff623bdfca2",
+    "source-vault/easy-hindi/surah-058.json": "8c00fdb55cce46fd5663958b7f98d4786982b58419ef842aeac6eb77786eef36",
+    "source-vault/easy-hindi/surah-059.json": "e1e0f7ab8534987a43b1235f3e204ab057dd376327df9044045d58789af7f40e",
     "source-vault/easy-hindi/surah-060.json": "5fbb4c542e3a053d82bd72691ebbd65ba60fc6765180bf80d58dd8df36eecb7d",
     "source-vault/easy-hindi/surah-061.json": "a9328d06880360f2b0d422bbad4fd51f4554c00e3ebf9bff7e9a2317b67059cf",
     "source-vault/easy-hindi/surah-062.json": "fd0d29a0e87588ad2bf4975fe935e4103e84a28f3918c4b68b4e6a492266ec8c",
     "source-vault/easy-hindi/surah-063.json": "8094275be2c44d65f6576a78a1dc63a864b14400cca339197930a1a380111ae5",
     "source-vault/easy-hindi/surah-064.json": "862147a4938e54a245a958e06f802c154fd5a4488a7d8c22f80bdc24d748e649",
-    "source-vault/easy-hindi/surah-065.json": "1cc3f2051cab0ce3644270d8abf1d1616c4830fb1d160a1871df26a8aeb3e159",
-    "source-vault/easy-hindi/surah-066.json": "55eb30eb044f4d3cf8a3b64e2d29a40f2766fc2b9969f263d2d8c3d4de46abb2"
+    "source-vault/easy-hindi/surah-065.json": "fa452b020ba13b52e44511880f4ad1ebe02c4140c1f5e50e8394d71897478274",
+    "source-vault/easy-hindi/surah-066.json": "03f0e4ea43006f47ccc394def3b743a94b638a39cbabc1b3b37a33704b41f0e2"
   },
-  "changedAyahs": 96,
+  "changedAyahs": 97,
   "ayahs": [
     {
       "ref": "58:1",
@@ -43,13 +43,26 @@
       "firstArabicPosition": 1,
       "lastArabicPosition": 23,
       "independentReadingComplete": true,
-      "finalSourceRowSha256": "186b638a05d6254b5fdc5a5712fbb4b40b1b000d85a986e1121216827e1a485f",
+      "finalSourceRowSha256": "530627319fd47c9c80fe6f2282c6a2f3a45744374b67ab1453eee580696f3719",
       "changedSourceFields": [
+        "clauses",
         "editorialNotes",
+        "fullAyahEasy",
         "wordMeanings"
       ],
       "changedContentCrossRead": true,
-      "rootAssessment": "Read every Arabic word, effective base/context meaning, full Hindi sentence, ordered primary/shared Hindi ownership and clause ranges. Accepted the context-specific meanings and source-note/clause corrections after a separate final reread."
+      "rootAssessment": "Reread the feminine pronoun in the negative clause: naming their wives removes the preceding masculine-subject ambiguity. The wives and their mothers retain separate owners; the supplied copula still belongs to w7.",
+      "reviewHistory": [
+        {
+          "finalSourceRowSha256": "186b638a05d6254b5fdc5a5712fbb4b40b1b000d85a986e1121216827e1a485f",
+          "changedSourceFields": [
+            "editorialNotes",
+            "wordMeanings"
+          ],
+          "changedContentCrossRead": true,
+          "rootAssessment": "Read every Arabic word, effective base/context meaning, full Hindi sentence, ordered primary/shared Hindi ownership and clause ranges. Accepted the context-specific meanings and source-note/clause corrections after a separate final reread."
+        }
+      ]
     },
     {
       "ref": "58:3",
@@ -405,12 +418,24 @@
       "firstArabicPosition": 1,
       "lastArabicPosition": 18,
       "independentReadingComplete": true,
-      "finalSourceRowSha256": "cfa3c049881f75b450741318b8bab0602fd6ea5ab5ef63c1bc23deab08b364e1",
+      "finalSourceRowSha256": "dbaac8776dd92bac6b6463229f7ee153a8b5533394fc3d8cc4ef5926fb7f48ac",
       "changedSourceFields": [
-        "clauses"
+        "clauses",
+        "fullAyahEasy",
+        "teacherSummary"
       ],
       "changedContentCrossRead": true,
-      "rootAssessment": "Read the recipients alongside the preceding fay context; the explanatory link is explicit without inventing an Arabic word."
+      "rootAssessment": "Reread the passive expulsion verb with homes and possessions. The natural Hindi expulsion/compelled-leaving expressions share w4; homes and possessions keep separate possessive Hindi spans, and the clause note preserves the59:7connection.",
+      "reviewHistory": [
+        {
+          "finalSourceRowSha256": "cfa3c049881f75b450741318b8bab0602fd6ea5ab5ef63c1bc23deab08b364e1",
+          "changedSourceFields": [
+            "clauses"
+          ],
+          "changedContentCrossRead": true,
+          "rootAssessment": "Read the recipients alongside the preceding fay context; the explanatory link is explicit without inventing an Arabic word."
+        }
+      ]
     },
     {
       "ref": "59:9",
@@ -1609,13 +1634,25 @@
       "firstArabicPosition": 1,
       "lastArabicPosition": 34,
       "independentReadingComplete": true,
-      "finalSourceRowSha256": "a991c4de0e6bf4ceb78fb3de64c5ce975b1ceaf9b57fbfaab41f4f6897ca1f49",
+      "finalSourceRowSha256": "018e148bf2d0993f1ef932ae1de43cacfec342bd66d9eaf974c80f918a534efe",
       "changedSourceFields": [
         "clauses",
+        "fullAyahEasy",
         "wordMeanings"
       ],
       "changedContentCrossRead": true,
-      "rootAssessment": "Read the messenger phrase with the preceding reminder context and the explanatory alternative parsing, without adding a false local verb owner."
+      "rootAssessment": "Reread all34Arabicwords and the full revised Hindi. The provision clause now says अल्लाह ने उसे अच्छी रोज़ी दी है; अहसन owns अच्छी and दी है, लहु owns उसे, and रिज़्क़न owns रोज़ी.",
+      "reviewHistory": [
+        {
+          "finalSourceRowSha256": "a991c4de0e6bf4ceb78fb3de64c5ce975b1ceaf9b57fbfaab41f4f6897ca1f49",
+          "changedSourceFields": [
+            "clauses",
+            "wordMeanings"
+          ],
+          "changedContentCrossRead": true,
+          "rootAssessment": "Read the messenger phrase with the preceding reminder context and the explanatory alternative parsing, without adding a false local verb owner."
+        }
+      ]
     },
     {
       "ref": "65:12",
@@ -1693,10 +1730,22 @@
       "firstArabicPosition": 1,
       "lastArabicPosition": 17,
       "independentReadingComplete": true,
-      "finalSourceRowSha256": "a5167a9949d9c140fa09b9eebf3902e1b0a9e84c3ec31dcd7e2e9c97b6e88274",
-      "changedSourceFields": [],
-      "changedContentCrossRead": false,
-      "rootAssessment": "Read every Arabic word, effective base/context meaning, full Hindi sentence, ordered primary/shared Hindi ownership and clause ranges. No additional correction identified in this independent reading."
+      "finalSourceRowSha256": "cada4ba1d61e78c395bf5fada41aa8fad21707149ed6b4de59c777b8db8ece04",
+      "changedSourceFields": [
+        "clauses",
+        "fullAyahEasy",
+        "wordMeanings"
+      ],
+      "changedContentCrossRead": true,
+      "rootAssessment": "Reread all17Arabicwords and the full conditional sentence. नबी is the contextual identity of the verb’s understood third-person subject. Accepted the explicit literal base वह तुम्हें तलाक़ दे दें and teacher note explaining that no separate नबी noun is written in this Arabic word; precise main-text w4 ownership remains.",
+      "reviewHistory": [
+        {
+          "finalSourceRowSha256": "a5167a9949d9c140fa09b9eebf3902e1b0a9e84c3ec31dcd7e2e9c97b6e88274",
+          "changedSourceFields": [],
+          "changedContentCrossRead": false,
+          "rootAssessment": "Read every Arabic word, effective base/context meaning, full Hindi sentence, ordered primary/shared Hindi ownership and clause ranges. No additional correction identified in this independent reading."
+        }
+      ]
     },
     {
       "ref": "66:6",
@@ -1797,5 +1846,33 @@
       "changedContentCrossRead": true,
       "rootAssessment": "Accepted the completed example sentence with separate previous-ayah targets for मिसाल and दी; independently found shared को on the books."
     }
-  ]
+  ],
+  "followUpReview": {
+    "basedOnCommit": "211b5b75e109f7df9156d589eeb15bb6b98ef496",
+    "refs": [
+      "58:2",
+      "59:8",
+      "65:11",
+      "66:5"
+    ],
+    "bodyArabicWordsReread": 92,
+    "method": "After the concurrent wording follow-up, root reread the four complete Arabic texts and Hindi paragraphs, their changed word cards/notes and affected ownership/clauses. The unchanged meanings remain covered by the earlier complete independent reading. The two primary reviewers independently reread all92words with all effective cards/owners. Root then read and accepted the explicit66:5literal/context distinction.",
+    "previousFinalSourceFileSha256": {
+      "source-vault/easy-hindi/surah-058.json": "58c0189c7eeb60172a0105adcdc95f47ead27b8f344117f13e546063128fd4d9",
+      "source-vault/easy-hindi/surah-059.json": "465402085b6e9e2eac7247ad2956e3f10fea8e2e877ea46310009ff623bdfca2",
+      "source-vault/easy-hindi/surah-060.json": "5fbb4c542e3a053d82bd72691ebbd65ba60fc6765180bf80d58dd8df36eecb7d",
+      "source-vault/easy-hindi/surah-061.json": "a9328d06880360f2b0d422bbad4fd51f4554c00e3ebf9bff7e9a2317b67059cf",
+      "source-vault/easy-hindi/surah-062.json": "fd0d29a0e87588ad2bf4975fe935e4103e84a28f3918c4b68b4e6a492266ec8c",
+      "source-vault/easy-hindi/surah-063.json": "8094275be2c44d65f6576a78a1dc63a864b14400cca339197930a1a380111ae5",
+      "source-vault/easy-hindi/surah-064.json": "862147a4938e54a245a958e06f802c154fd5a4488a7d8c22f80bdc24d748e649",
+      "source-vault/easy-hindi/surah-065.json": "1cc3f2051cab0ce3644270d8abf1d1616c4830fb1d160a1871df26a8aeb3e159",
+      "source-vault/easy-hindi/surah-066.json": "55eb30eb044f4d3cf8a3b64e2d29a40f2766fc2b9969f263d2d8c3d4de46abb2"
+    },
+    "currentFinalSourceRows": {
+      "58:2": "530627319fd47c9c80fe6f2282c6a2f3a45744374b67ab1453eee580696f3719",
+      "59:8": "dbaac8776dd92bac6b6463229f7ee153a8b5533394fc3d8cc4ef5926fb7f48ac",
+      "65:11": "018e148bf2d0993f1ef932ae1de43cacfec342bd66d9eaf974c80f918a534efe",
+      "66:5": "cada4ba1d61e78c395bf5fada41aa8fad21707149ed6b4de59c777b8db8ece04"
+    }
+  }
 }
