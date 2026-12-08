@@ -1,0 +1,59 @@
+{
+  "baselineCommit": "ff72bb15fc462d1f83ea4fdd48703e4284871b50",
+  "changes": [
+    {
+      "method": "juzTwentyToThirtyKeepsCompleteHindiMeanings",
+      "before": "                o(43,57,2,p(\"मिसाल दी गई\")),",
+      "after": "                // ضُرِبَ supplies the passive verb; مَثَلًا supplies its example noun.\n                o(43,57,2,p(\"दी गई\")),\n                o(43,57,5,p(\"मिसाल\")),",
+      "reason": "At 43:57, ضُرِبَ is the passive verb दी गई. The separate noun مَثَلًا supplies मिसाल. The old whole-phrase expectation incorrectly allowed the verb to highlight its neighboring noun; retain the verb assertion with its precise phrase and add the separate noun assertion.",
+      "cases": [
+        {
+          "ref": "43:57",
+          "word": 2,
+          "pieces": [
+            {
+              "anchor": "दी गई",
+              "text": "दी गई"
+            }
+          ]
+        },
+        {
+          "ref": "43:57",
+          "word": 5,
+          "pieces": [
+            {
+              "anchor": "मिसाल",
+              "text": "मिसाल"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "reviewedBaseMeaningsAndOriginalNotesStayVisible",
+      "before": "                new NoteOracle(42,7,7,\"यहाँ इससे मक्का मुराद है\",\"\"),",
+      "after": "                new NoteOracle(42,7,7,\"उम्मुल-क़ुरा बस्तियों का केंद्र यानी मक्का का नाम है\",\"\"),",
+      "reason": "The singleton word note now explains the whole Umm al-Qura idiom explicitly while keeping the base sense केंद्र. Preserve the Mecca explanation assertion with the reviewed final wording.",
+      "cases": [
+        {
+          "ref": "42:7",
+          "word": 7,
+          "noteContains": "उम्मुल-क़ुरा बस्तियों का केंद्र यानी मक्का का नाम है"
+        }
+      ]
+    },
+    {
+      "method": "reviewedBaseMeaningsAndOriginalNotesStayVisible",
+      "before": "                new NoteOracle(45,5,10,\"आसमान से उतरने वाली रोज़ी से यहाँ बारिश मुराद है\",\"\"));",
+      "after": "                new NoteOracle(45,5,10,\"यहाँ रोज़ी से बारिश मुराद है\",\"\"));",
+      "reason": "The rizq word retains the rain interpretation. Its concise note no longer imports the separate heaven/descent words; require the exact retained interpretation in the final word note.",
+      "cases": [
+        {
+          "ref": "45:5",
+          "word": 10,
+          "noteContains": "यहाँ रोज़ी से बारिश मुराद है"
+        }
+      ]
+    }
+  ]
+}

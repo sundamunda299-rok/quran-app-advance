@@ -202,6 +202,60 @@ def verify_lineage(repo=ROOT):
     require(used==set(changes),'Unused expectation exception')
     return len(changes)
 
+def verify_inline_lineage(layers,repo=ROOT,native=None):
+    directory=repo/HERE.relative_to(ROOT)
+    lineage=json.loads((directory/'inline-fixture-lineage.json').read_text())
+    require(lineage['baselineCommit']==BASELINE,'Exact inline fixture predecessor')
+    original=read_archive(repo)['before'][NATIVE]
+    current=(repo/NATIVE).read_text() if native is None else native
+    def method(text,name):
+        start=text.index('    @Test public void '+name+'(')
+        end=text.index('\n    }',start)+len('\n    }')
+        return text[start:end]
+    expected={}
+    for entry in lineage['changes']:
+        old=expected.get(entry['method'],method(original,entry['method']))
+        require(old.count(entry['before'])==1 and entry['reason'],'Exact explained inline transition')
+        expected[entry['method']]=old.replace(entry['before'],entry['after'])
+        for case in entry['cases']:
+            require(case['ref'] in REFS,'Inline expectation outside Para 25')
+            if 'pieces' in case:
+                for layer in ('source','runtime'):verify_literal(layers[layer][case['ref']],case)
+            else:
+                card=next(l for c in layers['runtime'][case['ref']]['clauses'] for l in c['links']
+                          if l[0]==l[1]==case['word'])
+                require(case['noteContains'] in card[3],'Retained inline explanation changed')
+    for name,wanted in expected.items():
+        require(method(current,name)==wanted,
+                'Inherited native method changed beyond its reviewed inline expectation')
+    require(len(lineage['changes'])==3 and len(expected)==2,'Exact three inline expectation transitions')
+    return len(lineage['changes'])
+
+def retained_cases(repo=ROOT):
+    return {kind:json.loads((repo/f'docs/easy-hindi-reviews/juz-25-26-review/{kind}-cases.json').read_text())
+            for kind in ('literal','reverse','base','note')}
+
+def verify_retained_expectations(layers,repo=ROOT,cases=None):
+    cases=retained_cases(repo) if cases is None else cases
+    cards={(ref,l[0]):l for ref,row in layers['runtime'].items() for c in row['clauses'] for l in c['links']}
+    checked=0
+    for kind,entries in cases.items():
+        for case in entries:
+            if case['ref'] not in REFS:continue
+            checked+=1
+            card=cards[case['ref'],case['word']]
+            if kind=='literal':
+                for layer in ('source','runtime'):verify_literal(layers[layer][case['ref']],case)
+                for reverse in case.get('reverse',[]):
+                    verify_reverse(layers['runtime'][case['ref']],dict(ref=case['ref'],**reverse))
+            if kind=='reverse':verify_reverse(layers['runtime'][case['ref']],case)
+            if 'base' in case:require(case['base']==card[4],'Retained fixture base metadata changed')
+            if kind=='note':
+                require(case['context']==card[2] and case['noteContains'] in card[3],
+                        'Retained fixture context/note changed')
+    require(checked==659,'Complete retained Para 25 JSON expectation coverage')
+    return checked
+
 def verify_publication(layers,repo=ROOT):
     directory=repo/HERE.relative_to(ROOT)
     scope=json.loads((directory/'scope.json').read_text())
@@ -250,5 +304,7 @@ def main():
     result=verify_oracles(layers)
     result.update(verify_publication(layers))
     result['inheritedExpectationUpdates']=verify_lineage()
+    result['inheritedInlineExpectationUpdates']=verify_inline_lineage(layers)
+    result['retainedJsonExpectations']=verify_retained_expectations(layers)
     print('PASS: '+json.dumps(result,sort_keys=True))
 if __name__=='__main__':main()

@@ -529,7 +529,9 @@ public class ReaderHitTest {
                 o(40,56,10,p("कुछ नहीं")),
                 o(40,56,14,p("बड़ाई का घमंड है")),
                 o(41,37,19,p("अगर तुम","तुम"),p("इबादत करते हो")),
-                o(43,57,2,p("मिसाल दी गई")),
+                // ضُرِبَ supplies the passive verb; مَثَلًا supplies its example noun.
+                o(43,57,2,p("दी गई")),
+                o(43,57,5,p("मिसाल")),
                 // بِمَا supplies the reason/relative relation; تَعْمَلُونَ supplies
                 // the work, while the separate كُنتُمْ alone owns the past auxiliary.
                 o(43,72,5,p("उन कामों की वजह से जो", "उन"),p("उन कामों की वजह से जो", "की वजह से जो")),
@@ -599,8 +601,8 @@ public class ReaderHitTest {
                 new NoteOracle(34,50,12,"नबी अपनी ओर भेजी जाने वाली वह्य","अल्लाह अपनी ओर लौटने"),
                 new NoteOracle(34,19,3,"पड़ावों को एक-दूसरे से दूर","पहले वाली के बाद"),
                 new NoteOracle(32,17,8,"दिल को सुकून मिले",""),
-                new NoteOracle(42,7,7,"यहाँ इससे मक्का मुराद है",""),
-                new NoteOracle(45,5,10,"आसमान से उतरने वाली रोज़ी से यहाँ बारिश मुराद है",""));
+                new NoteOracle(42,7,7,"उम्मुल-क़ुरा बस्तियों का केंद्र यानी मक्का का नाम है",""),
+                new NoteOracle(45,5,10,"यहाँ रोज़ी से बारिश मुराद है",""));
         Context context = contextWithAssets();
         EasyHindiStore store = new EasyHindiStore(context);
         Appearance theme = new Appearance();

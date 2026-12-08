@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = 'tools/para25_predecessors.json.gz'
-ARCHIVE_SHA256 = '64fe56b117ee365edc48500afb3077149f14d7415a1348adeb67985689f296a1'
+ARCHIVE_SHA256 = 'c0b8ecea8ad11f56983e89ad81063a05d53a07479990b4affc1c189225608f71'
 ADDED_NATIVE_METHODS = {
     'juzTwentyFiveRereviewLiteralTargetsAtBothWidths',
     'juzTwentyFiveRereviewReverseTargetsAtBothWidths',

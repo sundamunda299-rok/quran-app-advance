@@ -85,7 +85,22 @@ class ReviewControls(unittest.TestCase):
         self.assertEqual(5,result['continuedHindiTargets'])
         self.assertEqual(0,result['neutralHindiTargets'])
         gate.verify_lineage()
+        gate.verify_inline_lineage(self.layers)
+        gate.verify_retained_expectations(self.layers)
         gate.verify_publication(self.layers)
+
+    def test_stale_inline_oracle_cannot_recombine_example_and_verb(self):
+        lineage=json.loads((gate.HERE/'inline-fixture-lineage.json').read_text())['changes'][0]
+        native=(gate.ROOT/gate.NATIVE).read_text().replace(lineage['after'],lineage['before'])
+        with self.assertRaisesRegex(ValueError,'Inherited native method changed'):
+            gate.verify_inline_lineage(self.layers,native=native)
+
+    def test_retained_literal_base_metadata_must_match_reviewed_card(self):
+        cases=gate.retained_cases()
+        case=next(c for c in cases['literal'] if c['ref']=='42:7' and c['word']==7)
+        case['base']='माँ या केंद्र'
+        with self.assertRaisesRegex(ValueError,'Retained fixture base metadata changed'):
+            gate.verify_retained_expectations(self.layers,cases=cases)
 
     def test_review_only_changes_trigger_both_ci_events(self):
         workflow=(gate.ROOT/'.github/workflows/verify-offline-content.yml').read_text()

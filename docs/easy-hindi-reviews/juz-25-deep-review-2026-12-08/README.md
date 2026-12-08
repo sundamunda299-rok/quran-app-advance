@@ -95,11 +95,27 @@ holds in each layout. These are simulation tests, not an Android hardware or
 emulator-session claim.
 
 All **180 inherited native methods** remain enabled, with exactly **four new
-Para 25 methods**. No predecessor fixture is dropped: the 49 revised historical
-expectations are explicit, reasoned transitions (22 literal, 25 base, two note
-cases). All Para 26 expectations remain unchanged. The original fixture bytes
+Para 25 methods**. No predecessor fixture is dropped: the 70 revised historical
+JSON expectations are explicit, reasoned transitions (22 literal selections,
+21 literal cases' base metadata, 25 base cases and two note cases).
+All Para 26 expectations remain unchanged. The original fixture bytes
 are retained in `accepted-fixtures.json.gz` and each delta in
 `fixture-lineage.json`.
+
+The first full native run also exposed one stale inline expectation in the
+inherited Para 20–30 test: it still assigned “मिसाल दी गई” to 43:57 word 2.
+That assertion now requires exactly “दी गई”, and a separate assertion requires
+“मिसाल” for word 5. `inline-fixture-lineage.json` preserves the old statement,
+the exact replacement and its grammatical reason. The gate compares the whole
+inherited method against its accepted predecessor and permits only that
+reviewed replacement. An independent audit of all remaining Para 25 fixture
+inputs also updated two inline note substrings to the final wording at 42:7
+and 45:5, preserving their Mecca and rain explanations. These three exact
+inline transitions affect two inherited methods; the other 178 method bodies
+are unchanged. The gate now checks all 659 retained Para 25 JSON expectations,
+including their base metadata and embedded reverse targets. All 14 Para 25
+negative/coverage controls include rejection of stale inline expectations and
+stale base metadata. The final full native run must pass after these corrections.
 
 ## Publication integrity and verification
 
