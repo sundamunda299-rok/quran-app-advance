@@ -55,11 +55,12 @@
       }
     },
     {
-      "command": "python3 tools/test_easy_hindi_validation.py",
+      "command": "PYTHONPATH=tools python3 -m unittest tools/test_easy_hindi_validation.py",
       "exitCode": 0,
       "tests": 110,
       "seconds": 17.642,
-      "executedBy": "reviewer A"
+      "executedBy": "reviewer A",
+      "result": "Ran 110 tests in 17.642s; OK; exit 0. The raw unittest output was observed but was not saved as a file."
     },
     {
       "command": "python3 docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/verify.py",
