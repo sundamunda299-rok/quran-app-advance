@@ -1,0 +1,725 @@
+{
+  "reviewer": "yunus_second",
+  "scope": "10:56–109",
+  "baselineCommit": "3494c42760bf614c649965ddd54f609eb302202b",
+  "readOnly": true,
+  "method": "Fresh manual reading of every assigned Arabic token, full Hindi paragraph, summary, source clause note, expanded individual word-card base/context/note and Hindi primary/shared owners. Full-range comparison against archived Hindi Omari and English Rowwad; Urdu Jalandhari additionally consulted on interpretation-sensitive verses. Existing earlier review records were not used as evidence of this reading. Generic word notes that exactly repeat the displayed context were presented as '=' while their literal source pattern was checked.",
+  "coverage": {
+    "verses": 54,
+    "arabicWords": 837,
+    "runtimeClauses": 123,
+    "substantiveUnlinkedHindi": 0,
+    "singleWordExpandedRuntimeCardDifferences": 0,
+    "groupCountBefore": 8,
+    "nativeGesturesExecutedByThisReviewer": false,
+    "followupFindingsConfirmed": 1
+  },
+  "sources": [
+    {
+      "path": "source-vault/tanzil/quran-uthmani.txt",
+      "role": "canonical Arabic, represented in expanded data"
+    },
+    {
+      "path": "source-vault/translations/hindi_omari.json",
+      "role": "all 54 verses read as a comparison"
+    },
+    {
+      "path": "source-vault/translations/english_rwwad.json",
+      "role": "all 54 verses read as a comparison"
+    },
+    {
+      "path": "source-vault/translations/urdu_jalandhari.json",
+      "role": "10:83,85,87,88,92,94,100,105 read for recorded contextual choices"
+    },
+    {
+      "url": "https://corpus.quran.com/grammar.jsp?chapter=10&verse=61",
+      "role": "explicitly identifies min before mithqal as emphatic/extra min under negation",
+      "reference": "turn381010432view3"
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=10&verse=72",
+      "role": "10:72:5 any versus later partitive min; also 10:71 morphology",
+      "reference": "turn821540167view1"
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=10&verse=74",
+      "role": "min as preposition and possessive suffix carried by ba'dihi / ba'dihim",
+      "reference": "turn821540167view2"
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=10&verse=90",
+      "role": "idha as when; qala as he said; support for conditional-result Hindi ownership inference",
+      "reference": "turn821540167view0"
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=10&verse=108",
+      "role": "fa-innama then only; linafsihi for his soul; alayha against it",
+      "reference": "turn381010432view0"
+    },
+    {
+      "url": "https://corpus.quran.com/grammar.jsp?chapter=10&verse=105",
+      "role": "elided reporting clause coordinated with prior umirtu",
+      "reference": "turn436869316view0"
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=10&verse=105",
+      "role": "wa-an conjunction/particle versus prior wa-umirtu passive command verb",
+      "reference": "turn436869316view1"
+    }
+  ],
+  "requiredFindings": [
+    {
+      "id": "Y56-109-01",
+      "ref": "10:61",
+      "words": [
+        25
+      ],
+      "kind": "contextual_word_card",
+      "old": {
+        "baseMeaning": "से या में से",
+        "contextMeaning": "भी कोई चीज़",
+        "teacherNote": "यह शुरुआत, जगह या किसी समूह में से होने की बात जोड़ता है।"
+      },
+      "proposed": {
+        "baseMeaning": "एक भी",
+        "contextMeaning": "भी कोई चीज़",
+        "teacherNote": "यहाँ नकार के बाद मिन इस बात पर ज़ोर देता है कि धूल के एक कण के वज़न जितनी भी कोई चीज़ अल्लाह से छिपी नहीं रहती। यह जगह से आने या किसी समूह में से होने का अर्थ नहीं है।"
+      },
+      "reason": "The existing generic note explains source/place/partitive min, whereas this min strengthens the unrestricted negation. Full paragraph and existing selected Hindi are already correct.",
+      "evidence": "Quranic Arabic Corpus grammar for 10:61 explicitly calls this min زائد; compare the locally correct emphatic note at 10:68 w17."
+    },
+    {
+      "id": "Y56-109-02",
+      "ref": "10:72",
+      "words": [
+        5
+      ],
+      "kind": "contextual_word_card",
+      "old": {
+        "baseMeaning": "से या में से",
+        "contextMeaning": "कोई",
+        "teacherNote": "यह शुरुआत, जगह या किसी समूह में से होने की बात जोड़ता है।"
+      },
+      "proposed": {
+        "baseMeaning": "एक भी",
+        "contextMeaning": "कोई",
+        "teacherNote": "नकार के बाद मिन यहाँ किसी भी मेहनताने के माँगे जाने से इनकार को पक्का करता है। मेहनताने का नाम अगले अज्र में है; इस मिन का संदर्भ कोई भी है।"
+      },
+      "reason": "No reward of any kind was asked. This is not a spatial starting point or a subset of rewards. Full paragraph and existing selected Hindi are already correct.",
+      "evidence": "Corpus 10:72:5 renders min as any; negation is at w3."
+    },
+    {
+      "id": "Y56-109-03",
+      "ref": "10:74",
+      "words": [
+        3,
+        4
+      ],
+      "kind": "overbroad_phrase_owner",
+      "old": {
+        "group": [
+          3,
+          4,
+          "नूह के बाद"
+        ],
+        "hindi": [
+          [
+            3,
+            "नूह के बाद "
+          ]
+        ]
+      },
+      "proposed": {
+        "links": [
+          [
+            3,
+            3,
+            "बाद"
+          ],
+          [
+            4,
+            4,
+            "नूह के बाद"
+          ]
+        ],
+        "hindi": [
+          [
+            4,
+            "नूह के "
+          ],
+          [
+            4,
+            "बाद ",
+            [
+              3
+            ]
+          ]
+        ],
+        "wordMeanings": {
+          "3": {
+            "baseMeaning": "से",
+            "contextMeaning": "बाद",
+            "teacherNote": "मिन यहाँ बाद का समय-संबंध जोड़ता है। हिंदी का बाद अगले बअ्दिही के साथ साझा है। नूह के अगला बअ्दिही अपना सर्वनाम-संबंध बताता है।"
+          },
+          "4": {
+            "baseMeaning": "उनके बाद",
+            "contextMeaning": "नूह के बाद",
+            "teacherNote": "बअ्दिही में बाद और उनके का सर्वनाम है, जो यहाँ नूह की ओर लौटता है। नूह के इसी शब्द से जुड़ता है; बाद पिछले मिन के साथ साझा समय-संबंध है।"
+          }
+        }
+      },
+      "reason": "The grouped Arabic min currently also selects the named referent Nuh. The suffix of ba'dihi supplies that referent; only the temporal relation needs sharing.",
+      "independentTapExpectations": {
+        "arabic3": "बाद",
+        "arabic4": "नूह के बाद",
+        "hindiनूहके": [
+          4
+        ],
+        "hindiबादPrimary": [
+          4
+        ]
+      },
+      "evidence": "Root independently flagged this group and requested precision review; Corpus distinguishes bare min from ba'dihi plus possessive pronoun.",
+      "refinement": "Root second reading narrowed shared temporal span further to बाद only, preserving possessive के with ba-dihi."
+    },
+    {
+      "id": "Y56-109-04",
+      "ref": "10:75",
+      "words": [
+        3,
+        4
+      ],
+      "kind": "overbroad_phrase_owner",
+      "old": {
+        "group": [
+          3,
+          4,
+          "उनके बाद"
+        ]
+      },
+      "proposed": {
+        "links": [
+          [
+            3,
+            3,
+            "बाद"
+          ],
+          [
+            4,
+            4,
+            "उनके बाद"
+          ]
+        ],
+        "hindi": [
+          [
+            4,
+            "उनके "
+          ],
+          [
+            4,
+            "बाद ",
+            [
+              3
+            ]
+          ]
+        ],
+        "wordMeanings": {
+          "3": {
+            "baseMeaning": "से",
+            "contextMeaning": "बाद",
+            "teacherNote": "मिन यहाँ बाद का समय-संबंध जोड़ता है। हिंदी का बाद अगले बअ्दिहिम के साथ साझा है; उनके बअ्दिहिम का अपना सर्वनाम-संबंध है।"
+          },
+          "4": {
+            "baseMeaning": "उनके बाद",
+            "contextMeaning": "उनके बाद",
+            "teacherNote": "बअ्दिहिम में बाद और उन लोगों का सर्वनाम जुड़ा है। उनके इसी शब्द से जुड़ता है; बाद पिछले मिन के साथ साझा समय-संबंध है।"
+          }
+        }
+      },
+      "reason": "The group currently makes min select the pronoun and possessive relation as well. Share only बाद, leaving उनके wholly with ba-dihim.",
+      "independentTapExpectations": {
+        "arabic3": "बाद",
+        "arabic4": "उनके बाद",
+        "hindiउनके": [
+          4
+        ],
+        "hindiबादPrimary": [
+          4
+        ]
+      },
+      "evidence": "Root independently flagged this group. Corpus identifies -him as the possessive suffix on ba'dihim.",
+      "refinement": "Root second reading narrowed shared temporal span to बाद only, retaining possessive के with ba-dihim."
+    },
+    {
+      "id": "Y56-109-05",
+      "ref": "10:90",
+      "words": [
+        11,
+        14
+      ],
+      "kind": "conditional_particle_owned_by_verb",
+      "old": {
+        "word11Context": "जब",
+        "word14Context": "तो बोला",
+        "hindi": [
+          [
+            11,
+            "जब "
+          ],
+          [
+            14,
+            "तो बोला, “"
+          ]
+        ]
+      },
+      "proposed": {
+        "word11Context": "जब … तो",
+        "word14Context": "बोला",
+        "replaceHindiSegment": {
+          "old": [
+            14,
+            "तो बोला, “"
+          ],
+          "new": [
+            [
+              11,
+              "तो "
+            ],
+            [
+              14,
+              "बोला, “"
+            ]
+          ]
+        },
+        "wordMeanings": {
+          "11": {
+            "baseMeaning": "जब",
+            "contextMeaning": "जब … तो",
+            "teacherNote": "इज़ा डूबने की घड़ी आने का समय जोड़ता है। हिंदी में जब … तो से वही संबंध पूरा होता है; बोला अगला अलग क़ाला है।"
+          },
+          "14": {
+            "baseMeaning": "उसने कहा",
+            "contextMeaning": "बोला",
+            "teacherNote": "क़ाला बोलने की क्रिया है। यहाँ बोलने वाला फ़िरऔन है; उससे पहले का तो जब … तो वाले समय-संबंध का हिस्सा है।"
+          }
+        }
+      },
+      "reason": "The predicate qala has no fa/result particle. Hindi तो is the correlative completing जब, so leaving it attached to बोला causes exact word selection to include the neighbouring conditional relation. This is a Hindi alignment inference from the Arabic syntax.",
+      "independentTapExpectations": {
+        "arabic11": "जब … तो",
+        "arabic14": "बोला",
+        "hindiतोPrimary": [
+          11
+        ],
+        "hindiबोला": [
+          14
+        ]
+      },
+      "evidence": "Corpus 10:90:11 idha=when and 10:90:14 qala=he said. Same Hindi conditional ownership already used at 10:76,80,81,98."
+    },
+    {
+      "id": "Y56-109-06",
+      "ref": "10:108",
+      "words": [
+        11,
+        13
+      ],
+      "kind": "restriction_particle_shared_with_reflexive_noun",
+      "old": {
+        "segment": [
+          13,
+          "ही",
+          [
+            11
+          ]
+        ],
+        "word13Context": "अपने ही फायदे के लिए"
+      },
+      "proposed": {
+        "segment": [
+          11,
+          "ही"
+        ],
+        "word13Context": "अपने फायदे के लिए",
+        "word13Note": "लि-नफ़्सिही अपने लिए है। यहाँ इसका भाव अपने फायदे के लिए है। बीच का ही पिछले फ़इन्नमा की सीमा को व्यक्त करता है और उसी से जुड़ता है।"
+      },
+      "reason": "Linafsihi provides the reflexive beneficiary, while fa-innama provides exclusivity. The independent word अपने already carries reflexivity; ही should exclusively select fa-innama instead of also selecting linafsihi.",
+      "independentTapExpectations": {
+        "arabic11": "ही",
+        "arabic13": "अपने … फायदे के लिए",
+        "hindiहीPrimary": [
+          11
+        ],
+        "hindiहीMustNotSelect": [
+          13
+        ]
+      },
+      "evidence": "Corpus: fa-innama then only versus linafsihi for his soul."
+    },
+    {
+      "id": "Y56-109-07",
+      "ref": "10:108",
+      "words": [
+        16,
+        18
+      ],
+      "kind": "restriction_particle_shared_with_preposition_pronoun",
+      "old": {
+        "segment": [
+          18,
+          "ही",
+          [
+            16
+          ]
+        ],
+        "word18Context": "अपने ही नुकसान के लिए"
+      },
+      "proposed": {
+        "segment": [
+          16,
+          "ही"
+        ],
+        "word18Context": "अपने नुकसान के लिए",
+        "word18Note": "अलैहा का सर्वनाम उसी इंसान की ओर लौटता है। यहाँ उस पर पड़ने वाले असर का भाव अपना नुकसान है। ही का ज़ोर पिछले फ़इन्नमा का है और उसी से जुड़ता है।"
+      },
+      "reason": "Alayha names who bears the loss and has no separate exclusivity particle. The Hindi restriction belongs to fa-innama alone.",
+      "independentTapExpectations": {
+        "arabic16": "ही",
+        "arabic18": "अपने … नुकसान के लिए",
+        "hindiहीPrimary": [
+          16
+        ],
+        "hindiहीMustNotSelect": [
+          18
+        ]
+      },
+      "evidence": "Corpus: fa-innama then only versus alayha against it."
+    },
+    {
+      "id": "Y56-109-08",
+      "ref": "10:105",
+      "words": [
+        1
+      ],
+      "kind": "supplied_previous_command_owned_by_particle",
+      "old": {
+        "word1Context": "और मुझे यह हुक्म भी मिला",
+        "hindi": [
+          1,
+          "और मुझे यह हुक्म भी मिला,"
+        ]
+      },
+      "proposed": {
+        "word1Context": "और … भी",
+        "hindi": [
+          [
+            1,
+            "और "
+          ],
+          [
+            0,
+            "मुझे यह हुक्म ",
+            "Q:10:104:W:22"
+          ],
+          [
+            1,
+            "भी "
+          ],
+          [
+            0,
+            "मिला,",
+            "Q:10:104:W:22"
+          ]
+        ],
+        "word1Note": "व-अन का सीधा अर्थ और कि है। यहाँ पिछली आयत का हुक्म आगे चलता है। हिंदी में दोहराया गया मुझे यह हुक्म मिला पिछली आयत के व-उमिरतु से जुड़ता है; और तथा भी इस अगले हुक्म को जोड़ते हैं।"
+      },
+      "reason": "Root second reading found that wa-an was incorrectly made to own a whole first-person passive command phrase. That verb is not in 10:105. For this edition's chosen continuing-command rendering, the repeated phrase should explicitly point to 10:104:22 wa-umirtu rather than the conjunction/particle. Grammar sources also analyze an elided reporting clause coordinated with prior umirtu; do not claim the command verb is literally repeated in105.",
+      "independentTapExpectations": {
+        "arabic10:105:1": "और … भी",
+        "hindiमुझेयहहुक्म": "Q:10:104:W:22",
+        "hindiमिला": "Q:10:104:W:22",
+        "missingPreviousSource": "retain documented continuation fallback identity, no unrelated local selection"
+      },
+      "evidence": "https://corpus.quran.com/grammar.jsp?chapter=10&verse=105 ; https://corpus.quran.com/wordbyword.jsp?chapter=10&verse=105",
+      "findingOrigin": "Root independent second reading, independently grammar-checked by this reviewer after initial report."
+    }
+  ],
+  "optionalEditorialObservations": [
+    {
+      "ref": "10:66",
+      "current": "किसी असली साझी / उसके साझी होने",
+      "option": "किसी असली साझीदार / उसका साझीदार होने",
+      "decision": "Not a necessary semantic fix; साझीदार may be more familiar than standalone साझी. Keep if global edition vocabulary intentionally uses साझी."
+    },
+    {
+      "ref": "10:82",
+      "current": "सच्चाई को सच साबित करता है",
+      "option": "सच्चाई को साबित करता है",
+      "decision": "Optional concision only; existing repetition is accurate to the Arabic and not a semantic defect."
+    },
+    {
+      "ref": "10:104",
+      "current": "w19 owns उस अल्लाह की; w20 owns जो",
+      "option": "w20 may own both उस and जो, leaving w19 अल्लाह की",
+      "decision": "Potential finer correlative ownership, less clear than required findings; root should decide consistently with existing relative-pronoun conventions. Do not treat as a proven mistranslation."
+    }
+  ],
+  "retainedCompressedGroups": [
+    {
+      "ref": "10:59",
+      "words": [
+        7,
+        8
+      ],
+      "hindi": "रोज़ी",
+      "reason": "Explanatory min identifies the kind of what was sent down. Natural Hindi has only one visible noun, with no separate के रूप में. Per-word cards already distinguish min from rizq; retain the true compressed phrase."
+    },
+    {
+      "ref": "10:74",
+      "words": [
+        16,
+        17
+      ],
+      "hindi": "पहले ही",
+      "reason": "Min qabl is an inseparable temporal expression here; there is no suffix referent to wrongly include. Individual min/qabl base meanings retained."
+    },
+    {
+      "ref": "10:104",
+      "words": [
+        6,
+        7
+      ],
+      "hindi": "शक",
+      "reason": "Fi shakk is compressed into natural Hindi तुम्हें शक है. Splitting requires main-text rewrite to शक में हो with no accuracy benefit; the current separate cards explain fi and shakk."
+    },
+    {
+      "refs": [
+        "10:66",
+        "10:104",
+        "10:106"
+      ],
+      "arabic": "مِن دُونِ",
+      "hindi": "के सिवा",
+      "reason": "Genuine combined construction with individual card senses retained; splitting visible Hindi cannot assign separate substantive words without distortion."
+    }
+  ],
+  "perAyahReadings": [
+    {
+      "ref": "10:56",
+      "observation": "Life, death, passive return and the separate तुम from turjaun are complete; wayumitu and wa-ilayhi each own their own conjunction."
+    },
+    {
+      "ref": "10:57",
+      "observation": "Exhortation, heart-cure, guidance and mercy all retained. Qad shares completed tense with ja'atkum; chest-to-heart idiom and explanatory बीमारी are documented; vocative kept with its assertion."
+    },
+    {
+      "ref": "10:58",
+      "observation": "Grace and mercy kept distinct. The one visible पर is legitimately shared by both bi-phrases and fa-bidhalika, whose primary reverse ownership is explicit. Benefit comparison complete."
+    },
+    {
+      "ref": "10:59",
+      "observation": "Provision and forbidden/lawful distinctions accurate. Min/rizq compressed group justified by one-word Hindi रोज़ी. Question about permission versus fabrication retains two clauses and correct personal pronouns."
+    },
+    {
+      "ref": "10:60",
+      "observation": "Judgment-day question correctly ties उनका to relative people; ladhū and fadl have separate predication/noun. Most-not-grateful contrast complete."
+    },
+    {
+      "ref": "10:61",
+      "observation": "Singular Prophet address switches correctly to plural actions; witness clause, atom weight, smaller/greater and written record complete. Repeated negative/exception scope retained. Emphatic min w25 still has an unsuitable generic card note (finding 01)."
+    },
+    {
+      "ref": "10:62",
+      "observation": "Allies/friends are linked to Allah, fear and grief are separate, and the note explicitly continues identification into 10:63. No implied immunity to ordinary life events added."
+    },
+    {
+      "ref": "10:63",
+      "observation": "Relative description completes previous verse; iman and sustained taqwa are distinct. Auxiliaries रहे belong to wa-kanu, not to yattaqun."
+    },
+    {
+      "ref": "10:64",
+      "observation": "Good tidings in both worlds, unchangeable divine words and great triumph all complete. Huwa as emphatic तो has a specific note; no false new referent."
+    },
+    {
+      "ref": "10:65",
+      "observation": "Opponents' speech, grief prohibition, total might/honor and hearing/knowing preserved. Ownership of न is separate from grieving verb."
+    },
+    {
+      "ref": "10:66",
+      "observation": "Ownership of heaven/earth, denial of genuine associates and restrictive conjecture/guessing complete. Wa-ma negative interpretation is valid beside the interrogative alternative. Both in/illa restrictions use correct shared particles."
+    },
+    {
+      "ref": "10:67",
+      "observation": "Night rest and visible daylight preserved; repeated बनाया returns to the same ja'ala. Mubsir note correctly explains seeing by daylight rather than a day having eyes."
+    },
+    {
+      "ref": "10:68",
+      "observation": "Reported offspring claim is explicitly refuted. Divine self-sufficiency and absent evidence preserved. Emphatic min already properly explained here, unlike 10:61/72. Final knowledge prohibition stays an interrogative."
+    },
+    {
+      "ref": "10:69",
+      "observation": "Allah, fabrication, the separate lie noun, negation and lack of success remain correctly ordered in Hindi and separately selectable."
+    },
+    {
+      "ref": "10:70",
+      "observation": "Temporary enjoyment, return and later severe punishment complete. Their ongoing disbelief uses shared उनके for kanu/yakfurun, with cause assigned to bima."
+    },
+    {
+      "ref": "10:71",
+      "observation": "Nuh's residence/reminding, trust, opponents' combined resolve, no ambiguity and no respite all preserved. मेरा legitimately shared between maqami/tadhkiri; quote deliberately continues into 10:72."
+    },
+    {
+      "ref": "10:72",
+      "observation": "No requested wage, divine reward and submission close Nuh's quote. Negative in plus illa correctly yields तो बस. Emphatic min w5 wrongly retains generic spatial/partitive note (finding 02)."
+    },
+    {
+      "ref": "10:73",
+      "observation": "Denial, rescue of Nuh and companions, succession, drowning and admonitory ending retained. Relative जिन्होंने/उन्हें correctly tied; no noun duplication assigned to unrelated Arabic."
+    },
+    {
+      "ref": "10:74",
+      "observation": "Later messengers, clear proofs, prior denial and sealing transgressors' hearts accurate. Min/ba'dihi group overselects Nuh and needs narrowed temporal sharing (finding 03). Shared जिस बात को for bima/bihi is defensible."
+    },
+    {
+      "ref": "10:75",
+      "observation": "Musa/Harun and Pharaoh/chiefs, signs and arrogance complete; shared को for the two prophets correct. Min/ba'dihim group should exclude suffix-pronoun letters from min selection (finding 04)."
+    },
+    {
+      "ref": "10:76",
+      "observation": "From Us, arrival of truth and the magic allegation complete. Conditional तो assigned to falamma; emphatic inna/lam correctly share the separate तो in यह तो."
+    },
+    {
+      "ref": "10:77",
+      "observation": "Musa's challenge and magicians' failure accurate. The repeated truth reference is tied to lil-haqq; when/then and whether-magic question remain separable."
+    },
+    {
+      "ref": "10:78",
+      "observation": "Ancestral way, political supremacy accusation and dual refusal preserved. Lakuma explicitly means both; alayhi/bima-style relative relationship shares जिस पर without borrowing a neighbour's content."
+    },
+    {
+      "ref": "10:79",
+      "observation": "Pharaoh requests each expert magician; alim's human skill meaning माहिर is visible and explicitly distinguished from divine omniscience."
+    },
+    {
+      "ref": "10:80",
+      "observation": "Arrival, Musa speaking and casting imperative precise. Antum owns तुम्हें and mulqun owns फेंकना है; falamma owns both conditional markers."
+    },
+    {
+      "ref": "10:81",
+      "observation": "What was brought as magic, its future nullification and failure of corrupt work complete. Islah context versus lexical सुधारना is explained; Musa's quote intentionally continues to 10:82."
+    },
+    {
+      "ref": "10:82",
+      "observation": "Divine establishment of truth by His words and sinners' aversion complete. Reflexive अपनी reflects same divine agent. Hindi repetition is optional stylistic simplification, not wrong meaning."
+    },
+    {
+      "ref": "10:83",
+      "observation": "Youth/remnant interpretation and chiefs' plural antecedent are explicitly recorded; Jalandhari supports selected wording. Fear/persecution, Pharaoh's domination and excess preserved. No unsupported singular-pronoun claim added."
+    },
+    {
+      "ref": "10:84",
+      "observation": "Vocative and two conditions frame reliance on Allah. One तुम legitimately serves kuntum and amantum; submission clause remains separate."
+    },
+    {
+      "ref": "10:85",
+      "observation": "Trust and plea against being a trial to oppressors preserved. Fitna note explicitly explains persecution via Jalandhari; quote continues with mercy plea in 10:86."
+    },
+    {
+      "ref": "10:86",
+      "observation": "Rescue by Your mercy from disbelieving people closes prayer. Own/Your shift explained by direct address; min separation belongs to rescue relation."
+    },
+    {
+      "ref": "10:87",
+      "observation": "Dual command to Musa/Harun, homes in Egypt, communal prayer and good news preserved. Qibla prayer-place interpretation documented with literal direction note; no unwritten compass direction imposed."
+    },
+    {
+      "ref": "10:88",
+      "observation": "Splendor/wealth, misguidance consequence, wealth destruction and hardened hearts complete. Shared तूने/को justified. Lam-of-consequence chosen explicitly; hattan's Hindi न stays with जब तक, not seeing verb."
+    },
+    {
+      "ref": "10:89",
+      "observation": "Dual accepted prayer and steadfastness/prohibition preserved. Qad shares completed acceptance; tتابعان dual/emphasis explained. No false speaker shift."
+    },
+    {
+      "ref": "10:90",
+      "observation": "Crossing, hostile pursuit, drowning, late confession and submission complete. Shared subject ने and manner से justified. Conditional तो is wrongly stuck to qala and should move to idha (finding 05)."
+    },
+    {
+      "ref": "10:91",
+      "observation": "Rebuking now-question connected to earlier disobedience and corruption; shared तू serves both past verbs. Note identifies late drowning confession rather than a standalone time query."
+    },
+    {
+      "ref": "10:92",
+      "observation": "Body recovery and sign for later people preserved; card explicitly avoids implying survival or accepted faith. No mummy-identification assertion imported from older Omari footnote. Human heedlessness remains distinct."
+    },
+    {
+      "ref": "10:93",
+      "observation": "Good dwelling, sustenance, disagreement only after knowledge and final judgment complete. Sidq idiom documented, min/hatta negation scope kept, repeated relative relation for final judgment shared appropriately."
+    },
+    {
+      "ref": "10:94",
+      "observation": "Conditional doubt, prior-scripture testimony and emphatic certainty/prohibition preserved. The note does not assert actual prophetic doubt. Min/qablika split correctly confines से rather than selecting तुम."
+    },
+    {
+      "ref": "10:95",
+      "observation": "Prohibition on denying signs and ensuing loss complete. Perfect Arabic denial is explained as a class-description present in Hindi; negation and emphatic never have separate owners."
+    },
+    {
+      "ref": "10:96",
+      "observation": "Established divine decree and continued disbelief complete; haqqat note explains लागू. Shared relative/pronoun जिन लोगों correct. Ending dash and clause note carry the statement into 10:97."
+    },
+    {
+      "ref": "10:97",
+      "observation": "Concession even with every sign and limit until punishment complete previous verse. Hindi न for जब तक stays with hatta, leaving see intact."
+    },
+    {
+      "ref": "10:98",
+      "observation": "Town as people, exception for Yunus, belief/removal of disgrace and temporary enjoyment preserved. Note interprets timely belief; no buildings-believe literalism. Lammas when/then ownership correct."
+    },
+    {
+      "ref": "10:99",
+      "observation": "Counterfactual universal belief and rejection of compelled belief complete. Conditional result lam at la-amana owns तो; distinct question particle afanta owns its own तो क्या तुम."
+    },
+    {
+      "ref": "10:100",
+      "observation": "Belief by permission, negative-exception construction and consequence of refusing understanding preserved. Rijs as impurity is documented and not restricted to bodily dirt; Hindi and Urdu references support the choice."
+    },
+    {
+      "ref": "10:101",
+      "observation": "Observe heavenly/earthly signs and warnings' ineffectiveness complete. Tughni an relational को is shared inside उन्हें with the people noun; no false standalone pronoun word supplied."
+    },
+    {
+      "ref": "10:102",
+      "observation": "Earlier peoples' punishment-days context and instruction to wait complete. Min/qablihim correctly splits उन from से. Inni nominal clause owns मैं भी/हूँ, min only में."
+    },
+    {
+      "ref": "10:103",
+      "observation": "Rescue of messengers/believers and pledged rescue complete. Shared को correct for coordinated objects, relative वालों belongs to alladhina rather than amanu. Nu-nji remains saving verb in nominal Hindi form."
+    },
+    {
+      "ref": "10:104",
+      "observation": "Religion doubt, exclusive worship of life-taking Allah and command to believe complete. Fi/shakk retained as justified compressed शक phrase; statement continues to 10:105/106. Optional finer उस/जो correlation may be considered independently."
+    },
+    {
+      "ref": "10:105",
+      "observation": "Supplied restatement of prior command documented in wa-an; face-to-faith is explained as direction/devotion, hanif as exclusive commitment. Prohibition continues nested quotation into 10:106. Independent second reading by root correctly exposed that the documented supplied command remains locally owned by wa-an; finding08 migrates it to the preceding explicit command via continuedFrom."
+    },
+    {
+      "ref": "10:106",
+      "observation": "No calling powerless objects, benefit/harm and wrongdoing consequence complete. Shared तुम्हें/पहुँचा सकता है accurately serves both verbs. Idhan consequence distinguished from time; nested quotations close coherently."
+    },
+    {
+      "ref": "10:107",
+      "observation": "Affliction/removal, desired good/no hindrance and bestowal upon whom He wills complete. Touch metaphor and repeated object/relative pronouns documented; divine forgiveness/mercy retained."
+    },
+    {
+      "ref": "10:108",
+      "observation": "Truth arrival, own benefit/loss and messenger's limited responsibility complete. Qad completion sharing justified. Both exclusive ही segments improperly primary-owned by reflexive words rather than fa-innama alone (findings 06/07)."
+    },
+    {
+      "ref": "10:109",
+      "observation": "Following revelation, patience until divine judgment and best of judges complete. Relative मा owns जो/उसके; revelation sense explained in card. No missed closing command or implied extra source."
+    }
+  ],
+  "limitations": "Read-only semantic/alignment review and data consistency checks only. Native 360/510 gesture execution and integration are performed by root. Exact Hindi ownership choices are editorial inferences from the displayed Arabic grammar, not claims of mechanically unique cross-language alignment."
+}

@@ -1,0 +1,96 @@
+# Para 11: fresh Arabic–Hindi reading and exact word links
+
+Review date: **2026-12-09**. Accepted starting revision: **3494c42760bf614c649965ddd54f609eb302202b**. Easy Hindi edition: **1.3.85**.
+
+## Scope and reading coverage
+
+This review covers **9:93–129, all of 10:1–109, and 11:1–5**: **151 ayahs, 2,657 body words, eight opening words, 347 authored clauses, and 387 reader clauses**. The canonical Arabic text is unchanged. The surrounding rows of Surahs 9 and 11 and all other surahs retain their accepted data.
+
+Three independent review assignments read every Arabic word, full Hindi paragraph, word-card base/context meaning and note, clause, and primary/shared Hindi owner. Their reports contain an observation for every assigned ayah:
+
+| Reading | Scope | Ayahs | Body words |
+|---|---|---:|---:|
+| [Tawbah and Hud](primary-tawbah-hud.json) | 9:93–129; 11:1–5 | 42 | 824 |
+| [Yunus, first part](primary-yunus-001-055.json) | 10:1–55 | 55 | 996 |
+| [Yunus, second part](primary-yunus-056-109.json) | 10:56–109 | 54 | 837 |
+
+The integrating reviewer independently read all 151 ayahs, their Arabic sequences, full Hindi, every base/context card, clause and ownership segment. This second pass read all changed notes; it does not claim a second reading of every unchanged generic teacher note. [Root reading decisions](root-second-reading.json) distinguish that coverage explicitly.
+
+After integration, another reviewer reread all **23 changed ayahs, 503 Arabic cards, 65 generated clauses, and 658 Hindi segments**. Their [changed-row review](changed-row-crossreview.json) records the actual source/export/runtime row hashes, checks all three card fields for parity, and includes 62 independently stated selection checks. The source and generated files are the deliverable; these reading records explain their decisions.
+
+## Corrections
+
+**23 source rows changed; four full paragraphs were clarified; 41 visible card triples changed.** [The change ledger](change-ledger.json) records every changed paragraph and card field.
+
+| Ayah(s) | Correction and resulting behavior |
+|---|---|
+| 9:116; 10:61; 10:72 | Explain the emphatic **مِن** in its negative context. Its card no longer teaches a generic origin/partitive meaning where the sentence says no one or not even one thing. |
+| 9:118 | Separate the carried **तौबा कबूल की** from local **وَعَلَى** and link it to **9:117 word 22, تَابَ**. Keep local **और … की भी** local. Clarify the refuge sentence to **अल्लाह से बचने के लिए पनाह सिर्फ़ उसी के पास है**; the restriction **सिर्फ़** is shared only by **لَا / إِلَّا**. |
+| 9:122 | **उसे** refers to the people, **قَوْمَهُمْ**. The warning verb selects only **और … ख़बरदार करें**, without taking the object word. |
+| 9:124; 9:127 | Split **وَإِذَا / مَا**. Emphatic **مَا** shares **जब**, without also selecting **और** or the later conditional result. |
+| 10:10 | Clarify the final declaration: **और उनकी पुकार का अंत यह होगा कि…**. **أَنِ** owns **यह … कि**, and **होगा** stays with the predication about the end. |
+| 10:13; 10:16; 10:39 | Split **مِن / قَبْلِـ** into the exact Hindi **से** and the separate preceding pronoun/temporal word. Selecting **से** no longer selects **तुम**, **इस**, or **उन**. |
+| 10:14; 10:74; 10:75 | Split **مِن / بَعْدِـ**. Only **बाद** remains shared; the attached pronoun, including the resolved **नूह के**, belongs to the word carrying that suffix. |
+| 10:15; 10:90 | Move conditional **तो** to **إِنْ / إِذَا**, preserving the paragraph. The emphatic first-person word and the saying verb no longer acquire that separate conditional connection. |
+| 10:22 | Remove the duplicated **आ जाती है है** in the clause note and make the explanatory quotation read naturally. |
+| 10:28 | Repair the relative clause to **जिन्हें वे पूजते थे, वे कहेंगे**. The resumed subject **वे** belongs to the same subject word. |
+| 10:37 | Clarify the sentence to **बल्कि यह इससे पहले आई किताबों को सच्चा ठहराता है…**. The books/object remain separate from the confirmation verb. The established **بَيْنَ يَدَيْهِ** temporal idiom remains a phrase. |
+| 10:105 | Preserve the paragraph but connect **मुझे यह हुक्म … मिला** to **10:104 word 22, وَأُمِرْتُ**. The local **وَأَنْ** selects **और … भी**. This is the contextual continuation chosen by this Hindi edition, not a claim that the previous verb is literally repeated in the Arabic of 10:105. |
+| 10:108 | The two restrictive **ही** fragments belong only to **فَإِنَّمَا**. The benefit/harm phrases no longer claim that separate restriction word. |
+| 11:3 | Restore the enjoyment/benefit sense in the base card for **يُمَتِّعْكُمْ**: **वह तुम्हें सुख उठाने देगा**. Keep the natural full sentence and its separate **सुख से** phrase. |
+| 11:5 | Share **उनकी** between the two plural verbs, while keeping **छिपी** and **खुली** separate. Tapping the reveal verb does not highlight **छिपी**. |
+
+Eight overly broad two-word groups were split. **19 genuine phrase groups remain**, with individual word meanings retained. Shared Hindi is intentional where the two languages express a grammatical relation together. In each case the primary owner still determines the Hindi-to-Arabic target, while the explicit additional owners determine the exact shared forward selection.
+
+## Continuations in the reader
+
+The three supplied Hindi fragments have explicit canonical owners:
+
+| Displayed ayah | Hindi fragment | Source word |
+|---|---|---|
+| 9:118 | तौबा कबूल की | `Q:9:117:W:22` |
+| 10:105 | मुझे यह हुक्म | `Q:10:104:W:22` |
+| 10:105 | मिला | `Q:10:104:W:22` |
+
+`LinkedAyahTranslation` permits these two ayahs to connect to their immediately preceding displayed reader. The existing exact-ID routing handles the actual word selection. Selecting the source verb can therefore paint its continued Hindi fragment; tapping or holding that Hindi can select the source verb. If the immediate source is absent, the existing exact canonical-word fallback remains in force. The local conjunction and neighboring Arabic words do not inherit the carried verb.
+
+There are **5,884 local Hindi lexical targets including the 24 opening targets**, plus **seven continued Hindi lexical tokens**. These counts describe targets, not the number of gestures: native tests repeat gestures across widths, layouts and selection states.
+
+## Verification
+
+The fixed expected selections were authored from the reviewed Arabic–Hindi decisions, separately from the runtime owner traversal:
+
+- **55** complete Arabic-to-Hindi selection cases, including adjacent and retained-phrase controls.
+- **75** independent Hindi-to-Arabic primary-owner cases.
+- **41** exact base/context card cases with explanatory-note checks.
+- **Three** exact continuation fragments, **two** connected source/child cases, and **one** corrected clause-note case.
+
+`verify.py` checks the complete 151-ayah source/export/runtime relationship, canonical word positions, individual cards, paragraph reconstruction, all Hindi targets, exact continuation inventory and preservation outside the requested para. The accepted baseline must fail the new semantic expectations; successful reconstruction alone does not count as proving their meaning. `test_review.py` exercises deliberate wrong-owner, wrong-continuation, stale-data, coherent-data and scope mutations.
+
+The native reader suite uses production Java classes with **Android API 35, Robolectric native graphics and real MotionEvent dispatch**, at **360 and 510 px**. Six additional methods cover fixed forward/reverse/card expectations, continuation fallback, visible connected selection and missing-predecessor behavior. The continuation checks include taps, long presses, collapsed/expanded starts, pin/clear behavior, neighboring targets, invalidation, bitmap painting and detach cleanup. The existing complete Para 11 traversal also checks its actual targets. This is an Android test harness, not a physical-device test.
+
+All **280 accepted native test methods remain unchanged**, and the suite now contains **286** methods. Nine historical fixture expectations have explicit reviewed successors in [native-fixture-transitions.json](native-fixture-transitions.json). The predecessor files, their hashes, case counts, coordinates and all unaffected expectations remain intact; the loader rejects a changed predecessor or unrelated replacement.
+
+Reproducible local gates:
+
+```sh
+python3 tools/build_content.py
+python3 tools/validate_easy_hindi.py
+python3 tools/test_easy_hindi_validation.py
+python3 docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/verify.py
+python3 docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/test_review.py
+python3 docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/test_integration.py
+python3 docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/integration.py --verify-current-only
+```
+
+Local execution passed the full data verifier, all **111** existing structural validation tests, all **22** new semantic mutation tests, and the **11-method** focused native run. After strengthening exact reverse underlines and details, its targeted rerun also passed **912** fresh gestures. [Initial native receipt](native-focused-initial.json) and [final exact-reverse receipt](native-reverse-exact.json) preserve their separate actual input hashes; [data verification](verification.json) records the complete coverage and baseline failures.
+
+The repository workflow additionally runs the complete bounded native suite, offline-content gates, Android packaging/lint and historical-publication replays. Execution results belong to the checks for the published commit. The new integration guard authenticates all 3,339 accepted files, permits only the 16 reviewed successor files and sealed new review evidence, and forwards every previous verification command to its exact accepted checkout. It does not overwrite earlier review records or weaken their assertions to match this edition.
+
+## References and limits
+
+Scope was checked against [QUL Juz 11 metadata](https://qul.tarteel.ai/resources/quran-metadata/68?juz=11). The repository's canonical Tanzil Arabic and attributed translation/reference material were read alongside the Hindi. The primary review reports record the exact additional sources used.
+
+The detailed grammatical points were checked against the Quranic Arabic Corpus, including [9:118](https://corpus.quran.com/grammar.jsp?chapter=9&verse=118), [9:124](https://corpus.quran.com/grammar.jsp?chapter=9&verse=124), [9:127](https://corpus.quran.com/grammar.jsp?chapter=9&verse=127), [10:105](https://corpus.quran.com/grammar.jsp?chapter=10&verse=105), [10:15 word 32](https://corpus.quran.com/wordmorphology.jsp?location=(10:15:32)), and [10:108](https://corpus.quran.com/wordbyword.jsp?chapter=10&verse=108). For the emphatic **مَا**, the detailed grammar pages identify its function more precisely than the broad morphology label.
+
+This is a documented AI review with independent rereadings and executable regression checks. It is not a claim of approval by a human Quran scholar or a guarantee of religious infallibility. Established interpretive choices were retained where the Arabic and notes supported them, including 9:102, 9:110, 9:115, 10:59, 10:83, 10:87, 10:88, 10:92 and 10:104.

@@ -1,0 +1,575 @@
+{
+  "schema": 1,
+  "reviewer": "/root/yunus_first",
+  "date": "2026-12-09",
+  "baseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "verdict": "PASS; the one test-strength finding was corrected and its strengthened native test passed",
+  "repositoryEditsByReviewer": false,
+  "remainingCorrectnessFindings": [],
+  "scope": [
+    "Read the complete production LinkedAyahTranslation change and the existing connection, selection, fallback and detach code it calls, plus the MainActivity routing call site.",
+    "Read all six newly added native tests and the relevant preserved helper paths, including exact primary/shared ownership, independent reverse targets, continuation callbacks, bitmap paint, cleanup and missing predecessor behavior.",
+    "Read and authenticated all nine historical fixture transitions; original historical fixture files remain byte-identical.",
+    "Read integration.py and test_integration.py completely, including accepted snapshot authentication, workflow transformation, option forwarding, metadata and file scopes.",
+    "Read verify.py and test_review.py completely and independently executed verify.py plus eleven integration routing/snapshot controls.",
+    "Read both native JUnit results and logs; confirmed no failure/error/skip or system-err warning in the reviewed results."
+  ],
+  "findings": [
+    {
+      "id": "P11-IMPLEMENTATION-01",
+      "kind": "test-strength",
+      "severity": "medium",
+      "status": "resolved",
+      "initialFinding": "The fresh Para 11 reverse fixture entry point did not enable exact Arabic underline/details assertions; expectedWords for its two retained phrases was not interpreted by the helper. Expanded reverse cases also started from the same expected primary word.",
+      "risk": "The new independent native cases initially proved the primary callback but could not alone reject an extra highlighted Arabic neighbor or confirm an independent transition from another group. Python semantic cases and exhaustive native traversal already supplied complementary coverage; no production defect was found.",
+      "resolution": "Only the fresh Para 11 reverse gate now enables the exact helper path. It requires 10:37 words [13,14] and 11:3 words [8,9], keeps every other fresh fixture singleton, checks exact Arabic underlines and detailsSelection.words, and chooses an expanded seed outside the entire expected target.",
+      "independentReread": "The final actual helper code was reread and accepted. All 280 inherited test method bodies remain unchanged.",
+      "verification": {
+        "method": "paraElevenFreshReverseTargetsAtBothWidthsAndLayouts",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 14.582,
+        "cases": 75,
+        "tapHoldChecks": 912,
+        "widths": [
+          360,
+          510
+        ],
+        "junit": "para11-native-reverse-strengthened.junit.xml",
+        "receipt": "para11-native-reverse-strengthened-receipt.json"
+      }
+    }
+  ],
+  "productionRouting": {
+    "verdict": "pass",
+    "exactAddedChildren": [
+      "9:118",
+      "10:105"
+    ],
+    "exactSources": [
+      "Q:9:117:W:22",
+      "Q:10:104:W:22"
+    ],
+    "observations": [
+      "The new branch only attempts the last displayed earlier reader. connectContinuationFrom then requires the full canonical earlier word ID and a singleton source target, so an unrelated ayah or word cannot match by position alone.",
+      "A null or absent immediate reader does not connect to an older displayed reader. The preserved fallback sends the exact canonical earlier word ID to the continuation listener.",
+      "MainActivity includes null alignment entries in the earlier reader list, preserving adjacency. It opens the canonical source word details in Hindi when the inline source is unavailable.",
+      "The connected tests exercise exact source and child paint in both directions, unrelated ayahs on both sides, a neighboring Arabic word, clearing and source detachment. The missing predecessor test exercises both an omitted source and a null alignment gap.",
+      "The two repeated command fragments in 10:105 share one exact source verb; local conjunction words retain local owners."
+    ]
+  },
+  "historicalFixturePreservation": {
+    "verdict": "pass",
+    "files": {
+      "literal-cases.json": {
+        "retained": 225,
+        "successors": 3
+      },
+      "reverse-cases.json": {
+        "retained": 201,
+        "successors": 2
+      },
+      "note-cases.json": {
+        "retained": 181,
+        "successors": 4
+      }
+    },
+    "totalRetainedAssertions": 607,
+    "exactSuccessorCount": 9,
+    "successors": [
+      {
+        "file": "literal-cases.json",
+        "index": 33,
+        "ref": "9:118",
+        "word": 1
+      },
+      {
+        "file": "literal-cases.json",
+        "index": 87,
+        "ref": "10:37",
+        "word": 12
+      },
+      {
+        "file": "literal-cases.json",
+        "index": 88,
+        "ref": "10:37",
+        "word": 13
+      },
+      {
+        "file": "reverse-cases.json",
+        "index": 22,
+        "ref": "9:118",
+        "word": 23
+      },
+      {
+        "file": "reverse-cases.json",
+        "index": 61,
+        "ref": "10:37",
+        "word": 12
+      },
+      {
+        "file": "note-cases.json",
+        "index": 10,
+        "ref": "9:118",
+        "word": 1
+      },
+      {
+        "file": "note-cases.json",
+        "index": 50,
+        "ref": "10:37",
+        "word": 12
+      },
+      {
+        "file": "note-cases.json",
+        "index": 93,
+        "ref": "10:105",
+        "word": 1
+      },
+      {
+        "file": "note-cases.json",
+        "index": 123,
+        "ref": "10:28",
+        "word": 14
+      }
+    ],
+    "observations": [
+      "The three archived files exactly match their baseline Git bytes and the recorded full SHA-256 hashes.",
+      "Each successor keeps the same ref, Arabic word and assertion keys. No original row is deleted or inserted.",
+      "The nine changes correspond to reviewed narrower ownership or changed Hindi text/card wording. All unchanged historical cases remain active through the composed loader.",
+      "The transition loader authenticates predecessor bytes, row count and before values, rejects repeated indices, enforces Para 11 scope, and requires a nonempty semantic reason.",
+      "The native runner now records the fresh transition receipt among executed inputs; all existing input-hash logic remains unchanged."
+    ]
+  },
+  "nativeCoverage": {
+    "acceptedMethodsPreserved": 280,
+    "newMethods": 6,
+    "currentMethods": 286,
+    "focusedRun": {
+      "scope": "Focused Para 11 fresh review plus preserved Para 11 fixtures/openings and exhaustive Para 11+12 traversal",
+      "api": 35,
+      "renderer": "Robolectric 4.16.1 native",
+      "widths": [
+        360,
+        510
+      ],
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 105.155,
+      "testMethods": [
+        "paraElevenFreshDisplayedContinuationPaintsOnlyExactWordsBothWays",
+        "productionTapsForEveryJuzElevenAndTwelveWord",
+        "paraElevenFreshLiteralSelectionsAtBothWidths",
+        "paraElevenOpeningWordsKeepTheirOwnIdentities",
+        "paraElevenFreshIndividualMeaningsAndNotesAtBothWidths",
+        "paraElevenFreshContinuationKeepsExactFallbackIdentity",
+        "paraElevenWordReviewLiteralSelectionsAtBothWidths",
+        "paraElevenWordReviewIndividualMeaningsAndNotesAtBothWidths",
+        "paraElevenFreshDisplayedContinuationPreservesMissingPredecessorFallback",
+        "paraElevenFreshReverseTargetsAtBothWidthsAndLayouts",
+        "paraElevenWordReviewIndependentReverseTargetsAtBothWidths"
+      ]
+    },
+    "strengthenedReverseRun": {
+      "scope": "Fresh Para 11 reverse fixtures after adding exact Arabic underline/details-group assertions and distinct expanded seeds",
+      "api": 35,
+      "renderer": "Robolectric 4.16.1 native",
+      "widths": [
+        360,
+        510
+      ],
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 14.582,
+      "testMethods": [
+        "paraElevenFreshReverseTargetsAtBothWidthsAndLayouts"
+      ],
+      "independentCases": 75,
+      "tapHoldChecksPerWidth": 456,
+      "tapHoldChecksTotal": 912,
+      "exactPhraseExceptions": {
+        "10:37": [
+          13,
+          14
+        ],
+        "11:3": [
+          8,
+          9
+        ]
+      },
+      "allOtherFreshTargets": "single Arabic word",
+      "expandedSeed": "outside the entire expected Arabic target",
+      "supersedesForThisMethod": "para11-native-focused-receipt.json"
+    },
+    "warnings": "No warning text was found in the reviewed focused or strengthened logs; neither JUnit report contains system-err output, failures, errors or skipped test elements.",
+    "independentAggregateCount": {
+      "oldBodyRuns": 5865,
+      "currentBodyRuns": 5860,
+      "twoOpeningRuns": 24,
+      "oldTotal": 5889,
+      "currentTotal": 5884,
+      "changedRows": [
+        {
+          "ref": "9:118",
+          "before": 77,
+          "after": 74,
+          "delta": -3
+        },
+        {
+          "ref": "10:10",
+          "before": 39,
+          "after": 40,
+          "delta": 1
+        },
+        {
+          "ref": "10:13",
+          "before": 42,
+          "after": 43,
+          "delta": 1
+        },
+        {
+          "ref": "10:16",
+          "before": 37,
+          "after": 38,
+          "delta": 1
+        },
+        {
+          "ref": "10:28",
+          "before": 54,
+          "after": 55,
+          "delta": 1
+        },
+        {
+          "ref": "10:37",
+          "before": 46,
+          "after": 43,
+          "delta": -3
+        },
+        {
+          "ref": "10:39",
+          "before": 41,
+          "after": 42,
+          "delta": 1
+        },
+        {
+          "ref": "10:105",
+          "before": 30,
+          "after": 26,
+          "delta": -4
+        }
+      ],
+      "continuationRuns": [
+        {
+          "ref": "9:118",
+          "text": "तौबा कबूल की ",
+          "runs": 3,
+          "source": "Q:9:117:W:22"
+        },
+        {
+          "ref": "10:105",
+          "text": "मुझे यह हुक्म ",
+          "runs": 3,
+          "source": "Q:10:104:W:22"
+        },
+        {
+          "ref": "10:105",
+          "text": "मिला,",
+          "runs": 1,
+          "source": "Q:10:104:W:22"
+        }
+      ]
+    },
+    "aggregateAssessment": "5,884 linked Hindi runs is correct: 5,860 body runs plus 24 opening runs. Seven moved continuation runs are separately tested; other wording and segment changes net +2 relative to the 5,889 baseline.",
+    "evidenceScope": "The focused eleven-method run preceded the helper strengthening. The one-method rerun supersedes that method and authenticates the final helper version. Full CI remains the integrating root agent's final gate."
+  },
+  "integrationReview": {
+    "verdict": "pass on code review and independently executed controls",
+    "staticResults": {
+      "nativeMethods": [
+        280,
+        286
+      ],
+      "readerScope": true,
+      "metadataScope": true,
+      "verseScope": {
+        "reviewedLayerRows": 453,
+        "preservedNeighbourLayerRows": 630
+      },
+      "historicalFixtures": {
+        "literal-cases.json": {
+          "retained": 225,
+          "successors": 3
+        },
+        "reverse-cases.json": {
+          "retained": 201,
+          "successors": 2
+        },
+        "note-cases.json": {
+          "retained": 181,
+          "successors": 4
+        }
+      },
+      "successors": [
+        {
+          "file": "literal-cases.json",
+          "index": 33,
+          "ref": "9:118",
+          "word": 1
+        },
+        {
+          "file": "literal-cases.json",
+          "index": 87,
+          "ref": "10:37",
+          "word": 12
+        },
+        {
+          "file": "literal-cases.json",
+          "index": 88,
+          "ref": "10:37",
+          "word": 13
+        },
+        {
+          "file": "reverse-cases.json",
+          "index": 22,
+          "ref": "9:118",
+          "word": 23
+        },
+        {
+          "file": "reverse-cases.json",
+          "index": 61,
+          "ref": "10:37",
+          "word": 12
+        },
+        {
+          "file": "note-cases.json",
+          "index": 10,
+          "ref": "9:118",
+          "word": 1
+        },
+        {
+          "file": "note-cases.json",
+          "index": 50,
+          "ref": "10:37",
+          "word": 12
+        },
+        {
+          "file": "note-cases.json",
+          "index": 93,
+          "ref": "10:105",
+          "word": 1
+        },
+        {
+          "file": "note-cases.json",
+          "index": 123,
+          "ref": "10:28",
+          "word": 14
+        }
+      ],
+      "workflowTransition": {
+        "oldWrapperCalls": 11,
+        "newWrapperCalls": 14,
+        "newPrepareSteps": 2,
+        "newCurrentScripts": {
+          "verify.py": 1,
+          "test_review.py": 1,
+          "test_integration.py": 1
+        }
+      }
+    },
+    "routingTestsExecutedIndependently": {
+      "tests": 11,
+      "failures": 0,
+      "seconds": 0.026,
+      "controls": [
+        "Every historical option forwarded exactly once",
+        "Parent and long replay flag order retained",
+        "All three direct accepted script routes run once",
+        "Replay failure still reauthenticates current and historical inputs",
+        "Current-only cannot discard a requested replay",
+        "Direct script cannot replace historical arguments",
+        "New current-only does not replay",
+        "Python and Git redirection variables removed from child environment",
+        "Current checkout rejected as historical snapshot",
+        "Wrong accepted commit rejected",
+        "Dirty accepted snapshot rejected before execution"
+      ]
+    },
+    "observations": [
+      "The pinned baseline commit, tree and 3,339-file inventory are authenticated. The allowed successor set contains exactly the three source files, six generated files, builder, native tests, runner, linked reader, workflow and two manifests.",
+      "Out-of-scope ayah objects remain unchanged across all affected source/export/runtime files. Source/runtime inventories and compact metadata are preserved.",
+      "Manifest mirrors agree, accepted review-status history is retained, only the new edition/review metadata and affected surah hashes/group counts may differ, and builder logic outside metadata is unchanged.",
+      "Historical commands execute in a separately authenticated baseline checkout. The wrapper uses distinct option names and forwards old options unchanged, including --current-only, --baseline-snapshot, --accepted-test and deep replay flags.",
+      "The child process runs once with check=True and the accepted checkout as cwd. Both current inputs and accepted inputs are reauthenticated in finally, including after failure.",
+      "The workflow transformation preserves eleven historical wrapper calls and three direct accepted script calls, adds two baseline preparation steps, and adds the three new current review scripts.",
+      "The receipt seal was intentionally still zero during this independent review. Full publication verification and actual CI execution remain root integration steps; this report does not claim those later gates already passed."
+    ]
+  },
+  "semanticVerifierReview": {
+    "verdict": "pass",
+    "independentExecution": {
+      "status": "passed",
+      "errors": [],
+      "scope": "9:93–129;10:1–109;11:1–5",
+      "baseline": "3494c42760bf614c649965ddd54f609eb302202b",
+      "counts": {
+        "cardsCompared": 2657,
+        "cardsPassed": 2657,
+        "ayahs": 151,
+        "arabicWords": 2657,
+        "sourceClauses": 347,
+        "runtimeClauses": 387,
+        "hindiSegments": 3314,
+        "phraseGroups": 19,
+        "sharedSegments": 93,
+        "linkedHindiSegments": 3206
+      },
+      "openings": {
+        "surahs": [
+          10,
+          11
+        ],
+        "wordsPerOpening": 4,
+        "arabicWords": 8,
+        "cardsPassed": 8
+      },
+      "neutralLexicalFragments": 0,
+      "continuationFragments": 3,
+      "independentCases": {
+        "counts": {
+          "literalCompared": 55,
+          "literalPassed": 55,
+          "reverseCompared": 75,
+          "reversePassed": 75,
+          "noteCompared": 41,
+          "notePassed": 41,
+          "continuationCompared": 3,
+          "continuationPassed": 3,
+          "clause-noteCompared": 1,
+          "clause-notePassed": 1
+        },
+        "failures": []
+      },
+      "connectedCases": {
+        "counts": {
+          "sourcesCompared": 2,
+          "childConnectionsPassed": 2,
+          "sourcesPassed": 2,
+          "fragmentsCovered": 3
+        },
+        "failures": []
+      },
+      "preservation": {
+        "outsideSurahFilesUnchanged": 331,
+        "outsideParaRowsAcrossThreeLayers": 630,
+        "outsideParaAuthoredRowBytesUnchanged": 210,
+        "originalArabicUnchanged": true,
+        "fatihaRuntimeUnchanged": true
+      },
+      "changes": {
+        "sourceAyahsChanged": 23,
+        "sourceRefs": [
+          "9:116",
+          "9:118",
+          "9:122",
+          "9:124",
+          "9:127",
+          "10:10",
+          "10:13",
+          "10:14",
+          "10:15",
+          "10:16",
+          "10:22",
+          "10:28",
+          "10:37",
+          "10:39",
+          "10:61",
+          "10:72",
+          "10:74",
+          "10:75",
+          "10:90",
+          "10:105",
+          "10:108",
+          "11:3",
+          "11:5"
+        ],
+        "paragraphsChanged": 4,
+        "paragraphRefs": [
+          "9:118",
+          "10:10",
+          "10:28",
+          "10:37"
+        ],
+        "summariesChanged": 0,
+        "summaryRefs": [],
+        "visibleCardFieldChanges": {
+          "base": 12,
+          "context": 30,
+          "note": 39
+        }
+      },
+      "negativeControl": {
+        "baseline": "3494c42760bf614c649965ddd54f609eb302202b",
+        "failedCases": 122,
+        "failuresByKind": {
+          "literal": 35,
+          "reverse": 42,
+          "note": 41,
+          "continuation": 3,
+          "clause-note": 1
+        },
+        "connectedFailures": 2,
+        "result": "pre-review defects rejected"
+      },
+      "reviewedFileSha256": {
+        "source-vault/easy-hindi/surah-009.json": "7caf8a53f6cf6541a33e58ddb56e7ee409969a31073c900d221d7788d1f31f60",
+        "data/easy-hindi/009.json": "2028b16e5214edd5693645deb0503c29d69145c02d45d21446313f73bdcc4672",
+        "app/src/main/assets/easy-hindi/009.json": "84624867282923cf858dbdd9527e2e1672433fbc741c8a2686f2b5cb61ece84d",
+        "source-vault/easy-hindi/surah-010.json": "957793f1236faeb72447c6e95852fdd403e31514473ba71742946b0ffcd9a2d2",
+        "data/easy-hindi/010.json": "a5cc23be08ddf3ccf7568bf6d17e183c67d91048aeb8780ea665dca7a61ed619",
+        "app/src/main/assets/easy-hindi/010.json": "9c801197440adc5aa0898c22019a72d44bbc9debd9408ba83de3bf18577ae9b7",
+        "source-vault/easy-hindi/surah-011.json": "cd73170191cec1451378293063f719058558c226a0cb6545d90ff2991b01ad33",
+        "data/easy-hindi/011.json": "dd10f4ba9865cf5990ab85102dbd2991e22767794b30f0af9e3cd428e2163a45",
+        "app/src/main/assets/easy-hindi/011.json": "e670527adfffec4e39203e8388d72fc90ef0b5ec403b5a008a2439704a6325b3"
+      }
+    },
+    "mutationTestsRead": 22,
+    "mutationSuiteExecution": "The author reported 22/22 passing; the independent reviewer read every control but did not redundantly rerun the full mutation suite.",
+    "observations": [
+      "The compact interpreter independently distinguishes primary and shared Arabic owners and compares exact lexical character sets to authored fixtures.",
+      "Every body card and both four-word openings have canonical Arabic and runtime/export parity; reconstructed source-derived output must match both generated layers.",
+      "The continuation inventory is exact, each fragment must have an independent matching fixture, and connected source/child cases cover every fragment without local ownership.",
+      "The pinned original data fails 122 independent cases across all five fixture categories; the two connected expectations also reject the baseline.",
+      "Mutation controls demonstrate that a wrong owner consistently regenerated into source/export/runtime still fails the independent linguistic expectations, and a primary/shared swap cannot hide behind unchanged forward owners.",
+      "The suite also rejects a valid but incorrect previous word ID, omitted continuation fragments, neutral lexical text, stale generated layers, altered card meanings, stale clause wording, fixture omissions/duplicates and out-of-scope changes."
+    ]
+  },
+  "reviewedFileSha256": {
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "7caa9f72cc936fdcc2bde7ad9f34572c658f83a275c7f2549249d809c7a115b3",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "44605272ec5da2927959b501a22dba2625d5d2cf6897978b5217ff3630e1f7fd",
+    "docs/easy-hindi-reviews/native-reader/run_all.py": "0c402a9d4624075f399f945d023be98982d03b3f5d79547653da8a67c880fd00",
+    "tools/build_easy_hindi.py": "7914d4ca77f3e052303eb48d400f2aa233f5c0008b2dc9af2f3346f200e0e70b",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/integration.py": "f861a98f7bb4c7ca5621d0252a7fc587819cb3dea8e3f0c7d8516b0fbb17490f",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/test_integration.py": "be8612b27f8b9f604cd5e9126bad1461c85d348973bfac71a4c161e5a6123482",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/verify.py": "59c901a899700a3abb67d9bbbfe0d861c99f9e1e7b7b37fe6474346a1ee8d911",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/test_review.py": "a6b7f169f504740a11f3a12a5caa8eebd2b2df22ea83b5a8ae24a92b6852c4ab",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-fixture-transitions.json": "c88ce60c032685755632bbaf4a950fdab3653e0234471f38c6758833b2d8b556",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/literal-cases.json": "385006aea00ff079a8006fd6848110e3cc2e4d6c640d423371089ccd8e3fecde",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/reverse-cases.json": "3f0abba2d866e99aa271b59db591e6b04ad88e983a23949be47f0caa562ae8d8",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/note-cases.json": "8646eee5c1b1051251474cf53108ed1fc722e0fa985f460479703e66fdd49319",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/continuation-cases.json": "55c92caf7292fc30d2f583503357b6999ff5cd50279295c92baba2b0428bddde",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/connected-continuation-cases.json": "e79321b90f3d7497230313d38f36d67899249a76b18d7967763a3383d351f4c0",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/clause-note-cases.json": "2c4f541b358763b49933b36b1e3934bbe022c83d0ad28d0b15c55205904ffea5"
+  },
+  "integrationControlNormalizedSha256": "f861a98f7bb4c7ca5621d0252a7fc587819cb3dea8e3f0c7d8516b0fbb17490f",
+  "limits": [
+    "No physical-device testing was performed by this reviewer. The native results use Robolectric native rendering on API 35.",
+    "No source, runtime, fixture or code files in the repository were edited by this reviewer. Only scratch analysis reports were written.",
+    "This is the code and test audit. Arabic/Hindi content reading and the separate 23-row card/owner crossreview are documented in the previously delivered reports."
+  ],
+  "recommendation": "Proceed with root's publication seal, complete integration controls and CI; no remaining correctness issue was found in the reviewed implementation."
+}

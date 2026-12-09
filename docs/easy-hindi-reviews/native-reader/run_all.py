@@ -94,6 +94,7 @@ def input_hashes(repo, work):
         Path('source-vault/easy-hindi/surah-021.json'),
         Path('source-vault/easy-hindi/surah-022.json'),
         # Record every transition file read by the composed fixture loaders.
+        Path('docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-fixture-transitions.json'),
         Path('docs/easy-hindi-reviews/juz-16-fresh-reread-2026-12-09/fixture-migrations.json'),
         Path('docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-retained-transitions.json'),
         Path('docs/easy-hindi-reviews/juz-18-fresh-reread-2026-12-09/native-fixture-transitions.json'),

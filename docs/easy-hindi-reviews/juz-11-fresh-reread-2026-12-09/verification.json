@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "errors": [],
+  "scope": "9:93–129;10:1–109;11:1–5",
+  "baseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "counts": {
+    "cardsCompared": 2657,
+    "cardsPassed": 2657,
+    "ayahs": 151,
+    "arabicWords": 2657,
+    "sourceClauses": 347,
+    "runtimeClauses": 387,
+    "hindiSegments": 3314,
+    "phraseGroups": 19,
+    "sharedSegments": 93,
+    "linkedHindiSegments": 3206
+  },
+  "openings": {
+    "surahs": [
+      10,
+      11
+    ],
+    "wordsPerOpening": 4,
+    "arabicWords": 8,
+    "cardsPassed": 8
+  },
+  "neutralLexicalFragments": 0,
+  "continuationFragments": 3,
+  "independentCases": {
+    "counts": {
+      "literalCompared": 55,
+      "literalPassed": 55,
+      "reverseCompared": 75,
+      "reversePassed": 75,
+      "noteCompared": 41,
+      "notePassed": 41,
+      "continuationCompared": 3,
+      "continuationPassed": 3,
+      "clause-noteCompared": 1,
+      "clause-notePassed": 1
+    },
+    "failures": []
+  },
+  "connectedCases": {
+    "counts": {
+      "sourcesCompared": 2,
+      "childConnectionsPassed": 2,
+      "sourcesPassed": 2,
+      "fragmentsCovered": 3
+    },
+    "failures": []
+  },
+  "preservation": {
+    "outsideSurahFilesUnchanged": 331,
+    "outsideParaRowsAcrossThreeLayers": 630,
+    "outsideParaAuthoredRowBytesUnchanged": 210,
+    "originalArabicUnchanged": true,
+    "fatihaRuntimeUnchanged": true
+  },
+  "changes": {
+    "sourceAyahsChanged": 23,
+    "sourceRefs": [
+      "9:116",
+      "9:118",
+      "9:122",
+      "9:124",
+      "9:127",
+      "10:10",
+      "10:13",
+      "10:14",
+      "10:15",
+      "10:16",
+      "10:22",
+      "10:28",
+      "10:37",
+      "10:39",
+      "10:61",
+      "10:72",
+      "10:74",
+      "10:75",
+      "10:90",
+      "10:105",
+      "10:108",
+      "11:3",
+      "11:5"
+    ],
+    "paragraphsChanged": 4,
+    "paragraphRefs": [
+      "9:118",
+      "10:10",
+      "10:28",
+      "10:37"
+    ],
+    "summariesChanged": 0,
+    "summaryRefs": [],
+    "visibleCardFieldChanges": {
+      "base": 12,
+      "context": 30,
+      "note": 39
+    }
+  },
+  "negativeControl": {
+    "baseline": "3494c42760bf614c649965ddd54f609eb302202b",
+    "failedCases": 122,
+    "failuresByKind": {
+      "literal": 35,
+      "reverse": 42,
+      "note": 41,
+      "continuation": 3,
+      "clause-note": 1
+    },
+    "connectedFailures": 2,
+    "result": "pre-review defects rejected"
+  },
+  "reviewedFileSha256": {
+    "source-vault/easy-hindi/surah-009.json": "7caf8a53f6cf6541a33e58ddb56e7ee409969a31073c900d221d7788d1f31f60",
+    "data/easy-hindi/009.json": "2028b16e5214edd5693645deb0503c29d69145c02d45d21446313f73bdcc4672",
+    "app/src/main/assets/easy-hindi/009.json": "84624867282923cf858dbdd9527e2e1672433fbc741c8a2686f2b5cb61ece84d",
+    "source-vault/easy-hindi/surah-010.json": "957793f1236faeb72447c6e95852fdd403e31514473ba71742946b0ffcd9a2d2",
+    "data/easy-hindi/010.json": "a5cc23be08ddf3ccf7568bf6d17e183c67d91048aeb8780ea665dca7a61ed619",
+    "app/src/main/assets/easy-hindi/010.json": "9c801197440adc5aa0898c22019a72d44bbc9debd9408ba83de3bf18577ae9b7",
+    "source-vault/easy-hindi/surah-011.json": "cd73170191cec1451378293063f719058558c226a0cb6545d90ff2991b01ad33",
+    "data/easy-hindi/011.json": "dd10f4ba9865cf5990ab85102dbd2991e22767794b30f0af9e3cd428e2163a45",
+    "app/src/main/assets/easy-hindi/011.json": "e670527adfffec4e39203e8388d72fc90ef0b5ec403b5a008a2439704a6325b3"
+  }
+}
