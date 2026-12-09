@@ -5,7 +5,7 @@ The two parent Git trees remain the authority for every inherited byte. This
 integration never changes an old publication seal to make it accept a new tree.
 Only six shared integration files have new, separately sealed successors. The
 unchanged historical gates run in their exact parent checkouts; the current
-Para 25, 26, 27 and 29 semantic cases run against the live combined data.
+Para 20, 25, 26, 27 and 29 semantic cases run against the live combined data.
 """
 from __future__ import annotations
 
@@ -25,17 +25,18 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-MAIN = 'd11874a4b6bab6253733fcbd065a08bb7f6c1a7a'
-MAIN_TREE = 'b56a42dca93a3f3ac60b7ba1e9b666061503c608'
+MAIN = '7200dccee529bcfaae322b8278fa1da0a2737def'
+MAIN_TREE = 'b363fe71b304550cf905cbca053dc980295d014c'
 REVIEWED = 'c25ac9e70ad5109fa8dfca226e4559770ed9f370'
 REVIEWED_TREE = '21bb2ebd5d493b3c0de1d45849186a2af26ef2c6'
 COMMON = '78d1f837bf302a1491d2b22427d06a97987ff960'
 COMMON_TREE = 'a3dc9ef6eb18cdee903fbfb5e034f5054d83d911'
-EDITION = '1.3.73'
-CONTRACT_SHA256 = '39f6f77f9c1dd047688a7ba3c52fae2889f42b10b2895ca9b7f631517969698f'
+EDITION = '1.3.74'
+CONTRACT_SHA256 = 'fc7486781381db1b0a23ca2352f6d2463cb11dc76deeb5a9472c9ce2c20ee260'
 CONTRACT = DIRECTORY + '/integration-contract.json'
 SELF = DIRECTORY + '/verify_integration.py'
 PARA26 = 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09'
+PARA20 = 'docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09'
 PARA25 = 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09'
 PARA27_SECOND = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08'
 PARA27_FRESH = 'docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09'
@@ -284,7 +285,7 @@ def metadata_updates():
             'reviewStatus': '; '.join(statuses[:-1] + [STATUS_ADDITION, statuses[-1]]),
             'latestAudit': reviewed['latestAudit'],
             'paraTwentySixDeepReview20261209': reviewed['paraTwentySixDeepReview20261209'],
-            'priorJuzTwentyNineFreshRereadAudit': before['latestAudit']}
+            'priorJuzTwentyFreshRereadAudit': before['latestAudit']}
 
 
 def expected_manifest(root=ROOT):
@@ -346,10 +347,10 @@ def verify_native_inventory(raw, root=ROOT):
     before, accepted, reviewed = (helper.native_methods(original(commit, NATIVE))[0]
                                  for commit in (COMMON, MAIN, REVIEWED))
     actual, _ = helper.native_methods(raw)
-    require((len(before), len(accepted), len(reviewed)) == (217, 224, 221),
+    require((len(before), len(accepted), len(reviewed)) == (217, 229, 221),
             'The authenticated parent native inventories differ')
     expected = merged_methods(before, accepted, reviewed)
-    require(len(expected) == 228 and actual == expected,
+    require(len(expected) == 233 and actual == expected,
             'Native test methods differ from the complete reviewed parent union')
     return len(actual)
 
@@ -365,6 +366,27 @@ def verify_python_inventory(raw, root=ROOT):
     require(helper.python_test_cases(raw) == expected_cases,
             'Concrete inherited Python test-case inventory changed')
     return len(expected_cases)
+
+
+def live_para20(root=ROOT):
+    """Retain the newly accepted Para 20 evidence and every current semantic case."""
+    gate = module('para26_integration_live_para20', Path(root) / PARA20 / 'verify_integration.py')
+    gate.verify_evidence(root)
+    changed, paragraphs = gate.verify_changes(root)
+    layers, counts = gate.verify_compilation(root)
+    semantics = gate.verify_semantic_fixtures(layers, root)
+    neutral = gate.verify_neutral_fixtures(layers, root)
+    inherited = gate.verify_historical_fixtures(root)
+    readings = gate.verify_reading_coverage(layers, root)
+    reread = gate.verify_final_reread(layers, root)
+    require((len(changed), len(paragraphs), counts['ayahs'], counts['bodyWords'],
+             counts['localHindiLexicalTargets']) == (63, 7, 171, 2554, 5353),
+            'Accepted Para 20 content or lexical inventory changed')
+    text = safe_bytes(root, NATIVE).decode()
+    require(len(re.findall(r'if \(twentiethJuzOnly\) assertEquals\("5,353 local body targets and two openings in Para 20",\s*5377, hindiTouches\);', text)) == 1,
+            'Accepted Para 20 native traversal aggregate changed')
+    return {**counts, **semantics, **inherited, 'neutralSemanticCases': neutral,
+            'individuallyDocumentedAyahReadings': readings, 'finalCrossReviewedAyahs': reread}
 
 
 def live_para25(root=ROOT):
@@ -405,12 +427,13 @@ def verify_live_invariants(root=ROOT):
     publication = module('para26_integration_old_publication', Path(root) / PARA26 / 'publication.py')
     require(len(publication.verify_source_scope(root)) == 100 and publication.verify_prior_fixtures(root) == 85,
             'Exact Para 26 source/fixture migrations changed')
+    para20 = live_para20(root)
     para25 = live_para25(root)
     para29_gate = module('para26_integration_live_para29', Path(root) / PARA29 / 'verify_review.py')
     para29_layers = para29_gate.read_layers()
     para29, para29_cards = para29_gate.verify_layers(para29_layers, para29_gate.canonical_words(Path(root)))
     para29['independentCases'] = para29_gate.verify_oracles(para29_layers, para29_cards, Path(root) / PARA29)
-    return {'nativeMethods': native, 'pythonTests': python, 'para26': para26,
+    return {'nativeMethods': native, 'pythonTests': python, 'para26': para26, 'para20': para20,
             'para25And27': para25, 'para29': para29}
 
 

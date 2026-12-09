@@ -1,0 +1,671 @@
+{
+  "baselineCommit": "d11874a4b6bab6253733fcbd065a08bb7f6c1a7a",
+  "baselineTree": "b56a42dca93a3f3ac60b7ba1e9b666061503c608",
+  "python": {
+    "changes": [
+      {
+        "method": "AlignmentReleaseGate.test_focused_juz_seventeen_to_twenty_link_all_spoken_word_meanings",
+        "before": "    def test_focused_juz_seventeen_to_twenty_link_all_spoken_word_meanings(self):\n        # Para18 repeats an actual previous-ayah verb. Para20's three supplied\n        # verbs have no separate Arabic token and must remain neutral. These\n        # distinct grammatical cases and Para19's five continuations each have\n        # separate, exact closed inventories.\n        expected_continuations = [('23:20', 'हमने बनाया ', 'Q:23:19:W:1')]\n        actual_continuations = []\n        implied = {\n            ('29:36', 'भेजा।'),\n            ('29:38', 'तबाह किया।'),\n            ('29:39', 'तबाह किया।'),\n        }\n        observed = []\n        continuations = []\n        for juz, ref, row in self.focused_juz_rows():\n            for clause in row['clauses']:\n                for owner, fragment, *extra in clause['hindi']:\n                    if any(unicodedata.category(ch)[0] in 'LMN' for ch in fragment):\n                        with self.subTest(juz=juz, ref=ref, fragment=fragment):\n                            if owner == 0 and extra:\n                                self.assertEqual(len(extra), 1)\n                                if juz == 18:\n                                    target = (ref, fragment, extra[0])\n                                    self.assertIn(target, expected_continuations)\n                                    actual_continuations.append(target)\n                                else:\n                                    self.assertEqual(juz, 19)\n                                    continuations.append((ref, fragment.strip(), extra[0]))\n                            elif owner == 0:\n                                self.assertIn((ref, fragment.strip()), implied)\n                                self.assertIn('अलग अरबी शब्द', clause['note'])\n                                observed.append((ref, fragment.strip()))\n                            else:\n                                self.assertGreater(owner, 0)\n                if juz in (19, 20):\n                    for first, last, *_ in clause['links']:\n                        self.assertEqual(first, last, f'{ref} must link one Arabic word at a time')\n        self.assertCountEqual(actual_continuations, expected_continuations)\n        self.assertCountEqual(observed, implied)\n        self.assertCountEqual(continuations, [\n            ('26:30', 'मुझे क़ैद करोगे', 'Q:26:29:W:6'),\n            ('26:58', 'से', 'Q:26:57:W:2'),\n            ('26:134', 'से', 'Q:26:133:W:2'),\n            ('26:148', 'में,', 'Q:26:147:W:1'),\n            ('26:219', 'देखता है।', 'Q:26:218:W:2'),\n        ])\n",
+        "after": "    def test_focused_juz_seventeen_to_twenty_link_all_spoken_word_meanings(self):\n        # Para18 repeats an actual previous-ayah verb. Para20's three supplied\n        # narrative verbs and eight supplied remembrance verbs stay neutral. These\n        # distinct grammatical cases and Para19's five continuations each have\n        # separate, exact closed inventories.\n        expected_continuations = [('23:20', 'हमने बनाया ', 'Q:23:19:W:1')]\n        actual_continuations = []\n        implied = {\n            ('27:83', 'याद करो'),\n            ('27:87', 'याद करो'),\n            ('28:62', 'याद करो'),\n            ('28:65', 'याद करो'),\n            ('28:74', 'याद करो'),\n            ('28:76', 'याद करो,'),\n            ('29:16', 'याद करो,'),\n            ('29:28', 'याद करो,'),\n            ('29:36', 'भेजा।'),\n            ('29:38', 'तबाह किया।'),\n            ('29:39', 'तबाह किया।'),\n        }\n        observed = []\n        continuations = []\n        for juz, ref, row in self.focused_juz_rows():\n            for clause in row['clauses']:\n                for owner, fragment, *extra in clause['hindi']:\n                    if any(unicodedata.category(ch)[0] in 'LMN' for ch in fragment):\n                        with self.subTest(juz=juz, ref=ref, fragment=fragment):\n                            if owner == 0 and extra:\n                                self.assertEqual(len(extra), 1)\n                                if juz == 18:\n                                    target = (ref, fragment, extra[0])\n                                    self.assertIn(target, expected_continuations)\n                                    actual_continuations.append(target)\n                                else:\n                                    self.assertEqual(juz, 19)\n                                    continuations.append((ref, fragment.strip(), extra[0]))\n                            elif owner == 0:\n                                self.assertIn((ref, fragment.strip()), implied)\n                                self.assertIn('अलग अरबी शब्द', clause['note'])\n                                observed.append((ref, fragment.strip()))\n                            else:\n                                self.assertGreater(owner, 0)\n                if juz in (19, 20):\n                    for first, last, *_ in clause['links']:\n                        self.assertEqual(first, last, f'{ref} must link one Arabic word at a time')\n        self.assertCountEqual(actual_continuations, expected_continuations)\n        self.assertCountEqual(observed, implied)\n        self.assertCountEqual(continuations, [\n            ('26:30', 'मुझे क़ैद करोगे', 'Q:26:29:W:6'),\n            ('26:58', 'से', 'Q:26:57:W:2'),\n            ('26:134', 'से', 'Q:26:133:W:2'),\n            ('26:148', 'में,', 'Q:26:147:W:1'),\n            ('26:219', 'देखता है।', 'Q:26:218:W:2'),\n        ])\n",
+        "reason": "The exact neutral inventory adds eight reviewed contextual याद करो fragments. Each lacks a separately written Arabic remembering verb. Every old neutral/continuation assertion and every other test remain active."
+      }
+    ],
+    "additions": []
+  },
+  "native": {
+    "changes": [
+      {
+        "method": "juzTwentyToThirtyKeepsCompleteHindiMeanings",
+        "before": "@Test public void juzTwentyToThirtyKeepsCompleteHindiMeanings() throws Exception {\n        verifyLiteralPhrases(List.of(\n                o(27,56,13,p(\"ये तो\")),\n                o(27,76,11,p(\"जिनमें\", \"में\")),\n                o(29,46,2,p(\"बहस करो\")),\n                o(29,46,3,p(\"वालों से\")),\n                o(29,46,5,p(\"केवल\")),\n                o(31,28,2,p(\"तुम सबको पैदा करना\"),p(\"को पैदा करने\")),\n                o(31,28,4,p(\"तुम सबको\"),p(\"दोबारा उठाना\"),p(\"और उठाने जैसा\", \"उठाने\")),\n                o(32,20,20,p(\"जिसको\")),\n                o(32,20,21,p(\"तुम झुठलाते थे\")),\n                o(33,17,6,p(\"उससे तुम्हें\",\"उससे\")),\n                o(35,22,3,p(\"ज़िंदा\")),\n                o(35,22,5,p(\"मुर्दे\")),\n                o(40,56,10,p(\"कुछ नहीं\")),\n                o(40,56,14,p(\"बड़ाई का घमंड है\")),\n                o(41,37,19,p(\"अगर तुम\",\"तुम\"),p(\"इबादत करते हो\")),\n                // ضُرِبَ supplies the passive verb; مَثَلًا supplies its example noun.\n                o(43,57,2,p(\"दी गई\")),\n                o(43,57,5,p(\"मिसाल\")),\n                // بِمَا supplies the reason/relative relation; تَعْمَلُونَ supplies\n                // the work, while the separate كُنتُمْ alone owns the past auxiliary.\n                o(43,72,5,p(\"उन कामों की वजह से जो\", \"उन\"),p(\"उन कामों की वजह से जो\", \"की वजह से जो\")),\n                o(43,72,6,p(\"तुम करते थे\", \"तुम\"),p(\"तुम करते थे\", \"थे\")),\n                o(43,72,7,p(\"उन कामों की वजह से जो\", \"कामों\"),p(\"तुम करते थे\", \"तुम करते\")),\n                o(46,3,3,p(\"आसमानों\")),\n                o(46,3,7,p(\"ही बनाया है\",\"ही\")),\n                // كَانُوا alone owns था; the passive promise shares वादा but\n                // must not absorb the neighboring past auxiliary.\n                o(46,16,17,p(\"उनसे किया जाता था\",\"था\")),\n                o(46,16,18,p(\"सच्चा वादा\",\"वादा\"),p(\"उनसे किया जाता था\",\"उनसे किया जाता\")),\n                // The relative and its preposition share जिसे; كُنتُم alone\n                // owns थे, while the imperfect verb keeps तुम झुठलाते.\n                o(52,14,6,p(\"तुम झुठलाते थे\",\"तुम झुठलाते\")),\n                o(52,14,3,p(\"जिसे तुम झुठलाते\",\"जिसे\")),\n                o(52,14,5,p(\"जिसे तुम झुठलाते\",\"जिसे\")),\n                o(52,14,4,p(\"तुम झुठलाते थे\",\"तुम\"),p(\"तुम झुठलाते थे\",\"थे\")),\n                o(58,22,25,p(\"जिनके दिलों\")),\n                o(58,22,34,p(\"जिनके नीचे\")),\n                // Keep the separate past auxiliary with كُنتُمْ here too.\n                o(62,8,18,p(\"जो तुम करते थे\",\"तुम करते\")),\n                o(62,8,17,p(\"जो तुम करते थे\",\"तुम\"),p(\"जो तुम करते थे\",\"थे\")),\n                o(65,7,15,p(\"बोझ डालता है\")),\n                o(69,33,4,p(\"बेशक वह\",\"वह\"),p(\"ईमान नहीं रखता\",\"ईमान\"),p(\"ईमान नहीं रखता\",\"रखता\")),\n                o(69,33,3,p(\"ईमान नहीं रखता\",\"नहीं\")),\n                o(69,33,2,p(\"बेशक वह\",\"वह\"),p(\"रखता था\",\"था\")),\n                o(74,45,2,p(\"और हम\",\"हम\"),p(\"ऐसी ही बातें करते\")),\n                o(74,45,1,p(\"और हम\"),p(\"बातें करते थे\",\"थे\")),\n                o(74,45,3,p(\"करने वालों के साथ\",\"के साथ\")),\n                o(74,45,4,p(\"बेबुनियाद बातें करने वालों\")),\n                o(78,27,4,p(\"बेशक वे हिसाब की\",\"वे\"),p(\"उम्मीद नहीं रखते\",\"उम्मीद\"),p(\"उम्मीद नहीं रखते\",\"रखते\")),\n                o(78,27,2,p(\"बेशक वे\",\"वे\"),p(\"नहीं रखते थे\",\"थे\")),\n                o(78,27,3,p(\"उम्मीद नहीं रखते\",\"नहीं\")),\n                o(78,35,6,p(\"झूठ\")),\n                o(98,1,9,p(\"अपना इनकार छोड़ने वाले\")),\n                o(98,1,1,p(\"छोड़ने वाले नहीं थे\",\"नहीं\")),\n                o(98,1,2,p(\"छोड़ने वाले नहीं थे\",\"थे\")),\n                o(98,1,3,p(\"जिन्होंने इनकार किया\",\"जिन्होंने\"),p(\"किया, वे अपना\",\"वे\")),\n                o(101,4,4,p(\"उड़ने वाले छोटे कीड़ों जैसे\")),\n                o(104,5,4,p(\"चूर कर देने वाली आग\")),\n                o(109,2,2,p(\"मैं इबादत नहीं करता\",\"मैं इबादत\"),p(\"मैं इबादत नहीं करता\",\"करता\")),\n                o(109,2,1,p(\"इबादत नहीं करता\",\"नहीं\")),\n                o(112,3,4,p(\"और न वह जन्मा\",\"वह जन्मा\")),\n                o(112,3,3,p(\"और न वह जन्मा\",\"और न\"))\n        ));\n    }",
+        "after": "@Test public void juzTwentyToThirtyKeepsCompleteHindiMeanings() throws Exception {\n        verifyLiteralPhrases(List.of(\n                o(27,56,13,p(\"ये तो\")),\n                o(27,76,11,p(\"जिनमें\")),\n                o(29,46,2,p(\"बहस करो\")),\n                o(29,46,3,p(\"वालों से\")),\n                o(29,46,5,p(\"केवल\")),\n                o(31,28,2,p(\"तुम सबको पैदा करना\"),p(\"को पैदा करने\")),\n                o(31,28,4,p(\"तुम सबको\"),p(\"दोबारा उठाना\"),p(\"और उठाने जैसा\", \"उठाने\")),\n                o(32,20,20,p(\"जिसको\")),\n                o(32,20,21,p(\"तुम झुठलाते थे\")),\n                o(33,17,6,p(\"उससे तुम्हें\",\"उससे\")),\n                o(35,22,3,p(\"ज़िंदा\")),\n                o(35,22,5,p(\"मुर्दे\")),\n                o(40,56,10,p(\"कुछ नहीं\")),\n                o(40,56,14,p(\"बड़ाई का घमंड है\")),\n                o(41,37,19,p(\"अगर तुम\",\"तुम\"),p(\"इबादत करते हो\")),\n                // ضُرِبَ supplies the passive verb; مَثَلًا supplies its example noun.\n                o(43,57,2,p(\"दी गई\")),\n                o(43,57,5,p(\"मिसाल\")),\n                // بِمَا supplies the reason/relative relation; تَعْمَلُونَ supplies\n                // the work, while the separate كُنتُمْ alone owns the past auxiliary.\n                o(43,72,5,p(\"उन कामों की वजह से जो\", \"उन\"),p(\"उन कामों की वजह से जो\", \"की वजह से जो\")),\n                o(43,72,6,p(\"तुम करते थे\", \"तुम\"),p(\"तुम करते थे\", \"थे\")),\n                o(43,72,7,p(\"उन कामों की वजह से जो\", \"कामों\"),p(\"तुम करते थे\", \"तुम करते\")),\n                o(46,3,3,p(\"आसमानों\")),\n                o(46,3,7,p(\"ही बनाया है\",\"ही\")),\n                // كَانُوا alone owns था; the passive promise shares वादा but\n                // must not absorb the neighboring past auxiliary.\n                o(46,16,17,p(\"उनसे किया जाता था\",\"था\")),\n                o(46,16,18,p(\"सच्चा वादा\",\"वादा\"),p(\"उनसे किया जाता था\",\"उनसे किया जाता\")),\n                // The relative and its preposition share जिसे; كُنتُم alone\n                // owns थे, while the imperfect verb keeps तुम झुठलाते.\n                o(52,14,6,p(\"तुम झुठलाते थे\",\"तुम झुठलाते\")),\n                o(52,14,3,p(\"जिसे तुम झुठलाते\",\"जिसे\")),\n                o(52,14,5,p(\"जिसे तुम झुठलाते\",\"जिसे\")),\n                o(52,14,4,p(\"तुम झुठलाते थे\",\"तुम\"),p(\"तुम झुठलाते थे\",\"थे\")),\n                o(58,22,25,p(\"जिनके दिलों\")),\n                o(58,22,34,p(\"जिनके नीचे\")),\n                // Keep the separate past auxiliary with كُنتُمْ here too.\n                o(62,8,18,p(\"जो तुम करते थे\",\"तुम करते\")),\n                o(62,8,17,p(\"जो तुम करते थे\",\"तुम\"),p(\"जो तुम करते थे\",\"थे\")),\n                o(65,7,15,p(\"बोझ डालता है\")),\n                o(69,33,4,p(\"बेशक वह\",\"वह\"),p(\"ईमान नहीं रखता\",\"ईमान\"),p(\"ईमान नहीं रखता\",\"रखता\")),\n                o(69,33,3,p(\"ईमान नहीं रखता\",\"नहीं\")),\n                o(69,33,2,p(\"बेशक वह\",\"वह\"),p(\"रखता था\",\"था\")),\n                o(74,45,2,p(\"और हम\",\"हम\"),p(\"ऐसी ही बातें करते\")),\n                o(74,45,1,p(\"और हम\"),p(\"बातें करते थे\",\"थे\")),\n                o(74,45,3,p(\"करने वालों के साथ\",\"के साथ\")),\n                o(74,45,4,p(\"बेबुनियाद बातें करने वालों\")),\n                o(78,27,4,p(\"बेशक वे हिसाब की\",\"वे\"),p(\"उम्मीद नहीं रखते\",\"उम्मीद\"),p(\"उम्मीद नहीं रखते\",\"रखते\")),\n                o(78,27,2,p(\"बेशक वे\",\"वे\"),p(\"नहीं रखते थे\",\"थे\")),\n                o(78,27,3,p(\"उम्मीद नहीं रखते\",\"नहीं\")),\n                o(78,35,6,p(\"झूठ\")),\n                o(98,1,9,p(\"अपना इनकार छोड़ने वाले\")),\n                o(98,1,1,p(\"छोड़ने वाले नहीं थे\",\"नहीं\")),\n                o(98,1,2,p(\"छोड़ने वाले नहीं थे\",\"थे\")),\n                o(98,1,3,p(\"जिन्होंने इनकार किया\",\"जिन्होंने\"),p(\"किया, वे अपना\",\"वे\")),\n                o(101,4,4,p(\"उड़ने वाले छोटे कीड़ों जैसे\")),\n                o(104,5,4,p(\"चूर कर देने वाली आग\")),\n                o(109,2,2,p(\"मैं इबादत नहीं करता\",\"मैं इबादत\"),p(\"मैं इबादत नहीं करता\",\"करता\")),\n                o(109,2,1,p(\"इबादत नहीं करता\",\"नहीं\")),\n                o(112,3,4,p(\"और न वह जन्मा\",\"वह जन्मा\")),\n                o(112,3,3,p(\"और न वह जन्मा\",\"और न\"))\n        ));\n    }",
+        "reason": "27:76 w11 فيه includes the resumptive pronoun as well as the preposition. Its precise forward selection now includes all of जिनमें, while reverse जिन remains with the relative w9 and में remains with w11. Every other inline expectation is unchanged."
+      },
+      {
+        "method": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+        "before": "@Test public void juzSeventeenToTwentyIndependentMeaningsAndHindiHolds() throws Exception {\n        // These literal expectations are authored by the Arabic/Hindi reviewer, never\n        // exported from the link arrays whose correctness this test must establish.\n        Path casesPath = REPO.resolve(\"docs/easy-hindi-reviews/juz-17-20-literal-cases.json\");\n        JSONArray cases = new JSONArray(Files.readString(casesPath));\n        assertTrue(\"Independent para 17–20 examples are present\", cases.length() > 0);\n        Context context = contextWithAssets();\n        EasyHindiStore store = new EasyHindiStore(context);\n        assertTrue(store.available());\n        Appearance theme = new Appearance();\n        theme.reducedEffects = true;\n        int[] perJuz = new int[4];\n        for (int width : new int[] {360, 510}) {\n            int reverseChecks = 0, explicitReverseChecks = 0;\n            for (int index = 0; index < cases.length(); index++) {\n                JSONObject oracle = cases.getJSONObject(index);\n                String[] reference = oracle.getString(\"ref\").split(\":\");\n                assertEquals(\"Independent case has a surah:ayah reference\", 2, reference.length);\n                int surah = Integer.parseInt(reference[0]), number = Integer.parseInt(reference[1]);\n                assertTrue(\"Independent case is in the reviewed paras\", surah >= 21\n                        && (surah < 29 || surah == 29 && number <= 45));\n                int juz = surah < 23 ? 17 : surah < 25 || surah == 25 && number < 21 ? 18\n                        : surah < 27 || surah == 27 && number < 56 ? 19 : 20;\n                if (width == 360) perJuz[juz - 17]++;\n                Ayah ayah = ayah(surah, number);\n                List<ContentStore.Word> words = words(ayah);\n                int position = oracle.getInt(\"word\");\n                ContentStore.Word word = words.stream().filter(w -> w.position == position\n                        && w.id.contains(\":W:\")).findFirst().orElseThrow();\n                List<ReadingAlignment.Clause> clauses = store.clauses(surah, number);\n                ReadingAlignment.Clause clause = expectedClause(clauses, position);\n                ReadingAlignment.Link link = clause.links.stream().filter(value -> value.firstWord <= position\n                        && value.lastWord >= position).findFirst().orElseThrow();\n                QuranText arabic = reader(ayah, words, (w, owner) -> fail(\"Unexpected fallback \" + w.id), width);\n                HindiSelectionProbe hindiSelection = new HindiSelectionProbe();\n                LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words, clauses,\n                        List.of(), theme, false, hindiSelection,\n                        w -> fail(\"Unexpected details \" + w.words.get(0).id));\n                assertNotNull(word.id, linked);\n                Layout layout = arabic.getLayout();\n                int from = start(ayah, word), line = layout.getLineForOffset(from);\n                int to = Math.min(end(ayah, word), layout.getLineVisibleEnd(line));\n                RectF bounds = new RectF();\n                assertTrue(new RoundedTextHighlight(context).boundsForLine(layout, from, to, line, bounds));\n                assertTrue(\"Independent Arabic touch \" + word.id, tap(arabic, line, bounds.centerX()));\n                assertSame(word.id, word, privateField(linked, \"selectedWord\"));\n                String expectedHindi = meaningCharacters(oracle.getString(\"hindi\"));\n                assertFalse(\"Independent Hindi expectation is nonempty \" + word.id, expectedHindi.isEmpty());\n                assertEquals(\"Independent Hindi selection \" + word.id + \" at \" + width + \" px\",\n                        expectedHindi, meaningCharacters(String.join(\" \", selectedHindi(linked))));\n                TextView note = (TextView) privateField(linked, \"note\");\n                assertEquals(word.id, TextView.VISIBLE, note.getVisibility());\n                if (oracle.has(\"base\")) {\n                    ReadingAlignment.WordMeaning specific = clause.wordMeanings.get(position);\n                    String actualBase = specific == null ? link.baseMeaning : specific.baseMeaning;\n                    assertEquals(\"Independent base meaning \" + word.id, oracle.getString(\"base\"), actualBase);\n                    TextView gloss = (TextView) privateField(linked, \"gloss\");\n                    assertTrue(\"Independent base is visible \" + word.id,\n                            note.getText().toString().contains(actualBase) || gloss.getText().toString().contains(actualBase));\n                }\n                JSONArray requiredNotes = oracle.optJSONArray(\"noteContains\");\n                if (requiredNotes != null) for (int n = 0; n < requiredNotes.length(); n++) {\n                    String expected = requiredNotes.getString(n);\n                    assertFalse(\"Independent note expectation is nonempty\", expected.isBlank());\n                    assertTrue(\"Independent note \" + word.id + \": \" + expected,\n                            note.getText().toString().contains(expected));\n                }\n                linked.clearSelection();\n                for (boolean expanded : new boolean[] {false, true}) {\n                    for (boolean hold : new boolean[] {false, true}) {\n                        reverseChecks += verifyOracleReverseTouches(linked, clauses, words, link,\n                                width, expanded, hold, hindiSelection);\n                    }\n                }\n                JSONArray reverse = oracle.optJSONArray(\"reverse\");\n                if (reverse != null) {\n                    assertTrue(\"Explicit reverse examples must not be empty\", reverse.length() > 0);\n                    for (int r = 0; r < reverse.length(); r++) {\n                        for (boolean expanded : new boolean[] {false, true}) {\n                            for (boolean hold : new boolean[] {false, true}) {\n                                explicitReverseChecks += verifyExplicitReverseTouches(linked, words,\n                                        reverse.getJSONObject(r), width, expanded, hold, hindiSelection);\n                            }\n                        }\n                    }\n                }\n            }\n            System.out.printf(\"Independent para 17–20 literals at %d px: %d Arabic selections, %d Hindi tap/hold checks in both layouts%n\",\n                    width, cases.length(), reverseChecks);\n            System.out.printf(\"Independently specified Hindi-to-Arabic targets at %d px: %d tap/hold checks in both layouts%n\",\n                    width, explicitReverseChecks);\n        }\n        for (int index = 0; index < perJuz.length; index++)\n            assertTrue(\"Independent semantic cases cover para \" + (index + 17), perJuz[index] > 0);\n    }",
+        "after": "@Test public void juzSeventeenToTwentyIndependentMeaningsAndHindiHolds() throws Exception {\n        // These literal expectations are authored by the Arabic/Hindi reviewer, never\n        // exported from the link arrays whose correctness this test must establish.\n        Path casesPath = REPO.resolve(\"docs/easy-hindi-reviews/juz-17-20-literal-cases.json\");\n        JSONArray cases = reviewedParaTwentyHistoricalCases(casesPath);\n        assertTrue(\"Independent para 17–20 examples are present\", cases.length() > 0);\n        Context context = contextWithAssets();\n        EasyHindiStore store = new EasyHindiStore(context);\n        assertTrue(store.available());\n        Appearance theme = new Appearance();\n        theme.reducedEffects = true;\n        int[] perJuz = new int[4];\n        for (int width : new int[] {360, 510}) {\n            int reverseChecks = 0, explicitReverseChecks = 0;\n            for (int index = 0; index < cases.length(); index++) {\n                JSONObject oracle = cases.getJSONObject(index);\n                String[] reference = oracle.getString(\"ref\").split(\":\");\n                assertEquals(\"Independent case has a surah:ayah reference\", 2, reference.length);\n                int surah = Integer.parseInt(reference[0]), number = Integer.parseInt(reference[1]);\n                assertTrue(\"Independent case is in the reviewed paras\", surah >= 21\n                        && (surah < 29 || surah == 29 && number <= 45));\n                int juz = surah < 23 ? 17 : surah < 25 || surah == 25 && number < 21 ? 18\n                        : surah < 27 || surah == 27 && number < 56 ? 19 : 20;\n                if (width == 360) perJuz[juz - 17]++;\n                Ayah ayah = ayah(surah, number);\n                List<ContentStore.Word> words = words(ayah);\n                int position = oracle.getInt(\"word\");\n                ContentStore.Word word = words.stream().filter(w -> w.position == position\n                        && w.id.contains(\":W:\")).findFirst().orElseThrow();\n                List<ReadingAlignment.Clause> clauses = store.clauses(surah, number);\n                ReadingAlignment.Clause clause = expectedClause(clauses, position);\n                ReadingAlignment.Link link = clause.links.stream().filter(value -> value.firstWord <= position\n                        && value.lastWord >= position).findFirst().orElseThrow();\n                QuranText arabic = reader(ayah, words, (w, owner) -> fail(\"Unexpected fallback \" + w.id), width);\n                HindiSelectionProbe hindiSelection = new HindiSelectionProbe();\n                LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words, clauses,\n                        number == 1 && (surah == 28 || surah == 29) ? store.clauses(1, 1) : List.of(),\n                        theme, false, hindiSelection,\n                        w -> fail(\"Unexpected details \" + w.words.get(0).id));\n                assertNotNull(word.id, linked);\n                Layout layout = arabic.getLayout();\n                int from = start(ayah, word), line = layout.getLineForOffset(from);\n                int to = Math.min(end(ayah, word), layout.getLineVisibleEnd(line));\n                RectF bounds = new RectF();\n                assertTrue(new RoundedTextHighlight(context).boundsForLine(layout, from, to, line, bounds));\n                assertTrue(\"Independent Arabic touch \" + word.id, tap(arabic, line, bounds.centerX()));\n                assertSame(word.id, word, privateField(linked, \"selectedWord\"));\n                String expectedHindi = meaningCharacters(oracle.getString(\"hindi\"));\n                assertFalse(\"Independent Hindi expectation is nonempty \" + word.id, expectedHindi.isEmpty());\n                assertEquals(\"Independent Hindi selection \" + word.id + \" at \" + width + \" px\",\n                        expectedHindi, meaningCharacters(String.join(\" \", selectedHindi(linked))));\n                TextView note = (TextView) privateField(linked, \"note\");\n                assertEquals(word.id, TextView.VISIBLE, note.getVisibility());\n                if (oracle.has(\"base\")) {\n                    ReadingAlignment.WordMeaning specific = clause.wordMeanings.get(position);\n                    String actualBase = specific == null ? link.baseMeaning : specific.baseMeaning;\n                    assertEquals(\"Independent base meaning \" + word.id, oracle.getString(\"base\"), actualBase);\n                    TextView gloss = (TextView) privateField(linked, \"gloss\");\n                    assertTrue(\"Independent base is visible \" + word.id,\n                            note.getText().toString().contains(actualBase) || gloss.getText().toString().contains(actualBase));\n                }\n                JSONArray requiredNotes = oracle.optJSONArray(\"noteContains\");\n                if (requiredNotes != null) for (int n = 0; n < requiredNotes.length(); n++) {\n                    String expected = requiredNotes.getString(n);\n                    assertFalse(\"Independent note expectation is nonempty\", expected.isBlank());\n                    assertTrue(\"Independent note \" + word.id + \": \" + expected,\n                            note.getText().toString().contains(expected));\n                }\n                linked.clearSelection();\n                for (boolean expanded : new boolean[] {false, true}) {\n                    for (boolean hold : new boolean[] {false, true}) {\n                        reverseChecks += verifyOracleReverseTouches(linked, clauses, words, link,\n                                width, expanded, hold, hindiSelection);\n                    }\n                }\n                JSONArray reverse = oracle.optJSONArray(\"reverse\");\n                if (reverse != null) {\n                    assertTrue(\"Explicit reverse examples must not be empty\", reverse.length() > 0);\n                    for (int r = 0; r < reverse.length(); r++) {\n                        for (boolean expanded : new boolean[] {false, true}) {\n                            for (boolean hold : new boolean[] {false, true}) {\n                                explicitReverseChecks += verifyExplicitReverseTouches(linked, words,\n                                        reverse.getJSONObject(r), width, expanded, hold, hindiSelection);\n                            }\n                        }\n                    }\n                }\n            }\n            System.out.printf(\"Independent para 17–20 literals at %d px: %d Arabic selections, %d Hindi tap/hold checks in both layouts%n\",\n                    width, cases.length(), reverseChecks);\n            System.out.printf(\"Independently specified Hindi-to-Arabic targets at %d px: %d tap/hold checks in both layouts%n\",\n                    width, explicitReverseChecks);\n        }\n        for (int index = 0; index < perJuz.length; index++)\n            assertTrue(\"Independent semantic cases cover para \" + (index + 17), perJuz[index] > 0);\n    }",
+        "reason": "Keep the immutable 1527-case Para17–20 fixture unchanged and apply only exact, explained, authenticated Para20 assertion successors from native-fixture-transitions.json. All inherited cases, note assertions, reverse examples, interaction loops and other-para assertions remain active. The initial native CI run exposed a fixture setup omission at29:1: the different-word seed correctly wraps from its sole body word to B1, but the old constructor supplied no opening clauses. Include the real opening clauses only for28:1 and29:1, retaining the different-word assertions and every semantic expectation. The companion body-coordinate helper asserts the independently specified Bismillah text plus two newlines for exactly those two opening identities before applying its prefix offset; the existing seed assertion now reports the expected and seed IDs."
+      },
+      {
+        "method": "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+        "before": "@Test public void reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings() throws Exception {\n        // Literal expectations from the Arabic/Jalandhari reading, independent\n        // of the implementation's link IDs, exported glosses and span arrays.\n        verifyLiteralPhrases(List.of(\n                o(9,120,23,p(\"प्यास\")),\n                o(9,120,25,p(\"थकान\")),\n                o(9,120,27,p(\"भूख\")),\n                o(11,5,4,p(\"अपने सीने\")),\n                o(11,5,5,p(\"छिपने की कोशिश करते हैं\")),\n                o(11,88,25,p(\"सुधार\")),\n                o(11,92,3,p(\"क्या तुम मेरे परिवार का\", \"क्या\"),p(\"मेरे परिवार का\")),\n                o(11,92,5,p(\"क्या तुम मेरे परिवार का\", \"तुम\")),\n                o(12,10,4,p(\"मार मत डालो\", \"मत\")),\n                o(12,10,5,p(\"मार मत डालो\", \"मार\"),p(\"मार मत डालो\", \"डालो\")),\n                o(12,18,12,p(\"अब मैं\"),p(\"सब्र करूँगा\")),\n                o(12,23,17,p(\"मेरे मालिक ने\")),\n                o(12,37,7,p(\"मैं तुम्हें बता दूँगा\")),\n                o(12,37,8,p(\"मैं तुम्हें बता दूँगा कि वह कैसा होगा\", \"कि वह कैसा होगा\")),\n                o(14,26,6,p(\"उसे ज़मीन\", \"उसे\"),p(\"जड़ समेत उखाड़ दिया गया\")),\n                o(14,26,8,p(\"के ऊपर\")),\n                o(16,61,20,p(\"वे उसे\"),p(\"टाल सकते हैं\")),\n                o(16,61,23,p(\"वे उसे\"),p(\"पहले ला सकते हैं\")),\n                o(16,76,12,p(\"बोझ है\")),\n                o(17,28,4,p(\"क्योंकि तुम\"),p(\"की तलाश में हो\")),\n                o(17,28,8,p(\"जिसकी तुम्हें उम्मीद है\")),\n                o(18,12,6,p(\"ज़्यादा ठीक बता सकता है\")),\n                o(18,12,9,p(\"कितनी देर\")),\n                o(19,6,8,p(\"ऐसा\"),p(\"कि तू उससे राज़ी हो\")),\n                o(19,82,6,p(\"विरोधी\")),\n                o(20,72,3,p(\"हम तुम्हें\"),p(\"से ऊपर नहीं रखेंगे\", \"ऊपर\"),p(\"से ऊपर नहीं रखेंगे\", \"रखेंगे\"),p(\"से ऊपर रखेंगे\", \"ऊपर रखेंगे\")),\n                o(21,80,2,p(\"बनाने का हुनर\")),\n                o(21,80,5,p(\"ताकि वह कवच\"),p(\"तुम्हें बचाए\")),\n                o(22,11,6,p(\"के साथ\")),\n                o(22,11,7,p(\"डगमगाते ईमान\")),\n                o(22,27,8,p(\"हर दुबले ऊँट\", \"हर\")),\n                o(22,27,9,p(\"दुबले ऊँट\")),\n                o(22,27,12,p(\"हर दूर-दराज़\", \"हर\")),\n                o(23,44,15,p(\"बस क़िस्से\")),\n                o(24,22,8,p(\"कुछ नहीं देंगे\")),\n                o(24,61,34,p(\"अपने ताऊ-चाचाओं के\")),\n                o(25,42,1,p(\"भटका ही देता\", \"ही\")),\n                o(25,42,2,p(\"लगभग\")),\n                o(25,55,14,p(\"खड़े लोगों का साथ देता\")),\n                o(26,13,4,p(\"खुलकर\"),p(\"चलती है\")),\n                o(26,64,2,p(\"वहीं\")),\n                o(26,84,3,p(\"ज़िक्र\")),\n                o(26,84,4,p(\"अच्छा और सच्चा\")),\n                o(27,15,10,p(\"हमें\"),p(\"ऊँचा दर्जा दिया\")),\n                o(27,15,11,p(\"बहुतों से ऊँचा\", \"से\")),\n                o(27,15,12,p(\"बहुतों\")),\n                o(27,38,4,p(\"तुममें से कौन\")),\n                o(27,38,7,p(\"इससे पहले\")),\n                o(28,10,8,p(\"भेद\"),p(\"खोल देतीं\")),\n                o(28,10,9,p(\"उसका\")),\n                o(28,10,14,p(\"उनके दिल\")),\n                o(28,19,24,p(\"धौंस और ज़ुल्म चलाने वाले\")),\n                o(28,19,26,p(\"इस देश\")),\n                o(28,73,11,p(\"उसके फ़ज़्ल\"),p(\"रोज़ी\")),\n                o(28,84,8,p(\"बुराई लेकर आएगा\", \"आएगा\")),\n                o(28,84,11,p(\"बदला दिया जाएगा\")),\n                o(29,3,7,p(\"अल्लाह\")),\n                o(29,3,9,p(\"सच कहा\")),\n                o(29,3,11,p(\"कौन झूठे हैं\")),\n                o(29,11,6,p(\"कौन मुनाफ़िक़ हैं\")),\n                o(29,38,2,p(\"और समूद को भी\")),\n                o(29,38,7,p(\"उनके उजड़े घरों\")),\n                o(29,45,15,p(\"और अल्लाह को याद\", \"और\"),p(\"याद करना\"),p(\"तो और भी\", \"तो\")),\n                o(9,97,4,p(\"और ईमान के दिखावे में\")),\n                o(9,97,7,p(\"हदें वे न जानें\", \"वे\"),p(\"जानें\")),\n                o(11,12,8,p(\"इस पैगाम को लेकर\")),\n                o(11,12,9,p(\"तुम्हारा दिल\")),\n                o(11,12,10,p(\"भारी हो जाए, क्योंकि वे कहते हैं\", \"क्योंकि\")),\n                o(11,12,11,p(\"वे कहते हैं\")),\n                o(11,89,3,p(\"तुम्हें इस पर\"),p(\"ले जाए\")),\n                o(16,38,12,p(\"अल्लाह के ज़िम्मे\")),\n                o(16,38,13,p(\"पक्का\")),\n                o(16,43,5,p(\"मर्दों को ही\", \"ही\")),\n                o(16,43,6,p(\"मर्दों को\")),\n                o(21,67,4,p(\"जिनकी तुम\", \"तुम\"),p(\"इबादत करते हो\")),\n                o(21,67,9,p(\"क्या तुम समझते\", \"तुम समझते\")),\n                // مِن shares the temporal relation; contextual भी belongs to قَبْل.\n                o(23,83,6,p(\"पहले भी\", \"पहले\")),\n                o(23,83,7,p(\"पहले भी\")),\n                o(29,40,10,p(\"ऐसे थे जिन्हें तेज़ चीख़\", \"ऐसे थे जिन्हें\")),\n                o(29,40,16,p(\"जिन्हें ज़मीन में\", \"जिन्हें\"))\n        ));\n    }",
+        "after": "@Test public void reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings() throws Exception {\n        // Literal expectations from the Arabic/Jalandhari reading, independent\n        // of the implementation's link IDs, exported glosses and span arrays.\n        verifyLiteralPhrases(List.of(\n                o(9,120,23,p(\"प्यास\")),\n                o(9,120,25,p(\"थकान\")),\n                o(9,120,27,p(\"भूख\")),\n                o(11,5,4,p(\"अपने सीने\")),\n                o(11,5,5,p(\"छिपने की कोशिश करते हैं\")),\n                o(11,88,25,p(\"सुधार\")),\n                o(11,92,3,p(\"क्या तुम मेरे परिवार का\", \"क्या\"),p(\"मेरे परिवार का\")),\n                o(11,92,5,p(\"क्या तुम मेरे परिवार का\", \"तुम\")),\n                o(12,10,4,p(\"मार मत डालो\", \"मत\")),\n                o(12,10,5,p(\"मार मत डालो\", \"मार\"),p(\"मार मत डालो\", \"डालो\")),\n                o(12,18,12,p(\"अब मैं\"),p(\"सब्र करूँगा\")),\n                o(12,23,17,p(\"मेरे मालिक ने\")),\n                o(12,37,7,p(\"मैं तुम्हें बता दूँगा\")),\n                o(12,37,8,p(\"मैं तुम्हें बता दूँगा कि वह कैसा होगा\", \"कि वह कैसा होगा\")),\n                o(14,26,6,p(\"उसे ज़मीन\", \"उसे\"),p(\"जड़ समेत उखाड़ दिया गया\")),\n                o(14,26,8,p(\"के ऊपर\")),\n                o(16,61,20,p(\"वे उसे\"),p(\"टाल सकते हैं\")),\n                o(16,61,23,p(\"वे उसे\"),p(\"पहले ला सकते हैं\")),\n                o(16,76,12,p(\"बोझ है\")),\n                o(17,28,4,p(\"क्योंकि तुम\"),p(\"की तलाश में हो\")),\n                o(17,28,8,p(\"जिसकी तुम्हें उम्मीद है\")),\n                o(18,12,6,p(\"ज़्यादा ठीक बता सकता है\")),\n                o(18,12,9,p(\"कितनी देर\")),\n                o(19,6,8,p(\"ऐसा\"),p(\"कि तू उससे राज़ी हो\")),\n                o(19,82,6,p(\"विरोधी\")),\n                o(20,72,3,p(\"हम तुम्हें\"),p(\"से ऊपर नहीं रखेंगे\", \"ऊपर\"),p(\"से ऊपर नहीं रखेंगे\", \"रखेंगे\"),p(\"से ऊपर रखेंगे\", \"ऊपर रखेंगे\")),\n                o(21,80,2,p(\"बनाने का हुनर\")),\n                o(21,80,5,p(\"ताकि वह कवच\"),p(\"तुम्हें बचाए\")),\n                o(22,11,6,p(\"के साथ\")),\n                o(22,11,7,p(\"डगमगाते ईमान\")),\n                o(22,27,8,p(\"हर दुबले ऊँट\", \"हर\")),\n                o(22,27,9,p(\"दुबले ऊँट\")),\n                o(22,27,12,p(\"हर दूर-दराज़\", \"हर\")),\n                o(23,44,15,p(\"बस क़िस्से\")),\n                o(24,22,8,p(\"कुछ नहीं देंगे\")),\n                o(24,61,34,p(\"अपने ताऊ-चाचाओं के\")),\n                o(25,42,1,p(\"भटका ही देता\", \"ही\")),\n                o(25,42,2,p(\"लगभग\")),\n                o(25,55,14,p(\"खड़े लोगों का साथ देता\")),\n                o(26,13,4,p(\"खुलकर\"),p(\"चलती है\")),\n                o(26,64,2,p(\"वहीं\")),\n                o(26,84,3,p(\"ज़िक्र\")),\n                o(26,84,4,p(\"अच्छा और सच्चा\")),\n                o(27,15,10,p(\"हमें\"),p(\"ऊँचा दर्जा दिया\")),\n                o(27,15,11,p(\"बहुतों से ऊँचा\", \"से\")),\n                o(27,15,12,p(\"बहुतों\")),\n                o(27,38,4,p(\"तुममें से कौन\")),\n                o(27,38,7,p(\"इससे पहले\")),\n                o(28,10,8,p(\"भेद\"),p(\"खोल देतीं\")),\n                o(28,10,9,p(\"उसका\")),\n                o(28,10,14,p(\"उनके दिल\")),\n                o(28,19,24,p(\"धौंस और ज़ुल्म चलाने वाले\")),\n                o(28,19,26,p(\"इस देश\")),\n                o(28,73,11,p(\"उसकी मेहरबानी\"),p(\"रोज़ी\")),\n                o(28,84,8,p(\"बुराई लेकर आएगा\", \"आएगा\")),\n                o(28,84,11,p(\"बदला दिया जाएगा\")),\n                o(29,3,7,p(\"अल्लाह\")),\n                o(29,3,9,p(\"सच कहा\")),\n                o(29,3,11,p(\"कौन झूठे हैं\")),\n                o(29,11,6,p(\"कौन मुनाफ़िक़ हैं\")),\n                o(29,38,2,p(\"और समूद को भी\")),\n                o(29,38,7,p(\"उनके उजड़े घरों\")),\n                o(29,45,15,p(\"और अल्लाह को याद\", \"और\"),p(\"याद करना\"),p(\"तो और भी\", \"तो\")),\n                o(9,97,4,p(\"और ईमान के दिखावे में\")),\n                o(9,97,7,p(\"हदें वे न जानें\", \"वे\"),p(\"जानें\")),\n                o(11,12,8,p(\"इस पैगाम को लेकर\")),\n                o(11,12,9,p(\"तुम्हारा दिल\")),\n                o(11,12,10,p(\"भारी हो जाए, क्योंकि वे कहते हैं\", \"क्योंकि\")),\n                o(11,12,11,p(\"वे कहते हैं\")),\n                o(11,89,3,p(\"तुम्हें इस पर\"),p(\"ले जाए\")),\n                o(16,38,12,p(\"अल्लाह के ज़िम्मे\")),\n                o(16,38,13,p(\"पक्का\")),\n                o(16,43,5,p(\"मर्दों को ही\", \"ही\")),\n                o(16,43,6,p(\"मर्दों को\")),\n                o(21,67,4,p(\"जिनकी तुम\", \"तुम\"),p(\"इबादत करते हो\")),\n                o(21,67,9,p(\"क्या तुम समझते\", \"तुम समझते\")),\n                // مِن shares the temporal relation; contextual भी belongs to قَبْل.\n                o(23,83,6,p(\"पहले भी\", \"पहले\")),\n                o(23,83,7,p(\"पहले भी\")),\n                o(29,40,10,p(\"ऐसे थे जिन्हें तेज़ चीख़\", \"ऐसे थे जिन्हें\")),\n                o(29,40,16,p(\"जिन्हें ज़मीन में\", \"जिन्हें\"))\n        ));\n    }",
+        "reason": "28:73 w11 keeps the bounty and livelihood meaning while the accepted simple-Hindi paragraph changes उसके फ़ज़्ल to उसकी मेहरबानी. Replace that exact stale phrase and retain the independent रोज़ी piece, Arabic identity and every other inherited assertion."
+      }
+    ],
+    "additions": [
+      "juzTwentyFreshRereadLiteralTargetsAtBothWidths",
+      "juzTwentyFreshRereadReverseTargetsAtBothWidths",
+      "juzTwentyFreshRereadWordCardsAtBothWidths",
+      "juzTwentyFreshRereadSuppliedVerbsNeverSelectNeighbors",
+      "juzTwentyFreshRereadOpeningWordsAtBothWidths"
+    ]
+  },
+  "readingBaselineCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "acceptedBaselineTransition": {
+    "readingBaselineCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+    "readingBaselineTree": "ea05a41690cf500a7b866c89b3c25eba6eb60b8c",
+    "preservationBaselineCommit": "d11874a4b6bab6253733fcbd065a08bb7f6c1a7a",
+    "preservationBaselineTree": "b56a42dca93a3f3ac60b7ba1e9b666061503c608",
+    "incomingParentCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+    "unchangedPara20Paths": [
+      "app/src/main/assets/easy-hindi/027.json",
+      "app/src/main/assets/easy-hindi/028.json",
+      "app/src/main/assets/easy-hindi/029.json",
+      "data/easy-hindi/027.json",
+      "data/easy-hindi/028.json",
+      "data/easy-hindi/029.json",
+      "source-vault/easy-hindi/surah-027.json",
+      "source-vault/easy-hindi/surah-028.json",
+      "source-vault/easy-hindi/surah-029.json"
+    ],
+    "incomingChanges": [
+      {
+        "path": ".github/workflows/verify-offline-content.yml",
+        "before": [
+          "100644",
+          "55c5f81265172e2f123be864d01598108a4ea78b"
+        ],
+        "after": [
+          "100644",
+          "bde4836482b592a0c170301186b4201e0780217c"
+        ]
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/067.json",
+        "before": [
+          "100644",
+          "8e4feeaa2bcdfb465d5e9de31641bf1d0f00b7f3"
+        ],
+        "after": [
+          "100644",
+          "69bdf7973acc698c93e93bcaf97b32bb305ccf1a"
+        ]
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/068.json",
+        "before": [
+          "100644",
+          "56abfe232f97e470b356a3a28ad8680f7b67dda6"
+        ],
+        "after": [
+          "100644",
+          "522fa23d50c7961f1a5acbc101cc3d8c7866a9db"
+        ]
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/069.json",
+        "before": [
+          "100644",
+          "d9acfc2cf59dc3636c33be8b361d42078a4aadb5"
+        ],
+        "after": [
+          "100644",
+          "0bde8d7bc4d94b5b5efa111f2806a03d666aec9f"
+        ]
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/070.json",
+        "before": [
+          "100644",
+          "68ab9508f18bddfea92e4165a2a921090907a1b8"
+        ],
+        "after": [
+          "100644",
+          "854197ab2a532ac942ea0e56814021206733ab6c"
+        ]
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/071.json",
+        "before": [
+          "100644",
+          "d5bd228503e6d4781020804cb36ac81f1b1a5606"
+        ],
+        "after": [
+          "100644",
+          "1be1871a9f355470bad972f70224c09edba7845d"
+        ]
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/072.json",
+        "before": [
+          "100644",
+          "601f68532dbad3bedc88dc0ed24b391c3ab94b3e"
+        ],
+        "after": [
+          "100644",
+          "e935b4dfc09585e31e965a52dfc0792087ba0b26"
+        ]
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/073.json",
+        "before": [
+          "100644",
+          "25441f4ed190fe5ab558feabd8653d7fb7325fbf"
+        ],
+        "after": [
+          "100644",
+          "365a082afc0d30b580fd94adcda5f1bdb701ddef"
+        ]
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/074.json",
+        "before": [
+          "100644",
+          "bfde3a2ba772dbdad93039c5875371e290e32eec"
+        ],
+        "after": [
+          "100644",
+          "b82e7b1997af163b44cf16ce6e564b462fec4a48"
+        ]
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/075.json",
+        "before": [
+          "100644",
+          "875cc353ff36b4bcff2af89414013236cf837e0e"
+        ],
+        "after": [
+          "100644",
+          "b525a3cb484791b323912ef49d9d9ff5b9ae897a"
+        ]
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/076.json",
+        "before": [
+          "100644",
+          "74c23acf9515e2adad1ccf85c6b1662750f766d8"
+        ],
+        "after": [
+          "100644",
+          "203aa38a4dcc6c6c97bb5dc6467b722830787e9c"
+        ]
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/077.json",
+        "before": [
+          "100644",
+          "2beeb430d211d797cc8e327f5e574c0ea5d99c89"
+        ],
+        "after": [
+          "100644",
+          "8d39311359daf6bb5d7fe3e500bc2c95ec364fd8"
+        ]
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/manifest.json",
+        "before": [
+          "100644",
+          "e2be022fd935a4f2cfe8e8e1ce2ce54927a88242"
+        ],
+        "after": [
+          "100644",
+          "0b1533e595a308bfec8e14e5df317bd3d854d4aa"
+        ]
+      },
+      {
+        "path": "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+        "before": [
+          "100644",
+          "a76d174b9eac2c6edde29a1ea8d7440c3a093382"
+        ],
+        "after": [
+          "100644",
+          "1d6af62cda7fea548ac86235ce2e8de2d80596ee"
+        ]
+      },
+      {
+        "path": "app/src/main/java/com/aaris/quran/MainActivity.java",
+        "before": [
+          "100644",
+          "142b1b2b8b881ac05137dd2d0d8b3478ba448609"
+        ],
+        "after": [
+          "100644",
+          "17c48fbd45e2499db3af6d24fe2f35dabec6d472"
+        ]
+      },
+      {
+        "path": "data/easy-hindi/067.json",
+        "before": [
+          "100644",
+          "e51fddb375dd6615bede7f724f532d781526943d"
+        ],
+        "after": [
+          "100644",
+          "9492ac972681964aeb4be53795eb4b0de327dc0d"
+        ]
+      },
+      {
+        "path": "data/easy-hindi/068.json",
+        "before": [
+          "100644",
+          "0a4dc70b2f8834df78cedaa04dfb5baabe944d99"
+        ],
+        "after": [
+          "100644",
+          "111eca8eb4bda66614a0c197a936911401690bba"
+        ]
+      },
+      {
+        "path": "data/easy-hindi/069.json",
+        "before": [
+          "100644",
+          "abd79b8948ee04e0d40019013465aa6ef9ebf72c"
+        ],
+        "after": [
+          "100644",
+          "2e8bba9bc4b961d4204e2621c48185a50bb9c497"
+        ]
+      },
+      {
+        "path": "data/easy-hindi/070.json",
+        "before": [
+          "100644",
+          "003b34bdfb1d08b4c36876a75661f50dbed29b70"
+        ],
+        "after": [
+          "100644",
+          "2a593e3bfc85a6e9b37bf663e659f91c81ff320e"
+        ]
+      },
+      {
+        "path": "data/easy-hindi/071.json",
+        "before": [
+          "100644",
+          "637ba24f8de6a52780127d5aef99de7d065bea26"
+        ],
+        "after": [
+          "100644",
+          "de581f3cde2b7ed155e75b1a5484ad5cc098a702"
+        ]
+      },
+      {
+        "path": "data/easy-hindi/072.json",
+        "before": [
+          "100644",
+          "f3d4cd111c0ded85d675cb0bfd4cda1bbb58935d"
+        ],
+        "after": [
+          "100644",
+          "40f53ffcaf7580ac1f5bcf760ca82eb28d640558"
+        ]
+      },
+      {
+        "path": "data/easy-hindi/073.json",
+        "before": [
+          "100644",
+          "3c4e550d2266f0163f42910aab598d3118006146"
+        ],
+        "after": [
+          "100644",
+          "56b71a75cb4430f3771685ac45907d028cc14373"
+        ]
+      },
+      {
+        "path": "data/easy-hindi/074.json",
+        "before": [
+          "100644",
+          "4c068a446e9c5f6c7f86915a4979c4e7a7c32583"
+        ],
+        "after": [
+          "100644",
+          "aa472914e164777febbbe7a8b1d209e24c258e7b"
+        ]
+      },
+      {
+        "path": "data/easy-hindi/075.json",
+        "before": [
+          "100644",
+          "722773f19e724fec58329bc5423f0cbd54c2ae91"
+        ],
+        "after": [
+          "100644",
+          "eed336d3b100a1e2d5c18d6e773e4e11fe07fd0b"
+        ]
+      },
+      {
+        "path": "data/easy-hindi/076.json",
+        "before": [
+          "100644",
+          "31798b4282d912e21ef10966c82ee9dcdd261f68"
+        ],
+        "after": [
+          "100644",
+          "7864b03e372b9d8402896ae1941e036487712e50"
+        ]
+      },
+      {
+        "path": "data/easy-hindi/077.json",
+        "before": [
+          "100644",
+          "bef130e72aae8f9e12a3b00e926c04e6b87af5f8"
+        ],
+        "after": [
+          "100644",
+          "4abee2fe01f0e5754d3a62d1be8599340a904586"
+        ]
+      },
+      {
+        "path": "data/easy-hindi/manifest.json",
+        "before": [
+          "100644",
+          "e2be022fd935a4f2cfe8e8e1ce2ce54927a88242"
+        ],
+        "after": [
+          "100644",
+          "0b1533e595a308bfec8e14e5df317bd3d854d4aa"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-30-review/literal-cases.json",
+        "before": [
+          "100644",
+          "d67f6427d9726fffd2e11f571fbd8c0a56707bc0"
+        ],
+        "after": [
+          "100644",
+          "0346e369482858b162bd56742fe29747fd62b197"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-30-review/note-cases.json",
+        "before": [
+          "100644",
+          "a58e92291a78e25f1836b6d5438e0a9012ef25f4"
+        ],
+        "after": [
+          "100644",
+          "298aba5ad5828c3f39124ab8bdfdfa491fc5e26d"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-30-review/reverse-cases.json",
+        "before": [
+          "100644",
+          "2df3d93dfe6fb8da3f1b8e463e5b1efc558cddf4"
+        ],
+        "after": [
+          "100644",
+          "60df70f5e2d913ffd4d924f75f0a082be79c21d0"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/clause-cases.json",
+        "before": [
+          "100644",
+          "26a5124a654426669b03cd45efde694b1ec1bfef"
+        ],
+        "after": [
+          "100644",
+          "be26d2c9edf0e96a9c3c16276001b38c65618be3"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/clause-note-cases.json",
+        "before": [
+          "100644",
+          "72162f7faa147fb09a8e06651d3e25bfd1311f9b"
+        ],
+        "after": [
+          "100644",
+          "015089127ee88cca285adf8cdcd8258bf4a81b5c"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/continuation-cases.json",
+        "before": [
+          "100644",
+          "31b4d6fb70bba1d2f20b91e57fd73095f7d4d512"
+        ],
+        "after": [
+          "100644",
+          "7ef13c8874feef468f44249123ac4e49630f6e9b"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/literal-cases.json",
+        "before": [
+          "100644",
+          "8ce9df0002ca110de59ea7d3054a9ad284f0c314"
+        ],
+        "after": [
+          "100644",
+          "826b02750d21e52b0ccf4cf527a058d1877345b2"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/note-cases.json",
+        "before": [
+          "100644",
+          "5ab1f66c7132ca0e42d77a86a55133547a59e68c"
+        ],
+        "after": [
+          "100644",
+          "6ada7959cde7b323d3c1f1bc95c278ca35533602"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/reverse-cases.json",
+        "before": [
+          "100644",
+          "6e9e984491d38c00d4e090131540b72638d5d864"
+        ],
+        "after": [
+          "100644",
+          "6114880e67983d96605c1e3d87b364556220e0a8"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/full-text-cases.json",
+        "before": [
+          "100644",
+          "d7d3c0e0b219df7f39525d1636a9c40f0730f726"
+        ],
+        "after": [
+          "100644",
+          "1cc0e8d963130d3a4691d89ff8836da827e6a1fe"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/literal-cases.json",
+        "before": [
+          "100644",
+          "7ab953cee26d935a51634512ac0d6cb50be90719"
+        ],
+        "after": [
+          "100644",
+          "3e2777621f6b65b6e3075dbd528ffdd5be3ed8c0"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/note-cases.json",
+        "before": [
+          "100644",
+          "d2dc01f8db58dc88104161fd289fd638c0c40fc6"
+        ],
+        "after": [
+          "100644",
+          "f1d9eb5026c4c18c94eeebb02ff53c2eafceeaea"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/reverse-cases.json",
+        "before": [
+          "100644",
+          "ec773df1055bd60632c6ae701e65ec1997d29da0"
+        ],
+        "after": [
+          "100644",
+          "206f887fd47094d1971593e0a327c29eda0bf212"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/verify_review.py",
+        "before": [
+          "100644",
+          "9b6db515f32b307a82c54e619aa6c4ad5798e6ad"
+        ],
+        "after": [
+          "100644",
+          "7861d0085a04091f6b128bd222f5f565325d7de8"
+        ]
+      },
+      {
+        "path": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+        "before": [
+          "100644",
+          "0d1f34cefc7d19dec767b323be5be792ba38ca14"
+        ],
+        "after": [
+          "100644",
+          "b2498e4a567f7f0832053b22b7c5c4ef91d736b4"
+        ]
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-067.json",
+        "before": [
+          "100644",
+          "8120e4d6c6b3be623c0c9a418ebbd2715f352044"
+        ],
+        "after": [
+          "100644",
+          "276e936b704d16cb947a52a462b137826aecd1a9"
+        ]
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-068.json",
+        "before": [
+          "100644",
+          "d3cc789bb5157282231694a7d1276fb6fa71851b"
+        ],
+        "after": [
+          "100644",
+          "f4a4fa622342d8160e1bac28d760a7081348fe96"
+        ]
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-069.json",
+        "before": [
+          "100644",
+          "f00c7d7965ace48c69cf8b65d93e0294ab07a129"
+        ],
+        "after": [
+          "100644",
+          "daba7e41c7a5ffb7094ea22dba371a81ca5d549a"
+        ]
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-070.json",
+        "before": [
+          "100644",
+          "dbe03414efd2fba0a2d6e30d399b8cea9439161b"
+        ],
+        "after": [
+          "100644",
+          "8bfcb084d1cb8e7bab31fd76f215880b46039913"
+        ]
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-071.json",
+        "before": [
+          "100644",
+          "cd287d116f6bce0c5cdd8fd2b6c91ed882f12f54"
+        ],
+        "after": [
+          "100644",
+          "188aeeb02c97f6e52800a6b7ca004226ceb86f78"
+        ]
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-072.json",
+        "before": [
+          "100644",
+          "9fb424575b9a16c55427de34898707f695214d73"
+        ],
+        "after": [
+          "100644",
+          "ada1fda538c7d91361ac72510461b05317166687"
+        ]
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-073.json",
+        "before": [
+          "100644",
+          "66225a643ff69d3cf9f7bbcc064888a85851262e"
+        ],
+        "after": [
+          "100644",
+          "6c4e9a4a1e43e744eea20562745cc30f7a677fef"
+        ]
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-074.json",
+        "before": [
+          "100644",
+          "7405d02b570389b7b2c9979378c4e4dece001676"
+        ],
+        "after": [
+          "100644",
+          "3342a323500f30bd5432e4a63d5c88d4f8bdbb45"
+        ]
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-075.json",
+        "before": [
+          "100644",
+          "0040acd8ba34ffe5a7b4c8e474886dabf503b259"
+        ],
+        "after": [
+          "100644",
+          "1d6fa2cbe10f1e1fb6d8c1d3f194e2321fbb6ade"
+        ]
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-076.json",
+        "before": [
+          "100644",
+          "0b44fdaf4dd5ec9ebd4ec24c1ca6f6d8f14ddee3"
+        ],
+        "after": [
+          "100644",
+          "2f7757aa2749cf783672e2f72a14744e8ebc2094"
+        ]
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-077.json",
+        "before": [
+          "100644",
+          "d50521b6225095923ebb36d68842262579222330"
+        ],
+        "after": [
+          "100644",
+          "08a6ef0ddbd6ab6064563f7bce5bd523d9f77ac4"
+        ]
+      },
+      {
+        "path": "tools/build_easy_hindi.py",
+        "before": [
+          "100644",
+          "bfc7f1d8110d0e70455ea7a82e62dc2ef2586bcd"
+        ],
+        "after": [
+          "100644",
+          "ed4adec707b9e7dbc4269e0f5b09ea1614a2a8ca"
+        ]
+      },
+      {
+        "path": "tools/test_easy_hindi_validation.py",
+        "before": [
+          "100644",
+          "5c2e609e9e0e38f09c03b0a6e8e19359fa027364"
+        ],
+        "after": [
+          "100644",
+          "fccb81f9837a42141c37cba22a2eb47e847b75b1"
+        ]
+      }
+    ],
+    "reason": "Accepted main advanced during this Para 20 review through PR176, adding the reviewed Para29 source, reader behavior, fixtures, tests and metadata. Preserve that exact incoming tree and all its changes, keep the unchanged Para20 reading origin at23dc462, and publish the combined edition1.3.73. The historical Para25 publication remains23dc462 and is replayed separately."
+  }
+}
