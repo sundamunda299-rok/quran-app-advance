@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "baselineCommit": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "files": {
+    "docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/reverse-cases.json": {
+      "sha256": "cae3121475ef4c97db70f866939cbd447d0b354e5a14af94997671e242a43806",
+      "caseCount": 95,
+      "replacements": [
+        {
+          "index": 8,
+          "before": {
+            "ref": "2:169",
+            "word": 4,
+            "anchor": "बेशर्मी का हुक्म",
+            "text": "का"
+          },
+          "after": {
+            "ref": "2:169",
+            "word": 3,
+            "anchor": "बेशर्मी का हुक्म",
+            "text": "का"
+          },
+          "reason": "At 2:169 the explicit Arabic preposition bi belongs to w3 بِٱلسُّوٓءِ. The unchanged Hindi का now reverses to w3, while w4 وَٱلْفَحْشَآءِ retains shared forward ownership. All 95 historical Hindi targets remain asserted."
+        }
+      ]
+    }
+  }
+}

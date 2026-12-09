@@ -1,0 +1,335 @@
+{
+  "reviewer": "tap_validation",
+  "reviewDate": "2026-12-10",
+  "baselineCommit": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "scope": {
+    "first": "2:181",
+    "last": "2:216",
+    "ayahs": 36,
+    "arabicWords": 816
+  },
+  "method": "Actual sequential independent AI reading of complete Hindi, summary, every Arabic word and effective base/context/note, authored clauses and primary/shared ownership. Compared all36 with archived Saheeh English text. Follow-up reads retrieved truncated parts at184–185,196clauses2–4,212words10–20. Hashes identify the exact rows read and do not claim semantic verification. Effective source/export clause bounds were additionally compared; no bounds differed. First-reader proposal file was read only after completing the whole independent range.",
+  "hashSerialization": "UTF-8 JSON ensure_ascii=False,sort_keys=True,separators=(comma,colon)",
+  "sources": [
+    {
+      "path": "source-vault/easy-hindi/surah-002.json",
+      "role": "all authored Hindi/clauses/links"
+    },
+    {
+      "path": "data/easy-hindi/002.json",
+      "role": "all displayed Arabic words and816 effective cards"
+    },
+    {
+      "path": "source-vault/translations/english_saheeh.json",
+      "role": "all36 full translated verses, no claim to all footnotes"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(2:184:26)",
+      "role": "nominalizer"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(2:185:38)",
+      "role": "purpose and subject"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(2:185:43)",
+      "role": "purpose and repeated subject"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(2:197:9)",
+      "role": "rafath noun"
+    }
+  ],
+  "readings": [
+    {
+      "ref": "2:181",
+      "sourceRowSha256": "26787a60e67fa6187fff0bcbfe0b1bc4bf987ebf2b67e0c7fa59cc8a570557a6",
+      "expandedRowSha256": "cd658d237409f3225cc8cb40dca284888dc77ffb5bacafdf96a02501fb1c6833",
+      "arabicWordCount": 14,
+      "actualReadingObservation": "Read the alteration-of-bequest condition and blame restriction; retained mā+samiʿahu as one nominalized Hindi phrase with individual cards and the separate bas/hi predicate."
+    },
+    {
+      "ref": "2:182",
+      "sourceRowSha256": "1b6eacc72587b552f8b6f775ae74840df749c06c8f8708b86c62f2be2fd8bd42",
+      "expandedRowSha256": "cc9cbc25ff56d003b0cff70f0dcce65cf7be16268d7287c8fbff20c1f8569c97",
+      "arabicWordCount": 16,
+      "actualReadingObservation": "Janāf distinguishes biased departure from justice from ithm; retained note about possible inadvertence. The shared का belongs to both ḥaq-mārnā and sin, with the displayed primary on sin."
+    },
+    {
+      "ref": "2:183",
+      "sourceRowSha256": "1992bd15ac7f4026e938a164dd8fc2199cbf8a1d99e1b84a0aa41f8aef7bda13",
+      "expandedRowSha256": "a6a33fbdceb14f517328c66a030b2fc8be35f7de82c78205b38d2abe95cb9895",
+      "arabicWordCount": 14,
+      "actualReadingObservation": "The fast is obligatory like the earlier obligation; both kutiba words share फ़र्ज़, while किए गए हैं/थे remain separate. Vocative and taqwa clauses remain correct."
+    },
+    {
+      "ref": "2:184",
+      "sourceRowSha256": "00985f450bf76b9ddd6eea4dce8f89e098d9825d616e1c70a9e21af2ba1428e6",
+      "expandedRowSha256": "4de340f07430c8a2e2ab30d24e93f6146bf2b39c06f3e5c93d8d81b462c04d45",
+      "arabicWordCount": 32,
+      "actualReadingObservation": "Historical capacity-to-fast interpretation remains explained in the visible note; illness/travel makeup counts and voluntary good are correct. Found missing nominalizer contribution of w26 to रोज़ा रखना; agreed shared owner26 with primary27."
+    },
+    {
+      "ref": "2:185",
+      "sourceRowSha256": "5ce79f29773f32a717f38659f71bba0dc25a18059152046204f861682b30aaae",
+      "expandedRowSha256": "52f9174ed376f5050f9296b292e428945f21bc5df3e2267e3bf660543611f903",
+      "arabicWordCount": 44,
+      "actualReadingObservation": "Read all44 words and five clauses. Purpose ल in w38 and लعل in w43 contribute to the single ताकि; split ताकि and तुम before sharing, because w43 already owns a later तुम. Preserve singular month, scripture, criterion and makeup-fast meanings."
+    },
+    {
+      "ref": "2:186",
+      "sourceRowSha256": "5f0806128bf4f1edcb13b24e9e40131ea741c3897f6d5d6e1021b1477579f597",
+      "expandedRowSha256": "f2d8cd02cdd7159a9c98d40d82797cd5bd8b6d64d9cd42bcda665932eef95d16",
+      "arabicWordCount": 17,
+      "actualReadingObservation": "Prayer caller and उसकी share w9 while दुआ का stays w8; मेरे बारे में and मुझ पर are separate prepositions. Meri baat context of responding/obeying is explained, and every displayed fragment has its correct owner."
+    },
+    {
+      "ref": "2:187",
+      "sourceRowSha256": "273b975426b126a3a7530a38409573b972e6f55809fd5abf98dd9955cae006f5",
+      "expandedRowSha256": "306c0d10143d4307297a72f2e29a30070de452035a103b5c0e6ef2bb4718c653",
+      "arabicWordCount": 65,
+      "actualReadingObservation": "Read all65 words through fasting-night permission, garment metaphor, pardon, dawn-thread metaphor, sunset completion, seclusion restriction and limits. Retain circumstantial जब तुम/तो on w50 and prohibitions on w48/w57."
+    },
+    {
+      "ref": "2:188",
+      "sourceRowSha256": "a8276264cbb78d61bbb39710f9eacd65875e834f95583a1edf7b26d9db26276c",
+      "expandedRowSha256": "385a1043349fc80f4a6be43c1bfcfc8588366fd238a0e3f505d147155b0fd266",
+      "arabicWordCount": 17,
+      "actualReadingObservation": "One negative w1 governs both मत occurrences; send/consume verbs remain separate. Knowingly is a genuine shared circumstantial phrase; rulers note explains bribery context."
+    },
+    {
+      "ref": "2:189",
+      "sourceRowSha256": "9a5dee3f744d7169e8fe662a6a5652160ef3829ee8f6c6047394caaebf53fadf",
+      "expandedRowSha256": "7c2b54dd81640ef6a2b98497127c5c9df6b4e070f7cc40e79a9e57071a6c2037",
+      "arabicWordCount": 27,
+      "actualReadingObservation": "New moons mark time and Hajj; the rear-entry contrast and door-entry command preserve their separate verbs, source prepositions and taqwa clause."
+    },
+    {
+      "ref": "2:190",
+      "sourceRowSha256": "ca7f9a9547507e65811f98f5734231bbca25d787b9bec2813e31bb08dc9ae8f7",
+      "expandedRowSha256": "e021946de0eb55d7291555a6a2330daa4c59692e581bcef0190b24804c5c31ac",
+      "arabicWordCount": 13,
+      "actualReadingObservation": "Fighting targets remain those who fight the addressees, and the explicit ban on exceeding limits retains its own negative particle. No broadening or removal of context."
+    },
+    {
+      "ref": "2:191",
+      "sourceRowSha256": "04948ddcb8856aeb11a56846c57aa6cd9cf8f403cde21a209e3727eae9c93511",
+      "expandedRowSha256": "6b2ca433bb68c76c8b8bbb89211c29db9bd50c6d8678c6efafb61f1ea5e37181",
+      "arabicWordCount": 25,
+      "actualReadingObservation": "Read all25 words with preceding2:190; note preserves battle context. Expulsion clauses share min across वहाँ से/जहाँ से; fight and kill verbs remain distinct; sanctuary condition and until-negative are correctly separated."
+    },
+    {
+      "ref": "2:192",
+      "sourceRowSha256": "8ffa3324f2f79f816c0c166b36bc5926cbd1dab6d019899c8523354ef4c4f808",
+      "expandedRowSha256": "dbb030051c2a9e182bb0840a54ec0b0952f964ccbe295ccdd6d61a8205fe15bd",
+      "arabicWordCount": 6,
+      "actualReadingObservation": "Conditional cessation leads to forgiving/merciful names; no target drift or omitted conditional."
+    },
+    {
+      "ref": "2:193",
+      "sourceRowSha256": "35473ae9ba102d7e375df5670a3e0c1b82a3a4073a096e7028a9267f06d7900b",
+      "expandedRowSha256": "63238504333331ecb1eb8e22b293114adfa9f648eb44985e20177cbf57a18de7",
+      "arabicWordCount": 15,
+      "actualReadingObservation": "Retain persecution reading of fitna in connected context. The cessation exception keeps ज़ुल्म करने वालों, के सिवा, पर and हाथ उठाया जाए in distinct source owners."
+    },
+    {
+      "ref": "2:194",
+      "sourceRowSha256": "6f3b276a5dc9667a49ab68acd0f597ca142f9d90c2c354cd32a6c67450f1785a",
+      "expandedRowSha256": "235d3a9f0b2b743960cfe8ad0cc352752540c10d757f1736e69ff034f36a462b",
+      "arabicWordCount": 22,
+      "actualReadingObservation": "Both sacred-month positions remain separate despite Hindi reversal; proportional retaliation carries its explicit limit. The repeated earlier aggression word shares ज़्यादती without taking the response verb."
+    },
+    {
+      "ref": "2:195",
+      "sourceRowSha256": "f6c75b4a83dd9e0f4d955b5c87316b045a08cc512df2cbc20dd254543c7a84e2",
+      "expandedRowSha256": "7abd6aa567b15993485707ea4151b6829d5a7bc2de6c1635486e423e5587ebb9",
+      "arabicWordCount": 14,
+      "actualReadingObservation": "Spending and self-destruction prohibitions distinguish अपने हाथों from ख़ुद को/डालो; note explains idiom in context. Ihsan and its doers retain separate cards."
+    },
+    {
+      "ref": "2:196",
+      "sourceRowSha256": "73335fc013a0252b40c8840441b240d3393fd1bdac31e0b2d2267f8e8f566371",
+      "expandedRowSha256": "c1916dcbcdec6f0d790e2787ad1d9aee8420cfa4d8c4096a33199d8dda425ff6",
+      "arabicWordCount": 73,
+      "actualReadingObservation": "Read all73 words and nine clauses, including truncated display clauses2–4 in a separate read. Prevention, shaving exception, three alternatives, Hajj/umrah benefit, three+seven days, resident condition and penalty each keep exact scope. Whose-family possessive and resident/copula sharing remain sound."
+    },
+    {
+      "ref": "2:197",
+      "sourceRowSha256": "145874b1361a8bcc6d3a83522ba2262102afb41df2eab2f1ac17fca620bf82db",
+      "expandedRowSha256": "0ac5639d77558b868a46e9582ab46de34a5d6db48b68d2cc3d3855f5a071ee6d",
+      "arabicWordCount": 29,
+      "actualReadingObservation": "Found awkward संबंध...करे collocation. Approve संबंध बनाए / बेशर्म बात करे and repeat original negative w8 for both aspects of rafath, plus नाफ़रमानी करे. Retain noun base and contextual verb explanation. Correct proposed mixed-script initial र in Arabic رَفَثَ."
+    },
+    {
+      "ref": "2:198",
+      "sourceRowSha256": "b3e2c934f25a9a59930644f5fd69d5319a493065865e63022e60d1ced95d0ba8",
+      "expandedRowSha256": "b637d6da570a92d773939467d6b6552b272f9ab7c4532428384f7d23b71eaee2",
+      "arabicWordCount": 26,
+      "actualReadingObservation": "Seeking bounty has legitimate Hajj livelihood context. Arafat return and sacred landmark are retained; grouped an+t verb and min+before have individual cards."
+    },
+    {
+      "ref": "2:199",
+      "sourceRowSha256": "cd98120472fb78409019b6de6df9dea305d4f15cf24213562f3c1f3dd9e0d2dc",
+      "expandedRowSha256": "be59f90edcf78af12258cfa0e866ecb3b418c38760e2ccf66bd107a23047a37c",
+      "arabicWordCount": 12,
+      "actualReadingObservation": "Both source-from fragments map to min; where/there map to haythu. Requesting forgiveness and divine names remain correctly segmented."
+    },
+    {
+      "ref": "2:200",
+      "sourceRowSha256": "70b75027b3ec3d886d5b83939b48dd86531ba492a0ef9c1ac21e711549d6ed7a",
+      "expandedRowSha256": "f7b4af883d84e9fc78b94dbe3f09263be782422f10e7bb50c9e7cd5bd7364866",
+      "arabicWordCount": 24,
+      "actualReadingObservation": "Hajj completion, remembrance comparison, world-only request and no afterlife portion are complete. Keep vocative+petition together; emphatic min explains no share instead of falsely becoming the noun."
+    },
+    {
+      "ref": "2:201",
+      "sourceRowSha256": "e519ee4a520eee07692ce9cf202e4ba83fb45ddeb66918a027c6301e26329448",
+      "expandedRowSha256": "675b137c6636462de0f8be4b8f265a23b36a82a445f9b7e653cf0e14a67cd13b",
+      "arabicWordCount": 14,
+      "actualReadingObservation": "Entire supplication remains continuous. Approve optional reordered दुनिया में हमें भलाई दे while keeping both दे fragments on w5 and fire/punishment/save distinctions. No meaning change."
+    },
+    {
+      "ref": "2:202",
+      "sourceRowSha256": "9a881ec5d770b3b5797de798d779bfe0db84eaa0cfb0a8118b7d462082d6208f",
+      "expandedRowSha256": "fab1a18d9a4862bbd6eb8a884e76ca97809fb5eea371cb2727190103bd3d3614",
+      "arabicWordCount": 8,
+      "actualReadingObservation": "Share of earned acts and swift reckoning are preserved; notes distinguish earning and accounting from surrounding relational words."
+    },
+    {
+      "ref": "2:203",
+      "sourceRowSha256": "597f1d0c8657ab95e4d96ed93f53ffe63f179a9e21d8a5fab131acd63b51ce9f",
+      "expandedRowSha256": "070300c7b853f81410750a81067441cfa35d97210bb82728943c09a4551de5f7",
+      "arabicWordCount": 25,
+      "actualReadingObservation": "Numbered Mina days, two-day departure and delayed departure both retain no-sin predicates; the taqwa qualification and gathered-to-Him ending remain distinct."
+    },
+    {
+      "ref": "2:204",
+      "sourceRowSha256": "abfc163c8aff28633b5cfa2d22be3d139b5cc2b5166ea8ffad0c7e75976ec9d1",
+      "expandedRowSha256": "0e010042e539c34b4ef191e5a6a99eda6a536a2d8348dec8c3a0d91ea7857a38",
+      "arabicWordCount": 17,
+      "actualReadingObservation": "About worldly life is a supported reading already explained in the local note; no compulsory interpretation replacement. Whose speech relative/possessive ownership remains shared correctly."
+    },
+    {
+      "ref": "2:205",
+      "sourceRowSha256": "0ab8c5db5c27ae7ee9bba71e02127206404caeb97eeec69a24855d2bce43efcd",
+      "expandedRowSha256": "d685eb278f7bf517f640fc5bb36a012596c533eff748cccf0ef75b367aa267b3",
+      "arabicWordCount": 14,
+      "actualReadingObservation": "Going away then spreading destruction retains purposive verb and therein pronoun. The single को is correctly shared by crops and offspring with primary on latter."
+    },
+    {
+      "ref": "2:206",
+      "sourceRowSha256": "d44106789665d57027e3ea3582daf2e76f01d6d1acfd8ca4e7b60e2ed955b8e8",
+      "expandedRowSha256": "84dc3743c3ba41a7f994d68a0c7f843cacd84dd8bf459c4a6e04d8a9c576d005",
+      "arabicWordCount": 12,
+      "actualReadingObservation": "Pride seizing/driving to sin remains explained; approve optional pronoun reordering घमंड उसे गुनाह में धकेल देता है. Hell resting-place base/note remains intact."
+    },
+    {
+      "ref": "2:207",
+      "sourceRowSha256": "25a81ad3355acee5a6b98004766ad90df987e8f8485e636b654497c697441772",
+      "expandedRowSha256": "a1a167bf0b32d24c861b36cae7c7776c6476a20f147d1fb92801fd4585601c72",
+      "arabicWordCount": 11,
+      "actualReadingObservation": "Selling oneself is explicitly explained as dedicating life/desire for divine approval; retain idiom, seeking purpose, mercy and servant relation without literal money misunderstanding."
+    },
+    {
+      "ref": "2:208",
+      "sourceRowSha256": "1ccaa3bea6f64ea78d927b7ff179022f8cfc1553d47439084fe72d18912d082a",
+      "expandedRowSha256": "f35428602aeafb72665f80d87f0c633cbca55bbb1252c3da1a7186c596388aae",
+      "arabicWordCount": 15,
+      "actualReadingObservation": "Retain supported Islam-completely reading. Footsteps note explains following ways, and do-not particle is separate from following verb."
+    },
+    {
+      "ref": "2:209",
+      "sourceRowSha256": "4b1a33b581a8fd4f50e904787d2af72d3e4567939b15e6f6b2e79a9189d535e1",
+      "expandedRowSha256": "a6bd6e52df84649ff61cdc69a1148fb2079fd6dfa8a56910f1b82ce2d45ba58a",
+      "arabicWordCount": 12,
+      "actualReadingObservation": "Slip is explicitly figurative deviation after proofs; min+after and nominalized coming groups have separate individual cards; mighty/wise ending preserved."
+    },
+    {
+      "ref": "2:210",
+      "sourceRowSha256": "bc065515c0f2e914c6f02a6727f18074fb717d74ee3355fa24ab3126221c0d91",
+      "expandedRowSha256": "8e5667edfdd9f362cbc643323e329c2ad20a08393229706676b7d3b1b22dece1",
+      "arabicWordCount": 17,
+      "actualReadingObservation": "Read cloud-cover coming, angels and final decision without inserting interpretation into scripture. Action deciding and matter noun are distinct; return is passive, with fronted-to-Allah emphasis explained."
+    },
+    {
+      "ref": "2:211",
+      "sourceRowSha256": "69f089d593465af042a36ca7484211d9504bd2e23217b4f0c1fa54e6987bd4bc",
+      "expandedRowSha256": "b455a8f81f0fbd3771225f09e04fed0ca03b550c730ddd18b6ce9e26ac760771",
+      "arabicWordCount": 20,
+      "actualReadingObservation": "Signs question and changing favour after its arrival retain separate source words and nominalization. Hard punishment ending follows Allah possession and punishment noun separately."
+    },
+    {
+      "ref": "2:212",
+      "sourceRowSha256": "9a57444f1ceccb3218c13f85e4e06fc10c008936bf08c3bcd1ef576d72379a3f",
+      "expandedRowSha256": "f4eef99cd39f1143eb3e6e769adaf636b95e30e734e948bbb2d523b26eab458f",
+      "arabicWordCount": 20,
+      "actualReadingObservation": "Believers/disbelievers and mockery are clear; judgment-day height relation remains correct. बेहिसाब has precise separate बे and हिसाब reverse targets."
+    },
+    {
+      "ref": "2:213",
+      "sourceRowSha256": "045c9ad841d33be2a1780a66fbf9cc9e50a5c6cc1d16bbb13e39ca4dd38be683",
+      "expandedRowSha256": "3b841c2f45c0fe0684c6a820eee3ca95fe718533a1776e683d468d47094a0b11",
+      "arabicWordCount": 49,
+      "actualReadingObservation": "Read all49 words and every disagreement/relative/pronoun clause. Approve community/group explanation for otherwise untranslated standalone उम्मत card. Keep main interpretation and existing exact hi restriction shared with negation."
+    },
+    {
+      "ref": "2:214",
+      "sourceRowSha256": "28c4548bf1fe97906511bdc305509d306ae5c26ea115d1ae6ed28827eba59d17",
+      "expandedRowSha256": "45be8066d4569b2d6703dc539d5cbf6aa2bc09a3f9d6a4036317ef492db6f661",
+      "arabicWordCount": 30,
+      "actualReadingObservation": "Read all30 words: not-yet trials, poverty/hardship, shaking metaphor, messenger+companions and near-help conclusion. Their/with-him note and when-help question preserve contextual implied coming."
+    },
+    {
+      "ref": "2:215",
+      "sourceRowSha256": "0b82add229f47689e2954c3a209abc7b8e3e2c067b8ce27bc7a67b3b63d209f0",
+      "expandedRowSha256": "d06a9136122fc0e1b5dc399a8dba19b66269a5b345cc49dffd615ba955e8ba97",
+      "arabicWordCount": 22,
+      "actualReadingObservation": "All recipient nouns retain the shared final के लिए हो with explicit primary on prefixed parental lām. Traveler idiom keeps both members with individual base notes; general goodness and knowing remain separate."
+    },
+    {
+      "ref": "2:216",
+      "sourceRowSha256": "c857ffc5cd7a83d983c4770dd2204cdf51723d9a732a5c58a019d68bdaa27aad",
+      "expandedRowSha256": "faed7ae0508f38f40bbf76e5c064a2669778ef7e042cac92f08b53401e9ebdd1",
+      "arabicWordCount": 25,
+      "actualReadingObservation": "Unwelcome battle and opposed liking/disliking possibilities retain both conditionals, good/evil distinction and final Allah-knows/you-do-not contrast; no missing negative or target shift."
+    }
+  ],
+  "proposalDecisions": [
+    {
+      "ref": "2:184",
+      "decision": "accept",
+      "reason": "Nominalized fasting is formed jointly by an and the verb; retain verb primary."
+    },
+    {
+      "ref": "2:185",
+      "decision": "accept",
+      "reason": "Share purpose with38/43, subject only38; independent reverse retains36."
+    },
+    {
+      "ref": "2:197",
+      "decision": "accept_with_typographic_correction",
+      "reason": "Natural verbs, exact repeated negative; use pure Arabic رَفَثَ in new clause note."
+    },
+    {
+      "ref": "2:201",
+      "decision": "accept_optional_readability",
+      "reason": "Natural Hindi object/recipient order, no meaning or identity change."
+    },
+    {
+      "ref": "2:206",
+      "decision": "accept_optional_readability",
+      "reason": "Natural pronoun placement, same source verb."
+    },
+    {
+      "ref": "2:213",
+      "decision": "accept",
+      "reason": "Explain uncommon word in visible individual card while preserving interpretation."
+    }
+  ],
+  "newSubstantiveFindingsBeyondFirstReader": [],
+  "limitations": [
+    "AI semantic reading; not scholarly certification.",
+    "Mental/source ownership simulation is distinct from actual native test execution.",
+    "Baseline row identities are not final revised-row reading credit."
+  ]
+}
