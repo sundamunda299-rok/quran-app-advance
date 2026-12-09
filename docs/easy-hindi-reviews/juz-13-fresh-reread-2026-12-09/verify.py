@@ -15,7 +15,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BASELINE = '3494c427'
+# The readings began here; integration.py separately pins the reconciled main.
+READING_BASELINE = '3494c42760bf614c649965ddd54f609eb302202b'
 PRIOR = 'docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08'
 REFS = [f'12:{a}' for a in range(53, 112)] + [f'13:{a}' for a in range(1, 44)] + [f'14:{a}' for a in range(1, 53)]
 KINDS = ('literal', 'reverse', 'note', 'shared', 'clause', 'quotation', 'ellipsis', 'boundary')

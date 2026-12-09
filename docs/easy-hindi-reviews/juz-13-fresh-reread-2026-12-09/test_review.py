@@ -3,6 +3,7 @@
 import copy
 import json
 from pathlib import Path
+import shlex
 import unittest
 from unittest.mock import patch
 
@@ -135,7 +136,44 @@ class PublicationControls(unittest.TestCase):
         return patch.object(integration, 'safe_bytes', side_effect=read)
 
     def test_complete_publication(self):
-        self.assertEqual(integration.verify()['nativeMethodsRetained'], 280)
+        self.assertEqual(integration.verify()['nativeMethodsRetained'], 281)
+
+    def test_all_accepted_workflow_arguments_reach_previous_gate(self):
+        accepted = integration.original(integration.WORKFLOW).decode().splitlines()
+        prefix = f'python3 {integration.PREVIOUS}/integration.py'
+        tails = [line.strip()[len(prefix):] for line in accepted
+                 if line.strip() == prefix or line.strip().startswith(prefix + ' ')]
+        self.assertEqual(len(tails), 14)
+        snapshot = Path('/tmp/para13-routing-regression-snapshot')
+        for tail in tails:
+            forwarded = shlex.split(tail)
+            with self.subTest(arguments=forwarded):
+                with patch.object(integration.sys, 'argv', ['integration.py', '--snapshot', str(snapshot), *forwarded]), \
+                     patch.object(integration, 'verify', return_value={'status': 'PASS'}) as live, \
+                     patch.object(integration, 'authenticate_snapshot') as authenticate, \
+                     patch.object(integration.subprocess, 'run') as replay, \
+                     patch('builtins.print'):
+                    integration.main()
+                self.assertEqual(replay.call_args.args[0], [integration.sys.executable, '-B',
+                                 str(snapshot / integration.PREVIOUS / 'integration.py'), *forwarded])
+                self.assertEqual(replay.call_args.kwargs['cwd'], snapshot)
+                self.assertTrue(replay.call_args.kwargs['check'])
+                self.assertEqual(authenticate.call_count, 2)
+                authenticate.assert_called_with(snapshot)
+                self.assertEqual(live.call_count, 2)
+
+    def test_previous_direct_review_runs_on_accepted_snapshot(self):
+        snapshot = Path('/tmp/para13-routing-regression-snapshot')
+        with patch.object(integration.sys, 'argv', ['integration.py', '--snapshot', str(snapshot),
+                                                   '--accepted-check', 'test_review.py']), \
+             patch.object(integration, 'verify', return_value={'status': 'PASS'}), \
+             patch.object(integration, 'authenticate_snapshot'), \
+             patch.object(integration.subprocess, 'run') as replay, \
+             patch('builtins.print'):
+            integration.main()
+        self.assertEqual(replay.call_args.args[0], [integration.sys.executable, '-B',
+                         str(snapshot / integration.PREVIOUS / 'test_review.py')])
+        self.assertEqual(replay.call_args.kwargs['cwd'], snapshot)
 
     def test_outside_para13_file_is_preserved(self):
         receipt = integration.load_contract()

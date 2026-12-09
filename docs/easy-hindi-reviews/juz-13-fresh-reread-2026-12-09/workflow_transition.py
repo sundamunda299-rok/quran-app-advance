@@ -2,9 +2,9 @@
 from pathlib import Path
 import subprocess
 
-BASELINE = '3494c42760bf614c649965ddd54f609eb302202b'
-TREE = '70483e2ab008bffa55d3a263612f9bbc5e501463'
-PREVIOUS = 'docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09'
+BASELINE = '68ccc016017975b207af586010ec9fc87b3f62fd'
+TREE = '38813b9ba60e93e1fee6de7eeccc376a1f65ee73'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-12-fresh-reread-2026-12-09'
 CURRENT = 'docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09'
 
 
@@ -28,12 +28,16 @@ def expected_workflow(root):
         assert text.count(anchor) == 1
         text = text.replace(anchor, preparation + anchor, 1)
     old = f'python3 {PREVIOUS}/integration.py'
-    assert text.count(old) == 11
+    assert text.count(old) == 14
     text = text.replace(old, f'python3 {CURRENT}/integration.py')
-    for file in ('verify.py', 'test_review.py', 'test_integration.py'):
-        old = f'          python3 {PREVIOUS}/{file}\n'
-        assert text.count(old) == 1
-        text = text.replace(old, f'          python3 {CURRENT}/integration.py --accepted-check {file}\n', 1)
-    anchor = f'          python3 {CURRENT}/integration.py --accepted-check test_integration.py\n'
+    # Para 12 already routes the three older direct checks with --previous-script.
+    # Their arguments above stay intact; its own direct regression suite is replayed
+    # on the exact accepted Para 12 publication rather than on successor data.
+    for file in ('verify.py', 'test_integration.py'):
+        assert f'python3 {PREVIOUS}/{file}\n' not in text
+    old = f'          python3 {PREVIOUS}/test_review.py\n'
+    assert text.count(old) == 1
+    anchor = f'          python3 {CURRENT}/integration.py --accepted-check test_review.py\n'
+    text = text.replace(old, anchor, 1)
     text = text.replace(anchor, anchor + f'          python3 {CURRENT}/verify.py\n' + f'          python3 {CURRENT}/test_review.py\n', 1)
     return text.encode()

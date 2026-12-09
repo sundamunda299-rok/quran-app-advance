@@ -21,10 +21,10 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '3494c42760bf614c649965ddd54f609eb302202b'
-BASELINE_TREE = '70483e2ab008bffa55d3a263612f9bbc5e501463'
-EDITION = '1.3.85'
-PREVIOUS = 'docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09'
+BASELINE = '68ccc016017975b207af586010ec9fc87b3f62fd'
+BASELINE_TREE = '38813b9ba60e93e1fee6de7eeccc376a1f65ee73'
+EDITION = '1.3.86'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-12-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
@@ -33,7 +33,7 @@ MANIFEST = 'data/easy-hindi/manifest.json'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
-CONTRACT_SHA256 = '8d5bfed5b23bd36dd24508a93afaf2c3ea0659b2817fad805cea7094a84b8381'
+CONTRACT_SHA256 = 'cb8fb3ba78912bea721cf06c45ef3224b487545acd6c26d4ef30cd11e5b4faae'
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in (12, 13, 14)}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi') for s in (12, 13, 14)}
 SUCCESSORS = SOURCES | GENERATED | {BUILDER, NATIVE, WORKFLOW, MANIFEST, 'app/src/main/assets/easy-hindi/manifest.json'}
@@ -227,7 +227,7 @@ def verify(root=ROOT):
     verify_metadata(helper, root)
     before, _ = helper.native_methods(original(NATIVE))
     after, _ = helper.native_methods(safe_bytes(root, NATIVE))
-    require(len(before) == 280 and before == after, 'An accepted native test was removed or changed')
+    require(len(before) == 281 and before == after, 'An accepted native test was removed or changed')
     workflow = module('para13_workflow_transition', Path(root) / DIRECTORY / 'workflow_transition.py')
     require(safe_bytes(root, WORKFLOW) == workflow.expected_workflow(root), 'Unreviewed workflow change')
     audit = module('para13_live_semantics', Path(root) / DIRECTORY / 'verify.py').verify(root=root)

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "reviewer": "root",
+  "date": "2026-12-09",
+  "incomingMain": "68ccc016017975b207af586010ec9fc87b3f62fd",
+  "readingCommit": "91c06f96230442a59f2321a3a4ea6f026115b100",
+  "nativeMethodsPreserved": 281,
+  "unchangedIncomingReviewFiles": 28,
+  "unchangedOrderedHistoricalArguments": [
+    "",
+    "",
+    " --parent-test test_integration.py",
+    " --parent-test test_verification.py",
+    " --parent-review-test",
+    " --accepted-test test_integration.py",
+    " --accepted-test test_review.py",
+    " --previous-script verify.py",
+    " --previous-script test_review.py",
+    " --previous-script test_integration.py",
+    " --replay-accepted \"$RUNNER_TEMP/accepted-para19-publication\" --prior-accepted-snapshot \"$RUNNER_TEMP/accepted-para23-publication\"",
+    " --replay-accepted \"$RUNNER_TEMP/accepted-para19-publication\" --prior-accepted-snapshot \"$RUNNER_TEMP/accepted-para23-publication\" --accepted-publication-snapshot \"$RUNNER_TEMP/accepted-para24-main22-publication\" --publication-checks --accepted-main-snapshot \"$RUNNER_TEMP/accepted-main22-publication\" --para24-snapshot \"$RUNNER_TEMP/published-para24-main26\" --para26-publication-snapshot \"$RUNNER_TEMP/accepted-para26-main-publication\" --previous-para24-snapshot \"$RUNNER_TEMP/published-para24-main21\" --main-snapshot \"$RUNNER_TEMP/accepted-main-before-para26\" --followup-snapshot \"$RUNNER_TEMP/published-para24-note-followup\" --accepted-snapshot \"$RUNNER_TEMP/accepted-para24-main20-publication\"",
+    "",
+    " --replay-accepted \"$RUNNER_TEMP/accepted-para19-publication\" --prior-accepted-snapshot \"$RUNNER_TEMP/accepted-para23-publication\" --accepted-publication-snapshot \"$RUNNER_TEMP/accepted-para24-main22-publication\" --accepted-main-snapshot \"$RUNNER_TEMP/accepted-main22-publication\" --para26-publication-snapshot \"$RUNNER_TEMP/accepted-para26-main-publication\" --replay-parent \"${{ matrix.parent }}\" --main-snapshot \"$RUNNER_TEMP/accepted-main-before-para26\" --para26-snapshot \"$RUNNER_TEMP/reviewed-para26-before-main\""
+  ],
+  "allFourteenHistoricalArgumentTailsPreserved": true,
+  "independentDataPreservationReceipt": "main12-source-preservation.json",
+  "assessment": "Read the complete new Para12 wrapper protocol and the Para13 reconciliation diff; checked new baseline/tree, previous wrapper, edition, preserved metadata, argument routing, and both added forwarding regressions. No production-reader change. Final semantic/native results recorded separately."
+}

@@ -1,6 +1,8 @@
 # Para 13: fresh Arabic–Hindi and bidirectional word review
 
-Date: 2026-12-09. Accepted starting main: `3494c42760bf614c649965ddd54f609eb302202b`.
+Date: 2026-12-09. Reading baseline: `3494c42760bf614c649965ddd54f609eb302202b`.
+Publication baseline after the concurrent Para 12 merge:
+`68ccc016017975b207af586010ec9fc87b3f62fd` (PR #195).
 
 This review covers **12:53–111, 13:1–43, and 14:1–52**, exactly 154 ayahs,
 2,614 Arabic body words and eight opening Bismillah words. It reads the current
@@ -23,10 +25,10 @@ the compiled cards. The complete before/after inventory is in
 | Total | 154 | 2,614 | 32 | 70 |
 
 Canonical Arabic, the original translation corpus, all other paras and all
-source bytes for Yusuf 12:1–52 remain unchanged. Application reader code is
+source bytes for Yusuf 12:1–52 remain identical to the reconciled incoming main. Application reader code is
 unchanged. The native test helper applies exact, reviewed successors to the
-existing Para 13 expectations; all 280 accepted `@Test` method bodies remain
-identical. The edition advances from 1.3.84 to 1.3.85 with the previous review
+existing Para 13 expectations; all 281 accepted `@Test` method bodies remain
+identical. The edition advances from 1.3.85 to 1.3.86 with the previous review
 history retained.
 
 ## Actual fresh readings
@@ -147,7 +149,7 @@ separately exercise tap and hold behavior, totaling 1,940 fresh gesture checks
 per width across both layouts. This does not claim a hold on every one of the
 5,855 targets.
 
-The seven focused methods are:
+The eight focused methods in the reconciled run are:
 
 - `productionTapsForEveryJuzThirteenAndFourteenWord`
 - `paraThirteenWordReviewLiteralSelectionsAtBothWidths`
@@ -156,6 +158,7 @@ The seven focused methods are:
 - `paraThirteenOpeningWordsKeepTheirOwnIdentities`
 - `paraThirteenSeparatesNeighboursAndCaseMarkers`
 - `juzThirteenAndFourteenSelectPreciseHindiPhrases`
+- `juzTwelveFreshVerbCardKeepsExactIndependentHindiOwners` (retained incoming Para 12 regression)
 
 Final executions and input-stability evidence are recorded in
 [`validation.json`](validation.json) and [`native-verification.json`](native-verification.json).
@@ -166,9 +169,9 @@ Earlier publication checks pin complete accepted repository trees, so directly
 running those historical publication checks on a new content edition would
 incorrectly reject an intentional, reviewed update. [`integration.py`](integration.py)
 authenticates this successor and then runs the unchanged previous checks in a
-separate checkout of the exact accepted main. All eleven historical workflow
-invocations retain their original forwarded arguments. Three direct prior-review
-checks also execute on that authenticated snapshot. Current semantic and native
+separate checkout of the exact accepted main. All fourteen historical workflow
+invocations retain their original forwarded arguments. The three inherited `--previous-script` routes keep their exact arguments, and
+the direct Para 12 regression script executes on its authenticated snapshot. Current semantic and native
 checks always exercise the live Para 13 data.
 
 [`publication.json`](publication.json) seals all added review files and exactly
@@ -194,8 +197,34 @@ python3 docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/test_review.py
 For the complete accepted-publication replay, prepare the pinned snapshots as
 specified in `.github/workflows/verify-offline-content.yml` and run the new
 integration script without `--current-only`. The workflow retains the full
-280-method native suite, offline rebuilding, packaging checks, core checks and
+281-method native suite, offline rebuilding, packaging checks, core checks and
 isolated historical replay jobs.
+
+## Concurrent-main reconciliation
+
+The first complete Para 13 review was published at
+`91c06f96230442a59f2321a3a4ea6f026115b100`. While its CI was running, PR #195
+merged the fresh Para 12 review into main. The resulting merge retains both
+histories and every incoming Para 12 review artifact without alteration.
+
+[`main12-source-preservation.json`](main12-source-preservation.json) records an
+independent comparison of exact source row bytes and both generated forms:
+Yusuf 1–52 equals the new main, Yusuf 53–111 equals the completed Para 13 review,
+and the whole Ar-Ra’d and Ibrahim source/runtime/export files are unchanged.
+All 154 scoped reading hashes still match. Source/runtime/export 011 is also
+preserved byte for byte from main. No semantic rereading credit is claimed for
+this mechanical preservation check.
+
+The accepted snapshot chain now includes the unchanged Para 12 gate.
+[`main12-integration-review.json`](main12-integration-review.json) records the
+independent root inspection of native preservation and all fourteen forwarded
+historical argument paths. Its added
+native method remains intact, bringing retained methods to 281. The current
+publication uses edition 1.3.86 while retaining the entire incoming Para 12
+metadata object at its original edition. Final native inputs and validation
+records describe this combined version. The earlier gate-review receipts
+explicitly identify their original reading/publication snapshot; the new
+reconciliation evidence records the later preservation checks.
 
 ## Reference evidence
 
