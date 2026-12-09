@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "reviewer": "review_araf",
+  "date": "2026-12-09",
+  "verdict": "APPROVED_FOR_SEALING_NO_FINDINGS",
+  "acceptedMain": "590a42962349cf02859fca1803766ddddeaaa18c",
+  "scope": "Independent source review of the complete integration control, workflow transformation, semantic verifier, fifteen semantic controls, thirty-six integration controls and the bounded live-validation successor guard. This reviewer authored the validation-file repair; review_anam authored and independently guards that repair.",
+  "reviewedInputsSha256": {
+    "test_integration.py": "014d436357862a0b72a6117832aafb1df0f60fc54a6f8b3c84fe6c500d957c0a",
+    "test_review.py": "7aa5e20b102a0307b93dfbd73c239d4f6f63c18469d3afacddd89f6f9cdc382e",
+    "verify_taps.py": "48c7d8b7814891eb31a183b0593395475c30314fffc7f7a7dca2d3ed98ac4679",
+    "validation-successors.json": "d47008f0e3f2a06d1ded225347738b4288488a3d5fc4259479dc4376ca6b1369"
+  },
+  "integrationControlNormalizedSealSha256": "e573104fb66dbf3f90d917bf541d9da5124f7b83903108cd33e76ff1f506df03",
+  "validationFileSha256": "ed7be8280e4ccc13edc935d7fdfa7cc7cde3fe0d9ca24d5c2423243d62928419",
+  "workflowSha256": "955b905e7fa4ccd007aa88cccb7e0f588d8cdb7ff837da49bf3a985bb0859517",
+  "assessments": [
+    {
+      "area": "Accepted publication boundary",
+      "result": "PASS",
+      "reason": "The control authenticates accepted commit 590a429, its exact tree and 3,614-file inventory. Files outside explicit successors must preserve their Git blob and mode; redirected/symlinked paths and unknown extra files are rejected. New evidence is confined to this review directory and sealed in the publication receipt."
+    },
+    {
+      "area": "Para 8 source and generated scope",
+      "result": "PASS",
+      "reason": "The only reviewed ayahs are 6:111–165 and 7:1–87. Source, export and Android inventory/order remain exact; 426 reviewed layer rows and 687 neighboring layer rows are checked. Current authored rows are rebuilt in memory and compared to both shipped representations."
+    },
+    {
+      "area": "Incoming metadata and reader integration",
+      "result": "PASS",
+      "reason": "Existing manifest entries and review status history are retained. Builder AST changes are confined to reviewed metadata. The production continuation route is an exact union retaining incoming Para 14/15 and all existing adjacent policies, with only the five reviewed Para 8 child ayahs added."
+    },
+    {
+      "area": "Native assertions and historical fixture successors",
+      "result": "PASS",
+      "reason": "All 299 inherited native methods remain, six Para 8 methods are added, and only three documented inline anchors change in one inherited method. Existing helper code is reproduced by exact bounded transforms. The sixteen external successors retain immutable historical JSON, exact old values, canonical identities and assertion types. Full independent oracle review is recorded separately."
+    },
+    {
+      "area": "Workflow replay semantics",
+      "result": "PASS",
+      "reason": "All 25 incoming gate invocations retain their arguments and order. The three direct Para 14 scripts are replayed separately in the exact accepted checkout. Para 8-prefixed options cannot consume older wrapper flags; current-only cannot skip a requested replay. Both trees are authenticated before/after execution, including failure paths, with Python/Git redirecting environment variables removed."
+    },
+    {
+      "area": "Current semantic controls",
+      "result": "PASS",
+      "reason": "The fifteen controls cover missing shared owners, primary swaps with identical forward sets, extra highlights, phrase expansion, clause drift, independent base/context/note expectations, wrong or neutralized continuations, dropped fixture inventory, ambiguous anchors, export/runtime corruption, out-of-scope changes and read-only CLI behavior."
+    },
+    {
+      "area": "Live validation successor guard",
+      "result": "PASS",
+      "reason": "All 90 explicitly defined test identities, corresponding to 117 inherited suite instances, are preserved. The outer Para 8 fixture-loader call is unwrapped and the entire remaining accepted helper AST compared exactly, proving older overlay order and assertions remain. Every old assertion call in the adapted boundary test remains with its multiplicity. The full module AST equals only the two explicit reviewed member replacements and one added helper in validation-successors.json."
+    },
+    {
+      "area": "New validation guard controls",
+      "result": "PASS",
+      "reason": "Independently executed all four controls: accepted successor passes; an unapproved live assertion weakening fails; a weaker assertion in the successor record fails; replacing/reordering an old fixture overlay fails."
+    }
+  ],
+  "executedByThisReviewer": [
+    {
+      "command": "python tools/test_easy_hindi_validation.py",
+      "tests": 117,
+      "failures": 0,
+      "errors": 0,
+      "reportedSeconds": 25.71,
+      "result": "PASS"
+    },
+    {
+      "command": "python -B docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_integration.py Para8Integration.test_shared_validation_preserves_all_tests_and_assertions Para8Integration.test_shared_validation_cannot_weaken_an_unrelated_old_assertion Para8Integration.test_shared_validation_receipt_cannot_authorize_a_weaker_old_assertion Para8Integration.test_shared_validation_cannot_drop_or_reorder_a_prior_overlay",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "reportedSeconds": 0.417,
+      "result": "PASS"
+    }
+  ],
+  "sealStatus": "Root is to seal the final publication receipt and execute its five receipt-dependent controls plus complete integration verification. This review approves the examined code for that final step; it does not report unexecuted sealed checks as passed.",
+  "findings": [],
+  "writeScope": "Only this independent report was written during the final guard cross-review. All reviewer-owned files are now frozen."
+}

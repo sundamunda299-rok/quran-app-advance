@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "baselineCommit": "0e6b6c88084d6959e15a15cc624acd9dc6bd3a21",
+  "scope": [
+    "6:111",
+    "7:87"
+  ],
+  "transitionCount": 16,
+  "files": {
+    "docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/literal-cases.json": {
+      "sha256": "c8aa3b8a3fc1fa31f9e36c6a62d4fb56440fec67984132b040a5b6cc34a1b12a",
+      "caseCount": 345,
+      "replacements": [
+        {
+          "index": 15,
+          "before": {
+            "ref": "6:141",
+            "word": 7,
+            "pieces": [
+              {
+                "anchor": "और बिना सहारे के बाग",
+                "text": "सहारे के"
+              }
+            ]
+          },
+          "after": {
+            "ref": "6:141",
+            "word": 7,
+            "pieces": [
+              {
+                "anchor": "और बिना सहारे वाले बाग",
+                "text": "सहारे वाले"
+              }
+            ]
+          },
+          "reason": "The clarified trellis wording now says सहारे वाले; the same Arabic word remains selected."
+        },
+        {
+          "index": 35,
+          "before": {
+            "ref": "7:21",
+            "word": 4,
+            "pieces": [
+              {
+                "anchor": "भला चाहने वालों में हूँ",
+                "text": "में हूँ"
+              }
+            ]
+          },
+          "after": {
+            "ref": "7:21",
+            "word": 4,
+            "pieces": [
+              {
+                "anchor": "मैं सचमुच तुम्हारा",
+                "text": "सचमुच"
+              },
+              {
+                "anchor": "भला चाहने वालों में हूँ",
+                "text": "में हूँ"
+              }
+            ]
+          },
+          "reason": "لَمِنَ includes emphatic lam; सचमुच is genuinely shared with إني and must also highlight for this word."
+        },
+        {
+          "index": 198,
+          "before": {
+            "ref": "6:157",
+            "word": 2,
+            "pieces": [
+              {
+                "anchor": "या यह कहो",
+                "text": "यह कहो"
+              }
+            ]
+          },
+          "after": {
+            "ref": "6:157",
+            "word": 2,
+            "pieces": [
+              {
+                "anchor": "या यह न कहो",
+                "text": "यह"
+              },
+              {
+                "anchor": "या यह न कहो",
+                "text": "कहो"
+              }
+            ]
+          },
+          "reason": "The preventive न continues from6:156; the local saying verb retains only यह and कहो."
+        },
+        {
+          "index": 283,
+          "before": {
+            "ref": "6:124",
+            "word": 16,
+            "pieces": [
+              {
+                "anchor": "अपना संदेश कहाँ रखना है",
+                "text": "कहाँ"
+              }
+            ]
+          },
+          "after": {
+            "ref": "6:124",
+            "word": 16,
+            "pieces": [
+              {
+                "anchor": "अपना संदेश किसे सौंपना है",
+                "text": "किसे"
+              }
+            ]
+          },
+          "reason": "حيث retains literal कहाँ in its card; the natural contextual sentence names the person chosen as messenger with किसे."
+        },
+        {
+          "index": 290,
+          "before": {
+            "ref": "6:145",
+            "word": 4,
+            "pieces": [
+              {
+                "anchor": "भेजा गया है, उसमें किसी",
+                "text": "में"
+              }
+            ]
+          },
+          "after": {
+            "ref": "6:145",
+            "word": 4,
+            "pieces": [
+              {
+                "anchor": "भेजा गया है, उसमें मैं किसी",
+                "text": "में"
+              }
+            ]
+          },
+          "reason": "Natural Hindi places मैं directly after उसमें; retain distinct उस/में targets and only update the surrounding anchor."
+        },
+        {
+          "index": 291,
+          "before": {
+            "ref": "6:145",
+            "word": 5,
+            "pieces": [
+              {
+                "anchor": "जो मुझे भेजा गया है",
+                "text": "जो"
+              },
+              {
+                "anchor": "भेजा गया है, उसमें किसी",
+                "text": "उस"
+              }
+            ]
+          },
+          "after": {
+            "ref": "6:145",
+            "word": 5,
+            "pieces": [
+              {
+                "anchor": "जो मुझे भेजा गया है",
+                "text": "जो"
+              },
+              {
+                "anchor": "भेजा गया है, उसमें मैं किसी",
+                "text": "उस"
+              }
+            ]
+          },
+          "reason": "Natural Hindi places मैं directly after उसमें; retain distinct उस/में targets and only update the surrounding anchor."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/reverse-cases.json": {
+      "sha256": "1edb11ae0e99dc0a98bec55db8dd806d879b992e71b4870f7172c97ad9d5e6d7",
+      "caseCount": 354,
+      "replacements": [
+        {
+          "index": 16,
+          "before": {
+            "ref": "6:141",
+            "anchor": "और बिना सहारे के बाग",
+            "text": "बिना",
+            "word": 6
+          },
+          "after": {
+            "ref": "6:141",
+            "anchor": "और बिना सहारे वाले बाग",
+            "text": "बिना",
+            "word": 6
+          },
+          "reason": "The natural trellis wording changed; the prohibitive बिना still belongs to غير."
+        },
+        {
+          "index": 190,
+          "before": {
+            "ref": "6:157",
+            "anchor": "या यह कहो",
+            "text": "कहो",
+            "word": 2
+          },
+          "after": {
+            "ref": "6:157",
+            "anchor": "या यह न कहो",
+            "text": "कहो",
+            "word": 2
+          },
+          "reason": "Insert the earlier-ayah preventive न while retaining the same local saying-word owner."
+        },
+        {
+          "index": 246,
+          "before": {
+            "ref": "6:124",
+            "anchor": "अपना संदेश कहाँ रखना है",
+            "text": "कहाँ",
+            "word": 16
+          },
+          "after": {
+            "ref": "6:124",
+            "anchor": "अपना संदेश किसे सौंपना है",
+            "text": "किसे",
+            "word": 16
+          },
+          "reason": "The contextual target is the messenger recipient किसे; literal कहाँ remains in the word card."
+        },
+        {
+          "index": 251,
+          "before": {
+            "ref": "6:145",
+            "anchor": "भेजा गया है, उसमें किसी",
+            "text": "उस",
+            "word": 5
+          },
+          "after": {
+            "ref": "6:145",
+            "anchor": "भेजा गया है, उसमें मैं किसी",
+            "text": "उस",
+            "word": 5
+          },
+          "reason": "Natural Hindi places मैं directly after उसमें; retain distinct उस/में targets and only update the surrounding anchor."
+        },
+        {
+          "index": 252,
+          "before": {
+            "ref": "6:145",
+            "anchor": "भेजा गया है, उसमें किसी",
+            "text": "में",
+            "word": 4
+          },
+          "after": {
+            "ref": "6:145",
+            "anchor": "भेजा गया है, उसमें मैं किसी",
+            "text": "में",
+            "word": 4
+          },
+          "reason": "Natural Hindi places मैं directly after उसमें; retain distinct उस/में targets and only update the surrounding anchor."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/base-cases.json": {
+      "sha256": "93b2922dd55a619a1a2362a631e9c5c0de13e5d886fff1370364b678d73fd74b",
+      "caseCount": 323,
+      "replacements": [
+        {
+          "index": 12,
+          "before": {
+            "ref": "6:141",
+            "word": 7,
+            "base": "सहारा देकर चढ़ाए हुए",
+            "context": "सहारे के",
+            "noteContains": "चढ़ाई गई बेलों"
+          },
+          "after": {
+            "ref": "6:141",
+            "word": 7,
+            "base": "सहारे पर चढ़ाए हुए",
+            "context": "सहारे वाले",
+            "noteContains": "बिना का अर्थ पिछले"
+          },
+          "reason": "The positive participle means trained on supports. बिना belongs only to the preceding غير; clarified Hindi uses सहारे वाले."
+        },
+        {
+          "index": 248,
+          "before": {
+            "ref": "6:124",
+            "word": 16,
+            "base": "कहाँ",
+            "context": "कहाँ",
+            "noteContains": "संदेश"
+          },
+          "after": {
+            "ref": "6:124",
+            "word": 16,
+            "base": "कहाँ",
+            "context": "किसे",
+            "noteContains": "संदेश"
+          },
+          "reason": "حيث retains literal कहाँ while its contextual card now matches the messenger-selection wording किसे."
+        },
+        {
+          "index": 272,
+          "before": {
+            "ref": "7:56",
+            "word": 6,
+            "base": "उसका सुधरना",
+            "context": "के सुधर जाने",
+            "noteContains": "हा"
+          },
+          "after": {
+            "ref": "7:56",
+            "word": 6,
+            "base": "उसका सुधरना",
+            "context": "ज़मीन के सुधर जाने",
+            "noteContains": "हा"
+          },
+          "reason": "إصلاحها carries the earth-pronoun ها, so its card includes the shared noun ज़मीन."
+        },
+        {
+          "index": 273,
+          "before": {
+            "ref": "7:58",
+            "word": 4,
+            "base": "उसके पौधे",
+            "context": "के पौधे"
+          },
+          "after": {
+            "ref": "7:58",
+            "word": 4,
+            "base": "उसके पौधे",
+            "context": "ज़मीन के पौधे"
+          },
+          "reason": "نباته carries the earth-pronoun ه, so its card includes the shared noun ज़मीन."
+        },
+        {
+          "index": 277,
+          "before": {
+            "ref": "7:85",
+            "word": 31,
+            "base": "उसका सुधरना",
+            "context": "के सुधर जाने",
+            "noteContains": "हा"
+          },
+          "after": {
+            "ref": "7:85",
+            "word": 31,
+            "base": "उसका सुधरना",
+            "context": "ज़मीन के सुधर जाने",
+            "noteContains": "हा"
+          },
+          "reason": "إصلاحها carries the earth-pronoun ها, so its card includes the shared noun ज़मीन."
+        }
+      ]
+    }
+  },
+  "inlineTransitions": [
+    {
+      "method": "juzEightConnectorsAndVerbsSelectTheirOwnArabicWords",
+      "ref": "6:157",
+      "word": 1,
+      "beforeAnchor": "या यह कहो",
+      "afterAnchor": "या यह न कहो",
+      "beforeText": "या",
+      "afterText": "या",
+      "reason": "The earlier-ayah preventive न is now present; local conjunction remains या."
+    },
+    {
+      "method": "juzEightConnectorsAndVerbsSelectTheirOwnArabicWords",
+      "ref": "6:157",
+      "word": 2,
+      "beforeAnchor": "या यह कहो",
+      "afterAnchor": "या यह न कहो",
+      "beforeText": "कहो",
+      "afterText": "कहो",
+      "reason": "The earlier-ayah preventive न is now present; local saying verb remains कहो."
+    },
+    {
+      "method": "juzEightConnectorsAndVerbsSelectTheirOwnArabicWords",
+      "ref": "6:124",
+      "word": 16,
+      "beforeAnchor": "अपना संदेश कहाँ रखना है",
+      "afterAnchor": "अपना संदेश किसे सौंपना है",
+      "beforeText": "कहाँ",
+      "afterText": "किसे",
+      "reason": "Recipient-oriented contextual Hindi; literal कहाँ stays in baseMeaning."
+    }
+  ]
+}

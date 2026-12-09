@@ -1,0 +1,548 @@
+Fresh focused native execution for Para 8 and touched historical/continuation regressions.
+API 35; Robolectric 4.16.1; NATIVE graphics; fresh JVM per bounded batch; no retries.
+This is a 34-method focused run; the full discovered suite contains 305 methods.
+
+batch-001
+/tmp/juz12-native-tools/apache-maven-3.9.12/bin/mvn -o -B --no-transfer-progress -Dmaven.repo.local=/tmp/juz12-m2 -f /tmp/quran-juz08-native-final/pom.xml -Daaris.repo=/workspace/scratch/32350df6f48f/quran-app-advance -DargLine=-Xmx1536m -DforkCount=1 -DreuseForks=false -Dsurefire.rerunFailingTestsCount=0 -DfailIfNoTests=true -Dsurefire.failIfNoSpecifiedTests=true '-Dtest=ReaderHitTest#juzEightFreshLiteralSelectionsAtBothWidths+juzEightFreshExactReverseTargetsAtBothWidthsAndLayouts+juzEightFreshIndividualMeaningsAndNotesAtBothWidths+juzEightPublishedCardsMatchActualAndroidRuntime' test
+
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for audit:arabic-hit-test:jar:1
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test:monitor:jar should not point at files within the project directory, ${project.basedir}/libs/monitor.jar will be unresolvable by dependent projects @ line 15, column 138
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test.espresso:espresso-idling-resource:jar should not point at files within the project directory, ${project.basedir}/libs/idling.jar will be unresolvable by dependent projects @ line 16, column 164
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -----------------------< audit:arabic-hit-test >------------------------
+[INFO] Building arabic-hit-test 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ arabic-hit-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ arabic-hit-test ---
+[INFO] Recompiling the module because of changed source code.
+[WARNING] File encoding has not been set, using platform encoding UTF-8, i.e. build is platform dependent!
+[INFO] Compiling 31 source files with javac [debug target 17] to target/test-classes
+[WARNING] system modules path not set in conjunction with -source 17
+[INFO] /tmp/quran-juz08-native-final/src/test/java/com/aaris/quran/Glass.java: Some input files use or override a deprecated API.
+[INFO] /tmp/quran-juz08-native-final/src/test/java/com/aaris/quran/Glass.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ arabic-hit-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aaris.quran.ReaderHitTest
+Independent visible base cases at both widths: 32
+Independent Juz8–8 reverse fixtures at 360 px: 65 cases, 268 fresh tap/hold checks in both layouts
+Independent Juz8–8 reverse fixtures at 510 px: 65 cases, 268 fresh tap/hold checks in both layouts
+Independent literal phrase oracles at 360 px checked: 43
+Independent literal phrase oracles at 510 px checked: 43
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.11 s -- in com.aaris.quran.ReaderHitTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.065 s
+[INFO] Finished at: 2026-12-09T19:23:47+05:30
+[INFO] ------------------------------------------------------------------------
+
+batch-002
+/tmp/juz12-native-tools/apache-maven-3.9.12/bin/mvn -o -B --no-transfer-progress -Dmaven.repo.local=/tmp/juz12-m2 -f /tmp/quran-juz08-native-final/pom.xml -Daaris.repo=/workspace/scratch/32350df6f48f/quran-app-advance -DargLine=-Xmx1536m -DforkCount=1 -DreuseForks=false -Dsurefire.rerunFailingTestsCount=0 -DfailIfNoTests=true -Dsurefire.failIfNoSpecifiedTests=true '-Dtest=ReaderHitTest#juzEightDisplayedContinuationsSelectOnlyExactEarlierWords+juzEightDisplayedContinuationsKeepMissingSourceFallback+productionTapsForEveryJuzEightWord+juzEightSelectsPreciseHindiPhrases' test
+
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for audit:arabic-hit-test:jar:1
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test:monitor:jar should not point at files within the project directory, ${project.basedir}/libs/monitor.jar will be unresolvable by dependent projects @ line 15, column 138
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test.espresso:espresso-idling-resource:jar should not point at files within the project directory, ${project.basedir}/libs/idling.jar will be unresolvable by dependent projects @ line 16, column 164
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -----------------------< audit:arabic-hit-test >------------------------
+[INFO] Building arabic-hit-test 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ arabic-hit-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ arabic-hit-test ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ arabic-hit-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aaris.quran.ReaderHitTest
+Native Android reader at 360 px checked 142 ayahs, 2,566 exact Arabic body touch targets, 4 opening touch targets, 5,689 Hindi touch targets, and 4 group member meanings
+All 5,689 Hindi targets also passed expanded-clause taps at 360 px
+All 2,570 Arabic targets also passed taps from a different selected word at 360 px
+Native Android reader at 510 px checked 142 ayahs, 2,566 exact Arabic body touch targets, 4 opening touch targets, 5,689 Hindi touch targets, and 4 group member meanings
+All 5,689 Hindi targets also passed expanded-clause taps at 510 px
+All 2,570 Arabic targets also passed taps from a different selected word at 510 px
+Para 8 production page routing: 16 Arabic and 72 Hindi gestures, exact source/child paint, native bitmap paint and all-child invalidation
+Para 8 production routing missing-source fallback gestures: 72
+Independent literal phrase oracles at 510 px checked: 25
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 45.12 s -- in com.aaris.quran.ReaderHitTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  46.598 s
+[INFO] Finished at: 2026-12-09T19:24:35+05:30
+[INFO] ------------------------------------------------------------------------
+
+batch-003
+/tmp/juz12-native-tools/apache-maven-3.9.12/bin/mvn -o -B --no-transfer-progress -Dmaven.repo.local=/tmp/juz12-m2 -f /tmp/quran-juz08-native-final/pom.xml -Daaris.repo=/workspace/scratch/32350df6f48f/quran-app-advance -DargLine=-Xmx1536m -DforkCount=1 -DreuseForks=false -Dsurefire.rerunFailingTestsCount=0 -DfailIfNoTests=true -Dsurefire.failIfNoSpecifiedTests=true '-Dtest=ReaderHitTest#juzEightConnectorsAndVerbsSelectTheirOwnArabicWords+juzEightToTenReviewedLiteralTargetsAtBothWidths+juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts+juzEightToTenReviewedWordMeaningsAtBothWidths' test
+
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for audit:arabic-hit-test:jar:1
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test:monitor:jar should not point at files within the project directory, ${project.basedir}/libs/monitor.jar will be unresolvable by dependent projects @ line 15, column 138
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test.espresso:espresso-idling-resource:jar should not point at files within the project directory, ${project.basedir}/libs/idling.jar will be unresolvable by dependent projects @ line 16, column 164
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -----------------------< audit:arabic-hit-test >------------------------
+[INFO] Building arabic-hit-test 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ arabic-hit-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ arabic-hit-test ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ arabic-hit-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aaris.quran.ReaderHitTest
+Independent visible base cases at both widths: 323
+Independent literal phrase oracles at 360 px checked: 345
+Independent literal phrase oracles at 510 px checked: 345
+Independent Juz8–10 reverse fixtures at 360 px: 354 cases, 1500 fresh tap/hold checks in both layouts
+Independent Juz8–10 reverse fixtures at 510 px: 354 cases, 1500 fresh tap/hold checks in both layouts
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 32.31 s -- in com.aaris.quran.ReaderHitTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  33.730 s
+[INFO] Finished at: 2026-12-09T19:25:10+05:30
+[INFO] ------------------------------------------------------------------------
+
+batch-004
+/tmp/juz12-native-tools/apache-maven-3.9.12/bin/mvn -o -B --no-transfer-progress -Dmaven.repo.local=/tmp/juz12-m2 -f /tmp/quran-juz08-native-final/pom.xml -Daaris.repo=/workspace/scratch/32350df6f48f/quran-app-advance -DargLine=-Xmx1536m -DforkCount=1 -DreuseForks=false -Dsurefire.rerunFailingTestsCount=0 -DfailIfNoTests=true -Dsurefire.failIfNoSpecifiedTests=true '-Dtest=ReaderHitTest#juzEightToTenOpeningWordsKeepTheirOwnIdentities+juzEightToTenRereadPrimaryOwnersFollowTheirOwnWords+juzEightToTenSuppliedContextAndPunctuationDoNotSelectNeighbors+juzFiveToTenRereadLiteralTargetsAtBothWidths' test
+
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for audit:arabic-hit-test:jar:1
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test:monitor:jar should not point at files within the project directory, ${project.basedir}/libs/monitor.jar will be unresolvable by dependent projects @ line 15, column 138
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test.espresso:espresso-idling-resource:jar should not point at files within the project directory, ${project.basedir}/libs/idling.jar will be unresolvable by dependent projects @ line 16, column 164
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -----------------------< audit:arabic-hit-test >------------------------
+[INFO] Building arabic-hit-test 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ arabic-hit-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ arabic-hit-test ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ arabic-hit-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aaris.quran.ReaderHitTest
+Para 8/9/10 neutral words and punctuation: 136 tap/hold checks at both widths and layouts, 20 ayah/width combinations
+Independent Bismillah checks: 2 surah openings, 8 width/layout instances, 32 Arabic taps, 136 fresh Hindi tap/hold checks, 32 shared jo/hai checks; both widths and both layouts
+Independent literal phrase oracles at 360 px checked: 145
+Independent literal phrase oracles at 510 px checked: 145
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.78 s -- in com.aaris.quran.ReaderHitTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.096 s
+[INFO] Finished at: 2026-12-09T19:25:28+05:30
+[INFO] ------------------------------------------------------------------------
+
+batch-005
+/tmp/juz12-native-tools/apache-maven-3.9.12/bin/mvn -o -B --no-transfer-progress -Dmaven.repo.local=/tmp/juz12-m2 -f /tmp/quran-juz08-native-final/pom.xml -Daaris.repo=/workspace/scratch/32350df6f48f/quran-app-advance -DargLine=-Xmx1536m -DforkCount=1 -DreuseForks=false -Dsurefire.rerunFailingTestsCount=0 -DfailIfNoTests=true -Dsurefire.failIfNoSpecifiedTests=true '-Dtest=ReaderHitTest#juzFiveToTenRereadIndependentReverseTargetsAtBothWidths+juzFiveToTenRereadWordMeaningsAtBothWidths+juzFiveToTenRereadSuppliedWordsRemainNeutral+productionTapsForEveryJuzFourteenWordAtBothWidthsAndLayouts' test
+
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for audit:arabic-hit-test:jar:1
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test:monitor:jar should not point at files within the project directory, ${project.basedir}/libs/monitor.jar will be unresolvable by dependent projects @ line 15, column 138
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test.espresso:espresso-idling-resource:jar should not point at files within the project directory, ${project.basedir}/libs/idling.jar will be unresolvable by dependent projects @ line 16, column 164
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -----------------------< audit:arabic-hit-test >------------------------
+[INFO] Building arabic-hit-test 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ arabic-hit-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ arabic-hit-test ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ arabic-hit-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aaris.quran.ReaderHitTest
+Native Android reader at 360 px checked 227 ayahs, 2,499 exact Arabic body touch targets, 8 opening touch targets, 5,683 Hindi touch targets, and 0 group member meanings
+All 5,683 Hindi targets also passed expanded-clause taps at 360 px
+All 2,507 Arabic targets also passed taps from a different selected word at 360 px
+Native Android reader at 510 px checked 227 ayahs, 2,499 exact Arabic body touch targets, 8 opening touch targets, 5,683 Hindi touch targets, and 0 group member meanings
+All 5,683 Hindi targets also passed expanded-clause taps at 510 px
+All 2,507 Arabic targets also passed taps from a different selected word at 510 px
+Independent para 5–10 fixtures: 0 neutral tap/hold cases at both widths/layouts, 8 reviewed wording replacements
+Independent Juz5–10 reverse fixtures at 360 px: 218 cases, 1328 fresh tap/hold checks in both layouts
+Independent Juz5–10 reverse fixtures at 510 px: 218 cases, 1328 fresh tap/hold checks in both layouts
+Independent visible base/context/note cases at both widths: 45
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 44.90 s -- in com.aaris.quran.ReaderHitTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  46.209 s
+[INFO] Finished at: 2026-12-09T19:26:15+05:30
+[INFO] ------------------------------------------------------------------------
+
+batch-006
+/tmp/juz12-native-tools/apache-maven-3.9.12/bin/mvn -o -B --no-transfer-progress -Dmaven.repo.local=/tmp/juz12-m2 -f /tmp/quran-juz08-native-final/pom.xml -Daaris.repo=/workspace/scratch/32350df6f48f/quran-app-advance -DargLine=-Xmx1536m -DforkCount=1 -DreuseForks=false -Dsurefire.rerunFailingTestsCount=0 -DfailIfNoTests=true -Dsurefire.failIfNoSpecifiedTests=true '-Dtest=ReaderHitTest#juzFourteenReviewedLiteralTargetsAtBothWidths+juzFourteenIndependentReverseTargetsAtBothWidthsAndLayouts+juzFourteenReviewedWordMeaningsAtBothWidths+juzFourteenReviewedContinuationsAtBothWidthsAndLayouts' test
+
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for audit:arabic-hit-test:jar:1
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test:monitor:jar should not point at files within the project directory, ${project.basedir}/libs/monitor.jar will be unresolvable by dependent projects @ line 15, column 138
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test.espresso:espresso-idling-resource:jar should not point at files within the project directory, ${project.basedir}/libs/idling.jar will be unresolvable by dependent projects @ line 16, column 164
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -----------------------< audit:arabic-hit-test >------------------------
+[INFO] Building arabic-hit-test 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ arabic-hit-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ arabic-hit-test ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ arabic-hit-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aaris.quran.ReaderHitTest
+Independent visible base/context/note cases at both widths: 68
+Independent Para 14–14 continuation tap/hold checks in both widths/layouts: 96
+Independent literal phrase oracles at 360 px checked: 107
+Independent literal phrase oracles at 510 px checked: 107
+Independent Juz14–14 reverse fixtures at 360 px: 93 cases, 436 fresh tap/hold checks in both layouts
+Independent Juz14–14 reverse fixtures at 510 px: 93 cases, 436 fresh tap/hold checks in both layouts
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.42 s -- in com.aaris.quran.ReaderHitTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.859 s
+[INFO] Finished at: 2026-12-09T19:26:34+05:30
+[INFO] ------------------------------------------------------------------------
+
+batch-007
+/tmp/juz12-native-tools/apache-maven-3.9.12/bin/mvn -o -B --no-transfer-progress -Dmaven.repo.local=/tmp/juz12-m2 -f /tmp/quran-juz08-native-final/pom.xml -Daaris.repo=/workspace/scratch/32350df6f48f/quran-app-advance -DargLine=-Xmx1536m -DforkCount=1 -DreuseForks=false -Dsurefire.rerunFailingTestsCount=0 -DfailIfNoTests=true -Dsurefire.failIfNoSpecifiedTests=true '-Dtest=ReaderHitTest#juzFourteenDisplayedContinuationsShareExactSourcesAcrossAyahs+juzFourteenDisplayedContinuationsKeepMissingSourceFallback+juzFourteenContinuationScrollKeepsNewSourceSelection+juzFifteenDisplayedContinuationsShareExactSourcesAcrossAyahs' test
+
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for audit:arabic-hit-test:jar:1
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test:monitor:jar should not point at files within the project directory, ${project.basedir}/libs/monitor.jar will be unresolvable by dependent projects @ line 15, column 138
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test.espresso:espresso-idling-resource:jar should not point at files within the project directory, ${project.basedir}/libs/idling.jar will be unresolvable by dependent projects @ line 16, column 164
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -----------------------< audit:arabic-hit-test >------------------------
+[INFO] Building arabic-hit-test 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ arabic-hit-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ arabic-hit-test ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ arabic-hit-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aaris.quran.ReaderHitTest
+Para 14 production page routing: 56 Arabic and 96 Hindi gestures, exact source/child paint, native bitmap paint and all-child invalidation
+Para 14 production routing missing-source fallback gestures: 96
+Para 14 actual ScrollView continuation navigation checks: 4
+Para 15 production page routing: 40 Arabic and 128 Hindi gestures, exact source/child paint, native bitmap paint and all-child invalidation
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.41 s -- in com.aaris.quran.ReaderHitTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.998 s
+[INFO] Finished at: 2026-12-09T19:26:49+05:30
+[INFO] ------------------------------------------------------------------------
+
+batch-008
+/tmp/juz12-native-tools/apache-maven-3.9.12/bin/mvn -o -B --no-transfer-progress -Dmaven.repo.local=/tmp/juz12-m2 -f /tmp/quran-juz08-native-final/pom.xml -Daaris.repo=/workspace/scratch/32350df6f48f/quran-app-advance -DargLine=-Xmx1536m -DforkCount=1 -DreuseForks=false -Dsurefire.rerunFailingTestsCount=0 -DfailIfNoTests=true -Dsurefire.failIfNoSpecifiedTests=true '-Dtest=ReaderHitTest#juzFifteenDisplayedContinuationsKeepMissingSourceFallback+juzFifteenContinuationGraphDetachesWithoutStaleSelection+juzFifteenContinuationScrollKeepsNewSourceSelection+paraElevenFreshDisplayedContinuationPaintsOnlyExactWordsBothWays' test
+
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for audit:arabic-hit-test:jar:1
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test:monitor:jar should not point at files within the project directory, ${project.basedir}/libs/monitor.jar will be unresolvable by dependent projects @ line 15, column 138
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test.espresso:espresso-idling-resource:jar should not point at files within the project directory, ${project.basedir}/libs/idling.jar will be unresolvable by dependent projects @ line 16, column 164
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -----------------------< audit:arabic-hit-test >------------------------
+[INFO] Building arabic-hit-test 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ arabic-hit-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ arabic-hit-test ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ arabic-hit-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aaris.quran.ReaderHitTest
+Para 11 displayed exact-source continuation: 16 Arabic and 56 Hindi gestures
+Para 15 actual ScrollView continuation navigation checks: 4
+Para 15 production routing missing-source fallback gestures: 128
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.48 s -- in com.aaris.quran.ReaderHitTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.076 s
+[INFO] Finished at: 2026-12-09T19:27:03+05:30
+[INFO] ------------------------------------------------------------------------
+
+batch-009
+/tmp/juz12-native-tools/apache-maven-3.9.12/bin/mvn -o -B --no-transfer-progress -Dmaven.repo.local=/tmp/juz12-m2 -f /tmp/quran-juz08-native-final/pom.xml -Daaris.repo=/workspace/scratch/32350df6f48f/quran-app-advance -DargLine=-Xmx1536m -DforkCount=1 -DreuseForks=false -Dsurefire.rerunFailingTestsCount=0 -DfailIfNoTests=true -Dsurefire.failIfNoSpecifiedTests=true '-Dtest=ReaderHitTest#paraElevenFreshDisplayedContinuationPreservesMissingPredecessorFallback+paraElevenFreshContinuationKeepsExactFallbackIdentity' test
+
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for audit:arabic-hit-test:jar:1
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test:monitor:jar should not point at files within the project directory, ${project.basedir}/libs/monitor.jar will be unresolvable by dependent projects @ line 15, column 138
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test.espresso:espresso-idling-resource:jar should not point at files within the project directory, ${project.basedir}/libs/idling.jar will be unresolvable by dependent projects @ line 16, column 164
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -----------------------< audit:arabic-hit-test >------------------------
+[INFO] Building arabic-hit-test 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ arabic-hit-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/quran-juz08-native-final/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ arabic-hit-test ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ arabic-hit-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aaris.quran.ReaderHitTest
+Independent Para 11–11 continuation tap/hold checks in both widths/layouts: 56
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.727 s -- in com.aaris.quran.ReaderHitTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.235 s
+[INFO] Finished at: 2026-12-09T19:27:14+05:30
+[INFO] ------------------------------------------------------------------------
+
+Exact aggregate receipt
+{
+  "status": "passed",
+  "counts": {
+    "tests": 34,
+    "passed": 34,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "exactCoverage": true,
+  "inputsUnchanged": true,
+  "wallSeconds": 226.499,
+  "testSeconds": 192.687
+}

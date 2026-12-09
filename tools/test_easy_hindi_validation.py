@@ -34,10 +34,11 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
     raw = path.read_bytes() if raw is None else raw
     rows = json.loads(raw)
     if relative not in known_files:
-        return para10_reviewed_fixture_rows(path, raw,
+        return para8_fresh_reviewed_fixture_rows(path, raw,
+                para10_reviewed_fixture_rows(path, raw,
                 para23_fresh_reviewed_fixture_rows(path, raw,
                 para24_fresh_reviewed_fixture_rows(path, raw,
-                        para25_fresh_reviewed_fixture_rows(path, raw, rows))))
+                        para25_fresh_reviewed_fixture_rows(path, raw, rows)))))
     assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Immutable fixture file hash changed'
     result, seen = copy.deepcopy(rows), set()
     for item in contract['transitions']:
@@ -99,6 +100,43 @@ def para10_reviewed_fixture_rows(path, raw, rows):
         assert index < len(rows) and rows[index] == before, 'Exact historical Para 10 predecessor differs'
         result[index] = copy.deepcopy(after)
     assert observed == files and len(result) == len(rows), 'Preserve every historical fixture and apply every reviewed file'
+    return result
+
+
+def para8_fresh_reviewed_fixture_rows(path, raw, rows, *, contract_raw=None):
+    """Replay only sixteen sealed Para 8 successors; retain every inherited case."""
+    prefix = 'docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/'
+    permitted = {
+        prefix + 'literal-cases.json': {15, 35, 198, 283, 290, 291},
+        prefix + 'reverse-cases.json': {16, 190, 246, 251, 252},
+        prefix + 'base-cases.json': {12, 248, 272, 273, 277},
+    }
+    relative = path.relative_to(ROOT).as_posix()
+    if relative not in permitted:
+        return rows
+    audit = ROOT / 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09'
+    contract_raw = ((audit / 'native-fixture-transitions.json').read_bytes()
+                    if contract_raw is None else contract_raw)
+    assert hashlib.sha256(contract_raw).hexdigest() == '141ca8399c42851227f46b28be3ff60155d4b3e6233d088efccdd7c9dd0abe69', 'Para 8 exact transition contract changed'
+    contract = json.loads(contract_raw)
+    assert contract['schema'] == 1 and contract['baselineCommit'] == '0e6b6c88084d6959e15a15cc624acd9dc6bd3a21', 'Unknown Para 8 fixture baseline'
+    assert contract['scope'] == ['6:111', '7:87'] and contract['transitionCount'] == 16, 'Only sixteen reviewed Para 8 cases may transition'
+    assert set(contract['files']) == set(permitted), 'Only three exact historical Para 8 fixture files may transition'
+    recorded = contract['files'][relative]
+    assert hashlib.sha256(raw).hexdigest() == recorded['sha256'], 'Historical Para 8 fixture bytes changed'
+    assert len(rows) == recorded['caseCount'], 'Every inherited fixture case must remain active'
+    result, seen = copy.deepcopy(rows), set()
+    for item in recorded['replacements']:
+        index, before, after = item['index'], item['before'], item['after']
+        assert type(index) is int and index in permitted[relative] and index not in seen, 'Duplicate or unreviewed Para 8 fixture index'
+        seen.add(index)
+        assert index < len(rows) and rows[index] == before, 'Exact inherited Para 8 predecessor differs'
+        assert (6, 111) <= tuple(map(int, before['ref'].split(':'))) < (7, 88), 'Fixture successor outside Para 8'
+        assert (after['ref'], after['word']) == (before['ref'], before['word']), 'A successor must retain its exact Arabic identity'
+        assert set(before) == set(after), 'Every inherited assertion type must remain'
+        assert before != after and item['reason'].strip(), 'A successor needs its actual reviewed correction and reason'
+        result[index] = copy.deepcopy(after)
+    assert seen == permitted[relative] and len(result) == len(rows), 'Apply all exact successors without adding or removing cases'
     return result
 
 
@@ -2095,6 +2133,19 @@ class JuzEightNineTenGate(JuzTwentyThreeAndFourGate):
             self.assertTrue(case['reason'].strip(), 'Supplied context needs an editorial explanation')
             expected_neutral.append((case['ref'], case['clauseStart'], case['text']))
         actual_neutral = []
+        fresh = ROOT / 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09'
+        continuation_raw = (fresh / 'continuation-cases.json').read_bytes()
+        self.assertEqual(hashlib.sha256(continuation_raw).hexdigest(),
+                         '77fb7a2ccdd99b4c4844e2c2fd405cf2624d2cc9e53087ef6f626215a6533033',
+                         'Only the nine independently reviewed Para 8 continuation fragments are accepted')
+        continued_cases = json.loads(continuation_raw)
+        self.assertEqual(len(continued_cases), 9)
+        expected_continued, actual_continued, seen_cases = {}, {}, set()
+        canonical = canonical_words()
+        source_words = {
+            'Q:6:156:W:1': ('أَن', ['ताकि', 'न']),
+            'Q:7:59:W:2': ('أَرْسَلْنَا', ['हमने', 'भेजा']),
+        }
         totals = [0, 0, 0]
         for surah in range(6, 10):
             sources = json.loads((ROOT / f'source-vault/easy-hindi/surah-{surah:03}.json').read_text())
@@ -2104,13 +2155,58 @@ class JuzEightNineTenGate(JuzTwentyThreeAndFourGate):
                     continue
                 index = next(i for i in range(3) if self.BOUNDARIES[i] <= coordinate < self.BOUNDARIES[i+1])
                 totals[index] += 1
+                paragraph = row['fullAyahEasy']
+                for case_index, case in enumerate(continued_cases):
+                    if case['ref'] != row['ref']:
+                        continue
+                    self.assertNotIn(case_index, seen_cases)
+                    seen_cases.add(case_index)
+                    self.assertIn(case['continuedFrom'], source_words)
+                    self.assertEqual(paragraph.count(case['anchor']), 1, case)
+                    self.assertEqual(case['anchor'].count(case['text']), 1, case)
+                    start = paragraph.index(case['anchor']) + case['anchor'].index(case['text'])
+                    for position in range(start, start + len(case['text'])):
+                        if self.visible(paragraph[position]):
+                            target = (row['ref'], position)
+                            self.assertNotIn(target, expected_continued, 'Independent continuation targets cannot overlap')
+                            expected_continued[target] = case['continuedFrom']
+                offset = 0
                 for clause in row['clauses']:
                     visible_owners = set()
                     for part in clause['hindi']:
+                        part_start = offset
+                        self.assertEqual(paragraph[offset:offset + len(part[1])], part[1])
+                        offset += len(part[1])
                         if not any(map(self.visible, part[1])):
                             continue
                         if part[0] == 0:
-                            actual_neutral.append((row['ref'], clause['startWord'], part[1]))
+                            if len(part) == 3:
+                                self.assertIsInstance(part[2], str)
+                                self.assertIn(part[2], source_words, 'An earlier target must be one of the two exact reviewed sources')
+                                check_continuation(part[2], row['ref'], canonical, part[1], row['ref'])
+                                _, source_surah, source_ayah, _, source_word = part[2].split(':')
+                                source_ref, word = f'{source_surah}:{source_ayah}', int(source_word)
+                                self.assertEqual(canonical[source_ref][word - 1], source_words[part[2]][0])
+                                self.assertIn(source_ref, clause['note'], 'The visible note must explain the exact earlier source')
+                                source_row = next(source for source in sources if source['ref'] == source_ref)
+                                links = [(link[0], link[1]) for current in source_row['clauses'] for link in current['links']
+                                         if link[0] <= word <= link[1]]
+                                self.assertEqual(links, [(word, word)], 'The earlier source is one exact Arabic word')
+                                parts = [candidate for current in source_row['clauses'] for candidate in current['hindi']
+                                         if candidate[0] == word or len(candidate) == 3
+                                         and isinstance(candidate[2], list) and word in candidate[2]]
+                                self.assertTrue(all(candidate[0] == word for candidate in parts),
+                                                'Each continued source piece retains that Arabic word as primary owner')
+                                self.assertEqual([''.join(char for char in candidate[1] if self.visible(char))
+                                                  for candidate in parts], source_words[part[2]][1])
+                                for position in range(part_start, offset):
+                                    if self.visible(paragraph[position]):
+                                        target = (row['ref'], position)
+                                        self.assertNotIn(target, actual_continued)
+                                        actual_continued[target] = part[2]
+                            else:
+                                self.assertEqual(part, [0, part[1]], 'Neutral text has neither a local nor an earlier target')
+                                actual_neutral.append((row['ref'], clause['startWord'], part[1]))
                             continue
                         visible_owners.add(part[0])
                         if len(part) == 3:
@@ -2123,9 +2219,14 @@ class JuzEightNineTenGate(JuzTwentyThreeAndFourGate):
                             sense = row.get('wordMeanings', {}).get(str(word), {})
                             for field in ('baseMeaning', 'contextMeaning', 'teacherNote'):
                                 self.assertTrue(sense.get(field, '').strip(), (row['ref'], word, field))
+                    offset += 1
+                self.assertEqual(offset, len(paragraph) + 1, 'All authored Hindi fragments reconstruct the complete ayah')
         self.assertEqual(totals, self.AYAH_TOTALS)
         self.assertEqual(actual_neutral, expected_neutral,
                          'Every meaningful unlinked fragment must be reviewed supplied context, never an omitted word link')
+        self.assertEqual(seen_cases, set(range(9)), 'Every independent continued fragment is checked')
+        self.assertEqual(actual_continued, expected_continued,
+                         'All nine continued fragments must retain exactly their earlier Arabic sources, with no extras')
 
     def test_final_juz_reviewed_meanings_reach_runtime_and_export(self):
         self.assert_meaning_cases('base-cases.json', base_only=True)
