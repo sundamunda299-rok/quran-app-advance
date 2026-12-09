@@ -1,0 +1,174 @@
+{
+  "status": "PASS",
+  "api": 35,
+  "widthsPx": [
+    360,
+    510
+  ],
+  "hindiLayouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "actualRobolectricExecution": true,
+  "physicalDeviceTestPerformed": false,
+  "humanScholarReviewPerformed": false,
+  "ayahs": 159,
+  "canonicalArabicBodyWords": 2487,
+  "openingArabicWords": 4,
+  "linkedHindiTargetsPerWidthAndLayout": 5514,
+  "localGroupMemberCards": 25,
+  "runtimeExportCardsCompared": 2487,
+  "independentFixtures": {
+    "literal": 78,
+    "reverse": 118,
+    "base": 65
+  },
+  "tests": 27,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "methods": [
+    {
+      "name": "paraElevenFreshDisplayedContinuationPaintsOnlyExactWordsBothWays",
+      "outcome": "passed",
+      "seconds": 7.473
+    },
+    {
+      "name": "juzFourteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+      "outcome": "passed",
+      "seconds": 1.474
+    },
+    {
+      "name": "juzNineFreshReviewedWordCardsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 1.235
+    },
+    {
+      "name": "juzNineFreshReviewedHindiOwnersAtBothWidths",
+      "outcome": "passed",
+      "seconds": 3.411
+    },
+    {
+      "name": "juzFourteenDisplayedContinuationsKeepMissingSourceFallback",
+      "outcome": "passed",
+      "seconds": 0.254
+    },
+    {
+      "name": "juzFourteenReviewedWordMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.929
+    },
+    {
+      "name": "juzNinePublishedCardsMatchActualAndroidRuntime",
+      "outcome": "passed",
+      "seconds": 0.067
+    },
+    {
+      "name": "juzFourteenReviewedContinuationsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 0.2
+    },
+    {
+      "name": "productionTapsForEveryJuzTenWord",
+      "outcome": "passed",
+      "seconds": 29.081
+    },
+    {
+      "name": "juzFourteenContinuationScrollKeepsNewSourceSelection",
+      "outcome": "passed",
+      "seconds": 0.366
+    },
+    {
+      "name": "juzEightToTenRereadPrimaryOwnersFollowTheirOwnWords",
+      "outcome": "passed",
+      "seconds": 1.344
+    },
+    {
+      "name": "juzNineSelectsPreciseHindiPhrases",
+      "outcome": "passed",
+      "seconds": 0.245
+    },
+    {
+      "name": "productionTapsForEveryJuzFourteenWordAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 23.181
+    },
+    {
+      "name": "juzFiveToTenRereadSuppliedWordsRemainNeutral",
+      "outcome": "passed",
+      "seconds": 0.052
+    },
+    {
+      "name": "juzEightToTenSuppliedContextAndPunctuationDoNotSelectNeighbors",
+      "outcome": "passed",
+      "seconds": 0.427
+    },
+    {
+      "name": "juzFiveToTenRereadIndependentReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 3.082
+    },
+    {
+      "name": "juzEightToTenOpeningWordsKeepTheirOwnIdentities",
+      "outcome": "passed",
+      "seconds": 0.144
+    },
+    {
+      "name": "juzFourteenReviewedLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.925
+    },
+    {
+      "name": "juzNineFreshReviewedSelectionsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.601
+    },
+    {
+      "name": "juzFiveToTenRereadLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 1.178
+    },
+    {
+      "name": "juzFiveToTenRereadWordMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.458
+    },
+    {
+      "name": "paraElevenFreshDisplayedContinuationPreservesMissingPredecessorFallback",
+      "outcome": "passed",
+      "seconds": 0.197
+    },
+    {
+      "name": "productionTapsForEveryJuzNineWord",
+      "outcome": "passed",
+      "seconds": 13.501
+    },
+    {
+      "name": "juzFourteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 1.083
+    },
+    {
+      "name": "juzEightToTenReviewedWordMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 2.83
+    },
+    {
+      "name": "juzEightToTenReviewedLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 3.195
+    },
+    {
+      "name": "juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 4.273
+    }
+  ],
+  "junitXmlSha256": "00d66daeda419c68a1d493520b088159f063c6e4e13a1220849d775710d4c2f3",
+  "inputInventory": "native-inputs.json",
+  "inputFileCount": 481,
+  "preparation": "Fresh harness copied after concurrent Para14 merge; all copied production Java and ReaderHitTest match the actual executed files.",
+  "acceptedMain": "590a42962349cf02859fca1803766ddddeaaa18c",
+  "edition": "1.3.90",
+  "concurrentMainCoverage": "All original 17 focused methods repeated; 8 Para 14 methods including exhaustive traversal and continuations, and 2 Para 11 displayed-continuation methods were added."
+}
