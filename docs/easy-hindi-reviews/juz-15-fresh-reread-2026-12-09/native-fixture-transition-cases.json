@@ -1,0 +1,1555 @@
+{
+  "schema": 1,
+  "baselineCommit": "3494c42760bf614c649965ddd54f609eb302202b",
+  "methodSuccessors": [
+    {
+      "method": "juzFifteenExactSuppliedTextKeepsSelectionAndPinState",
+      "beforeSha256": "c13f47591f6777705142b179228e2fe225d8a700dd1b6890177603cdc43684ca",
+      "afterSha256": "4bbb7cdc7e50ac6e9c9f90fbeef9998d3e258538f36094516a63dd426942ff0e",
+      "beforeAssertion": "assertEquals(\"No extra neutral words may hide missing links\", 3, neutralCount);",
+      "afterAssertion": "assertEquals(\"No extra neutral words may hide missing links\", 6, neutralCount);",
+      "reason": "Three additional independently explained supplied fragments in 17:60, 18:38 and 18:60 are neutral instead of falsely linked to adjacent Arabic words. Keep the three original neutral fixtures, add exhaustive tests of all six spans, and update only the exact current total from 3 to 6. All 280 historical bodies replay unchanged against commit 3494c427."
+    }
+  ],
+  "files": {
+    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/literal-cases.json": {
+      "sha256": "91b7474e41c71076a25ffb281a5a1bbc278c1004751f5747c53e77a2aad6cc36",
+      "caseCount": 114
+    },
+    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/reverse-cases.json": {
+      "sha256": "de39a5ff90d80ac330b8735ed4272929b5ebaece360a81437ac95d7b4280750b",
+      "caseCount": 103
+    },
+    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json": {
+      "sha256": "3b72a9a514a4869ab99411df17f7fbff64c4cae939d34ea37a3efcd649cebafa",
+      "caseCount": 213
+    }
+  },
+  "transitions": [
+    {
+      "index": 35,
+      "before": {
+        "ref": "17:64",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "अपने सवार और पैदल साथियों को",
+            "text": "अपने सवार"
+          },
+          {
+            "anchor": "सवार और पैदल साथियों को",
+            "text": "साथियों को"
+          }
+        ]
+      },
+      "after": {
+        "ref": "17:64",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "अपने घुड़सवार और पैदल साथियों को",
+            "text": "अपने घुड़सवार"
+          },
+          {
+            "anchor": "घुड़सवार और पैदल साथियों को",
+            "text": "साथियों को"
+          }
+        ]
+      },
+      "reason": "خيل identifies cavalry/horses; the more precise घुड़सवार wording preserves the separate infantry and both coordinated possessive/case shares.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/literal-cases.json"
+    },
+    {
+      "index": 36,
+      "before": {
+        "ref": "17:64",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "अपने सवार और पैदल साथियों को",
+            "text": "अपने"
+          },
+          {
+            "anchor": "और पैदल साथियों को",
+            "text": "और पैदल साथियों को"
+          }
+        ]
+      },
+      "after": {
+        "ref": "17:64",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "अपने घुड़सवार और पैदल साथियों को",
+            "text": "अपने"
+          },
+          {
+            "anchor": "और पैदल साथियों को",
+            "text": "और पैदल साथियों को"
+          }
+        ]
+      },
+      "reason": "خيل identifies cavalry/horses; the more precise घुड़सवार wording preserves the separate infantry and both coordinated possessive/case shares.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/literal-cases.json"
+    },
+    {
+      "index": 42,
+      "before": {
+        "ref": "17:80",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "दाख़िल कर",
+            "text": "दाख़िल कर"
+          }
+        ]
+      },
+      "after": {
+        "ref": "17:80",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "दाख़िल कर",
+            "text": "दाख़िल"
+          }
+        ]
+      },
+      "reason": "مُدْخَلَ is the entry noun. Only दाख़िल is shared with the imperative; कर is the imperative action expressed by أَدْخِلْنِي.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/literal-cases.json"
+    },
+    {
+      "index": 49,
+      "before": {
+        "ref": "17:84",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "उसे",
+            "text": "उसे"
+          },
+          {
+            "anchor": "जानता है जो सबसे",
+            "text": "जो"
+          }
+        ]
+      },
+      "after": {
+        "ref": "17:84",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "उसे",
+            "text": "उसे"
+          }
+        ]
+      },
+      "reason": "Split the relative بِمَنْ from the separate هُوَ pronoun. The pronoun shares उसे, while जो belongs only to the relative; no unrelated neighboring word is selected.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/literal-cases.json"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/literal-cases.json",
+      "index": 109,
+      "before": {
+        "ref": "18:56",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "और हम रसूलों",
+            "text": "और"
+          },
+          {
+            "anchor": "को सिर्फ़ खुशखबरी",
+            "text": "सिर्फ़"
+          }
+        ]
+      },
+      "after": {
+        "ref": "18:56",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "और हम रसूलों",
+            "text": "और"
+          },
+          {
+            "anchor": "को सिर्फ़ ख़ुशख़बरी",
+            "text": "सिर्फ़"
+          }
+        ]
+      },
+      "reason": "Preserve the same restriction fragment and Arabic word identity while using the reviewed Nukta spelling ख़ुशख़बरी in its unique sentence anchor."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/literal-cases.json",
+      "index": 110,
+      "before": {
+        "ref": "18:56",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "को सिर्फ़ खुशखबरी",
+            "text": "सिर्फ़"
+          }
+        ]
+      },
+      "after": {
+        "ref": "18:56",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "को सिर्फ़ ख़ुशख़बरी",
+            "text": "सिर्फ़"
+          }
+        ]
+      },
+      "reason": "Preserve the same restriction fragment and Arabic word identity while using the reviewed Nukta spelling ख़ुशख़बरी in its unique sentence anchor."
+    },
+    {
+      "index": 0,
+      "before": {
+        "ref": "17:1",
+        "word": 12,
+        "base": "जो",
+        "context": "उस मस्जिद",
+        "noteContains": "पिछले व्यक्ति या चीज़ के बारे में अगली बात जोड़ता है"
+      },
+      "after": {
+        "ref": "17:1",
+        "word": 12,
+        "base": "जो",
+        "context": "उस मस्जिद",
+        "noteContains": "यह मस्जिदे-अक़्सा की पहचान से आगे की बात जोड़ता है। उसके आसपास का संबंध अगले शब्द हौलहू में है।"
+      },
+      "reason": "Compared the night journey, mosque-relative order and blessings; pronoun sharing for इन्नहू/हुवा is explicit.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 1,
+      "before": {
+        "ref": "17:1",
+        "word": 14,
+        "base": "उसके आसपास",
+        "context": "उसके आसपास",
+        "noteContains": "सर्वनाम मस्जिदे-अक़्सा की ओर लौटता है"
+      },
+      "after": {
+        "ref": "17:1",
+        "word": 14,
+        "base": "उसके आसपास",
+        "context": "उसके आसपास",
+        "noteContains": "हौलहू में आसपास और उससे जुड़ा उसका, दोनों हैं। यहाँ उसका मस्जिदे-अक़्सा की ओर लौटता है, इसलिए हिंदी में उस मस्जिद के आसपास से पूरा संबंध व्यक्त है।"
+      },
+      "reason": "Compared the night journey, mosque-relative order and blessings; pronoun sharing for इन्नहू/हुवा is explicit.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 2,
+      "before": {
+        "ref": "17:1",
+        "word": 18,
+        "base": "बेशक वह",
+        "context": "बेशक",
+        "noteContains": "बेशक"
+      },
+      "after": {
+        "ref": "17:1",
+        "word": 18,
+        "base": "बेशक वह",
+        "context": "बेशक वह",
+        "noteContains": "इस शब्द के अंत में वह भी जुड़ा है। हिंदी का वही इस सर्वनाम और अगले अलग हुवा, दोनों को व्यक्त करता है।"
+      },
+      "reason": "Compared the night journey, mosque-relative order and blessings; pronoun sharing for इन्नहू/हुवा is explicit.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 3,
+      "before": {
+        "ref": "17:2",
+        "word": 10,
+        "base": "से",
+        "context": "सिवा",
+        "noteContains": "सिवा वाला हिंदी हिस्सा दोनों शब्दों से जुड़ता है"
+      },
+      "after": {
+        "ref": "17:2",
+        "word": 10,
+        "base": "से",
+        "context": "सिवा",
+        "noteContains": "मिन दूनी मिलकर मेरे सिवा कहते हैं। मिन संबंध जोड़ता है; मेरे वाला सर्वनाम दूनी में है।"
+      },
+      "reason": "Checked the book/guidance construction and shared मिन दूनी exclusion with possessive kept on दूनी.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 4,
+      "before": {
+        "ref": "17:2",
+        "word": 11,
+        "base": "मेरे सिवा",
+        "context": "मेरे सिवा",
+        "noteContains": "मेरे का सर्वनाम दून के साथ जुड़ा है"
+      },
+      "after": {
+        "ref": "17:2",
+        "word": 11,
+        "base": "मेरे अलावा",
+        "context": "मेरे सिवा",
+        "noteContains": "दूनी में मेरे और अलावा का भाव है। हिंदी का सिवा मिन और दूनी की साझा अभिव्यक्ति है।"
+      },
+      "reason": "Checked the book/guidance construction and shared मिन दूनी exclusion with possessive kept on दूनी.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 5,
+      "before": {
+        "ref": "17:2",
+        "word": 12,
+        "base": "सहारा या ज़िम्मा लेने वाला",
+        "context": "किसी को अपना सहारा",
+        "noteContains": "किसी को अपना सहारा"
+      },
+      "after": {
+        "ref": "17:2",
+        "word": 12,
+        "base": "सहारा या ज़िम्मा लेने वाला",
+        "context": "किसी को अपना सहारा",
+        "noteContains": "यहाँ वकील उस भरोसेमंद सहारे को कहते हैं जिस पर अपना काम छोड़ा जाए।"
+      },
+      "reason": "Checked the book/guidance construction and shared मिन दूनी exclusion with possessive kept on दूनी.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 6,
+      "before": {
+        "ref": "17:3",
+        "word": 1,
+        "base": "औलाद",
+        "context": "ऐ औलाद",
+        "noteContains": "औलाद को पुकारना"
+      },
+      "after": {
+        "ref": "17:3",
+        "word": 1,
+        "base": "औलाद",
+        "context": "ऐ औलाद",
+        "noteContains": "यह नूह के साथ सवार किए गए लोगों की औलाद को संबोधन है। उन लोगों की पहचान मन से जुड़ी है।"
+      },
+      "reason": "Read the vocative descendants and relative people separately; the two Noah mentions keep distinct identities.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 7,
+      "before": {
+        "ref": "17:3",
+        "word": 2,
+        "base": "जो",
+        "context": "उन लोगों की … जिन्हें",
+        "noteContains": "नूह के साथ सवार"
+      },
+      "after": {
+        "ref": "17:3",
+        "word": 2,
+        "base": "जो लोग",
+        "context": "उन लोगों की … जिन्हें",
+        "noteContains": "नूह के साथ सवार"
+      },
+      "reason": "Read the vocative descendants and relative people separately; the two Noah mentions keep distinct identities.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 8,
+      "before": {
+        "ref": "17:3",
+        "word": 6,
+        "base": "बेशक वह",
+        "context": "बेशक नूह",
+        "noteContains": "बेशक नूह"
+      },
+      "after": {
+        "ref": "17:3",
+        "word": 6,
+        "base": "बेशक वह",
+        "context": "बेशक नूह",
+        "noteContains": "इन्नहू का वह पिछले नूह की ओर लौटता है; हिंदी में नाम दोहराकर बात साफ़ की गई है।"
+      },
+      "reason": "Read the vocative descendants and relative people separately; the two Noah mentions keep distinct identities.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 11,
+      "before": {
+        "ref": "17:5",
+        "word": 13,
+        "base": "बीच में",
+        "context": "के बीच",
+        "noteContains": "घरों के बीच की जगह"
+      },
+      "after": {
+        "ref": "17:5",
+        "word": 13,
+        "base": "बीच में",
+        "context": "के बीच",
+        "noteContains": "खिलाल का अर्थ बीच में है। घरों का शब्द अगले अद्दियार में है; यह बस्ती का अलग नाम नहीं है।"
+      },
+      "reason": "Compared first-of-two promises, sent servants, force and searching among dwellings; this draft wording awaits concurrent-main prose reconciliation.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 12,
+      "before": {
+        "ref": "17:5",
+        "word": 14,
+        "base": "घर",
+        "context": "घरों",
+        "noteContains": "दियार घरों और बसने की जगहों"
+      },
+      "after": {
+        "ref": "17:5",
+        "word": 14,
+        "base": "घर",
+        "context": "घरों",
+        "noteContains": "अद्दियार घरों को कहते हैं; उनके बीच का संबंध खिलाल में है।"
+      },
+      "reason": "Compared first-of-two promises, sent servants, force and searching among dwellings; this draft wording awaits concurrent-main prose reconciliation.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 13,
+      "before": {
+        "ref": "17:6",
+        "word": 2,
+        "base": "हमने लौटा दिया",
+        "context": "हमने कर दिया",
+        "noteContains": "पहले विरोधियों के हाथ आई बढ़त वापस"
+      },
+      "after": {
+        "ref": "17:6",
+        "word": 2,
+        "base": "हमने लौटा दिया",
+        "context": "हमने फिर पलड़ा बदल दिया",
+        "noteContains": "रददना लौटाने की क्रिया है। यहाँ विरोधियों पर दोबारा बढ़त मिलने का भाव है।"
+      },
+      "reason": "Checked reversal of ascendancy and instrumental sharing for wealth and sons.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 16,
+      "before": {
+        "ref": "17:7",
+        "word": 12,
+        "base": "ताकि वे दुख पहुँचाएँ",
+        "context": "ताकि वे ग़म से रंग बदल दें",
+        "noteContains": "भेजने की क्रिया अलग से नहीं लिखी है"
+      },
+      "after": {
+        "ref": "17:7",
+        "word": 12,
+        "base": "ताकि वे दुख पहुँचाएँ",
+        "context": "ताकि वे ग़म से रंग बदल दें",
+        "noteContains": "यह चेहरों पर दुख और अपमान का असर आने की क्रिया है। हमने उन्हें भेजा पिछले प्रसंग से समझा गया वाक्यांश है, इस अरबी शब्द का शाब्दिक हिस्सा नहीं।"
+      },
+      "reason": "Confirmed the sending clause has no local Arabic verb; purpose verbs, faces, entry and destruction remain separately owned.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 18,
+      "before": {
+        "ref": "17:9",
+        "word": 4,
+        "base": "राह दिखाता है",
+        "context": "दिखाता है",
+        "noteContains": "राह और दिखाता है अलग जगह"
+      },
+      "after": {
+        "ref": "17:9",
+        "word": 4,
+        "base": "राह दिखाता है",
+        "context": "राह दिखाता है",
+        "noteContains": "यह सही रास्ते की ओर मार्गदर्शन की क्रिया है; केवल दिखाना इसका पूरा अर्थ नहीं है।"
+      },
+      "reason": "Checked हिया as the way pronoun, guidance action sharing राह, believer relative and glad tidings.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 20,
+      "before": {
+        "ref": "17:12",
+        "word": 5,
+        "base": "फिर हमने मिटा दिया",
+        "context": "फिर अँधेरा किया",
+        "noteContains": "मिटाने या फीका करने"
+      },
+      "after": {
+        "ref": "17:12",
+        "word": 5,
+        "base": "फिर हमने मिटा दिया",
+        "context": "फिर रात की निशानी को अँधेरा किया",
+        "noteContains": "मिटाने का भाव यहाँ रात की निशानी के प्रकाश को हटाने या अँधेरा करने से बताया गया है। रात और उसकी निशानी के अपने अलग शब्द हैं।"
+      },
+      "reason": "Checked coordinated night/day object marker, erased/darkened sign, illuminating sign, bounty/livelihood and arithmetic.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 21,
+      "before": {
+        "ref": "17:12",
+        "word": 13,
+        "base": "मेहरबानी",
+        "context": "रोज़ी",
+        "noteContains": "रोज़ी की तलाश"
+      },
+      "after": {
+        "ref": "17:12",
+        "word": 13,
+        "base": "देन या मेहरबानी",
+        "context": "रोज़ी",
+        "noteContains": "फ़ज़्ल का मूल अर्थ देन या मेहरबानी है। यहाँ रब की रोज़ी तलाश करना उसका संदर्भ है।"
+      },
+      "reason": "Checked coordinated night/day object marker, erased/darkened sign, illuminating sign, bounty/livelihood and arithmetic.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 22,
+      "before": {
+        "ref": "17:13",
+        "word": 4,
+        "base": "उसका पक्षी",
+        "context": "कर्म",
+        "noteContains": "कर्मों और उनके अंजाम"
+      },
+      "after": {
+        "ref": "17:13",
+        "word": 4,
+        "base": "उसका पक्षी",
+        "context": "उसके कर्म",
+        "noteContains": "कर्मों और उनके अंजाम"
+      },
+      "reason": "Checked figurative bird/deeds with possessive suffix, the neck binding and open record.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 23,
+      "before": {
+        "ref": "17:18",
+        "word": 2,
+        "base": "वह था",
+        "context": "है",
+        "noteContains": "सामान्य चाहत"
+      },
+      "after": {
+        "ref": "17:18",
+        "word": 2,
+        "base": "वह हो",
+        "context": "है",
+        "noteContains": "काना यहाँ शर्त में इच्छा की हालत बताता है। हिंदी में यह «चाहता है» से व्यक्त होता है; इसे केवल बीते समय का «था» न समझें।"
+      },
+      "reason": "Checked immediate-world restriction and what/whom God wills; corrected duplicate है in the word note.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 24,
+      "before": {
+        "ref": "17:18",
+        "word": 17,
+        "base": "निंदा झेलता हुआ",
+        "context": "निंदा और",
+        "noteContains": "निंदा और"
+      },
+      "after": {
+        "ref": "17:18",
+        "word": 17,
+        "base": "निंदा का पात्र",
+        "context": "निंदा के साथ",
+        "noteContains": "यहाँ इस शब्द का मतलब है: निंदा के साथ।"
+      },
+      "reason": "Checked immediate-world restriction and what/whom God wills; corrected duplicate है in the word note.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 26,
+      "before": {
+        "ref": "17:19",
+        "word": 4,
+        "base": "और कोशिश करे",
+        "context": "और करे",
+        "noteContains": "अगला सअयहा उसी कोशिश का ढंग"
+      },
+      "after": {
+        "ref": "17:19",
+        "word": 4,
+        "base": "और उसने कोशिश की",
+        "context": "और कोशिश करे",
+        "noteContains": "सआ कोशिश करने की क्रिया है। हिंदी का कोशिश इस क्रिया और आगे के सअयहा में साझा है।"
+      },
+      "reason": "Checked fitting effort, साझा कोशिश between verb and noun, belief condition and appreciated effort.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 28,
+      "before": {
+        "ref": "17:24",
+        "word": 8,
+        "base": "मेरे रब",
+        "context": "मेरे रब",
+        "noteContains": "पैदा करता, पालता और सँभालता"
+      },
+      "after": {
+        "ref": "17:24",
+        "word": 8,
+        "base": "मेरे रब",
+        "context": "मेरे रब",
+        "noteContains": "यह अपने रब को पुकारकर माँ-बाप के लिए की गई दुआ है।"
+      },
+      "reason": "Read the lowered-wing metaphor, mercy and dual-parent supplication without conflating their separate Arabic words.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 29,
+      "before": {
+        "ref": "17:26",
+        "word": 2,
+        "base": "वाला",
+        "context": "वाला",
+        "noteContains": "रिश्ते वाला"
+      },
+      "after": {
+        "ref": "17:26",
+        "word": 2,
+        "base": "वाला या रखने वाला",
+        "context": "रिश्ता रखने वाला",
+        "noteContains": "ज़ा रखने वाला बताता है और अगले अल-क़ुर्बा में रिश्तेदारी है। दोनों मिलकर रिश्तेदार कहते हैं, इसलिए हिंदी शब्द साझा है।"
+      },
+      "reason": "Retained justified kinship and traveller groups, while sharing the final recipient marker.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 33,
+      "before": {
+        "ref": "17:29",
+        "word": 8,
+        "base": "उसे खोल दो",
+        "context": "खोल दो",
+        "noteContains": "हाथ बाँधना कंजूसी"
+      },
+      "after": {
+        "ref": "17:29",
+        "word": 8,
+        "base": "उसे खोल दो",
+        "context": "उसे खोल दो",
+        "noteContains": "हाथ बाँधना कंजूसी"
+      },
+      "reason": "Separated कुल्ल totality from opening action, shared verb/noun खोल दो, and the possessive neck card.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 35,
+      "before": {
+        "ref": "17:29",
+        "word": 10,
+        "base": "फैलाना",
+        "context": "खोलना",
+        "noteContains": "पिछली क्रिया और इस नाम, दोनों"
+      },
+      "after": {
+        "ref": "17:29",
+        "word": 10,
+        "base": "खोलना या फैलाना",
+        "context": "खोलना",
+        "noteContains": "अलबस्त उसी खोलने की क्रिया का नाम है। पूरा का पूरा कुल्ल से और खोलना तबसुत्हा और अलबस्त से जुड़ता है।"
+      },
+      "reason": "Separated कुल्ल totality from opening action, shared verb/noun खोल दो, and the possessive neck card.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 39,
+      "before": {
+        "ref": "17:33",
+        "word": 2,
+        "base": "मार डालो",
+        "context": "लो",
+        "noteContains": "मतलब है: लो"
+      },
+      "after": {
+        "ref": "17:33",
+        "word": 2,
+        "base": "तुम मार डालो",
+        "context": "जान ले लो",
+        "noteContains": "यह मार डालने की क्रिया है। हिंदी में जान लेना इसी काम को कहता है; जान का नाम अन्नफ़्स से भी जुड़ा है।"
+      },
+      "reason": "Flagged ambiguous isolated तुम जान लो and accepted explicit killing base; life noun/action share जान while justice restriction remains visible.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 40,
+      "before": {
+        "ref": "17:33",
+        "word": 8,
+        "base": "जायज़ हक़ के साथ",
+        "context": "ऐसे मामले के जहाँ इंसाफ़ के मुताबिक़ इसकी इजाज़त हो",
+        "noteContains": "जायज़ अधिकार"
+      },
+      "after": {
+        "ref": "17:33",
+        "word": 8,
+        "base": "हक़ के साथ",
+        "context": "जायज़ अधिकार के मुताबिक़",
+        "noteContains": "जायज़ अधिकार"
+      },
+      "reason": "Flagged ambiguous isolated तुम जान लो and accepted explicit killing base; life noun/action share जान while justice restriction remains visible.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 43,
+      "before": {
+        "ref": "17:34",
+        "word": 6,
+        "base": "उस तरीके से जो",
+        "context": "उस तरीके से जो",
+        "noteContains": "सबसे अच्छा का अर्थ अगले अहसन"
+      },
+      "after": {
+        "ref": "17:34",
+        "word": 6,
+        "base": "उस तरीके से जो",
+        "context": "उस तरीके के जो",
+        "noteContains": "बिल्लती उस तरीके की पहचान बताता है। उसके लिए यतीम की भलाई स्पष्ट करता है, तरीके वाले सर्वनाम का अर्थ नहीं है।"
+      },
+      "reason": "Checked orphan property, maturity limit, method-relative and हिया pronoun, and promise accountability.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 47,
+      "before": {
+        "ref": "17:36",
+        "word": 9,
+        "base": "सुनने की शक्ति",
+        "context": "कान",
+        "noteContains": "यह सुनने की शक्ति"
+      },
+      "after": {
+        "ref": "17:36",
+        "word": 9,
+        "base": "सुनने की शक्ति",
+        "context": "कान",
+        "noteContains": "अस्समअ सुनने की क्षमता है; हिंदी में कान कहकर इसी क्षमता का संकेत है।"
+      },
+      "reason": "Compared knowledge restriction, hearing/sight faculties rendered by organs, heart and accountability.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 48,
+      "before": {
+        "ref": "17:36",
+        "word": 10,
+        "base": "और देखने की शक्ति",
+        "context": "आँख",
+        "noteContains": "यह देखने की शक्ति"
+      },
+      "after": {
+        "ref": "17:36",
+        "word": 10,
+        "base": "और देखने की शक्ति",
+        "context": "आँख",
+        "noteContains": "अलबसर देखने की क्षमता है; हिंदी में आँख इसका सरल रूप है।"
+      },
+      "reason": "Compared knowledge restriction, hearing/sight faculties rendered by organs, heart and accountability.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 49,
+      "before": {
+        "ref": "17:36",
+        "word": 15,
+        "base": "उसके बारे में",
+        "context": "बारे में",
+        "noteContains": "बारे में"
+      },
+      "after": {
+        "ref": "17:36",
+        "word": 15,
+        "base": "उसके बारे में",
+        "context": "के बारे में",
+        "noteContains": "उसके का संबंध हर एक सुनने, देखने और दिल की क्षमता से है, किसी और वस्तु से नहीं।"
+      },
+      "reason": "Compared knowledge restriction, hearing/sight faculties rendered by organs, heart and accountability.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 55,
+      "before": {
+        "ref": "17:41",
+        "word": 7,
+        "base": "और नहीं",
+        "context": "लेकिन … ही",
+        "noteContains": "यह शब्द नकार बताता है"
+      },
+      "after": {
+        "ref": "17:41",
+        "word": 7,
+        "base": "और नहीं",
+        "context": "लेकिन केवल",
+        "noteContains": "मा और इल्ला मिलकर केवल का अर्थ देते हैं। पहले की बात से फर्क के कारण हिंदी में लेकिन है; मा का मूल अर्थ नहीं बना रहता है।"
+      },
+      "reason": "Checked varied exposition, remembering/learning and negative-except restriction increasing aversion.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 57,
+      "before": {
+        "ref": "17:44",
+        "word": 8,
+        "base": "और नहीं",
+        "context": "ऐसी नहीं",
+        "noteContains": "आगे इल्ला से जुड़कर"
+      },
+      "after": {
+        "ref": "17:44",
+        "word": 8,
+        "base": "और नहीं",
+        "context": "ऐसी नहीं",
+        "noteContains": "यहाँ इन नकार है; इसे इसी रूप वाले अगर या बेशक के अर्थ में न पढ़ें।"
+      },
+      "reason": "Distinguished negative इन from conditional/emphatic homographs; universal creation praise and forbearance.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 58,
+      "before": {
+        "ref": "17:46",
+        "word": 5,
+        "base": "कि",
+        "context": "ताकि … न",
+        "noteContains": "दिलों के परदे समझने से रोकते"
+      },
+      "after": {
+        "ref": "17:46",
+        "word": 5,
+        "base": "कि",
+        "context": "ताकि न",
+        "noteContains": "परदे रखने के साथ अर्थ है कि वे समझ न पाएँ। हिंदी का न इस रोक के संदर्भ से आता है; अन अकेले नकार का शब्द नहीं है।"
+      },
+      "reason": "Read prevention construction and contextually supplied negative, exclusive Lord mention and retained turn-back idiom.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 59,
+      "before": {
+        "ref": "17:46",
+        "word": 15,
+        "base": "केवल उसी का",
+        "context": "सिर्फ़",
+        "noteContains": "सिर्फ़"
+      },
+      "after": {
+        "ref": "17:46",
+        "word": 15,
+        "base": "केवल वही",
+        "context": "सिर्फ़ अपने रब",
+        "noteContains": "वह्दहू का अकेला या केवल होने का भाव रब के लिए है; किसी और का ज़िक्र साथ न होने की बात है।"
+      },
+      "reason": "Read prevention construction and contextually supplied negative, exclusive Lord mention and retained turn-back idiom.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 61,
+      "before": {
+        "ref": "17:48",
+        "word": 8,
+        "base": "वे कर सकते हैं",
+        "context": "पा सकते",
+        "noteContains": "किसी काम की क्षमता"
+      },
+      "after": {
+        "ref": "17:48",
+        "word": 8,
+        "base": "वे कर सकते हैं",
+        "context": "वे राह पा सकते",
+        "noteContains": "इस क्रिया में सकने की क्षमता है। राह का नाम सबीलन है; पाना प्रसंग में साफ़ किया गया है।"
+      },
+      "reason": "Checked fabricated comparisons, straying and the inability verb distinct from path.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 62,
+      "before": {
+        "ref": "17:49",
+        "word": 2,
+        "base": "क्या जब",
+        "context": "जब",
+        "noteContains": "मतलब है: जब"
+      },
+      "after": {
+        "ref": "17:49",
+        "word": 2,
+        "base": "क्या जब",
+        "context": "जब",
+        "noteContains": "पहले शब्द में भी सवाल का भाव है। हिंदी में दोनों सवाल एक क्या में साझा होकर आए हैं।"
+      },
+      "reason": "Checked paired questions and joint क्या/सचमुच emphasis, remains/bones and renewed creation.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 63,
+      "before": {
+        "ref": "17:49",
+        "word": 7,
+        "base": "ज़रूर उठाए जाएँगे",
+        "context": "उठाया जाएगा",
+        "noteContains": "उठाया जाएगा"
+      },
+      "after": {
+        "ref": "17:49",
+        "word": 7,
+        "base": "ज़रूर उठाए जाने वाले",
+        "context": "ज़रूर उठाया जाएगा",
+        "noteContains": "लाम ज़ोर देता है। हिंदी का सचमुच इस ज़ोर और अइन्ना के ज़ोर को साथ व्यक्त करता है।"
+      },
+      "reason": "Checked paired questions and joint क्या/सचमुच emphasis, remains/bones and renewed creation.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 65,
+      "before": {
+        "ref": "17:51",
+        "word": 19,
+        "base": "कब",
+        "context": "कब होगा",
+        "noteContains": "कब होगा"
+      },
+      "after": {
+        "ref": "17:51",
+        "word": 19,
+        "base": "कब",
+        "context": "कब होगा",
+        "noteContains": "मता समय पूछता है। होगा हिंदी में दोबारा उठाए जाने की घटना को पूरा करता है।"
+      },
+      "reason": "Checked continued बन जाओ source, recreated bodies, first occurrence and possibility clause particles.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 66,
+      "before": {
+        "ref": "17:52",
+        "word": 6,
+        "base": "नहीं",
+        "context": "कि बस … ही",
+        "noteContains": "यह शब्द नकार बताता है"
+      },
+      "after": {
+        "ref": "17:52",
+        "word": 6,
+        "base": "नहीं",
+        "context": "बस ... ही",
+        "noteContains": "यहाँ इन नकार है। इल्ला के साथ मिलकर थोड़ा ही समय ठहरने की बात कहता है; कि वाक्य जोड़ने की हिंदी रचना है।"
+      },
+      "reason": "Read summons, responsive praise and restricted short duration; negative इन remains a negative base.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 67,
+      "before": {
+        "ref": "17:52",
+        "word": 7,
+        "base": "तुम ठहरे थे",
+        "context": "ठहरे थे",
+        "noteContains": "ठहरे थे"
+      },
+      "after": {
+        "ref": "17:52",
+        "word": 7,
+        "base": "तुम ठहरे",
+        "context": "ठहरे थे",
+        "noteContains": "यह सुनने वालों के पहले ठहरने की बात है; तुम का भाव अरबी क्रिया में मौजूद है।"
+      },
+      "reason": "Read summons, responsive praise and restricted short duration; negative इन remains a negative base.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 71,
+      "before": {
+        "ref": "17:55",
+        "word": 10,
+        "base": "नबियों",
+        "context": "नबियों",
+        "noteContains": "नबियों"
+      },
+      "after": {
+        "ref": "17:55",
+        "word": 10,
+        "base": "नबी",
+        "context": "नबियों",
+        "noteContains": "नबियों"
+      },
+      "reason": "Read differentiated prophetic status and giving Zabur; incoming partitive ownership will supersede draft noun treatment.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 72,
+      "before": {
+        "ref": "17:55",
+        "word": 13,
+        "base": "और हमने दी",
+        "context": "और दी",
+        "noteContains": "और दी"
+      },
+      "after": {
+        "ref": "17:55",
+        "word": 13,
+        "base": "और हमने दी",
+        "context": "और हमने दी",
+        "noteContains": "यहाँ इस शब्द का मतलब है: और हमने दी।"
+      },
+      "reason": "Read differentiated prophetic status and giving Zabur; incoming partitive ownership will supersede draft noun treatment.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 75,
+      "before": {
+        "ref": "17:58",
+        "word": 1,
+        "base": "और नहीं",
+        "context": "और … हर",
+        "noteContains": "यह शब्द नकार बताता है"
+      },
+      "after": {
+        "ref": "17:58",
+        "word": 1,
+        "base": "और नहीं",
+        "context": "और … हर",
+        "noteContains": "यहाँ إِن नकार बताता है। आगे إِلَّا के साथ पूरी बात यह है कि कोई बस्ती इस नियम से बाहर नहीं; हिंदी में हर बस्ती कहा गया है।"
+      },
+      "reason": "Keep the negative-and-exception construction explicitly explained; MIN, negative and exception jointly express the universal Hindi हर. The base retains incoming और नहीं.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 76,
+      "before": {
+        "ref": "17:59",
+        "word": 17,
+        "base": "और नहीं",
+        "context": "और … सिर्फ़",
+        "noteContains": "यह शब्द नकार बताता है"
+      },
+      "after": {
+        "ref": "17:59",
+        "word": 17,
+        "base": "और नहीं",
+        "context": "और … सिर्फ़",
+        "noteContains": "وَمَا का मतलब और नहीं है। إِلَّا के साथ पूरी बात सिर्फ़ डराने के लिए भेजना है।"
+      },
+      "reason": "The word is a negative and not an affirmative limit by itself; the exception completes the restriction to warning.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 77,
+      "before": {
+        "ref": "17:60",
+        "word": 21,
+        "base": "तो नहीं",
+        "context": "मगर … ही",
+        "noteContains": "यह शब्द नकार बताता है"
+      },
+      "after": {
+        "ref": "17:60",
+        "word": 21,
+        "base": "फिर नहीं",
+        "context": "मगर … ही",
+        "noteContains": "فَمَا में नकार है। आगे إِلَّا के साथ इसका पूरा भाव है कि डराने से उनकी बग़ावत ही बढ़ती है।"
+      },
+      "reason": "The prefixed negative joins the fear/defiance contrast, and the exception explains why Hindi uses मगर … ही.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 78,
+      "before": {
+        "ref": "17:66",
+        "word": 8,
+        "base": "ताकि तुम तलाश करो",
+        "context": "ताकि तुम तलाश करो",
+        "noteContains": "ताकि तुम तलाश करो"
+      },
+      "after": {
+        "ref": "17:66",
+        "word": 8,
+        "base": "ताकि तुम तलाश करो",
+        "context": "ताकि तुम तलाश करो",
+        "noteContains": "यह तलाश करने की क्रिया और उसका उद्देश्य बताता है। तलाश की जाने वाली रोज़ी रब की मेहरबानी का संदर्भ है।"
+      },
+      "reason": "Seeking is the purpose verb; livelihood belongs to bounty, so each isolated card and explanation distinguish the action from its object.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 79,
+      "before": {
+        "ref": "17:66",
+        "word": 10,
+        "base": "उसकी मेहरबानी",
+        "context": "उसकी मेहरबानी से मिलने वाली रोज़ी",
+        "noteContains": "रोज़ी उसी देन को स्पष्ट करती है"
+      },
+      "after": {
+        "ref": "17:66",
+        "word": 10,
+        "base": "उसकी मेहरबानी",
+        "context": "उसकी मेहरबानी से मिलने वाली रोज़ी",
+        "noteContains": "फ़ज़्ल का अर्थ मेहरबानी या देन है। समुद्र में सफ़र के इस प्रसंग में रोज़ी उसी देन को खोलकर बताती है।"
+      },
+      "reason": "Seeking is the purpose verb; livelihood belongs to bounty, so each isolated card and explanation distinguish the action from its object.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 80,
+      "before": {
+        "ref": "17:73",
+        "word": 1,
+        "base": "और यक़ीनन",
+        "context": "और",
+        "noteContains": "बात पर ज़ोर देने वाला शब्द"
+      },
+      "after": {
+        "ref": "17:73",
+        "word": 1,
+        "base": "और बेशक",
+        "context": "और सचमुच",
+        "noteContains": "यहाँ إِن बात पर ज़ोर देता है; यह नकार या अगर वाली शर्त नहीं है।"
+      },
+      "reason": "IN here is emphatic, not a condition or negation; the complete contextual card restores सचमुच.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 81,
+      "before": {
+        "ref": "17:76",
+        "word": 1,
+        "base": "और यक़ीनन",
+        "context": "और",
+        "noteContains": "इसका अर्थ “अगर” या “नहीं” नहीं है"
+      },
+      "after": {
+        "ref": "17:76",
+        "word": 1,
+        "base": "और बेशक",
+        "context": "और सचमुच",
+        "noteContains": "यहाँ إِن बात पर ज़ोर देता है; यह नकार या अगर वाली शर्त नहीं है।"
+      },
+      "reason": "IN here is emphatic, not a condition or negation; the complete contextual card restores सचमुच.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 86,
+      "before": {
+        "ref": "17:80",
+        "word": 6,
+        "base": "और मुझे बाहर निकाल",
+        "context": "और बाहर निकाल",
+        "noteContains": "मुझे का सर्वनाम भी है"
+      },
+      "after": {
+        "ref": "17:80",
+        "word": 6,
+        "base": "और मुझे बाहर निकाल",
+        "context": "और मुझे बाहर निकाल",
+        "noteContains": "मुझे का सर्वनाम भी है"
+      },
+      "reason": "The second imperative includes its attached first-person object; मुझे is shared forward with the first imperative.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 90,
+      "before": {
+        "ref": "17:85",
+        "word": 9,
+        "base": "और नहीं",
+        "context": "और … ही",
+        "noteContains": "यह शब्द नकार बताता है"
+      },
+      "after": {
+        "ref": "17:85",
+        "word": 9,
+        "base": "और नहीं",
+        "context": "और … ही",
+        "noteContains": "وَمَا में नकार है। إِلَّا के साथ इसका पूरा अर्थ है कि थोड़ा ज्ञान ही दिया गया है।"
+      },
+      "reason": "The negative plus exception jointly express only a little knowledge; the word-specific note preserves the negative base.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 95,
+      "before": {
+        "ref": "17:94",
+        "word": 1,
+        "base": "और नहीं",
+        "context": "और … सिर्फ़",
+        "noteContains": "यह शब्द नकार बताता है"
+      },
+      "after": {
+        "ref": "17:94",
+        "word": 1,
+        "base": "और नहीं",
+        "context": "और … सिर्फ़",
+        "noteContains": "وَمَا में नकार है। إِلَّا के साथ हिंदी में सिर्फ़ इस बात ने रोका का पूरा भाव बनता है।"
+      },
+      "reason": "The negative plus exception jointly restrict the stated obstruction; the specific word note explains the compound sense.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 103,
+      "before": {
+        "ref": "17:105",
+        "word": 5,
+        "base": "और नहीं",
+        "context": "और … सिर्फ़",
+        "noteContains": "यह शब्द नकार बताता है"
+      },
+      "after": {
+        "ref": "17:105",
+        "word": 5,
+        "base": "और नहीं",
+        "context": "और … सिर्फ़",
+        "noteContains": "नकार और إِلَّا साथ मिलकर बताते हैं कि रसूल को खुशखबरी और चेतावनी देने के लिए भेजा गया है।"
+      },
+      "reason": "The negative plus exception restrict the messenger’s role to glad tidings and warning; retain the negative base and explicit relation.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 107,
+      "before": {
+        "ref": "18:2",
+        "word": 4,
+        "base": "सख़्त",
+        "context": "सख़्त",
+        "noteContains": "मतलब है: सख़्त"
+      },
+      "after": {
+        "ref": "18:2",
+        "word": 4,
+        "base": "सख़्त",
+        "context": "सख़्त",
+        "noteContains": "यह सज़ा की सख़्ती बताता है; आने की बात इस विशेषण का अलग अर्थ नहीं है।"
+      },
+      "reason": "Keep the same severe adjective meaning; replace generic card note with explicit distinction between severity and the separate origin/coming relation.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 108,
+      "before": {
+        "ref": "18:2",
+        "word": 5,
+        "base": "से या में से",
+        "context": "से आने वाली",
+        "noteContains": "यह शदीद यानी सख़्त का अर्थ नहीं है"
+      },
+      "after": {
+        "ref": "18:2",
+        "word": 5,
+        "base": "से",
+        "context": "से आने वाली",
+        "noteContains": "यह शदीद यानी सख़्त का अर्थ नहीं है"
+      },
+      "reason": "Use the exact source-direction sense से for MIN in this punishment-origin construction; the broader general alternative में से is not used here.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 111,
+      "before": {
+        "ref": "18:6",
+        "word": 10,
+        "base": "पैगाम",
+        "context": "पैगाम",
+        "noteContains": "यहाँ इस शब्द का मतलब है: पैगाम।"
+      },
+      "after": {
+        "ref": "18:6",
+        "word": 10,
+        "base": "पैगाम",
+        "context": "पैगाम",
+        "noteContains": "यहाँ हदीस का अर्थ यह पैगाम, यानी क़ुरआन है।"
+      },
+      "reason": "Keep message base/context; replace generic note with the contextually identified Quran-message sense of HADITH.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 132,
+      "before": {
+        "ref": "18:23",
+        "word": 2,
+        "base": "तुम कहो",
+        "context": "कहो",
+        "noteContains": "आख़िर का नून बात पर ज़ोर देता है। ला के साथ यह हरगिज़ न कहो का भाव देता है।"
+      },
+      "after": {
+        "ref": "18:23",
+        "word": 2,
+        "base": "तुम कहो",
+        "context": "हरगिज़ … कहो",
+        "noteContains": "आख़िर का नून बात पर ज़ोर देता है। ला के साथ यह हरगिज़ न कहो का भाव देता है।"
+      },
+      "reason": "Include the emphatic nun already represented by the inherited shared हरगिज़ span; the negative remains on LA.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 144,
+      "before": {
+        "ref": "18:28",
+        "word": 26,
+        "base": "और वह पीछे चला",
+        "context": "और पीछे चला",
+        "noteContains": "अपनी चाहत के पीछे चलने"
+      },
+      "after": {
+        "ref": "18:28",
+        "word": 26,
+        "base": "और वह पीछे चला",
+        "context": "और ... के पीछे चला",
+        "noteContains": "अपनी चाहत के पीछे चलना उस व्यक्ति का काम है; हिंदी का «जो» पहले मन शब्द से दोबारा जुड़ता है।"
+      },
+      "reason": "Keep incoming follow-verb base; remove relative जो from verb ownership and explain its true MAN resumption, retaining separate और/के पीछे चला selections.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 149,
+      "before": {
+        "ref": "18:31",
+        "word": 2,
+        "base": "उनके लिए",
+        "context": "के लिए",
+        "noteContains": "मतलब है: के लिए"
+      },
+      "after": {
+        "ref": "18:31",
+        "word": 2,
+        "base": "उनके लिए",
+        "context": "उनके लिए",
+        "noteContains": "लहुम में उनके लिए का पूरा संबंध है। हिंदी में उन्हीं लोगों को पहले «ऐसे लोगों» कहा गया है, जो इस शब्द से भी जुड़ा है।"
+      },
+      "reason": "Complete LAHUM with its pronoun: उनके लिए, supported by shared ऐसे लोगों; do not teach only the case particle.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 151,
+      "before": {
+        "ref": "18:32",
+        "word": 10,
+        "base": "और हमने दोनों को घेर दिया",
+        "context": "चारों ओर … लगाए",
+        "noteContains": "यहाँ खजूर के पेड़ अंगूर के दोनों बाग़ों के चारों ओर लगाए गए थे।"
+      },
+      "after": {
+        "ref": "18:32",
+        "word": 10,
+        "base": "और हमने दोनों को घेर दिया",
+        "context": "हमने चारों ओर … लगाए",
+        "noteContains": "यहाँ खजूर के पेड़ अंगूर के दोनों बाग़ों के चारों ओर लगाए गए थे।"
+      },
+      "reason": "Include the actual first-person plural subject of HAFafNA in the context now that written हमने is shared across the three finite verbs. Preserve incoming dual base and accepted garden note.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 156,
+      "before": {
+        "ref": "18:36",
+        "word": 5,
+        "base": "और अगर",
+        "context": "अगर",
+        "noteContains": "यहाँ इस शब्द का मतलब है: अगर।"
+      },
+      "after": {
+        "ref": "18:36",
+        "word": 5,
+        "base": "और अगर",
+        "context": "अगर ... भी",
+        "noteContains": "यह घमंड से कही गई शर्त है: अगर लौटाया भी गया। «भी» शर्त के इस भाव से जुड़ा है।"
+      },
+      "reason": "Attach concessive भी to the hypothetical condition, not to the returned-passive verb; preserve incoming conjunction base.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 157,
+      "before": {
+        "ref": "18:37",
+        "word": 15,
+        "base": "तुम्हें पूरा बना दिया",
+        "context": "पूरा … बना दिया",
+        "noteContains": "आख़िर का सर्वनाम तुम्हें"
+      },
+      "after": {
+        "ref": "18:37",
+        "word": 15,
+        "base": "तुम्हें पूरा बना दिया",
+        "context": "तुम्हें पूरा ... बना दिया",
+        "noteContains": "इस क्रिया में भी तुम्हें का सर्वनाम है। हिंदी में एक लिखा हुआ «तुम्हें» बनाने और पूरा रूप देने, दोनों से जुड़ता है।"
+      },
+      "reason": "Restore the attached second-person object in SAWWAKA and share the one Hindi तुम्हें with both creating/shaping verbs; preserve incoming complete-shaping base.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 158,
+      "before": {
+        "ref": "18:38",
+        "word": 1,
+        "base": "मगर मैं",
+        "context": "मगर मैं तो कहता हूँ",
+        "noteContains": "लाकिन्ना यहाँ मगर मैं का भाव देता है। हिंदी में मैं तो कहता हूँ बोलने वाले की अपनी बात पर ज़ोर देने का सहज ढंग है; यहाँ अलग कहने की क्रिया नहीं लिखी है।"
+      },
+      "after": {
+        "ref": "18:38",
+        "word": 1,
+        "base": "मगर मैं",
+        "context": "मगर मैं तो",
+        "noteContains": "लाकिन्ना में मगर और मैं जुड़े हैं। «कहता हूँ» हिंदी में बोलने का ढंग स्पष्ट करता है; उसके लिए यहाँ अलग अरबी शब्द नहीं है।"
+      },
+      "reason": "Lakin-na conveys मगर मैं; supplied कहता हूँ is neutral and explicitly explained, not a literal say-verb within this word.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 173,
+      "before": {
+        "ref": "18:48",
+        "word": 5,
+        "base": "बेशक या हो चुका है",
+        "context": "सचमुच",
+        "noteContains": "कहने की क्रिया अलग से नहीं है"
+      },
+      "after": {
+        "ref": "18:48",
+        "word": 5,
+        "base": "यक़ीनन / ज़रूर",
+        "context": "सचमुच",
+        "noteContains": "ल-क़द यहाँ कही जाने वाली बात पर ज़ोर देता है। «उनसे कहा जाएगा» बोलने का संदर्भ साफ़ करने के लिए है; उसके लिए यहाँ अलग अरबी शब्द नहीं है।"
+      },
+      "reason": "LA-QAD supplies certainty emphasis here. It does not supply the neutral quotation-introduction verb. Use a clear emphatic base and visible explanation while keeping सचमुच.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 182,
+      "before": {
+        "ref": "18:50",
+        "word": 26,
+        "base": "बदले में लिया गया सहारा",
+        "context": "अल्लाह की जगह सहारा चुन लिया",
+        "noteContains": "अल्लाह की जगह इब्लीस और उसकी औलाद"
+      },
+      "after": {
+        "ref": "18:50",
+        "word": 26,
+        "base": "बदले में लिया गया सहारा",
+        "context": "अल्लाह की जगह यह सहारा है",
+        "noteContains": "अल्लाह की जगह इब्लीस और उसकी औलाद"
+      },
+      "reason": "BADALAN is the replacement noun. Hindi now expresses replacement/support rather than attributing an invented finite chose verb to the noun; incoming base and explanation preserved.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 199,
+      "before": {
+        "ref": "18:60",
+        "word": 1,
+        "base": "और जब",
+        "context": "याद करो, जब",
+        "noteContains": "इज़ बीती हुई घटना की ओर ध्यान दिलाता है। इसलिए हिंदी में याद करो, जब कहा गया है।"
+      },
+      "after": {
+        "ref": "18:60",
+        "word": 1,
+        "base": "और जब",
+        "context": "जब",
+        "noteContains": "यह समय का प्रसंग खोलता है। «याद करो» उस प्रसंग को सुनने की हिंदी भूमिका है; उसका अलग अरबी शब्द यहाँ नहीं है।"
+      },
+      "reason": "WA-IDH supplies temporal and conjunction relation. The conventional reminder याद करो is neutral, with explicit visible note.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 203,
+      "before": {
+        "ref": "18:65",
+        "word": 9,
+        "base": "और हमने उसे सिखाया",
+        "context": "और सिखाया था",
+        "noteContains": "इस शब्द में हमने और उसे दोनों का अर्थ जुड़ा है। यहाँ अल्लाह के उस बंदे को ज्ञान सिखाने की बात है।"
+      },
+      "after": {
+        "ref": "18:65",
+        "word": 9,
+        "base": "और हमने उसे सिखाया",
+        "context": "और हमने उसे सिखाया था",
+        "noteContains": "इस शब्द में हमने और उसे दोनों का अर्थ जुड़ा है। यहाँ अल्लाह के उस बंदे को ज्ञान सिखाने की बात है।"
+      },
+      "reason": "AL-LAM-NA-HU contains both subject and object; context includes हमने उसे, with shared written subject/object across the giving/teaching verbs. Incoming base and note remain.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 210,
+      "before": {
+        "ref": "18:74",
+        "word": 8,
+        "base": "क्या आपने मार डाला",
+        "context": "क्या आपने … ले ली",
+        "noteContains": "जान लेने की क्रिया पर सवाल"
+      },
+      "after": {
+        "ref": "18:74",
+        "word": 8,
+        "base": "क्या आपने मार डाला",
+        "context": "क्या आपने जान ले ली",
+        "noteContains": "यह मार डालने की क्रिया पर सवाल है। हिंदी में जान लेना इसी काम को कहता है; जान का नाम नफ़्स से भी जुड़ा है।"
+      },
+      "reason": "QATALTA expresses killing. Shared जान completes Hindi idiom जान ले ली without removing primary NAFS ownership of the life noun; retained question and second-person actor.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/note-cases.json"
+    },
+    {
+      "index": 32,
+      "before": {
+        "ref": "17:64",
+        "word": 8,
+        "anchor": "अपने सवार और पैदल",
+        "text": "अपने"
+      },
+      "after": {
+        "ref": "17:64",
+        "word": 8,
+        "anchor": "अपने घुड़सवार और पैदल",
+        "text": "अपने"
+      },
+      "reason": "Keep the same primary possessive target while using the more exact cavalry wording.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/reverse-cases.json"
+    },
+    {
+      "index": 43,
+      "before": {
+        "ref": "17:84",
+        "word": 8,
+        "anchor": "जानता है जो सबसे",
+        "text": "जो",
+        "expectedWords": [
+          8,
+          9
+        ]
+      },
+      "after": {
+        "ref": "17:84",
+        "word": 8,
+        "anchor": "जानता है जो सबसे",
+        "text": "जो"
+      },
+      "reason": "The relative जो selects بِمَنْ alone after the explicit pronoun group split; هُوَ retains shared उसे but cannot be selected by जो.",
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/reverse-cases.json"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/reverse-cases.json",
+      "index": 100,
+      "before": {
+        "ref": "18:56",
+        "word": 4,
+        "anchor": "को सिर्फ़ खुशखबरी",
+        "text": "सिर्फ़"
+      },
+      "after": {
+        "ref": "18:56",
+        "word": 4,
+        "anchor": "को सिर्फ़ ख़ुशख़बरी",
+        "text": "सिर्फ़"
+      },
+      "reason": "Preserve the same restriction fragment and Arabic word identity while using the reviewed Nukta spelling ख़ुशख़बरी in its unique sentence anchor."
+    }
+  ]
+}

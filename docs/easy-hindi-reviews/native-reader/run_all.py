@@ -81,6 +81,9 @@ def input_hashes(repo, work):
         Path('docs/easy-hindi-reviews/native-reader/run_all.py'),
         Path('source-vault/tanzil/quran-uthmani.txt'),
         Path('source-vault/tanzil/quran-data.js'),
+        # Para 15 additionally reads Al-Isra; Al-Kahf is already recorded below.
+        Path('data/easy-hindi/017.json'),
+        Path('source-vault/easy-hindi/surah-017.json'),
         # Para 16's Android-loaded card parity reads all three source/export pairs.
         Path('data/easy-hindi/018.json'),
         Path('source-vault/easy-hindi/surah-018.json'),
