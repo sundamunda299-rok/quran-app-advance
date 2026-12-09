@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "acceptedMain": "0e6b6c88084d6959e15a15cc624acd9dc6bd3a21",
+  "acceptedTree": "744d9abfb0fb7292a91b5abc8d2286b92e3cd2c6",
+  "acceptedFiles": 3553,
+  "originalReadingAndNegativeControlBaseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "edition": "1.3.89",
+  "immediateAcceptedReview": "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09",
+  "inheritedGateRoutes": 22,
+  "inheritedDirectReviewRoutes": 3,
+  "retainedLiveSemanticCommands": [
+    "python3 tools/test_easy_hindi_validation.py JuzTenDeepReviewGate",
+    "python3 docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py"
+  ],
+  "preservedIncomingFlags": [
+    "--verify-current-only",
+    "--accepted-baseline",
+    "--accepted-script",
+    "all --main13-* flags",
+    "--combined-current-only",
+    "--accepted-lineage",
+    "all --lineage-* flags",
+    "--para10-baseline-snapshot",
+    "--accepted-para15-test",
+    "--accepted-check",
+    "--snapshot",
+    "--previous-script",
+    "--accepted-current-snapshot",
+    "all earlier replay flags"
+  ],
+  "privateOuterFlags": [
+    "--para14-baseline-snapshot",
+    "--para11-test"
+  ],
+  "acceptedNativeMethods": 291,
+  "preIntegrationPara14NativeMethods": 293,
+  "incomingAdditionalNativeMethods": 6,
+  "currentNativeMethods": 299,
+  "preciseRetainedNativeSuccessors": 14,
+  "successorAdaptation": "Only the completeFreshGestures before/after fragment now retains accepted paraTen and paraEleven membership; the other thirteen replacements remain unchanged.",
+  "requiredIntegrationTests": 59,
+  "dataPreservationReceipt": "main11-integration-data.json",
+  "scopeVerificationReceipt": "verification-main11-integration.json",
+  "historicalReviewPreservation": {
+    "preIntegrationCommit": "786cd28ca9c44d39af1ec07232c86d92e863a1d4",
+    "remoteCommit": "b0d933c32cef0f9d905ab04b8fa99413d95b0689",
+    "tree": "5c8b7b8de1cae1d6a38a5a000b6515c0a6aa364b",
+    "updatedExistingFiles": [
+      "README.md",
+      "integration.py",
+      "test_integration.py",
+      "verify.py",
+      "fixture-successors.json",
+      "publication.json"
+    ],
+    "earlierSemanticNativeIntegrationAndHostedReceipts": "UNCHANGED, including their historical before-merge completion requirements"
+  },
+  "currentExecutionOrder": {
+    "localGatesBeforeMerge": [
+      "semantic and focused native checks",
+      "59 sealed integration controls",
+      "current-publication guard",
+      "complete authenticated replay and direct accepted controls"
+    ],
+    "hostedCheckoutBeforeMerge": "All four hosted jobs must confirm the exact frozen published tree. Server branch protection remains authoritative.",
+    "taskCompletion": "Continue until all four hosted jobs, including all299 native methods, pass on the frozen published/merge tree.",
+    "gateWeakening": false
+  },
+  "remainingPublicationRequirement": "Complete every local gate, verify exact-tree hosted checkout before the authorized merge, and continue until full hosted299 and all four jobs pass before task completion; never bypass server branch protection."
+}

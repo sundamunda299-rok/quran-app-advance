@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "baseline": "0f71b7f554913a80c2bad45e7d4c341e3f794fe4",
-  "basis": "Exact reviewed successors of embedded Para 14 native assertions against accepted Para 10/12/13 main 0f71b7f5. The fourteen successors retain their reviewed meaning; the completeFreshGestures fragment now preserves the newly accepted paraTen membership while adding paraFourteen. The other thirteen predecessor fragments remain unchanged. Historical external fixtures, incoming native helpers and methods, and every other accepted test body remain preserved.",
+  "baseline": "0e6b6c88084d6959e15a15cc624acd9dc6bd3a21",
+  "basis": "Exact reviewed successors of embedded Para 14 native assertions against accepted Para 10/11/12/13 main 0e6b6c88. The fourteen successors retain their reviewed meaning; the completeFreshGestures fragment preserves accepted paraTen and paraEleven membership while adding paraFourteen. The other thirteen replacements remain unchanged. Historical external fixtures, incoming native helpers and methods, and every other accepted test body remain preserved.",
   "replacements": [
     {
       "kind": "helper",
@@ -15,8 +15,8 @@
     {
       "kind": "helper",
       "name": "verifyHindiTouches",
-      "before": "        boolean completeFreshGestures = paraTen || paraFifteen || paraSixteen || paraSeventeen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyThree || paraTwentyFour || paraTwentySix || paraTwentySeven || paraTwentyEight || paraTwentyNine;",
-      "after": "        boolean completeFreshGestures = paraTen || paraFourteen || paraFifteen || paraSixteen || paraSeventeen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyThree || paraTwentyFour || paraTwentySix || paraTwentySeven || paraTwentyEight || paraTwentyNine;",
+      "before": "        boolean completeFreshGestures = paraTen || paraEleven || paraFifteen || paraSixteen || paraSeventeen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyThree || paraTwentyFour || paraTwentySix || paraTwentySeven || paraTwentyEight || paraTwentyNine;",
+      "after": "        boolean completeFreshGestures = paraTen || paraEleven || paraFourteen || paraFifteen || paraSixteen || paraSeventeen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyThree || paraTwentyFour || paraTwentySix || paraTwentySeven || paraTwentyEight || paraTwentyNine;",
       "reason": "Strengthen every Para 14 Hindi target to fresh callbacks and tap/hold checks without removing any prior range.",
       "ref": null,
       "word": null

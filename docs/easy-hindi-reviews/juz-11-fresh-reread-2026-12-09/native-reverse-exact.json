@@ -1,0 +1,90 @@
+{
+  "scope": "Fresh Para 11 reverse fixtures after adding exact Arabic underline/details-group assertions and distinct expanded seeds",
+  "api": 35,
+  "renderer": "Robolectric 4.16.1 native",
+  "widths": [
+    360,
+    510
+  ],
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 14.582,
+  "testMethods": [
+    "paraElevenFreshReverseTargetsAtBothWidthsAndLayouts"
+  ],
+  "independentCases": 75,
+  "tapHoldChecksPerWidth": 456,
+  "tapHoldChecksTotal": 912,
+  "exactPhraseExceptions": {
+    "10:37": [
+      13,
+      14
+    ],
+    "11:3": [
+      8,
+      9
+    ]
+  },
+  "allOtherFreshTargets": "single Arabic word",
+  "expandedSeed": "outside the entire expected Arabic target",
+  "supersedesForThisMethod": "para11-native-focused-receipt.json",
+  "reports": {
+    "junit": "/workspace/scratch/2d832323c6a1/para11-native-reverse-strengthened.junit.xml",
+    "stdout": "/workspace/scratch/2d832323c6a1/para11-native-reverse-strengthened.log"
+  },
+  "inputs": {
+    "app/src/main/assets/easy-hindi/009.json": "84624867282923cf858dbdd9527e2e1672433fbc741c8a2686f2b5cb61ece84d",
+    "app/src/main/assets/easy-hindi/010.json": "9c801197440adc5aa0898c22019a72d44bbc9debd9408ba83de3bf18577ae9b7",
+    "app/src/main/assets/easy-hindi/011.json": "e670527adfffec4e39203e8388d72fc90ef0b5ec403b5a008a2439704a6325b3",
+    "app/src/main/assets/easy-hindi/012.json": "9c83349389cf728ce274e8f7475de9bdb42ce4f84bc0a107c0371a1fa909aaff",
+    "app/src/main/assets/fatiha-hindi.json": "6697e2932cbeb85503b378f73c8a13f762a4445c31452ac069d1fe6b28c6903a",
+    "app/src/main/assets/fonts/AmiriQuran.ttf": "8fa95faaf7bd18b71789f6f57312003e30c5029218a035e5baf613a0222ab82d",
+    "app/src/main/java/com/aaris/quran/Appearance.java": "c3437d752753d1c0ba4d338e25b96bcf7dd7261bbb36067f0ea35ac8ae181c1a",
+    "app/src/main/java/com/aaris/quran/ArabicText.java": "265388a2763c6585e1fba09918a8fd8496ed94096e5c008722e9ccde34ed01e5",
+    "app/src/main/java/com/aaris/quran/ContentStore.java": "f39e7820cdd20c281638e571017308fd426d1c0bd8c0c8b13616f46ad22fb88f",
+    "app/src/main/java/com/aaris/quran/EasyHindiStore.java": "f48e3943ad3d14463aa533c093f5d64115079de264d6c4646c6d8331c70d8e8c",
+    "app/src/main/java/com/aaris/quran/Glass.java": "2dad91cf6d110aa068495733f3244c4d434a7a4f8591a986dc15803cd9e11177",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "7caa9f72cc936fdcc2bde7ad9f34572c658f83a275c7f2549249d809c7a115b3",
+    "app/src/main/java/com/aaris/quran/QuranText.java": "5d0ea6b8cc091636d61a18c5c9450ee8c9a1cf304a18cc00865da961f2df78fb",
+    "app/src/main/java/com/aaris/quran/ReadingAlignment.java": "018e05a5fca8157f0c0018a83057127c93e6c4721d822c4d5ed7a950829fda59",
+    "app/src/main/java/com/aaris/quran/RoundedTextHighlight.java": "834ca19a6e03e851da0d8e45a68841f4c8fc96ba4e37bc09db644ba556b1bee6",
+    "app/src/main/java/com/aaris/quran/TranslationStore.java": "37c9a932e1b8f82028e2a2359064fcddf0643b55b07e96f22aaedab74ad34847",
+    "core/src/main/java/com/aaris/quran/core/AmbientSession.java": "a4c6c6fcef1e7daecdec0a62b8f8518aec20f538f2eed79a099f859117790fe8",
+    "core/src/main/java/com/aaris/quran/core/Arabic.java": "cb6b0c257bb0da816e3d63a9a36a7edf3f18236ffe6c4eb42550442024f58759",
+    "core/src/main/java/com/aaris/quran/core/Ayah.java": "156a81db905d43d9bedc7df8beddacd313d67038ca918509c483c448ddb648a2",
+    "core/src/main/java/com/aaris/quran/core/AyahTransition.java": "369d2a4d419bdf88b27306845582a4d41ab6b8d4900a888a7f36d9f2616a84b7",
+    "core/src/main/java/com/aaris/quran/core/ExportStaging.java": "21fbc2185b9266025b2d602201e7f5f6cd9eed9b1f07e936395633aa398b82d4",
+    "core/src/main/java/com/aaris/quran/core/FragmentSearch.java": "4dc94709652f5c2133087646da8b24cf3b9a6b7d4da8fcb41d036301713ee82a",
+    "core/src/main/java/com/aaris/quran/core/HadithQuery.java": "7db4333e0d7f3bf1a2570c0a5f0f20537ecd9dc4e06ffafb01909cfda311fa15",
+    "core/src/main/java/com/aaris/quran/core/HadithRecallQuery.java": "c1491e842e27d9872a4f3ecc31d1020df707f342dd6c01f1903e4392931c4820",
+    "core/src/main/java/com/aaris/quran/core/HadithSearchPlan.java": "d52a47d9c7f2ffcfd6ed6cd71587ac3d9c4e96e362f2e6cebc729197f963a007",
+    "core/src/main/java/com/aaris/quran/core/LongQuery.java": "4d569f09d55dc54b63d4f565e11e91e586c0e9c5fa233ffd017dc05bff65483d",
+    "core/src/main/java/com/aaris/quran/core/MeaningSearch.java": "5dc564fbaf7cdc4bfc74aa08c97931c83f6ffdc87820e57bdebfff709fe5c83f",
+    "core/src/main/java/com/aaris/quran/core/ReadingPosition.java": "ed5a2101c631705e580878a323a0d5fb98ab1ed74c8efec669b97e5879978f77",
+    "core/src/main/java/com/aaris/quran/core/Recall.java": "02baa9b43c440d21868ec2efd9c98284ec75c567e62b481b3e804325f8d1d868",
+    "core/src/main/java/com/aaris/quran/core/RecallTarget.java": "3133ba18038e8acc36d89982841d87837d297a43ba362ac5acb4b41801c9ddd4",
+    "core/src/main/java/com/aaris/quran/core/RecitationAddress.java": "21afdfeeb8c9e16cecd777be93ad6acd05fc4c19fe6a59020600874963740093",
+    "core/src/main/java/com/aaris/quran/core/References.java": "d0b50524df71b50e41b6918ee74af85f398893f8a9a5f9e9771a9aae28980cd2",
+    "core/src/main/java/com/aaris/quran/core/SearchEngine.java": "4aa10a8cb2567c4525eac5964afd293a6263cf9ce9a1b725660fcbc1d2a5b6a8",
+    "core/src/main/java/com/aaris/quran/core/SourceText.java": "1a8839dcc8c7cd37ce49e8b9550dbff64acebcec0db4b2deddf497d1554d8b51",
+    "core/src/main/java/com/aaris/quran/core/TextMatch.java": "31b13fa601ad74feb4e307240421cd45e5b337a5b07349db00ed0fc02f555617",
+    "core/src/main/java/com/aaris/quran/core/UnifiedQuery.java": "23bb5444e13260d8888bc44ab20e6cc27c8a031ed89c7c954055ca4db9f1fc7a",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/clause-note-cases.json": "2c4f541b358763b49933b36b1e3934bbe022c83d0ad28d0b15c55205904ffea5",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/connected-continuation-cases.json": "e79321b90f3d7497230313d38f36d67899249a76b18d7967763a3383d351f4c0",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/continuation-cases.json": "55c92caf7292fc30d2f583503357b6999ff5cd50279295c92baba2b0428bddde",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/literal-cases.json": "385006aea00ff079a8006fd6848110e3cc2e4d6c640d423371089ccd8e3fecde",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-fixture-transitions.json": "c88ce60c032685755632bbaf4a950fdab3653e0234471f38c6758833b2d8b556",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/note-cases.json": "8646eee5c1b1051251474cf53108ed1fc722e0fa985f460479703e66fdd49319",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/reverse-cases.json": "3f0abba2d866e99aa271b59db591e6b04ad88e983a23949be47f0caa562ae8d8",
+    "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/clause-cases.json": "23ee53990d6fcc750f5291e6d0f57e1485583652d86a25e1d5c63e8e861bdd38",
+    "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/literal-cases.json": "d8ac7257b6ca80298552df09c71615176349655017b0d768c6af0260d7622cc2",
+    "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/note-cases.json": "1b5f22662e0dc8eed9a6fb94ec7a5aa1bec2a4c68a38ea7142e63f6897129a48",
+    "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/reverse-cases.json": "93ae542eebfa2048ed5b5d773f8edeef3f9323c880c356528cc5e2ddb18325c6",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "44605272ec5da2927959b501a22dba2625d5d2cf6897978b5217ff3630e1f7fd",
+    "docs/easy-hindi-reviews/native-reader/pom.xml": "6e76e9f4771d496e4dfd77b916eb91496cef07cc2f41b8e6d5401a09ff78b85b",
+    "source-vault/tanzil/quran-data.js": "aaf95d1dee4e7fa66f6d1fc6d08ecabdda334b424772ad128788bb06b6f6d66e",
+    "source-vault/tanzil/quran-uthmani.txt": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f"
+  }
+}

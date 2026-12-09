@@ -50,6 +50,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-10-main13-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
@@ -133,6 +134,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-10-main13-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
@@ -577,12 +579,21 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/accepted-main13" "$accepted_main13"
           git -C "$RUNNER_TEMP/accepted-para10-main12" diff --exit-code "$accepted_combined" --
           git -C "$RUNNER_TEMP/accepted-main13" diff --exit-code "$accepted_main13" --
-      - name: Prepare accepted main before the Para 14 reread
+      - name: Prepare accepted main before the Para 11 reread
         run: |
           set -euo pipefail
           accepted=0f71b7f554913a80c2bad45e7d4c341e3f794fe4
           git fetch --no-tags --depth=1 origin "$accepted"
           test "$(git rev-parse "$accepted^{tree}")" = 08282cc279c2b8846c0c7e31ac55126fc3061300
+          snapshot="$RUNNER_TEMP/accepted-para11-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare accepted main before the Para 14 reread
+        run: |
+          set -euo pipefail
+          accepted=0e6b6c88084d6959e15a15cc624acd9dc6bd3a21
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 744d9abfb0fb7292a91b5abc8d2286b92e3cd2c6
           snapshot="$RUNNER_TEMP/accepted-para14-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
@@ -616,7 +627,11 @@ jobs:
           python3 docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py --main13-lineage combined --accepted-lineage para10 --lineage-script test_integration.py
           python3 docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py --main13-lineage combined --main13-lineage-current-only
           python3 docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py --main13-lineage combined --main13-script test_integration.py
-          python3 docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py --para10-test test_integration.py
+          python3 docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py --accepted-script docs/easy-hindi-reviews/juz-10-main13-integration-2026-12-09/test_integration.py
+          python3 tools/test_easy_hindi_validation.py JuzTenDeepReviewGate
+          python3 docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py --para11-test verify.py
+          python3 docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py --para11-test test_review.py
+          python3 docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py --para11-test test_integration.py
           python3 docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verify.py
           python3 docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_review.py
           python3 docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py
@@ -1010,12 +1025,21 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/accepted-main13" "$accepted_main13"
           git -C "$RUNNER_TEMP/accepted-para10-main12" diff --exit-code "$accepted_combined" --
           git -C "$RUNNER_TEMP/accepted-main13" diff --exit-code "$accepted_main13" --
-      - name: Prepare accepted main before the Para 14 reread
+      - name: Prepare accepted main before the Para 11 reread
         run: |
           set -euo pipefail
           accepted=0f71b7f554913a80c2bad45e7d4c341e3f794fe4
           git fetch --no-tags --depth=1 origin "$accepted"
           test "$(git rev-parse "$accepted^{tree}")" = 08282cc279c2b8846c0c7e31ac55126fc3061300
+          snapshot="$RUNNER_TEMP/accepted-para11-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare accepted main before the Para 14 reread
+        run: |
+          set -euo pipefail
+          accepted=0e6b6c88084d6959e15a15cc624acd9dc6bd3a21
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 744d9abfb0fb7292a91b5abc8d2286b92e3cd2c6
           snapshot="$RUNNER_TEMP/accepted-para14-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --

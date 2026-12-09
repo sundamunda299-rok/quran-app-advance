@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "baselineCommit": "3494c42760bf614c649965ddd54f609eb302202b",
+  "files": {
+    "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/literal-cases.json": {
+      "sha256": "d8ac7257b6ca80298552df09c71615176349655017b0d768c6af0260d7622cc2",
+      "caseCount": 225,
+      "replacements": [
+        {
+          "index": 33,
+          "before": {
+            "ref": "9:118",
+            "word": 1,
+            "pieces": [
+              {
+                "anchor": "और उन तीनों",
+                "text": "और"
+              },
+              {
+                "anchor": "तीनों की भी तौबा कबूल की",
+                "text": "की भी तौबा कबूल की"
+              }
+            ]
+          },
+          "after": {
+            "ref": "9:118",
+            "word": 1,
+            "pieces": [
+              {
+                "anchor": "और उन तीनों",
+                "text": "और"
+              },
+              {
+                "anchor": "तीनों की भी तौबा कबूल की",
+                "text": "की भी"
+              }
+            ]
+          },
+          "reason": "The forgiveness verb is carried from9:117w22; local wa-ala owns only the conjunction and preposition."
+        },
+        {
+          "index": 87,
+          "before": {
+            "ref": "10:37",
+            "word": 12,
+            "pieces": [
+              {
+                "anchor": "इससे पहले की किताबें जो आई हैं",
+                "text": "किताबें जो आई हैं"
+              }
+            ]
+          },
+          "after": {
+            "ref": "10:37",
+            "word": 12,
+            "pieces": [
+              {
+                "anchor": "इससे पहले आई किताबों को",
+                "text": "आई किताबों को"
+              }
+            ]
+          },
+          "reason": "The clearer sentence keeps the referred books and their object marker on alladhi, separate from the confirmation verb."
+        },
+        {
+          "index": 88,
+          "before": {
+            "ref": "10:37",
+            "word": 13,
+            "pieces": [
+              {
+                "anchor": "इससे पहले की किताबें जो आई हैं",
+                "text": "इससे पहले की"
+              }
+            ]
+          },
+          "after": {
+            "ref": "10:37",
+            "word": 13,
+            "pieces": [
+              {
+                "anchor": "इससे पहले आई किताबों को",
+                "text": "इससे पहले"
+              }
+            ]
+          },
+          "reason": "The retained bayna-yadayhi idiom keeps its complete reviewed temporal meaning in the revised sentence."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/reverse-cases.json": {
+      "sha256": "93ae542eebfa2048ed5b5d773f8edeef3f9323c880c356528cc5e2ddb18325c6",
+      "caseCount": 201,
+      "replacements": [
+        {
+          "index": 22,
+          "before": {
+            "ref": "9:118",
+            "word": 23,
+            "anchor": "नहीं, तब उन पर",
+            "text": "तब"
+          },
+          "after": {
+            "ref": "9:118",
+            "word": 23,
+            "anchor": "पास है, तब उन पर",
+            "text": "तब"
+          },
+          "reason": "Only the surrounding refuge sentence changed; tab still reverses to thumma word23."
+        },
+        {
+          "index": 61,
+          "before": {
+            "ref": "10:37",
+            "word": 12,
+            "anchor": "इससे पहले की किताबें जो आई हैं",
+            "text": "किताबें"
+          },
+          "after": {
+            "ref": "10:37",
+            "word": 12,
+            "anchor": "इससे पहले आई किताबों को",
+            "text": "किताबों"
+          },
+          "reason": "The books remain the same relative-word target after the natural Hindi sentence correction."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-11-word-review-2026-12-07/note-cases.json": {
+      "sha256": "1b5f22662e0dc8eed9a6fb94ec7a5aa1bec2a4c68a38ea7142e63f6897129a48",
+      "caseCount": 181,
+      "replacements": [
+        {
+          "index": 10,
+          "before": {
+            "ref": "9:118",
+            "word": 1,
+            "base": "और पर",
+            "context": "और … की भी तौबा कबूल की",
+            "noteContains": "9:117"
+          },
+          "after": {
+            "ref": "9:118",
+            "word": 1,
+            "base": "और पर",
+            "context": "और … की भी",
+            "noteContains": "9:117"
+          },
+          "reason": "Wa-ala no longer presents the previous ayah's forgiveness verb as its own meaning."
+        },
+        {
+          "index": 50,
+          "before": {
+            "ref": "10:37",
+            "word": 12,
+            "base": "वह जो",
+            "context": "किताबें जो आई हैं",
+            "noteContains": "पहले होने का मुहावरा अगले दो शब्दों"
+          },
+          "after": {
+            "ref": "10:37",
+            "word": 12,
+            "base": "वह जो",
+            "context": "आई किताबों को",
+            "noteContains": "पहले होने का मुहावरा अगले दो अरबी शब्दों"
+          },
+          "reason": "The reviewed card explains the relative books/object and preserves the separate temporal idiom."
+        },
+        {
+          "index": 93,
+          "before": {
+            "ref": "10:105",
+            "word": 1,
+            "base": "और कि",
+            "context": "और मुझे यह हुक्म भी मिला",
+            "noteContains": "पिछली आयत"
+          },
+          "after": {
+            "ref": "10:105",
+            "word": 1,
+            "base": "और कि",
+            "context": "और … भी",
+            "noteContains": "पिछली आयत"
+          },
+          "reason": "Wa-an keeps its conjunction card; repeated command words explicitly continue10:104w22."
+        },
+        {
+          "index": 123,
+          "before": {
+            "ref": "10:28",
+            "word": 14,
+            "base": "उनके साझी",
+            "context": "जिन्हें वे पूजते थे",
+            "noteContains": "अगली आयत 10:29"
+          },
+          "after": {
+            "ref": "10:28",
+            "word": 14,
+            "base": "उनके साझी",
+            "context": "जिन्हें वे पूजते थे, वे",
+            "noteContains": "अगली आयत 10:29"
+          },
+          "reason": "The correlative pronoun repairs the Hindi relative clause and remains attached to its subject."
+        }
+      ]
+    }
+  }
+}

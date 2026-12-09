@@ -22,11 +22,11 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '0f71b7f554913a80c2bad45e7d4c341e3f794fe4'
-BASELINE_TREE = '08282cc279c2b8846c0c7e31ac55126fc3061300'
-BASELINE_FILE_COUNT = 3520
-EDITION = '1.3.88'
-PREVIOUS = 'docs/easy-hindi-reviews/juz-10-main13-integration-2026-12-09'
+BASELINE = '0e6b6c88084d6959e15a15cc624acd9dc6bd3a21'
+BASELINE_TREE = '744d9abfb0fb7292a91b5abc8d2286b92e3cd2c6'
+BASELINE_FILE_COUNT = 3553
+EDITION = '1.3.89'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
@@ -37,7 +37,7 @@ MANIFEST = 'data/easy-hindi/manifest.json'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
-CONTRACT_SHA256 = '9c9a5d952805e4925fef7b4cc6d663b6949b0ae65e5ecbcd3d0cfddc58ea88dc'
+CONTRACT_SHA256 = '3b9485a4c5adbf1f5470644a557b57cc717f0b45e5e35acb512d44455a6ce2e9'
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in (15, 16)}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi')
              for s in (15, 16)}
@@ -240,14 +240,19 @@ def expected_workflow():
         require(text.count(anchor) == 1, 'Accepted offline job differs: ' + name)
         text = text.replace(anchor, preparation + anchor, 1)
     old_gate = f'python3 {PREVIOUS}/integration.py'
-    require(text.count(old_gate) == 21, 'Accepted Para 10/12/13 gate routes differ')
+    require(text.count(old_gate) == 22, 'Accepted Para 11 gate routes differ')
     text = text.replace(old_gate, f'python3 {DIRECTORY}/integration.py')
-    # Every accepted dual-lineage and older argument stays with its own wrapper.
-    # Its direct integration controls run in the exact accepted publication.
-    old_test = f'          python3 {PREVIOUS}/test_integration.py\n'
-    require(text.count(old_test) == 1, 'Accepted Para 10 combined direct route differs')
-    anchor = f'          python3 {DIRECTORY}/integration.py --para10-test test_integration.py\n'
-    text = text.replace(old_test, anchor
+    # All accepted-script, baseline, dual-lineage and older arguments remain
+    # with their own wrappers. The three direct Para 11 scripts run in the
+    # exact accepted publication; its live Para 10/13 checks stay untouched.
+    for name in ('verify.py', 'test_review.py', 'test_integration.py'):
+        old_test = f'          python3 {PREVIOUS}/{name}\n'
+        require(text.count(old_test) == 1, 'Accepted Para 11 direct route differs: ' + name)
+        text = text.replace(old_test,
+                            f'          python3 {DIRECTORY}/integration.py --para11-test {name}\n', 1)
+    anchor = f'          python3 {DIRECTORY}/integration.py --para11-test test_integration.py\n'
+    require(text.count(anchor) == 1, 'Accepted Para 11 control replay route differs')
+    text = text.replace(anchor, anchor
                         + f'          python3 {DIRECTORY}/verify.py\n'
                         + f'          python3 {DIRECTORY}/test_review.py\n'
                         + f'          python3 {DIRECTORY}/test_integration.py\n', 1)
@@ -327,7 +332,7 @@ def verify_native(helper, root=ROOT):
     before_raw, after_raw = original(NATIVE), safe_bytes(root, NATIVE)
     old, _ = helper.native_methods(before_raw)
     new, _ = helper.native_methods(after_raw)
-    require(len(old) == 285 and set(new) == set(old) | NATIVE_ADDITIONS,
+    require(len(old) == 291 and set(new) == set(old) | NATIVE_ADDITIONS,
             'Native test inventory changed outside the Para 14 additions')
     replacements = verify_fixture_successors(root)
     require(all(entry['name'] in old for entry in replacements if entry['kind'] == 'test'),
@@ -346,7 +351,7 @@ def verify_native(helper, root=ROOT):
 
 def verify_workflow(root=ROOT):
     require(safe_bytes(root, WORKFLOW) == expected_workflow(),
-            'Workflow differs beyond exact Para 10/12/13 preservation and Para 14 replay routing')
+            'Workflow differs beyond exact Para 10/11/12/13 preservation and Para 14 replay routing')
 
 
 def verify(root=ROOT):
@@ -390,16 +395,16 @@ def main():
     parser.add_argument('--current-only', action='store_true')
     parser.add_argument('--para14-baseline-snapshot', type=Path,
                         default=Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para14-baseline')
-    parser.add_argument('--para10-test', choices=('test_integration.py',))
+    parser.add_argument('--para11-test', choices=('verify.py', 'test_review.py', 'test_integration.py'))
     args, forwarded = parser.parse_known_args()
-    require(not args.current_only or not (forwarded or args.para10_test),
+    require(not args.current_only or not (forwarded or args.para11_test),
             'Current-only cannot skip a requested replay')
-    require(not args.para10_test or not forwarded, 'Accepted test cannot replace a historical replay')
+    require(not args.para11_test or not forwarded, 'Accepted test cannot replace a historical replay')
     result = verify()
     if not args.current_only:
         authenticate_snapshot(args.para14_baseline_snapshot)
         command = [sys.executable, '-B', str(args.para14_baseline_snapshot / PREVIOUS /
-                                            (args.para10_test or 'integration.py')), *forwarded]
+                                            (args.para11_test or 'integration.py')), *forwarded]
         environment = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}
         for name in ('PYTHONPATH', 'PYTHONHOME', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE'):
             environment.pop(name, None)

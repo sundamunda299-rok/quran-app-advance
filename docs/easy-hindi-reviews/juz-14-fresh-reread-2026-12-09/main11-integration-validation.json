@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "acceptedMain": "0e6b6c88084d6959e15a15cc624acd9dc6bd3a21",
+  "acceptedTree": "744d9abfb0fb7292a91b5abc8d2286b92e3cd2c6",
+  "edition": "1.3.89",
+  "scope": "Current accepted Para10/11/12/13 plus reviewed Para14 tree. This records local validation and the focused45 native set; full hosted299 and all four jobs remain required before task completion.",
+  "hindiValidator": {
+    "check": "STRUCTURE_ONLY_NOT_SCHOLARLY_APPROVAL",
+    "ayahs": 6229,
+    "expectedAyahs": 6229,
+    "missingAyahs": 0,
+    "clauses": 9556,
+    "groups": 76946,
+    "pendingClauses": 0,
+    "readyForStructuralRelease": true
+  },
+  "hindiValidatorLog": {
+    "path": "/workspace/scratch/aa0fe6207b1e/para14-main11-validate.log",
+    "sha256": "720e5df77653ed77b08c0e41c587c6ad434e5bc38c020047b13e810bbd3f3b5b"
+  },
+  "hindiValidationTests": {
+    "status": "passed",
+    "tests": 117,
+    "seconds": 19.755,
+    "failures": 0,
+    "errors": 0,
+    "log": "/workspace/scratch/aa0fe6207b1e/para14-main11-validation-tests.log",
+    "logSha256": "46a0424bf1507e36ec05aa9d99c9cd177278f5d6af4d22fe317250b73f4287ed"
+  },
+  "acceptedNativeRunnerControls": {
+    "status": "passed",
+    "tests": 21,
+    "seconds": 0.049,
+    "failures": 0,
+    "errors": 0,
+    "log": "/workspace/scratch/aa0fe6207b1e/para14-main11-native-runner-controls.log",
+    "logSha256": "96bd44db0229346ab3dbeb1b62f05f1b47caf780104e0dfaa626036594c430b9"
+  },
+  "acceptedParallelRunnerControls": {
+    "status": "passed",
+    "tests": 32,
+    "seconds": 0.427,
+    "failures": 0,
+    "errors": 0,
+    "log": "/workspace/scratch/aa0fe6207b1e/para14-main11-parallel-runner-controls.log",
+    "logSha256": "3ee849ab65136f6c2d50c2595a61d041083aacf7a80c6f0c0517a6dc85832218"
+  },
+  "retainedLivePara10Controls": {
+    "command": "python3 tools/test_easy_hindi_validation.py JuzTenDeepReviewGate",
+    "status": "passed",
+    "tests": 6,
+    "seconds": 2.443,
+    "failures": 0,
+    "errors": 0,
+    "log": "/workspace/scratch/aa0fe6207b1e/para14-main11-live-para10-controls.log",
+    "logSha256": "58ac38633faaa9784fffa06b9d3d03c1fab3695054696827a4573fcf1e6bd160"
+  },
+  "retainedLivePara13Verifier": {
+    "command": "python3 docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py",
+    "result": {
+      "status": "PASS",
+      "ayahs": 154,
+      "arabicBodyWords": 2614,
+      "openingWords": 8,
+      "unlinkedHindiLexicalFragments": 0,
+      "literalCases": 495,
+      "reverseCases": 401,
+      "wordCardCases": 395,
+      "clauseCases": 58,
+      "sharedFragmentCases": 77,
+      "quotationCases": 38,
+      "ellipsisCases": 2,
+      "boundaryCases": 1,
+      "runtimeClauses": 410,
+      "hindiTargetsPerWidthAndLayout": 5855,
+      "freshReadings": 308,
+      "distinctReadersPerAyah": 2,
+      "readingReceipts": 6
+    },
+    "log": "/workspace/scratch/aa0fe6207b1e/para14-main11-live-para13-verifier.log",
+    "logSha256": "9650056d56082f6568c395730a98e07db86f750f78b7a551843f08e5c2af43b6"
+  },
+  "focusedNative": {
+    "receipt": "integration-main11-native-results.json",
+    "receiptSha256": "a5f459099043afc4b2cbd39d2cbc97d558bfdeac514e84e173240ca34249a9a9",
+    "counts": {
+      "tests": 45,
+      "passed": 45,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "freshJvmBatchSizes": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      1,
+      1,
+      1,
+      2
+    ],
+    "repositoryMethods": 299,
+    "allInputsUnchanged": true,
+    "acceptedRunnerRepositoryFiles": 478,
+    "preparedFiles": 38,
+    "capturedTransitionDependencies": {
+      "qualification": "The accepted incoming runner now includes both Para 11 transitions and Para 13 successors in its normal before/after captured inventory. No separate supplemental input is required for this run.",
+      "sha256": {
+        "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-fixture-transitions.json": "c88ce60c032685755632bbaf4a950fdab3653e0234471f38c6758833b2d8b556",
+        "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc"
+      },
+      "unchanged": true
+    },
+    "supplementalPathsRequired": 0,
+    "readerSha256": "66210cfa1906b38c1dba1a291506fa9b130f93fdf09a07a37131d9e91b8d42dd",
+    "linkedAyahTranslationSha256": "91120060f925bc19cf416435e1a113543b7c61f3103668ce3d11705594b4ec0c",
+    "runnerPath": "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/run_parallel_reader.py",
+    "runnerSha256": "c1377c7b1a8e6f6fca5403f8411f8595e61bebad576913e3fc2fcab1c823204b",
+    "legacyRunnerPath": "docs/easy-hindi-reviews/native-reader/run_all.py",
+    "legacyRunnerSha256": "cf7181e355d3ca09d7ac76ebf4704024e093126153203cc6be430d6a9a2b1db6"
+  },
+  "independentCompositionReview": {
+    "receipt": "readings/main11-integration-cross-review.json",
+    "authentication": "The final publication inventory seals this separate receipt."
+  },
+  "historicalEvidenceQualification": "Every earlier local, hosted, semantic and integration receipt remains exact historical evidence, including its earlier completion-order wording. No older run is presented as covering this current299-method tree.",
+  "currentExecutionOrder": {
+    "localGatesBeforeMerge": [
+      "semantic and focused native checks",
+      "59 sealed integration controls",
+      "current-publication guard",
+      "complete authenticated replay and direct accepted controls"
+    ],
+    "hostedCheckoutBeforeMerge": "All four hosted jobs must confirm the exact frozen published tree. Server branch protection remains authoritative.",
+    "taskCompletion": "Continue until all four hosted jobs, including all299 native methods, pass on the frozen published/merge tree.",
+    "gateWeakening": false
+  },
+  "remainingPublicationChecks": [
+    "59 sealed integration controls",
+    "current-publication guard",
+    "full authenticated Para11 and older Para13/combined Para10-main12 replay branches with direct accepted controls",
+    "all four hosted jobs confirm checkout of the exact frozen published tree before authorized merge, subject to branch protection",
+    "all four hosted jobs, including all299 native methods, pass on the frozen published/merge tree before task completion"
+  ]
+}
