@@ -90,7 +90,7 @@
 - builder logic को सुरक्षित रखता है; `MainActivity` का केवल ठीक ऊपर वर्णित छोटा बदलाव स्वीकार करता है;
 - पुराने historical publication checks तथा उनका workflow routing सुरक्षित रखता है। नए shallow CI checkout में baseline commit को offline verification से पहले explicitly fetch और authenticate किया जाता है।
 
-`test_review.py` में 16 deliberate corruption controls हैं: scope के बाहर बदलाव, गायब आयत, गलत अर्थ, अतिरिक्त negation highlight, shifted primary owner, गलत earlier-word target, neutral को झूठा owner देना, खराब explanation, बदला canonical Arabic, दोनों stale generated files, reference translation mutation, duplicate JSON keys, redirected evidence और गलत idiom range।
+`test_review.py` में 16 gate tests हैं: एक सही baseline का positive test और 15 deliberate corruption controls। इनमें scope के बाहर बदलाव, गायब आयत, गलत अर्थ, अतिरिक्त negation highlight, shifted primary owner, गलत earlier-word target, neutral को झूठा owner देना, खराब explanation, बदला canonical Arabic, दोनों stale generated files, reference translation mutation, duplicate JSON keys, redirected evidence और गलत idiom range शामिल हैं।
 
 पुनरुत्पादन के मुख्य commands:
 
@@ -103,6 +103,6 @@ python3 docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09/verify_review.py
 python3 docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09/test_review.py
 ```
 
-पूरे native suite में inherited tests सहित **230 methods** हैं। Pinned Robolectric 4.16.1, Android API 35 और native graphics renderer का उपयोग होता है; `native-reader/run_all.py` हर method की exact coverage, zero skips/failures, अलग bounded JVM batches और before/after input hashes जाँचता है। पूर्ण native और Android packaging CI का सफल होना merge से पहले आवश्यक है। आठ focused native tests सफल हैं: कोई failure, error या skip नहीं। उनका receipt `native-focused-results.json` है; सभी stable execution inputs को preservation gate फिर जाँचता है। 110 मौजूदा Python tests, सभी 16 नए corruption controls, पूरे authored-data validation और पारा 24/28/29 के live semantic gates भी सफल हैं। पूरे 230-method suite का अंतिम प्रमाण GitHub के `reader-taps` CI job में रहता है।
+पूरे native suite में inherited tests सहित **230 methods** हैं। Pinned Robolectric 4.16.1, Android API 35 और native graphics renderer का उपयोग होता है; `native-reader/run_all.py` हर method की exact coverage, zero skips/failures, अलग bounded JVM batches और before/after input hashes जाँचता है। पूर्ण native और Android packaging CI का सफल होना merge से पहले आवश्यक है। आठ focused native tests सफल हैं: कोई failure, error या skip नहीं। उनका receipt `native-focused-results.json` है; सभी stable execution inputs को preservation gate फिर जाँचता है। 110 मौजूदा Python tests, सभी 16 नए gate tests, पूरे authored-data validation और पारा 24/28/29 के live semantic gates भी सफल हैं। पूरे 230-method suite का अंतिम प्रमाण GitHub के `reader-taps` CI job में रहता है।
 
 यह दो स्वतंत्र AI semantic readings तथा वास्तविक native renderer gestures का रिकॉर्ड है। इसमें human scholarly certification या किसी भौतिक फ़ोन पर किए गए परीक्षण का दावा नहीं है।
