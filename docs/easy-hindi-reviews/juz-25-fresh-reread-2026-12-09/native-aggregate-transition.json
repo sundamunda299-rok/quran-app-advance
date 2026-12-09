@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "ae01510318a6ddf82c4bb7d3606fd6d9842864d8",
+  "baselineTree": "1908ce14b7bf2987a21ec963edc336b5b7f86433",
+  "path": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+  "helper": "verifyTraversal",
+  "beforeSnippet": "        if (twentyFifthJuzOnly) assertEquals(\"5,684 local body runs and four openings in Para 25\",\n                5732, hindiTouches);",
+  "afterSnippet": "        // The fresh 41:49 wording adds one local Hindi run (20 -> 21).\n        if (twentyFifthJuzOnly) assertEquals(\"5,685 local body runs and four openings in Para 25\",\n                5733, hindiTouches);",
+  "nativeSha256Before": "9f7394eb7ee3aabc1095b20bdb8e8d97bb0e0bf6438bfe4ee6336bbc841026df",
+  "nativeSha256After": "2fba357a060b8e7a9515df5bd4bede885917756313196c673c9a7014475ce146",
+  "scope": {
+    "firstRef": "41:47",
+    "lastRef": "45:37",
+    "ayahs": 246
+  },
+  "countingRule": "For each runtime Hindi segment with a local primary owner, count each maximal contiguous Unicode L/M/N run once; shared owners do not duplicate a lexical target. Count the four unchanged twelve-run opening Bismillahs separately. Continued targets remain in their independent gesture tests.",
+  "changedAyahCounts": [
+    {
+      "ref": "41:49",
+      "before": 20,
+      "after": 21,
+      "delta": 1
+    }
+  ],
+  "bodyLocalHindiTargets": {
+    "before": 5684,
+    "after": 5685
+  },
+  "openingHindiTargets": {
+    "surahs": [
+      42,
+      43,
+      44,
+      45
+    ],
+    "text": "अल्लाह के नाम से, जो बहुत मेहरबान, बेहद रहम करने वाला है।",
+    "perOpening": 12,
+    "before": 48,
+    "after": 48
+  },
+  "totalLocalHindiTargets": {
+    "before": 5732,
+    "after": 5733
+  },
+  "failedCi": {
+    "runId": 48191079398,
+    "jobId": 147918741688,
+    "headSha": "2341698b029a898f01e1128d5f9d8c1d03ec4c8c",
+    "headTree": "9e5abddc1b4f351f8ecb5d6002307ddb0ad27b1e",
+    "checkoutSha": "53f95d7ddf764c3a83750ffd1fcd773407174af9",
+    "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48191079398",
+    "artifactId": 16233591135,
+    "artifactSha256": "063afe99236391fe7a21c67c1d47d9178ff7f8570fa3665247e7fd7461f63e44",
+    "failedMethod": "productionTapsForEveryJuzTwentyFiveWord",
+    "batch": "batch-046",
+    "widthPx": 360,
+    "expectedAggregate": 5732,
+    "observedAggregate": 5733,
+    "suiteCounts": {
+      "expected": 223,
+      "executed": 197,
+      "passed": 196,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "exactCoverage": false,
+    "inputsUnchanged": true,
+    "freshPara25MethodsPassed": [
+      "juzTwentyFiveFreshRereadLiteralTargetsAtBothWidths",
+      "juzTwentyFiveFreshRereadReverseTargetsAtBothWidths",
+      "juzTwentyFiveFreshRereadWordCardsAtBothWidths"
+    ]
+  },
+  "reason": "The reviewed 41:49 wording increases the number of local Hindi lexical tap targets by exactly one. The unchanged inherited traversal completed its per-word checks at 360px and then rejected its stale total. This transition updates only the exact aggregate expectation and its explanation; it retains every test method, every per-word assertion, both widths, and all continued-target checks. A new full 223-method CI run is required before claiming native suite success."
+}

@@ -1,0 +1,121 @@
+{
+  "baselineCommit": "ae01510318a6ddf82c4bb7d3606fd6d9842864d8",
+  "appliesAfter": "juz-27-fresh-reread-2026-12-09/native-fixture-transition-cases.json",
+  "files": {
+    "docs/easy-hindi-reviews/juz-25-26-review/literal-cases.json": "34fec54273033dee5225098db4a825c5f64694ece0386adc257c3f906ffbda35"
+  },
+  "transitions": [
+    {
+      "directory": "juz-25-26-review",
+      "file": "literal-cases.json",
+      "index": 11,
+      "identity": {
+        "ref": "41:49",
+        "word": 10
+      },
+      "before": {
+        "ref": "41:49",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "तो मायूस",
+            "text": "तो मायूस"
+          },
+          {
+            "anchor": "हो जाता है",
+            "text": "हो जाता है"
+          }
+        ],
+        "base": "तो बहुत मायूस"
+      },
+      "after": {
+        "ref": "41:49",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "तो बहुत मायूस हो जाता है",
+            "text": "तो बहुत मायूस हो जाता है"
+          }
+        ],
+        "base": "तो बहुत मायूस"
+      },
+      "reason": "41:49 now expresses يَئُوسٌ with its own complete natural Hindi predicate; the old adjective plus shared copula is replaced without selecting the following despair predicate."
+    },
+    {
+      "directory": "juz-25-26-review",
+      "file": "literal-cases.json",
+      "index": 12,
+      "identity": {
+        "ref": "41:49",
+        "word": 11
+      },
+      "before": {
+        "ref": "41:49",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "उम्मीद खो देने वाला हो जाता है",
+            "text": "उम्मीद खो देने वाला हो जाता है"
+          }
+        ],
+        "base": "बहुत निराश"
+      },
+      "after": {
+        "ref": "41:49",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "उम्मीद खो बैठता है",
+            "text": "उम्मीद खो बैठता है"
+          }
+        ],
+        "base": "बहुत निराश"
+      },
+      "reason": "41:49 now gives قَنُوطٌ its own complete hope-losing predicate; it must not include the prior word’s copula."
+    },
+    {
+      "directory": "juz-25-26-review",
+      "file": "literal-cases.json",
+      "index": 55,
+      "identity": {
+        "ref": "42:11",
+        "word": 9
+      },
+      "before": {
+        "ref": "42:11",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "बनाए और मवेशियों के जोड़े",
+            "text": "और"
+          },
+          {
+            "anchor": "मवेशियों के जोड़े",
+            "text": "के"
+          }
+        ],
+        "base": "और में से"
+      },
+      "after": {
+        "ref": "42:11",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "बनाए और मवेशियों के जोड़े",
+            "text": "और"
+          },
+          {
+            "anchor": "मवेशियों के जोड़े",
+            "text": "के"
+          },
+          {
+            "anchor": "जोड़े भी",
+            "text": "भी"
+          }
+        ],
+        "base": "और में से"
+      },
+      "reason": "42:11 additive भी belongs to the coordinating وَمِنَ rather than the bare noun أَزْوَاجًا; retain its old और and के selections and add exactly भी."
+    }
+  ]
+}

@@ -4040,6 +4040,18 @@ public class ReaderHitTest {
         verifyReviewedWordMeanings("juz-25-deep-review-2026-12-08", 25, 25, "base-cases.json");
     }
 
+    @Test public void juzTwentyFiveFreshRereadLiteralTargetsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets(PARA_25_FRESH_REREAD, 25, 25, "native-literal-cases.json");
+    }
+
+    @Test public void juzTwentyFiveFreshRereadReverseTargetsAtBothWidths() throws Exception {
+        verifyReviewedReverseTargets(PARA_25_FRESH_REREAD, 25, 25, "native-reverse-cases.json");
+    }
+
+    @Test public void juzTwentyFiveFreshRereadWordCardsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings(PARA_25_FRESH_REREAD, 25, 25, "native-card-cases.json");
+    }
+
     @Test public void juzTwentyFiveContinuationsAndClauseNotesAtBothWidths() throws Exception {
         verifyContinuedHindiOpensArabic(42, 53, "Q:42:52:W:25", "रास्ते की ओर", "की", "ओर");
         verifyContinuedHindiOpensArabic(45, 5, "Q:45:4:W:1", "आने-जाने में", "में");
@@ -4753,6 +4765,7 @@ public class ReaderHitTest {
                         // fixture, never from span ownership or an Arabic-forward selection.
                         checks += verifyExplicitReverseTouches(linked, words, oracle,
                                 width, expanded, hold, selection, firstJuz == 18 && lastJuz == 18
+                                        || firstJuz == 25 && lastJuz == 25
                                         || firstJuz == 26 && lastJuz == 26
                                         || (surah > 51 || surah == 51 && number >= 31) && surah < 58
                                         || surah >= 67 && surah <= 77);
@@ -4858,6 +4871,8 @@ public class ReaderHitTest {
     }
 
     private static final String PARA_27_SECOND_REVIEW = "juz-27-second-review-2026-12-08";
+    private static final String PARA_27_FRESH_REREAD = "juz-27-fresh-reread-2026-12-09";
+    private static final String PARA_25_FRESH_REREAD = "juz-25-fresh-reread-2026-12-09";
 
     private static boolean sameReviewedJson(Object before, Object actual) throws JSONException {
         if (before instanceof JSONObject left && actual instanceof JSONObject right) {
@@ -4903,7 +4918,155 @@ public class ReaderHitTest {
                     sameReviewedJson(before, rows.getJSONObject(index)));
             rows.put(index, after);
         }
+        return applyPara25FreshFixtureTransitions(directory, file, relative, bytes,
+                applyPara27FreshFixtureTransitions(directory, file, relative, bytes, rows));
+    }
+
+    private static JSONArray applyPara25FreshFixtureTransitions(String directory, String file,
+            Path relative, byte[] bytes, JSONArray rows) throws Exception {
+        JSONObject overlay = new JSONObject(Files.readString(REPO.resolve(
+                "docs/easy-hindi-reviews/" + PARA_25_FRESH_REREAD + "/native-fixture-transitions.json")));
+        assertEquals("Known Para 25 reread baseline", "ae01510318a6ddf82c4bb7d3606fd6d9842864d8",
+                overlay.getString("baselineCommit"));
+        assertEquals("All older overlays remain active",
+                PARA_27_FRESH_REREAD + "/native-fixture-transition-cases.json", overlay.getString("appliesAfter"));
+        Set<String> files = new HashSet<>();
+        overlay.getJSONObject("files").keys().forEachRemaining(files::add);
+        assertEquals("Only the reviewed immutable Para 25/26 literal file changes its live expectations",
+                Set.of("docs/easy-hindi-reviews/juz-25-26-review/literal-cases.json"), files);
+        JSONArray transitions = overlay.getJSONArray("transitions");
+        assertEquals("Three exact earlier assertions were independently reconciled", 3, transitions.length());
+        if (directory.equals("juz-25-26-review") && file.equals("literal-cases.json"))
+            bytes = paraTwentySixLiteralPredecessor(bytes);
+        Set<Integer> replaced = new HashSet<>();
+        for (int i = 0; i < transitions.length(); i++) {
+            JSONObject change = transitions.getJSONObject(i);
+            String changedPath = "docs/easy-hindi-reviews/" + change.getString("directory") + "/" + change.getString("file");
+            assertTrue("The transition file is explicitly reviewed", files.contains(changedPath));
+            if (!directory.equals(change.getString("directory")) || !file.equals(change.getString("file"))) continue;
+            String actualHash = java.util.HexFormat.of().formatHex(
+                    java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+            assertEquals("Para 25 preserves the historical fixture bytes: " + relative,
+                    overlay.getJSONObject("files").getString(relative.toString()), actualHash);
+            int index = change.getInt("index");
+            assertTrue("Each inherited assertion has one in-range transition", index >= 0 && index < rows.length() && replaced.add(index));
+            JSONObject before = change.getJSONObject("before"), after = change.getJSONObject("after");
+            JSONObject identity = change.getJSONObject("identity");
+            assertEquals("The exact inherited ayah identity is retained", identity.getString("ref"), before.getString("ref"));
+            assertEquals("The exact inherited word identity is retained", identity.getInt("word"), before.getInt("word"));
+            assertTrue("Only the three reviewed Para 25 word expectations transition",
+                    index == 11 && identity.getString("ref").equals("41:49") && identity.getInt("word") == 10
+                    || index == 12 && identity.getString("ref").equals("41:49") && identity.getInt("word") == 11
+                    || index == 55 && identity.getString("ref").equals("42:11") && identity.getInt("word") == 9);
+            assertEquals("A corrected selection retains its ayah", before.getString("ref"), after.getString("ref"));
+            assertEquals("A corrected selection retains its Arabic word", before.getInt("word"), after.getInt("word"));
+            assertFalse("Every transition has a specific review reason", change.getString("reason").isBlank());
+            assertTrue("The preserved fixture matches the exact reviewed before row: " + relative + " #" + index,
+                    sameReviewedJson(before, rows.getJSONObject(index)));
+            rows.put(index, after);
+        }
         return rows;
+    }
+
+    private static byte[] paraTwentySixLiteralPredecessor(byte[] current) throws Exception {
+        byte[] predecessor = Files.readAllBytes(REPO.resolve(
+                "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/para25-literal-predecessor.json"));
+        byte[] migrations = Files.readAllBytes(REPO.resolve(
+                "docs/easy-hindi-reviews/" + PARA_26_REVIEW + "/fixture-migrations.json"));
+        return paraTwentySixLiteralPredecessor(current, predecessor, migrations);
+    }
+
+    private static byte[] paraTwentySixLiteralPredecessor(byte[] current, byte[] predecessor,
+            byte[] migrations) throws Exception {
+        // Restore only the bytes used by Para 25's historical digest. Live rows
+        // keep the exact Para 26 corrections and the independent Para 25 overlay.
+        java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
+        java.util.HexFormat hex = java.util.HexFormat.of();
+        assertEquals("Exact reviewed Para 26 literal bytes remain unchanged",
+                "92eaae844ff6b88a71c8ff4cf04652f948b0e54cb8884f4e6e3b2a0d4d2c7c40",
+                hex.formatHex(digest.digest(current)));
+        assertEquals("Authenticated Para 25 literal predecessor remains unchanged",
+                "34fec54273033dee5225098db4a825c5f64694ece0386adc257c3f906ffbda35",
+                hex.formatHex(digest.digest(predecessor)));
+        assertEquals("The sealed Para 26 migration receipt remains unchanged",
+                "72de4292f0686ee76e26a8f1d919ce20055bcad83e8dbc8d630e1d28bb5dcfd5",
+                hex.formatHex(digest.digest(migrations)));
+        JSONArray expected = new JSONArray(new String(predecessor, java.nio.charset.StandardCharsets.UTF_8));
+        JSONArray actual = new JSONArray(new String(current, java.nio.charset.StandardCharsets.UTF_8));
+        JSONArray changes = new JSONArray(new String(migrations, java.nio.charset.StandardCharsets.UTF_8));
+        assertEquals("All independently reviewed migrations remain", 85, changes.length());
+        assertEquals("No literal fixture may be added or removed", expected.length(), actual.length());
+        Set<Integer> replaced = new HashSet<>();
+        for (int i = 0; i < changes.length(); i++) {
+            JSONObject change = changes.getJSONObject(i);
+            if (!change.getString("file").equals("literal-cases.json")) continue;
+            assertEquals("Only the exact reviewed literal file may migrate",
+                    "juz-25-26-review", change.getString("directory"));
+            int index = change.getInt("index");
+            assertTrue("Each migration replaces one in-range fixture",
+                    index >= 0 && index < expected.length() && replaced.add(index));
+            JSONObject before = change.getJSONObject("before"), after = change.getJSONObject("after");
+            JSONObject identity = change.getJSONObject("identity");
+            assertEquals(identity.getString("ref"), before.getString("ref"));
+            assertEquals(identity.getInt("word"), before.getInt("word"));
+            assertEquals("A migration retains its exact ayah", before.getString("ref"), after.getString("ref"));
+            assertEquals("A migration retains its exact Arabic word", before.getInt("word"), after.getInt("word"));
+            String[] coordinate = identity.getString("ref").split(":");
+            int surah = Integer.parseInt(coordinate[0]), ayah = Integer.parseInt(coordinate[1]);
+            assertTrue("Every literal migration belongs to Para 26",
+                    surah >= 46 && surah <= 50 && ayah > 0 || surah == 51 && ayah > 0 && ayah <= 30);
+            assertFalse("Every migration records its independent reason", change.getString("reason").isBlank());
+            assertFalse("Every migration contains an actual reviewed change", sameReviewedJson(before, after));
+            assertTrue("Each predecessor is the exact reviewed row", sameReviewedJson(before, expected.getJSONObject(index)));
+            expected.put(index, after);
+        }
+        assertEquals("Exactly 46 literal migrations are reviewed", 46, replaced.size());
+        assertTrue("The entire current fixture equals the reviewed successor", sameReviewedJson(expected, actual));
+        return predecessor;
+    }
+
+    private static JSONArray applyPara27FreshFixtureTransitions(String directory, String file,
+            Path relative, byte[] bytes, JSONArray rows) throws Exception {
+        JSONObject overlay = new JSONObject(Files.readString(REPO.resolve(
+                "docs/easy-hindi-reviews/" + PARA_27_FRESH_REREAD + "/native-fixture-transition-cases.json")));
+        assertEquals("Fresh transitions follow the preserved second-review overlay",
+                PARA_27_SECOND_REVIEW + "/native-fixture-transition-cases.json", overlay.getString("appliesAfter"));
+        JSONArray transitions = overlay.getJSONArray("transitions");
+        Set<Integer> replaced = new HashSet<>();
+        for (int i = 0; i < transitions.length(); i++) {
+            JSONObject change = transitions.getJSONObject(i);
+            if (!directory.equals(change.getString("directory")) || !file.equals(change.getString("file"))) continue;
+            String actualHash = java.util.HexFormat.of().formatHex(
+                    java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+            assertEquals("Fresh reread preserves inherited fixture bytes: " + relative,
+                    overlay.getJSONObject("files").getString(relative.toString()), actualHash);
+            int index = change.getInt("index");
+            assertTrue("Each inherited assertion has one fresh transition", replaced.add(index));
+            JSONObject before = change.getJSONObject("before"), after = change.getJSONObject("after");
+            JSONObject identity = change.getJSONObject("identity");
+            assertEquals(identity.getString("ref"), before.getString("ref"));
+            assertEquals(identity.getInt("word"), before.getInt("word"));
+            assertEquals("Fresh transition preserves the reviewed ayah", before.getString("ref"), after.getString("ref"));
+            assertFalse("Fresh assertion transition has a specific reason", change.getString("reason").isBlank());
+            assertTrue("Post-second-review assertion must match its exact documented predecessor: " + relative + " #" + index,
+                    sameReviewedJson(before, rows.getJSONObject(index)));
+            rows.put(index, after);
+        }
+        return rows;
+    }
+
+    @Test public void juzTwentySevenFreshRereadLiteralTargetsAtBothWidths() throws Exception {
+        // Full selected-character equality rejects every unlisted neighboring Hindi fragment.
+        verifyReviewedLiteralTargets(PARA_27_FRESH_REREAD, 27, 27, "native-literal-cases.json");
+    }
+
+    @Test public void juzTwentySevenFreshRereadReverseTargetsAtBothWidths() throws Exception {
+        // Para 27 requires one exact Arabic underline/details target for every fresh tap and hold.
+        verifyReviewedReverseTargets(PARA_27_FRESH_REREAD, 27, 27, "native-reverse-cases.json");
+    }
+
+    @Test public void juzTwentySevenFreshRereadWordCardsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings(PARA_27_FRESH_REREAD, 27, 27, "native-card-cases.json");
     }
 
     @Test public void juzTwentySevenSecondReviewLiteralTargetsAtBothWidths() throws Exception {
@@ -5790,17 +5953,18 @@ public class ReaderHitTest {
                 firstSurah == 29 ? 5452 : 5494, hindiTouches);
         // Four continued fragments (five Hindi runs) navigate to their real
         // prior-ayah words in the separate continuation gesture test above.
-        if (twentyFifthJuzOnly) assertEquals("5,684 local body runs and four openings in Para 25",
-                5732, hindiTouches);
+        // The fresh 41:49 wording adds one local Hindi run (20 -> 21).
+        if (twentyFifthJuzOnly) assertEquals("5,685 local body runs and four openings in Para 25",
+                5733, hindiTouches);
         // Para 26 has 5,735 locally owned body runs and six twelve-run openings.
         // Eight continued and 43 supplied runs have exact independent gestures.
         if (twentySixthJuzOnly) assertEquals("5,735 local body targets and six openings in Para 26",
                 5807, hindiTouches);
-        // Fresh Para 27 review: 5,671 local body runs plus six twelve-run
+        // Fresh Para 27 reread: 5,672 local body runs plus six twelve-run
         // openings. Fifteen continued and six neutral lexical runs have their
         // own independent exact callback/no-op gesture checks above.
-        if (twentySeventhJuzOnly) assertEquals("5,671 local body targets and six openings in Para 27",
-                5743, hindiTouches);
+        if (twentySeventhJuzOnly) assertEquals("5,672 local body targets and six openings in Para 27",
+                5744, hindiTouches);
         // Fresh Para 28 review: 5,729 locally owned body runs plus nine
         // twelve-run Bismillahs. Six continued runs and three neutral runs
         // have independent exact callback/no-op gesture checks.

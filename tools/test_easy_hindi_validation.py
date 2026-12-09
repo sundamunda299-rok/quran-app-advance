@@ -34,7 +34,7 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
     raw = path.read_bytes() if raw is None else raw
     rows = json.loads(raw)
     if relative not in known_files:
-        return rows
+        return para25_fresh_reviewed_fixture_rows(path, raw, rows)
     assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Immutable fixture file hash changed'
     result, seen = copy.deepcopy(rows), set()
     for item in contract['transitions']:
@@ -55,6 +55,109 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
         assert index < len(rows) and rows[index] == before, 'Immutable fixture row no longer matches the reviewed before value'
         result[index] = copy.deepcopy(after)
     assert len(result) == len(rows), 'A fixture transition must not drop a case'
+    return para25_fresh_reviewed_fixture_rows(path, raw, fresh_reviewed_fixture_rows(path, raw, result))
+
+
+def para25_fresh_reviewed_fixture_rows(path, raw, rows):
+    """Replay three exact Para 25 assertions while preserving historical fixture bytes."""
+    audit = ROOT / 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09'
+    contract = json.loads((audit / 'native-fixture-transitions.json').read_text())
+    assert contract['baselineCommit'] == 'ae01510318a6ddf82c4bb7d3606fd6d9842864d8', 'Unknown Para 25 fixture baseline'
+    assert contract['appliesAfter'] == 'juz-27-fresh-reread-2026-12-09/native-fixture-transition-cases.json', 'All older overlays must remain active'
+    known_file = 'docs/easy-hindi-reviews/juz-25-26-review/literal-cases.json'
+    assert set(contract['files']) == {known_file}, 'Only the reviewed immutable literal file may transition'
+    assert len(contract['transitions']) == 3, 'Exactly three earlier assertions were independently reconciled'
+    relative = path.relative_to(ROOT).as_posix()
+    if relative != known_file:
+        return rows
+    raw = para26_literal_predecessor(raw)
+    assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Historical Para 25/26 fixture bytes changed'
+    expected = {11: {'ref': '41:49', 'word': 10}, 12: {'ref': '41:49', 'word': 11}, 55: {'ref': '42:11', 'word': 9}}
+    result, seen = copy.deepcopy(rows), set()
+    for item in contract['transitions']:
+        file = f'docs/easy-hindi-reviews/{item["directory"]}/{item["file"]}'
+        assert file == known_file, 'Unreviewed Para 25 fixture path'
+        identity, before, after, index = item['identity'], item['before'], item['after'], item['index']
+        assert type(index) is int and index in expected and index not in seen, 'Duplicate or unreviewed Para 25 fixture index'
+        seen.add(index)
+        assert identity == expected[index] == {'ref': before['ref'], 'word': before['word']}, 'Para 25 predecessor identity changed'
+        assert after['ref'] == identity['ref'] and after['word'] == identity['word'], 'A corrected selection must retain its Arabic identity'
+        assert 'kind' not in after and after['pieces'] and item['reason'].strip(), 'Missing exact corrected selection or review reason'
+        assert index < len(rows) and rows[index] == before, 'The immutable predecessor no longer matches its exact reviewed row'
+        result[index] = copy.deepcopy(after)
+    assert seen == set(expected) and len(result) == len(rows), 'All three transitions must preserve every inherited case'
+    return result
+
+
+def para26_literal_predecessor(raw, *, predecessor_raw=None, migrations_raw=None):
+    """Authenticate the exact Para 26 successor before checking Para 25's old seal.
+
+    Only the bytes used for the historical digest are restored. The caller's
+    live rows retain every reviewed Para 26 correction and Para 25 overlay.
+    """
+    integration = ROOT / 'docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09'
+    review = ROOT / 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09'
+    predecessor_raw = ((integration / 'para25-literal-predecessor.json').read_bytes()
+                       if predecessor_raw is None else predecessor_raw)
+    migrations_raw = ((review / 'fixture-migrations.json').read_bytes()
+                      if migrations_raw is None else migrations_raw)
+    assert hashlib.sha256(raw).hexdigest() == '92eaae844ff6b88a71c8ff4cf04652f948b0e54cb8884f4e6e3b2a0d4d2c7c40', 'Exact reviewed Para 26 literal bytes changed'
+    assert hashlib.sha256(predecessor_raw).hexdigest() == '34fec54273033dee5225098db4a825c5f64694ece0386adc257c3f906ffbda35', 'Authenticated Para 25 literal predecessor changed'
+    assert hashlib.sha256(migrations_raw).hexdigest() == '72de4292f0686ee76e26a8f1d919ce20055bcad83e8dbc8d630e1d28bb5dcfd5', 'Sealed Para 26 migration receipt changed'
+    predecessor, actual, migrations = map(json.loads, (predecessor_raw, raw, migrations_raw))
+    assert len(migrations) == 85 and len(predecessor) == len(actual), 'Review migration or fixture inventory changed'
+    expected, seen = copy.deepcopy(predecessor), set()
+    for item in migrations:
+        if item['file'] != 'literal-cases.json':
+            continue
+        assert item['directory'] == 'juz-25-26-review', 'Unreviewed literal migration path'
+        index, identity, before, after = item['index'], item['identity'], item['before'], item['after']
+        assert type(index) is int and 0 <= index < len(expected) and index not in seen, 'Duplicate or invalid literal migration index'
+        seen.add(index)
+        assert identity == {'ref': before['ref'], 'word': before['word']} == {'ref': after['ref'], 'word': after['word']}, 'Literal migration changed its Arabic identity'
+        assert (46, 1) <= tuple(map(int, identity['ref'].split(':'))) <= (51, 30), 'Literal migration is outside Para 26'
+        assert item['reason'].strip() and before != after, 'Literal migration needs its reviewed correction and reason'
+        assert expected[index] == before, 'Literal predecessor differs from its exact reviewed row'
+        expected[index] = copy.deepcopy(after)
+    assert len(seen) == 46 and expected == actual, 'The complete literal fixture must equal the exact 46 reviewed migrations'
+    return predecessor_raw
+
+
+def fresh_reviewed_fixture_rows(path, raw, rows):
+    """Replay the five-row reread only after every older assertion was checked."""
+    audit = ROOT / 'docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09'
+    contract = json.loads((audit / 'native-fixture-transition-cases.json').read_text())
+    assert contract['baselineCommit'] == '78d1f837bf302a1491d2b22427d06a97987ff960', 'Unknown fresh fixture baseline'
+    assert contract['appliesAfter'] == 'juz-27-second-review-2026-12-08/native-fixture-transition-cases.json', 'Fresh fixtures must follow the second review'
+    known_files = {
+        'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/literal-cases.json',
+        'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/reverse-cases.json',
+        'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/note-cases.json',
+    }
+    assert set(contract['files']) == known_files, 'Only three immutable fixture files have fresh transitions'
+    assert len(contract['transitions']) == 16, 'Exactly sixteen fresh assertions were independently reviewed'
+    relative = path.relative_to(ROOT).as_posix()
+    if relative not in known_files:
+        return rows
+    assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Fresh reread cannot edit historical fixture bytes'
+    result, seen = copy.deepcopy(rows), set()
+    for item in contract['transitions']:
+        file = f'docs/easy-hindi-reviews/{item["directory"]}/{item["file"]}'
+        assert file in known_files, 'Unreviewed fresh fixture path'
+        identity, before, after, index = item['identity'], item['before'], item['after'], item['index']
+        assert identity == {'ref': before['ref'], 'word': before['word']}, 'Fresh fixture identity changed'
+        assert identity['ref'] in {'56:79', '56:89', '57:21'}, 'Fresh fixture transition outside changed selections'
+        assert after['ref'] == identity['ref'] and item['reason'].strip(), 'Missing fresh transition identity/reason'
+        assert 'kind' not in after and type(after.get('word')) is int, 'Fresh cases retain a local Arabic target'
+        if after['word'] != identity['word']:
+            assert item['file'] == 'reverse-cases.json' and index in {389, 390} and identity == {'ref': '56:79', 'word': 1} and after['word'] == 3, 'Only the reviewed exclusive-word reverse target changes from la to illa'
+        assert type(index) is int and index >= 0 and (file, index) not in seen, 'Duplicate/invalid fresh fixture transition'
+        seen.add((file, index))
+        if file != relative:
+            continue
+        assert index < len(rows) and rows[index] == before, 'Fresh predecessor must exactly match the post-second-review assertion'
+        result[index] = copy.deepcopy(after)
+    assert len(result) == len(rows), 'Fresh reread must retain every inherited case'
     return result
 
 

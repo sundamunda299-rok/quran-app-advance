@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "isolatedTemporaryCopies": true,
+  "productFilesMutated": false,
+  "controls": [
+    {
+      "control": "Revert a reviewed grammar correction",
+      "status": "REJECTED",
+      "reason": "Changed source rows or complete paragraphs differ"
+    },
+    {
+      "control": "Edit a sixth ayah outside the allowed five",
+      "status": "REJECTED",
+      "reason": "Source row differs from its independently reviewed successor: 54:32"
+    },
+    {
+      "control": "Forge predecessor evidence in the change ledger",
+      "status": "REJECTED",
+      "reason": "Source transition evidence differs: 54:31"
+    },
+    {
+      "control": "Attach unrelated adjacent जन्नत to the आराम and पौधे selections",
+      "status": "REJECTED",
+      "reason": "Runtime is stale or incomplete: 56:89"
+    },
+    {
+      "control": "Weaken the fresh native traversal count",
+      "status": "REJECTED",
+      "reason": "Native helpers or new assertions differ from reviewed changes"
+    },
+    {
+      "control": "Weaken the exact inherited Python transition count",
+      "status": "REJECTED",
+      "reason": "Inherited Python tests or reviewed fixture helper changed"
+    }
+  ]
+}

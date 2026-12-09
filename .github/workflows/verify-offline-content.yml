@@ -38,14 +38,17 @@ on:
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
+      - 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/**'
-      - 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-28-followup-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-17-20-literal-cases.json'
@@ -96,14 +99,17 @@ on:
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
+      - 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-28-focused-audit-2026-12-06/**'
       - 'docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/**'
-      - 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-28-followup-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-17-20-literal-cases.json'
@@ -197,7 +203,7 @@ jobs:
 
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
@@ -286,6 +292,24 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para27-second-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare the accepted baseline for the fresh Para 27 reread
+        run: |
+          set -euo pipefail
+          accepted=78d1f837bf302a1491d2b22427d06a97987ff960
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = a3dc9ef6eb18cdee903fbfb5e034f5054d83d911
+          snapshot="$RUNNER_TEMP/accepted-para27-fresh-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare accepted main for the fresh Para 25 reread
+        run: |
+          set -euo pipefail
+          accepted=ae01510318a6ddf82c4bb7d3606fd6d9842864d8
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 1908ce14b7bf2987a21ec963edc336b5b7f86433
+          snapshot="$RUNNER_TEMP/accepted-para25-fresh-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Prepare the accepted Para 27 publication for Para 26 integration
         run: |
           set -euo pipefail
@@ -296,6 +320,28 @@ jobs:
           git clone --no-checkout --shared . "$snapshot"
           # A shallow clone may not retain shared alternates or unreferenced history.
           git -C "$snapshot" fetch --no-tags --depth=1 origin "$accepted" 0e39094e8b8f3c1006e3576400538d4b74d915b2 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a
+          git -C "$snapshot" checkout --detach "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare accepted main before Para 26
+        run: |
+          set -euo pipefail
+          accepted=23dc4622397386c1f2b3b559bd116190f7648ad6
+          git fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          test "$(git rev-parse "$accepted^{tree}")" = ea05a41690cf500a7b866c89b3c25eba6eb60b8c
+          snapshot="$RUNNER_TEMP/accepted-main-before-para26"
+          git clone --no-checkout --shared . "$snapshot"
+          git -C "$snapshot" fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          git -C "$snapshot" checkout --detach "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare reviewed Para 26 before main integration
+        run: |
+          set -euo pipefail
+          accepted=c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 21bb2ebd5d493b3c0de1d45849186a2af26ef2c6
+          snapshot="$RUNNER_TEMP/reviewed-para26-before-main"
+          git clone --no-checkout --shared . "$snapshot"
+          git -C "$snapshot" fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 c25ac9e70ad5109fa8dfca226e4559770ed9f370
           git -C "$snapshot" checkout --detach "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Rebuild and verify all evidence with networking disabled
@@ -315,11 +361,11 @@ jobs:
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py LiveReviewControls
           python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_review_gate.py
-          python3 docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/verify_semantics.py
-          python3 docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/test_semantics.py
+          python3 docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/verify_integration.py
+          python3 docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_integration.py
           python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/verify_semantics.py
           python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/test_semantics.py
-          python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/publication.py --replay "$RUNNER_TEMP/accepted-para27-before-para26" --prior-baseline "$RUNNER_TEMP/accepted-para27-second-baseline"
+          python3 docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/verify_integration.py --replay-both --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --para26-snapshot "$RUNNER_TEMP/reviewed-para26-before-main"
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_preserve_main.py
@@ -350,8 +396,7 @@ jobs:
           # SQLite serialization varies by host; core checks authenticate the
           # current generated pack and manifest together after this rebuild.
           python3 tools/build_content.py
-          python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/publication.py
-          python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/test_publication.py
+          python3 docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/verify_integration.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
