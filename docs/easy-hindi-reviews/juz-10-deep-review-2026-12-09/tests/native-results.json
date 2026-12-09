@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "harness": "Robolectric 4.16.1 with API 35 instrumented Android runtime and native graphics",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "ayahs": 127,
+  "arabicBodyTargetsPerWidth": 2389,
+  "hindiTargetsPerWidthAndLayout": 5380,
+  "hindiLayouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "hindiGestures": [
+    "tap",
+    "longPress"
+  ],
+  "arabicSelectionStates": [
+    "clear",
+    "differentWordSelected"
+  ],
+  "individualPhraseMemberCards": 59,
+  "androidLoadedCardTripletsCompared": 2389,
+  "newIndependentLiteralCases": 150,
+  "newIndependentReverseCases": 149,
+  "newIndependentCardCases": 164,
+  "nativeTestMethods": 15,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "inputFilesHashedBeforeAndAfter": 456,
+  "allInputHashesUnchangedDuringExecution": true,
+  "batches": [
+    {
+      "batch": "a",
+      "expectedTests": 7,
+      "tests": [
+        {
+          "name": "productionTapsForEveryJuzTenWord",
+          "outcome": "passed",
+          "seconds": 38.663
+        },
+        {
+          "name": "juzTenSelectsPreciseHindiPhrases",
+          "outcome": "passed",
+          "seconds": 0.329
+        },
+        {
+          "name": "juzTenFreshReviewedSelectionsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.077
+        },
+        {
+          "name": "reviewedLiteralPhraseOraclesRetainEveryMeaningWord",
+          "outcome": "passed",
+          "seconds": 0.668
+        },
+        {
+          "name": "juzTenPublishedCardsMatchActualAndroidRuntime",
+          "outcome": "passed",
+          "seconds": 0.055
+        },
+        {
+          "name": "juzTenFreshReviewedWordCardsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 1.675
+        },
+        {
+          "name": "juzTenFreshReviewedHindiOwnersAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.177
+        }
+      ],
+      "xml": "native-final-a.xml",
+      "log": "native-final-a.log",
+      "exitCode": 0
+    },
+    {
+      "batch": "b",
+      "expectedTests": 8,
+      "tests": [
+        {
+          "name": "juzEightToTenRereadPrimaryOwnersFollowTheirOwnWords",
+          "outcome": "passed",
+          "seconds": 9.411
+        },
+        {
+          "name": "juzFiveToTenRereadIndependentReverseTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 7.067
+        },
+        {
+          "name": "juzEightToTenOpeningWordsKeepTheirOwnIdentities",
+          "outcome": "passed",
+          "seconds": 0.258
+        },
+        {
+          "name": "juzFiveToTenRereadLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.091
+        },
+        {
+          "name": "juzFiveToTenRereadWordMeaningsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.828
+        },
+        {
+          "name": "juzEightToTenReviewedWordMeaningsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 4.177
+        },
+        {
+          "name": "juzEightToTenReviewedLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 3.574
+        },
+        {
+          "name": "juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 4.789
+        }
+      ],
+      "xml": "native-final-b.xml",
+      "log": "native-final-b.log",
+      "exitCode": 0
+    }
+  ],
+  "physicalDeviceTestPerformed": false,
+  "limits": "Independent semantic cases complement two complete readings; automated geometry checks do not certify religious interpretation.",
+  "nonFailingDiagnostic": "One parallel JVM could not use its shared hsperfdata counter file because another process held it. Both full Surefire reports passed and both Maven commands exited0; no rerun or omitted test."
+}

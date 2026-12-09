@@ -1,0 +1,19 @@
+[
+  "/workspace/scratch/dd4a6823b53a/para19-native-deps/apache-maven-3.9.11/bin/mvn",
+  "-B",
+  "--no-transfer-progress",
+  "-o",
+  "-f",
+  "/workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-a/pom.xml",
+  "-Dmaven.repo.local=/workspace/scratch/aaebfbd5bdec/para10-maven-repo",
+  "-Daaris.repo=/workspace/scratch/aaebfbd5bdec/quran-app-advance",
+  "-Drobolectric.dependency.dir=/workspace/scratch/dd4a6823b53a/para19-native-harness/sdk",
+  "-DargLine=-Xmx1536m",
+  "-DforkCount=1",
+  "-DreuseForks=false",
+  "-Dsurefire.rerunFailingTestsCount=0",
+  "-DfailIfNoTests=true",
+  "-Dsurefire.failIfNoSpecifiedTests=true",
+  "-Dtest=ReaderHitTest#productionTapsForEveryJuzTenWord+juzTenSelectsPreciseHindiPhrases+juzTenFreshReviewedSelectionsAtBothWidths+reviewedLiteralPhraseOraclesRetainEveryMeaningWord+juzTenPublishedCardsMatchActualAndroidRuntime+juzTenFreshReviewedWordCardsAtBothWidths+juzTenFreshReviewedHindiOwnersAtBothWidths+juzTwelveFreshVerbCardKeepsExactIndependentHindiOwners",
+  "test"
+]

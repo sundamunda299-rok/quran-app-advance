@@ -1,0 +1,90 @@
+{
+  "reviewer": "/root/review_tawbah_b",
+  "scope": [
+    "9:54",
+    "9:60",
+    "9:65",
+    "9:70",
+    "9:72",
+    "9:81",
+    "9:91"
+  ],
+  "decision": "APPROVE_ALL_SEVEN",
+  "issues": [],
+  "method": "Independent actual rereading of all seven changed live rows: Arabic, main Hindi, clause boundaries, cards/notes and both ownership directions; then exact source-to-expanded and source-to-compact regeneration comparison. This is a changed-row cross-review, not another full-scope or device-test claim.",
+  "files": {
+    "source-vault/easy-hindi/surah-009.json": {
+      "sha256": "d50dfc779efd7ce31763f4ac35fcbd7cc1bd5516e5c60a3d1ccdedf7894be7fd"
+    },
+    "data/easy-hindi/009.json": {
+      "sha256": "3762bac8f070514e20bdcb17e609d6917d0872470a22d83bc2ea232cee749d56"
+    },
+    "app/src/main/assets/easy-hindi/009.json": {
+      "sha256": "1fe16d8cf5c2c648d019d57b2d7379fc6fb197db9539ce93266cc4ff5fb9cd7f"
+    }
+  },
+  "rows": [
+    {
+      "ref": "9:54",
+      "decision": "APPROVE",
+      "meaning": "The three causes remain unbelief, lazy prayer attendance and unwilling spending. The first-pass natural-Hindi repair is preserved.",
+      "ownership": "The second clause is exactly words 12–22. Only और is shared by primary 18 and word 12; each restriction keeps its own सिर्फ़, the subject वे retains words 13/16, and मन मारकर remains the explanatory 21–22 idiom.",
+      "notes": "The simpler word-12 note correctly explains negative-plus-exception and the common list conjunction."
+    },
+    {
+      "ref": "9:60",
+      "decision": "APPROVE",
+      "meaning": "All eight zakat categories and the divine obligation remain complete.",
+      "ownership": "First-list और is primary 7, shared only with 4/5. Second-list और is primary retained traveler idiom 15–16, shared only with 11/12. Neighbouring nouns remain exclusive. Word 9 keeps its own में … भी, and the collecting/distributing paraphrase within word 5 is not borrowed by the list.",
+      "notes": "The simpler word-9 note accurately explains the added-list relation expressed by भी."
+    },
+    {
+      "ref": "9:65",
+      "decision": "APPROVE",
+      "meaning": "The reported excuse and rebuke about mocking Allah, His signs and His Messenger remain intact.",
+      "ownership": "Only the final और is shared by words 10/11, primary 11; the existing three-way का is preserved. उसके रसूल is not added to the signs word. Both थे auxiliaries in the earlier quote remain word 5."
+    },
+    {
+      "ref": "9:70",
+      "decision": "APPROVE",
+      "meaning": "All six named peoples/towns, their messengers and the self-wronging conclusion remain intact.",
+      "ownership": "The final list और is primary 15, shared with 9/10/11/13. Ibrahim and Madyan remain their own proper-name words 12/14; word 11 selects only its own की कौम plus और, and word 13 only वाले plus और. The prior-time group remains unchanged."
+    },
+    {
+      "ref": "9:72",
+      "decision": "APPROVE",
+      "meaning": "Promised gardens/dwellings, lasting residence and the superiority of Allah’s approval remain intact.",
+      "ownership": "Words 21 and 22 are now separate singleton links. Both select fused यही, with primary reverse owner 21. Word 21 has contextual यह and word 22 emphatic ही; neither absorbs बड़ी or कामयाबी.",
+      "notes": "The note honestly explains the fused Hindi form and the independent Arabic positions."
+    },
+    {
+      "ref": "9:81",
+      "decision": "APPROVE",
+      "meaning": "Rejoicing in staying behind, disliking striving, the heat excuse and the reply concerning Hell remain complete. The first-pass words 1–3 owner correction is preserved.",
+      "ownership": "Word 7 selects only उन्हें यह बुरा लगा. Its Arabic conjunction is represented in the base and explained as absorbed by the Hindi sentence boundary; word 15 alone retains और उन्होंने कहा. The internal wealth/lives conjunction is separate.",
+      "notes": "Base और उन्हें यह बुरा लगा and contextual उन्हें यह बुरा लगा intentionally differ, with a precise explanatory note rather than a false shared target."
+    },
+    {
+      "ref": "9:91",
+      "decision": "APPROVE",
+      "meaning": "The three exemption categories and the sincerity condition remain intact, followed by the no-blame statement and forgiveness/mercy.",
+      "ownership": "Only और is shared by primary 7 and word 4. Their two न targets remain separate; neither picks up बीमारों, the third category, the financial negative or the later Allah/Messenger conjunction. Existing shared जिनके and के प्रति remain correct.",
+      "notes": "The simpler word-4 note describes the repeated Arabic conjunction and two separate Hindi negative statements accurately."
+    }
+  ],
+  "checks": {
+    "allEightSourceRowsIncluding917PassRealSchema": true,
+    "allEightExpandedRowsMatchRegeneratedSourceExactly": true,
+    "allEightCompactClauseArraysMatchRegeneratedSourceExactly": true,
+    "handSpecifiedSharedSegmentsMatchExactly": true,
+    "mainAndMeaningIssuesFound": 0
+  },
+  "preserved917": {
+    "ref": "9:17",
+    "word": 2,
+    "note": "काना होना बताने वाली क्रिया है। यहाँ मा काना ... अन की पूरी बनावट का भाव है: यह उनके लिए ठीक नहीं या यह उनका काम नहीं। अकेले काना का मतलब यह काम नहीं है।",
+    "sourceExpandedAndRuntimeExactMatch": true
+  },
+  "repositoryEditsByReviewer": false,
+  "deviceTestsByReviewer": false
+}

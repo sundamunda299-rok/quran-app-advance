@@ -388,3 +388,26 @@ The standard content builder, strict validation and Android coverage include all
 missing Arabic links, broken Hindi reconstruction and runtime/export mismatch.
 `easy-hindi-progress.json` and `easy-hindi-validation.json` record the exact
 coverage, completed release checks and remaining environment limits.
+
+## Para 10 fresh review — edition 1.3.85
+
+The 2026-12-09 review covers **8:41–75 and 9:1–92**: all **127 ayahs and
+2,389 canonical Arabic words**. Each ayah received two complete independent AI
+readings, with different reviewers on the second pass. The root reviewer also
+read every complete Arabic/Hindi paragraph and every proposed correction.
+
+The accepted changes affect **77 source ayah records**, **36 full Hindi
+paragraphs**, **8 summaries**, and **170 effective word cards**. They clarify
+ordinary Hindi, lexical versus contextual meanings, shared pronouns/case
+markers, and the conjunctions in compact lists. The intact Hindi words
+वही/यही retain separate Arabic word identities and one explicit reverse owner.
+All **5,380 Hindi lexical targets** have an Arabic owner. Twenty-nine genuine
+phrase groups retain individual meanings and notes for all 59 member words.
+
+The source, compact Android assets and expanded export agree. New independent
+selection, reverse-owner and card fixtures run beside all historical assertions;
+exact reviewed successors preserve historical fixture bytes. Android API 35
+verification exercises 360 and 510 px, both Hindi layouts, fresh taps and holds,
+and all 2,389 Android-loaded base/context/note triplets. The readings are AI
+reviews and the native tests use Robolectric, not a physical device or a human
+scholar review. [Complete readings, changes and verification](easy-hindi-reviews/juz-10-deep-review-2026-12-09/README.md).

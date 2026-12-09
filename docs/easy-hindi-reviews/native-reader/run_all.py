@@ -81,6 +81,11 @@ def input_hashes(repo, work):
         Path('docs/easy-hindi-reviews/native-reader/run_all.py'),
         Path('source-vault/tanzil/quran-uthmani.txt'),
         Path('source-vault/tanzil/quran-data.js'),
+        # Para 10 compares every Android-loaded word card with its reviewed export.
+        Path('data/easy-hindi/008.json'),
+        Path('data/easy-hindi/009.json'),
+        Path('source-vault/easy-hindi/surah-008.json'),
+        Path('source-vault/easy-hindi/surah-009.json'),
         # Para 16's Android-loaded card parity reads all three source/export pairs.
         Path('data/easy-hindi/018.json'),
         Path('source-vault/easy-hindi/surah-018.json'),

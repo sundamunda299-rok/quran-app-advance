@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/review_tawbah_b",
+  "nativeFile": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+  "nativeFileSha256AtReview": "6ff2c2e12159101c5f074730fa889cc34a2dc0fcd24645eab507d7d9c14f77b4",
+  "scope": "Every inline o(8,41–75,...) and o(9,1–92,...) call throughout ReaderHitTest.java.",
+  "methodCaseCounts": {
+    "juzTenSelectsPreciseHindiPhrases": 26,
+    "reviewedLiteralPhraseOraclesRetainEveryMeaningWord": 57
+  },
+  "reviewedInlineCases": 83,
+  "unchangedExactCases": 75,
+  "successorCases": 8,
+  "transitions": [
+    {
+      "method": "reviewedLiteralPhraseOraclesRetainEveryMeaningWord",
+      "sourceLineAtReview": 319,
+      "ref": "9:54",
+      "word": 2,
+      "before": {
+        "ref": "9:54",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "रोकती हैं",
+            "text": "रोकती हैं"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:54",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "रुकावट हैं",
+            "text": "रुकावट हैं"
+          }
+        ]
+      },
+      "reason": "The predicate مانعهم remains the obstacle to acceptance. The grammatical Hindi repair replaced रोकती हैं with रुकावट हैं; this successor tests that same predicate alone."
+    },
+    {
+      "method": "reviewedLiteralPhraseOraclesRetainEveryMeaningWord",
+      "sourceLineAtReview": 320,
+      "ref": "9:54",
+      "word": 3,
+      "before": {
+        "ref": "9:54",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "कबूल होने से",
+            "text": "कबूल होने से"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:54",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "खर्च के कबूल होने में",
+            "text": "के कबूल होने में"
+          }
+        ]
+      },
+      "reason": "أن and تقبل retain their indivisible infinitive/passive Hindi group. The corrected acceptance construction is के कबूल होने में, including both grammatical markers, rather than the obsolete कबूल होने से."
+    },
+    {
+      "method": "reviewedLiteralPhraseOraclesRetainEveryMeaningWord",
+      "sourceLineAtReview": 321,
+      "ref": "9:54",
+      "word": 4,
+      "before": {
+        "ref": "9:54",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "कबूल होने से",
+            "text": "कबूल होने से"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:54",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "खर्च के कबूल होने में",
+            "text": "के कबूल होने में"
+          }
+        ]
+      },
+      "reason": "The passive verb remains in the same 3–4 acceptance group; this exact successor keeps the original group-level intent after the Hindi grammar correction."
+    },
+    {
+      "method": "reviewedLiteralPhraseOraclesRetainEveryMeaningWord",
+      "sourceLineAtReview": 322,
+      "ref": "9:54",
+      "word": 5,
+      "before": {
+        "ref": "9:54",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "उनका खर्च",
+            "text": "उनका"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:54",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "उनके खर्च",
+            "text": "उनके"
+          }
+        ]
+      },
+      "reason": "منهم expresses the source of the spending. The corrected oblique Hindi possessive is उनके, still shared with the expenditure noun; खर्च itself must not be added to this word."
+    },
+    {
+      "method": "reviewedLiteralPhraseOraclesRetainEveryMeaningWord",
+      "sourceLineAtReview": 323,
+      "ref": "9:54",
+      "word": 6,
+      "before": {
+        "ref": "9:54",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "उनका खर्च",
+            "text": "उनका खर्च"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:54",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "उनके खर्च",
+            "text": "उनके खर्च"
+          }
+        ]
+      },
+      "reason": "نفقاتهم retains the expenditure noun and its possessor. The corrected inflection changes उनका खर्च to उनके खर्च, with the same noun-plus-possessor intent."
+    },
+    {
+      "method": "reviewedLiteralPhraseOraclesRetainEveryMeaningWord",
+      "sourceLineAtReview": 329,
+      "ref": "9:60",
+      "word": 5,
+      "before": {
+        "ref": "9:60",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "जमा करने और बाँटने वाले लोगों",
+            "text": "जमा करने और बाँटने वाले लोगों"
+          },
+          {
+            "anchor": "उन लोगों के लिए है जिनके",
+            "text": "के लिए"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:60",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "जमा करने और बाँटने वाले लोगों",
+            "text": "जमा करने और बाँटने वाले लोगों"
+          },
+          {
+            "anchor": "वाले लोगों और उन लोगों",
+            "text": "और"
+          },
+          {
+            "anchor": "उन लोगों के लिए है जिनके",
+            "text": "के लिए"
+          }
+        ]
+      },
+      "reason": "والعاملين includes a prefixed conjunction. Retain the independently reviewed worker phrase and shared के लिए, and add only the existing same-list और before उन लोगों; do not select उन लोगों or any neighbouring category."
+    },
+    {
+      "method": "reviewedLiteralPhraseOraclesRetainEveryMeaningWord",
+      "sourceLineAtReview": 349,
+      "ref": "9:83",
+      "word": 11,
+      "before": {
+        "ref": "9:83",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "कभी तुम नहीं",
+            "text": "तुम"
+          },
+          {
+            "anchor": "निकलोगे",
+            "text": "निकलोगे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:83",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "तुम मेरे साथ कभी नहीं निकलोगे",
+            "text": "तुम"
+          },
+          {
+            "anchor": "निकलोगे",
+            "text": "निकलोगे"
+          }
+        ]
+      },
+      "reason": "The improved natural word order places तुम before मेरे साथ कभी नहीं. The verb still owns its subject and निकलोगे only; the obsolete कभी तुम नहीं anchor must change without absorbing the time, companion or negative words."
+    },
+    {
+      "method": "reviewedLiteralPhraseOraclesRetainEveryMeaningWord",
+      "sourceLineAtReview": 350,
+      "ref": "9:83",
+      "word": 15,
+      "before": {
+        "ref": "9:83",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "कभी तुम नहीं",
+            "text": "तुम"
+          },
+          {
+            "anchor": "लड़ोगे",
+            "text": "लड़ोगे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:83",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "तुम मेरे साथ कभी नहीं निकलोगे",
+            "text": "तुम"
+          },
+          {
+            "anchor": "लड़ोगे",
+            "text": "लड़ोगे"
+          }
+        ]
+      },
+      "reason": "The same written तुम is shared by the leaving and fighting verbs. Preserve that subject plus लड़ोगे, updating only the moved-subject anchor and keeping the intervening negative, companion and enemy phrases separate."
+    }
+  ],
+  "guardRequirement": "Apply a successor only when surah/ayah/word and the entire ordered before.pieces list match exactly, including each anchor and text. Method names preserve provenance. Do not replace every expectation for a ref/word, and do not edit historical @Test bodies.",
+  "retainedExamples": [
+    "All 24 scoped surah-8 inline cases remain exact.",
+    "All 26 cases in juzTenSelectsPreciseHindiPhrases remain exact.",
+    "All four 9:79 inline cases remain exact: the amount/restriction subsection was unchanged by the earlier clause reorder.",
+    "Both 9:80 inline cases remain exact and uniquely anchored: the initial forgiveness alternatives retain their wording; the seventy-times conditional has a different intervening phrase.",
+    "9:83 first/time cases in juzTenSelectsPreciseHindiPhrases remain exact; only the two earlier shared-subject anchors need successors."
+  ],
+  "verification": {
+    "checkedAgainstCurrentMainParagraphsAndArabic": true,
+    "all83ExactMeaningCharacterMasksPassAfterOnlyThese8Transitions": true,
+    "allSuccessorAnchorsUnique": true,
+    "nativeExecutionPerformedByReviewer": false,
+    "historicalTestBodiesModifiedByReviewer": false,
+    "repositoryFilesModifiedByReviewer": false
+  },
+  "inputHashes": {
+    "data/easy-hindi/008.json": "803de4163c656a3649412f3edce84402447f225fd6d8d030be33f41274ebafd9",
+    "data/easy-hindi/009.json": "3762bac8f070514e20bdcb17e609d6917d0872470a22d83bc2ea232cee749d56"
+  }
+}
