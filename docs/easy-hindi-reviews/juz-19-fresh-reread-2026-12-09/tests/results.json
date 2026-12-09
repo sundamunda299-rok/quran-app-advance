@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "Final Para19 review: five independent fixture methods, complete Para19 traversal, preserved Para17–20 historical regression",
+  "runner": "Robolectric 4.16.1 native graphics, Android API35, production reader classes",
+  "counts": {
+    "tests": 7,
+    "passed": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "methods": [
+    {
+      "name": "juzNineteenFreshRereadReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 17.563
+    },
+    {
+      "name": "juzNineteenFreshRereadFullParagraphsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.884
+    },
+    {
+      "name": "juzNineteenFreshRereadLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 3.567
+    },
+    {
+      "name": "juzNineteenFreshRereadSuppliedVerbsNeverSelectNeighbors",
+      "outcome": "passed",
+      "seconds": 0.536
+    },
+    {
+      "name": "juzNineteenFreshRereadWordCardsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 2.488
+    },
+    {
+      "name": "productionTapsForEveryJuzNineteenWord",
+      "outcome": "passed",
+      "seconds": 53.293
+    },
+    {
+      "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+      "outcome": "passed",
+      "seconds": 67.935
+    }
+  ],
+  "freshJvmRuns": 3,
+  "automaticRetries": 0,
+  "testHeap": "1536m",
+  "mavenHeap": "384m",
+  "allRunsSameInputs": true,
+  "allRunsInputsUnchanged": true,
+  "capturedInputSetSha256": "d8bdf2002358878b850844e34625146c96a57fb3aa403b9a78b71f133420b5ac",
+  "runReceipts": [
+    "new-cases/receipt.json",
+    "full-19/receipt.json",
+    "legacy-17-20/receipt.json"
+  ],
+  "fullPara19PerWidth": [
+    {
+      "widthPx": 360,
+      "ayahs": 339,
+      "arabicBodyTargets": 2611,
+      "arabicOpeningTargets": 8,
+      "localHindiTargets": 5680,
+      "groupMemberMeanings": 0
+    },
+    {
+      "widthPx": 510,
+      "ayahs": 339,
+      "arabicBodyTargets": 2611,
+      "arabicOpeningTargets": 8,
+      "localHindiTargets": 5680,
+      "groupMemberMeanings": 0
+    }
+  ],
+  "historicalPara17To20PerWidth": [
+    {
+      "widthPx": 360,
+      "arabicSelections": 1527,
+      "automaticHindiTapHoldChecks": 13964,
+      "independentReverseTapHoldChecks": 3208
+    },
+    {
+      "widthPx": 510,
+      "arabicSelections": 1527,
+      "automaticHindiTapHoldChecks": 13964,
+      "independentReverseTapHoldChecks": 3208
+    }
+  ],
+  "independentFixtures": {
+    "literalCases": 110,
+    "literalArabicChecks": 440,
+    "reverseCases": 121,
+    "reverseTapHoldChecksPerWidth": 656,
+    "cardCases": 114,
+    "visibleCardChecks": 456,
+    "neutralCases": 3,
+    "neutralNoOpChecks": 120,
+    "completeParagraphCases": 14,
+    "completeParagraphStateChecks": 84
+  },
+  "historicalFixturePreservation": {
+    "cases": 1527,
+    "para19ExplainedSuccessors": 27,
+    "explicitReverseItemsAfterBothOverlays": 747
+  },
+  "preReconciliationEvidence": "pre-reconciliation/ contains the earlier67-row revision and is not evidence for the final79-row revision."
+}

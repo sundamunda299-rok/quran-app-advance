@@ -485,12 +485,16 @@ class AlignmentReleaseGate(unittest.TestCase):
 
     def test_focused_juz_seventeen_to_twenty_link_all_spoken_word_meanings(self):
         # Para18 repeats an actual previous-ayah verb. Para20's three supplied
-        # narrative verbs and eight supplied remembrance verbs stay neutral. These
-        # distinct grammatical cases and Para19's five continuations each have
-        # separate, exact closed inventories.
+        # narrative verbs and eight supplied remembrance verbs stay neutral.
+        # Para19 also has three supplied remembrance verbs without a written
+        # Arabic verb. These cases and its five actual continuations each have
+        # separate, exact closed inventories and visible explanations.
         expected_continuations = [('23:20', 'हमने बनाया ', 'Q:23:19:W:1')]
         actual_continuations = []
         implied = {
+            ('26:10', 'याद करो'),
+            ('27:7', 'याद करो'),
+            ('27:54', 'याद करो,'),
             ('27:83', 'याद करो'),
             ('27:87', 'याद करो'),
             ('28:62', 'याद करो'),

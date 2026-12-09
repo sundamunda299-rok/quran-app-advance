@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication",
+      "arguments": [
+        "tools/build_easy_hindi.py"
+      ]
+    },
+    {
+      "snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py"
+      ]
+    },
+    {
+      "snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/test_review.py"
+      ]
+    },
+    {
+      "snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py",
+        "--para26-publication-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para26-main-publication"
+      ]
+    },
+    {
+      "snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication",
+      "arguments": [
+        "tools/build_content.py"
+      ]
+    },
+    {
+      "snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py"
+      ]
+    },
+    {
+      "snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main26",
+      "arguments": [
+        "tools/build_easy_hindi.py"
+      ]
+    },
+    {
+      "snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main26",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-24-main26-integration-2026-12-09/verify_integration.py",
+        "--publication-checks",
+        "--accepted-main-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para26-main-publication",
+        "--para24-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main21",
+        "--main-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main-before-para26",
+        "--followup-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-note-followup",
+        "--accepted-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para24-main20-publication"
+      ]
+    },
+    {
+      "snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main26",
+      "arguments": [
+        "tools/build_content.py"
+      ]
+    },
+    {
+      "snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main26",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-24-main26-integration-2026-12-09/verify_integration.py"
+      ]
+    }
+  ],
+  "publicationIdentities": [
+    {
+      "commit": "c3d3baeebbf023ca6e46cbbface4cfdd1fd6f07e",
+      "tree": "d921d26b4db2054fe70476e4f8f290fd31e11c5b"
+    },
+    {
+      "commit": "4a6bf6c776c2e9d5536ab5fd9c765523fd14cbb0",
+      "tree": "8213598b1a409ca8b4ab9e0bea6cfb16a92d5cbb"
+    },
+    {
+      "commit": "ff57365da24d0e55777268a089fd5726fb685173",
+      "tree": "940cca31adc4d0746741e3b5038dd8afad8dbdd2"
+    },
+    {
+      "commit": "32f3ff446cf5f4c4e7118303d308146e11a93a7f",
+      "tree": "126099b6acd6bacae270bf1c3f4d17359b02e800"
+    },
+    {
+      "commit": "4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2",
+      "tree": "34f6cc5e516c7e96f832776c758b46836592a483"
+    },
+    {
+      "commit": "f35f120f3577acc59d643630a4669921c804f99c",
+      "tree": "34e0099fe67b867b662dd3f15170ae1b2532db94"
+    },
+    {
+      "commit": "dd3e027c6f2488f11214347a2594b03641857771",
+      "tree": "7d9c8d198397c38a11407c8f7c5bcf070a224b6f"
+    }
+  ],
+  "liveAndPublicationInputsAuthenticatedBeforeAndAfter": true,
+  "replayScope": "STRICT_PARA22_AND_PUBLISHED_PARA24_UNION",
+  "acceptedPara26FiveCommandPublicationReplayPreserved": true,
+  "publishedPara24BoundedPublicationReplayPreserved": true,
+  "nestedHistoricalChainExecutedHere": false,
+  "completeNestedHistoricalChainOwner": "Historical offline (main)"
+}

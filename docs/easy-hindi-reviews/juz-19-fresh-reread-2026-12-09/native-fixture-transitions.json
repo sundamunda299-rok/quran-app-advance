@@ -1,0 +1,599 @@
+{
+  "path": "docs/easy-hindi-reviews/juz-17-20-literal-cases.json",
+  "sourceSha256": "80d869badd499edd427c1063041e25d5810f2a0e8cad5ed689b683598d788f0a",
+  "caseCount": 1527,
+  "appliesAfter": "juz-20-fresh-reread-2026-12-09/native-fixture-transitions.json",
+  "transitions": [
+    {
+      "index": 554,
+      "before": {
+        "ref": "25:23",
+        "word": 7,
+        "hindi": "फिर उन्हें बना देंगे"
+      },
+      "after": {
+        "ref": "25:23",
+        "word": 7,
+        "hindi": "हम फिर उन्हें बना देंगे"
+      },
+      "reason": "The first-person plural of فَجَعَلْنَاهُ shares the existing Hindi हम; the complete forward expectation must include that subject."
+    },
+    {
+      "index": 575,
+      "before": {
+        "ref": "25:38",
+        "word": 1,
+        "hindi": "आद हमने तबाह कर दीं",
+        "base": "और आद को",
+        "reverse": [
+          {
+            "anchor": "हमने तबाह कर दीं",
+            "text": "तबाह",
+            "word": 1
+          }
+        ]
+      },
+      "after": {
+        "ref": "25:38",
+        "word": 1,
+        "hindi": "आद को भी हमने तबाह कर दिया",
+        "base": "और आद को",
+        "reverse": [
+          {
+            "anchor": "हमने तबाह कर दिया",
+            "text": "तबाह",
+            "word": 1
+          }
+        ]
+      },
+      "reason": "Correct coordinated object case and the resulting natural Hindi predicate; keep the same independent destruction-verb reverse identity."
+    },
+    {
+      "index": 576,
+      "before": {
+        "ref": "25:38",
+        "word": 2,
+        "hindi": "समूद हमने तबाह कर दीं",
+        "base": "और समूद को"
+      },
+      "after": {
+        "ref": "25:38",
+        "word": 2,
+        "hindi": "समूद को भी हमने तबाह कर दिया",
+        "base": "और समूद को"
+      },
+      "reason": "Samud shares the object marker and the corrected destruction predicate with the other listed peoples."
+    },
+    {
+      "index": 577,
+      "before": {
+        "ref": "25:38",
+        "word": 3,
+        "hindi": "वाले हमने तबाह कर दीं",
+        "base": "और वालों को"
+      },
+      "after": {
+        "ref": "25:38",
+        "word": 3,
+        "hindi": "वालों को भी हमने तबाह कर दिया",
+        "base": "और वालों को"
+      },
+      "reason": "The people of the well require the oblique वालों plus coordinated को; the complete shared predicate now ends कर दिया."
+    },
+    {
+      "index": 578,
+      "before": {
+        "ref": "25:38",
+        "word": 5,
+        "hindi": "और पीढ़ियाँ भी हमने तबाह कर दीं",
+        "base": "और पीढ़ियों को",
+        "noteContains": [
+          "अनकही क्रिया"
+        ]
+      },
+      "after": {
+        "ref": "25:38",
+        "word": 5,
+        "hindi": "और पीढ़ियों को भी हमने तबाह कर दिया",
+        "base": "और पीढ़ियों को",
+        "noteContains": [
+          "पिछली तबाही की क्रिया"
+        ]
+      },
+      "reason": "The generations are a coordinated object, पीढ़ियों को; preserve the explanatory note assertion with its precise current explanation of the preceding destruction verb."
+    },
+    {
+      "index": 581,
+      "before": {
+        "ref": "25:39",
+        "word": 6,
+        "hindi": "मिटा दिया",
+        "base": "हमने मिटा दिया"
+      },
+      "after": {
+        "ref": "25:39",
+        "word": 6,
+        "hindi": "हमने मिटा दिया",
+        "base": "हमने मिटा दिया"
+      },
+      "reason": "تَبَّرْنَا explicitly contains We. Share the existing हमने without assigning the preceding example-giving verb to it."
+    },
+    {
+      "index": 597,
+      "before": {
+        "ref": "25:45",
+        "word": 2,
+        "hindi": "तुमने ग़ौर किया",
+        "base": "तुम देखो",
+        "reverse": [
+          {
+            "anchor": "ग़ौर किया कि",
+            "text": "ग़ौर किया",
+            "word": 2
+          }
+        ]
+      },
+      "after": {
+        "ref": "25:45",
+        "word": 2,
+        "hindi": "तुमने ग़ौर किया",
+        "base": "तुम देखो",
+        "reverse": [
+          {
+            "anchor": "ग़ौर नहीं किया कि",
+            "text": "ग़ौर",
+            "word": 2
+          },
+          {
+            "anchor": "ग़ौर नहीं किया कि",
+            "text": "किया",
+            "word": 2
+          }
+        ]
+      },
+      "reason": "Natural Hindi now says ग़ौर नहीं किया. Preserve both independently checked lexical targets from the old contiguous ग़ौर किया entry by splitting it into precise ग़ौर and किया reverse entries; neither may select the intervening नहीं, which belongs to أَلَمْ."
+    },
+    {
+      "index": 612,
+      "before": {
+        "ref": "25:51",
+        "word": 3,
+        "hindi": "तो ज़रूर भेज देते",
+        "base": "ज़रूर भेज देते",
+        "reverse": [
+          {
+            "anchor": "चाहते, तो हर बस्ती",
+            "text": "तो",
+            "word": 3
+          }
+        ]
+      },
+      "after": {
+        "ref": "25:51",
+        "word": 3,
+        "hindi": "हम तो ज़रूर भेज देते",
+        "base": "हम ज़रूर भेज देते",
+        "reverse": [
+          {
+            "anchor": "चाहते, तो हर बस्ती",
+            "text": "तो",
+            "word": 3
+          }
+        ]
+      },
+      "reason": "The sending verb includes the first-person plural; its card and complete forward expectation retain हम alongside the emphatic conditional result."
+    },
+    {
+      "index": 638,
+      "before": {
+        "ref": "25:66",
+        "word": 3,
+        "hindi": "ठहरने जगह",
+        "base": "ठहरने की जगह"
+      },
+      "after": {
+        "ref": "25:66",
+        "word": 3,
+        "hindi": "ठहरने की जगह",
+        "base": "ठहरने की जगह"
+      },
+      "reason": "The coordinated Hindi noun phrase shares both की and जगह; the old forward assertion omitted की."
+    },
+    {
+      "index": 642,
+      "before": {
+        "ref": "25:68",
+        "word": 9,
+        "hindi": "जान को मारना लेते",
+        "base": "वे जान लेते हैं"
+      },
+      "after": {
+        "ref": "25:68",
+        "word": 9,
+        "hindi": "जान को लेना लेते",
+        "base": "वे जान लेते हैं"
+      },
+      "reason": "Use the natural Hindi collocation जान को लेना; the killing verb retains the shared life noun and both occurrences of its own action. Its base and Arabic identity remain unchanged."
+    },
+    {
+      "index": 659,
+      "before": {
+        "ref": "25:75",
+        "word": 8,
+        "hindi": "अच्छी दुआओं",
+        "base": "अभिवादन या सलामती की दुआ"
+      },
+      "after": {
+        "ref": "25:75",
+        "word": 8,
+        "hindi": "अच्छी दुआओं के साथ",
+        "base": "अभिवादन या सलामती की दुआ"
+      },
+      "reason": "The postpositional phrase के साथ applies to both greetings and peace; retain the complete greeting target."
+    },
+    {
+      "index": 661,
+      "before": {
+        "ref": "25:76",
+        "word": 4,
+        "hindi": "ठहरने जगह",
+        "base": "ठहरने की जगह"
+      },
+      "after": {
+        "ref": "25:76",
+        "word": 4,
+        "hindi": "ठहरने की जगह",
+        "base": "ठहरने की जगह"
+      },
+      "reason": "As at25:66, both की and जगह complete the independently read Hindi place noun."
+    },
+    {
+      "index": 741,
+      "before": {
+        "ref": "26:101",
+        "word": 3,
+        "hindi": "गहरा",
+        "base": "घनिष्ठ / बहुत क़रीबी"
+      },
+      "after": {
+        "ref": "26:101",
+        "word": 3,
+        "hindi": "क़रीबी",
+        "base": "बहुत क़रीबी"
+      },
+      "reason": "The friend adjective حَمِيم is expressed naturally by क़रीबी; retain the lexical distinction from the hot-water homonym in the new independent card fixture."
+    },
+    {
+      "index": 802,
+      "before": {
+        "ref": "26:215",
+        "word": 1,
+        "hindi": "पेश आओ",
+        "base": "और नीचे कर / झुका दे",
+        "reverse": [
+          {
+            "anchor": "विनम्रता से पेश आओ",
+            "text": "पेश",
+            "word": 1
+          }
+        ]
+      },
+      "after": {
+        "ref": "26:215",
+        "word": 1,
+        "hindi": "पेश आओ",
+        "base": "और नीचे कर / झुका दे",
+        "reverse": [
+          {
+            "anchor": "बिना घमंड के पेश आओ",
+            "text": "पेश",
+            "word": 1
+          }
+        ]
+      },
+      "reason": "The lowered-wing idiom now uses plain Hindi बिना घमंड के. Retain the exact same independent imperative selection and reverse पेश check under its new complete anchor."
+    },
+    {
+      "index": 803,
+      "before": {
+        "ref": "26:215",
+        "word": 2,
+        "hindi": "नरमी और विनम्रता से",
+        "base": "तुम्हारा पंख",
+        "reverse": [
+          {
+            "anchor": "विनम्रता से पेश आओ",
+            "text": "से",
+            "word": 2
+          }
+        ]
+      },
+      "after": {
+        "ref": "26:215",
+        "word": 2,
+        "hindi": "नरमी से और बिना घमंड के",
+        "base": "तुम्हारा पंख",
+        "reverse": [
+          {
+            "anchor": "नरमी से और बिना घमंड के",
+            "text": "से",
+            "word": 2
+          }
+        ]
+      },
+      "reason": "The Hindi explanation of the wing metaphor retains both gentleness and humility. Preserve the literal wing base and the reverse postposition से at its corrected नरमी से location."
+    },
+    {
+      "index": 810,
+      "before": {
+        "ref": "26:227",
+        "word": 13,
+        "hindi": "अपने ऊपर ज़ुल्म",
+        "base": "उन पर ज़ुल्म किया गया"
+      },
+      "after": {
+        "ref": "26:227",
+        "word": 13,
+        "hindi": "अपने ऊपर ज़ुल्म होने",
+        "base": "उन पर ज़ुल्म किया गया"
+      },
+      "reason": "ظُلِمُوا is passive: they suffered wrongdoing. Share the nominalizing होने with this passive verb while retaining its existing primary reverse owner12 and the independent later warning-clause note."
+    },
+    {
+      "index": 826,
+      "before": {
+        "ref": "27:10",
+        "word": 15,
+        "hindi": "यक़ीनन",
+        "base": "बेशक मैं"
+      },
+      "after": {
+        "ref": "27:10",
+        "word": 15,
+        "hindi": "यक़ीनन मेरे",
+        "base": "बेशक मैं"
+      },
+      "reason": "إِنِّي includes first-person I as well as emphasis; share मेरे with لَدَيَّ while keeping पास exclusively on the latter."
+    },
+    {
+      "index": 842,
+      "before": {
+        "ref": "27:16",
+        "word": 16,
+        "hindi": "तो",
+        "base": "ज़रूर वही"
+      },
+      "after": {
+        "ref": "27:16",
+        "word": 16,
+        "hindi": "यही तो",
+        "base": "ज़रूर वही"
+      },
+      "reason": "لَهُوَ contains its explicit pronoun and emphasis, so the single यही is shared with the preceding demonstrative."
+    },
+    {
+      "index": 843,
+      "before": {
+        "ref": "27:17",
+        "word": 9,
+        "hindi": "तरतीब में रखा जाता था",
+        "base": "रोके और सँभाले जाते हैं"
+      },
+      "after": {
+        "ref": "27:17",
+        "word": 9,
+        "hindi": "क्रम में रखा जाता था",
+        "base": "रोके और सँभाले जाते हैं"
+      },
+      "reason": "Use the familiar Hindi क्रम for the ordered, restrained procession; the card still explains stopping the ranks from scattering."
+    },
+    {
+      "index": 849,
+      "before": {
+        "ref": "27:19",
+        "word": 13,
+        "hindi": "मुझ पर",
+        "base": "मुझ पर"
+      },
+      "after": {
+        "ref": "27:19",
+        "word": 13,
+        "hindi": "मुझे",
+        "base": "मुझ पर"
+      },
+      "reason": "Natural Hindi says नेमत मुझे दी है. The contextual recipient becomes मुझे while the original literal preposition/pronoun base मुझ पर is preserved."
+    },
+    {
+      "index": 850,
+      "before": {
+        "ref": "27:19",
+        "word": 16,
+        "hindi": "और",
+        "base": "और कि"
+      },
+      "after": {
+        "ref": "27:19",
+        "word": 16,
+        "hindi": "कि और",
+        "base": "और कि"
+      },
+      "reason": "وَأَنْ coordinates a second clause governed by the same expressed Hindi कि; retain its own और as well as the shared complement marker."
+    },
+    {
+      "index": 900,
+      "before": {
+        "ref": "27:40",
+        "word": 3,
+        "hindi": "के पास",
+        "base": "उसके पास",
+        "reverse": [
+          {
+            "anchor": "जिसके पास किताब",
+            "text": "के",
+            "word": 3
+          }
+        ]
+      },
+      "after": {
+        "ref": "27:40",
+        "word": 3,
+        "hindi": "जिसके पास",
+        "base": "उसके पास",
+        "reverse": [
+          {
+            "anchor": "जिसके पास किताब",
+            "text": "के",
+            "word": 3
+          }
+        ]
+      },
+      "reason": "عِنْدَهُ contains the resumed pronoun. Share जिस with the relative word while retaining the existing precise reverse के assertion."
+    },
+    {
+      "index": 906,
+      "before": {
+        "ref": "27:40",
+        "word": 27,
+        "hindi": "नाशुक्री करता हूँ",
+        "base": "मैं नाशुक्री करता हूँ"
+      },
+      "after": {
+        "ref": "27:40",
+        "word": 27,
+        "hindi": "मैं नाशुक्री करता हूँ",
+        "base": "मैं नाशुक्री करता हूँ"
+      },
+      "reason": "أَكْفُرُ is first person; share the single visible मैं with the parallel thanking verb without importing its शुक्र predicate."
+    },
+    {
+      "index": 915,
+      "before": {
+        "ref": "27:44",
+        "word": 9,
+        "hindi": "और उघाड़ लीं",
+        "base": "और उसने ढका हुआ हटा दिया",
+        "reverse": [
+          {
+            "anchor": "पिंडलियाँ उघाड़ लीं",
+            "text": "उघाड़",
+            "word": 9
+          }
+        ]
+      },
+      "after": {
+        "ref": "27:44",
+        "word": 9,
+        "hindi": "उसने और उघाड़ लीं",
+        "base": "और उसने ढका हुआ हटा दिया",
+        "reverse": [
+          {
+            "anchor": "पिंडलियाँ उघाड़ लीं",
+            "text": "उघाड़",
+            "word": 9
+          }
+        ]
+      },
+      "reason": "كَشَفَتْ is third-person feminine. Share the earlier उसने with this action while keeping the existing independent reverse उघाड़ target."
+    },
+    {
+      "index": 919,
+      "before": {
+        "ref": "27:45",
+        "word": 5,
+        "hindi": "उनके भाई",
+        "base": "उनका भाई",
+        "noteContains": [
+          "उसी समूद क़ौम"
+        ]
+      },
+      "after": {
+        "ref": "27:45",
+        "word": 5,
+        "hindi": "उनके भाई को",
+        "base": "उनका भाई",
+        "noteContains": [
+          "उसी समूद क़ौम"
+        ]
+      },
+      "reason": "The brother apposition and named Salih share the final Hindi object marker को; keep the existing literal base and tribal-brother note assertions."
+    },
+    {
+      "index": 926,
+      "before": {
+        "ref": "27:49",
+        "word": 3,
+        "hindi": "अल्लाह की",
+        "base": "अल्लाह की क़सम",
+        "reverse": [
+          {
+            "anchor": "अल्लाह की क़सम",
+            "text": "की",
+            "word": 3
+          }
+        ]
+      },
+      "after": {
+        "ref": "27:49",
+        "word": 3,
+        "hindi": "अल्लाह की क़सम",
+        "base": "अल्लाह की क़सम",
+        "reverse": [
+          {
+            "anchor": "अल्लाह की क़सम",
+            "text": "की",
+            "word": 3
+          }
+        ]
+      },
+      "reason": "The oath preposition in بِاللَّهِ shares the already written क़सम. Retain the earlier independent reverse की assertion, and keep क़सम primarily owned by the reciprocal oath-taking verb2."
+    },
+    {
+      "index": 935,
+      "before": {
+        "ref": "27:54",
+        "word": 1,
+        "hindi": "और लूत को याद करो",
+        "base": "और लूत को",
+        "noteContains": [
+          "समझी जाने वाली क्रिया"
+        ],
+        "reverse": [
+          {
+            "anchor": "लूत को याद करो",
+            "text": "याद",
+            "word": 1
+          },
+          {
+            "anchor": "लूत को याद करो",
+            "text": "करो",
+            "word": 1
+          }
+        ]
+      },
+      "after": {
+        "ref": "27:54",
+        "word": 1,
+        "hindi": "और लूत को",
+        "base": "और लूत को",
+        "noteContains": [
+          "समझी जाने वाली क्रिया"
+        ],
+        "reverse": [
+          {
+            "anchor": "लूत को याद करो",
+            "text": "लूत",
+            "word": 1
+          },
+          {
+            "anchor": "लूत को याद करो",
+            "text": "को",
+            "word": 1
+          }
+        ]
+      },
+      "reason": "وَلُوطًا names Lot as an object and has no remembering verb. Preserve two reverse assertions on its actual लूत and को fragments. The former याद/करो targets are separately required to be neutral in120 fresh no-op checks over all three reviewed reminder clauses."
+    }
+  ],
+  "inlineTransitions": [],
+  "inlineReview": "All existing inline Para19 phrase expectations were independently compared with the accepted changes; none needs replacement."
+}

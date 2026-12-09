@@ -1,0 +1,50 @@
+{
+  "reviewer": "review_shuara_second",
+  "role": "independent factual review of the current 67-row report and compiled card-delta artifact",
+  "snapshot": "Before separate reconciliation of pre-existing unmerged PR 180; this receipt does not approve or reject that later work.",
+  "status": "accepted_with_explicit_reading_coverage_qualification_added_to_README",
+  "reviewedFilesSha256": {
+    "README.md": "00d12a7e145f827ed8e005b1976f4bf5edf78980dd01368604f0a9cdfa3d8919",
+    "corrections.md": "6e005af1eb8ce8f4ddb0f0e85ed20451fd67bb4b4de189c40dfbb2a6d8d5c127",
+    "effective-card-deltas.json": "b4d37ffe7fbb2529bec43ba0cea458205a958aeeeb1ca162772a12459908f577",
+    "changes.json": "2bfee669980a2f6cd88365633e4dc87788e558436b5f6f883849dd1f76d9a4ce",
+    "furqan-independent-reading.json": "cd70afc87a140b2be489068bfcd99bbd6910efe97823885b3aaea06fc7c3ddf1",
+    "shuara-second-independent-reading.json": "597cbebb33363b17151bbc8386ced37a274ab5050860e6774566b512fa59c88e"
+  },
+  "builderSha256": "1ff909a3752bfb9ba9bb4b0c17aea13c81131b2f7a633b90488c0a91acef1960",
+  "manifestSha256": "2cb6ff8929ddbdee3c5017a4415f6af4f555790e8cc18d7d834e3155c034e77b",
+  "findings": [
+    "Read the complete README and all 67 per-ayah correction decisions. The listed scope is exactly 25:21–77, 26:1–227, and 27:1–55; 339 ayahs and 2,611 body words, plus eight opening words.",
+    "Compared every effective-card-deltas.json entry to the accepted c3d3baee expanded predecessor and current compiled export. All 66 row objects, 86 card objects, field inventories, and before/after values match exactly.",
+    "The 40 base, 66 context, and 81 teaching-note field counts overlap across 86 changed cards. These are compiled baseMeaning/contextMeaning/teacherNote fields; separate visible clause explanations are accounted for separately.",
+    "Verified corrections.md contains all and only the 67 accepted changed references in order, and the exact full before/after Hindi strings of all six paragraph changes.",
+    "The 67 source/runtime versus 66 expanded-row difference is accurate: 26:227 changes only its authored/runtime clause note, which expanded exports do not carry.",
+    "Read builder latestAudit through its Python AST and compared it to the published manifest latestAudit; they are exactly equal and state the current counts and limits accurately.",
+    "The 21 Para19 historical successors, 1,527 retained cases and 746-to-747 reverse assertion change are accurate. Only index597/25:45w2 splits the old contiguous ग़ौर किया expectation into separate ग़ौर and किया checks around नहीं; both target words and their owner survive.",
+    "The 97 shared spans, 390 authored clauses, 467 runtime clauses and 5,652 local Hindi body targets match the semantic verifier results.",
+    "Both known second-reading note limitations are now explicit in README: unchanged generic notes at 26:146–227 and untouched-card generic notes at 25:21–77 were fully read by primary readers but are not claimed as fully repeated in those independent passes. All changed notes were cross-reviewed.",
+    "The archived Arabic and translation paths named in README exist. The reviewed 26:137, 26:183, 26:215 and 26:220 interpretation/morphology decisions remain consistent with the primary reading and retained interpretive choices.",
+    "README correctly distinguishes software/Robolectric coverage from a physical-device test and does not claim a human scholar review or absence of all possible future defects."
+  ],
+  "counts": {
+    "ayahs": 339,
+    "arabicBodyWords": 2611,
+    "openingWords": 8,
+    "changedSourceRows": 67,
+    "changedRuntimeRows": 67,
+    "changedExpandedRows": 66,
+    "changedMainParagraphs": 6,
+    "changedEffectiveWordCards": 86,
+    "changedBaseFields": 40,
+    "changedContextFields": 66,
+    "changedTeacherNoteFields": 81,
+    "sharedHindiSpans": 97,
+    "authoredClauses": 390,
+    "runtimeClauses": 467,
+    "localHindiBodyTargets": 5652,
+    "historicalCases": 1527,
+    "historicalReverseAssertions": 747,
+    "newHistoricalSuccessors": 21
+  },
+  "limits": "This is an independent review of report accuracy, scope and compiled delta correspondence, not a new complete Arabic/Hindi reading or a physical-device execution. Final CI/native outcomes belong to the separate verification and native execution receipts."
+}
