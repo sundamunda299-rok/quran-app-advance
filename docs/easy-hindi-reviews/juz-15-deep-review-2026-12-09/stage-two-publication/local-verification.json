@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "stage": "Final reconciled Para15 source, production continuation routing, and preserved accepted assertion publication",
+  "scope": "Current Para15 publication boundary, unchanged accepted Para17 guard/test suite, and forwarded accepted Para18 suites",
+  "baselineCommit": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+  "baselineTree": "f4adf1086aaa91aa747ed4f51025086b8fb343a5",
+  "priorReviewCommit": "85aa323bb7c45640bc77604058e84a9e75f0e253",
+  "priorReviewTree": "6144a06dbb89738b64209defd58b6271f40e686c",
+  "preservedAcceptedFiles": 3208,
+  "reviewedSuccessors": 13,
+  "preservedNativeTestBodies": 266,
+  "additionalNativeTests": 11,
+  "currentNativeTests": 277,
+  "fixturePreservation": {
+    "priorFixtures": 235,
+    "reviewedReplacements": 6,
+    "independentAdditions": 206,
+    "currentFixtures": 441,
+    "retainedNativeLiteralSuccessors": 1
+  },
+  "status": "passed",
+  "publicationMutationTests": 19,
+  "acceptedPara17Tests": 7,
+  "acceptedPara18IntegrationTests": 18,
+  "acceptedPara18VerificationTests": 36,
+  "acceptedGuardReplay": "Unchanged Para17 integration on 82cef201, recursively executing the unchanged Para18 guard on authenticated a50724bc.",
+  "authentication": "Current review and accepted snapshot authenticated before and after every accepted invocation, including failure cleanup.",
+  "codeSha256": {
+    "integration.pyNormalizedSeal": "ebe537fa9ce34d77177e172075d636bbe1f30af2912251b94abbca98b390c13e",
+    "test_integration.py": "27ce3c502e468f1f5ce50315bc1dfa1d5d2b83f70921744b411e5daeaf771779",
+    "verify.py": "cd26e75a4e40df0940f881aa20f3d682fcc8fd5b83cb8b8140b313867db62d3c",
+    "test_review.py": "a5b14d504f692bd29696bfad6e11ced6bec46baf8d927e0f42b1b1cd60a95f60"
+  },
+  "testedSuccessorSha256": {
+    ".github/workflows/verify-offline-content.yml": "114e32b93f299f31ce832b6e07cb908c4736c6892d48525b23ba7703f1d9b69e",
+    "app/src/main/assets/easy-hindi/017.json": "65a7ff5ced712085c2cae044b2da27679b03fc4e3076fba5aa0a32a49632169b",
+    "app/src/main/assets/easy-hindi/018.json": "c96fa9fed4043be7dba46b01447a8465fb358950dc00bc89d70912f90824e58a",
+    "app/src/main/assets/easy-hindi/manifest.json": "6f9fe951339286e77e1c575b0194354a84cc363844d5c57ac4732e1ebb4e766d",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "b244e56b83d5fba00055bb397106638a7f5153e2b4267f050f852c9f8172b2c4",
+    "app/src/main/java/com/aaris/quran/MainActivity.java": "c25f2308059640a5e8d3e2bec7f3f2c74078f2e9e26e59d111e1de7bba6bf5d0",
+    "data/easy-hindi/017.json": "06025021667f7ceb3e0f1a2856c77f151f47959347442d8fa24a877c110cbdd9",
+    "data/easy-hindi/018.json": "228b3d0b3b56feb53938cb0c158b6eea7b11e3e60b3b0637b888798dc82f6a4e",
+    "data/easy-hindi/manifest.json": "6f9fe951339286e77e1c575b0194354a84cc363844d5c57ac4732e1ebb4e766d",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "c8ac4c48592b2f0f74bc4d656fe27e471c3e084ffd000eb4b48577b97f9c75c3",
+    "source-vault/easy-hindi/surah-017.json": "3686b6a8ada8f3427e410e492cea997190e6d8d4f1d8547e8488297ec0df75b8",
+    "source-vault/easy-hindi/surah-018.json": "fe88d8e2753c9e49d5ce1863fc74608cb86f2b0a6c46450442ccb98534231f52",
+    "tools/build_easy_hindi.py": "f54eaebb1baa9cf0558e9a03a5db7205e7a3f02670d4c0b7e3872390e823e361"
+  },
+  "peerReviewSha256": "4ad1164a4f003e4198608f9870ce27c14bf1fa87ab46732de767fa613258d9f6",
+  "logs": [
+    {
+      "file": "publication-controls.log",
+      "sha256": "a82abe87c38d3d32e5b26daaceade02754e5158625c3e57fea0f35c7a077c9e9",
+      "exitCode": 0,
+      "result": "passed",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/test_integration.py"
+      ],
+      "tests": 19,
+      "testSeconds": 6.534
+    },
+    {
+      "file": "accepted-para17-tests.log",
+      "sha256": "66a95941d6b42c70e86c4462307d1f0220f24743aca5df851dd3540f9bea1f48",
+      "exitCode": 0,
+      "result": "passed",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/integration.py",
+        "--accepted-test",
+        "test_review.py"
+      ],
+      "tests": 7,
+      "testSeconds": 1.594,
+      "acceptedPublicationReplay": "PASS"
+    },
+    {
+      "file": "accepted-publication-replay.log",
+      "sha256": "0052000855fd1678ef3752d5159d559340b9f995f90b38d8772668080e79a139",
+      "exitCode": 0,
+      "result": "passed",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/integration.py"
+      ],
+      "acceptedPublicationReplay": "PASS"
+    },
+    {
+      "file": "accepted-para18-integration-tests.log",
+      "sha256": "760e118b12644288d2353458ca6a72c85ac3b257314cef2c48351257241f4317",
+      "exitCode": 0,
+      "result": "passed",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/integration.py",
+        "--parent-test",
+        "test_integration.py"
+      ],
+      "tests": 18,
+      "testSeconds": 0.618,
+      "acceptedPublicationReplay": "PASS"
+    },
+    {
+      "file": "accepted-para18-verification-tests.log",
+      "sha256": "47b48c5bfa0f983d22b3ba657cc563ab36b1309bf6b22918fcceb1462f59d9a3",
+      "exitCode": 0,
+      "result": "passed",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/integration.py",
+        "--parent-test",
+        "test_verification.py"
+      ],
+      "tests": 36,
+      "testSeconds": 4.614,
+      "acceptedPublicationReplay": "PASS"
+    }
+  ],
+  "executionContractSha256": "8d3ac2d691013e0d44885e323f469271559ebd059ccdc0f692913c78c37ab86e",
+  "evidenceStage": "All executions used the final source, generated data, production reader code, native tests, fixtures, semantic controls, and wrapper code. The recorded provisional contract also covered the then-current documentation/evidence inventory. These new passing logs, this record, and the final README wording were installed afterward before the final publication seal. First-stage logs, receipt, and peer review remain under stage-one-publication/.",
+  "notClaimed": [
+    "Physical-device execution",
+    "Full 277-method native suite locally",
+    "Remote PR CI completion",
+    "Main branch merge"
+  ]
+}

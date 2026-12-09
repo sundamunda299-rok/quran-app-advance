@@ -16,55 +16,84 @@
       510
     ],
     "physicalDeviceOrAvd": false,
-    "testCount": 8,
+    "testCount": 15,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "testSeconds": 85.958,
+    "testSeconds": 87.145,
     "methods": [
       {
         "name": "productionTapsForEveryJuzFifteenWordAtBothWidthsAndLayouts",
-        "seconds": 39.65
+        "seconds": 38.102
       },
       {
         "name": "productionTapsForEveryJuzFifteenAndSixteenWord",
-        "seconds": 41.681
+        "seconds": 38.754
+      },
+      {
+        "name": "juzFifteenContinuationGraphDetachesWithoutStaleSelection",
+        "seconds": 0.992
+      },
+      {
+        "name": "juzFifteenContinuationScrollKeepsNewSourceSelection",
+        "seconds": 0.361
       },
       {
         "name": "juzFifteenReviewedLiteralTargetsAtBothWidths",
-        "seconds": 1.085
+        "seconds": 1.501
       },
       {
         "name": "juzFifteenIndependentReverseTargetsAtBothWidthsAndLayouts",
-        "seconds": 0.995
+        "seconds": 1.912
       },
       {
         "name": "juzFifteenReviewedWordMeaningsAtBothWidths",
-        "seconds": 0.711
+        "seconds": 2.133
+      },
+      {
+        "name": "continuationPageRoutingPreservesLegacyAdjacentPolicy",
+        "seconds": 0.225
+      },
+      {
+        "name": "juzTwentyOneContinuedPraiseOpensItsExactEarlierWords",
+        "seconds": 0.297
+      },
+      {
+        "name": "juzFifteenDisplayedContinuationsKeepMissingSourceFallback",
+        "seconds": 0.185
+      },
+      {
+        "name": "paraTwentyNineContinuationHighlightsBothAyahs",
+        "seconds": 0.074
       },
       {
         "name": "juzFifteenReviewedContinuationsAtBothWidthsAndLayouts",
-        "seconds": 0.17
+        "seconds": 0.146
       },
       {
         "name": "juzFifteenAndSixteenSelectPreciseHindiPhrases",
-        "seconds": 0.484
+        "seconds": 0.441
+      },
+      {
+        "name": "juzFifteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+        "seconds": 0.735
       },
       {
         "name": "juzFifteenExactSuppliedTextKeepsSelectionAndPinState",
-        "seconds": 0.576
+        "seconds": 0.555
       }
-    ]
+    ],
+    "wallSeconds": 94.267
   },
   "focusedTraversal": {
     "perWidth": {
       "ayahs": 185,
       "arabicBodyTargets": 2684,
       "arabicOpeningTargets": 8,
-      "linkedHindiBodyLexicalRuns": 5716,
+      "linkedHindiBodyLexicalRuns": 5727,
       "linkedHindiOpeningLexicalRuns": 24,
-      "linkedHindiTotalLexicalRuns": 5740,
-      "retainedPhraseMemberCards": 18
+      "linkedHindiTotalLexicalRuns": 5751,
+      "retainedPhraseMemberCards": 16
     },
     "arabicStartStates": [
       "clear",
@@ -82,28 +111,29 @@
       "arabicBodyTaps": 10736,
       "arabicOpeningTaps": 32,
       "arabicTotalTaps": 10768,
-      "hindiBodyGestures": 45728,
+      "hindiBodyGestures": 45816,
       "hindiOpeningGestures": 192,
-      "hindiTotalGestures": 45920
+      "hindiTotalGestures": 46008
     },
     "excludedFromLinkedHindiTotal": {
-      "continuationLexicalRuns": 17,
+      "continuationLexicalRuns": 16,
       "neutralLexicalRuns": 11
-    }
+    },
+    "countDefinition": "Each linked Hindi target is one contiguous Unicode letter/mark/number run within a linked segment. Counts include the two unnumbered opening Bismillahs; continued and neutral runs are separately tested and excluded here. The separate retained combined Para15/16 method repeats this traversal and is not added to these focused totals."
   },
   "independentFixtures": {
-    "forwardCases": 84,
-    "forwardArabicTaps": 168,
-    "reverseCases": 64,
-    "retainedTwoWordPhraseReverseCases": 9,
-    "reverseGesturesPerWidth": 404,
-    "reverseGesturesBothWidths": 808,
-    "wordCardCases": 76,
-    "wordCardTapsBothWidths": 152,
+    "forwardCases": 114,
+    "forwardArabicTaps": 228,
+    "reverseCases": 103,
+    "retainedTwoWordPhraseReverseCases": 8,
+    "reverseGesturesPerWidth": 668,
+    "reverseGesturesBothWidths": 1336,
+    "wordCardCases": 213,
+    "wordCardTapsBothWidths": 426,
     "wordCardChecks": "Base, context, own teacherNote substring, full own-note visibility; the combined clause note cannot satisfy the own-note assertion.",
     "continuationSegments": 8,
-    "continuationLexicalRuns": 17,
-    "continuationGestures": 136,
+    "continuationLexicalRuns": 16,
+    "continuationGestures": 128,
     "neutralFragments": 3,
     "neutralLexicalRuns": 11,
     "neutralStates": [
@@ -113,7 +143,8 @@
       "first neighbor pinned",
       "second neighbor pinned"
     ],
-    "neutralGestures": 220
+    "neutralGestures": 220,
+    "changedEffectiveCardsCovered": 213
   },
   "legacyRegression": {
     "existingTestBodiesModified": false,
@@ -124,24 +155,115 @@
       "arabicBodyWords": 2747,
       "openingArabicWords": 8,
       "linkedHindiTargetsPerWidth": 5903
+    },
+    "originalTestBodiesPreserved": 266,
+    "totalMethodInventory": 277,
+    "defaultBatchPlan": 62,
+    "finalFullCiResult": "pending",
+    "narrowPrivateHelperLiteralSuccessor": {
+      "ref": "17:47",
+      "word": 15,
+      "before": "तो",
+      "after": "तो बस",
+      "reason": "The negative and except construction jointly expresses restriction; word17 retains its existing primary reverse-owner expectation.",
+      "record": "fixture-successors.json"
     }
   },
   "provenance": {
-    "preparedJavaMatchesCheckout": true,
-    "beforeAfterTrackedInputsMatch": true,
-    "beforeAfterTrackedInputsCount": 49,
+    "preparedProductionJavaMatchesCheckout": true,
+    "preparedProductionJavaCount": 30,
+    "compiledSourceCountIncludingTests": 31,
+    "beforeAfterDistinctInputsMatch": true,
+    "distinctInputHashes": 163,
     "actualFrozenNativeAssetHashesMatchCheckout": true,
     "actualFrozenNativeAssetCount": 115,
-    "distinctInputHashes": 160,
-    "readerHitTestSha256": "d100233db00cf0356ed5a299162a72331d41ecc614e1b5f0aa695962b94fb2dc",
+    "readerHitTestSha256": "c8ac4c48592b2f0f74bc4d656fe27e471c3e084ffd000eb4b48577b97f9c75c3",
+    "linkedAyahTranslationSha256": "b244e56b83d5fba00055bb397106638a7f5153e2b4267f050f852c9f8172b2c4",
+    "mainActivitySha256": "c25f2308059640a5e8d3e2bec7f3f2c74078f2e9e26e59d111e1de7bba6bf5d0",
     "inputFile": "final-native-inputs.json",
+    "frozenAssetsFile": "final-native-frozen-assets.json",
     "junitFile": "final-native.xml",
     "logFile": "final-native.log",
-    "junitPropertiesRemoved": true
+    "junitPropertiesRemoved": true,
+    "fixtureSuccessorsFile": "fixture-successors.json",
+    "fixtureReplacementCount": 6,
+    "independentAdditionalCaseCount": 206,
+    "inputRoles": "The before/after set includes production Java and the test harness, canonical Arabic, source/export content, packaged assets, independent fixtures, MainActivity wiring, and fixture-successor provenance. The 115 actual frozen native assets were independently hashed from the APK archive used by this run."
   },
   "limits": [
-    "Focused native simulation at the two stated pixel widths; no physical-device or AVD execution is claimed.",
-    "The retained combined method also traverses Para 16 as a regression; semantic audit/edit scope remains Para 15.",
-    "Structural traversal alone cannot establish semantic correctness; independent reviewed fixtures and complete human-style reading supplement it."
-  ]
+    "Native Android rendering under Robolectric 4.16.1/API35 at 360 and 510 pixel widths; no physical-device or AVD execution is claimed.",
+    "MainActivity integration wiring is reviewed and fingerprinted. The native tests compile and execute the same LinkedAyahTranslation routing helper that MainActivity invokes; they do not launch the complete MainActivity.",
+    "The retained combined method traverses Para16 only as an existing regression. The semantic audit and content edits remain scoped to Para15.",
+    "The 15 selected methods are the final local focused run. The complete 277-method/62-batch CI run remains a separate required gate.",
+    "Structural traversal cannot establish semantic correctness alone; all185 ayahs were read and independent reviewed fixtures supplement the exhaustive gesture checks."
+  ],
+  "connectedContinuations": {
+    "sourceWords": 5,
+    "childLinks": 7,
+    "fragments": 8,
+    "hindiLexicalRuns": 16,
+    "sourceArabicTapHoldGestures": 40,
+    "connectedHindiTapHoldGestures": 128,
+    "missingSourceFallbackTapHoldGestures": 128,
+    "actualScrollViewNavigationChecks": 4,
+    "legacyRoutingChecks": 32,
+    "checks": [
+      "The production routing helper used by MainActivity resolves exact canonical word IDs across all earlier displayed Para15 ayahs.",
+      "Both 18:2 and non-adjacent 18:4 retain their independent links to both source words in 18:1.",
+      "Source Arabic taps and holds repaint every matching child; child Hindi gestures select and underline only the exact source Arabic word.",
+      "Both widths and collapsed/expanded initial states preserve the selected word, native highlight bitmap, visible details and held/pinned state.",
+      "A neighboring source word clears continuation highlights; missing, unrelated and null previous readers keep the exact-ID fallback.",
+      "Detaching a child or source removes the graph edge without stale paint or retained references.",
+      "Immediate navigation scroll completes before choosing the source; a later layout pass preserves selection, while subsequent ordinary user scrolling clears it."
+    ],
+    "legacyPositiveCases": [
+      "30:17 → 30:18",
+      "69:33 → 69:34",
+      "77:41 → 77:42"
+    ],
+    "legacyBoundaryChecks": [
+      "A null immediately previous reader does not connect an earlier reader outside Para15.",
+      "19:12 → 19:13 remains fallback-only under the pre-existing routing policy."
+    ]
+  },
+  "runtimeNegativeControls": {
+    "scrollOrder": {
+      "method": "juzFifteenContinuationScrollKeepsNewSourceSelection",
+      "preFixBehavior": "Choose the source, then request its on-screen rectangle.",
+      "testsBefore": 7,
+      "failuresBefore": 1,
+      "errorsBefore": 0,
+      "expectedFailure": "The navigation scroll cannot clear the new source selection; actual selectedWord was null.",
+      "fix": "Complete the immediate rectangle request before invoking source.selection.choose.",
+      "sameTestsAfter": 7,
+      "failuresAfter": 0,
+      "includedInFinal15MethodRun": true,
+      "beforeXml": "continuation-scroll-repro.xml",
+      "beforeLog": "continuation-scroll-repro.log",
+      "afterXml": "continuation-runtime-fixed.xml",
+      "afterLog": "continuation-runtime-fixed.log"
+    },
+    "lastChildOnlyInvalidation": {
+      "method": "juzFifteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+      "mutation": "In a temporary harness copy only, replace invalidation of every dependent reader with invalidation of only the last reader.",
+      "tests": 1,
+      "expectedFailures": 1,
+      "errors": 0,
+      "failure": "Q:18:1:W:4 at 360 px failed to invalidate the dependent Hindi view for 18:2.",
+      "productionMutationApplied": false,
+      "unmutatedTestPassed": true,
+      "xml": "continuation-child-invalidation-negative.xml",
+      "log": "continuation-child-invalidation-negative.log"
+    }
+  },
+  "runnerControls": {
+    "serialTests": 21,
+    "parallelTests": 32,
+    "failures": 0,
+    "serialLog": "runner-controls.log",
+    "parallelLog": "parallel-controls.log",
+    "methodInventory": 277,
+    "defaultBatchPlan": 62,
+    "allOriginalBodiesByteIdentical": true
+  }
 }

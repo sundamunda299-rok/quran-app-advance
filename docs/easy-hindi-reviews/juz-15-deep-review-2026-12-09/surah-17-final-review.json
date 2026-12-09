@@ -1,0 +1,2160 @@
+{
+  "schema": 1,
+  "scope": "17:1–111",
+  "reviewer": "isra_semantics",
+  "baseline": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+  "priorPublishedStage": "85aa323bb7c45640bc77604058e84a9e75f0e253",
+  "reviewedConcurrentPR190Head": "843fc6930e3f345a614d0e895c78999d93176c6f",
+  "status": "accepted",
+  "unresolvedSemanticIssues": [],
+  "coverageStages": [
+    {
+      "stage": "initial primary reading",
+      "scope": "Every ayah, Arabic word, Hindi paragraph, card, note and owner across all111 ayahs;1556 Arabic words.",
+      "receipt": "/tmp/juz15-isra-review/review.json"
+    },
+    {
+      "stage": "first repair reread",
+      "scope": "All111 Arabic/full-Hindi texts reread; every changed card/note/owner in37 changed source rows independently reread.",
+      "receipt": "/tmp/juz15-isra-review/postfix-review.json"
+    },
+    {
+      "stage": "concurrent PR comparison",
+      "scope": "All53 changed Surah17 source rows,50 effective generated rows and94 changed card/selection records inPR190 manually compared;36 incremental rows accepted.",
+      "receipt": "/tmp/juz15-isra-review/reconciliation.json"
+    },
+    {
+      "stage": "final generated reconciliation reread",
+      "scope": "All36 incremental generated rows,66 word/card/owner records and62 changed card triplets reread. Two particle-note quotation clarifications inspected after rebuild. Unchanged cards rely on the earlier complete readings; no claim of a new full1556-card manual reread."
+    }
+  ],
+  "counts": {
+    "ayahs": 111,
+    "arabicWords": 1556,
+    "runtimeClauses": 230,
+    "hindiSegments": 2014,
+    "cardsCompared": 1556,
+    "incrementalSourceRows": 36,
+    "incrementalGeneratedRows": 36,
+    "incrementalCardTriplets": 62,
+    "incrementalWordOrOwnerRecords": 66
+  },
+  "all111CanonicalAndSourceRuntimeExportChecks": "passed",
+  "inputFileSha256": {
+    "source-vault/easy-hindi/surah-017.json": "3686b6a8ada8f3427e410e492cea997190e6d8d4f1d8547e8488297ec0df75b8",
+    "data/easy-hindi/017.json": "06025021667f7ceb3e0f1a2856c77f151f47959347442d8fa24a877c110cbdd9",
+    "app/src/main/assets/easy-hindi/017.json": "65a7ff5ced712085c2cae044b2da27679b03fc4e3076fba5aa0a32a49632169b"
+  },
+  "independentExpectations": {
+    "forward": 21,
+    "reverse": 22,
+    "cards": 62,
+    "all105PassedAgainstFinalRuntime": true,
+    "receipt": "/tmp/juz15-isra-review/reconciled-fixture-proposals.json"
+  },
+  "newParagraphChangesVersusPriorPublication": [
+    "17:5",
+    "17:30",
+    "17:38",
+    "17:83"
+  ],
+  "retainedContinuations": [
+    {
+      "ref": "17:10",
+      "source": "Q:17:9:W:8"
+    },
+    {
+      "ref": "17:51",
+      "source": "Q:17:50:W:2"
+    }
+  ],
+  "rowHashFormat": "SHA256 UTF8 JSON with ensure_ascii=False,sort_keys=True,separators=(comma,colon)",
+  "ayahReview": [
+    {
+      "ref": "17:1",
+      "status": "accepted",
+      "sourceRowSha256": "e52af416888f344cbe85e527d22c170eeb59e8d0ce82fe68c9cefe34c38cd709",
+      "expandedRowSha256": "654584197702c8bcacfb95a862ddedf80d28002dcde8205e8b7d68b51ee3ed19",
+      "runtimeRowSha256": "a5028fd1e603d47b14e3279f728f81b456a850f1bf6194bd4281c803306ca5d0",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore the attached third-person pronoun in INNAHU base; retain our suffix-aware hawlahu and precise mosque ownership.",
+      "fullAyahEasy": "वह पाक है जो अपने बंदे को रात के समय मस्जिदे-हराम से मस्जिदे-अक़्सा तक ले गया, ताकि हम उसे अपनी कुछ निशानियाँ दिखाएँ। उस मस्जिद के आसपास हमने बरकत रखी है। बेशक वही सब सुनने वाला, सब देखने वाला है।",
+      "changedCards": [
+        {
+          "word": 18,
+          "arabic": "إِنَّهُۥ",
+          "base": "बेशक वह",
+          "context": "बेशक",
+          "note": "यहाँ इस शब्द का मतलब है: बेशक।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 21,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:2",
+      "status": "accepted",
+      "sourceRowSha256": "75f47db85bdb6d94c84587a3824fc690b7b77e5c0f6ad893e79bc5aada52a757",
+      "expandedRowSha256": "9cc02f5be0665099e04f43770f44fdaa2665735428531a81aadf279cce65b752",
+      "runtimeRowSha256": "006b387521545074fc9409d0f5ee120ab9a5ca299946ffe58ec821c328397946",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Complete WAKILAN standalone base and context including someone; retain our precise dun-primary/min-shared ownership and notes.",
+      "fullAyahEasy": "और हमने मूसा को किताब दी और उसे बनी इस्राईल के लिए राह दिखाने वाली बनाया: “मेरे सिवा किसी को अपना सहारा मत मानना।”",
+      "changedCards": [
+        {
+          "word": 12,
+          "arabic": "وَكِيلًا",
+          "base": "सहारा या ज़िम्मा लेने वाला",
+          "context": "किसी को अपना सहारा",
+          "note": "यहाँ इस शब्द का मतलब है: किसी को अपना सहारा।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 12,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:3",
+      "status": "accepted",
+      "sourceRowSha256": "86bb0043cbe735fbc30383a3876a91800703a63ba66d2d91b81e5126786688c8",
+      "expandedRowSha256": "f416f7604530ea95a83484e6372f4fef7dc566ac59927abd20c9d4a5e6ed0c5f",
+      "runtimeRowSha256": "899eb83c346823773eca4ef95f2ad6281bada4a5f294ac71878323ccff37e648",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Complete MAN contextual relative phrase after the earlier ownership split, and distinguish literal he from Noah in INNAHU; retain our concise offspring base and split.",
+      "fullAyahEasy": "ऐ उन लोगों की औलाद जिन्हें हमने नूह के साथ सवार किया था! बेशक नूह बहुत शुक्रगुज़ार बंदे थे।",
+      "changedCards": [
+        {
+          "word": 2,
+          "arabic": "مَنْ",
+          "base": "जो",
+          "context": "उन लोगों की … जिन्हें",
+          "note": "यह उन लोगों की पहचान बताता है जिन्हें नूह के साथ सवार किया गया था।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 6,
+          "arabic": "إِنَّهُۥ",
+          "base": "बेशक वह",
+          "context": "बेशक नूह",
+          "note": "यहाँ इस शब्द का मतलब है: बेशक नूह।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:4",
+      "status": "accepted",
+      "sourceRowSha256": "45b784a2a7e27e735fbd1665c8080ef5219a635a46f2070b1fd2ea51b3087748",
+      "expandedRowSha256": "bef2785ee122c8d51e4e34feb41800b48501258be975140d43a87af2db45a2ad",
+      "runtimeRowSha256": "a19455a06a426f65b46ec3063bef0fb323b42b0cbd406913e9dcfc8e24413dd7",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Two corruptions and great arrogance preserved; verb11 full arrogance base already restored.",
+      "fullAyahEasy": "और हमने बनी इस्राईल को किताब में साफ़ बता दिया था: तुम ज़मीन में दो बार ज़रूर बिगाड़ फैलाओगे और बहुत अकड़ दिखाओगे।",
+      "changedCards": [],
+      "arabicWords": 13,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:5",
+      "status": "accepted",
+      "sourceRowSha256": "cf180b303c1532d3a6c839093f9565a565d0255f9615a74d93c7e6d01b6b525c",
+      "expandedRowSha256": "717106f1c3cf5a6bc7347ac9a7561550c19e824a794e7dbf12bfb0291d8b0117",
+      "runtimeRowSha256": "554fce3c46d616d67c7a97baa53ee103530b5516b52012c3ffab1a69320df652",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Add natural partitive in dono me se to the first-of-two phrase while preserving our independently repaired homes-between/searching sentence.",
+      "fullAyahEasy": "फिर जब इन दोनों में से पहले वादे का वक़्त आया, हमने तुम पर अपने बंदे भेजे, जो लड़ाई में बहुत ताक़तवर थे। वे घरों के बीच घुसकर छानबीन करने लगे। यह ऐसा वादा था जो पूरा होकर रहा।",
+      "changedCards": [
+        {
+          "word": 4,
+          "arabic": "أُولَىٰهُمَا",
+          "base": "इन दोनों में से पहले",
+          "context": "इन दोनों में से पहले",
+          "note": "यहाँ इस शब्द का मतलब है: इन दोनों में से पहले।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 17,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:6",
+      "status": "accepted",
+      "sourceRowSha256": "61688bf9e96c04175c8ed7b51d3e73a197368f6b58e466af9dffbb77086b6121",
+      "expandedRowSha256": "4747f94f9c047b2479402b8d3612b1404abac030a5af2c11a4c8cb6147faddf5",
+      "runtimeRowSha256": "b39b61663cfd41a98807bf3e3b911a982263fc7f1d42a4c38d5eb01af84ba0af",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore standalone for-you and and-sons base meanings; retain our return verb repair.",
+      "fullAyahEasy": "फिर हमने पलड़ा तुम्हारे पक्ष में कर दिया और तुम उन पर हावी हो गए। और हमने धन और बेटों से तुम्हारी मदद की और तुम्हें संख्या में ज़्यादा कर दिया।",
+      "changedCards": [
+        {
+          "word": 3,
+          "arabic": "لَكُمُ",
+          "base": "तुम्हारे लिए",
+          "context": "तुम्हारे पक्ष में … तुम",
+          "note": "यहाँ इस शब्द का मतलब है: तुम्हारे पक्ष में … तुम।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 8,
+          "arabic": "وَبَنِينَ",
+          "base": "और बेटे",
+          "context": "और बेटों से",
+          "note": "यहाँ इस शब्द का मतलब है: और बेटों से।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 11,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:7",
+      "status": "accepted",
+      "sourceRowSha256": "75a4e942f09ee36fbaaa7d7da3ccb3e70ed5b8d96de2d473f948a948afa4e54d",
+      "expandedRowSha256": "86065495d78136e53ea7991a33d76124c2bd48840d91dee48f2d019b9b69d618",
+      "runtimeRowSha256": "f38b4c636fd91e51b8eb789dff16063c4159eb889ca3ef26c9d9ea68530746a3",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Attach the Hindi genitive ka to your-faces, not the purpose verb; preserve our documented neutral sending bridge and explicit purpose base.",
+      "fullAyahEasy": "अगर भलाई करोगे, तो अपने लिए भलाई करोगे। और अगर बुराई करोगे, तो उसका नुकसान भी तुम्हें ही होगा। फिर जब दूसरे वादे का वक़्त आया, हमने उन्हें भेजा ताकि वे तुम्हारे चेहरों का रंग ग़म से बदल दें और मस्जिद में दाख़िल हों जैसे पहली बार उसमें दाख़िल हुए थे। और जिस चीज़ पर वे क़ाबू पा लें, उसे पूरी तरह तबाह कर दें।",
+      "changedCards": [
+        {
+          "word": 13,
+          "arabic": "وُجُوهَكُمْ",
+          "base": "तुम्हारे चेहरे",
+          "context": "तुम्हारे चेहरों का",
+          "note": "चेहरे बिगड़ने में यहाँ हार का अपमान और दुख चेहरे पर उतर आने का भाव है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 23,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:8",
+      "status": "accepted",
+      "sourceRowSha256": "beda399564812301ce4f1bafb99c28ee37f2696f762039fe981a029daf549bd8",
+      "expandedRowSha256": "b1a3c6b38b5b12ba03ac19cff6fcb94e2a22ab1092573ef58ac22fedab29f751",
+      "runtimeRowSha256": "66e6a758f6a7acb4fea436f47f91e9fbde3cf4d174397d4ca6654eebd9e3ed9e",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Mercy and return to wrongdoing/punishment preserved; implied complements are explained by context.",
+      "fullAyahEasy": "उम्मीद है कि तुम्हारा रब तुम पर रहम करे। और अगर तुम फिर उसी बुराई पर लौटे, तो हम भी सज़ा देने को लौटेंगे। और हमने इनकार करने वालों के लिए जहन्नम को क़ैदखाना बनाया है।",
+      "changedCards": [],
+      "arabicWords": 11,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:9",
+      "status": "accepted",
+      "sourceRowSha256": "2828b5e90a6f2524537ff25d8d5f3fef951351d7db858c1a38ec5cc01afd2d41",
+      "expandedRowSha256": "8d4575b77c7da6bb69c6073c5c1993926cd2571e4aaed430577525c56ffecef0",
+      "runtimeRowSha256": "0f5b9938409554734665ee23a4816e494c6ffe6634a1255fd7fb19b4e9864ecf",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Guidance and believers reward preserved; yahdi card should explicitly say guidance.",
+      "fullAyahEasy": "बेशक यह क़ुरआन वह राह दिखाता है जो सबसे सीधी है। और जो ईमान वाले नेक काम करते हैं, उन्हें खुशखबरी देता है कि उनके लिए बड़ा इनाम है।",
+      "changedCards": [],
+      "arabicWords": 16,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:10",
+      "status": "accepted",
+      "sourceRowSha256": "3daa19ef12b2673af149f1a3c9a91907b04e7c1290895a8af4f3ec4b1f33b733",
+      "expandedRowSha256": "083f58cb5b74babb0d106819f89938a3f5c71fef1f51655a5da27063150bc95e",
+      "runtimeRowSha256": "d6cee2ce5fa9a10b7e3446b0577fac59c6455ea54e0fca723f9cd15c0b37ae65",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Unbelievers punishment preserved; the it-also-tells bridge inherits preceding discourse rather than an explicit verb in wa-anna.",
+      "fullAyahEasy": "और यह भी बताता है कि जो लोग आख़िरत पर ईमान नहीं रखते, उनके लिए हमने दर्दनाक सज़ा तैयार कर रखी है।",
+      "changedCards": [],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:11",
+      "status": "accepted",
+      "sourceRowSha256": "a588e0ac731e4d6da541e23d605fa0b1f02a4895271fb03ab095de111ba04dda",
+      "expandedRowSha256": "a4471ab60ccf4a6a3be2c93a3ac4dd3e71d6a9d1121c8a95249ff1248af920ae",
+      "runtimeRowSha256": "c4b42d94ff711c80f3f01099c9a2ea639423eb62aa538fdb3c78ed9285e37b2b",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Human requesting evil and haste both preserved.",
+      "fullAyahEasy": "और इंसान भलाई माँगने की तरह बुराई भी माँग बैठता है। और इंसान बड़ा जल्दबाज़ है।",
+      "changedCards": [],
+      "arabicWords": 8,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:12",
+      "status": "accepted",
+      "sourceRowSha256": "9f58c2af30051ca8db5666d22b24ec4b75ffb7835b13be432ba80a285d88a0a6",
+      "expandedRowSha256": "14ac86ecc980562f7ff358999f870ae03e153f6fdaf3360fb10c89dd4ca58cbd",
+      "runtimeRowSha256": "dc5d925b8e8ddd69ec28ebd209e10f9272003f2a7740bf52f42dfff87cf62580",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Distinguish literal erased and bounty from contextual darkened and livelihood; retain our shared night/day object marker.",
+      "fullAyahEasy": "और हमने रात और दिन को दो निशानियाँ बनाया। फिर रात की निशानी को अँधेरा किया और दिन की निशानी को रोशन बनाया, ताकि तुम अपने रब की ओर से रोज़ी तलाश करो और सालों की गिनती और हिसाब जानो। और हमने हर चीज़ खोल-खोलकर समझा दी है।",
+      "changedCards": [
+        {
+          "word": 5,
+          "arabic": "فَمَحَوْنَآ",
+          "base": "फिर हमने मिटा दिया",
+          "context": "फिर अँधेरा किया",
+          "note": "यह रात की निशानी को मिटाने या फीका करने का भाव बताता है। यहाँ सहज हिंदी में रात की निशानी को अँधेरा किया कहा गया है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 13,
+          "arabic": "فَضْلًا",
+          "base": "मेहरबानी",
+          "context": "रोज़ी",
+          "note": "यहाँ रब की मेहरबानी से मिलने वाली रोज़ी की तलाश का ज़िक्र है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 23,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:13",
+      "status": "accepted",
+      "sourceRowSha256": "b79ce3b1623008ed47f0050ca278786b57b0f8cf8fd0fe89a995f2ebc6861c58",
+      "expandedRowSha256": "5b86aaa9f57fa179ab617b8d15801e11a94bacf96c19d28cb72c362b0a1d12a2",
+      "runtimeRowSha256": "789f13802d2065cf8c291a8218bf6d449b979cc843841254085001512d18aecc",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore attached his in the literal bird card; preserve the explained deeds metaphor.",
+      "fullAyahEasy": "और हमने हर इंसान के कर्म उसकी गर्दन में बाँध दिए हैं। और हम क़यामत के दिन उसके लिए एक किताब निकालेंगे, जिसे वह खुली हुई पाएगा।",
+      "changedCards": [
+        {
+          "word": 4,
+          "arabic": "طَٰٓئِرَهُۥ",
+          "base": "उसका पक्षी",
+          "context": "कर्म",
+          "note": "गर्दन में बाँधने का चित्र बताता है कि हर इंसान अपने किए का ज़िम्मेदार है। यहाँ पक्षी के लिए आया शब्द इंसान के कर्मों और उनके अंजाम को बताता है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 13,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:14",
+      "status": "accepted",
+      "sourceRowSha256": "1a81fe3dd2f2995ed15871d9ffadbea1e4745c37bbc0200fc59c48e144f53a22",
+      "expandedRowSha256": "f22348d1501d8b7bd0aed3bd31b69b14969e04e103da26be4f7f359d48b57881",
+      "runtimeRowSha256": "486463e6f95ebec07b7247d52423ead235fbf53b3d4cad2a92d61263f7cac999",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Self-accounting command faithful.",
+      "fullAyahEasy": "अपनी किताब पढ़ो। आज तुम ख़ुद ही अपना हिसाब लेने के लिए काफ़ी हो।",
+      "changedCards": [],
+      "arabicWords": 7,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:15",
+      "status": "accepted",
+      "sourceRowSha256": "5d004f572b1da894f712c683af57d1b1e232d7e02b0bf5b31a2a7a7896f36aca",
+      "expandedRowSha256": "6131ab39748ee73d34949b662becdfb317b48327bb447d9ea2b95e14c504ee7e",
+      "runtimeRowSha256": "3f9545b1c56a3945e7c168b85a6551f8b5090bffaac79165f7e20f2531427f16",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Guidance and error consequences, no burden transfer and messenger-before-punishment preserved; negative and until structures retain meaning.",
+      "fullAyahEasy": "जो सीधी राह अपनाता है, वह अपने ही फ़ायदे के लिए अपनाता है। और जो भटकता है, उसके भटकने का नुकसान उसे ही होता है। और कोई बोझ उठाने वाला दूसरे का बोझ नहीं उठाता। और हम सज़ा नहीं देते, जब तक हम कोई रसूल न भेज दें।",
+      "changedCards": [],
+      "arabicWords": 21,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:16",
+      "status": "accepted",
+      "sourceRowSha256": "040ea65fa427b09627983a83a5ef467c123e18c0b8f6804d08e26c7f00f4c5fd",
+      "expandedRowSha256": "7e2d100d3663348e92c2c41321ef99adce57fffeffb11081bedb5561c20fd3e0",
+      "runtimeRowSha256": "af3eafb74f85febeb7b44e926bed873918b226e70c433f2f34b532339fc570a1",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Command and wealthy peoples disobedience kept distinct, with teacher note preventing divine-command-to-sin interpretation.",
+      "fullAyahEasy": "और जब हम किसी बस्ती को तबाह करने का इरादा करते हैं, उसके खुशहाल लोगों को हुक्म देते हैं। फिर वे वहाँ नाफ़रमानी करते हैं। उस पर फ़ैसला लागू हो जाता है और हम उसे पूरी तरह तबाह कर देते हैं।",
+      "changedCards": [],
+      "arabicWords": 14,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:17",
+      "status": "accepted",
+      "sourceRowSha256": "33bd370a2fbb48bf675924171ef1f3db444d23eb74255f7b53d1bd02738e7226",
+      "expandedRowSha256": "f9b952ce1a5fc1b222085ec0c35c0551ae7204b597919b22652be2c10c748ca7",
+      "runtimeRowSha256": "9679ff81ca6e80028148d4408974ea1c32d07469da271e774437fe70b426d303",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Post-Noah generations and divine knowledge of sins preserved; partitive group should be assessed as shared token, not omitted word.",
+      "fullAyahEasy": "और हमने नूह के बाद कितनी ही पीढ़ियाँ तबाह कर दीं। और तुम्हारा रब काफ़ी है: वह अपने बंदों के गुनाहों की पूरी ख़बर रखता है और उन्हें देखता है।",
+      "changedCards": [],
+      "arabicWords": 13,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:18",
+      "status": "accepted",
+      "sourceRowSha256": "8adafe6c115ec16732db669d84d25bf20bfa61f93531c8a46e38d2929ca5a202",
+      "expandedRowSha256": "2325ab3fe01104801f7915efc1ec4755b00a2c1546bb908281b81fdbd4bce7fd",
+      "runtimeRowSha256": "7a483e45f82e1b7ed3eeb54301ae248e319d09b7c59c80761a9524037589c965",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "KANA has habitual contextual hai here, while literal past base remains; make blamed/driven-away standalone bases complete instead of phrase fragments.",
+      "fullAyahEasy": "जो इसी दुनिया का जल्दी मिलने वाला सुख चाहता है, उसी में जितना हम चाहें, जिसे चाहें, उसे जल्दी दे देते हैं। फिर उसके लिए जहन्नम ठहराते हैं, निंदा और धुत्कार के साथ वह उसमें जलेगा।",
+      "changedCards": [
+        {
+          "word": 2,
+          "arabic": "كَانَ",
+          "base": "वह था",
+          "context": "है",
+          "note": "यहाँ काना युरीदु मिलकर सामान्य चाहत का भाव देते हैं। सहज हिंदी में इसे «चाहता है» कहा गया है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 17,
+          "arabic": "مَذْمُومًا",
+          "base": "निंदा झेलता हुआ",
+          "context": "निंदा और",
+          "note": "यहाँ इस शब्द का मतलब है: निंदा और।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 18,
+          "arabic": "مَّدْحُورًا",
+          "base": "धुत्कारा हुआ",
+          "context": "धुत्कार के साथ",
+          "note": "यहाँ इस शब्द का मतलब है: धुत्कार के साथ।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 18,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:19",
+      "status": "accepted",
+      "sourceRowSha256": "3eb59474bc8a59794fba9c5f1c97f7fa83562b1f345ed0c865a7cabdd0d9026b",
+      "expandedRowSha256": "e88b51967e69dac774063c2804ee63c5b709dd979c7f9eff2445a91246c0d37c",
+      "runtimeRowSha256": "88ce89b814858b5c2f645570fd4693e865170702aa481e3e67d6a3d1cc0567a2",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Afterlife effort conditioned on faith preserved; wasa'a card loses striving verb by saying only and-do.",
+      "fullAyahEasy": "और जो आख़िरत चाहे और उसके लिए वैसी कोशिश करे जैसी करनी चाहिए, जबकि वह ईमान रखता हो, तो ऐसे लोगों की कोशिश की क़द्र होगी।",
+      "changedCards": [],
+      "arabicWords": 12,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:20",
+      "status": "accepted",
+      "sourceRowSha256": "f541de541bf7a29d4fb63618053baa9d940ea6c8ca494d8637bd703c68a3e71f",
+      "expandedRowSha256": "2ec760772091b736383b279b920e7fa2bd2580232fbb99d4b45b8816051dfd1e",
+      "runtimeRowSha256": "65be2d55f45050235dc805db09a0db552557e8ef2376f1c6d31c3eb9abb614c8",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Both groups provision and unrestricted gift preserved.",
+      "fullAyahEasy": "हम तुम्हारे रब की देन से इनको और उनको, सबको देते हैं। और तुम्हारे रब की देन रोकी नहीं गई है।",
+      "changedCards": [],
+      "arabicWords": 12,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:21",
+      "status": "accepted",
+      "sourceRowSha256": "0bd35120c527e6549116a97698009f2f1d2ad45a185f97237e54784d7b85fe00",
+      "expandedRowSha256": "8a44ac6ea9d9df2f6e085a0610c132d7d6d9993480076ee20e955f7165b1d8dc",
+      "runtimeRowSha256": "3ea730d8b1e8d9990f3f5bf64a3df2d611d122e0ba984b2af67ee73167c3ccdf",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Relative worldly provision and greater hereafter degrees preserved.",
+      "fullAyahEasy": "देखो, हमने कैसे उनमें से कुछ को दूसरों से बढ़कर दिया है। और आख़िरत के दर्जे कहीं बड़े हैं और वहाँ एक-दूसरे पर बढ़त भी कहीं ज़्यादा है।",
+      "changedCards": [],
+      "arabicWords": 11,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:22",
+      "status": "accepted",
+      "sourceRowSha256": "ec0c62e438ceaaed8d696fe072bb49a973253cecbc4671ea4d46cb44828c3b5f",
+      "expandedRowSha256": "490a161706bfcb3f31e267df9909218e0dea965f49feb463206e4727982e5d88",
+      "runtimeRowSha256": "489adfbb3bdf2971b816bfc842ee9bbca861ecb5930e6b7859510efbfd281c66",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Second deity prohibition and censured forsaken result preserved.",
+      "fullAyahEasy": "अल्लाह के साथ किसी और को इबादत के लायक मत मानो, वरना निंदा झेलते और बेसहारा बैठे रह जाओगे।",
+      "changedCards": [],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:23",
+      "status": "accepted",
+      "sourceRowSha256": "8805841586fd77e8486cd1a9411557ea8130416bdd6210b5b1114b11bbe13481",
+      "expandedRowSha256": "5dad14b5ce04e159c37274bd51fc04d4736953112955d7e9c043e5914420d2e8",
+      "runtimeRowSha256": "2a6a31f767089ce875cdb15fe73dab346d601bf92764bbfc6f581e931177ec2f",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Parents kindness, no uff/rebuke and respectful speech fully preserved.",
+      "fullAyahEasy": "और तुम्हारे रब ने फ़ैसला किया है कि उसके सिवा किसी की इबादत न करो और माँ-बाप के साथ भलाई करो। अगर उनमें से एक या दोनों तुम्हारे पास बुढ़ापे को पहुँच जाएँ, तो उन्हें उफ़ भी न कहो, और न उन्हें झिड़को, बल्कि उनसे आदर वाली बात कहो।",
+      "changedCards": [],
+      "arabicWords": 25,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:24",
+      "status": "accepted",
+      "sourceRowSha256": "5b27b67b36f76f35732360e6020a718553e3f9caac57e84a8589b5afacd4eb5b",
+      "expandedRowSha256": "c33e929e9ab11c347bf801e1b3a517f6126aa2aac691279ae6cd1ab252d0023f",
+      "runtimeRowSha256": "16d72c2b100a694b2ceecbafd54054aca826c379fc24337c80f024f3d29bf4ba",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore my in the vocative Lord base and synchronize a stale glossary description.",
+      "fullAyahEasy": "और रहमत से उनके सामने विनम्रता का पंख झुका दो। और कहो, “मेरे रब! उन दोनों पर रहम कर, जैसे उन्होंने बचपन में मुझे पाला।”",
+      "changedCards": [
+        {
+          "word": 8,
+          "arabic": "رَّبِّ",
+          "base": "मेरे रब",
+          "context": "मेरे रब",
+          "note": "रब वह है जो पैदा करता, पालता और सँभालता है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 12,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:25",
+      "status": "accepted",
+      "sourceRowSha256": "b53dcb75d1ceb0ac64ff204036c7ade93bf914e532e87b7a81536cf5e6b29fab",
+      "expandedRowSha256": "a3010e3c323399ce1e71246a64905116a579618a56fb1b8c0c611e633d3fc207",
+      "runtimeRowSha256": "0e812c11a2749b614ec64ab5d83bb90bb113914e880ebc0e89b4d8e9a6917f3e",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Knowledge of inward intentions and forgiveness for returning preserved.",
+      "fullAyahEasy": "तुम्हारे दिलों में जो है, तुम्हारा रब उसे सबसे अच्छी तरह जानता है। अगर तुम नेक हो, तो बेशक वह अपनी ओर लौटने वालों के लिए बहुत माफ़ करने वाला है।",
+      "changedCards": [],
+      "arabicWords": 12,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:26",
+      "status": "accepted",
+      "sourceRowSha256": "0c8db28d84265cb8da863e3f4e221d4afc218e6a0a46a4f59a1335871d8745ff",
+      "expandedRowSha256": "e58f43a272e28e280f4defde21158abec8cbed5a704f7d9474c48483aa716121",
+      "runtimeRowSha256": "bfe2d7ec4df6fda40fe1b106bbf158f957334d92461cfe544f7b8f990a94e9fc",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Give DHA the possessor meaning wala within kinship phrase; restore AND on the prohibition base.",
+      "fullAyahEasy": "और रिश्तेदार को उसका हक़ दो, और ज़रूरतमंद और मुसाफ़िर को भी। और फ़िज़ूलखर्ची करके माल मत उड़ाओ।",
+      "changedCards": [
+        {
+          "word": 2,
+          "arabic": "ذَا",
+          "base": "वाला",
+          "context": "वाला",
+          "note": "ज़ा और क़ुर्बा मिलकर रिश्ते वाला, यानी रिश्तेदार कहते हैं।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 8,
+          "arabic": "وَلَا",
+          "base": "और मत",
+          "context": "और मत",
+          "note": "इसमें और के साथ किसी काम से रोकने वाला मत भी जुड़ा है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 10,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:27",
+      "status": "accepted",
+      "sourceRowSha256": "f23bb7a1ebc57131729015bb15b56f6cb5ee00a201db72dbcfd737397c563b8a",
+      "expandedRowSha256": "8a2813181340d6696beec7a2e8f7e9bc80517827f96501b7f96c6635c459b4f2",
+      "runtimeRowSha256": "19ab953c68a1cc3a539185e45e9bc65ce967a3937cc031ac411c0f29ac76b9cc",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Wasteful/devils brotherhood and Satan ingratitude preserved.",
+      "fullAyahEasy": "बेशक फ़िज़ूलखर्ची करने वाले शैतानों के भाई हैं। और शैतान अपने रब का बड़ा नाशुक्रा है।",
+      "changedCards": [],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:28",
+      "status": "accepted",
+      "sourceRowSha256": "bf9e10a6a6d8231bc26eb11ac1cc6bf4b077bc0f4a138bd5a7f34cbbab1a7201",
+      "expandedRowSha256": "a32cdfa0ce220c5243c852528879c1867eb5b6ff2e5729e7fcef7d8002591aed",
+      "runtimeRowSha256": "58b5a2cce7544952cb64af66cd1eb2c5efce35852e7cfba13a69f8a21975e5f7",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Awaiting provision and gentle response to needy preserved.",
+      "fullAyahEasy": "और अगर तुम्हें उनसे मुँह फेरना पड़े क्योंकि तुम अपने रब से उस मेहरबानी की तलाश में हो जिसकी तुम्हें उम्मीद है, तो उनसे नरमी से बात कहो।",
+      "changedCards": [],
+      "arabicWords": 12,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:29",
+      "status": "accepted",
+      "sourceRowSha256": "ee914534f38c49b72fe2d7c657d0c81786e7cc46eef2408488478649fb3a49eb",
+      "expandedRowSha256": "e516ae137bc69d2299ca8b42db5588ecf68363fc2612eacb51c558dfb7b6b93a",
+      "runtimeRowSha256": "3877887ecd2f591ba9f833c5b7858e3eff6b67118779af0584a7ad85ad4c40e1",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore conjunction and attached neck/hand pronouns in bases; preserve our precise totality/action sharing.",
+      "fullAyahEasy": "और अपना हाथ गर्दन से बँधा हुआ मत रखो, और न पूरा का पूरा खोल दो, वरना निंदा सहते और ख़ाली हाथ बैठे रह जाओगे।",
+      "changedCards": [
+        {
+          "word": 1,
+          "arabic": "وَلَا",
+          "base": "और मत",
+          "context": "और मत",
+          "note": "इसमें और के साथ किसी काम से रोकने वाला मत भी जुड़ा है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 6,
+          "arabic": "عُنُقِكَ",
+          "base": "तुम्हारी गर्दन",
+          "context": "गर्दन",
+          "note": "यहाँ इस शब्द का मतलब है: गर्दन।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 8,
+          "arabic": "تَبْسُطْهَا",
+          "base": "उसे खोल दो",
+          "context": "खोल दो",
+          "note": "हाथ बाँधना कंजूसी का और उसे पूरा खोल देना बिना हिसाब सब खर्च कर देने का चित्र है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 13,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:30",
+      "status": "accepted",
+      "sourceRowSha256": "3a920fce3e67c73a1be6967c78c377afdb67dd378785a25956d924685e3ca978",
+      "expandedRowSha256": "71490bb867aac213949221353c2b937337d3b5e4a91d8f14540d8d80f7f42924",
+      "runtimeRowSha256": "06efe0cf98b832dc62846f247d70732b60e2fc4b365ae622bf10d8aa5ccb2df1",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Use the clearer for-whomever-He-wills recipient construction; align both occurrences to LIMAN and preserve divine agency.",
+      "fullAyahEasy": "बेशक तुम्हारा रब जिसके लिए चाहता है, रोज़ी बढ़ा देता है और जिसके लिए चाहता है, कम कर देता है। बेशक वह अपने बंदों को अच्छी तरह जानने वाला, देखने वाला है।",
+      "changedCards": [
+        {
+          "word": 5,
+          "arabic": "لِمَن",
+          "base": "जिसके लिए",
+          "context": "जिसके लिए",
+          "note": "यहाँ इस शब्द का मतलब है: जिसके लिए।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 12,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:31",
+      "status": "accepted",
+      "sourceRowSha256": "7d6f7f81a1ebe0526ab0f6f31ff47d079bbd69f4162ff58cd442491911c7c6d7",
+      "expandedRowSha256": "44cc33200429f62df153bc6bafbc836f47b95afe49cb8d32c40424346b682734",
+      "runtimeRowSha256": "cc18e3d57a2822c128edf8e0b434515972b9841280adfe669367b86fed28850d",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore attached AND in the prohibition base.",
+      "fullAyahEasy": "और ग़रीबी के डर से अपने बच्चों को मत मार डालो। हम ही उन्हें रोज़ी देते हैं और तुम्हें भी। बेशक उन्हें मार डालना बहुत बड़ा गुनाह है।",
+      "changedCards": [
+        {
+          "word": 1,
+          "arabic": "وَلَا",
+          "base": "और मत",
+          "context": "और मत",
+          "note": "इसमें और के साथ किसी काम से रोकने वाला मत भी जुड़ा है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 13,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:32",
+      "status": "accepted",
+      "sourceRowSha256": "a84ee759919a24f0bbba081525eb0847ef1e5120ebc162b1c78eac23bb3dc71c",
+      "expandedRowSha256": "cb227c0eaff46c371d0fc52e9caa715699c2f1b30a53e97b608efddf28205dc4",
+      "runtimeRowSha256": "9c19f1edb798719e3c026bad3ec9817b5148c862a6e2a523c8856a4a94a8e89d",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore attached AND in the prohibition base.",
+      "fullAyahEasy": "और ज़िना के पास भी मत जाओ। बेशक वह बेशर्मी है और बहुत बुरा रास्ता है।",
+      "changedCards": [
+        {
+          "word": 1,
+          "arabic": "وَلَا",
+          "base": "और मत",
+          "context": "और मत",
+          "note": "इसमें और के साथ किसी काम से रोकने वाला मत भी जुड़ा है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 8,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:33",
+      "status": "accepted",
+      "sourceRowSha256": "1d97eae8239a656562e5c090fc1aabd6c2fe4ea7810dc7a58aa79e49502e9513",
+      "expandedRowSha256": "866283637042ebd4bc810cd0c16cce6c3210421cf6aaa67f33583e34f27f2612",
+      "runtimeRowSha256": "f50352b5a6c1503f015693be5f402dcff19f26a2249e9f5cbdec33232b850741",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Replace ambiguous isolated tum jaan lo with maar daalo; keep legal exception explanation as context and use a concise base.",
+      "fullAyahEasy": "और जिसे अल्लाह ने मारना हराम किया है, उसकी जान न लो, सिवा ऐसे मामले के जहाँ इंसाफ़ के मुताबिक़ इसकी इजाज़त हो। और जो ज़ुल्म से मार डाला जाए, तो उसके वारिस को हमने अधिकार दे दिया है। तो जान लेने में वह हद से आगे न बढ़े; बेशक उसे मदद मिली हुई है।",
+      "changedCards": [
+        {
+          "word": 2,
+          "arabic": "تَقْتُلُوا۟",
+          "base": "मार डालो",
+          "context": "लो",
+          "note": "यहाँ इस शब्द का मतलब है: लो।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 8,
+          "arabic": "بِٱلْحَقِّ",
+          "base": "जायज़ हक़ के साथ",
+          "context": "ऐसे मामले के जहाँ इंसाफ़ के मुताबिक़ इसकी इजाज़त हो",
+          "note": "यहाँ अपवाद सिर्फ़ उस काम के लिए है जिसका जायज़ अधिकार हो। आगे आयत उस अधिकार में भी हद न पार करने की बात कहती है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 22,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:34",
+      "status": "accepted",
+      "sourceRowSha256": "b75f84b52e7180b93b3795749a59abd823c6875789910f1d6d2ccaf253e2535b",
+      "expandedRowSha256": "38349e84ba8d5f9ac04f192e23b1462281e5020ac00be6be2711bfe92790a703",
+      "runtimeRowSha256": "64a982195fd863ef079a17c63166a0bba0a8c4c3b6bfcf5fd3753efde35ee1e3",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore attached AND in prohibition; preserve our repaired relative card and reaching base rather than swapping equivalent contextual wording.",
+      "fullAyahEasy": "और जब तक यतीम जवान न हो जाए, उसके माल के पास मत जाओ, सिवाय उस तरीके के जो उसके लिए सबसे अच्छा हो। और वादा पूरा करो। बेशक वादे के बारे में सवाल होगा।",
+      "changedCards": [
+        {
+          "word": 1,
+          "arabic": "وَلَا",
+          "base": "और मत",
+          "context": "और मत",
+          "note": "इसमें और के साथ किसी काम से रोकने वाला मत भी जुड़ा है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 17,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:35",
+      "status": "accepted",
+      "sourceRowSha256": "3ef32eeb054e63dfba8c46418dc3788ad1e3439c3a1adcc46b4c576e786d96ce",
+      "expandedRowSha256": "d2051a2fd13573c10f7ef1b78a8aa85019755d2ed6ad720ebcf364536c14aaeb",
+      "runtimeRowSha256": "c73f7b7f234afdc35443645d6a0dafd58b162604845249e21c8cae5fcea9c3ac",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Full measure, fair scale and better outcome preserved.",
+      "fullAyahEasy": "और जब नापो, नाप पूरा करो और सही तराज़ू से तौलो। यह अच्छा है और अंजाम में बेहतर है।",
+      "changedCards": [],
+      "arabicWords": 11,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:36",
+      "status": "accepted",
+      "sourceRowSha256": "9cc0498f4b05e80cd91b486408548c73822291e506619dd3dd75887a6e92e42f",
+      "expandedRowSha256": "913e108cf0dbeb7a76e0de0b1483824d256ee52f212c9a170a9f15630c47de49",
+      "runtimeRowSha256": "44f6ee1000b131c65d87e893788a36ee78846cc5f033007a269c3c6a974944d2",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore AND, literal hearing/sight faculties and attached pronoun in about-it; retain natural organ-based main Hindi and synchronized context.",
+      "fullAyahEasy": "और जिस बात की तुम्हें जानकारी नहीं है, उसके पीछे मत चलो। बेशक कान, आँख और दिल, इन सबके बारे में पूछताछ होगी।",
+      "changedCards": [
+        {
+          "word": 1,
+          "arabic": "وَلَا",
+          "base": "और मत",
+          "context": "और मत",
+          "note": "इसमें और के साथ किसी काम से रोकने वाला मत भी जुड़ा है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 9,
+          "arabic": "ٱلسَّمْعَ",
+          "base": "सुनने की शक्ति",
+          "context": "कान",
+          "note": "यह सुनने की शक्ति है। आसान हिंदी में इसे कान कहा गया है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 10,
+          "arabic": "وَٱلْبَصَرَ",
+          "base": "और देखने की शक्ति",
+          "context": "आँख",
+          "note": "यह देखने की शक्ति है। आसान हिंदी में इसे आँख कहा गया है; शुरू में और भी जुड़ा है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 15,
+          "arabic": "عَنْهُ",
+          "base": "उसके बारे में",
+          "context": "बारे में",
+          "note": "यहाँ इस शब्द का मतलब है: बारे में।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 16,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:37",
+      "status": "accepted",
+      "sourceRowSha256": "ab0632af6d237cb228026bf56d973e380202553b006acf16bcce48685173af77",
+      "expandedRowSha256": "2e3017d262a048eb34cad06bd04d7535cf41d8e19071d911ad52cd45930a9364",
+      "runtimeRowSha256": "671b3f2e41e5e569d4777d40c2b08e4bc595fcf4f6526a9e9d5f10cc26cfb576",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore attached AND in prohibition base.",
+      "fullAyahEasy": "और ज़मीन पर अकड़कर मत चलो। बेशक तुम ज़मीन को फाड़ नहीं सकते और न ऊँचाई में पहाड़ों तक पहुँच सकते हो।",
+      "changedCards": [
+        {
+          "word": 1,
+          "arabic": "وَلَا",
+          "base": "और मत",
+          "context": "और मत",
+          "note": "इसमें और के साथ किसी काम से रोकने वाला मत भी जुड़ा है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 13,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:38",
+      "status": "accepted",
+      "sourceRowSha256": "7f929b4aab79717bf029c960693fa00c300958723722f301489327d8dfba7df3",
+      "expandedRowSha256": "2de2572847b5aff59d46066f5c53a35de8e786f6610d464f771b7821817da696",
+      "runtimeRowSha256": "84e6049a97bb994d8d4f6ddc2ad7b6e08a17ec8981754a5cf089101af1db607d",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Clarify evil among the preceding matters, avoiding an apparent condemnation of every preceding good instruction; preserve exact word boundaries.",
+      "fullAyahEasy": "इन सब बातों में जो बुराई है, वह तुम्हारे रब के यहाँ नापसंद है।",
+      "changedCards": [
+        {
+          "word": 1,
+          "arabic": "كُلُّ",
+          "base": "हर या सब",
+          "context": "सब",
+          "note": "यह पूरी गिनती को शामिल करता है। किसी को अलग नहीं छोड़ता।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 2,
+          "arabic": "ذَٰلِكَ",
+          "base": "वह",
+          "context": "इन बातों में",
+          "note": "यह किसी बताई गई बात की ओर इशारा है। हिंदी में कभी यह भी बनता है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 4,
+          "arabic": "سَيِّئُهُۥ",
+          "base": "उसकी बुराई",
+          "context": "जो बुराई है, वह",
+          "note": "यह पहले बताई गई बातों में बुराई को नापसंद कहता है; भलाई के हुक्मों को बुरा नहीं कहा गया है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 7,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:39",
+      "status": "accepted",
+      "sourceRowSha256": "b31cc8c8f6243ef6d508e2bac9ff9cde3ad1b61cf52e9d336de1aa31cdf0b46c",
+      "expandedRowSha256": "c8e382985b0bcb748570091c743101f147e309c5edb8690829852c767d452c35",
+      "runtimeRowSha256": "a16ea61f720c74277f681990ae1120780086e80a16eb9da5ad4dea84a67ee8ed",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore attached AND in prohibition base.",
+      "fullAyahEasy": "यह समझदारी की उन बातों में से है जो तुम्हारे रब ने तुम्हारी ओर पैगाम के रूप में भेजी हैं। और अल्लाह के साथ किसी और को इबादत के लायक मत मानो, वरना निंदा और धुत्कार के साथ जहन्नम में डाल दिए जाओगे।",
+      "changedCards": [
+        {
+          "word": 8,
+          "arabic": "وَلَا",
+          "base": "और मत",
+          "context": "और मत",
+          "note": "इसमें और के साथ किसी काम से रोकने वाला मत भी जुड़ा है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 18,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:40",
+      "status": "accepted",
+      "sourceRowSha256": "9e7d5a0c8e567f009f298aebe29778a20b94ecfbaedf2289f60788925e5981dc",
+      "expandedRowSha256": "9c0b89ced4b90ed64c135c597d879d11917cf9832d14b9e9f09524224ab16daa",
+      "runtimeRowSha256": "d441ead6a48dc4bc8ccae33450bff185ce0aebc2027eb81902ad63708fe41af7",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Rhetorical sons/daughters challenge and grave claim preserved.",
+      "fullAyahEasy": "तो क्या तुम्हारे रब ने बेटे देने के लिए तुम्हें चुन लिया और ख़ुद फ़रिश्तों में से बेटियाँ बना लीं? बेशक तुम बहुत भारी बात कहते हो।",
+      "changedCards": [],
+      "arabicWords": 11,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:41",
+      "status": "accepted",
+      "sourceRowSha256": "65c74277b124edd28e0bbd3b024bcb803fa5ff104823b444b1619e0e3af1d297",
+      "expandedRowSha256": "1f4eacc263d3e257c87ff3e385b01119a2fd8815f9f2ef2bde160883d06a75bd",
+      "runtimeRowSha256": "8633639b9e5ec4dbdc62d717e7314836fec457c94517fd52352ed49bd5c770a3",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Repeated explanations and increased aversion preserved; negative wa-ma card incorrectly gives positive restrictive result.",
+      "fullAyahEasy": "और ज़रूर हमने इस क़ुरआन में अलग-अलग तरह से समझाया, ताकि वे सीख लें। लेकिन इससे उनकी दूरी ही बढ़ती है।",
+      "changedCards": [],
+      "arabicWords": 10,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:42",
+      "status": "accepted",
+      "sourceRowSha256": "d1fdb1e1b446bac2522a3a2bf6cb4c62208459d5d9ba759b395a62d402d0adb6",
+      "expandedRowSha256": "0c949f74f3450b023182257a535d7a64ca2cc680bc13cdc87861a11adb967e95",
+      "runtimeRowSha256": "3e499756100db95d1214c01a89d103bd6cd003cf662ef2b91eb9a306fe97572e",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Hypothetical other gods seeking throne-owner route preserved without imposing a disputed elaboration.",
+      "fullAyahEasy": "कह दो, “अगर उसके साथ इबादत के लायक दूसरे भी होते, जैसे ये कहते हैं, तो वे ज़रूर अर्श के मालिक तक रास्ता तलाशते।”",
+      "changedCards": [],
+      "arabicWords": 13,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:43",
+      "status": "accepted",
+      "sourceRowSha256": "fa99c4830db5dd954caa021a1d74a168d23d188d1eb58c0cb9c4c24f0dc5ad84",
+      "expandedRowSha256": "48b35bbc99673a8cf9358b808d7cb736de55747af56ee249dcbfe1bb09793e59",
+      "runtimeRowSha256": "3a92103bb3c6a1e6f23172ddb96d7e1e7990436ff5b9194e0b60c38dcc12d177",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Exaltation above their claim preserved; emphatic cognate noun can share an intensity term.",
+      "fullAyahEasy": "वह पाक है और जो ये कहते हैं, उससे बहुत ही ऊँचा है।",
+      "changedCards": [],
+      "arabicWords": 6,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:44",
+      "status": "accepted",
+      "sourceRowSha256": "fe9cca748ec4828695226d6453ff4ec316616adb0715b4e1757a9356711082ce",
+      "expandedRowSha256": "983a35ffe367225adbf967032c27af60023e3716cb48d7eab8f7d208bbf67fb3",
+      "runtimeRowSha256": "a3bf79e5cfc0345f94a596597840b9ff9b453b69c12727da8fc24011670a9670",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore attached AND to earth and literal AND-NOT for negative WA-IN, preserving the valid double-negative Hindi. Final generated reread explicitly quotes the Arabic particle and its Hindi explanation to remove grammatical ambiguity.",
+      "fullAyahEasy": "सातों आसमान, ज़मीन और जो उनमें हैं, उसकी पाकी बयान करते हैं। कोई चीज़ ऐसी नहीं जो उसकी तारीफ़ के साथ पाकी बयान न करती हो। लेकिन तुम उनकी तस्बीह नहीं समझते। बेशक वह बहुत सहन करने वाला, बहुत माफ़ करने वाला है।",
+      "changedCards": [
+        {
+          "word": 5,
+          "arabic": "وَٱلْأَرْضُ",
+          "base": "और ज़मीन",
+          "context": "ज़मीन",
+          "note": "यहाँ इस शब्द का मतलब है: ज़मीन।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 8,
+          "arabic": "وَإِن",
+          "base": "और नहीं",
+          "context": "ऐसी नहीं",
+          "note": "यहाँ “इन” का अर्थ “नहीं” है। आगे इल्ला से जुड़कर बताया गया है कि हर चीज़ उसकी पाकी बयान करती है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 21,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:45",
+      "status": "accepted",
+      "sourceRowSha256": "c68f8650195e45cc848606bef447478dc31075fb97ca14e175081fb27fdffb97",
+      "expandedRowSha256": "beec3f194051dd72cf715c2dcb6602568a48794db67ce14111a5dfceb2ed9285",
+      "runtimeRowSha256": "f12d4934b24ad5ad8da16526a2d85955dac93d3ef2efd2353b9888e870d14f87",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Concealed partition from afterlife deniers preserved; doubled between construction may share Hindi between.",
+      "fullAyahEasy": "और जब तुम क़ुरआन पढ़ते हो, हम तुम्हारे और उन लोगों के बीच छिपा हुआ परदा रख देते हैं जो आख़िरत पर ईमान नहीं लाते।",
+      "changedCards": [],
+      "arabicWords": 12,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:46",
+      "status": "accepted",
+      "sourceRowSha256": "c15adec9f9831d2efa434df3be1c04987f93ab629806e4bca2233cfe7afef367",
+      "expandedRowSha256": "307c942afca5d9a16bf1d057c65383e8d76321003388c89413d3bfa99c22c9ec",
+      "runtimeRowSha256": "902356252cfec5a02506cefaa505f228bf3459a9269f00def0f15cc341b83977",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Explain contextual prevention under AN and include the solitary referent in WAHDahu base; preserve the existing clause mapping.",
+      "fullAyahEasy": "और हम उनके दिलों पर परदे और उनके कानों में भारीपन रख देते हैं, ताकि वे इसे न समझ सकें। और जब तुम क़ुरआन में सिर्फ़ अपने रब का ज़िक्र करते हो, तो वे पीठ फेरकर नफ़रत करते हुए चले जाते हैं।",
+      "changedCards": [
+        {
+          "word": 5,
+          "arabic": "أَن",
+          "base": "कि",
+          "context": "ताकि … न",
+          "note": "यहाँ दिलों के परदे समझने से रोकते हैं। इसलिए इस वाक्य का भाव ताकि वे इसे न समझ सकें है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 15,
+          "arabic": "وَحْدَهُۥ",
+          "base": "केवल उसी का",
+          "context": "सिर्फ़",
+          "note": "यहाँ इस शब्द का मतलब है: सिर्फ़।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 19,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:47",
+      "status": "accepted",
+      "sourceRowSha256": "c297b4e36c8a25cb9e70d45e50246d3bc186483fb684f567cfbc21d1308854dd",
+      "expandedRowSha256": "ded76dd1b4e92d1800a7e192ab6844c8a1b63f35ab4ea072cba22962a002e634",
+      "runtimeRowSha256": "9ab77146de87468444f6b2fc4b769fb27d3c2cf47f8e1e83bba384b8f03ea4ab",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Share BAS with negative IN as well as ILLA; restore toward-you as ILAYKA lexical base while contextual your-speech remains.",
+      "fullAyahEasy": "हम उनकी सुनने की नीयत सबसे अच्छी तरह जानते हैं, जब वे तुम्हारी बात सुनते हैं और जब वे आपस में चुपके से बातें करते हैं। उस वक़्त ज़ुल्म करने वाले कहते हैं, “तुम तो बस ऐसे आदमी की पैरवी करते हो जिस पर जादू कर दिया गया है।”",
+      "changedCards": [
+        {
+          "word": 8,
+          "arabic": "إِلَيْكَ",
+          "base": "तुम्हारी ओर",
+          "context": "तुम्हारी बात",
+          "note": "यहाँ इस शब्द का मतलब है: तुम्हारी बात।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 19,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:48",
+      "status": "accepted",
+      "sourceRowSha256": "202af7cdc59c575974ec993a00a05ff750f8dd5092479a7c93acfcff2cd9f1e2",
+      "expandedRowSha256": "2ef732f8f102f49c15033a7b265fa3e40956c9022ac54da8bc945d57099e2935",
+      "runtimeRowSha256": "53273bc2c9d47b9e66f03c13935f983f3fa68d6bdb963871e092bc73be175f3d",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Comparisons and inability to find path preserved; ability verb card could be lexically sharper without changing sentence.",
+      "fullAyahEasy": "देखो, उन्होंने तुम्हारे बारे में कैसी-कैसी मिसालें बनाईं। इस तरह वे भटक गए, इसलिए राह नहीं पा सकते।",
+      "changedCards": [],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:49",
+      "status": "accepted",
+      "sourceRowSha256": "6cdb2dcca5d6958f5c62bdbf3fb12d6103a7b63f5f996155992950442e293ed7",
+      "expandedRowSha256": "bf0161294b535f7229242a2a200fd41e6e4a6da8f1c363660ceff1f1ead7bf66",
+      "runtimeRowSha256": "2710b20f30c92ff4d6e84ca367aacc970f521948c45f16843936aeb0f801ed9a",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore interrogative prefix and emphatic/plural resurrection components in isolated bases.",
+      "fullAyahEasy": "और वे कहते हैं, “जब हम बस हड्डियाँ और चूरा रह जाएँगे, तो क्या सचमुच हमें नए सिरे से पैदा करके उठाया जाएगा?”",
+      "changedCards": [
+        {
+          "word": 2,
+          "arabic": "أَءِذَا",
+          "base": "क्या जब",
+          "context": "जब",
+          "note": "यहाँ इस शब्द का मतलब है: जब।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 7,
+          "arabic": "لَمَبْعُوثُونَ",
+          "base": "ज़रूर उठाए जाएँगे",
+          "context": "उठाया जाएगा",
+          "note": "यहाँ इस शब्द का मतलब है: उठाया जाएगा।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:50",
+      "status": "accepted",
+      "sourceRowSha256": "c45ade58860f9ccb348c4acdede48cefe59d8b3771c40bd885cd930a83668e03",
+      "expandedRowSha256": "cb6bbe5bcb47f239aeb97a5ed02cd0a3b7b9f8a803e55b03abdbc5264a337c6e",
+      "runtimeRowSha256": "70c8bb8a8508cd162e29b017712507f22a11b0cd8625347b95b267f9baa40c41",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Stone/iron imperative intentionally continues into next verse.",
+      "fullAyahEasy": "कह दो, “चाहे पत्थर या लोहा बन जाओ,",
+      "changedCards": [],
+      "arabicWords": 5,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:51",
+      "status": "accepted",
+      "sourceRowSha256": "146e9a95a5c4ccdc64b32c5cdb046f4128e338856cc16bb266ab7c5bdcb9e3b1",
+      "expandedRowSha256": "5073c37362565d59aa417db4552d058431cdabe14238f19a5216598a435fc2c7",
+      "runtimeRowSha256": "17f71e9f9b8d580c1d158ff48b833ee62d62ef8857efc77d55c9d477af6c5295",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Separate literal chests from contextual minds, and bare when from supplied will-be; preserve the exact 17:50 word2 continuation.",
+      "fullAyahEasy": "या ऐसी कोई चीज़ बन जाओ जो तुम्हारे मन में और भी बड़ी लगे।” फिर वे कहेंगे, “कौन हमें फिर ज़िंदा करेगा?” कह दो, “वही जिसने पहली बार तुम्हें पैदा किया।” फिर वे तुम्हारी ओर अपने सिर हिलाएँगे और कहेंगे, “यह कब होगा?” कह दो, “हो सकता है कि वह क़रीब हो।”",
+      "changedCards": [
+        {
+          "word": 6,
+          "arabic": "صُدُورِكُمْ",
+          "base": "तुम्हारे सीने",
+          "context": "तुम्हारे मन",
+          "note": "यहाँ इस शब्द का मतलब है: तुम्हारे मन।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 19,
+          "arabic": "مَتَىٰ",
+          "base": "कब",
+          "context": "कब होगा",
+          "note": "यहाँ इस शब्द का मतलब है: कब होगा।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 25,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:52",
+      "status": "accepted",
+      "sourceRowSha256": "ea5ded00a9d8d41c52d91fd75a2cd37f40b981fff7bfcb1e6e3d5916c02904cf",
+      "expandedRowSha256": "4722c0d8c2f0a2d0fafc13b87093b3f21d9326aa550497b7ab1f87614f1678e0",
+      "runtimeRowSha256": "073743fb06206df2ba876375b38e44355295785976754aad8b0406d1c92a6b9f",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Restore the attached plural-you in stayed base; retain our explicit negative IN explanation and restriction owners.",
+      "fullAyahEasy": "जिस दिन वह तुम्हें पुकारेगा, तुम उसकी तारीफ़ करते हुए जवाब दोगे, और समझोगे कि बस थोड़ा ही समय ठहरे थे।",
+      "changedCards": [
+        {
+          "word": 7,
+          "arabic": "لَّبِثْتُمْ",
+          "base": "तुम ठहरे थे",
+          "context": "ठहरे थे",
+          "note": "यहाँ इस शब्द का मतलब है: ठहरे थे।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:53",
+      "status": "accepted",
+      "sourceRowSha256": "b4abf220123fe6dde108dfb928e40917df49b4861c1833bd7e23d0d32f9c8838",
+      "expandedRowSha256": "b425910333b7436135b753ea363c07aeb675658befbef4d1973c8662d7a88599",
+      "runtimeRowSha256": "530b17ed19326bbc15f5495e5964b6e0a880ec0352fb6a9c185075ea3143e585",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Best speech and Satan stirring discord preserved.",
+      "fullAyahEasy": "और मेरे बंदों से कह दो कि वे वही बात कहा करें जो सबसे अच्छी हो। बेशक शैतान उनके बीच बिगाड़ डालता है। बेशक शैतान इंसान का खुला दुश्मन है।",
+      "changedCards": [],
+      "arabicWords": 16,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:54",
+      "status": "accepted",
+      "sourceRowSha256": "eb81d1689f47391fe5cdc805ced5662fd3916703cce181792caeb15f7ad4d159",
+      "expandedRowSha256": "b4d3e3166a8cc91f3ea3e6d5e724b1e8f70085c820e72f8952e46ba8fec71f79",
+      "runtimeRowSha256": "1443e33c1473fb3c9f914f43a74ec613ea1da7c000635f4aa9556718c71409d3",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Distinguish literal upon-them and custodian from Hindi contextual their/made-as constructions.",
+      "fullAyahEasy": "तुम्हारा रब तुम्हें सबसे अच्छी तरह जानता है। अगर चाहे तुम पर रहम करे, या अगर चाहे तुम्हें सज़ा दे। और हमने तुम्हें उनका ज़िम्मा लेने वाला बनाकर नहीं भेजा है।",
+      "changedCards": [
+        {
+          "word": 13,
+          "arabic": "عَلَيْهِمْ",
+          "base": "उन पर",
+          "context": "उनका",
+          "note": "यहाँ इस शब्द का मतलब है: उनका।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 14,
+          "arabic": "وَكِيلًا",
+          "base": "ज़िम्मा लेने वाला",
+          "context": "ज़िम्मा लेने वाला बनाकर",
+          "note": "यहाँ इस शब्द का मतलब है: ज़िम्मा लेने वाला बनाकर।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 14,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:55",
+      "status": "accepted",
+      "sourceRowSha256": "cbb5505ccc8bde6adc58425ef76d3ba423190f3d8f87310cb7bd8d6b8a93e1ad",
+      "expandedRowSha256": "4bae743fac08a10ef3ddc14fad48574d650a0172fe30390664d12931c1f69e5b",
+      "runtimeRowSha256": "5539e78f199214186968ff1dcafaa8b2b0b6fb2a0f7cbd212957c80ae1a9ff63",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Move partitive me se from prophets to SOME-OF, keeping prophets alone; restore WE in the giving verb base.",
+      "fullAyahEasy": "और तुम्हारा रब उन सबको सबसे अच्छी तरह जानता है जो आसमानों और ज़मीन में हैं। और ज़रूर हमने नबियों में से कुछ को दूसरों से बढ़कर दर्जा दिया, और दाऊद को ज़बूर दी।",
+      "changedCards": [
+        {
+          "word": 9,
+          "arabic": "بَعْضَ",
+          "base": "कुछ",
+          "context": "में से कुछ को",
+          "note": "इससे पूरे समूह की जगह उसके एक हिस्से की बात होती है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 10,
+          "arabic": "ٱلنَّبِيِّـۧنَ",
+          "base": "नबियों",
+          "context": "नबियों",
+          "note": "यहाँ इस शब्द का मतलब है: नबियों।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 13,
+          "arabic": "وَءَاتَيْنَا",
+          "base": "और हमने दी",
+          "context": "और दी",
+          "note": "यहाँ इस शब्द का मतलब है: और दी।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 15,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:56",
+      "status": "accepted",
+      "sourceRowSha256": "a443c9c93c8474b923ea2dbd9d58e483378214121e4b54593fd9a92dd332f7cb",
+      "expandedRowSha256": "7a6be2f3d0a2fa7b404ab53b764f870e24b6c6566dda8d302171e7572b739e91",
+      "runtimeRowSha256": "2fb833e59801bd1025b438022801f9f266219e17ebf1a3c6a5ee47f691b2961a",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Invoking supposed gods, inability to remove/change adversity preserved; duni-hi card omits other-than meaning.",
+      "fullAyahEasy": "कह दो, “उसके सिवा जिन्हें तुम इबादत के लायक समझते हो, उन्हें पुकार लो। वे तुमसे तकलीफ़ हटाने का अधिकार नहीं रखते, न ही उसमें बदलाव करने का।”",
+      "changedCards": [],
+      "arabicWords": 13,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:57",
+      "status": "accepted",
+      "sourceRowSha256": "ddd648b1d3cf8f49ce5b74b9ff9f2d7dc0fa67f854eff451ecda83573baa9fe2",
+      "expandedRowSha256": "1a0aa063b28e414062626fea1bf9231186d4dd87b59ecd7cb8b39f32524ec7cf",
+      "runtimeRowSha256": "b18e0f0179dbeb7b19192c94df2033feddf063a2cf214064e8a9a8650f990573",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Invoked beings seek closeness and fear punishment preserved.",
+      "fullAyahEasy": "जिन्हें ये लोग पुकारते हैं, वे ख़ुद अपने रब तक नज़दीकी का ज़रिया ढूँढ़ते हैं कि उनमें कौन सबसे नज़दीक हो। और उसकी रहमत की उम्मीद रखते हैं और उसकी सज़ा से डरते हैं। बेशक तुम्हारे रब की सज़ा डरने की चीज़ है।",
+      "changedCards": [],
+      "arabicWords": 18,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:58",
+      "status": "accepted",
+      "sourceRowSha256": "24d23ba20068615172a7e22e9d5e5beb7dacdee4840ebae19e967f1bc7722056",
+      "expandedRowSha256": "3369d78da736fa799936351c975f0d98c9c25fddc884061d22280c40854838a4",
+      "runtimeRowSha256": "ef7ea81d709673aae095f38c79b9678cc46e1d202b171c66fd33c32bc1c10736",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Every settlement destruction/punishment before resurrection and recorded decree preserved; wa-in base is negative though full construction becomes every.",
+      "fullAyahEasy": "और हम हर बस्ती को क़यामत के दिन से पहले तबाह करेंगे या उसे सख़्त सज़ा देंगे। यह किताब में लिखा हुआ है।",
+      "changedCards": [],
+      "arabicWords": 18,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:59",
+      "status": "accepted",
+      "sourceRowSha256": "071737e462ccbfda01808af24d1a9053f376785054aa51b55e6839da6b7b41f9",
+      "expandedRowSha256": "54592d7bfb0eca39e3725f339e2aaad6a5a2898714c3a8230c9eb6fd3fc02027",
+      "runtimeRowSha256": "79575589199d65a81c6183a180c7ff56dcd08d8ec354cc6911dec73ca3535434",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Reason signs withheld, Thamud she-camel and warning purpose preserved; second wa-ma base must retain negation independently.",
+      "fullAyahEasy": "और हमें निशानियाँ भेजने से किसी चीज़ ने नहीं रोका, सिवा इसके कि पहले लोगों ने उन्हें झुठलाया था। और हमने समूद को साफ़ निशानी के तौर पर ऊँटनी दी, मगर उन्होंने उसके साथ ज़ुल्म किया। और हम निशानियाँ सिर्फ़ डराने के लिए भेजते हैं।",
+      "changedCards": [],
+      "arabicWords": 21,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:60",
+      "status": "accepted",
+      "sourceRowSha256": "b18323fe23fe0f5e918426595b73db87063c94c17932eaf5fc5bce5516e46307",
+      "expandedRowSha256": "fdbabc39c1b4cfb94a7074dd064091771efacc40d6dfade1ec151dbe1b666a67",
+      "runtimeRowSha256": "13dbe8c7957a1c2c6e1bee21380c28432b59150dc0d7f7d926d17b4c12414548",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Encompassing people, vision/tree trial and warning increase rebellion preserved; no tree-name addition; fa-ma base must retain negation.",
+      "fullAyahEasy": "और याद करो, जब हमने तुमसे कहा था, “बेशक तुम्हारा रब लोगों को घेरे हुए है।” और जो दृश्य हमने तुम्हें दिखाया और वह पेड़ जिस पर क़ुरआन में लानत की गई है, इन्हें हमने लोगों के लिए एक परीक्षा के सिवा कुछ नहीं बनाया। और हम उन्हें ख़बरदार करते हैं, मगर इससे उनकी भारी बग़ावत ही बढ़ती है।",
+      "changedCards": [],
+      "arabicWords": 25,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:61",
+      "status": "accepted",
+      "sourceRowSha256": "c328ab8de58044eeb3a33daa18250ca508b062de694a271942910ba92f973e21",
+      "expandedRowSha256": "161a670b7a0b384b2b70641a01f1f2b4a737530755fdacf7fc68d9c340381d84",
+      "runtimeRowSha256": "7e87d8b00ef0b7c094f2c932e4f12a0bc2611986ab9a2c9563352b747c0bf740",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Adam prostration and Iblis clay objection preserved.",
+      "fullAyahEasy": "और जब हमने फ़रिश्तों से कहा, “आदम को सजदा करो,” तो इब्लीस के सिवा सबने सजदा किया। उसने कहा, “क्या मैं उसे सजदा करूँ जिसे तूने मिट्टी से बनाया है?”",
+      "changedCards": [],
+      "arabicWords": 13,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:62",
+      "status": "accepted",
+      "sourceRowSha256": "be0607bb8296274f82f27bc5db6f0e10ccd64685043883f3cf59bec6d886a50c",
+      "expandedRowSha256": "ecf0c7ff1127b67f3fef24ad614b094fc110850868b1a0f70aa032530e66241d",
+      "runtimeRowSha256": "5a35c53dd4c563322ab1d9361b5f99db863e8022d3705ea45dde711958094fb3",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Iblis claim to dominate descendants except few and respite request preserved.",
+      "fullAyahEasy": "उसने कहा, “मुझे बता, यह वही है जिसे तूने मुझसे बढ़कर इज़्ज़त दी? अगर मुझे क़यामत के दिन तक मोहलत दे, तो मैं थोड़े लोगों के सिवा इसकी औलाद को ज़रूर अपने क़ाबू में कर लूँगा।”",
+      "changedCards": [],
+      "arabicWords": 15,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:63",
+      "status": "accepted",
+      "sourceRowSha256": "f753232a1e244dbeadd45692d7be4d4b3c412d8b4a6865ef4a442c76f2fb205c",
+      "expandedRowSha256": "b2b4395e7b7b8df5d839cdb9ae6faedb67245b29ec28bf436c36976bfbe6ea96",
+      "runtimeRowSha256": "7a26403cdddde8d4cd41ca15f3b9c06e6b792522626c56e7ff82a27e85561eab",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Hell complete recompense for followers preserved.",
+      "fullAyahEasy": "अल्लाह ने कहा, “जा! उनमें से जो तेरे पीछे चलेगा, तो बेशक जहन्नम तुम सबका बदला है, पूरा-पूरा बदला।”",
+      "changedCards": [],
+      "arabicWords": 10,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:64",
+      "status": "accepted",
+      "sourceRowSha256": "6728a69af9d0559e936c0bc8a1cc7819a067c600e100347ab1c643057555a16f",
+      "expandedRowSha256": "598d5f96871b992bada872d5dd9a934514ef716ce735ef7c38cad8a5727f9330",
+      "runtimeRowSha256": "502eadcbafe79e850b6b73b54fec4e053c92ea37a34806700fc264507e4996db",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Satan incitement, mounted/foot helpers, wealth/offspring participation and deceptive promises preserved.",
+      "fullAyahEasy": "और उनमें से जिसे तू बहका सके, अपनी आवाज़ से बहका ले, और अपने सवार और पैदल साथियों को उन पर चढ़ा ला, और धन और औलाद में उनका साझेदार बन और उनसे वादे कर। और शैतान उनसे धोखे के सिवा कोई वादा नहीं करता।",
+      "changedCards": [],
+      "arabicWords": 19,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:65",
+      "status": "accepted",
+      "sourceRowSha256": "6b8a2ac6456b13c85b55f2ab50d57300fcf27ab89e7d486572770e87cfdd8c0a",
+      "expandedRowSha256": "b7fd3d0f287c94a0742ae233ca6aeb0ee55dad7ab5e966e03454680959d3c727",
+      "runtimeRowSha256": "5b4d519057ec427625254b5098584a91f54a3ca646a5bec8ffeed8da5be4d37e",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "No authority over faithful servants and Lord as disposer preserved.",
+      "fullAyahEasy": "बेशक जो मेरे बंदे हैं, उन पर तेरा कोई ज़ोर नहीं है। और तुम्हारा रब काम सँभालने के लिए काफ़ी है।",
+      "changedCards": [],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:66",
+      "status": "accepted",
+      "sourceRowSha256": "646a42cc5bab492094efc5bc5309729357469c58fae498c5b6b55b13deca2a97",
+      "expandedRowSha256": "deb704dc9ced1b62a74ea17d03212a65831553a44cfc82cd9b563d2f8dd50230",
+      "runtimeRowSha256": "122bb2622afc3b4013014648f1aa1e28029736c0640f2b5f3691d6e216970183",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Ships and seeking bounty/livelihood preserved; livelihood is contextual object of seeking.",
+      "fullAyahEasy": "तुम्हारा रब वह है जो तुम्हारे लिए समुद्र में कश्तियाँ चलाता है, ताकि तुम उसकी मेहरबानी में से रोज़ी तलाश करो। बेशक वह तुम पर बहुत रहम करने वाला है।",
+      "changedCards": [],
+      "arabicWords": 14,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:67",
+      "status": "accepted",
+      "sourceRowSha256": "6bdff32cdfbc7796fb1062f23ef1b4aa2499c8158af1a5a79718e694c4a2eb18",
+      "expandedRowSha256": "efc59397c841c3a370f68c441111be44e8f9f467a74f0ddf8fc0d4290ceea2d4",
+      "runtimeRowSha256": "e122a4a0bd8068749687c1a90c5fe573f6e55d84002642f93aa0ec66073a6545",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Sea distress, abandoned invocations, rescue and ingratitude preserved.",
+      "fullAyahEasy": "और जब समुद्र में मुसीबत तुम्हें आ पकड़ती है, तो उसके सिवा तुम जिन्हें पुकारते हो, वे तुम्हें याद नहीं रहते। फिर जब वह तुम्हें बचाकर ज़मीन तक पहुँचा देता है, तुम मुँह मोड़ लेते हो। और इंसान बड़ा नाशुक्रा है।",
+      "changedCards": [],
+      "arabicWords": 18,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:68",
+      "status": "accepted",
+      "sourceRowSha256": "62ef2a9a57481414f7e9f6f99584ec4bbf433d4cbd91c62ffff1a5b22ff3889f",
+      "expandedRowSha256": "2b0677c1eb20312d25da3cb14cd48a1680480f79f8e5dd94df240dde120e7393",
+      "runtimeRowSha256": "830b925cd56000444766cd5084b2844ce8c25ed906060ec87fbffa8991971f61",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Sinking land/stone storm and no protector preserved.",
+      "fullAyahEasy": "तो क्या तुम इस बात से बेफ़िक्र हो कि वह ज़मीन के किसी हिस्से में तुम्हें धँसा दे या तुम पर कंकड़ बरसाने वाली आँधी भेज दे? फिर तुम अपने लिए कोई रखवाला न पाओ।",
+      "changedCards": [],
+      "arabicWords": 15,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:69",
+      "status": "accepted",
+      "sourceRowSha256": "2d06789eb9473f1cabc0711cb43dac611f964f446f04103281df99a151aec38f",
+      "expandedRowSha256": "88265632d06cd3065b078d90191a4bef33a331754665cf0e420816bec6d50c69",
+      "runtimeRowSha256": "f58647ce72d88f0d5fc20104d82182861869b61ab70a80314ab621780ac5c45a",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Return to sea, destructive wind, drowning for ingratitude and no avenger preserved.",
+      "fullAyahEasy": "या तुम इस बात से बेफ़िक्र हो कि वह उसी समुद्र में फिर एक बार तुम्हें लौटा दे, तुम पर तोड़ देने वाली तेज़ हवा भेजे और तुम्हें तुम्हारी नाशुक्री के कारण डुबो दे? फिर तुम अपने लिए इस मामले में हमसे बदला माँगने वाला कोई न पाओ।",
+      "changedCards": [],
+      "arabicWords": 22,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:70",
+      "status": "accepted",
+      "sourceRowSha256": "bd42e62d9306365a8ceea528cac1b7420f0b78fbdbaf9d657a1a0f9b90552a36",
+      "expandedRowSha256": "d614f995a8b910da5f9b5b0268f63d5da0596abfe4540ca7688d38888910549b",
+      "runtimeRowSha256": "e7d5ec1699ea164e222e8d562f840aca17a46a1368ce1956ac7d93096f85cb51",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Human dignity, conveyance, good provision and preference over many preserved; many must not become all.",
+      "fullAyahEasy": "और ज़रूर हमने आदम की औलाद को इज़्ज़त दी, और उन्हें ज़मीन और समुद्र में सवारी दी, और उन्हें अच्छी चीज़ों में से रोज़ी दी, और उन्हें अपनी पैदा की हुई चीज़ों में से बहुतों से ख़ास तौर पर बढ़कर दर्जा दिया।",
+      "changedCards": [],
+      "arabicWords": 17,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:71",
+      "status": "accepted",
+      "sourceRowSha256": "59cd343789231aff566d7aab588f85611a7a15e7e31c878e212365a7f9ceaf2a",
+      "expandedRowSha256": "0f66bef0f2ca2b0c8d83b7a146b030ce0a23a9804caf55fa9df7f80f1152142d",
+      "runtimeRowSha256": "ad40ec3861210318c1635ad806bb6cee1debdd9fff9988efcb55e43a891f05e5",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Calling groups with leader is a supported imam reading in Jalandhari; do not force record reading from another translation.",
+      "fullAyahEasy": "उस दिन हम हर समूह के लोगों को उनके अगुए के साथ बुलाएँगे। फिर जिन्हें उनकी किताब दाएँ हाथ में दी जाएगी, वे अपनी किताब पढ़ेंगे, और उन पर धागे भर भी ज़ुल्म नहीं होगा।",
+      "changedCards": [],
+      "arabicWords": 15,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:72",
+      "status": "accepted",
+      "sourceRowSha256": "96ed13a1abb77c69bfaff8005b487d616678c420e520e8c17f7de2778444ad6d",
+      "expandedRowSha256": "b77cbd4e969c2fea22ce48cab6a1fd2f181424502bb44ab34876fb792a25176a",
+      "runtimeRowSha256": "815cacb18a24ef069a5ab5359b572f5bd8bdb5fe6e42fb854768163565f6c1c6",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Worldly blindness to truth and next-life blindness preserved; metaphor is explicitly clarified.",
+      "fullAyahEasy": "और जो इस दुनिया में सच्चाई से अंधा रहा, वह आख़िरत में भी अंधा होगा और रास्ते से और ज़्यादा भटका हुआ होगा।",
+      "changedCards": [],
+      "arabicWords": 11,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:73",
+      "status": "accepted",
+      "sourceRowSha256": "7543ebaae700c4e7290abf6f808735bd0e7dbdeeeeb06b9d6423324e1fa12a34",
+      "expandedRowSha256": "de1a2524079674b731a377df404a0c02233f8cd540b18e04c9e5b5b6243bfa8a",
+      "runtimeRowSha256": "c2499d11fa8a7c821f6b5caae99d0abd830e0318c109454975126c50d14ea72f",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Add an explicit note that IN is emphatic here, not conditional or negative; no main-text change. Final generated reread explicitly quotes the Arabic particle and its Hindi explanation to remove grammatical ambiguity.",
+      "fullAyahEasy": "और वे लगभग तुम्हें उस पैगाम से हटा देते जो हमने तुम्हारी ओर भेजा, ताकि तुम हमारे बारे में कोई और बात गढ़ लो। और तब वे तुम्हें ज़रूर अपना गहरा दोस्त बना लेते।",
+      "changedCards": [
+        {
+          "word": 1,
+          "arabic": "وَإِن",
+          "base": "और यक़ीनन",
+          "context": "और",
+          "note": "यहाँ “इन” नकार या शर्त नहीं, बात पर ज़ोर देने वाला शब्द है। “और” अगली बात जोड़ता है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 13,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:74",
+      "status": "accepted",
+      "sourceRowSha256": "7e574d5c74a67449b9dd9fda868488dc85698cb7af338b7b1326a5245a07a9d0",
+      "expandedRowSha256": "6c7a1a3e687c898592859e81384ab1f32598d6a05f3b739969aa02ead0578e21",
+      "runtimeRowSha256": "34fb2c369c5eee97bb70fb07b268ead06ddb3f5bf1ab008564511a0300ea0d29",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Conditional not-strengthened and near-inclination kept counterfactual; no assertion of actual prophetic departure.",
+      "fullAyahEasy": "और अगर हमने तुम्हें मज़बूत न रखा होता, तो सचमुच तुम उनकी ओर थोड़ा-सा झुकने के क़रीब हो जाते।",
+      "changedCards": [],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:75",
+      "status": "accepted",
+      "sourceRowSha256": "0f16c34f2f4d7fb91200694745d42d5690e519472043fffbe927365cf839f840",
+      "expandedRowSha256": "caff6097aaf66359618fc7f836d02c4e70c6553f9c87cb8d7ead797abb8fd14e",
+      "runtimeRowSha256": "8f12badb75afd8296d584805b6aebfb4cb7449cfc82a2489316f53855c1070d3",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Counterfactual double punishment and no helper preserved.",
+      "fullAyahEasy": "तब हम तुम्हें ज़िंदगी में दुगनी सज़ा और मौत पर भी दुगनी सज़ा चखाते। फिर तुम हमारे ख़िलाफ़ अपने लिए कोई मददगार न पाते।",
+      "changedCards": [],
+      "arabicWords": 12,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:76",
+      "status": "accepted",
+      "sourceRowSha256": "44e0430cdb35b0dc2e1b6c58146af5689b07c7ba33d6e29a785f17a6223df726",
+      "expandedRowSha256": "6467f0538a5367bd5a0ee5599f51355283a56767055e4566360317748ccac312",
+      "runtimeRowSha256": "310fa285c754bb3ceb39a73e6710e258635a5939133fb577bf38fa0e0b240272",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Attempt to drive out and short remaining stay preserved; wa-in carries emphasis as in73, card currently says only and.",
+      "fullAyahEasy": "और वे तुम्हें इस जगह से हटाकर यहाँ से निकाल देने के क़रीब थे। और तब वे तुम्हारे बाद थोड़े समय के सिवा न ठहरते।",
+      "changedCards": [],
+      "arabicWords": 13,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:77",
+      "status": "accepted",
+      "sourceRowSha256": "eea2785ca8e29068e9f0482ec1209c9c0d08fdb4221603fe0250716b5b5530a2",
+      "expandedRowSha256": "1d629ccc7b98ffcee77cc9113ca3117801f1e727da8a1883c367cbececed78a0",
+      "runtimeRowSha256": "4f3417c0d1415936e9c199de2f670d48409a5de5c4201333400032231bcfed6c",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Established messenger rule and no change preserved.",
+      "fullAyahEasy": "अपने जिन रसूलों को हम तुमसे पहले भेज चुके हैं, उनके बारे में यही नियम रहा है। और तुम हमारे नियम में कोई बदलाव नहीं पाओगे।",
+      "changedCards": [],
+      "arabicWords": 11,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:78",
+      "status": "accepted",
+      "sourceRowSha256": "43c60828d0c9cdc6181d1a5f0f1cc7844b5e04062b4691a6c02a9ad74d4768aa",
+      "expandedRowSha256": "b7f22c3534a6b1a388dc08917f64a2e76f518b86e23ff819f551e4350af997c7",
+      "runtimeRowSha256": "3fe350e37da6e22bdcab774b2bb78015b8ab34158244957406acc452b0f39dac",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Prayer time span, dawn recitation and witnesses preserved; no need for speculative prayer schedule addition.",
+      "fullAyahEasy": "सूरज ढलने से रात के अँधेरे तक नमाज़ क़ायम करो, और फ़ज्र में क़ुरआन पढ़ो। बेशक फ़ज्र में क़ुरआन पढ़ते समय गवाह मौजूद होते हैं।",
+      "changedCards": [],
+      "arabicWords": 14,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:79",
+      "status": "accepted",
+      "sourceRowSha256": "2ae432bfa944409bc8d8c16f3ac446d92b79d337efe9225a34a49c5fdc18bb82",
+      "expandedRowSha256": "16e79d3f15d0316d8c4012234e5a9e66366a13a6ecf1390ee3bf48fd3bf0771f",
+      "runtimeRowSha256": "15b2b1d3c62e3359bb31f437561e9b92eb255e2e72e4e685737b7fb6a9212e5a",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Repair broken standalone aur ke kuch hisse me card with a grammatical partitive base and contextual explanation.",
+      "fullAyahEasy": "और रात के कुछ हिस्से में इसी क़ुरआन के साथ तहज्जुद पढ़ो, तुम्हारे लिए यह अतिरिक्त नमाज़ है। उम्मीद है कि तुम्हारा रब तुम्हें तारीफ़ वाले दर्जे पर उठाए।",
+      "changedCards": [
+        {
+          "word": 1,
+          "arabic": "وَمِنَ",
+          "base": "और … में से",
+          "context": "और … के कुछ हिस्से में",
+          "note": "यह आगे बताई गई रात के कुछ हिस्से को चुनता है। और पिछली बात से इसे जोड़ता है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 12,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:80",
+      "status": "accepted",
+      "sourceRowSha256": "c359ff5b38b810155a7bc9670ee49c9579e90d25b534daec16685ab3c0b2e625",
+      "expandedRowSha256": "11b948eaf725ddb01b0b134d4aae089471d11f28b7ca1d575bb7aa6e7b7d549a",
+      "runtimeRowSha256": "dc052d621f7647192fbc8311dfc01046524d47382a1096032f2bf45f86268476",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Truthful entering/exiting and supporting authority preserved; akhrijni contains first-person object also.",
+      "fullAyahEasy": "और कहो, “मेरे रब! मुझे सच्चाई के साथ दाख़िल कर और सच्चाई के साथ बाहर निकाल। और अपनी ओर से मेरे लिए मदद करने वाली ताक़त दे।”",
+      "changedCards": [],
+      "arabicWords": 14,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:81",
+      "status": "accepted",
+      "sourceRowSha256": "bd0ab189defed1215e7b169396c2f5061fbbcc6f18b839aac758684252e1fc6e",
+      "expandedRowSha256": "292b5c45b3df747d468c4ede46afd2e2ef56f860c4638f1744ad23fd697458e3",
+      "runtimeRowSha256": "a9c9768d657b167b1a2fb0858b57857a417c83114c1dbef21fc8f52e1068543f",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Truth arrival and falsehood perishing preserved.",
+      "fullAyahEasy": "और कह दो, “सच्चाई आ गई और झूठ मिट गया। बेशक झूठ मिटने वाला ही है।”",
+      "changedCards": [],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:82",
+      "status": "accepted",
+      "sourceRowSha256": "6943918a6b6aaec8adc6e6d1233e9aa134b8be377ae82ab10ade563fb9d66e80",
+      "expandedRowSha256": "afb64d5b777cfd9545a0e5e138cf7aa2b3ea1585cfe822e301c7c78cda9b6160",
+      "runtimeRowSha256": "df87b68de02fd19467714867eb5ff4d34869899447b277a4a7064dd0ffdae928",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Quran healing/mercy and wrongdoers loss preserved; negative base already correct for wa-la.",
+      "fullAyahEasy": "और हम क़ुरआन में से वह उतारते हैं जो ईमान वालों के लिए इलाज और रहमत है। और ज़ुल्म करने वालों के लिए इससे नुकसान ही बढ़ता है।",
+      "changedCards": [],
+      "arabicWords": 13,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:83",
+      "status": "accepted",
+      "sourceRowSha256": "98d091096fe6bf76f1aef870838b9ffb2d75eac8b39631b81755744192607e65",
+      "expandedRowSha256": "a5894cd542b95c6e15f82afeb713d1ccd678364f6099b24f3086998194726d96",
+      "runtimeRowSha256": "dd2b134c2734309f401e0d8ddc648127dd94fee007114bb9a08a5564116e73df",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Replace awkward nemat karna with natural meharbani karna, separating literal completed form from habitual context.",
+      "fullAyahEasy": "और जब हम इंसान पर मेहरबानी करते हैं, वह मुँह मोड़ता है और पहलू फेरकर दूर हो जाता है। और जब उसे तकलीफ़ पहुँचती है, वह बहुत मायूस हो जाता है।",
+      "changedCards": [
+        {
+          "word": 2,
+          "arabic": "أَنْعَمْنَا",
+          "base": "हमने मेहरबानी की",
+          "context": "हम मेहरबानी करते हैं",
+          "note": "अल्लाह इंसान पर नेमत और मेहरबानी करता है। यहाँ बार-बार होने वाले व्यवहार का ज़िक्र है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 12,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:84",
+      "status": "accepted",
+      "sourceRowSha256": "5e697eef506cf5da989cd39d64d89dcd383b7049a9f9a20368eefa6d8efd7d35",
+      "expandedRowSha256": "9e17ae9380fd07263bcdc3122882073337c55bbf86fe927ca694ca363dc9fb1e",
+      "runtimeRowSha256": "e3e096db5db75955dc029c96b88039bd2a1b6da970d866988eb9cb679ec0a841",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Each acts according to manner and Lord knows best-guided preserved.",
+      "fullAyahEasy": "कह दो, “हर इंसान अपने तरीके के अनुसार काम करता है। तो तुम्हारा रब उसे सबसे अच्छी तरह जानता है जो सबसे सीधी राह पर है।”",
+      "changedCards": [],
+      "arabicWords": 11,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:85",
+      "status": "accepted",
+      "sourceRowSha256": "057fb3f22c5dab90e13b7aaa301f6c5329fedcd2b07d087d7240f0de4532b032",
+      "expandedRowSha256": "cc6048bb9b5142a00f13ad632c9207c8d6b20f2ae788ef9bf9e9e4cf28f142ef",
+      "runtimeRowSha256": "ee58feb95048ee3745a8b164318eff53026b9535ce68890ee5382976fc38251e",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Spirit command/affair and little knowledge preserved; wa-ma base loses negation and hi lacks secondary ownership by negator.",
+      "fullAyahEasy": "और वे तुमसे रूह के बारे में पूछते हैं। कह दो, “रूह मेरे रब के हुक्म से है। और तुम्हें ज्ञान का बहुत छोटा हिस्सा ही दिया गया है।”",
+      "changedCards": [],
+      "arabicWords": 14,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:86",
+      "status": "accepted",
+      "sourceRowSha256": "4e6360e7485881cf18bf6dab27f7e48262fe5eb6ceada9922271eebcaa795821",
+      "expandedRowSha256": "1fcd58b5a9536e9891b41f62158312fc3b0a0b4ffc884b52bf5ce7c58a7677f3",
+      "runtimeRowSha256": "76cabef7b4d05e4579e3cbba234cc512e7f47024fd8f2fa49aad3c84c0a1e577",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Possible removal of revelation and no advocate preserved.",
+      "fullAyahEasy": "और अगर हम चाहें, तो जो पैगाम हमने तुम्हारी ओर भेजा है, उसे ज़रूर उठा लें। फिर तुम इस मामले में हमारे ख़िलाफ़ अपना कोई रखवाला न पाओ।",
+      "changedCards": [],
+      "arabicWords": 13,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:87",
+      "status": "accepted",
+      "sourceRowSha256": "c495405b2a5e3dc1c34a34432487624408de105b4e40fc0eb0b956c56ea56cc9",
+      "expandedRowSha256": "e63bc09666da5af5eadb531269f9955c15f06c08a8acb67f5afa2f707b6eee3f",
+      "runtimeRowSha256": "16429c044925a0bef3afbfead3322536b4f2829e73eb07aa953f6b627a43b162",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Revelation retained as mercy is correct ellipsis; phrase currently attached to rahma while editorial note falsely says unlinked.",
+      "fullAyahEasy": "मगर इस पैगाम का बना रहना तुम्हारे रब की ओर से रहमत है। बेशक तुम पर उसकी मेहरबानी बहुत बड़ी है।",
+      "changedCards": [],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:88",
+      "status": "accepted",
+      "sourceRowSha256": "92e38f11120241c52dd97dc294c7e4a1ce73bf6111ed7c908082842f237ca04f",
+      "expandedRowSha256": "e1f84f2a88d2d8b9ab988c638ee60295668cdc67e7cad6b5a153c8ee4ce12d45",
+      "runtimeRowSha256": "bf7684ba9c07a66b44103c8d5925f159495e5554f734cde578edd9f9e644150a",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Move supplied THEN from comparison noun to IF construction; comparison base/context must mean only like-this.",
+      "fullAyahEasy": "कह दो, “अगर इंसान और जिन्न इस बात पर इकट्ठे हो जाएँ कि इस क़ुरआन जैसा ले आएँ, तो इसके जैसा नहीं ला सकेंगे, चाहे उनमें से कुछ दूसरों के मददगार हों।”",
+      "changedCards": [
+        {
+          "word": 2,
+          "arabic": "لَّئِنِ",
+          "base": "अगर",
+          "context": "अगर … तो",
+          "note": "यह शर्त जोड़ता है। हिंदी में उसके नतीजे की शुरुआत तो से होती है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 14,
+          "arabic": "بِمِثْلِهِۦ",
+          "base": "इसके जैसा",
+          "context": "इसके जैसा",
+          "note": "यह इसी क़ुरआन जैसा कुछ लाने की बात है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 19,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:89",
+      "status": "accepted",
+      "sourceRowSha256": "0a5894c5bfe1a61b0883c21f99bb019cd85928cd29211ae4718e52e5d735c3e7",
+      "expandedRowSha256": "e8116e9b46909795bfe63e5d3d1dfdbe373afc64c162ed24159597c2e9f3c68d",
+      "runtimeRowSha256": "90c3be53689dd647f2f3ef1023b57af550086ec8f156bcd22aa47cdd3da69abf",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Varied examples and persistence in denial preserved; refusal+exception expressed through stuck-in-denial construction.",
+      "fullAyahEasy": "और ज़रूर हमने इस क़ुरआन में लोगों के लिए हर तरह की मिसाल अलग-अलग तरीक़े से बताई। मगर ज़्यादातर लोग इनकार पर अड़े रहे।",
+      "changedCards": [],
+      "arabicWords": 14,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:90",
+      "status": "accepted",
+      "sourceRowSha256": "eb93b7099f80bb1519c3422c2c7450f94b8d64d38aca25dd99fd0c5d51ac501f",
+      "expandedRowSha256": "4be4d00f96b59d88bab66d359f1657803f02f8fefe83b1da332d2b222129e9e8",
+      "runtimeRowSha256": "b1249b0f11c2b4e6c63911d1a71e5d486d7d304a11f0a41c62c6c4eb2f01ed1a",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Demand for earthly spring preserved; spring meaning is clarified in note.",
+      "fullAyahEasy": "और उन्होंने कहा, “हम तुम पर हरगिज़ ईमान नहीं लाएँगे, जब तक हमारे लिए ज़मीन से पानी का चश्मा न बहा दो।”",
+      "changedCards": [],
+      "arabicWords": 10,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:91",
+      "status": "accepted",
+      "sourceRowSha256": "34c7f73e37543e4d43a4cdc76f6f54ce8185e349d971989faecafb609bb23f17",
+      "expandedRowSha256": "6247496ac522c47e2ebd29421f0f8deb0dab8df7c5cc07c9e83f369105c72cd0",
+      "runtimeRowSha256": "272745c85774666d0dc9b2f2da3e1d8842e4a35624c5efb587a395315917a7b3",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Palm/grape garden and gushing rivers preserved.",
+      "fullAyahEasy": "“या तुम्हारा खजूर और अंगूर का बाग़ हो और उसके बीच नहरें खूब बहा दो।”",
+      "changedCards": [],
+      "arabicWords": 11,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:92",
+      "status": "accepted",
+      "sourceRowSha256": "a1912a43fe3672374fedfc03bf41bdee2de8fd952e09fc75cf903fbb0991aaf5",
+      "expandedRowSha256": "7db366625ee71a00ae459accdb18de3e1dc140d3fc6a40658ab88935e06dd2ab",
+      "runtimeRowSha256": "0a6ee0a55e10b2f7d9ee0e623768b8c7099565884e491ced00dbb48dbbb1e219",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Demanded sky fragments and divine/angel presence preserved.",
+      "fullAyahEasy": "“या जैसे तुम दावा करते हो, आसमान टुकड़े-टुकड़े करके हम पर गिरा दो, या अल्लाह और फ़रिश्तों को सामने ले आओ।”",
+      "changedCards": [],
+      "arabicWords": 12,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:93",
+      "status": "accepted",
+      "sourceRowSha256": "1ad9080c17e8135848c8e57609ec09c038e35b03bd346bd5facd4bdbb3b3a014",
+      "expandedRowSha256": "d07f10d3294a77784e016c8a7081e7e338082748b4868b00018e1e0fa4b5eb1d",
+      "runtimeRowSha256": "f4c009499f0d6e188815e51e438bb6d64e2e0808190d60df7114f4c239764a58",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Gold house/ascent/book demands and human messenger response preserved.",
+      "fullAyahEasy": "“या तुम्हारा सोने का घर हो, या आसमान में चढ़ जाओ। और तुम्हारे चढ़ने पर भी हम हरगिज़ ईमान नहीं लाएँगे, जब तक हम पर कोई किताब उतार न लाओ जिसे हम पढ़ें।” कह दो, “मेरा रब पाक है! एक इंसान, एक रसूल के सिवा मैं और क्या हूँ?”",
+      "changedCards": [],
+      "arabicWords": 26,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:94",
+      "status": "accepted",
+      "sourceRowSha256": "41ede0c73fb55e0e2d85f4d148abf690504a2c73dcaa4d6b53282a8841fd4f37",
+      "expandedRowSha256": "fffc96e3368ad8ed64eb530950d9956928315ccdb9766915d8de323929659e2e",
+      "runtimeRowSha256": "04c2f307f7e2d01c35bd89fd99c4f252545cb400969022b390d0d2ce1fc55e7e",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Move THEN from prevent verb to WHEN construction; restore nominalizer AN lexical base while preserving our negative WA-MA note.",
+      "fullAyahEasy": "और जब उनके पास सीधी राह आई, तो लोगों को ईमान लाने से सिर्फ़ इस बात ने रोका कि उन्होंने कहा, “क्या अल्लाह ने एक इंसान को रसूल बनाकर भेजा है?”",
+      "changedCards": [
+        {
+          "word": 2,
+          "arabic": "مَنَعَ",
+          "base": "रोका",
+          "context": "रोका",
+          "note": "यह ईमान लाने से रोकने की क्रिया है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 4,
+          "arabic": "أَن",
+          "base": "कि",
+          "context": "से",
+          "note": "यह आगे की क्रिया को जोड़ने वाला अन है। हिंदी में ईमान लाने से के रूप में उसका संबंध व्यक्त होता है; अकेले इसका मूल अर्थ कि है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 6,
+          "arabic": "إِذْ",
+          "base": "जब",
+          "context": "जब … तो",
+          "note": "जब उनके पास राह आई, तो क्या हुआ—हिंदी में यह संबंध जब और तो से आता है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 15,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:95",
+      "status": "accepted",
+      "sourceRowSha256": "25db12f822915cc586026341eb403ef4767418e29cf6f243b886560238a468c1",
+      "expandedRowSha256": "6e6b4ed732c8b768b385e86f457f3e20915ee355e14d729f0bb70068231ba27d",
+      "runtimeRowSha256": "22f4006f61a76b98c4ad3d25c73b2fcb2bcb2bde6812130c2647d961eaea9c6f",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Hypothetical angel inhabitants and angel messenger preserved.",
+      "fullAyahEasy": "कह दो, “अगर ज़मीन पर फ़रिश्ते सुकून से चलते-फिरते होते, तो हम उनके पास आसमान से एक फ़रिश्ता रसूल बनाकर ज़रूर उतारते।”",
+      "changedCards": [],
+      "arabicWords": 14,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:96",
+      "status": "accepted",
+      "sourceRowSha256": "1fe4e8f0e9e80d88bcef7f321945f9fdd5f41ce61cd8204dceb708cc83698ab3",
+      "expandedRowSha256": "6d2ea44a07b25d5e3294fae986c84e85511396aa37e44219fc05e1d09e08ad2f",
+      "runtimeRowSha256": "9b04837c4836cbdf3aa4b8da9cde304d3ba2a0642987e6abbd7e93007b98129e",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Allah witness between parties and knowledge of servants preserved; shared between target legitimate.",
+      "fullAyahEasy": "कह दो, “मेरे और तुम्हारे बीच गवाह के तौर पर अल्लाह काफ़ी है। बेशक वह अपने बंदों को अच्छी तरह जानने वाला, देखने वाला है।”",
+      "changedCards": [],
+      "arabicWords": 11,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:97",
+      "status": "accepted",
+      "sourceRowSha256": "90c308237a3095daa9b4a5be6de25531f989e2cd87e51bc4d810a5cc750aebbc",
+      "expandedRowSha256": "ccdb7537f1ba291d5e4baee4ee87ad4cb318b5a8b3fb81c50ea7defcfc20208d",
+      "runtimeRowSha256": "080170e18406418315b6480789dc9cf24af9508a93900a1ba3cc8fbe21ed8005",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Guidance, no protectors, bodily gathering and increasing fire preserved; duni-hi card omits other-than meaning.",
+      "fullAyahEasy": "और जिसे अल्लाह राह दिखाए, वही राह पाने वाला है। और जिन्हें वह भटका दे, तुम उसके सिवा उनके कोई रखवाले नहीं पाओगे। और हम उन्हें क़यामत के दिन चेहरों के बल, अंधे, बोल न सकने वाले और बहरे बनाकर इकट्ठा करेंगे। उनका ठिकाना जहन्नम है। जब भी वह बुझने लगेगी, हम उन पर आग की लपटें और बढ़ा देंगे।",
+      "changedCards": [],
+      "arabicWords": 27,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:98",
+      "status": "accepted",
+      "sourceRowSha256": "1381cb78f284732fefec586d10a7048a204031556f090762b36fab4eb8714d66",
+      "expandedRowSha256": "e8fa65bc453f8a1f27984cec8b9f2664cdef2497c380029dd262923a030df9de",
+      "runtimeRowSha256": "5063ca270300f1f6ccd16f946f84c148f02d76b455d060fd8209445e9aa033e4",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Retribution reason and repeated resurrection objection preserved.",
+      "fullAyahEasy": "यह उनकी सज़ा है क्योंकि उन्होंने हमारी आयतों से इनकार किया और कहा, “जब हम बस हड्डियाँ और चूरा रह जाएँगे, तो क्या सचमुच हमें नए सिरे से पैदा करके उठाया जाएगा?”",
+      "changedCards": [],
+      "arabicWords": 14,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:99",
+      "status": "accepted",
+      "sourceRowSha256": "613b139425b138ad3e638dfa367e62306616242cd3a2f67cdf9665cc1d0ee905",
+      "expandedRowSha256": "c24200b90dca4e09d76b4f35926b76a7120c6e326ab7dfbb21c2cddfe7cea0b6",
+      "runtimeRowSha256": "74742d92e67ab536a0528a1355dea91d541a38deb6c868baaa512273690ddcb1",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Creation ability, fixed term and persistently disbelieving preserved.",
+      "fullAyahEasy": "और क्या उन्होंने देखा नहीं कि अल्लाह, जिसने आसमानों और ज़मीन को बनाया, इन जैसे लोगों को पैदा करने पर क़ुदरत रखता है? और उसने इनके लिए एक वक़्त तय कर दिया है, जिसमें कोई शक नहीं। मगर ज़ुल्म करने वाले इनकार पर अड़े रहे।",
+      "changedCards": [],
+      "arabicWords": 23,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:100",
+      "status": "accepted",
+      "sourceRowSha256": "7608ecd74af548f98118c362e3cdacfdfb3179fa5e8fd88555dfbb74f90c9356",
+      "expandedRowSha256": "2b778ae3b7878631f6ede28165527906f38aa31cbb4daffb6277d66170a19e0c",
+      "runtimeRowSha256": "3fa5819dbd235ee21fae688931d3adf306741bb19b8f29f97fcbe2906f5ae6f8",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Hypothetical mercy-treasury owners withhold from fear of exhaustion; human stinginess preserved.",
+      "fullAyahEasy": "कह दो, “अगर तुम मेरे रब की रहमत के ख़ज़ानों के मालिक होते, तो खर्च हो जाने के डर से ज़रूर रोक रखते।” और इंसान बहुत कंजूस है।",
+      "changedCards": [],
+      "arabicWords": 14,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:101",
+      "status": "accepted",
+      "sourceRowSha256": "5f3026f26b989471808e83f8ef5e8d70889db68b57970857519917224a25acff",
+      "expandedRowSha256": "06f4b9b1e916e662bef788526c26b75328fe0c6dc65ac339b0ced649be3b360d",
+      "runtimeRowSha256": "c008428038f43680725160b0bab34a71f9ec01106b56cf226ac6ad2ef6dc5d97",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Nine signs, inquiry to Israel and Pharaoh enchantment accusation preserved.",
+      "fullAyahEasy": "और ज़रूर हमने मूसा को नौ खुली निशानियाँ दीं। तो बनी इस्राईल से पूछ लो। जब मूसा उनके पास आए, तो फ़िरऔन ने उनसे कहा, “मूसा! मुझे तो तुम जादू के असर में लगते हो।”",
+      "changedCards": [],
+      "arabicWords": 18,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:102",
+      "status": "accepted",
+      "sourceRowSha256": "4c2824f33561a4d04ac1cbdba1f51c7f8818996e1d3a55227e22beaf4001856b",
+      "expandedRowSha256": "581d68803405953ac9b55c8984e8fa7e5aed8d00e9aa21aa28cc1441519c8f38",
+      "runtimeRowSha256": "0bd3fcd91d7cc043e7b84f6c9bf1d8cf54f44eb1f389375f9e5bff85c7a54b93",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Moses response and Pharaoh doomed preserved; basair explanatory sight-opening rendering correct.",
+      "fullAyahEasy": "मूसा ने कहा, “तुम अच्छी तरह जानते हो कि आसमानों और ज़मीन के रब के सिवा किसी ने आँखें खोलने वाली ये निशानियाँ नहीं उतारीं। और फ़िरऔन! मुझे तो तुम तबाह होने वाले लगते हो।”",
+      "changedCards": [],
+      "arabicWords": 15,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:103",
+      "status": "accepted",
+      "sourceRowSha256": "d92e12796cb89664659aa335bc616acd9e127882fcd3db8e9e2c58180a4e449d",
+      "expandedRowSha256": "dec3248a63ea5ed58a956dd80cec97066eb637faa67d5b2d6ce91842c8424f14",
+      "runtimeRowSha256": "42604954a673892f6dc9f961be6a1dfa495aaf4ebbdbe57c44461c4ed9781bee",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Expulsion intent and total drowning preserved.",
+      "fullAyahEasy": "फिर फ़िरऔन ने चाहा कि उन्हें उस ज़मीन से उखाड़ दे। तो हमने उसे और जो उसके साथ थे, उन सबको डुबो दिया।",
+      "changedCards": [],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:104",
+      "status": "accepted",
+      "sourceRowSha256": "c2c5cf72e9ff75979a41c17766d6f349b48cbc7dbbefd50edc2e0d3e032c6e57",
+      "expandedRowSha256": "50f94c5f4ba1764fedc909ff12eb8af5de179a0e754cc66e2823fffbf5ad7db2",
+      "runtimeRowSha256": "3ac9dbe66c935cfc958d1edbb953972aac9aad39b6f77d70df942b4b4740fe50",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Split FROM+AFTER-HIM into precise individual links; HIS remains only with AFTER, with AFTER shared to FROM.",
+      "fullAyahEasy": "और हमने उसके बाद बनी इस्राईल से कहा, “इस ज़मीन में रहो। फिर जब आख़िरत के वादे का वक़्त आएगा, हम तुम सबको एक साथ ले आएँगे।”",
+      "changedCards": [
+        {
+          "word": 2,
+          "arabic": "مِنۢ",
+          "base": "से",
+          "context": "बाद",
+          "note": "मिन आगे के बअ्दिहि के साथ मिलकर उसके बाद का समय बताता है। हिंदी का बाद दोनों का साझा हिस्सा है; उसके का सर्वनाम बअ्दिहि में है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 3,
+          "arabic": "بَعْدِهِۦ",
+          "base": "उसके बाद",
+          "context": "उसके बाद",
+          "note": "इस शब्द में बाद और उसके का सर्वनाम दोनों हैं। पिछले मिन के साथ इसका अर्थ उसके बाद है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 14,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:105",
+      "status": "accepted",
+      "sourceRowSha256": "d9aa31946e4da3d3c56e40d015eaad9ad5975ef71261991c9d916fff450dcf78",
+      "expandedRowSha256": "c92c9c441e2a934a321ce1204fa55a90d7691f66817ad43adba2fbf5d534193a",
+      "runtimeRowSha256": "2ac29f799a193987e5831d5129f396cdbdf81663eb668f5606de77eaf810617b",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Truthful revelation and messenger glad-tidings/warning preserved; negative wa-ma base needs correction.",
+      "fullAyahEasy": "और हमने इसे सच्चाई के साथ उतारा और सच्चाई के साथ यह उतरा। और हमने तुम्हें सिर्फ़ खुशखबरी देने और ख़बरदार करने वाले के रूप में भेजा है।",
+      "changedCards": [],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:106",
+      "status": "accepted",
+      "sourceRowSha256": "d1774171d4f86cf57b5941420827e40f4d382428f63eabedad29fd6cb7e6c14d",
+      "expandedRowSha256": "f436bf136b5c2807691dfcd6c0e4fd60b7990dd02e287a7c98215593fc939dab",
+      "runtimeRowSha256": "d8a35f2b2dc49af05795faa0dc455e927b082447ab434c5d3d264e5360ea3081",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Separated/progressive revelation and measured recitation preserved; shared adverbial group appropriate.",
+      "fullAyahEasy": "और इस क़ुरआन को हमने हिस्सों में बाँटा, ताकि तुम लोगों को ठहर-ठहरकर इसे पढ़कर सुनाओ। और हमने इसे धीरे-धीरे उतारा है।",
+      "changedCards": [],
+      "arabicWords": 9,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:107",
+      "status": "accepted",
+      "sourceRowSha256": "21a4ac914db7dbae8c5fa62ae4b08bbae34fd586a83bacc2dc7b9fad19de2c29",
+      "expandedRowSha256": "c93f893ae3af05a16133635e33f35e4db893aea289ddb95ddf0e1273f4c7e704",
+      "runtimeRowSha256": "9bdfe35401b04c6abe828a0e7a3b03aeca229f8aed4d3a26d691772f50d3e590",
+      "thirdStageGeneratedReread": true,
+      "thirdStageScope": "Complete changed-row Hindi, each changed Arabic card/base/context/note and primary/shared owner read against the preceding publication.",
+      "decision": "Share SE with QABLIHI to repair broken is pahle context; retain our accurate chin editorial note.",
+      "fullAyahEasy": "कह दो, “इस पर ईमान लाओ या न लाओ। बेशक जिन्हें इससे पहले ज्ञान दिया गया, जब उनके सामने इसे पढ़ा जाता है, वे ठुड्डियों के बल सजदा करते हुए गिर जाते हैं।”",
+      "changedCards": [
+        {
+          "word": 11,
+          "arabic": "مِن",
+          "base": "से",
+          "context": "से",
+          "note": "मिन यहाँ क़ब्लिहि के साथ पहले का समय बताता है। हिंदी के इससे पहले में से दोनों का साझा हिस्सा है।",
+          "decision": "accepted after generated-delta reread"
+        },
+        {
+          "word": 12,
+          "arabic": "قَبْلِهِۦٓ",
+          "base": "इससे पहले",
+          "context": "इससे पहले",
+          "note": "इस शब्द में पहले और इस का संदर्भ दोनों हैं। मिन के साथ इसका हिंदी रूप इससे पहले है।",
+          "decision": "accepted after generated-delta reread"
+        }
+      ],
+      "arabicWords": 18,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:108",
+      "status": "accepted",
+      "sourceRowSha256": "cf367dec636d5326a08b4c00a62e819e864f0109575d4986f567607d4622ae4d",
+      "expandedRowSha256": "efb72ec4f111923e17bba6694c9200186697af66924a6f7b38e7839aaddabc5f",
+      "runtimeRowSha256": "f17243e6a39b1f1b41f3f76757bcbf03123de10a6c24c56785c4db3efa2f6ff0",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Exaltation and surely fulfilled promise preserved; future-certainty Hindi is supported interpretation.",
+      "fullAyahEasy": "और वे कहते हैं, “हमारा रब पाक है। बेशक हमारे रब का वादा पूरा होकर रहने वाला है।”",
+      "changedCards": [],
+      "arabicWords": 8,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:109",
+      "status": "accepted",
+      "sourceRowSha256": "aea3847938ebf94a63c4ea6ea858de5ce033566ffeb70c888dfefb0afa71b4ac",
+      "expandedRowSha256": "0abca1c287db8024c708e95830906388197fbd2018d8aecfb17c6b6c5e82575b",
+      "runtimeRowSha256": "26b5fb8e891977938514b2ff82c6d1bed5b29b8f5093b2f0ad999ae5b1d2f44f",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Weeping prostration and increased humility preserved.",
+      "fullAyahEasy": "और वे रोते हुए ठुड्डियों के बल गिर जाते हैं, और यह उनकी विनम्रता और बढ़ा देता है।",
+      "changedCards": [],
+      "arabicWords": 5,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:110",
+      "status": "accepted",
+      "sourceRowSha256": "f9a35ab75927796eacda2d4010557539f6dca025015a79f0a684b5676ea4822b",
+      "expandedRowSha256": "7d0005eb4fda02bd906c70c069e112249fa76b8ac74d3e3e38d64eff588a9e65",
+      "runtimeRowSha256": "a13615b610f25f3b081ca6b687f702a40e146c5145bf70091e062f3931f42a57",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "Allah/Rahman naming and moderate prayer volume preserved; Rahman card currently only transliterates without name meaning.",
+      "fullAyahEasy": "कह दो, “अल्लाह कहकर पुकारो या रहमान कहकर पुकारो, जिस नाम से भी पुकारो, सबसे अच्छे नाम उसी के हैं।” और अपनी नमाज़ बहुत ऊँची आवाज़ में न पढ़ो और उसे बहुत धीमी आवाज़ में भी न पढ़ो। और इन दोनों के बीच रास्ता अपनाओ।",
+      "changedCards": [],
+      "arabicWords": 22,
+      "sourceRuntimeExportParity": "passed"
+    },
+    {
+      "ref": "17:111",
+      "status": "accepted",
+      "sourceRowSha256": "b1d26d86eacb7dbb3aa831af8469f6d64c0b8d6f76ddc7cc513f4d7fa844c742",
+      "expandedRowSha256": "f5449a77bd92244be56b725d96418a4aa310633e12a225a3e33d65c1885bd538",
+      "runtimeRowSha256": "2ae4da5dedd2fcfac1dd6962c7edef8c2c85fb1fbb61b8d3a1fde250963760c4",
+      "thirdStageGeneratedReread": false,
+      "thirdStageScope": "Unchanged from the previously read publication; retained prior semantic decisions plus current canonical/source/runtime/export checks.",
+      "decision": "No child/partner/helper due to weakness, and exaltation preserved.",
+      "fullAyahEasy": "और कहो, “सारी तारीफ़ अल्लाह के लिए है, जिसने किसी को अपनी औलाद नहीं बनाया। और बादशाही में उसका कोई साझेदार नहीं है, न ही उसे कमज़ोरी के कारण किसी मददगार की ज़रूरत है।” और उसकी बड़ाई पूरी तरह बयान करो।",
+      "changedCards": [],
+      "arabicWords": 21,
+      "sourceRuntimeExportParity": "passed"
+    }
+  ]
+}

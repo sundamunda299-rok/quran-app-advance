@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "classification": "Observed target totals and test outputs; gesture totals are exact arithmetic from those totals and the checked traversal loops, excluding programmatic seed selections.",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "exhaustivePara16": {
+    "ayahs": 269,
+    "arabicBodyTargets": 2747,
+    "arabicOpeningTargets": 8,
+    "arabicTargetsPerWidth": 2755,
+    "arabicStartingStates": [
+      "clear",
+      "different_word_selected_with_expanded_clauses"
+    ],
+    "arabicTapsPerWidth": 5510,
+    "arabicTapsBothWidths": 11020,
+    "localHindiBodyTargets": 5879,
+    "localHindiOpeningTargets": 24,
+    "localHindiTargetsPerWidthAndLayout": 5903,
+    "hindiLayouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "hindiGestures": [
+      "tap",
+      "long_press"
+    ],
+    "hindiGesturesPerWidth": 23612,
+    "hindiGesturesBothWidths": 47224,
+    "continuationLexicalTargetsExcludedFromLocalTraversal": 9
+  },
+  "freshIndependent": {
+    "literalCases": 68,
+    "literalArabicTapsBothWidths": 136,
+    "literalStartingState": "clear",
+    "reverseCases": 117,
+    "reverseLexicalTargets": 141,
+    "reverseTapHoldGesturesPerWidthBothLayouts": 564,
+    "reverseTapHoldGesturesBothWidthsBothLayouts": 1128,
+    "wordCardCases": 50,
+    "wordCardArabicTapsBothWidths": 100,
+    "wordCardStartingState": "clear",
+    "androidLoadedCardParity": {
+      "ayahs": 269,
+      "exportRuntimeTriplets": 2747,
+      "explicitSourceFields": 1816
+    }
+  },
+  "retainedIndependent": {
+    "literalCases": 424,
+    "literalArabicTapsBothWidths": 848,
+    "reverseCases": 450,
+    "reverseLexicalTargets": 453,
+    "reverseTapHoldGesturesPerWidthBothLayouts": 1812,
+    "reverseTapHoldGesturesBothWidthsBothLayouts": 3624,
+    "wordCardCases": 351,
+    "wordCardArabicTapsBothWidths": 702,
+    "crossAyahContinuationLexicalTargets": 9,
+    "crossAyahContinuationTapHoldGesturesBothWidthsBothLayouts": 72,
+    "openingSurahs": 2,
+    "openingWidthLayoutInstances": 8,
+    "openingArabicTaps": 32,
+    "openingHindiTapHoldGestures": 136,
+    "openingSharedJoHaiAssertions": 32
+  },
+  "extraRetainedPara15Traversal": {
+    "scope": "17:1–18:74; retained original combined test, no new linguistic review credit",
+    "ayahs": 185,
+    "arabicBodyTargets": 2684,
+    "arabicOpeningTargets": 8,
+    "arabicTargetsPerWidth": 2692,
+    "arabicStartingState": "clear",
+    "arabicTapsBothWidths": 5384,
+    "localHindiTargetsPerWidthAndLayout": 5767,
+    "hindiLayouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "hindiGestures": [
+      "tap"
+    ],
+    "hindiTapsBothWidthsBothLayouts": 23068
+  },
+  "limits": [
+    "Only the eight listed methods were executed locally, out of 269 discovered current native methods. Full CI remains a separate gate.",
+    "Independent literal and word-card cases start from a clear selection at both widths; exhaustive Para16 traversal additionally tests every Arabic word from a different expanded selection.",
+    "The review is AI linguistic review plus Robolectric native simulation; no physical device, AVD, or human scholarly certification is claimed."
+  ]
+}

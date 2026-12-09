@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+from collections import Counter
 from functools import lru_cache
 import hashlib
 import importlib.util
@@ -22,23 +23,29 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '82cef20175e6ab9be1cbeeb500fb9602541c9904'
-BASELINE_TREE = 'f4adf1086aaa91aa747ed4f51025086b8fb343a5'
-BASELINE_FILE_COUNT = 3208
-PREVIOUS = 'docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09'
+BASELINE = '079a7cd8834f3fbb2105a865ed2def12ebc937e3'
+BASELINE_TREE = '06109b9e978da9f903a3af2af063c73dba399a46'
+BASELINE_FILE_COUNT = 3251
+EDITION = '1.3.84'
+PRIOR_REVIEW = '85aa323bb7c45640bc77604058e84a9e75f0e253'
+PRIOR_REVIEW_TREE = '6144a06dbb89738b64209defd58b6271f40e686c'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-16-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
+MAIN_ACTIVITY = 'app/src/main/java/com/aaris/quran/MainActivity.java'
+LINKED_READER = 'app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java'
+FIXTURE_SUCCESSORS = DIRECTORY + '/fixture-successors.json'
 WORKFLOW = '.github/workflows/verify-offline-content.yml'
 MANIFEST = 'data/easy-hindi/manifest.json'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
-CONTRACT_SHA256 = '9ad3eb817f614de95e0618a2d8257af69a1b4e39ab9aae8be7c2f6f7d78d577d'
+CONTRACT_SHA256 = '3b93f980c6a2e4fe485014c09ae6820dee04e51ab69fa65eb6fcbb2d6d3ffa6f'
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in (17, 18)}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi')
              for s in (17, 18)}
-SUCCESSORS = SOURCES | GENERATED | {BUILDER, NATIVE, WORKFLOW, MANIFEST,
+SUCCESSORS = SOURCES | GENERATED | {BUILDER, NATIVE, MAIN_ACTIVITY, LINKED_READER, WORKFLOW, MANIFEST,
                                     'app/src/main/assets/easy-hindi/manifest.json'}
 NATIVE_ADDITIONS = {
     'productionTapsForEveryJuzFifteenWordAtBothWidthsAndLayouts',
@@ -47,6 +54,11 @@ NATIVE_ADDITIONS = {
     'juzFifteenReviewedWordMeaningsAtBothWidths',
     'juzFifteenReviewedContinuationsAtBothWidthsAndLayouts',
     'juzFifteenExactSuppliedTextKeepsSelectionAndPinState',
+    'juzFifteenDisplayedContinuationsShareExactSourcesAcrossAyahs',
+    'juzFifteenDisplayedContinuationsKeepMissingSourceFallback',
+    'juzFifteenContinuationGraphDetachesWithoutStaleSelection',
+    'continuationPageRoutingPreservesLegacyAdjacentPolicy',
+    'juzFifteenContinuationScrollKeepsNewSourceSelection',
 }
 
 
@@ -184,7 +196,7 @@ def verify_metadata(helper, root=ROOT):
             'Manifest mirrors differ')
     changed_keys = {'version', 'reviewStatus', 'paraFifteenFreshReview'}
     require(set(after) == set(before) | {'paraFifteenFreshReview'}, 'Unrelated manifest fields added or removed')
-    require(after['version'] == '1.3.83' and after['paraFifteenFreshReview']['edition'] == after['version'],
+    require(after['version'] == EDITION and after['paraFifteenFreshReview']['edition'] == after['version'],
             'Review edition differs')
     expected_status = before['reviewStatus'].split('; ')
     expected_status.insert(-1, 'JUZ_15_FRESH_COMPLETE_ARABIC_HINDI_REREADING_WITH_PRECISE_WORD_CARDS_AND_SHARED_OWNERS_COMPLETED')
@@ -222,8 +234,10 @@ def expected_workflow():
         run: |
           set -euo pipefail
           accepted={BASELINE}
-          git fetch --no-tags --depth=1 origin "$accepted"
+          prior_review={PRIOR_REVIEW}
+          git fetch --no-tags --depth=1 origin "$accepted" "$prior_review"
           test "$(git rev-parse "$accepted^{{tree}}")" = {BASELINE_TREE}
+          test "$(git rev-parse "$prior_review^{{tree}}")" = {PRIOR_REVIEW_TREE}
           snapshot="$RUNNER_TEMP/accepted-para15-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
@@ -234,10 +248,14 @@ def expected_workflow():
         require(text.count(anchor) == 1, 'Accepted offline job differs: ' + name)
         text = text.replace(anchor, preparation + anchor, 1)
     old_gate = f'python3 {PREVIOUS}/integration.py'
-    require(text.count(old_gate) == 8, 'Accepted Para 17 gate routes differ')
+    require(text.count(old_gate) == 9, 'Accepted Para 16 gate routes differ')
     text = text.replace(old_gate, f'python3 {DIRECTORY}/integration.py')
+    old_integration_test = f'          python3 {PREVIOUS}/test_integration.py\n'
+    require(text.count(old_integration_test) == 1, 'Accepted Para 16 publication-test route differs')
+    text = text.replace(old_integration_test,
+                        f'          python3 {DIRECTORY}/integration.py --accepted-test test_integration.py\n', 1)
     old_test = f'          python3 {PREVIOUS}/test_review.py\n'
-    require(text.count(old_test) == 1, 'Accepted Para 17 test route differs')
+    require(text.count(old_test) == 1, 'Accepted Para 16 semantic-test route differs')
     text = text.replace(old_test,
                         f'          python3 {DIRECTORY}/integration.py --accepted-test test_review.py\n'
                         f'          python3 {DIRECTORY}/verify.py\n'
@@ -249,15 +267,98 @@ def expected_workflow():
 def verify_native(helper, root=ROOT):
     old, _ = helper.native_methods(original(NATIVE))
     new, _ = helper.native_methods(safe_bytes(root, NATIVE))
-    require(len(old) == 266 and set(new) == set(old) | NATIVE_ADDITIONS,
-            'Native test inventory changed outside the six Para 15 additions')
+    require(len(old) == 269 and set(new) == set(old) | NATIVE_ADDITIONS,
+            'Native test inventory changed outside the eleven Para 15 additions')
     require(all(new[name] == body for name, body in old.items()), 'An accepted native test body changed')
+    verify_retained_native_literal(root)
     return len(old), len(new)
+
+
+def java_helper_body(raw, name):
+    text = raw.decode()
+    code = re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',
+                  lambda match: ' ' * len(match.group()), text, flags=re.S)
+    matches = list(re.finditer(r'\bprivate\s+void\s+' + re.escape(name) + r'\s*\(', code))
+    require(len(matches) == 1, 'Retained native helper identity changed')
+    start = code.find('{', matches[0].end())
+    require(start >= 0, 'Retained native helper body is missing')
+    end, depth = start + 1, 1
+    while end < len(code) and depth:
+        depth += (code[end] == '{') - (code[end] == '}')
+        end += 1
+    require(depth == 0, 'Retained native helper body is incomplete')
+    return text[matches[0].start():end]
+
+
+def verify_retained_native_literal(root=ROOT):
+    record = read_json(safe_bytes(root, FIXTURE_SUCCESSORS))
+    entries = record.get('nativeLiteralSuccessors', [])
+    before = 'o(17, 47, 15, p("तुम तो बस", "तो"))'
+    after = 'o(17, 47, 15, p("तुम तो बस", "तो बस"))'
+    name = 'paraFifteenReviewedFragmentsAtBothWidths'
+    require(len(entries) == 1, 'Exactly one retained native literal successor is required')
+    entry = entries[0]
+    require(set(entry) == {'file', 'helper', 'ref', 'word', 'before', 'after', 'reason', 'oldTestBodiesModified'}
+            and (entry['file'], entry['helper'], entry['ref'], entry['word'], entry['before'], entry['after'])
+            == (NATIVE, name, '17:47', 15, before, after)
+            and entry['oldTestBodiesModified'] is False and entry['reason'].strip(),
+            'Unreviewed retained native literal successor')
+    old = java_helper_body(original(NATIVE), name)
+    new = java_helper_body(safe_bytes(root, NATIVE), name)
+    require(old.count(before) == 1 and new == old.replace(before, after, 1),
+            'Retained native helper changed beyond the exact 17:47 successor')
+
+
+def verify_fixture_successors(root=ROOT):
+    """Reconstruct every earlier fixture, with only independently reviewed successors."""
+    require(git('rev-parse', PRIOR_REVIEW + '^{tree}').decode().strip() == PRIOR_REVIEW_TREE,
+            'Prior reviewed fixture tree changed')
+    names = ('literal-cases.json', 'reverse-cases.json', 'note-cases.json',
+             'continuation-cases.json', 'neutral-cases.json')
+    original_cases = {name: read_json(git('show', PRIOR_REVIEW + ':' + DIRECTORY + '/' + name)) for name in names}
+    expected = {name: list(cases) for name, cases in original_cases.items()}
+    record = read_json(safe_bytes(root, FIXTURE_SUCCESSORS))
+    require(set(record) == {'basis', 'replacements', 'added', 'nativeLiteralSuccessors'} and record['basis'].strip(),
+            'Fixture successor evidence schema changed')
+    require(len(record['replacements']) == 6 and len(record['added']) == 206,
+            'Reviewed fixture successor counts changed')
+    replaced = set()
+    for item in record['replacements']:
+        required = {'file', 'before', 'after', 'basis'}
+        require(required <= set(item) <= required | {'reason'} and item['basis'].strip()
+                and ('reason' not in item or item['reason'].strip())
+                and item['file'] in names and item['before']['ref'] == item['after']['ref'],
+                'Unreviewed fixture replacement scope')
+        name, before, after = item['file'], item['before'], item['after']
+        require(original_cases[name].count(before) == 1 and before != after,
+                'Fixture replacement lost its exact reviewed predecessor')
+        index = original_cases[name].index(before)
+        require((name, index) not in replaced, 'A reviewed fixture was replaced more than once')
+        replaced.add((name, index))
+        expected[name][index] = after
+    for item in record['added']:
+        required = {'file', 'case', 'basis'}
+        require(required <= set(item) <= required | {'reason'} and item['basis'].strip()
+                and ('reason' not in item or item['reason'].strip()) and item['file'] in names,
+                'Unreviewed added fixture scope')
+        require(item['case'] not in expected[item['file']], 'Duplicate added fixture')
+        expected[item['file']].append(item['case'])
+    counts = dict(zip(names, (114, 103, 213, 8, 3)))
+    def inventory(cases):
+        return Counter(json.dumps(case, ensure_ascii=False, sort_keys=True, separators=(',', ':')) for case in cases)
+    for name in names:
+        # Fixtures are sorted for reading; every exact assertion and its
+        # multiplicity must remain, regardless of execution order.
+        require(len(expected[name]) == counts[name]
+                and inventory(read_json(safe_bytes(root, DIRECTORY + '/' + name))) == inventory(expected[name]),
+                'Current fixtures differ from retained and reviewed assertions: ' + name)
+    return {'priorFixtures': sum(map(len, original_cases.values())), 'reviewedReplacements': 6,
+            'independentAdditions': 206, 'currentFixtures': sum(counts.values()), 'retainedNativeLiteralSuccessors': 1}
 
 
 def verify_workflow(root=ROOT):
     require(safe_bytes(root, WORKFLOW) == expected_workflow(),
-            'Workflow differs beyond exact Para 17 preservation and Para 15 replay routing')
+            'Workflow differs beyond exact Para 16 preservation and Para 15 replay routing')
 
 
 def verify(root=ROOT):
@@ -266,13 +367,15 @@ def verify(root=ROOT):
     helper, count = verify_files(receipt, root)
     verify_metadata(helper, root)
     old_count, new_count = verify_native(helper, root)
+    fixture_preservation = verify_fixture_successors(root)
     verify_workflow(root)
-    audit = module('para15_current_semantics', root / DIRECTORY / 'verify.py').verify(root=root)
+    audit = module('para15_current_semantics', root / DIRECTORY / 'verify.py').verify(root=root, baseline=BASELINE)
     require(audit.get('status') == 'passed' and not audit.get('errors'),
             'Current Para 15 semantic verification failed: ' + json.dumps(audit, ensure_ascii=False))
     return {'status': 'PASS', 'baseline': BASELINE, 'preservedAcceptedFiles': count,
             'reviewedSuccessors': len(receipt['successors']), 'sealedReviewFiles': len(receipt['addedFiles']),
-            'preservedNativeMethods': old_count, 'currentNativeMethods': new_count, 'semanticAudit': audit}
+            'preservedNativeMethods': old_count, 'currentNativeMethods': new_count,
+            'fixturePreservation': fixture_preservation, 'semanticAudit': audit}
 
 
 def authenticate_snapshot(snapshot):
@@ -298,7 +401,7 @@ def main():
     parser.add_argument('--current-only', action='store_true')
     parser.add_argument('--baseline-snapshot', type=Path,
                         default=Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para15-baseline')
-    parser.add_argument('--accepted-test', choices=('test_review.py',))
+    parser.add_argument('--accepted-test', choices=('test_integration.py', 'test_review.py'))
     args, forwarded = parser.parse_known_args()
     require(not args.current_only or not (forwarded or args.accepted_test),
             'Current-only cannot skip a requested replay')

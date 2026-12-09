@@ -1,0 +1,36 @@
+{
+  "reviewDate": "2026-12-09",
+  "reviewer": "independent kahf_semantics agent",
+  "method": "Static independent reading of the complete integration.py and test_integration.py, plus executable exact workflow comparison against the accepted baseline. This receipt does not claim independent execution of the historical publication replay.",
+  "baseline": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+  "baselineTree": "f4adf1086aaa91aa747ed4f51025086b8fb343a5",
+  "normalizedIntegrationSha256": "a3987d057f5f93be036ede70c55d6bb949202411a01f616bb6de32ca7eea01c6",
+  "normalizedIntegrationMethod": "Replace the sole CONTRACT_SHA256 assignment digest with 64 zeroes before SHA256.",
+  "fileSha256": {
+    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/test_integration.py": "071abf19b2e650c7f8d479ef93a692d41db41e186925a810fd4a32b602206c24",
+    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/verify.py": "3a52aa22302d708ac3fff2c47c4b5d7f20a10abe2ab7d61cf81c87ec33d4cee5",
+    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/test_review.py": "3d8b6c58c97607bf8eda11bf525a80d7002542f521936c49f428814f4dc44401",
+    ".github/workflows/verify-offline-content.yml": "71eaddc4c334d21e1fe82d67fa96aa24c422b5fb0da20eccf3496c191f175008"
+  },
+  "scope": [
+    "Authentication of the 3208-entry accepted tree and exact mode/content of every preserved file.",
+    "Exact 11-path successor boundary and predecessor/approved-successor hashes.",
+    "Review receipt, normalized control digest, evidence inventory, and unexpected-file guard.",
+    "Builder algorithm preservation and review-history/manifest metadata-only updates.",
+    "Retention of all 266 accepted native test bodies with exactly six additions.",
+    "Exact derivation of the existing workflow, including all eight integration routes and historical argument preservation.",
+    "Separate baseline checkout identity, per-file authentication before and after replay, and fail-closed final reauthentication.",
+    "CLI ambiguity prevention, current-only/replay incompatibility checks, accepted-test routing, subprocess exit propagation, and environment cleanup.",
+    "Current semantic verifier status/errors requirement and revalidation after historical replay.",
+    "Publication mutation test coverage for receipt, out-of-scope source, successor, reading evidence, review history, builder logic, native inventory, workflow arguments, snapshots, and replay dispatch."
+  ],
+  "executedChecks": [
+    {
+      "check": "verify_workflow(root)",
+      "result": "passed"
+    }
+  ],
+  "findings": [],
+  "status": "passed",
+  "limits": "The semantic reviewer reviewed wrapper correctness and argument preservation; the integration agent owns execution of the 16 publication mutation controls and accepted historical replays. Native execution is separately recorded by the interaction reviewer."
+}

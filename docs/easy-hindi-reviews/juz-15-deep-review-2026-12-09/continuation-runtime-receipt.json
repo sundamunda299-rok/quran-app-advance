@@ -1,0 +1,121 @@
+{
+  "scope": "Para15 continuation runtime integration; exact production excerpts and isolated executable counterexamples.",
+  "sourceFiles": [
+    {
+      "path": "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+      "beforeSha256": "5f46abd6c383ee5930f7d05b6f9050046e3dfad6c39951751dcf30f2a7859a99",
+      "afterSha256": "b244e56b83d5fba00055bb397106638a7f5153e2b4267f050f852c9f8172b2c4"
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/MainActivity.java",
+      "beforeSha256": "b2d2429ae09777aca0a0e3b0387eed3c1fd725e823ff6f3c354f97cfe968014d",
+      "afterSha256": "c25f2308059640a5e8d3e2bec7f3f2c74078f2e9e26e59d111e1de7bba6bf5d0"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "purpose": "Retain every exact source-ID edge and every dependent child, including 18:2 and 18:4.",
+      "file": "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+      "before": "private LinkedAyahTranslation continuationSource;\n    private LinkedAyahTranslation continuationReader;",
+      "after": "private final Map<String, LinkedAyahTranslation> continuationSources = new HashMap<>();\n    private final List<LinkedAyahTranslation> continuationReaders = new ArrayList<>();"
+    },
+    {
+      "purpose": "MainActivity uses the tested production routing policy, with null entries preserving the legacy adjacent-only boundary.",
+      "file": "app/src/main/java/com/aaris/quran/MainActivity.java",
+      "before": "                if (previousAlignment != null && ((a.surah >= 67 && a.surah <= 77)\n                        || (a.surah == 30 && a.number == 18))) {\n                    aligned.connectContinuationFrom(previousAlignment);\n                }",
+      "after": "                aligned.connectDisplayedContinuations(a.surah, a.number, displayedAlignments);",
+      "newProductionRoutingHelper": "    void connectDisplayedContinuations(int surah, int ayah, List<LinkedAyahTranslation> earlierReaders) {\n        boolean paraFifteen = surah == 17 || surah == 18 && ayah <= 74;\n        if (paraFifteen) {\n            // A source can be several ayahs earlier and can serve more than one\n            // later ayah, as 18:1 does for both 18:2 and 18:4.\n            for (LinkedAyahTranslation source : earlierReaders) connectContinuationFrom(source);\n        } else if (!earlierReaders.isEmpty()\n                && (surah >= 67 && surah <= 77 || surah == 30 && ayah == 18)) {\n            // Preserve the existing adjacent-only policy outside Para 15.\n            connectContinuationFrom(earlierReaders.get(earlierReaders.size() - 1));\n        }\n    }",
+      "previousEntryBefore": "previousAlignment = aligned;",
+      "previousEntriesAfter": "displayedAlignments.add(aligned);"
+    },
+    {
+      "purpose": "Finish the navigation scroll before creating the new selection.",
+      "file": "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+      "before": "                    source.selection.choose(source, sourceWord, false, hold);\n                    QuranText sourceArabic = source.arabic;\n                    sourceArabic.requestRectangleOnScreen(new Rect(0, 0, sourceArabic.getWidth(), sourceArabic.getHeight()));",
+      "after": "                    QuranText sourceArabic = source.arabic;\n                    // The page clears its old selection on scroll. Finish the\n                    // navigation first so it cannot clear the new source word.\n                    sourceArabic.requestRectangleOnScreen(\n                            new Rect(0, 0, sourceArabic.getWidth(), sourceArabic.getHeight()), true);\n                    source.selection.choose(source, sourceWord, false, hold);",
+      "beforeVariant": "The reproduced intermediate graph implementation retained the original select-then-scroll order."
+    },
+    {
+      "purpose": "Invalidate every dependent Hindi view.",
+      "file": "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+      "temporaryNegativeControl": "    private void invalidateContinuationReaders() {\n        if (!continuationReaders.isEmpty()) continuationReaders.get(continuationReaders.size() - 1).translation.invalidate();\n    }",
+      "production": "    private void invalidateContinuationReaders() {\n        for (LinkedAyahTranslation reader : continuationReaders) reader.translation.invalidate();\n    }",
+      "temporaryMutationNeverAppliedToCheckout": true
+    }
+  ],
+  "tests": {
+    "original266TestBodiesByteIdentical": true,
+    "finalMethodCount": 277,
+    "additions": [
+      "continuationPageRoutingPreservesLegacyAdjacentPolicy",
+      "juzFifteenContinuationGraphDetachesWithoutStaleSelection",
+      "juzFifteenContinuationScrollKeepsNewSourceSelection",
+      "juzFifteenDisplayedContinuationsKeepMissingSourceFallback",
+      "juzFifteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+      "juzFifteenExactSuppliedTextKeepsSelectionAndPinState",
+      "juzFifteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "juzFifteenReviewedContinuationsAtBothWidthsAndLayouts",
+      "juzFifteenReviewedLiteralTargetsAtBothWidths",
+      "juzFifteenReviewedWordMeaningsAtBothWidths",
+      "productionTapsForEveryJuzFifteenWordAtBothWidthsAndLayouts"
+    ],
+    "narrowRetainedLiteralSuccessor": {
+      "file": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "helper": "paraFifteenReviewedFragmentsAtBothWidths",
+      "ref": "17:47",
+      "word": 15,
+      "before": "o(17, 47, 15, p(\"तुम तो बस\", \"तो\"))",
+      "after": "o(17, 47, 15, p(\"तुम तो बस\", \"तो बस\"))",
+      "reason": "The negative particle and following except particle jointly express the restriction बस. Word 15 must own both its existing तो and the shared बस; word 17 remains the exact primary reverse owner of बस. The adjacent word-17 assertion is retained.",
+      "oldTestBodiesModified": false
+    },
+    "finalFocusedTests": 15,
+    "finalFailures": 0,
+    "finalErrors": 0,
+    "finalSkipped": 0,
+    "defaultFullSuiteBatches": 62
+  },
+  "counterexamples": [
+    {
+      "variant": "old scroll order",
+      "purpose": "Source selection is erased by the actual scroll-clear listener.",
+      "xml": "continuation-scroll-repro.xml",
+      "tests": 7,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "assertionFailures": [
+        {
+          "method": "juzFifteenContinuationScrollKeepsNewSourceSelection",
+          "message": "The navigation scroll cannot clear the new source selection expected same:<com.aaris.quran.ContentStore$Word@25f2c8a9> was not:<null>"
+        }
+      ]
+    },
+    {
+      "variant": "fixed graph and scroll",
+      "purpose": "The same seven continuation/legacy tests pass with immediate navigation before selection.",
+      "xml": "continuation-runtime-fixed.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "assertionFailures": []
+    },
+    {
+      "variant": "last-child-only mutation",
+      "purpose": "The earlier 18:2 child misses repaint when only the last 18:4 child is invalidated.",
+      "xml": "continuation-child-invalidation-negative.xml",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "assertionFailures": [
+        {
+          "method": "juzFifteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+          "message": "Q:18:1:W:4 displayed at 360 expanded=false hold=false invalidates every dependent Hindi view, including 18:2"
+        }
+      ]
+    }
+  ],
+  "limits": "The native harness compiles the production LinkedAyahTranslation, invokes the exact MainActivity routing helper, uses real ScrollView behavior and native text rendering, and preserves MainActivity source fingerprints. It does not launch the complete app or claim a physical-device/AVD run."
+}

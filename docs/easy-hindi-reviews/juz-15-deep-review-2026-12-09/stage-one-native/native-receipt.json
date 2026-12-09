@@ -1,0 +1,147 @@
+{
+  "scope": {
+    "juz": 15,
+    "first": "17:1",
+    "last": "18:74",
+    "ayahs": 185,
+    "arabicBodyWords": 2684,
+    "openingArabicWords": 8
+  },
+  "execution": {
+    "engine": "Robolectric 4.16.1 native graphics",
+    "androidApi": 35,
+    "font": "app/src/main/assets/fonts/AmiriQuran.ttf",
+    "widthPixels": [
+      360,
+      510
+    ],
+    "physicalDeviceOrAvd": false,
+    "testCount": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "testSeconds": 85.958,
+    "methods": [
+      {
+        "name": "productionTapsForEveryJuzFifteenWordAtBothWidthsAndLayouts",
+        "seconds": 39.65
+      },
+      {
+        "name": "productionTapsForEveryJuzFifteenAndSixteenWord",
+        "seconds": 41.681
+      },
+      {
+        "name": "juzFifteenReviewedLiteralTargetsAtBothWidths",
+        "seconds": 1.085
+      },
+      {
+        "name": "juzFifteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "seconds": 0.995
+      },
+      {
+        "name": "juzFifteenReviewedWordMeaningsAtBothWidths",
+        "seconds": 0.711
+      },
+      {
+        "name": "juzFifteenReviewedContinuationsAtBothWidthsAndLayouts",
+        "seconds": 0.17
+      },
+      {
+        "name": "juzFifteenAndSixteenSelectPreciseHindiPhrases",
+        "seconds": 0.484
+      },
+      {
+        "name": "juzFifteenExactSuppliedTextKeepsSelectionAndPinState",
+        "seconds": 0.576
+      }
+    ]
+  },
+  "focusedTraversal": {
+    "perWidth": {
+      "ayahs": 185,
+      "arabicBodyTargets": 2684,
+      "arabicOpeningTargets": 8,
+      "linkedHindiBodyLexicalRuns": 5716,
+      "linkedHindiOpeningLexicalRuns": 24,
+      "linkedHindiTotalLexicalRuns": 5740,
+      "retainedPhraseMemberCards": 18
+    },
+    "arabicStartStates": [
+      "clear",
+      "different word already selected"
+    ],
+    "hindiLayouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "hindiGestures": [
+      "tap",
+      "hold"
+    ],
+    "derivedAcrossBothWidths": {
+      "arabicBodyTaps": 10736,
+      "arabicOpeningTaps": 32,
+      "arabicTotalTaps": 10768,
+      "hindiBodyGestures": 45728,
+      "hindiOpeningGestures": 192,
+      "hindiTotalGestures": 45920
+    },
+    "excludedFromLinkedHindiTotal": {
+      "continuationLexicalRuns": 17,
+      "neutralLexicalRuns": 11
+    }
+  },
+  "independentFixtures": {
+    "forwardCases": 84,
+    "forwardArabicTaps": 168,
+    "reverseCases": 64,
+    "retainedTwoWordPhraseReverseCases": 9,
+    "reverseGesturesPerWidth": 404,
+    "reverseGesturesBothWidths": 808,
+    "wordCardCases": 76,
+    "wordCardTapsBothWidths": 152,
+    "wordCardChecks": "Base, context, own teacherNote substring, full own-note visibility; the combined clause note cannot satisfy the own-note assertion.",
+    "continuationSegments": 8,
+    "continuationLexicalRuns": 17,
+    "continuationGestures": 136,
+    "neutralFragments": 3,
+    "neutralLexicalRuns": 11,
+    "neutralStates": [
+      "clear",
+      "first neighbor selected",
+      "second neighbor selected",
+      "first neighbor pinned",
+      "second neighbor pinned"
+    ],
+    "neutralGestures": 220
+  },
+  "legacyRegression": {
+    "existingTestBodiesModified": false,
+    "combinedTraversalRetained": true,
+    "preciseHindiPhrasesRetained": true,
+    "para16TraversedAsExistingRegressionOnly": {
+      "ayahs": 269,
+      "arabicBodyWords": 2747,
+      "openingArabicWords": 8,
+      "linkedHindiTargetsPerWidth": 5903
+    }
+  },
+  "provenance": {
+    "preparedJavaMatchesCheckout": true,
+    "beforeAfterTrackedInputsMatch": true,
+    "beforeAfterTrackedInputsCount": 49,
+    "actualFrozenNativeAssetHashesMatchCheckout": true,
+    "actualFrozenNativeAssetCount": 115,
+    "distinctInputHashes": 160,
+    "readerHitTestSha256": "d100233db00cf0356ed5a299162a72331d41ecc614e1b5f0aa695962b94fb2dc",
+    "inputFile": "final-native-inputs.json",
+    "junitFile": "final-native.xml",
+    "logFile": "final-native.log",
+    "junitPropertiesRemoved": true
+  },
+  "limits": [
+    "Focused native simulation at the two stated pixel widths; no physical-device or AVD execution is claimed.",
+    "The retained combined method also traverses Para 16 as a regression; semantic audit/edit scope remains Para 15.",
+    "Structural traversal alone cannot establish semantic correctness; independent reviewed fixtures and complete human-style reading supplement it."
+  ]
+}

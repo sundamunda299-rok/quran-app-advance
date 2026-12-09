@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "scope": "Para15 current publication boundary, unchanged accepted Para17 guard/test suite, and forwarded accepted Para18 suites",
+  "baselineCommit": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+  "baselineTree": "f4adf1086aaa91aa747ed4f51025086b8fb343a5",
+  "preservedAcceptedFiles": 3208,
+  "reviewedSuccessors": 11,
+  "preservedNativeTestBodies": 266,
+  "additionalNativeTests": 6,
+  "currentNativeTests": 272,
+  "status": "passed",
+  "publicationMutationTests": 16,
+  "acceptedPara17Tests": 7,
+  "acceptedPara18IntegrationTests": 18,
+  "acceptedPara18VerificationTests": 36,
+  "acceptedGuardReplay": "Unchanged Para17 integration on 82cef201, recursively executing the unchanged Para18 guard on authenticated a50724bc.",
+  "authentication": "Current review and accepted snapshot authenticated before and after every accepted invocation, including failure cleanup.",
+  "codeSha256": {
+    "integration.pyNormalizedSeal": "a3987d057f5f93be036ede70c55d6bb949202411a01f616bb6de32ca7eea01c6",
+    "test_integration.py": "071abf19b2e650c7f8d479ef93a692d41db41e186925a810fd4a32b602206c24",
+    "verify.py": "3a52aa22302d708ac3fff2c47c4b5d7f20a10abe2ab7d61cf81c87ec33d4cee5",
+    "test_review.py": "3d8b6c58c97607bf8eda11bf525a80d7002542f521936c49f428814f4dc44401"
+  },
+  "testedSuccessorSha256": {
+    ".github/workflows/verify-offline-content.yml": "71eaddc4c334d21e1fe82d67fa96aa24c422b5fb0da20eccf3496c191f175008",
+    "app/src/main/assets/easy-hindi/017.json": "340cef088741fa6c64329cbc486863ecc8e99984c6b2fdca45c67de3e1e782fe",
+    "app/src/main/assets/easy-hindi/018.json": "d65ed1c5608952f46de0f5cbe3060a0a83bcd20ff2546f506da2b9dfa9fb2e24",
+    "app/src/main/assets/easy-hindi/manifest.json": "66ddf1a12601bfd431a70b2080be93c8803bc6208449b11a1ac77e03306654e4",
+    "data/easy-hindi/017.json": "e412fe477846defcde41e82bf626242c5339cd1b20c36683c7bf3478028aa8b3",
+    "data/easy-hindi/018.json": "b88cc7e0698c720914e2a780027eb7059fbdf04930f7e449188816bbfaee4918",
+    "data/easy-hindi/manifest.json": "66ddf1a12601bfd431a70b2080be93c8803bc6208449b11a1ac77e03306654e4",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "d100233db00cf0356ed5a299162a72331d41ecc614e1b5f0aa695962b94fb2dc",
+    "source-vault/easy-hindi/surah-017.json": "0d4fe1dcd156c404665c85baea2b33f86951e401069ae326185b682deb64afbb",
+    "source-vault/easy-hindi/surah-018.json": "a645b08a9aa684c119d83fb6bf4c8325779d5e7fed3036067c692275ba939a18",
+    "tools/build_easy_hindi.py": "f54eaebb1baa9cf0558e9a03a5db7205e7a3f02670d4c0b7e3872390e823e361"
+  },
+  "logs": [
+    {
+      "file": "publication-controls.log",
+      "sha256": "b7f814535bd3ba1d75b4049b6d48d573a2f9fb448aae7aed46acda1e552b585d",
+      "exitCode": 0,
+      "result": "passed",
+      "tests": 16,
+      "testSeconds": 6.95
+    },
+    {
+      "file": "accepted-para17-tests.log",
+      "sha256": "bb5e1875ef0b7c8a61de8a72afd9df223bf3b27502e662baa98759087358f641",
+      "exitCode": 0,
+      "result": "passed",
+      "tests": 7,
+      "testSeconds": 1.64,
+      "acceptedPublicationReplay": "PASS"
+    },
+    {
+      "file": "accepted-publication-replay.log",
+      "sha256": "d4096e46b38928acb093d2025cece240525282eba14e114b63753d2aa3a0c7cb",
+      "exitCode": 0,
+      "result": "passed",
+      "acceptedPublicationReplay": "PASS"
+    },
+    {
+      "file": "accepted-para18-integration-tests.log",
+      "sha256": "339fe37ca425455cb1ae024d3c5c09702ffb240f48f57b80535286ec8781bbcc",
+      "exitCode": 0,
+      "result": "passed",
+      "tests": 18,
+      "testSeconds": 0.715,
+      "acceptedPublicationReplay": "PASS"
+    },
+    {
+      "file": "accepted-para18-verification-tests.log",
+      "sha256": "1b11106d5ec2204e798bec9aee41711e257c2a6ac3dba13b27c35ff344d3a8b2",
+      "exitCode": 0,
+      "result": "passed",
+      "tests": 36,
+      "testSeconds": 4.592,
+      "acceptedPublicationReplay": "PASS"
+    }
+  ],
+  "evidenceStage": "These successful executions used the final source, generated data, native tests, semantic controls and wrapper code. Logs and this record were then added before the final receipt seal.",
+  "notClaimed": [
+    "Physical-device execution",
+    "Full 272-method native suite locally",
+    "Android packaging locally",
+    "Remote PR CI completion"
+  ]
+}

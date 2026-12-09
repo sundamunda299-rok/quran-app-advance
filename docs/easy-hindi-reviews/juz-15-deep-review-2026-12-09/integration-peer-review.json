@@ -1,36 +1,103 @@
 {
-  "reviewDate": "2026-12-09",
-  "reviewer": "independent kahf_semantics agent",
-  "method": "Static independent reading of the complete integration.py and test_integration.py, plus executable exact workflow comparison against the accepted baseline. This receipt does not claim independent execution of the historical publication replay.",
-  "baseline": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
-  "baselineTree": "f4adf1086aaa91aa747ed4f51025086b8fb343a5",
-  "normalizedIntegrationSha256": "a3987d057f5f93be036ede70c55d6bb949202411a01f616bb6de32ca7eea01c6",
-  "normalizedIntegrationMethod": "Replace the sole CONTRACT_SHA256 assignment digest with 64 zeroes before SHA256.",
+  "status": "passed",
+  "reviewer": "independent Kahf reviewer",
+  "date": "2026-12-09",
+  "acceptedMain": "079a7cd8834f3fbb2105a865ed2def12ebc937e3",
+  "acceptedTree": "06109b9e978da9f903a3af2af063c73dba399a46",
+  "historicalNegativeBaseline": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+  "normalizedIntegrationSha256": "a6ca6cc59457bccf3b33614c94296fe58673b3beab14d1d5c6c2a1e53d8f9a13",
   "fileSha256": {
-    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/test_integration.py": "071abf19b2e650c7f8d479ef93a692d41db41e186925a810fd4a32b602206c24",
-    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/verify.py": "3a52aa22302d708ac3fff2c47c4b5d7f20a10abe2ab7d61cf81c87ec33d4cee5",
-    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/test_review.py": "3d8b6c58c97607bf8eda11bf525a80d7002542f521936c49f428814f4dc44401",
-    ".github/workflows/verify-offline-content.yml": "71eaddc4c334d21e1fe82d67fa96aa24c422b5fb0da20eccf3496c191f175008"
+    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/test_integration.py": "b4d66164b6f0d9000007e534c8a2a9742981efab8e487d66cf8cb4d73ffc1dbe",
+    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/verify.py": "0daf07e5700f35a446f5f0e8d1954808745a566948f3d91948a7ece852c5dfad",
+    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/test_review.py": "cabfc1335793088a92c8e174ef238f89596831d79fe34e9b9856c1555d8c4726",
+    ".github/workflows/verify-offline-content.yml": "53104b130a6be0ab3194912b3f0a89187795e2dc2b992e6e69e68d949355624d",
+    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/fixture-successors.json": "3c12dd2932cfddff080ff1a47d1c254e5b07420c53b6634642d821626734be91",
+    "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/connected-continuation-cases.json": "c0cc7cebc317b2805c4de72e9bdce19447efaea98a2ad9a9799d7b43b79eb01e"
   },
-  "scope": [
-    "Authentication of the 3208-entry accepted tree and exact mode/content of every preserved file.",
-    "Exact 11-path successor boundary and predecessor/approved-successor hashes.",
-    "Review receipt, normalized control digest, evidence inventory, and unexpected-file guard.",
-    "Builder algorithm preservation and review-history/manifest metadata-only updates.",
-    "Retention of all 266 accepted native test bodies with exactly six additions.",
-    "Exact derivation of the existing workflow, including all eight integration routes and historical argument preservation.",
-    "Separate baseline checkout identity, per-file authentication before and after replay, and fail-closed final reauthentication.",
-    "CLI ambiguity prevention, current-only/replay incompatibility checks, accepted-test routing, subprocess exit propagation, and environment cleanup.",
-    "Current semantic verifier status/errors requirement and revalidation after historical replay.",
-    "Publication mutation test coverage for receipt, out-of-scope source, successor, reading evidence, review history, builder logic, native inventory, workflow arguments, snapshots, and replay dispatch."
+  "staticReview": [
+    "Read the complete merged integration.py and test_integration.py and their delta from d8f551e; inspected the actual workflow delta from accepted079a.",
+    "Accepted baseline and authenticated replay now pin079a/tree06109, with3251 accepted files and exactly13 reviewed successors. The43 newly accepted Para16 review files and6 Maryam/Taha files remain exact accepted inputs.",
+    "Manifest and builder metadata checks retain the exact Para16 edition1.3.83 record and all older history, then append Para15 at combined edition1.3.84; builder logic remains unchanged.",
+    "All269 accepted native test bodies must remain exact, including the3 Para16 additions; eleven Para15 additions give280. The single exact17:47 helper-literal successor and adjacent assertion remain separately constrained.",
+    "All235 initial Para15 fixtures are authenticated from85aa/tree6144 and reconstructed with exactly6 reviewed replacements plus206 additions into441 cases. This independent historical fixture anchor did not move with main.",
+    "Workflow derivation preserves all incoming arguments:9 Para16 integration routes wrap through Para15;2 direct Para16 test routes replay their exact accepted files; both preparation jobs fetch and authenticate079a plus85aa. Earlier snapshots and gates remain intact.",
+    "Unknown historical flags are forwarded unchanged to the accepted Para16 integration entry point, including--parent-review-test. Current-only cannot skip requested replay, accepted-test cannot discard other forwarded arguments, and current/snapshot verification runs again even after a failing replay.",
+    "The live semantic verifier is explicitly invoked with scope baseline079a; its333 historical independent failures and4 connected failures continue to use82cef20.",
+    "The12 semantic controls retain the original10 and exercise rollback of the accepted18tail in all3 layers, authored-tail row bytes, and each of the6 accepted19/20 files."
   ],
-  "executedChecks": [
-    {
-      "check": "verify_workflow(root)",
-      "result": "passed"
+  "executed": {
+    "directPublicationChecks": {
+      "status": "passed",
+      "acceptedFiles": 3251,
+      "normalizedIntegrationSha256": "a6ca6cc59457bccf3b33614c94296fe58673b3beab14d1d5c6c2a1e53d8f9a13",
+      "metadata": "passed",
+      "nativeMethods": [
+        269,
+        280
+      ],
+      "fixturePreservation": {
+        "priorFixtures": 235,
+        "reviewedReplacements": 6,
+        "independentAdditions": 206,
+        "currentFixtures": 441,
+        "retainedNativeLiteralSuccessors": 1
+      },
+      "workflow": "passed",
+      "acceptedSnapshot": "passed"
+    },
+    "threeNewPublicationControls": {
+      "status": "passed",
+      "log": "merged-publication-new-controls.log"
+    },
+    "semanticControls": {
+      "status": "passed",
+      "count": 12,
+      "log": "merged-semantic-controls.log"
+    },
+    "liveSemanticVerifier": {
+      "status": "passed",
+      "standardCases": 441,
+      "connectedSourceCases": 5,
+      "ayahs": 185,
+      "cards": 2684,
+      "scopePreservedFiles": 334
+    },
+    "mergeDataPreservation": {
+      "status": "passed",
+      "para15RowsPerThreeLayers": 185,
+      "para16TailRowsPerThreeLayers": 36,
+      "maryamTahaExactFiles": 6,
+      "incomingReviewExactFiles": 43,
+      "receipt": "merged-data-preservation.json"
     }
+  },
+  "publicationControlInventory": [
+    "test_complete_current_publication",
+    "test_changed_receipt_is_rejected",
+    "test_unrelated_source_change_is_rejected",
+    "test_unapproved_reviewed_successor_is_rejected",
+    "test_changed_reading_evidence_is_rejected",
+    "test_accepted_review_history_cannot_be_removed",
+    "test_builder_logic_cannot_change_with_metadata",
+    "test_accepted_native_test_body_cannot_change",
+    "test_accepted_native_test_cannot_be_removed",
+    "test_incoming_para16_native_body_cannot_change",
+    "test_retained_native_helper_cannot_drop_adjacent_assertion",
+    "test_reviewed_fixture_successor_cannot_be_omitted",
+    "test_retained_fixture_cannot_be_deleted",
+    "test_historical_workflow_arguments_cannot_be_dropped",
+    "test_accepted_snapshot_is_authenticated",
+    "test_dirty_accepted_snapshot_is_rejected",
+    "test_historical_flags_are_forwarded_without_reinterpretation",
+    "test_parent_test_flag_stays_with_accepted_parent",
+    "test_parent_review_flag_stays_with_accepted_para16",
+    "test_accepted_publication_tests_use_exact_para16_snapshot",
+    "test_failed_accepted_replay_still_reauthenticates_both_trees",
+    "test_current_only_cannot_skip_requested_historical_replay"
   ],
   "findings": [],
-  "status": "passed",
-  "limits": "The semantic reviewer reviewed wrapper correctness and argument preservation; the integration agent owns execution of the 16 publication mutation controls and accepted historical replays. Native execution is separately recorded by the interaction reviewer."
+  "limits": [
+    "The complete22-control publication suite and authenticated historical replay are reserved for the final sealed publication; this independent run executed the3 incoming-main controls and direct checks listed above.",
+    "No new semantic review of Para16 is claimed. This review independently establishes preservation of its accepted data and review evidence while retaining all previously approved Para15 rows."
+  ]
 }

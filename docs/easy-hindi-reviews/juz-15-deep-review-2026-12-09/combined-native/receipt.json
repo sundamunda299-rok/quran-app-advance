@@ -1,0 +1,206 @@
+{
+  "scope": "Native integration after preserving accepted Para16 PR191 and combining the Para15 reader review.",
+  "acceptedMain": "079a7cd8834f3fbb2105a865ed2def12ebc937e3",
+  "execution": {
+    "engine": "Robolectric 4.16.1 native graphics",
+    "androidApi": 35,
+    "widthPixels": [
+      360,
+      510
+    ],
+    "physicalDeviceOrAvd": false,
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "testSeconds": 83.863,
+    "wallSeconds": 90.602,
+    "methods": [
+      {
+        "name": "productionTapsForEveryJuzFifteenAndSixteenWord",
+        "seconds": 58.9
+      },
+      {
+        "name": "juzFifteenReviewedLiteralTargetsAtBothWidths",
+        "seconds": 1.629
+      },
+      {
+        "name": "juzFifteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "seconds": 1.788
+      },
+      {
+        "name": "juzFifteenReviewedWordMeaningsAtBothWidths",
+        "seconds": 2.216
+      },
+      {
+        "name": "juzSixteenFreshRereadWordCardsAtBothWidths",
+        "seconds": 1.144
+      },
+      {
+        "name": "juzSixteenReviewedLiteralTargetsAtBothWidths",
+        "seconds": 4.133
+      },
+      {
+        "name": "juzSixteenFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+        "seconds": 1.639
+      },
+      {
+        "name": "juzSixteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "seconds": 5.65
+      },
+      {
+        "name": "juzSixteenReviewedWordMeaningsAtBothWidths",
+        "seconds": 3.096
+      },
+      {
+        "name": "juzFifteenAndSixteenSelectPreciseHindiPhrases",
+        "seconds": 0.464
+      },
+      {
+        "name": "juzFifteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+        "seconds": 1.785
+      },
+      {
+        "name": "juzSixteenFreshRereadLiteralTargetsAtBothWidths",
+        "seconds": 0.723
+      }
+    ]
+  },
+  "mergePreservation": {
+    "acceptedCommit": "079a7cd8834f3fbb2105a865ed2def12ebc937e3",
+    "acceptedGitBlob": "9aff339a4e0044a09130106730fcd4078902984e",
+    "acceptedMethods": 269,
+    "previousPara15Methods": 277,
+    "integratedMethods": 280,
+    "defaultBatches": 62,
+    "allAcceptedTestBodiesByteIdentical": true,
+    "allPreviousPara15TestBodiesByteIdentical": true,
+    "acceptedMigrationAndCardHelpersByteIdentical": true,
+    "narrow17_47LiteralRetained": true,
+    "newIncomingTests": [
+      "juzSixteenFreshRereadLiteralTargetsAtBothWidths",
+      "juzSixteenFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+      "juzSixteenFreshRereadWordCardsAtBothWidths"
+    ],
+    "para15Additions": [
+      "continuationPageRoutingPreservesLegacyAdjacentPolicy",
+      "juzFifteenContinuationGraphDetachesWithoutStaleSelection",
+      "juzFifteenContinuationScrollKeepsNewSourceSelection",
+      "juzFifteenDisplayedContinuationsKeepMissingSourceFallback",
+      "juzFifteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+      "juzFifteenExactSuppliedTextKeepsSelectionAndPinState",
+      "juzFifteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "juzFifteenReviewedContinuationsAtBothWidthsAndLayouts",
+      "juzFifteenReviewedLiteralTargetsAtBothWidths",
+      "juzFifteenReviewedWordMeaningsAtBothWidths",
+      "productionTapsForEveryJuzFifteenWordAtBothWidthsAndLayouts"
+    ],
+    "sha256": "54f41974190e12ad5b1593ae9fa0ec50ac75057e57bb24cfa6ee4d99a2937e27",
+    "mergedConflicts": "Five shared-scope conflict blocks resolved by retaining both disjoint Para15/Para16 predicates and both sets of fresh-gesture/exact-owner checks.",
+    "acceptedRunnerFiles": {
+      "docs/easy-hindi-reviews/native-reader/run_all.py": {
+        "acceptedGitBlob": "402ae109b2481a78ed2bbbca7404fc8ed8078488",
+        "currentGitBlob": "402ae109b2481a78ed2bbbca7404fc8ed8078488",
+        "byteIdentical": true
+      },
+      "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py": {
+        "acceptedGitBlob": "2c020079ecb09458613723f102300f256e91a4b3",
+        "currentGitBlob": "2c020079ecb09458613723f102300f256e91a4b3",
+        "byteIdentical": true
+      }
+    }
+  },
+  "coverage": {
+    "combinedTraversal": {
+      "para15": {
+        "ayahs": 185,
+        "bodyArabicWords": 2684,
+        "openingArabicWords": 8,
+        "linkedHindiTargetsPerWidth": 5751,
+        "groupMemberCardsPerWidth": 16,
+        "arabicTapsAcrossWidthsAndStartStates": 10768,
+        "hindiTapHoldGesturesAcrossWidthsAndLayouts": 46008
+      },
+      "para16": {
+        "ayahs": 269,
+        "bodyArabicWords": 2747,
+        "openingArabicWords": 8,
+        "linkedHindiTargetsPerWidth": 5903,
+        "groupMemberCardsPerWidth": 0,
+        "arabicTapsAcrossWidthsAndStartStates": 11020,
+        "hindiTapHoldGesturesAcrossWidthsAndLayouts": 47224
+      }
+    },
+    "para15IndependentCases": {
+      "forward": 114,
+      "reverse": 103,
+      "reverseGesturesPerWidth": 668,
+      "wordCards": 213
+    },
+    "para16NewIndependentCases": {
+      "forward": 68,
+      "reverse": 117,
+      "reverseGesturesPerWidth": 564,
+      "wordCards": 50
+    },
+    "para16RetainedMasterCases": {
+      "forward": 424,
+      "reverse": 450,
+      "reverseGesturesPerWidth": 1812,
+      "wordCards": 351,
+      "continuedHindiGestures": 72,
+      "authenticatedExactSuccessors": 17
+    },
+    "para16AndroidLoadedParity": {
+      "ayahs": 269,
+      "exactRuntimeExportTriplets": 2747,
+      "explicitAuthoredFields": 1816
+    },
+    "para15ConnectedGraph": {
+      "sourceWords": 5,
+      "childLinks": 7,
+      "fragments": 8,
+      "arabicTapHoldGestures": 40,
+      "hindiTapHoldGestures": 128,
+      "nativeBitmapAndAllChildInvalidation": true
+    },
+    "retainedCombinedPhraseOraclePassed": true
+  },
+  "inputProvenance": {
+    "declaredBeforeAfterFiles": 451,
+    "changedDuringRun": [],
+    "allReviewedCaseAndTransitionFilesFingerprinted": true,
+    "preparedProductionJavaMatchesCheckout": true,
+    "preparedProductionJavaCount": 30,
+    "compiledSourceCountIncludingTests": 31,
+    "actualFrozenNativeAssets": 115,
+    "actualFrozenNativeAssetsMatchCheckout": true,
+    "productionReaderCodeUnchangedFromFinal15MethodRun": true,
+    "readerHitTestSha256": "54f41974190e12ad5b1593ae9fa0ec50ac75057e57bb24cfa6ee4d99a2937e27",
+    "linkedAyahTranslationSha256": "b244e56b83d5fba00055bb397106638a7f5153e2b4267f050f852c9f8172b2c4",
+    "mainActivitySha256": "c25f2308059640a5e8d3e2bec7f3f2c74078f2e9e26e59d111e1de7bba6bf5d0",
+    "inputs": "inputs.json",
+    "frozenAssets": "frozen-assets.json"
+  },
+  "runnerControls": {
+    "serialTests": 21,
+    "parallelTests": 32,
+    "failures": 0,
+    "acceptedRunnerAndParallelControlBytesPreserved": true
+  },
+  "evidence": {
+    "junit": "TEST-ReaderHitTest.xml",
+    "junitPropertiesRemoved": true,
+    "log": "maven.log",
+    "inventory": "inventory.json",
+    "serialControls": "runner-controls.log",
+    "parallelControls": "parallel-controls.log",
+    "preMainFocusedReceipt": "../native-receipt.json"
+  },
+  "limits": [
+    "The final local integration run selects 12 methods to exercise every merged native helper branch, both scopes, the authenticated Para16 fixture migrations and the shared Surah18 continuation graph.",
+    "The complete 280-method/62-batch CI execution and Android packaging remain separate publication gates.",
+    "The prior 15-method native run and both runtime defect reproductions remain preserved. The two production reader Java files have exactly the same hashes as that run.",
+    "This is native simulation at the two stated widths. MainActivity wiring is reviewed and fingerprinted, while its production routing helper is executed directly; no physical-device or AVD run is claimed."
+  ]
+}

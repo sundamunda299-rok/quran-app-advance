@@ -18,9 +18,12 @@ from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[3]
 BASELINE = "82cef20175e6ab9be1cbeeb500fb9602541c9904"
+# Para 16 merged while this review was being completed. Its accepted data is
+# the preservation boundary; the earlier defects remain the negative control.
+SCOPE_BASELINE = "079a7cd8834f3fbb2105a865ed2def12ebc937e3"
 REVIEW = Path(__file__).resolve().parent
 LIMITS = {17: 111, 18: 74}
-FIXTURE_COUNTS = {"literal": 84, "reverse": 64, "note": 76,
+FIXTURE_COUNTS = {"literal": 114, "reverse": 103, "note": 213,
                   "continuation": 8, "neutral": 3}
 
 
@@ -169,10 +172,65 @@ def fixture_checks(views, fixtures):
                     require(actual == offsets, "Neutral fragment has unexpected lexical text")
                     require(any(case["noteContains"] in c["note"] for c in view["cards"].values()),
                             "Neutral fragment has no visible explanatory word note")
+                else:
+                    raise ValueError("Unknown independent fixture kind: " + kind)
                 counts[kind + "Passed"] += 1
             except (ValueError, KeyError, TypeError, IndexError) as error:
                 failures.append({"case": label, "kind": kind, "ref": case["ref"],
                                  "word": case.get("word"), "error": str(error)})
+    return {"counts": dict(counts), "failures": failures}
+
+
+def connected_checks(views, cases):
+    """Check both ends of every manually specified cross-ayah relationship.
+
+    Native tests separately execute MainActivity's real page callbacks. This
+    check guarantees their independent source/child slices fit the data and
+    collectively cover every continuation, including more than one child ayah.
+    """
+    counts, failures, covered, identities = Counter(), [], set(), set()
+    actual = {(ref, span["start"], span["end"], span["continuedFrom"])
+              for ref, view in views.items() for span in view["spans"]
+              if span["continuedFrom"]}
+    for case in cases:
+        source = f"Q:{case['sourceRef']}:W:{case['sourceWord']}"
+        counts["sourcesCompared"] += 1
+        try:
+            require(source not in identities, "Duplicate connected source identity")
+            identities.add(source)
+            view = views[case["sourceRef"]]
+            require(case["neighborWord"] in view["cards"]
+                    and case["neighborWord"] != case["sourceWord"],
+                    "Connected negative-control neighbor must be a different valid word")
+            page = case["pageRefs"]
+            require(len(page) == len(set(page)) and all(ref in views for ref in page)
+                    and case["sourceRef"] in page, "Connected page inventory is invalid")
+            expected = set().union(*(expected_offsets(view, p) for p in case["sourcePieces"]))
+            require(selected_offsets(view, case["sourceWord"]) == expected,
+                    "Connected source selection differs from its independent literal slices")
+            require(bool(case["children"]), "Connected source must have a child")
+            children = set()
+            for child in case["children"]:
+                ref = child["ref"]
+                require(ref in page and ref not in children and ref != case["sourceRef"],
+                        "Connected child is missing from the page or duplicated")
+                children.add(ref)
+                target = views[ref]
+                expected = set().union(*(expected_offsets(target, p) for p in child["pieces"]))
+                spans = [s for s in target["spans"] if s["continuedFrom"] == source]
+                offsets = {i for span in spans for i in range(span["start"], span["end"])
+                           if lexical(target["full"][i])}
+                require(offsets == expected, "Connected child has a wrong, missing, or extra source fragment")
+                require(not any(s["owners"] for s in spans), "Connected child also has a local owner")
+                covered.update((ref, s["start"], s["end"], source) for s in spans)
+                counts["childConnectionsPassed"] += 1
+            counts["sourcesPassed"] += 1
+        except (ValueError, KeyError, TypeError, IndexError) as error:
+            failures.append({"source": source, "error": str(error)})
+    counts["fragmentsCovered"] = len(covered)
+    if covered != actual:
+        failures.append({"source": "complete continuation inventory",
+                         "error": "Connected cases do not cover every continuation exactly"})
     return {"counts": dict(counts), "failures": failures}
 
 
@@ -200,16 +258,24 @@ def scope_checks(root, baseline, layers):
         else:
             before, after = before[74:], after[74:]
         require(before == after, f"Para16 rows18:75–110 changed in {relative}")
+        if index == 0:
+            # Authored surahs deliberately store one complete row per line.
+            # Preserve the incoming tail's actual bytes as well as its values.
+            accepted_tail = baseline.read(relative).splitlines()[75:111]
+            current_tail = (root / relative).read_bytes().splitlines()[75:111]
+            require(len(accepted_tail) == 36 and current_tail == accepted_tail,
+                    "Para16 authored tail bytes18:75–110 changed")
     arabic = "source-vault/tanzil/quran-uthmani.txt"
     require((root / arabic).read_bytes() == baseline.read(arabic), "Original Arabic source changed")
     fatiha = "app/src/main/assets/fatiha-hindi.json"
     require((root / fatiha).read_bytes() == baseline.read(fatiha), "Accepted Fatiha runtime asset changed")
     return {"outsideSurahFilesUnchanged": checked, "outsideSurah18RowsPerLayer": 36,
-            "outsideSurah18Layers": 3, "originalArabicUnchanged": True,
+            "outsideSurah18Layers": 3, "outsideSurah18SourceRowBytesUnchanged": True,
+            "originalArabicUnchanged": True,
             "fatihaRuntimeUnchanged": True}
 
 
-def verify(root=ROOT, baseline=BASELINE, baseline_snapshot=None,
+def verify(root=ROOT, baseline=SCOPE_BASELINE, baseline_snapshot=None,
            negative_control=True, fixtures_dir=None):
     root = Path(root).resolve()
     fixture_root = Path(fixtures_dir) if fixtures_dir else root / REVIEW.relative_to(ROOT)
@@ -226,6 +292,8 @@ def verify(root=ROOT, baseline=BASELINE, baseline_snapshot=None,
         layers = load_layers(lambda p: (root / p).read_bytes())
         fixtures = {kind: json.loads((fixture_root / f"{kind}-cases.json").read_text())
                     for kind in FIXTURE_COUNTS}
+        connected = json.loads((fixture_root / "connected-continuation-cases.json").read_text())
+        require(len(connected) == 5, "Expected five independently reviewed connected source identities")
         require({k: len(v) for k, v in fixtures.items()} == FIXTURE_COUNTS,
                 "Independent fixture inventory changed")
         counts = Counter()
@@ -296,11 +364,14 @@ def verify(root=ROOT, baseline=BASELINE, baseline_snapshot=None,
         oracle = fixture_checks(views, fixtures)
         report["independentCases"] = oracle
         require(not oracle["failures"], "Independent selection/card cases failed")
+        report["connectedCases"] = connected_checks(views, connected)
+        require(not report["connectedCases"]["failures"], "Independent connected continuation cases failed")
         old = Baseline(root, baseline, baseline_snapshot)
         report["preservation"] = scope_checks(root, old, layers)
         if negative_control:
             historical = old if baseline == BASELINE else Baseline(root, BASELINE)
-            before = fixture_checks(all_views(load_layers(historical.read)), fixtures)
+            historical_views = all_views(load_layers(historical.read))
+            before = fixture_checks(historical_views, fixtures)
             failed_kinds = {f["kind"] for f in before["failures"]}
             require({"literal", "reverse", "note", "neutral", "continuation"} <= failed_kinds,
                     "Historical baseline must fail actual forward, reverse, card, neutral and continuation expectations")
@@ -310,6 +381,10 @@ def verify(root=ROOT, baseline=BASELINE, baseline_snapshot=None,
                 "failedCases": len(before["failures"]),
                 "failuresByKind": dict(Counter(f["kind"] for f in before["failures"])),
                 "missingRestrictionOwnerCaught": True, "result": "historical defects rejected"}
+            connected_before = connected_checks(historical_views, connected)
+            require(bool(connected_before["failures"]),
+                    "Historical data must fail the independent connected source/child expectations")
+            report["negativeControl"]["connectedFailures"] = len(connected_before["failures"])
         report["reviewedFileSha256"] = {p: sha256((root / p).read_bytes()) for s in LIMITS for p in paths(s)}
         report["status"] = "passed"
     except (ValueError, KeyError, TypeError, IndexError, OSError, ImportError) as error:
@@ -320,7 +395,7 @@ def verify(root=ROOT, baseline=BASELINE, baseline_snapshot=None,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--baseline", default=BASELINE,
+    parser.add_argument("--baseline", default=SCOPE_BASELINE,
                         help="Scope preservation commit; the historical negative control stays pinned to the original review baseline")
     parser.add_argument("--baseline-snapshot", type=Path)
     parser.add_argument("--skip-negative-control", action="store_true")

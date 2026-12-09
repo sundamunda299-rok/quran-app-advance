@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "baselineCommit": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+  "coverage": "Final native recorder and parallel-runner synthetic controls after the seven Para 16 required-input additions; Android device/layout execution is recorded separately.",
+  "inputs": {
+    "docs/easy-hindi-reviews/native-reader/run_all.py": "7fbc893b1a32be45e9966c2f7bdcdbe8c473e117dfd4c0a53743f40d12610a56",
+    "docs/easy-hindi-reviews/native-reader/test_run_all.py": "7ab745a013828d70106f5ed7a1ecd78fade98e234bbadd49d6ed4efa0d4b398a",
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/run_parallel_reader.py": "c1377c7b1a8e6f6fca5403f8411f8595e61bebad576913e3fc2fcab1c823204b",
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py": "98be88f251f0e67c5bfb214aaf0a1724992aaef3e1081fc17da71ae2854508d2"
+  },
+  "checks": [
+    {
+      "label": "native-runner-controls",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/native-reader/test_run_all.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.137,
+      "reportedUnittestCounts": [
+        21
+      ],
+      "log": "docs/easy-hindi-reviews/juz-16-fresh-reread-2026-12-09/native-runner-controls.log",
+      "logSha256": "1e0fa3e0dbdeecae9d35a27dcacc3faccb933a5b4ff2d5d193a3042cf5416a68"
+    },
+    {
+      "label": "parallel-runner-controls",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.588,
+      "reportedUnittestCounts": [
+        32
+      ],
+      "log": "docs/easy-hindi-reviews/juz-16-fresh-reread-2026-12-09/parallel-runner-controls.log",
+      "logSha256": "900fde58d255c1653416a189b0e9f89f9a54276238dbfd15b385c0e3b20ab991"
+    }
+  ]
+}

@@ -21,6 +21,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.Comparator;
 import java.util.Set;
 import java.util.HashSet;
@@ -28,6 +30,7 @@ import java.util.function.Consumer;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.junit.Before;
@@ -2525,6 +2528,404 @@ public class ReaderHitTest {
         System.out.printf("Para 15 independent neutral tap/hold checks in five selection states: %d%n", checks);
     }
 
+    private record ContinuedReader(Ayah ayah, List<ContentStore.Word> words,
+            QuranText arabic, LinkedAyahTranslation linked) {}
+
+    private Map<String, ContinuedReader> displayedContinuationPage(Context context, EasyHindiStore store,
+            JSONArray refs, int width, LinkedAyahTranslation.Selection selection, Consumer<String> fallback,
+            android.widget.LinearLayout panel, String omittedSource, String gapBefore) throws Exception {
+        Map<String, ContinuedReader> readers = new java.util.LinkedHashMap<>();
+        List<LinkedAyahTranslation> earlier = new ArrayList<>();
+        Appearance appearance = new Appearance();
+        appearance.reducedEffects = true;
+        for (int index = 0; index < refs.length(); index++) {
+            String ref = refs.getString(index);
+            if (ref.equals(omittedSource)) { earlier.add(null); continue; }
+            String[] parts = ref.split(":");
+            int surah = Integer.parseInt(parts[0]), number = Integer.parseInt(parts[1]);
+            Ayah ayah = ayah(surah, number);
+            List<ContentStore.Word> words = words(ayah);
+            QuranText arabic = reader(ayah, words, (word, owner) -> fail("Unexpected page fallback " + word.id), width);
+            List<ReadingAlignment.Clause> opening = number == 1 && surah != 1 && surah != 9
+                    ? store.clauses(1, 1) : List.of();
+            LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words,
+                    store.clauses(surah, number), opening, appearance, false, selection,
+                    details -> fail("Continuation opened local details"));
+            assertNotNull(ref, linked);
+            linked.setContinuationListener(fallback);
+            if (ref.equals(gapBefore)) earlier.add(null);
+            // This is the production routing entry point invoked by MainActivity.
+            linked.connectDisplayedContinuations(surah, number, earlier);
+            earlier.add(linked);
+            readers.put(ref, new ContinuedReader(ayah, words, arabic, linked));
+            for (android.view.View view : List.of(arabic, linked)) panel.addView(view,
+                    new android.widget.LinearLayout.LayoutParams(width, android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        return readers;
+    }
+
+    private static ContentStore.Word continuedWord(ContinuedReader reader, int position) {
+        return reader.words.stream().filter(word -> word.id.contains(":W:") && word.position == position)
+                .findFirst().orElseThrow();
+    }
+
+    private static LinkedAyahTranslation.Selection pageContinuationSelection(
+            AtomicReference<LinkedAyahTranslation> active, HindiSelectionProbe probe) {
+        // MainActivity clears the previously active ayah when the owner changes.
+        return (owner, word, fromArabic, hold) -> {
+            LinkedAyahTranslation previous = active.get();
+            if (previous != null && previous != owner) previous.clearSelection();
+            probe.choose(owner, word, fromArabic, hold);
+            active.set(owner);
+        };
+    }
+
+    private static void clearContinuationPage(Map<String, ContinuedReader> page,
+            AtomicReference<LinkedAyahTranslation> active) {
+        for (ContinuedReader reader : page.values()) reader.linked.clearSelection();
+        active.set(null);
+    }
+
+    private static TextView continuedHindi(ContinuedReader reader) throws Exception {
+        return (TextView) privateField(reader.linked, "translation");
+    }
+
+    private static void clearContinuationInvalidations(Map<String, ContinuedReader> page, JSONObject oracle)
+            throws Exception {
+        JSONArray children = oracle.getJSONArray("children");
+        for (int index = 0; index < children.length(); index++) {
+            TextView hindi = continuedHindi(page.get(children.getJSONObject(index).getString("ref")));
+            org.robolectric.Shadows.shadowOf(hindi).clearWasInvalidated();
+        }
+    }
+
+    private static void assertContinuationInvalidations(Map<String, ContinuedReader> page, JSONObject oracle,
+            String label) throws Exception {
+        JSONArray children = oracle.getJSONArray("children");
+        for (int index = 0; index < children.length(); index++) {
+            String ref = children.getJSONObject(index).getString("ref");
+            assertTrue(label + " invalidates every dependent Hindi view, including " + ref,
+                    org.robolectric.Shadows.shadowOf(continuedHindi(page.get(ref))).wasInvalidated());
+        }
+    }
+
+    private static void assertContinuationBitmap(ContinuedReader reader, int width, boolean painted)
+            throws Exception {
+        TextView hindi = continuedHindi(reader);
+        hindi.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
+                MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+        hindi.layout(0, 0, hindi.getMeasuredWidth(), hindi.getMeasuredHeight());
+        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(hindi.getWidth(), hindi.getHeight(),
+                android.graphics.Bitmap.Config.ARGB_8888);
+        hindi.draw(new android.graphics.Canvas(bitmap));
+        int[] pixels = new int[bitmap.getWidth() * bitmap.getHeight()];
+        bitmap.getPixels(pixels, 0, bitmap.getWidth(), 0, 0, bitmap.getWidth(), bitmap.getHeight());
+        int color = (Integer) privateField(reader.linked, "clauseColor");
+        int count = 0;
+        for (int pixel : pixels) if (pixel == color) count++;
+        bitmap.recycle();
+        assertEquals("Actual native Hindi background paint " + reader.ayah.id, painted, count > 0);
+    }
+
+    private static void assertConnectedContinuationState(Map<String, ContinuedReader> page, JSONObject oracle,
+            ContentStore.Word expected, boolean held, String label) throws Exception {
+        ContinuedReader source = page.get(oracle.getString("sourceRef"));
+        assertSame(label + " selects the exact earlier identity", expected, privateField(source.linked, "selectedWord"));
+        assertArabicUnderlinedWords(source.arabic, List.of(expected));
+        assertSecondReviewHindiPieces(source.linked, oracle.getJSONArray("sourcePieces"), label + " source");
+        assertEquals(label + " pins only for a hold", held, privateField(source.linked, "pinned"));
+        assertEquals(label + " source details have no neighbor", List.of(expected), source.linked.detailsSelection().words);
+        Map<String, JSONArray> expectedChildren = new HashMap<>();
+        JSONArray children = oracle.getJSONArray("children");
+        for (int index = 0; index < children.length(); index++) {
+            JSONObject child = children.getJSONObject(index);
+            expectedChildren.put(child.getString("ref"), child.getJSONArray("pieces"));
+        }
+        for (Map.Entry<String, ContinuedReader> entry : page.entrySet()) {
+            if (entry.getKey().equals(oracle.getString("sourceRef"))) continue;
+            ContinuedReader child = entry.getValue();
+            if (expectedChildren.containsKey(entry.getKey())) {
+                assertSecondReviewHindiPieces(child.linked, expectedChildren.get(entry.getKey()), label + " " + entry.getKey());
+            } else assertTrue(label + " leaves unrelated Hindi clear " + entry.getKey(),
+                    selectedHindiCharacters(child.linked).isEmpty());
+            assertNull(label + " invents no local word " + entry.getKey(), privateField(child.linked, "selectedWord"));
+            assertEquals(label + " leaves local Arabic clear " + entry.getKey(), -1, privateField(child.arabic, "linkedStart"));
+            assertEquals(label + " leaves local pin clear " + entry.getKey(), false, privateField(child.linked, "pinned"));
+        }
+    }
+
+    @Test public void juzFifteenDisplayedContinuationsShareExactSourcesAcrossAyahs() throws Exception {
+        JSONArray cases = reviewedCases(PARA_15_DEEP_REVIEW, "connected-continuation-cases.json");
+        assertEquals("Five independent earlier Arabic identities supply all eight fragments", 5, cases.length());
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        int arabicChecks = 0, hindiChecks = 0;
+        try (var controller = org.robolectric.Robolectric.buildActivity(android.app.Activity.class).setup().visible()) {
+            for (int width : new int[] {360, 510}) for (int index = 0; index < cases.length(); index++) {
+                JSONObject oracle = cases.getJSONObject(index);
+                HindiSelectionProbe probe = new HindiSelectionProbe();
+                AtomicReference<LinkedAyahTranslation> active = new AtomicReference<>();
+                LinkedAyahTranslation.Selection selection = pageContinuationSelection(active, probe);
+                android.widget.LinearLayout panel = new android.widget.LinearLayout(controller.get());
+                panel.setOrientation(android.widget.LinearLayout.VERTICAL);
+                Map<String, ContinuedReader> page = displayedContinuationPage(context, store,
+                        oracle.getJSONArray("pageRefs"), width, selection,
+                        target -> fail("An exact displayed source must select inline: " + target), panel, "", "");
+                controller.get().setContentView(panel);
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+                ContinuedReader source = page.get(oracle.getString("sourceRef"));
+                ContentStore.Word expected = continuedWord(source, oracle.getInt("sourceWord"));
+                ContentStore.Word neighbor = continuedWord(source, oracle.getInt("neighborWord"));
+                assertNotEquals(expected.id, neighbor.id);
+                for (boolean expanded : new boolean[] {false, true}) for (boolean hold : new boolean[] {false, true}) {
+                    clearContinuationPage(page, active);
+                    if (expanded) selection.choose(source.linked, neighbor, true, false);
+                    clearContinuationInvalidations(page, oracle);
+                    int callbacks = probe.totalCallbacks;
+                    touchJuzTwentyOneSourceWord(source.ayah, expected, source.arabic, hold);
+                    String label = expected.id + " displayed at " + width + " expanded=" + expanded + " hold=" + hold;
+                    assertEquals(label + " has one source callback", callbacks + 1, probe.totalCallbacks);
+                    assertConnectedContinuationState(page, oracle, expected, hold, label);
+                    assertContinuationInvalidations(page, oracle, label);
+                    JSONArray children = oracle.getJSONArray("children");
+                    for (int child = 0; child < children.length(); child++) {
+                        assertContinuationBitmap(page.get(children.getJSONObject(child).getString("ref")), width, true);
+                    }
+                    clearContinuationInvalidations(page, oracle);
+                    tapArabicNoteFixture(source.ayah, neighbor, source.arabic);
+                    assertContinuationInvalidations(page, oracle, label + " neighbor");
+                    for (int child = 0; child < children.length(); child++) {
+                        ContinuedReader dependent = page.get(children.getJSONObject(child).getString("ref"));
+                        assertTrue(label + " neighboring word clears every child", selectedHindiCharacters(dependent.linked).isEmpty());
+                        assertContinuationBitmap(dependent, width, false);
+                    }
+                    source.linked.clearSelection();
+                    arabicChecks++;
+                    for (int child = 0; child < children.length(); child++) {
+                        JSONObject childOracle = children.getJSONObject(child);
+                        ContinuedReader dependent = page.get(childOracle.getString("ref"));
+                        JSONArray pieces = childOracle.getJSONArray("pieces");
+                        for (int pieceIndex = 0; pieceIndex < pieces.length(); pieceIndex++) {
+                            JSONObject piece = pieces.getJSONObject(pieceIndex);
+                            String anchor = piece.getString("anchor"), fragment = piece.getString("text");
+                            Matcher tokens = Pattern.compile("[\\p{L}\\p{M}\\p{N}]+").matcher(fragment);
+                            while (tokens.find()) {
+                                clearContinuationPage(page, active);
+                                if (expanded) selection.choose(dependent.linked, continuedWord(dependent, 1), true, false);
+                                clearContinuationInvalidations(page, oracle);
+                                int before = probe.callbacks;
+                                callbacks = probe.totalCallbacks;
+                                touchHindiFragmentAt(continuedHindi(dependent), anchor, tokens.group(),
+                                        anchor.indexOf(fragment) + tokens.start(), hold, width);
+                                probe.assertGesture(before, expected, hold, label + " reverse " + tokens.group());
+                                assertEquals(label + " reverse emits one exact source callback", callbacks + 1, probe.totalCallbacks);
+                                assertConnectedContinuationState(page, oracle, expected, hold, label + " reverse");
+                                assertContinuationInvalidations(page, oracle, label + " reverse");
+                                clearContinuationInvalidations(page, oracle);
+                                source.linked.clearSelection();
+                                assertContinuationInvalidations(page, oracle, label + " clear");
+                                for (ContinuedReader reader : page.values()) assertTrue(label + " clear removes all paint",
+                                        selectedHindiCharacters(reader.linked).isEmpty());
+                                hindiChecks++;
+                            }
+                        }
+                    }
+                }
+                clearContinuationPage(page, active);
+            }
+        }
+        assertEquals("Five sources, two widths, two initial layouts, tap and hold", 40, arabicChecks);
+        assertEquals("Sixteen continued lexical targets, two widths/layouts and gestures", 128, hindiChecks);
+        System.out.printf("Para 15 production page routing: %d Arabic and %d Hindi gestures, exact source/child paint, native bitmap paint and all-child invalidation%n",
+                arabicChecks, hindiChecks);
+    }
+
+    @Test public void juzFifteenDisplayedContinuationsKeepMissingSourceFallback() throws Exception {
+        JSONArray cases = reviewedCases(PARA_15_DEEP_REVIEW, "connected-continuation-cases.json");
+        Context context = contextWithAssets(); EasyHindiStore store = new EasyHindiStore(context);
+        int checks = 0;
+        for (int width : new int[] {360, 510}) for (int index = 0; index < cases.length(); index++) {
+            JSONObject oracle = cases.getJSONObject(index);
+            HindiSelectionProbe probe = new HindiSelectionProbe();
+            AtomicReference<LinkedAyahTranslation> active = new AtomicReference<>();
+            List<String> opened = new ArrayList<>();
+            android.widget.LinearLayout panel = new android.widget.LinearLayout(context);
+            Map<String, ContinuedReader> page = displayedContinuationPage(context, store,
+                    oracle.getJSONArray("pageRefs"), width, pageContinuationSelection(active, probe), opened::add,
+                    panel, oracle.getString("sourceRef"), "");
+            String expected = "Q:" + oracle.getString("sourceRef") + ":W:" + oracle.getInt("sourceWord");
+            JSONArray children = oracle.getJSONArray("children");
+            for (int child = 0; child < children.length(); child++) {
+                JSONObject childOracle = children.getJSONObject(child);
+                ContinuedReader dependent = page.get(childOracle.getString("ref"));
+                JSONArray pieces = childOracle.getJSONArray("pieces");
+                for (int pieceIndex = 0; pieceIndex < pieces.length(); pieceIndex++) {
+                    JSONObject piece = pieces.getJSONObject(pieceIndex);
+                    String anchor = piece.getString("anchor"), fragment = piece.getString("text");
+                    for (boolean expanded : new boolean[] {false, true}) for (boolean hold : new boolean[] {false, true}) {
+                        Matcher tokens = Pattern.compile("[\\p{L}\\p{M}\\p{N}]+").matcher(fragment);
+                        while (tokens.find()) {
+                            clearContinuationPage(page, active); opened.clear();
+                            if (expanded) dependent.linked.select(continuedWord(dependent, 1), true, true);
+                            int callbacks = probe.totalCallbacks;
+                            touchHindiFragmentAt(continuedHindi(dependent), anchor, tokens.group(),
+                                    anchor.indexOf(fragment) + tokens.start(), hold, width);
+                            assertEquals("Missing source opens only its full canonical identity", List.of(expected), opened);
+                            assertEquals("No same-position word in another displayed ayah is substituted", callbacks, probe.totalCallbacks);
+                            for (ContinuedReader reader : page.values()) {
+                                assertNull(privateField(reader.linked, "selectedWord"));
+                                assertTrue(selectedHindiCharacters(reader.linked).isEmpty());
+                                assertEquals(false, privateField(reader.linked, "pinned"));
+                            }
+                            checks++;
+                        }
+                    }
+                }
+            }
+        }
+        assertEquals("All sixteen lexical continuations retain fallback at both widths/layouts and gestures", 128, checks);
+        System.out.println("Para 15 production routing missing-source fallback gestures: " + checks);
+    }
+
+    @Test public void juzFifteenContinuationGraphDetachesWithoutStaleSelection() throws Exception {
+        Context context = contextWithAssets(); EasyHindiStore store = new EasyHindiStore(context);
+        try (var controller = org.robolectric.Robolectric.buildActivity(android.app.Activity.class).setup().visible()) {
+            for (int width : new int[] {360, 510}) {
+                HindiSelectionProbe probe = new HindiSelectionProbe();
+                AtomicReference<LinkedAyahTranslation> active = new AtomicReference<>();
+                List<String> opened = new ArrayList<>();
+                android.widget.LinearLayout panel = new android.widget.LinearLayout(controller.get());
+                panel.setOrientation(android.widget.LinearLayout.VERTICAL);
+                Map<String, ContinuedReader> page = displayedContinuationPage(context, store,
+                        new JSONArray("[\"18:1\",\"18:2\",\"18:3\",\"18:4\"]"), width,
+                        pageContinuationSelection(active, probe), opened::add, panel, "", "");
+                controller.get().setContentView(panel);
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+                ContinuedReader source = page.get("18:1"), first = page.get("18:2"), later = page.get("18:4");
+                first.linked.connectDisplayedContinuations(18, 2, List.of(source.linked));
+                later.linked.connectDisplayedContinuations(18, 4, List.of(source.linked, first.linked, page.get("18:3").linked));
+                assertEquals("Repeated wiring cannot duplicate child readers", 2,
+                        ((List<?>) privateField(source.linked, "continuationReaders")).size());
+                tapArabicNoteFixture(source.ayah, continuedWord(source, 4), source.arabic);
+                assertFalse(selectedHindiCharacters(first.linked).isEmpty());
+                assertFalse(selectedHindiCharacters(later.linked).isEmpty());
+                panel.removeView(first.linked);
+                assertTrue("Detached child forgets earlier identities",
+                        ((Map<?, ?>) privateField(first.linked, "continuationSources")).isEmpty());
+                assertEquals("The still-visible child remains connected", 1,
+                        ((List<?>) privateField(source.linked, "continuationReaders")).size());
+                tapArabicNoteFixture(source.ayah, continuedWord(source, 7), source.arabic);
+                assertTrue("Detached child cannot paint an old source selection", selectedHindiCharacters(first.linked).isEmpty());
+                assertHindiFragment(later.linked, continuedHindi(later), "यह किताब इसलिए भी", "यह किताब");
+                panel.removeView(source.linked);
+                assertTrue("Removing a source clears the dependent paint", selectedHindiCharacters(later.linked).isEmpty());
+                assertTrue("Visible child drops removed source identities",
+                        ((Map<?, ?>) privateField(later.linked, "continuationSources")).isEmpty());
+                opened.clear();
+                touchHindiFragment(continuedHindi(later), "यह किताब इसलिए भी", "किताब", false, width);
+                assertEquals("The removed source is reached only through normal fallback", List.of("Q:18:1:W:7"), opened);
+            }
+        }
+    }
+
+    @Test public void continuationPageRoutingPreservesLegacyAdjacentPolicy() throws Exception {
+        String[][] cases = {{"30:17", "30:18", "1", "तब भी उसकी पाकी बयान करो", "पाकी", "true"},
+                {"69:33", "69:34", "2", "के लिए कहता था", "था", "true"},
+                {"77:41", "77:42", "3", "फलों के बीच", "बीच", "true"},
+                {"19:12", "19:13", "5", "हमने उसे अपनी ओर", "हमने", "false"}};
+        Context context = contextWithAssets(); EasyHindiStore store = new EasyHindiStore(context);
+        int checks = 0;
+        for (int width : new int[] {360, 510}) for (String[] oracle : cases) for (boolean gap : new boolean[] {false, true}) {
+            HindiSelectionProbe probe = new HindiSelectionProbe();
+            AtomicReference<LinkedAyahTranslation> active = new AtomicReference<>();
+            List<String> opened = new ArrayList<>();
+            android.widget.LinearLayout panel = new android.widget.LinearLayout(context);
+            Map<String, ContinuedReader> page = displayedContinuationPage(context, store,
+                    new JSONArray().put(oracle[0]).put(oracle[1]), width, pageContinuationSelection(active, probe),
+                    opened::add, panel, "", gap ? oracle[1] : "");
+            ContinuedReader source = page.get(oracle[0]), child = page.get(oracle[1]);
+            ContentStore.Word expected = continuedWord(source, Integer.parseInt(oracle[2]));
+            boolean inline = Boolean.parseBoolean(oracle[5]) && !gap;
+            tapArabicNoteFixture(source.ayah, expected, source.arabic);
+            assertEquals("Only the already-reviewed adjacent policy paints this child", inline,
+                    !selectedHindiCharacters(child.linked).isEmpty());
+            clearContinuationPage(page, active);
+            for (boolean hold : new boolean[] {false, true}) {
+                opened.clear();
+                touchHindiFragment(continuedHindi(child), oracle[3], oracle[4], hold, width);
+                if (inline) {
+                    assertTrue("Displayed legacy source does not open a sheet", opened.isEmpty());
+                    assertSame(expected, privateField(source.linked, "selectedWord"));
+                    assertArabicUnderlinedWords(source.arabic, List.of(expected));
+                    assertEquals(hold, privateField(source.linked, "pinned"));
+                } else {
+                    assertEquals("Unaligned previous or unreviewed scope keeps its exact fallback", List.of(expected.id), opened);
+                    assertNull(privateField(source.linked, "selectedWord"));
+                }
+                clearContinuationPage(page, active); checks++;
+            }
+        }
+        assertEquals("Four scope cases, two gaps, two widths and tap/hold", 32, checks);
+        System.out.println("Preserved production continuation routing checks: " + checks);
+    }
+
+    @Test public void juzFifteenContinuationScrollKeepsNewSourceSelection() throws Exception {
+        Context context = contextWithAssets(); EasyHindiStore store = new EasyHindiStore(context);
+        int checks = 0;
+        try (var controller = org.robolectric.Robolectric.buildActivity(android.app.Activity.class).setup().visible()) {
+            for (int width : new int[] {360, 510}) for (boolean hold : new boolean[] {false, true}) {
+                HindiSelectionProbe probe = new HindiSelectionProbe();
+                AtomicReference<LinkedAyahTranslation> active = new AtomicReference<>();
+                android.widget.LinearLayout panel = new android.widget.LinearLayout(controller.get());
+                panel.setOrientation(android.widget.LinearLayout.VERTICAL);
+                Map<String, ContinuedReader> page = displayedContinuationPage(context, store,
+                        new JSONArray("[\"18:1\",\"18:2\",\"18:3\",\"18:4\"]"), width,
+                        pageContinuationSelection(active, probe), target -> fail("Displayed scroll target must stay inline"),
+                        panel, "", "");
+                android.widget.ScrollView scroll = new android.widget.ScrollView(controller.get());
+                scroll.addView(panel);
+                AtomicInteger scrollChanges = new AtomicInteger();
+                scroll.setOnScrollChangeListener((android.view.View view, int x, int y, int oldX, int oldY) -> {
+                    if (y != oldY) {
+                        scrollChanges.incrementAndGet();
+                        LinkedAyahTranslation previous = active.getAndSet(null);
+                        if (previous != null) previous.clearSelection();
+                    }
+                });
+                controller.get().setContentView(scroll);
+                int exactWidth = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY);
+                int exactHeight = MeasureSpec.makeMeasureSpec(240, MeasureSpec.EXACTLY);
+                scroll.measure(exactWidth, exactHeight); scroll.layout(0, 0, width, 240);
+                scroll.scrollTo(0, panel.getHeight());
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+                int beforeY = scroll.getScrollY(), changes = scrollChanges.get();
+                assertTrue("The source starts above the visible child", beforeY > 0);
+                ContinuedReader source = page.get("18:1"), child = page.get("18:4");
+                ContentStore.Word expected = continuedWord(source, 4);
+                int callbacks = probe.totalCallbacks;
+                touchHindiFragment(continuedHindi(child), "यह किताब इसलिए भी उतारी है कि", "उतारी", hold, width);
+                // Flush animation/layout work as well as the immediate event.
+                scroll.measure(exactWidth, exactHeight); scroll.layout(0, 0, width, 240);
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(1000));
+                scroll.measure(exactWidth, exactHeight); scroll.layout(0, 0, width, 240);
+                assertTrue("Navigation actually scrolls to the earlier source", scrollChanges.get() > changes && scroll.getScrollY() < beforeY);
+                assertEquals("Programmatic navigation dispatches only one new selection", callbacks + 1, probe.totalCallbacks);
+                assertSame("The navigation scroll cannot clear the new source selection", expected, privateField(source.linked, "selectedWord"));
+                assertArabicUnderlinedWords(source.arabic, List.of(expected));
+                assertEquals("Navigation preserves exact hold/pin state", hold, privateField(source.linked, "pinned"));
+                assertFalse("Both continued verses retain visible selection state", selectedHindiCharacters(page.get("18:2").linked).isEmpty());
+                assertFalse(selectedHindiCharacters(child.linked).isEmpty());
+                scroll.scrollBy(0, 25);
+                assertNull("Ordinary later user-style scrolling still clears the source", privateField(source.linked, "selectedWord"));
+                assertTrue(selectedHindiCharacters(page.get("18:2").linked).isEmpty());
+                assertTrue(selectedHindiCharacters(child.linked).isEmpty());
+                checks++;
+            }
+        }
+        assertEquals("Both widths and tap/hold survive real scrolling plus later layout", 4, checks);
+        System.out.println("Para 15 actual ScrollView continuation navigation checks: " + checks);
+    }
+
     @Test public void juzSixteenReviewedLiteralTargetsAtBothWidths() throws Exception {
         verifyReviewedLiteralTargets("juz-16-precision-review-2026-12-08", 16, 16);
     }
@@ -2541,6 +2942,89 @@ public class ReaderHitTest {
     @Test public void juzSixteenOpeningWordsKeepTheirOwnIdentities() throws Exception {
         // Al-Kahf starts in Para 15. Only the Maryam and Ta-Ha openings belong here.
         verifyOpeningBismillah(19, 20);
+    }
+
+    @Test public void juzSixteenFreshRereadLiteralTargetsAtBothWidths() throws Exception {
+        assertEquals("All independently reread literal targets remain active", 68,
+                reviewedCases(PARA_16_FRESH_REREAD, "literal-cases.json").length());
+        verifyReviewedLiteralTargets(PARA_16_FRESH_REREAD, 16, 16);
+    }
+
+    @Test public void juzSixteenFreshRereadReverseTargetsAtBothWidthsAndLayouts() throws Exception {
+        assertEquals("All independently reread reverse targets remain active", 117,
+                reviewedCases(PARA_16_FRESH_REREAD, "reverse-cases.json").length());
+        verifyReviewedReverseTargets(PARA_16_FRESH_REREAD, 16, 16);
+    }
+
+    @Test public void juzSixteenFreshRereadWordCardsAtBothWidths() throws Exception {
+        assertEquals("All independently reread word cards remain active", 50,
+                reviewedCases(PARA_16_FRESH_REREAD, "note-cases.json").length());
+        verifyReviewedWordMeanings(PARA_16_FRESH_REREAD, 16, 16);
+        verifyParaSixteenPublishedCardParity();
+    }
+
+    private void verifyParaSixteenPublishedCardParity() throws Exception {
+        EasyHindiStore store = new EasyHindiStore(contextWithAssets());
+        assertTrue(store.available());
+        Set<String> seen = new HashSet<>();
+        int ayahs = 0, explicitSourceFields = 0;
+        for (int surah : new int[] {18, 19, 20}) {
+            JSONArray publishedRows = new JSONArray(Files.readString(REPO.resolve(
+                    String.format(java.util.Locale.ROOT, "data/easy-hindi/%03d.json", surah))));
+            JSONArray authoredRows = new JSONArray(Files.readString(REPO.resolve(
+                    String.format(java.util.Locale.ROOT, "source-vault/easy-hindi/surah-%03d.json", surah))));
+            int expectedLength = surah == 18 ? 110 : surah == 19 ? 98 : 135;
+            assertEquals("Published surah retains every canonical ayah", expectedLength, publishedRows.length());
+            assertEquals("Source surah retains every canonical ayah", expectedLength, authoredRows.length());
+            for (int index = surah == 18 ? 74 : 0; index < expectedLength; index++) {
+                String ref = surah + ":" + (index + 1);
+                JSONObject published = publishedRows.getJSONObject(index), authored = authoredRows.getJSONObject(index);
+                assertEquals("Published ayahs retain canonical order", ref, published.getString("ref"));
+                assertEquals("Authored ayahs retain canonical order", ref, authored.getString("ref"));
+                assertEquals("Source paragraph reaches the published edition " + ref,
+                        authored.getString("fullAyahEasy"), published.getString("fullAyahEasy"));
+                assertEquals("Source paragraph reaches the Android-loaded edition " + ref,
+                        authored.getString("fullAyahEasy"), store.text("Q:" + ref));
+                JSONObject explicit = authored.optJSONObject("wordMeanings");
+                JSONArray clauses = published.getJSONArray("clauses");
+                int position = 0;
+                for (int c = 0; c < clauses.length(); c++) {
+                    JSONArray tokens = clauses.getJSONObject(c).getJSONArray("arTokens");
+                    for (int t = 0; t < tokens.length(); t++) {
+                        JSONObject token = tokens.getJSONObject(t);
+                        position++;
+                        assertEquals("Each published word keeps its exact canonical position " + ref,
+                                "w" + position, token.getString("id"));
+                        String id = "Q:" + ref + ":W:" + position;
+                        assertTrue("Every published word is checked exactly once", seen.add(id));
+                        ReadingAlignment.WordMeaning actual = store.wordMeaning(id, "Q:" + ref, position);
+                        assertNotNull("Every body word has an individual Android-loaded card " + id, actual);
+                        assertEquals("Exact published base reaches Android " + id,
+                                token.getString("baseMeaning"), actual.baseMeaning);
+                        assertEquals("Exact published context reaches Android " + id,
+                                token.getString("contextMeaning"), actual.contextMeaning);
+                        assertEquals("Exact published teaching note reaches Android " + id,
+                                token.getString("teacherNote"), actual.teacherNote);
+                        JSONObject custom = explicit == null ? null : explicit.optJSONObject(Integer.toString(position));
+                        if (custom != null) for (String field : List.of("baseMeaning", "contextMeaning", "teacherNote")) {
+                            if (!custom.has(field)) continue;
+                            assertEquals("Every explicit authored card field reaches the published edition " + id + " " + field,
+                                    custom.getString(field), token.getString(field));
+                            explicitSourceFields++;
+                        }
+                    }
+                }
+                int canonicalCount = (int) words(ayah(surah, index + 1)).stream()
+                        .filter(word -> word.id.contains(":W:")).count();
+                assertEquals("The publication includes every canonical Arabic body word " + ref, canonicalCount, position);
+                ayahs++;
+            }
+        }
+        assertEquals("The complete reviewed Para 16 range is checked", 269, ayahs);
+        assertEquals("Every Para 16 body card has exact base/context/note parity", 2747, seen.size());
+        assertTrue("The explicit authored card overrides are exercised", explicitSourceFields > 0);
+        System.out.printf("Para 16 Android-loaded card parity: %d ayahs, %d exact export/runtime triplets, %d explicit source fields%n",
+                ayahs, seen.size(), explicitSourceFields);
     }
 
     private void verifyParaSixteenContinuations() throws Exception {
@@ -2668,7 +3152,7 @@ public class ReaderHitTest {
         List<PhraseOracle> cases = List.of(
                 o(17, 19, 10, p("होगी")), o(17, 19, 12, p("क़द्र")),
                 o(17, 36, 6, p("जिस बात की", "की")),
-                o(17, 47, 15, p("तुम तो बस", "तो")), o(17, 47, 17, p("तुम तो बस", "बस")),
+                o(17, 47, 15, p("तुम तो बस", "तो बस")), o(17, 47, 17, p("तुम तो बस", "बस")),
                 o(17, 51, 23, p("हो सकता है कि", "कि")),
                 o(17, 53, 5, p("वही")), o(17, 53, 6, p("सबसे अच्छी हो")),
                 o(18, 18, 6, p("दाईं तरफ़", "तरफ़")),
@@ -4003,6 +4487,8 @@ public class ReaderHitTest {
         int expectedSurah = Integer.parseInt(expected.id.split(":")[1]);
         int expectedAyah = Integer.parseInt(expected.id.split(":")[2]);
         boolean paraFifteen = expectedSurah == 17 || expectedSurah == 18 && expectedAyah <= 74;
+        boolean paraSixteen = expectedSurah == 18 && expectedAyah >= 75
+                || expectedSurah == 19 || expectedSurah == 20;
         boolean paraSeventeen = expectedSurah == 21 || expectedSurah == 22;
         boolean paraTwentyOne = expectedSurah == 29 && expectedAyah >= 46
                 || expectedSurah >= 30 && expectedSurah <= 32
@@ -4061,9 +4547,9 @@ public class ReaderHitTest {
         while (tokens.find()) {
             linked.clearSelection();
             if (expanded) {
-                ContentStore.Word seed = (paraFifteen || paraSeventeen || paraEighteen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1
+                ContentStore.Word seed = (paraFifteen || paraSixteen || paraSeventeen || paraEighteen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1
                         ? words.get((words.indexOf(expected) + 1) % words.size()) : expected;
-                if ((paraFifteen || paraSeventeen || paraEighteen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1) {
+                if ((paraFifteen || paraSixteen || paraSeventeen || paraEighteen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1) {
                     assertNotSame("Reviewed independent reverse starts on a different word", expected, seed);
                 }
                 assertTrue("Open the reading clauses for " + expected.id + " from seed " + seed.id,
@@ -4562,6 +5048,8 @@ public class ReaderHitTest {
         int verseSurah = Integer.parseInt(firstWordId[1]);
         int verseNumber = Integer.parseInt(firstWordId[2]);
         boolean paraFifteen = verseSurah == 17 || verseSurah == 18 && verseNumber <= 74;
+        boolean paraSixteen = verseSurah == 18 && verseNumber >= 75
+                || verseSurah == 19 || verseSurah == 20;
         boolean paraSeventeen = verseSurah == 21 || verseSurah == 22;
         boolean paraTwentyOne = verseSurah == 29 && verseNumber >= 46
                 || verseSurah >= 30 && verseSurah <= 32 || verseSurah == 33 && verseNumber <= 30;
@@ -4578,7 +5066,7 @@ public class ReaderHitTest {
                 || verseSurah == 29 && verseNumber <= 45;
         boolean paraNineteen = verseSurah == 25 && verseNumber >= 21 || verseSurah == 26
                 || verseSurah == 27 && verseNumber <= 55;
-        boolean completeFreshGestures = paraFifteen || paraSeventeen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyThree || paraTwentyFour || paraTwentySix || paraTwentySeven || paraTwentyEight || paraTwentyNine;
+        boolean completeFreshGestures = paraFifteen || paraSixteen || paraSeventeen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyThree || paraTwentyFour || paraTwentySix || paraTwentySeven || paraTwentyEight || paraTwentyNine;
         for (int index = 0; index < clauses.size(); index++) {
             boolean afterOpening = !opening.isEmpty() && index == opening.size();
             if (index > 0) offset += expanded || afterOpening ? 2 : 1;
@@ -6458,6 +6946,7 @@ public class ReaderHitTest {
                         // fixture, never from span ownership or an Arabic-forward selection.
                         checks += verifyExplicitReverseTouches(linked, words, oracle,
                                 width, expanded, hold, selection, firstJuz == 15 && lastJuz == 15
+                                        || firstJuz == 16 && lastJuz == 16
                                         || firstJuz == 18 && lastJuz == 18
                                         || firstJuz == 19 && lastJuz == 19
                                         || firstJuz == 20 && lastJuz == 20
@@ -6580,6 +7069,7 @@ public class ReaderHitTest {
                 o(35, 21, 2, p("छाँव")), o(36, 15, 11, p("कुछ"))));
     }
 
+    private static final String PARA_16_FRESH_REREAD = "juz-16-fresh-reread-2026-12-09";
     private static final String PARA_18_FRESH_REREAD = "juz-18-fresh-reread-2026-12-09";
     private static final String PARA_19_FRESH_REREAD = "juz-19-fresh-reread-2026-12-09";
     private static final String PARA_20_FRESH_REREAD = "juz-20-fresh-reread-2026-12-09";
@@ -6796,12 +7286,84 @@ public class ReaderHitTest {
                     sameReviewedJson(before, rows.getJSONObject(index)));
             rows.put(index, after);
         }
-        return applyParaEighteenFreshFixtureTransitions(relative, bytes,
+        return applyParaSixteenFreshFixtureTransitions(relative, bytes,
+                applyParaEighteenFreshFixtureTransitions(relative, bytes,
                 applyPara23FreshFixtureTransitions(directory, file, relative, bytes,
                 applyPara22FreshFixtureTransitions(directory, file, relative, bytes,
                 applyPara24FreshFixtureTransitions(directory, file, relative, bytes,
                         applyPara25FreshFixtureTransitions(directory, file, relative, bytes,
-                                applyPara27FreshFixtureTransitions(directory, file, relative, bytes, rows))))));
+                                applyPara27FreshFixtureTransitions(directory, file, relative, bytes, rows)))))));
+    }
+
+    private static JSONArray applyParaSixteenFreshFixtureTransitions(Path relative,
+            byte[] bytes, JSONArray rows) throws Exception {
+        byte[] contract = Files.readAllBytes(REPO.resolve(
+                "docs/easy-hindi-reviews/" + PARA_16_FRESH_REREAD + "/fixture-migrations.json"));
+        assertEquals("The exact independently reviewed Para 16 successors remain authenticated",
+                "effcecbd73fb77e32a5c3145b089cadeb4551e551c502a9bd189c54bfacc4fce",
+                java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(contract)));
+        JSONObject overlay = new JSONObject(new String(contract, java.nio.charset.StandardCharsets.UTF_8));
+        assertEquals("Known Para 16 fresh reread baseline", "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+                overlay.getString("baselineCommit"));
+        assertEquals("Every earlier fixture overlay remains active",
+                PARA_18_FRESH_REREAD + "/native-fixture-transitions.json", overlay.getString("appliesAfter"));
+        assertEquals("Supported exact fixture migration schema", 1, overlay.getInt("schema"));
+        Set<String> permitted = Set.of(
+                "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/literal-cases.json",
+                "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/reverse-cases.json",
+                "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/note-cases.json");
+        JSONObject files = overlay.getJSONObject("files");
+        Set<String> recordedFiles = new HashSet<>(), changedFiles = new HashSet<>(), seen = new HashSet<>();
+        files.keys().forEachRemaining(recordedFiles::add);
+        assertEquals("Only the three preserved Para 16 master fixtures have successors", permitted, recordedFiles);
+        String current = relative.toString();
+        int originalCount = rows.length();
+        if (files.has(current)) {
+            JSONObject recorded = files.getJSONObject(current);
+            assertEquals("Exact historical fixture bytes remain unchanged: " + current,
+                    recorded.getString("sha256"), java.util.HexFormat.of().formatHex(
+                            java.security.MessageDigest.getInstance("SHA-256").digest(bytes)));
+            assertEquals("Every historical assertion remains present: " + current,
+                    recorded.getInt("caseCount"), originalCount);
+        }
+        JSONArray transitions = overlay.getJSONArray("transitions");
+        assertEquals("Seventeen exact assertions have independently reviewed successors", 17, transitions.length());
+        for (int i = 0; i < transitions.length(); i++) {
+            JSONObject change = transitions.getJSONObject(i);
+            String path = change.getString("path");
+            int index = change.getInt("index");
+            assertTrue("Each successor belongs to a recorded immutable fixture", recordedFiles.contains(path));
+            assertTrue("Each inherited assertion has exactly one successor", seen.add(path + "#" + index));
+            assertTrue("The inherited assertion index remains valid", index >= 0
+                    && index < files.getJSONObject(path).getInt("caseCount"));
+            changedFiles.add(path);
+            JSONObject before = change.getJSONObject("before"), after = change.getJSONObject("after");
+            assertEquals("The successor retains the same ayah", before.getString("ref"), after.getString("ref"));
+            String[] ref = before.getString("ref").split(":");
+            assertTrue("Only Para 16 assertions have successors",
+                    inTanzilJuzRange(16, 16, Integer.parseInt(ref[0]), Integer.parseInt(ref[1])));
+            boolean recastHospitality = path.endsWith("/reverse-cases.json") && index == 105
+                    && before.getString("ref").equals("18:107") && before.getInt("word") == 7
+                    && after.getInt("word") == 10 && before.getString("text").equals("लिए")
+                    && after.getString("text").equals("लिए");
+            assertTrue("Only the explicitly reviewed hospitality relation changes reverse primary owner",
+                    before.getInt("word") == after.getInt("word") || recastHospitality);
+            if (path.endsWith("/reverse-cases.json")) assertEquals(
+                    "The exact inherited Hindi reverse fragment remains tested", before.getString("text"), after.getString("text"));
+            Set<String> beforeKeys = new HashSet<>(), afterKeys = new HashSet<>();
+            before.keys().forEachRemaining(beforeKeys::add);
+            after.keys().forEachRemaining(afterKeys::add);
+            assertEquals("Every inherited assertion type remains active", beforeKeys, afterKeys);
+            assertFalse("Every successor has its specific semantic review reason", change.getString("reason").isBlank());
+            assertFalse("Each successor makes an actual reviewed correction", sameReviewedJson(before, after));
+            if (!path.equals(current)) continue;
+            assertTrue("The exact historical predecessor remains present: " + path + " #" + index,
+                    sameReviewedJson(before, rows.getJSONObject(index)));
+            rows.put(index, after);
+        }
+        assertEquals("Every recorded fixture has an explicit successor", recordedFiles, changedFiles);
+        assertEquals("No historical assertion is removed or added", originalCount, rows.length());
+        return rows;
     }
 
     private static JSONArray applyParaEighteenFreshFixtureTransitions(Path relative,

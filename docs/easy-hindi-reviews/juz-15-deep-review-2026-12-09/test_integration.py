@@ -33,7 +33,7 @@ class Para15Integration(unittest.TestCase):
         self.assertEqual(result['status'], 'PASS')
         self.assertEqual((result['preservedAcceptedFiles'], result['reviewedSuccessors'],
                           result['preservedNativeMethods'], result['currentNativeMethods']),
-                         (3208, 11, 266, 272))
+                         (3251, 13, 269, 280))
         self.assertEqual(result['semanticAudit']['status'], 'passed')
 
     def test_changed_receipt_is_rejected(self):
@@ -94,6 +94,39 @@ class Para15Integration(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Native test inventory changed'):
                 review.verify_native(self.helper)
 
+    def test_incoming_para16_native_body_cannot_change(self):
+        methods, _ = self.helper.native_methods(review.original(review.NATIVE))
+        body = methods['juzSixteenFreshRereadWordCardsAtBothWidths']
+        changed = body.replace('verifyParaSixteenPublishedCardParity();', '')
+        self.assertNotEqual(body, changed)
+        with self.altered_bytes(review.NATIVE, lambda raw: raw.replace(body.encode(), changed.encode(), 1)):
+            with self.assertRaisesRegex(ValueError, 'accepted native test body changed'):
+                review.verify_native(self.helper)
+
+    def test_retained_native_helper_cannot_drop_adjacent_assertion(self):
+        retained = 'o(17, 47, 17, p("तुम तो बस", "बस"))'.encode()
+        with self.altered_bytes(review.NATIVE, lambda raw: raw.replace(retained, b'', 1)):
+            with self.assertRaisesRegex(ValueError, 'Retained native helper changed beyond'):
+                review.verify_retained_native_literal()
+
+    def test_reviewed_fixture_successor_cannot_be_omitted(self):
+        def omit(raw):
+            data = json.loads(raw)
+            data['replacements'].pop()
+            return json.dumps(data, ensure_ascii=False).encode()
+        with self.altered_bytes(review.FIXTURE_SUCCESSORS, omit):
+            with self.assertRaisesRegex(ValueError, 'fixture successor counts changed'):
+                review.verify_fixture_successors()
+
+    def test_retained_fixture_cannot_be_deleted(self):
+        def omit(raw):
+            data = json.loads(raw)
+            data.pop(0)
+            return json.dumps(data, ensure_ascii=False).encode()
+        with self.altered_bytes(review.DIRECTORY + '/literal-cases.json', omit):
+            with self.assertRaisesRegex(ValueError, 'Current fixtures differ from retained'):
+                review.verify_fixture_successors()
+
     def test_historical_workflow_arguments_cannot_be_dropped(self):
         marker = b' --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication"'
         self.assertIn(marker, review.safe_bytes(review.ROOT, review.WORKFLOW))
@@ -139,6 +172,28 @@ class Para15Integration(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()):
             review.main()
         self.assertEqual(run.call_args.args[0][-2:], ['--parent-test', 'test_integration.py'])
+
+    def test_parent_review_flag_stays_with_accepted_para16(self):
+        args = ['integration.py', '--baseline-snapshot', str(self.snapshot), '--parent-review-test']
+        with patch.object(sys, 'argv', args), patch.object(review, 'verify', return_value={'status': 'PASS'}), \
+                patch.object(review, 'authenticate_snapshot'), patch.object(subprocess, 'run') as run, \
+                contextlib.redirect_stdout(io.StringIO()):
+            review.main()
+        self.assertEqual(run.call_args.args[0],
+                         [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / 'integration.py'),
+                          '--parent-review-test'])
+
+    def test_accepted_publication_tests_use_exact_para16_snapshot(self):
+        args = ['integration.py', '--baseline-snapshot', str(self.snapshot),
+                '--accepted-test', 'test_integration.py']
+        with patch.object(sys, 'argv', args), patch.object(review, 'verify', return_value={'status': 'PASS'}), \
+                patch.object(review, 'authenticate_snapshot') as authenticate, \
+                patch.object(subprocess, 'run') as run, contextlib.redirect_stdout(io.StringIO()):
+            review.main()
+        self.assertEqual(run.call_args.args[0],
+                         [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / 'test_integration.py')])
+        self.assertEqual(run.call_args.kwargs['cwd'], self.snapshot)
+        self.assertEqual(authenticate.call_count, 2)
 
     def test_failed_accepted_replay_still_reauthenticates_both_trees(self):
         args = ['integration.py', '--baseline-snapshot', str(self.snapshot), '--accepted-test', 'test_review.py']

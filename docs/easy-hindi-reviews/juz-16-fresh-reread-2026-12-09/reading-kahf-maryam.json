@@ -1,0 +1,1630 @@
+{
+  "reviewer": "/root/review_kahf_maryam",
+  "baseline_commit": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+  "scope": [
+    "18:75-110",
+    "19:1-49"
+  ],
+  "actual_fresh_read": true,
+  "actual_reviewed_ayahs": 85,
+  "arabic_words": 953,
+  "runtime_clauses": 167,
+  "claim_limit": "This records a fresh AI semantic reading and data-level tap tracing, not an executed native tap test or human scholarly certification. No prior reading credit inherited. Source and effective row hashes record the bytes read.",
+  "findings": [
+    {
+      "id": "KM01",
+      "ref": "18:78",
+      "words": [
+        8,
+        11
+      ],
+      "kind": "precise_forward_owner",
+      "before": "[8, \"जिन बातों \"], [11, \"पर \"]",
+      "after": "[8,\"जिन\",[11]], [8,\" बातों \"], [11,\"पर \"]",
+      "reason": "عليه contains both the relation and the returning pronoun; share only जिन, keep बातों/उनकी primary मा."
+    },
+    {
+      "id": "KM02",
+      "ref": "18:82",
+      "words": [
+        31,
+        34
+      ],
+      "kind": "precise_forward_owner",
+      "before": "[31,\"जिन \"], [34,\"पर \"]",
+      "after": "[31,\"जिन\",[34]], [0,\" \"], [34,\"पर \"]",
+      "reason": "Same relative-resumptive relation as18:78; no sharing of उन बातों की."
+    },
+    {
+      "id": "KM03",
+      "ref": "18:82",
+      "words": [
+        18,
+        20
+      ],
+      "kind": "explicit_dual_subject",
+      "before": "[18,\"वे\"]",
+      "after": "[18,\"वे\",[20]]",
+      "reason": "Both finite dual verbs include the same two boys as subject. Set w20 base to और वे दोनों निकाल लें and explain the single shared वे."
+    },
+    {
+      "id": "KM04",
+      "ref": "18:106",
+      "words": [
+        6
+      ],
+      "kind": "word_card",
+      "before": {
+        "baseMeaning": "और उड़ाया",
+        "contextMeaning": "और उड़ाया",
+        "teacherNote": "यहाँ इस शब्द का मतलब है: और उड़ाया।"
+      },
+      "after": {
+        "baseMeaning": "और उन्होंने बना लिया",
+        "contextMeaning": "उन्होंने … और … उड़ाया",
+        "teacherNote": "इस क्रिया का मूल भाव बना लेना या मान लेना है। आयतों और रसूलों को मज़ाक का विषय बना लेने को हिंदी में मज़ाक उड़ाना कहा गया है। मज़ाक अलग هُزُوًا का अर्थ है; उन्होंने पिछली क्रिया के साथ साझा कर्ता है।"
+      },
+      "reason": "Valid Hindi idiom must not teach literal flying for اتخذوا; main paragraph remains valid.",
+      "primary_source": "https://corpus.quran.com/wordbyword.jsp?chapter=18&verse=106"
+    },
+    {
+      "id": "KM05",
+      "ref": "18:106",
+      "words": [
+        5,
+        6
+      ],
+      "kind": "explicit_plural_subject",
+      "before": "[5,\"उन्होंने इनकार किया \"]",
+      "after": "[5,\"उन्होंने\",[6]], [5,\" इनकार किया \"]",
+      "reason": "One Hindi उन्होंने supplies both explicit plural subject suffixes; share only the pronoun."
+    },
+    {
+      "id": "KM06",
+      "ref": "18:106",
+      "words": [
+        7,
+        8
+      ],
+      "kind": "shared_postposition",
+      "before": "[8,\"और मेरे रसूलों का \"]",
+      "after": "[8,\"और मेरे रसूलों \"], [8,\"का\",[7]], [0,\" \"]",
+      "reason": "The final का governs both मेरी आयतों and मेरे रसूलों; it must be available to the first noun without highlighting the other noun."
+    },
+    {
+      "id": "KM07",
+      "ref": "19:6",
+      "words": [
+        2,
+        3
+      ],
+      "kind": "wrong_primary_owner",
+      "before": "[3,\"का भी \"]",
+      "after": "[3,\"का \"], [2,\"भी \"]",
+      "reason": "भी adds the second inheritance and belongs to conjunction of وَيَرِثُ; مِن supplies relational का only. Card context and note should reflect new owner."
+    },
+    {
+      "id": "KM08",
+      "ref": "19:20",
+      "words": [
+        9,
+        11
+      ],
+      "kind": "wrong_primary_owner_and_card",
+      "before": "[11,\"बदचलन भी \"]; word11 base/context बदचलन भी",
+      "after": "[11,\"बदचलन \"], [9,\"भी \"]; word11 base/context बदचलन; word9 context और … भी … नहीं",
+      "reason": "भी joins the second negated description through وَ of وَلَمْ; it is not part of بَغِيًّا."
+    },
+    {
+      "id": "KM09",
+      "ref": "19:34",
+      "words": [
+        7,
+        8
+      ],
+      "kind": "precise_forward_owner",
+      "before": "[7,\"जिस\"], [8,\"के बारे में \"]",
+      "after": "[7,\"जिस\",[8]], [8,\"के बारे में \"]",
+      "reason": "The attached pronoun of فيه returns to the relative; share only जिस, preserve primary7 and the predicate separately."
+    },
+    {
+      "id": "KM10",
+      "ref": "19:38",
+      "words": [
+        1,
+        3
+      ],
+      "kind": "shared_exclamatory_modifier",
+      "before": "[1,\"कितना साफ़ सुनेंगे \"]",
+      "after": "[1,\"कितना साफ़\",[3]], [0,\" \"], [1,\"सुनेंगे \"]",
+      "reason": "Both أسمع and أبصر carry exclamatory force; the single कितना साफ़ scopes both. Keep वे primary بِهِمْ; never include सुनेंगे with the seeing word.",
+      "primary_source": "https://corpus.quran.com/wordmorphology.jsp?location=%2819%3A38%3A3%29"
+    },
+    {
+      "id": "KM11",
+      "ref": "19:8",
+      "words": [
+        14
+      ],
+      "kind": "optional_editorial_fluency",
+      "before": "बहुत कमज़ोर हालत को पहुँच चुका हूँ; summary/note बहुत बुढ़ापे और पत्नी की दशा में",
+      "after": "बहुत कमज़ोर हालत में पहुँच चुका हूँ; summary/note बहुत बूढ़े होने और पत्नी की संतानहीनता के बावजूद",
+      "reason": "हालत में पहुँचना is the natural Hindi case construction. Existing Arabic meaning is not missing; this is fluency only."
+    }
+  ],
+  "not_marked_as_errors": [
+    "18:79 وراء as ahead in route is an accepted contextual reading.",
+    "18:87 سوف future is explained in note and expressed by देंगे; no mandatory additional split proposed.",
+    "19:13,19:14 continuation targets are intentional previous-ayah identities, not unlinked lexical errors.",
+    "19:19/30 قال context कहा remains meaningful although the full text supplies speaker identity.",
+    "19:22/30/35 hidden singular subject and 19:41/47 كان subject are not automatically forced into new shared mappings.",
+    "19:24 speaker remains unnamed; no speculative identification added.",
+    "19:37 من contextual से alongside temporal Hindi recast is adequately explained by its existing note."
+  ],
+  "readings": [
+    {
+      "ref": "18:75",
+      "source_row_sha256": "fce8212aa51898e086b4ac5c63b09895c11961ca77605c8fb9baf63c624f072d",
+      "effective_row_sha256": "8c4d8782931ad8b829f63c0c794d0533c9f18bb83e59a044b7ac79772550caba",
+      "arabic_words": 9,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "साथी का दोहराया सवाल, इन्नक/तस्ततीअ का साझा तुम और दोनों अलग नकार सही; पिछले पारे की आपत्ति का संदर्भ सुरक्षित।",
+      "findings": []
+    },
+    {
+      "ref": "18:76",
+      "source_row_sha256": "69cf1772ed3fcaca71fd730215b2172321f707695c38b0ae717573003df5fd93",
+      "effective_row_sha256": "424fd465ee1dd39584b4d811c65119905888f7701ec198f57cf34261fc21f8a2",
+      "arabic_words": 13,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "अगर के बाद सवाल और साथ न रखने का निषेध अलग; क़द का पूरा हो चुकना, बलग़्त का पहुँचकर वजह पाना और उज़्र का कारण सही अलग हैं।",
+      "findings": []
+    },
+    {
+      "ref": "18:77",
+      "source_row_sha256": "a9a6d261381a7e820c6659fe92cb2c08656e2a9d2f31a5a40be1892e864b17a7",
+      "effective_row_sha256": "224ca32332f2ba4e70821df76bcd3d50ef63b1bc8d48a1e94c7330b95f079868",
+      "arabic_words": 24,
+      "runtime_clauses": 6,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "दो यात्रियों और बस्ती के लोगों में कर्ता नहीं बदला; दीवार के गिरना चाहने को निकट पतन का मुहावरा माना गया; मज़दूरी वाला अंतिम सवाल सही।",
+      "findings": []
+    },
+    {
+      "ref": "18:78",
+      "source_row_sha256": "49498e6d06b0e3758d3635ec68baf502df03473a6a879747b9f50ff508db6d71",
+      "effective_row_sha256": "f2aebd09db8d9972ca3c3a3d4f1d6893a99e166935d3874572c29d2814e6ed2c",
+      "arabic_words": 12,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "दोनों बैन के लिए एक साझा बीच सही; तीन कामों की वजह बताने का वादा सही। अलैहि के लौटते सर्वनाम को केवल पर तक सीमित रखने से जिन का अंश छूटता है; संकीर्ण साझा जिन प्रस्तावित।",
+      "findings": [
+        "KM01"
+      ]
+    },
+    {
+      "ref": "18:79",
+      "source_row_sha256": "21ceaacf9b7a0d5412ad7abc131cdd17705a8db90fe9353260f04d531c44f893",
+      "effective_row_sha256": "c435e65aa41488045c62299e67b2902e1645248472e198461ecbe7a3e593ed13",
+      "arabic_words": 17,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "ग़रीब नाविकों की कश्ती, जानबूझकर नुकसान और राजा का जबरन लेना सही; वराअ को आगे की राह पढ़ना स्वीकार्य संदर्भ है, मात्र पीछे करने की जरूरत नहीं।",
+      "findings": []
+    },
+    {
+      "ref": "18:80",
+      "source_row_sha256": "874ee8f71849390c2ceae7a46a63cec43fde8e7be3db3262a7bee2a84bc94b21",
+      "effective_row_sha256": "1fb610dd80ba756077e59702973f27bb47d0109f84e8b49e03620b3071af457f",
+      "arabic_words": 10,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "लड़के के ईमान वाले माता-पिता, डर और उनके विद्रोह/इनकार में फँसने का प्रसंग सही; युरहिक का मूल बोझ और संदर्भ अलग साफ़ हैं।",
+      "findings": []
+    },
+    {
+      "ref": "18:81",
+      "source_row_sha256": "9e4630cdf17380fafdb6a6fdf9c43e820462b6a9d6d3706d6909ce2525d6f33d",
+      "effective_row_sha256": "3f3d2004c3a6f74790a744e855089a37346fa9fb38ad0006eb7758c5a4556632",
+      "arabic_words": 9,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "दो माता-पिता को बदले की संतान, पाकीज़गी और स्नेह के दो गुण सही; उन्हें और उनका अलग लिखे सर्वनामों को आपस में नहीं जोड़ना है।",
+      "findings": []
+    },
+    {
+      "ref": "18:82",
+      "source_row_sha256": "2c50aea093122e940055a1ec4ff47651e5bf67b4c26c69bf04d4f3edcf664982",
+      "effective_row_sha256": "fa5fa3ba7c1f77cdde5e5ef2aae00d9e666d2dcc8d2cc7c448d12ac5cc7bb286",
+      "arabic_words": 35,
+      "runtime_clauses": 6,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "दीवार, दो यतीम, खजाना और नेक पिता के स्वामित्व सही; अलैहि में केवल जिन साझा हो और निकालने की द्विवचन क्रिया भी उसी लिखे वे को पाए। मनमाने काम न होने का नकार सुरक्षित।",
+      "findings": [
+        "KM02",
+        "KM03"
+      ]
+    },
+    {
+      "ref": "18:83",
+      "source_row_sha256": "10a58321177fc04e8c00964bfeffced679cab1409b8745295cca2c75cb07506c",
+      "effective_row_sha256": "df93df643ae12206c6077bcd5d6613423929440bef89d6865e0ae2739c7164fd",
+      "arabic_words": 9,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "ज़ुल और क़रनैन की दो अरबी पहचान सुरक्षित; नाम को दो सींग के शाब्दिक अर्थ से अलग कार्ड समझाता है; उसका कुछ हाल सुनाना सही।",
+      "findings": []
+    },
+    {
+      "ref": "18:84",
+      "source_row_sha256": "99a768633c34a44f339cad5929659d51e37456bfb676fcd8350af94b89cb7c0a",
+      "effective_row_sha256": "af1f1b6248b5c5988e414198302d0d0a6bd6efbb031f27ea09be5b822049f458",
+      "arabic_words": 10,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "इन्ना, मक्कन्ना और आतैनाहु का साझा हमने संकीर्ण है; बेशक अलग; कुल/शय/मिन का हर/तरह/के विभाजन सही।",
+      "findings": []
+    },
+    {
+      "ref": "18:85",
+      "source_row_sha256": "8940af16fe1dd6dc2dbd3e7ca9ad729a117880d20dfb829b22c32c84fb3b7ac4",
+      "effective_row_sha256": "7cf9232638dc7df139dc79def6d93b81eda6fd6733575a7af23b6dffc39d7480",
+      "arabic_words": 2,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "साधन/रास्ता के संदर्भ में रास्ता अपनाना और चलना स्वाभाविक; फिर वाक्य की क्रिया में है।",
+      "findings": []
+    },
+    {
+      "ref": "18:86",
+      "source_row_sha256": "e74a646ee3d7d89e9bb7172a2d4ba98597b7cca2201fc6d8470c9a3902ac5cd7",
+      "effective_row_sha256": "347cacba0a03bb1c6f7cbc4b7c22cb491f2069d3e6412ee80bba8c599ea552ba",
+      "arabic_words": 24,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "सूरज का सोते में डूबता दिखाई देना निरीक्षक का वर्णन है; दो विकल्पों के अन् केवल संबंधित क्रिया से साझा हैं, या तो/या फिर से नहीं।",
+      "findings": []
+    },
+    {
+      "ref": "18:87",
+      "source_row_sha256": "deb98c35c0f26bc66c85c836dc2fa8cc6c1f4879f2e1cc2ab1c8156c75d31b29",
+      "effective_row_sha256": "b61dd9b0815fbe5add5c9a6f4d7d1fbec61770e1962a58ab7621ed5e2625a48e",
+      "arabic_words": 13,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "ज़ुल्म की शर्त तथा सांसारिक और रब के दंड अलग हैं; सख्त सजा का नुक्रन सही। फ़सौफ़ के भविष्य का भाव देंगे में समझाया गया है, इसलिए उसे तत्काल मुख्य त्रुटि नहीं माना।",
+      "findings": []
+    },
+    {
+      "ref": "18:88",
+      "source_row_sha256": "51edb1cd542dee719f9993faa7bf27232112b2cecf6d1f783d6b34ba102405b3",
+      "effective_row_sha256": "bfd1869bc3cc38421c14a8cb7aa9f9d39dd0b8d9d521fd9fdb3cb9fb5e63cb9d",
+      "arabic_words": 13,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "विपरीत शर्त में ईमान/नेक काम, सबसे अच्छा बदला और नरम/आसान आदेश सही; युस्रन के आसान काम वाला संदर्भ स्वीकार्य।",
+      "findings": []
+    },
+    {
+      "ref": "18:89",
+      "source_row_sha256": "afed3af3924df02c91f60dbf100232f6975da4c2c6be1f48e780152515a09e7f",
+      "effective_row_sha256": "87f5f47d7a40a02b1efe939cc1d3fc98edd12b6cc01ef2c112ff4a85ce8b4994",
+      "arabic_words": 3,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "सुम्मा का फिर, अत्बअ की यात्रा और सबबन का रास्ता अलग हैं।",
+      "findings": []
+    },
+    {
+      "ref": "18:90",
+      "source_row_sha256": "ff855c3c65ce44e71889bea872910a79e52a994d6ef4eb1acd10004261205ee1",
+      "effective_row_sha256": "2f40736eb5334953d5c06102417262e2e2712630a388e79ea627146717a3b167",
+      "arabic_words": 15,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "सूर्योदय की जगह, सूर्य से बचने की ओट न मिलना सही; मिन और दूनिहा अलग लक्ष्य, दूसरी सूर्य-संज्ञा प्रत्यय से खुलती है।",
+      "findings": []
+    },
+    {
+      "ref": "18:91",
+      "source_row_sha256": "67d5dceef113136aae017a955a7efc9680842b2f1defda0b994c4997b8a4c1ed",
+      "effective_row_sha256": "4ecf74366cea6665ab99bde9170089fcbac6857b1a085ef554f8956a4278149d",
+      "arabic_words": 6,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "अहात्ना का घेरना ज्ञान के साथ पूरी जानकारी का मुहावरा है; खबरन को केवल जानकारी और बिमा को लौटती बात दी गई।",
+      "findings": []
+    },
+    {
+      "ref": "18:92",
+      "source_row_sha256": "ebe90e09c99235adaa75001b73b64218d9d3ae2f768d80efc5233fd3736b475c",
+      "effective_row_sha256": "bcab73bb5045fa21d3171752f955ca1ff6d027471c4d62de79ac712f543fb6f9",
+      "arabic_words": 3,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "अगली यात्रा में फिर और चलने की क्रिया अलग; रास्ते का कार्ड संदर्भानुसार सही।",
+      "findings": []
+    },
+    {
+      "ref": "18:93",
+      "source_row_sha256": "07628651c8cb88cd87287d425e08918c02a1e2c99fe749571f9b916837f19b90",
+      "effective_row_sha256": "7dae1f4aaf8fcee834b56c6618ff405cf6a8958b82045d7abd78653e2d6b8c54",
+      "arabic_words": 13,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "दो पहाड़ और उनकी इस ओर के लोग सही; ला यकादून का मुश्किल से मुहावरा साझा है, पूर्ण असमर्थता नहीं बनाया गया।",
+      "findings": []
+    },
+    {
+      "ref": "18:94",
+      "source_row_sha256": "131cc5cba4a906d252f7027843d1d2db5f24509c938e842b8aec0cdbfc81d3c1",
+      "effective_row_sha256": "bf629df6358b38704e13b1f1c4c8dfd439c9fc6b13682907cd2a50a34ebd9efe",
+      "arabic_words": 19,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "याजूज/माजूज के बिगाड़ और भुगतान की शर्त सही; अला अन को केवल ताकि नहीं कहा; दोनों बैन के लिए साझा बीच संकीर्ण।",
+      "findings": []
+    },
+    {
+      "ref": "18:95",
+      "source_row_sha256": "053150b4a15588c8ce058a944b899d236b920419f40519431da35442d6690d7c",
+      "effective_row_sha256": "937a63aae552b1c73a262e9c664a68a9610de6828ae5fffb640d673e1dd9b2cd",
+      "arabic_words": 12,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "रब की दी सामर्थ्य को रकम से बेहतर बताना सही; जिसमें का में फीहि पर, सहायता और मजबूत दीवार अलग अर्थ; दोनों बैन का बीच साझा।",
+      "findings": []
+    },
+    {
+      "ref": "18:96",
+      "source_row_sha256": "c9565e977c75c3af773dcedab34d83a80bc994349abfd566239707970e41672a",
+      "effective_row_sha256": "6dbeb55ffd2073aa8375cb05b6a4ca005455b40c40cc5b12f5ee009dbec3e685",
+      "arabic_words": 19,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "लोहा, दोनों पहाड़ी किनारे, फूँकना और ताँबा क्रम से सही; पिछली आयत का जारी आदेश नोट में साफ़; आग जैसा गर्म होने का वर्णन स्वीकार्य।",
+      "findings": []
+    },
+    {
+      "ref": "18:97",
+      "source_row_sha256": "489b21b026ccc0aa2f0abb7e7f0386d91f9a88470195d9906016663a321114ff",
+      "effective_row_sha256": "95c518b85e651b3cd249ce3d207e013b049ca1a17862726a9bfce7bf074e123c",
+      "arabic_words": 8,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "चढ़ न सकना और छेद न कर सकना अलग; भी वमा पर है, नक़्बन पर नहीं; वे तीन संबंधित क्रियाओं से साझा, कोई पड़ोसी संज्ञा नहीं चिपकती।",
+      "findings": []
+    },
+    {
+      "ref": "18:98",
+      "source_row_sha256": "09805ef6758a7072a0ada62abf34cafe984b9fb9a281fec7554ccd38f0eb253a",
+      "effective_row_sha256": "7073c8e47eb946cef602632384273ccdcb9736a3eb9cdec5e30118204d85d14b",
+      "arabic_words": 15,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "रहमत, वादा आना और दीवार समतल कर देना सही; आखिरी वकाना के हमेशा सच्चा रहने का भाव स्पष्ट।",
+      "findings": []
+    },
+    {
+      "ref": "18:99",
+      "source_row_sha256": "3f3929e0bdbbf912d91e25a72c7de57b43f0c9749dbf51f76071238233592bf7",
+      "effective_row_sha256": "884b23fa1e7ec54a0667e210fae3757bc7dcf36075e4070afc49ad5d77e4c115",
+      "arabic_words": 11,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "उमड़ने और सूर फूँके जाने के बाद इकट्ठा होने का क्रम सही; जम्अन का जोर एक साथ पर, जनसमूह के सर्वनाम क्रिया पर हैं।",
+      "findings": []
+    },
+    {
+      "ref": "18:100",
+      "source_row_sha256": "3df78f62afe1df4dd871d7fc1a3fa039d473f64ba86e026c43fa7abe151aacf3",
+      "effective_row_sha256": "4a584ff5075ca51981ef1aadbe160876038e9d9ab75cb540bd148c754d477021",
+      "arabic_words": 5,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "उस दिन इनकारियों के सामने जहन्नम पूरी तरह दिखने का अर्थ सही; अगले अल्लजीन के लिए clause note संबंध रखता है।",
+      "findings": []
+    },
+    {
+      "ref": "18:101",
+      "source_row_sha256": "373e4518040b4dd844c46cde0a8007727d6d92c7535b6f1e959251e18dbf2873",
+      "effective_row_sha256": "d68ef7c4b1f6522e6b3901c00dac0e5dfcc372342a032872318df8f5954aa0ca",
+      "arabic_words": 11,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "जिनकी का की आँखों के स्वामित्व पर और जिन संबंधसूचक पर सही; परदा/न सुनना आध्यात्मिक अनसुनी करने का प्रसंग है; दूसरे वे को ही साझा किया।",
+      "findings": []
+    },
+    {
+      "ref": "18:102",
+      "source_row_sha256": "70ae0c93e298f76ee4ad986436ced89c4676cf2aa2213f63e6a06adb070cec46",
+      "effective_row_sha256": "ee0dc626341e9239b93f0deccd99d38cdf29974d848966c7352cec790bfc45b1",
+      "arabic_words": 14,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "बंदों को सहारा बनाने का सवाल और जहन्नम के आतिथ्य का व्यंग्य स्पष्ट; मुझसे का से मिन पर; इन्ना/अतदना साझा हमने सही।",
+      "findings": []
+    },
+    {
+      "ref": "18:103",
+      "source_row_sha256": "5971204acf54fff99615bffdfc22b6da7ab557f70c57fc9d4a7aa0b9466fe3cd",
+      "effective_row_sha256": "11b75c5c0d23af7dc503899807a8e168ddd5a36af20397f2cde05ee3e2248648",
+      "arabic_words": 5,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "कामों में सबसे ज्यादा घाटा उठाने का सवाल सही और अगली आयत में उत्तर बताया; अपने जैसा अस्रोत सर्वनाम नहीं जोड़ा।",
+      "findings": []
+    },
+    {
+      "ref": "18:104",
+      "source_row_sha256": "a5890025462eb0569e8ebe84356e4d4e66844edb4d17d1c7f7e3d4e2ed6d19df",
+      "effective_row_sha256": "83775aed34899ba1350de2c69280a9c2c21300415fad25f129ea414298643bee",
+      "arabic_words": 11,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "बेकार मेहनत बनाम अच्छे काम का भ्रम सही; दोनों वे अपनी-अपनी क्रिया से साझा, पहले और दूसरे सर्वनाम को मिलाया नहीं।",
+      "findings": []
+    },
+    {
+      "ref": "18:105",
+      "source_row_sha256": "a97ccf2c56aad69339964e66aeadeaa1521bf533d42795103a35654b88e51978",
+      "effective_row_sha256": "4f5c41cf7b533e8d7a801ae521dfe7d5c112d91296527bb8f37e8ac427f920f7",
+      "arabic_words": 14,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "आयतों और रब से मिलने का इनकार, निष्फल काम और हिसाब में कोई वज़न न होना सही; नोट वज़न को कद्र के भाव से खोलता है।",
+      "findings": []
+    },
+    {
+      "ref": "18:106",
+      "source_row_sha256": "35aef0522e22c43489762a06976ba61aa2b3a4bc6f075009c4a5bf524735bf05",
+      "effective_row_sha256": "23da459228009fbb2cf5e652647b8318db22a9edd31475bd2765d3490e292f26",
+      "arabic_words": 9,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "मुख्य मज़ाक उड़ाया स्वाभाविक है; लेकिन اتخذوا का मूल कार्ड और उड़ाया भ्रामक है। मूल बनाया/बना लिया हो, मुहावरा नोट में रहे। संकीर्ण उन्होंने और अंतिम का की दो साझेदारियाँ भी चाहिए।",
+      "findings": [
+        "KM04",
+        "KM05",
+        "KM06"
+      ]
+    },
+    {
+      "ref": "18:107",
+      "source_row_sha256": "e41574051824e1150030c175c075c83df2c615cb208fc415eb7f68f55c195bb6",
+      "effective_row_sha256": "1689c980dc297adb186f085821730f4637110ec321793634b7189f7e45f8efa0",
+      "arabic_words": 10,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "फ़िरदौस नाम और बाग की अलग पहचान; नुज़ुलन में स्वागत/ठहरने का भाव सही; भविष्य का निश्चित वर्णन स्वीकार्य।",
+      "findings": []
+    },
+    {
+      "ref": "18:108",
+      "source_row_sha256": "301486541b136ac827244d518e53611302e9ad5906733336531ff00f304b068c",
+      "effective_row_sha256": "ba0f2a5fb1b2140f8dc5b6ab3501798d7e2e992e4f0d93eed601e28c25617693",
+      "arabic_words": 6,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "उन्हीं बागों में स्थायी निवास और स्थानांतरण न चाहना सही; वे/उनमें और वहाँ से अपने-अपने लक्ष्य रखते हैं।",
+      "findings": []
+    },
+    {
+      "ref": "18:109",
+      "source_row_sha256": "7203bae585d78f3d941697d008cdc55741d124f9e0f41b4daa6db7a6a42d26d3",
+      "effective_row_sha256": "59c86d4c8006d7d37acbd078a18388b2ae4edc5533ab8e563082c67d9664ae46",
+      "arabic_words": 18,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "स्याही वाला रूपक पूरा है; लिखना लिकलिमात का अलग शाब्दिक क्रियार्थ नहीं, नोट स्पष्ट करता है; अतिरिक्त स्याही के बावजूद बातों का न खत्म होना सही।",
+      "findings": []
+    },
+    {
+      "ref": "18:110",
+      "source_row_sha256": "48e4127d7e9d68a3d747ef5dea047283870ec3998bf08e32de4eb9ba73fade99",
+      "effective_row_sha256": "ca02ddf76abefc0adc5da8ce055ddef903f622e581d3054bc19a5c4433cb4908",
+      "arabic_words": 24,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "इंसानी रसूल, पैगाम और एक उपास्य का अर्थ सही; अन्नमा का ही केवल उसी पर, वाहिद पर नहीं। नेक काम और साझेदार बनाने का निषेध अलग हैं।",
+      "findings": []
+    },
+    {
+      "ref": "19:1",
+      "source_row_sha256": "b1a50427fa3bf0d30c77b2bc795cd95fa990119f63c2daadd470d065dfdf282d",
+      "effective_row_sha256": "2646af10cd1bbdf01c69c448068dcc6d77269038971885ab2313c54d3ca8afb7",
+      "arabic_words": 1,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "हुरूफ़ मुक़त्तआत एक canonical token में हैं; नाम पढ़े गए, अनुमानित गुप्त अर्थ नहीं जोड़ा।",
+      "findings": []
+    },
+    {
+      "ref": "19:2",
+      "source_row_sha256": "4fd6387aa4e9208da87e4cede44d879b7317cf1836c7f99511ceafaf433f2a86",
+      "effective_row_sha256": "7caa8b5e5a78216982ae6562cdab5dad10f78d397463c8e0f61aad701006f957",
+      "arabic_words": 5,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "रहमत और ज़करिय्या का संबंध सही; हिंदी जो हुई रहमत के नाम-वाक्य को खोलता है; अगले जब का संबंध नोट में रखा है।",
+      "findings": []
+    },
+    {
+      "ref": "19:3",
+      "source_row_sha256": "29a16a81e93f13d8010562c34aa1c1c79062b6d4d96084aa95eb81e9d1932889",
+      "effective_row_sha256": "ebda2e56acaf0b238c5ce7d1741bfd0b33cdbe236a6cacf5792cc44d2a1c6b03",
+      "arabic_words": 5,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "धीमी पुकार का खफिय्यन, आवाज़/पुकार का निदाअन और अपने रब का संबंध अलग सही।",
+      "findings": []
+    },
+    {
+      "ref": "19:4",
+      "source_row_sha256": "7a4fced641cd39f1db79cc8c80b1c6676efc2019dfb6676f318ec97d3838ef97",
+      "effective_row_sha256": "5a64fdb3b00817840e4d3c35d813c2b20769d0192fbcae015180bd89fcfcd2d8",
+      "arabic_words": 14,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "हड्डियों की कमजोरी और सफेद बाल फैलने का मुहावरा सही; मेरी केवल इन्नी/मिन्नी में साझा; खाली हाथ का अलंकार शकीयन के मूल से अलग समझाया।",
+      "findings": []
+    },
+    {
+      "ref": "19:5",
+      "source_row_sha256": "167a3c6443fecc26985304c03678adfecd442d1c6c2b8fb3f3f67c742f808742",
+      "effective_row_sha256": "c12f20399d3108de9cb8cb34cd88b59a298d2589c19753a12920cc8bc4ed2d46",
+      "arabic_words": 13,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "अपने बाद रिश्तेदारों की चिंता, पत्नी की संतानहीनता और वारिस की दुआ सही; बाद का केवल उपयुक्त हिस्सा मिन से साझा है।",
+      "findings": []
+    },
+    {
+      "ref": "19:6",
+      "source_row_sha256": "662e5a59e20f4b7f7a6b8f75942918e3741dd1aad4ef345785e92e06d568e861",
+      "effective_row_sha256": "f3fbd2173acb4b65c0d430670f115295fe585085018c9d659dea91584f379308",
+      "arabic_words": 8,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "वारिस की भूमिका और रब को पसंद आने की दुआ सही। का भी पूरी तरह मिन को देने से भी गलत चिपकता है; भी दूसरी विरासत जोड़ने वाले वयारिसु का है।",
+      "findings": [
+        "KM07"
+      ]
+    },
+    {
+      "ref": "19:7",
+      "source_row_sha256": "74c339c61ebc0686d55b2ec8ad077fdcfa0fb6233375860ab5ed2f34a28f01bc",
+      "effective_row_sha256": "65909d35026aa5958db73050d8c4f6d4745b8ae25af920641174899bda9decd8",
+      "arabic_words": 12,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "यह्या की खुशखबरी, पहले हमनाम न होना और हम का साझा लक्ष्य सही; नाम के होगा को नाम का मूल अर्थ नहीं बताया गया।",
+      "findings": []
+    },
+    {
+      "ref": "19:8",
+      "source_row_sha256": "61800aee82e9c4aa52b210926028db3282ef585bcbaf3451a1123c0348ca0322",
+      "effective_row_sha256": "9502e564118f5e927dd55f6fb96bd2d220d36e74fed6f854087aa777bd57ac25",
+      "arabic_words": 14,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "बेटे का सवाल, पत्नी की संतानहीनता और अत्यधिक बुढ़ापे की कमजोरी सही; क़द का चुका स्पष्ट। हालत को पहुँच हिंदी में अटपटा है; हालत में पहुँच और सार में बहुत बूढ़े होने प्रस्तावित।",
+      "findings": [
+        "KM11"
+      ]
+    },
+    {
+      "ref": "19:9",
+      "source_row_sha256": "ad51e5046c6773aa4a1d47e86fcca973c3b19824d88570d35895c4898af893fa",
+      "effective_row_sha256": "03cdcf4b5b5634af7a7767cd02a01b8ad314152c4d420f92c9e1e1d8ffc8b2de",
+      "arabic_words": 14,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "अपने पहले कुछ न होने से पैदा किए जाने का प्रमाण सही; पहले/से अलग और जब वाली हालिया रचना में नकार सुरक्षित; क़द का नोट पुष्टि देता है।",
+      "findings": []
+    },
+    {
+      "ref": "19:10",
+      "source_row_sha256": "5e95f4fbc6bf063acc35e9816fc7c049a62dc0d072a64764e82576ed227c5175",
+      "effective_row_sha256": "7799e9b4eb6edfefea9825facf4690c7bb88eb3f8fe67896d8edb48fcdcd7e10",
+      "arabic_words": 13,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "तीन रातें और ठीक होते हुए बोल न पाना सही; अल्ला का कि तथा नहीं दो अंश सही; कोई बीमारी अनुमानित नहीं की।",
+      "findings": []
+    },
+    {
+      "ref": "19:11",
+      "source_row_sha256": "f46ed0bf0dc052907ab8f5eabe4fbda9fae85fedae431bd9b7f24302a2f9e960",
+      "effective_row_sha256": "41eed2cd9ee2488c2b4bc5e9566019d3c9bda031c348febf92fb54dcdd8876e5",
+      "arabic_words": 11,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "मेहराब से निकलना, लोगों को इशारा और सुबह-शाम तस्बीह सही; औहा को यहाँ इशारा पढ़ना ठीक।",
+      "findings": []
+    },
+    {
+      "ref": "19:12",
+      "source_row_sha256": "77e3eb9cc457b205a7ff3039f74a7f9a04d8210d0828f7879dc4d719d72589cc",
+      "effective_row_sha256": "27fc7b5eb87bcd47295c8688c4d3fb26605c1a9f1e9abc52ab844ddbf3d8799a",
+      "arabic_words": 7,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "किताब मजबूती से थामना शिक्षा अपनाने का भाव; बचपन में हुक्म का समझ-बूझ अर्थ स्वीकार्य; अगले गुण इसी देने से जुड़ते हैं।",
+      "findings": []
+    },
+    {
+      "ref": "19:13",
+      "source_row_sha256": "a8d004cfb4739d472746390d91ea4161f51dc43f623b1c1dca46cdb737ad203e",
+      "effective_row_sha256": "1dacb8d0e2f4a93e9b9d7975c6e198635a0567ea9d8588ec9746688ec344ed55",
+      "arabic_words": 6,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "नरमदिली और पाकीजगी की स्थानीय संज्ञाएँ अलग; हमने उसे और दी के दोनों continuation targets पिछली 19:12:5 क्रिया पर सही।",
+      "findings": []
+    },
+    {
+      "ref": "19:14",
+      "source_row_sha256": "e53a6c3faa91c8d17566cfc5e2a218a1fe418f52ad9812330151f33203cecbac",
+      "effective_row_sha256": "16645e4366f62d1236e0d2185d829f3eb8494643877c69880bc9c1f6410cfdf5",
+      "arabic_words": 6,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "माता-पिता के साथ भलाई और जबरदस्ती/नाफरमानी का नकार सही; वह तथा था पिछले 19:13:5 पर लौटते हैं, स्थानीय नकारात्मक क्रिया अलग।",
+      "findings": []
+    },
+    {
+      "ref": "19:15",
+      "source_row_sha256": "4ffb05932d17140188f8839e82a9fc3d2d8ac88ba69b6702616124ecbb3eb0ae",
+      "effective_row_sha256": "dc75ead69bec9b3ef016eed79fd30b5aae503571954fc11957e1a659c4b00988",
+      "arabic_words": 9,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "जन्म, मृत्यु और फिर उठने के तीन समय सही; उस पर सलाम को बाद में ईसा के मुझ पर से नहीं मिलाया।",
+      "findings": []
+    },
+    {
+      "ref": "19:16",
+      "source_row_sha256": "ed1e9d11a80e6cffb81b7ca1b0522b9e8e01f5153eb3c9954a8cbb5478bfc369",
+      "effective_row_sha256": "c21a780d4c865aee8bfa883a0c90bcc8fbe404954286b5bb3c4c12d586f32087",
+      "arabic_words": 10,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "घरवालों से अलग पूरब की जगह जाना सही; से और परिवार तथा अलग होने की क्रिया अलग लक्ष्य।",
+      "findings": []
+    },
+    {
+      "ref": "19:17",
+      "source_row_sha256": "019c6c0e686712c97cd39e3034af0b6d7f9a8c8e2765ec0589bdcfb2429656e5",
+      "effective_row_sha256": "f4d81191ef908a4ff62f6feb45752234b9fe77baba2bf6db131503ae2fa1f5bf",
+      "arabic_words": 11,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "परदा, भेजी रूह और मानव रूप की तीन घटनाएँ सही; रूह का मूल तथा फ़रिश्ता वाला संदर्भ अलग; भले-चंगे में पूरा मानव रूप का भाव।",
+      "findings": []
+    },
+    {
+      "ref": "19:18",
+      "source_row_sha256": "090d629bf00454e394f52ee1c4fc730cf4e547d000a5b1f792281ed04f4cd496",
+      "effective_row_sha256": "73de934573cac4927fc0a8a0510b1be3adcdf59d8345defe97291fd4ef3f78df",
+      "arabic_words": 8,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "रहमान की पनाह तथा यदि डरते हो की अपील सही; दूर रहो का अस्रोत हुक्म नहीं जोड़ा; मैं इन्नी/अऊज़ु का साझा है।",
+      "findings": []
+    },
+    {
+      "ref": "19:19",
+      "source_row_sha256": "6ccb22d6b249eaf666024915cf1c3eb87877e77270b31a4887275ad418b8d8cb",
+      "effective_row_sha256": "970686e9649c61d87a6bc950881a3d0526257ff7700e5f9743f731216eefee6b",
+      "arabic_words": 9,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "रसूल का भेजा दूत और पाक लड़के का प्रसंग सही; केवल कहा वाला क्रिया कार्ड पर्याप्त, फ़रिश्ते की पहचान मुख्य पाठ में स्पष्ट।",
+      "findings": []
+    },
+    {
+      "ref": "19:20",
+      "source_row_sha256": "10b01cd00581b4ebcc9d51d88e263c9fb3a8276be9c35be8f16d707ce541e3b5",
+      "effective_row_sha256": "032e77314e3def8661d18c54b30f3a3cdf28f43be5559a8a2701528d6b7610ac",
+      "arabic_words": 11,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "मर्द के छूने का यौन-संबंध वाला संदर्भ सही। बग़िय्यन को बदचलन भी देने से additive भी गलत noun/adjective पर चिपका है; भी दूसरे वलम् के वाव पर जाना चाहिए।",
+      "findings": [
+        "KM08"
+      ]
+    },
+    {
+      "ref": "19:21",
+      "source_row_sha256": "743032687eeec8bf0611e4b8297969e0eccac1629e4c906fd6e3c0a8f1e0485c",
+      "effective_row_sha256": "62212840c34858a311d922d551a2a6982d992126eb03da2909fbc21c08d02198",
+      "arabic_words": 15,
+      "runtime_clauses": 4,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "सृजन की आसानी, बच्चे का निशानी/रहमत होना और काम का तय हो चुकना सही; इसलिए कि क्रिया के उद्देश्य से जुड़ा।",
+      "findings": []
+    },
+    {
+      "ref": "19:22",
+      "source_row_sha256": "6f20bdbe37a0f7d4beb96d7097f5cdc305b9194c5c1e96eb15c660512b4ca7eb",
+      "effective_row_sha256": "3c718ff2ecb666667967f2b11ed1a3f19e6cccae337e3f11fe4276f1a8714665",
+      "arabic_words": 5,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "गर्भ धारण और बच्चे को लिए दूर हटना सही; बिही में गर्भ संदर्भ से खुलता है। छिपे एकवचन कर्ता को हर क्रिया के साथ जोड़ने की अनिवार्य मांग नहीं की।",
+      "findings": []
+    },
+    {
+      "ref": "19:23",
+      "source_row_sha256": "db4949698677adbee8af3289737dbe481873b2e299badedda7066f15c48bc6e3",
+      "effective_row_sha256": "d11619d8b7c1e47aa8187ed432124aa8a596805d56dfe62e2125119f6261d113",
+      "arabic_words": 13,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "जन्म का दर्द और तीव्र दुख में मर/भुला दी जाने की इच्छा सही; मैं लैतनी/मुत्तु/वकुन्तु से संकीर्ण साझा; बिलकुल दूसरी भूल की पुनरुक्ति का जोर।",
+      "findings": []
+    },
+    {
+      "ref": "19:24",
+      "source_row_sha256": "2e538a7eb5bc712185dd51b971e32382ce08c7900aa2b3c4f83a55cf680b3669",
+      "effective_row_sha256": "cfd6c6147d31b41a7218f759d26fea47c68008b47b9aee51dfddc48bc09e7174",
+      "arabic_words": 10,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "नीचे से पुकारने वाले का नाम तय नहीं किया; पानी की धारा स्वीकार्य अर्थ; क़द बना दी है के दी पर संकीर्ण साझा।",
+      "findings": []
+    },
+    {
+      "ref": "19:25",
+      "source_row_sha256": "b057df309103ebc7068c4df11c7277407625d37e699fc60b5a485ed7b5d2691d",
+      "effective_row_sha256": "5140b3fa8ac0690dfcdb5d42c24bc9c3327de7a84bc7fe0646f2b5b0b4d7a908",
+      "arabic_words": 8,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "तना अपनी ओर हिलाना, पकी खजूर और ताज़ा तोड़ी हुई का अंतर सही; कोई पड़ोसी विशेषण साथ नहीं।",
+      "findings": []
+    },
+    {
+      "ref": "19:26",
+      "source_row_sha256": "3f2f511a5e6359cced4ba6382bff964ea20a1352b0a75391d913bcbbd7b477ba",
+      "effective_row_sha256": "eae2fa3509560604cd94b5e7ad840f64c577804e5c1222122325f0668736391a",
+      "arabic_words": 18,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "आँख ठंडी होने का चैन का मुहावरा नोट में; चुप रहने का रोज़ा खाना-पीना रोकना नहीं; नकार और हरगिज़ फ़लन के हैं।",
+      "findings": []
+    },
+    {
+      "ref": "19:27",
+      "source_row_sha256": "b4f0fc9488c6ac3719663844c4b7d9f1e77c6c4e0a692231e75d0826dae00af3",
+      "effective_row_sha256": "abdf0aa8a9f9e0ded9d1ded19767794108fcfc74e07568346c47c3f4677c1a3a",
+      "arabic_words": 10,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "बच्चा उठाए हुए आने में बच्चे को बिही/तहमिलुहु से साझा; आरोप लगाने वालों की बात को कथावाचक का तथ्य नहीं बनाया।",
+      "findings": []
+    },
+    {
+      "ref": "19:28",
+      "source_row_sha256": "06b4d264efbb384fdb9ce3e59be5eecc7e4d527b2e988d1843c9db77298d5306",
+      "effective_row_sha256": "24e4e68e4bccb6acfc6b698b194f37ce278eb8ab490120e004b9a60764b75a4c",
+      "arabic_words": 11,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "हारून की बहन संबोधन सुरक्षित, अतिरिक्त ऐतिहासिक रिश्ता नहीं थोपा; पिता और माँ के अलग नकार सही।",
+      "findings": []
+    },
+    {
+      "ref": "19:29",
+      "source_row_sha256": "c838c87b5557928b6425b296a97be7006cddd24753eed1b783ff0aeb8f1a6465",
+      "effective_row_sha256": "250ac1b50809d045d8fc3d24806697d572df46ffaeb8a3865a57b4542d6c698e",
+      "arabic_words": 10,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "मरयम का बच्चे की ओर इशारा और पालने के बच्चे से बात की आपत्ति सही; मन का उस/से/जो बंटवारा सही।",
+      "findings": []
+    },
+    {
+      "ref": "19:30",
+      "source_row_sha256": "5e10c238c638dc996d4c906c36a932df13d4068e51b77bfb434e3a564ace5ea3",
+      "effective_row_sha256": "f134596ce43b36c2eddef1a6ddbd3ccf51a9dd31f0ea2ad3cc370fcfecdc2aad",
+      "arabic_words": 8,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "बच्चे का बोलना, अल्लाह का बंदा, किताब और नबी बनना सही; अपनी-अपनी मुझे occurrences अलग। कहा का छोटा कार्ड main referent हटाता नहीं।",
+      "findings": []
+    },
+    {
+      "ref": "19:31",
+      "source_row_sha256": "a33a8fefa7a06bcbef155fcb8de6f8bba82ddc36e8fc94ee73a32eba1d1a761c",
+      "effective_row_sha256": "9c703ccf57adb475c7de89666e8c60000c31d1e5d96dd629a79ca8566e6fc90e",
+      "arabic_words": 11,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "जहाँ कहीं भी में ऐन/मा तथा जब तक का अलग मा सही; नमाज़/ज़कात का एक साझा का संकीर्ण है; जीवन-भर हुक्म का अर्थ सही।",
+      "findings": []
+    },
+    {
+      "ref": "19:32",
+      "source_row_sha256": "a7f22237243c2a0c13e02e736b1e3a672636607872c8a2f3e88219be16547077",
+      "effective_row_sha256": "ea9fee1f6529d9b2494fc7a6e073b5cd3a31d2b0cecacc8d866942e25fd3a593",
+      "arabic_words": 6,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "पहली बनाया है क्रिया पिछले19:31:1 पर ठीक लौटती है; दूसरी नकारात्मक बनाया की स्थानीय क्रिया अलग; माँ के साथ भलाई और घमंड अलग।",
+      "findings": []
+    },
+    {
+      "ref": "19:33",
+      "source_row_sha256": "ac8b222111e8ab0159337f8573921739174cba4cc7f2ba9db512716fc89ddd15",
+      "effective_row_sha256": "0896fa1a6570c9844aa5fdcfa260847407be52efe27172e9d8afc93fd3244f87",
+      "arabic_words": 9,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "मुझ पर तथा मैं, यह्या के उस पर/वह से अलग; दूसरे मैं का अमूतु/उबअसु साझा सही; पहला जन्म वाला मैं अलग।",
+      "findings": []
+    },
+    {
+      "ref": "19:34",
+      "source_row_sha256": "89d19a92bf4db74fdc44f661d19a6d3e80b8e3ed8b502b9ff29c0888468d275f",
+      "effective_row_sha256": "124324339593b61149115609a33500db3699aeed27368f43927c2f591b645339",
+      "arabic_words": 9,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "ईसा की पहचान और सच्चे बयान पर शक सही। फीहि का प्रत्यय जिस के साथ लौटता है; केवल के बारे में चयन अधूरा, केवल जिस को दोनों से जोड़ना है।",
+      "findings": [
+        "KM09"
+      ]
+    },
+    {
+      "ref": "19:35",
+      "source_row_sha256": "bcb379952b4b0074302527f6d97e9fb5d120c82cc885aea2cb1122f6a18b0e8c",
+      "effective_row_sha256": "0476fa31eef56c1a56f0bd58fa5b2c1c6779fbc9b75a20235c83d58164a721bc",
+      "arabic_words": 16,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "औलाद बनाने का नकार और मिन का पूर्ण नकारात्मक बल सही; कुन/फयकून अलग। फैसला करने वाले वह और हो जाने वाली चीज़ के वह अलग संदर्भ हैं, उन्हें साझा नहीं करना।",
+      "findings": []
+    },
+    {
+      "ref": "19:36",
+      "source_row_sha256": "41136586ff1caaf9bf3d450bea4824c04bf5dfe9aaa0fe7874d8f96f280067c0",
+      "effective_row_sha256": "9ba1230e40296661a21bde625c15a126d30e01de5c74ba9b2bb3983feda986ed",
+      "arabic_words": 8,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "ईसा की शिक्षा में मेरा रब और तुम्हारा रब तथा उसी की इबादत सही; वक्ता की पहचान clause note में है।",
+      "findings": []
+    },
+    {
+      "ref": "19:37",
+      "source_row_sha256": "827d32d6f7f81ab2af327a6d7f498e6151f649baac5ab1d834a9b75084748949",
+      "effective_row_sha256": "e60832c22aaa9aca8adfaaff3a12c18511c856912dca44517f1ebfb35ba53c3d",
+      "arabic_words": 11,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "गुटों के आपसी मतभेद और बड़े दिन की पेशी पर तबाही सही; मिन से जब वाला Hindi recast note में स्पष्ट, इसे नया तथ्यात्मक दोष नहीं माना।",
+      "findings": []
+    },
+    {
+      "ref": "19:38",
+      "source_row_sha256": "6d01d81e3324e97f60c8006aacc41f010a383822ed6be1aad4ab342065516910",
+      "effective_row_sha256": "6f2ad8d19a33a1c3b02539ce9016f851f25b6d2e4ac5648ffd083e46e6d61416",
+      "arabic_words": 11,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "दोनों सुनने/देखने की क्रियाएँ विस्मय की रचना हैं; कितना साफ़ केवल सुनेंगे को देने से दूसरी की पुष्टि नहीं चुनती। केवल इतना अंश अब्सिर से साझा हो, वे बिहिम पर रहे।",
+      "findings": [
+        "KM10"
+      ]
+    },
+    {
+      "ref": "19:39",
+      "source_row_sha256": "d9ce6350eb6ae28a6f5e1c09a6d50d97f60988d862986cd20e899cc450d9ef22",
+      "effective_row_sha256": "1b1cc6168179d953a18cc21246ef684b0cf46dd74de3e4e25cff7669f1ea6cb5",
+      "arabic_words": 12,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "आने वाली पश्चाताप की चेतावनी और अभी की लापरवाही स्पष्ट; दूसरा वे केवल वहुम/युमिनून में साझा, पहला हाल अलग।",
+      "findings": []
+    },
+    {
+      "ref": "19:40",
+      "source_row_sha256": "837c927236f9216793b6b725b12239607821633257b176797f4914fa4c2fc6d5",
+      "effective_row_sha256": "53ce46b9356ba2b16c425c60a39e91f504219d09265691104ccad75cc313f47e",
+      "arabic_words": 8,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "इन्ना/नह्नु/नरिसु का केवल हम साझा; ही नह्नु का जोर, यकीनन इन्ना का; लौटाए जाएँगे निष्क्रिय रूप सही।",
+      "findings": []
+    },
+    {
+      "ref": "19:41",
+      "source_row_sha256": "3555e665438cf55b273872fd68be7a71a8201d9efdda0be9c889506a677c2c38",
+      "effective_row_sha256": "6faa2d1d579c3e76350312b2cfac2f411d06c3c7a7eefa6bd49fec1809f74dff",
+      "arabic_words": 8,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "इब्राहीम की सच्चाई और नबूवत सही; सिद्धीक़ की तीव्रता बहुत सच्चा में सुरक्षित।",
+      "findings": []
+    },
+    {
+      "ref": "19:42",
+      "source_row_sha256": "c84e27959aa8d607979d3e2cb17af1ee120ba8cde6f971285b7c0d7a31c9b65d",
+      "effective_row_sha256": "b7511cabc6a316c2b470aebf8583fc2a2da310fc1b4eb8707c887b2724cbb4ef",
+      "arabic_words": 15,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "पिता की पूजा के विषय के तीन अभाव सुनना/देखना/काम आना अलग; नकारों का क्रम सही और अन्क का आपके संबंध सुरक्षित।",
+      "findings": []
+    },
+    {
+      "ref": "19:43",
+      "source_row_sha256": "7c4ac817dd8fa8fa9cd772d778689c3f9597ba3e1efb638a6c0cf4d25da63abf",
+      "effective_row_sha256": "51746f06c58735625c493514d6bf6b18229e4e3827bbc8c13d597e46f3018e07",
+      "arabic_words": 13,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "इन्नी/जाअनी का मुझे साझा, क़द का चुका अलग; पिता को न मिला ज्ञान और सीधा रास्ता दिखाने की अपील सही।",
+      "findings": []
+    },
+    {
+      "ref": "19:44",
+      "source_row_sha256": "2172b9c98c043e3c7b425dc8de5f72e41345818fb7a0dab7c20e31755a978127",
+      "effective_row_sha256": "addf653704c2d9947f3ae1504f1f3c76d4d949624c99811e78a47b2ca205ce41",
+      "arabic_words": 9,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "शैतान की इबादत का निषेध और रहमान की नाफरमानी का कथन अलग सही।",
+      "findings": []
+    },
+    {
+      "ref": "19:45",
+      "source_row_sha256": "bdba28fa87176634085cb87c02b8673bd696aba54f9e3cd74bc4cd8923e58a5c",
+      "effective_row_sha256": "3053fb6d227d513ce19aea481c890c4dfc10023ef729b36598afe10e0063763b",
+      "arabic_words": 11,
+      "runtime_clauses": 1,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "इन्नी/अख़ाफ़ु का मुझे साझा; पिता को सजा पकड़े और शैतान का साथी होने की चिंता सही; पहले आपको और बाद के आप अलग।",
+      "findings": []
+    },
+    {
+      "ref": "19:46",
+      "source_row_sha256": "ab151fbc4adef0d14c3aa6829f48b58d3e2f5422b76c9f87ba313d1d4bd63a8e",
+      "effective_row_sha256": "9beaa9a8cf5ed115acdf5582323356c94724370c5bbd3924942f1ddc60662a94",
+      "arabic_words": 12,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "पिता की धमकी, न रुकने की शर्त और लंबे समय दूर होने का हुक्म सही; रज्म का पत्थरों से मारना प्रसंग-सम्मत; वक्ता इब्राहीम नहीं।",
+      "findings": []
+    },
+    {
+      "ref": "19:47",
+      "source_row_sha256": "38138f11e9f65b0bad5ad68571687935b6d61486137dd03eec14fd04f67ef8e9",
+      "effective_row_sha256": "91c3c610e58b5008f6d1e2be36c21d5c62fcebe8227facdc82b7233fd1e4fd9f",
+      "arabic_words": 10,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "सलाम और पिता के लिए क्षमा माँगने की बात सही; हफिय्यन का खास मेहरबान अर्थ उचित; मैं/आप/रब संदर्भ अलग।",
+      "findings": []
+    },
+    {
+      "ref": "19:48",
+      "source_row_sha256": "f4dae12f704a8c13633f71388f71968193a830e865a607dbbbd74d9818841e2e",
+      "effective_row_sha256": "8435f8f77f613a2bdb9ff2030ca34f848a864ab7322c502b4e2aa89aad935fdd",
+      "arabic_words": 14,
+      "runtime_clauses": 3,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "लोगों व उनके पूज्यों से अलग होना, अपने रब को पुकारना और निराश न होने की आशा सही; खाली हाथ का मुहावरा शब्दशः हाथ नहीं सिखाता।",
+      "findings": []
+    },
+    {
+      "ref": "19:49",
+      "source_row_sha256": "f5249237adaf706ee81ed618cdcb910fbc54332ccf3bc9a0bada71d775ffeec7",
+      "effective_row_sha256": "d96029de577ffee8946a815aaef065044c80a9ae7146330aa342cb2a9a4ee4d1",
+      "arabic_words": 14,
+      "runtime_clauses": 2,
+      "checked": [
+        "complete Arabic verse",
+        "full easy Hindi paragraph",
+        "teacher summary",
+        "every effective base/context/note card",
+        "every primary and shared Hindi owner",
+        "source clause notes and continuation links"
+      ],
+      "reading_note_hi": "अलग होने के बाद इसहाक़/याक़ूब का उपहार सही; याक़ूब को पोता कहने का नोट सही वंश-संबंध रखता है; हर एक को नबी बनाना अलग क्रिया।",
+      "findings": []
+    }
+  ]
+}

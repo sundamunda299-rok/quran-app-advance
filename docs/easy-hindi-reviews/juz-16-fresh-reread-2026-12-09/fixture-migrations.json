@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "baselineCommit": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+  "appliesAfter": "juz-18-fresh-reread-2026-12-09/native-fixture-transitions.json",
+  "files": {
+    "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/literal-cases.json": {
+      "sha256": "554d3a7f7e9074826fe6f1c6348b1cef5321196615994fa5c4a09f79fb6a4272",
+      "caseCount": 424
+    },
+    "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/reverse-cases.json": {
+      "sha256": "e0661692c5946b51c9937fb4fadd900e4aac6d763dd2684439bb936ffb44b23d",
+      "caseCount": 450
+    },
+    "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/note-cases.json": {
+      "sha256": "fbbddaae24b12d5a9e62a52ccd6a1ac9dd3cd4b101265790d89517d4b2fe74b5",
+      "caseCount": 351
+    }
+  },
+  "transitions": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/literal-cases.json",
+      "index": 112,
+      "before": {
+        "ref": "18:78",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "जिन बातों पर",
+            "text": "पर"
+          }
+        ]
+      },
+      "after": {
+        "ref": "18:78",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "जिन बातों पर",
+            "text": "जिन"
+          },
+          {
+            "anchor": "जिन बातों पर",
+            "text": "पर"
+          }
+        ]
+      },
+      "reason": "عَلَيْهِ contains the preposition and an attached resumptive pronoun. The Hindi जिन is shared narrowly with مَا; बातों and उनकी stay with their own source."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/literal-cases.json",
+      "index": 122,
+      "before": {
+        "ref": "18:107",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "उनके लिए फ़िरदौस",
+            "text": "उनके लिए"
+          }
+        ]
+      },
+      "after": {
+        "ref": "18:107",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "उनके स्वागत के लिए",
+            "text": "उनके"
+          }
+        ]
+      },
+      "reason": "Fluent Hindi now reads उनके स्वागत के लिए फ़िरदौस के बाग़ होंगे. لَهُمْ contributes उनके and نُزُلًا contributes स्वागत के लिए; the recipient and hospitality meanings remain distinct."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/literal-cases.json",
+      "index": 150,
+      "before": {
+        "ref": "19:34",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "जिसके बारे में",
+            "text": "के बारे में"
+          }
+        ]
+      },
+      "after": {
+        "ref": "19:34",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "जिसके बारे में",
+            "text": "जिसके बारे में"
+          }
+        ]
+      },
+      "reason": "فِيهِ includes the attached pronoun referring to the preceding relative. The shared Hindi जिस and the prepositional के बारे में together express its full meaning."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/literal-cases.json",
+      "index": 213,
+      "before": {
+        "ref": "19:38",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "और देखेंगे!",
+            "text": "और देखेंगे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "19:38",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "कितना साफ़",
+            "text": "कितना साफ़"
+          },
+          {
+            "anchor": "और देखेंगे",
+            "text": "और देखेंगे"
+          }
+        ]
+      },
+      "reason": "Both أَسْمِعْ and أَبْصِرْ form an expression of wonder. The single Hindi कितना साफ़ is shared between hearing and seeing; सुनेंगे stays exclusive to hearing."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/literal-cases.json",
+      "index": 332,
+      "before": {
+        "ref": "20:97",
+        "word": 21,
+        "pieces": [
+          {
+            "anchor": "जिसकी पूजा में",
+            "text": "की"
+          },
+          {
+            "anchor": "जिसकी पूजा में",
+            "text": "में"
+          }
+        ]
+      },
+      "after": {
+        "ref": "20:97",
+        "word": 21,
+        "pieces": [
+          {
+            "anchor": "जिसकी पूजा में",
+            "text": "जिसकी"
+          },
+          {
+            "anchor": "जिसकी पूजा में",
+            "text": "में"
+          }
+        ]
+      },
+      "reason": "عَلَيْهِ includes a pronoun that resumes الَّذِي. Share only जिस, retain की and में with the relation, and keep पूजा and लगे with عَاكِفًا."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/reverse-cases.json",
+      "index": 104,
+      "before": {
+        "ref": "18:107",
+        "word": 7,
+        "anchor": "उनके लिए फ़िरदौस",
+        "text": "उनके"
+      },
+      "after": {
+        "ref": "18:107",
+        "word": 7,
+        "anchor": "उनके स्वागत के लिए",
+        "text": "उनके"
+      },
+      "reason": "Fluent Hindi now reads उनके स्वागत के लिए फ़िरदौस के बाग़ होंगे. لَهُمْ contributes उनके and نُزُلًا contributes स्वागत के लिए; the recipient and hospitality meanings remain distinct."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/reverse-cases.json",
+      "index": 105,
+      "before": {
+        "ref": "18:107",
+        "word": 7,
+        "anchor": "उनके लिए फ़िरदौस",
+        "text": "लिए"
+      },
+      "after": {
+        "ref": "18:107",
+        "word": 10,
+        "anchor": "उनके स्वागत के लिए",
+        "text": "लिए"
+      },
+      "reason": "The same Hindi लिए is still tested after the fluent sentence recast. It now belongs to स्वागत के लिए (نُزُلًا, word 10), whereas word 7 لَهُمْ contributes only उनके. The exact previous Hindi fragment and ayah are retained."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/note-cases.json",
+      "index": 9,
+      "before": {
+        "ref": "18:82",
+        "word": 34,
+        "base": "उस पर",
+        "context": "पर",
+        "noteContains": "पर के साथ उसका सर्वनाम"
+      },
+      "after": {
+        "ref": "18:82",
+        "word": 34,
+        "base": "उस पर",
+        "context": "जिन … पर",
+        "noteContains": "सर्वनाम साथ हैं"
+      },
+      "reason": "عَلَيْهِ resumes the matters already named by مَا. Select both जिन and पर while keeping the larger noun phrase with मَا."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/note-cases.json",
+      "index": 46,
+      "before": {
+        "ref": "18:107",
+        "word": 10,
+        "base": "आतिथ्य / ठहरने की जगह",
+        "context": "स्वागत के लिए",
+        "noteContains": "उनके लिए का अलग शब्द"
+      },
+      "after": {
+        "ref": "18:107",
+        "word": 10,
+        "base": "मेहमानदारी / ठहरने की जगह",
+        "context": "स्वागत के लिए",
+        "noteContains": "स्वागत और ठहरने के ठिकाने"
+      },
+      "reason": "Replace the heavy base word आतिथ्य with the everyday मेहमानदारी. In the fluent recast, नُزُلًا contributes स्वागत के लिए, and उनके remains with لَهُمْ."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/note-cases.json",
+      "index": 56,
+      "before": {
+        "ref": "18:78",
+        "word": 11,
+        "base": "उस पर",
+        "context": "पर",
+        "noteContains": "उसका सर्वनाम जुड़ा है"
+      },
+      "after": {
+        "ref": "18:78",
+        "word": 11,
+        "base": "उस पर",
+        "context": "जिन … पर",
+        "noteContains": "बातों और उनकी"
+      },
+      "reason": "عَلَيْهِ contains the preposition and an attached resumptive pronoun. The Hindi जिन is shared narrowly with مَا; बातों and उनकी stay with their own source."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/note-cases.json",
+      "index": 102,
+      "before": {
+        "ref": "19:34",
+        "word": 8,
+        "base": "उसके बारे में",
+        "context": "के बारे में",
+        "noteContains": "जिस का अलग अरबी शब्द"
+      },
+      "after": {
+        "ref": "19:34",
+        "word": 8,
+        "base": "उसके बारे में",
+        "context": "जिस … के बारे में",
+        "noteContains": "अल्लज़ी और इस शब्द से साझा"
+      },
+      "reason": "فِيهِ includes the attached pronoun referring to the preceding relative. The shared Hindi जिस and the prepositional के बारे में together express its full meaning."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/note-cases.json",
+      "index": 155,
+      "before": {
+        "ref": "19:38",
+        "word": 3,
+        "base": "और क्या ख़ूब देखेंगे",
+        "context": "और देखेंगे",
+        "noteContains": "वही आश्चर्य-रचना"
+      },
+      "after": {
+        "ref": "19:38",
+        "word": 3,
+        "base": "और क्या ख़ूब देखेंगे",
+        "context": "कितना साफ़ … और देखेंगे",
+        "noteContains": "दोनों यहाँ हैरत जताते हैं"
+      },
+      "reason": "Both أَسْمِعْ and أَبْصِرْ form an expression of wonder. The single Hindi कितना साफ़ is shared between hearing and seeing; सुनेंगे stays exclusive to hearing."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/note-cases.json",
+      "index": 200,
+      "before": {
+        "ref": "20:10",
+        "word": 10,
+        "base": "शायद मैं",
+        "context": "शायद मैं",
+        "noteContains": "पहले व्यक्ति"
+      },
+      "after": {
+        "ref": "20:10",
+        "word": 10,
+        "base": "शायद मैं",
+        "context": "शायद मैं",
+        "noteContains": "लाने और पाने वाली दोनों क्रियाओं"
+      },
+      "reason": "لَعَلِّي explicitly includes मैं. Its shared Hindi subject is also the first-person subject of bringing and finding; शायद remains specific to the expectation particle."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/note-cases.json",
+      "index": 227,
+      "before": {
+        "ref": "20:63",
+        "word": 12,
+        "base": "तुम्हारे तौर-तरीक़े",
+        "context": "तुम्हारे माने जाने वाले तौर-तरीक़े",
+        "noteContains": "उनका दावा"
+      },
+      "after": {
+        "ref": "20:63",
+        "word": 12,
+        "base": "तुम्हारे तौर-तरीक़े",
+        "context": "तुम्हारे … तौर-तरीक़े",
+        "noteContains": "अगले विशेषण का भाव"
+      },
+      "reason": "بِطَرِيقَتِكُمُ names your ways. The evaluative माने जाने वाले belongs to the following الْمُثْلَى, so the noun card selects only तुम्हारे and तौर-तरीक़े."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/note-cases.json",
+      "index": 253,
+      "before": {
+        "ref": "20:97",
+        "word": 21,
+        "base": "उस पर",
+        "context": "की … में",
+        "noteContains": "जिस अलग अल्लज़ी"
+      },
+      "after": {
+        "ref": "20:97",
+        "word": 21,
+        "base": "उस पर",
+        "context": "जिस … की … में",
+        "noteContains": "जिस साझा है"
+      },
+      "reason": "عَلَيْهِ includes a pronoun that resumes الَّذِي. Share only जिस, retain की and में with the relation, and keep पूजा and लगे with عَاكِفًا."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/note-cases.json",
+      "index": 281,
+      "before": {
+        "ref": "20:35",
+        "word": 2,
+        "base": "तू रहा है",
+        "context": "रहा है",
+        "noteContains": "केवल बीते समय तक सीमित नहीं"
+      },
+      "after": {
+        "ref": "20:35",
+        "word": 2,
+        "base": "तू रहा है",
+        "context": "तू … रहा है",
+        "noteContains": "केवल बीते समय का नहीं"
+      },
+      "reason": "كُنْتَ explicitly encodes the addressed तू. Share that pronoun with إِنَّكَ while keeping the emphatic यक़ीनन exclusive to إِنَّكَ; रहा है conveys continued seeing."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/note-cases.json",
+      "index": 291,
+      "before": {
+        "ref": "20:63",
+        "word": 7,
+        "base": "वे दोनों तुम्हें निकाल दें",
+        "context": "तुम्हें निकाल दें",
+        "noteContains": "दोनों रूप इसी क्रिया"
+      },
+      "after": {
+        "ref": "20:63",
+        "word": 7,
+        "base": "वे दोनों तुम्हें निकाल दें",
+        "context": "ये … तुम्हें … निकाल दें",
+        "noteContains": "केवल ये दोनों क्रियाओं"
+      },
+      "reason": "يُخْرِجَاكُمْ explicitly carries the two agents and the addressed object. Share only ये from the preceding dual subject, retain तुम्हें with expulsion, and preserve निकाल दें."
+    }
+  ]
+}
