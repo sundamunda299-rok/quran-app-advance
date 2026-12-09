@@ -24,11 +24,12 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '42623728faa491c0e9920d131172e8d2de71662b'
-BASELINE_TREE = '2d217d901c789a0ff831f1dd518fc66f22fbc559'
-BASELINE_FILE_COUNT = 3707
-EDITION = '1.3.92'
-PREVIOUS = 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09'
+BASELINE = '1f8e215ace453f1726da3cd7a26d82cb77c87a81'
+BASELINE_TREE = 'a3e8b11ae27e7fbc0c8c1612bc3573560e73e93d'
+BASELINE_FILE_COUNT = 3730
+EDITION = '1.3.93'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09'
+PARA_EIGHT = 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09'
 ACCEPTED_REVIEW = PREVIOUS
 PARA_FOURTEEN = 'docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
@@ -46,7 +47,7 @@ ASSET_MANIFEST = 'app/src/main/assets/easy-hindi/manifest.json'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
-CONTRACT_SHA256 = '6107743be431fe1988189d99be081578410037e3d49004c2943471f7d08cb0fa'
+CONTRACT_SHA256 = 'f7de1f24cefa88a590f280ab6c3e368ee2076eb45bcf8fbfc2b767a351dff226'
 SURAHS = (5, 6)
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in SURAHS}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi')
@@ -59,7 +60,7 @@ NATIVE_ADDITIONS = {
     'juzSevenFreshRereadWordCardsAtBothWidths',
     'juzSevenFreshRereadClausesKeepCompleteSentences',
 }
-NATIVE_ACCEPTED_COUNT = 309
+NATIVE_ACCEPTED_COUNT = 313
 NATIVE_HELPER_SUCCESSORS = {
     'verifyLiteralPhrases', 'verifyExplicitReverseTouches', 'verifyHindiTouches',
     'verifyReviewedReverseTargets', 'verifyReviewedWordMeanings', 'reviewedCases', 'verifyTraversal',
@@ -67,7 +68,8 @@ NATIVE_HELPER_SUCCESSORS = {
 NATIVE_NEW_HELPERS = {'paraSevenReviewedInlineOracle', 'applyParaSevenFreshFixtureTransitions'}
 META_FIELD = 'paraSevenFreshReview'
 STATUS = 'JUZ_07_FRESH_COMPLETE_ARABIC_HINDI_REREADING_WITH_PRECISE_SHARED_WORDS_AND_COMPLETE_CARD_PARITY_COMPLETED'
-DIRECT_TESTS = ('verify_taps.py', 'test_review.py', 'test_integration.py')
+DIRECT_TESTS = ('test_integration.py',)
+RETAINED_LIVE_TESTS = ('verify_content.py', 'test_content.py')
 CURRENT_TESTS = ('verify.py', 'test_review.py', 'verify_preservation.py', 'test_preservation.py',
                  'test_integration.py')
 
@@ -235,7 +237,7 @@ def verify_metadata(helper, root=ROOT):
 
 
 def expected_workflow():
-    """Add the Para 7 outer gate to exact accepted Para 8 main."""
+    """Preserve exact accepted Para 5 preparation, live checks and replay arguments."""
     text = original(WORKFLOW).decode()
     budget = '  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 60\n'
     require(text.count(budget) == 1, 'Accepted 60-minute verify-job budget differs')
@@ -248,7 +250,7 @@ def expected_workflow():
           accepted={BASELINE}
           git fetch --no-tags --depth=1 origin "$accepted"
           test "$(git rev-parse "$accepted^{{tree}}")" = {BASELINE_TREE}
-          snapshot="$RUNNER_TEMP/accepted-para7-main8-baseline"
+          snapshot="$RUNNER_TEMP/accepted-para7-main5-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
 '''
@@ -258,18 +260,26 @@ def expected_workflow():
         require(text.count(anchor) == 1, 'Accepted offline job differs: ' + name)
         text = text.replace(anchor, preparation + anchor, 1)
     old_gate = f'python3 {PREVIOUS}/integration.py'
-    require(text.count(old_gate) == 31, 'Accepted Para 8 gate routes differ')
-    text = text.replace(old_gate, f'python3 {DIRECTORY}/integration.py')
-    # All Para 8 private options and every earlier option pass through untouched.
-    # Its original full-scope verifier/tests run in exact accepted426; current
-    # Para 8 rows are also compiled and checked by verify_live_para8 below.
+    lines = text.splitlines(keepends=True)
+    preparation_lines = [line for line in lines if old_gate in line and ' --para5-prepare-snapshot ' in line]
+    gate_lines = [line for line in lines if old_gate in line and ' --para5-prepare-snapshot ' not in line]
+    expected_prepare = f'          {old_gate} --para5-prepare-snapshot "$RUNNER_TEMP/accepted-para5-baseline"\n'
+    require(preparation_lines == [expected_prepare, expected_prepare] and len(gate_lines) == 34,
+            'Accepted Para 5 preparation or gate routes differ')
+    # The independent426 archive must be prepared by its unchanged helper before
+    # our accepted1f8 snapshot exists. Only verification/replay prefixes change.
+    text = ''.join(line.replace(old_gate, f'python3 {DIRECTORY}/integration.py', 1)
+                   if line in gate_lines else line for line in lines)
     for name in DIRECT_TESTS:
         old_test = f'          python3 {PREVIOUS}/{name}\n'
-        require(text.count(old_test) == 1, 'Accepted Para 8 direct route differs: ' + name)
+        require(text.count(old_test) == 1, 'Accepted Para 5 direct route differs: ' + name)
         text = text.replace(old_test,
-                            f'          python3 {DIRECTORY}/integration.py --para8-test {name}\n', 1)
-    anchor = f'          python3 {DIRECTORY}/integration.py --para8-test test_integration.py\n'
-    require(text.count(anchor) == 1, 'Accepted Para 8 control replay route differs')
+                            f'          python3 {DIRECTORY}/integration.py --para5-test {name}\n', 1)
+    for name in RETAINED_LIVE_TESTS:
+        require(text.count(f'          python3 {PREVIOUS}/{name}\n') == 1,
+                'Accepted live Para 5 semantic route differs: ' + name)
+    anchor = f'          python3 {DIRECTORY}/integration.py --para5-test test_integration.py\n'
+    require(text.count(anchor) == 1, 'Accepted Para 5 control replay route differs')
     text = text.replace(anchor, anchor + ''.join(f'          python3 {DIRECTORY}/{name}\n'
                                                for name in CURRENT_TESTS), 1)
     return text.encode()
@@ -423,12 +433,13 @@ def verify_live_para8(root=ROOT):
     """Recheck all current Para 8 rows with its unchanged compiler and fixtures.
 
     The original complete verifier and its negative controls execute on exact
-    accepted426 because their outside-Para8 scope pins exclude this Para7 delta.
+    accepted426 through the unchanged Para5 replay; their original outside-
+    Para8 pins exclude the current Para7 and Para5 deltas.
     Current repository preservation is enforced by verify_files/verify_scope;
     this function retains live row/card/selection/continuation semantics.
     """
     root = Path(root).resolve()
-    accepted = module('para7_live_para8_semantics', root / PREVIOUS / 'verify_taps.py')
+    accepted = module('para7_live_para8_semantics', root / PARA_EIGHT / 'verify_taps.py')
     accepted.read = lambda path: read_json(safe_bytes(root, Path(path).relative_to(root).as_posix()))
     canonical = accepted.canonical_words(root)
     rows, cards = {}, {}
@@ -498,13 +509,13 @@ def verify_live_para8(root=ROOT):
                             'linkedSegments': 3099, 'sharedSegments': 82, 'localHindiTargets': 5677,
                             'continuedHindiTargets': 9, 'neutralHindiTargets': 0, 'phraseGroups': 2},
             'Retained Para8 semantic totals differ')
-    fixtures = accepted.fixtures(rows, cards, root / PREVIOUS)
+    fixtures = accepted.fixtures(rows, cards, root / PARA_EIGHT)
     require(fixtures == {'literal-cases.json': 43, 'reverse-cases.json': 65,
                          'base-cases.json': 32, 'clause-cases.json': 21, 'continuation-cases.json': 9},
             'Retained Para8 fixture coverage differs')
     return {'status': 'PASS', 'totals': dict(totals), 'fixtureCounts': fixtures,
             'localHindiTargetsIncludingOpening': totals['localHindiTargets'] + 12,
-            'preservationAuthority': 'Exact accepted426 file/scope guard plus unchanged full verifier replay'}
+            'preservationAuthority': 'Exact accepted1f8 file/scope guard plus unchanged full verifier replay'}
 
 
 def verify(root=ROOT):
@@ -550,18 +561,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--para7-current-only', action='store_true')
     parser.add_argument('--para7-baseline-snapshot', type=Path,
-                        default=Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para7-main8-baseline')
-    parser.add_argument('--para8-test', choices=DIRECT_TESTS)
+                        default=Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para7-main5-baseline')
+    parser.add_argument('--para5-test', choices=DIRECT_TESTS)
     args, forwarded = parser.parse_known_args()
-    require(not args.para7_current_only or not (forwarded or args.para8_test),
+    require(not args.para7_current_only or not (forwarded or args.para5_test),
             'Current-only cannot skip a requested replay')
-    require(not args.para8_test or not forwarded, 'Accepted test cannot replace a historical replay')
+    require(not args.para5_test or not forwarded, 'Accepted test cannot replace a historical replay')
     result = verify()
     if not args.para7_current_only:
         snapshot = args.para7_baseline_snapshot.resolve()
         authenticate_snapshot(snapshot)
         command = [sys.executable, '-B', str(snapshot / PREVIOUS /
-                                            (args.para8_test or 'integration.py')), *forwarded]
+                                            (args.para5_test or 'integration.py')), *forwarded]
         environment = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}
         for name in ('PYTHONPATH', 'PYTHONHOME', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE'):
             environment.pop(name, None)

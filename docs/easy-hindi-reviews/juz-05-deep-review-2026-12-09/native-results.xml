@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="66.635" tests="27" errors="0" skipped="0" failures="0">
+  <testcase name="paraFiveWordReviewSuppliedHindiStaysNeutralAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="9.506">
+    <system-out>Independent Para 5 supplied Hindi: 37 cases, 24 exact span checks, 8 fresh visible token/punctuation tap/hold checks at both widths and layouts
+Para 5 neutral words and punctuation: 8 tap/hold checks at both widths and layouts, 2 ayah/width combinations
+</system-out>
+  </testcase>
+  <testcase name="juzFiveAdjacentHindiPartsAndHoldKeepExactTargets" classname="com.aaris.quran.ReaderHitTest" time="0.104" />
+  <testcase name="juzFiveRoutingKeepsNeighboringRangesUnchanged" classname="com.aaris.quran.ReaderHitTest" time="0.223" />
+  <testcase name="paraFiveWordReviewLiteralSelectionsStayExactAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="3.612">
+    <system-out>Independent literal phrase oracles at 360 px checked: 204
+Independent literal phrase oracles at 510 px checked: 204
+</system-out>
+  </testcase>
+  <testcase name="paraFiveFinalLiteralSelectionsStayExactAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.31">
+    <system-out>Independent literal phrase oracles at 360 px checked: 105
+Independent literal phrase oracles at 510 px checked: 105
+</system-out>
+  </testcase>
+  <testcase name="paraFiveConditionalParticleKeepsIndependentReverseOwnerAndSharedVerb" classname="com.aaris.quran.ReaderHitTest" time="0.233">
+    <system-out>Independent literal phrase oracles at 360 px checked: 3
+Independent literal phrase oracles at 510 px checked: 3
+</system-out>
+  </testcase>
+  <testcase name="paraFiveFinalIndependentReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.447">
+    <system-out>Independent Juz5–5 reverse fixtures at 360 px: 82 cases, 600 fresh tap/hold checks in both layouts
+Independent Juz5–5 reverse fixtures at 510 px: 82 cases, 600 fresh tap/hold checks in both layouts
+</system-out>
+  </testcase>
+  <testcase name="paraFiveDisplayedContinuationSelectsExactPriorPredicateBothWays" classname="com.aaris.quran.ReaderHitTest" time="1.467">
+    <system-out>Para 5 displayed predicate: 8 Arabic and 16 Hindi gestures
+</system-out>
+  </testcase>
+  <testcase name="continuationPageRoutingPreservesLegacyAdjacentPolicy" classname="com.aaris.quran.ReaderHitTest" time="0.359">
+    <system-out>Preserved production continuation routing checks: 32
+</system-out>
+  </testcase>
+  <testcase name="paraFiveWordReviewContextNotesStayVisibleAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.182">
+    <system-out>Independent visible base/context/note cases at both widths: 99
+</system-out>
+  </testcase>
+  <testcase name="paraFiveAdditiveParticleKeepsItsOwnArabicConjunction" classname="com.aaris.quran.ReaderHitTest" time="0.332">
+    <system-out>Independent literal phrase oracles at 360 px checked: 2
+Independent literal phrase oracles at 510 px checked: 2
+</system-out>
+  </testcase>
+  <testcase name="paraFiveHijrahWordingKeepsItsOwnArabicVerbs" classname="com.aaris.quran.ReaderHitTest" time="0.215">
+    <system-out>Independent literal phrase oracles at 360 px checked: 3
+Independent literal phrase oracles at 510 px checked: 3
+</system-out>
+  </testcase>
+  <testcase name="juzFiveToTenRereadSuppliedWordsRemainNeutral" classname="com.aaris.quran.ReaderHitTest" time="0.063">
+    <system-out>Independent para 5–10 fixtures: 0 neutral tap/hold cases at both widths/layouts, 8 reviewed wording replacements
+</system-out>
+  </testcase>
+  <testcase name="juzFiveToTenRereadIndependentReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="4.164">
+    <system-out>Independent Juz5–10 reverse fixtures at 360 px: 218 cases, 1328 fresh tap/hold checks in both layouts
+Independent Juz5–10 reverse fixtures at 510 px: 218 cases, 1328 fresh tap/hold checks in both layouts
+</system-out>
+  </testcase>
+  <testcase name="productionTapsForEveryJuzFiveWord" classname="com.aaris.quran.ReaderHitTest" time="32.238">
+    <system-out>Native Android reader at 510 px checked 124 ayahs, 2,579 exact Arabic body touch targets, 0 opening touch targets, 5,447 Hindi touch targets, and 103 group member meanings
+All 5,447 Hindi targets also passed expanded-clause taps at 510 px
+All 2,579 Arabic targets also passed taps from a different selected word at 510 px
+Native Android reader at 360 px checked 124 ayahs, 2,579 exact Arabic body touch targets, 0 opening touch targets, 5,447 Hindi touch targets, and 103 group member meanings
+All 5,447 Hindi targets also passed expanded-clause taps at 360 px
+All 2,579 Arabic targets also passed taps from a different selected word at 360 px
+</system-out>
+  </testcase>
+  <testcase name="paraFiveFinalContextNotesExplainMorphologyAndPronouns" classname="com.aaris.quran.ReaderHitTest" time="0.298">
+    <system-out>Independent visible base/context/note cases at both widths: 29
+</system-out>
+  </testcase>
+  <testcase name="paraFiveContinuationScrollKeepsNewSourceSelection" classname="com.aaris.quran.ReaderHitTest" time="0.187" />
+  <testcase name="paraFiveContinuationWithoutPriorAyahKeepsExactFallback" classname="com.aaris.quran.ReaderHitTest" time="0.155" />
+  <testcase name="paraFiveWordReviewLexicalBasesStayVisibleAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.152">
+    <system-out>Independent visible base cases at both widths: 14
+</system-out>
+  </testcase>
+  <testcase name="juzFiveToTenRereadLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.582">
+    <system-out>Independent literal phrase oracles at 360 px checked: 145
+Independent literal phrase oracles at 510 px checked: 145
+</system-out>
+  </testcase>
+  <testcase name="juzFiveToTenRereadWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.723">
+    <system-out>Independent visible base/context/note cases at both widths: 45
+</system-out>
+  </testcase>
+  <testcase name="paraFiveFreshSharedPronounsSelectOnlyTheirOwnPredicates" classname="com.aaris.quran.ReaderHitTest" time="0.147">
+    <system-out>Independent literal phrase oracles at 360 px checked: 8
+Independent literal phrase oracles at 510 px checked: 8
+</system-out>
+  </testcase>
+  <testcase name="reviewedJuzFiveLiteralTargetsKeepCompleteContext" classname="com.aaris.quran.ReaderHitTest" time="0.646">
+    <system-out>Independent literal phrase oracles at 510 px checked: 113
+</system-out>
+  </testcase>
+  <testcase name="paraFiveInsertedConjunctionsRemainNeutral" classname="com.aaris.quran.ReaderHitTest" time="0.499">
+    <system-out>Para 5 added conjunctions: eight reviewed replacements at both widths and layouts.
+</system-out>
+  </testcase>
+  <testcase name="paraFiveWordReviewIndependentReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="3.051">
+    <system-out>Independent Juz5–5 reverse fixtures at 360 px: 200 cases, 1136 fresh tap/hold checks in both layouts
+Independent Juz5–5 reverse fixtures at 510 px: 200 cases, 1136 fresh tap/hold checks in both layouts
+</system-out>
+  </testcase>
+  <testcase name="paraFiveFinalLexicalBasesStayVisibleAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.703">
+    <system-out>Independent visible base cases at both widths: 100
+</system-out>
+  </testcase>
+  <testcase name="juzFiveReviewedMeaningsStayVisibleOnTheirExactWords" classname="com.aaris.quran.ReaderHitTest" time="0.318">
+    <system-out>Independent Para 5 visible meaning/note examples checked: 71
+</system-out>
+  </testcase>
+</testsuite>

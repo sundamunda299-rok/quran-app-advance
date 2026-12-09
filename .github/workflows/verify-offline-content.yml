@@ -55,6 +55,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-07-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
@@ -143,6 +144,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-07-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
@@ -623,13 +625,22 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para8-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
-      - name: Prepare accepted main before the Para 7 reread
+      - name: Prepare exact accepted main before Para 5
         run: |
           set -euo pipefail
           accepted=42623728faa491c0e9920d131172e8d2de71662b
-          git fetch --no-tags --depth=1 origin "$accepted"
+          reviewed_para5=2ea5f8b9dfca4bc44a9324e7b40d5ee6db825984
+          git fetch --no-tags --depth=1 origin "$accepted" "$reviewed_para5"
           test "$(git rev-parse "$accepted^{tree}")" = 2d217d901c789a0ff831f1dd518fc66f22fbc559
-          snapshot="$RUNNER_TEMP/accepted-para7-main8-baseline"
+          test "$(git rev-parse "$reviewed_para5^{tree}")" = 1aa90e25cac9c5bd92fd58497942ac1a55fda3ce
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para5-prepare-snapshot "$RUNNER_TEMP/accepted-para5-baseline"
+      - name: Prepare accepted main before the Para 7 reread
+        run: |
+          set -euo pipefail
+          accepted=1f8e215ace453f1726da3cd7a26d82cb77c87a81
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = a3e8b11ae27e7fbc0c8c1612bc3573560e73e93d
+          snapshot="$RUNNER_TEMP/accepted-para7-main5-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Rebuild and verify all evidence with networking disabled
@@ -673,9 +684,12 @@ jobs:
           python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py --para8-accepted-script docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/verify.py --json
           python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py --para8-accepted-script docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/test_review.py
           python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py --para8-accepted-script docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/test_integration.py
-          python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py --para8-test verify_taps.py
-          python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py --para8-test test_review.py
-          python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py --para8-test test_integration.py
+          python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py --para5-accepted-script docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/verify_taps.py
+          python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py --para5-accepted-script docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_review.py
+          python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py --para5-accepted-script docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/verify_content.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/test_content.py
+          python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py --para5-test test_integration.py
           python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/verify.py
           python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_review.py
           python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/verify_preservation.py
@@ -1107,13 +1121,22 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para8-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
-      - name: Prepare accepted main before the Para 7 reread
+      - name: Prepare exact accepted main before Para 5
         run: |
           set -euo pipefail
           accepted=42623728faa491c0e9920d131172e8d2de71662b
-          git fetch --no-tags --depth=1 origin "$accepted"
+          reviewed_para5=2ea5f8b9dfca4bc44a9324e7b40d5ee6db825984
+          git fetch --no-tags --depth=1 origin "$accepted" "$reviewed_para5"
           test "$(git rev-parse "$accepted^{tree}")" = 2d217d901c789a0ff831f1dd518fc66f22fbc559
-          snapshot="$RUNNER_TEMP/accepted-para7-main8-baseline"
+          test "$(git rev-parse "$reviewed_para5^{tree}")" = 1aa90e25cac9c5bd92fd58497942ac1a55fda3ce
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para5-prepare-snapshot "$RUNNER_TEMP/accepted-para5-baseline"
+      - name: Prepare accepted main before the Para 7 reread
+        run: |
+          set -euo pipefail
+          accepted=1f8e215ace453f1726da3cd7a26d82cb77c87a81
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = a3e8b11ae27e7fbc0c8c1612bc3573560e73e93d
+          snapshot="$RUNNER_TEMP/accepted-para7-main5-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Replay the exact historical offline workflow

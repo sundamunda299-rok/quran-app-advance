@@ -108,8 +108,10 @@ final class LinkedAyahTranslation extends LinearLayout {
             for (LinkedAyahTranslation source : earlierReaders) connectContinuationFrom(source);
         } else if (!earlierReaders.isEmpty()
                 && (surah >= 67 && surah <= 77 || surah == 30 && ayah == 18
+                || surah == 4 && ayah == 24
                 || surah == 9 && ayah == 118 || surah == 10 && ayah == 105
                 || surah == 6 && ayah == 157)) {
+            // Para 5 carries the predicate from the exact adjacent 4:23 source.
             // Para 11 carries verbs from the exact adjacent 9:117 and 10:104
             // sources; 6:157 carries the negative purpose from 6:156.
             // These reviewed adjacent continuations retain their narrow policy.

@@ -19,7 +19,7 @@ def reason(path):
     if path in review.GENERATED:
         return 'Reproducible Para 7 export/runtime successors; other rows remain exact.'
     return {
-        review.BUILDER: 'Metadata only: edition 1.3.92 and the new Para 7 review record.',
+        review.BUILDER: 'Metadata only: edition 1.3.93 and the new Para 7 review record.',
         review.NATIVE: 'Four new Para 7 methods and explicitly recorded stronger shared helpers.',
         review.NATIVE_RUNNER: 'Capture the one new historical-fixture transition dependency.',
         review.PARALLEL_TESTS: 'Prepare the same one transition dependency in runner controls.',

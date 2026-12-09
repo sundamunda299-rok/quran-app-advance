@@ -1,8 +1,8 @@
 # Para 7: complete Arabic–Hindi rereading and precise selections
 
-**Scope: 5:82–120 and 6:1–110 — 149 ayahs, 2,774 Arabic body words and four opening Bismillah words.** This review’s editorial changes are confined to that range. The canonical Arabic and frozen comparison translations are unchanged. The concurrent Para 8 publication’s production reader changes are retained byte for byte; this Para 7 review adds no production reader change.
+**Scope: 5:82–120 and 6:1–110 — 149 ayahs, 2,774 Arabic body words and four opening Bismillah words.** This review’s editorial changes are confined to that range. The canonical Arabic and frozen comparison translations are unchanged. The concurrent Para 5 and Para 8 publications’ production reader changes are retained byte for byte; this Para 7 review adds no production reader change.
 
-The review began on `0e6b6c88084d6959e15a15cc624acd9dc6bd3a21`. Para 14 and then Para 9 reached main during the review and were combined before publication. After all four hosted jobs passed for published Para 7 head `271dcb2e8c157ed953d8811fc430a3fa0925b5ad`, Para 8 reached main at `42623728faa491c0e9920d131172e8d2de71662b`. The current publication baseline is this accepted Para 8 merge. Edition **1.3.92** retains both reviews and all earlier metadata. Every reviewed Para 7 row remains exactly the published, independently reread row. The incoming changes in Surah 6 begin at 6:111, after this review ends; their separate reading records are preserved.
+The review began on `0e6b6c88084d6959e15a15cc624acd9dc6bd3a21`. Para 14 and then Para 9 reached main during the review and were combined before publication. After all four hosted jobs passed for published Para 7 head `271dcb2e8c157ed953d8811fc430a3fa0925b5ad`, Para 8 reached main at `42623728faa491c0e9920d131172e8d2de71662b`. The Para 7/8 union was published as `0ddc6a11023129f40f0f483bb94d34dea3326910`. While its CI was running, Para 5 reached main at `1f8e215ace453f1726da3cd7a26d82cb77c87a81`. This accepted Para 5 merge is now the publication baseline. Edition **1.3.93** retains Para 5, Para 7, Para 8 and all earlier metadata. Every reviewed Para 7 row remains exactly the published, independently reread row. The incoming Para 8 changes in Surah 6 begin at 6:111, after this review ends; Para 5 changes only Surah 4. Their separate reading records remain intact.
 
 ## Reading and corrections
 
@@ -56,6 +56,7 @@ These segment counts are distinct from the native touch inventory. The native tr
 | Final native compatibility run | Six methods passed, including the retained older Para 7 and Juz 6–7 expectations |
 | Fresh native integration after incoming Para 9 | All ten relevant methods passed again in three batches; all 497 recorded input hashes remained unchanged throughout |
 | Fresh native integration after incoming Para 8 | All ten relevant methods passed again in three fresh JVM batches against the 313-method harness; all 506 recorded inputs and supplemental source/export 005 hashes remained unchanged |
+| Fresh native integration after incoming Para 5 | All ten relevant methods passed again in three fresh JVM batches against the 317-method harness; all 507 recorded inputs and supplemental source/export 005 hashes remained unchanged |
 
 Native execution uses Android API 35 under Robolectric native graphics. The focused execution record contains ten distinct passing methods across the documented correction iterations. After the full traversal passed, the old inline expectations for 6:32 words 2/3 were given exact successors; production code and the reviewed content/owners did not change. The final compatibility run passed against the completed three-case inline contract. The initial compatibility failure remains in the local logs and is not counted as a pass.
 
@@ -63,28 +64,36 @@ After combining the accepted Para 9 merge, all ten relevant methods were execute
 
 After combining the accepted Para 8 merge, the same ten relevant methods ran afresh against its production reader and all 313 discovered test methods. All ten executed exactly once and passed with no failures, errors or skips. Both full traversals again checked 149 ayahs, 2,774 body Arabic words plus four opening words, and 6,054 Hindi targets per width. All 506 native inputs and the supplemental source/export 005 hashes stayed unchanged. The original three JVM batch logs/XML reports and input snapshots are in `tests/main8-native/`; `native-main8-integration-results.json` records the actual 122.220-second execution.
 
-The local environment has a JRE without the compiler's `ct.sym` release data. `tools/check.py` completed its content/source checks but stopped at `--release 17`; attempts to obtain a full JDK from official sources were blocked. The workflow retains the complete command under its full JDK 17 setup. The current full **313-method** native suite and Android build/lint remain required hosted checks; the focused local run does not replace them. Published head `271dcb2` passed the earlier 307-method suite and all hosted build/lint/offline jobs. Those results are retained as earlier-head evidence, and are not substituted for the combined Para 7/8 head’s gates.
+After the later Para 5 merge, all ten relevant Para 7 methods executed afresh and exactly once against the new production reader and 317-method harness. Both complete traversals passed again, with zero failures, errors or skips. All 507 native input hashes and supplemental source/export 005 hashes remained unchanged. `native-main5-integration-results.json` and `tests/main5-native/` retain the actual 109.051-second execution separately from every earlier run.
+
+The local environment has a JRE without the compiler's `ct.sym` release data. `tools/check.py` completed its content/source checks but stopped at `--release 17`; attempts to obtain a full JDK from official sources were blocked. The workflow retains the complete command under its full JDK 17 setup. The current full **317-method** native suite and Android build/lint remain required hosted checks; the focused local run does not replace them. Published head `271dcb2` passed the earlier 307-method suite and all hosted build/lint/offline jobs. Those results are retained as earlier-head evidence, and are not substituted for the combined Para 5/7/8 head’s gates.
 
 ## Preserving other work and old tests
 
-All **408 neighboring row instances** in Surahs 5/6 across source/export/runtime match the incoming accepted Para 8 main. The 19 accepted Para 8 suffix rows in each of the three Surah 6 layers are preserved exactly. Every other accepted repository file is authenticated against that main, except the closed set of explicitly documented successors. The canonical Arabic and frozen comparison translations are byte-identical.
+All **408 neighboring row instances** in Surahs 5/6 across source/export/runtime match the incoming accepted Para 5 main (which includes Para 8). The 19 accepted Para 8 suffix rows in each of the three Surah 6 layers are preserved exactly. Every other accepted repository file is authenticated against that main, except the closed set of explicitly documented successors. The canonical Arabic and frozen comparison translations are byte-identical.
 
 No previous reading receipt is relabeled as a review of these new rows. The direct historical verifier first authenticates and reverses only the 19 incoming Para 8 suffix rows in memory, reproducing the entire published Para 7 file. It then applies the unchanged original Para 7 row inverse, proving its old inputs exactly before executing its existing checks. The original compressed archive, preservation contract, 149 reading records and earlier results remain byte-identical. All old fixtures remain present. Nine JSON expectations and three inline expectations receive complete, hash-bound before/after successors at the same Arabic identities.
 
-All 309 accepted native methods remain present; four new Para 7 methods bring the total to 313. The only changed accepted test body is the strengthened Para 7 traversal, accompanied by seven exact helper successors. Both Para 7 and Para 8 exact fixture-successor loaders remain present. The runner retains the Para 8 transition input and adds the Para 7 transition input. The workflow preserves all incoming Para 8 wrapper argument lists and its existing verification budget. Earlier publications replay in authenticated accepted checkouts, while current Para 7 and Para 8 content receive separate live semantic checks. See [PUBLICATION.md](PUBLICATION.md).
+All 313 accepted native methods remain present; four new Para 7 methods bring the total to 317. The only changed accepted test body is the strengthened Para 7 traversal, accompanied by seven exact helper successors. The accepted Para 5 and Para 8 fixture-successor loaders and this review’s Para 7 loaders remain present. The runner retains the Para 8 transition input and adds the Para 7 transition input. The workflow preserves all incoming Para 5 verification/replay argument lists, its two exact snapshot-preparation calls and the existing verification budget. Its original Para 5 content verifier and controls remain live. Earlier publications replay in authenticated accepted checkouts, while current Para 7 and Para 8 content receive separate live semantic checks. See [PUBLICATION.md](PUBLICATION.md).
 
 ## Records
 
 - [Every-ayah independent root rereading](root-second-reading.json)
 - [Changed ayahs and final hashes](change-summary.json)
 - [Original published data verification](verification.json)
-- [Current data verification after incoming Para 8](post-main8-verification.json)
+- [Data verification after incoming Para 8](post-main8-verification.json)
+- [Current data verification after incoming Para 5](post-main5-verification.json)
+- [Unchanged Para 7 content and reading evidence after Para 5](main5-semantic-preservation.json)
+- [Executed preservation checks after incoming Para 5](post-main5-preservation-results.json)
+- [Fresh build and exact data composition after Para 5](post-main5-global-results.json)
 - [Para 8 suffix composition and original Para 7 evidence](main8-preservation.json)
 - [Executed preservation checks after incoming Para 8](post-main8-preservation-results.json)
 - [All four hosted jobs passed on earlier head 271dcb2](ci-head271-before-main8.json)
+- [Actual CI status of head 0ddc6a1 when Para 5 integration began](ci-head0dd-at-main5-integration.json)
 - [Actual initial focused native executions](native-results.json)
 - [Fresh native run after the Para 9 merge](native-main9-integration-results.json)
 - [Fresh native run after the Para 8 merge](native-main8-integration-results.json)
+- [Fresh native run after the Para 5 merge](native-main5-integration-results.json)
 - [Full Hindi generation and validation after Para 8](post-main8-global-results.json)
 - [Incoming Para 9 preservation proof](main9-incoming-preservation.json)
 - [Local command results and JRE limitation](offline-results.json)
@@ -107,3 +116,7 @@ The scoped follow-up gives only the current `verify` job **60 minutes**. Every c
 ## Completed hosted run before the incoming Para 8 merge
 
 Run [48330242818](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48330242818), for head `271dcb2e8c157ed953d8811fc430a3fa0925b5ad` and tested tree `9f591947c443e8202513ac07fb34204d4301b0e9`, passed all four jobs. The `verify` job completed in 55 minutes 12 seconds: the full offline evidence step and all four Android Gradle invocations passed. Both historical offline jobs passed. The reader artifact independently confirms all 307 expected methods executed exactly once across 67 batches, with no failures, errors or skipped tests and all 499 recorded inputs unchanged. The original logs and artifact identities are recorded in `ci-head271-before-main8.json`. These observations belong to that exact earlier tree; the current combined publication requires its own checks.
+
+## Preserving the incoming Para 5 publication
+
+The accepted Para 5 merge changes 26 Surah 4 rows and adds the exact 4:23–24 reader continuation route. All three Surah 004 representations and the production reader remain byte-identical to that accepted merge. All source/export/runtime Surah 005 and 006 files remain byte-identical to published Para 7/8 head `0ddc6a1`. The original Para 7 archive, preservation contract, 149 rereading records and Para 8 suffix-composition receipt are unchanged. The later merge therefore needs no additional inverse of Para 7 content and claims no new reading of Para 5. Prior native and CI receipts retain their tested trees and actual outcomes.

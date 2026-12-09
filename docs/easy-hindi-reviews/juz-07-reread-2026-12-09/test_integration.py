@@ -18,7 +18,7 @@ class Para7Integration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.helper = review.module('para7_test_helpers', review.ROOT / review.HELPER)
-        cls.snapshot = Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para7-main8-baseline'
+        cls.snapshot = Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para7-main5-baseline'
 
     def altered_bytes(self, relative, transform):
         original = review.safe_bytes
@@ -32,7 +32,7 @@ class Para7Integration(unittest.TestCase):
         self.assertEqual(result['status'], 'PASS')
         self.assertEqual((result['preservedAcceptedFiles'], result['reviewedSuccessors'],
                           result['preservedNativeMethods'], result['currentNativeMethods']),
-                         (3707, 14, 309, 313))
+                         (3730, 14, 313, 317))
         self.assertEqual(result['scope'], {'reviewedAyahsPerLayer': 149, 'layers': 3,
                                           'preservedOtherRows': 408})
         self.assertEqual(result['historicalPreservation']['historicalReadingCreditForCurrentRows'], 0)
@@ -53,7 +53,8 @@ class Para7Integration(unittest.TestCase):
 
     def test_accepted_source_arabic_and_production_reader_are_immutable(self):
         receipt = review.load_contract()
-        for path in ('source-vault/easy-hindi/surah-007.json',
+        for path in ('source-vault/easy-hindi/surah-004.json', 'data/easy-hindi/004.json',
+                     'app/src/main/assets/easy-hindi/004.json', 'source-vault/easy-hindi/surah-007.json',
                      'source-vault/tanzil/quran-uthmani.txt', review.LINKED_READER):
             with self.subTest(path=path), self.altered_bytes(path, lambda raw: raw + b'\n'):
                 with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
@@ -61,7 +62,8 @@ class Para7Integration(unittest.TestCase):
 
     def test_old_receipts_verifiers_and_native_fixtures_remain_exact(self):
         receipt = review.load_contract()
-        paths = (review.PREVIOUS + '/publication.json', review.PREVIOUS + '/integration.py',
+        paths = (review.PREVIOUS + '/native-contract.json', review.PREVIOUS + '/integration.py',
+                 review.PREVIOUS + '/native-transition-cases.json', review.PARA_EIGHT + '/publication.json',
                  review.PARA_FOURTEEN + '/native-full-results.json',
                  'docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-fixture-transitions.json',
                  'docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json')
@@ -110,7 +112,7 @@ class Para7Integration(unittest.TestCase):
 
     def test_accepted_metadata_and_review_history_are_retained(self):
         original = review.safe_bytes
-        for key in ('paraEightFreshReview', 'paraNineFreshReview', 'paraFourteenFreshReview', 'paraElevenFreshReview', 'reviewStatus'):
+        for key in ('paraFiveFreshReview', 'paraEightFreshReview', 'paraNineFreshReview', 'paraFourteenFreshReview', 'paraElevenFreshReview', 'reviewStatus'):
             def read(root, path, mode=None):
                 raw = original(root, path, mode)
                 if path in (review.MANIFEST, review.ASSET_MANIFEST):
@@ -131,7 +133,8 @@ class Para7Integration(unittest.TestCase):
         methods, _ = self.helper.native_methods(review.original(review.NATIVE))
         for name in ('productionTapsForEveryJuzFifteenWordAtBothWidthsAndLayouts',
                      'juzNinePublishedCardsMatchActualAndroidRuntime',
-                     'juzEightPublishedCardsMatchActualAndroidRuntime'):
+                     'juzEightPublishedCardsMatchActualAndroidRuntime',
+                     'paraFiveDisplayedContinuationSelectsExactPriorPredicateBothWays'):
             body = methods[name].encode()
             for replacement in (b'', body.replace(b'{', b'{\n        // changed old assertion\n', 1)):
                 with self.subTest(name=name, removed=not replacement), self.altered_bytes(
@@ -187,12 +190,12 @@ class Para7Integration(unittest.TestCase):
                 data = json.loads(raw)
                 data[0][field] = 'Q:6:110:W:1' if field == 'continuedFrom' else 'गलत'
                 return json.dumps(data, ensure_ascii=False).encode()
-            with self.subTest(filename=filename), self.altered_bytes(review.PREVIOUS + '/' + filename, mutate):
+            with self.subTest(filename=filename), self.altered_bytes(review.PARA_EIGHT + '/' + filename, mutate):
                 with self.assertRaisesRegex(AssertionError, error):
                     review.verify_live_para8()
 
     def test_consistent_wrong_para8_cards_still_fail_independent_meaning(self):
-        accepted = review.module('para7_para8_negative_compiler', review.ROOT / review.PREVIOUS / 'verify_taps.py')
+        accepted = review.module('para7_para8_negative_compiler', review.ROOT / review.PARA_EIGHT / 'verify_taps.py')
         canonical = accepted.canonical_words(review.ROOT)
         source_path = 'source-vault/easy-hindi/surah-006.json'
         export_path = 'data/easy-hindi/006.json'
@@ -223,10 +226,20 @@ class Para7Integration(unittest.TestCase):
         current = review.safe_bytes(review.ROOT, review.WORKFLOW).decode()
         old_prefix = f'python3 {review.PREVIOUS}/integration.py'
         new_prefix = f'python3 {review.DIRECTORY}/integration.py'
-        expected = [line.replace(old_prefix, new_prefix, 1) for line in old.splitlines() if old_prefix in line]
-        self.assertEqual(len(expected), 31)
+        old_routes = [line for line in old.splitlines()
+                      if old_prefix in line and ' --para5-prepare-snapshot ' not in line]
+        expected = [line.replace(old_prefix, new_prefix, 1) for line in old_routes]
+        self.assertEqual(len(expected), 34)
+        old_preparations = [line for line in old.splitlines() if ' --para5-prepare-snapshot ' in line]
+        current_preparations = [line for line in current.splitlines() if ' --para5-prepare-snapshot ' in line]
+        self.assertEqual(len(old_preparations), 2)
+        self.assertEqual(current_preparations, old_preparations)
+        self.assertEqual(current.count('snapshot="$RUNNER_TEMP/accepted-para7-main5-baseline"'), 2)
+        for block in current.split('      - name: Prepare exact accepted main before Para 5\n')[1:]:
+            self.assertLess(block.index(' --para5-prepare-snapshot '),
+                            block.index('      - name: Prepare accepted main before the Para 7 reread'))
         actual = [line for line in current.splitlines()
-                  if new_prefix in line and ' --para8-test ' not in line]
+                  if new_prefix in line and ' --para5-test ' not in line]
         self.assertEqual(actual, expected)
         review.verify_workflow()
 
@@ -243,9 +256,10 @@ class Para7Integration(unittest.TestCase):
                    b'          python3 docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py\n']
         markers += [(f'          python3 {review.DIRECTORY}/integration.py --para8-accepted-script '
                      'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/verify.py --json\n').encode()]
-        markers += [f'          python3 {review.DIRECTORY}/integration.py --para8-test {name}\n'.encode()
+        markers += [f'          python3 {review.DIRECTORY}/integration.py --para5-test {name}\n'.encode()
                     for name in review.DIRECT_TESTS]
         markers += [f'          python3 {review.DIRECTORY}/{name}\n'.encode() for name in review.CURRENT_TESTS]
+        markers += [f'          python3 {review.PREVIOUS}/{name}\n'.encode() for name in review.RETAINED_LIVE_TESTS]
         for marker in markers:
             with self.subTest(marker=marker):
                 self.assertIn(marker, review.safe_bytes(review.ROOT, review.WORKFLOW))
@@ -291,6 +305,9 @@ class Para7Integration(unittest.TestCase):
 
     def test_all_inherited_option_families_are_forwarded_without_reinterpretation(self):
         variants = [[], ['--current-only'], ['--verify-current-only'],
+                    ['--para5-current-only'], ['--para5-baseline', '/tmp/accepted-para5-custom'],
+                    ['--para5-accepted-script', review.PARA_EIGHT + '/verify_taps.py'],
+                    ['--para5-prepare-snapshot', '/tmp/accepted-para5-prepared'],
                     ['--para8-verify-current-only'], ['--para8-accepted-baseline', '/tmp/accepted-para8-custom'],
                     ['--para8-accepted-script', 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/verify.py', '--json'],
                     ['--para9-current-only'], ['--para9-baseline', '/tmp/accepted-para9-custom'],
@@ -315,7 +332,7 @@ class Para7Integration(unittest.TestCase):
     def test_direct_accepted_tests_use_only_the_exact_snapshot(self):
         for name in review.DIRECT_TESTS:
             with self.subTest(name=name):
-                call = self.invoke_stubbed(['--para8-test', name])
+                call = self.invoke_stubbed(['--para5-test', name])
                 self.assertEqual(call.args[0], [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / name)])
 
     def test_replay_environment_cannot_redirect_imports_or_git(self):
@@ -326,7 +343,7 @@ class Para7Integration(unittest.TestCase):
         self.assertEqual(call.kwargs['env']['PYTHONDONTWRITEBYTECODE'], '1')
 
     def test_failed_replay_reauthenticates_both_trees(self):
-        args = ['integration.py', '--para7-baseline-snapshot', str(self.snapshot), '--para8-test', 'test_integration.py']
+        args = ['integration.py', '--para7-baseline-snapshot', str(self.snapshot), '--para5-test', 'test_integration.py']
         with patch.object(sys, 'argv', args), patch.object(review, 'verify', return_value={'status': 'PASS'}) as verify, \
                 patch.object(review, 'authenticate_snapshot') as authenticate, \
                 patch.object(subprocess, 'run', side_effect=subprocess.CalledProcessError(1, 'parent')):
@@ -336,7 +353,7 @@ class Para7Integration(unittest.TestCase):
         self.assertEqual(authenticate.call_count, 2)
 
     def test_private_current_only_cannot_skip_requested_replay(self):
-        for tail in (['--current-only'], ['--para8-test', 'test_integration.py']):
+        for tail in (['--current-only'], ['--para5-test', 'test_integration.py']):
             with self.subTest(tail=tail), patch.object(sys, 'argv', ['integration.py', '--para7-current-only', *tail]), \
                     patch.object(review, 'verify') as verify:
                 with self.assertRaisesRegex(ValueError, 'Current-only cannot skip'):
@@ -344,7 +361,7 @@ class Para7Integration(unittest.TestCase):
                 verify.assert_not_called()
 
     def test_direct_accepted_test_cannot_consume_historical_arguments(self):
-        args = ['integration.py', '--para8-test', 'test_integration.py', '--replay-parent', 'para26']
+        args = ['integration.py', '--para5-test', 'test_integration.py', '--replay-parent', 'para26']
         with patch.object(sys, 'argv', args), patch.object(review, 'verify') as verify:
             with self.assertRaisesRegex(ValueError, 'cannot replace a historical replay'):
                 review.main()

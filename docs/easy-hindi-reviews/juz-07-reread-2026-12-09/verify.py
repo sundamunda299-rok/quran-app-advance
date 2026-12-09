@@ -17,7 +17,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 DIRECTORY = "docs/easy-hindi-reviews/juz-07-reread-2026-12-09"
-BASELINE = "42623728faa491c0e9920d131172e8d2de71662b"
+BASELINE = "1f8e215ace453f1726da3cd7a26d82cb77c87a81"
 READING_BASELINE = "590a42962349cf02859fca1803766ddddeaaa18c"
 FIXTURE_COUNTS = {"literal": 120, "reverse": 94, "note": 95}
 FIXTURE_FILES = {"literal": "native-literal-cases.json",
