@@ -29,7 +29,12 @@ class ParaSevenPreservation(unittest.TestCase):
     def setUpClass(cls):
         cls.record = previous.load_preservation(ROOT)
         cls.files = previous.validate_record(cls.record)
-        cls.current = {path: (ROOT / path).read_bytes() for path in cls.files}
+        cls.live = {path: (ROOT / path).read_bytes() for path in cls.files}
+        # Keep all nine original inner-boundary controls on their exact sealed
+        # Para 7 inputs. New controls below test the live concurrent suffix.
+        cls.current = {path: previous.published_para7_bytes(ROOT, path, raw)
+                       for path, raw in cls.live.items()}
+        cls.composition = previous.load_main8_composition(ROOT)
 
     def with_current_hash(self, record, path, data):
         next(item for item in record["files"] if item["path"] == path)["currentFileSha256"] = previous.sha(data)
@@ -41,7 +46,7 @@ class ParaSevenPreservation(unittest.TestCase):
         self.assertGreater(retained, 0)
         for path, item in self.files.items():
             with self.subTest(path=path):
-                restored = previous.restore_previous_bytes(ROOT, path, self.current[path])
+                restored = previous.restore_previous_bytes(ROOT, path, self.live[path])
                 self.assertNotEqual(restored, self.current[path])
                 self.assertEqual(previous.sha(restored), item["baselineFileSha256"])
 
@@ -111,6 +116,60 @@ class ParaSevenPreservation(unittest.TestCase):
         path = "source-vault/easy-hindi/surah-007.json"
         original = b"unrelated content does not require a Para 7 archive"
         self.assertIs(previous.restore_previous_bytes(Path("/nonexistent-para7-test"), path, original), original)
+
+    def test_all_three_live_suffixes_restore_exact_published_para7_files(self):
+        for path, item in previous.validate_main8_record(self.composition).items():
+            with self.subTest(path=path):
+                restored = previous.restore_para8_from_record(self.live[path], path, self.composition)
+                self.assertEqual(previous.sha(restored), item["publishedPara7FileSha256"])
+                self.assertEqual(restored, self.current[path])
+                self.assertEqual([entry["ref"] for entry in item["changedRows"]], previous.MAIN8_REFS)
+                before, after = previous.indexed(restored, path), previous.indexed(self.live[path], path)
+                self.assertEqual([ref for ref in before if before[ref] != after[ref]], previous.MAIN8_REFS)
+        self.assertIs(previous.published_para7_bytes(Path("/not-read"), SOURCE, self.live[SOURCE]), self.live[SOURCE])
+
+    def test_forged_para8_suffix_fails_file_and_independent_row_pins(self):
+        for path in previous.MAIN8_PATHS:
+            altered = changed_row(self.live[path], path, "6:111")
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "Current composed Para 7/8 file"):
+                previous.restore_para8_from_record(altered, path, self.composition)
+            record = copy.deepcopy(self.composition)
+            previous.validate_main8_record(record)[path]["composedFileSha256"] = previous.sha(altered)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "Exact accepted Para 8 suffix row"):
+                previous.restore_para8_from_record(altered, path, record)
+
+    def test_post_reading_para7_edit_cannot_hide_behind_a_new_composition_hash(self):
+        for path in previous.MAIN8_PATHS:
+            altered = changed_row(self.live[path], path, "6:19")
+            record = copy.deepcopy(self.composition)
+            previous.validate_main8_record(record)[path]["composedFileSha256"] = previous.sha(altered)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "Exact published Para 7 whole file"):
+                previous.restore_para8_from_record(altered, path, record)
+
+    def test_composition_rejects_omitted_duplicate_outside_and_reordered_suffix_rows(self):
+        path = previous.MAIN8_PATHS[0]
+        for corruption in ("omitted", "duplicate", "outside", "reordered"):
+            record = copy.deepcopy(self.composition)
+            entries = previous.validate_main8_record(record)[path]["changedRows"]
+            if corruption == "omitted":
+                entries.pop()
+            elif corruption == "duplicate":
+                entries.append(copy.deepcopy(entries[0]))
+            elif corruption == "outside":
+                entries[0]["ref"] = "6:110"
+            else:
+                entries.reverse()
+            with self.subTest(corruption=corruption), self.assertRaisesRegex(ValueError, "19 exact accepted Para 8 suffix rows"):
+                previous.restore_para8_from_record(self.live[path], path, record)
+
+    def test_tampered_composition_receipt_is_rejected_before_deserialization(self):
+        with tempfile.TemporaryDirectory(prefix="para7-main8-receipt-") as temp:
+            repo = Path(temp)
+            receipt = repo / previous.MAIN8_PATH
+            receipt.parent.mkdir(parents=True)
+            receipt.write_bytes((ROOT / previous.MAIN8_PATH).read_bytes() + b"changed")
+            with self.assertRaisesRegex(ValueError, "Pinned accepted Para 8 composition receipt"):
+                previous.load_main8_composition(repo)
 
 
 if __name__ == "__main__":

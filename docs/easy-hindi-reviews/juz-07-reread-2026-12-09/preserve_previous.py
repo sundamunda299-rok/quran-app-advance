@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Authenticate the fresh Para 7 successors before restoring historical bytes.
 
-This is a read-only compatibility boundary for earlier review gates. It checks
-the complete current file, each exact changed row, and the complete restored
-pre-task file. Only 5:82–120 and 6:1–110 may be reversed. It does not transfer
-historical reading credit to the corrected content or alter files on disk.
+This read-only boundary first authenticates the separate accepted Para 8
+suffix composition and restores the exact published Para 7 view. The original
+archive then checks every changed row and complete file while reversing only
+5:82–120 and 6:1–110. Neither step transfers reading credit or writes content.
 """
 
 import gzip
@@ -27,6 +27,34 @@ PATH_SURAHS = {
 }
 RANGES = [[5, 82, 120], [6, 1, 110]]
 TOTALS = {5: 120, 6: 165}
+
+# The accepted Para 8 merge changes only the suffix of Surah 6. Authenticate
+# that independent publication before presenting the exact published Para 7
+# bytes to the original, unchanged archive below. Neither reading is expanded.
+MAIN8_COMMIT = "42623728faa491c0e9920d131172e8d2de71662b"
+MAIN8_TREE = "2d217d901c789a0ff831f1dd518fc66f22fbc559"
+PUBLISHED_COMMIT = "271dcb2e8c157ed953d8811fc430a3fa0925b5ad"
+PUBLISHED_TREE = "9f591947c443e8202513ac07fb34204d4301b0e9"
+COMMON_COMMIT = "5d376b0c7badfb3937517aa85a1144480b0c1f09"
+COMMON_TREE = "9a2fb64db9579e083fdd152a6e05fb85f8f8240f"
+MAIN8_PATH = AUDIT + "/main8-preservation.json"
+MAIN8_SHA256 = "6a204b8a752900922d0709f4279942083b37c215c63258f01f57c3e62ed240fb"
+MAIN8_PATHS = tuple(path for path, surah in PATH_SURAHS.items() if surah == 6)
+MAIN8_REFS = [f"6:{number}" for number in (
+    111, 122, 124, 128, 130, 132, 133, 135, 141, 145, 146, 149,
+    151, 152, 153, 154, 157, 158, 164)]
+MAIN8_RETAINED = tuple(AUDIT + "/" + name for name in (
+    "previous-content.json.gz", "preservation-contract.json",
+    "reviewer-5.json", "reviewer-6-1-55.json", "reviewer-6-56-110.json",
+    "root-second-reading.json", "verification.json",
+    "tests/preservation/historical-overlay-negative-controls-status.json",
+    "tests/preservation/historical-overlay-negative-controls.log",
+    "tests/preservation/historical-six-seven-status.json",
+    "tests/preservation/historical-six-seven.log",
+    "tests/preservation/preservation-negative-controls-status.json",
+    "tests/preservation/preservation-negative-controls.log",
+    "tests/preservation/preservation-verify-status.json",
+    "tests/preservation/preservation-verify.log"))
 
 # Keep the old verifier otherwise byte-identical to its accepted pre-task text.
 # Its existing Para 4/5/6/7 overlays receive the exact bytes they checked before
@@ -145,7 +173,86 @@ def restore_from_record(data, path, record):
 def restore_previous_bytes(repo, path, data):
     if path not in PATH_SURAHS:
         return data
+    data = published_para7_bytes(repo, path, data)
     return restore_from_record(data, path, load_preservation(repo))
+
+
+def validate_main8_record(record):
+    check(set(record) == {"schemaVersion", "acceptedCommit", "acceptedTree",
+                          "publishedPara7Commit", "publishedPara7Tree", "commonCommit", "commonTree",
+                          "reversedRange", "readingCreditForIncomingRows", "files", "retainedPara7Evidence"},
+          "Exact Para 8 composition record fields")
+    check((record["schemaVersion"], record["acceptedCommit"], record["acceptedTree"],
+           record["publishedPara7Commit"], record["publishedPara7Tree"],
+           record["commonCommit"], record["commonTree"], record["reversedRange"],
+           record["readingCreditForIncomingRows"])
+          == (1, MAIN8_COMMIT, MAIN8_TREE, PUBLISHED_COMMIT, PUBLISHED_TREE,
+              COMMON_COMMIT, COMMON_TREE, ["6:111", "6:165"], 0),
+          "Exact accepted Para 8 ancestry and separate reading scope")
+    check([item["path"] for item in record["files"]] == list(MAIN8_PATHS),
+          "Para 8 composition covers only three complete Surah 6 files")
+    check(set(record["retainedPara7Evidence"]) == set(MAIN8_RETAINED),
+          "Original Para 7 archive, reading records and results remain evidence")
+    for item in record["files"]:
+        check(set(item) == {"path", "commonFileSha256", "acceptedFileSha256",
+                            "publishedPara7FileSha256", "composedFileSha256", "changedRows"},
+              "Exact Para 8 composition file fields")
+        check([entry["ref"] for entry in item["changedRows"]] == MAIN8_REFS,
+              "Only the 19 exact accepted Para 8 suffix rows may be reversed")
+        for entry in item["changedRows"]:
+            check(set(entry) == {"ref", "beforeSha256", "afterSha256", "before"},
+                  "Exact Para 8 composition row fields")
+    return {item["path"]: item for item in record["files"]}
+
+
+def load_main8_composition(repo):
+    raw = (Path(repo) / MAIN8_PATH).read_bytes()
+    check(sha(raw) == MAIN8_SHA256, "Pinned accepted Para 8 composition receipt")
+    record = json.loads(raw)
+    files = validate_main8_record(record)
+    original = validate_record(load_preservation(repo))
+    for path, item in files.items():
+        check(item["commonFileSha256"] == original[path]["baselineFileSha256"]
+              and item["publishedPara7FileSha256"] == original[path]["currentFileSha256"],
+              "Composition preserves both whole-file pins in the original Para 7 archive: " + path)
+    return record
+
+
+def restore_para8_from_record(data, path, record):
+    """Reverse only the authenticated concurrent suffix, without disk writes."""
+    if path not in MAIN8_PATHS:
+        return data
+    item = validate_main8_record(record)[path]
+    check(sha(data) == item["composedFileSha256"], "Current composed Para 7/8 file: " + path)
+    rows = indexed(data, path)
+    restored = data
+    for entry in item["changedRows"]:
+        ref = entry["ref"]
+        live, before = compact(rows[ref]), compact(entry["before"])
+        check(sha(live) == entry["afterSha256"] and restored.count(live) == 1,
+              f"Exact accepted Para 8 suffix row: {path} {ref}")
+        check(sha(before) == entry["beforeSha256"] and before != live,
+              f"Exact published Para 7 suffix predecessor: {path} {ref}")
+        if not path.startswith("app/"):
+            check(entry["before"]["ref"] == ref, "Published suffix row identity: " + ref)
+        restored = restored.replace(live, before, 1)
+    check(sha(restored) == item["publishedPara7FileSha256"],
+          "Exact published Para 7 whole file after Para 8 inverse: " + path)
+    indexed(restored, path)
+    return restored
+
+
+def published_para7_bytes(repo, path, data):
+    if path not in MAIN8_PATHS:
+        return data
+    return restore_para8_from_record(data, path, load_main8_composition(repo))
+
+
+def verify_main8_retained_evidence(repo, record):
+    validate_main8_record(record)
+    for path, expected in record["retainedPara7Evidence"].items():
+        check(sha((Path(repo) / path).read_bytes()) == expected,
+              "Unchanged published Para 7 reading or prior result: " + path)
 
 
 def verify_retained_history(repo, record):

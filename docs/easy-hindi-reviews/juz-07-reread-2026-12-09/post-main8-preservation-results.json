@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "acceptedCommit": "42623728faa491c0e9920d131172e8d2de71662b",
+  "publishedPara7Commit": "271dcb2e8c157ed953d8811fc430a3fa0925b5ad",
+  "compositionReceiptSha256": "6a204b8a752900922d0709f4279942083b37c215c63258f01f57c3e62ed240fb",
+  "unchangedOriginalPreservationControls": 9,
+  "newCompositionControls": 5,
+  "unchangedSemanticControls": 12,
+  "unchangedHistoricalOverlayControls": 26,
+  "retainedHistoricalEvidenceFiles": 214,
+  "commands": [
+    {
+      "command": "python docs/easy-hindi-reviews/juz-07-reread-2026-12-09/verify.py --output docs/easy-hindi-reviews/juz-07-reread-2026-12-09/post-main8-verification.json",
+      "exitCode": 0,
+      "log": "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/tests/main8-preservation/para7-semantic.log"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_review.py",
+      "exitCode": 0,
+      "log": "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/tests/main8-preservation/para7-review-controls.log"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-07-reread-2026-12-09/verify_preservation.py",
+      "exitCode": 0,
+      "log": "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/tests/main8-preservation/preservation-verify.log"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_preservation.py",
+      "exitCode": 0,
+      "log": "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/tests/main8-preservation/preservation-controls.log"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/verify.py",
+      "exitCode": 0,
+      "log": "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/tests/main8-preservation/historical-six-seven.log"
+    },
+    {
+      "command": "python -B docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/test_para6_overlay.py",
+      "exitCode": 0,
+      "log": "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/tests/main8-preservation/historical-overlay-controls.log"
+    }
+  ]
+}

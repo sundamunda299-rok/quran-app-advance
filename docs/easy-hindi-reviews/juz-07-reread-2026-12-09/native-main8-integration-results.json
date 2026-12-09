@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "acceptedMain": "42623728faa491c0e9920d131172e8d2de71662b",
+  "checkoutHeadBeforeMergeCommit": "271dcb2e8c157ed953d8811fc430a3fa0925b5ad",
+  "nativeMethodsInFinalSuite": 313,
+  "selectedMethods": [
+    "juzSevenFreshRereadLiteralTargetsAtBothWidths",
+    "juzSevenFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+    "juzSevenFreshRereadWordCardsAtBothWidths",
+    "juzSevenFreshRereadClausesKeepCompleteSentences",
+    "juzSevenSelectsPreciseHindiPhrases",
+    "juzSevenSeparatesWordEndingsAndClauseConnectors",
+    "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+    "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+    "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+    "productionTapsForEveryJuzSevenWord"
+  ],
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "execution": "Three bounded Maven batches, with a fresh JVM per batch and no retries.",
+  "startedUtc": "2026-12-09T15:59:52.346131+00:00",
+  "inputCount": 506,
+  "supplementalSourceAndExportBefore": {
+    "source-vault/easy-hindi/surah-005.json": "9f49f2e0ebcabeb11fd70b0d4f2569ca6104d050b0d98b58074635365956cf60",
+    "data/easy-hindi/005.json": "6d6ff19904fc46d5c54ff70eada97d64b2ac369e613571ac4a5b4af1665f4e57"
+  },
+  "batches": [
+    {
+      "batch": 1,
+      "selected": [
+        "juzSevenFreshRereadLiteralTargetsAtBothWidths",
+        "juzSevenFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+        "juzSevenFreshRereadWordCardsAtBothWidths",
+        "juzSevenFreshRereadClausesKeepCompleteSentences"
+      ],
+      "command": [
+        "/workspace/scratch/a037e755d6a1/tooling/apache-maven-3.9.12/bin/mvn",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/a037e755d6a1/para7-native-main8/pom.xml",
+        "-Daaris.repo=/workspace/scratch/a037e755d6a1/quran-app-advance",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#juzSevenFreshRereadLiteralTargetsAtBothWidths+juzSevenFreshRereadReverseTargetsAtBothWidthsAndLayouts+juzSevenFreshRereadWordCardsAtBothWidths+juzSevenFreshRereadClausesKeepCompleteSentences",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 31.715,
+      "log": "tests/main8-native/batch-1.log",
+      "methods": [
+        {
+          "name": "juzSevenFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 17.904
+        },
+        {
+          "name": "juzSevenFreshRereadLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.71
+        },
+        {
+          "name": "juzSevenFreshRereadClausesKeepCompleteSentences",
+          "outcome": "passed",
+          "seconds": 0.342
+        },
+        {
+          "name": "juzSevenFreshRereadWordCardsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 1.652
+        }
+      ],
+      "xml": "tests/main8-native/batch-1-surefire/TEST-com.aaris.quran.ReaderHitTest.xml",
+      "status": "PASS"
+    },
+    {
+      "batch": 2,
+      "selected": [
+        "juzSevenSelectsPreciseHindiPhrases",
+        "juzSevenSeparatesWordEndingsAndClauseConnectors",
+        "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+        "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "juzSixAndSevenFinalWordMeaningsAtBothWidths"
+      ],
+      "command": [
+        "/workspace/scratch/a037e755d6a1/tooling/apache-maven-3.9.12/bin/mvn",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/a037e755d6a1/para7-native-main8/pom.xml",
+        "-Daaris.repo=/workspace/scratch/a037e755d6a1/quran-app-advance",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#juzSevenSelectsPreciseHindiPhrases+juzSevenSeparatesWordEndingsAndClauseConnectors+juzSixAndSevenFinalLiteralTargetsAtBothWidths+juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts+juzSixAndSevenFinalWordMeaningsAtBothWidths",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 18.421,
+      "log": "tests/main8-native/batch-2.log",
+      "methods": [
+        {
+          "name": "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 8.496
+        },
+        {
+          "name": "juzSevenSelectsPreciseHindiPhrases",
+          "outcome": "passed",
+          "seconds": 0.516
+        },
+        {
+          "name": "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 1.975
+        },
+        {
+          "name": "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.953
+        },
+        {
+          "name": "juzSevenSeparatesWordEndingsAndClauseConnectors",
+          "outcome": "passed",
+          "seconds": 0.898
+        }
+      ],
+      "xml": "tests/main8-native/batch-2-surefire/TEST-com.aaris.quran.ReaderHitTest.xml",
+      "status": "PASS"
+    },
+    {
+      "batch": 3,
+      "selected": [
+        "productionTapsForEveryJuzSevenWord"
+      ],
+      "command": [
+        "/workspace/scratch/a037e755d6a1/tooling/apache-maven-3.9.12/bin/mvn",
+        "-B",
+        "--no-transfer-progress",
+        "-f",
+        "/workspace/scratch/a037e755d6a1/para7-native-main8/pom.xml",
+        "-Daaris.repo=/workspace/scratch/a037e755d6a1/quran-app-advance",
+        "-DargLine=-Xmx1536m",
+        "-DforkCount=1",
+        "-DreuseForks=false",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-Dtest=ReaderHitTest#productionTapsForEveryJuzSevenWord",
+        "test"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 71.893,
+      "log": "tests/main8-native/batch-3.log",
+      "methods": [
+        {
+          "name": "productionTapsForEveryJuzSevenWord",
+          "outcome": "passed",
+          "seconds": 67.804
+        }
+      ],
+      "xml": "tests/main8-native/batch-3-surefire/TEST-com.aaris.quran.ReaderHitTest.xml",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Focused 10-method integration run after combining accepted Para8 main with Para7. The complete 313-method native suite is still required in hosted CI.",
+  "focusedMethodsPassed": 10,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "allSelectedMethodsExactlyOnce": true,
+  "allInputHashesUnchanged": true,
+  "changedInputs": [],
+  "supplementalSourceAndExportAfter": {
+    "source-vault/easy-hindi/surah-005.json": "9f49f2e0ebcabeb11fd70b0d4f2569ca6104d050b0d98b58074635365956cf60",
+    "data/easy-hindi/005.json": "6d6ff19904fc46d5c54ff70eada97d64b2ac369e613571ac4a5b4af1665f4e57"
+  },
+  "supplementalSourceAndExportUnchanged": true,
+  "finishedUtc": "2026-12-09T16:01:54.563082+00:00",
+  "wallSeconds": 122.22
+}

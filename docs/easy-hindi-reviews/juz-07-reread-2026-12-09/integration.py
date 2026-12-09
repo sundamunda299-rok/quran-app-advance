@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import argparse
 import ast
+from collections import Counter
+import copy
 from functools import lru_cache
 import hashlib
 import importlib.util
@@ -22,12 +24,12 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '5d376b0c7badfb3937517aa85a1144480b0c1f09'
-BASELINE_TREE = '9a2fb64db9579e083fdd152a6e05fb85f8f8240f'
-BASELINE_FILE_COUNT = 3667
-EDITION = '1.3.91'
-PREVIOUS = 'docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09'
-ACCEPTED_REVIEW = 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09'
+BASELINE = '42623728faa491c0e9920d131172e8d2de71662b'
+BASELINE_TREE = '2d217d901c789a0ff831f1dd518fc66f22fbc559'
+BASELINE_FILE_COUNT = 3707
+EDITION = '1.3.92'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09'
+ACCEPTED_REVIEW = PREVIOUS
 PARA_FOURTEEN = 'docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 BUILDER = 'tools/build_easy_hindi.py'
@@ -44,7 +46,7 @@ ASSET_MANIFEST = 'app/src/main/assets/easy-hindi/manifest.json'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
-CONTRACT_SHA256 = 'b04784eb7e69f665e34a4d7dee82a539013a218bed2508d5948670bd45c84bde'
+CONTRACT_SHA256 = '6107743be431fe1988189d99be081578410037e3d49004c2943471f7d08cb0fa'
 SURAHS = (5, 6)
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in SURAHS}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi')
@@ -57,7 +59,7 @@ NATIVE_ADDITIONS = {
     'juzSevenFreshRereadWordCardsAtBothWidths',
     'juzSevenFreshRereadClausesKeepCompleteSentences',
 }
-NATIVE_ACCEPTED_COUNT = 303
+NATIVE_ACCEPTED_COUNT = 309
 NATIVE_HELPER_SUCCESSORS = {
     'verifyLiteralPhrases', 'verifyExplicitReverseTouches', 'verifyHindiTouches',
     'verifyReviewedReverseTargets', 'verifyReviewedWordMeanings', 'reviewedCases', 'verifyTraversal',
@@ -65,7 +67,7 @@ NATIVE_HELPER_SUCCESSORS = {
 NATIVE_NEW_HELPERS = {'paraSevenReviewedInlineOracle', 'applyParaSevenFreshFixtureTransitions'}
 META_FIELD = 'paraSevenFreshReview'
 STATUS = 'JUZ_07_FRESH_COMPLETE_ARABIC_HINDI_REREADING_WITH_PRECISE_SHARED_WORDS_AND_COMPLETE_CARD_PARITY_COMPLETED'
-DIRECT_TESTS = ('test_integration.py',)
+DIRECT_TESTS = ('verify_taps.py', 'test_review.py', 'test_integration.py')
 CURRENT_TESTS = ('verify.py', 'test_review.py', 'verify_preservation.py', 'test_preservation.py',
                  'test_integration.py')
 
@@ -233,15 +235,10 @@ def verify_metadata(helper, root=ROOT):
 
 
 def expected_workflow():
-    """Add a scoped outer gate; preserve each accepted command's exact arguments."""
+    """Add the Para 7 outer gate to exact accepted Para 8 main."""
     text = original(WORKFLOW).decode()
-    # The accepted verification job was cancelled near its 35-minute
-    # budget after passing core checks. Retain every command and allow
-    # the offline checks, Android packaging and lint time to finish.
-    budget_before = '  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 35\n'
-    budget_after = '  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 60\n'
-    require(text.count(budget_before) == 1, 'Accepted verify-job budget differs')
-    text = text.replace(budget_before, budget_after, 1)
+    budget = '  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 60\n'
+    require(text.count(budget) == 1, 'Accepted 60-minute verify-job budget differs')
     anchor = f"      - '{PREVIOUS}/**'\n"
     require(text.count(anchor) == 2, 'Accepted workflow path filters differ')
     text = text.replace(anchor, anchor + f"      - '{DIRECTORY}/**'\n")
@@ -251,7 +248,7 @@ def expected_workflow():
           accepted={BASELINE}
           git fetch --no-tags --depth=1 origin "$accepted"
           test "$(git rev-parse "$accepted^{{tree}}")" = {BASELINE_TREE}
-          snapshot="$RUNNER_TEMP/accepted-para7-main9-baseline"
+          snapshot="$RUNNER_TEMP/accepted-para7-main8-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
 '''
@@ -261,20 +258,18 @@ def expected_workflow():
         require(text.count(anchor) == 1, 'Accepted offline job differs: ' + name)
         text = text.replace(anchor, preparation + anchor, 1)
     old_gate = f'python3 {PREVIOUS}/integration.py'
-    require(text.count(old_gate) == 28, 'Accepted Para 9 gate routes differ')
+    require(text.count(old_gate) == 31, 'Accepted Para 8 gate routes differ')
     text = text.replace(old_gate, f'python3 {DIRECTORY}/integration.py')
-    # The private outer option deliberately does not consume --current-only,
-    # --para9-current-only, --para9-baseline, --para9-accepted-script, or any older argument.
+    # All Para 8 private options and every earlier option pass through untouched.
+    # Its original full-scope verifier/tests run in exact accepted426; current
+    # Para 8 rows are also compiled and checked by verify_live_para8 below.
     for name in DIRECT_TESTS:
         old_test = f'          python3 {PREVIOUS}/{name}\n'
-        require(text.count(old_test) == 1, 'Accepted Para 9 direct route differs: ' + name)
+        require(text.count(old_test) == 1, 'Accepted Para 8 direct route differs: ' + name)
         text = text.replace(old_test,
-                            f'          python3 {DIRECTORY}/integration.py --para9-test {name}\n', 1)
-    for command in (f'{ACCEPTED_REVIEW}/verify.py --json', f'{ACCEPTED_REVIEW}/test_review.py'):
-        require(text.count(f'          python3 {command}\n') == 1,
-                'Accepted live Para 9 semantic route differs: ' + command)
-    anchor = f'          python3 {DIRECTORY}/integration.py --para9-test test_integration.py\n'
-    require(text.count(anchor) == 1, 'Accepted Para 9 control replay route differs')
+                            f'          python3 {DIRECTORY}/integration.py --para8-test {name}\n', 1)
+    anchor = f'          python3 {DIRECTORY}/integration.py --para8-test test_integration.py\n'
+    require(text.count(anchor) == 1, 'Accepted Para 8 control replay route differs')
     text = text.replace(anchor, anchor + ''.join(f'          python3 {DIRECTORY}/{name}\n'
                                                for name in CURRENT_TESTS), 1)
     return text.encode()
@@ -424,6 +419,94 @@ def verify_workflow(root=ROOT):
             'Workflow differs beyond exact accepted-command preservation and Para 7 replay routing')
 
 
+def verify_live_para8(root=ROOT):
+    """Recheck all current Para 8 rows with its unchanged compiler and fixtures.
+
+    The original complete verifier and its negative controls execute on exact
+    accepted426 because their outside-Para8 scope pins exclude this Para7 delta.
+    Current repository preservation is enforced by verify_files/verify_scope;
+    this function retains live row/card/selection/continuation semantics.
+    """
+    root = Path(root).resolve()
+    accepted = module('para7_live_para8_semantics', root / PREVIOUS / 'verify_taps.py')
+    accepted.read = lambda path: read_json(safe_bytes(root, Path(path).relative_to(root).as_posix()))
+    canonical = accepted.canonical_words(root)
+    rows, cards = {}, {}
+    totals = Counter(ayahs=0, bodyWords=0, runtimeClauses=0, linkedSegments=0,
+                     sharedSegments=0, localHindiTargets=0, continuedHindiTargets=0,
+                     neutralHindiTargets=0, phraseGroups=0)
+    for surah, ayah_count in ((6, 165), (7, 206)):
+        authored = read_json(safe_bytes(root, f'source-vault/easy-hindi/surah-{surah:03}.json'))
+        exported = read_json(safe_bytes(root, f'data/easy-hindi/{surah:03}.json'))
+        packed = read_json(safe_bytes(root, f'app/src/main/assets/easy-hindi/{surah:03}.json'))
+        refs = [f'{surah}:{ayah}' for ayah in range(1, ayah_count + 1)]
+        require([row['ref'] for row in authored] == [row['ref'] for row in exported] == refs,
+                'Retained Para8 source/export inventory differs')
+        require(packed['format'] == 2 and packed['surah'] == surah
+                and list(packed['verses']) == [str(ayah) for ayah in range(1, ayah_count + 1)],
+                'Retained Para8 runtime inventory differs')
+        exports = {row['ref']: row for row in exported}
+        for source in authored:
+            ref = source['ref']
+            if ref not in accepted.REFS:
+                continue
+            accepted.check_row(source, canonical)
+            row = accepted.enrich(accepted.refine(copy.deepcopy(source)), canonical[ref])
+            accepted.check_row(row, canonical)
+            expected = accepted.expanded(row, canonical[ref])
+            accepted.check_row(expected, canonical)
+            require(expected == exports[ref], 'Retained Para8 export differs from authored row: ' + ref)
+            shipped = packed['verses'][ref.split(':')[1]]
+            built = {'fullAyahEasy': row['fullAyahEasy'], 'teacherSummary': row['teacherSummary'],
+                     'wordCount': len(canonical[ref]),
+                     'clauses': [accepted.runtime_clause(clause, row.get('wordMeanings', {}), canonical[ref])
+                                 for clause in row['clauses']]}
+            require(shipped == built, 'Retained Para8 runtime differs from authored row: ' + ref)
+            require(' '.join(''.join(piece[1] for piece in clause['hindi'])
+                             for clause in shipped['clauses']) == source['fullAyahEasy'],
+                    'Retained Para8 runtime paragraph differs: ' + ref)
+            tokens = [token for clause in exports[ref]['clauses'] for token in clause['arTokens']]
+            require([token['id'] for token in tokens] == [f'w{word}' for word in range(1, len(canonical[ref]) + 1)]
+                    and [token['text'] for token in tokens] == canonical[ref],
+                    'Retained Para8 Arabic word inventory differs: ' + ref)
+            cards[ref] = {int(token['id'][1:]): token for token in tokens}
+            rows[ref] = row
+            forward, _ = accepted.source_maps(row)
+            require(set(forward) == set(range(1, len(canonical[ref]) + 1)),
+                    'Retained Para8 Arabic-to-Hindi targets differ: ' + ref)
+            totals.update(ayahs=1, bodyWords=len(canonical[ref]), runtimeClauses=len(shipped['clauses']))
+            for clause in shipped['clauses']:
+                for link in clause['links']:
+                    totals['phraseGroups'] += link[0] != link[1]
+                    for word in range(link[0], link[1] + 1):
+                        custom = clause.get('wordMeanings', {}).get(str(word), {})
+                        actual = {'baseMeaning': custom.get('baseMeaning', link[4]),
+                                  'contextMeaning': custom.get('contextMeaning', link[2]),
+                                  'teacherNote': custom.get('teacherNote', link[3] or clause['note'])}
+                        require(all(value and value == cards[ref][word][field] for field, value in actual.items()),
+                                f'Retained Para8 runtime/export card differs: {ref}w{word}')
+                for piece in clause['hindi']:
+                    if piece[0]:
+                        totals.update(linkedSegments=1, localHindiTargets=accepted.runs(piece[1]),
+                                      sharedSegments=len(piece) == 3)
+                    elif len(piece) == 3:
+                        totals['continuedHindiTargets'] += accepted.runs(piece[1])
+                    else:
+                        totals['neutralHindiTargets'] += accepted.runs(piece[1])
+    require(list(rows) == accepted.REFS, 'Retained Para8 complete ayah coverage differs')
+    require(dict(totals) == {'ayahs': 142, 'bodyWords': 2566, 'runtimeClauses': 387,
+                            'linkedSegments': 3099, 'sharedSegments': 82, 'localHindiTargets': 5677,
+                            'continuedHindiTargets': 9, 'neutralHindiTargets': 0, 'phraseGroups': 2},
+            'Retained Para8 semantic totals differ')
+    fixtures = accepted.fixtures(rows, cards, root / PREVIOUS)
+    require(fixtures == {'literal-cases.json': 43, 'reverse-cases.json': 65,
+                         'base-cases.json': 32, 'clause-cases.json': 21, 'continuation-cases.json': 9},
+            'Retained Para8 fixture coverage differs')
+    return {'status': 'PASS', 'totals': dict(totals), 'fixtureCounts': fixtures,
+            'localHindiTargetsIncludingOpening': totals['localHindiTargets'] + 12,
+            'preservationAuthority': 'Exact accepted426 file/scope guard plus unchanged full verifier replay'}
+
+
 def verify(root=ROOT):
     root = Path(root).resolve()
     receipt = load_contract(root)
@@ -434,6 +517,7 @@ def verify(root=ROOT):
     verify_runner_scope(root)
     history = verify_preservation(root)
     verify_workflow(root)
+    live_para8 = verify_live_para8(root)
     audit = module('para7_current_semantics', root / DIRECTORY / 'verify.py').verify(root=root)
     require(audit.get('status') in ('passed', 'PASS') and not audit.get('errors'),
             'Current Para 7 semantic verification failed: ' + json.dumps(audit, ensure_ascii=False))
@@ -441,7 +525,7 @@ def verify(root=ROOT):
             'reviewedSuccessors': len(receipt['successors']), 'sealedReviewFiles': len(receipt['addedFiles']),
             'preservedNativeMethods': old_count, 'currentNativeMethods': new_count,
             'exactNativeSuccessors': successor_count, 'scope': scope,
-            'historicalPreservation': history, 'semanticAudit': audit}
+            'historicalPreservation': history, 'semanticAudit': audit, 'livePara8': live_para8}
 
 
 def authenticate_snapshot(snapshot):
@@ -466,18 +550,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--para7-current-only', action='store_true')
     parser.add_argument('--para7-baseline-snapshot', type=Path,
-                        default=Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para7-main9-baseline')
-    parser.add_argument('--para9-test', choices=DIRECT_TESTS)
+                        default=Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para7-main8-baseline')
+    parser.add_argument('--para8-test', choices=DIRECT_TESTS)
     args, forwarded = parser.parse_known_args()
-    require(not args.para7_current_only or not (forwarded or args.para9_test),
+    require(not args.para7_current_only or not (forwarded or args.para8_test),
             'Current-only cannot skip a requested replay')
-    require(not args.para9_test or not forwarded, 'Accepted test cannot replace a historical replay')
+    require(not args.para8_test or not forwarded, 'Accepted test cannot replace a historical replay')
     result = verify()
     if not args.para7_current_only:
         snapshot = args.para7_baseline_snapshot.resolve()
         authenticate_snapshot(snapshot)
         command = [sys.executable, '-B', str(snapshot / PREVIOUS /
-                                            (args.para9_test or 'integration.py')), *forwarded]
+                                            (args.para8_test or 'integration.py')), *forwarded]
         environment = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}
         for name in ('PYTHONPATH', 'PYTHONHOME', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE'):
             environment.pop(name, None)

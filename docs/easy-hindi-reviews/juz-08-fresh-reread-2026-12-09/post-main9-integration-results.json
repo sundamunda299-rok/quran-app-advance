@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "edition": "1.3.91",
+  "acceptedMainBaseline": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+  "acceptedFiles": 3667,
+  "reviewedSuccessorFiles": 15,
+  "preservedNeighborRowsAcrossThreeLayers": 687,
+  "nativeInventory": {
+    "acceptedMethods": 303,
+    "addedParaEightMethods": 6,
+    "total": 309
+  },
+  "integrationControls": {
+    "tests": 41,
+    "seconds": 11.795,
+    "status": "passed",
+    "log": "post-main9-integration-tests.log"
+  },
+  "semanticControls": {
+    "tests": 15,
+    "status": "passed",
+    "executedBy": "review_anam"
+  },
+  "liveValidation": {
+    "tests": 117,
+    "seconds": 25.379,
+    "status": "passed",
+    "evidence": "post-main9-independent-review.json"
+  },
+  "focusedNative": {
+    "tests": 25,
+    "status": "passed",
+    "evidence": "post-main9-native-results.json"
+  },
+  "acceptedNestedReplay": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py",
+      "--verify-current-only"
+    ],
+    "returncode": 0,
+    "elapsedSeconds": 30.365,
+    "log": "post-main9-accepted-replay.log",
+    "logSha256": "de65f02697e1e580698d794f30b109278a98c6058a22968116d78a39308223af",
+    "authenticatedReports": [
+      {
+        "status": "PASS",
+        "baseline": "0f71b7f554913a80c2bad45e7d4c341e3f794fe4",
+        "preservedAcceptedFiles": 3520,
+        "currentNativeMethods": 291
+      },
+      {
+        "status": "PASS",
+        "baseline": "0e6b6c88084d6959e15a15cc624acd9dc6bd3a21",
+        "preservedAcceptedFiles": 3553,
+        "currentNativeMethods": 299,
+        "acceptedPublicationReplay": "PASS"
+      },
+      {
+        "status": "PASS",
+        "baseline": "590a42962349cf02859fca1803766ddddeaaa18c",
+        "preservedAcceptedFiles": 3614,
+        "currentNativeMethods": 303,
+        "acceptedPublicationReplay": "PASS"
+      },
+      {
+        "status": "PASS",
+        "baseline": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+        "preservedAcceptedFiles": 3667,
+        "currentNativeMethods": 309,
+        "acceptedPublicationReplay": "PASS"
+      }
+    ]
+  },
+  "logSha256": {
+    "post-main9-integration-tests.log": "5aa404ed58e373385cf832dbbc545f1838f1e4dd4d6ac3a039fdf5c55280f6c7",
+    "post-main9-accepted-replay.log": "de65f02697e1e580698d794f30b109278a98c6058a22968116d78a39308223af"
+  },
+  "priorEvidencePreserved": [
+    "final-native-results.json",
+    "focused-native.log",
+    "offline-results.json",
+    "accepted-replay.log"
+  ]
+}

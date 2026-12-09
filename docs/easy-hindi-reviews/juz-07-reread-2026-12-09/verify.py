@@ -17,7 +17,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 DIRECTORY = "docs/easy-hindi-reviews/juz-07-reread-2026-12-09"
-BASELINE = "590a42962349cf02859fca1803766ddddeaaa18c"
+BASELINE = "42623728faa491c0e9920d131172e8d2de71662b"
+READING_BASELINE = "590a42962349cf02859fca1803766ddddeaaa18c"
 FIXTURE_COUNTS = {"literal": 120, "reverse": 94, "note": 95}
 FIXTURE_FILES = {"literal": "native-literal-cases.json",
                  "reverse": "native-reverse-cases.json",
@@ -191,7 +192,20 @@ def reading_checks(root, layers, canonical):
                 "Missing specific rereading record: " + ref)
         require(row["finalSourceSha256"] == row_digest(layers[s][0][a - 1]),
                 "Source changed after the final rereading record: " + ref)
-    return {"primaryAyahs": len(observed), "independentRereadAyahs": len(root_reading["ayahs"])}
+    previous = module("para7_reading_publication_boundary", directory / "preserve_previous.py")
+    original = previous.validate_record(previous.load_preservation(root))
+    composition = previous.load_main8_composition(root)
+    previous.verify_main8_retained_evidence(root, composition)
+    for surah in (5, 6):
+        path = paths(surah)[0]
+        raw = (Path(root) / path).read_bytes()
+        require(json.loads(raw) == layers[surah][0], "Reading check requires the actual complete source: " + path)
+        published = previous.published_para7_bytes(root, path, raw)
+        require(digest(published) == original[path]["currentFileSha256"],
+                "Published source seal changed after the final Para 7 reading: " + path)
+    return {"primaryAyahs": len(observed), "independentRereadAyahs": len(root_reading["ayahs"]),
+            "readingBaseline": READING_BASELINE, "publishedPara7Commit": previous.PUBLISHED_COMMIT,
+            "publishedSourceSeals": 2, "readingCreditForIncomingPara8Rows": 0}
 
 
 def verify(root=ROOT):

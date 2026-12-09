@@ -15,9 +15,11 @@ def verify(repo):
     for item in record["files"]:
         path = item["path"]
         current = (repo / path).read_bytes()
+        current = previous.published_para7_bytes(repo, path, current)
         previous.restore_from_record(current, path, record)
         counts[path] = len(item["changedRows"])
     previous.verify_retained_history(repo, record)
+    previous.verify_main8_retained_evidence(repo, previous.load_main8_composition(repo))
     contract = json.loads((repo / previous.AUDIT / "preservation-contract.json").read_bytes())
     historical_before = record["historicalVerifier"]["before"]
     expected = {
@@ -50,6 +52,7 @@ def main():
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
     print("PASS: exact source/export/runtime successor rows in 5:82–120 and 6:1–110; "
+          "the 19 accepted Para 8 suffix rows restore the exact published Para 7 view first; "
           "all six complete pre-task files restored without disk mutation; "
           f"{receipts} historical evidence files unchanged; "
           "all existing historical verifier checks retained. "

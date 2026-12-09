@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Negative controls for exact Para 7 scope and unchanged accepted replay."""
 import contextlib
+import copy
 import io
 import json
 import os
@@ -17,7 +18,7 @@ class Para7Integration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.helper = review.module('para7_test_helpers', review.ROOT / review.HELPER)
-        cls.snapshot = Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para7-main9-baseline'
+        cls.snapshot = Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para7-main8-baseline'
 
     def altered_bytes(self, relative, transform):
         original = review.safe_bytes
@@ -31,10 +32,14 @@ class Para7Integration(unittest.TestCase):
         self.assertEqual(result['status'], 'PASS')
         self.assertEqual((result['preservedAcceptedFiles'], result['reviewedSuccessors'],
                           result['preservedNativeMethods'], result['currentNativeMethods']),
-                         (3667, 14, 303, 307))
+                         (3707, 14, 309, 313))
         self.assertEqual(result['scope'], {'reviewedAyahsPerLayer': 149, 'layers': 3,
                                           'preservedOtherRows': 408})
         self.assertEqual(result['historicalPreservation']['historicalReadingCreditForCurrentRows'], 0)
+        self.assertEqual(result['livePara8']['status'], 'PASS')
+        self.assertEqual(result['livePara8']['totals']['ayahs'], 142)
+        self.assertEqual(result['livePara8']['totals']['bodyWords'], 2566)
+        self.assertEqual(sum(result['livePara8']['fixtureCounts'].values()), 170)
 
     def test_changed_receipt_and_control_are_rejected(self):
         for path in (review.CONTRACT, review.SELF):
@@ -105,7 +110,7 @@ class Para7Integration(unittest.TestCase):
 
     def test_accepted_metadata_and_review_history_are_retained(self):
         original = review.safe_bytes
-        for key in ('paraNineFreshReview', 'paraFourteenFreshReview', 'paraElevenFreshReview', 'reviewStatus'):
+        for key in ('paraEightFreshReview', 'paraNineFreshReview', 'paraFourteenFreshReview', 'paraElevenFreshReview', 'reviewStatus'):
             def read(root, path, mode=None):
                 raw = original(root, path, mode)
                 if path in (review.MANIFEST, review.ASSET_MANIFEST):
@@ -125,7 +130,8 @@ class Para7Integration(unittest.TestCase):
     def test_accepted_native_methods_cannot_change_or_disappear(self):
         methods, _ = self.helper.native_methods(review.original(review.NATIVE))
         for name in ('productionTapsForEveryJuzFifteenWordAtBothWidthsAndLayouts',
-                     'juzNinePublishedCardsMatchActualAndroidRuntime'):
+                     'juzNinePublishedCardsMatchActualAndroidRuntime',
+                     'juzEightPublishedCardsMatchActualAndroidRuntime'):
             body = methods[name].encode()
             for replacement in (b'', body.replace(b'{', b'{\n        // changed old assertion\n', 1)):
                 with self.subTest(name=name, removed=not replacement), self.altered_bytes(
@@ -160,15 +166,67 @@ class Para7Integration(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Historical verifier changed beyond'):
                 review.verify_preservation()
 
+    def test_retained_para8_current_cards_and_runtime_are_checked(self):
+        for path in ('data/easy-hindi/006.json', 'app/src/main/assets/easy-hindi/006.json'):
+            def mutate(raw):
+                data = json.loads(raw)
+                if path.startswith('data/'):
+                    row = next(row for row in data if row['ref'] == '6:111')
+                    row['clauses'][0]['arTokens'][0]['baseMeaning'] = 'गलत'
+                else:
+                    data['verses']['111']['teacherSummary'] += ' गलत'
+                return json.dumps(data, ensure_ascii=False).encode()
+            with self.subTest(path=path), self.altered_bytes(path, mutate):
+                with self.assertRaisesRegex(ValueError, 'Retained Para8 (export|runtime) differs'):
+                    review.verify_live_para8()
+
+    def test_retained_para8_current_fixtures_and_continuations_are_checked(self):
+        for filename, field, error in (('base-cases.json', 'base', 'Wrong base card'),
+                                       ('continuation-cases.json', 'continuedFrom', 'wrong-source continued')):
+            def mutate(raw):
+                data = json.loads(raw)
+                data[0][field] = 'Q:6:110:W:1' if field == 'continuedFrom' else 'गलत'
+                return json.dumps(data, ensure_ascii=False).encode()
+            with self.subTest(filename=filename), self.altered_bytes(review.PREVIOUS + '/' + filename, mutate):
+                with self.assertRaisesRegex(AssertionError, error):
+                    review.verify_live_para8()
+
+    def test_consistent_wrong_para8_cards_still_fail_independent_meaning(self):
+        accepted = review.module('para7_para8_negative_compiler', review.ROOT / review.PREVIOUS / 'verify_taps.py')
+        canonical = accepted.canonical_words(review.ROOT)
+        source_path = 'source-vault/easy-hindi/surah-006.json'
+        export_path = 'data/easy-hindi/006.json'
+        runtime_path = 'app/src/main/assets/easy-hindi/006.json'
+        source = review.read_json(review.safe_bytes(review.ROOT, source_path))
+        row = next(row for row in source if row['ref'] == '6:111')
+        row.setdefault('wordMeanings', {}).setdefault('3', {})['baseMeaning'] = 'गलत'
+        compiled = accepted.enrich(accepted.refine(copy.deepcopy(row)), canonical['6:111'])
+        exported = review.read_json(review.safe_bytes(review.ROOT, export_path))
+        exported[110] = accepted.expanded(compiled, canonical['6:111'])
+        runtime = review.read_json(review.safe_bytes(review.ROOT, runtime_path))
+        runtime['verses']['111'] = {'fullAyahEasy': compiled['fullAyahEasy'],
+            'teacherSummary': compiled['teacherSummary'], 'wordCount': len(canonical['6:111']),
+            'clauses': [accepted.runtime_clause(clause, compiled.get('wordMeanings', {}), canonical['6:111'])
+                        for clause in compiled['clauses']]}
+        replacements = {source_path: source, export_path: exported, runtime_path: runtime}
+        original = review.safe_bytes
+        def read(root, path, mode=None):
+            if path in replacements:
+                return json.dumps(replacements[path], ensure_ascii=False).encode()
+            return original(root, path, mode)
+        with patch.object(review, 'safe_bytes', side_effect=read):
+            with self.assertRaisesRegex(AssertionError, 'Wrong base card: 6:111:3'):
+                review.verify_live_para8()
+
     def test_every_accepted_wrapper_route_keeps_its_arguments(self):
         old = review.original(review.WORKFLOW).decode()
         current = review.safe_bytes(review.ROOT, review.WORKFLOW).decode()
         old_prefix = f'python3 {review.PREVIOUS}/integration.py'
         new_prefix = f'python3 {review.DIRECTORY}/integration.py'
         expected = [line.replace(old_prefix, new_prefix, 1) for line in old.splitlines() if old_prefix in line]
-        self.assertEqual(len(expected), 28)
+        self.assertEqual(len(expected), 31)
         actual = [line for line in current.splitlines()
-                  if new_prefix in line and ' --para9-test ' not in line]
+                  if new_prefix in line and ' --para8-test ' not in line]
         self.assertEqual(actual, expected)
         review.verify_workflow()
 
@@ -183,9 +241,9 @@ class Para7Integration(unittest.TestCase):
         markers = [b' --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication"',
                    b'          python3 tools/test_easy_hindi_validation.py JuzTenDeepReviewGate\n',
                    b'          python3 docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py\n']
-        markers += [f'          python3 {review.ACCEPTED_REVIEW}/verify.py --json\n'.encode(),
-                    f'          python3 {review.ACCEPTED_REVIEW}/test_review.py\n'.encode()]
-        markers += [f'          python3 {review.DIRECTORY}/integration.py --para9-test {name}\n'.encode()
+        markers += [(f'          python3 {review.DIRECTORY}/integration.py --para8-accepted-script '
+                     'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/verify.py --json\n').encode()]
+        markers += [f'          python3 {review.DIRECTORY}/integration.py --para8-test {name}\n'.encode()
                     for name in review.DIRECT_TESTS]
         markers += [f'          python3 {review.DIRECTORY}/{name}\n'.encode() for name in review.CURRENT_TESTS]
         for marker in markers:
@@ -233,6 +291,8 @@ class Para7Integration(unittest.TestCase):
 
     def test_all_inherited_option_families_are_forwarded_without_reinterpretation(self):
         variants = [[], ['--current-only'], ['--verify-current-only'],
+                    ['--para8-verify-current-only'], ['--para8-accepted-baseline', '/tmp/accepted-para8-custom'],
+                    ['--para8-accepted-script', 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/verify.py', '--json'],
                     ['--para9-current-only'], ['--para9-baseline', '/tmp/accepted-para9-custom'],
                     ['--para9-accepted-script', 'docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py'],
                     ['--para14-baseline-snapshot', '/tmp/accepted-para14-custom'],
@@ -255,7 +315,7 @@ class Para7Integration(unittest.TestCase):
     def test_direct_accepted_tests_use_only_the_exact_snapshot(self):
         for name in review.DIRECT_TESTS:
             with self.subTest(name=name):
-                call = self.invoke_stubbed(['--para9-test', name])
+                call = self.invoke_stubbed(['--para8-test', name])
                 self.assertEqual(call.args[0], [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / name)])
 
     def test_replay_environment_cannot_redirect_imports_or_git(self):
@@ -266,7 +326,7 @@ class Para7Integration(unittest.TestCase):
         self.assertEqual(call.kwargs['env']['PYTHONDONTWRITEBYTECODE'], '1')
 
     def test_failed_replay_reauthenticates_both_trees(self):
-        args = ['integration.py', '--para7-baseline-snapshot', str(self.snapshot), '--para9-test', 'test_integration.py']
+        args = ['integration.py', '--para7-baseline-snapshot', str(self.snapshot), '--para8-test', 'test_integration.py']
         with patch.object(sys, 'argv', args), patch.object(review, 'verify', return_value={'status': 'PASS'}) as verify, \
                 patch.object(review, 'authenticate_snapshot') as authenticate, \
                 patch.object(subprocess, 'run', side_effect=subprocess.CalledProcessError(1, 'parent')):
@@ -276,7 +336,7 @@ class Para7Integration(unittest.TestCase):
         self.assertEqual(authenticate.call_count, 2)
 
     def test_private_current_only_cannot_skip_requested_replay(self):
-        for tail in (['--current-only'], ['--para9-test', 'test_integration.py']):
+        for tail in (['--current-only'], ['--para8-test', 'test_integration.py']):
             with self.subTest(tail=tail), patch.object(sys, 'argv', ['integration.py', '--para7-current-only', *tail]), \
                     patch.object(review, 'verify') as verify:
                 with self.assertRaisesRegex(ValueError, 'Current-only cannot skip'):
@@ -284,7 +344,7 @@ class Para7Integration(unittest.TestCase):
                 verify.assert_not_called()
 
     def test_direct_accepted_test_cannot_consume_historical_arguments(self):
-        args = ['integration.py', '--para9-test', 'test_integration.py', '--replay-parent', 'para26']
+        args = ['integration.py', '--para8-test', 'test_integration.py', '--replay-parent', 'para26']
         with patch.object(sys, 'argv', args), patch.object(review, 'verify') as verify:
             with self.assertRaisesRegex(ValueError, 'cannot replace a historical replay'):
                 review.main()

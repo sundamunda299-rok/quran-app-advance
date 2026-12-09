@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "acceptedMain": "42623728faa491c0e9920d131172e8d2de71662b",
+  "edition": "1.3.92",
+  "dataComposition": [
+    {
+      "path": "source-vault/easy-hindi/surah-006.json",
+      "sha256": "d59ffa4d08fa2001ae6dfa4a4d06ae926adcd1ce635d3bfecd6dd4ea9ea1575d",
+      "para7PrefixMatchesPublished271": true,
+      "suffixMatchesAccepted426": true
+    },
+    {
+      "path": "data/easy-hindi/006.json",
+      "sha256": "ec5614c55fc65cbf5c0bad0ccd104aadd37ad5abec22f465fc0256877a52acf8",
+      "para7PrefixMatchesPublished271": true,
+      "suffixMatchesAccepted426": true
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/006.json",
+      "sha256": "8d6bb83a3a5c8c42e35e7b80299bdcebf95dc5139f40e0b77d87b50bfc2851dd",
+      "para7PrefixMatchesPublished271": true,
+      "suffixMatchesAccepted426": true
+    }
+  ],
+  "builder": {
+    "log": "tests/main8-global/build.log"
+  },
+  "validation": {
+    "authoredAyahs": 6229,
+    "existingFatihaAyahs": 7,
+    "log": "tests/main8-global/validation.log"
+  },
+  "negativeControls": {
+    "testsPassed": 117,
+    "log": "tests/main8-global/controls.log"
+  },
+  "logSha256": {
+    "tests/main8-global/build.log": "02bb376c41fb20c53f99e7e20b8a81ec51b4699569a3dfc16b220e683948bab3",
+    "tests/main8-global/controls.log": "6710ed177570068cd48286e276ad948bf91a86a510781667fd3e729e5e0e2655",
+    "tests/main8-global/validation.log": "0f9022a6f3cdb60e492d9f3aec945cd017bef7f49bcb4733f865cf818a34ff02"
+  }
+}

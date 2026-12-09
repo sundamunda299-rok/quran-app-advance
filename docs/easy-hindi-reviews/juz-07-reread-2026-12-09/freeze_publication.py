@@ -19,12 +19,12 @@ def reason(path):
     if path in review.GENERATED:
         return 'Reproducible Para 7 export/runtime successors; other rows remain exact.'
     return {
-        review.BUILDER: 'Metadata only: edition 1.3.91 and the new Para 7 review record.',
+        review.BUILDER: 'Metadata only: edition 1.3.92 and the new Para 7 review record.',
         review.NATIVE: 'Four new Para 7 methods and explicitly recorded stronger shared helpers.',
         review.NATIVE_RUNNER: 'Capture the one new historical-fixture transition dependency.',
         review.PARALLEL_TESTS: 'Prepare the same one transition dependency in runner controls.',
         review.HISTORICAL_VERIFIER: 'Read-only authenticated reversal before existing historical gates.',
-        review.WORKFLOW: 'Preserve all accepted checks; add Para 7 validation/snapshot and the reviewed 60-minute verify budget.',
+        review.WORKFLOW: 'Preserve all accepted checks; add Para 7 validation/snapshot and the inherited 60-minute verify budget.',
         review.MANIFEST: 'Mirror reviewed metadata and exact Surah 5/6 generated hashes.',
         review.ASSET_MANIFEST: 'Mirror reviewed metadata and exact Surah 5/6 generated hashes.',
     }[path]
@@ -40,6 +40,7 @@ def freeze():
     review.verify_runner_scope(root)
     review.verify_preservation(root)
     review.verify_workflow(root)
+    review.verify_live_para8(root)
     audit = review.module('para7_freeze_semantics', root / review.DIRECTORY / 'verify.py').verify(root=root)
     review.require(audit.get('status') in ('passed', 'PASS') and not audit.get('errors'),
                    'Current semantic checks must pass before publication sealing')

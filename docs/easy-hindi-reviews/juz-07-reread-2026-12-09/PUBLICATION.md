@@ -1,78 +1,68 @@
-# Para 7 publication boundary
+# Para 7 publication composed with accepted Para 8 main
 
-The accepted predecessor is main commit `5d376b0c7badfb3937517aa85a1144480b0c1f09`, tree `9a2fb64db9579e083fdd152a6e05fb85f8f8240f`, containing 3,667 tracked files. It includes the concurrently merged Para 9 review and the preceding Para 14 review. Every earlier publication receipt, native result, translation source, production reader implementation, and historical workflow remains an accepted input to this boundary.
+The current publication baseline is **`42623728faa491c0e9920d131172e8d2de71662b`**, tree **`2d217d901c789a0ff831f1dd518fc66f22fbc559`**, containing 3,707 tracked files. This is the accepted Para 8 merge on top of Para 9. The combined metadata edition is **1.3.92**. All incoming Para 8 content, production-reader changes, fixture transitions, metadata and historical evidence are retained.
 
-## Current scope
+The Para 7 review remains **5:82–120 and 6:1–110**. Incoming Surah 6 rows 111–165 remain exact accepted Para 8 rows in source, export and runtime. Surah 5 retains the published Para 7 data; Surah 7 and the incoming production reader/validation-test changes remain exact accepted426 bytes. The combined Surah 6 is the published271 prefix and accepted426 suffix in every representation.
 
-`integration.py` allows exactly fourteen existing files to change:
+## Closed successor scope
 
-| Files | Allowed change |
+| Accepted path group | Allowed successor |
 | --- | --- |
-| Surah 5 and 6 source, expanded export, compact Android assets: six files | Only 5:82–120 and 6:1–110. The complete ordered inventories remain present; all 408 other row instances across the three layers remain unchanged. |
-| `tools/build_easy_hindi.py` | Only edition 1.3.91, the Para 7 review metadata, and its appended review status. Builder logic and every older review record remain unchanged. |
-| Both Hindi manifests | Identical metadata mirrors and the current Surah 5/6 source/runtime hashes and alignment-group counts. Every other surah entry remains unchanged. |
-| `ReaderHitTest.java` | Four new Para 7 methods, a stronger existing Para 7 traversal, and seven precisely recorded helper successors. The other 302 accepted test bodies remain exact. The complete inventory grows from 303 to 307 methods. |
-| Native `run_all.py` and its parallel-runner control fixture | Only the new `native-fixture-transitions.json` input is added. All existing dependencies and execution logic remain unchanged. |
-| The original Juz 6–7 verifier | Four lines authenticate and reverse the new rows before its existing checks. Every previous assertion remains present. |
-| The offline-content workflow | The authenticated outer replay routing, the five current Para 7 commands and the exact verify-job budget increase from 35 to 60 minutes described below. |
+| Surah 5/6 source, expanded export and Android runtime: six files | Only the 149 Para 7 rows. All 408 neighboring row instances remain identical to accepted426, including incoming Para 8 changes. |
+| `tools/build_easy_hindi.py` | Only edition 1.3.92, the Para 7 metadata record and its appended review status. Every prior record, including `paraEightFreshReview`, and all builder logic remain exact. |
+| Both Hindi manifests | Exact mirrored metadata plus the current Surah 5/6 hashes and group counts. Other surah entries remain exact. |
+| `ReaderHitTest.java` | Four new Para 7 methods; the existing Para 7 traversal and seven shared helpers have exact documented before/after bodies. Incoming Para 8 behavior is preserved within those bodies. |
+| Native runner and its parallel-runner control | Only our transition-file dependency is added to the complete incoming inventory. |
+| Original Juz 6–7 verifier | Only the existing authenticated, read-only historical-content hook. |
+| Offline-content workflow | The exact outer replay transformation described below. Incoming 60-minute verification, native and historical budgets remain unchanged. |
 
-The fourteen-file list is closed. All other accepted files must match their original Git blob and mode. The existing generated SQLite allowance remains limited to a correct `sqlite_sha256` in the content manifest; it cannot change any other content-manifest field. New evidence is confined to this review directory and is individually hashed.
+These are fourteen existing-file successors. Every other accepted file and executable mode is authenticated against the Git inventory. In particular, the canonical Arabic, Surah 7, incoming production `LinkedAyahTranslation.java`, incoming validation controls and every accepted Para 8 review file remain byte-identical. The existing content-manifest policy permits only a generated SQLite checksum change, paired with verification of that database.
 
-`publication.json` pins the exact before/after SHA-256 for all fourteen successors and every new evidence file. The integration control's normalized hash is included; its only normalized bytes are its own receipt-hash declaration. This prevents an edited control from satisfying an unchanged receipt. `freeze_publication.py` is an explicit authoring operation and is never invoked by CI. Before sealing it runs the current semantic, scope, metadata, native-preservation, runner, historical-preservation and workflow checks. It rejects an unrelated tracked change or an unlisted input outside this directory.
+`publication.json` pins every successor's exact before/after SHA-256 and every added evidence file. The integration control is also pinned, with only its own receipt-hash declaration normalized. `freeze_publication.py` is an explicit authoring operation and never runs in CI. Before sealing it validates current scope, metadata, native preservation, runner inputs, historical preservation, exact workflow, live Para 8 semantics and current Para 7 semantics. A changed or unknown input prevents sealing or replay.
 
-## Historical replay
+## Accepted commands and live Para 8 semantics
 
-The immediate accepted wrapper is `juz-09-main-integration-2026-12-09/integration.py`. The new workflow retains all **28 existing invocations and every argument**, routing them through the new Para 7 guard. The direct Para 9 integration-control script runs in the exact accepted checkout through `--para9-test test_integration.py`. Each earlier wrapper then receives the arguments it already understood. No current content is substituted into an old publication receipt.
+All **31 incoming Para 8 wrapper invocation lines** keep their exact arguments and order. Only their executable prefix changes to this Para 7 outer guard. Incoming private flags remain unconsumed: `--para8-verify-current-only`, `--para8-accepted-baseline` and `--para8-accepted-script`. The full Para 9/14/11 and older option families also remain unchanged.
 
-The two direct Para 9 semantic commands remain live and unchanged: `juz-09-deep-review-2026-12-09/verify.py --json` and its `test_review.py`. They validate their own Surahs 7/8 and canonical Arabic; the Para 7 publication preserves those six source/export/runtime files as exact accepted bytes.
+The three original direct Para 8 commands—`verify_taps.py`, `test_review.py` and `test_integration.py`—run unchanged in the authenticated accepted426 checkout through the private `--para8-test` option. Their full original preservation rules pin unrelated data to the pre-Para8 baseline; those rules correctly exclude the new Para 7 changes and are not edited or disabled.
 
-The outer wrapper has distinct private options:
+Current Para 8 content is additionally validated on the **actual combined source/export/runtime files** by `verify_live_para8`. It uses the unchanged Para 8 compiler and semantic helper functions to check all **142 ayahs / 2,566 words**, complete card parity, paragraph reconstruction, Arabic identities, forward targets, nine continued fragments and the exact **170 independent fixtures**. Its preserved totals include 387 clauses, 3,099 linked segments, 82 shared segments and 5,689 Hindi targets including the opening. Repository preservation for this live check is supplied by the outer exact file/scope seal.
 
-- `--para7-current-only` runs the complete current publication check without requesting a historical replay.
-- `--para7-baseline-snapshot PATH` selects the exact accepted checkout, defaulting to `$RUNNER_TEMP/accepted-para7-main9-baseline` or `/tmp/accepted-para7-main9-baseline`.
-- `--para9-test test_integration.py` runs the accepted Para 9 integration controls.
+New corruption controls demonstrate that current export/runtime drift fails, changing original base/continuation fixtures fails, and a consistently wrong meaning compiled into source, export and runtime still fails the independent base fixture. These controls cannot pass by inspecting only the accepted snapshot. The complete original Para 8 controls still execute on accepted426.
 
-Incoming `--para9-current-only`, `--para9-baseline`, and `--para9-accepted-script` remain with the accepted Para 9 wrapper. Its existing `--current-only`, `--para14-baseline-snapshot`, `--para11-test`, `--verify-current-only`, `--accepted-baseline`, and every older lineage option also pass through unchanged. Combining the private current-only option with a requested replay is rejected. A direct accepted test cannot consume an unrelated historical request.
+## Replay isolation and CI
 
-The accepted checkout must be separate, have the exact commit and tree, and preserve every tracked file and mode. It is checked before and after execution. The current publication is also checked before and after execution, including when a replay fails. The subprocess receives its original argument order, runs from the accepted checkout, and cannot inherit Python import or Git directory overrides. Newer source files are never written into the accepted checkout.
+Private Para 7 options are:
 
-## CI and real execution
+- `--para7-current-only`: current union verification only; it rejects any simultaneous replay request.
+- `--para7-baseline-snapshot`: exact accepted426 checkout; default `$RUNNER_TEMP/accepted-para7-main8-baseline`.
+- `--para8-test`: one of the three exact original direct commands; it rejects leftover historical arguments.
 
-Both offline jobs add the following exact new snapshot preparation; all existing ancestor fetches and worktree preparation remain unchanged:
+Both offline jobs prepare the accepted snapshot with its complete commit/tree identity:
 
-```bash
-accepted=5d376b0c7badfb3937517aa85a1144480b0c1f09
+```sh
+accepted=42623728faa491c0e9920d131172e8d2de71662b
 git fetch --no-tags --depth=1 origin "$accepted"
-test "$(git rev-parse "$accepted^{tree}")" = 9a2fb64db9579e083fdd152a6e05fb85f8f8240f
-git worktree add --detach "$RUNNER_TEMP/accepted-para7-main9-baseline" "$accepted"
-git -C "$RUNNER_TEMP/accepted-para7-main9-baseline" diff --exit-code "$accepted" --
+test "$(git rev-parse "$accepted^{tree}")" = 2d217d901c789a0ff831f1dd518fc66f22fbc559
+snapshot="$RUNNER_TEMP/accepted-para7-main8-baseline"
+git worktree add --detach "$snapshot" "$accepted"
+git -C "$snapshot" diff --exit-code "$accepted" --
 ```
 
-The current offline job adds `verify.py`, `test_review.py`, `verify_preservation.py`, `test_preservation.py`, and `test_integration.py` from this directory. The live Para 9, Para 10 and Para 13 semantic commands remain present. The complete native job, Android packaging and lint commands, historical replay matrix and networking restrictions remain unchanged. Only the current verify-job budget increases from 35 to 60 minutes for the observed runtime reason recorded below. Native execution discovers all 307 methods, including the four additions; it is never replaced by the focused review run.
+The complete current publication and complete accepted snapshot are authenticated before and after every replay, including a failed replay. Environment variables that redirect Python or Git are removed. No branch tip, unpublished local checkpoint, changed old receipt or user-written path can replace the fixed accepted snapshot.
 
-The current guard and its negative controls can be reproduced after preparing the exact snapshot:
+The five current Para 7 commands remain live: `verify.py`, `test_review.py`, `verify_preservation.py`, `test_preservation.py` and `test_integration.py`. The complete incoming native job is unchanged and discovers **313 methods**: 309 accepted methods plus four new Para 7 methods. The two full historical matrix jobs, every ancestor fetch, every previous argument, the networking restriction and all Android packaging/lint commands remain present.
 
-```bash
-python3 -B docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py --para7-current-only
-python3 -B docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_integration.py
-```
+The accepted Para 8 workflow already grants the verify job **60 minutes**. This composition preserves that exact setting; it does not apply the earlier 35→60 change a second time. The 271 head's hosted result and earlier cancellation evidence remain attributed to their actual heads. The new composition requires its own complete hosted execution.
 
-The tests exercise actual refusal of changed receipts, altered old evidence, adjacent out-of-scope ayahs, missing ayahs, removed native methods, unapproved helper changes, weakened runner inputs, changed historical checks, dropped workflow commands and dirty accepted snapshots. Separate forwarding controls inspect the precise subprocess argument list and require reauthentication after failure. These controls establish publication preservation; the semantic ledgers, independent fixtures and native execution receipts establish the content and UI evidence. Each receipt retains the identity and limitations of the actual run it records.
+## Historical data and concurrent Surah 6 preservation
 
-## Preserved pre-merge results
+The original Para 7 archive, preservation contract, reading ledgers and results remain immutable. `main8-preservation.json` separately authenticates the exact 19 incoming Para 8 suffix-row changes across the three Surah 6 files. That bounded inverse first reconstructs the exact published271 Surah 6 bytes; the original Para 7 inverse then reconstructs its original accepted predecessor. Both scopes are exact and disjoint. No old reading credit is assigned to changed rows.
 
-Before Para 9 merged, the local Para 7 checkpoint was `beac302d33ec32e75f7cf7e47a747ffe89c468ee` on accepted main `590a42962349cf02859fca1803766ddddeaaa18c`. Its 28 integration controls passed, its current publication guard passed, and its inherited `--current-only` invocation successfully executed the accepted Para 14 guard. The unchanged accepted Para 14 integration suite also passed all 59 tests.
+The original historical verifier and all original controls remain runnable. The composition adds controls for tampering with either parent's rows, unexpected suffix changes and malformed composition receipts, without rewriting the earlier evidence.
 
-`publication-verification.json` and `tests/publication/accepted-para14-integration-tests.*` retain those actual outcomes. They do not claim to test the later Para 9 composition. `publication-before-main9.json`, `integration-before-main9.py.txt`, and `PUBLICATION-before-main9.md` preserve the exact checkpoint control/evidence bytes. `publication-tested-before-main9.json` preserves the exact earlier receipt named by the completed controls; its SHA-256 was checked against the recorded result before saving it. Current composition outcomes are recorded separately, without rewriting this history.
+## Preserved publication history
 
-The Para 9 merge changes no Para 7 source, expanded export or Android asset. Its four additional native tests and its ninth-para Hindi target-count correction remain accepted. The composed native contract records the same eight Para 7 method/helper successors against that new predecessor, keeping all 303 incoming method identities and adding the four reviewed Para 7 methods.
+The earlier main590 composition, main5d/Para9 composition and CI-budget receipts keep their original results and tested identities. Before the Para 8 merge, the published Para 7 head was **`271dcb2e8c157ed953d8811fc430a3fa0925b5ad`**, tree **`9f591947c443e8202513ac07fb34204d4301b0e9`**. Its publication, integration control, control tests, freezer, workflow and documentation are preserved byte-for-byte in the `before-main8` archives, with hashes in `publication-main8-predecessor.json`.
 
-## CI verification budget follow-up
-
-The accepted Para 9 main run `48319228153` ended its `verify` job `148357165402` with conclusion **cancelled** at approximately 35 minutes 12 seconds. Its complete log contained no assertion failure or traceback: 163 core checks, the 6,236-address checks and corpus retrieval had passed, while Android packaging/lint had not yet been reached. The cancellation timing is consistent with the inherited 35-minute job budget; the log and normalized metadata do not definitively identify the cancellation mechanism.
-
-The first Para 7 PR run `48322160947` then reproduced the cancellation after approximately 35 minutes 12 seconds (`verify` job `148367599840`). Its only error line was “The operation was canceled.”; no assertion failure or traceback appeared. It had passed the 57 Para 24 addendum controls and a complete offline content build and was verifying the accepted Para 24 note follow-up when interrupted. Android packaging had not started. Both historical matrix jobs and all 307 native reader methods passed in this same run. These are earlier-head results; the amended head still requires the full hosted gates.
-
-The scoped follow-up gives only the current `verify` job **60 minutes**. Every command, assertion, network restriction, native job and historical matrix job remains unchanged. No translation, source, runtime asset, native method or fixture changes. The exact workflow transformation and its control also reject restoring the shorter budget. The new head must run the complete CI suite; an earlier run is not substituted for that gate.
-
-`ci-budget-successor.json` records the observed predecessor evidence and exact change. The pre-budget publication/control/workflow bytes and documentation are preserved separately. Earlier receipts keep their original outcomes and tested identities.
+Those archives and earlier execution receipts are evidence for their own versions. They are neither relabelled nor used as a substitute for current union verification. Active tools authenticate archived bytes by file hashes and do not require an unpublished local commit object. Current composition execution is recorded separately after the actual commands complete.
