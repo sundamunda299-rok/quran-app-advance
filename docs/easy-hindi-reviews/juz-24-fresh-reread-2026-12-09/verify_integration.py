@@ -2,9 +2,11 @@
 """Verify the exact reviewed Para24 successors and preserve historical gates.
 
 This checks authored expectations and compilation, not Arabic/Hindi semantics.
-The original review scripts and fixtures remain byte-identical. Their historical
-contracts run in an authenticated accepted checkout; only enumerated, explained
-fixture successors are used for the current reader.
+Para24 review scripts and fixtures retain their original reading provenance.
+Their historical contracts run in an authenticated accepted checkout; only
+enumerated, explained fixture successors are used for the current reader. The
+live preservation boundary is the later accepted main, including its Para29
+content, runtime changes and tests.
 """
 from __future__ import annotations
 
@@ -25,8 +27,10 @@ ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
 BASELINE = '23dc4622397386c1f2b3b559bd116190f7648ad6'
 BASELINE_TREE = 'ea05a41690cf500a7b866c89b3c25eba6eb60b8c'
-EDITION = '1.3.72'
-CONTRACT_SHA256 = '14bf6dfa800e64558643946068999d86e8688c04958614eeafa41d1f7ea9b397'
+INTEGRATION_BASELINE = 'd11874a4b6bab6253733fcbd065a08bb7f6c1a7a'
+INTEGRATION_BASELINE_TREE = 'b56a42dca93a3f3ac60b7ba1e9b666061503c608'
+EDITION = '1.3.73'
+CONTRACT_SHA256 = '810aa0a6b2451f8a4e127b5af89058cf57d32487a4d7af01f6649c69e9c2ea97'
 PREVIOUS = 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08'
 EARLIER = 'docs/easy-hindi-reviews/juz-23-24-review'
 PARA25 = 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09'
@@ -109,6 +113,11 @@ def original(path):
     return git('show', BASELINE + ':' + path)
 
 
+@lru_cache(maxsize=None)
+def accepted(path):
+    return git('show', INTEGRATION_BASELINE + ':' + path)
+
+
 def module(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
     result = importlib.util.module_from_spec(spec)
@@ -116,11 +125,11 @@ def module(name, path):
     return result
 
 
-def baseline_entries():
-    require(git('rev-parse', BASELINE + '^{tree}').decode().strip() == BASELINE_TREE,
+def baseline_entries(commit=INTEGRATION_BASELINE, tree=INTEGRATION_BASELINE_TREE):
+    require(git('rev-parse', commit + '^{tree}').decode().strip() == tree,
             'Accepted baseline tree differs')
     entries = {}
-    for entry in git('ls-tree', '-r', '-z', BASELINE).split(b'\0'):
+    for entry in git('ls-tree', '-r', '-z', commit).split(b'\0'):
         if entry:
             metadata, path = entry.split(b'\t', 1)
             mode, kind, digest = metadata.decode().split()
@@ -135,6 +144,9 @@ def contract(root=ROOT):
     result = read_json(raw)
     require(result['baselineCommit'] == BASELINE and result['baselineTree'] == BASELINE_TREE,
             'Reviewed input baseline differs')
+    require(result['integrationBaselineCommit'] == INTEGRATION_BASELINE and
+            result['integrationBaselineTree'] == INTEGRATION_BASELINE_TREE,
+            'Accepted integration baseline differs')
     require(set(result['files']) == {BUILDER, WORKFLOW, NATIVE, PYTHON_TESTS} |
             {DIRECTORY + '/' + name for name in FIXTURE_NAMES}, 'Reviewed file seal inventory differs')
     for path, digest in result['files'].items():
@@ -142,13 +154,14 @@ def contract(root=ROOT):
     return result
 
 
-def content_manifest(raw, root):
-    before, after = read_json(original(CONTENT_MANIFEST)), read_json(raw)
+def content_manifest(raw, root, predecessor=accepted):
+    original_raw = predecessor(CONTENT_MANIFEST)
+    before, after = read_json(original_raw), read_json(raw)
     require(set(before) == set(after) and
             {key for key in before if before[key] != after[key]} <= {'sqlite_sha256'},
             'Quran content changed beyond host SQLite serialization')
     database = Path(root) / 'app/src/main/assets/quran.sqlite'
-    if raw != original(CONTENT_MANIFEST) or database.exists():
+    if raw != original_raw or database.exists():
         require(after['sqlite_sha256'] == sha(safe_bytes(root, 'app/src/main/assets/quran.sqlite')),
                 'Quran SQLite hash does not match the generated database')
 
@@ -194,6 +207,8 @@ def verify_sources(sealed, root=ROOT):
     changed, paragraphs = set(), set()
     require(len(sealed) == 68 and set(sealed) <= set(REFS), 'Exactly68 reviewed Para24 rows required')
     for path in sorted(SOURCE_PATHS):
+        require(original(path) == accepted(path),
+                'Concurrent accepted main changed the manually reviewed source predecessor: ' + path)
         old, new = read_json(original(path)), read_json(safe_bytes(root, path))
         subset = {ref: value for ref, value in sealed.items() if ref in {r['ref'] for r in old}}
         delta, text_delta = check_source_transition(old, new, subset)
@@ -212,7 +227,7 @@ def verify_sources(sealed, root=ROOT):
 def verify_metadata(receipt, root=ROOT):
     raw = safe_bytes(root, MANIFEST)
     require(raw == safe_bytes(root, RUNTIME_MANIFEST), 'Runtime/export manifests differ')
-    before, after = read_json(original(MANIFEST)), read_json(raw)
+    before, after = read_json(accepted(MANIFEST)), read_json(raw)
     require(set(after) == set(before) | {'paraTwentyFourFreshRereview'}, 'Manifest fields changed unexpectedly')
     require(after['version'] == EDITION and after['paraTwentyFourFreshRereview'] == receipt['manifestMetadata'],
             'Fresh Para24 metadata differs')
@@ -324,12 +339,12 @@ def verify_fixtures(old, layers, root=ROOT):
 
 
 def verify_native(helper, root=ROOT):
-    before, _ = helper.native_methods(original(NATIVE))
+    before, _ = helper.native_methods(accepted(NATIVE))
     after, _ = helper.native_methods(safe_bytes(root, NATIVE))
-    require(len(before) == 223 and set(after) == set(before) | NEW_NATIVE_METHODS,
-            'All223 inherited methods and exactly3 new methods must remain')
+    require(len(before) == 224 and set(after) == set(before) | NEW_NATIVE_METHODS,
+            'All224 inherited methods and exactly3 new methods must remain')
     require(all(after[name] == body for name, body in before.items()), 'Inherited native test body changed')
-    old_python, new_python = original(PYTHON_TESTS), safe_bytes(root, PYTHON_TESTS)
+    old_python, new_python = accepted(PYTHON_TESTS), safe_bytes(root, PYTHON_TESTS)
     require(helper.python_test_cases(old_python) == helper.python_test_cases(new_python)
             and len(helper.python_test_cases(new_python)) == 110, 'All110 existing Python cases must remain')
     def classes(raw):
@@ -351,6 +366,8 @@ def verify(root=ROOT):
     require(counts == receipt['coverage'], 'Published coverage differs from verified current inputs')
     methods = verify_native(helper, root)
     return {'status': 'PASS', 'baselineCommit': BASELINE, 'baselineTree': BASELINE_TREE,
+            'integrationBaselineCommit': INTEGRATION_BASELINE,
+            'integrationBaselineTree': INTEGRATION_BASELINE_TREE,
             'edition': EDITION, **counts, **fixtures, 'changedSourceAyahs': len(changed),
             'changedFullHindiParagraphs': len(paragraphs), 'preservedAcceptedFiles': preserved,
             'nativeMethods': methods, 'semanticReadingPerformedByThisScript': False,
@@ -365,7 +382,7 @@ def authenticate_snapshot(snapshot, entries):
     for path, (mode, digest) in entries.items():
         raw = safe_bytes(snapshot, path, mode)
         if path == CONTENT_MANIFEST:
-            content_manifest(raw, snapshot)
+            content_manifest(raw, snapshot, predecessor=original)
         else:
             require(blob(raw) == digest, 'Historical replay input changed: ' + path)
     module('para24_snapshot_publication', snapshot / PUBLICATION).verify_extra_paths(snapshot, set(entries))
@@ -373,7 +390,7 @@ def authenticate_snapshot(snapshot, entries):
 
 def replay(snapshot):
     snapshot = Path(snapshot).resolve()
-    entries = baseline_entries()
+    entries = baseline_entries(BASELINE, BASELINE_TREE)
     verify()
     authenticate_snapshot(snapshot, entries)
     commands = [

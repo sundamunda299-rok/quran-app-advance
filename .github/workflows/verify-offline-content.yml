@@ -308,7 +308,7 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para25-fresh-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
-      - name: Prepare accepted main for the fresh Para 24 reread
+      - name: Prepare the accepted reading baseline and Para 25 publication
         run: |
           set -euo pipefail
           accepted=23dc4622397386c1f2b3b559bd116190f7648ad6
@@ -317,6 +317,12 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para24-fresh-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Authenticate the accepted main integration baseline
+        run: |
+          set -euo pipefail
+          accepted=d11874a4b6bab6253733fcbd065a08bb7f6c1a7a
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = b56a42dca93a3f3ac60b7ba1e9b666061503c608
       - name: Rebuild and verify all evidence with networking disabled
         run: |
           set -euo pipefail
@@ -339,7 +345,13 @@ jobs:
           python3 docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/verify_integration.py --accepted-snapshot "$RUNNER_TEMP/accepted-para24-fresh-baseline"
           (
             cd "$RUNNER_TEMP/accepted-para24-fresh-baseline"
-            python3 -B docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/verify_integration.py --accepted-snapshot "$RUNNER_TEMP/accepted-para25-fresh-baseline" --para27-fresh-snapshot "$RUNNER_TEMP/accepted-para27-fresh-baseline" --para27-second-snapshot "$RUNNER_TEMP/accepted-para27-second-baseline"
+            # Replay Para 25's accepted publication and its nested history checks.
+            python3 -B tools/build_content.py
+            python3 -B docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/test_integration.py
+            python3 -B docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/verify_integration.py \
+              --accepted-snapshot "$RUNNER_TEMP/accepted-para25-fresh-baseline" \
+              --para27-fresh-snapshot "$RUNNER_TEMP/accepted-para27-fresh-baseline" \
+              --para27-second-snapshot "$RUNNER_TEMP/accepted-para27-second-baseline"
           )
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_review_gate.py
@@ -356,9 +368,8 @@ jobs:
             python3 -B docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/test_publication.py
             python3 -B docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/prior_review.py
           )
-          # The unchanged Para 29 preservation controls describe its exact accepted
-          # publication. Replay them on that authenticated tree; live semantic
-          # controls above and the integration guard below check current content.
+          # Replay the Para 29 preservation controls on their authenticated tree.
+          # The live semantic controls above and the rebuild below check the current data.
           (
             cd "$RUNNER_TEMP/accepted-para29"
             git diff --exit-code 2b1a19b373ae9ee49368608422a9e580db32d74c --

@@ -4140,6 +4140,64 @@ public class ReaderHitTest {
         verifyTanzilJuz(29, 431, 2661, 44);
     }
 
+    @Test public void paraTwentyNineContinuationHighlightsBothAyahs() throws Exception {
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        Appearance appearance = new Appearance();
+        appearance.reducedEffects = true;
+        String[][] cases = {
+                {"69", "34", "2", "के लिए कहता था", "था"},
+                {"77", "42", "3", "फलों के बीच", "के बीच"}
+        };
+        for (int width : new int[] {360, 510}) for (String[] expected : cases) {
+            int surah = Integer.parseInt(expected[0]), number = Integer.parseInt(expected[1]);
+            Ayah sourceAyah = ayah(surah, number - 1), continuedAyah = ayah(surah, number);
+            List<ContentStore.Word> sourceWords = words(sourceAyah), continuedWords = words(continuedAyah);
+            ContentStore.Word sourceWord = sourceWords.get(Integer.parseInt(expected[2]) - 1);
+            QuranText sourceArabic = reader(sourceAyah, sourceWords, (word, view) -> fail("Source fallback"), width);
+            QuranText continuedArabic = reader(continuedAyah, continuedWords,
+                    (word, view) -> fail("Continued fallback"), width);
+            HindiSelectionProbe sourceSelection = new HindiSelectionProbe();
+            LinkedAyahTranslation source = LinkedAyahTranslation.create(context, sourceArabic, sourceWords,
+                    store.clauses(surah, number - 1), List.of(), appearance, false, sourceSelection,
+                    details -> fail("Unexpected source details"));
+            LinkedAyahTranslation continued = LinkedAyahTranslation.create(context, continuedArabic, continuedWords,
+                    store.clauses(surah, number), List.of(), appearance, false,
+                    (owner, word, arabic, hold) -> fail("Continuation selected a local word"),
+                    details -> fail("Unexpected continuation details"));
+            assertNotNull(sourceAyah.id, source);
+            assertNotNull(continuedAyah.id, continued);
+            continued.setContinuationListener(id -> fail("Existing same-page source opened a detail sheet: " + id));
+            continued.connectContinuationFrom(source);
+            TextView hindi = (TextView) privateField(continued, "translation");
+
+            tapArabicNoteFixture(sourceAyah, sourceWord, sourceArabic);
+            assertArabicUnderlinedWords(sourceArabic, List.of(sourceWord));
+            assertHindiFragment(continued, hindi, expected[3], expected[4]);
+            tapArabicNoteFixture(sourceAyah, sourceWords.get(0), sourceArabic);
+            assertTrue("Neighboring Arabic clears the continued Hindi paint", selectedHindiCharacters(continued).isEmpty());
+            source.clearSelection();
+
+            for (boolean expanded : new boolean[] {false, true}) {
+                for (boolean hold : new boolean[] {false, true}) {
+                    for (String token : expected[4].split(" ")) {
+                        if (expanded) continued.select(continuedWords.get(0), true, false);
+                        int callbacks = sourceSelection.callbacks;
+                        touchHindiFragment(hindi, expected[3], token, hold, width);
+                        sourceSelection.assertGesture(callbacks, sourceWord, hold, continuedAyah.id);
+                        assertArabicUnderlinedWords(sourceArabic, List.of(sourceWord));
+                        assertHindiFragment(continued, hindi, expected[3], expected[4]);
+                        assertNull("No word in the later ayah is selected", privateField(continued, "selectedWord"));
+                        assertEquals("No local Arabic underline", -1, privateField(continuedArabic, "linkedStart"));
+                        assertEquals("Only a hold pins the earlier word", hold, privateField(source, "pinned"));
+                        source.clearSelection();
+                        assertTrue("The continued paint clears with its source", selectedHindiCharacters(continued).isEmpty());
+                    }
+                }
+            }
+        }
+    }
+
     @Test public void paraTwentyNineLineReviewLiteralTargetsAtBothWidths() throws Exception {
         verifyReviewedLiteralTargets("juz-29-line-review-2026-12-08", 29, 29);
     }

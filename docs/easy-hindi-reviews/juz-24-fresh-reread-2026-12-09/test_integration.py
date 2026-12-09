@@ -26,7 +26,33 @@ class ReviewedSuccessorControls(unittest.TestCase):
     def test_complete_live_gate_accepts_the_reviewed_successors(self):
         result = gate.verify()
         self.assertEqual((result['ayahs'], result['arabicBodyWords'], result['changedSourceAyahs']), (175, 2520, 68))
-        self.assertEqual((result['nativeMethods'], result['exactFixtureTransitions']), (226, 18))
+        self.assertEqual((result['nativeMethods'], result['exactFixtureTransitions']), (227, 18))
+        self.assertEqual(result['integrationBaselineCommit'], gate.INTEGRATION_BASELINE)
+
+    def test_rejects_reverting_the_concurrently_accepted_runtime(self):
+        relative = 'app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java'
+        accepted = gate.accepted(relative)
+        superseded = gate.original(relative)
+        self.assertNotEqual(accepted, superseded)
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / relative
+            target.parent.mkdir(parents=True)
+            target.write_bytes(superseded)
+            with self.assertRaisesRegex(ValueError, 'Unreviewed accepted file change'):
+                gate.preserve_files({relative: ('100644', gate.blob(accepted))}, Path(temporary))
+
+    def test_rejects_dropping_the_concurrently_accepted_native_case(self):
+        helper = gate.module('para24_controls_publication', gate.ROOT / gate.PUBLICATION)
+        methods, _ = helper.native_methods(gate.accepted(gate.NATIVE))
+        method = methods['paraTwentyNineContinuationHighlightsBothAyahs']
+        current = (gate.ROOT / gate.NATIVE).read_text()
+        self.assertEqual(current.count(method), 1)
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / gate.NATIVE
+            target.parent.mkdir(parents=True)
+            target.write_text(current.replace(method, ''), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'All224 inherited methods'):
+                gate.verify_native(helper, Path(temporary))
 
     def test_rejects_even_a_small_unreviewed_change_in_an_accepted_row(self):
         rows = copy.deepcopy(self.new_source)

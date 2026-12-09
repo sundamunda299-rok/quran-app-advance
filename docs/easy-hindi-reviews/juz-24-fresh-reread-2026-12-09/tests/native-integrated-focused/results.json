@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "suite": "Para24 integrated focused9",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "heap": "1536m",
+  "execution": "Fresh JVM for each bounded Maven batch; no test reruns",
+  "startedUtc": "2026-12-09T02:11:09.002855+00:00",
+  "expectedMethods": [
+    "productionTapsForEveryJuzTwentyFourWord",
+    "paraTwentyFourReviewedLiteralSelectionsAtBothWidths",
+    "paraTwentyFourIndependentReverseTargetsAtBothWidthsAndLayouts",
+    "paraTwentyFourIndividualMeaningsAndNotesAtBothWidths",
+    "paraTwentyFourOpeningWordsKeepIndependentIdentities",
+    "juzTwentyFourFreshRereadLiteralTargetsAtBothWidths",
+    "juzTwentyFourFreshRereadReverseTargetsAtBothWidths",
+    "juzTwentyFourFreshRereadWordCardsAtBothWidths",
+    "paraTwentyNineContinuationHighlightsBothAyahs"
+  ],
+  "expectedCount": 9,
+  "batchCount": 4,
+  "batches": [
+    {
+      "id": "batch-001",
+      "selected": [
+        "productionTapsForEveryJuzTwentyFourWord"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 37.262,
+      "methods": [
+        {
+          "name": "productionTapsForEveryJuzTwentyFourWord",
+          "outcome": "passed",
+          "seconds": 30.996
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-002",
+      "selected": [
+        "paraTwentyFourReviewedLiteralSelectionsAtBothWidths",
+        "paraTwentyFourIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "paraTwentyFourIndividualMeaningsAndNotesAtBothWidths",
+        "paraTwentyFourOpeningWordsKeepIndependentIdentities"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 19.553,
+      "methods": [
+        {
+          "name": "paraTwentyFourIndependentReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 13.613
+        },
+        {
+          "name": "paraTwentyFourIndividualMeaningsAndNotesAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.806
+        },
+        {
+          "name": "paraTwentyFourReviewedLiteralSelectionsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.475
+        },
+        {
+          "name": "paraTwentyFourOpeningWordsKeepIndependentIdentities",
+          "outcome": "passed",
+          "seconds": 0.226
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-003",
+      "selected": [
+        "juzTwentyFourFreshRereadLiteralTargetsAtBothWidths",
+        "juzTwentyFourFreshRereadReverseTargetsAtBothWidths",
+        "juzTwentyFourFreshRereadWordCardsAtBothWidths"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 21.391,
+      "methods": [
+        {
+          "name": "juzTwentyFourFreshRereadReverseTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 14.398
+        },
+        {
+          "name": "juzTwentyFourFreshRereadWordCardsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.091
+        },
+        {
+          "name": "juzTwentyFourFreshRereadLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.435
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-004",
+      "selected": [
+        "paraTwentyNineContinuationHighlightsBothAyahs"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 8.552,
+      "methods": [
+        {
+          "name": "paraTwentyNineContinuationHighlightsBothAyahs",
+          "outcome": "passed",
+          "seconds": 6.105
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "status": "passed",
+  "finishedUtc": "2026-12-09T02:12:35.970927+00:00",
+  "wallSeconds": 86.968,
+  "testSeconds": 73.145,
+  "exactCoverage": true,
+  "inputsUnchanged": true,
+  "counts": {
+    "tests": 9,
+    "passed": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "unexecutedMethods": []
+}

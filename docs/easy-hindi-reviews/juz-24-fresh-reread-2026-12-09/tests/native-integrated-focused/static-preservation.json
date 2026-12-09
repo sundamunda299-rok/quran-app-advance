@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "kind": "Mechanical merged-harness preservation, not semantic reading",
+  "workingNativeMethodCount": 227,
+  "native": {
+    "acceptedMain": {
+      "commit": "d11874a4b6bab6253733fcbd065a08bb7f6c1a7a",
+      "nativeMethodCount": 224,
+      "missingMethods": [],
+      "changedBodies": [],
+      "addedMethods": [
+        "juzTwentyFourFreshRereadLiteralTargetsAtBothWidths",
+        "juzTwentyFourFreshRereadReverseTargetsAtBothWidths",
+        "juzTwentyFourFreshRereadWordCardsAtBothWidths"
+      ]
+    },
+    "publishedPara24": {
+      "commit": "dd40a8173d8d0f97f5a24c2938168d1a32360592",
+      "nativeMethodCount": 226,
+      "missingMethods": [],
+      "changedBodies": [],
+      "addedMethods": [
+        "paraTwentyNineContinuationHighlightsBothAyahs"
+      ]
+    }
+  },
+  "python": {
+    "methodCount": 110,
+    "identitiesEqualAcceptedMain": true,
+    "classesEqualAcceptedMain": true
+  },
+  "production": {
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": {
+      "equalAcceptedMain": true,
+      "sha256": "5f46abd6c383ee5930f7d05b6f9050046e3dfad6c39951751dcf30f2a7859a99"
+    },
+    "app/src/main/java/com/aaris/quran/MainActivity.java": {
+      "equalAcceptedMain": true,
+      "sha256": "880683eb8f1def40a5fba5d8501ab83d7c45056c043c50faebca6f81f409b430"
+    }
+  },
+  "sha256": {
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "1da5341b4afc83b2181e00e9c8ece5bcd99da4e236f343f25931a6d72991d9ae",
+    "tools/test_easy_hindi_validation.py": "ea77d45d8def33ed78d5951a0ee5244dd7fa8ce27a497773ef1e3d0f1736c105"
+  },
+  "runtimeReasoning": "MainActivity connects previous-ayah selection only for Surahs67–77. For Para24 continuationSource and continuationReader stay null, regular/split/shared span activation reduces to the prior owners.contains(selected), and continuedFrom uses the unchanged detail-sheet fallback."
+}

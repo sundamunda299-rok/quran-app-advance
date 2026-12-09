@@ -2,6 +2,8 @@
 
 Date: 9 December 2026. Baseline: `23dc4622397386c1f2b3b559bd116190f7648ad6`.
 
+The initial checks below used the original reading baseline. The final integrated edition is **1.3.73**, preserving subsequently accepted main `d11874a4b6bab6253733fcbd065a08bb7f6c1a7a`. Its separate results are recorded under **Integration with the concurrently accepted main** below; the earlier receipts are retained as earlier evidence.
+
 The semantic review is documented by six per-ayah reading ledgers. This document records the separate engineering checks. Script output and input hashes do not establish translation correctness on their own.
 
 ## Source and generated-data checks
@@ -49,7 +51,7 @@ The source gate also verifies every unchanged row outside the Para 24 boundary w
 
 The prepared native harness copies the current production reader classes and records their hashes. It uses Java 17, Robolectric 4.16.1, API 35, native graphics, the pinned AndroidX archives and the pinned instrumented Android runtime.
 
-The local focused run **passed all 8 methods**, with **0 failures, 0 errors and 0 skipped tests**. It covers the complete Para 24 traversal, its four existing fixture/opening methods, and the three new fresh-reread methods. The [exact result receipt](tests/native-focused/results.json), [input hashes](tests/native-focused/inputs.json), Maven logs and Surefire XML are retained under `tests/native-focused/`.
+The initial local focused run **passed all 8 methods**, with **0 failures, 0 errors and 0 skipped tests**. It covers the complete Para 24 traversal, its four existing fixture/opening methods, and the three new fresh-reread methods. The [exact result receipt](tests/native-focused/results.json), [input hashes](tests/native-focused/inputs.json), Maven logs and Surefire XML are retained under `tests/native-focused/`.
 
 Raw Maven output is stored as `maven.log.gz` to preserve its exact bytes, including Maven's trailing spaces. `maven-log-archives.json` records the original and compressed hashes; decompression recovers the original log without normalization. Surefire XML and receipts are stored unchanged.
 
@@ -66,9 +68,33 @@ Both **360 px and 510 px** widths and collapsed/expanded Hindi layouts are requi
 
 ## Historical preservation and CI
 
-The workflow prepares the exact accepted `23dc4622` commit/tree and runs the original Para 24 and fresh Para 25 gates and control tests there. The current Para 24 gate applies only enumerated fixture successors to live data and authenticates all preserved files. The original Para 25/27 nested replay chain remains active. The complete native runner retains all **223 inherited method bodies** and adds three fresh Para 24 methods.
+The workflow prepares the exact accepted `23dc4622` commit/tree and runs the original Para 24 and fresh Para 25 gates and control tests there. The current Para 24 gate applies only enumerated fixture successors to live data and authenticates all preserved files. The original Para 25/27 nested replay chain remains active. The initial complete native runner retained all **223 inherited method bodies** and added three fresh Para 24 methods; the integrated inventory is 227 as described below.
 
 CI also rebuilds content with networking disabled, rejects a rebuild that differs from checked-in Hindi assets, verifies the other retained gates, and runs Android debug/release packaging, lint and release bundle checks. The PR checks provide the execution result for that exact head commit; local focused results do not stand in for the full CI suite.
+
+The first complete [PR CI run](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48205622721), on head `dd40a8173d8d0f97f5a24c2938168d1a32360592`, passed both jobs. Its native receipt records **226/226 passed**, zero failures/errors/skips, 55 fresh JVM batches, exact method coverage and unchanged inputs. Native wall time was 1,980.421 seconds. The downloaded artifact was verified against SHA-256 `96032882f586ab4711157446e77ce43dc1d477bf1ea6914d6a40d86b0f4ef732`. Android debug/release packaging, lint and release bundle also passed. This run predates the shared reader change on the concurrently accepted main and is not presented as verification of the integrated runtime.
+
+## Integration with the concurrently accepted main
+
+Accepted main advanced to `d11874a4b6bab6253733fcbd065a08bb7f6c1a7a` while the first complete CI run was executing. The integration keeps that commit's Para 29 source, generated assets, production reader, fixtures and tests. The reviewed Para 24 source predecessors in Surahs 039–041 are byte-identical between the original reading baseline and this accepted main; the 68 corrected records, 16 paragraphs, 116 effective word-card changes and 18 declared fixture transitions therefore remain unchanged.
+
+The manifest keeps the actual reading baseline and separately records the integration baseline. The final content edition is **1.3.73**; the accepted Para 29 review's historical edition remains **1.3.72**. The live gate protects 2,724 accepted files and all 224 accepted native method bodies, with precisely three new Para 24 methods. All 110 accepted Python test identities and class bodies remain intact.
+
+| Integrated check | Observed result |
+| --- | --- |
+| Easy Hindi rebuild | PASS; source/export/runtime parity at edition 1.3.73. |
+| Complete content rebuild, structural validation and core checks | PASS after integration; 6,236 ayahs, all five attributed translations and 163 core checks retained. |
+| Fresh live Para 24 gate | PASS; original source transitions and exact coverage retained against the new integration baseline. |
+| Corruption controls | **14/14 passed**; includes rejection of reverting the accepted reader and dropping its newly accepted continuation test. |
+| Global Easy Hindi validation tests | **110/110 passed**. |
+| Authenticated original-baseline replay | PASS; original Para 24 gate plus 16 controls and original Para 25 gate plus 11 controls, with live and frozen inputs checked before/after. |
+| Current Para 29 gate and controls | PASS; all 13 live controls passed with its accepted fixture updates. |
+| Current Para 28 deep/follow-up gates | PASS. |
+| Fresh integrated native run | **9/9 passed**, zero failures/errors/skips; all eight Para 24 methods plus the accepted main's cross-ayah continuation regression. |
+
+The [integrated native result](tests/native-integrated-focused/results.json), [before/after input hashes](tests/native-integrated-focused/inputs.json), static preservation comparison, batch commands, receipts, compressed raw logs and Surefire reports are retained separately from the original run. Execution used four fresh JVM batches with a 1,536 MB heap and no reruns. All 377 repository inputs and six host inputs remained unchanged. Wall time was 86.968 seconds. Complete Para 24 traversal and all fresh literal/reverse/card assertions passed at both widths; the separate Para 29 continuation regression also passed. Both production reader files remain byte-identical to accepted main.
+
+Integrated rebuild, structural validation, core, live-gate and historical-replay logs are retained under `tests/integration/`. The integrated sealed input contract SHA-256 is `810aa0a6b2451f8a4e127b5af89058cf57d32487a4d7af01f6649c69e9c2ea97`. The workflow authenticates the integration baseline before the offline rebuild and retains both the live semantic checks and their original frozen historical replay chains. YAML parsing and shell syntax checks passed for all 13 workflow run steps. The final complete CI requirement is **227 native methods**, plus the offline content and Android packaging jobs, on the updated [PR 179](https://github.com/sundamunda299-rok/quran-app-advance/pull/179).
 
 ## Independent engineering review
 

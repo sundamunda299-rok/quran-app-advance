@@ -1,9 +1,11 @@
 # Para 24: fresh complete Hindi and word-selection reread
 
-Date: **9 December 2026**. Easy Hindi edition: **1.3.72**.
+Date: **9 December 2026**. Easy Hindi edition: **1.3.73**.
 
 Accepted starting commit: `23dc4622397386c1f2b3b559bd116190f7648ad6`.
 Accepted tree: `ea05a41690cf500a7b866c89b3c25eba6eb60b8c`.
+
+During verification, main advanced to `d11874a4b6bab6253733fcbd065a08bb7f6c1a7a` (tree `b56a42dca93a3f3ac60b7ba1e9b666061503c608`). The final integration preserves that accepted main, including its Para 29 changes. The three Para 24 source files are byte-identical between the two baselines, so the original readings and all reviewed source transitions retain their actual provenance.
 
 ## Scope and completed reading
 
@@ -81,7 +83,7 @@ Interpretive alternatives were examined before changing wording. An attested ren
 - **39:73:** [Baghawi](https://quran.ksu.edu.sa/tafseer/baghawy/sura39-aya73.html) and [Qurtubi](https://quran.ksu.edu.sa/tafseer/qortobi/sura39-aya73.html) record grammatical analyses underlying coordinated and already-open-gate readings. The current coordinated rendering was retained.
 - **40:62, 40:63 and 40:69:** the published translations at [40:62](https://quran.com/40/62), [40:63](https://quran.com/40/63) and [40:69](https://quran.com/40/69) were compared when clarifying passive turning-away language. No published Hindi passage was copied into the edition.
 
-Original Arabic, imported attributed translations, and authored ayahs outside Para 24 are preserved. No production Java change was needed: the existing renderer already supports the precise shared fragments used by these corrections.
+Original Arabic, imported attributed translations, and authored ayahs outside Para 24 are preserved against the accepted integration baseline. These Para 24 corrections require no production Java changes: the existing renderer supports their precise shared fragments. The concurrently accepted main's production reader changes are retained exactly and tested with the corrected Para 24 data.
 
 ## Regression evidence and preservation
 
@@ -92,10 +94,10 @@ Fresh independent expectations were written as explicit literals, without derivi
 - `native-card-cases.json`: **114** exact base/context meaning and meaningful note assertions.
 - `summary-cases.json`: **2** exact expectations for the changed summaries.
 
-The historical fixture files remain unchanged. Every affected historical expectation has an explicit before/after successor with its path, index and reason. The corrected `39:61` reverse owner is declared explicitly; obsolete wording at `41:10` has explicit successor phrase assertions. No inherited case is dropped or silently skipped.
+The historical Para 24 fixture files remain unchanged. Every affected historical expectation has an explicit before/after successor with its path, index and reason. The corrected `39:61` reverse owner is declared explicitly; obsolete wording at `41:10` has explicit successor phrase assertions. No inherited case is dropped or silently skipped. The separate Para 29 fixture changes already accepted on main are also preserved.
 
-The fresh integration gate checks current Para 24 source, expanded data and runtime assets, exact source successors, manifest metadata, fixture transitions, and preservation outside this scope. Frozen earlier Para 24/25 gates and their corruption controls replay on the authenticated accepted `23dc4622` tree. Their original scripts and assertions remain intact. The older Para 25/27 replay chain also remains in CI.
+The fresh integration gate checks current Para 24 source, expanded data and runtime assets, exact source successors, manifest metadata, fixture transitions, and preservation outside this scope against accepted main `d11874a4`. It additionally proves that the manually read source predecessors match `23dc4622`. Frozen earlier Para 24/25 gates and their corruption controls replay on that authenticated reading-baseline tree. Their original scripts and assertions remain intact. The older Para 25/27 replay chain also remains in CI.
 
-The native harness retains every inherited test method and adds fresh Para 24 fixture checks. It exercises the actual production reader using Robolectric API 35 native graphics at **360 px and 510 px**, with collapsed and expanded Hindi layouts. Full traversal, opening identities and fresh expectations are complementary checks. Final commands and observed results are recorded in [verification.md](verification.md).
+The native harness retains all **224** methods from the accepted integration baseline and adds three fresh Para 24 fixture methods, for **227** in total. It exercises the actual production reader using Robolectric API 35 native graphics at **360 px and 510 px**, with collapsed and expanded Hindi layouts. Full traversal, opening identities and fresh expectations are complementary checks. Final commands and observed results are recorded in [verification.md](verification.md).
 
 This is an AI semantic review and engineering verification. It is not a human scholarly sign-off. Native test execution is reported separately from manual tracing; no physical-device test is claimed.

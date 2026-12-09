@@ -1,0 +1,19 @@
+[
+  "/tmp/para24-maven-env.py",
+  "-B",
+  "--no-transfer-progress",
+  "-f",
+  "/tmp/para24-integrated-native/pom.xml",
+  "-Drobolectric.dependency.dir=/workspace/scratch/c52b56bec121/tooling/downloads",
+  "-Daaris.repo=/workspace/scratch/c52b56bec121/quran-app-advance",
+  "-DargLine=-Xmx1536m",
+  "-DforkCount=1",
+  "-DreuseForks=false",
+  "-Dsurefire.rerunFailingTestsCount=0",
+  "-DskipTests=false",
+  "-Dmaven.test.skip=false",
+  "-DfailIfNoTests=true",
+  "-Dsurefire.failIfNoSpecifiedTests=true",
+  "-Dtest=ReaderHitTest#productionTapsForEveryJuzTwentyFourWord",
+  "test"
+]
