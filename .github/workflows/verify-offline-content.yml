@@ -41,6 +41,8 @@ on:
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main20-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/**'
@@ -101,6 +103,8 @@ on:
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main20-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/**'
@@ -328,6 +332,24 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para24-publication"
           git worktree add --detach "$snapshot" "$published_para24"
           git -C "$snapshot" diff --exit-code "$published_para24" --
+      - name: Fetch accepted main for the fresh Para 20 reread
+        run: |
+          set -euo pipefail
+          accepted=d11874a4b6bab6253733fcbd065a08bb7f6c1a7a
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = b56a42dca93a3f3ac60b7ba1e9b666061503c608
+      - name: Prepare exact Para 20 and Para 24 publication worktrees
+        run: |
+          set -euo pipefail
+          para20=7200dccee529bcfaae322b8278fa1da0a2737def
+          para24=5c2e1e987112bcfbe9b571cc11b8642d3613969f
+          git fetch --no-tags --depth=1 origin "$para20" "$para24"
+          test "$(git rev-parse "$para20^{tree}")" = b363fe71b304550cf905cbca053dc980295d014c
+          test "$(git rev-parse "$para24^{tree}")" = 255379f6a78c0f3e091a799976315369a28dda6b
+          git worktree add --detach "$RUNNER_TEMP/accepted-para20-publication" "$para20"
+          git worktree add --detach "$RUNNER_TEMP/accepted-para24-integrated-publication" "$para24"
+          git -C "$RUNNER_TEMP/accepted-para20-publication" diff --exit-code "$para20" --
+          git -C "$RUNNER_TEMP/accepted-para24-integrated-publication" diff --exit-code "$para24" --
       - name: Rebuild and verify all evidence with networking disabled
         run: |
           set -euo pipefail
@@ -343,9 +365,9 @@ jobs:
           python3 tools/build_easy_hindi.py
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py LiveReviewControls
-          python3 docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/verify_integration.py
-          python3 docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/test_integration.py
-          python3 docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/verify_integration.py --published-snapshot "$RUNNER_TEMP/accepted-para24-publication" --accepted-snapshot "$RUNNER_TEMP/accepted-para25-fresh-publication" --para25-snapshot "$RUNNER_TEMP/accepted-para25-fresh-baseline" --para27-fresh-snapshot "$RUNNER_TEMP/accepted-para27-fresh-baseline" --para27-second-snapshot "$RUNNER_TEMP/accepted-para27-second-baseline"
+          python3 docs/easy-hindi-reviews/juz-24-main20-integration-2026-12-09/verify_integration.py
+          python3 docs/easy-hindi-reviews/juz-24-main20-integration-2026-12-09/test_integration.py
+          python3 docs/easy-hindi-reviews/juz-24-main20-integration-2026-12-09/verify_integration.py --para24-snapshot "$RUNNER_TEMP/accepted-para24-integrated-publication" --para20-snapshot "$RUNNER_TEMP/accepted-para20-publication" --published-snapshot "$RUNNER_TEMP/accepted-para24-publication" --accepted-snapshot "$RUNNER_TEMP/accepted-para25-fresh-publication" --para25-snapshot "$RUNNER_TEMP/accepted-para25-fresh-baseline" --para27-fresh-snapshot "$RUNNER_TEMP/accepted-para27-fresh-baseline" --para27-second-snapshot "$RUNNER_TEMP/accepted-para27-second-baseline"
           # The Para 25 integration checks attest the exact accepted publication.
           (
             cd "$RUNNER_TEMP/accepted-para25-fresh-publication"
@@ -385,7 +407,7 @@ jobs:
           # SQLite serialization varies by host; core checks authenticate the
           # current generated pack and manifest together after this rebuild.
           python3 tools/build_content.py
-          python3 docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/verify_integration.py
+          python3 docs/easy-hindi-reviews/juz-24-main20-integration-2026-12-09/verify_integration.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
