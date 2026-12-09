@@ -45,7 +45,7 @@ class IntegrationControls(unittest.TestCase):
             self.validation.para26_literal_predecessor(self.literal, migrations_raw=self.migrations + b' ')
 
     def test_real_sealed_contract_and_predecessor_pass(self):
-        self.assertEqual(gate.load_contract()['edition'], '1.3.75')
+        self.assertEqual(gate.load_contract()['edition'], '1.3.76')
         self.assertEqual(gate.safe_bytes(gate.ROOT, gate.PREDECESSOR), gate.original(gate.MAIN, gate.LITERAL))
 
     def test_forged_parent_and_contract_cannot_bless_other_content(self):
@@ -101,6 +101,37 @@ class IntegrationControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'reviewed parent'):
             gate.check_parent_file(path, gate.original(gate.MAIN, path) + b'\n# changed\n', self.expected)
 
+    def test_newly_accepted_para21_source_cannot_be_reverted(self):
+        path = 'source-vault/easy-hindi/surah-030.json'
+        with self.assertRaisesRegex(ValueError, 'reviewed parent'):
+            gate.check_parent_file(path, gate.original(gate.REVIEWED, path), self.expected)
+
+    def test_newly_accepted_para21_sealed_review_cannot_be_edited(self):
+        path = gate.PARA21 + '/verify_review.py'
+        with self.assertRaisesRegex(ValueError, 'reviewed parent'):
+            gate.check_parent_file(path, gate.original(gate.MAIN, path) + b'\n# changed\n', self.expected)
+
+    def test_para21_continuation_renderer_cannot_be_broadened(self):
+        path = 'app/src/main/java/com/aaris/quran/MainActivity.java'
+        raw = gate.original(gate.MAIN, path)
+        changed = raw.replace(b'|| (a.surah == 30 && a.number == 18)', b'|| (a.surah == 30)', 1)
+        self.assertNotEqual(changed, raw)
+        with self.assertRaisesRegex(ValueError, 'reviewed parent'):
+            gate.check_parent_file(path, changed, self.expected)
+
+    def test_surah29_boundary_preserves_both_accepted_paras(self):
+        adapter = gate.module('para26_surah29_control', gate.ROOT / gate.PARA21 / 'para20_integration.py')
+        previous, _ = adapter.accepted_gate(gate.ROOT)
+        layers, _ = previous.verify_compilation(gate.ROOT)
+        layers['source']['29:45']['teacherSummary'] += ' unreviewed'
+        with self.assertRaisesRegex(ValueError, 'Accepted Para 20 row changed'):
+            adapter.verify_preserved_rows(layers, previous, gate.ROOT)
+        path = 'source-vault/easy-hindi/surah-029.json'
+        rows = gate.read_json(gate.original(gate.MAIN, path))
+        next(row for row in rows if row['ref'] == '29:46')['teacherSummary'] += ' unreviewed'
+        with self.assertRaisesRegex(ValueError, 'reviewed parent'):
+            gate.check_parent_file(path, json.dumps(rows, ensure_ascii=False).encode(), self.expected)
+
     def test_surah41_boundary_is_authenticated_on_both_sides(self):
         para25 = gate.module('para26_boundary_control', gate.ROOT / gate.PARA25 / 'verify_integration.py')
         source = 'source-vault/easy-hindi/surah-041.json'
@@ -155,7 +186,7 @@ class IntegrationControls(unittest.TestCase):
             gate.check_parent_file(gate.LITERAL, gate.original(gate.MAIN, gate.LITERAL), self.expected)
 
     def test_complete_native_union_passes(self):
-        self.assertEqual(gate.verify_native_inventory(self.native), 237)
+        self.assertEqual(gate.verify_native_inventory(self.native), 243)
 
     def test_newly_accepted_para20_opening_test_cannot_be_dropped(self):
         methods, _ = gate.retained_helper().native_methods(self.native)
@@ -168,6 +199,13 @@ class IntegrationControls(unittest.TestCase):
     def test_newly_accepted_para24_addendum_test_cannot_be_dropped(self):
         methods, _ = gate.retained_helper().native_methods(self.native)
         addition = methods['juzTwentyFourFinalAddendumTargetsAndCardsAtBothWidths'].encode()
+        changed = self.native.replace(addition, b'', 1)
+        with self.assertRaisesRegex(ValueError, 'complete reviewed parent union'):
+            gate.verify_native_inventory(changed)
+
+    def test_newly_accepted_para21_continuation_test_cannot_be_dropped(self):
+        methods, _ = gate.retained_helper().native_methods(self.native)
+        addition = methods['juzTwentyOneContinuedPraiseOpensItsExactEarlierWords'].encode()
         changed = self.native.replace(addition, b'', 1)
         with self.assertRaisesRegex(ValueError, 'complete reviewed parent union'):
             gate.verify_native_inventory(changed)
@@ -206,7 +244,7 @@ class IntegrationControls(unittest.TestCase):
 
     def test_manifest_cannot_relabel_the_old_review_edition(self):
         changed = gate.read_json(self.manifest)
-        changed['paraTwentySixDeepReview20261209']['edition'] = '1.3.75'
+        changed['paraTwentySixDeepReview20261209']['edition'] = '1.3.76'
         with self.assertRaisesRegex(ValueError, 'accepted review history'):
             gate.verify_manifest(json.dumps(changed).encode())
 
@@ -229,12 +267,44 @@ class IntegrationControls(unittest.TestCase):
             gate.verify_manifest(json.dumps(changed).encode())
 
     def test_manifest_preserves_both_para24_reading_generations(self):
-        for key in ('priorJuzTwentyFourFreshRereadAudit', 'priorJuzTwentyFourIntegratedRereadAudit'):
+        for key in ('priorJuzTwentyFourFreshRereadAudit', 'priorJuzTwentyFourFinalRereadAudit'):
             with self.subTest(key=key):
                 changed = gate.read_json(self.manifest)
                 del changed[key]
                 with self.assertRaisesRegex(ValueError, 'accepted review history'):
                     gate.verify_manifest(json.dumps(changed).encode())
+
+    def test_manifest_preserves_the_newly_accepted_para21_audit(self):
+        changed = gate.read_json(self.manifest)
+        del changed['priorJuzTwentyOneDeepReviewAudit']
+        with self.assertRaisesRegex(ValueError, 'accepted review history'):
+            gate.verify_manifest(json.dumps(changed).encode())
+
+    def test_parallel_reader_invocation_cannot_revert_to_serial_runner(self):
+        changed = self.workflow.replace(
+            (gate.DIRECTORY + '/run_parallel_reader.py').encode(),
+            b'docs/easy-hindi-reviews/native-reader/run_all.py', 1)
+        with self.assertRaisesRegex(ValueError, 'exact accepted setup and parallel invocation'):
+            gate.verify_reader_workflow(changed)
+
+    def test_parallel_reader_controls_cannot_be_omitted(self):
+        command = ('          python3 ' + gate.DIRECTORY + '/test_parallel_reader.py\n').encode()
+        changed = self.workflow.replace(command, b'', 1)
+        self.assertNotEqual(changed, self.workflow)
+        with self.assertRaisesRegex(ValueError, 'exact accepted setup and parallel invocation'):
+            gate.verify_reader_workflow(changed)
+
+    def test_native_runtime_arguments_and_worker_isolation_cannot_change(self):
+        transitions = [
+            (b'--worker-b "$RUNNER_TEMP/native-reader-worker-b"', b'--worker-b "$work"'),
+            (b'--maven-arg="-Drobolectric.dependency.dir=$work/sdk"',
+             b'--maven-arg="-Drobolectric.dependency.dir=$work/unreviewed-sdk"'),
+        ]
+        for before, after in transitions:
+            changed = self.workflow.replace(before, after, 1)
+            self.assertNotEqual(changed, self.workflow)
+            with self.assertRaisesRegex(ValueError, 'exact accepted setup and parallel invocation'):
+                gate.verify_reader_workflow(changed)
 
     def test_historical_matrix_cannot_drop_either_parent(self):
         for matrix in (b'parent: [main]', b'parent: [para26]'):

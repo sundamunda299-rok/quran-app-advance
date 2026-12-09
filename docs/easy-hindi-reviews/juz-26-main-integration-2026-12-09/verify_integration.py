@@ -5,7 +5,7 @@ The two parent Git trees remain the authority for every inherited byte. This
 integration never changes an old publication seal to make it accept a new tree.
 Only six shared integration files have new, separately sealed successors. The
 unchanged historical gates run in their exact parent checkouts; the current
-Para 20, 24, 25, 26, 27 and 29 semantic cases run against the live combined data.
+Para 20, 21, 24, 25, 26, 27 and 29 semantic cases run against the live combined data.
 """
 from __future__ import annotations
 
@@ -25,18 +25,19 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-MAIN = 'dd3e027c6f2488f11214347a2594b03641857771'
-MAIN_TREE = '7d9c8d198397c38a11407c8f7c5bcf070a224b6f'
+MAIN = '4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2'
+MAIN_TREE = '34f6cc5e516c7e96f832776c758b46836592a483'
 REVIEWED = 'c25ac9e70ad5109fa8dfca226e4559770ed9f370'
 REVIEWED_TREE = '21bb2ebd5d493b3c0de1d45849186a2af26ef2c6'
 COMMON = '78d1f837bf302a1491d2b22427d06a97987ff960'
 COMMON_TREE = 'a3dc9ef6eb18cdee903fbfb5e034f5054d83d911'
-EDITION = '1.3.75'
-CONTRACT_SHA256 = 'ebe7f1de46757912b7148bfee64d3963daf7d2dec51af3e953c943b8c336d897'
+EDITION = '1.3.76'
+CONTRACT_SHA256 = '3d4d5c798ddedac3e80629aab563d2a5118a2274a2945e6cf628e607bd834004'
 CONTRACT = DIRECTORY + '/integration-contract.json'
 SELF = DIRECTORY + '/verify_integration.py'
 PARA26 = 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09'
 PARA20 = 'docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09'
+PARA21 = 'docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09'
 PARA24 = 'docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09'
 PARA25 = 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09'
 PARA27_SECOND = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08'
@@ -60,7 +61,8 @@ REVIEWED_PATHS = SOURCE_PATHS | GENERATED_PATHS | FIXTURE_PATHS
 SHARED_PATHS = MANIFESTS | {BUILDER, WORKFLOW, NATIVE, PYTHON_TESTS}
 INTEGRATION_FILES = {DIRECTORY + '/' + name for name in (
     'README.md', 'verify_integration.py', 'test_integration.py',
-    'seal_contract.py', 'integration-contract.json', 'para25-literal-predecessor.json')}
+    'seal_contract.py', 'integration-contract.json', 'para25-literal-predecessor.json',
+    'run_parallel_reader.py', 'test_parallel_reader.py')}
 SELF_FILES = {SELF, CONTRACT}
 STATUS_ADDITION = 'JUZ_26_FRESH_WORD_CARD_AND_BIDIRECTIONAL_OWNER_REVIEW_COMPLETED'
 LOCAL_DIRECTORIES = {'.git', '.gradle', '.idea', 'build', 'app/build', 'core/build',
@@ -91,12 +93,15 @@ SNAPSHOTS = {
                                     'b363fe71b304550cf905cbca053dc980295d014c', True),
     'accepted-para24-integrated-publication': ('5c2e1e987112bcfbe9b571cc11b8642d3613969f',
                                                '255379f6a78c0f3e091a799976315369a28dda6b', True),
+    'accepted-para24-main20-publication': ('dd3e027c6f2488f11214347a2594b03641857771',
+                                          '7d9c8d198397c38a11407c8f7c5bcf070a224b6f', True),
 }
 PARENT_SNAPSHOTS = {
     'main': ('accepted-para27', 'accepted-para29', 'accepted-para27-second-baseline',
              'accepted-para27-fresh-baseline', 'accepted-para25-fresh-baseline',
              'accepted-para25-fresh-publication', 'accepted-para24-publication',
-             'accepted-para20-publication', 'accepted-para24-integrated-publication'),
+             'accepted-para20-publication', 'accepted-para24-integrated-publication',
+             'accepted-para24-main20-publication'),
     'para26': ('accepted-para27', 'accepted-para29', 'accepted-para27-second-baseline',
                'accepted-para27-before-para26'),
 }
@@ -293,7 +298,7 @@ def metadata_updates():
             'reviewStatus': '; '.join(statuses[:-1] + [STATUS_ADDITION, statuses[-1]]),
             'latestAudit': reviewed['latestAudit'],
             'paraTwentySixDeepReview20261209': reviewed['paraTwentySixDeepReview20261209'],
-            'priorJuzTwentyFourIntegratedRereadAudit': before['latestAudit']}
+            'priorJuzTwentyOneDeepReviewAudit': before['latestAudit']}
 
 
 def expected_manifest(root=ROOT):
@@ -355,10 +360,10 @@ def verify_native_inventory(raw, root=ROOT):
     before, accepted, reviewed = (helper.native_methods(original(commit, NATIVE))[0]
                                  for commit in (COMMON, MAIN, REVIEWED))
     actual, _ = helper.native_methods(raw)
-    require((len(before), len(accepted), len(reviewed)) == (217, 233, 221),
+    require((len(before), len(accepted), len(reviewed)) == (217, 239, 221),
             'The authenticated parent native inventories differ')
     expected = merged_methods(before, accepted, reviewed)
-    require(len(expected) == 237 and actual == expected,
+    require(len(expected) == 243 and actual == expected,
             'Native test methods differ from the complete reviewed parent union')
     return len(actual)
 
@@ -377,24 +382,39 @@ def verify_python_inventory(raw, root=ROOT):
 
 
 def live_para20(root=ROOT):
-    """Retain the newly accepted Para 20 evidence and every current semantic case."""
-    gate = module('para26_integration_live_para20', Path(root) / PARA20 / 'verify_integration.py')
-    gate.verify_evidence(root)
-    changed, paragraphs = gate.verify_changes(root)
-    layers, counts = gate.verify_compilation(root)
-    semantics = gate.verify_semantic_fixtures(layers, root)
-    neutral = gate.verify_neutral_fixtures(layers, root)
-    inherited = gate.verify_historical_fixtures(root)
-    readings = gate.verify_reading_coverage(layers, root)
-    reread = gate.verify_final_reread(layers, root)
-    require((len(changed), len(paragraphs), counts['ayahs'], counts['bodyWords'],
-             counts['localHindiLexicalTargets']) == (63, 7, 171, 2554, 5353),
+    """Use the accepted adjacent-para adapter to preserve every Para 20 row and case."""
+    adapter = module('para26_integration_live_para20', Path(root) / PARA21 / 'para20_integration.py')
+    result = adapter.verify_live(root)
+    require((result['finalCrossReviewedAyahs'], result['ayahs'], result['bodyWords'],
+             result['localHindiLexicalTargets']) == (63, 171, 2554, 5353)
+            and result['preservedAcceptedPara20Rows'] == {'source': 171, 'runtime': 171, 'expanded': 171},
             'Accepted Para 20 content or lexical inventory changed')
     text = safe_bytes(root, NATIVE).decode()
     require(len(re.findall(r'if \(twentiethJuzOnly\) assertEquals\("5,353 local body targets and two openings in Para 20",\s*5377, hindiTouches\);', text)) == 1,
             'Accepted Para 20 native traversal aggregate changed')
-    return {**counts, **semantics, **inherited, 'neutralSemanticCases': neutral,
-            'individuallyDocumentedAyahReadings': readings, 'finalCrossReviewedAyahs': reread}
+    return result
+
+
+def live_para21(root=ROOT):
+    """Retain the accepted Para 21 source seals, compiler, semantic cases and readings."""
+    gate = module('para26_integration_live_para21', Path(root) / PARA21 / 'verify_review.py')
+    raw = safe_bytes(root, PARA21 + '/review-contract.json')
+    require(sha(raw) == gate.CONTRACT_SHA256, 'Accepted Para 21 review contract changed')
+    contract = read_json(raw)
+    require((contract['baselineCommit'], contract['baselineTree']) == (gate.BASELINE, gate.BASELINE_TREE),
+            'Accepted Para 21 reading baseline changed')
+    for name, digest in contract['evidenceSha256'].items():
+        require('/' not in name and sha(safe_bytes(root, PARA21 + '/' + name)) == digest,
+                'Accepted Para 21 reading evidence changed: ' + name)
+    changed, paragraphs = gate.verify_sources(contract, root)
+    layers, canonical = gate.compile_layers(root)
+    coverage = gate.verify_semantics(layers, canonical, root)
+    require(coverage == contract['coverage'] and (changed, paragraphs) == (150, 43),
+            'Accepted Para 21 source or semantic coverage changed')
+    readings = gate.verify_readings(contract, layers, root)
+    native_count = gate.verify_native_count(layers, coverage, safe_bytes(root, NATIVE), root)
+    return {**coverage, **readings, **native_count,
+            'changedSourceAyahs': changed, 'changedMainParagraphs': paragraphs}
 
 
 def live_para24(root=ROOT):
@@ -486,6 +506,7 @@ def verify_live_invariants(root=ROOT):
     require(len(publication.verify_source_scope(root)) == 100 and publication.verify_prior_fixtures(root) == 85,
             'Exact Para 26 source/fixture migrations changed')
     para20 = live_para20(root)
+    para21 = live_para21(root)
     para24 = live_para24(root)
     para25 = live_para25(root)
     para29_gate = module('para26_integration_live_para29', Path(root) / PARA29 / 'verify_review.py')
@@ -493,7 +514,7 @@ def verify_live_invariants(root=ROOT):
     para29, para29_cards = para29_gate.verify_layers(para29_layers, para29_gate.canonical_words(Path(root)))
     para29['independentCases'] = para29_gate.verify_oracles(para29_layers, para29_cards, Path(root) / PARA29)
     return {'nativeMethods': native, 'pythonTests': python, 'historicalReplayParents': historical_parents,
-            'para26': para26, 'para20': para20, 'para24': para24,
+            'para26': para26, 'para20': para20, 'para21': para21, 'para24': para24,
             'para25And27': para25, 'para29': para29}
 
 
@@ -533,11 +554,35 @@ def workflow_preparation(job, step_name):
     return job.split('    steps:\n', 1)[1].split(marker, 1)[0]
 
 
+def expected_reader_workflow():
+    """Preserve the accepted native job except for the reviewed wrapper and its tests."""
+    job = workflow_jobs(original(MAIN, WORKFLOW))['reader-taps']
+    test = '          python3 docs/easy-hindi-reviews/native-reader/test_run_all.py\n'
+    old_call = ('          python3 docs/easy-hindi-reviews/native-reader/run_all.py \\\n'
+                '            --repo "$PWD" --workdir "$work" --results-dir "$work/results" \\\n')
+    new_call = (
+        '          # Keep the exact original batch plan in two isolated Maven workspaces.\n'
+        '          # Every test still runs once, in a fresh bounded JVM, with complete receipts.\n'
+        '          python3 ' + DIRECTORY + '/run_parallel_reader.py \\\n'
+        '            --repo "$PWD" --workdir "$work" --worker-b "$RUNNER_TEMP/native-reader-worker-b" \\\n'
+        '            --results-dir "$work/results" \\\n')
+    require(job.count(test) == job.count(old_call) == 1, 'Accepted native job insertion points differ')
+    return job.replace(test, test + '          python3 ' + DIRECTORY + '/test_parallel_reader.py\n', 1).replace(
+        old_call, new_call, 1)
+
+
+def verify_reader_workflow(raw):
+    actual = workflow_jobs(raw)['reader-taps']
+    require(actual.rstrip() == expected_reader_workflow().rstrip(),
+            'Reader workflow differs from exact accepted setup and parallel invocation')
+
+
 def verify_replay_workflow(raw):
     """Require both unconditional, isolated historical jobs before accepting a new seal."""
     jobs = workflow_jobs(raw)
     require(set(jobs) == {'verify', 'reader-taps', 'historical-replays'},
             'Complete current and historical job inventory differs')
+    verify_reader_workflow(raw)
     historical = jobs['historical-replays']
     prefix = historical.split('    steps:\n', 1)[0]
     lines = [line for line in prefix.splitlines() if line.strip()

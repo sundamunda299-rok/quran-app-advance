@@ -752,8 +752,22 @@ class AlignmentReleaseGate(unittest.TestCase):
                         self.assertTrue(member['baseMeaning'].strip())
                         self.assertTrue(member['contextMeaning'].strip())
                         self.assertTrue(member['teacherNote'].strip())
-        self.assertEqual(groups, 1)
-        self.assertEqual(members, 2)
+        self.assertEqual(groups, 0)
+        self.assertEqual(members, 0)
+
+        # The noun and resumptive pronoun in 31:33 have distinct Arabic
+        # identities. Hindi expresses their common referent once; only the
+        # noun owns the indefinite कोई, while बच्चा is shared with वह.
+        clauses = pack['verses']['33']['clauses']
+        cards = {link[0]: link for clause in clauses for link in clause['links']}
+        self.assertEqual(cards[13][:3], [13, 13, 'कोई बच्चा'])
+        self.assertEqual(cards[14][:3], [14, 14, 'वह'])
+        self.assertEqual(cards[14][4], 'वह')
+        self.assertTrue(any(part == [13, 'बच्चा ', [14]]
+                            for clause in clauses for part in clause['hindi']))
+        self.assertFalse(any(part[0] == 14 or (len(part) == 3 and isinstance(part[2], list)
+                             and 14 in part[2]) for clause in clauses for part in clause['hindi']
+                             if 'कोई' in part[1]))
 
         verse = pack['verses']['31']
         self.assertIn('बेशक इसमें ', verse['fullAyahEasy'])
@@ -797,8 +811,8 @@ class AlignmentReleaseGate(unittest.TestCase):
 
         ma = next(link for clause in pack['verses']['9']['clauses']
                   for link in clause['links'] if link[:2] == [13, 13])
-        self.assertEqual(ma[4], 'ज़ोर देने वाला कण')
-        self.assertEqual(ma[2], 'कम पर ज़ोर')
+        self.assertEqual(ma[4], 'यहाँ कम पर ज़ोर')
+        self.assertEqual(ma[2], 'कितना')
         self.assertIn('कितना कम', ma[3])
 
     def test_juz20_30_phrase_meanings_do_not_masquerade_as_one_word(self):

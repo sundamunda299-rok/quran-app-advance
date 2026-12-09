@@ -1421,7 +1421,8 @@ public final class MainActivity extends Activity {
                     ContentStore.Word sourceWord = content.word(wordId);
                     if (sourceWord != null) wordDetails(sourceWord, "hi");
                 });
-                if (previousAlignment != null && a.surah >= 67 && a.surah <= 77) {
+                if (previousAlignment != null && ((a.surah >= 67 && a.surah <= 77)
+                        || (a.surah == 30 && a.number == 18))) {
                     aligned.connectContinuationFrom(previousAlignment);
                 }
                 panel.setOnClickListener(v->{

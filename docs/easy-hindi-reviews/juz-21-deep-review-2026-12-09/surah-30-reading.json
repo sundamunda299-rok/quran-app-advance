@@ -1,0 +1,732 @@
+{
+  "scope": "30:1–60 only, within Para21",
+  "reviewer": "/root/review_surah30",
+  "readings": "Complete first reading of all60 ayahs including every effective card and Hindi span; own changed-row rereading after initial edits, then a targeted final corrected-result reread of the24 rows affected by independent peer findings. This receipt is the author reading, not the independent second reading. After native-oracle follow-up exposed a missed separate-auxiliary detail, all three final ayahs30:9,30:55,30:56 were read again in full, including every card and Hindi owner. This later correction is recorded separately and does not claim another whole-surah reading.",
+  "inputs": [
+    "current source-vault/easy-hindi/surah-030.json at base23dc4622",
+    "current data/easy-hindi/030.json at base23dc4622",
+    "canonical Tanzil words via validate_easy_hindi.canonical_words",
+    "archived English Saheeh all60 verse texts",
+    "archived Hindi Omari first10 plus23/27/28; Rowwad23/27/28"
+  ],
+  "externalSources": [
+    {
+      "url": "https://quranenc.com/en/browse/hindi_omari/30/27",
+      "reason": "Primary Hindi translation for highest attribute/description"
+    },
+    {
+      "url": "https://corpus.quran.com/translation.jsp?chapter=30&verse=27",
+      "reason": "Cross-check of several established renderings of المثل الأعلى"
+    },
+    {
+      "url": "https://quran.com/ar-rum?startingVerse=41&translations=20",
+      "reason": "Primary Saheeh translation explicitly marks the understood consequence object; final Hindi अंजाम is documented neutral rather than owned by the tasting verb"
+    }
+  ],
+  "mechanicalValidation": "All 60 current source and in-memory production-order refined/enriched/expanded rows pass check_row. All 246 independently authored fixture successors match current effective data:108 literal,73 reverse,60 complete cards,2 continuations and3 neutral spans. The 12 new cases and two replaced literal expectations are staged separately for root integration; no combined case files or generated assets were written by this reviewer. Native execution is owned by root/tap_architecture.",
+  "changedAyahs": 53,
+  "changedMainParagraphs": 16,
+  "canonicalBodyWords": 817,
+  "runtimeClauses": 125,
+  "sourceFileSHA256": "adf180c8504481d377de549683a9d2898618c05fc35e118f28086d42dfd75862",
+  "ayahs": [
+    {
+      "ref": "30:1",
+      "observation": "Disconnected opening letters retain reading names without invented meaning; one canonical token and one complete Hindi target.",
+      "findings": [],
+      "beforeRowSHA256": "4ccbea2dfcb1d3ac12b84be86f48bbc369583e2f6f2bc7709f09dee7100135a3",
+      "afterRowSHA256": "4ccbea2dfcb1d3ac12b84be86f48bbc369583e2f6f2bc7709f09dee7100135a3",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:2",
+      "observation": "Passive Byzantine defeat correctly reverses Hindi subject/action order; both individual cards and taps read.",
+      "findings": [],
+      "beforeRowSHA256": "a9ee7beb4dd0fd98b4525dd2c327afc1c9b51a16efa1e889c755e3fa0f5aa520",
+      "afterRowSHA256": "a9ee7beb4dd0fd98b4525dd2c327afc1c9b51a16efa1e889c755e3fa0f5aa520",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:3",
+      "observation": "Nearest-land superlative, future victory and min/after relation traced; precision improved without changing victory promise.",
+      "findings": [
+        "Made أَدْنَى explicitly superlative and clarified the land as an area; preserved defeat-to-victory promise and after/temporal links."
+      ],
+      "beforeRowSHA256": "a08e5c9858acc599caa1b8e3572e041e5396554122336f6c8394f4cd522ee988",
+      "afterRowSHA256": "891c11a03c4f20b064a4d5af10a5c9a2a9dde796283935720d9a43c019999537",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:4",
+      "observation": "Three-to-nine quantity checked against the archived reference; divine decree before/after and rejoicing subject retained; visible quantity note added.",
+      "findings": [
+        "Moved the already documented 3–9-year sense and previous-ayah continuation into visible word notes."
+      ],
+      "beforeRowSHA256": "2a500b0275c9b0006bc82031ff568fd746bd358794656bbbb3dea31d3c903930",
+      "afterRowSHA256": "d07c668707f3ea6d4eb887a47e6975404b3c922bade269037c99e24073ad83c3",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:5",
+      "observation": "Help phrase continues prior rejoicing; giver, recipient, will and two attributes separately traced.",
+      "findings": [
+        "Exposed the 30:4 rejoicing continuation in the actual بِنَصْرِ card."
+      ],
+      "beforeRowSHA256": "37002113498263414550c1ffc70e2e642c9f426268cd3b4b0c996c080afedf89",
+      "afterRowSHA256": "2d764b41b2556062899cef0437a9f184cfd16d0ce4dee8f64e26f4a09621eb4c",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:6",
+      "observation": "Promise noun and possessive, two distinct negations, exception/contrast and knowledge verb verified.",
+      "findings": [],
+      "beforeRowSHA256": "2862034b18a99a152da7b31750f6e6fe328ea2bda45af1d14045a5c28292801d",
+      "afterRowSHA256": "2862034b18a99a152da7b31750f6e6fe328ea2bda45af1d14045a5c28292801d",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:7",
+      "observation": "External worldly knowledge contrasts with heedlessness; repeated Arabic plural pronoun correctly shares the single Hindi वे.",
+      "findings": [],
+      "beforeRowSHA256": "902af3ef32d9b190275732db1e0bfad73756b972bc532e70e9f6d736b02b77da",
+      "afterRowSHA256": "902af3ef32d9b190275732db1e0bfad73756b972bc532e70e9f6d736b02b77da",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:8",
+      "observation": "Contemplation, creation, truth/purpose, fixed term and meeting denial checked; negative and exception share ही; stale group documentation removed.",
+      "findings": [
+        "Removed stale editorial claim of a broad phrase group; verified the current individual links and shared restrictive ही.",
+        "Independent second reading found the final object marker को shared by heavens, earth and intervening things; shared owners8/9 added to primary10. Emphatic लَ in word22 now shares यक़ीनन with إِنَّ16, with visible card explanation."
+      ],
+      "beforeRowSHA256": "19bc9b338ea9deed49b64a9fc8dc3810da45546698da34811a6172fa91be60d0",
+      "afterRowSHA256": "cd7dbb994c9e3451b7ced175fea6e6be3d24467dbd11e297b248f8f87edf26c1",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:9",
+      "observation": "Earlier peoples, strength, cultivation/building, messengers and self-wronging all checked; shared past auxiliary/subject retained. A later precise auxiliary reread superseded the initial approval of shared past tense: the explicit كَان/كُنت word alone owns the separately written थे; the action keeps its shared subject and its own action phrase.",
+      "findings": [
+        "Independent second reading found unshared Hindi subject उन्होंने of coordinated आबाद किया, repeated land pronoun उसे in comparative आबाद करने, and the case marker of इनसे पहले; precise shared owners added without moving primary targets.",
+        "Later native-oracle follow-up found a missed extra past-auxiliary share. Removed only the action word from final थे, corrected its standalone/context card and explained the separate auxiliary; the whole corrected source/effective ayah was reread. Main paragraph unchanged in this follow-up."
+      ],
+      "beforeRowSHA256": "f7957dae7fe34df5eb355d40c3431e9f9621adde9465c1b122ec4e093f852c13",
+      "afterRowSHA256": "ab0f9774d245604efc6b18ffe35977cbf78c853701a1a111e962b0949bfc14d0",
+      "mainParagraphChanged": false,
+      "laterAuxiliaryCorrectionReread": true
+    },
+    {
+      "ref": "30:10",
+      "observation": "Worst consequence, denying signs and ridicule read; Hindi subject repaired after ergative clause and shared with ridicule verb.",
+      "findings": [
+        "Restored the explicit subject वे after the ergative झुठलाया clause and shared it with the ridicule verb.",
+        "Independent second reading caught that साझा वे bundled the conjunction और. Split और from shared वे so verb13 no longer selects another word’s conjunction."
+      ],
+      "beforeRowSHA256": "51dfeeab7f2e454892908fcb0fcbad178c8b722cd3a4755074714dbc365f3c87",
+      "afterRowSHA256": "7c29149a0bd334f29c51adc77d268d2de2d97b5446a143aecec2865348de74e6",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:11",
+      "observation": "Creation, repetition and return sequence intact; creation base clarified without rewriting the accepted contextual object.",
+      "findings": [
+        "Separated the lexical creation sense from the contextual object सारी चीज़ों को; all taps retained."
+      ],
+      "beforeRowSHA256": "fa22575b1eab3aff1a2054245c1b2a8d6d2faf12041fb82b08b582c5b9481888",
+      "afterRowSHA256": "f51786484a8f40cb5e3a1d000d508a11e4e62fa3e135e5797feb3533abd9463b",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:12",
+      "observation": "Hour/event and criminals’ despair remain distinct; literal-standing idiom made natural as क़ियामत आएगी.",
+      "findings": [
+        "Changed awkward क़ियामत खड़ी होगी to natural क़ियामत आएगी while retaining the verb’s literal base and event sense."
+      ],
+      "beforeRowSHA256": "a1fe78e8f90678ac39c9e80d8f29de861c879daeb1f26c92c5c28c9ddeb6cda2",
+      "afterRowSHA256": "40734279760b2d9492abd6f9054c4745f07bdddd294d7db75406e8f209de18f8",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:13",
+      "observation": "No intercessors and denial of alleged partners checked; visible cards identify religious partners.",
+      "findings": [
+        "Clarified the alleged religious partners in visible cards so साझीदार does not suggest business partners here."
+      ],
+      "beforeRowSHA256": "40c256c5c6272be5ce93e6c1541e62461e00540194e36f1a1b33ceb3d8b6551a",
+      "afterRowSHA256": "2bd7d0497dfea72fcc2a6938dc0e0d37082311e2e171d51d748cdec7260fcc89",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:14",
+      "observation": "Event and separation checked independently from verse12; event Hindi made natural with same word boundaries.",
+      "findings": [
+        "Changed awkward क़ियामत खड़ी होगी to natural क़ियामत आएगी while retaining the verb’s literal base and event sense."
+      ],
+      "beforeRowSHA256": "f8a2d84df10738e390de4ef06c5959ead7106764efe79f521bc2530854e5d71c",
+      "afterRowSHA256": "d3b99bfe386f9f0b2187ec6fbb6bd98a5fa95bdd6335daf917636600b3667318",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:15",
+      "observation": "Belief, righteous action and delight in garden checked; relative Hindi grammar repaired using the actual relative source.",
+      "findings": [
+        "Repaired Hindi agreement by adding the relative जिन्होंने for नेक काम किए, owned by the existing ٱلَّذِينَ."
+      ],
+      "beforeRowSHA256": "8abcba84f6d1d83e742de768b433072fbc7fb7ea4c645900e1e05798d121b2c2",
+      "afterRowSHA256": "7c162b8ff1b6722bd774f3a8bf845b4b2ffdc47cf548bbfb7a47846c1e2a8665",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:16",
+      "observation": "Disbelief, denial of signs/meeting and being brought to punishment preserved; meeting note exposed.",
+      "findings": [
+        "Explained the hereafter meeting in the visible word note without changing the chosen main rendering.",
+        "Independent second reading: Common final object marker को now shared by signs and meeting."
+      ],
+      "beforeRowSHA256": "395555d3ecc808c46f4ad0badc0f7f3426f5d08342c27d3e360044c6387236fe",
+      "afterRowSHA256": "b106ba6984588d64cb15371eae1b15f6b2b885bae47fd22c332d7093288cbda1",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:17",
+      "observation": "Glory expression, evening and morning traced; antecedent notes support the next ayah’s repeated Hindi expression.",
+      "findings": [
+        "Added visible antecedent notes for the two continuation selections in 30:18.",
+        "Independent second reading: Explicit Hindi तुम shared by evening/morning verbs; morning card includes its plural subject."
+      ],
+      "beforeRowSHA256": "9d88cb2b867451d0965b8e80b07854e11fa01cc73b85344a25404847832aedf1",
+      "afterRowSHA256": "9e520fa185845b3435f75bfa82de8fa8771758e8b1b8eeb5fd50023d1561348d",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:18",
+      "observation": "Praise ownership and afternoon/noon timing checked; repeated glory expression now uses the two actual previous-ayah source words.",
+      "findings": [
+        "Removed the invented local ownership of उसकी पाकी बयान करो by وَحِينَ; two continuedFrom targets now select the actual 30:17 source words.",
+        "Current clause note explicitly identifies the continuing phrase from30:17; continuation fixtures check that current note."
+      ],
+      "beforeRowSHA256": "9cf7bd2923edd75eddc0cc022ccc9f48aacbd81ad183d9c484c29a6eeffa0162",
+      "afterRowSHA256": "f2651c7cd8671336b88a349257cb6358a8222ef640a5bd3eb532563a25fc4f63",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:19",
+      "observation": "Living/dead reversals, earth revival and future emergence checked; visible dead-land and resurrection notes added.",
+      "findings": [
+        "Explained the dead-land metaphor in the visible مَوْتِهَا card."
+      ],
+      "beforeRowSHA256": "85f0d1ad01f4740a876a61bce2ad85b2577b3f750f2afc9ea780d56d1d923ef6",
+      "afterRowSHA256": "01c11b0134bec03bb0edc013512af5e75f68a085dad3a221350084748d6e268b",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:20",
+      "observation": "Dust, creation, sudden emergence as humans and dispersal individually checked; no corrective change needed.",
+      "findings": [],
+      "beforeRowSHA256": "d5c7f6d96301fcd7dadfa743616b2cd197e513e52660edc54931d3a14edefbd1",
+      "afterRowSHA256": "d5c7f6d96301fcd7dadfa743616b2cd197e513e52660edc54931d3a14edefbd1",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:21",
+      "observation": "Spouses from same human kind, rest, affection and mercy plus reflection checked; self/kind note clarified.",
+      "findings": [
+        "Clarified أَنفُسِكُمْ as mates from the same human kind in its visible note, retaining individual and causal links.",
+        "Independent second reading: Emphatic لَ shares यक़ीनन; coordinated creation/placing verbs share उसने."
+      ],
+      "beforeRowSHA256": "fcbf781e5e54c92d78169bcee9c8bd0e4cf979c73e65a293df2315e33f76fe4f",
+      "afterRowSHA256": "7ba8942bc0dc44c8e6797687b0f7cfd02afe27cc7a28c37a3959cc3f534478cb",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:22",
+      "observation": "Creation, languages/colors diversity and knowledgeable people checked; all links and contrast to nearby knowledge forms retained.",
+      "findings": [
+        "Independent second reading: Emphatic लَ shares यक़ीनन; languages/colors share attached pronoun and final genitive; skies/earth share object case."
+      ],
+      "beforeRowSHA256": "d081d873095617c0fcc797bdf7da39afd19a0cf391ece3a467a672e1d153e590",
+      "afterRowSHA256": "d0b45e69ef86b2c1b165c5fa4e5c2a1ba516836bbe037e1ad857e1624be441df",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:23",
+      "observation": "Sleep by night/day and seeking bounty checked; prefixed temporal relation now owns shared में instead of day alone.",
+      "findings": [
+        "Assigned shared temporal में to بِٱلَّيْلِ as primary and day as additional owner; clarified फ़ज़्ल in the card.",
+        "Independent second reading: Emphatic لَ shares यक़ीनन with إِنَّ."
+      ],
+      "beforeRowSHA256": "b1b3a2df3968250c49113372f1ead2c6ef3d46b2ca6adb0df6b0333d3966e843",
+      "afterRowSHA256": "e05d7fe46e98e845395ef27095d0057d70d40d78c0253560dd62d3b1a663faa8",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:24",
+      "observation": "Lightning fear/hope, rain, life after death and reasoning checked; shared purpose remains, stale zero-owner note fixed.",
+      "findings": [
+        "Explained the dead-land metaphor in the visible مَوْتِهَا card.",
+        "Corrected stale zero-owner documentation for the actually shared डर/उम्मीद purpose phrase.",
+        "Independent second reading: Emphatic لَ shares यक़ीनन; explicit वह shared by showing/sending/reviving verbs."
+      ],
+      "beforeRowSHA256": "d678ebda860465dcd48123bf2ae7ce493084bf7b17faf9c71462face55bcc60a",
+      "afterRowSHA256": "86b5decc4d969ad12529c849edceaa524cabdf097d4c71550fcc6bd24fcf8ef7",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:25",
+      "observation": "Standing by divine command and single resurrection call checked; lexical call and plural emergence subject receive complete ownership.",
+      "findings": [
+        "Restored the call meaning of دَعْوَةً beyond mere एक बार and shared the resulting verb; included the plural subject of تَخْرُجُونَ."
+      ],
+      "beforeRowSHA256": "0ae4572cab4c77fdfb1d543e5061c250debaa72ec74de180dcc4f2c5b46fbe02",
+      "afterRowSHA256": "873cc41beda697ae475256115ec64402f4f8fd42ffdf939620ba9fa818193aea",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:26",
+      "observation": "Heaven/earth ownership and obedience checked; resumptive वे moved to the actual relative rather than possessive predicate.",
+      "findings": [
+        "Moved resumptive वे from possessive وَلَهُ to the relative مَن; corrected the possessive word card."
+      ],
+      "beforeRowSHA256": "bc8801eccf37400337ccde53e081d75d36f4e4e13cd673d5754f2aadcf64ef19",
+      "afterRowSHA256": "fd61ab452a0106f89567e294e354d9a2fc22f98137dd7a3ba1a609a3acd6a8a9",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:27",
+      "observation": "Creation/repetition, easier comparison and highest description compared to primary translation source; highest attributes clarified with visible notes.",
+      "findings": [
+        "Clarified highest-attribute meaning as सबसे ऊँचे गुण with source-supported card and visible comparative explanation; retained resurrection statement."
+      ],
+      "beforeRowSHA256": "168f4f4332630541e53a005d76548c188049af02ff1151fc5df7d90c5e8732d9",
+      "afterRowSHA256": "07ee2eef903a699a0324e609cdad5c0f97dd99f97de6fee8b4d3068bac29aab2",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:28",
+      "observation": "Historical possession analogy, equal partnership, mutual fear and detailed signs all read; hands/ownership idiom shared without inventing a modern employment meaning.",
+      "findings": [
+        "Shared the ownership idiom with أَيْمَانُكُمْ instead of highlighting only तुम; corrected stale and lexical subject/idiom notes.",
+        "Independent second reading: Verb card no longer includes separate noun मिसाल; resumptive उन returned to مَا; مِن cards distinguish lexical from contextual interrogative कोई."
+      ],
+      "beforeRowSHA256": "deec4387669c95003f587520e67728338d35695441853ac3e434b2d8b848f121",
+      "afterRowSHA256": "c09721a5d70940d68d074efd08cdf717c1c79616918eeecd2a7c2584fb0a5fe0",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:29",
+      "observation": "Desire-following, knowledge absence, guidance question and helper negation checked; follow relation and relative subject ownership corrected.",
+      "findings": [
+        "Moved follow/के पीछे to ٱتَّبَعَ and resumptive वे to ٱلَّذِينَ, separating desire from following.",
+        "Independent second reading: Negative مِن card distinguishes lexical से/में से from contextual कोई."
+      ],
+      "beforeRowSHA256": "36c8274bd307f9986ba093ffdcf6a71ac0da418fd2d672309a37ed5b0705f239",
+      "afterRowSHA256": "ddac51c864899a1c55d69bb01eec2982ab7496ae4c7ff79c0cf2575998dadb87",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:30",
+      "observation": "Upright orientation, fitrah, creation statement and knowledge contrast read; genuine elided imperative neutral; pronoun/relative shared; redundant Hindi removed.",
+      "findings": [
+        "Restored genuinely elided रहो to neutral, shared the relative/pronoun realization जिस, and removed redundant बनाई हुई रचना wording without changing interpretation."
+      ],
+      "beforeRowSHA256": "ec7658ebbc0959b14f232a09fde20097b96c7ebe73db1683dc6642cba8d0426c",
+      "afterRowSHA256": "4c720e4152a4b2dc090ec69f5c3e850018b3a2e0348ebc313bdeb9568e950772",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:31",
+      "observation": "Returning participle, fear, prayer and anti-association command read; participial base and prior-verse instruction connection made visible.",
+      "findings": [
+        "Distinguished the participial base from the continuing Hindi instruction in the visible card."
+      ],
+      "beforeRowSHA256": "793c4337e213dc414a4c604056387f543200c83c6f5310e1311c047768004e93",
+      "afterRowSHA256": "672f2d7532fe690b1df1bd3ecf4b6a93e43b133e220b9c58fa57e9761ef70bfb",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:32",
+      "observation": "Sect division and each faction’s rejoicing checked; false claim of a repeated neutral prohibition removed.",
+      "findings": [
+        "Corrected stale editorial claim that an absent मत बनो phrase was repeated as a neutral segment."
+      ],
+      "beforeRowSHA256": "fa4b26aabd5dc58beb0bb791e9afeec6aacc5f4400975a6e6047862363c15262",
+      "afterRowSHA256": "77d433190e83f484e9481259bd4c1a0cfa6a134789db2f98550feb166503c0f3",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:33",
+      "observation": "Distress/calling then mercy/association reversal checked; Hindi subject restored and taste idiom separated from mercy noun.",
+      "findings": [
+        "Added missing Hindi subject वे, moved taste idiom का मज़ा to أَذَاقَهُم, and distinguished sudden إِذَا."
+      ],
+      "beforeRowSHA256": "ecdbb9df790896491efc19728f0b226d5768cc30d2cf8b0b6a0d9c6a1eba46d8",
+      "afterRowSHA256": "9d7717c361cb133d512185cb70958fbd9470f3fe50114a720af5910d555e681f",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:34",
+      "observation": "Previous association’s ungrateful consequence and threatening enjoyment command checked; warning and continuation now visible.",
+      "findings": [
+        "Exposed continuation and warning in actual cards and restored the prepositional relation in بِمَا."
+      ],
+      "beforeRowSHA256": "f727353a0e8293a46617531b0170b0c6696f771ca01b6bc7b54c02ef6f511bc3",
+      "afterRowSHA256": "236c91b6a0756fdf46cc3a41cb92dd3c1c99e775a490b89198526c8fdf108ffe",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:35",
+      "observation": "Rhetorical authority/support question retained with documented interpretation; card grammar fixed and contextual सही distinguished from lexical بِمَا.",
+      "findings": [
+        "Retained the documented authority/support interpretation, fixed duplicated note grammar, and disclosed that सही is a contextual explanation rather than the lexical meaning of بِمَا.",
+        "Independent second reading: supplied सही is now documented neutral; بِمَا owns कि/में; كَانُوا card restricted to वे थे; shared subject वे added for association verb.",
+        "Independent second reading: Word10 teacher note now clearly distinguishes plural subject and past tense supplied by كَانُوا."
+      ],
+      "beforeRowSHA256": "93b9e5306cd6f6cc0dd02760456fca790d7677b364d322fd6b4fabf2777b8733",
+      "afterRowSHA256": "ff2d34e9f67a8dbfd5507093fc3a8c0fd0bbdecf42079511194a8df5bacb4729",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:36",
+      "observation": "Mercy enjoyment, self-caused adversity and sudden despair checked; taste noun/verb ownership and calamity Hindi clarified.",
+      "findings": [
+        "Separated mercy from the taste verb, clarified contextual calamity, exposed the deeds idiom, and corrected stale तो documentation."
+      ],
+      "beforeRowSHA256": "4cb261fc3f5648cc189b665675e7504fcd4a03935b7fcfebd8dbbe39f563c902",
+      "afterRowSHA256": "1e8b56a776703ce104655124a1f8e64e1dfb34c3a18469a05d3a4391203effbf",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:37",
+      "observation": "Provision expansion/restriction and signs for believers checked; awkward opening idiom replaced with natural बढ़ाना/कम करना.",
+      "findings": [
+        "Replaced awkward रिज़्क़ खोल देता है with रोज़ी बढ़ा देता है and clarified restriction as कम कर देता है in main text and cards.",
+        "Independent second reading: Emphatic لَ shares यक़ीनन with إِنَّ."
+      ],
+      "beforeRowSHA256": "b4813f68883d18cf0c6c4bafbf2bec5c7eef71d32c2d79e80a12b1a922fa0f1e",
+      "afterRowSHA256": "ecfc0d3a5d4dabfa2663248d8902966fa09344188a992c3eff91ff63d5d69ab9",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:38",
+      "observation": "Relatives/needy/traveler recipients and divine approval checked; intact idiom groups retain distinct lexical cards; shared case marker corrected.",
+      "findings": [
+        "Shared the common recipient को/भी with the needy; separated individual road/son cards from their indivisible traveler idiom; corrected وَجْهَ base versus context.",
+        "Independent second reading: Resumptive هُم shares वही लोग with demonstrative, without unrelated conjunction; exact grouped-idiom reverse oracles added."
+      ],
+      "beforeRowSHA256": "b634381f70475ce382a7e5e97c645303816134cc62fdc2e317662b0d32aa0399",
+      "afterRowSHA256": "39b7f316a05f0607423a155d343f41db439cc2aa8c7d726bf03f7876f8f61f8e",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:39",
+      "observation": "Interest versus charity contrast and multiplied reward checked; established alternative gift reading retained; face/approval and charity cards clarified.",
+      "findings": [
+        "Preserved the documented interest/gift interpretation and clarified face/approval plus charity cards without inventing a cash-return promise.",
+        "Independent second reading: Resumptive هُم shares वही लोग, excluding तो; wanting/giving verbs share explicit तुम."
+      ],
+      "beforeRowSHA256": "a68a6b2a9e6d8366a4ac72f5d9b3f013e686b5edfb7e50f2a88a3ef2efe1a0d0",
+      "afterRowSHA256": "8fbc26de42bd0bacf352dada69e3000054e5df4aec426a6d5473bee10872d1d5",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:40",
+      "observation": "Creation/provision/death/revival order and inability of alleged partners checked; everyday रोज़ी substituted without altered scope.",
+      "findings": [
+        "Used everyday रोज़ी consistently with 30:37, preserving the creation/provision/death/revival sequence.",
+        "Independent second reading: Interrogative مِن card distinguishes lexical से/में से from contextual भी."
+      ],
+      "beforeRowSHA256": "2e8f5ba26a7e5998975e8c7034d6fcda3db93020b25c52b04d61c206fb2c7800",
+      "afterRowSHA256": "b7ce09cfc8f757e3a797f69e8b9e151245ef29e10cffc706b5443a7f195ad6e6",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:41",
+      "observation": "Corruption appearance, earned actions, partial consequence and returning purpose checked; causal and taste/deeds idioms clarified.",
+      "findings": [
+        "Clarified appearance, causal and deeds/taste idioms and removed stale claim of a neutral अंजाम segment.",
+        "Independent second reading: कामों shared with work verb; supplied अंजाम now neutral with visible source explanation and primary translation reference; return verb shares explicit वे."
+      ],
+      "beforeRowSHA256": "2a7b63702eb391cfce71bc09db3866744120a5f20b57a97552113e093b2e70b1",
+      "afterRowSHA256": "2769490771d1bcb4ab009dc801b23700c60c8cf815964dc48cb8da8436f195a7",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:42",
+      "observation": "Travel/observe historical outcome, majority statement and association checked; quote boundaries and min/qabl sharing retained.",
+      "findings": [],
+      "beforeRowSHA256": "ed7edbeb260be19971daeb088258e6b17ff59e4da15222f6f705b1558f0089c6",
+      "afterRowSHA256": "ed7edbeb260be19971daeb088258e6b17ff59e4da15222f6f705b1558f0089c6",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:43",
+      "observation": "Upright orientation, coming-day nominal clause, no repelling and separation checked; أَن/min inversion corrected.",
+      "findings": [
+        "Corrected nominalizer/preposition inversion: आने shared by أَن+يَأْتِي, से owned by مِن, पहले by قَبْلِ."
+      ],
+      "beforeRowSHA256": "36b7b9e22ed441c34ba35d71899b862761b5340f2847f0ede8c31453679fac40",
+      "afterRowSHA256": "2f9a6b5074803e39c5bc7353e1c9cbf1e3af2416b2e5d7c0fee446f5979c05d9",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:44",
+      "observation": "Disbelief consequences and self-preparation through good work checked; preparing resting place image made visible in actual card.",
+      "findings": [
+        "Exposed the preparing/resting-place image in the visible card instead of leaving it only in editorial notes."
+      ],
+      "beforeRowSHA256": "238876f5bb22731f23210375e2af9abe47ad8c1af9e47b500c03e2530e4ab081",
+      "afterRowSHA256": "7625114e14f5d9aaa705d1a34fefc1d70f547310e95a60d9a545bf966c5a406e",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:45",
+      "observation": "Reward purpose continues verse44; relative grammar and favor terminology improved; disbeliever negation unchanged.",
+      "findings": [
+        "Repaired relative-clause Hindi agreement, made फ़ज़्ल everyday मेहरबानी, and exposed the 30:44 continuation."
+      ],
+      "beforeRowSHA256": "eea17d6eaffab01afa386cb7ab5bf029586bad2156aebe3375e92ea18471f68e",
+      "afterRowSHA256": "1c7816f2b1ac8240ab2ffd5661669a4bfa0941281541a4a41cfe544c916a729e",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:46",
+      "observation": "Wind news, taste mercy, ship sailing, seeking bounty and gratitude all traced; one written ताकि explicitly shares all corresponding purposes.",
+      "findings": [
+        "Shared the written purpose connector ताकि across all four Arabic purpose expressions and restored the missing purpose sense of وَلَعَلَّكُمْ."
+      ],
+      "beforeRowSHA256": "d8ed15c37d6d1ae5e672287d24fc71273361838c5040218f7f4b3fb12f605cc3",
+      "afterRowSHA256": "9f0e840474169ffa3a2a13698e6d1d5018849002a3c58d367e40c49ff3c69440",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:47",
+      "observation": "Earlier messengers, clear evidence, retribution and incumbent help read; correlative pronoun separated from min and obligation phrase clarified.",
+      "findings": [
+        "Returned correlating उन to ٱلَّذِينَ and से to مِن; clarified awkward हम पर एक हक़ था as हम पर ज़रूरी था with its promise note.",
+        "Independent second reading: Common case marker in तुमसे पहले shared with attached-pronoun before phrase."
+      ],
+      "beforeRowSHA256": "052168dc9414e4b2e88a5d2788e9040d3476c9ef69553d80564d33a26edb8020",
+      "afterRowSHA256": "f1537e6880896751f7ddeaf8eff112b166c9fc896bbabdff000d855465b2a5bf",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:48",
+      "observation": "Wind/cloud/rain sequence, antecedents and sudden joy checked; rain pronoun and sudden-result notes clarified.",
+      "findings": [
+        "Made the rain antecedent and sudden-result إِذَا clear in the actual individual cards."
+      ],
+      "beforeRowSHA256": "3770c51f22ed1f8c9683abe319f974bce3a740c67afba8356ca51d18d3e507a9",
+      "afterRowSHA256": "d130b2c729ae685097b18f33c274c624b69a9d005c426a9f5d3f61b4c5d5f24e",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:49",
+      "observation": "Pre-rain despair with repeated before checked; nominalizer and min ownership corrected; implicit rain subject documented.",
+      "findings": [
+        "Corrected the same أَن/مِن inversion as 30:43 and documented the rain antecedent honestly.",
+        "Independent second reading: Common case marker in उससे पहले shared with attached-pronoun before phrase."
+      ],
+      "beforeRowSHA256": "aa8a8f6796709ba87ebc1ecc3616bef2044077f276fb1993d72b8e95ad78250e",
+      "afterRowSHA256": "415de21f176fdd15b3518eb94c582bd19d6785dcf24c480ff053164ed8e16761",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:50",
+      "observation": "Effects of mercy, land revival, dead revival and universal power checked; dead-land metaphor clarified in visible note.",
+      "findings": [
+        "Explained the dead-land metaphor in the visible مَوْتِهَا card.",
+        "Independent second reading: Emphatic لَ shares यक़ीनन with إِنَّ."
+      ],
+      "beforeRowSHA256": "55a499edc84121bd68a4d1a452ec4a2ea0d5c2e33b03552ddab7023c73eb997e",
+      "afterRowSHA256": "832e598bb029a780ad5240346d6791a0288afed960925ee4955129c658bf7f43",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:51",
+      "observation": "Hypothetical wind/yellow crops and ongoing ingratitude checked; reverse बाद fixed, lexical action separated from auxiliary, prediction made explicit.",
+      "findings": [
+        "Fixed बाद reverse ownership, separated lexical action from continuation auxiliary, and changed a command-like रहें ending to the predicted रहेंगे.",
+        "Independent second reading: Explicit वे shared with ingratitude verb, excluding ज़रूर; continuation auxiliary card no longer includes lexical करते from next word."
+      ],
+      "beforeRowSHA256": "4b80efa3a2a01ad3bb587940ff58eaf40419c62667a0a988ca241977d80c8ce2",
+      "afterRowSHA256": "5fa68cd57bafecf38229be4c68f50d2b9e4e01aed060344289943d563c946a1e",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:52",
+      "observation": "Dead/deaf examples, hearing impossibility and turning away checked; movement Hindi and visible simile note improved.",
+      "findings": [
+        "Made turning-away Hindi natural with चले जाएँ and explained the simile in a visible note.",
+        "Independent second reading: Explicit तुम shared by both hearing verbs, excluding emphasis; cards retain addressed subject."
+      ],
+      "beforeRowSHA256": "a0adacead55b83ab1616972d1db4e8aa959add74b73957d8a5431ba99fc245ca",
+      "afterRowSHA256": "3654c0df378c6bfa2d46eebbd6f3f713e08bb64597f9ed00fab5c51ce4642285",
+      "mainParagraphChanged": true
+    },
+    {
+      "ref": "30:53",
+      "observation": "Blindness/guidance image and restrictive hearing for believers checked; combined negative/exception and context made clear.",
+      "findings": [
+        "Clarified the shared negation/exception and blindness simile without changing the passage’s meaning."
+      ],
+      "beforeRowSHA256": "c8bac90f58c026b5c018d5d4dc29656349d9e60f86934576efc050e29aaa3488",
+      "afterRowSHA256": "d9ca6850c62506aee3a8ee0a6f796ec44e85775e6853bd359d11d20c56d351c2",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:54",
+      "observation": "Weakness–strength–weakness/old-age sequence, will and knowledge/power checked; white-hair literal base distinguished from old-age context.",
+      "findings": [
+        "Kept the natural age-stage translation while exposing the literal white-hair sense in the card."
+      ],
+      "beforeRowSHA256": "d7d1e85d8dd43e49a28f2922ad02469386c72dcac4ad4aec226741b57a3c54c2",
+      "afterRowSHA256": "cad84a21092f8796c61a67688373d6c84cc6e77d3f558b631006ee429817619e",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:55",
+      "observation": "Resurrection hour, oath, short stay and previous delusion checked; distinct hour senses, negation/exception, past subject sharing read. A later precise auxiliary reread superseded the initial approval of shared past tense: the explicit كَان/كُنت word alone owns the separately written थे; the action keeps its shared subject and its own action phrase.",
+      "findings": [
+        "Changed awkward क़ियामत खड़ी होगी to natural क़ियामत आएगी while retaining the verb’s literal base and event sense.",
+        "Exposed the short-period meaning and combined restriction; shared the actual subject वे with both past auxiliary and passive verb.",
+        "Later native-oracle follow-up found a missed extra past-auxiliary share. Removed only the action word from final थे, corrected its standalone/context card and explained the separate auxiliary; the whole corrected source/effective ayah was reread. Main paragraph unchanged in this follow-up."
+      ],
+      "beforeRowSHA256": "ce691e5e840ae0b8ba59e18662775669e022f6a4a6b04af0bea28975047aa19b",
+      "afterRowSHA256": "3629523f24778815fa0072e1d95b181a64f4d8f53bfb5865ee47d19da3c8f9f3",
+      "mainParagraphChanged": true,
+      "laterAuxiliaryCorrectionReread": true
+    },
+    {
+      "ref": "30:56",
+      "observation": "Knowledge/faith speech, divine record and resurrection timing checked; relative subject and repeated second-person subject ownership corrected. A later precise auxiliary reread superseded the initial approval of shared past tense: the explicit كَان/كُنت word alone owns the separately written थे; the action keeps its shared subject and its own action phrase.",
+      "findings": [
+        "Returned resumptive वे to ٱلَّذِينَ; shared the second-person subject with both its auxiliary and knowledge verb; clarified كتاب.",
+        "Later native-oracle follow-up found a missed extra past-auxiliary share. Removed only the action word from final थे, corrected its standalone/context card and explained the separate auxiliary; the whole corrected source/effective ayah was reread. Main paragraph unchanged in this follow-up."
+      ],
+      "beforeRowSHA256": "05c57b8b30abd51b8ca13ef8f57b0851932ee026dc64506afcbb5b736b1230b6",
+      "afterRowSHA256": "703cfc78b1e7f7b479f08a503b2b52e6f6927e9f87239f3019bb85a1bd89b8f7",
+      "mainParagraphChanged": false,
+      "laterAuxiliaryCorrectionReread": true
+    },
+    {
+      "ref": "30:57",
+      "observation": "Excuse’s failure and lack of chance to appease checked; explicit relative object owns उन्हें; established interpretation retained.",
+      "findings": [
+        "Moved object उन्हें from a verb without that object suffix to its explicit relative ٱلَّذِينَ; removed stale neutral-name documentation."
+      ],
+      "beforeRowSHA256": "5b37473b1fad297381606fd0d72707792a6b3e158cbbeed6271069bcc4c775dc",
+      "afterRowSHA256": "b95991dbecae0eea02e2f4d910a042678694707cbc8779bcf642f5c12be46539",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:58",
+      "observation": "Many examples, hypothetical sign and disbelievers’ quoted accusation checked; restrictive ही shared by both Arabic restriction words.",
+      "findings": [
+        "Shared restrictive ही with the actual negation as well as exception and replaced misleading clipped card notes.",
+        "Independent second reading: Resumptive वे moved to relative ٱلَّذِينَ rather than speech verb; quote-address card explains plural तुम naturally."
+      ],
+      "beforeRowSHA256": "9cdd0b10ebaa9961ccdf273089335b00ae04f94c9ae1dea70ca62ffd2c62986d",
+      "afterRowSHA256": "4429af039c01d6198e80840e04351415b5406aff59e4db6bbc8573095203b4b6",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:59",
+      "observation": "Divine sealing of unknowing hearts checked with every source position and actual card; no corrective change needed.",
+      "findings": [],
+      "beforeRowSHA256": "8fb991878510f941b9dcbf3c28a83dd819ade85c4777069e61a7f455c3fa74f6",
+      "afterRowSHA256": "8fb991878510f941b9dcbf3c28a83dd819ade85c4777069e61a7f455c3fa74f6",
+      "mainParagraphChanged": false
+    },
+    {
+      "ref": "30:60",
+      "observation": "Patience, true promise and warning against being unsettled checked; relative subject वे separated from addressed suffix तुम्हें.",
+      "findings": [
+        "Returned resumptive वे to ٱلَّذِينَ and kept the addressed तुम्हें with the actual suffix of يَسْتَخِفَّنَّكَ."
+      ],
+      "beforeRowSHA256": "8ba364e27e583152b7363a0002742171939ae108a3f7ab0a0c78f944fce916ec",
+      "afterRowSHA256": "f11b715e4c41e037e35f08868af9412e373c7129b1bbbd04582c75dab4e35358",
+      "mainParagraphChanged": false
+    }
+  ],
+  "fixtures": {
+    "literal": 108,
+    "reverse": 73,
+    "meaning": 60,
+    "continuation": 2,
+    "neutral": 3
+  },
+  "notes": [
+    "Three exact supplied fragments have documented neutral ownership:30:30 रहो,30:35 सही,30:41 अंजाम. Their visible card explanations are bound by noteWord/noteContains oracles.",
+    "30:18 has two cross-ayah links to30:17; neither is incorrectly assigned to local وَحِينَ.",
+    "All source Arabic and archived translations remain untouched."
+  ],
+  "ownFinalChangedResultRereadRefs": [
+    "30:8",
+    "30:9",
+    "30:10",
+    "30:16",
+    "30:17",
+    "30:18",
+    "30:21",
+    "30:22",
+    "30:23",
+    "30:24",
+    "30:28",
+    "30:29",
+    "30:35",
+    "30:37",
+    "30:38",
+    "30:39",
+    "30:40",
+    "30:41",
+    "30:47",
+    "30:49",
+    "30:50",
+    "30:51",
+    "30:52",
+    "30:55",
+    "30:56",
+    "30:58"
+  ],
+  "independentSecondReadingReceipt": "docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09/independent-30-reading.json",
+  "fixtureCasesTotal": 246,
+  "currentIntegrationBaseline": "7200dccee529bcfaae322b8278fa1da0a2737def; the initial23dc and prior integrationd118 source baseline for Surah30 was unchanged by accepted Para20/29 work.",
+  "lateAuxiliaryCorrections": [
+    {
+      "ref": "30:9",
+      "beforeRowSHA256": "aca6efdc2077d3b835d122abcffef397828204d5714661747f085cf5ee1b2a62",
+      "afterRowSHA256": "ab0f9774d245604efc6b18ffe35977cbf78c853701a1a111e962b0949bfc14d0",
+      "auxiliaryWord": 30,
+      "actionWord": 32,
+      "base": "वे ज़ुल्म करते हैं",
+      "context": "वे ज़ुल्म करते",
+      "note": "يَظْلِمُونَ का अर्थ है वे ज़ुल्म करते हैं। इस वाक्य में बीता हुआ समय كَانُوا से आता है; हिंदी का “थे” केवल उसी से जुड़ा है।",
+      "fullHindiUnchanged": true,
+      "previousObservation": "Earlier peoples, strength, cultivation/building, messengers and self-wronging all checked; shared past auxiliary/subject retained."
+    },
+    {
+      "ref": "30:55",
+      "beforeRowSHA256": "aae7684fc0f94c463f48ec7778dbf4aa66541b0359abc72891a77eba2780e069",
+      "afterRowSHA256": "3629523f24778815fa0072e1d95b181a64f4d8f53bfb5865ee47d19da3c8f9f3",
+      "auxiliaryWord": 11,
+      "actionWord": 12,
+      "base": "वे बहकाए जाते हैं",
+      "context": "वे बहकाए जाते",
+      "note": "يُؤْفَكُونَ का अर्थ है वे बहकाए जाते हैं। इस वाक्य में बीता हुआ समय كَانُوا से आता है; हिंदी का “थे” केवल उसी से जुड़ा है।",
+      "fullHindiUnchanged": true,
+      "previousObservation": "Resurrection hour, oath, short stay and previous delusion checked; distinct hour senses, negation/exception, past subject sharing read."
+    },
+    {
+      "ref": "30:56",
+      "beforeRowSHA256": "26a2e515ae4245b9bfcc366aa60e56cd42584dcbeead16894930cfd16f1f4e2b",
+      "afterRowSHA256": "703cfc78b1e7f7b479f08a503b2b52e6f6927e9f87239f3019bb85a1bd89b8f7",
+      "auxiliaryWord": 18,
+      "actionWord": 20,
+      "base": "तुम जानते हो",
+      "context": "तुम जानते",
+      "note": "تَعْلَمُونَ का अर्थ है तुम जानते हो। इस वाक्य में बीता हुआ समय كُنتُمْ से आता है; हिंदी का “थे” केवल उसी से जुड़ा है।",
+      "fullHindiUnchanged": true,
+      "previousObservation": "Knowledge/faith speech, divine record and resurrection timing checked; relative subject and repeated second-person subject ownership corrected."
+    }
+  ]
+}
