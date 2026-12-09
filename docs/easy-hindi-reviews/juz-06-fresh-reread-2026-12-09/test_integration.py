@@ -14,7 +14,7 @@ class ParaSixIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.helper = review.module('para6_test_helpers', review.ROOT / review.HELPER)
-        cls.snapshot = Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para6-baseline'
+        cls.snapshot = Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para6-main8-baseline'
 
     def altered_bytes(self, relative, transform):
         original = review.safe_bytes
@@ -30,9 +30,11 @@ class ParaSixIntegration(unittest.TestCase):
         self.assertEqual(result['status'], 'PASS')
         self.assertEqual((result['authenticatedBaselineFiles'], result['reviewedSuccessors'],
                           result['preservedNativeMethodIdentities'], result['unchangedNativeMethodBodies'],
-                          result['currentNativeMethods']), (3667, 13, 303, 301, 307))
+                          result['currentNativeMethods']), (3707, 13, 309, 307, 313))
         self.assertEqual(result['scope'], {'reviewedLayerRows': 330, 'preservedNeighbourLayerRows': 558})
         self.assertEqual(result['semanticAudit']['status'], 'PASS')
+        self.assertEqual(result['retainedLivePara8']['status'], 'passed')
+        self.assertEqual(result['retainedLivePara8']['totals']['bodyWords'], 2566)
 
     def test_changed_or_unsealed_receipt_is_rejected(self):
         with self.altered_bytes(review.CONTRACT, lambda raw: raw + b' '):
@@ -46,6 +48,7 @@ class ParaSixIntegration(unittest.TestCase):
         receipt = review.load_contract()
         for path in ('source-vault/tanzil/quran-uthmani.txt',
                      'app/src/main/java/com/aaris/quran/EasyHindiStore.java',
+                     'app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java',
                      review.HELPER, review.PREVIOUS + '/integration.py'):
             with self.subTest(path=path), self.altered_bytes(path, lambda raw: raw + b'\n'):
                 with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
@@ -136,7 +139,7 @@ class ParaSixIntegration(unittest.TestCase):
                     if change == 'remove-prior':
                         del data['paraNineFreshReview']
                     elif change == 'reversion-prior':
-                        data['paraNineFreshReview']['edition'] = review.EDITION
+                        data['paraEightFreshReview']['edition'] = review.EDITION
                     else:
                         data['reviewStatus'] = '; '.join(data['reviewStatus'].split('; ')[1:])
                     return json.dumps(data, ensure_ascii=False).encode()
@@ -220,9 +223,65 @@ class ParaSixIntegration(unittest.TestCase):
             end = old.index(b'          OFFLINE\n', start)
             self.assertIn(old[start:end], new)
         with self.altered_bytes(review.WORKFLOW, lambda raw: raw.replace(
-                b'cd "$RUNNER_TEMP/accepted-para6-baseline"', b'cd "$current_repo"', 1)):
+                b'cd "$RUNNER_TEMP/accepted-para6-main8-baseline"', b'cd "$current_repo"', 1)):
             with self.assertRaisesRegex(ValueError, 'Workflow differs'):
                 review.verify_workflow()
+
+    def test_retained_para8_card_corruption_is_rejected_live(self):
+        accepted = review.module('para6_para8_card_mutation', review.ROOT / review.PREVIOUS / 'verify_taps.py')
+        original_read = accepted.read
+
+        def read(path):
+            data = original_read(path)
+            if Path(path) == review.ROOT / 'app/src/main/assets/easy-hindi/006.json':
+                data['verses']['111']['clauses'][0]['links'][0][4] = 'गलत शब्द'
+            return data
+
+        with patch.object(accepted, 'read', side_effect=read), patch.object(review, 'module', return_value=accepted):
+            with self.assertRaisesRegex(AssertionError, 'Published runtime differs from current authored row'):
+                review.verify_retained_para8()
+
+    def test_retained_para8_wrong_earlier_source_is_rejected_live(self):
+        accepted = review.module('para6_para8_continuation_mutation', review.ROOT / review.PREVIOUS / 'verify_taps.py')
+        original_read = accepted.read
+
+        def read(path):
+            data = original_read(path)
+            relative = Path(path).relative_to(review.ROOT).as_posix()
+            if relative == 'source-vault/easy-hindi/surah-007.json':
+                row = next(r for r in data if r['ref'] == '7:65')
+                for clause in row['clauses']:
+                    for part in clause['hindi']:
+                        if not part[0] and len(part) == 3:
+                            part[2] = 'Q:7:58:W:2'
+            elif relative == 'data/easy-hindi/007.json':
+                row = next(r for r in data if r['ref'] == '7:65')
+                for clause in row['clauses']:
+                    for part in clause['hiTokens']:
+                        if part.get('continuedFrom'):
+                            part['continuedFrom'] = 'Q:7:58:W:2'
+            elif relative == 'app/src/main/assets/easy-hindi/007.json':
+                for clause in data['verses']['65']['clauses']:
+                    for part in clause['hindi']:
+                        if not part[0] and len(part) == 3:
+                            part[2] = 'Q:7:58:W:2'
+            return data
+
+        with patch.object(accepted, 'read', side_effect=read), patch.object(review, 'module', return_value=accepted):
+            with self.assertRaisesRegex(AssertionError, 'Missing, extra or wrong-source continued Hindi text'):
+                review.verify_retained_para8()
+
+    def test_initial_para6_lineage_is_pinned(self):
+        original = review.git
+
+        def git(*args, root=review.ROOT):
+            if args == ('rev-parse', review.INITIAL_PARA6 + '^{tree}'):
+                return b'0' * 40 + b'\n'
+            return original(*args, root=root)
+
+        with patch.object(review, 'git', side_effect=git):
+            with self.assertRaisesRegex(ValueError, 'Initial Para 6 publication tree changed'):
+                review.verify_retained_para8()
 
     def test_exact_baseline_snapshot_and_wrong_head(self):
         review.authenticate_snapshot(self.snapshot)

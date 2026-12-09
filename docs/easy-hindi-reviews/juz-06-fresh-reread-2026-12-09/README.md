@@ -1,6 +1,6 @@
 # Para 6 fresh Arabic–Hindi reading and precise tap ownership
 
-This review covers **4:148–176 and 5:1–81: 110 ayahs, 2,503 body words, plus the existing four-word opening**. It starts from accepted `main` commit `5d376b0c7badfb3937517aa85a1144480b0c1f09`. The published Easy Hindi edition is **1.3.91**.
+This review covers **4:148–176 and 5:1–81: 110 ayahs, 2,503 body words, plus the existing four-word opening**. The source reading started from accepted `main` commit `5d376b0c7badfb3937517aa85a1144480b0c1f09`. During CI, Para 8 was independently merged into `main` as `42623728faa491c0e9920d131172e8d2de71662b`; this publication preserves that accepted work and integrates against it. The combined Easy Hindi edition is **1.3.92**.
 
 Every ayah in this range received a fresh reading of its Arabic, complete Hindi paragraph, summary, clauses, individual base/context/note cards, and forward/reverse Hindi owners. The work was divided among four AI reviewers; changed proposals received a separate counter-review. This is not a claim that a human scholar reviewed the text or that two reviewers independently reread every unchanged word.
 
@@ -19,7 +19,7 @@ Every ayah in this range received a fresh reading of its Arabic, complete Hindi 
 | Neighboring ayahs in surahs 4 and 5 preserved | 186 |
 | New independent expectations | 184: 79 forward, 73 reverse, 32 cards |
 
-Source, expanded export, and Android compact data were rebuilt and compared. Every body-word card has identical base meaning, contextual meaning, and note across the export and the Android reader. The 186 neighboring ayahs remain unchanged in all three data layers. The original Arabic, attributed translation archives, existing Fatiha opening, and production reader handlers remain unchanged.
+Source, expanded export, and Android compact data were rebuilt and compared. Every body-word card has identical base meaning, contextual meaning, and note across the export and the Android reader. The 186 neighboring ayahs remain unchanged in all three data layers. The original Arabic, attributed translation archives, and existing Fatiha opening remain unchanged. The accepted Para 8 continuation fix is preserved byte-for-byte; Para 6 adds no production reader changes.
 
 ## Main language corrections
 
@@ -60,11 +60,11 @@ These records preserve their original review stage. An intermediate proposal has
 
 The comparison sources are the repository's canonical Tanzil Arabic and attributed Jalandhari Urdu, Omari Hindi, and Saheeh English archives. Focused grammar checks used the [Quranic Arabic Corpus](https://corpus.quran.com/), including its [5:53 oath construction](https://corpus.quran.com/treebank.jsp?chapter=5&verse=53&token=7) and [5:44 morphology](https://corpus.quran.com/wordbyword.jsp?chapter=5&verse=44). Alternative legitimate interpretations were not silently replaced by a different interpretation.
 
-## Executed local verification
+## Initial local verification before concurrent integration
 
 The final data verifier passes all **110 ayahs, 2,503 card triplets, and 184 independent expectations**. All **nine negative-control tests** pass; these deliberately introduce neighboring-word bleed, lost shared ownership, a wrong reverse primary, a wrong card, and dropped or duplicated fixtures. The existing **117 general Easy Hindi tests** also pass on the current data.
 
-Actual native-layout touch execution used **Robolectric 4.16.1, Android API 35, and native graphics**, at **360 px and 510 px**. The final local run executed **20 distinct methods with zero failures, errors, or skips**, including:
+Actual native-layout touch execution used **Robolectric 4.16.1, Android API 35, and native graphics**, at **360 px and 510 px**. The initial publication run executed **20 distinct methods with zero failures, errors, or skips**, including:
 
 | Native check | Executed coverage |
 | --- | --- |
@@ -80,15 +80,34 @@ Actual native-layout touch execution used **Robolectric 4.16.1, Android API 35, 
 
 All 489 frozen inputs remained unchanged throughout the final traversal/parity execution. The runner's 21 unit tests and parallel-runner's 32 unit tests pass. Exact commands, logs, Surefire XML, frozen input hashes, and the executed-method inventory are in [native-evidence](native-evidence).
 
-The full retained native suite contains **307 methods: all 303 existing identities plus four additions**. It is required in live CI. The local evidence above covers the 20 relevant methods; it does not claim that all 307 ran locally. These runs exercise Android text layout and touch handling under Robolectric, not a physical phone.
+The initial retained native suite contained **307 methods: all 303 existing identities plus four additions**. Concurrent accepted Para 8 work added six methods, bringing the combined live suite to **313**. The initial local evidence above covers the 20 relevant methods; it does not claim that the full suite ran locally. The complete combined suite remains mandatory in CI. These runs exercise Android text layout and touch handling under Robolectric, not a physical phone.
 
 ## Preserving existing regression checks
 
 Six historical fixture files remain byte-identical. [native-fixture-transitions.json](native-fixture-transitions.json) specifies **19 exact, independently reviewed expectation successors** where a corrected meaning or owner supersedes an older expectation. Each transition checks the predecessor file hash, case count, exact old case, exact new case, and semantic reason. The loader rejects missing or mismatched predecessors. It does not discard cases or reduce assertions.
 
-The existing 303 native method identities are retained; 301 method bodies are unchanged, and two only switch to the authenticated composed fixture loader. The full Hindi traversal count changes from 5,455 to 5,460 because of the reviewed Hindi segmentation changes; the independent final review reconciles the five-target net difference ayah by ayah.
+Against the initial baseline, all 303 native method identities were retained and 301 method bodies were unchanged. Against the new accepted Para 8 baseline, all 309 identities remain and 307 bodies are unchanged; two only switch to the authenticated composed Para 6 fixture loader. The full Hindi traversal count changes from 5,455 to 5,460 because of the reviewed Hindi segmentation changes; the independent final review reconciles the five-target net difference ayah by ayah.
 
-The publication gate authenticates the complete accepted baseline, restricts changes to explicitly reviewed successors and this review folder, verifies Para 6 scope and metadata, checks native-method preservation, and seals the final file inventory. Historical content-specific commands run unchanged against an authenticated accepted baseline. The complete current native suite, general validation, current builds, and fresh Para 6 checks run against the live tree. The original accepted-main integration replay passed locally.
+The publication gate authenticates the complete accepted baseline, restricts changes to explicitly reviewed successors and this review folder, verifies Para 6 scope and metadata, checks native-method preservation, and seals the final file inventory. Historical content-specific commands run unchanged against an authenticated accepted baseline. The complete current native suite, general validation, current builds, and fresh Para 6 checks run against the live tree. The original accepted-main integration replay passed locally. The concurrent integration also authenticates the accepted Para 8 tree and pins the first published Para 6 tree as a second preservation reference.
+
+## Concurrent Para 8 merge preservation
+
+While PR #202 was being checked, PR #200 merged Para 8 into `main`. The combined publication preserves all its accepted source data, generated data, reading records, continuation handling, regression expectations, and CI time budget. Para 6 source/export/runtime data remain byte-identical to their reviewed first publication `6bfc0d570d558955474b2d05e7ef0ba879d7fe34`. Para 8 data and its production Java change remain byte-identical to accepted `main` `42623728faa491c0e9920d131172e8d2de71662b`.
+
+The overlapping changes are explicitly composed: manifest history includes both reviews, the edition advances to **1.3.92**, both native fixture-transition loaders remain active, and all **313 native test identities** are retained. The incoming Java change is restricted to Para 8 continuation coordinates and does not alter the Para 6 handler branches.
+
+The live gate runs Para 8's entire unchanged verifier with the first Para 6 publication as its explicit preservation reference. That reference already contains the exact current Para 6 data; Para 8 is the verifier's allowed change scope. This preserves its outside-scope checks while testing all 2,566 Para 8 card triplets, independent fixtures, and reviewed continuations against the combined tree. The exact accepted-main workflow commands also remain in the authenticated historical replay.
+
+Additional merged-tree validation and independent preservation evidence are recorded under [post-main8](post-main8). On the combined tree, the following have passed:
+
+- All **2,503 Para 6 card triplets** and **184 independent expectations**.
+- The unchanged Para 8 verifier: **2,566 card triplets**, **170 independent expectations including nine continuations**, and its full outside-scope preservation check.
+- **117 general tests**, **nine Para 6 semantic controls**, and **21 + 32 runner controls**.
+- **31 distinct native methods**, with zero failures, errors, or skips. These include every initially executed Para 6 method, all six new accepted Para 8 methods, the connector and both complete para traversals, plus historical forward/reverse/card cases that exercise both exact fixture-transition loaders.
+- All **498 input hashes** remained unchanged across both merged native phases. All 309 accepted native identities and all four Para 6 additions remain; 307 accepted method bodies are byte-identical and the other two retain the exact reviewed Para 6 loader transitions.
+- The unchanged accepted Para 8 integration gate passed in its authenticated checkout, including its retained Para 9, 11, and 14 semantic checks.
+
+The combined publication controls contain **26 tests**, adding three checks for the retained live Para 8 meaning, continuation source, and pinned Para 6 lineage. The complete **313-method suite** remains required in CI; the local merged execution covers the 31 methods stated above. The initial evidence remains available separately and is not relabeled as a later execution.
 
 ## Reproduction
 

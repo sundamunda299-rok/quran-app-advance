@@ -1,0 +1,63 @@
+{
+  "setup": {
+    "cwd": "/tmp/quran-para6-audit",
+    "argv": [
+      "python3",
+      "docs/easy-hindi-reviews/native-reader/prepare.py",
+      "--repo",
+      "/tmp/quran-para6-audit",
+      "--workdir",
+      "/tmp/para6-native-main8",
+      "--monitor-aar",
+      "/tmp/para6-native/libs/monitor.aar",
+      "--idling-aar",
+      "/tmp/para6-native/libs/idling.aar"
+    ]
+  },
+  "testCommands": [
+    {
+      "phase": "focused",
+      "cwd": "/tmp/para6-native-main8",
+      "argv": [
+        "/tmp/para6-native-deps/apache-maven-3.9.9/bin/mvn",
+        "-B",
+        "-ntp",
+        "-s",
+        "/tmp/para6-native-deps/maven-settings.xml",
+        "-Dmaven.repo.local=/tmp/para6-m2",
+        "-Daaris.repo=/tmp/quran-para6-audit",
+        "-Drobolectric.dependency.dir=/tmp/para6-native-sdk",
+        "-Dtest=ReaderHitTest#juzSixFreshRereadLiteralTargetsAtBothWidths+juzSixFreshRereadReverseTargetsAtBothWidthsAndLayouts+juzSixFreshRereadWordCardsAtBothWidths+reviewedJuzSixLiteralTargetsKeepCompleteContext+juzSixReviewedBaseMeaningsAndNotesStayVisible+juzSixCompleteReviewLiteralTargetsAtBothWidths+juzSixCompleteReviewReverseTargetsAtBothWidthsAndLayouts+juzSixCompleteReviewWordMeaningsAtBothWidths+juzSixCompleteReviewBaseMeaningsAtBothWidths+juzSixAndSevenFinalLiteralTargetsAtBothWidths+juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts+juzSixAndSevenFinalWordMeaningsAtBothWidths+juzFiveToTenRereadLiteralTargetsAtBothWidths+juzFiveToTenRereadIndependentReverseTargetsAtBothWidths+juzFiveToTenRereadWordMeaningsAtBothWidths+juzFiveToTenRereadSuppliedWordsRemainNeutral+juzSixShortHindiWordTapAndHoldKeepExactTargets+juzEightFreshLiteralSelectionsAtBothWidths+juzEightFreshExactReverseTargetsAtBothWidthsAndLayouts+juzEightFreshIndividualMeaningsAndNotesAtBothWidths+juzEightPublishedCardsMatchActualAndroidRuntime+juzEightDisplayedContinuationsSelectOnlyExactEarlierWords+juzEightDisplayedContinuationsKeepMissingSourceFallback+juzEightConnectorsAndVerbsSelectTheirOwnArabicWords",
+        "-DargLine=-Xmx1536m",
+        "test"
+      ],
+      "stdoutAndStderr": "/tmp/para6-main8-native-focused.log"
+    },
+    {
+      "phase": "traversalParityInlineAndLegacyComposition",
+      "cwd": "/tmp/para6-native-main8",
+      "argv": [
+        "/tmp/para6-native-deps/apache-maven-3.9.9/bin/mvn",
+        "-B",
+        "-ntp",
+        "-s",
+        "/tmp/para6-native-deps/maven-settings.xml",
+        "-Dmaven.repo.local=/tmp/para6-m2",
+        "-Daaris.repo=/tmp/quran-para6-audit",
+        "-Drobolectric.dependency.dir=/tmp/para6-native-sdk",
+        "-Dtest=ReaderHitTest#juzSixFreshRereadRuntimeCardParity+productionTapsForEveryJuzSixWord+reviewedLiteralPhraseOraclesRetainEveryMeaningWord+productionTapsForEveryJuzEightWord+juzEightToTenReviewedLiteralTargetsAtBothWidths+juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts+juzEightToTenReviewedWordMeaningsAtBothWidths",
+        "-DargLine=-Xmx1536m",
+        "test"
+      ],
+      "stdoutAndStderr": "/tmp/para6-main8-native-final-traversal.log"
+    }
+  ],
+  "javaVersion": "21.0.13.1",
+  "javaHome": "/usr/lib/jvm/java-21-openjdk-amd64",
+  "mavenVersion": "3.9.9",
+  "sdkDirectory": "/tmp/para6-native-sdk",
+  "mavenCache": "/tmp/para6-m2",
+  "proxySettings": "Generated from current HTTPS_PROXY into /tmp/para6-native-deps/maven-settings.xml (0600); values are not part of this record.",
+  "resultSummary": "/tmp/para6-main8-native-final-summary.json",
+  "beforeAfterInputsEqual": true
+}

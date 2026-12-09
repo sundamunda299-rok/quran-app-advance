@@ -154,7 +154,7 @@ def verify_data():
     for path in ('source-vault/tanzil/quran-uthmani.txt', 'app/src/main/assets/fatiha-hindi.json'):
         require((ROOT / path).read_bytes() == baseline_bytes(path), 'Canonical/opening source changed: ' + path)
     manifest = read(ROOT / 'data/easy-hindi/manifest.json')
-    require(manifest['version'] == '1.3.91' and manifest['paraSixFreshReread']['wordCount'] == 2503,
+    require(manifest['version'] == '1.3.92' and manifest['paraSixFreshReread']['wordCount'] == 2503,
             'Publication identity differs')
     require((ROOT / 'data/easy-hindi/manifest.json').read_bytes() ==
             (ROOT / 'app/src/main/assets/easy-hindi/manifest.json').read_bytes(), 'Manifest copies differ')

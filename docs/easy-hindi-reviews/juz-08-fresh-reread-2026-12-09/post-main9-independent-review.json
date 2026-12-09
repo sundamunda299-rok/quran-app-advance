@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "reviewer": "review_araf",
+  "date": "2026-12-09",
+  "verdict": "APPROVED_NO_FINDINGS",
+  "paraEightReviewedParent": "4404d1963b7911b9238471a6c4037a89fb3e689f",
+  "equivalentLocalReviewedParent": "54ddf0071a811b90c01b5bd1abe0563dfb431037",
+  "incomingMain": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+  "edition": "1.3.91",
+  "scope": "Independent review of the Para 8/Para 9 data union after rebuilding all easy-Hindi assets, with a new execution of the unchanged 117-test validation suite against the merged inputs. Only this report is written by this follow-up.",
+  "sharedSurah007Boundary": {
+    "source": {
+      "ayahs1Through87": "Byte-identical ayah lines and identical JSON to 4404d196",
+      "ayahs88Through206": "Byte-identical ayah lines and identical JSON to 5d376b0"
+    },
+    "export": {
+      "ayahs1Through87": "Identical rows to 4404d196",
+      "ayahs88Through206": "Identical rows to 5d376b0"
+    },
+    "androidRuntime": {
+      "ayahs1Through87": "Identical verses to 4404d196",
+      "ayahs88Through206": "Identical verses to 5d376b0"
+    },
+    "boundaryOverlapOrLoss": false
+  },
+  "fullSurahPreservation": {
+    "006": "Source, export and Android files are byte-identical to the approved Para 8 parent, including all 165 ayahs.",
+    "008": "Source, export and Android files are byte-identical to incoming main, including all 75 ayahs."
+  },
+  "wholeTreeChecks": {
+    "sourceFilesChecked": 114,
+    "exportFilesChecked": 116,
+    "androidAssetFilesChecked": 114,
+    "onlySourceDifferencesFromIncoming": [
+      "source-vault/easy-hindi/surah-006.json",
+      "source-vault/easy-hindi/surah-007.json"
+    ],
+    "onlyExportDifferencesFromIncoming": [
+      "data/easy-hindi/006.json",
+      "data/easy-hindi/007.json",
+      "data/easy-hindi/manifest.json"
+    ],
+    "onlyAndroidDifferencesFromIncoming": [
+      "app/src/main/assets/easy-hindi/006.json",
+      "app/src/main/assets/easy-hindi/007.json",
+      "app/src/main/assets/easy-hindi/manifest.json"
+    ],
+    "outOfParaEightRowChangesFromIncoming": 0,
+    "preservedNeighbourLayerRowsWithin006007": 687,
+    "all142ParaEightAyahsPreservedAcrossThreeRepresentations": true,
+    "all159IncomingParaNineAyahsPreservedAcrossThreeRepresentations": true,
+    "canonicalArabicAndCoordinateMetadataUnchanged": true
+  },
+  "sharedCode": {
+    "incomingValidationFileChangedFrom590a429": false,
+    "mergedValidationFileIdenticalTo4404d196": true,
+    "mergedProductionContinuationReaderIdenticalTo4404d196": true,
+    "validationConflictOrAdditionalOverlayNeeded": false
+  },
+  "manifest": {
+    "runtimeAndExportBytesMatch": true,
+    "edition": "1.3.91",
+    "allIncomingReviewObjectsPreserved": true,
+    "incomingParaNineFreshReviewPreserved": true,
+    "incomingReviewStatusTokensPreserved": true,
+    "paraEightParentReviewStatusTokensPreserved": true
+  },
+  "validationExecution": {
+    "command": "python tools/test_easy_hindi_validation.py",
+    "inputs": "The rebuilt 1.3.91 union verified in this report",
+    "tests": 117,
+    "failures": 0,
+    "errors": 0,
+    "reportedSeconds": 25.379,
+    "exitCode": 0,
+    "result": "PASS"
+  },
+  "inputsSha256": {
+    "source-vault/easy-hindi/surah-006.json": "31ecea070d27635eee9ba76089eb351cd9c7e270c99809d3da9d08e71a028958",
+    "source-vault/easy-hindi/surah-007.json": "53d7991038174ceb962a5df50fccb99e97f138994b69813ccb69f6daa7474dd7",
+    "source-vault/easy-hindi/surah-008.json": "7e15309fb589c24ae940c10f6819a3f2c91eca3309c8bd9c18b9e82f23a54296",
+    "data/easy-hindi/006.json": "91cc580aac6c72e30e8f3b2b0228c7d70637730dc6e1cdf5966266951ece4592",
+    "data/easy-hindi/007.json": "4e6a4d815b74288418a244b244f88873032ce631fd99b583e38f1e3332417dcf",
+    "data/easy-hindi/008.json": "ea63926f42e3edd9fa35e8035282ad96fce7a4fbbaa3d961e4b86c015c870bcb",
+    "app/src/main/assets/easy-hindi/006.json": "9a696c2c93761b87b9c637d8f9b5058fa1ddaaad6e18dce9dc8303256c99f275",
+    "app/src/main/assets/easy-hindi/007.json": "c6df9ec090d454f55f723a4b4b3cd7b7b85998c8ae5124cfcb07aad55f2bc825",
+    "app/src/main/assets/easy-hindi/008.json": "48b469413224439fd585318d110f75dd2f6545cf1fcbfbfe7f7e52f6e4e1ab89",
+    "data/easy-hindi/manifest.json": "983c224b13d262f0f35a51e7bcd4c2246bdab7d55a49a3cf67e537a2a535c217",
+    "app/src/main/assets/easy-hindi/manifest.json": "983c224b13d262f0f35a51e7bcd4c2246bdab7d55a49a3cf67e537a2a535c217",
+    "tools/test_easy_hindi_validation.py": "ed7be8280e4ccc13edc935d7fdfa7cc7cde3fe0d9ca24d5c2423243d62928419",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "c848e816e1d444335b70896401f01d3952191420380e16671b8407e26a288a9b",
+    "source-vault/tanzil/quran-uthmani.txt": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f",
+    "source-vault/tanzil/quran-data.js": "aaf95d1dee4e7fa66f6d1fc6d08ecabdda334b424772ad128788bb06b6f6d66e"
+  },
+  "limitations": "This is a preservation and integration check, not a new semantic rereading of Para 9. Native UI execution and final workflow/receipt integration are handled by the other assigned reviewers.",
+  "findings": []
+}

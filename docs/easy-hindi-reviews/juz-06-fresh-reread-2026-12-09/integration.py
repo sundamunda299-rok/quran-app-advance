@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Authenticate Para 6, preserve other rows, and replay accepted checks unchanged.
 
-The exact 5d376b0 checkout remains the authority for inherited publication
+The exact accepted Para 8 main checkout remains the authority for inherited publication
 checks. The complete native suite and the new Para 6 semantic checks run on the
 live successor. A sealed, independently reviewed receipt fixes every permitted
 file transition; verification never derives expected hashes from the candidate.
@@ -23,12 +23,14 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '5d376b0c7badfb3937517aa85a1144480b0c1f09'
-BASELINE_TREE = '9a2fb64db9579e083fdd152a6e05fb85f8f8240f'
-BASELINE_FILE_COUNT = 3667
-EDITION = '1.3.91'
+BASELINE = '42623728faa491c0e9920d131172e8d2de71662b'
+BASELINE_TREE = '2d217d901c789a0ff831f1dd518fc66f22fbc559'
+BASELINE_FILE_COUNT = 3707
+EDITION = '1.3.92'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
-PREVIOUS = 'docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09'
+INITIAL_PARA6 = '6bfc0d570d558955474b2d05e7ef0ba879d7fe34'
+INITIAL_PARA6_TREE = '2bcc17869ff35818ae7f57a11075aa0568b1f85f'
 BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
 NATIVE_RUNNER = 'docs/easy-hindi-reviews/native-reader/run_all.py'
@@ -40,7 +42,7 @@ CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
 # Seal only after the lead reviews the final data, fixtures, controls and native diff.
-CONTRACT_SHA256 = '79396ef7919e11977e7da2013e7636af11d5821489b5e7e9031439aff855b4c8'
+CONTRACT_SHA256 = '1550fa3f6507bfa0aa116f39af314ecbf6e32d33dd706ec3d56b4996124746f8'
 SURAHS = (4, 5)
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in SURAHS}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi') for s in SURAHS}
@@ -266,7 +268,7 @@ def verify_metadata(helper, root=ROOT):
 def verify_native(helper, receipt, root=ROOT):
     old, before_helpers = helper.native_methods(original(NATIVE))
     new, after_helpers = helper.native_methods(safe_bytes(root, NATIVE))
-    require(len(old) == 303 and set(new) == set(old) | NATIVE_ADDITIONS, 'Native test inventory changed')
+    require(len(old) == 309 and set(new) == set(old) | NATIVE_ADDITIONS, 'Native test inventory changed')
     for name, body in old.items():
         if name in NATIVE_TRANSITIONS:
             transition = receipt['native']['methodTransitions'][name]
@@ -315,10 +317,12 @@ def expected_workflow():
     preparation = f'''      - name: Prepare exact accepted main before the Para 6 reread
         run: |
           set -euo pipefail
+          git fetch --no-tags --depth=1 origin {INITIAL_PARA6}
+          test "$(git rev-parse '{INITIAL_PARA6}^{{tree}}')" = {INITIAL_PARA6_TREE}
           accepted={BASELINE}
           git fetch --no-tags --depth=1 origin "$accepted"
           test "$(git rev-parse "$accepted^{{tree}}")" = {BASELINE_TREE}
-          snapshot="$RUNNER_TEMP/accepted-para6-baseline"
+          snapshot="$RUNNER_TEMP/accepted-para6-main8-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           python3 {DIRECTORY}/integration.py --authenticate-snapshot "$snapshot"
 '''
@@ -332,11 +336,11 @@ def expected_workflow():
         end = text.index('          OFFLINE\n', body)
         before = f'''          # Preserve this entire accepted command block in the exact baseline.
           current_repo="$PWD"
-          python3 {DIRECTORY}/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-baseline"
-          cd "$RUNNER_TEMP/accepted-para6-baseline"
+          python3 {DIRECTORY}/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main8-baseline"
+          cd "$RUNNER_TEMP/accepted-para6-main8-baseline"
 '''
         after = f'''          cd "$current_repo"
-          python3 {DIRECTORY}/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-baseline"
+          python3 {DIRECTORY}/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main8-baseline"
 '''
         text = text[:body] + before + text[body:end] + after + text[end:]
         text = text.replace(anchor, preparation + anchor, 1)
@@ -346,6 +350,8 @@ def expected_workflow():
     native_preparation = f'''      - name: Authenticate the Para 6 predecessor for live native checks
         run: |
           set -euo pipefail
+          git fetch --no-tags --depth=1 origin {INITIAL_PARA6}
+          test "$(git rev-parse '{INITIAL_PARA6}^{{tree}}')" = {INITIAL_PARA6_TREE}
           git fetch --no-tags --depth=1 origin {BASELINE}
           test "$(git rev-parse '{BASELINE}^{{tree}}')" = {BASELINE_TREE}
           python3 {DIRECTORY}/integration.py
@@ -365,6 +371,7 @@ def expected_workflow():
           python3 {DIRECTORY}/integration.py
           python3 tools/build_content.py
           python3 {DIRECTORY}/verify.py --json
+          python3 {PREVIOUS}/verify_taps.py --preserve-from {INITIAL_PARA6}
           python3 {DIRECTORY}/test_review.py
           python3 {DIRECTORY}/test_integration.py
           python3 tools/validate_easy_hindi.py
@@ -393,6 +400,26 @@ def verify_workflow(root=ROOT):
     require(safe_bytes(root, WORKFLOW) == expected_workflow(), 'Workflow differs from exact historical replay and full live gates')
 
 
+
+def verify_retained_para8(root=ROOT):
+    """Run the complete unchanged Para 8 verifier against both reviewed parents.
+
+    The initial Para 6 publication already contains the exact current4/5 files.
+    The accepted Para 8 verifier can therefore preserve everything outside6/7
+    against that immutable tree while checking all live Para 8 data, cards and
+    continued fragments. Its preservation function is never replaced or skipped.
+    """
+    require(git('rev-parse', INITIAL_PARA6 + '^{tree}').decode().strip() == INITIAL_PARA6_TREE,
+            'Initial Para 6 publication tree changed')
+    accepted = module('para6_retained_para8_semantics', Path(root) / PREVIOUS / 'verify_taps.py')
+    audit = accepted.verify(root=Path(root), baseline=INITIAL_PARA6)
+    require(audit.get('status') == 'passed'
+            and audit['totals']['ayahs'] == 142 and audit['totals']['bodyWords'] == 2566
+            and audit['totals']['continuedHindiTargets'] == 9,
+            'Retained live Para 8 semantic/continuation verification failed')
+    return {key: audit[key] for key in ('status', 'scope', 'totals', 'fixtureCounts', 'preservation')}
+
+
 def verify(root=ROOT):
     root = Path(root).resolve()
     receipt = load_contract(root)
@@ -405,10 +432,11 @@ def verify(root=ROOT):
     verify_workflow(root)
     audit = module('para6_current_semantics', root / DIRECTORY / 'verify.py').verify(root=root)
     require(audit.get('status') == 'PASS', 'Current Para 6 semantic verification failed: ' + json.dumps(audit, ensure_ascii=False))
+    retained = verify_retained_para8(root)
     return {'status': 'PASS', 'baseline': BASELINE, 'authenticatedBaselineFiles': count,
             'reviewedSuccessors': len(receipt['successors']), 'sealedReviewFiles': len(receipt['addedFiles']),
             'preservedNativeMethodIdentities': old_count, 'unchangedNativeMethodBodies': old_count - len(NATIVE_TRANSITIONS),
-            'currentNativeMethods': new_count, 'scope': scope, 'semanticAudit': audit}
+            'currentNativeMethods': new_count, 'scope': scope, 'semanticAudit': audit, 'retainedLivePara8': retained}
 
 
 def authenticate_snapshot(snapshot):
