@@ -79,6 +79,14 @@ class IntegrationControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'identity, scope, or explanation'):
             gate.apply_transitions(contract, self.rows, set(gate.REVIEWED_ROWS))
 
+    def test_stale_native_aggregate_is_rejected(self):
+        layers, counts = gate.verify_compilation()
+        native = gate.safe_bytes(gate.ROOT, gate.NATIVE)
+        self.assertEqual(native.count(b'5733, hindiTouches);'), 1)
+        stale = native.replace(b'5733, hindiTouches);', b'5732, hindiTouches);', 1)
+        with self.assertRaisesRegex(ValueError, 'Native Para 25 traversal count is stale'):
+            gate.verify_native_aggregate(layers, counts, native_raw=stale)
+
     def test_preserved_review_verifier_and_workflow_routing(self):
         old = gate.LATEST + '/verify.py'
         self.assertEqual(gate.safe_bytes(gate.ROOT, old), gate.original(old))

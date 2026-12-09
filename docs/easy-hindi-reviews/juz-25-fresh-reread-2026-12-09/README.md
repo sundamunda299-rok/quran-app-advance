@@ -159,6 +159,13 @@ para remain unchanged.
   unchanged. Sealed before/after transitions retain the same ayah and Arabic
   word identities, and both Python and Java apply the same transitions after
   the earlier accepted overlays.
+- The first complete native run exposed one additional stale **aggregate**
+  assertion in the shared traversal helper. The rewritten 41:49 has 21 local
+  Hindi lexical targets instead of 20; all other ayahs keep their totals.
+  The exact expected traversal count is therefore **5,685 body targets + 48
+  opening targets = 5,733**, replacing 5,732. The assertion remains exact and
+  every inherited test body remains intact. native-aggregate-transition.json
+  records the independent recount, precise helper change and original failure.
 - All inherited Para 25 semantic fixtures still run against current data. The
   unaffected latest Para 27 fixtures also remain live. Existing live Para 24,
   28 and 29 workflow checks remain in place.
@@ -166,13 +173,21 @@ para remain unchanged.
   CI replays those immutable gates in authenticated snapshots. The new live
   integration guard separately pins the 22 independently reviewed successors,
   enforces source scope, preserves other baseline files and rejects stale
-  compiled data. Ten negative controls exercise the important failure paths.
+  compiled data. Eleven negative controls exercise the important failure paths,
+  including rejection of the stale native aggregate count.
 
 Local verification is recorded in local-verification.json. The execution host
 has no Maven installation, so no local native execution is claimed. The current
 pull request must pass the full **Verify offline content** workflow, including
 native reader tests and the Android/offline build, before merge. A passing run
 for an earlier commit is not execution evidence for this change.
+
+The first CI attempt passed the complete offline/Android build job and all three
+new focused Para 25 native methods. Its full native traversal stopped at the
+stale aggregate: 197 methods executed, 196 passed, one failed, with no errors or
+skips; 26 methods had not yet run. That attempt is recorded as failed, not as a
+complete native pass. After the exact count correction, the full 223-method
+suite is required again for the new head before merge.
 
 ## Reference decisions
 

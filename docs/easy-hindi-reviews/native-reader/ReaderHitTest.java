@@ -5823,8 +5823,9 @@ public class ReaderHitTest {
                 firstSurah == 29 ? 5452 : 5494, hindiTouches);
         // Four continued fragments (five Hindi runs) navigate to their real
         // prior-ayah words in the separate continuation gesture test above.
-        if (twentyFifthJuzOnly) assertEquals("5,684 local body runs and four openings in Para 25",
-                5732, hindiTouches);
+        // The fresh 41:49 wording adds one local Hindi run (20 -> 21).
+        if (twentyFifthJuzOnly) assertEquals("5,685 local body runs and four openings in Para 25",
+                5733, hindiTouches);
         // Fresh Para 27 reread: 5,672 local body runs plus six twelve-run
         // openings. Fifteen continued and six neutral lexical runs have their
         // own independent exact callback/no-op gesture checks above.

@@ -18,6 +18,7 @@ import itertools
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import unicodedata
@@ -80,7 +81,9 @@ REVIEWED_ROWS = {
     '45:27': 'f73db546c82b14695c3c567e6a061d09d2544b53a99c0939ce4fc48697d39b6f',
 }
 MAIN_HINDI_REFS = {'41:49', '41:51', '43:43', '43:63'}
-NATIVE_SHA256 = '9f7394eb7ee3aabc1095b20bdb8e8d97bb0e0bf6438bfe4ee6336bbc841026df'
+NATIVE_SHA256 = '2fba357a060b8e7a9515df5bd4bede885917756313196c673c9a7014475ce146'
+NATIVE_AGGREGATE_SHA256 = '0f4c3ddcf1b50c85e64346fee4f36ca5030e2de666bb48f90f7353f488a7ff54'
+NATIVE_BEFORE_AGGREGATE_SHA256 = '9f7394eb7ee3aabc1095b20bdb8e8d97bb0e0bf6438bfe4ee6336bbc841026df'
 PYTHON_TESTS_SHA256 = '7b51c8278f4a037c1101906ca270ecac84dd3420b0c47c80eb5ca63eef940db5'
 LATEST_AUDIT_SHA256 = '69217192592d229585df1b0eb5d62065c1bbc3adba61eed12f147c9862cabc19'
 FIXTURE_SHA256 = {
@@ -549,6 +552,69 @@ def verify_test_inputs(helper, root=ROOT):
     return {'nativeMethods': len(current_native), 'pythonTests': len(helper.python_test_cases(python_raw))}
 
 
+def local_hindi_runs(clauses):
+    return sum(sum(yes for yes, _ in itertools.groupby(
+        part[1], lambda c: unicodedata.category(c)[0] in 'LMN'))
+        for clause in clauses for part in clause['hindi'] if part[0])
+
+
+def verify_native_aggregate(layers, counts, root=ROOT, *, native_raw=None):
+    raw = safe_bytes(root, DIRECTORY + '/native-aggregate-transition.json')
+    require(sha(raw) == NATIVE_AGGREGATE_SHA256, 'Reviewed native aggregate transition changed')
+    receipt = read_json(raw)
+    require(receipt['schemaVersion'] == 1
+            and (receipt['baselineCommit'], receipt['baselineTree']) == (BASELINE, BASELINE_TREE)
+            and receipt['path'] == NATIVE and receipt['helper'] == 'verifyTraversal'
+            and receipt['scope'] == {'firstRef': '41:47', 'lastRef': '45:37', 'ayahs': 246}
+            and receipt['reason'].strip(), 'Native aggregate transition identity differs')
+    before_counts = {}
+    for surah in SURAHS:
+        packed = read_json(original(f'app/src/main/assets/easy-hindi/{surah:03}.json'))
+        before_counts.update({f'{surah}:{ayah}': local_hindi_runs(row['clauses'])
+                              for ayah, row in packed['verses'].items() if f'{surah}:{ayah}' in REFS})
+    after_counts = {ref: local_hindi_runs(row['clauses']) for ref, row in layers['runtime'].items()}
+    require(list(before_counts) == list(after_counts) == REFS, 'Aggregate ayah coverage differs')
+    changes = [{'ref': ref, 'before': before_counts[ref], 'after': after_counts[ref],
+                'delta': after_counts[ref] - before_counts[ref]}
+               for ref in REFS if before_counts[ref] != after_counts[ref]]
+    require(changes == receipt['changedAyahCounts'] == [{'ref': '41:49', 'before': 20, 'after': 21, 'delta': 1}],
+            'Native aggregate delta is not the exact reviewed 41:49 wording change')
+    body = {'before': sum(before_counts.values()), 'after': sum(after_counts.values())}
+    require(body == receipt['bodyLocalHindiTargets'] == {'before': 5684, 'after': 5685}
+            and body['after'] == counts['localHindiLexicalTargets'], 'Native local body aggregate differs')
+    opening_path = 'app/src/main/assets/fatiha-hindi.json'
+    opening_raw = safe_bytes(root, opening_path)
+    require(opening_raw == original(opening_path), 'Aggregate reconciliation changed an opening')
+    opening = read_json(opening_raw)['verses']['1']
+    opening_surahs = [int(ref.split(':')[0]) for ref in REFS if ref.split(':')[1] == '1']
+    per_opening = local_hindi_runs(opening)
+    opening_total = len(opening_surahs) * per_opening
+    opening_text = ' '.join(''.join(part[1] for part in clause['hindi']) for clause in opening)
+    require(receipt['openingHindiTargets'] == {'surahs': opening_surahs, 'text': opening_text,
+            'perOpening': per_opening, 'before': opening_total, 'after': opening_total}
+            and (opening_surahs, per_opening, opening_total) == ([42, 43, 44, 45], 12, 48),
+            'Native opening aggregate differs')
+    total = {key: count + opening_total for key, count in body.items()}
+    require(receipt['totalLocalHindiTargets'] == total == {'before': 5732, 'after': 5733},
+            'Native total aggregate receipt is stale')
+    native_raw = safe_bytes(root, NATIVE) if native_raw is None else native_raw
+    text = native_raw.decode()
+    pattern = r'if \(twentyFifthJuzOnly\) assertEquals\("([^"]+)",\s*(\d+), hindiTouches\);'
+    matches = re.findall(pattern, text)
+    require(len(matches) == 1 and int(matches[0][1]) == total['after'],
+            'Native Para 25 traversal count is stale')
+    require(matches[0][0] == f"{body['after']:,} local body runs and four openings in Para 25",
+            'Native Para 25 traversal label is stale')
+    old, new = receipt['beforeSnippet'], receipt['afterSnippet']
+    require(original(NATIVE).decode().count(old) == 1 and text.count(new) == 1
+            and receipt['nativeSha256Before'] == NATIVE_BEFORE_AGGREGATE_SHA256
+            and receipt['nativeSha256After'] == NATIVE_SHA256
+            and sha(text.replace(new, old, 1).encode()) == NATIVE_BEFORE_AGGREGATE_SHA256,
+            'Native changes exceed the exact explained aggregate transition')
+    return {'nativeTraversalHindiTargets': total['after'], 'nativeTraversalOpeningTargets': opening_total,
+            'nativeAggregateTransitions': 1}
+
+
 def expected_workflow():
     text = original(WORKFLOW).decode()
     anchor = f"      - '{PREVIOUS}/**'\n"
@@ -612,8 +678,9 @@ def verify(root=ROOT):
             'Published coverage counts differ from current verified inputs')
     para27 = verify_retained_para27(root)
     tests = verify_test_inputs(helper, root)
+    aggregate = verify_native_aggregate(layers, counts, root)
     return {'status': 'PASS', 'baselineCommit': BASELINE, 'baselineTree': BASELINE_TREE,
-            'edition': EDITION, **counts, **readings, **para25, **para27, **tests,
+            'edition': EDITION, **counts, **readings, **para25, **para27, **tests, **aggregate,
             'changedAyahs': len(changed), 'changedMainHindi': len(paragraphs),
             'preservedAcceptedFiles': preserved, 'exactInheritedFixtureTransitions': transition_count,
             'physicalDeviceTestPerformed': False}
