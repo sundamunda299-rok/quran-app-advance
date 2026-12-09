@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "acceptedMain": "4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2",
+  "followup": "f35f120f3577acc59d643630a4669921c804f99c",
+  "replayScope": "PARENT_PUBLICATIONS_ONLY",
+  "nestedHistoricalReplayPerformed": false,
+  "historicalCommands": [
+    {
+      "publication": "/tmp/para24-accepted-main21-publication",
+      "arguments": [
+        "tools/build_easy_hindi.py"
+      ]
+    },
+    {
+      "publication": "/tmp/para24-accepted-main21-publication",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09/verify_review.py"
+      ]
+    },
+    {
+      "publication": "/tmp/para24-accepted-main21-publication",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09/test_review.py"
+      ]
+    },
+    {
+      "publication": "/tmp/para24-accepted-main21-publication",
+      "arguments": [
+        "tools/build_content.py"
+      ]
+    },
+    {
+      "publication": "/tmp/para24-accepted-main21-publication",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09/verify_review.py"
+      ]
+    },
+    {
+      "publication": "/tmp/para24-accepted-main21-publication",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09/para24_integration.py"
+      ]
+    },
+    {
+      "publication": "/tmp/para24-published-note-followup",
+      "arguments": [
+        "tools/build_easy_hindi.py"
+      ]
+    },
+    {
+      "publication": "/tmp/para24-published-note-followup",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-24-note-followup-2026-12-09/verify_integration.py",
+        "--accepted-snapshot",
+        "/tmp/para24-accepted-dd3e-publication"
+      ]
+    },
+    {
+      "publication": "/tmp/para24-published-note-followup",
+      "arguments": [
+        "tools/build_content.py"
+      ]
+    },
+    {
+      "publication": "/tmp/para24-published-note-followup",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-24-note-followup-2026-12-09/verify_integration.py"
+      ]
+    }
+  ],
+  "historicalIdentities": [
+    {
+      "argument": "--accepted-main-snapshot",
+      "commit": "4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2",
+      "tree": "34f6cc5e516c7e96f832776c758b46836592a483"
+    },
+    {
+      "argument": "--followup-snapshot",
+      "commit": "f35f120f3577acc59d643630a4669921c804f99c",
+      "tree": "34e0099fe67b867b662dd3f15170ae1b2532db94"
+    },
+    {
+      "argument": "--accepted-para24-main20-snapshot",
+      "commit": "dd3e027c6f2488f11214347a2594b03641857771",
+      "tree": "7d9c8d198397c38a11407c8f7c5bcf070a224b6f"
+    }
+  ],
+  "liveAndHistoricalInputsAuthenticatedBeforeAndAfter": true
+}
