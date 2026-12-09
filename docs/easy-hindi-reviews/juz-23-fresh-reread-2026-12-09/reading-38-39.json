@@ -1,0 +1,980 @@
+{
+  "reviewer": "semantic_38_39",
+  "baselineCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "scope": [
+    "38:1-88",
+    "39:1-31"
+  ],
+  "ayahCount": 119,
+  "method": "Fresh readings of current source/generated data, without relying on prior review reports. Generic repeated teacherNote template was represented as context-repeat while reading; non-template notes shown in full. First attempt was caught truncating and was superseded by complete small-block reads. All runtime clauses, not zipped source/runtime clause counts, were subsequently inspected.",
+  "changeRefs": [
+    "38:29",
+    "38:57",
+    "38:61",
+    "39:19",
+    "39:27",
+    "39:28",
+    "39:3",
+    "39:31"
+  ],
+  "limitations": "No Android/UI test execution by this semantic reviewer. Main-text second pass is not mislabeled as a second complete word-card pass. Parent performs independent second review and runtime verification.",
+  "sources": [
+    "https://corpus.quran.com/wordmorphology.jsp?location=(38:29:2)",
+    "https://corpus.quran.com/wordmorphology.jsp?location=(38:61:7)",
+    "https://quran.com/sad/57"
+  ],
+  "ledger": [
+    {
+      "ref": "38:1",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Separate letter Sad and Quran oath; dhi belongs to wale and dhikr to naseehat. Continuation note avoids treating the oath as a completed assertion.",
+      "baselineSourceRowSha256": "13e8afa2e518edc7d3aedb534e5fe2611ce9279b4eccb9843549f2387a51f873"
+    },
+    {
+      "ref": "38:2",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Bal corrects the preceding attitude; izzah is contextual arrogance, shiqaq opposition. Relative subject and fi-predicate spans retain their own owners.",
+      "baselineSourceRowSha256": "253e47d83a4cbca3659e603d6df53aba36b5591df21ca9d9f9536992c866d38b"
+    },
+    {
+      "ref": "38:3",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Min/qabl pronoun split and min-qarn quantity relationship are distinct; laata negates the time of escape, not the call itself.",
+      "baselineSourceRowSha256": "2254ba3356278e8db314a564e85977d81a21f34ac8e062cf16a9e92734095800"
+    },
+    {
+      "ref": "38:4",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Wonder at a warner from themselves is separate from disbelievers' spoken magician/liar accusation; jaahum owns arrival and object pronoun.",
+      "baselineSourceRowSha256": "e8175f04929d53c2f624c3a2e3f1d1b26a5528c20cfd1b10061a2f998882c615"
+    },
+    {
+      "ref": "38:5",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Many alleged deities versus one deity and subsequent amazement are preserved; question stays with ajaala.",
+      "baselineSourceRowSha256": "75ab72d693f09cf086fa9d93c1a2b6a964095c7bbb9b3fcae296c92f6f922136"
+    },
+    {
+      "ref": "38:6",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Leaders depart with the exhortation to persist in worship; desired/intended matter remains their accusation. No new doctrine supplied.",
+      "baselineSourceRowSha256": "4e9c8710027a949045ffebe0c05834f73eedd664bc4482f4bc67daacda9b0269"
+    },
+    {
+      "ref": "38:7",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Al-akhirah modifies millah here, not the hereafter; the card explains the contextual previous religion. In/illa share only the restrictive phrase.",
+      "baselineSourceRowSha256": "d91532f8b00fdf710f15599794814b27e2b5aace9fa366c9daa81bf1e796b9a9"
+    },
+    {
+      "ref": "38:8",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Question about revelation, doubt about My reminder, and not-yet-tasted My punishment retain distinct speakers and possessives.",
+      "baselineSourceRowSha256": "b8021a590c621849facf37a8056c2d095a7013045811e57b80bb1692e1d5333d"
+    },
+    {
+      "ref": "38:9",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Rabbika owns the relative reference to the Lord; mercy's treasures and the two divine qualities are not mixed.",
+      "baselineSourceRowSha256": "7f8e267ddbad578211e27a45f16e1b00941ca0dceebe695d1904def5a3187040"
+    },
+    {
+      "ref": "38:10",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Sovereignty covers heaven, earth and between; ascent is a rhetorical challenge. Fi-alasbab is contextual means/routes, not an unrelated place marker.",
+      "baselineSourceRowSha256": "97b4c979b45de3837e05f0d6eaea3ade1880e31cc1b7782c9630b00a7b7bbe01"
+    },
+    {
+      "ref": "38:11",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Maa is emphatic with jund, not a negative or question; hunalika remains there and mahzum defeated.",
+      "baselineSourceRowSha256": "50d929e1b413893a4926dc43cf795c4109bcbed9e4afbe628e95fd59ba4e7cf5"
+    },
+    {
+      "ref": "38:12",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Noah's people, Aad and Pharaoh are the denying subjects; literal pegs retained without inventing a specific historical mechanism.",
+      "baselineSourceRowSha256": "c8425314dd8cb70dc4280d1c5d7b9a2f5a4d9e73bbc2519aede13c02b5ab0289"
+    },
+    {
+      "ref": "38:13",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Continuation from38:12 is documented; Thamud, Lot's people and Aykah remain separate named groups.",
+      "baselineSourceRowSha256": "20e3665f34389c5df75dee38f55d58ebcc3fdc591ce5393ceada173d4d52b06a"
+    },
+    {
+      "ref": "38:14",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "In/kull/illa universal-denial construction is preserved with shared hi, while all belongs exclusively to kull.",
+      "baselineSourceRowSha256": "8b0563b74fe5a0cc91d982303f1927f6527951c8f35108683ca642e3859c5b63"
+    },
+    {
+      "ref": "38:15",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Yanzuru is waiting here; one cry and absence of respite are kept distinct. Negation/exception shared bas does not swallow people or cry.",
+      "baselineSourceRowSha256": "b7962e8a2ef71a779b1a3834022ad05344fa4366dfe164f32f420a657558698d"
+    },
+    {
+      "ref": "38:16",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Sarcastic request for allotted share before judgment is distinguished from a pious prayer by the visible rabbana note.",
+      "baselineSourceRowSha256": "3f99d22c095a16012dc7f2818597197f12c0be3f35bfaa3ba7d21c08fd04e11c"
+    },
+    {
+      "ref": "38:17",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Patient response and remembrance of Dawud are distinct; dha-alayd is strength, and awwab is repeated turning to the Lord.",
+      "baselineSourceRowSha256": "e5bbf4f236a20c0c6dd5e153666f0f4f7e5f429b0bb0c20326796a615fa83d29"
+    },
+    {
+      "ref": "38:18",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Mountains' service and their praise with Dawud at evening/sunrise are complete. Hamne is shared narrowly across inna/sakhkharna.",
+      "baselineSourceRowSha256": "f74ad65d97573e761ee5363d7237d1a9e61408e92be1e8c8b43e49be64b884a4"
+    },
+    {
+      "ref": "38:19",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Birds continue38:18; collective return/obedience is contextualized in their accompanying praise, not an unrelated command.",
+      "baselineSourceRowSha256": "ec39c04473bdecd8d4c43d91fe5442273544ea1c598503b3ad8813278fd76248"
+    },
+    {
+      "ref": "38:20",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Shared hamne belongs to both strengthened/gave verbs; hikmah and fasl-alkhitab retain separate wisdom/decisive-speech meanings.",
+      "baselineSourceRowSha256": "0272d4603e43515ff8722d870d43a3de3bd8c2ab3d42162d7bc37d6cc517066c"
+    },
+    {
+      "ref": "38:21",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "News of disputants, climbing the worship enclosure and arrival are aligned without adding a number to Arabic al-khasm itself.",
+      "baselineSourceRowSha256": "6687342a2879400cfcb54deb355709f402d021b1a911a707e5f97f72edb69e84"
+    },
+    {
+      "ref": "38:22",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Dawud's fear and disputants' plea are clear; two parties, transgression, just decision and right path are distinct clauses.",
+      "baselineSourceRowSha256": "34aee472bf53da61e2ff3b94153ea123328994520df4126cd0affd5af38e31fb"
+    },
+    {
+      "ref": "38:23",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Ninety-nine is one Hindi number with shared nine/ninety; ewe count, surrender request and overpowering in discourse stay separate.",
+      "baselineSourceRowSha256": "6af74d9e91c293f121030a1f85a367f74ed0d44153a3c803199e541f45f04692"
+    },
+    {
+      "ref": "38:24",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Request to add the ewe, unjust partners with exception, rarity, Dawud's realization and repentance are all present. Reciprocal ek-doosre split is precise.",
+      "baselineSourceRowSha256": "92eb4bd80138d5693b7a9812c4e08ad88aed932ccc3bc5315e4527dfe3eb255c"
+    },
+    {
+      "ref": "38:25",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Forgiveness, nearness and good return are separate; neither forgiveness nor nearness is assigned to the wrong pronoun.",
+      "baselineSourceRowSha256": "b24586340ff17e282454a6141e33df1d2ef4de01f0c64c03b4d4550b5418cde8"
+    },
+    {
+      "ref": "38:26",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Khalifah responsibility note, just decision, desire-caused misguidance and forgotten reckoning are preserved. Hamne already shared correctly.",
+      "baselineSourceRowSha256": "1c7c8950175f31b211238fc1609e2240ef72380818f600404bdd649f92e6554b"
+    },
+    {
+      "ref": "38:27",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Heavens/earth creation is not futile; that supposition belongs to deniers. Repeated wama switches negative/relative meaning correctly.",
+      "baselineSourceRowSha256": "2d5d0b3c72012ed252f30969ec46525e7cba9835c223784275c8bc5a71422c24"
+    },
+    {
+      "ref": "38:28",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Both rhetorical comparisons preserve hum in each najaal; pious/impious contrasts and wrongdoing on earth are not collapsed.",
+      "baselineSourceRowSha256": "4dd0c6e27dd5b0370ed67f65d930fefc5709c139b200ab92f0754d4f39e26517"
+    },
+    {
+      "ref": "38:29",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": true,
+      "note": "Main Book sentence is complete, but anzalnahu card omitted object -hu. Accepted card correction restores ise with a note, leaving main text and spans intact.",
+      "baselineSourceRowSha256": "4e8ac515b6bcb901cb54d82abd30bf27bc80dbb0cf352572e3fc931f532f7178"
+    },
+    {
+      "ref": "38:30",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Gift of Sulayman and praise of the servant use respectful Hindi; awwab retains repeated turning.",
+      "baselineSourceRowSha256": "4d4088c98db1dc7974aba6eb9827f2625fe87e27586fe018e007c9cbca82aec1"
+    },
+    {
+      "ref": "38:31",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Horse presentation is a when-clause connected to the following speech; safinat posture and jiyad swift horses are distinct.",
+      "baselineSourceRowSha256": "ce9921b828f4b903ad64c105496901833f8d85e8ed7b508d8879418756ce521d"
+    },
+    {
+      "ref": "38:32",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Chosen sun/distraction reading is retained with existing contextual notes; shared main belongs to inni/ahbabtu only.",
+      "baselineSourceRowSha256": "d15bc0eb322e1becd607fe41624b233c2732c224b9166eab5dfd71b4976405c5"
+    },
+    {
+      "ref": "38:33",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Chosen stroking interpretation of mash is explicitly distinguished from the alternate cutting interpretation; alayya retains first-person direction.",
+      "baselineSourceRowSha256": "e11a426fb3892e32f0e32aaac017e1a1adf86ff545b56991a47b51abaea89a2c"
+    },
+    {
+      "ref": "38:34",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Test, body on the throne and turning back are complete; the body identity is not invented. Hamne is already shared across both actions.",
+      "baselineSourceRowSha256": "3e951d0c57db5617da1465953d7c274f17ac0e79417aad85e2fa57d2dceeec0f"
+    },
+    {
+      "ref": "38:35",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Request for forgiveness and unique kingdom is coherent; min-badi time relation and innaka/anta shared tu stay narrow.",
+      "baselineSourceRowSha256": "90f0829c7b80d0c982e6e140af44132a75b7bb9d2489dbb07f010a5298f93812"
+    },
+    {
+      "ref": "38:36",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Wind is the subject of flowing, Sulayman the subject of wishing; identical Hindi vah has distinct appropriate owners.",
+      "baselineSourceRowSha256": "36945eb0c52e45be453a4fd8ae38b551f6be4cdde45a6557c5d0cf9763767034"
+    },
+    {
+      "ref": "38:37",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Builders/divers continue the subjected things of38:36, documented by clause note; no new independent subjection verb is fabricated.",
+      "baselineSourceRowSha256": "1c9c8407bc5980b4bab309ded019566ad65994ec2012041610f8677299399f2c"
+    },
+    {
+      "ref": "38:38",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Other bound beings continue the previous list; muqarranin and chains are distinct.",
+      "baselineSourceRowSha256": "08080336d435c18682786630ceecd19c03287ac67f2c16492ec8e423018c6194"
+    },
+    {
+      "ref": "38:39",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Gift, granting/withholding and without account are complete; contextual giving sense of famnun retained.",
+      "baselineSourceRowSha256": "31a02828c26d0b40f6f62a6c96f1fbc65b053e8c262517137a4af9c5668135bd"
+    },
+    {
+      "ref": "38:40",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Nearness and good return describe Sulayman, consistent with the preceding episode.",
+      "baselineSourceRowSha256": "a9dd7819b86a70759670b91a9f93d2327f450868b236e6a001c0669ed67a2870"
+    },
+    {
+      "ref": "38:41",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Ayyub's appeal and fatigue/suffering attribution remain clear; mujhe is shared narrowly across anni/massani.",
+      "baselineSourceRowSha256": "97286e06ac7882b473a731e816e50dc658efaa2548ba144ad1716943f49ce034"
+    },
+    {
+      "ref": "38:42",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Foot strike, cooling bath water and drink are complete; pani is genuinely shared between bathing/drinking expressions.",
+      "baselineSourceRowSha256": "66c338d5d41831f55c9fe61af247c487d0360aa46483729b2afd44e67af99db5"
+    },
+    {
+      "ref": "38:43",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Family and equivalent additional number are preserved; mercy and reminder are reasons, not extra family members.",
+      "baselineSourceRowSha256": "68f5abb938bff8a055e5943c06308a0346191f6a056833cd653bd7d9a9d7883a"
+    },
+    {
+      "ref": "38:44",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Bundle, strike, oath and patient servant praise are complete; hamne is narrowly shared across inna/wajadnahu.",
+      "baselineSourceRowSha256": "548fd54febbd1754bd09eb112b77fd2bce83889305414c0f008180ade8e0952a"
+    },
+    {
+      "ref": "38:45",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Literal hands/eyes and contextual ability/insight are distinguished in notes; all three named servants remain present.",
+      "baselineSourceRowSha256": "190bb021e0639f77ad3072d865d9ba1a32a788bed2248bf2cb66815f74214634"
+    },
+    {
+      "ref": "38:46",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Exclusive trait is remembrance of the final home; shared hamne represents inna/akhlasnahum.",
+      "baselineSourceRowSha256": "11eae9fa939ba3db45bd599e65773241f1e4aa728abf2fde3c7acee864330c61"
+    },
+    {
+      "ref": "38:47",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Chosen excellent servants and their status with Us are preserved; no reversal of chosen/good meanings.",
+      "baselineSourceRowSha256": "d4b4abd7a7ccc175c8aae504083ffaf75fd19798f1ac6759ad2de590978ea444"
+    },
+    {
+      "ref": "38:48",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Dhul-Kifl name split is explained and retained; remembered names and all being good remain complete.",
+      "baselineSourceRowSha256": "e5ffbc1bb8083a4baf4fba439c492e34e05607b42496e3121eeccc6a0118732b"
+    },
+    {
+      "ref": "38:49",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Reminder introduces good return for the God-fearing; la-husna and maab keep quality/place separate.",
+      "baselineSourceRowSha256": "b8393fee62835ae45f5c189d4b8d1d1cfd3e9d14fa30d8d8821328988c09061d"
+    },
+    {
+      "ref": "38:50",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Gardens explain38:49; opened doors are for the righteous, not an instruction to open them.",
+      "baselineSourceRowSha256": "7ed99b9f883b19aa98babf2670d1653c5e61bdf80cb0587e5b8d85ebaa6abfe8"
+    },
+    {
+      "ref": "38:51",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Reclining and requesting fruits/drink continue the gardens description with documented subject context.",
+      "baselineSourceRowSha256": "8a673e70f8ceabecc5795c762aaca0fa39dbc2c61abb612ec9e8d804eb435232"
+    },
+    {
+      "ref": "38:52",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Restrained gaze and equal age are distinct; feminine companions is a genuinely shared part explained by notes.",
+      "baselineSourceRowSha256": "1b3a022051c928976dbfead5dc01d0b74f498b429ab51a58cda02489c0c0ea90"
+    },
+    {
+      "ref": "38:53",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Promise for reckoning day is passive and addressed to plural recipients; relative ma owns wahi/jiska relation.",
+      "baselineSourceRowSha256": "07121bf0453335016237f31bca7fec09142057a0d556ea8e8ea49f0a58999a02"
+    },
+    {
+      "ref": "38:54",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Provision's inexhaustibility is unqualified; maa/min establish complete negation, not temporary lack.",
+      "baselineSourceRowSha256": "86ccc2885e12d784e61a2f24b1b5f5fcd1bb195bae001723b305d7fd93882f1c"
+    },
+    {
+      "ref": "38:55",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Expanded haza contextual reference is explicitly explained as previous righteous condition, not a literal one-word sentence.",
+      "baselineSourceRowSha256": "4ff8b1cbf59bf4261f821663bfccce437353da0a12aef04b64c011c211f0399d"
+    },
+    {
+      "ref": "38:56",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Jahannam explains the preceding bad return; suffering there and bad resting-place remain separate.",
+      "baselineSourceRowSha256": "defa0d5983865d9dfea496879425a307614fc66ec4595598ce035eb340bf4a12"
+    },
+    {
+      "ref": "38:57",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": true,
+      "note": "Third-person plural command was implicit and Hindi sequence stilted. Accepted reordered sentence explicitly says ve; chosen pus interpretation and alternative note are retained.",
+      "baselineSourceRowSha256": "0c33f98a5dad4de0b28668885b6e9120f3837302a93278c03c3ff8b34cb5a6b7"
+    },
+    {
+      "ref": "38:58",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Other varieties of similar punishment continue38:57; min-shaklihi relationship shares only jaise, not entire punishment labels.",
+      "baselineSourceRowSha256": "2f0c25f28c84ae6e2a177c7d520cc9e2178bd639f134fc768bf075ca5cab9ceb"
+    },
+    {
+      "ref": "38:59",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Incoming group, refusal of welcome and being destined for fire remain distinct; no subject from the other party is swapped.",
+      "baselineSourceRowSha256": "b2ef87bcddbe6d509f2595fb35dbb23203b4663403ed5176d9317bfd4adc7bc2"
+    },
+    {
+      "ref": "38:60",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Reply addresses the leaders; shared tumne for antum/qaddamtumuhu is already narrow and hi remains exclusive emphasis.",
+      "baselineSourceRowSha256": "47026430bcfc4586459e9d154e6410b9542c52badd5a88233569aa6227d510f4"
+    },
+    {
+      "ref": "38:61",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": true,
+      "note": "Full double-punishment sentence is correct. Fazidhu standalone card was broken Hindi and omitted increase; accepted base/context restore badha de with a scope note.",
+      "baselineSourceRowSha256": "cb3227f4f726970685d2d133056d63816cf6815e69beb9c91670f87f06c644f6"
+    },
+    {
+      "ref": "38:62",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Missing people whom they formerly counted bad are distinguished from current seeing; hum/tense shared spans already cover nara/kuna/naudd correctly.",
+      "baselineSourceRowSha256": "f48eba33493e61935dc7d939c9bc54535ccb8b00dad4656bb9810212151fcf21"
+    },
+    {
+      "ref": "38:63",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Mocking versus eyes missing the righteous remains an alternative question, not a statement that the righteous are in the fire.",
+      "baselineSourceRowSha256": "af25cbc3f50eea136f1e1fd312e12cee7b36a85ccd8611745f8a7a4bdf46bee8"
+    },
+    {
+      "ref": "38:64",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Truth assertion concerns the inhabitants' dispute; source and reference remain clear.",
+      "baselineSourceRowSha256": "a7f42c13ba6b8fe094c187b95cebe475e880fc2068d9a627d6f98dcbf29d2cdb"
+    },
+    {
+      "ref": "38:65",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Warner restriction and exclusive one God proposition retain separate negative/exception words and divine qualities.",
+      "baselineSourceRowSha256": "3b61dbd69261ca655e043c321f808a5599c2ec5a2ab08808a259ee0e066c36f3"
+    },
+    {
+      "ref": "38:66",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Lord of heavens/earth/between continues38:65; relative/resumptive pronouns refer to the same intervening things.",
+      "baselineSourceRowSha256": "01d55ffa6aa2707e2356ff964cd34e1a7879912e116190a01bf5a9cdf99b5326"
+    },
+    {
+      "ref": "38:67",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Great news is stated without a missing predicate; summary treats it as the Quranic news.",
+      "baselineSourceRowSha256": "a40f3dd93ee80303dbafd2d539e31457c504ce100cbc52d8ee01c00eb5b29463"
+    },
+    {
+      "ref": "38:68",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Plural addressee turns away from the news; participial muaridun is not confused with a finite first-person verb.",
+      "baselineSourceRowSha256": "4227f6c51e87e7d66cb72adb6ead67851762460adfe6afdd8bb7819b010d6783"
+    },
+    {
+      "ref": "38:69",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "No knowledge of the high assembly's discussion is negated; note contextualizes prior revelation and avoids fabricated details.",
+      "baselineSourceRowSha256": "5b1ff5b1fc356d7de1554a65c8f9f49ad3f05d12f2a0d44419022a4fca52187b"
+    },
+    {
+      "ref": "38:70",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "In/illa restriction and annama subordinate restriction are both preserved; revelation is passive.",
+      "baselineSourceRowSha256": "72fae6b2735dda060ba3144b009bd3ebc36cfa31faabb69c8e3879bf68d96107"
+    },
+    {
+      "ref": "38:71",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Allah's speech to angels and intended clay creation remain distinct from the narrative speaker; future creator participle is sound.",
+      "baselineSourceRowSha256": "adcd4224d99612cddd854e5f427f84c12f88f857440f9a4f620da49a0701a10e"
+    },
+    {
+      "ref": "38:72",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Shaping and breathing share main narrowly; created-spirit note explains the selected theological expression, and prostration follows completion.",
+      "baselineSourceRowSha256": "abb9a7a3b54e0367fb5e8f42db402a0c4e43a7c76688349cc432f9c8c25f81a4"
+    },
+    {
+      "ref": "38:73",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Kulluhum/ajmaun double universal emphasis has separately owned Hindi pieces; all angels are the stated subject.",
+      "baselineSourceRowSha256": "a81e2f966da24e54b0786936fc4132eb4a7e611723d5ab6f8947c3c8239742f0"
+    },
+    {
+      "ref": "38:74",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Iblis exception is connected to38:73; arrogance and disbeliever status are preserved without deleting the exception.",
+      "baselineSourceRowSha256": "b8ccfe1f0159670a1bd7da2b46f7907567dbd6b6eadc4e94f4c4bf8cfeca761b"
+    },
+    {
+      "ref": "38:75",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Question about refusal, creation by two hands and arrogance/high status retain separate interrogatives; infinitive an/tasjud shared karne is narrow.",
+      "baselineSourceRowSha256": "581fdef8b1904f975d5609c07c35c0aa34cb819cb4202affdd0850fed7d709fe"
+    },
+    {
+      "ref": "38:76",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Fire/clay contrast retains subject tu in both finite creating verbs through a narrow shared Hindi fragment.",
+      "baselineSourceRowSha256": "7718f1c7c4c7c3e700cebd2775c164e881e2605ba03c9553df06347e4c10c79d"
+    },
+    {
+      "ref": "38:77",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Expulsion and being rejected are causally connected; min-ha is contextual here-from, not possession.",
+      "baselineSourceRowSha256": "e630bf3fe2a84d28b01fba0acfa96f11d03f3e187f10b6b4c8f0753fc6f3e6ad"
+    },
+    {
+      "ref": "38:78",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Curse and judgment-day limit continue previous speech; din is reckoning/recompense, not religion in this phrase.",
+      "baselineSourceRowSha256": "78e1548ae8203269c12a5b309d485456a3beb1d26b7e641dba288a3f9ec3b1ba"
+    },
+    {
+      "ref": "38:79",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Iblis requests delay until resurrection; rabb-i owns my, and first-person object of delay remains clear.",
+      "baselineSourceRowSha256": "4f64cd2e53d0d14abe98a95d60be4e3ddbe6d9eaec128914ad10b1a20c20ab28"
+    },
+    {
+      "ref": "38:80",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Reply grants delay and membership among delayed ones without restating a different limit.",
+      "baselineSourceRowSha256": "fa5d7cf8a0e13f8e55d63026dc77f685fe542f8fa26eb7f6e95cfd9fede56615"
+    },
+    {
+      "ref": "38:81",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Appointed-day limit explicitly continues38:80; time/day words remain separately owned.",
+      "baselineSourceRowSha256": "e4426b7a951671cb6deba008d025e7037062128b7b4459942f9e378427778bb3"
+    },
+    {
+      "ref": "38:82",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Iblis's oath by divine might and emphatic promise to mislead all retain first-person agent and plural object.",
+      "baselineSourceRowSha256": "2936be3f22a51d0d18f14930cfbace6a6ea7673ac6eff2e0486dc48d05957d5f"
+    },
+    {
+      "ref": "38:83",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Chosen-servant exception continues38:82; mukha-las vowel reading is retained as chosen, not casually changed to another reading.",
+      "baselineSourceRowSha256": "27fb89c68505ef014ef266306195a4c0000d79c190a7208552b69103c61d5f9b"
+    },
+    {
+      "ref": "38:84",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Truth declaration introduces the next verse; aqulu first-person saying is distinct from both truth mentions.",
+      "baselineSourceRowSha256": "b7481e2fb90ca45a0827428ada70bce25c1dc3191c713cf94d400bd0234b6053"
+    },
+    {
+      "ref": "38:85",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Filling hell includes Iblis and all followers from among people; tabia-ka retains follower relation and ka object.",
+      "baselineSourceRowSha256": "64ff78e451b011d6ff8cba62c24cb19cc5d1e1c8120528b9406c16e71bed9a7b"
+    },
+    {
+      "ref": "38:86",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "No wage and no fabrication are separate denials; asalkum preserves both I and plural you.",
+      "baselineSourceRowSha256": "72ce4a423d30f2f891f64d68caecea6ba7c55ceb4a72c3942bafa4ed371e159d"
+    },
+    {
+      "ref": "38:87",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Worlds-wide reminder restriction shares only to bas across in/illa.",
+      "baselineSourceRowSha256": "a2f2a7f0707ec221a452f604d272be813b84e9b349374b31beb6feb4e8444ad8"
+    },
+    {
+      "ref": "38:88",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Emphatic eventual knowledge, its news and after-a-time relationship are all represented.",
+      "baselineSourceRowSha256": "e553afe823458b7ce1c3c1ff7fba895a1b1d7388eb5a295367d23968b1d62fb8"
+    },
+    {
+      "ref": "39:1",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Book's sending, divine source and qualities are complete; relative Hindi grammar does not alter sovereignty or wisdom.",
+      "baselineSourceRowSha256": "c6f0188b8c4d7f0d1a87938b141e92f2fef0ceeb7e980174028f020cbc11fb64"
+    },
+    {
+      "ref": "39:2",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Shared hamne represents inna/anzalna; pure devotion to Allah follows true revelation.",
+      "baselineSourceRowSha256": "83d9bf7df66115f6605283ad2560f0ae37e6bcf3e5c0e5bb71699b102c91b242"
+    },
+    {
+      "ref": "39:3",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": true,
+      "note": "Inserted speaker explanation and restrictive worship claim are documented. Fresh finding: explicit ve from hum also belongs to plural yakhtalifun; accepted narrow shared ownership.",
+      "baselineSourceRowSha256": "6fc16b7009ce4c8f8999afd2e9e72cb41e46c82e7ef04452dba97bdd5dd26ca3"
+    },
+    {
+      "ref": "39:4",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Hypothetical offspring selection from creation and transcendence are all present; main wording is retained without doctrinal expansion.",
+      "baselineSourceRowSha256": "e7d45675af381ca1fe6f6637679aadeb225818480e459c0efed59a2866f43d81"
+    },
+    {
+      "ref": "39:5",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Creation, wrapping night/day, sun/moon service, appointed motion and final qualities retain each action and object.",
+      "baselineSourceRowSha256": "2dd7b5f032600e36fce529a2e376e2e2b8393f3cea5261aa1a9f065d0c673db8"
+    },
+    {
+      "ref": "39:6",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Single origin/mate, four livestock male-female pairs totaling eight, successive gestation and three darknesses are complete; existing note correctly distinguishes eight individuals from eight pairs.",
+      "baselineSourceRowSha256": "988d0dd9a23b8a7760c222cda89a420b05714e160b9fb453449a5031c46998b4"
+    },
+    {
+      "ref": "39:7",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Gratitude/ungratefulness contrast, divine independence, nontransferable burden and return/reporting are intact. No cross-clause subject links invented where Hindi omits a pronoun.",
+      "baselineSourceRowSha256": "2113352023c3102f2a08a286af1f7280f6b89e6501b2fda8db00c6a1f4232345"
+    },
+    {
+      "ref": "39:8",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Distress/appeal, bestowed blessing, forgotten plea and inducing others astray are distinct. Existing note preserves alternate ma interpretation rather than forcing one new reading.",
+      "baselineSourceRowSha256": "78f136544f969585e34b830068c95d8e937c16996615b8aed7df174ef39d4b37"
+    },
+    {
+      "ref": "39:9",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Elliptical comparison is explicit in Hindi and note; night worship, fear and hope remain distinct. Knowledge comparison and restrictive reminder are intact.",
+      "baselineSourceRowSha256": "61a72e16c8f1a834b0e90adef0715e754642832d303a74ac11551f0ca4fcb1d3"
+    },
+    {
+      "ref": "39:10",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Call to believing servants, piety, good for doing good, broad earth and full unmeasured patient reward all remain represented.",
+      "baselineSourceRowSha256": "617f223c3b3be6011eb270e88fc395fe3ff6c58ae1b7b488e2d65872cf91a2f0"
+    },
+    {
+      "ref": "39:11",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Shared mujhe correctly represents inni/umirtu; sincerity, religion and sole worship have distinct owners.",
+      "baselineSourceRowSha256": "c66e5d5bf3d705391c8406cdf0a86b727b99104dcbdcc6732787b57e6436081e"
+    },
+    {
+      "ref": "39:12",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "First submitting person is contextualized to addressed people, avoiding denial of earlier prophets' faith.",
+      "baselineSourceRowSha256": "2fe8a98057da41ac204d4da344dc67ee0459b9e46d21e522a6f2c9aa531953e9"
+    },
+    {
+      "ref": "39:13",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Conditional disobedience is not an assertion of actual disobedience; main is already shared across inni/akhafu/asaytu.",
+      "baselineSourceRowSha256": "b81b3c8c6ea6be6aa955f61393428aac95c0cb9ed7b3e63632e3b568cc7acf4b"
+    },
+    {
+      "ref": "39:14",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "First-person worship with sincere religion belongs to aabudu; possessive religion and divine destination stay separate.",
+      "baselineSourceRowSha256": "68604009f71cb18ed3b44d14faaa5ddf3490c038d7883507a531fb0afd626866"
+    },
+    {
+      "ref": "39:15",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Worship-whom-you-will is a warning, explicitly noted; family/self loss and conspicuous loss are complete.",
+      "baselineSourceRowSha256": "ac039aaa33299c3692d94d02ea2af446857b3181799200d88882f88972cbdb08"
+    },
+    {
+      "ref": "39:16",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Layers above and below, warning to servants and direct fear command retain distinct pronouns and locations.",
+      "baselineSourceRowSha256": "5014227a38658ac035f250b125b75d6c21782b8fabd152106911cc3199c2f006"
+    },
+    {
+      "ref": "39:17",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Avoiding Taghut worship and turning to Allah yield glad tidings; infinitive karne and possessive ki are correctly shared narrowly.",
+      "baselineSourceRowSha256": "fad43e1c904c7e87e0dc646581b272534a88825f7a9d337ad59c66372e73895f"
+    },
+    {
+      "ref": "39:18",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Continuation defines servants of39:17; hearing/following best, guidance and understanding remain complete. Relative jinhain correctly includes hadahum object.",
+      "baselineSourceRowSha256": "34478af6bcd048fa37f3de457c4b574f80dc92dccc5763e61006740ba6100428"
+    },
+    {
+      "ref": "39:19",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": true,
+      "note": "Fresh findings: alayhi card/spans omitted possessive -hi and explicit tum needed shared tunqidh ownership. Accepted jis/ke-upar split and narrow tum share; main stays intact.",
+      "baselineSourceRowSha256": "4154f6c6ca087cf941477dda971fec0d7aacd4bd2fee663394c551b5a1732938"
+    },
+    {
+      "ref": "39:20",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Upper rooms stacked above rooms, streams below and divine promise are complete; min/fawqiha share only upar.",
+      "baselineSourceRowSha256": "1c2ddcb5105d088b4fa8f26bdd19ecc87db35b498413604c251676357ed27c45"
+    },
+    {
+      "ref": "39:21",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Rain entering springs, varied crops, withering/yellowing and debris form the full sequence; no omitted stage found.",
+      "baselineSourceRowSha256": "79d8af11fc628b57c97961eeabd385399579c62712b1ce906cc78e070dd32201"
+    },
+    {
+      "ref": "39:22",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Open breast/light versus hard heart comparison is explicit; joined jiska retains precise possessive split and relative subject.",
+      "baselineSourceRowSha256": "0b7181f1917eab0e005bf9df7023c1975c545b79cd524178c59d98ec0fc15c68"
+    },
+    {
+      "ref": "39:23",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Consistent/repeated Book, skin shivering, then skins/hearts softening and guidance are complete; shared unke belongs to both skins/hearts.",
+      "baselineSourceRowSha256": "57d1a569e5a5b2c1ac18861da92b18efe60154fbf50e97f2f6a23878b9098904"
+    },
+    {
+      "ref": "39:24",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Face-as-shield comparison remains unsuccessful protection, as note states; tum is already shared for kuntum/taksibun.",
+      "baselineSourceRowSha256": "30d0b65aa2109027bddc3ff545ad50110df7be1e4d992b3c2f4b4a8a37b75c12"
+    },
+    {
+      "ref": "39:25",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Earlier deniers and unperceived arrival of punishment retain correct subject/object pronouns and min/qabl relationship.",
+      "baselineSourceRowSha256": "5abe3f73f7962b2df541b6a17aa8a3f1a38bd7047a7155c356567789c43fa25c"
+    },
+    {
+      "ref": "39:26",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Worldly disgrace versus greater hereafter punishment and wished knowledge are complete; ve already shared across kanu/yalamun.",
+      "baselineSourceRowSha256": "a55f90310195873045850f5119a6c41e986c3d660d6cff42bb7ae5908fa2f1c2"
+    },
+    {
+      "ref": "39:27",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": true,
+      "note": "Fresh finding: plural yatadhakkarun has the same explicit ve as laallahum. Accepted only ve share; taki remains exclusive.",
+      "baselineSourceRowSha256": "28c00422b497d4e70bbe9f72cb34342710a6a5680d4e50e4d50f6c29407ec65e"
+    },
+    {
+      "ref": "39:28",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": true,
+      "note": "Arabic Quran without crookedness continues39:27. Fresh finding: same ve sharing for yattaqun; accepted only ve share and complete card subject.",
+      "baselineSourceRowSha256": "4162b5791069eb745c3fdc0f0251eb16927c21873e4b963088138c6dfffc938f"
+    },
+    {
+      "ref": "39:29",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Man subject to conflicting owners versus sole owner preserves the servitude analogy and equal-comparison question without confusing spatial fihi.",
+      "baselineSourceRowSha256": "bb57ea13d9b1c602d871e431aa03e0b53e35a09411d1f4ce8285debd914c6bc7"
+    },
+    {
+      "ref": "39:30",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": false,
+      "note": "Death of addressee and others is future inevitability, not present claim of being dead; both statements retained.",
+      "baselineSourceRowSha256": "287e94c5f82add7204e770cdae79c9009552bf88940035fb5aaecb2311b633b1"
+    },
+    {
+      "ref": "39:31",
+      "firstPass": "Arabic, full Hindi, summary, every expanded card/base/context/note, every generated clause and Hindi primary/shared span read",
+      "secondPass": "All Arabic and full Hindi reread in contiguous order; accepted changes separately reread after editing",
+      "finding": true,
+      "note": "Return to judgment dispute continues39:30. Fresh finding: explicit tum sab belongs to innakum and takhtasimun; accepted narrow share, beshak remains exclusive.",
+      "baselineSourceRowSha256": "b329cccb644763b7b3dd78411613500325a2bf2bc1d9051b8d15e1ee22ad76b4"
+    }
+  ]
+}
