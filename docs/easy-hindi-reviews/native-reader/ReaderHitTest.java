@@ -3021,6 +3021,9 @@ public class ReaderHitTest {
                 && word.id.contains(":W:")).findFirst().orElseThrow();
         int expectedSurah = Integer.parseInt(expected.id.split(":")[1]);
         boolean paraTwentyNine = expectedSurah >= 67 && expectedSurah <= 77;
+        int expectedAyah = Integer.parseInt(expected.id.split(":")[2]);
+        boolean paraTwentyFour = expectedSurah == 39 && expectedAyah >= 32
+                || expectedSurah == 40 || expectedSurah == 41 && expectedAyah <= 46;
         String anchor = oracle.getString("anchor"), fragment = oracle.getString("text");
         assertFalse("Explicit Hindi anchor is nonempty", anchor.isBlank());
         assertFalse("Explicit Hindi fragment is nonempty", fragment.isBlank());
@@ -3034,10 +3037,10 @@ public class ReaderHitTest {
         while (tokens.find()) {
             linked.clearSelection();
             if (expanded) {
-                ContentStore.Word seed = paraTwentyNine && words.size() > 1
+                ContentStore.Word seed = (paraTwentyNine || paraTwentyFour) && words.size() > 1
                         ? words.get((words.indexOf(expected) + 1) % words.size()) : expected;
-                if (paraTwentyNine && words.size() > 1) {
-                    assertNotSame("Para 29 independent reverse starts on a different word", expected, seed);
+                if ((paraTwentyNine || paraTwentyFour) && words.size() > 1) {
+                    assertNotSame("Reviewed independent reverse starts on a different word", expected, seed);
                 }
                 assertTrue("Open the reading clauses", linked.select(seed, true, false));
             }
@@ -4015,6 +4018,18 @@ public class ReaderHitTest {
         verifyOpeningBismillah(40, 41);
     }
 
+    @Test public void juzTwentyFourFreshRereadLiteralTargetsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets(PARA_24_FRESH_REREAD, 24, 24, "native-literal-cases.json");
+    }
+
+    @Test public void juzTwentyFourFreshRereadReverseTargetsAtBothWidths() throws Exception {
+        verifyReviewedReverseTargets(PARA_24_FRESH_REREAD, 24, 24, "native-reverse-cases.json");
+    }
+
+    @Test public void juzTwentyFourFreshRereadWordCardsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings(PARA_24_FRESH_REREAD, 24, 24, "native-card-cases.json");
+    }
+
     @Test public void productionTapsForEveryJuzTwentyFiveWord() throws Exception {
         verifyTanzilJuz(25, 246, 2668, 16);
     }
@@ -4708,6 +4723,7 @@ public class ReaderHitTest {
                         // fixture, never from span ownership or an Arabic-forward selection.
                         checks += verifyExplicitReverseTouches(linked, words, oracle,
                                 width, expanded, hold, selection, firstJuz == 18 && lastJuz == 18
+                                        || surah == 39 && number >= 32 || surah == 40 || surah == 41 && number <= 46
                                         || firstJuz == 25 && lastJuz == 25
                                         || (surah > 51 || surah == 51 && number >= 31) && surah < 58
                                         || surah >= 67 && surah <= 77);
@@ -4815,6 +4831,7 @@ public class ReaderHitTest {
     private static final String PARA_27_SECOND_REVIEW = "juz-27-second-review-2026-12-08";
     private static final String PARA_27_FRESH_REREAD = "juz-27-fresh-reread-2026-12-09";
     private static final String PARA_25_FRESH_REREAD = "juz-25-fresh-reread-2026-12-09";
+    private static final String PARA_24_FRESH_REREAD = "juz-24-fresh-reread-2026-12-09";
 
     private static boolean sameReviewedJson(Object before, Object actual) throws JSONException {
         if (before instanceof JSONObject left && actual instanceof JSONObject right) {
@@ -4860,8 +4877,55 @@ public class ReaderHitTest {
                     sameReviewedJson(before, rows.getJSONObject(index)));
             rows.put(index, after);
         }
-        return applyPara25FreshFixtureTransitions(directory, file, relative, bytes,
-                applyPara27FreshFixtureTransitions(directory, file, relative, bytes, rows));
+        return applyPara24FreshFixtureTransitions(directory, file, relative, bytes,
+                applyPara25FreshFixtureTransitions(directory, file, relative, bytes,
+                        applyPara27FreshFixtureTransitions(directory, file, relative, bytes, rows)));
+    }
+
+    private static JSONArray applyPara24FreshFixtureTransitions(String directory, String file,
+            Path relative, byte[] bytes, JSONArray rows) throws Exception {
+        byte[] contract = Files.readAllBytes(REPO.resolve(
+                "docs/easy-hindi-reviews/" + PARA_24_FRESH_REREAD + "/native-fixture-transitions.json"));
+        assertEquals("Exact independently reviewed Para 24 fixture successors",
+                "ac98bc990d5efa623065a7e40c07ec74a4a72dd94ff2779c6317c4eb68bf7926",
+                java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(contract)));
+        JSONObject overlay = new JSONObject(new String(contract, java.nio.charset.StandardCharsets.UTF_8));
+        assertEquals("Known Para 24 reread baseline", "23dc4622397386c1f2b3b559bd116190f7648ad6",
+                overlay.getString("baselineCommit"));
+        assertEquals("All prior reviewed overlays remain active",
+                PARA_25_FRESH_REREAD + "/native-fixture-transitions.json", overlay.getString("appliesAfter"));
+        JSONArray transitions = overlay.getJSONArray("transitions");
+        assertEquals("Eighteen exact inherited assertions have reviewed successors", 18, transitions.length());
+        Set<Integer> replaced = new HashSet<>();
+        for (int i = 0; i < transitions.length(); i++) {
+            JSONObject change = transitions.getJSONObject(i);
+            if (!directory.equals(change.getString("directory")) || !file.equals(change.getString("file"))) continue;
+            String actualHash = java.util.HexFormat.of().formatHex(
+                    java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+            assertEquals("Para 24 preserves historical fixture bytes: " + relative,
+                    overlay.getJSONObject("files").getString(relative.toString()), actualHash);
+            int index = change.getInt("index");
+            assertTrue("Each inherited assertion has one in-range transition",
+                    index >= 0 && index < rows.length() && replaced.add(index));
+            JSONObject before = change.getJSONObject("before"), after = change.getJSONObject("after");
+            JSONObject identity = change.getJSONObject("identity");
+            assertEquals("The original ayah identity is recorded", identity.getString("ref"), before.getString("ref"));
+            assertEquals("The original Arabic target is recorded", identity.getInt("word"), before.getInt("word"));
+            assertEquals("The corrected assertion keeps its ayah", before.getString("ref"), after.getString("ref"));
+            if (before.getInt("word") != after.getInt("word")) {
+                assertTrue("Only the reviewed 39:61 resumptive pronoun changes its reverse target",
+                        directory.equals("juz-24-deep-review-2026-12-08") && file.equals("reverse-cases.json")
+                        && index == 90 && before.getString("ref").equals("39:61")
+                        && before.getInt("word") == 1 && after.getInt("word") == 3);
+                assertEquals("The exact Hindi assertion is retained", before.getString("anchor"), after.getString("anchor"));
+                assertEquals("The resumptive Hindi pronoun is retained", before.getString("text"), after.getString("text"));
+            }
+            assertFalse("Each successor has a specific manual review reason", change.getString("reason").isBlank());
+            assertTrue("Inherited fixture equals the documented predecessor: " + relative + " #" + index,
+                    sameReviewedJson(before, rows.getJSONObject(index)));
+            rows.put(index, after);
+        }
+        return rows;
     }
 
     private static JSONArray applyPara25FreshFixtureTransitions(String directory, String file,

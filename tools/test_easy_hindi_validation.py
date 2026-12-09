@@ -34,7 +34,7 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
     raw = path.read_bytes() if raw is None else raw
     rows = json.loads(raw)
     if relative not in known_files:
-        return para25_fresh_reviewed_fixture_rows(path, raw, rows)
+        return para24_fresh_reviewed_fixture_rows(path, raw, para25_fresh_reviewed_fixture_rows(path, raw, rows))
     assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Immutable fixture file hash changed'
     result, seen = copy.deepcopy(rows), set()
     for item in contract['transitions']:
@@ -55,7 +55,41 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
         assert index < len(rows) and rows[index] == before, 'Immutable fixture row no longer matches the reviewed before value'
         result[index] = copy.deepcopy(after)
     assert len(result) == len(rows), 'A fixture transition must not drop a case'
-    return para25_fresh_reviewed_fixture_rows(path, raw, fresh_reviewed_fixture_rows(path, raw, result))
+    return para24_fresh_reviewed_fixture_rows(path, raw,
+            para25_fresh_reviewed_fixture_rows(path, raw, fresh_reviewed_fixture_rows(path, raw, result)))
+
+
+def para24_fresh_reviewed_fixture_rows(path, raw, rows):
+    """Keep eighteen explicit reviewed successors without changing old fixture files."""
+    audit = ROOT / 'docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09'
+    contract_raw = (audit / 'native-fixture-transitions.json').read_bytes()
+    assert hashlib.sha256(contract_raw).hexdigest() == 'ac98bc990d5efa623065a7e40c07ec74a4a72dd94ff2779c6317c4eb68bf7926', 'Reviewed Para24 successors changed'
+    contract = json.loads(contract_raw)
+    assert contract['baselineCommit'] == '23dc4622397386c1f2b3b559bd116190f7648ad6', 'Unknown Para24 baseline'
+    assert contract['appliesAfter'] == 'juz-25-fresh-reread-2026-12-09/native-fixture-transitions.json', 'All older overlays must remain active'
+    assert len(contract['transitions']) == 18, 'Exactly eighteen reviewed inherited successors required'
+    relative = path.relative_to(ROOT).as_posix()
+    if relative not in contract['files']:
+        return rows
+    assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Historical fixture bytes changed'
+    result, seen = copy.deepcopy(rows), set()
+    for item in contract['transitions']:
+        file = f'docs/easy-hindi-reviews/{item["directory"]}/{item["file"]}'
+        assert file in contract['files'], 'Unreviewed successor fixture file'
+        if file != relative:
+            continue
+        identity, before, after, index = item['identity'], item['before'], item['after'], item['index']
+        assert type(index) is int and 0 <= index < len(rows) and index not in seen, 'Duplicate/out-of-range successor index'
+        seen.add(index)
+        assert identity == {'ref': before['ref'], 'word': before['word']}, 'Original fixture identity changed'
+        assert after['ref'] == before['ref'] and item['reason'].strip(), 'Successor ayah/reason missing'
+        if after['word'] != before['word']:
+            assert file == 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/reverse-cases.json' and index == 90, 'Unreviewed reverse identity change'
+            assert before == {'ref': '39:61', 'word': 1, 'anchor': 'अल्लाह उन्हें कामयाबी', 'text': 'उन्हें'} and after == {**before, 'word': 3}, 'Only the exact resumptive-pronoun owner correction is allowed'
+        assert rows[index] == before, 'Historical assertion differs from its exact reviewed predecessor'
+        result[index] = copy.deepcopy(after)
+    assert len(result) == len(rows), 'Every historical assertion must remain present'
+    return result
 
 
 def para25_fresh_reviewed_fixture_rows(path, raw, rows):

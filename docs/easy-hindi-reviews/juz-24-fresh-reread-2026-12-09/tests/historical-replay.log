@@ -1,0 +1,109 @@
+Accepted23dc: tools/build_easy_hindi.py
+PASS: 6,229 authored ayahs + 7 existing Fatiha ayahs; complete offline Hindi layer
+Accepted23dc: docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/verify_review.py
+{
+  "check": "STRUCTURAL_AND_AUTHORED_REGRESSIONS_NOT_SCHOLARLY_APPROVAL",
+  "status": "PASS",
+  "ayahs": 175,
+  "arabicBodyWords": 2520,
+  "hindiBodyTargets": 5291,
+  "sharedHindiSpans": 76,
+  "neutralPunctuationSpans": 0,
+  "groupedArabicLinks": 0,
+  "unlinkedHindiLexicalSpans": 0,
+  "literalCases": 149,
+  "reverseCases": 201,
+  "noteCases": 42,
+  "clauseCases": 16,
+  "continuationNoteCases": 58,
+  "fullTextCases": 7,
+  "targetedRegressionFamilies": 6,
+  "openingSurahs": [
+    40,
+    41
+  ],
+  "openingArabicWords": 8,
+  "nativeOpeningGesturesCheckedSeparately": true
+}
+Accepted23dc: docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_review_gate.py
+................
+----------------------------------------------------------------------
+Ran 16 tests in 1.053s
+
+OK
+Accepted23dc: docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/verify_integration.py
+{
+  "status": "PASS",
+  "baselineCommit": "ae01510318a6ddf82c4bb7d3606fd6d9842864d8",
+  "baselineTree": "1908ce14b7bf2987a21ec963edc336b5b7f86433",
+  "edition": "1.3.71",
+  "ayahs": 246,
+  "bodyWords": 2668,
+  "openingWords": 16,
+  "authoredClauses": 373,
+  "clauses": 464,
+  "hindiFragments": 3088,
+  "continuedFragments": 4,
+  "localHindiLexicalTargets": 5685,
+  "continuedHindiLexicalTargets": 5,
+  "neutralHindiLexicalTargets": 0,
+  "authenticatedReadingReceipts": 5,
+  "finalCrossReviewedAyahs": 22,
+  "retainedPara25Cases": 659,
+  "retainedPara25DeepCases": 494,
+  "newSemanticCases": 146,
+  "changedWordCards": 27,
+  "changedStandaloneBaseMeanings": 9,
+  "retainedPara27Cases": 276,
+  "retainedPara27Transitions": 16,
+  "nativeMethods": 223,
+  "pythonTests": 110,
+  "nativeTraversalHindiTargets": 5733,
+  "nativeTraversalOpeningTargets": 48,
+  "nativeAggregateTransitions": 1,
+  "changedAyahs": 22,
+  "changedMainHindi": 4,
+  "preservedAcceptedFiles": 2700,
+  "exactInheritedFixtureTransitions": 3,
+  "physicalDeviceTestPerformed": false
+}
+Accepted23dc: docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/test_integration.py
+test_duplicate_fixture_transition_is_rejected (__main__.IntegrationControls.test_duplicate_fixture_transition_is_rejected) ... ok
+test_fixture_exception_outside_reviewed_rows_is_rejected (__main__.IntegrationControls.test_fixture_exception_outside_reviewed_rows_is_rejected) ... ok
+test_fixture_retargeting_cannot_replace_another_ayah (__main__.IntegrationControls.test_fixture_retargeting_cannot_replace_another_ayah) ... ok
+test_forging_both_live_row_and_ledger_cannot_change_reviewed_successor (__main__.IntegrationControls.test_forging_both_live_row_and_ledger_cannot_change_reviewed_successor) ... ok
+test_outside_para25_source_change_is_rejected (__main__.IntegrationControls.test_outside_para25_source_change_is_rejected) ... ok
+test_preserved_review_verifier_and_workflow_routing (__main__.IntegrationControls.test_preserved_review_verifier_and_workflow_routing) ... ok
+test_real_reviewed_transitions_pass (__main__.IntegrationControls.test_real_reviewed_transitions_pass) ... ok
+test_stale_native_aggregate_is_rejected (__main__.IntegrationControls.test_stale_native_aggregate_is_rejected) ... ok
+test_unexplained_fixture_rewrite_is_rejected (__main__.IntegrationControls.test_unexplained_fixture_rewrite_is_rejected) ... ok
+test_wrong_accepted_predecessor_is_rejected (__main__.IntegrationControls.test_wrong_accepted_predecessor_is_rejected) ... ok
+test_wrong_stale_fixture_predecessor_is_rejected (__main__.IntegrationControls.test_wrong_stale_fixture_predecessor_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.396s
+
+OK
+{
+  "status": "PASS",
+  "acceptedCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "acceptedTree": "ea05a41690cf500a7b866c89b3c25eba6eb60b8c",
+  "historicalCommands": [
+    [
+      "tools/build_easy_hindi.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/verify_review.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_review_gate.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/verify_integration.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/test_integration.py"
+    ]
+  ],
+  "liveAndHistoricalInputsAuthenticatedBeforeAndAfter": true
+}

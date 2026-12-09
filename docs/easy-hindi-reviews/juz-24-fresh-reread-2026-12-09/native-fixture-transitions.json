@@ -1,0 +1,594 @@
+{
+  "baselineCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "appliesAfter": "juz-25-fresh-reread-2026-12-09/native-fixture-transitions.json",
+  "files": {
+    "docs/easy-hindi-reviews/juz-23-24-review/literal-cases.json": "bacc560a7d4e5bb40824f4d15aa85cc68edd26c88dda8b1442183f1903e34334",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/literal-cases.json": "73824d5bb9ecca7510a71927217af7ebfaa4f6f4d3cd7beb05c3e7e6ebbb9ac4",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/note-cases.json": "f370e5c561e004f0249d1ea848849335add0c17eb20e281746ad1657fe82d412",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/reverse-cases.json": "a4f4a7622a6ea9499ee6603ea8b3d06b32df9568d8185f436811e6d86b15cee5"
+  },
+  "transitions": [
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 184,
+      "identity": {
+        "ref": "39:48",
+        "word": 11
+      },
+      "before": {
+        "ref": "39:48",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "मज़ाक उड़ाते थे",
+            "text": "मज़ाक उड़ाते"
+          }
+        ]
+      },
+      "after": {
+        "ref": "39:48",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "जिसका वे मज़ाक उड़ाते थे",
+            "text": "वे मज़ाक उड़ाते"
+          }
+        ]
+      },
+      "reason": "The plural subject of يستهزئون is expressed by Hindi वे shared with كانوا; the separate past auxiliary थे remains excluded."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 187,
+      "identity": {
+        "ref": "39:50",
+        "word": 10
+      },
+      "before": {
+        "ref": "39:50",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "कमाते थे उनके",
+            "text": "थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "39:50",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "जो वे कमाते थे",
+            "text": "वे"
+          },
+          {
+            "anchor": "जो वे कमाते थे",
+            "text": "थे"
+          }
+        ]
+      },
+      "reason": "The reviewed natural sentence explicitly expresses the subject of كانوا. Its Hindi वे and थे belong together without including the earning action."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 216,
+      "identity": {
+        "ref": "40:13",
+        "word": 12
+      },
+      "before": {
+        "ref": "40:13",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "उसके सिवा कोई नसीहत",
+            "text": "सिवा"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:13",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "नसीहत सिर्फ़ वही लेता है",
+            "text": "सिर्फ़"
+          }
+        ]
+      },
+      "reason": "Illa with the preceding negation expresses restriction; the fluent sentence uses sirf, not a misleading uske-siva reference."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 217,
+      "identity": {
+        "ref": "40:13",
+        "word": 13
+      },
+      "before": {
+        "ref": "40:13",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "उसके सिवा कोई नसीहत",
+            "text": "उसके"
+          },
+          {
+            "anchor": "लेता जो उसकी ओर",
+            "text": "जो"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:13",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "नसीहत सिर्फ़ वही लेता है",
+            "text": "वही"
+          },
+          {
+            "anchor": "लेता है जो उसकी ओर",
+            "text": "जो"
+          }
+        ]
+      },
+      "reason": "Man identifies the person who returns; wahi and jo both refer to that person in the rewritten restriction."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 225,
+      "identity": {
+        "ref": "40:21",
+        "word": 18
+      },
+      "before": {
+        "ref": "40:21",
+        "word": 18,
+        "pieces": [
+          {
+            "anchor": "ताक़त और छोड़े हुए निशानों में",
+            "text": "और छोड़े हुए निशानों में"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:21",
+        "word": 18,
+        "pieces": [
+          {
+            "anchor": "ताक़त और ज़मीन",
+            "text": "और"
+          },
+          {
+            "anchor": "ज़मीन पर छोड़े हुए निशानों में",
+            "text": "छोड़े हुए निशानों में"
+          }
+        ]
+      },
+      "reason": "The spatial modifier now immediately precedes the traces; wa-atharan still owns only and plus the traces phrase, excluding zamin/par."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 232,
+      "identity": {
+        "ref": "40:26",
+        "word": 4
+      },
+      "before": {
+        "ref": "40:26",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "मुझे मूसा को मार डालने दो",
+            "text": "मार डालने"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:26",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "मुझे मूसा को मार डालने दो",
+            "text": "मुझे"
+          },
+          {
+            "anchor": "मुझे मूसा को मार डालने दो",
+            "text": "मार डालने"
+          }
+        ]
+      },
+      "reason": "Aqtul encodes the first-person killer. The first mujhe is shared with dharuni; it must not select the later mujhe in the fear clause."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 259,
+      "identity": {
+        "ref": "40:35",
+        "word": 9
+      },
+      "before": {
+        "ref": "40:35",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "झगड़ते हैं, यह अल्लाह के पास",
+            "text": "यह"
+          },
+          {
+            "anchor": "बहुत बड़ी नाराज़गी की बात है",
+            "text": "बहुत बड़ी"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:35",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "झगड़ते हैं, यह अल्लाह की नज़र में",
+            "text": "यह"
+          },
+          {
+            "anchor": "बहुत बड़ी नाराज़गी की बात है",
+            "text": "बहुत बड़ी"
+          }
+        ]
+      },
+      "reason": "Kabura meaning is unchanged; only the anchor follows the corrected evaluative inda phrase, ki nazar mein."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 319,
+      "identity": {
+        "ref": "40:82",
+        "word": 12
+      },
+      "before": {
+        "ref": "40:82",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "वे इनसे ज़्यादा थे",
+            "text": "वे"
+          },
+          {
+            "anchor": "वे इनसे ज़्यादा थे",
+            "text": "थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:82",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "वे इनसे ज़्यादा थे",
+            "text": "वे"
+          },
+          {
+            "anchor": "वे इनसे ज़्यादा थे",
+            "text": "थे"
+          },
+          {
+            "anchor": "निशानों में बढ़कर थे",
+            "text": "थे"
+          }
+        ]
+      },
+      "reason": "Kanu supplies the past auxiliary to both comparative predicates; the second the is shared with wa-ashadda, not the later earning clause."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 320,
+      "identity": {
+        "ref": "40:82",
+        "word": 17
+      },
+      "before": {
+        "ref": "40:82",
+        "word": 17,
+        "pieces": [
+          {
+            "anchor": "ताक़त और छोड़े हुए निशानों में",
+            "text": "और छोड़े हुए निशानों में"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:82",
+        "word": 17,
+        "pieces": [
+          {
+            "anchor": "ताक़त और ज़मीन",
+            "text": "और"
+          },
+          {
+            "anchor": "ज़मीन पर छोड़े हुए निशानों में",
+            "text": "छोड़े हुए निशानों में"
+          }
+        ]
+      },
+      "reason": "Natural ordering places zamin par before the traces; wa-atharan owns the conjunction and traces, excluding the spatial words."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 375,
+      "identity": {
+        "ref": "41:22",
+        "word": 3
+      },
+      "before": {
+        "ref": "41:22",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "छिपते नहीं थे",
+            "text": "छिपते"
+          }
+        ]
+      },
+      "after": {
+        "ref": "41:22",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "और तुम इस डर से छिपते नहीं थे",
+            "text": "तुम"
+          },
+          {
+            "anchor": "और तुम इस डर से छिपते नहीं थे",
+            "text": "छिपते"
+          }
+        ]
+      },
+      "reason": "The second-person subject of تستترون is the same Hindi तुम shared with كنتم; concealment stays separate from the negation and past auxiliary."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 80,
+      "identity": {
+        "ref": "39:61",
+        "word": 1
+      },
+      "before": {
+        "ref": "39:61",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "और जिन्होंने",
+            "text": "और"
+          },
+          {
+            "anchor": "अल्लाह उन्हें कामयाबी",
+            "text": "उन्हें"
+          },
+          {
+            "anchor": "साथ बचाएगा",
+            "text": "बचाएगा"
+          }
+        ]
+      },
+      "after": {
+        "ref": "39:61",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "और जिन्होंने",
+            "text": "और"
+          },
+          {
+            "anchor": "साथ बचाएगा",
+            "text": "बचाएगा"
+          }
+        ]
+      },
+      "reason": "The Hindi resumptive उन्हें represents the explicit relative object الذين at word3. The saving verb1 owns only और and बचाएगा."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 89,
+      "identity": {
+        "ref": "40:67",
+        "word": 19
+      },
+      "before": {
+        "ref": "40:67",
+        "word": 19,
+        "pieces": [
+          {
+            "anchor": "ताकि आगे तुम",
+            "text": "ताकि"
+          },
+          {
+            "anchor": "बूढ़े हो जाओ",
+            "text": "हो जाओ"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:67",
+        "word": 19,
+        "pieces": [
+          {
+            "anchor": "ताकि आगे तुम",
+            "text": "ताकि"
+          },
+          {
+            "anchor": "ताकि आगे तुम",
+            "text": "तुम"
+          },
+          {
+            "anchor": "बूढ़े हो जाओ",
+            "text": "हो जाओ"
+          }
+        ]
+      },
+      "reason": "Litakunu encodes purpose, second-person plural and becoming. Shared tum was previously missing; burhe remains the separate shuyukhan."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 114,
+      "identity": {
+        "ref": "41:10",
+        "word": 14
+      },
+      "before": {
+        "ref": "41:10",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "लिए बराबर",
+            "text": "बराबर"
+          }
+        ]
+      },
+      "after": {
+        "ref": "41:10",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "ज़रूरत के मुताबिक़",
+            "text": "ज़रूरत के मुताबिक़"
+          }
+        ]
+      },
+      "reason": "The source retains its need-based provision interpretation of سواء, verified against Tabari. Natural Hindi now expresses ज़रूरत के मुताबिक़ instead of ambiguous बराबर."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 115,
+      "identity": {
+        "ref": "41:10",
+        "word": 15
+      },
+      "before": {
+        "ref": "41:10",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "माँगने वालों के लिए",
+            "text": "माँगने वालों के लिए"
+          }
+        ]
+      },
+      "after": {
+        "ref": "41:10",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "माँगने वालों की",
+            "text": "माँगने वालों की"
+          }
+        ]
+      },
+      "reason": "The requesters remain word15; the natural need-based construction changes के लिए to possessive की before ज़रूरत."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "note-cases.json",
+      "index": 22,
+      "identity": {
+        "ref": "40:67",
+        "word": 19
+      },
+      "before": {
+        "ref": "40:67",
+        "word": 19,
+        "base": "ताकि तुम हो",
+        "context": "ताकि ... हो जाओ",
+        "noteContains": "बूढ़े अलग शुयूख़न"
+      },
+      "after": {
+        "ref": "40:67",
+        "word": 19,
+        "base": "ताकि तुम हो",
+        "context": "ताकि तुम ... हो जाओ",
+        "noteContains": "जवानी तक पहुँचने और बूढ़े होने"
+      },
+      "reason": "The card now explicitly retains tum and explains the common purpose and subject across reaching maturity and becoming old."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "reverse-cases.json",
+      "index": 90,
+      "identity": {
+        "ref": "39:61",
+        "word": 1
+      },
+      "before": {
+        "ref": "39:61",
+        "word": 1,
+        "anchor": "अल्लाह उन्हें कामयाबी",
+        "text": "उन्हें"
+      },
+      "after": {
+        "ref": "39:61",
+        "word": 3,
+        "anchor": "अल्लाह उन्हें कामयाबी",
+        "text": "उन्हें"
+      },
+      "reason": "Preserve the exact Hindi pronoun assertion and correct its Arabic target from saving verb1 to relative object الذين3; this is an explicitly reviewed reverse-owner correction."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "reverse-cases.json",
+      "index": 141,
+      "identity": {
+        "ref": "41:10",
+        "word": 15
+      },
+      "before": {
+        "ref": "41:10",
+        "anchor": "माँगने वालों के लिए",
+        "text": "के",
+        "word": 15
+      },
+      "after": {
+        "ref": "41:10",
+        "anchor": "माँगने वालों की",
+        "text": "की",
+        "word": 15
+      },
+      "reason": "The reviewed natural phrase replaces के लिए with की. This is the successor relation assertion for the changed Hindi phrase, not a claim that the former token still exists."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "reverse-cases.json",
+      "index": 142,
+      "identity": {
+        "ref": "41:10",
+        "word": 15
+      },
+      "before": {
+        "ref": "41:10",
+        "anchor": "माँगने वालों के लिए",
+        "text": "लिए",
+        "word": 15
+      },
+      "after": {
+        "ref": "41:10",
+        "anchor": "माँगने वालों की",
+        "text": "माँगने वालों",
+        "word": 15
+      },
+      "reason": "The obsolete लिए token no longer occurs. Its explicit successor checks the requester phrase governed by the same Arabic word15; the adjacent की has its own preserved successor case."
+    }
+  ]
+}
