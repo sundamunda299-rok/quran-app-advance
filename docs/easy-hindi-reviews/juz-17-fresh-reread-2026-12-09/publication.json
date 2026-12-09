@@ -38,6 +38,11 @@
       "after": "96b5e02ca033fc874f85c129ba5c1a38e04f352d5e9f35c088e1874798a5ba0d",
       "reason": "Deterministic rebuild of the two reviewed surahs and their mirrored edition metadata."
     },
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py": {
+      "before": "94eece8e7c2ddac7cc11126f03c26713a49679b17a04bd6a8658be59937768a1",
+      "after": "30799ac41e2d39e9078bb0b79c05bb1d89ce767848bac7bcfdb01ac8bab87946",
+      "reason": "Add exactly five newly mandatory Para 17 inputs to the synthetic parallel-runner repository; all assertions and the entire AST apart from those five list entries remain identical."
+    },
     "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": {
       "before": "6e3554f486a8e0721f29ad05fa32ffdca1c9dc34b726c70d3a946d733ba1bfe4",
       "after": "4b8032a163b5c078309c53f585487d8bbb3451ba6a33388edaa070227b02f879",
@@ -65,19 +70,22 @@
     }
   },
   "addedFiles": {
-    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/README.md": "cd993589edb5f944b62a9a22720ca8d59579a410a9bf7ac184757df8b392d508",
+    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/README.md": "8263c1143b213a218546b17c374d1bda7c0470a511ef5861c01498a441e78c5c",
     "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/audit_alignment.py": "302d2f528bfd6fa30346d6e611c87d98128d97e2ad51046f9ad1ac03a42658d0",
     "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/baseline-card-mismatches.json": "8c6df4bfea11e0fe6ea0bbd23b13a53f37bab4898c76b6a7e9dd79700d0e51e0",
     "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/baseline-negative-controls.log": "917e5e1fd4eef34d59b6bab533d7ff09dd395c0f0f774e21045bf1959a0f7324",
+    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/ci-fixture-repair.json": "5f46e60835ed506015459531cb9febc9072c117a56c9c73806f61b652a5a6c5e",
+    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/ci-followup-peer-review.json": "09debfb4c660d738c2390257fc58fbcbfb87828147cd0471bb4002abf729d116",
     "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/effective-card-deltas.json": "387a0020f8a93b8d606509ce341c6d75d969f48e89dc79f0db6b376f3f2dd9c0",
-    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/integration.py": "6e4f285270eb856afe2b9e93b60914cca58b3c4e4de6337a1309bec30b476385",
-    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/local-verification.json": "06620793bc45328a9d8e4482f50ec33798459a615494b81c6fb8422542eb175e",
+    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/integration.py": "73f0a34e1ab20f0063b70b041d7403092fbc7b5692e5c2732adb19a7485bd672",
+    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/local-verification.json": "db4b21d88885b5eaf6b6971c5b0e7a5913958e6b3cdd3f48bcea8f27c3fd58be",
     "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-inputs.json": "89d4755f7cd6fd17b54a127df3bf96802a0f394ca3cba6214536d22571a863a1",
     "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-receipt.json": "27141a509ce1542ddb5733004539a0754d6bcec5f76ba5d8634111fbfa4cca4c",
     "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-results.xml": "56fa1027741b16097f72244f2f144c8f38683469dc0346119ca490d74725295a",
     "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-retained-transitions.json": "f34d972248c55d2025899da3b8c4f3d53b56143bd2e9f0c2a985612a2b0bb4bb",
     "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-run.log": "06308fc7bb8034ca58453e04c9aeaef2e525cd9ec38bb13bf9ed5636de9ae657",
     "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-runner-tests.log": "a045aa9a7229e838fff3de09f2f0f27f4b0251d737342b3a6067fd81dac55e7f",
+    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/parallel-reader-controls.log": "668c8adf0459dc1c25d1a385e52a5aee0fc58a430bce5f809dbe20f1847bf9a1",
     "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/peer-generated-check.json": "1c40ee8760bc8151a2f408d7e660ddc774d011e0f6b57e854cbd8fa187da63ef",
     "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/peer-integration-review.json": "eed8c20d5fbaf595ec340a9c06a489cbf956c0433c67e6c41dffa023b54184ab",
     "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/peer-report-review.json": "d72ae7a8a152061d703083bde0340332450f101633eb4d5dd23589249720e09e",

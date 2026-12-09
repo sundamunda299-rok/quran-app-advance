@@ -80,6 +80,7 @@ The focused final run used **Robolectric 4.16.1, Android API 35, native graphics
 | Complete runtime/export card parity | 2,443 base/context/note triplets |
 | Retained Juz 17–20 fixtures | All 1,527 cases passed at both widths |
 | Existing native-runner controls | All 21 passed |
+| Parallel-runner controls after completing their synthetic inputs | All 32 passed |
 
 These independent literals supplement exhaustive structural traversal: the traversal alone cannot establish whether a self-consistent owner is semantically correct. Baseline negative controls reproduced the missing possessive in 21:1 and wrong “मन” owner in 21:102 before the fixes. One newly authored forward expectation initially omitted the conjunction in 21:84 word 15 (`وَذِكْرَىٰ`); the Arabic and application correctly included “और.” Only that expectation was corrected, followed by the complete seven-method passing run.
 
@@ -89,9 +90,11 @@ All **257 previous native test methods remain**, with four new methods bringing 
 
 The original 1,527-case fixture and the accepted Para 20/19 overlays remain byte-identical. `native-retained-transitions.json` binds eight exact successor expectations to the reviewed source hashes. It preserves each case's ayah, tapped Arabic word, assertion categories and reverse/visible-note assertion counts. No historical case is removed or skipped.
 
-The new publication guard checks all 3,134 accepted baseline files. Only the explicitly recorded Para 17 source/generated assets, review metadata, native tests/recorded inputs and CI routing may differ. Every added review artifact is sealed. The builder's non-metadata syntax tree, unrelated source data, canonical Arabic, and earlier review files must remain unchanged.
+The new publication guard checks all 3,134 accepted baseline files. Only the explicitly recorded Para 17 source/generated assets, review metadata, native tests/recorded inputs, the five required synthetic fixture inputs and CI routing may differ. Every added review artifact is sealed. The builder's non-metadata syntax tree, unrelated source data, canonical Arabic, and earlier review evidence must remain unchanged.
 
 Earlier publication guards and their two test suites execute **unchanged** on a separate authenticated checkout of the exact accepted commit and tree. The wrapper verifies that snapshot before and after execution, forwards all existing historical replay parameters, and rechecks the live review afterward. The full historical matrix and current native suite remain enabled. Two issues found during independent integration review—the established alignment-link count and safe loading of generated SQLite—were corrected before sealing.
+
+The first PR CI run exposed an additional fixture setup omission before Android tests could start: the parallel-runner controls construct a small synthetic repository, which lacked the five newly recorded Para 17 inputs. Exactly five filenames were added to its existing dummy-file list. All 32 parallel controls and 21 runner controls then passed locally, and five negative probes confirmed that deleting any required input still fails. The publication guard removes only those five added list entries from a temporary syntax tree and requires the entire remaining test file to equal the original; no assertions, scenarios or runner logic may change. The original test file remains unchanged in the accepted historical checkout.
 
 ## Reproduce the checks
 
@@ -120,6 +123,8 @@ For unchanged predecessor replay, prepare a separate clean checkout of `363add2e
 - `baseline-negative-controls.log`, `native-runner-tests.log`: original-defect reproduction and runner controls.
 - `native-retained-transitions.json`: eight exact reviewed successors to retained assertions.
 - `peer-integration-review.json`: independent integration/workflow code review.
+- `ci-fixture-repair.json`, `parallel-reader-controls.log`, `ci-followup-peer-review.json`: the reproduced CI fixture omission, passing controls and independent review of its narrow fix.
+- `local-verification.json`, `validation-tests.log`: observed local validation and accepted-baseline replay results.
 - `publication.json`, `integration.py`, `test_review.py`: sealed publication boundary and semantic/mutation controls.
 
 Primary reference URLs consulted for interpretive questions are recorded in the per-surah review ledgers. Final PR/merge status and full CI results belong to the repository's actual pull request and check records, rather than a pre-publication claim in this report.

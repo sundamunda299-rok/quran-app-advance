@@ -17,7 +17,17 @@
     "unchangedVerificationSuiteTests": 43
   },
   "notes": [
-    "These local checks passed before commit; repository-wide CI is a separate publication requirement.",
-    "Subsequent changes were limited to evidence-log whitespace normalization and this exact result record. Production inputs, native tests and the independently reviewed normalized integration logic stayed unchanged."
-  ]
+    "Local content/native and accepted-baseline checks passed before the first commit; repository-wide CI is a separate publication requirement.",
+    "The CI follow-up changes only the synthetic fixture list and its exact publication guard/evidence. The 587 inputs to the successful focused native run remain unchanged."
+  ],
+  "parallelRunnerControlTests": 32,
+  "ciFixtureFollowup": {
+    "firstRun": 48253529832,
+    "job": 148129539590,
+    "initialParallelControlErrors": 26,
+    "cause": "The synthetic repository omitted five mandatory inputs recorded by the new native checks.",
+    "fix": "Add only the five dummy input paths; preserve every assertion and mandatory input check.",
+    "missingInputNegativeProbes": 5,
+    "evidence": "ci-fixture-repair.json"
+  }
 }

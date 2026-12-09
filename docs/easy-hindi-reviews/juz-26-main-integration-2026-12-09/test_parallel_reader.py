@@ -55,6 +55,9 @@ class ParallelReaderChecks(unittest.TestCase):
                          'app/src/main/assets/fatiha-hindi.json', 'app/src/main/assets/fonts/AmiriQuran.ttf',
                          'app/src/main/assets/quran.sqlite', 'app/src/main/assets/content-manifest.json',
                          'app/src/main/assets/easy-hindi/046.json',
+                         'data/easy-hindi/021.json', 'data/easy-hindi/022.json',
+                         'source-vault/easy-hindi/surah-021.json', 'source-vault/easy-hindi/surah-022.json',
+                         'docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-retained-transitions.json',
                          'docs/easy-hindi-reviews/fixture-cases.json']:
             self.put(self.repo / relative, '{}')
         self.put(self.work / 'libs/runtime.jar', b'pinned library fixture')

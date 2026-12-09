@@ -29,15 +29,16 @@ PREVIOUS = 'docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
+PARALLEL_TEST = 'docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py'
 WORKFLOW = '.github/workflows/verify-offline-content.yml'
 MANIFEST = 'data/easy-hindi/manifest.json'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
-CONTRACT_SHA256 = 'de383382e1ad76bfe9ba5a89b846701a5e374bd2c90657fdd1d9aee035e4a366'
+CONTRACT_SHA256 = 'dee6a3f6e1e84b7f3139961df34307dc341e30a5390b6bc941469af60b1c3d7d'
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in (21, 22)}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi') for s in (21, 22)}
-REQUIRED = SOURCES | GENERATED | {BUILDER, NATIVE, WORKFLOW, MANIFEST, 'app/src/main/assets/easy-hindi/manifest.json',
+REQUIRED = SOURCES | GENERATED | {BUILDER, NATIVE, PARALLEL_TEST, WORKFLOW, MANIFEST, 'app/src/main/assets/easy-hindi/manifest.json',
                                 'docs/easy-hindi-reviews/native-reader/run_all.py'}
 ALLOWED = REQUIRED | {'tools/test_easy_hindi_validation.py'}
 
@@ -247,6 +248,29 @@ def verify_targets(rows):
     return len(cases)
 
 
+def verify_parallel_fixture(root=ROOT):
+    """Only five new mandatory inputs may be added to the synthetic fixture."""
+    before = ast.parse(original(PARALLEL_TEST))
+    after = ast.parse(safe_bytes(root, PARALLEL_TEST))
+    additions = SOURCES | {f'data/easy-hindi/{s:03}.json' for s in (21, 22)} | {
+        DIRECTORY + '/native-retained-transitions.json'}
+    test_class = next(node for node in after.body if isinstance(node, ast.ClassDef)
+                      and node.name == 'ParallelReaderChecks')
+    setup = next(node for node in test_class.body if isinstance(node, ast.FunctionDef) and node.name == 'setUp')
+    changed_lists = 0
+    for node in ast.walk(setup):
+        if not isinstance(node, ast.List):
+            continue
+        found = [item for item in node.elts if isinstance(item, ast.Constant) and item.value in additions]
+        if found:
+            require(len(found) == 5 and {item.value for item in found} == additions,
+                    'Synthetic fixture must add exactly the five actual Para 17 inputs')
+            node.elts = [item for item in node.elts if item not in found]
+            changed_lists += 1
+    require(changed_lists == 1 and ast.dump(before) == ast.dump(after),
+            'Parallel runner assertions or setup changed beyond the five required input fixtures')
+
+
 def verify(root=ROOT):
     receipt = load_contract(root)
     helper, count = verify_files(receipt, root)
@@ -256,6 +280,7 @@ def verify(root=ROOT):
     require(set(old) <= set(new), 'An accepted native method was removed')
     allowed = {'juzSeventeenToTwentyIndependentMeaningsAndHindiHolds'}
     require(all(new[name] == body for name, body in old.items() if name not in allowed), 'Unrelated native test body changed')
+    verify_parallel_fixture(root)
     changed, paragraphs = verify_readings_and_changes(root)
     rows = {row['ref']: row for s in (21, 22) for row in read_json(safe_bytes(root, f'data/easy-hindi/{s:03}.json'))}
     literals = verify_targets(rows)

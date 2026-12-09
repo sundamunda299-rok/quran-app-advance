@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "cause": "The synthetic test repository omitted five newly mandatory runtime-card/retained-overlay dependencies. Initial input hashing aborted before results.json creation; the test harness then reported secondary missing-results errors.",
+  "path": "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py",
+  "beforeSha256": "94eece8e7c2ddac7cc11126f03c26713a49679b17a04bd6a8658be59937768a1",
+  "afterSha256": "30799ac41e2d39e9078bb0b79c05bb1d89ce767848bac7bcfdb01ac8bab87946",
+  "change": "Fixture setup only: exactly five paths added to the existing dummy input list.",
+  "assertionsOutsideSetupUnchanged": true,
+  "parallelRunnerTests": 32,
+  "legacyRunnerTests": 21,
+  "baselineParallelErrors": 26,
+  "requiredInputNegativeControls": [
+    {
+      "path": "data/easy-hindi/021.json",
+      "recordedWhenPresent": true,
+      "missingInputRejected": true
+    },
+    {
+      "path": "data/easy-hindi/022.json",
+      "recordedWhenPresent": true,
+      "missingInputRejected": true
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-021.json",
+      "recordedWhenPresent": true,
+      "missingInputRejected": true
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-022.json",
+      "recordedWhenPresent": true,
+      "missingInputRejected": true
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-retained-transitions.json",
+      "recordedWhenPresent": true,
+      "missingInputRejected": true
+    }
+  ]
+}
