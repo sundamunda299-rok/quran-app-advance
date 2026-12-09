@@ -5,7 +5,7 @@ The two parent Git trees remain the authority for every inherited byte. This
 integration never changes an old publication seal to make it accept a new tree.
 Only six shared integration files have new, separately sealed successors. The
 unchanged historical gates run in their exact parent checkouts; the current
-Para 25, 26 and 27 semantic cases run against the live combined data.
+Para 25, 26, 27 and 29 semantic cases run against the live combined data.
 """
 from __future__ import annotations
 
@@ -25,20 +25,21 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-MAIN = '23dc4622397386c1f2b3b559bd116190f7648ad6'
-MAIN_TREE = 'ea05a41690cf500a7b866c89b3c25eba6eb60b8c'
+MAIN = 'd11874a4b6bab6253733fcbd065a08bb7f6c1a7a'
+MAIN_TREE = 'b56a42dca93a3f3ac60b7ba1e9b666061503c608'
 REVIEWED = 'c25ac9e70ad5109fa8dfca226e4559770ed9f370'
 REVIEWED_TREE = '21bb2ebd5d493b3c0de1d45849186a2af26ef2c6'
 COMMON = '78d1f837bf302a1491d2b22427d06a97987ff960'
 COMMON_TREE = 'a3dc9ef6eb18cdee903fbfb5e034f5054d83d911'
-EDITION = '1.3.72'
-CONTRACT_SHA256 = '9b1a1103a4f22e4fe84ba1d34fd3175341a8c5f464b058039e5492fdba6ca803'
+EDITION = '1.3.73'
+CONTRACT_SHA256 = '39f6f77f9c1dd047688a7ba3c52fae2889f42b10b2895ca9b7f631517969698f'
 CONTRACT = DIRECTORY + '/integration-contract.json'
 SELF = DIRECTORY + '/verify_integration.py'
 PARA26 = 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09'
 PARA25 = 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09'
 PARA27_SECOND = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08'
 PARA27_FRESH = 'docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09'
+PARA29 = 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08'
 BUILDER = 'tools/build_easy_hindi.py'
 WORKFLOW = '.github/workflows/verify-offline-content.yml'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
@@ -80,10 +81,13 @@ SNAPSHOTS = {
     'accepted-para27-before-para26': (COMMON, COMMON_TREE, True),
     'accepted-para25-fresh-baseline': ('ae01510318a6ddf82c4bb7d3606fd6d9842864d8',
                                      '1908ce14b7bf2987a21ec963edc336b5b7f86433', True),
+    'accepted-para25-fresh-publication': ('23dc4622397386c1f2b3b559bd116190f7648ad6',
+                                        'ea05a41690cf500a7b866c89b3c25eba6eb60b8c', True),
 }
 PARENT_SNAPSHOTS = {
     'main': ('accepted-para27', 'accepted-para29', 'accepted-para27-second-baseline',
-             'accepted-para27-fresh-baseline', 'accepted-para25-fresh-baseline'),
+             'accepted-para27-fresh-baseline', 'accepted-para25-fresh-baseline',
+             'accepted-para25-fresh-publication'),
     'para26': ('accepted-para27', 'accepted-para29', 'accepted-para27-second-baseline',
                'accepted-para27-before-para26'),
 }
@@ -280,7 +284,7 @@ def metadata_updates():
             'reviewStatus': '; '.join(statuses[:-1] + [STATUS_ADDITION, statuses[-1]]),
             'latestAudit': reviewed['latestAudit'],
             'paraTwentySixDeepReview20261209': reviewed['paraTwentySixDeepReview20261209'],
-            'priorJuzTwentyFiveFreshRereadAudit': before['latestAudit']}
+            'priorJuzTwentyNineFreshRereadAudit': before['latestAudit']}
 
 
 def expected_manifest(root=ROOT):
@@ -342,10 +346,10 @@ def verify_native_inventory(raw, root=ROOT):
     before, accepted, reviewed = (helper.native_methods(original(commit, NATIVE))[0]
                                  for commit in (COMMON, MAIN, REVIEWED))
     actual, _ = helper.native_methods(raw)
-    require((len(before), len(accepted), len(reviewed)) == (217, 223, 221),
+    require((len(before), len(accepted), len(reviewed)) == (217, 224, 221),
             'The authenticated parent native inventories differ')
     expected = merged_methods(before, accepted, reviewed)
-    require(len(expected) == 227 and actual == expected,
+    require(len(expected) == 228 and actual == expected,
             'Native test methods differ from the complete reviewed parent union')
     return len(actual)
 
@@ -402,7 +406,12 @@ def verify_live_invariants(root=ROOT):
     require(len(publication.verify_source_scope(root)) == 100 and publication.verify_prior_fixtures(root) == 85,
             'Exact Para 26 source/fixture migrations changed')
     para25 = live_para25(root)
-    return {'nativeMethods': native, 'pythonTests': python, 'para26': para26, 'para25And27': para25}
+    para29_gate = module('para26_integration_live_para29', Path(root) / PARA29 / 'verify_review.py')
+    para29_layers = para29_gate.read_layers()
+    para29, para29_cards = para29_gate.verify_layers(para29_layers, para29_gate.canonical_words(Path(root)))
+    para29['independentCases'] = para29_gate.verify_oracles(para29_layers, para29_cards, Path(root) / PARA29)
+    return {'nativeMethods': native, 'pythonTests': python, 'para26': para26,
+            'para25And27': para25, 'para29': para29}
 
 
 def extract_offline_script(raw):

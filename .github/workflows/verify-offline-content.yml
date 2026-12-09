@@ -310,6 +310,15 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para25-fresh-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare the accepted Para 25 reread publication
+        run: |
+          set -euo pipefail
+          accepted=23dc4622397386c1f2b3b559bd116190f7648ad6
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = ea05a41690cf500a7b866c89b3c25eba6eb60b8c
+          snapshot="$RUNNER_TEMP/accepted-para25-fresh-publication"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Prepare the accepted Para 27 publication for Para 26 integration
         run: |
           set -euo pipefail
@@ -325,23 +334,23 @@ jobs:
       - name: Prepare accepted main before Para 26
         run: |
           set -euo pipefail
-          accepted=23dc4622397386c1f2b3b559bd116190f7648ad6
-          git fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 c25ac9e70ad5109fa8dfca226e4559770ed9f370
-          test "$(git rev-parse "$accepted^{tree}")" = ea05a41690cf500a7b866c89b3c25eba6eb60b8c
+          accepted=d11874a4b6bab6253733fcbd065a08bb7f6c1a7a
+          git fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          test "$(git rev-parse "$accepted^{tree}")" = b56a42dca93a3f3ac60b7ba1e9b666061503c608
           snapshot="$RUNNER_TEMP/accepted-main-before-para26"
           git clone --no-checkout --shared . "$snapshot"
-          git -C "$snapshot" fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          git -C "$snapshot" fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a c25ac9e70ad5109fa8dfca226e4559770ed9f370
           git -C "$snapshot" checkout --detach "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Prepare reviewed Para 26 before main integration
         run: |
           set -euo pipefail
           accepted=c25ac9e70ad5109fa8dfca226e4559770ed9f370
-          git fetch --no-tags --depth=1 origin "$accepted"
+          git fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a c25ac9e70ad5109fa8dfca226e4559770ed9f370
           test "$(git rev-parse "$accepted^{tree}")" = 21bb2ebd5d493b3c0de1d45849186a2af26ef2c6
           snapshot="$RUNNER_TEMP/reviewed-para26-before-main"
           git clone --no-checkout --shared . "$snapshot"
-          git -C "$snapshot" fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          git -C "$snapshot" fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a c25ac9e70ad5109fa8dfca226e4559770ed9f370
           git -C "$snapshot" checkout --detach "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Rebuild and verify all evidence with networking disabled
@@ -381,9 +390,8 @@ jobs:
             python3 -B docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/test_publication.py
             python3 -B docs/easy-hindi-reviews/juz-27-deep-review-2026-12-08/prior_review.py
           )
-          # The unchanged Para 29 preservation controls describe its exact accepted
-          # publication. Replay them on that authenticated tree; live semantic
-          # controls above and the integration guard below check current content.
+          # Replay the Para 29 preservation controls on their authenticated tree.
+          # The live semantic controls above and the rebuild below check the current data.
           (
             cd "$RUNNER_TEMP/accepted-para29"
             git diff --exit-code 2b1a19b373ae9ee49368608422a9e580db32d74c --

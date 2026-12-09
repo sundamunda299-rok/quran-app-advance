@@ -43,7 +43,7 @@ class IntegrationControls(unittest.TestCase):
             self.validation.para26_literal_predecessor(self.literal, migrations_raw=self.migrations + b' ')
 
     def test_real_sealed_contract_and_predecessor_pass(self):
-        self.assertEqual(gate.load_contract()['edition'], '1.3.72')
+        self.assertEqual(gate.load_contract()['edition'], '1.3.73')
         self.assertEqual(gate.safe_bytes(gate.ROOT, gate.PREDECESSOR), gate.original(gate.MAIN, gate.LITERAL))
 
     def test_forged_parent_and_contract_cannot_bless_other_content(self):
@@ -71,6 +71,16 @@ class IntegrationControls(unittest.TestCase):
 
     def test_para27_fresh_correction_cannot_be_reverted(self):
         path = 'source-vault/easy-hindi/surah-054.json'
+        with self.assertRaisesRegex(ValueError, 'reviewed parent'):
+            gate.check_parent_file(path, gate.original(gate.REVIEWED, path), self.expected)
+
+    def test_newly_accepted_para29_source_cannot_be_reverted(self):
+        path = 'source-vault/easy-hindi/surah-067.json'
+        with self.assertRaisesRegex(ValueError, 'reviewed parent'):
+            gate.check_parent_file(path, gate.original(gate.REVIEWED, path), self.expected)
+
+    def test_newly_accepted_continuation_renderer_cannot_be_reverted(self):
+        path = 'app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java'
         with self.assertRaisesRegex(ValueError, 'reviewed parent'):
             gate.check_parent_file(path, gate.original(gate.REVIEWED, path), self.expected)
 
@@ -105,7 +115,7 @@ class IntegrationControls(unittest.TestCase):
             gate.check_parent_file(gate.LITERAL, gate.original(gate.MAIN, gate.LITERAL), self.expected)
 
     def test_complete_native_union_passes(self):
-        self.assertEqual(gate.verify_native_inventory(self.native), 227)
+        self.assertEqual(gate.verify_native_inventory(self.native), 228)
 
     def test_old_main_native_inventory_cannot_drop_para26_methods(self):
         with self.assertRaisesRegex(ValueError, 'complete reviewed parent union'):
@@ -141,13 +151,19 @@ class IntegrationControls(unittest.TestCase):
 
     def test_manifest_cannot_relabel_the_old_review_edition(self):
         changed = gate.read_json(self.manifest)
-        changed['paraTwentySixDeepReview20261209']['edition'] = '1.3.72'
+        changed['paraTwentySixDeepReview20261209']['edition'] = '1.3.73'
         with self.assertRaisesRegex(ValueError, 'accepted review history'):
             gate.verify_manifest(json.dumps(changed).encode())
 
     def test_manifest_cannot_change_an_unaffected_surah_digest(self):
         changed = gate.read_json(self.manifest)
         changed['surahs'][0]['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'accepted review history'):
+            gate.verify_manifest(json.dumps(changed).encode())
+
+    def test_manifest_preserves_the_newly_accepted_para29_audit(self):
+        changed = gate.read_json(self.manifest)
+        del changed['priorJuzTwentyNineFreshRereadAudit']
         with self.assertRaisesRegex(ValueError, 'accepted review history'):
             gate.verify_manifest(json.dumps(changed).encode())
 
