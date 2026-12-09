@@ -1,0 +1,67 @@
+{
+  "reviewer": "root integrating agent",
+  "date": "2026-12-09",
+  "baseline": "363add2e85716f52d06115f24e80ca88079acf4e",
+  "scope": {
+    "firstRef": "21:1",
+    "lastRef": "22:78",
+    "ayahs": 190,
+    "bodyArabicWords": 2443,
+    "openingWords": 8
+  },
+  "secondReading": {
+    "arabicSequence": "All 190 ayahs, every body word",
+    "mainHindi": "All 190 complete paragraphs and all displayed clause/owner fragments",
+    "batches": [
+      "21:1–28",
+      "21:29–56",
+      "21:57–84",
+      "21:85–112",
+      "22:1–20",
+      "22:21–40",
+      "22:41–60",
+      "22:61–78"
+    ],
+    "changedRows": "All 45 source rows reread with their cards, notes and primary/shared owners",
+    "unchangedGenericCardNotes": "Primary per-surah reviewers read all; root does not claim a second independent reading of every unchanged generic note."
+  },
+  "independentCrossReview": {
+    "surah21ChangedRows": 23,
+    "surah22ChangedRows": 22,
+    "generatedSourceRuntimeExportRows": 45,
+    "status": "passed"
+  },
+  "rootLiteralSelections": 25,
+  "decisions": [
+    "Keep the joined Hindi word मनचाही while splitting मन and चाही at their actual Arabic owners.",
+    "Use shared ownership only for expressed grammatical referents; retain a single precise reverse owner.",
+    "Render 22:11 as the complete turning-back idiom, retain all three distinct Arabic word cards, and protect exact three-member reverse selection.",
+    "Keep established defensible readings rather than introduce unsupported interpretive changes.",
+    "Synchronize 29 runtime/export context differences in the scoped source rather than alter the global build algorithm.",
+    "Preserve the accepted predecessor publication byte for byte and replay its unchanged gates on its exact checkout."
+  ],
+  "nativeEvidence": {
+    "receipt": "native-receipt.json",
+    "inputComparison": "native-inputs.json",
+    "log": "native-run.log",
+    "junit": "native-results.xml",
+    "junitTransformation": "Removed only host JVM properties; testcase results and captured output retained.",
+    "originalJunitSha256": "2226bd74238ea48a415dc491431d3f661f1dae7da8d9eafecb880fbd2f5cf705",
+    "focusedMethods": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "limits": [
+    "AI review, not a human scholar certification.",
+    "Robolectric native graphics with production reader classes and MotionEvent, not a physical phone or AVD.",
+    "Focused seven-method local execution is distinct from the full 261-method CI run. CI outcome belongs to the actual PR checks."
+  ],
+  "textLogPreservation": {
+    "normalization": "Removed trailing horizontal whitespace only; all original output lines retained.",
+    "originalSha256": {
+      "native-run.log": "0b1db840a5d406b2cf6907825a3066d242805861154ee378b801a2226d842c76",
+      "baseline-negative-controls.log": "4fbe5f8a9018eb1ca0c03d39eda71102471a8431982f59f23fc5a2fcfe5b3c2d"
+    }
+  }
+}

@@ -1,0 +1,2039 @@
+{
+  "scope": "Juz 17, Surah 22:1–78",
+  "reviewDate": "2026-12-09",
+  "baselineCommit": "363add2e85716f52d06115f24e80ca88079acf4e",
+  "reviewer": "independent_reference_review",
+  "status": "manual-review-completed-authorized-source-fixes-applied-awaiting-parent-integration",
+  "method": "Fresh reading of all 78 expanded ayahs and their source representations, all Arabic/context/base pairs, Hindi word fragments and all shared/group owner metadata. Main language compared to Arabic; selected hard verses externally cross-checked. This is semantic/static review, not device interaction.",
+  "artifactSha256": "bbcdc7ccbce14b10caa3d6377099bdf1d779349ae4ad57d760da5f7295827fec",
+  "totalAyahs": 78,
+  "totalArabicWords": 1274,
+  "totalClauses": 176,
+  "findings": [
+    {
+      "id": "22:5-formed-readability",
+      "ref": "22:5",
+      "type": "readability",
+      "priority": "recommended",
+      "words": [
+        22,
+        24
+      ],
+      "before": "आकार पाई हुई",
+      "proposed": "आकार ले चुकी",
+      "reason": "Natural Hindi for the existing formed/unformed contrast; preserve traditional clot rendering and all stages.",
+      "disposition": "applied-authorized"
+    },
+    {
+      "id": "22:9-order",
+      "ref": "22:9",
+      "type": "readability",
+      "priority": "recommended",
+      "words": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "before": "और क़यामत के दिन जलती आग के अज़ाब का हम उसे स्वाद चखाएँगे।",
+      "proposed": "और क़यामत के दिन हम उसे जलती आग के अज़ाब का स्वाद चखाएँगे।",
+      "reason": "Reorder Hindi fragments; keep each Arabic owner.",
+      "disposition": "applied-authorized"
+    },
+    {
+      "id": "22:11-idiom",
+      "ref": "22:11",
+      "type": "idiom",
+      "priority": "recommended",
+      "words": [
+        16,
+        17,
+        18
+      ],
+      "before": "तो वह मुँह के बल पलट जाता है।",
+      "proposed": "तो वह ईमान से पीछे हट जाता है।",
+      "reason": "The existing note already defines the phrase as retreat from faith. Use a truthful phrase group for 16–18 and preserve separate literal base meanings; do not attribute whole idiom to one word.",
+      "disposition": "applied-authorized"
+    },
+    {
+      "id": "22:26-context-card",
+      "ref": "22:26",
+      "type": "context-card",
+      "priority": "optional",
+      "words": [
+        2,
+        4
+      ],
+      "before": "w2 context हमने जगह बताई",
+      "proposed": "w2 context हमने … बताई; base हमने जगह बताई/ठिकाना दिया may remain as verb sense with explanatory note",
+      "reason": "Tap segments contain हमने and बताई only; जगह is the independent makan noun.",
+      "disposition": "not-applied-optional"
+    },
+    {
+      "id": "22:40-correlative",
+      "ref": "22:40",
+      "type": "ownership",
+      "priority": "recommended",
+      "words": [
+        28,
+        30,
+        31
+      ],
+      "before": "Second उसकी owned by unsuffixed وَلَيَنصُرَنَّ w28",
+      "proposed": "Second उसकी owner w30 مَن, context जो … उसकी; w28 ज़रूर मदद करेगा; first उसकी remains w31 يَنصُرُهُ",
+      "reason": "Unsuffixed help verb has no -hu; correlative person comes from man; preserve distinct God and human referents.",
+      "disposition": "applied-authorized"
+    },
+    {
+      "id": "22:44-conjunction",
+      "ref": "22:44",
+      "type": "ownership",
+      "priority": "recommended",
+      "words": [
+        3,
+        4
+      ],
+      "before": "मूसा को भी all on مُوسَىٰ w4",
+      "proposed": "मूसा को on w4; भी झुठलाया गया on وَكُذِّبَ w3; Musa base मूसा",
+      "reason": "Additive sense is the conjunction in w3 rather than part of the proper name.",
+      "disposition": "applied-authorized"
+    },
+    {
+      "id": "22:53-distance",
+      "ref": "22:53",
+      "type": "readability",
+      "priority": "optional",
+      "words": [
+        16
+      ],
+      "before": "बहुत दूर तक विरोध में पड़े हैं",
+      "proposed": "गहरे विरोध में पड़े हैं",
+      "reason": "Avoid physical-distance phrasing for entrenched opposition; note can retain literal दूर.",
+      "disposition": "applied-authorized"
+    },
+    {
+      "id": "22:54-context-card",
+      "ref": "22:54",
+      "type": "context-card",
+      "priority": "recommended",
+      "words": [
+        16,
+        19,
+        20,
+        21
+      ],
+      "before": "w16 सीधी राह की ओर ले जाता है",
+      "proposed": "w16 ले जाता है; retain guidance base; w19 की ओर, w20 रास्ते, w21 सीधे remain separate",
+      "reason": "Current word card swallows the meaning owned by three later Arabic words, even though Hindi highlight already correctly splits them.",
+      "disposition": "applied-authorized"
+    },
+    {
+      "id": "22:65-negative-origin",
+      "ref": "22:65",
+      "type": "ownership",
+      "priority": "recommended-for-root-review",
+      "words": [
+        15,
+        17,
+        18
+      ],
+      "before": "न गिर पड़े wholly on positive falling verb w18",
+      "proposed": "Split न into a shared fragment with withholding verb w15; keep गिर पड़े solely w18 and explain construction",
+      "reason": "Source note explicitly says negation comes from withholding; isolate it so selecting गिर पड़े does not falsely add a negation to raw verb.",
+      "disposition": "applied-authorized"
+    },
+    {
+      "id": "22:78-hold-fast",
+      "ref": "22:78",
+      "type": "readability",
+      "priority": "optional",
+      "words": [
+        37,
+        38
+      ],
+      "before": "अल्लाह का सहारा मज़बूती से पकड़ो",
+      "proposed": "अल्लाह का सहारा मज़बूती से थामे रहो",
+      "reason": "More natural Hindi for continuing to hold fast; preserve existing theology and owners.",
+      "disposition": "applied-authorized"
+    }
+  ],
+  "retractedFalsePositives": [
+    {
+      "refs": [
+        "22:24",
+        "22:28",
+        "22:34"
+      ],
+      "reason": "Min particles are already realized by sharedWordIds; no missing ownership."
+    }
+  ],
+  "ayahs": [
+    {
+      "ref": "22:1",
+      "reviewed": true,
+      "arabicWords": 9,
+      "clauses": 2,
+      "manualReadNote": "Vocative, fear of the Lord, and earthquake magnitude preserve both clauses; split shay meaning remains joined to its noun.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 10,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:2",
+      "reviewed": true,
+      "arabicWords": 22,
+      "clauses": 3,
+      "manualReadNote": "Both nursing/pregnancy images and sober/intoxicated contrast preserved; dhat haml is an explicit two-word group; repeated milk/nasha tokens select the correct occurrence.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 27,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:3",
+      "reviewed": true,
+      "arabicWords": 12,
+      "clauses": 1,
+      "manualReadNote": "Knowledge negation, dispute subject, and following every rebellious devil preserved; Hindi order rearranges owners correctly.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 13,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:4",
+      "reviewed": true,
+      "arabicWords": 11,
+      "clauses": 1,
+      "manualReadNote": "Decreed outcome is about the preceding devil; conditional follower, misguidance and destination kept; pronoun referents read in surrounding context.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 13,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:5",
+      "reviewed": true,
+      "arabicWords": 69,
+      "clauses": 6,
+      "manualReadNote": "Read all 69 words and six clauses, creation stages, formed/unformed distinction, embryo term, infancy, maturity, old age, and rain sequence; suggest natural formed wording only.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 80,
+      "findingIds": [
+        "22:5-formed-readability"
+      ],
+      "sourcesConsulted": [
+        "https://quran.com/22/5"
+      ],
+      "sourceChangesApplied": [
+        "Replace awkward आकार पाई हुई with आकार ले चुकी; keep stages and formed/unformed distinction."
+      ],
+      "runtimeCardSyncsApplied": [],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:6",
+      "reviewed": true,
+      "arabicWords": 13,
+      "clauses": 1,
+      "manualReadNote": "Truth, reviving the dead, and power over all things remain three distinct predicates; continuation comma prepares 22:7.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 13,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:7",
+      "reviewed": true,
+      "arabicWords": 12,
+      "clauses": 1,
+      "manualReadNote": "Both wa-anna assertions continue 22:6; resurrection from graves and certainty retained; man maps both correlative fragments.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 13,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:8",
+      "reviewed": true,
+      "arabicWords": 13,
+      "clauses": 1,
+      "manualReadNote": "The three grounds absent—knowledge, guidance, illuminating book—are separately negated and independently selectable.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 14,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:9",
+      "reviewed": true,
+      "arabicWords": 15,
+      "clauses": 2,
+      "manualReadNote": "Neck-turn image is annotated as arrogant refusal; punishment sentence has awkward Hindi word order, propose reorder without changing owners.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 22,
+      "findingIds": [
+        "22:9-order"
+      ],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [
+        "Reorder punishment sentence subject/object naturally, preserving owners."
+      ],
+      "runtimeCardSyncsApplied": [],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:10",
+      "reviewed": true,
+      "arabicWords": 9,
+      "clauses": 1,
+      "manualReadNote": "Hands-sent image is explained as deeds; the dual hands and denial of injustice are retained without suggesting literal sending only.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 9,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:11",
+      "reviewed": true,
+      "arabicWords": 25,
+      "clauses": 5,
+      "manualReadNote": "Unsteady faith is well rendered; the face-reversal idiom remains confusing in main text despite an accurate note; propose a truthful idiomatic group.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 30,
+      "findingIds": [
+        "22:11-idiom"
+      ],
+      "sourcesConsulted": [
+        "https://quran.com/22/11"
+      ],
+      "sourceChangesApplied": [
+        "Translate reversal idiom naturally and group Arabic16–18, retaining distinct literal word cards."
+      ],
+      "runtimeCardSyncsApplied": [
+        {
+          "ref": "22:11",
+          "word": 8,
+          "before": "अगर तो",
+          "after": "अगर … तो"
+        },
+        {
+          "ref": "22:11",
+          "word": 9,
+          "before": "उसे मिले",
+          "after": "उसे … मिले"
+        },
+        {
+          "ref": "22:11",
+          "word": 13,
+          "before": "और अगर तो",
+          "after": "और अगर … तो"
+        },
+        {
+          "ref": "22:11",
+          "word": 14,
+          "before": "उस पर आए",
+          "after": "उस पर … आए"
+        }
+      ],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:12",
+      "reviewed": true,
+      "arabicWords": 14,
+      "clauses": 2,
+      "manualReadNote": "Two negated harm/benefit predicates and the distance metaphor are preserved; second ma clause is connected explicitly in its note.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 17,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:13",
+      "reviewed": true,
+      "arabicWords": 10,
+      "clauses": 2,
+      "manualReadNote": "Comparative harm/benefit meaning is defensible; patron/companion remain distinct; do not normalize to an interpretation from a single English translation.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 12,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:14",
+      "reviewed": true,
+      "arabicWords": 17,
+      "clauses": 2,
+      "manualReadNote": "Belief/deeds, entry into gardens, rivers below and divine will all present; relative pronoun owns both jo/unhen.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 19,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:15",
+      "reviewed": true,
+      "arabicWords": 22,
+      "clauses": 2,
+      "manualReadNote": "Retain documented traditional ceiling/breath reading, resolved prophet referent, and rhetorical challenge; do not alter to a competing interpretation.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 26,
+      "findingIds": [],
+      "sourcesConsulted": [
+        "https://quran.com/22/15"
+      ]
+    },
+    {
+      "ref": "22:16",
+      "reviewed": true,
+      "arabicWords": 9,
+      "clauses": 1,
+      "manualReadNote": "Revelation as clear verses and guidance to whom God wills retained; word order is readable.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 9,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:17",
+      "reviewed": true,
+      "arabicWords": 22,
+      "clauses": 2,
+      "manualReadNote": "All listed communities present and distinct; Sabian uncertainty note appropriate; final all-things witness clause retained.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 22,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:18",
+      "reviewed": true,
+      "arabicWords": 37,
+      "clauses": 4,
+      "manualReadNote": "All cosmological nouns and many people retained, followed by separate many deserving punishment; no universal-human prostration inference added.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 41,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:19",
+      "reviewed": true,
+      "arabicWords": 17,
+      "clauses": 3,
+      "manualReadNote": "Two opposing parties, fire garments and poured boiling water mapped separately; current cutting/tailoring expression defensible.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 18,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:20",
+      "reviewed": true,
+      "arabicWords": 6,
+      "clauses": 1,
+      "manualReadNote": "Boiling water antecedent clear; both inside bellies and skins share melting verb correctly; passive base does not imply agent change.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 7,
+      "findingIds": [],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [],
+      "runtimeCardSyncsApplied": [
+        {
+          "ref": "22:20",
+          "word": 1,
+          "before": "वह गल जाएगा भी गल जाएँगी",
+          "after": "गल जाएगा या गल जाएँगी"
+        }
+      ],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:21",
+      "reviewed": true,
+      "arabicWords": 4,
+      "clauses": 1,
+      "manualReadNote": "Iron and heavy maces split accurately; no omitted content.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 4,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:22",
+      "reviewed": true,
+      "arabicWords": 12,
+      "clauses": 2,
+      "manualReadNote": "Repeated exit/return cycle and spoken warning preserved; cause min and from-fire minha remain separate.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 13,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:23",
+      "reviewed": true,
+      "arabicWords": 22,
+      "clauses": 3,
+      "manualReadNote": "Relative believers/deeds, gardens/rivers, gold bracelets/pearls and silk all present; repeated garment meanings are not conflated.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 24,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:24",
+      "reviewed": true,
+      "arabicWords": 9,
+      "clauses": 1,
+      "manualReadNote": "Min has shared ownership on baat, verified in full expanded JSON; initial apparent omission was false and withdrawn. Both guidance clauses remain intact.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 10,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:25",
+      "reviewed": true,
+      "arabicWords": 25,
+      "clauses": 1,
+      "manualReadNote": "Residents/visitors equality, sacred mosque and oppression warning all retained. Ellipsis reflects the Arabic suspended opening; no invented independent predicate inserted.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 29,
+      "findingIds": [],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [],
+      "runtimeCardSyncsApplied": [
+        {
+          "ref": "22:25",
+          "word": 5,
+          "before": "से से",
+          "after": "से"
+        },
+        {
+          "ref": "22:25",
+          "word": 8,
+          "before": "और मस्जिदे-",
+          "after": "और मस्जिदे"
+        }
+      ],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed.",
+      "peerFollowupReread": "Reviewed ellipsis card fragments against their separate Hindi spans; teacher note25:1 now matches documented Arabic elision."
+    },
+    {
+      "ref": "22:26",
+      "reviewed": true,
+      "arabicWords": 16,
+      "clauses": 2,
+      "manualReadNote": "House-location instruction, prohibition of association, purification and four worship groups present. Shared doing/for spans include all intended groups; verb card may be narrowed without changing translation.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 25,
+      "findingIds": [
+        "22:26-context-card"
+      ],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:27",
+      "reviewed": true,
+      "arabicWords": 14,
+      "clauses": 3,
+      "manualReadNote": "Rijalan correctly means on foot, not men; lean camels and distant routes retained; feminine plural arrival referent explained.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 17,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:28",
+      "reviewed": true,
+      "arabicWords": 20,
+      "clauses": 2,
+      "manualReadNote": "Known days, benefits, livestock, divine name, eating and feeding both adjectives retained. Bayan min is shared on maweshi; no missing tap ownership.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 24,
+      "findingIds": [],
+      "sourcesConsulted": [
+        "https://quran.com/22/28"
+      ],
+      "sourceChangesApplied": [],
+      "runtimeCardSyncsApplied": [
+        {
+          "ref": "22:28",
+          "word": 13,
+          "before": "मवेशी की किस्म बताता है",
+          "after": "उस किस्म के"
+        }
+      ],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed.",
+      "peerFollowupReread": "Reviewed ellipsis card fragments against their separate Hindi spans; teacher note25:1 now matches documented Arabic elision."
+    },
+    {
+      "ref": "22:29",
+      "reviewed": true,
+      "arabicWords": 8,
+      "clauses": 1,
+      "manualReadNote": "Tafath note explains grooming, vows and circumambulation preserved; closing quote correctly ends instruction from 22:26.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 9,
+      "findingIds": [],
+      "sourcesConsulted": [
+        "https://quran.com/22/29"
+      ]
+    },
+    {
+      "ref": "22:30",
+      "reviewed": true,
+      "arabicWords": 24,
+      "clauses": 4,
+      "manualReadNote": "Sacred things, livestock exception, idolatry impurity and false speech retained; idols base vs idolatry context clearly distinguished.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 26,
+      "findingIds": [],
+      "sourcesConsulted": [
+        "https://quran.com/22/30"
+      ]
+    },
+    {
+      "ref": "22:31",
+      "reviewed": true,
+      "arabicWords": 21,
+      "clauses": 2,
+      "manualReadNote": "Devotion clause continues 22:30; falling, birds snatching and wind sweeping alternatives remain correctly separate.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 22,
+      "findingIds": [],
+      "sourcesConsulted": [
+        "https://quran.com/22/31"
+      ]
+    },
+    {
+      "ref": "22:32",
+      "reviewed": true,
+      "arabicWords": 9,
+      "clauses": 2,
+      "manualReadNote": "Honouring symbols is connected to heart-piety; pronoun refers to act of honouring and min is explained as source/evidence relationship.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 11,
+      "findingIds": [],
+      "sourcesConsulted": [
+        "https://quran.com/22/32"
+      ]
+    },
+    {
+      "ref": "22:33",
+      "reviewed": true,
+      "arabicWords": 11,
+      "clauses": 2,
+      "manualReadNote": "Term of animal benefit and place of sacrifice at sacred house retained; note avoids claiming sacrifice physically inside Kaaba.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 11,
+      "findingIds": [],
+      "sourcesConsulted": [
+        "https://quran.com/22/33"
+      ]
+    },
+    {
+      "ref": "22:34",
+      "reviewed": true,
+      "arabicWords": 20,
+      "clauses": 3,
+      "manualReadNote": "Community, sacrifice rite, livestock, divine name, one deity, submission, and humble people preserved. Min is shared, not missing.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 24,
+      "findingIds": [],
+      "sourcesConsulted": [
+        "https://quran.com/22/34"
+      ],
+      "sourceChangesApplied": [],
+      "runtimeCardSyncsApplied": [
+        {
+          "ref": "22:34",
+          "word": 11,
+          "before": "मवेशी की किस्म बताता है",
+          "after": "उस किस्म के"
+        }
+      ],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed.",
+      "peerFollowupReread": "Reviewed ellipsis card fragments against their separate Hindi spans; teacher note25:1 now matches documented Arabic elision."
+    },
+    {
+      "ref": "22:35",
+      "reviewed": true,
+      "arabicWords": 15,
+      "clauses": 1,
+      "manualReadNote": "Humble group description continues 22:34; remembrance, trembling, patience, prayer and spending all retained with relative references.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 17,
+      "findingIds": [],
+      "sourcesConsulted": [
+        "https://quran.com/22/35"
+      ],
+      "sourceChangesApplied": [
+        "Share जिनके between relative pronoun1 and possessed-heart word6; keep दिल solely6."
+      ],
+      "runtimeCardSyncsApplied": [],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed.",
+      "peerFollowupReread": "Reviewed ellipsis card fragments against their separate Hindi spans; teacher note25:1 now matches documented Arabic elision."
+    },
+    {
+      "ref": "22:36",
+      "reviewed": true,
+      "arabicWords": 27,
+      "clauses": 3,
+      "manualReadNote": "Camels, standing state, fallen sides, self-consumption and two needy groups preserved; no new restriction/interpretation introduced.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 34,
+      "findingIds": [],
+      "sourcesConsulted": [
+        "https://quran.com/22/36"
+      ]
+    },
+    {
+      "ref": "22:37",
+      "reviewed": true,
+      "arabicWords": 20,
+      "clauses": 3,
+      "manualReadNote": "Neither meat nor blood reaches God; piety does. Cause for magnifying God and good-doer glad tidings mapped correctly.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 22,
+      "findingIds": [],
+      "sourcesConsulted": [
+        "https://quran.com/22/37"
+      ],
+      "sourceChangesApplied": [
+        "Correlative उस belongs to ma17; preposition के लिए belongs to ala16."
+      ],
+      "runtimeCardSyncsApplied": [],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:38",
+      "reviewed": true,
+      "arabicWords": 13,
+      "clauses": 2,
+      "manualReadNote": "Defending believers and rejection of treachery/ingratitude are distinct, all negation/emphasis preserved.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 15,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:39",
+      "reviewed": true,
+      "arabicWords": 10,
+      "clauses": 2,
+      "manualReadNote": "Passive those being fought and suffered oppression correctly precede permission; annotation distinguishes supplied context from bare permission word.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 11,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:40",
+      "reviewed": true,
+      "arabicWords": 35,
+      "clauses": 4,
+      "manualReadNote": "Expulsion, only confession of God, protection of all listed houses of worship and promised aid retained. Found second uski attached to unsuffixed help verb instead of correlative man.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 41,
+      "findingIds": [
+        "22:40-correlative"
+      ],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [
+        "Move second उसकी to man30; retain first उसकी on yansuruhu31 and specify the two referents."
+      ],
+      "runtimeCardSyncsApplied": [
+        {
+          "ref": "22:40",
+          "word": 5,
+          "before": "बिना के",
+          "after": "बिना … के"
+        }
+      ],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:41",
+      "reviewed": true,
+      "arabicWords": 17,
+      "clauses": 2,
+      "manualReadNote": "Authority conditional and four righteous behaviors intact; affairs outcome hand-idiom annotated without asserting Arabic hand noun.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 20,
+      "findingIds": [],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [],
+      "runtimeCardSyncsApplied": [
+        {
+          "ref": "22:41",
+          "word": 3,
+          "before": "हम उन्हें अधिकार दें",
+          "after": "हम उन्हें … अधिकार दें"
+        }
+      ],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed.",
+      "peerFollowupReread": "Reviewed ellipsis card fragments against their separate Hindi spans; teacher note25:1 now matches documented Arabic elision."
+    },
+    {
+      "ref": "22:42",
+      "reviewed": true,
+      "arabicWords": 9,
+      "clauses": 1,
+      "manualReadNote": "Rejection list begins with Noah, Ad, Thamud and continues through 22:44; certainty particle is not misassigned to verb.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 9,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:43",
+      "reviewed": true,
+      "arabicWords": 4,
+      "clauses": 1,
+      "manualReadNote": "Abraham and Lot communities correctly continue list; no invented standalone verb.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 6,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:44",
+      "reviewed": true,
+      "arabicWords": 11,
+      "clauses": 4,
+      "manualReadNote": "Midian ends list, passive rejection of Moses distinct. Hindi bhi currently included in proper name token; propose move to conjunctive wakudhdhiba.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 12,
+      "findingIds": [
+        "22:44-conjunction"
+      ],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [
+        "Move additive भी from proper name Musa4 to conjunction/passive verb3."
+      ],
+      "runtimeCardSyncsApplied": [],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:45",
+      "reviewed": true,
+      "arabicWords": 14,
+      "clauses": 3,
+      "manualReadNote": "Destruction, collapsed roofs, abandoned wells and high palaces preserved; counting min shared with village noun explicitly.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 15,
+      "findingIds": [],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [],
+      "runtimeCardSyncsApplied": [
+        {
+          "ref": "22:45",
+          "word": 2,
+          "before": "गिनती की किस्म बताता है",
+          "after": "बस्तियों की गिनती का संबंध"
+        }
+      ],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:46",
+      "reviewed": true,
+      "arabicWords": 23,
+      "clauses": 2,
+      "manualReadNote": "Travel, understanding hearts, hearing ears and metaphor of blind hearts retained; repeated bi-ha links correct organ in each subclause.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 29,
+      "findingIds": [],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [],
+      "runtimeCardSyncsApplied": [
+        {
+          "ref": "22:46",
+          "word": 5,
+          "before": "जिससे होते होते",
+          "after": "जिससे … होते"
+        }
+      ],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:47",
+      "reviewed": true,
+      "arabicWords": 14,
+      "clauses": 3,
+      "manualReadNote": "Hastening punishment, nonbreaking promise, day/1000-year comparison and human counting preserved; no modern physical claim added.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 16,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:48",
+      "reviewed": true,
+      "arabicWords": 11,
+      "clauses": 3,
+      "manualReadNote": "Respite/destruction/return and counting-min sharing retained; no pronoun conflation with adjacent towns verse.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 12,
+      "findingIds": [],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [],
+      "runtimeCardSyncsApplied": [
+        {
+          "ref": "22:48",
+          "word": 2,
+          "before": "गिनती की किस्म बताता है",
+          "after": "बस्तियों की गिनती का संबंध"
+        }
+      ],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:49",
+      "reviewed": true,
+      "arabicWords": 8,
+      "clauses": 1,
+      "manualReadNote": "Clear warning role and restrictive innama retained; imperative and quote boundaries correct.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 8,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:50",
+      "reviewed": true,
+      "arabicWords": 8,
+      "clauses": 1,
+      "manualReadNote": "Faith/deeds, forgiveness and noble provision all retained; no omissions or shifted ownership found.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 10,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:51",
+      "reviewed": true,
+      "arabicWords": 8,
+      "clauses": 1,
+      "manualReadNote": "Opponents striving to frustrate are rendered as their intention, not ability to overpower God; annotation makes this explicit.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 8,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:52",
+      "reviewed": true,
+      "arabicWords": 27,
+      "clauses": 4,
+      "manualReadNote": "Desire interpretation is explicitly documented; maintain it rather than mix recitation reading. Messenger/prophet negation has valid shared owner; satanic insertion/removal and confirming verses intact.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 34,
+      "findingIds": [],
+      "sourcesConsulted": [
+        "https://quran.com/22/52",
+        "https://corpus.quran.com/translation.jsp?chapter=22&verse=52"
+      ]
+    },
+    {
+      "ref": "22:53",
+      "reviewed": true,
+      "arabicWords": 16,
+      "clauses": 2,
+      "manualReadNote": "Trial and hard/sick hearts preserved; second clause physical-sounding bahut door tak virodh could become gahre virodh without interpretation change.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 22,
+      "findingIds": [
+        "22:53-distance"
+      ],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [
+        "Share first जिनके with heart suffix8; render entrenched opposition as गहरे विरोध."
+      ],
+      "runtimeCardSyncsApplied": [],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:54",
+      "reviewed": true,
+      "arabicWords": 21,
+      "clauses": 2,
+      "manualReadNote": "Knowledge, certainty, faith and humbled hearts preserved. Found lahadi word-card context wrongly includes straight path/preposition assigned to three later words; narrow context.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 26,
+      "findingIds": [
+        "22:54-context-card"
+      ],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [
+        "Narrow lahadi16 context to ले जाता है; retain straight/path/to meanings on21/20/19."
+      ],
+      "runtimeCardSyncsApplied": [],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:55",
+      "reviewed": true,
+      "arabicWords": 16,
+      "clauses": 1,
+      "manualReadNote": "La yazalu is honest two-word continuity group; sterile/unfruitful day base and selected bad-day interpretation annotated.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 16,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:56",
+      "reviewed": true,
+      "arabicWords": 12,
+      "clauses": 3,
+      "manualReadNote": "Sovereignty, judgment and believers gardens preserved; correlative ve owned by relative pronoun.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 14,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:57",
+      "reviewed": true,
+      "arabicWords": 8,
+      "clauses": 1,
+      "manualReadNote": "Denial of signs and humiliating punishment preserved; person/deictic and for-them linkage correctly split.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 9,
+      "findingIds": [],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [
+        "Share ऐसे लोगों with lahum6 so its pronoun is represented as well as its preposition."
+      ],
+      "runtimeCardSyncsApplied": [],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:58",
+      "reviewed": true,
+      "arabicWords": 18,
+      "clauses": 2,
+      "manualReadNote": "Migration, being killed vs dying, good provision and God as best provider all retained.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 19,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:59",
+      "reviewed": true,
+      "arabicWords": 7,
+      "clauses": 2,
+      "manualReadNote": "Assured admission to pleasing place and knowledge/forbearance preserved; halim note explains no haste in punishment.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 8,
+      "findingIds": [],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [],
+      "runtimeCardSyncsApplied": [],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:60",
+      "reviewed": true,
+      "arabicWords": 16,
+      "clauses": 3,
+      "manualReadNote": "Equal retaliation then renewed aggression preserved; bihi correctly shared with proportional jitni rather than assigned to a new person.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 16,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:61",
+      "reviewed": true,
+      "arabicWords": 15,
+      "clauses": 1,
+      "manualReadNote": "Night/day insertion is bidirectional and not swapped; hearing/seeing attributes retained.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 16,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:62",
+      "reviewed": true,
+      "arabicWords": 17,
+      "clauses": 2,
+      "manualReadNote": "Truth vs false invoked things and highest/greatest attributes preserved; dunihi splits its pronoun/preposition with min consistently.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 18,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:63",
+      "reviewed": true,
+      "arabicWords": 15,
+      "clauses": 2,
+      "manualReadNote": "Rain and greening earth sequence retained; latif breadth of subtlety/kindness note appropriate.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 18,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:64",
+      "reviewed": true,
+      "arabicWords": 12,
+      "clauses": 2,
+      "manualReadNote": "Universal ownership and independence/praiseworthiness retained; no invented dependency.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 12,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:65",
+      "reviewed": true,
+      "arabicWords": 27,
+      "clauses": 3,
+      "manualReadNote": "Subjection, ships sailing by command, restrained sky and compassion retained. Negative na is assigned only to positive falling verb though note says it comes from withholding; propose explicit shared negation ownership.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 32,
+      "findingIds": [
+        "22:65-negative-origin"
+      ],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [
+        "Split Hindi न to withholding verb15 and retain positive fall verb18; explain whole prevention construction."
+      ],
+      "runtimeCardSyncsApplied": [],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:66",
+      "reviewed": true,
+      "arabicWords": 10,
+      "clauses": 2,
+      "manualReadNote": "Life, death, life-again order and ingratitude retained; all repeated pronouns stay on respective verbs.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 10,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:67",
+      "reviewed": true,
+      "arabicWords": 17,
+      "clauses": 4,
+      "manualReadNote": "Mansak practice variant valid; community rite, no dispute, invite to Lord and straight guidance all present.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 20,
+      "findingIds": [],
+      "sourcesConsulted": [
+        "https://quran.com/22/67"
+      ]
+    },
+    {
+      "ref": "22:68",
+      "reviewed": true,
+      "arabicWords": 7,
+      "clauses": 1,
+      "manualReadNote": "Conditional argument and divine knowledge retained; open quotation correctly continues through 22:69.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 10,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:69",
+      "reviewed": true,
+      "arabicWords": 9,
+      "clauses": 1,
+      "manualReadNote": "Judgment between interlocutors, matters disputed and resurrection day retained; closes 22:68 quotation.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 10,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:70",
+      "reviewed": true,
+      "arabicWords": 18,
+      "clauses": 3,
+      "manualReadNote": "Comprehensive knowledge, recorded book and ease for God preserved; relative ma owns object-correlative use.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 20,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:71",
+      "reviewed": true,
+      "arabicWords": 18,
+      "clauses": 2,
+      "manualReadNote": "Worship without authority or knowledge, and no helper for wrongdoers retained; two bi-hi phrases resolve same invoked object.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 21,
+      "findingIds": [],
+      "sourcesConsulted": [],
+      "sourceChangesApplied": [],
+      "runtimeCardSyncsApplied": [
+        {
+          "ref": "22:71",
+          "word": 5,
+          "before": "ऐसी चीज़ों की जिनके",
+          "after": "ऐसी चीज़ों की … जिनके"
+        }
+      ],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    },
+    {
+      "ref": "22:72",
+      "reviewed": true,
+      "arabicWords": 29,
+      "clauses": 6,
+      "manualReadNote": "Recitation/rejection faces, near-attack and fire threat preserved; relative recipients correctly also own unse.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 33,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:73",
+      "reviewed": true,
+      "arabicWords": 28,
+      "clauses": 4,
+      "manualReadNote": "Fly creation, inability to retrieve stolen thing and seeker/sought weakness retained; chosen worshipper/object interpretation documented.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 31,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:74",
+      "reviewed": true,
+      "arabicWords": 9,
+      "clauses": 2,
+      "manualReadNote": "Due appraisal of God and strong/mighty attributes retained; qadr lexical notes avoid money-value reading.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 11,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:75",
+      "reviewed": true,
+      "arabicWords": 11,
+      "clauses": 2,
+      "manualReadNote": "Messengers selected among angels and people, hearing/seeing retained; both min phrases independently selectable.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 12,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:76",
+      "reviewed": true,
+      "arabicWords": 10,
+      "clauses": 2,
+      "manualReadNote": "Hands-front idiom explained as before them; affairs return passive preserved.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 10,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:77",
+      "reviewed": true,
+      "arabicWords": 11,
+      "clauses": 1,
+      "manualReadNote": "All four commands and intended success retained; faith-vocative correctly maps relative pronoun and believe verb.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 12,
+      "findingIds": [],
+      "sourcesConsulted": []
+    },
+    {
+      "ref": "22:78",
+      "reviewed": true,
+      "arabicWords": 44,
+      "clauses": 7,
+      "manualReadNote": "Striving, chosen people, no hardship, Abraham way, Muslim name, two witness roles, prayer/alms/holding fast, protector/helper preserved. Holding fast wording can be smoother without new theology.",
+      "checks": [
+        "fullArabicAndHindiMeaning",
+        "clauseContinuity",
+        "allWordBaseAndContextMeanings",
+        "specialTeacherNotes",
+        "allHindiFragmentOwnersIncludingShared",
+        "bidirectionalSemanticTrace"
+      ],
+      "ownerCoverageGaps": [],
+      "invalidOwnerIds": [],
+      "ownerEdges": 52,
+      "findingIds": [
+        "22:78-hold-fast"
+      ],
+      "sourcesConsulted": [
+        "https://quran.com/22/78"
+      ],
+      "sourceChangesApplied": [
+        "Use natural सहारा मज़बूती से थामे रहो for holding fast, preserving owners and meaning."
+      ],
+      "runtimeCardSyncsApplied": [
+        {
+          "ref": "22:78",
+          "word": 4,
+          "before": "जैसी करनी चाहिए",
+          "after": "जैसी … करनी चाहिए"
+        }
+      ],
+      "changedSourceReread": "Reread new paragraph, clause boundaries, edited owner fragments, cards, notes; source coverage and text reconstruction passed."
+    }
+  ],
+  "sourceAfterSha256": "81c650f6e17903c7a9fce47a64910b77767dd1826ce641b75f889db44cee330b",
+  "changesLedger": "/tmp/para17-surah22-changes.json",
+  "additionalAppliedRootFindings": [
+    {
+      "ref": "22:35",
+      "detail": "Shared relative जिनके with possessed-heart suffix6."
+    },
+    {
+      "ref": "22:37",
+      "detail": "Correlative उस owned by ma17, preposition के लिए by ala16."
+    },
+    {
+      "ref": "22:53",
+      "detail": "Shared first जिनके with possessed-heart suffix8."
+    },
+    {
+      "ref": "22:57",
+      "detail": "Shared ऐसे लोगों with lahum6 so its hum suffix has an explicit referent."
+    }
+  ],
+  "cardSynchronizationCount": 16,
+  "changedAyahCount": 22,
+  "peerReviewFollowups": [
+    {
+      "ref": "22:28",
+      "word": 11,
+      "contextMeaning": "उन … जो"
+    },
+    {
+      "ref": "22:34",
+      "word": 9,
+      "contextMeaning": "उन … जो"
+    },
+    {
+      "ref": "22:35",
+      "word": 13,
+      "contextMeaning": "और जो कुछ … उसमें से"
+    },
+    {
+      "ref": "22:41",
+      "word": 2,
+      "contextMeaning": "अगर … तो"
+    },
+    {
+      "ref": "22:25",
+      "word": 1,
+      "teacherNote": "इन्ना बात पर ज़ोर देता है। रोकने वालों के बारे में चेतावनी का नतीजा यहाँ अधूरा छोड़ा गया है। आगे पवित्र जगह में ज़ुल्म चाहने वालों का अज़ाब बताया गया है।"
+    }
+  ],
+  "peerReviewArtifact": "/tmp/para17-surah22-crossreview-by-surah21.json"
+}

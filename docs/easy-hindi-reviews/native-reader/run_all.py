@@ -81,6 +81,13 @@ def input_hashes(repo, work):
         Path('docs/easy-hindi-reviews/native-reader/run_all.py'),
         Path('source-vault/tanzil/quran-uthmani.txt'),
         Path('source-vault/tanzil/quran-data.js'),
+        # Para 17's native card-parity and authenticated retained-oracle checks
+        # read these five files in addition to the packaged runtime assets.
+        Path('data/easy-hindi/021.json'),
+        Path('data/easy-hindi/022.json'),
+        Path('source-vault/easy-hindi/surah-021.json'),
+        Path('source-vault/easy-hindi/surah-022.json'),
+        Path('docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-retained-transitions.json'),
     }
     assets = repo / 'app/src/main/assets'
     paths.update(path.relative_to(repo) for path in (assets / 'easy-hindi').glob('*.json'))

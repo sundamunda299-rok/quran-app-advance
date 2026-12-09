@@ -1,0 +1,97 @@
+{
+  "status": "passed",
+  "scope": "Para17 and retained Juz17–20 independent fixtures/routes",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "runtime": "Temurin21.0.13.1+2; Maven3.9.9 offline pinned cache",
+  "physicalDevice": false,
+  "counts": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "testSeconds": 77.927,
+  "methods": [
+    {
+      "name": "juzSeventeenFreshReverseOwnersAtBothWidthsAndLayouts",
+      "seconds": 10.489,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenReviewedCardsAreVisible",
+      "seconds": 0.342,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas",
+      "seconds": 0.233,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenFreshLiteralTargetsAtBothWidths",
+      "seconds": 0.975,
+      "status": "passed"
+    },
+    {
+      "name": "productionTapsForEveryJuzSeventeenWord",
+      "seconds": 30.509,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+      "seconds": 34.598,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenPublishedCardsMatchRuntime",
+      "seconds": 0.105,
+      "status": "passed"
+    }
+  ],
+  "exactCoverage": true,
+  "recordedInputCount": 587,
+  "inputsUnchanged": true,
+  "widthsPx": [
+    360,
+    510
+  ],
+  "hindiLayouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "sourceAyahs": 190,
+  "bodyWords": 2443,
+  "openingWords": 8,
+  "hindiTargetsPerWidthAndLayout": 5155,
+  "allArabicGestures": 9804,
+  "allHindiGestures": 41240,
+  "literalCases": 33,
+  "literalChecks": 66,
+  "reverseCases": 43,
+  "reverseGestures": 456,
+  "visibleCardCases": 7,
+  "visibleCardArabicTaps": 28,
+  "cardParityCount": 2443,
+  "retainedCases": 1527,
+  "retainedArabicSelectionsPerWidth": 1527,
+  "retainedHindiGesturesPerWidth": 13992,
+  "retainedExplicitHindiGesturesPerWidth": 3212,
+  "runnerControlTests": 21,
+  "finalJavaSha256": "4b8032a163b5c078309c53f585487d8bbb3451ba6a33388edaa070227b02f879",
+  "finalRunnerSha256": "f83e6125c84aadcabf1a16bd6c57a6102c6bd62f49618e76830dae82984d4e29",
+  "transitionSha256": "f34d972248c55d2025899da3b8c4f3d53b56143bd2e9f0c2a985612a2b0bb4bb",
+  "notes": [
+    "This is a seven-method focused native run, not execution of all261 retained test methods.",
+    "The first new forward fixture omitted the conjunction of21:84W15; only that new expected literal was corrected after checking وَذِكْرَىٰ. Production content stayed unchanged.",
+    "The runner input recorder gained five actual dependencies and passed all21unchanged runner controls; the final native execution captured its final hash.",
+    "The authenticated overlay preserves all1527historical cases and all their assertion counts; exactly8reviewed stale expectations transition."
+  ],
+  "artifacts": {
+    "log": "/tmp/para17-engine/final-verified-native.log",
+    "surefire": "/tmp/para17-engine/final-verified-harness/target/surefire-reports/TEST-com.aaris.quran.ReaderHitTest.xml",
+    "inputs": "/tmp/para17-engine/final-verified-inputs.json",
+    "staticAlignment": "/tmp/para17-engine/final-overlay-alignment.json"
+  }
+}
