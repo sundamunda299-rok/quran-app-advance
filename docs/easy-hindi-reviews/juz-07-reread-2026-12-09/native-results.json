@@ -1,0 +1,173 @@
+{
+  "status": "PASS",
+  "scope": "Focused Para7 Android tests across the documented correction iterations; full303-method run remains a required hosted CI gate.",
+  "androidApi": 35,
+  "graphics": "Robolectric native Android graphics",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "uniqueMethodsPassed": 10,
+  "methods": {
+    "juzSevenFreshRereadReverseTargetsAtBothWidthsAndLayouts": {
+      "name": "juzSevenFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 14.583,
+      "run": "initial-new-fixtures"
+    },
+    "juzSevenFreshRereadLiteralTargetsAtBothWidths": {
+      "name": "juzSevenFreshRereadLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 3.333,
+      "run": "final-inline-compatibility"
+    },
+    "juzSevenFreshRereadClausesKeepCompleteSentences": {
+      "name": "juzSevenFreshRereadClausesKeepCompleteSentences",
+      "outcome": "passed",
+      "seconds": 0.47,
+      "run": "initial-new-fixtures"
+    },
+    "juzSevenFreshRereadWordCardsAtBothWidths": {
+      "name": "juzSevenFreshRereadWordCardsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 1.537,
+      "run": "initial-new-fixtures"
+    },
+    "productionTapsForEveryJuzSevenWord": {
+      "name": "productionTapsForEveryJuzSevenWord",
+      "outcome": "passed",
+      "seconds": 60.199,
+      "run": "whole-para-traversal"
+    },
+    "juzSixAndSevenFinalLiteralTargetsAtBothWidths": {
+      "name": "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 10.708,
+      "run": "final-inline-compatibility"
+    },
+    "juzSevenSelectsPreciseHindiPhrases": {
+      "name": "juzSevenSelectsPreciseHindiPhrases",
+      "outcome": "passed",
+      "seconds": 0.493,
+      "run": "final-inline-compatibility"
+    },
+    "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts": {
+      "name": "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 2.001,
+      "run": "final-inline-compatibility"
+    },
+    "juzSixAndSevenFinalWordMeaningsAtBothWidths": {
+      "name": "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 1.889,
+      "run": "final-inline-compatibility"
+    },
+    "juzSevenSeparatesWordEndingsAndClauseConnectors": {
+      "name": "juzSevenSeparatesWordEndingsAndClauseConnectors",
+      "outcome": "passed",
+      "seconds": 0.774,
+      "run": "final-inline-compatibility"
+    }
+  },
+  "runs": [
+    {
+      "phase": "initial-new-fixtures",
+      "log": "tests/local/para7-native-fixtures.log",
+      "tests": [
+        {
+          "name": "juzSevenFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 14.583
+        },
+        {
+          "name": "juzSevenFreshRereadLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.764
+        },
+        {
+          "name": "juzSevenFreshRereadClausesKeepCompleteSentences",
+          "outcome": "passed",
+          "seconds": 0.47
+        },
+        {
+          "name": "juzSevenFreshRereadWordCardsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 1.537
+        }
+      ],
+      "reportSha256": "22d635c6fe7f1beea682f90511f694275651b69a6cdbf409d922ed9e0ee8f82c"
+    },
+    {
+      "phase": "whole-para-traversal",
+      "log": "tests/local/para7-native-traversal.log",
+      "tests": [
+        {
+          "name": "productionTapsForEveryJuzSevenWord",
+          "outcome": "passed",
+          "seconds": 60.199
+        }
+      ],
+      "reportSha256": "eb474fb1306f62ea5462841ec4eb78b7956a37cbdee94698a43e6ce086af48ce"
+    },
+    {
+      "phase": "final-inline-compatibility",
+      "log": "tests/local/para7-native-compatibility-final.log",
+      "tests": [
+        {
+          "name": "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 10.708
+        },
+        {
+          "name": "juzSevenSelectsPreciseHindiPhrases",
+          "outcome": "passed",
+          "seconds": 0.493
+        },
+        {
+          "name": "juzSevenFreshRereadLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 3.333
+        },
+        {
+          "name": "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 2.001
+        },
+        {
+          "name": "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 1.889
+        },
+        {
+          "name": "juzSevenSeparatesWordEndingsAndClauseConnectors",
+          "outcome": "passed",
+          "seconds": 0.774
+        }
+      ],
+      "reportSha256": "c4f16f90c5906d0a3847b3eb624fbe3f10a43d76256964ae4740b16cdc333177"
+    }
+  ],
+  "traversal": {
+    "ayahs": 149,
+    "bodyArabicTargets": 2774,
+    "openingArabicTargets": 4,
+    "hindiTouchTargetsPerWidth": 6054,
+    "arabicStarts": [
+      "clear",
+      "another word selected"
+    ],
+    "hindiLayouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "hindiGestures": [
+      "tap",
+      "longPress"
+    ]
+  },
+  "iterationNote": "After the full traversal passed, two historical 6:32 inline expectations were precisely superseded. No production code, source row, runtime paragraph or ownership map changed. The final compatibility run passed all six methods against the updated inline assertion contract. The initial six-method compatibility failure is retained separately and is not counted as a pass.",
+  "inputsRecorded": "tests/local/native-final-inputs.sha256.json",
+  "inputSnapshotTiming": "After the final compatibility run; no earlier before/after invariance is claimed for the complete harness file. Hosted run_all.py records exact invariance for the full final suite.",
+  "physicalDeviceTestPerformed": false
+}

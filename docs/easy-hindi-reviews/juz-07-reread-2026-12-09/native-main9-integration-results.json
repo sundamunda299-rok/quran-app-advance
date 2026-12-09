@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "acceptedMain": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+  "nativeMethodsInFinalSuite": 307,
+  "focusedMethodsPassed": 10,
+  "allInputHashesUnchanged": true,
+  "inputCount": 497,
+  "androidApi": 35,
+  "widthsPx": [
+    360,
+    510
+  ],
+  "batches": [
+    {
+      "batch": 1,
+      "methods": [
+        {
+          "name": "juzSevenFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 14.994
+        },
+        {
+          "name": "juzSevenFreshRereadLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 3.374
+        },
+        {
+          "name": "juzSevenFreshRereadClausesKeepCompleteSentences",
+          "outcome": "passed",
+          "seconds": 0.402
+        },
+        {
+          "name": "juzSevenFreshRereadWordCardsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 1.806
+        }
+      ],
+      "seconds": 32.543,
+      "log": "tests/main9-native/batch-1.log",
+      "xml": "tests/main9-native/batch-1.xml"
+    },
+    {
+      "batch": 2,
+      "methods": [
+        {
+          "name": "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 11.505
+        },
+        {
+          "name": "juzSevenSelectsPreciseHindiPhrases",
+          "outcome": "passed",
+          "seconds": 0.572
+        },
+        {
+          "name": "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 2.403
+        },
+        {
+          "name": "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 1.897
+        },
+        {
+          "name": "juzSevenSeparatesWordEndingsAndClauseConnectors",
+          "outcome": "passed",
+          "seconds": 1.008
+        }
+      ],
+      "seconds": 21.768,
+      "log": "tests/main9-native/batch-2.log",
+      "xml": "tests/main9-native/batch-2.xml"
+    },
+    {
+      "batch": 3,
+      "methods": [
+        {
+          "name": "productionTapsForEveryJuzSevenWord",
+          "outcome": "passed",
+          "seconds": 65.393
+        }
+      ],
+      "seconds": 69.152,
+      "log": "tests/main9-native/batch-3.log",
+      "xml": "tests/main9-native/batch-3.xml"
+    }
+  ],
+  "scope": "Actual focused integration run after combining accepted Para9 with Para7; complete307-method run remains required in hosted CI."
+}

@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "scope": "Tanzil Juz 7: 5:82–120 and 6:1–110",
+  "baselineCommit": "590a42962349cf02859fca1803766ddddeaaa18c",
+  "files": {
+    "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/literal-cases.json": {
+      "sha256": "9150d358c0d53b0b55b84dd69cda29f6a3657575796a5c768e7ce996ef8eb0ed",
+      "caseCount": 145,
+      "replacements": [
+        {
+          "index": 86,
+          "before": {
+            "ref": "6:31",
+            "word": 15,
+            "pieces": [
+              {
+                "anchor": "इस बात पर कि",
+                "text": "इस बात"
+              },
+              {
+                "anchor": "इस बात पर कि",
+                "text": "कि"
+              }
+            ]
+          },
+          "after": {
+            "ref": "6:31",
+            "word": 15,
+            "pieces": [
+              {
+                "anchor": "इस बात का पछतावा है",
+                "text": "इस बात"
+              },
+              {
+                "anchor": "पछतावा है कि हमने",
+                "text": "कि"
+              }
+            ]
+          },
+          "reason": "The regret sentence is now idiomatic Hindi. The same Arabic relative retains both its antecedent and clause connector, with exact new anchors."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/reverse-cases.json": {
+      "sha256": "d801ed2238d8523403f62e568abda31d279ba25b02cbe6acffae72ec97cf1314",
+      "caseCount": 218,
+      "replacements": [
+        {
+          "index": 123,
+          "before": {
+            "ref": "6:31",
+            "word": 15,
+            "anchor": "इस बात पर कि",
+            "text": "इस बात"
+          },
+          "after": {
+            "ref": "6:31",
+            "word": 15,
+            "anchor": "इस बात का पछतावा है",
+            "text": "इस बात"
+          },
+          "reason": "The same demonstrative/relative target remains selected after the regret sentence is made natural; only its literal anchor changes."
+        },
+        {
+          "index": 124,
+          "before": {
+            "ref": "6:31",
+            "word": 14,
+            "anchor": "इस बात पर कि",
+            "text": "पर"
+          },
+          "after": {
+            "ref": "6:31",
+            "word": 14,
+            "anchor": "इस बात का पछतावा है",
+            "text": "का"
+          },
+          "reason": "Arabic عَلَى still supplies the relation to regret. Natural Hindi now realizes that relation with का instead of the awkward पर; the Arabic identity and reverse gesture remain tested."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/note-cases.json": {
+      "sha256": "d7281d198273554095c910f1242188c8c6acd36013e47af8597134a0b7c519b5",
+      "caseCount": 71,
+      "replacements": [
+        {
+          "index": 20,
+          "before": {
+            "ref": "5:116",
+            "word": 35,
+            "base": "मैं स्वयं",
+            "context": "मेरे भीतर",
+            "noteContains": "ईसा"
+          },
+          "after": {
+            "ref": "5:116",
+            "word": 35,
+            "base": "मैं स्वयं",
+            "context": "मेरे",
+            "noteContains": "ईसा"
+          },
+          "reason": "نَفْسِي supplies the first-person self/possessive, while the preceding separate فِي supplies भीतर. Retain its exact base and the note assertion."
+        },
+        {
+          "index": 21,
+          "before": {
+            "ref": "5:116",
+            "word": 40,
+            "base": "तू स्वयं",
+            "context": "तेरे भीतर",
+            "noteContains": "सीमित ज्ञान"
+          },
+          "after": {
+            "ref": "5:116",
+            "word": 40,
+            "base": "तू स्वयं",
+            "context": "तेरे",
+            "noteContains": "सीमित ज्ञान"
+          },
+          "reason": "نَفْسِكَ supplies the second-person self/possessive, while the preceding separate فِي supplies भीतर. Retain its exact base and the limited-knowledge explanation."
+        },
+        {
+          "index": 27,
+          "before": {
+            "ref": "6:44",
+            "word": 14,
+            "base": "जिस चीज़ पर",
+            "context": "जो मिला, उस पर",
+            "noteContains": "एक ही चीज़"
+          },
+          "after": {
+            "ref": "6:44",
+            "word": 14,
+            "base": "जिस चीज़ पर",
+            "context": "जो … उस पर",
+            "noteContains": "एक ही चीज़"
+          },
+          "reason": "بِمَا supplies the relative and its resumed postpositional phrase. मिला is a separate verb and is removed only from this contextual card."
+        },
+        {
+          "index": 43,
+          "before": {
+            "ref": "6:99",
+            "word": 19,
+            "base": "और … से",
+            "context": "और खजूर से",
+            "noteContains": "दोनों जगह आए «मिन»"
+          },
+          "after": {
+            "ref": "6:99",
+            "word": 19,
+            "base": "और … से",
+            "context": "और … से",
+            "noteContains": "खजूर अगले शब्द"
+          },
+          "reason": "وَمِنَ supplies conjunction and preposition; the date-palm noun belongs to its separate following Arabic word. The replacement note explicitly explains that boundary."
+        },
+        {
+          "index": 44,
+          "before": {
+            "ref": "6:106",
+            "word": 2,
+            "base": "जो",
+            "context": "जो",
+            "noteContains": "उसी संदेश"
+          },
+          "after": {
+            "ref": "6:106",
+            "word": 2,
+            "base": "जो",
+            "context": "जो … उसी",
+            "noteContains": "उसी संदेश"
+          },
+          "reason": "مَا owns both relative and resumptive pronouns; Hindi पर belongs to the command to follow. The previous word-note assertion is retained."
+        },
+        {
+          "index": 55,
+          "before": {
+            "ref": "6:19",
+            "word": 30,
+            "base": "बेशक; बस",
+            "context": "तो",
+            "noteContains": "सीमित करने का भाव"
+          },
+          "after": {
+            "ref": "6:19",
+            "word": 30,
+            "base": "बेशक; बस",
+            "context": "तो … ही",
+            "noteContains": "सीमित करने का भाव"
+          },
+          "reason": "إِنَّمَا restricts the entire statement: both तो and ही realize that emphasis. Keep the base and original restrictive-force note check."
+        }
+      ]
+    }
+  }
+}

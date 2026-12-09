@@ -1,0 +1,76 @@
+{
+  "baselineCommit": "0e6b6c88084d6959e15a15cc624acd9dc6bd3a21",
+  "files": {
+    "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/note-cases.json": "d7281d198273554095c910f1242188c8c6acd36013e47af8597134a0b7c519b5"
+  },
+  "transitions": [
+    {
+      "directory": "juz-06-07-fixes-2026-12-07",
+      "file": "note-cases.json",
+      "index": 43,
+      "identity": {
+        "ref": "6:99",
+        "word": 19
+      },
+      "before": {
+        "ref": "6:99",
+        "word": 19,
+        "base": "और … से",
+        "context": "और खजूर से",
+        "noteContains": "दोनों जगह आए «मिन»"
+      },
+      "after": {
+        "ref": "6:99",
+        "word": 19,
+        "base": "और … से",
+        "context": "और … से",
+        "noteContains": "खजूर अगले शब्द"
+      },
+      "reason": "وَمِنَ must not teach the neighboring date-palm noun as part of its own contextual card; the two prepositions retain their shared से selection."
+    },
+    {
+      "directory": "juz-06-07-fixes-2026-12-07",
+      "file": "note-cases.json",
+      "index": 44,
+      "identity": {
+        "ref": "6:106",
+        "word": 2
+      },
+      "before": {
+        "ref": "6:106",
+        "word": 2,
+        "base": "जो",
+        "context": "जो",
+        "noteContains": "उसी संदेश"
+      },
+      "after": {
+        "ref": "6:106",
+        "word": 2,
+        "base": "जो",
+        "context": "जो … उसी",
+        "noteContains": "उसी संदेश"
+      },
+      "reason": "مَا owns the relative and resumptive pronouns, while Hindi पर belongs to the follow verb; its card now explicitly names both retained pronoun fragments."
+    }
+  ],
+  "inlineTransitions": [
+    {
+      "method": "juzSevenSeparatesWordEndingsAndClauseConnectors",
+      "ref": "6:72",
+      "word": 7,
+      "before": [
+        {
+          "anchor": "जिसके पास",
+          "text": "के पास"
+        }
+      ],
+      "after": [
+        {
+          "anchor": "जिसके पास",
+          "text": "जिसके पास"
+        }
+      ],
+      "reason": "The pronoun in إِلَيْهِ is realized in the same Hindi जिस as ٱلَّذِي; forward selection now includes that shared pronoun while reverse जिस keeps primary word6 and के keeps primary word7."
+    }
+  ]
+}
