@@ -315,14 +315,19 @@
     "https://corpus.quran.com/wordbyword.jsp?chapter=36&verse=9",
     "https://corpus.quran.com/wordbyword.jsp?chapter=36&verse=12"
   ],
-  "integrationBaselineCommit": "7200dccee529bcfaae322b8278fa1da0a2737def",
-  "integrationBaselineTree": "b363fe71b304550cf905cbca053dc980295d014c",
-  "integrationReason": "After the d118 integration passed all 228 native methods and the complete offline/Android CI, main accepted the independent Para 20 reread. The four Para 22 predecessor source files remain byte-identical between 23dc, d118 and 7200. All 85 reviewed source successors and 200 word-card decisions remain unchanged. Preserve every accepted Para20 byte, combine all 229 accepted native methods with the four Para22 additions, and rerun validation on the integrated checkout.",
+  "integrationBaselineCommit": "dd3e027c6f2488f11214347a2594b03641857771",
+  "integrationBaselineTree": "7d9c8d198397c38a11407c8f7c5bcf070a224b6f",
+  "integrationReason": "Main accepted the independent Para 24 publication after the Para 20 integration had passed 23 focused native methods and its offline/Android CI job. The full 233-method job was still running; no complete 233 result is claimed. All twelve Para 22 predecessor source/generated files remain identical across 23dc, d118, 7200 and dd3. The 85 reviewed source successors and 200 card decisions remain unchanged. Preserve every accepted Para 24 byte and all 233 accepted native methods, add only the four already reviewed Para 22 methods, and validate the 237-method integration separately.",
   "priorIntegrationBaselines": [
     {
       "commit": "d11874a4b6bab6253733fcbd065a08bb7f6c1a7a",
       "tree": "b56a42dca93a3f3ac60b7ba1e9b666061503c608",
       "acceptedWork": "Para 29"
+    },
+    {
+      "commit": "7200dccee529bcfaae322b8278fa1da0a2737def",
+      "tree": "b363fe71b304550cf905cbca053dc980295d014c",
+      "acceptedWork": "Para 20"
     }
   ],
   "precedingPublicationCi": {

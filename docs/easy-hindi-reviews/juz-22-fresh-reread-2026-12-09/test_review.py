@@ -3,6 +3,8 @@
 import copy
 import importlib.util
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -105,7 +107,7 @@ class ReviewControls(unittest.TestCase):
             gate.verify_native_counts(self.layers, self.counts, native_raw=stale)
 
     def test_prior_publication_gate_and_ci_replay_routing_are_preserved(self):
-        for directory in (gate.LATEST, gate.PARA20):
+        for directory in (gate.LATEST, gate.PARA20, gate.PARA24, gate.MAIN20):
             for filename in ('verify_integration.py', 'test_integration.py'):
                 path = directory + '/' + filename
                 self.assertEqual(gate.safe_bytes(gate.ROOT, path), gate.original(path))
@@ -115,25 +117,51 @@ class ReviewControls(unittest.TestCase):
         self.assertIn('accepted=' + gate.READING_BASELINE, workflow)
         self.assertIn('cd "$RUNNER_TEMP/accepted-para25-fresh-publication"', workflow)
         self.assertIn('--accepted-snapshot "$RUNNER_TEMP/accepted-para25-fresh-baseline"', workflow)
-        self.assertIn('--para20-snapshot "$RUNNER_TEMP/accepted-para20-fresh-publication"', workflow)
-        self.assertNotIn('python3 ' + gate.PARA20 + '/verify_integration.py', workflow)
-        self.assertNotIn('python3 ' + gate.PARA20 + '/test_integration.py', workflow)
+        self.assertIn('para20=' + gate.PARA20_BASELINE, workflow)
+        self.assertIn('--para20-snapshot "$RUNNER_TEMP/accepted-para20-publication"', workflow)
+        self.assertIn('--main20-snapshot "$RUNNER_TEMP/accepted-para24-main20-publication"', workflow)
+        self.assertIn('--published-snapshot "$RUNNER_TEMP/accepted-para24-publication"', workflow)
+        self.assertIn('--para25-snapshot "$RUNNER_TEMP/accepted-para25-fresh-baseline"', workflow)
+        for directory in (gate.PARA20, gate.PARA24, gate.MAIN20):
+            for script in ('verify_integration.py', 'test_integration.py'):
+                self.assertNotIn('python3 ' + directory + '/' + script, workflow)
         build = '          python3 tools/build_easy_hindi.py\n'
         gate_command = f'          python3 {gate.DIRECTORY}/verify.py\n'
         self.assertIn(gate_command + build, workflow)
-        for directory in ('juz-24-deep-review-2026-12-08', 'juz-28-deep-review-2026-12-08',
+        for directory in ('juz-28-deep-review-2026-12-08',
                           'juz-28-followup-2026-12-08', 'juz-29-line-review-2026-12-08'):
             self.assertIn('python3 docs/easy-hindi-reviews/' + directory + '/verify_review.py', workflow)
 
     def test_para20_replay_rejects_a_different_publication(self):
-        gate.check_para20_snapshot_identity(gate.BASELINE, gate.BASELINE_TREE)
+        gate.check_para20_snapshot_identity(gate.PARA20_BASELINE, gate.PARA20_BASELINE_TREE)
         for commit, tree in (
             ('d11874a4b6bab6253733fcbd065a08bb7f6c1a7a', 'b56a42dca93a3f3ac60b7ba1e9b666061503c608'),
-            (gate.BASELINE, gate.READING_BASELINE_TREE),
+            (gate.PARA20_BASELINE, gate.READING_BASELINE_TREE),
+            (gate.BASELINE, gate.BASELINE_TREE),
         ):
             with self.subTest(commit=commit, tree=tree), self.assertRaisesRegex(
                     ValueError, 'Historical Para 20 replay requires its exact 7200 publication'):
                 gate.check_para20_snapshot_identity(commit, tree)
+
+    def test_main20_replay_rejects_another_publication_or_partial_paths(self):
+        gate.check_main20_snapshot_identity(gate.BASELINE, gate.BASELINE_TREE)
+        for commit, tree in ((gate.PARA20_BASELINE, gate.PARA20_BASELINE_TREE),
+                             (gate.BASELINE, gate.READING_BASELINE_TREE)):
+            with self.subTest(commit=commit, tree=tree), self.assertRaisesRegex(
+                    ValueError, 'Historical Para 24/20 replay requires its exact dd3 publication'):
+                gate.check_main20_snapshot_identity(commit, tree)
+        for arguments, message in (
+            (['--main20-snapshot', '/unused'], 'Para 24/20 replay needs all eight exact publication worktrees'),
+            (['--para24-snapshot', '/unused'], 'Para 24/20 historical paths require --main20-snapshot'),
+            (['--para20-snapshot', '/unused', '--accepted-snapshot', '/unused',
+              '--para25-fresh-snapshot', '/unused', '--para27-fresh-snapshot', '/unused',
+              '--para27-second-snapshot', '/unused'], 'Choose one authenticated publication replay at a time'),
+        ):
+            with self.subTest(arguments=arguments):
+                run = subprocess.run([sys.executable, '-B', str(HERE / 'verify.py'), *arguments],
+                                     capture_output=True, text=True)
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn(message, run.stderr)
 
 
 if __name__ == '__main__':

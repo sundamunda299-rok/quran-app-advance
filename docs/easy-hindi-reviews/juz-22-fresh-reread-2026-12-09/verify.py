@@ -27,15 +27,19 @@ import unicodedata
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '7200dccee529bcfaae322b8278fa1da0a2737def'
-BASELINE_TREE = 'b363fe71b304550cf905cbca053dc980295d014c'
+BASELINE = 'dd3e027c6f2488f11214347a2594b03641857771'
+BASELINE_TREE = '7d9c8d198397c38a11407c8f7c5bcf070a224b6f'
+PARA20_BASELINE = '7200dccee529bcfaae322b8278fa1da0a2737def'
+PARA20_BASELINE_TREE = 'b363fe71b304550cf905cbca053dc980295d014c'
 READING_BASELINE = '23dc4622397386c1f2b3b559bd116190f7648ad6'
 READING_BASELINE_TREE = 'ea05a41690cf500a7b866c89b3c25eba6eb60b8c'
-EDITION = '1.3.74'
+EDITION = '1.3.75'
 STATUS_ADDITION = 'JUZ_22_FRESH_REREAD_WITH_PRECISE_SHARED_CASES_AND_COMPLETE_WORD_CARDS_COMPLETED'
 PREVIOUS = 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08'
 LATEST = 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09'
 PARA20 = 'docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09'
+PARA24 = 'docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09'
+MAIN20 = 'docs/easy-hindi-reviews/juz-24-main20-integration-2026-12-09'
 PRESERVED_HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 BUILDER = 'tools/build_easy_hindi.py'
 WORKFLOW = '.github/workflows/verify-offline-content.yml'
@@ -62,7 +66,7 @@ READING_FILES = {f'review-surah-{surah:03}.md' for surah in SURAHS} | {
     'root-reading.json', 'final-cross-review.md'}
 # Filled only after the independent final reread accepts these exact successors.
 # Verification never learns new expectations from the live source or its ledger.
-REVIEWED_INPUTS_SHA256 = 'a53278195a672d2ed61d3676d5aebbb6d1f198baea165bd7e383d1b0e424e92e'
+REVIEWED_INPUTS_SHA256 = 'bc3450c2392040783641276d6344131c586c39d948bb6117047b774609842779'
 
 
 def require(value, message):
@@ -106,6 +110,11 @@ def original(path):
 @lru_cache(maxsize=None)
 def reading_original(path):
     return git('show', READING_BASELINE + ':' + path)
+
+
+@lru_cache(maxsize=None)
+def para20_original(path):
+    return git('show', PARA20_BASELINE + ':' + path)
 
 
 def safe_bytes(root, relative, mode=None):
@@ -213,8 +222,8 @@ def check_source_transition(before, after, transitions):
 
 
 def verify_changes(receipt, root=ROOT):
-    # Main advanced during the reading. Its independent Para 29 changes are
-    # protected by BASELINE; the actual Para 22 reading still began at 23dc.
+    # Main advanced during the review. Its accepted Para 20, 24 and 29 changes
+    # are protected by BASELINE; the actual Para 22 reading began at 23dc.
     require(all(original(path) == reading_original(path) for path in SOURCE_PATHS | GENERATED_PATHS),
             'Para 22 predecessor content changed between reading and integration baselines')
     require(set(receipt['sourceFiles']) == SOURCE_PATHS, 'Four exact source files are required')
@@ -261,7 +270,7 @@ def metadata_updates(root=ROOT):
     require(status[-1] == 'HUMAN_SCHOLAR_REVIEW_NOT_PERFORMED', 'Accepted provenance marker changed')
     return {'version': EDITION,
             'reviewStatus': '; '.join(status[:-1] + [STATUS_ADDITION, status[-1]]),
-            'priorJuzTwentyFreshRereadAudit': before['latestAudit'],
+            'priorJuzTwentyFourMainTwentyIntegrationAudit': before['latestAudit'],
             'latestAudit': read_json(safe_bytes(root, DIRECTORY + '/latest-audit.json'))}
 
 
@@ -566,7 +575,7 @@ def verify_native(helper, receipt, layers, counts, root=ROOT):
     raw = safe_bytes(root, NATIVE)
     current, _ = helper.native_methods(raw)
     native = receipt['native']
-    require(len(old) == native['acceptedTestCount'] == 229
+    require(len(old) == native['acceptedTestCount'] == 233
             and set(current) == set(old) | set(native['addedMethods']),
             'Inherited or added native test inventory differs')
     changed = {name for name in old if current[name] != old[name]}
@@ -590,13 +599,13 @@ def expected_workflow():
     text = text.replace(anchor, anchor + f"      - '{DIRECTORY}/**'\n")
     anchor = '      - name: Rebuild and verify all evidence with networking disabled\n'
     require(text.count(anchor) == 1, 'Accepted offline verification step changed')
-    preparation = f'''      - name: Prepare accepted Para 20 reread publication
+    preparation = f'''      - name: Prepare accepted Para 24 and Para 20 integration publication
         run: |
           set -euo pipefail
           accepted={BASELINE}
           git fetch --no-tags --depth=1 origin "$accepted"
           test "$(git rev-parse "$accepted^{{tree}}")" = {BASELINE_TREE}
-          snapshot="$RUNNER_TEMP/accepted-para20-fresh-publication"
+          snapshot="$RUNNER_TEMP/accepted-para24-main20-publication"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
 '''
@@ -604,23 +613,41 @@ def expected_workflow():
     require(text.count('            cd "$RUNNER_TEMP/accepted-para25-fresh-publication"\n') == 1
             and text.count(f'          accepted={READING_BASELINE}\n') == 1,
             'The accepted Para 25 publication must still replay on 23dc')
+    require(text.count(f'          para20={PARA20_BASELINE}\n') == 1
+            and text.count(f'          test "$(git rev-parse "$para20^{{tree}}")" = {PARA20_BASELINE_TREE}\n') == 1,
+            'The accepted Para 20 publication must still replay on 7200')
     build = '          python3 tools/build_easy_hindi.py\n'
     require(text.count(build) == 1, 'Accepted initial Hindi build command changed')
     text = text.replace(build, f'          python3 {DIRECTORY}/verify.py\n' + build
                         + f'          python3 {DIRECTORY}/verify.py\n'
                         + f'          python3 {DIRECTORY}/test_review.py\n', 1)
-    prior = (f'          python3 {PARA20}/verify_integration.py\n'
-             f'          python3 {PARA20}/test_integration.py\n')
-    require(text.count(prior) == 1, 'Accepted Para 20 publication commands changed')
+    tail = ('--para24-snapshot "$RUNNER_TEMP/accepted-para24-integrated-publication" '
+            '--para20-snapshot "$RUNNER_TEMP/accepted-para20-publication" '
+            '--published-snapshot "$RUNNER_TEMP/accepted-para24-publication" '
+            '--accepted-snapshot "$RUNNER_TEMP/accepted-para25-fresh-publication" '
+            '--para25-snapshot "$RUNNER_TEMP/accepted-para25-fresh-baseline" '
+            '--para27-fresh-snapshot "$RUNNER_TEMP/accepted-para27-fresh-baseline" '
+            '--para27-second-snapshot "$RUNNER_TEMP/accepted-para27-second-baseline"\n')
+    prior = (f'          python3 {MAIN20}/verify_integration.py\n'
+             f'          python3 {MAIN20}/test_integration.py\n'
+             f'          python3 {MAIN20}/verify_integration.py ' + tail)
+    require(text.count(prior) == 1, 'Accepted Para 24/20 publication commands changed')
     text = text.replace(prior, f'          python3 {DIRECTORY}/verify.py '
-                        '--para20-snapshot "$RUNNER_TEMP/accepted-para20-fresh-publication"\n', 1)
+                        '--main20-snapshot "$RUNNER_TEMP/accepted-para24-main20-publication" ' + tail, 1)
     after_content = ('          python3 tools/build_content.py\n'
-                     f'          python3 {PARA20}/verify_integration.py\n'
+                     f'          python3 {MAIN20}/verify_integration.py\n'
                      '          git diff --exit-code HEAD -- source-vault/easy-hindi')
     require(text.count(after_content) == 1, 'Accepted final content build command changed')
     return text.replace(after_content, '          python3 tools/build_content.py\n'
                         + f'          python3 {DIRECTORY}/verify.py\n'
                         + '          git diff --exit-code HEAD -- source-vault/easy-hindi', 1).encode()
+
+
+def verify_retained_semantics(root=ROOT):
+    path = MAIN20 + '/verify_integration.py'
+    require(safe_bytes(root, path) == original(path), 'Accepted Para 24/20 semantic guard changed')
+    previous = module('para22_retained_para24_main20_semantics', Path(root) / path)
+    return previous.verify_live_semantics(root)
 
 
 def verify(root=ROOT):
@@ -640,14 +667,16 @@ def verify(root=ROOT):
             == read_json(safe_bytes(root, DIRECTORY + '/coverage-counts.json')),
             'Published coverage counts differ from current verified inputs')
     native = verify_native(helper, receipt, layers, counts, root)
+    retained = verify_retained_semantics(root)
     return {'status': 'PASS', 'baselineCommit': BASELINE, 'baselineTree': BASELINE_TREE,
             'readingBaselineCommit': READING_BASELINE, 'readingBaselineTree': READING_BASELINE_TREE,
             'edition': EDITION, **coverage, **semantics, **readings, **native,
-            'preservedAcceptedFiles': preserved, 'physicalDeviceTestPerformed': False}
+            'preservedAcceptedFiles': preserved, 'retainedAcceptedOtherParaSemantics': retained,
+            'physicalDeviceTestPerformed': False}
 
 
 def check_para20_snapshot_identity(commit, tree):
-    require((commit, tree) == (BASELINE, BASELINE_TREE),
+    require((commit, tree) == (PARA20_BASELINE, PARA20_BASELINE_TREE),
             'Historical Para 20 replay requires its exact 7200 publication')
 
 
@@ -660,7 +689,7 @@ def authenticate_para20_snapshot(snapshot, entries):
     for path, (mode, digest) in entries.items():
         raw = safe_bytes(snapshot, path, mode)
         if path == CONTENT_MANIFEST:
-            content_manifest(raw, snapshot)
+            content_manifest(raw, snapshot, baseline_raw=para20_original(CONTENT_MANIFEST))
         else:
             require(blob(raw) == digest, 'Accepted Para 20 replay input changed: ' + path)
     preserved_helper(snapshot, entries).verify_extra_paths(snapshot, set(entries))
@@ -668,7 +697,7 @@ def authenticate_para20_snapshot(snapshot, entries):
 
 def replay_para20(snapshot):
     snapshot = Path(snapshot).resolve()
-    entries = baseline_entries()
+    entries = baseline_entries(PARA20_BASELINE, PARA20_BASELINE_TREE)
     verify()
     authenticate_para20_snapshot(snapshot, entries)
     commands = [
@@ -682,12 +711,67 @@ def replay_para20(snapshot):
     environment.pop('PYTHONPATH', None)
     try:
         for command in commands:
-            print('Accepted ' + BASELINE[:8] + ': ' + ' '.join(command), flush=True)
+            print('Accepted ' + PARA20_BASELINE[:8] + ': ' + ' '.join(command), flush=True)
             subprocess.run([sys.executable, '-B', str(snapshot / command[0]), *command[1:]],
                            cwd=snapshot, env=environment, check=True)
     finally:
         try:
             authenticate_para20_snapshot(snapshot, entries)
+        finally:
+            verify()
+    return {'status': 'PASS', 'acceptedCommit': PARA20_BASELINE, 'acceptedTree': PARA20_BASELINE_TREE,
+            'historicalCommands': commands, 'liveAndHistoricalInputsAuthenticatedBeforeAndAfter': True}
+
+
+def check_main20_snapshot_identity(commit, tree):
+    require((commit, tree) == (BASELINE, BASELINE_TREE),
+            'Historical Para 24/20 replay requires its exact dd3 publication')
+
+
+def authenticate_main20_snapshot(snapshot, entries):
+    snapshot = Path(snapshot).resolve()
+    require(snapshot != ROOT and git('rev-parse', '--show-toplevel', root=snapshot).decode().strip() == str(snapshot),
+            'Historical Para 24/20 replay requires a separate accepted publication worktree')
+    check_main20_snapshot_identity(git('rev-parse', 'HEAD', root=snapshot).decode().strip(),
+                                   git('rev-parse', 'HEAD^{tree}', root=snapshot).decode().strip())
+    for path, (mode, digest) in entries.items():
+        raw = safe_bytes(snapshot, path, mode)
+        if path == CONTENT_MANIFEST:
+            content_manifest(raw, snapshot)
+        else:
+            require(blob(raw) == digest, 'Accepted Para 24/20 replay input changed: ' + path)
+    preserved_helper(snapshot, entries).verify_extra_paths(snapshot, set(entries))
+
+
+def replay_main20(snapshot, para24, para20, published, accepted, para25, para27_fresh, para27_second):
+    paths = [Path(path).resolve() for path in
+             (snapshot, para24, para20, published, accepted, para25, para27_fresh, para27_second)]
+    require(len(set(paths + [ROOT])) == 9, 'Each publication replay needs a separate exact worktree')
+    snapshot, para24, para20, published, accepted, para25, para27_fresh, para27_second = paths
+    entries = baseline_entries()
+    verify()
+    authenticate_main20_snapshot(snapshot, entries)
+    commands = [
+        ['tools/build_easy_hindi.py'],
+        [MAIN20 + '/verify_integration.py'],
+        [MAIN20 + '/test_integration.py'],
+        [MAIN20 + '/verify_integration.py', '--para24-snapshot', str(para24),
+         '--para20-snapshot', str(para20), '--published-snapshot', str(published),
+         '--accepted-snapshot', str(accepted), '--para25-snapshot', str(para25),
+         '--para27-fresh-snapshot', str(para27_fresh), '--para27-second-snapshot', str(para27_second)],
+        ['tools/build_content.py'],
+        [MAIN20 + '/verify_integration.py'],
+    ]
+    environment = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}
+    environment.pop('PYTHONPATH', None)
+    try:
+        for command in commands:
+            print('Accepted ' + BASELINE[:8] + ': ' + ' '.join(command), flush=True)
+            subprocess.run([sys.executable, '-B', str(snapshot / command[0]), *command[1:]],
+                           cwd=snapshot, env=environment, check=True)
+    finally:
+        try:
+            authenticate_main20_snapshot(snapshot, entries)
         finally:
             verify()
     return {'status': 'PASS', 'acceptedCommit': BASELINE, 'acceptedTree': BASELINE_TREE,
@@ -742,6 +826,11 @@ def replay(snapshot, para25_fresh, para27_fresh, para27_second):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--main20-snapshot', type=Path,
+                        help='Replay the unchanged Para 24/20 union on its exact dd3 publication')
+    parser.add_argument('--para24-snapshot', type=Path)
+    parser.add_argument('--published-snapshot', type=Path)
+    parser.add_argument('--para25-snapshot', type=Path)
     parser.add_argument('--para20-snapshot', type=Path,
                         help='Replay the unchanged Para 20 gates on their exact 7200 publication')
     parser.add_argument('--accepted-snapshot', type=Path)
@@ -751,7 +840,17 @@ if __name__ == '__main__':
     args = parser.parse_args()
     paths = (args.accepted_snapshot, args.para25_fresh_snapshot,
              args.para27_fresh_snapshot, args.para27_second_snapshot)
-    require(all(paths) or not any(paths), 'Historical replay needs all four accepted worktrees')
-    require(not (args.para20_snapshot and any(paths)), 'Choose one authenticated publication replay at a time')
-    result = replay_para20(args.para20_snapshot) if args.para20_snapshot else replay(*paths) if all(paths) else verify()
+    newer = (args.main20_snapshot, args.para24_snapshot, args.published_snapshot, args.para25_snapshot)
+    if args.main20_snapshot:
+        complete = (args.main20_snapshot, args.para24_snapshot, args.para20_snapshot, args.published_snapshot,
+                    args.accepted_snapshot, args.para25_snapshot, args.para27_fresh_snapshot,
+                    args.para27_second_snapshot)
+        require(all(complete) and not args.para25_fresh_snapshot,
+                'Para 24/20 replay needs all eight exact publication worktrees')
+        result = replay_main20(*complete)
+    else:
+        require(not any(newer), 'Para 24/20 historical paths require --main20-snapshot')
+        require(all(paths) or not any(paths), 'Historical replay needs all four accepted worktrees')
+        require(not (args.para20_snapshot and any(paths)), 'Choose one authenticated publication replay at a time')
+        result = replay_para20(args.para20_snapshot) if args.para20_snapshot else replay(*paths) if all(paths) else verify()
     print(json.dumps(result, ensure_ascii=False, indent=2))

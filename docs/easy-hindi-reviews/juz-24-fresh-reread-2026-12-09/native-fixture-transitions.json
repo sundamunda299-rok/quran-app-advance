@@ -1,0 +1,626 @@
+{
+  "baselineCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "appliesAfter": "juz-25-fresh-reread-2026-12-09/native-fixture-transitions.json",
+  "files": {
+    "docs/easy-hindi-reviews/juz-23-24-review/literal-cases.json": "bacc560a7d4e5bb40824f4d15aa85cc68edd26c88dda8b1442183f1903e34334",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/literal-cases.json": "73824d5bb9ecca7510a71927217af7ebfaa4f6f4d3cd7beb05c3e7e6ebbb9ac4",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/reverse-cases.json": "a4f4a7622a6ea9499ee6603ea8b3d06b32df9568d8185f436811e6d86b15cee5",
+    "docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/note-cases.json": "f370e5c561e004f0249d1ea848849335add0c17eb20e281746ad1657fe82d412"
+  },
+  "transitions": [
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 184,
+      "identity": {
+        "ref": "39:48",
+        "word": 11
+      },
+      "before": {
+        "ref": "39:48",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "मज़ाक उड़ाते थे",
+            "text": "मज़ाक उड़ाते"
+          }
+        ]
+      },
+      "after": {
+        "ref": "39:48",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "जिसका वे मज़ाक",
+            "text": "वे"
+          },
+          {
+            "anchor": "मज़ाक उड़ाते",
+            "text": "मज़ाक उड़ाते"
+          }
+        ]
+      },
+      "reason": "यस्तहज़िऊन includes its plural subject. The single वे is shared with कानू; थे remains exclusive to the auxiliary."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 187,
+      "identity": {
+        "ref": "39:50",
+        "word": 10
+      },
+      "before": {
+        "ref": "39:50",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "कमाते थे उनके",
+            "text": "थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "39:50",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "जो वे कमाते",
+            "text": "वे"
+          },
+          {
+            "anchor": "कमाते थे",
+            "text": "थे"
+          }
+        ]
+      },
+      "reason": "The complete relative sentence now reads तो जो वे कमाते थे, वह उनके काम नहीं आया. कानू owns the subject and past auxiliary; कमाते stays with यकसिबून."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 197,
+      "identity": {
+        "ref": "39:68",
+        "word": 22
+      },
+      "before": {
+        "ref": "39:68",
+        "word": 22,
+        "pieces": [
+          {
+            "anchor": "वे खड़े होकर देख रहे होंगे",
+            "text": "देख रहे होंगे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "39:68",
+        "word": 22,
+        "pieces": [
+          {
+            "anchor": "तुरंत वे खड़े",
+            "text": "वे"
+          },
+          {
+            "anchor": "देख रहे होंगे",
+            "text": "देख रहे होंगे"
+          }
+        ]
+      },
+      "reason": "यनज़ुरून includes the plural subject and the act of looking. वे is shared with हुम; खड़े होकर remains the separate क़ियाम."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 232,
+      "identity": {
+        "ref": "40:26",
+        "word": 4
+      },
+      "before": {
+        "ref": "40:26",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "मुझे मूसा को मार डालने दो",
+            "text": "मार डालने"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:26",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "मुझे मूसा को",
+            "text": "मुझे"
+          },
+          {
+            "anchor": "मार डालने",
+            "text": "मार डालने"
+          }
+        ]
+      },
+      "reason": "The first-person subject of अक्तुल is the same मुझे controlled by the imperative let me. Share only मुझे, retaining the imperative दो on धरूनी and the object मूसा को separately."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 259,
+      "identity": {
+        "ref": "40:35",
+        "word": 9
+      },
+      "before": {
+        "ref": "40:35",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "झगड़ते हैं, यह अल्लाह के पास",
+            "text": "यह"
+          },
+          {
+            "anchor": "बहुत बड़ी नाराज़गी की बात है",
+            "text": "बहुत बड़ी"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:35",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "झगड़ते हैं, यह अल्लाह की नज़र में",
+            "text": "यह"
+          },
+          {
+            "anchor": "बहुत बड़ी",
+            "text": "बहुत बड़ी"
+          }
+        ]
+      },
+      "reason": "عند here expresses evaluative standing, clarified as की नज़र में. The verb कबुर still selects exactly यह and बहुत बड़ी; neither evaluative preposition belongs to it."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 268,
+      "identity": {
+        "ref": "40:42",
+        "word": 9
+      },
+      "before": {
+        "ref": "40:42",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "जिसके बारे में इल्म",
+            "text": "के बारे में"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:42",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "जिसके बारे में",
+            "text": "जिसके बारे में"
+          }
+        ]
+      },
+      "reason": "The second बिही has both the preposition and its resumptive pronoun. Share जिस with the relative मा while retaining के बारे में as its own preposition; keep the first उसके साथ occurrence separate."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 272,
+      "identity": {
+        "ref": "40:43",
+        "word": 5
+      },
+      "before": {
+        "ref": "40:43",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "कि जिसकी ओर तुम",
+            "text": "की ओर"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:43",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "जिसकी ओर",
+            "text": "जिसकी ओर"
+          }
+        ]
+      },
+      "reason": "इलैहि includes the preposition and resumptive -hi pronoun; share only जिस with the relative conjunction, leaving कि exclusive to अन्नमा."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 285,
+      "identity": {
+        "ref": "40:58",
+        "word": 5
+      },
+      "before": {
+        "ref": "40:58",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "और जो ईमान लाए",
+            "text": "और जो"
+          },
+          {
+            "anchor": "नेक काम किए, वे भी",
+            "text": "वे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:58",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "और जो",
+            "text": "और जो"
+          },
+          {
+            "anchor": "जिन्होंने",
+            "text": "जिन्होंने"
+          },
+          {
+            "anchor": "किए, वे भी",
+            "text": "वे"
+          }
+        ]
+      },
+      "reason": "The same relative group both believed and did good deeds. Hindi किए takes जिन्होंने, which belongs to the relative अल्लधीन alongside जो and correlative वे."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 319,
+      "identity": {
+        "ref": "40:82",
+        "word": 12
+      },
+      "before": {
+        "ref": "40:82",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "वे इनसे ज़्यादा थे",
+            "text": "वे"
+          },
+          {
+            "anchor": "वे इनसे ज़्यादा थे",
+            "text": "थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:82",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "वे इनसे ज़्यादा थे",
+            "text": "वे"
+          },
+          {
+            "anchor": "वे इनसे ज़्यादा थे",
+            "text": "थे"
+          },
+          {
+            "anchor": "ज़मीन पर बढ़कर थे",
+            "text": "थे"
+          }
+        ]
+      },
+      "reason": "The explicit कानू supplies both coordinated comparative past auxiliaries. Its own वे and first थे remain; the final थे also traces to कानू and is shared with the second comparative."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 323,
+      "identity": {
+        "ref": "40:83",
+        "word": 14
+      },
+      "before": {
+        "ref": "40:83",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "जिस चीज़ का वे मज़ाक",
+            "text": "का"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:83",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "जिस चीज़ का वे",
+            "text": "जिस"
+          },
+          {
+            "anchor": "जिस चीज़ का वे",
+            "text": "का"
+          }
+        ]
+      },
+      "reason": "The resumptive suffix of बिही points to the relative thing. Share जिस and retain का; do not include चीज़, the enclosing subject उसने, or the mocking verb."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 375,
+      "identity": {
+        "ref": "41:22",
+        "word": 3
+      },
+      "before": {
+        "ref": "41:22",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "छिपते नहीं थे",
+            "text": "छिपते"
+          }
+        ]
+      },
+      "after": {
+        "ref": "41:22",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "और तुम इस डर",
+            "text": "तुम"
+          },
+          {
+            "anchor": "छिपते",
+            "text": "छिपते"
+          },
+          {
+            "anchor": "छिपते नहीं थे",
+            "text": "थे"
+          }
+        ]
+      },
+      "reason": "तस्ततिरून is the plural hiding predicate and shares तुम and the negative past construction auxiliary थे with कुन्तुम. नहीं remains with मा."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 80,
+      "identity": {
+        "ref": "39:61",
+        "word": 1
+      },
+      "before": {
+        "ref": "39:61",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "और जिन्होंने",
+            "text": "और"
+          },
+          {
+            "anchor": "अल्लाह उन्हें कामयाबी",
+            "text": "उन्हें"
+          },
+          {
+            "anchor": "साथ बचाएगा",
+            "text": "बचाएगा"
+          }
+        ]
+      },
+      "after": {
+        "ref": "39:61",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "और जिन्होंने",
+            "text": "और"
+          },
+          {
+            "anchor": "बचाएगा",
+            "text": "बचाएगा"
+          }
+        ]
+      },
+      "reason": "वयुनज्जी has conjunction plus saving verb and no object suffix. The correlative उन्हें identifies अल्लधीन and is removed from this verb, with reverse ownership tested independently."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 89,
+      "identity": {
+        "ref": "40:67",
+        "word": 19
+      },
+      "before": {
+        "ref": "40:67",
+        "word": 19,
+        "pieces": [
+          {
+            "anchor": "ताकि आगे तुम",
+            "text": "ताकि"
+          },
+          {
+            "anchor": "बूढ़े हो जाओ",
+            "text": "हो जाओ"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:67",
+        "word": 19,
+        "pieces": [
+          {
+            "anchor": "ताकि आगे तुम",
+            "text": "ताकि"
+          },
+          {
+            "anchor": "ताकि आगे तुम",
+            "text": "तुम"
+          },
+          {
+            "anchor": "हो जाओ",
+            "text": "हो जाओ"
+          }
+        ]
+      },
+      "reason": "लितकूनू contains purpose, plural subject, and becoming. The existing shared ताकि is retained and तुम is added; आगे and बूढ़े belong to other written words."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 103,
+      "identity": {
+        "ref": "40:42",
+        "word": 9
+      },
+      "before": {
+        "ref": "40:42",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "जिसके बारे में",
+            "text": "के बारे में"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:42",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "जिसके बारे में",
+            "text": "जिसके बारे में"
+          }
+        ]
+      },
+      "reason": "The second बिही includes its resumptive pronoun as well as के बारे में; जिस is shared with मा without taking unrelated first बिही text."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 105,
+      "identity": {
+        "ref": "40:43",
+        "word": 5
+      },
+      "before": {
+        "ref": "40:43",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "जिसकी ओर तुम",
+            "text": "की ओर"
+          }
+        ]
+      },
+      "after": {
+        "ref": "40:43",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "जिसकी ओर",
+            "text": "जिसकी ओर"
+          }
+        ]
+      },
+      "reason": "इलैहि includes resumptive जिस and की ओर. The shared relative pronoun does not extend to कि or the invitation verb."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 140,
+      "identity": {
+        "ref": "41:41",
+        "word": 8
+      },
+      "before": {
+        "ref": "41:41",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "किताब है।",
+            "text": "किताब है"
+          }
+        ]
+      },
+      "after": {
+        "ref": "41:41",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "और बेशक यह",
+            "text": "बेशक"
+          },
+          {
+            "anchor": "किताब है",
+            "text": "किताब है"
+          }
+        ]
+      },
+      "reason": "The prefixed emphatic lam of लकिताब reinforces the same बेशक expressed by इन्नहू. Share only बेशक; यह remains the pronoun of इन्नहू."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "reverse-cases.json",
+      "index": 90,
+      "identity": {
+        "ref": "39:61",
+        "word": 1
+      },
+      "before": {
+        "ref": "39:61",
+        "word": 1,
+        "anchor": "अल्लाह उन्हें कामयाबी",
+        "text": "उन्हें"
+      },
+      "after": {
+        "ref": "39:61",
+        "word": 3,
+        "anchor": "अल्लाह उन्हें कामयाबी",
+        "text": "उन्हें"
+      },
+      "reason": "The correlative उन्हें refers to the people identified by अल्लधीन, word 3. वयुनज्जी has no object suffix, so this reverse target changes from word 1 to word 3 while the preserved original row remains authenticated."
+    },
+    {
+      "directory": "juz-24-deep-review-2026-12-08",
+      "file": "note-cases.json",
+      "index": 22,
+      "identity": {
+        "ref": "40:67",
+        "word": 19
+      },
+      "before": {
+        "ref": "40:67",
+        "word": 19,
+        "base": "ताकि तुम हो",
+        "context": "ताकि ... हो जाओ",
+        "noteContains": "बूढ़े अलग शुयूख़न"
+      },
+      "after": {
+        "ref": "40:67",
+        "word": 19,
+        "base": "ताकि तुम हो",
+        "context": "ताकि तुम हो जाओ",
+        "noteContains": "ताकि और तुम दोनों इसके साथ साझा हैं"
+      },
+      "reason": "Complete the second purpose verb card with its plural subject and explain the two exact shared Hindi parts; बूढ़े remains separate शुयूखन."
+    }
+  ]
+}

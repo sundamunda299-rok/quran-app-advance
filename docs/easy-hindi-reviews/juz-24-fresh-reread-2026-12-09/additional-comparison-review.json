@@ -1,0 +1,506 @@
+{
+  "reviewer": "review_ghafir",
+  "comparisonBase": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "alternativePr": 179,
+  "alternativeHead": "dd40a8173d8d0f97f5a24c2938168d1a32360592",
+  "ourReviewedHead": "8578ddd508b53b78df2295a4a92f5f7c2d316787",
+  "scope": [
+    "39:32–75",
+    "40:1–85",
+    "41:1–46"
+  ],
+  "alternativeChangedAyahsInScope": 68,
+  "alternativeChangedRefs": [
+    "39:41",
+    "39:42",
+    "39:43",
+    "39:47",
+    "39:48",
+    "39:50",
+    "39:59",
+    "39:61",
+    "39:62",
+    "39:64",
+    "39:67",
+    "39:68",
+    "39:74",
+    "40:4",
+    "40:8",
+    "40:9",
+    "40:11",
+    "40:13",
+    "40:20",
+    "40:21",
+    "40:25",
+    "40:26",
+    "40:27",
+    "40:30",
+    "40:32",
+    "40:35",
+    "40:36",
+    "40:37",
+    "40:38",
+    "40:39",
+    "40:42",
+    "40:45",
+    "40:47",
+    "40:48",
+    "40:51",
+    "40:53",
+    "40:57",
+    "40:60",
+    "40:61",
+    "40:62",
+    "40:63",
+    "40:66",
+    "40:67",
+    "40:69",
+    "40:70",
+    "40:73",
+    "40:75",
+    "40:77",
+    "40:80",
+    "40:82",
+    "40:84",
+    "41:5",
+    "41:6",
+    "41:10",
+    "41:17",
+    "41:20",
+    "41:21",
+    "41:22",
+    "41:23",
+    "41:25",
+    "41:27",
+    "41:28",
+    "41:29",
+    "41:30",
+    "41:34",
+    "41:37",
+    "41:40",
+    "41:42"
+  ],
+  "findingCount": 9,
+  "findings": [
+    {
+      "ref": "40:25",
+      "kind": "preposition ownership and incomplete base card",
+      "words": [
+        4,
+        5
+      ],
+      "arabic": [
+        "مِنْ",
+        "عِندِنَا"
+      ],
+      "currentHindiRows": [
+        [
+          5,
+          "हमारी "
+        ],
+        [
+          4,
+          "ओर से "
+        ]
+      ],
+      "recommendedHindiRows": [
+        [
+          5,
+          "हमारी ओर "
+        ],
+        [
+          4,
+          "से "
+        ]
+      ],
+      "cardRecommendation": {
+        "4": {
+          "contextMeaning": "से"
+        },
+        "5": {
+          "baseMeaning": "हमारे पास",
+          "contextMeaning": "हमारी ओर"
+        }
+      },
+      "rationale": "Indina contains the local relation ind plus our suffix. Current card explains only the suffix and gives the whole directional relation to min. The full sentence stays unchanged.",
+      "primarySource": "https://corpus.quran.com/wordmorphology.jsp?location=(40:25:5)"
+    },
+    {
+      "ref": "40:39",
+      "kind": "lexical base correction",
+      "words": [
+        9
+      ],
+      "arabic": [
+        "هِىَ"
+      ],
+      "currentBase": "ही",
+      "recommendedBase": "वह",
+      "preserveContextAndHindi": "ही",
+      "rationale": "Hiya is a feminine singular pronoun, used emphatically in this sentence; the contextual Hindi emphasis is valid, but teaching ही as its general lexical meaning is inaccurate.",
+      "primarySource": "https://corpus.quran.com/wordmorphology.jsp?location=(40:39:9)"
+    },
+    {
+      "ref": "40:48",
+      "kind": "correlative subject ownership",
+      "words": [
+        1,
+        2
+      ],
+      "arabic": [
+        "قَالَ",
+        "ٱلَّذِينَ"
+      ],
+      "currentHindiRows": [
+        [
+          1,
+          "वे कहेंगे, "
+        ]
+      ],
+      "recommendedHindiRows": [
+        [
+          2,
+          "वे ",
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          "कहेंगे, "
+        ]
+      ],
+      "cardRecommendation": {
+        "2": {
+          "baseMeaning": "जो लोग",
+          "contextMeaning": "जिन्होंने / वे"
+        }
+      },
+      "rationale": "वे resumes the alladhina group. Keep primary reverse ownership on w2 and retain the shared finite saying subject on w1, consistent with already-reviewed40:30/38/49. PR179 moves it to w2 but omits the finite shared owner; do not copy that omission."
+    },
+    {
+      "ref": "40:60",
+      "kind": "correlative subject ownership",
+      "words": [
+        7,
+        11
+      ],
+      "arabic": [
+        "ٱلَّذِينَ",
+        "سَيَدْخُلُونَ"
+      ],
+      "currentHindiRows": [
+        [
+          11,
+          "वे जल्द "
+        ]
+      ],
+      "recommendedHindiRows": [
+        [
+          7,
+          "वे ",
+          [
+            11
+          ]
+        ],
+        [
+          11,
+          "जल्द "
+        ]
+      ],
+      "cardRecommendation": {
+        "7": {
+          "baseMeaning": "जो लोग",
+          "contextMeaning": "जो / वे"
+        }
+      },
+      "rationale": "वे refers to the same people introduced by जो. Preserve shared future finite verb but place reverse primary on the relative. PR179 adds the missing association while keeping verb primary; recommendation follows our established reverse convention."
+    },
+    {
+      "ref": "40:61",
+      "kind": "emphatic lām ownership",
+      "words": [
+        10,
+        12
+      ],
+      "arabic": [
+        "إِنَّ",
+        "لَذُو"
+      ],
+      "currentHindiRows": [
+        [
+          10,
+          "बेशक "
+        ]
+      ],
+      "recommendedHindiRows": [
+        [
+          10,
+          "बेशक ",
+          [
+            12
+          ]
+        ]
+      ],
+      "cardRecommendation": {
+        "12": {
+          "baseMeaning": "ज़रूर ... वाला / मालिक",
+          "contextMeaning": "करने वाला है"
+        }
+      },
+      "rationale": "The lām on ladhū is an emphatic prefix. One Hindi बेशक expresses both inna and the lām, as already reviewed in41:43. Do not share the noun मेहरबानी or unrelated words.",
+      "primarySource": "https://corpus.quran.com/wordmorphology.jsp?location=(40:61:12)"
+    },
+    {
+      "ref": "40:70",
+      "kind": "correlative subject ownership",
+      "words": [
+        1,
+        9
+      ],
+      "arabic": [
+        "ٱلَّذِينَ",
+        "يَعْلَمُونَ"
+      ],
+      "currentHindiRows": [
+        [
+          9,
+          "वे "
+        ]
+      ],
+      "recommendedHindiRows": [
+        [
+          1,
+          "वे ",
+          [
+            9
+          ]
+        ]
+      ],
+      "cardRecommendation": {
+        "1": {
+          "baseMeaning": "जो लोग",
+          "contextMeaning": "जिन्होंने / वे"
+        }
+      },
+      "rationale": "वे resumes those who denied. The future knowing verb retains its shared subject; the relative owns the reverse correlative fragment."
+    },
+    {
+      "ref": "41:23",
+      "kind": "possessive/subject shared referent",
+      "words": [
+        2,
+        4
+      ],
+      "arabic": [
+        "ظَنُّكُمُ",
+        "ظَنَنتُم"
+      ],
+      "currentHindiRows": [
+        [
+          4,
+          "तुम रखते थे, "
+        ]
+      ],
+      "recommendedHindiRows": [
+        [
+          4,
+          "तुम ",
+          [
+            2
+          ]
+        ],
+        [
+          4,
+          "रखते थे, "
+        ]
+      ],
+      "cardRecommendation": {
+        "2": {
+          "baseMeaning": "तुम्हारी सोच",
+          "contextMeaning": "सोच"
+        },
+        "4": {
+          "baseMeaning": "तुमने सोचा",
+          "contextMeaning": "तुम रखते थे"
+        }
+      },
+      "rationale": "The possessive kum of your assumption is expressed through the Hindi paraphrase जो सोच तुम रखते थे. Share only तुम with zannukum; do not share रखते थे or import the later तुम.",
+      "primarySource": "https://corpus.quran.com/wordmorphology.jsp?location=(41:23:2)"
+    },
+    {
+      "ref": "41:29",
+      "kind": "correlative subject ownership",
+      "words": [
+        1,
+        2
+      ],
+      "arabic": [
+        "وَقَالَ",
+        "ٱلَّذِينَ"
+      ],
+      "currentHindiRows": [
+        [
+          1,
+          "वे कहेंगे, “"
+        ]
+      ],
+      "recommendedHindiRows": [
+        [
+          2,
+          "वे ",
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          "कहेंगे, “"
+        ]
+      ],
+      "cardRecommendation": {
+        "2": {
+          "baseMeaning": "जो लोग",
+          "contextMeaning": "जिन्होंने / वे"
+        }
+      },
+      "rationale": "The first वे resumes the disbeliever group; it is separate from the later dual deceivers. Keep primary alladhina and shared saying verb. The alternative omits that shared verb relation."
+    },
+    {
+      "ref": "41:37",
+      "kind": "shared conjunction in coordinated list",
+      "words": [
+        4,
+        5,
+        6
+      ],
+      "arabic": [
+        "وَٱلنَّهَارُ",
+        "وَٱلشَّمْسُ",
+        "وَٱلْقَمَرُ"
+      ],
+      "currentHindiRows": [
+        [
+          6,
+          "और चाँद "
+        ]
+      ],
+      "recommendedHindiRows": [
+        [
+          6,
+          "और ",
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          6,
+          "चाँद "
+        ]
+      ],
+      "cardRecommendation": {
+        "4": {
+          "baseMeaning": "और दिन",
+          "contextMeaning": "और दिन"
+        },
+        "5": {
+          "baseMeaning": "और सूरज",
+          "contextMeaning": "और सूरज"
+        }
+      },
+      "rationale": "Hindi places one conjunction at the end of the night/day/sun/moon list; Arabic writes the conjunction on each of day, sun and moon. Share only और, retaining each noun separately. Same established rule as41:20."
+    }
+  ],
+  "otherDifferences": [
+    {
+      "refs": [
+        "39:41",
+        "39:48",
+        "39:50",
+        "39:61",
+        "39:68",
+        "39:74",
+        "40:8",
+        "40:9",
+        "40:11",
+        "40:20",
+        "40:26",
+        "40:27",
+        "40:30",
+        "40:32",
+        "40:35",
+        "40:36",
+        "40:37",
+        "40:38",
+        "40:42",
+        "40:47",
+        "40:51",
+        "40:53",
+        "40:57",
+        "40:67",
+        "40:73",
+        "40:75",
+        "40:77",
+        "40:84",
+        "41:5",
+        "41:6",
+        "41:17",
+        "41:20",
+        "41:22",
+        "41:25",
+        "41:27",
+        "41:28",
+        "41:40"
+      ],
+      "disposition": "Core changes duplicate corrections already present in our review, with differing notes or minor wording. Our source often additionally preserves narrower shares or complete cards."
+    },
+    {
+      "ref": "40:66",
+      "disposition": "Do not import: alternative maps an to से. Our source maps an to the infinitive करने with abuda and keeps से मना किया गया है with nuhitu, preserving grammatical ownership."
+    },
+    {
+      "ref": "41:10",
+      "disposition": "Alternative selects a different known reading of sawaa for provision according to seekers’ needs. This is an exegetical choice, not a demonstrated mistranslation of our current accepted wording; no change recommended from this comparison alone."
+    },
+    {
+      "refs": [
+        "39:48",
+        "40:4",
+        "40:13",
+        "40:21",
+        "40:45",
+        "40:62",
+        "40:63",
+        "40:69",
+        "40:82"
+      ],
+      "disposition": "Alternative offers smoother explanatory wording or fuller correlative Hindi. Meaning is already conveyed in ours; these are not required ownership corrections in this frozen-source comparison."
+    },
+    {
+      "refs": [
+        "39:42",
+        "39:43",
+        "41:29",
+        "41:34",
+        "41:42"
+      ],
+      "disposition": "Alternative additionally spells out possessive, subject or dual morphology in selected base cards. Useful optional pedagogical detail; the specific clear lexical error hiya=ही is separately flagged for correction."
+    },
+    {
+      "refs": [
+        "40:67",
+        "40:80",
+        "41:21"
+      ],
+      "disposition": "Additional explanatory notes; no new current meaning/ownership error identified."
+    },
+    {
+      "ref": "41:30",
+      "disposition": "Alternative shares only the तुम substring of तुमसे; ours shares the whole Hindi subject form under the passive construction. This is a granularity choice, not a demonstrated incorrect referent."
+    }
+  ],
+  "verdict": "Mostly duplicate, but contains nine concrete additional correction refs worth applying narrowly. Do not import wholesale. Source remained read-only throughout review.",
+  "productionModified": false,
+  "otherParaSemanticsReviewed": false
+}

@@ -1,12 +1,12 @@
 # Actual focused native execution
 
-Completed: 2026-12-09T02:40:10.402290+00:00. Total wall time: 274.541 seconds.
+Completed: 2026-12-09T03:09:43.037664+00:00. Total wall time: 429.139 seconds.
 
-**PASS: 23 expected methods, 23 passed, 0 failures, 0 errors, 0 skipped.** Every batch ran in a fresh JVM, with reruns disabled. The before/after hashes of all recorded inputs are identical.
+**PASS: 32 expected methods, 32 passed, 0 failures, 0 errors, 0 skipped.** Every batch ran in a fresh JVM, with reruns disabled. The before/after hashes of all recorded inputs are identical.
 
 Environment: Apache Maven 3.9.9, OpenJDK 21.0.13.1, Robolectric 4.16.1, Android API 35 native graphics, the pinned SHA512-verified Android SDK artifact. These tests instantiate the real production Android views, use the shipped font and data, and dispatch native-view touch/hold events. They are not physical-phone or AVD tests.
 
-This execution uses accepted main `7200dccee529bcfaae322b8278fa1da0a2737def` plus the unchanged Para 22 corrections. Production reader Java retains its exact accepted bytes. The incoming Para 20 native changes are combined with the Para 22 tests, and all nine affected incoming paths are exercised in addition to the previous fourteen focused methods. The accepted Para 29 continuation regression remains included.
+This execution uses accepted main `dd3e027c6f2488f11214347a2594b03641857771` plus the unchanged Para 22 corrections. Production reader Java retains its exact accepted bytes. It exercises all previous 23 focused Para 22/20/21/29 methods and nine additional Para 24 traversal, fresh/addendum and retained-overlay methods. All 233 accepted methods remain present, with the four Para 22 additions making 237 total.
 
 ## Exact coverage
 
@@ -22,40 +22,51 @@ This execution uses accepted main `7200dccee529bcfaae322b8278fa1da0a2737def` plu
 
 - Accepted Para 20 integration: the complete 171-ayah traversal, 2,554 body words, eight opening words and 5,377 Hindi targets at both widths; all five fresh methods and the three accepted historical test-body corrections also pass. These are integration regressions, not a new Para 20 linguistic review.
 
+- Accepted Para 24 integration: its complete native traversal, all four new fresh/addendum methods, and four retained literal/reverse/card methods that consume the accepted overlays pass. These are integration regressions, not a new Para 24 linguistic review.
+
 ## Method outcomes
 
 | Method | Outcome | Seconds |
 | --- | --- | ---: |
-| `productionTapsForEveryJuzTwentyOneAndTwentyTwoWord` | passed | 49.578 |
-| `juzTwentyTwoFreshRereadLiteralTargetsAtBothWidths` | passed | 13.502 |
-| `juzTwentyTwoFreshRereadClausesKeepVocativesAndSharedSubjects` | passed | 0.633 |
-| `juzTwentyTwoFreshRereadReverseTargetsAtBothWidthsAndLayouts` | passed | 9.051 |
-| `juzTwentyTwoFreshRereadWordCardsAtBothWidths` | passed | 4.508 |
-| `juzTwentyTwoReviewedLiteralTargetsAtBothWidths` | passed | 12.496 |
-| `juzTwentyTwoIndependentReverseTargetsAtBothWidthsAndLayouts` | passed | 5.346 |
-| `juzTwentyTwoReviewedWordMeaningsAtBothWidths` | passed | 1.074 |
-| `juzTwentyOneAndTwentyTwoSelectReviewedHindiWords` | passed | 8.226 |
-| `juzTwentyOneAndTwentyTwoUsePreciseHindiTouchesWithinTanzilBoundaries` | passed | 0.223 |
-| `juzTwentyTwoContinuedComparisonOpensItsSourceWordAtBothWidths` | passed | 0.544 |
-| `openingBismillahAndAyahBodyKeepTheirExactIdentities` | passed | 0.079 |
-| `juzTwentyTwoSuppliedContextIgnoresTapsAndHoldsAtBothWidths` | passed | 1.415 |
-| `paraTwentyNineContinuationHighlightsBothAyahs` | passed | 0.278 |
-| `productionTapsForEveryJuzTwentyWord` | passed | 50.34 |
-| `juzTwentyFreshRereadSuppliedVerbsNeverSelectNeighbors` | passed | 10.52 |
-| `juzTwentyFreshRereadOpeningWordsAtBothWidths` | passed | 0.814 |
-| `juzTwentyFreshRereadReverseTargetsAtBothWidths` | passed | 5.919 |
-| `juzTwentyFreshRereadWordCardsAtBothWidths` | passed | 2.11 |
-| `juzTwentyFreshRereadLiteralTargetsAtBothWidths` | passed | 2.193 |
-| `juzTwentyToThirtyKeepsCompleteHindiMeanings` | passed | 10.08 |
-| `reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings` | passed | 2.501 |
-| `juzSeventeenToTwentyIndependentMeaningsAndHindiHolds` | passed | 49.143 |
+| `productionTapsForEveryJuzTwentyOneAndTwentyTwoWord` | passed | 55.574 |
+| `juzTwentyTwoFreshRereadLiteralTargetsAtBothWidths` | passed | 14.538 |
+| `juzTwentyTwoFreshRereadClausesKeepVocativesAndSharedSubjects` | passed | 0.558 |
+| `juzTwentyTwoFreshRereadReverseTargetsAtBothWidthsAndLayouts` | passed | 8.53 |
+| `juzTwentyTwoFreshRereadWordCardsAtBothWidths` | passed | 4.58 |
+| `juzTwentyTwoReviewedLiteralTargetsAtBothWidths` | passed | 12.801 |
+| `juzTwentyTwoIndependentReverseTargetsAtBothWidthsAndLayouts` | passed | 6.185 |
+| `juzTwentyTwoReviewedWordMeaningsAtBothWidths` | passed | 1.195 |
+| `juzTwentyOneAndTwentyTwoSelectReviewedHindiWords` | passed | 8.298 |
+| `juzTwentyOneAndTwentyTwoUsePreciseHindiTouchesWithinTanzilBoundaries` | passed | 0.205 |
+| `juzTwentyTwoContinuedComparisonOpensItsSourceWordAtBothWidths` | passed | 0.419 |
+| `openingBismillahAndAyahBodyKeepTheirExactIdentities` | passed | 0.062 |
+| `juzTwentyTwoSuppliedContextIgnoresTapsAndHoldsAtBothWidths` | passed | 1.293 |
+| `paraTwentyNineContinuationHighlightsBothAyahs` | passed | 0.302 |
+| `productionTapsForEveryJuzTwentyWord` | passed | 53.99 |
+| `juzTwentyFreshRereadSuppliedVerbsNeverSelectNeighbors` | passed | 11.032 |
+| `juzTwentyFreshRereadOpeningWordsAtBothWidths` | passed | 0.608 |
+| `juzTwentyFreshRereadReverseTargetsAtBothWidths` | passed | 5.335 |
+| `juzTwentyFreshRereadWordCardsAtBothWidths` | passed | 2.374 |
+| `juzTwentyFreshRereadLiteralTargetsAtBothWidths` | passed | 2.7 |
+| `juzTwentyToThirtyKeepsCompleteHindiMeanings` | passed | 9.482 |
+| `reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings` | passed | 2.282 |
+| `juzSeventeenToTwentyIndependentMeaningsAndHindiHolds` | passed | 53.272 |
+| `productionTapsForEveryJuzTwentyFourWord` | passed | 59.813 |
+| `juzTwentyFourFreshRereadReverseTargetsAtBothWidths` | passed | 21.315 |
+| `juzTwentyFourFreshRereadWordCardsAtBothWidths` | passed | 3.308 |
+| `juzTwentyFourFreshRereadLiteralTargetsAtBothWidths` | passed | 3.551 |
+| `juzTwentyFourFinalAddendumTargetsAndCardsAtBothWidths` | passed | 1.065 |
+| `paraTwentyFourIndependentReverseTargetsAtBothWidthsAndLayouts` | passed | 18.907 |
+| `paraTwentyFourIndividualMeaningsAndNotesAtBothWidths` | passed | 1.3 |
+| `paraTwentyFourReviewedLiteralSelectionsAtBothWidths` | passed | 3.439 |
+| `juzTwentyThreeAndFourReviewedLiteralTargetsStayExactAtBothWidths` | passed | 10.575 |
 
 ## Reproduction and evidence
 
-Use the unchanged `docs/easy-hindi-reviews/native-reader/prepare.py` to prepare the production-view harness, then invoke the seven explicit Maven argument batches recorded in `native-execution.json`. The checkout, prepared harness and verified Android SDK directory are the three environment-specific paths. The focused local runner checked exact method inventories from Surefire XML, rejected failures/errors/skips/reruns, and compared inputs before and after execution.
+Use the unchanged `docs/easy-hindi-reviews/native-reader/prepare.py` to prepare the production-view harness, then invoke the ten explicit Maven argument batches recorded in `native-execution.json`. The checkout, prepared harness and verified Android SDK directory are the three environment-specific paths. The focused local runner checked exact method inventories from Surefire XML, rejected failures/errors/skips/reruns, and compared inputs before and after execution.
 
 `native-execution.json` contains every method result, all batch logs, exact reproducible Maven arguments and the complete before/after SHA256 input maps. It additionally records all fixture-transition files consumed by the overlays.
 
-This focused receipt covers 23 of the 233 preserved/added methods. The unchanged `run_all.py` still discovers and requires the complete 233-method suite in CI, with no method removal, skip or weakening. A full-suite CI success must be reported separately; it is not inferred from these 23 focused successes.
+This focused receipt covers 32 of the 237 preserved/added methods. The unchanged `run_all.py` still discovers and requires the complete 237-method suite in CI, with no method removal, skip or weakening. A full-suite CI success must be reported separately; it is not inferred from these 32 focused successes.
 
-The preceding publication `881a5a514b0d6b1ee6ead627b6d4400fdb370535` passed its complete 228-method CI suite and offline/Android jobs in [run 48209026915](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48209026915). That result remains evidence for that earlier revision; the current 233-method integration is validated separately.
+The preceding publication `881a5a514b0d6b1ee6ead627b6d4400fdb370535` passed its complete 228-method CI suite and offline/Android jobs in [run 48209026915](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48209026915). That result remains evidence for that earlier revision; the current 237-method integration is validated separately.
