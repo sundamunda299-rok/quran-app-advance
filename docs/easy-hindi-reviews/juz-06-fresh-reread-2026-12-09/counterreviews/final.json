@@ -1,0 +1,137 @@
+{
+  "reviewer": "maidah_early_audit",
+  "date": "2026-12-09",
+  "scope": "Independent read-only review of final Para 6 data verification, integration guards, native fixture migration and full-suite retention design",
+  "baseline": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+  "status": "ACCEPTED_CODE_REVIEW_PENDING_FINAL_PUBLICATION_SEAL_AND_SEPARATE_EXECUTION",
+  "blockers": [],
+  "requiredCompletion": [
+    "Create the final reviewed publication.json and seal its exact SHA256 in integration.py after all included evidence is final. The zero placeholder observed during work is an intentional unfinished seal, not an accepted final value.",
+    "Run the final sealed current verification and mutation controls, exact predecessor replay and complete native suite, recording actual receipts separately. This reviewer did not execute those suites."
+  ],
+  "reviewedSha256": {
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/verify.py": "7e076350dd439b7310556d55f60af6ebdbbb40826e8a4aacbc143d2d5fe59391",
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/test_review.py": "5805523b3278f444065ae7e41805ff39bd5f73275432be7801f8f9a4f47d4e48",
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py": "4c65a4f06a6b0cbb57bfd7e8386674e1bb137e4ea07b3212c8fad96dd0762ceb",
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/test_integration.py": "31cf3c9cc6f233f5719ae906e58060081449af44ef6ed1dd9c38862c0252a2e1",
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/native-fixture-transitions.json": "bb53c1d885a95b576e767f73cf7762f5f868a118170cc9fbb6d6533773ce6455",
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/literal-cases.json": "c3b2211ae8590f72fe85d841ad88837073e398ccbe490eb0b1e121373b878633",
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/reverse-cases.json": "929fc1f952fcb3d6c21b4c43d84e702e41e498822757897cba9e3d3788ee4ea8",
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/note-cases.json": "effcd82d83842484597373c37b19bca302668e570e4b1ff1b0461513361a2df2",
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/fixture-counts.json": "71309345ea1ed7c12064855a18987ff13b189b69fd6e6f6e8654062f6826e408",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "64938f15eee72aca900168c7d0b4fdcc93a94e42b066b822778af8f840a4b953",
+    "docs/easy-hindi-reviews/native-reader/run_all.py": "2d68a7e807552703ba35e37354305b2db97bc405e41107cca7527f758c93ca50",
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py": "27b3438d8650d44bb6be803873c501150da2030be112b44e3e2e0b51464ecb1b",
+    ".github/workflows/verify-offline-content.yml": "28682cd2f5d818ec06a65921fc11980977f6b6422519d43e2dfcd44f13d4829e",
+    "tools/build_easy_hindi.py": "a3c4a470713f463c52b82ff729cc1757818b86e0e6410fbede8c0263202142a0"
+  },
+  "normalizedIntegrationSha256": "4c65a4f06a6b0cbb57bfd7e8386674e1bb137e4ea07b3212c8fad96dd0762ceb",
+  "findings": [
+    {
+      "area": "Current and historical scope",
+      "decision": "accepted",
+      "detail": "The exact baseline commit and tree authenticate the predecessor. Inherited offline command blocks are retained verbatim in their original order and run in that separate checkout. Current Para 6 data verification, general content/validation checks, Android packaging and the entire live native suite remain separate live gates. Authentication surrounds historical replay."
+    },
+    {
+      "area": "Publication and scope guards",
+      "decision": "accepted",
+      "detail": "The final sealed receipt fixes 13 successor files and all newly added review evidence. Other baseline files are byte/mode checked; the two edited surahs preserve 186 out-of-Para rows through all three layers. Canonical Arabic and production Java code remain unchanged. Builder AST changes are limited to publication metadata. Unlisted paths, redirected inputs, altered history and duplicate JSON keys are rejected."
+    },
+    {
+      "area": "Independent semantic oracles",
+      "decision": "accepted",
+      "detail": "79 literal,73 reverse and32 base/context/note cases are static reviewed expectations. Forward checks compare exact lexical character sets, catching missing fragments and neighbor bleed. Reverse checks compare independent primary word identities; shared owners cannot replace the primary. Native fresh reverse checks require the exact Arabic underline/details list and seed expanded gestures outside the expected target. Word-note hints must belong to the exact individual card and remain visible."
+    },
+    {
+      "area": "Mechanical parity is distinguished from meaning review",
+      "decision": "accepted",
+      "detail": "All2503 export/runtime card triplets and explicitly authored fields are checked, but these derivative parity assertions are not represented as an independent semantic oracle. The static fixtures and recorded Arabic/source readings supply that separate semantic evidence."
+    },
+    {
+      "area": "Negative controls",
+      "decision": "accepted",
+      "detail": "Read controls for neighbor over-selection, missing shared case, wrong reverse primary, false completion-particle subject, incorrect lexical base/context, omitted/duplicate fixtures, changed scope, removed native bodies, altered runners, changed historical commands and mutated snapshot inputs. Mutations alter candidate observations or bytes while retaining independently fixed expectations."
+    },
+    {
+      "area": "Native preservation",
+      "decision": "accepted",
+      "detail": "Static extraction confirmed303 original test identities remain;301 original bodies are byte-identical,2 changed bodies only route existing fixtures through the reviewed loader, and4 added methods yield307. No retained assertion method is dropped. Runner discovery remains fail-closed and full result coverage is checked. Input digests include the five new source/export/migration inputs, all shipped data and reviewed case files."
+    },
+    {
+      "area": "Historical fixture successors",
+      "decision": "accepted",
+      "detail": "All6 inherited fixture files are byte-identical to baseline. Their recorded full SHA256 values,507 total rows and all19 exact predecessor rows match. The composed loader preserves every row and assertion shape, verifies exact predecessor identity, limits transitions to Para6 and has explicit semantic reasons. Only the reviewed5:19 reverse connector changes primary from12 to13; other transitions retain the Arabic word."
+    },
+    {
+      "area": "Nineteen semantic transitions",
+      "decision": "accepted",
+      "detail": "Read every before/after assertion and reason. Rechecked final Arabic/owners for late5:61,62,63,79,81, and relied on the completed direct Arabic/source cross-review for4:156,164;5:12,15,19,24,48. Shared verbal subjects, the attached plural object, temporal ما versus داموا, and preventive أن versus تقولوا are accurately delimited."
+    },
+    {
+      "area": "Full Para6 native traversal",
+      "decision": "accepted",
+      "detail": "The retained productionTapsForEveryJuzSixWord method traverses4:148–176 and5:1–81,110 ayahs,2503 body words and4 opening words at360px and510px. It reads actual repository Tanzil and packaged runtime data and exercises body/opening Arabic taps, distinct expanded seeds, Hindi targets in both layouts, word cards and notes. No native execution occurred in this review."
+    },
+    {
+      "area": "Hindi target-count transition",
+      "decision": "accepted",
+      "detail": "Independent static Unicode lexical-run counting reproduces5455→5460 including12 unchanged opening runs. Per-ayah deltas are4:161 +1,5:5 +1,5:31 −1,5:44 +1,5:61 +2,5:66 +1. The aggregate change is explained by the actual final wording and ownership boundaries."
+    },
+    {
+      "area": "Production regression surface",
+      "decision": "accepted",
+      "detail": "No production reader implementation changed. Data authoring changes are scope-limited, generated files must reproduce exactly, and builder executable logic is unchanged outside metadata. Native helper additions strengthen Para6 reverse/card expectations while preserving existing other-Para branches."
+    }
+  ],
+  "staticInspections": {
+    "oldNativeMethods": 303,
+    "unchangedOldNativeBodies": 301,
+    "explicitLoaderTransitions": 2,
+    "newNativeMethods": 4,
+    "currentNativeMethods": 307,
+    "migratedFixtureFiles": 6,
+    "preservedRowsInThoseFiles": 507,
+    "exactFixtureSuccessors": 19,
+    "literalFixtures": 79,
+    "reverseFixtures": 73,
+    "noteFixtures": 32,
+    "para6Ayahs": 110,
+    "para6BodyWords": 2503,
+    "openingWords": 4,
+    "widthsPx": [
+      360,
+      510
+    ],
+    "linkedHindiRunsBeforeWithOpening": 5455,
+    "linkedHindiRunsAfterWithOpening": 5460
+  },
+  "executionDisclosure": {
+    "nativeTestsExecutedByThisReviewer": false,
+    "pythonTestSuitesExecutedByThisReviewer": false,
+    "historicalWorkflowExecutedByThisReviewer": false,
+    "staticReadOnlyProbesPerformed": [
+      "Native method-body inventory comparison",
+      "Fixture file SHA256 and exact predecessor-row comparison",
+      "Final Arabic/card/owner reads for difficult migration cases",
+      "Unicode lexical-run count reconciliation"
+    ],
+    "repositoryFilesEditedByThisReviewer": false
+  },
+  "limits": "This is code and semantic transition review, not a claim that pending sealed gates or native execution passed. Hashes identify the files actually inspected; substantive subsequent code changes need another delta review.",
+  "finalSourceSha256AtCodeReview": {
+    "source-vault/easy-hindi/surah-004.json": "4497e783eba2f699546bd840bdf06eea4835784701078e85a03e384fcfc9d707",
+    "source-vault/easy-hindi/surah-005.json": "e2c101dd734283f5d2eddcc10a6a3356963b98db30881a292e4cb5b5a8cb5a16"
+  },
+  "semanticReceiptLimits": [
+    "The early Maidah proposal is the original20-row semantic draft accepted by the independent reviewer. It predates the additional5:4 quoted-Arabic spelling correction and the final5:6 removal of editorial-history wording; these note-only root followups were reread and recorded in the early review. The current early range therefore has21 changed rows.",
+    "The Nisa counterreview covers the original12 changed rows plus five local owner refinements in4:149,150,153,156 and retained-card reading4:148–157. It is not a second complete29-ayah independent full-card read. Later quoted-Arabic spelling cleanups do not change the accepted semantics or owners.",
+    "The middle counterreview approval ties to the final authored proposal169bafe10666b97542af0ecdfb584196217ddbb9d5f2da27e35c5e7e36507e8b. Its earlier expanded preview predates the final5:31 मैं होऊँ context and is explicitly excluded as final publication evidence. Root rebuilt the actual data.",
+    "Proposal hashes identify those intermediate review inputs; final publication.json must seal the actual final authored/export/runtime artifacts and final evidence. These intermediate approvals must not be represented as hashes of the final published bytes."
+  ],
+  "finalQuotedArabicSpellingRead": {
+    "ref": "4:153",
+    "word": 26,
+    "note": "مِنْ अगले بَعْدِ के साथ समय का संबंध बनाता है। दोनों का साथ में हिंदी रूप के बाद है।",
+    "result": "Proper Arabic quoted مِنْ and بَعْدِ observed; no semantic or owner change."
+  }
+}

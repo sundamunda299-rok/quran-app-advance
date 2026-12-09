@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "execution": "Local Robolectric4.16.1, native graphics, Android API35, pinned AndroidX and SDK; no physical-device run",
+  "baselineCommit": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+  "readerHarnessSha256": "64938f15eee72aca900168c7d0b4fdcc93a94e42b066b822778af8f840a4b953",
+  "executedDistinctMethods": 20,
+  "retainedFullSuiteMethods": 307,
+  "fullSuiteExecutedLocally": false,
+  "phases": [
+    {
+      "name": "focused",
+      "passed": 17,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "juzSixFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+        "reviewedJuzSixLiteralTargetsKeepCompleteContext",
+        "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+        "juzSixShortHindiWordTapAndHoldKeepExactTargets",
+        "juzSixCompleteReviewReverseTargetsAtBothWidthsAndLayouts",
+        "juzFiveToTenRereadSuppliedWordsRemainNeutral",
+        "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "juzFiveToTenRereadIndependentReverseTargetsAtBothWidths",
+        "juzSixReviewedBaseMeaningsAndNotesStayVisible",
+        "juzSixCompleteReviewBaseMeaningsAtBothWidths",
+        "juzSixFreshRereadLiteralTargetsAtBothWidths",
+        "juzFiveToTenRereadLiteralTargetsAtBothWidths",
+        "juzFiveToTenRereadWordMeaningsAtBothWidths",
+        "juzSixCompleteReviewWordMeaningsAtBothWidths",
+        "juzSixFreshRereadWordCardsAtBothWidths",
+        "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+        "juzSixCompleteReviewLiteralTargetsAtBothWidths"
+      ],
+      "surefireXml": "/tmp/para6-native-focused-results.xml",
+      "surefireSha256": "cc4d5e9079fd7d2f8ee7e448ae052ade5e0b0c37819f7d0efbd70d0553c23ca7",
+      "log": "/tmp/para6-native-focused.log",
+      "logSha256": "f6b584ddd667363b6396d8cd7f3332f794348bc08834a73a4cdc3ac51ca19561"
+    },
+    {
+      "name": "finalTraversalParityInline",
+      "passed": 3,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "productionTapsForEveryJuzSixWord",
+        "juzSixFreshRereadRuntimeCardParity",
+        "reviewedLiteralPhraseOraclesRetainEveryMeaningWord"
+      ],
+      "surefireXml": "/tmp/para6-native-final-traversal-results.xml",
+      "surefireSha256": "3c32d261bf9c08b4157c342dd0430e4913fce99a1153fcbeec3b4f02d9372568",
+      "log": "/tmp/para6-native-final-traversal.log",
+      "logSha256": "a8d833caddb21ce857f275cb7e4d4f9e5b26266539d8d5371b32fa66cbd2bc04"
+    }
+  ],
+  "verification": {
+    "widthsPx": [
+      360,
+      510
+    ],
+    "ayahs": 110,
+    "arabicBodyTargetsPerWidth": 2503,
+    "openingTargetsPerWidth": 4,
+    "arabicStates": [
+      "clear selection",
+      "different word selected"
+    ],
+    "hindiTargetsPerWidthPerLayout": 5460,
+    "hindiLayouts": [
+      "collapsed",
+      "expanded clauses"
+    ],
+    "groupMemberCardsPerWidth": 89,
+    "exportRuntimeCardTriplets": 2503,
+    "explicitSourceFields": 1502,
+    "newLiteralCases": 79,
+    "newReverseCases": 73,
+    "newReverseTapHoldChecksPerWidth": 344,
+    "newWordCardCases": 32,
+    "unchangedGlobalInlineOracles": 86,
+    "historicalExactFixtureSuccessors": 19,
+    "historicalFilesChanged": 0
+  },
+  "runnerUnitTests": 21,
+  "parallelRunnerUnitTests": 32,
+  "finalPhaseFrozenInputs": {
+    "count": 489,
+    "unchangedAfterExecution": true,
+    "snapshot": "/tmp/para6-native-final-inputs.json",
+    "snapshotSha256": "0fbb0e1f6a55e7784240d80df42e918add90bca0b591739a3d0736d903ca836e"
+  },
+  "completedAtUTC": "2026-12-09T15:35:04.528693+00:00"
+}

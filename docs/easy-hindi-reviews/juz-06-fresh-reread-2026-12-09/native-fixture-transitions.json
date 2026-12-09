@@ -1,0 +1,588 @@
+{
+  "schema": 1,
+  "baselineCommit": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+  "scope": {
+    "first": "4:148",
+    "last": "5:81"
+  },
+  "transitionCount": 19,
+  "policy": "Historical files and every case remain intact. Only these exact, freshly reread Para6 assertions receive explicit successors; independent unchanged cases and all out-of-scope assertions continue unchanged.",
+  "files": {
+    "docs/easy-hindi-reviews/juz-06-focused-audit-2026-12-05/literal-cases.json": {
+      "sha256": "bf46a8495262b61e34467a53b3f3a7810be4205c83b39de82e8f809dd62a4de4",
+      "caseCount": 118,
+      "replacements": [
+        {
+          "index": 12,
+          "before": {
+            "surah": 4,
+            "ayah": 164,
+            "word": 3,
+            "pieces": [
+              {
+                "anchor": "हाल हम तुम्हें पहले",
+                "text": "हाल हम"
+              },
+              {
+                "anchor": "सुना चुके हैं",
+                "text": "सुना चुके हैं"
+              }
+            ]
+          },
+          "after": {
+            "surah": 4,
+            "ayah": 164,
+            "word": 3,
+            "pieces": [
+              {
+                "anchor": "रसूलों का हाल हम तुम्हें",
+                "text": "रसूलों का"
+              },
+              {
+                "anchor": "हाल हम तुम्हें पहले",
+                "text": "हाल हम"
+              },
+              {
+                "anchor": "सुना चुके हैं",
+                "text": "सुना चुके हैं"
+              }
+            ]
+          },
+          "reason": "The attached object هم in قصصناهم refers to those messengers; the single rendered रसूलों का is shared with the finite narration word. Its earlier हाल हम and सुना चुके हैं fragments remain."
+        },
+        {
+          "index": 48,
+          "before": {
+            "surah": 5,
+            "ayah": 12,
+            "word": 24,
+            "pieces": [
+              {
+                "anchor": "और अल्लाह को अच्छा",
+                "text": "और"
+              },
+              {
+                "anchor": "कर्ज़ दोगे",
+                "text": "कर्ज़ दोगे"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 12,
+            "word": 24,
+            "pieces": [
+              {
+                "anchor": "अगर तुम नमाज़",
+                "text": "तुम"
+              },
+              {
+                "anchor": "और अल्लाह को अच्छा",
+                "text": "और"
+              },
+              {
+                "anchor": "कर्ज़ दोगे",
+                "text": "कर्ज़ दोगे"
+              }
+            ]
+          },
+          "reason": "The second-person plural suffix in وأقرضتم shares the clause subject तुम. The conjunction and lending action retain their original literal targets."
+        },
+        {
+          "index": 60,
+          "before": {
+            "surah": 5,
+            "ayah": 15,
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "थे",
+                "text": "थे"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 15,
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "जो बातें तुम छिपाते थे",
+                "text": "तुम"
+              },
+              {
+                "anchor": "जो बातें तुम छिपाते थे",
+                "text": "थे"
+              }
+            ]
+          },
+          "reason": "كنتم includes the second-person plural subject and past time: both तुम and थे belong to it, with the intervening concealing action owned separately."
+        },
+        {
+          "index": 74,
+          "before": {
+            "surah": 5,
+            "ayah": 24,
+            "word": 5,
+            "pieces": [
+              {
+                "anchor": "हम कभी भी वहाँ दाख़िल नहीं होंगे",
+                "text": "वहाँ दाख़िल"
+              },
+              {
+                "anchor": "हम कभी भी वहाँ दाख़िल नहीं होंगे",
+                "text": "होंगे"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 24,
+            "word": 5,
+            "pieces": [
+              {
+                "anchor": "हम कभी भी वहाँ दाख़िल नहीं होंगे",
+                "text": "हम"
+              },
+              {
+                "anchor": "हम कभी भी वहाँ दाख़िल नहीं होंगे",
+                "text": "वहाँ दाख़िल"
+              },
+              {
+                "anchor": "हम कभी भी वहाँ दाख़िल नहीं होंगे",
+                "text": "होंगे"
+              }
+            ]
+          },
+          "reason": "ندخلها includes first-person plural हम and the attached place object; preserve its entry and future fragments while including the shared first-person subject."
+        },
+        {
+          "index": 76,
+          "before": {
+            "surah": 5,
+            "ayah": 24,
+            "word": 7,
+            "pieces": [
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "जब तक वे"
+              },
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "हैं"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 24,
+            "word": 7,
+            "pieces": [
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "जब तक"
+              }
+            ]
+          },
+          "reason": "Temporal ما contributes जब तक; the independently separable داموا supplies the people and continuing-state predicate, so ما must exclude वे and हैं."
+        },
+        {
+          "index": 77,
+          "before": {
+            "surah": 5,
+            "ayah": 24,
+            "word": 8,
+            "pieces": [
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "जब तक वे"
+              },
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "हैं"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 24,
+            "word": 8,
+            "pieces": [
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "वे"
+              },
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "हैं"
+              }
+            ]
+          },
+          "reason": "داموا contributes the plural subject and continuing-state predicate वे … हैं. The temporal connector जब तक belongs to preceding ما."
+        },
+        {
+          "index": 89,
+          "before": {
+            "surah": 5,
+            "ayah": 48,
+            "word": 49,
+            "pieces": [
+              {
+                "anchor": "जिनमें तुम अलग-अलग राय रखते थे",
+                "text": "थे"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 48,
+            "word": 49,
+            "pieces": [
+              {
+                "anchor": "जिनमें तुम अलग-अलग राय रखते थे",
+                "text": "तुम"
+              },
+              {
+                "anchor": "जिनमें तुम अलग-अलग राय रखते थे",
+                "text": "थे"
+              }
+            ]
+          },
+          "reason": "كنتم explicitly includes second-person plural तुम as well as past time थे; the following verb retains the differing-opinion action."
+        },
+        {
+          "index": 116,
+          "before": {
+            "surah": 5,
+            "ayah": 81,
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "तो उन्हें अपने साथी न बनाते",
+                "text": "उन्हें अपने"
+              },
+              {
+                "anchor": "तो उन्हें अपने साथी न बनाते",
+                "text": "बनाते"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 81,
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "और अगर वे अल्लाह",
+                "text": "वे"
+              },
+              {
+                "anchor": "तो उन्हें अपने साथी न बनाते",
+                "text": "उन्हें अपने"
+              },
+              {
+                "anchor": "तो उन्हें अपने साथी न बनाते",
+                "text": "बनाते"
+              }
+            ]
+          },
+          "reason": "اتخذوهم includes the plural subject and attached object; the sentence expresses वे once, shared with its finite verbs. Preserve object and making-action fragments."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/base-cases.json": {
+      "sha256": "9b57aabdee121191882ca1c255f9cf118057d35855cd0f01b593901cbdfbbfc8",
+      "caseCount": 42,
+      "replacements": [
+        {
+          "index": 11,
+          "before": {
+            "ref": "5:19",
+            "word": 13,
+            "base": "तुम कहो",
+            "context": "तुम कहो"
+          },
+          "after": {
+            "ref": "5:19",
+            "word": 13,
+            "base": "तुम कहो",
+            "context": "तुम यह कहो कि"
+          },
+          "reason": "تقولوا is the verb introducing the quoted statement; its contextual card retains तुम यह कहो कि while the lexical base remains तुम कहो."
+        },
+        {
+          "index": 31,
+          "before": {
+            "ref": "5:61",
+            "word": 9,
+            "base": "बेशक हो चुका",
+            "context": "बेशक हो चुका"
+          },
+          "after": {
+            "ref": "5:61",
+            "word": 9,
+            "base": "हो चुका",
+            "context": "चुके थे"
+          },
+          "reason": "قد marks completion and does not supply a plural subject or a separate outside-going action. The completed sentence now renders its contextual contribution चुके थे."
+        },
+        {
+          "index": 32,
+          "before": {
+            "ref": "5:61",
+            "word": 10,
+            "base": "वे बाहर गए",
+            "context": "वे बाहर गए"
+          },
+          "after": {
+            "ref": "5:61",
+            "word": 10,
+            "base": "वे बाहर निकले",
+            "context": "वे … बाहर निकल"
+          },
+          "reason": "خرجوا means they went/came out, directly expressed as वे बाहर निकले. In the reviewed sentence its own subject and action remain वे … बाहर निकल; completed-time चुके थे belongs to قد."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/literal-cases.json": {
+      "sha256": "9699cd02810a819928a560408d6d00e78c7e0e0707d4fe6047524dc262faf30a",
+      "caseCount": 100,
+      "replacements": [
+        {
+          "index": 37,
+          "before": {
+            "ref": "5:19",
+            "word": 12,
+            "pieces": [
+              {
+                "anchor": "ताकि तुम यह न कहो",
+                "text": "ताकि तुम यह न कहो"
+              },
+              {
+                "anchor": "तुम यह न कहो कि",
+                "text": "कि"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:19",
+            "word": 12,
+            "pieces": [
+              {
+                "anchor": "ताकि तुम यह न कहो",
+                "text": "ताकि"
+              },
+              {
+                "anchor": "ताकि तुम यह न कहो",
+                "text": "न"
+              }
+            ]
+          },
+          "reason": "أن supplies the preventive purpose construction ताकि … न. The adjacent تقولوا supplies तुम, the speaking action, and the quoted-statement frame यह … कि; a broad two-word link is now split."
+        },
+        {
+          "index": 68,
+          "before": {
+            "ref": "5:61",
+            "word": 16,
+            "pieces": [
+              {
+                "anchor": "छिपाते",
+                "text": "छिपाते"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:61",
+            "word": 16,
+            "pieces": [
+              {
+                "anchor": "जो वे छिपाते रहे हैं",
+                "text": "वे छिपाते"
+              }
+            ]
+          },
+          "reason": "يكتمون carries a plural verbal subject, sharing the already rendered वे with preceding كانوا. The concealing action remains unchanged."
+        },
+        {
+          "index": 72,
+          "before": {
+            "ref": "5:62",
+            "word": 13,
+            "pieces": [
+              {
+                "anchor": "जो वे करते रहे हैं",
+                "text": "करते"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:62",
+            "word": 13,
+            "pieces": [
+              {
+                "anchor": "जो वे करते रहे हैं",
+                "text": "वे करते"
+              }
+            ]
+          },
+          "reason": "يعملون carries a plural verbal subject, sharing वे with preceding كانوا while retaining its own करते action."
+        },
+        {
+          "index": 74,
+          "before": {
+            "ref": "5:63",
+            "word": 13,
+            "pieces": [
+              {
+                "anchor": "जो वे करते रहे हैं",
+                "text": "करते"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:63",
+            "word": 13,
+            "pieces": [
+              {
+                "anchor": "जो वे करते रहे हैं",
+                "text": "वे करते"
+              }
+            ]
+          },
+          "reason": "يصنعون carries a plural verbal subject, sharing वे with preceding كانوا while retaining its own करते action."
+        },
+        {
+          "index": 96,
+          "before": {
+            "ref": "5:79",
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "जो वे करते रहे थे",
+                "text": "करते"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:79",
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "जो वे करते रहे थे",
+                "text": "वे करते"
+              }
+            ]
+          },
+          "reason": "يفعلون carries a plural verbal subject, sharing the final clause subject वे with preceding كانوا; the earlier occurrence of वे stays outside this exact anchor."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/reverse-cases.json": {
+      "sha256": "7aedaede946a5b7ebe4120b2cf24e2ada8374ec65add06fd6f8dbd31f3f64a03",
+      "caseCount": 75,
+      "replacements": [
+        {
+          "index": 30,
+          "before": {
+            "ref": "5:19",
+            "word": 12,
+            "anchor": "तुम यह न कहो कि",
+            "text": "कि"
+          },
+          "after": {
+            "ref": "5:19",
+            "word": 13,
+            "anchor": "तुम यह न कहो कि",
+            "text": "कि"
+          },
+          "reason": "The Hindi कि in the quoted-statement frame तुम यह न कहो कि belongs with تقولوا (word13). Preventive أن (word12) owns ताकि and न, so reverse selection must move to the speaking verb."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/literal-cases.json": {
+      "sha256": "de96e662ae6a4757e94ef754bc7277455153b5d304e13a4fc03f678756be3ce3",
+      "caseCount": 27,
+      "replacements": [
+        {
+          "index": 1,
+          "before": {
+            "ref": "4:156",
+            "word": 2,
+            "pieces": [
+              {
+                "anchor": "इनकार करने और मरयम",
+                "text": "और"
+              },
+              {
+                "anchor": "झूठा इल्ज़ाम लगाने की वजह से भी",
+                "text": "लगाने की वजह से भी"
+              }
+            ]
+          },
+          "after": {
+            "ref": "4:156",
+            "word": 2,
+            "pieces": [
+              {
+                "anchor": "और उनके इनकार",
+                "text": "उनके"
+              },
+              {
+                "anchor": "इनकार करने और मरयम",
+                "text": "और"
+              },
+              {
+                "anchor": "झूठा इल्ज़ाम लगाने की वजह से भी",
+                "text": "लगाने की वजह से भी"
+              }
+            ]
+          },
+          "reason": "وقولهم includes their attached plural possessor هم. The shared Hindi उनके belongs both to their disbelief and their utterance; conjunction and causal action fragments remain."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/literal-cases.json": {
+      "sha256": "9150d358c0d53b0b55b84dd69cda29f6a3657575796a5c768e7ce996ef8eb0ed",
+      "caseCount": 145,
+      "replacements": [
+        {
+          "index": 61,
+          "before": {
+            "ref": "5:81",
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "तो उन्हें अपने साथी",
+                "text": "उन्हें अपने"
+              },
+              {
+                "anchor": "साथी न बनाते",
+                "text": "बनाते"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:81",
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "और अगर वे अल्लाह",
+                "text": "वे"
+              },
+              {
+                "anchor": "तो उन्हें अपने साथी",
+                "text": "उन्हें अपने"
+              },
+              {
+                "anchor": "साथी न बनाते",
+                "text": "बनाते"
+              }
+            ]
+          },
+          "reason": "اتخذوهم includes the plural subject and attached object, sharing the single sentence subject वे. Its former object and making-action literal targets are retained."
+        }
+      ]
+    }
+  }
+}

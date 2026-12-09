@@ -1,0 +1,89 @@
+{
+  "reviewer": "maidah_early_audit",
+  "scope": "All 22 proposed source rows in 5:28–54",
+  "inputProposalSha256": "169bafe10666b97542af0ecdfb584196217ddbb9d5f2da27e35c5e7e36507e8b",
+  "reviewedRefs": [
+    "5:28",
+    "5:29",
+    "5:31",
+    "5:32",
+    "5:33",
+    "5:34",
+    "5:35",
+    "5:36",
+    "5:37",
+    "5:38",
+    "5:39",
+    "5:40",
+    "5:41",
+    "5:44",
+    "5:45",
+    "5:47",
+    "5:48",
+    "5:49",
+    "5:51",
+    "5:52",
+    "5:53",
+    "5:54"
+  ],
+  "method": "Read every proposed changed paragraph, span/owner list and word-meaning/note delta against the complete canonical Arabic of that ayah; compare all 22 full paragraphs with archived Urdu Jalandhari and Hindi Omari. Inspect resulting exported cards for 5:53 quoted pronouns and 5:54 subject owners. Primary Corpus morphology verified 5:31:14 and 5:44:14. This was a complete correction cross-review, not an independent full-card reading of all 27 middle ayahs.",
+  "result": "Accepted after complete source-comparison cross-review and rereading the final local refinements.",
+  "acceptedHighlights": [
+    "5:31 clearer inability question preserves Arabic first-person question and ability verb.",
+    "5:40 पर repairs the Hindi relation for عَلَى.",
+    "5:44 दीन के रहनुमा appropriately distinguishes rabbis/leaders from the following scholars, with the role explained in the note.",
+    "5:44/45/47 independent هُم pronouns correctly share वही rather than being mistaken for the Hindi copula.",
+    "Shared से/को/पर remain narrowly scoped; respective noun names are not incorrectly shared.",
+    "5:53 literal वे versus quoted हम is already explicitly explained and preserved."
+  ],
+  "followups": [
+    {
+      "ref": "5:31",
+      "severity": "authored-data consistency",
+      "finding": "The source link14 still contains the old wording in its fourth-field note, although custom teacherNote overrides runtime display.",
+      "requested": "Replace or remove the stale fourth-field note so authored data agrees with the revised Hindi.",
+      "status": "resolved; revised source, link/card text and owners reread"
+    },
+    {
+      "ref": "5:31",
+      "severity": "precision refinement",
+      "finding": "The actual first-person verbs أكون and فأواري do not select the written मैं.",
+      "requested": "Split g15_16 into nominalizer15 and verb16, sharing हो (primary16, additional15). Split क्या मैं so only मैं is shared with16 and20. Keep the question/inability words solely14.",
+      "status": "resolved; revised source, link/card text and owners reread"
+    },
+    {
+      "ref": "5:40",
+      "severity": "missing shared subject",
+      "finding": "Written वह is exclusive to يعذب even though يشاء/ويغفر/يشاء share that explicit Hindi subject.",
+      "requested": "Share short वह at9 with11,12,14.",
+      "status": "resolved; revised source, link/card text and owners reread"
+    },
+    {
+      "ref": "5:54",
+      "severity": "missing shared subject",
+      "finding": "Written वह at32 also supplies subject of يشاء at34.",
+      "requested": "Share short वह with34, retaining इसे solely32.",
+      "status": "resolved; revised source, link/card text and owners reread"
+    }
+  ],
+  "primarySources": [
+    "https://corpus.quran.com/wordmorphology.jsp?location=(5:31:14)",
+    "https://corpus.quran.com/wordmorphology.jsp?location=(5:44:14)"
+  ],
+  "nativeUiExecutedByThisReviewer": false,
+  "finalDeltaReview": {
+    "refs": [
+      "5:28",
+      "5:29",
+      "5:31",
+      "5:40",
+      "5:54"
+    ],
+    "result": "Accepted. First-person subject sharing is limited to the actual finite verbs. In 5:31 AN shares only हो, source note and custom note agree, and अكون context is grammatical मैं होऊँ. Shared वह in 5:40 and 5:54 does not include unrelated object text.",
+    "notes": [
+      "5:28 मैं is shared by إني and أخاف; तो remains solely with إني.",
+      "5:29 मैं is shared by إني and أريد; तू is shared by تبوء and فتكون; ही remains solely with تبوء."
+    ]
+  },
+  "expandedPreviewStatus": "The earlier expanded preview predates the final 5:31 context wording; approval is tied to the final authored proposal SHA256 above. The lead regenerated repository data from that source."
+}

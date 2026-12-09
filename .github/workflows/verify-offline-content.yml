@@ -54,6 +54,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
@@ -140,6 +141,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
@@ -201,6 +203,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Authenticate the Para 6 predecessor for live native checks
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 5d376b0c7badfb3937517aa85a1144480b0c1f09
+          test "$(git rev-parse '5d376b0c7badfb3937517aa85a1144480b0c1f09^{tree}')" = 9a2fb64db9579e083fdd152a6e05fb85f8f8240f
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py
       - name: Run the API 35 reader test suite
         run: |
           set -euo pipefail
@@ -229,6 +237,7 @@ jobs:
             --maven-arg="-s" \
             --maven-arg="$PWD/docs/easy-hindi-reviews/native-reader/ci-settings.xml" \
             --maven-arg="-Drobolectric.dependency.dir=$work/sdk"
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py
       - name: Show the failed native reader batch
         if: failure()
         run: |
@@ -610,6 +619,15 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para9-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted main before the Para 6 reread
+        run: |
+          set -euo pipefail
+          accepted=5d376b0c7badfb3937517aa85a1144480b0c1f09
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 9a2fb64db9579e083fdd152a6e05fb85f8f8240f
+          snapshot="$RUNNER_TEMP/accepted-para6-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$snapshot"
       - name: Rebuild and verify all evidence with networking disabled
         run: |
           set -euo pipefail
@@ -621,6 +639,10 @@ jobs:
             env PATH="$PATH" JAVA_HOME="$JAVA_HOME" HOME="$HOME" \
             ANDROID_HOME="${ANDROID_HOME:-}" RUNNER_TEMP="$RUNNER_TEMP" \
             bash -euo pipefail <<'OFFLINE'
+          # Preserve this entire accepted command block in the exact baseline.
+          current_repo="$PWD"
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-baseline"
+          cd "$RUNNER_TEMP/accepted-para6-baseline"
           # Current data and semantic regressions always exercise the live checkout.
           python3 docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/integration.py
           python3 tools/build_easy_hindi.py
@@ -704,7 +726,38 @@ jobs:
           fi
           python3 tools/check_hadith.py
           python3 tools/check_hadith_runtime.py --dependencies "$RUNNER_TEMP/hadith-host-search"
+          cd "$current_repo"
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-baseline"
           OFFLINE
+      - name: Rebuild and verify live Para 6 content with networking disabled
+        run: |
+          set -euo pipefail
+          sudo unshare --net -- setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --init-groups -- \
+            env PATH="$PATH" JAVA_HOME="$JAVA_HOME" HOME="$HOME" \
+            ANDROID_HOME="${ANDROID_HOME:-}" RUNNER_TEMP="$RUNNER_TEMP" \
+            bash -euo pipefail <<'PARA6'
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py
+          python3 tools/build_content.py
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/verify.py --json
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/test_review.py
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/test_integration.py
+          python3 tools/validate_easy_hindi.py
+          python3 tools/test_easy_hindi_validation.py
+          git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
+          python3 tools/prepare_open_hadith_data.py
+          python3 tools/build_hadith.py --source build/generated/hadith-source
+          ANDROID_JAR="${ANDROID_HOME:-}/platforms/android-35/android.jar"
+          AAPT2="${ANDROID_HOME:-}/build-tools/35.0.0/aapt2"
+          if [[ -f "$ANDROID_JAR" && -x "$AAPT2" ]]; then
+            python3 tools/check.py --android-jar "$ANDROID_JAR" --aapt2 "$AAPT2"
+          else
+            python3 tools/check.py
+          fi
+          python3 tools/check_hadith.py
+          python3 tools/check_hadith_runtime.py --dependencies "$RUNNER_TEMP/hadith-host-search"
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py
+          PARA6
       - name: Verify Android debug and release packaging and lint
         run: |
           set -euo pipefail
@@ -1068,6 +1121,15 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para9-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted main before the Para 6 reread
+        run: |
+          set -euo pipefail
+          accepted=5d376b0c7badfb3937517aa85a1144480b0c1f09
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 9a2fb64db9579e083fdd152a6e05fb85f8f8240f
+          snapshot="$RUNNER_TEMP/accepted-para6-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$snapshot"
       - name: Replay the exact historical offline workflow
         run: |
           set -euo pipefail
@@ -1079,5 +1141,11 @@ jobs:
             env PATH="$PATH" JAVA_HOME="$JAVA_HOME" HOME="$HOME" \
             ANDROID_HOME="${ANDROID_HOME:-}" RUNNER_TEMP="$RUNNER_TEMP" \
             bash -euo pipefail <<'OFFLINE'
+          # Preserve this entire accepted command block in the exact baseline.
+          current_repo="$PWD"
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-baseline"
+          cd "$RUNNER_TEMP/accepted-para6-baseline"
           python3 docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para19-publication" --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication" --accepted-publication-snapshot "$RUNNER_TEMP/accepted-para24-main22-publication" --accepted-main-snapshot "$RUNNER_TEMP/accepted-main22-publication" --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication" --replay-parent "${{ matrix.parent }}" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --para26-snapshot "$RUNNER_TEMP/reviewed-para26-before-main"
+          cd "$current_repo"
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-baseline"
           OFFLINE

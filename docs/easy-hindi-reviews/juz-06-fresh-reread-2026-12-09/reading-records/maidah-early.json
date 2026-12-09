@@ -1,0 +1,495 @@
+{
+  "reviewer": "maidah_early_audit",
+  "range": "5:1–27",
+  "ayahCount": 27,
+  "wordCount": 740,
+  "inputCommit": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+  "sourceComparison": [
+    "source-vault/translations/urdu_jalandhari.json",
+    "source-vault/translations/hindi_omari.json"
+  ],
+  "webChecks": [
+    "https://corpus.quran.com/wordmorphology.jsp?location=(5:6:35)",
+    "https://quranenc.com/hi/browse/hindi_omari/5"
+  ],
+  "method": "One fresh complete Arabic-Hindi-card-owner reading, followed by manual review of proposed edits; pure-data validation only, no native UI execution by this reviewer.",
+  "ayahs": [
+    {
+      "ref": "5:1",
+      "arabicWordCount": 23,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Split the separable ईमान / वालो address so each Arabic word selects its own Hindi component, preserving the complete Hindi paragraph."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:2",
+      "arabicWordCount": 52,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Split the separable ईमान / वालो address so each Arabic word selects its own Hindi component, preserving the complete Hindi paragraph.",
+        "Split मस्जिदे- / हराम: tapping المسجد no longer selects the adjoining الحرَام component."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:3",
+      "arabicWordCount": 61,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Split इनकार करने / वाले into the actual predicate and relative-pronoun owners; all food exceptions, prohibitions, and perfected-religion clauses retain their existing meaning."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:4",
+      "arabicWordCount": 31,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Full hunting, training, naming, permission and accounting clauses retained; existing shared सधाया/नाम realizations reviewed.",
+        "Final script-level proofread found Devanagari म mixed into the quoted Arabic in the link/card note. Root replaced it with proper Arabic مِنْ; final spelling reread, with meaning and owners unchanged."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Additional note-only proofreading correction; final root-integrated Arabic مِنْ spelling reread"
+    },
+    {
+      "ref": "5:5",
+      "arabicWordCount": 43,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Split مِن / قَبْلِكُمْ across तुम / से / पहले without altering marriage qualifications or the continuous permission clause."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:6",
+      "arabicWordCount": 61,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Split the separable ईमान / वालो address so each Arabic word selects its own Hindi component, preserving the complete Hindi paragraph.",
+        "Move the second हो from عَلَى to كُنْتُم; add the genuinely shared subject वह to completing the favour; improve बनाया हो to बनाए हों; expose the existing chosen لامستم interpretation alongside its literal base meaning without changing the accepted interpretation.",
+        "Final visible-note cleanup removed the editorial-history phrase about the old choice; literal touch/contact and contextual physical-relations distinction remains explicit."
+      ],
+      "changed": true,
+      "paragraphChanged": true,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:7",
+      "arabicWordCount": 19,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Covenant, speech quotation, shared हमने and whose-lesson pronouns are already correctly owned."
+      ],
+      "changed": false,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Complete primary-review reading; no changed row was sent for independent correction review"
+    },
+    {
+      "ref": "5:8",
+      "arabicWordCount": 26,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Split the separable ईमान / वालो address so each Arabic word selects its own Hindi component, preserving the complete Hindi paragraph."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:9",
+      "arabicWordCount": 10,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Promise subject, beneficiary, forgiveness and reward all correct; no change."
+      ],
+      "changed": false,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Complete primary-review reading; no changed row was sent for independent correction review"
+    },
+    {
+      "ref": "5:10",
+      "arabicWordCount": 7,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Relative group, negation-free rejection, signs and fire-dweller result already correctly separated."
+      ],
+      "changed": false,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Complete primary-review reading; no changed row was sent for independent correction review"
+    },
+    {
+      "ref": "5:11",
+      "arabicWordCount": 23,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Split the separable ईमान / वालो address so each Arabic word selects its own Hindi component, preserving the complete Hindi paragraph.",
+        "Split उठाने / का between يَبْسُطُوا and أَن; the noun हाथ remains solely with أَيْدِيَهُمْ."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:12",
+      "arabicWordCount": 45,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Split बनी / इसराईल; retain the inseparable number बारह with individual two/ten cards; link the shared तुम to all five second-person predicates and मैं to both divine promises; clarify the loan and expiation idioms in visible notes."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:13",
+      "arabicWordCount": 32,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Remove the incorrect group selection of उन्हें for بِهِ. Only सीख remains shared; ذُكِّرُوا retains the passive verb and plural recipients. Keep the genuinely inseparable لا تزال continuation idiom."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:14",
+      "arabicWordCount": 25,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Existing مِن/الذين reverse pieces, ذُكّروا/بِهِ shared lesson, and coordinated past predicates correctly preserve their owners."
+      ],
+      "changed": false,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Complete primary-review reading; no changed row was sent for independent correction review"
+    },
+    {
+      "ref": "5:15",
+      "arabicWordCount": 23,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Correctly share तुम between كُنْتُمْ and تُخْفُونَ, and वह between explaining and passing over; retain the accepted contextual reading of يَعْفُو."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:16",
+      "arabicWordCount": 18,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Guidance, pursuit of approval, ways of peace and movement from darkness into light accurately translated and linked."
+      ],
+      "changed": false,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Complete primary-review reading; no changed row was sent for independent correction review"
+    },
+    {
+      "ref": "5:17",
+      "arabicWordCount": 42,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Improve the awkward हर चीज़ की क़ुदरत to हर चीज़ पर क़ुदरत, aligning the actual preposition عَلَى.",
+        "Share वह between يَخْلُقُ and يَشَاءُ; retain the genuine infinitive group أَن يُهْلِكَ and its individual lexical cards."
+      ],
+      "changed": true,
+      "paragraphChanged": true,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:18",
+      "arabicWordCount": 30,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Share the single written वह with both occurrences of يَشَاءُ and وَيُعَذِّبُ, preserving independent targets for each whom-object."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:19",
+      "arabicWordCount": 28,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Improve the awkward हर चीज़ की क़ुदरत to हर चीज़ पर क़ुदरत, aligning the actual preposition عَلَى.",
+        "Separate the purpose connective أَن from the actual second-person saying verb تَقُولُوا; keep the supplied preventive sense explained instead of assigning all seven Hindi words to both tokens."
+      ],
+      "changed": true,
+      "paragraphChanged": true,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:20",
+      "arabicWordCount": 22,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Link shared उसने to both making/giving predicates and the final يُؤْتِ; preserve the final negation separately with لَمْ."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:21",
+      "arabicWordCount": 14,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Clarify كَتَبَ as the contextual allocation/decree while retaining the accepted literal main wording and inseparable पीछे idiom."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:22",
+      "arabicWordCount": 17,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Add the real first-person plural owner نَدْخُلَهَا to हम, retaining the independent emphatic negation and until-condition."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:23",
+      "arabicWordCount": 21,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Separate डरने from वालों; preserve and expose the already selected contextual referent अल्लाह rather than mistaking it for a standalone Arabic name here."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:24",
+      "arabicWordCount": 16,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Split temporal مَا from دَامُوا so जब तक no longer selects the people/verb; share हम with نَدْخُلَهَا."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:25",
+      "arabicWordCount": 13,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Exclusive-control idiom, first-person subject and separate people/adjective/direction selections correct."
+      ],
+      "changed": false,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Complete primary-review reading; no changed row was sent for independent correction review"
+    },
+    {
+      "ref": "5:26",
+      "arabicWordCount": 14,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Move the determiner इन to the people noun القوم, keeping only नाफ़रमान with the separate adjective الفاسقين."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    },
+    {
+      "ref": "5:27",
+      "arabicWordCount": 24,
+      "reviewed": [
+        "canonical Arabic words",
+        "Hindi paragraph and summary",
+        "every effective base/context/teacher-note card",
+        "every clause and forward/reverse Hindi owner",
+        "archived Jalandhari and Omari comparison"
+      ],
+      "findings": [
+        "Make the two speakers of قَالَ explicit in the corresponding visible notes without adding unattested names or changing the narrative."
+      ],
+      "changed": true,
+      "paragraphChanged": false,
+      "independentReviewStatus": "Changed row independently accepted by reference_audit in para6-early-counterreview.json"
+    }
+  ],
+  "independentChangedRowReview": "/tmp/para6-early-counterreview.json",
+  "fixtureFile": "/tmp/para6-early-fixtures.json",
+  "fixtureVerification": {
+    "literal": 18,
+    "reverse": 18,
+    "baseContextNote": 10,
+    "passed": 46,
+    "failed": 0,
+    "target": "Fresh compiled compact runtime; expectations hand selected from Arabic semantics and reviewed mapping decisions"
+  },
+  "finalLocalFollowups": "Root-integrated note spelling at5:4 and user-facing note cleanup at5:6 reread after the20-row independent counterreview; original draft retained as review evidence."
+}
