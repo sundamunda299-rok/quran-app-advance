@@ -1,0 +1,897 @@
+{
+  "scope": [
+    "31:1–34",
+    "32:1–30"
+  ],
+  "reviewer": "/root/review_surah31_32",
+  "date": "2026-12-09",
+  "ayahCount": 64,
+  "arabicWordCount": 918,
+  "firstReadingCompleted": true,
+  "changedResultsActuallyReread": true,
+  "independentSecondReading": "Completed by /root/review_surah30: all64 ayat/918 words, including final8 changed-row confirmation; receipt /tmp/para21-second-31-32.json.",
+  "humanScholarlyCertification": false,
+  "allVerseComparisonSources": [
+    "source-vault/tanzil/quran-uthmani.txt via canonical_words",
+    "source-vault/translations/hindi_omari.json",
+    "source-vault/translations/english_saheeh.json"
+  ],
+  "targetedUrduComparison": [
+    "31:10",
+    "31:32",
+    "32:3",
+    "32:5",
+    "32:14",
+    "32:23"
+  ],
+  "primaryWebChecks": [
+    "https://quran.com/luqman/32/tafsirs/en-tafisr-ibn-kathir",
+    "https://quran.com/luqman/33/tafsirs/en-tafisr-ibn-kathir",
+    "https://quran.com/luqman/28/tafsirs/en-tafisr-ibn-kathir",
+    "https://quran.com/as-sajdah/28/tafsirs/en-tafisr-ibn-kathir",
+    "https://quran.com/as-sajdah/9/tafsirs/en-tafisr-ibn-kathir"
+  ],
+  "validation": {
+    "sourceRows": 64,
+    "effectiveExpandedRows": 64,
+    "check_row": "PASS",
+    "manualFixtureValidation": "Original 40 literal, 38 reverse, 33 card cases passed. Late 32:20 added 2 literal, 1 reverse, 1 card; late six-row consistency correction adds 11 literal, 6 reverse, 7 card cases. All additions passed against actual final rows; aggregate reviewer fixtures: 53 literal, 45 reverse, 41 card cases. Root appends the last prepared additions to combined files.",
+    "nativeAndroid": "Not performed by this reviewer; parent/harness reviewer handles it.",
+    "latePastAuxiliaryConsistency": {
+      "refs": [
+        "31:15",
+        "32:14",
+        "32:17",
+        "32:19",
+        "32:24",
+        "32:25"
+      ],
+      "actualSourceAndEffectiveRowsValidated": 6,
+      "literalCasesValidated": 12,
+      "literalCasesAlreadyCovered": 1,
+      "reverseCasesValidated": 6,
+      "runtimeAndExpandedCardsValidated": 7,
+      "status": "PASS",
+      "combinedFixtureAppendOwner": "/root"
+    }
+  },
+  "ayahs": [
+    {
+      "ref": "31:1",
+      "wordCount": 1,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Disconnected opening letters retain their names; note correctly avoids a fixed invented meaning.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "0d8c8866115ebef00f1bea4ad267c8bc2992f63a57b268bb4f612644d2426ae4",
+      "afterRowSha256": "0d8c8866115ebef00f1bea4ad267c8bc2992f63a57b268bb4f612644d2426ae4"
+    },
+    {
+      "ref": "31:2",
+      "wordCount": 4,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Wise-book genitive, demonstrative and verse noun each own the correct Hindi fragment.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "c8d3fba4b7bb8002781536eb6b4021147430ecbe2c3dab2ff6fa590acc139a21",
+      "afterRowSha256": "c8d3fba4b7bb8002781536eb6b4021147430ecbe2c3dab2ff6fa590acc139a21"
+    },
+    {
+      "ref": "31:3",
+      "wordCount": 3,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Guidance/mercy and the beneficiary doers of good retain their distinct words.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "af05d822ed30e8cc5d9a8599f3fbe0f4681261605367584dfcc3c87da5f606aa",
+      "afterRowSha256": "af05d822ed30e8cc5d9a8599f3fbe0f4681261605367584dfcc3c87da5f606aa"
+    },
+    {
+      "ref": "31:4",
+      "wordCount": 9,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Prayer, zakat and certainty of the Hereafter are complete; repeated hum now retains expressed subject and emphasis.",
+      "changes": [
+        "Repeated هُمْ now shares वे rather than selecting only ही; individual pronoun card explains emphasis."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "83fe34a15130ab4f7e01653906f55cd40dcd7aa2846cd83e46ac92d6f690ab33",
+      "afterRowSha256": "42930890b0f83fab998314737cac6b5476a41c77be5e3541087d723053cf1236"
+    },
+    {
+      "ref": "31:5",
+      "wordCount": 8,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Guidance from their Lord and success are complete; repeated hum now shares ye as well as hi.",
+      "changes": [
+        "هُمُ shares the expressed subject ये, with its own emphatic ही."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "71bf9240a500cdac48444a2a15cc4006f53930b957014111e2e8252b304c0caa",
+      "afterRowSha256": "b835702876e864f4f5dfc5a32dc1a1edfae5355c31e91d455b65055191ecf8cc"
+    },
+    {
+      "ref": "31:6",
+      "wordCount": 18,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Diversive speech, purpose of misleading, lack of knowledge and humiliation read in full; individual preposition/pronoun scope repaired.",
+      "changes": [
+        "Removed neighbouring nouns/case from individual cards; restored لَهُمْ pronoun and shared expressed antecedent."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "6b4a2ead214c90101bd3557a94cefb232e163083e0c510e2ba31b98e9b0869e7",
+      "afterRowSha256": "edbeb6ccbc68bbdf13b7178bb30bd21c076cb1bdb301f32172bde8370ce1f44b"
+    },
+    {
+      "ref": "31:7",
+      "wordCount": 16,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Arrogant turning, two as-if comparisons and sarcastic tidings of punishment checked; verb/noun card contamination removed.",
+      "changes": [
+        "Separated the hearing verb from negation and removed the neighbouring punishment noun from فَبَشِّرْهُ card."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "8e0408df9ab0cd579d502df89232c3bd4bf14f433e0f1c9bce0f5c32c268045a",
+      "afterRowSha256": "5077adaa1d0d8849996c97cf5fc4973ddd41d093baea6255555168033d518880"
+    },
+    {
+      "ref": "31:8",
+      "wordCount": 8,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Belief plus good deeds, beneficiary pronoun and gardens of delight are complete and correctly linked.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "9788b590679ad0c47ecc4402b721fcb35b874ca0266e4d6948461d576668253a",
+      "afterRowSha256": "9788b590679ad0c47ecc4402b721fcb35b874ca0266e4d6948461d576668253a"
+    },
+    {
+      "ref": "31:9",
+      "wordCount": 8,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Eternal residence continues prior verse; promise/truth and divine attributes remain separately linked.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "e1c6c6f7af35f49236346ba9231abe51432bb2a30b927409c606f2823f9bf9bf",
+      "afterRowSha256": "e1c6c6f7af35f49236346ba9231abe51432bb2a30b927409c606f2823f9bf9bf"
+    },
+    {
+      "ref": "31:10",
+      "wordCount": 27,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Pillar interpretation retained after comparison; plant kind, every, partitive relation and repeated divine subjects now have precise ownership.",
+      "changes": [
+        "Restored exact kind noun زَوْجٍ, separated كُلِّ/مِن, complete shared subjects, and corrected बिना/खंभे cards; retained documented pillar interpretation."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "862ea1f680406f9109a15b7a70ec7b6102295c37b8d79e0782e4859b4dc68e12",
+      "afterRowSha256": "25a4735a12dd6a037288ac0d7962968f5212d49f82d9accbca6fa5c6f1766c93"
+    },
+    {
+      "ref": "31:11",
+      "wordCount": 14,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Creation challenge distinguishes demonstrative, creation, maker, alternatives and clear error; no repair required.",
+      "changes": [
+        "Reverse primary owner of सिवा changed from مِن to lexical دُونِهِ, retaining مِن as shared owner; identified by independent reviewer and reread."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "ad3d93fe1b00c9aba6995ae9521b78a4aec44403ce6078ce4716adc96408af8c",
+      "afterRowSha256": "1b748b2275cce7e0196798597ebdd89d2e2ed8aba308f9ced9778df075831cb2"
+    },
+    {
+      "ref": "31:12",
+      "wordCount": 18,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Wisdom, gratitude benefiting oneself and divine self-sufficiency are complete; every conditional and pronoun traced.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "a2d5b2de1118e86ebe3108ffff9ea6f77959899b17122bd5adad0da33d244694",
+      "afterRowSha256": "a2d5b2de1118e86ebe3108ffff9ea6f77959899b17122bd5adad0da33d244694"
+    },
+    {
+      "ref": "31:13",
+      "wordCount": 14,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Father/son address, admonition, prohibition and emphatic injustice checked; shared son-object and emphatic marker repaired.",
+      "changes": [
+        "Restored the object pronoun of admonishing and the emphatic لَ; explained शिर्क in the individual note."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "47aaf36db5eaea4734ef49d7135ba565aadaa7a5fa7be8722d169d02068479db",
+      "afterRowSha256": "f038bc24aabf6248b66f6c0b70a2e72817ce67bfbb0635ad28a4524c0aa33e6c"
+    },
+    {
+      "ref": "31:14",
+      "wordCount": 17,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Maternal weakness, two-year weaning, gratitude to both and return checked; obsolete zero-owner note corrected.",
+      "changes": [
+        "Corrected stale editorial claim that the repeated command was unlinked; it is explicitly linked to وَوَصَّيْنَا."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "67ee03aa3f494787767a7d96c1f9344b9a19f6f0d2ce02c864b372844aba13ab",
+      "afterRowSha256": "c94c9d0a3451e372127dbfc5211489cff81e5b3ea90ea9a03467944be081fce7"
+    },
+    {
+      "ref": "31:15",
+      "wordCount": 29,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Conditional pressure toward shirk versus continued kind companionship preserved; resumptive pronoun complete and relative cards scoped. Late consistency reread found a past-auxiliary over-share missed in the initial reading: थे now belongs only to auxiliary word 28, while action word 29 retains its shared subject and work/action meaning; the action card now distinguishes its present-form base from past time supplied by the auxiliary.",
+      "changes": [
+        "Restored بِهِ resumptive pronoun ownership and kept relative-pronoun cards separate from their following descriptions.",
+        "Late past-auxiliary consistency correction: removed action word 29 from separately written थे, retained all subject/work-noun sharing, and corrected the action card base/context/note; full Hindi unchanged."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "dc69a4ec5375db28cbeec061f0060bac7412dafb8f6643ab1b37240accf0425c",
+      "afterRowSha256": "8cfb5159057b74a40e64ea3ad76fe304a56cfe992f44d8555c8ebd425e6733cf",
+      "lateCorrection": {
+        "findingStage": "late consistency review after32:20 native-oracle correction",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The initial reading missed shared past-auxiliary ownership. The later full-row consistency reread isolated थे to word28, retained shared तुम and all action/work-noun ownership, and corrected action word29 base/context/note.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete row/cards/owners manually read before preparation; actual final Arabic/full Hindi/all owners and affected cards reread after edit; source/effective validation and all independent planned cases passed, with runtime/export card parity.",
+        "previousAfterRowSha256": "ee2a013815665ab850ce39693b543e31a6e3dad1c835b266f6db8a49e9bf40ce",
+        "correctedAfterRowSha256": "8cfb5159057b74a40e64ea3ad76fe304a56cfe992f44d8555c8ebd425e6733cf",
+        "independentReread": "Requested from /root/review_surah30 after actual source edit; separate independent receipt records its outcome."
+      }
+    },
+    {
+      "ref": "31:16",
+      "wordCount": 24,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Mustard seed, rock/heavens/earth and bringing forth complete; comparative measure owns its ke and explains weight.",
+      "changes": [
+        "Moved comparative के to مِثْقَالَ and restored its weight/measure meaning."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "f2f31a5f32a11a8aadeebab19d280fa1c34ca12ebda90690bbd3472287170516",
+      "afterRowSha256": "2530cda634f3887dcb9dff5c6f8d38e3991745d0aa9cf4b0e24424cf7a117355"
+    },
+    {
+      "ref": "31:17",
+      "wordCount": 17,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Prayer, enjoining good, forbidding wrong and patience complete; contextual affliction belongs to relative ma, not arriving verb.",
+      "changes": [
+        "Assigned contextual affliction noun to the relative مَا, not أَصَابَكَ; restored conjunctions in individual base cards."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "9b06982dee24f357d5d478cf72538c3da16500bb938eaa075eaeb8926248ba00",
+      "afterRowSha256": "3eb3e739ed777ae45629c7bbd961fbc6bf08881c7ee6464742631aa2eee4a188"
+    },
+    {
+      "ref": "31:18",
+      "wordCount": 16,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Cheek-turning idiom and proud gait distinct; literal cheek and turning separated, final case shared across both blameworthy descriptions.",
+      "changes": [
+        "Separated turning verb from cheek noun; shared final case marker across both descriptions of the same person."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "ab24d2f051581dd7021ed64e7309505f904ca7d71273d3be1d0414ae07822f8f",
+      "afterRowSha256": "488497edaa6a75a4f880c3415da8bff598b52886593f272e33517cbc45f2f42f"
+    },
+    {
+      "ref": "31:19",
+      "wordCount": 11,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Moderate walk, lowering voice and donkey comparison checked; emphatic lam linked to shared beshak.",
+      "changes": [
+        "Restored emphatic لَ to the shared बेशक selection."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "73c1fccf59a746c201595ccc4014b0e97f9676461315ff4ee0fbbf99b7259de3",
+      "afterRowSha256": "79f85bf2a4127104fa5972f1e44d97650fac4e221fb72329fc4719e7ccb5212c"
+    },
+    {
+      "ref": "31:20",
+      "wordCount": 30,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Subjection, apparent/hidden favours and unsupported dispute checked; independent without/knowledge cards now match exact scope.",
+      "changes": [
+        "Kept individual مِن/بِغَيْرِ/عِلْمٍ meanings free of their neighbouring noun or case."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "7ef83695d89ff67b36da996a492c45f38effc6d77141976800bdfb0de9040c1c",
+      "afterRowSha256": "f5d9f52cf5a427c58c313f69563f5052ca400f3c28582c8e9b72c6800018642a"
+    },
+    {
+      "ref": "31:21",
+      "wordCount": 21,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Revelation versus ancestral way and even-if Satan condition checked; alayhi now includes repeated pronouns, not just par.",
+      "changes": [
+        "عَلَيْهِ now includes the corresponding उस/जिस pronouns rather than only the two postpositions."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "d85ac955887d07bce203647329757984a18a9901cc12833bf4a0a581b87bb9c2",
+      "afterRowSha256": "0769717a96e317b9d2a4f349575006f7cd194c401acfa29eca6fce35d7f5506c"
+    },
+    {
+      "ref": "31:22",
+      "wordCount": 15,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Submission of self and firm handhold imagery preserved; handhold card excludes separate strongest adjective.",
+      "changes": [
+        "Removed the separate strongest adjective from the individual handhold card.",
+        "Word3 contextMeaning aligned exactly with the existing rendered/runtime phrase after independent consensus; base, interpretation note, main Hindi and links unchanged."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "e53bf7493b3bae6564e10af862cb5ca21b84ce116bcde3e9b0305cbc7f2b4d0f",
+      "afterRowSha256": "161508cdfcb400879cb9384a34f08d0018d545e7f96d6c4c5d1d69815aea1773"
+    },
+    {
+      "ref": "31:23",
+      "wordCount": 15,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Disbelief does not grieve the addressee; return, accounting and inward knowledge are complete.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "a45726e1ccf78e2bbae7c151bad5d05d85cd5a1a970c3e535e9dc92e6a2ce965",
+      "afterRowSha256": "a45726e1ccf78e2bbae7c151bad5d05d85cd5a1a970c3e535e9dc92e6a2ce965"
+    },
+    {
+      "ref": "31:24",
+      "wordCount": 7,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Short worldly enjoyment before forced punishment checked; duration made clear and shared first-person subject restored.",
+      "changes": [
+        "Clarified short duration rather than a small quantity of enjoyment and restored the second first-person subject."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "96339828fb747a7c229736e0574dba137bb91d64669f2d477c1b0cc662e26a03",
+      "afterRowSha256": "52a0ba10f965b6a3ac6a59c3f88abb34cc68095a54bbc404c2d3a6bba9d3bb91"
+    },
+    {
+      "ref": "31:25",
+      "wordCount": 15,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Creator question and answer, praise and majority ignorance checked; common object marker covers heavens and earth.",
+      "changes": [
+        "Shared the final object marker को with both heavens and earth."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "aec0ef886b1077b1f5c32c62b9d841f9d405c5e11b58fde9c99348f452b664c2",
+      "afterRowSha256": "b482c43c92b42ba4715b02cb07372ad7db04737bf1d92e81a1b5a89d322d1028"
+    },
+    {
+      "ref": "31:26",
+      "wordCount": 10,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Universal ownership and divine self-sufficiency checked; emphatic pronoun shares its expressed subject.",
+      "changes": [
+        "Linked emphatic هُوَ to its expressed subject as well as ही."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "79ce2fe1e00127fbede38f3e9781199dd7605aa31609bbe4915c63f6979b3ad8",
+      "afterRowSha256": "c060f41d67839b98cb1cc2122e9d81f17638d2494c20e194a15196e273469160"
+    },
+    {
+      "ref": "31:27",
+      "wordCount": 21,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Trees/pens, sea/ink and seven additional seas checked; classifying min no longer falsely targets bhi; supplied context documented accurately.",
+      "changes": [
+        "Moved classifying مِن away from emphasis भी to the tree class; corrected stale zero-owner editorial note."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "47f7303ad5fff8816617a2719b47ca6220d76d84ee29ef49a1564978eefc35bb",
+      "afterRowSha256": "6208eb087a98e0fc4560e873cb24f6d12f2e4cf9b4e142f33c7e99c2cdc0b6c9"
+    },
+    {
+      "ref": "31:28",
+      "wordCount": 11,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Creation/resurrection of all compared to one soul checked; both negatives share restrictive bas, comparison case assigned correctly.",
+      "changes": [
+        "Completed both negators in बस; moved the second object marker to the single-soul comparison, and corrected individual comparison card and stale editorial note."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "ba1740a7abba5745878aabf02d90b41746dadbc7d7982b5c168e2f47d10f1e04",
+      "afterRowSha256": "e490ca85f46724853184747d5425f13f667a163bbffac6b974155e1340beb38e"
+    },
+    {
+      "ref": "31:29",
+      "wordCount": 25,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Night/day interchange, sun/moon, term and deeds checked; shared object case and work noun traced.",
+      "changes": [
+        "Shared final object marker across sun/moon and work noun across بِمَا/تَعْمَلُونَ."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "c113c26f2c0aa30cf3a9aae712672ad20ad995d4fdf3211c4a5b93664bc4a9da",
+      "afterRowSha256": "e12f100d2ad7d5ec01d8cbc52dfb6ff06ca2ddb504a113d0cda06ecb724d7791"
+    },
+    {
+      "ref": "31:30",
+      "wordCount": 16,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "True deity/false worship contrast and divine attributes checked; resumptive ve separated from falsehood predicate; emphatic pronouns complete.",
+      "changes": [
+        "Restored emphatic pronoun subjects and moved resumptive वे away from the falsehood adjective; corrected old zero-owner note."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "ccfed3d74756aed0e1ae1664f80ef02611f22d84b6ebd4606be8c97897fc5069",
+      "afterRowSha256": "f5d0c599e4952ea340afd169f5558a8b056529719bf57ce40a7525fc28dab77e"
+    },
+    {
+      "ref": "31:31",
+      "wordCount": 19,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Ship favour, signs, patient/grateful beneficiaries checked; awkward phrase order made natural without losing either intensive meaning.",
+      "changes": [
+        "Made the patience/gratitude sentence natural and preserved both intensive meanings with shared करने वाले; restored emphatic sign marker."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "70565c98052065800bc539889ab1e44918d9315423a020fd82b379ee09c3322d",
+      "afterRowSha256": "65ee0324a36283d86083d683fcdeff4e2bf211482de4e39c655bd7bebc74b143"
+    },
+    {
+      "ref": "31:32",
+      "wordCount": 22,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Canopy-like waves, sincere invocation and rescue checked; documented muqtasid reading retained; explicit Hindi subject and intensity restored.",
+      "changes": [
+        "Restored explicit Hindi subject at the conditional response and preserved the intensive ingratitude adjective through shared बड़े; retained documented muqtasid reading.",
+        "Word15 contextMeaning aligned exactly with the existing rendered/runtime phrase after independent consensus; base, interpretation note, main Hindi and links unchanged."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "53eb2482e03eefbb5ad9a3d83ca9f52a07d0a704068eb405574df5e607ad9fd8",
+      "afterRowSha256": "b34fb6b4329b873b6e4b9b6125dadda98f0d987551daa9e7a94c149427ec5a7d"
+    },
+    {
+      "ref": "31:33",
+      "wordCount": 30,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Parent/child cannot avail, promise, worldly deception checked; noun13/resumptive14 individually linked after independent agreement, natural negation and source-checked deceiver note.",
+      "changes": [
+        "Natural Hindi negation order धोखा न दे; clarified the deceiver in a source-checked note, preserving the genuine 13–14 group.",
+        "After independent reviewer and tap architecture agreement, noun13 and resumptive pronoun14 split; बच्चा shared with14 and indefinite कोई stays13, with individual explanatory cards."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "9fc533a2b0476ccaf15fe48d0af9ddf75c717c48caf5a7b40a2bd860798998bd",
+      "afterRowSha256": "0a8de3a8759981776771b610803c637e29757a19249d5647a80f28418d20790d"
+    },
+    {
+      "ref": "31:34",
+      "wordCount": 27,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Hour, rain, wombs, tomorrow and land of death checked; attached pronoun of indahu and biai preposition fully linked.",
+      "changes": [
+        "Restored attached pronoun in عِندَهُ and full किस…पर relation in بِأَيِّ, with exact earth noun and womb card.",
+        "Independent reading found common वही subject for rain and knowledge; shared with word8 while keeping conjunction scope separate and adding explicit card note."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "8536b01b9323067e8eb0a002564245a4f8d822b38f000b07d91fbde2d0c13045",
+      "afterRowSha256": "361ff3e0aa90d6306cb662891398e61614e9f02c30ab9c91c41af4e68f45879b"
+    },
+    {
+      "ref": "32:1",
+      "wordCount": 1,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Disconnected opening letters and cautious explanatory note retained.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "b4a79ac52f286eac0ce3f02984cb77d762881c558465ecb27bf58472664d7e24",
+      "afterRowSha256": "b4a79ac52f286eac0ce3f02984cb77d762881c558465ecb27bf58472664d7e24"
+    },
+    {
+      "ref": "32:2",
+      "wordCount": 8,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Revelation from Lord of worlds and denial of doubt checked against reordered Hindi; all words mapped.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "31ce5561139e1b0f30c195856af0a96cb701ba1da323b1fbd545c0573d364e04",
+      "afterRowSha256": "31ce5561139e1b0f30c195856af0a96cb701ba1da323b1fbd545c0573d364e04"
+    },
+    {
+      "ref": "32:3",
+      "wordCount": 18,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Fabrication accusation, truth, warner and guidance checked against Arabic despite Urdu warning/guidance substitution; complete before-you relation restored.",
+      "changes": [
+        "Completed قَبْلِكَ comparison through shared से, retaining separate primary مِن.",
+        "Independent second review restored explicit shared pronoun subjects to their corresponding verb links; unrelated conjunctions/purpose particles remain separate, and individual cards explain the scope."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "ab6c43edc1ead58c08a7b15e5a837765ee37bc9ce5ce30ce03c66ebbad032b03",
+      "afterRowSha256": "94cb38743ceb21b51596178eb70fc7f885fa8d0567b37ea64c28045e43d150ea"
+    },
+    {
+      "ref": "32:4",
+      "wordCount": 24,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Six days, creation, accepted throne wording, protector/intercessor denial and reminder checked; common object case repaired.",
+      "changes": [
+        "Shared the object marker across heavens and earth; preserved accepted throne wording."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "465707d2fc06dce85de3e4df5facb83ffb448a7f674b0b9a05d984aee7334735",
+      "afterRowSha256": "a8ddf5b309a96523a717889916af60aeebfb71bdd5ddf8cbabeb1df38ae2ab06"
+    },
+    {
+      "ref": "32:5",
+      "wordCount": 17,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Administration and ascent of affair, thousand-year comparison checked; repeated noun versus verb and duration relation clarified, stale note corrected.",
+      "changes": [
+        "Separated ascent verb from repeated noun; clarified duration card and corrected stale zero-owner note."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "ec45d834f62594984c199568f6df66e1c2b172d2bf8c872785a2854c7324abeb",
+      "afterRowSha256": "432b5cc4ccf7bd9b970e886d826d8b33a177131f199a723ec5ab2f672a18b1c3"
+    },
+    {
+      "ref": "32:6",
+      "wordCount": 6,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Unseen/witnessed knowledge and attributes checked; shared matters-noun/case restored for unseen.",
+      "changes": [
+        "Restored the shared noun/case for unseen as well as witnessed matters."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "73911fcbaa4de678041b9139016f2adfc558f2d330ce298e79381ddb04bea255",
+      "afterRowSha256": "8abd5c3ae5063b118cb971879efe48beacd6e1f2b7a9479bb9e40d28237a1b79"
+    },
+    {
+      "ref": "32:7",
+      "wordCount": 10,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Good creation, relative pronoun and clay origin checked; no semantic or mapping defect found.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "913a10c25d66e82b26fabe494790e16585faebda16ba40c5dea5c75771741442",
+      "afterRowSha256": "913a10c25d66e82b26fabe494790e16585faebda16ba40c5dea5c75771741442"
+    },
+    {
+      "ref": "32:8",
+      "wordCount": 8,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Posterity, extract, two min relations and humble fluid checked; removed unnatural one-water wording and clarified fluid note.",
+      "changes": [
+        "Removed unnatural countable एक पानी wording and clarified reproductive-fluid meaning in the card."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "5cd319d3a5507a094c49739f3874d981575519da3626d2a36af5410760242607",
+      "afterRowSha256": "c0171b1184dddbda1b0979602aab1e5dc467e7164e4969411b57e9364b0d7d10"
+    },
+    {
+      "ref": "32:9",
+      "wordCount": 14,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Forming, spirit attribution, senses/hearts and little gratitude checked; retained theological explanation and clarified emphatic ma.",
+      "changes": [
+        "Used plain language for emphatic مَا and corrected stale phrase-group wording without changing spirit interpretation."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "b9a3f4e41bc8e5fc0f70fdc99238e620e908e611b807088c72d25bda1cf85815",
+      "afterRowSha256": "2178ff647e2cbccacb8e89550d060fa3f34958c70ea04de236d7661395ae1923"
+    },
+    {
+      "ref": "32:10",
+      "wordCount": 14,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Earth dissolution and new creation question plus disbelief in meeting checked; awkward Hindi and missing explicit emphasis repaired.",
+      "changes": [
+        "Natural resurrection Hindi, explicit emphasis and separate new/creation cards; earth dissolution remains the meaning."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "655567d670fd12ce6eb9a3b9cb4971333bc20a57d5a8d798d205b422c08590e9",
+      "afterRowSha256": "455cb814fbb8302213bb9c1360005a405c97451cba1381661e02736627027f15"
+    },
+    {
+      "ref": "32:11",
+      "wordCount": 11,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Commissioned angel of death and passive return to Lord checked; all complements and pronouns retain correct scope.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "6e413270246c8ef0456fa857b84f99d916a5748dacebe45f1685258478bf7a42",
+      "afterRowSha256": "6e413270246c8ef0456fa857b84f99d916a5748dacebe45f1685258478bf7a42"
+    },
+    {
+      "ref": "32:12",
+      "wordCount": 16,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Lowered heads, appeal, seeing/hearing and request to return checked; elided speech verb replaced by punctuation and shared we-subject restored.",
+      "changes": [
+        "Replaced a falsely linked elided speech verb with direct-speech punctuation and restored shared हमने for hearing.",
+        "Independent second reviewer found address incorrectly attached to preceding narrative by automatic split; explicit1–8,9–11 keepTogether,12–14,15–16 clauses now preserve exact main Hindi and speech ownership."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "ed4102e1c1895ef2b8a25afafffed95bf933c9ff34371613eb2f5e15c5d2b8e8",
+      "afterRowSha256": "596e252900cd6610e4f851bb28b77dd4ca90fa5b5ce86db09ef46a03e49a94fd"
+    },
+    {
+      "ref": "32:13",
+      "wordCount": 16,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Conditional guidance and emphatic decree covering jinn/people checked; first-person subject restored to giving verb.",
+      "changes": [
+        "Restored the first-person plural subject in the giving verb."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "6df923985760ca664a28f3e10ed5c3b4da86e64bd1d90bab2b0434f05808d237",
+      "afterRowSha256": "e6398247166b0e026e85549f104becce030581b5ae2cc276e04178991ee9ac37"
+    },
+    {
+      "ref": "32:14",
+      "wordCount": 14,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Forgetting meeting/retributive abandonment and eternal punishment checked; literal theological note retained, shared subject/work noun and day-demonstrative scope repaired. Late consistency reread found a past-auxiliary over-share missed in the initial reading: थे now belongs only to auxiliary word 13, while action word 14 retains its shared subject and work/action meaning; the action card now distinguishes its present-form base from past time supplied by the auxiliary.",
+      "changes": [
+        "Restored shared हमने and work noun, separated demonstrative from day card, and corrected obsolete phrase-group note.",
+        "Late past-auxiliary consistency correction: removed action word 14 from separately written थे, retained all subject/work-noun sharing, and corrected the action card base/context/note; full Hindi unchanged."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "ee10c8b30bdae8902711ef3b499d45e52cc4ff750612c21004e6b8aa4e3dbede",
+      "afterRowSha256": "c1309de95e1820f6746933a7daaa6b98d3babd7d6058b69e1bf66187ccf187b6",
+      "lateCorrection": {
+        "findingStage": "late consistency review after32:20 native-oracle correction",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The initial reading missed shared past-auxiliary ownership. The later full-row consistency reread isolated थे to word13, retained shared तुम and all action/work-noun ownership, and corrected action word14 base/context/note.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete row/cards/owners manually read before preparation; actual final Arabic/full Hindi/all owners and affected cards reread after edit; source/effective validation and all independent planned cases passed, with runtime/export card parity.",
+        "previousAfterRowSha256": "a273d7332c4b1621b7cd30ecc7aa022ac018a46de117ddd28a93ad02611b266f",
+        "correctedAfterRowSha256": "c1309de95e1820f6746933a7daaa6b98d3babd7d6058b69e1bf66187ccf187b6",
+        "independentReread": "Requested from /root/review_surah30 after actual source edit; separate independent receipt records its outcome."
+      }
+    },
+    {
+      "ref": "32:15",
+      "wordCount": 15,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Belief restricted to humble prostrating listeners checked; Hindi passive recipient repaired, clear verse-reference and glorification note retained.",
+      "changes": [
+        "Corrected Hindi passive grammar and clear ayah-pronoun reference without changing the prostration/adoration meaning.",
+        "Independent second review restored explicit shared pronoun subjects to their corresponding verb links; unrelated conjunctions/purpose particles remain separate, and individual cards explain the scope."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "088556c0e9609fe3f066a225628d32d2f6830da98099edf057bd2bbfdd0ff933",
+      "afterRowSha256": "54bc170cf883d15024a18161ae38740d175c278cff46fc6c3b8b448c42868e34"
+    },
+    {
+      "ref": "32:16",
+      "wordCount": 11,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Sides leaving beds, fearful/hopeful invocation and spending checked; human subject made explicit and shared with-relation completed.",
+      "changes": [
+        "Made the people—not their sides—the explicit subject of calling, and shared के साथ across fear/hope.",
+        "Independent second review restored explicit shared pronoun subjects to their corresponding verb links; unrelated conjunctions/purpose particles remain separate, and individual cards explain the scope."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "c56ec7e07b5d12125fa9a3fff3f7a18cfdb9374367189ea39fe400df7414a07e",
+      "afterRowSha256": "eaf36f959c2aee440546857fb9a618aa60f5dedb7dfa749705e28b58b5e6eb87"
+    },
+    {
+      "ref": "32:17",
+      "wordCount": 13,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Hidden delight/eye-coolness and reward for deeds checked; idiom retained with explanatory note, classifying min and work noun clarified. Late consistency reread found a past-auxiliary over-share missed in the initial reading: थे now belongs only to auxiliary word 12, while action word 13 retains its shared subject and work/action meaning; the action card now distinguishes its present-form base from past time supplied by the auxiliary.",
+      "changes": [
+        "Clarified the person and classifying relation, and shared the work noun; retained the explained eye-coolness idiom.",
+        "Late past-auxiliary consistency correction: removed action word 13 from separately written थे, retained all subject/work-noun sharing, and corrected the action card base/context/note; full Hindi unchanged."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "f2c4696f97355156e74491043d1ac3328fe2ba5bb0ca6ae5af919630eedf9bed",
+      "afterRowSha256": "6fa1f09d3fcf82e234c6d69c4350eed27b932344f310a86b3d7e4098c032d45f",
+      "lateCorrection": {
+        "findingStage": "late consistency review after32:20 native-oracle correction",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The initial reading missed shared past-auxiliary ownership. The later full-row consistency reread isolated थे to word12, retained shared वे and all action/work-noun ownership, and corrected action word13 base/context/note.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete row/cards/owners manually read before preparation; actual final Arabic/full Hindi/all owners and affected cards reread after edit; source/effective validation and all independent planned cases passed, with runtime/export card parity.",
+        "previousAfterRowSha256": "7344b1ac1b4c173471faa4624024a38dc2b09068c917a790d95dccc1cedff416",
+        "correctedAfterRowSha256": "6fa1f09d3fcf82e234c6d69c4350eed27b932344f310a86b3d7e4098c032d45f",
+        "independentReread": "Requested from /root/review_surah30 after actual source edit; separate independent receipt records its outcome."
+      }
+    },
+    {
+      "ref": "32:18",
+      "wordCount": 8,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Believer versus defiantly disobedient comparison and non-equality checked; no repair required.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "2f78ef186e4bceb9406d7ac639ea6ec6b3c9d3853704392fc266514ef5f60ff8",
+      "afterRowSha256": "2f78ef186e4bceb9406d7ac639ea6ec6b3c9d3853704392fc266514ef5f60ff8"
+    },
+    {
+      "ref": "32:19",
+      "wordCount": 12,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Belief/good works, gardens of abode and hospitality/reward checked; abode noun card and shared work noun repaired. Late consistency reread found a past-auxiliary over-share missed in the initial reading: थे now belongs only to auxiliary word 11, while action word 12 retains its shared subject and work/action meaning; the action card now distinguishes its present-form base from past time supplied by the auxiliary.",
+      "changes": [
+        "Restored the abode noun as a noun in the card and shared the work noun with its doing verb.",
+        "Late past-auxiliary consistency correction: removed action word 12 from separately written थे, retained all subject/work-noun sharing, and corrected the action card base/context/note; full Hindi unchanged."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "25db8aeed16a9ec7107915b418b5e4b8d13eafd939a361cdb00595aebbf08b35",
+      "afterRowSha256": "d842e9ebe9b1e387ac736854de4299738af06b2d097eaa427615de0b425c519f",
+      "lateCorrection": {
+        "findingStage": "late consistency review after32:20 native-oracle correction",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The initial reading missed shared past-auxiliary ownership. The later full-row consistency reread isolated थे to word11, retained shared वे and all action/work-noun ownership, and corrected action word12 base/context/note.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete row/cards/owners manually read before preparation; actual final Arabic/full Hindi/all owners and affected cards reread after edit; source/effective validation and all independent planned cases passed, with runtime/export card parity.",
+        "previousAfterRowSha256": "b7314c338555b3f28db84c9b52a6fb693cb62592c1bfbd555d28a12c4156b58b",
+        "correctedAfterRowSha256": "d842e9ebe9b1e387ac736854de4299738af06b2d097eaa427615de0b425c519f",
+        "independentReread": "Requested from /root/review_surah30 after actual source edit; separate independent receipt records its outcome."
+      }
+    },
+    {
+      "ref": "32:20",
+      "wordCount": 21,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Fire as refuge, repeated failed exit and commanded taste checked; existing shared resumptive target retained and pronoun restored in card. Late focused reread during the inherited-native-oracle investigation found a past-auxiliary over-share missed in the initial reading: थे is now exclusive to كُنتُم19; تُكَذِّبُونَ21 retains shared तुम and झुठलाते with an accurate present-form base and past-time explanation.",
+      "changes": [
+        "Restored بِهِ attached pronoun in its individual card; its existing correct shared mapping is preserved.",
+        "Late correction after publication: removed word21 shared ownership of थे, retained shared तुम, and corrected word21 gloss/context/base/note; full Hindi sentence unchanged."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "7c26db8132c48cd4f2255a535cdaa91912aa017e454b86c17e172c3b434dc887",
+      "afterRowSha256": "df059da1f099dc1c631df4adf0a98ad59cffa02883da8d27338d6f83279a5e0e",
+      "lateCorrection": {
+        "findingStage": "late inherited-native-oracle investigation after publication",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The first reading missed shared past-auxiliary ownership: تُكَذِّبُونَ also highlighted थे even though the separate كُنتُم supplies past time. The later focused reread isolated थे to word19, retained shared तुम, and corrected word21 card base/context and its explanation.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete actual source row and all21 expanded cards/owners reread; source/effective check_row; both literal cases and reverse case checked against source and effective clauses; new card checked in runtime and expanded output.",
+        "previousAfterRowSha256": "67dbb2ec07328b0f05217b173cda7e3e1b52dc29f3888bcc97519ddbd3903734",
+        "correctedAfterRowSha256": "df059da1f099dc1c631df4adf0a98ad59cffa02883da8d27338d6f83279a5e0e",
+        "independentReread": "Requested from /root/review_surah30 after the actual edit; separate independent receipt records its outcome."
+      }
+    },
+    {
+      "ref": "32:21",
+      "wordCount": 9,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Lesser/nearer punishment before greater, with return hoped for, checked; documented world/Hereafter note retained.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "77fc810891dd779a68babb7fc4eb0d1ed56c01690f9da16fde5bc7990ff73646",
+      "afterRowSha256": "77fc810891dd779a68babb7fc4eb0d1ed56c01690f9da16fde5bc7990ff73646"
+    },
+    {
+      "ref": "32:22",
+      "wordCount": 13,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Superlative wrongdoing after reminder and turning away checked; punishment clause retains source words and exact targets.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "8fc30a8af8e007ea226d07188ca382a3b49c08bf45e23360151ec3a8e9eac920",
+      "afterRowSha256": "8fc30a8af8e007ea226d07188ca382a3b49c08bf45e23360151ec3a8e9eac920"
+    },
+    {
+      "ref": "32:23",
+      "wordCount": 14,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Moses/Scripture, selected meeting interpretation and guidance to Israel checked; documented interpretation retained.",
+      "changes": [
+        "Word10 contextMeaning aligned exactly with the existing rendered/runtime phrase after independent consensus; base, interpretation note, main Hindi and links unchanged."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "239eb571cad14d3619ac08456233996c21f93fd540e1adf83e78936c4d357455",
+      "afterRowSha256": "5328e33bd0004386b061a42471c63b04e206e9491ca387eaacd2968096b98b78"
+    },
+    {
+      "ref": "32:24",
+      "wordCount": 10,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Leadership by command linked to patience and certainty checked; existing shared past plural selection is correct. Late consistency reread found a past-auxiliary over-share missed in the initial reading: थे now belongs only to auxiliary word 8, while action word 10 retains its shared subject and work/action meaning; the action card now distinguishes its present-form base from past time supplied by the auxiliary.",
+      "changes": [
+        "Late past-auxiliary consistency correction: removed action word 10 from separately written थे, retained all subject/work-noun sharing, and corrected the action card base/context/note; full Hindi unchanged."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "bcaaa032385281b6a2da6b9959124195445c2fd597f8eecb097140be7db8695a",
+      "afterRowSha256": "715801d1d875aff8f20d26c0215e8f10e1ddc088ec77904681a2be9f6643b7e9",
+      "lateCorrection": {
+        "findingStage": "late consistency review after32:20 native-oracle correction",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The initial reading missed shared past-auxiliary ownership. The later full-row consistency reread isolated थे to word8, retained shared वे and all action/work-noun ownership, and corrected action word10 base/context/note.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete row/cards/owners manually read before preparation; actual final Arabic/full Hindi/all owners and affected cards reread after edit; source/effective validation and all independent planned cases passed, with runtime/export card parity.",
+        "previousAfterRowSha256": "bcaaa032385281b6a2da6b9959124195445c2fd597f8eecb097140be7db8695a",
+        "correctedAfterRowSha256": "715801d1d875aff8f20d26c0215e8f10e1ddc088ec77904681a2be9f6643b7e9",
+        "independentReread": "Requested from /root/review_surah30 after actual source edit; separate independent receipt records its outcome."
+      }
+    },
+    {
+      "ref": "32:25",
+      "wordCount": 11,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Lord deciding disagreements on resurrection day checked; Hindi order made natural and complete emphatic/past/resumptive pronouns restored. Late consistency reread found a past-auxiliary over-share missed in the initial reading: थे now belongs only to auxiliary word 9, while action word 11 retains its shared subject and work/action meaning; the action card now distinguishes its present-form base from past time supplied by the auxiliary. The auxiliary card note was also corrected to stop claiming that थे is shared.",
+      "changes": [
+        "Natural sentence order plus complete emphatic subject, past plural subject and resumed matter-pronoun links.",
+        "Late past-auxiliary consistency correction: removed action word 11 from separately written थे, retained all subject/work-noun sharing, and corrected the action card base/context/note; full Hindi unchanged. Corrected auxiliary word9 note to explain that only वे is shared."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "9cf19fda55deefb218839e548300b58511c6589d46bcad327bd203d513448fa0",
+      "afterRowSha256": "5e538f2d0f17fdcb122721612fd05e92198989a8010a864cc400b2fdfbe979d9",
+      "lateCorrection": {
+        "findingStage": "late consistency review after32:20 native-oracle correction",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The initial reading missed shared past-auxiliary ownership. The later full-row consistency reread isolated थे to word9, retained shared वे and all action/work-noun ownership, and corrected action word11 base/context/note. The auxiliary card9 note was also corrected because it previously claimed that थे was shared.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete row/cards/owners manually read before preparation; actual final Arabic/full Hindi/all owners and affected cards reread after edit; source/effective validation and all independent planned cases passed, with runtime/export card parity.",
+        "previousAfterRowSha256": "dab385dbca1af1427b23884acb06b60bf56287525d5310fa8cf129558dd87d91",
+        "correctedAfterRowSha256": "5e538f2d0f17fdcb122721612fd05e92198989a8010a864cc400b2fdfbe979d9",
+        "independentReread": "Requested from /root/review_surah30 after actual source edit; separate independent receipt records its outcome."
+      }
+    },
+    {
+      "ref": "32:26",
+      "wordCount": 18,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Prior destroyed generations and their dwellings checked; becoming-clear expression clarified and preceding comparative/emphatic markers restored.",
+      "changes": [
+        "Clarified becoming evident rather than clearing a path; restored conjunction and complete comparison/emphasis spans."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "077f17c9e6a810f3a022507034700eb814e154b34ab57c34c76668dffe47067d",
+      "afterRowSha256": "4ce1a508aff1c6674ffd9494f54a2a490f49da4b6cf6c7868969288bca00ef94"
+    },
+    {
+      "ref": "32:27",
+      "wordCount": 17,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Water to barren land, crops and livestock eating checked; precise crop/livestock nouns replace awkward agriculture/general-animal phrasing.",
+      "changes": [
+        "Natural and precise crop/livestock nouns in paragraph, cards and summary; restored opening conjunction.",
+        "Independent second review restored explicit shared pronoun subjects to their corresponding verb links; unrelated conjunctions/purpose particles remain separate, and individual cards explain the scope."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "71eee118ec0524119468eaf42e206338a2aed127319209f370d21e6bf5bd9bf4",
+      "afterRowSha256": "6b13e5b7cf6e63888a213188329dfd5faecc1aab9c79015910e4ded6233fad26"
+    },
+    {
+      "ref": "32:28",
+      "wordCount": 7,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Question about judgement, timing and truthfulness checked; judgement sense independently verified with primary tafsir.",
+      "changes": [
+        "Confirmed and explained the existing judgement sense of الفتح with primary tafsir."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "ddef255ab4c4c9bfb9b017654fdefd05b2e5fc661bdba4dd92ff9dcbef02eb6f",
+      "afterRowSha256": "75cc35bca45437fa2d33fde6a3f86934f3a3c92cad62e60d52ec78c6aaa80a70"
+    },
+    {
+      "ref": "32:29",
+      "wordCount": 11,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Late faith cannot benefit nor be reprieved on judgement day checked; judgement sense confirmed in a visible note.",
+      "changes": [
+        "Confirmed and explained the existing judgement sense of الفتح with primary tafsir."
+      ],
+      "changedResultReread": true,
+      "beforeRowSha256": "d86eb0166321b244050285b2af6d01c0cfa87f2750f0e0aedaac3a0d7562b955",
+      "afterRowSha256": "9a28f2f54d954a1805159751e3fae07c68ba0500d333b05fc0595f42c8ae0c5f"
+    },
+    {
+      "ref": "32:30",
+      "wordCount": 5,
+      "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
+      "readingObservation": "Turning away, waiting and their waiting checked; both clauses retain precise meanings.",
+      "changes": [],
+      "changedResultReread": false,
+      "beforeRowSha256": "af02fbd65a57965e5597f2b745e71cf4188117c4595c9ec4a6e55a9c6a7cb85e",
+      "afterRowSha256": "af02fbd65a57965e5597f2b745e71cf4188117c4595c9ec4a6e55a9c6a7cb85e"
+    }
+  ]
+}

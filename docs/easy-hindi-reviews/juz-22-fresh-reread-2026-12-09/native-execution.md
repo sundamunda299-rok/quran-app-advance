@@ -1,4 +1,11 @@
-# Actual focused native execution
+# Historical focused native execution: dd3 integration
+
+This32-method receipt records the dd3-based Para22 publication, later published
+as`05bfd59d570c6d1d2fce24a330166096eeb66b3e` with the same tested tree. That
+publication also passed its complete237-method CI. The final ff57365 union has
+247 methods; its separate full execution is reported in
+[PR183](https://github.com/sundamunda299-rok/quran-app-advance/pull/183). None of
+the historical measurements below are relabeled as a new247-method local run.
 
 Completed: 2026-12-09T03:09:43.037664+00:00. Total wall time: 429.139 seconds.
 
@@ -69,4 +76,4 @@ Use the unchanged `docs/easy-hindi-reviews/native-reader/prepare.py` to prepare 
 
 This focused receipt covers 32 of the 237 preserved/added methods. The unchanged `run_all.py` still discovers and requires the complete 237-method suite in CI, with no method removal, skip or weakening. A full-suite CI success must be reported separately; it is not inferred from these 32 focused successes.
 
-The preceding publication `881a5a514b0d6b1ee6ead627b6d4400fdb370535` passed its complete 228-method CI suite and offline/Android jobs in [run 48209026915](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48209026915). That result remains evidence for that earlier revision; the current 237-method integration is validated separately.
+The preceding publication `881a5a514b0d6b1ee6ead627b6d4400fdb370535` passed its complete 228-method CI suite and offline/Android jobs in [run 48209026915](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48209026915). That result remains evidence for that earlier revision; the 237-method dd3 integration later passed [run48219058656](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48219058656). The final247-method ff57365 integration is validated separately.

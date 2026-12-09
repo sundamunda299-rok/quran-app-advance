@@ -47,10 +47,25 @@ class ReviewControls(unittest.TestCase):
             self.previous.verify_literal(row, case)
 
     def test_outside_para22_source_change_is_rejected(self):
-        after = copy.deepcopy(self.after)
-        after[0]['teacherSummary'] += ' अपठित परिवर्तन'
-        with self.assertRaisesRegex(ValueError, 'Unreviewed source ayah change: 33:1'):
-            gate.check_source_transition(self.before, after, self.receipt['sourceTransitions'])
+        for number in (1, 30):
+            after = copy.deepcopy(self.after)
+            after[number - 1]['teacherSummary'] += ' अपठित परिवर्तन'
+            with self.subTest(ayah=number), self.assertRaisesRegex(
+                    ValueError, f'Unreviewed source ayah change: 33:{number}'):
+                gate.check_source_transition(self.before, after, self.receipt['sourceTransitions'])
+
+    def test_shared033_predecessor_preserves_the_exact_reading_boundary(self):
+        for path in ('source-vault/easy-hindi/surah-033.json', 'data/easy-hindi/033.json',
+                     'app/src/main/assets/easy-hindi/033.json'):
+            accepted, reading = gate.original(path), gate.reading_original(path)
+            self.assertNotEqual(accepted, reading)
+            gate.check_reading_predecessor(path, accepted, reading)
+            changed = gate.read_json(accepted)
+            row = changed['verses']['31'] if path.startswith('app/') else changed[30]
+            row['teacherSummary'] += ' बदला हुआ पूर्ववर्ती पाठ'
+            with self.subTest(path=path), self.assertRaisesRegex(
+                    ValueError, 'Reviewed Para 22 predecessor row changed in shared033'):
+                gate.check_reading_predecessor(path, gate.json.dumps(changed).encode(), reading)
 
     def test_lost_arabic_word_is_rejected(self):
         layers = copy.deepcopy(self.layers)
@@ -100,29 +115,39 @@ class ReviewControls(unittest.TestCase):
 
     def test_stale_native_traversal_total_is_rejected(self):
         native = gate.safe_bytes(gate.ROOT, gate.NATIVE)
-        self.assertEqual(native.count(b'firstSurah == 29 ? 5452 : 5498, hindiTouches);'), 1)
-        stale = native.replace(b'firstSurah == 29 ? 5452 : 5498, hindiTouches);',
-                               b'firstSurah == 29 ? 5452 : 5494, hindiTouches);', 1)
-        with self.assertRaisesRegex(ValueError, 'Native Para 22 traversal count is stale'):
-            gate.verify_native_counts(self.layers, self.counts, native_raw=stale)
+        expected = b'firstSurah == 29 ? 5458 : 5498, hindiTouches);'
+        self.assertEqual(native.count(expected), 1)
+        for stale_pair in (b'5458 : 5494', b'5452 : 5498'):
+            stale = native.replace(expected, b'firstSurah == 29 ? ' + stale_pair + b', hindiTouches);', 1)
+            with self.subTest(pair=stale_pair), self.assertRaisesRegex(
+                    ValueError, 'Native Para 22 traversal count is stale'):
+                gate.verify_native_counts(self.layers, self.counts, native_raw=stale)
 
     def test_prior_publication_gate_and_ci_replay_routing_are_preserved(self):
-        for directory in (gate.LATEST, gate.PARA20, gate.PARA24, gate.MAIN20):
+        for directory in (gate.LATEST, gate.PARA20, gate.PARA24, gate.MAIN20, gate.MAIN26):
             for filename in ('verify_integration.py', 'test_integration.py'):
                 path = directory + '/' + filename
                 self.assertEqual(gate.safe_bytes(gate.ROOT, path), gate.original(path))
+        for path in (gate.PARA21 + '/verify_review.py', gate.PARA21 + '/test_review.py',
+                     gate.PARA26 + '/publication.py', gate.PARA26 + '/test_publication.py',
+                     gate.MAIN26 + '/run_parallel_reader.py', gate.MAIN26 + '/test_parallel_reader.py'):
+            self.assertEqual(gate.safe_bytes(gate.ROOT, path), gate.original(path))
         self.assertEqual(gate.safe_bytes(gate.ROOT, gate.WORKFLOW), gate.expected_workflow())
         workflow = gate.expected_workflow().decode()
         self.assertIn('accepted=' + gate.BASELINE, workflow)
         self.assertIn('accepted=' + gate.READING_BASELINE, workflow)
-        self.assertIn('cd "$RUNNER_TEMP/accepted-para25-fresh-publication"', workflow)
-        self.assertIn('--accepted-snapshot "$RUNNER_TEMP/accepted-para25-fresh-baseline"', workflow)
+        self.assertIn('accepted=' + gate.MAIN20_BASELINE, workflow)
+        self.assertIn('accepted=' + gate.PARA21_BASELINE, workflow)
         self.assertIn('para20=' + gate.PARA20_BASELINE, workflow)
-        self.assertIn('--para20-snapshot "$RUNNER_TEMP/accepted-para20-publication"', workflow)
-        self.assertIn('--main20-snapshot "$RUNNER_TEMP/accepted-para24-main20-publication"', workflow)
-        self.assertIn('--published-snapshot "$RUNNER_TEMP/accepted-para24-publication"', workflow)
-        self.assertIn('--para25-snapshot "$RUNNER_TEMP/accepted-para25-fresh-baseline"', workflow)
-        for directory in (gate.PARA20, gate.PARA24, gate.MAIN20):
+        self.assertIn('parent: [main, para26]', workflow)
+        self.assertEqual(workflow.count('--para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication"'), 2)
+        self.assertIn('--replay-parent "${{ matrix.parent }}" --main-snapshot '
+                      '"$RUNNER_TEMP/accepted-main-before-para26" --para26-snapshot '
+                      '"$RUNNER_TEMP/reviewed-para26-before-main"', workflow)
+        incoming = gate.module('para22_control_workflow', gate.ROOT / gate.MAIN26 / 'verify_integration.py')
+        self.assertEqual(incoming.workflow_jobs(workflow.encode())['reader-taps'],
+                         incoming.workflow_jobs(gate.original(gate.WORKFLOW))['reader-taps'])
+        for directory in (gate.PARA20, gate.PARA24, gate.MAIN20, gate.MAIN26):
             for script in ('verify_integration.py', 'test_integration.py'):
                 self.assertNotIn('python3 ' + directory + '/' + script, workflow)
         build = '          python3 tools/build_easy_hindi.py\n'
@@ -131,6 +156,8 @@ class ReviewControls(unittest.TestCase):
         for directory in ('juz-28-deep-review-2026-12-08',
                           'juz-28-followup-2026-12-08', 'juz-29-line-review-2026-12-08'):
             self.assertIn('python3 docs/easy-hindi-reviews/' + directory + '/verify_review.py', workflow)
+        self.assertIn('python3 ' + gate.PARA26 + '/verify_semantics.py', workflow)
+        self.assertIn('python3 ' + gate.PARA26 + '/test_semantics.py', workflow)
 
     def test_para20_replay_rejects_a_different_publication(self):
         gate.check_para20_snapshot_identity(gate.PARA20_BASELINE, gate.PARA20_BASELINE_TREE)
@@ -144,9 +171,10 @@ class ReviewControls(unittest.TestCase):
                 gate.check_para20_snapshot_identity(commit, tree)
 
     def test_main20_replay_rejects_another_publication_or_partial_paths(self):
-        gate.check_main20_snapshot_identity(gate.BASELINE, gate.BASELINE_TREE)
+        gate.check_main20_snapshot_identity(gate.MAIN20_BASELINE, gate.MAIN20_BASELINE_TREE)
         for commit, tree in ((gate.PARA20_BASELINE, gate.PARA20_BASELINE_TREE),
-                             (gate.BASELINE, gate.READING_BASELINE_TREE)):
+                             (gate.BASELINE, gate.BASELINE_TREE),
+                             (gate.MAIN20_BASELINE, gate.READING_BASELINE_TREE)):
             with self.subTest(commit=commit, tree=tree), self.assertRaisesRegex(
                     ValueError, 'Historical Para 24/20 replay requires its exact dd3 publication'):
                 gate.check_main20_snapshot_identity(commit, tree)
@@ -156,6 +184,30 @@ class ReviewControls(unittest.TestCase):
             (['--para20-snapshot', '/unused', '--accepted-snapshot', '/unused',
               '--para25-fresh-snapshot', '/unused', '--para27-fresh-snapshot', '/unused',
               '--para27-second-snapshot', '/unused'], 'Choose one authenticated publication replay at a time'),
+        ):
+            with self.subTest(arguments=arguments):
+                run = subprocess.run([sys.executable, '-B', str(HERE / 'verify.py'), *arguments],
+                                     capture_output=True, text=True)
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn(message, run.stderr)
+
+    def test_para26_replay_rejects_another_publication_or_mixed_parent_paths(self):
+        gate.check_para26_snapshot_identity(gate.BASELINE, gate.BASELINE_TREE)
+        for commit, tree in ((gate.PARA21_BASELINE, gate.PARA21_BASELINE_TREE),
+                             (gate.MAIN20_BASELINE, gate.MAIN20_BASELINE_TREE),
+                             (gate.BASELINE, gate.READING_BASELINE_TREE)):
+            with self.subTest(commit=commit, tree=tree), self.assertRaisesRegex(
+                    ValueError, 'Historical Para 26 integration replay requires its exact ff573 publication'):
+                gate.check_para26_snapshot_identity(commit, tree)
+        for arguments, message in (
+            (['--para26-publication-snapshot', '/unused', '--replay-parent', 'main'],
+             'Supply a parent selection and both exact parent paths together'),
+            (['--para26-publication-snapshot', '/unused', '--main-snapshot', '/unused',
+              '--para26-snapshot', '/unused'], 'Supply a parent selection and both exact parent paths together'),
+            (['--replay-parent', 'para26', '--main-snapshot', '/unused', '--para26-snapshot', '/unused'],
+             'Parent workflow replay requires --para26-publication-snapshot'),
+            (['--para26-publication-snapshot', '/unused', '--para20-snapshot', '/unused'],
+             'Para 26 publication replay cannot mix older replay arguments'),
         ):
             with self.subTest(arguments=arguments):
                 run = subprocess.run([sys.executable, '-B', str(HERE / 'verify.py'), *arguments],

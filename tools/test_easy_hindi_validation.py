@@ -110,6 +110,7 @@ def para25_fresh_reviewed_fixture_rows(path, raw, rows):
     relative = path.relative_to(ROOT).as_posix()
     if relative != known_file:
         return rows
+    raw = para26_literal_predecessor(raw)
     assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Historical Para 25/26 fixture bytes changed'
     expected = {11: {'ref': '41:49', 'word': 10}, 12: {'ref': '41:49', 'word': 11}, 55: {'ref': '42:11', 'word': 9}}
     result, seen = copy.deepcopy(rows), set()
@@ -126,6 +127,40 @@ def para25_fresh_reviewed_fixture_rows(path, raw, rows):
         result[index] = copy.deepcopy(after)
     assert seen == set(expected) and len(result) == len(rows), 'All three transitions must preserve every inherited case'
     return result
+
+
+def para26_literal_predecessor(raw, *, predecessor_raw=None, migrations_raw=None):
+    """Authenticate the exact Para 26 successor before checking Para 25's old seal.
+
+    Only the bytes used for the historical digest are restored. The caller's
+    live rows retain every reviewed Para 26 correction and Para 25 overlay.
+    """
+    integration = ROOT / 'docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09'
+    review = ROOT / 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09'
+    predecessor_raw = ((integration / 'para25-literal-predecessor.json').read_bytes()
+                       if predecessor_raw is None else predecessor_raw)
+    migrations_raw = ((review / 'fixture-migrations.json').read_bytes()
+                      if migrations_raw is None else migrations_raw)
+    assert hashlib.sha256(raw).hexdigest() == '92eaae844ff6b88a71c8ff4cf04652f948b0e54cb8884f4e6e3b2a0d4d2c7c40', 'Exact reviewed Para 26 literal bytes changed'
+    assert hashlib.sha256(predecessor_raw).hexdigest() == '34fec54273033dee5225098db4a825c5f64694ece0386adc257c3f906ffbda35', 'Authenticated Para 25 literal predecessor changed'
+    assert hashlib.sha256(migrations_raw).hexdigest() == '72de4292f0686ee76e26a8f1d919ce20055bcad83e8dbc8d630e1d28bb5dcfd5', 'Sealed Para 26 migration receipt changed'
+    predecessor, actual, migrations = map(json.loads, (predecessor_raw, raw, migrations_raw))
+    assert len(migrations) == 85 and len(predecessor) == len(actual), 'Review migration or fixture inventory changed'
+    expected, seen = copy.deepcopy(predecessor), set()
+    for item in migrations:
+        if item['file'] != 'literal-cases.json':
+            continue
+        assert item['directory'] == 'juz-25-26-review', 'Unreviewed literal migration path'
+        index, identity, before, after = item['index'], item['identity'], item['before'], item['after']
+        assert type(index) is int and 0 <= index < len(expected) and index not in seen, 'Duplicate or invalid literal migration index'
+        seen.add(index)
+        assert identity == {'ref': before['ref'], 'word': before['word']} == {'ref': after['ref'], 'word': after['word']}, 'Literal migration changed its Arabic identity'
+        assert (46, 1) <= tuple(map(int, identity['ref'].split(':'))) <= (51, 30), 'Literal migration is outside Para 26'
+        assert item['reason'].strip() and before != after, 'Literal migration needs its reviewed correction and reason'
+        assert expected[index] == before, 'Literal predecessor differs from its exact reviewed row'
+        expected[index] = copy.deepcopy(after)
+    assert len(seen) == 46 and expected == actual, 'The complete literal fixture must equal the exact 46 reviewed migrations'
+    return predecessor_raw
 
 
 def fresh_reviewed_fixture_rows(path, raw, rows):
@@ -717,8 +752,22 @@ class AlignmentReleaseGate(unittest.TestCase):
                         self.assertTrue(member['baseMeaning'].strip())
                         self.assertTrue(member['contextMeaning'].strip())
                         self.assertTrue(member['teacherNote'].strip())
-        self.assertEqual(groups, 1)
-        self.assertEqual(members, 2)
+        self.assertEqual(groups, 0)
+        self.assertEqual(members, 0)
+
+        # The noun and resumptive pronoun in 31:33 have distinct Arabic
+        # identities. Hindi expresses their common referent once; only the
+        # noun owns the indefinite कोई, while बच्चा is shared with वह.
+        clauses = pack['verses']['33']['clauses']
+        cards = {link[0]: link for clause in clauses for link in clause['links']}
+        self.assertEqual(cards[13][:3], [13, 13, 'कोई बच्चा'])
+        self.assertEqual(cards[14][:3], [14, 14, 'वह'])
+        self.assertEqual(cards[14][4], 'वह')
+        self.assertTrue(any(part == [13, 'बच्चा ', [14]]
+                            for clause in clauses for part in clause['hindi']))
+        self.assertFalse(any(part[0] == 14 or (len(part) == 3 and isinstance(part[2], list)
+                             and 14 in part[2]) for clause in clauses for part in clause['hindi']
+                             if 'कोई' in part[1]))
 
         verse = pack['verses']['31']
         self.assertIn('बेशक इसमें ', verse['fullAyahEasy'])
@@ -762,8 +811,8 @@ class AlignmentReleaseGate(unittest.TestCase):
 
         ma = next(link for clause in pack['verses']['9']['clauses']
                   for link in clause['links'] if link[:2] == [13, 13])
-        self.assertEqual(ma[4], 'ज़ोर देने वाला कण')
-        self.assertEqual(ma[2], 'कम पर ज़ोर')
+        self.assertEqual(ma[4], 'यहाँ कम पर ज़ोर')
+        self.assertEqual(ma[2], 'कितना')
         self.assertIn('कितना कम', ma[3])
 
     def test_juz20_30_phrase_meanings_do_not_masquerade_as_one_word(self):
@@ -1502,9 +1551,40 @@ class JuzTwentyFiveAndSixGate(JuzTwentyThreeAndFourGate):
     }
 
     def assert_reviewed_owner_zero(self, row, clause, part):
+        if len(part) == 2:
+            # Only independently read supplied predicates in this new Para 26
+            # review may be neutral. Raw authored clauses can be wider than the
+            # refined reader clause; the exact runtime bounds are checked below.
+            directory = ROOT / 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09'
+            cases = json.loads((directory / 'neutral-cases.json').read_text())
+            matches = [case for case in cases if case['ref'] == row['ref']
+                       and case['sourceFragment'].strip() == part[1].strip()]
+            self.assertEqual(len(matches), 1, 'Only an exact independently reviewed supplied predicate is neutral')
+            expected = matches[0]
+            self.assertTrue(clause['startWord'] <= expected['start'] <= expected['end'] <= clause['endWord'])
+            self.assertIn(expected['noteContains'], clause['note'])
+            return
         self.assertEqual(len(part), 3, 'Meaningful Hindi needs a real source word')
         self.assertIn((row['ref'], part[1].strip(), part[2]), self.CONTINUATIONS,
                       'Only an independently reviewed exact continuation is allowed')
+
+    def test_para_twenty_six_exact_supplied_predicates_remain_neutral(self):
+        directory = ROOT / 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09'
+        cases = json.loads((directory / 'neutral-cases.json').read_text())
+        self.assertTrue(cases)
+        canonical = canonical_words()
+        for case in cases:
+            surah, number = self.coordinate(case['ref'])
+            self.assertTrue(self.BOUNDARIES[1] <= (surah, number) < self.BOUNDARIES[2])
+            source = json.loads((ROOT / f'source-vault/easy-hindi/surah-{surah:03}.json').read_text())
+            row = enrich(refine(copy.deepcopy(source[number - 1])), canonical[case['ref']])
+            matches = [(part, clause) for clause in row['clauses'] for part in clause['hindi']
+                       if part[1].strip() == case['sourceFragment'].strip()]
+            self.assertEqual(len(matches), 1, case)
+            part, clause = matches[0]
+            self.assertEqual(part, [0, part[1]], 'A supplied predicate has neither a false local owner nor a continuation')
+            self.assertEqual((clause['startWord'], clause['endWord']), (case['start'], case['end']))
+            self.assertIn(case['noteContains'], clause['note'])
 
     def test_reviewed_literal_base_meanings_reach_the_reader(self):
         self.assert_meaning_cases('base-cases.json', base_only=True)

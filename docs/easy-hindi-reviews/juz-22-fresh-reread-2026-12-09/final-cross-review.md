@@ -244,3 +244,34 @@ Main accepted the independent Para 24 publication as `dd3e027c6f2488f11214347a25
 All twelve Para 22 predecessor source/generated files remain identical across the original reading and all three accepted integration baselines. Every final Para 22 source/generated file and all seven semantic fixture sets remain identical to 1de4ab3 and 881a5a5. None of the 85 changed-row decisions, 10 paragraphs or 200 effective cards is changed by this integration. The accepted 233-method native suite is preserved together with the four Para 22 additions, giving 237 methods. Both Para 22 and Para 24 historical overlays remain independent and authenticated.
 
 The immutable Para 24/main20 publication gates and their historical chain run on the exact authenticated dd3 worktree. Para 20's separate publication identity remains fixed at 7200; it does not follow the live baseline. The current guard also invokes the unchanged accepted live-semantic checks for Paras20,24,25,27 and29 against the integrated checkout. This adds current-runtime evidence while preserving every older global publication assertion. Production reader Java and executable builder logic remain unchanged. New native and CI execution evidence is recorded separately.
+
+
+---
+
+# Final integration of accepted Para21 and Para26
+
+The actual reading baseline remains `23dc4622397386c1f2b3b559bd116190f7648ad6`.
+The prior reviewed publication `05bfd59d570c6d1d2fce24a330166096eeb66b3e` passed
+all **237 native methods**, with exact coverage and unchanged inputs, plus the
+offline/Android jobs in [run48219058656](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48219058656).
+
+The latest accepted main is `ff57365da24d0e55777268a089fd5726fb685173`, tree
+`940cca31adc4d0746741e3b5038dd8afad8dbdd2`. It contains the separately reviewed
+Para21 publication `4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2` and the accepted
+Para26 work. These integrations introduce no new Para22 linguistic decisions.
+
+All **169 reviewed source rows** are identical to the passed05bfd publication.
+Surah033 combines accepted rows1–30 with the already reviewed rows31–73; its
+complete source SHA256 is
+`6c5bc54cf6e4c637cb464ca7e6b3997f4e066e6323b9c140001d57f059e4114b`.
+The34–36 source files and all seven Para22 semantic fixture sets remain unchanged.
+The original whole-file033 reading receipt remains a historical reading record;
+the publication gate separately authenticates the exact reviewed row scope and
+the newly accepted outside rows.
+
+All accepted production Java is preserved. The only intervening reader change
+is the other review's explicit30:18 inline continuation connection; it does not
+change Para22's35:20/21 previous-word fallback. The final native inventory retains
+all243 incoming methods and the four Para22 additions, making247. Final combined
+execution, inherited publication replay and CI outcomes are reported separately
+from these source-preservation and integration decisions.

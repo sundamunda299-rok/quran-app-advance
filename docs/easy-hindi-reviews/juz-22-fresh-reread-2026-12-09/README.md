@@ -1,6 +1,6 @@
 # Para 22: complete fresh reading and precise Hindi selections
 
-Edition **1.3.75**, reviewed on **9 December 2026**, contains **85 source-ayah
+Edition **1.3.77**, reviewed on **9 December 2026**, contains **85 source-ayah
 corrections**, **10 changed main Hindi paragraphs**, and **200 changed effective
 word cards** within **33:31–36:27**. The starting point is accepted main commit
 `23dc4622397386c1f2b3b559bd116190f7648ad6`, tree
@@ -29,6 +29,23 @@ that accepted main. The unchanged Para22 corrections are combined with all
 methods make 237 total. Production Java and executable builder logic are
 unchanged. The complete 233-method job for the preceding revision was still
 running when main advanced; it is not reported as passed.
+
+The dd3 integration was subsequently verified completely: publication
+`05bfd59d570c6d1d2fce24a330166096eeb66b3e` passed **237/237 native methods**
+with exact coverage and unchanged captured inputs, plus offline/Android jobs in
+[run48219058656](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48219058656).
+
+The final integration now includes the separately accepted Para21 publication
+`4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2` and Para26 publication
+`ff57365da24d0e55777268a089fd5726fb685173`, tree
+`940cca31adc4d0746741e3b5038dd8afad8dbdd2`. All169 reviewed Para22 source rows
+and all seven semantic fixture sets remain identical to the passed05bfd revision.
+Surah033 is an exact boundary union: accepted Para21 rows1–30 and reviewed
+Para22 rows31–73. All other accepted content, fixtures and production Java are
+preserved. The incoming243 native methods plus the four Para22 methods give
+**247 total**, executed by the unchanged accepted two-worker CI runner.
+The older32-method local receipt below is historical; the final247-method CI
+outcome is recorded separately in [PR183](https://github.com/sundamunda299-rok/quran-app-advance/pull/183).
 
 These are change counts, not a claim that 85 whole translations were wrong or
 that 200 cards each had a distinct mistranslation. Many corrections complete a
@@ -79,7 +96,9 @@ by the publication receipt. Hashes and tests do not perform linguistic reading.
 
 The full before/after source rows are authenticated by `reviewed-inputs.json`.
 All other main paragraphs in this para remain unchanged. Source rows outside
-this para, including **33:1–30 and 36:28–83**, retain their original line bytes.
+this para, including **33:1–30 and 36:28–83**, retain their accepted current-main
+line bytes. The newly accepted Para21 owns33:1–30; our reviewed33:31–73 rows
+remain unchanged.
 
 ## Precise word cards and both selection directions
 
@@ -168,22 +187,24 @@ no grouped Arabic links within this para.
 | Quotation cases | 9 | 0 | 9 |
 | Total | **273** | **564** | **837** |
 
-All 837 assertions pass. The current publication gate also passes its **13
-negative controls** and protects the accepted main files outside the explicit
+All 837 assertions pass. The current publication gate also passes all **15 gate tests**, including
+the positive publication case and deliberate corruption controls and protects the accepted main files outside the explicit
 change set. It checks the exact accepted predecessor and reviewed successors,
 compilation parity, metadata, workflow routing, source boundaries, independent
 fixtures and the six reading records.
 
 The complete easy-Hindi structural validator passes all **6,229 authored
 ayahs**, with the seven existing Fatiha ayahs retained. The content build and
-seven Quran-gloss mapping tests also pass. All **110 easy-Hindi regression tests** also pass. The actual focused native run
+seven Quran-gloss mapping tests also pass. All **111 easy-Hindi regression tests** also pass. The preceding dd3 focused native run
 passed **32/32 methods**, with no failures, errors or skips and identical
 before/after input hashes. It includes the full Para 22 traversal and the adjacent
 Para 21 traversal at both widths, plus all nine incoming Para 20 paths, all nine incoming Para 24 paths and the accepted Para 29 continuation regression. Complete results are in `native-execution.json`
-and `native-execution.md`; the 237-method full CI suite is a separate gate.
+and `native-execution.md`. Its complete237-method CI also passed. The new
+247-method integration is a separate full CI gate and is not inferred from
+that earlier execution.
 
-The native harness preserves **all 233 inherited test methods** and adds four,
-for **237 total**. The only changed inherited test body preserves the three
+The final native harness preserves **all 243 inherited test methods** and adds four,
+for **247 total**. The only changed inherited test body preserves the three
 existing neutral cases and adds the two new cases. Its expected gesture count
 rises from 112 to **136**. The new complete-clause test checks **152 boundary
 taps** at 360/510 px in both starting layouts.
@@ -216,7 +237,7 @@ committed assets. The subsequently accepted Para24 audit is preserved as
 intact. Its immutable publication gates run on the authenticated dd3 snapshot
 with their complete inherited chain. Live semantic checks for Paras20,24,25,27
 and29 continue on the current checkout through unchanged accepted code.
-The completed final historical replay passed **72 scripted steps** (six outer
+The preceding dd3 historical replay passed **72 scripted steps** (six outer
 and 66 nested) across **eight authenticated snapshots**, including **315
 successful control executions in 13 suites**, 12 Hindi builds and 12 complete
 offline-content builds. These are execution counts; repeated inherited suites
@@ -225,9 +246,22 @@ are not represented as distinct new tests. The run took 443.224 seconds. All
 evidence files remained unchanged. Its complete log SHA256 is
 `6f6b41d6381de0147243df2f4588a67b0b885d7f401a8e01833e4218dd76c8b5`.
 
-Full native CI remains required before merge.
+The newly accepted Para21 and Para26 audits remain preserved as
+`priorJuzTwentyOneDeepReviewAudit` and `priorJuzTwentySixDeepReviewAudit`.
+Their unchanged scoped semantic checks run against the live union, while their
+complete sealed publication guards retain exact historical snapshots. The
+accepted Para26 historical-replays matrix and two-worker native runner are
+preserved; their complete current CI outcomes remain required before merge.
 
-Relative to accepted main dd3, the canonical Quran, original archived
+The final short ff publication replay passed all five commands and all61 unchanged
+integration controls in53.104 seconds. All1,769 captured live inputs and12 prior
+evidence files remained identical; the exact ff snapshot remained clean and was
+authenticated before and after. This short replay excludes the two complete
+parent workflows and native suite, which remain separate current CI jobs. Its
+full log SHA256 is
+`cab65a3acc77d41c719e260754df492a55e47bc68d74684c7889553b1745db27`.
+
+Relative to accepted current main ff57365, the canonical Quran, original archived
 translations, fonts and production reader implementation remain unchanged. This is an AI textual review with
 automated native Android-view tests; no human scholarly certification or
 physical-device session is claimed. Primary Arabic/translation references and
