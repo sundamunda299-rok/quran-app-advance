@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "baseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "tree": "0fb78d0fd06786b1e47566348c5d6119a1cf0849",
+  "successors": {
+    ".github/workflows/verify-offline-content.yml": {
+      "before": "ad38fb4ac255295520aebd2bd80ce7b982bf1bcc7d9547e87086dd3aad863e41",
+      "after": "c25bb625b00e63836f143b77c435ad203e2bcc52d21c8b1cf3a5b71f6abbf754",
+      "reason": "Replay every accepted historical offline command at its authenticated baseline and add sealed current Para 4 gates, preserving full live native and Android packaging/lint checks."
+    },
+    "app/src/main/assets/easy-hindi/003.json": {
+      "before": "0b54ad94b0700b3ce11f7fb7b6a2cc63a4bab5f31977662167595cff75ef2a55",
+      "after": "0826e012789afa01a494f2bd5cb5b7b4e490f4e0d799304cc71bb58718d29d93",
+      "reason": "Publish the 31 independently reread Para 4 source corrections and their deterministic generated layer; preserve every out-of-scope row and canonical Arabic."
+    },
+    "app/src/main/assets/easy-hindi/004.json": {
+      "before": "f6f9686f0022a9b7ce569d1ab2c0327cb7234c59abfde62b459848cf2d2442fc",
+      "after": "a926d168f4d19b801e6c84618eb66092e0f13ebd4071b2211c721cba4edec4d9",
+      "reason": "Publish the 31 independently reread Para 4 source corrections and their deterministic generated layer; preserve every out-of-scope row and canonical Arabic."
+    },
+    "app/src/main/assets/easy-hindi/manifest.json": {
+      "before": "eea00324ec4b8de098549a0033a5359fcb05abc7098954d8fa9be6b80f65412c",
+      "after": "754ef6b57268622411da613e9f441c2c4211d165e58e98933d1f11f1c8cb728f",
+      "reason": "Regenerate Para 4 review metadata and asset hashes only; retain every other entry."
+    },
+    "data/easy-hindi/003.json": {
+      "before": "e868cbbeb25ebc04ef5591642294736657fb58a05a7b8e72eb9c7f20667e47e6",
+      "after": "9a35892e049e50ac32b4ef77e33df7e92fe650cfa78d32f4d500044edd434ada",
+      "reason": "Publish the 31 independently reread Para 4 source corrections and their deterministic generated layer; preserve every out-of-scope row and canonical Arabic."
+    },
+    "data/easy-hindi/004.json": {
+      "before": "c1978f166a0e5343d4f304fc85e3517f5e5e4cfd9d7a55130b7cdfc9f34d3487",
+      "after": "a94ff8e1b9b94020b9b8166ec1a98ed1c54c8ce9711fe357a636ab801519f67d",
+      "reason": "Publish the 31 independently reread Para 4 source corrections and their deterministic generated layer; preserve every out-of-scope row and canonical Arabic."
+    },
+    "data/easy-hindi/manifest.json": {
+      "before": "eea00324ec4b8de098549a0033a5359fcb05abc7098954d8fa9be6b80f65412c",
+      "after": "754ef6b57268622411da613e9f441c2c4211d165e58e98933d1f11f1c8cb728f",
+      "reason": "Regenerate Para 4 review metadata and asset hashes only; retain every other entry."
+    },
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": {
+      "before": "b18677e9afe1a963903896ddcc86d153f34afc5674bbf568fefa3d23f647ef8c",
+      "after": "b72c7c647a1910394401ebf58e734aa573935d63b047cf71f81cd3947b26f27f",
+      "reason": "Retain 317 accepted tests, authenticate 14 explicit immutable-fixture transitions, add six independently authored Para 4 checks and require complete fresh gestures at both widths."
+    },
+    "docs/easy-hindi-reviews/native-reader/run_all.py": {
+      "before": "17ab64c4eed3a62b3b612695593e7b23d6617312b177c1645eaaf3d26616cc25",
+      "after": "f49637933f6e978eadc1466a5da138223c6fde0074bdefe2c0c52b2c6c415206",
+      "reason": "Include both Para 4 source/export pairs and the exact transition receipt in the complete native input hash inventory."
+    },
+    "source-vault/easy-hindi/surah-003.json": {
+      "before": "d904d66eee3b1b549943e8557ae812c756cf378cea59841139589482a112a711",
+      "after": "4b88d5aebb5e6de4e2a801b297bd05d05adf00089278cb5dca1145e46bbb1018",
+      "reason": "Publish the 31 independently reread Para 4 source corrections and their deterministic generated layer; preserve every out-of-scope row and canonical Arabic."
+    },
+    "source-vault/easy-hindi/surah-004.json": {
+      "before": "4190a595e1db3f51d72398d61c3515c4a5afc80a7c42b25347598613fbcc47ea",
+      "after": "d7f09336a7c2214ec389cd085c8b543336257480aabbc92dc9f8a37de7611c9d",
+      "reason": "Publish the 31 independently reread Para 4 source corrections and their deterministic generated layer; preserve every out-of-scope row and canonical Arabic."
+    },
+    "tools/build_easy_hindi.py": {
+      "before": "b799967e21ed09cc64a9e9275ab5d12b8f46e6019ea4182d3ea4780650eb8321",
+      "after": "d32b181a0117b52fec06af2650090e55719de80951f274060bc80890ddb27637",
+      "reason": "Bump only review edition metadata; retain generator logic and all prior review markers."
+    }
+  },
+  "addedFiles": {
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/README.md": "20b4aefe26f9ec9c1368c8786864397f90d07a85be978f69e396a548ec1f28f2",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/imran-first-independent-reading.json": "9743ac86c684fcfb8c1f67c6a3ffbe1bba2de296100fca7d154d419c090fb8fd",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/imran-late-first-reading.json": "1b0bd886403779ce3acaf047c6320c416aaca0d30247f78be6e4c8871823eaf5",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/independent-integration-review.json": "cf14a1184a36c19e7482ef9be76879bee34231b020663504c9236040541d288a",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/inherited-fixture-transition-review.json": "5d47c5138fe4af01f62fb752bc1c820d88bcc835945d5cc14834f81e12f3576d",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py": "dc81c80aaefa5d8837395cc3c2a9a3fbdde5e2c5c5e3642268a5027b039c9c4d",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-card-cases.json": "e37aba08099d225ec2253624d95f35ac374e4ddcf9b6bffacf65e54900396066",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-clause-cases.json": "08ec452ab4dc57bd1eea4db335e6d1f38e49dc0be7ec49ea1e02ab0e2afefd12",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-contract.json": "0c6158b1a3364932abb561c205404f38ba09d28e38e546e2c908743e23820e3e",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-fixture-transitions.json": "c1677768c9a745c865ceb413ccbb6087e76f30359804cbfab0c0a146cf28bcc0",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-literal-cases.json": "29fbd29c2b49397da5cbba708c0a5274bf292f0db0fc8f3e9cef35bc133334da",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-reverse-cases.json": "959c23d1eee7106c7a8aad4aa3d8509ff2ba8e5533fafedb42bb901ded20025d",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/neutral-cases.json": "ae1800124e1df20e7c9f4d977812eb4c9eb366e716e006f47e04cedb65d2c543",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/nisa-first-reading.json": "e3b6d0a8731b8d9cd2739b6ba0afdb755142a1afac3e07f1ca40f24f79ed3d9f",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/nisa-independent-reading.json": "0d88748ddd3893d5ce4721d59168b528c7c2c7eedc5a7faa7d050914055e27a5",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/reading-coverage.json": "5ee4ea73cca0118c0dd20928d0c244ae60ff6c47d56f3cf8fe3fe83545282995",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/reviewed-changes.json": "038c93dac69c657dd9590681d52915e5860712cc98ea6fcc5f1f4196e67efa80",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/root-first-reading.json": "023e01887d3ec5f725b3421102849704f54cb09cfaa09f7eb46be24254ba20ff",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/root-second-reading.json": "e118ba2c073e41a6fbf35be0cad7cce02a06596f21ee078d390691d9d01efef4",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/second-integration-review.json": "936308b665aadfbb2e4e6cec99fe924673cd62e44ad48c5839e0c591c6613a22",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_integration.py": "3afb7e56f66d28c6383f8fd462a96f5424aed76cf67cf165b5d78ca791695f2e",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_review.py": "8369c1f061037027a221047ed57fbf9d53e104d70c4f899371ca2caf98bee008",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/baseline-native.json": "ede5c0d7541e41432ff31361f65d8d21e443da03203143cb7e4273c2132992cf",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/baseline-native.log.gz": "4220c6bfcf17a1e889f956059a0e52fa282955aa867719d3852a2f752c48a3a1",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/baseline-surefire.xml.gz": "f3f87d01cf50a1c671bdd620a11e0acb7be306c84a7ad90948412542d8911dcd",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/build-content.log.gz": "47d6c64aa11ed6ad5fb6f8b0eac541c58344ab05159a823aef8ba7f593e3613f",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/current-validation-tests.log.gz": "67cb97e84c01e9ec3184c5a1f092cacb8fb0e68010d1d48c10404fd82ace353f",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/current-validation.log.gz": "3f17c349800799777719a4d3df008e6b4095fdfab8d12450e2bdd03a5dd45d30",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/integration-controls.log.gz": "08aa2bf30b2680d7b41596e85758c59120d4861a5c5ad7cb63b3fd305b78ce30",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/local-checks.json": "5f2e4e0c606da4959ec7159c71bb37ff1c3aa1c6fbd7c19999375aec46dd864e",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/native-focused-result.json": "b06af50412248f71edf0bdf7a85731f2f6c277f9c64fa80229a252ab58601bfb",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/native-focused-surefire.xml.gz": "2cf5eb7b0fe2856e143b3cc04b2beb0d9194a114b97d6b3e18ebcf5721db8222",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/native-focused.log.gz": "658da632970ce607a991c9897072410af86ce9038a8404847ca0c2fd4694620f",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/native-runner-controls.log.gz": "d5e80a92fbb83cb9d7129d49fb78120fcafdfc4f4640cb67b59b617dac39388b",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/review-controls.log.gz": "677654fe6aa0f400441c1434edbabd86000a0a0d745fb0513fe7a89c93a337a7",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/tests/verification-results.json": "af71cae7cd47882b3701ec9ce59322dc965034ca32580945902b3de488bc8af1",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/verify.py": "2b5bbf795b07837ee88bd84999edc779b8e5e0dd080f1f8a42f56c067432b99d"
+  }
+}

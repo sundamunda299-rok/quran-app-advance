@@ -1,0 +1,440 @@
+{
+  "date": "2026-12-10",
+  "reviewer": "root",
+  "pass": "independent second complete read",
+  "baseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "scope": [
+    "3:147",
+    "3:200"
+  ],
+  "ayahCount": 54,
+  "wordCount": 1058,
+  "independentOtherReader": "read_ali_imran_late",
+  "layersRead": [
+    "canonical Arabic word positions",
+    "main easy Hindi",
+    "teacher summary",
+    "every effective base meaning",
+    "every effective context meaning",
+    "every word note",
+    "every source clause note",
+    "Hindi primary and shared owners, traced in both directions",
+    "stored Hindi Omari main translation"
+  ],
+  "method": "Sequential model reading of the actual repository rows; no automated semantic scorer. Counts and hashes were computed afterward. Truncated outputs were reopened before coverage was recorded.",
+  "rows": [
+    {
+      "ref": "3:147",
+      "arabicWords": 19,
+      "baselineSourceSha256": "f890c882f232c1ebed690ed38cb4a94b239dcec4839fb3c7bfdef956e51a3e05",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:148",
+      "arabicWords": 10,
+      "baselineSourceSha256": "9c3b288f8b970ab198eda69b1e761e007f59c18e7bccec6b7bdb36d11d19e3dc",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:149",
+      "arabicWords": 12,
+      "baselineSourceSha256": "5895445f0f17b9a89d8d1eb8918b3842f22f73d53f820d8707ab3427297de95a",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "Move तुम immediately after अगर for natural Hindi; keep its Arabic owner تُطِيعُوا and the same semantics."
+      ]
+    },
+    {
+      "ref": "3:150",
+      "arabicWords": 6,
+      "baselineSourceSha256": "8d2a50cc2c1a140b508a0dd21ab16894a49308798668bb3d857f9a94eb822657",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:151",
+      "arabicWords": 19,
+      "baselineSourceSha256": "1834842417f44c07a31693f0e08ef2ea2771a3c9b8cb078b6c1507e8970627a2",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:152",
+      "arabicWords": 40,
+      "baselineSourceSha256": "a91e837b93b72ad3b9915b1a65f3a3fff32b92222a08e70e5c9d8b12c17d7ccc",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "Keep مَا as the event nominalizer expressed by the later anaphoric उसके, separate أَرَىٰكُم from it, and retain مِنْ بَعْدِ as the genuine temporal phrase बाद."
+      ]
+    },
+    {
+      "ref": "3:153",
+      "arabicWords": 25,
+      "baselineSourceSha256": "122dc210d3238c029014d5bec1bd824aa0f1b20492a3e869bc706fdb5aae6de2",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:154",
+      "arabicWords": 75,
+      "baselineSourceSha256": "c3ecf0f9d953a02259f0e6d191c3747f14f74e3f094b4c763dd903923b3eb954",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:155",
+      "arabicWords": 21,
+      "baselineSourceSha256": "e0640f8d3524bf982b5b7a5ec5e4cecb0d0d8692a9a4248fae289798d18af3db",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:156",
+      "arabicWords": 36,
+      "baselineSourceSha256": "283a4ecf082707abf024f8bb1feb3fcccc162b242354bbcd31784604ba61d381",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "Give وَقَالُوا its own literal conjunction and past-tense meaning; explain relative Hindi wording instead of calling जो a standalone Arabic conjunction."
+      ]
+    },
+    {
+      "ref": "3:157",
+      "arabicWords": 14,
+      "baselineSourceSha256": "8d994aaa2afb13d9425675cf4fc5917b9ebc1f4f14fc591fc711fdfe16ddd63f",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:158",
+      "arabicWords": 7,
+      "baselineSourceSha256": "661ff08005093d8aecfd0aee9f9b2e0aebd7255ab335d3be9df3871f8f60b53b",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "The emphatic lām belongs to لَإِلَى, while تُحْشَرُونَ is the passive gathering verb; move only ज़रूर to the former owner."
+      ]
+    },
+    {
+      "ref": "3:159",
+      "arabicWords": 30,
+      "baselineSourceSha256": "f9829eb34ce890535be5efa9f84e39aed6e3379b3c05c900ffac1fdae4601200",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:160",
+      "arabicWords": 18,
+      "baselineSourceSha256": "696da24a656e241047830c458eb8d9ecc1eeb1ec60d2a9c7808a13ec21554b42",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:161",
+      "arabicWords": 21,
+      "baselineSourceSha256": "b04969e4e96c98d58fa03816e56bec7767bdc2222232f56b8378090dd13150ad",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:162",
+      "arabicWords": 13,
+      "baselineSourceSha256": "92977d48f8ee2aa2a317fa4fe7d747d2aa8387d885c47128a7258c043020fb3c",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:163",
+      "arabicWords": 8,
+      "baselineSourceSha256": "0e60f88ba2e71300fc94bb6bb0ad6ff09a85535009e61100d8207ebefe5314df",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:164",
+      "arabicWords": 25,
+      "baselineSourceSha256": "fe3acb799a4c78977f3429940ea856fd7675517869ed906c2844e17639feb243",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:165",
+      "arabicWords": 20,
+      "baselineSourceSha256": "96bc500621100cd29ccd6eeb4a195b1294ecef692cc10645251192dc3ec10e87",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:166",
+      "arabicWords": 9,
+      "baselineSourceSha256": "82228c5dd51358650641f2a992d74b1b55f40d3ae16e264d4df5a355c32e704a",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "Replace the broken card phrase और जो कुछ वह with a clean literal meaning and an explicitly discontinuous contextual meaning."
+      ]
+    },
+    {
+      "ref": "3:167",
+      "arabicWords": 33,
+      "baselineSourceSha256": "d910dc6936b1262ff3ad65c2ae259e72dbc47f40344df4b48ad8b1c62d2a97e8",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:168",
+      "arabicWords": 16,
+      "baselineSourceSha256": "18cffe13165bf7a9869718d26caf88f0d19c7d785ca6814c5c1b611f8d21d08d",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:169",
+      "arabicWords": 13,
+      "baselineSourceSha256": "7910bcbe5c32d631a70a6795b5546422cce0885ead9d47d2795462e2933ddbfe",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "Keep the emphatic सोचने/समझने verb separate from لا/فلا negation; make its standalone base readable and mark the interrupted context instead of an apparent positive हरगिज़ समझना instruction."
+      ]
+    },
+    {
+      "ref": "3:170",
+      "arabicWords": 19,
+      "baselineSourceSha256": "13a3f445805886951191895727cdd1b3801d7ab6457fe5d07cd702d09f196626",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:171",
+      "arabicWords": 11,
+      "baselineSourceSha256": "952dde1df3d2f6913343dd4a6b6609bd0e869246a82e4ecae59b92a547c3445d",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:172",
+      "arabicWords": 15,
+      "baselineSourceSha256": "189ed9a0196786ec149b8fe67342caeda1f76892f1aa59103e51485a781e15a6",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:173",
+      "arabicWords": 17,
+      "baselineSourceSha256": "08565b459a8eab1b95bd55bb41e0958d0c6108cf522fba0c623109b1652a0fc1",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "لَهُم means to/for them, not a free-standing relative pronoun. The Hindi relative जिनसे simultaneously refers to ٱلَّذِينَ and to this recipient."
+      ]
+    },
+    {
+      "ref": "3:174",
+      "arabicWords": 15,
+      "baselineSourceSha256": "0e3dc7ce6b946fe1c8f7bb47517f9ecc571da6d675edae6c4f517dfcb0c934b5",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:175",
+      "arabicWords": 11,
+      "baselineSourceSha256": "5c3034e5f9426ee9ffe8b0e1f075058753b9c49072f8dfd47d84c1369587bdca",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:176",
+      "arabicWords": 22,
+      "baselineSourceSha256": "ca7f96541e4c508f4dc8ca8e53a7905f18aecc9c498ab1b26f23600237316130",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:177",
+      "arabicWords": 12,
+      "baselineSourceSha256": "7c5e40a55410849d60657d1b3a3b72b0a4e0f88b38fa491a6b1f967109fe08e3",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:178",
+      "arabicWords": 17,
+      "baselineSourceSha256": "4019463b6b8a6d4113fbd9520bf8bfa32de0342f2b15c7bc7511adcbcfb7fece",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "Keep the emphatic सोचने/समझने verb separate from لا/فلا negation; make its standalone base readable and mark the interrupted context instead of an apparent positive हरगिज़ समझना instruction."
+      ]
+    },
+    {
+      "ref": "3:179",
+      "arabicWords": 36,
+      "baselineSourceSha256": "8b1739fd41259fe65037dac9d75e7a634e10a06b5977d2cc885b0bd4d05638b4",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:180",
+      "arabicWords": 30,
+      "baselineSourceSha256": "40e4d00a84e48431e6bdb2658acb3d0bb7cc50e130b7c2c06e374b3ec3de7da7",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "Keep the emphatic सोचने/समझने verb separate from لا/فلا negation; make its standalone base readable and mark the interrupted context instead of an apparent positive हरगिज़ समझना instruction.",
+        "Separate the relative-person ending वाले from the finite verb يَبْخَلُونَ; ٱلَّذِينَ owns वाले लोग, the verb owns कंजूसी करने."
+      ]
+    },
+    {
+      "ref": "3:181",
+      "arabicWords": 22,
+      "baselineSourceSha256": "e500e2eedde2887cc35997302d039f92a5f2c97e6756a80f428e39a912a85d3a",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:182",
+      "arabicWords": 9,
+      "baselineSourceSha256": "2ec04c7893d92f0a27956003f1ce59b991b84e22392dbc36e03f05b3b1503472",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:183",
+      "arabicWords": 28,
+      "baselineSourceSha256": "cd2347928b1149d01129fd5f6a261428c92eed73c257fd94835a14f99b10e33e",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:184",
+      "arabicWords": 12,
+      "baselineSourceSha256": "d2aa2260889238f8041cd053f72d2cb603ba45b64f9a6dd61cb12da88a531ef3",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:185",
+      "arabicWords": 23,
+      "baselineSourceSha256": "ed410b93ae648720e79586e5a63ebae3b5cbb248b4b37bf739d06e176594933d",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "Place तुम्हें before तुम्हारे कामों का for ordinary Hindi; retain separate complete-recompense and reward ownership."
+      ]
+    },
+    {
+      "ref": "3:186",
+      "arabicWords": 24,
+      "baselineSourceSha256": "6c0d348c29b8dd90a39314b59f65097bc70f70062266ecdf789dbbcc1dcfc381",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "A bare مِنَ contributes से, not the pronoun उन. Split Hindi उनसे into उन for ٱلَّذِينَ and से for مِنَ without inserting a space."
+      ]
+    },
+    {
+      "ref": "3:187",
+      "arabicWords": 21,
+      "baselineSourceSha256": "152417ab71ca295b44e7ab3a4c17df29a9a45b8b1e66c314c87073aa145aa08b",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:188",
+      "arabicWords": 20,
+      "baselineSourceSha256": "936cbcc65a9dc044312b194655abe2a47e06bf64b30a82bb409eb2a61ad13e2a",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "Keep the emphatic सोचने/समझने verb separate from لا/فلا negation; make its standalone base readable and mark the interrupted context instead of an apparent positive हरगिज़ समझना instruction.",
+        "Keep the emphatic सोचने/समझने verb separate from لا/فلا negation; make its standalone base readable and mark the interrupted context instead of an apparent positive हरगिज़ समझना instruction.",
+        "The nominalizing relative part of بِمَا contributes to किए, while its ب contributes पर. Share only किए, not अपने. Move Hindi negative intensifier ही from يَفْعَلُوا to لَمْ."
+      ]
+    },
+    {
+      "ref": "3:189",
+      "arabicWords": 9,
+      "baselineSourceSha256": "0ab6fffa6c02bacd1f20c8d2055b7f8cc15cc3ae8b3b7851bc62db2d3526e03a",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:190",
+      "arabicWords": 11,
+      "baselineSourceSha256": "f19664c5268a7bd51ffa1b195691471af4af3eb3e9f3bcedb643ab0cec55696a",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:191",
+      "arabicWords": 21,
+      "baselineSourceSha256": "a91f945708aa86361b67aa9a64026144e5506784b011fe5740fe48d99f173b7b",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:192",
+      "arabicWords": 11,
+      "baselineSourceSha256": "ba2bf313b1f283cc13200d3ff79d7b6c575e009447ea79466e341496298e8b4d",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:193",
+      "arabicWords": 20,
+      "baselineSourceSha256": "df96ad1fcbf57c74db5648a2829583daa04bc8675adc93d508d41afa2219e245",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "The single Hindi subject हमने represents both the explicit إِنَّنَا pronoun and the subject suffix in سَمِعْنَا; share only that subject, keeping सचमुच on إِنَّنَا."
+      ]
+    },
+    {
+      "ref": "3:194",
+      "arabicWords": 14,
+      "baselineSourceSha256": "784b3648dbe62904a0262244d6e34e0879bc30699238584be22028dc29935414",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:195",
+      "arabicWords": 43,
+      "baselineSourceSha256": "60f3357e056b1e276442a1e07cc6693f7e81d9139a541d0be5f64af245c79182",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "Restore the explicit possessive suffix in the standalone عِندَهُ card. The main Hindi names Allah immediately before the phrase."
+      ]
+    },
+    {
+      "ref": "3:196",
+      "arabicWords": 7,
+      "baselineSourceSha256": "ba79c1edf7916cc4ec1241110e6adf39d54b9b857288b70d5a6508d7041b384c",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:197",
+      "arabicWords": 7,
+      "baselineSourceSha256": "8ef1a286118a37e5e536b029441fdaf66c9d7a935fa21c8e1cde964f011bd8f8",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    },
+    {
+      "ref": "3:198",
+      "arabicWords": 21,
+      "baselineSourceSha256": "9a789cb8c0ad5121ae1d048272893ed9bfc32b48eb4a789b581840ab1c923afd",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "Replace the broken card phrase और जो कुछ वह with a clean literal meaning and an explicitly discontinuous contextual meaning."
+      ]
+    },
+    {
+      "ref": "3:199",
+      "arabicWords": 30,
+      "baselineSourceSha256": "560962f9efef21eb2bd3b55c78711b39541d58a68dd68ebf2a637eeba2281b89",
+      "decision": "reviewed; apply independently cross-checked changes",
+      "changeReason": [
+        "Make the two وَمَا cards readable and preserve the inherited ب relation from بِٱللَّهِ on each repeated Hindi पर; also restore literal لَهُم pronoun meaning."
+      ]
+    },
+    {
+      "ref": "3:200",
+      "arabicWords": 10,
+      "baselineSourceSha256": "02d907ecfca029eababa6a9b7d0c0f73128aad0f0559e5951934deca9651d226",
+      "decision": "reviewed; retain",
+      "changeReason": null
+    }
+  ]
+}

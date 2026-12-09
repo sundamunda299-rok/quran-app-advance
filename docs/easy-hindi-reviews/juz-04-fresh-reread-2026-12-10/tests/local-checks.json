@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-10",
+  "status": "COMPLETED_LOCAL_CHECKS_PASSED",
+  "completed": [
+    {
+      "command": "verify.py",
+      "status": "PASS",
+      "ayahs": 131,
+      "cardTriplets": 2506,
+      "independentLiteralCases": 40,
+      "independentReverseCases": 43,
+      "independentCardCases": 30,
+      "completeClauseCases": 9,
+      "suppliedExplanationCases": 5,
+      "exactInheritedBeforeAfterCases": 14,
+      "preservedAdjacentLayerRows": 735,
+      "evidence": "verification-results.json"
+    },
+    {
+      "command": "focused native ReaderHitTest selection",
+      "status": "PASS",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 74.21,
+      "evidence": "native-focused-result.json"
+    },
+    {
+      "command": "python tools/test_easy_hindi_validation.py",
+      "status": "PASS",
+      "tests": 117,
+      "failures": 0,
+      "seconds": 32.842,
+      "evidence": "current-validation-tests.log.gz"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/native-reader/test_run_all.py",
+      "status": "PASS",
+      "tests": 21,
+      "failures": 0,
+      "evidence": "native-runner-controls.log.gz"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_review.py",
+      "status": "PASS",
+      "tests": 6,
+      "failures": 0,
+      "seconds": 3.114,
+      "evidence": "review-controls.log.gz"
+    },
+    {
+      "command": "python tools/validate_easy_hindi.py",
+      "status": "PASS",
+      "evidence": "current-validation.log.gz"
+    },
+    {
+      "command": "python tools/build_content.py",
+      "status": "PASS",
+      "evidence": "build-content.log.gz"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py",
+      "status": "PASS",
+      "acceptedBaselineFiles": 3889,
+      "exactSuccessorFiles": 12,
+      "retainedNativeMethods": 317,
+      "currentNativeMethods": 323
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_integration.py",
+      "status": "PASS",
+      "tests": 6,
+      "failures": 0,
+      "seconds": 3.524,
+      "evidence": "integration-controls.log.gz"
+    }
+  ],
+  "notCompletedLocally": [
+    {
+      "command": "all 323 current native reader tests",
+      "status": "INTENTIONALLY_INTERRUPTED",
+      "completedPassingMethods": 24,
+      "completedPassingBatches": 3,
+      "reason": "Avoid serial duplication before the same complete, unchanged inventory runs on the concrete CI commit. Partial logs are retained outside published review evidence; no full local PASS is claimed.",
+      "requiredBeforeMerge": "All 323 current native methods must pass in preserved CI."
+    },
+    {
+      "command": "tools/check.py, Android packaging and lint",
+      "status": "ENVIRONMENT_BLOCKED",
+      "reason": "Host Java 21 installation has no lib/ct.sym; javac --release 17 reports release version 17 not supported. No repository bypass was added.",
+      "requiredBeforeMerge": "Standard CI with complete JDK must pass tools/check.py and preserved debug/release APK, release AAB and core/debug/release lint tasks."
+    }
+  ],
+  "physicalDeviceTestPerformed": false
+}

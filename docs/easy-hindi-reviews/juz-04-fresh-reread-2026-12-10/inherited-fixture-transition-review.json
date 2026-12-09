@@ -1,0 +1,32 @@
+{
+  "reviewer": "reference_audit",
+  "date": "2026-12-10",
+  "status": "APPROVED",
+  "contractPath": "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-fixture-transitions.json",
+  "contractSha256": "c1677768c9a745c865ceb413ccbb6087e76f30359804cbfab0c0a146cf28bcc0",
+  "caseCount": 14,
+  "literalCases": 9,
+  "reverseCases": 5,
+  "scope": [
+    "3:122",
+    "3:142",
+    "3:149",
+    "3:185",
+    "3:188"
+  ],
+  "verification": [
+    "All three historical JSON files are byte-identical to c83 baseline and match contract SHA256",
+    "Historical file lengths85/193/228 and every exact before/index verified",
+    "All14 retained Arabic ref/word identities and distinct original indices verified",
+    "Current exact character-set selections and reverse-primary checks pass all14 independent after cases",
+    "Native loader pins complete contract hash, exact permitted files/indices, unchanged historical bytes, cardinality, keyset, identity and Para4 scope; prior overlay chain remains before this exact overlay"
+  ],
+  "semanticDecisions": {
+    "3:122": "Infinitive connector keeps word5 with new के; losing-courage verb keeps word6 with हिम्मत हारने. Approved natural full sentence verified separately.",
+    "3:142": "Only negative emphasis ही leaves knowing/testing word7 and joins temporal negative word6. Exact forward fixture now excludes ही from word7.",
+    "3:149": "Only unique prose anchors change to follow natural तुम order; same Arabic words and selected Hindi stay unchanged.",
+    "3:185": "Order changes put तुम्हें before तुम्हारे कामों का; complete verb selection remains तुम्हें plus पूरा बदला दिया जाएगा, with बदला still shared with nounword7. No selection has been dropped.",
+    "3:188": "बِمَا contains a relative object as well as preposition. Substantivized किए is shared with performed-actionword6; पर remainsword5, while अपने staysword6. New complete forward expectation adds justified shared किए."
+  },
+  "limitations": "Native gestures are executed by tap_verification; this receipt independently verifies semantic transitions, immutable predecessors and exact current data selections."
+}

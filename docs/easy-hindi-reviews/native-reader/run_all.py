@@ -81,6 +81,12 @@ def input_hashes(repo, work):
         Path('docs/easy-hindi-reviews/native-reader/run_all.py'),
         Path('source-vault/tanzil/quran-uthmani.txt'),
         Path('source-vault/tanzil/quran-data.js'),
+        # Fresh Para 4 compares Android-loaded cards to both source/export pairs.
+        Path('source-vault/easy-hindi/surah-003.json'),
+        Path('source-vault/easy-hindi/surah-004.json'),
+        Path('data/easy-hindi/003.json'),
+        Path('data/easy-hindi/004.json'),
+        Path('docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-fixture-transitions.json'),
         # Para 8 additionally compares the Al-An'am source and export with Android cards.
         Path('data/easy-hindi/006.json'),
         Path('source-vault/easy-hindi/surah-006.json'),

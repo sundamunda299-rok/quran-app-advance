@@ -1,0 +1,62 @@
+{
+  "reviewer": "reference_audit",
+  "date": "2026-12-10",
+  "scope": "Independent static review of Para4 integration wrapper, current/accepted workflow separation, native test changes and negative controls",
+  "status": "Substantive static review and all14 exact inherited-fixture transitions approved; final publication seal awaits generation",
+  "filesRead": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py",
+      "sha256": "dc81c80aaefa5d8837395cc3c2a9a3fbdde5e2c5c5e3642268a5027b039c9c4d"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/verify.py",
+      "sha256": "9e2094dc3dc9b76a30bcfd279e184949038c8f4e2c38530cacd3be553c3f580c"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_review.py",
+      "sha256": "8369c1f061037027a221047ed57fbf9d53e104d70c4f899371ca2caf98bee008"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_integration.py",
+      "sha256": "3afb7e56f66d28c6383f8fd462a96f5424aed76cf67cf165b5d78ca791695f2e"
+    },
+    {
+      "path": ".github/workflows/verify-offline-content.yml",
+      "sha256": "c25bb625b00e63836f143b77c435ad203e2bcc52d21c8b1cf3a5b71f6abbf754"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "sha256": "370b1d41c393775a06e21b47988137b8287500c640710f3098c49bbf39ead430"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/native-reader/run_all.py",
+      "sha256": "f49637933f6e978eadc1466a5da138223c6fde0074bdefe2c0c52b2c6c415206"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-fixture-transitions.json",
+      "sha256": "c1677768c9a745c865ceb413ccbb6087e76f30359804cbfab0c0a146cf28bcc0"
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "finding": "Initial wrapper removed the entire current tools/test_easy_hindi_validation.py invocation based on anticipated historical conflicts. This unnecessarily dropped generic live gates.",
+      "resolution": "Technical reviewer measured all117 current tests passing and restored the full live invocation in current_commands and authenticated workflow. Independent reread verified both files contain it."
+    }
+  ],
+  "confirmedControls": [
+    "Immutable baseline commit/tree and3889-blob inventory; all unrelated file bytes/modes and unknown added paths fail closed",
+    "Only source/export/runtime003/004 plus exact metadata/native/CI successors can change; ayahs outside3:93–4:23 remain exact in all three affected layers",
+    "Historical replay extracts exact original shell blocks from accepted Git workflow, authenticates separate snapshot before/after, restricts matrix parent, runs check=True, and verifies current publication before/after",
+    "Current separate native-reader job retains full dynamic-discovery suite; added Para4 tests cover independent exact forward masks, explicit reverse Arabic targets, individual popup note, complete clause boundaries, all2506 runtime cards and only five documented neutral fragments",
+    "Generic corpus/Hadith/build checks remain current; current Python validation all117 tests retained",
+    "New native helper branches are scoped to Para4 only; legitimate neutral text requires exact ref/clause boundaries/text/note and no owners/continuation",
+    "Current verifier regenerates source through refine/enrich and compares entire expanded/runtime content, all2506 cards and all131 ayahs; independent fixtures and rejection controls are separate from runtime-derived mappings",
+    "All14 inherited-fixture transitions independently reviewed and approved with all original JSON bytes retained;9 exact forward masks and5 reverse-primary expectations pass current runtime checks"
+  ],
+  "mergeCondition": "Fixed c83 inventory deliberately rejects any later unrelated commit. If main advances, reconcile/review newer accepted baseline and receipts; never revert concurrent unrelated work to satisfy the old freeze.",
+  "limitations": [
+    "Static review plus source-to-runtime and independent exact-selection checks; native execution belongs to tap_verification",
+    "Final publication seal remained intentionally absent during this review; observe final publication PASS after immutable receipts are generated"
+  ],
+  "transitionReview": "inherited-fixture-transition-review.json"
+}

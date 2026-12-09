@@ -1,0 +1,92 @@
+# Para 4: fresh Arabic/Hindi reading and exact native taps
+
+Review date: **2026-12-10**. Accepted starting commit: **c83ce2e6da8cac3f3982211cea2a14fb8cf67980**. Easy Hindi edition: **1.3.94**.
+
+The app's immutable Tanzil Juz table defines Para 4 as **3:93–200 and 4:1–23**: **131 ayahs and 2,506 body words**, plus the four opening Bismillah words at Surah 4. This review follows those app boundaries. It does not change the Arabic, archived translations, other paras, or the 4:23–24 continuation.
+
+## Reading coverage and decisions
+
+Every ayah received two complete readings by different AI reviewers. Reading included the Arabic, main Hindi, summary, every effective base/context meaning and teaching note, every source clause note, and primary/shared Hindi owners traced in both directions. Reading was performed on the actual source and generated rows; a token inventory or automated semantic score was not treated as a reading. Truncated output was reopened before recording coverage.
+
+| Range | Ayahs | Body words | First reader | Independent second reader |
+| --- | ---: | ---: | --- | --- |
+| 3:93–146 | 54 | 846 | root | reference_audit |
+| 3:147–200 | 54 | 1,058 | read_ali_imran_late | root |
+| 4:1–23 | 23 | 602 | reference_audit | read_ali_imran_late |
+
+All changed rows were then cross-read. The exact coverage and per-ayah receipts are in `reading-coverage.json`, the two `root-*-reading.json` files, `imran-first-independent-reading.json`, `imran-late-first-reading.json`, `nisa-first-reading.json`, and `nisa-independent-reading.json`.
+
+The accepted result changes **31 source ayahs**, **7 main paragraphs**, **1 summary**, and **51 effective word cards**. Source, expanded export and compact Android data have the same 31 changed ayah identities. Full before/after card text, reasons and canonical source-row hashes are recorded in `reviewed-changes.json`.
+
+### Main Hindi corrections
+
+| Ayah | Change and reason |
+| --- | --- |
+| 3:96 | Put **सारी दुनिया के लिए** before **राह दिखाने वाला** for natural Hindi order. All meanings remain present. |
+| 3:111 | Say **तुम्हें पीठ दिखाकर भागेंगे** so the second-person object in يُوَلُّوكُمُ is expressed. Keep **पीठ** on the separate ٱلْأَدْبَارَ word. |
+| 3:122 | Say **दो दल हिम्मत हारने के क़रीब थे**. This expresses approaching loss of courage without claiming it happened. The complete final sentence about believers trusting Allah is retained. |
+| 3:149 | Move **तुम** beside **अगर**, giving **अगर तुम इनकार करने वालों की बात मानोगे**. |
+| 3:185 | Say **तुम्हें तुम्हारे कामों का पूरा बदला दिया जाएगा** for natural order while retaining the separate subject, reward and recompense meanings. |
+| 4:6 | Clarify إِسْرَافًا as **फ़िज़ूलख़र्ची करके**; the separate haste word still owns **और जल्दी-जल्दी**. |
+| 4:11 | Replace **फ़ायदे में ज़्यादा क़रीब** with **ज़्यादा फ़ायदेमंद**. The literal proximity sense remains in أَقْرَبُ's base/note, and benefit remains on نَفْعًا. Inheritance fractions and conditions are unchanged. |
+
+The 3:97 summary replaces **सामर्थ्य** with **ताक़त और साधन**, retaining the ability condition for Hajj.
+
+### Exact word ownership and cards
+
+- **3:100, 3:186, 4:19:** Split the Hindi resumptive pronouns from the adjacent preposition/quantifier: **उन + में से**, **उन + से**, and **उस + में से कुछ**. No space is inserted inside **उनमें**, **उनसे**, or **उसमें**. Arabic relative words own their corresponding pronouns.
+- **3:152:** مَا owns the reference **उसके** to the described event. أَرَىٰكُم owns **उसने तुम्हें … दिखा दिया**. The temporal phrase retains its separate **बाद**.
+- **3:158:** The emphatic prefix in لَإِلَى owns **ज़रूर**; the gathering verb owns **इकट्ठे किए जाओगे**. Its literal base is **ज़रूर ... की ओर**.
+- **3:142 and 3:188:** Hindi **ही** in **ही नहीं** belongs with the negative construction. It is no longer selected as part of the independent testing/doing verb.
+- **3:180:** The relative-person ending **वाले लोग** belongs to ٱلَّذِينَ; **कंजूसी करने** belongs to the verb.
+- **3:133, 3:173, 3:188, 3:193, 3:199 and 4:12:** Record genuinely shared comparison, relative, subject, case or preposition fragments. Keep each noun/action separate. Examples include **जितनी है**, **जिनसे**, **किए**, **हमने**, inherited **पर**, and the **किसी / की** shared by the two alternative nouns in 4:12. Reverse selection retains the explicitly reviewed primary owner instead of selecting a neighbor opportunistically.
+- Clarify standalone guidance, possessive, conjunction and discontinuous cards in **3:101, 3:106, 3:118, 3:156, 3:166, 3:169, 3:178, 3:180, 3:188, 3:195, 3:198, 3:199 and 4:7**. Base meanings remain distinct from idiomatic contextual phrases.
+
+The final content has **385 compiled clauses**, **2,975 lexical Hindi segments**, and **59 shared Hindi segments**. Real many-to-many translations remain where a separate Hindi division would be misleading. Every Arabic body word has lexical Hindi coverage and its own nonempty base/context/note triplet.
+
+Five already explained Hindi insertions remain deliberately neutral: **उनसे कहा जाएगा** at 3:106; **यह बँटवारा** at 4:11 and 4:12; and the supplied **और** and **उनकी बेटियों से निकाह करने में** at 4:23. They do not translate a separate Arabic word. The tests require the exact ayah, clause range, text and explanation, and verify that touching them does not select an unrelated Arabic word.
+
+## Validation
+
+The focused verifier regenerates each reviewed row in memory, compares every source/export/runtime result, checks all **2,506 base/context/note triplets**, protects the canonical Arabic and opening data, and verifies **735 adjacent layer rows** outside Para 4 are identical to the accepted baseline. Original source encoding is preserved at one ayah per line, including byte-identical untouched source lines.
+
+Independent expectations contain **40 exact Arabic-to-Hindi selections, 43 Hindi-to-Arabic cases, 30 explicit word-card cases, 9 complete-clause cases and 5 neutral cases**. They were authored from the readings, not generated from the same owner arrays under test. Thirty reverse cases additionally assert the complete shared-owner set. Negative controls deliberately corrupt scope, notes, mappings and the publication evidence to verify rejection.
+
+Native execution uses **Android API 35, Robolectric 4.16.1 and native graphics** with the production reader/store classes. Both **360 px and 510 px** widths exercise collapsed/expanded Hindi, fresh selection and reselection, and actual touch/long-press events. The complete Para 4 traversal covers **131 ayahs, 2,506 body plus 4 opening Arabic targets, and 5,576 Hindi targets per width**. Target count changes from 5,574 are accounted for: 3:100 +1, 3:111 +1, 3:186 +1, 4:11 −2, and 4:19 +1.
+
+The focused suite also exercises **244 explicit reverse tap/hold checks per width**, **72 clause-boundary taps**, **280 neutral no-op checks**, and all Android-loaded card triplets. The full current native inventory retains every previous method and adds six: **317 → 323**, with none removed.
+
+Execution evidence is stored under `tests/`:
+
+- `verification-results.json`: final source/fixture verification and all 14 exact predecessor/successor assertions.
+- `native-focused-result.json`: the focused API 35 run and complete Para 4 traversal.
+- Compressed logs/XML preserve the underlying tool output.
+
+The completed local focused run passed **7 tests with zero failures, errors or skips**. All **117 existing Hindi validation tests** and **21 native-runner control tests** passed, and the complete offline pack rebuilt successfully. The **full 323-method current native suite and Android package build are required CI gates before merge**; their complete results, fingerprints and logs are published by the repository's [verification workflow](https://github.com/sundamunda299-rok/quran-app-advance/actions/workflows/verify-offline-content.yml). This report does not label a partial local full-suite run as a completed result.
+
+Reproduce the content checks from the repository root:
+
+```sh
+python3 tools/build_easy_hindi.py
+python3 docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/verify.py
+python3 tools/test_easy_hindi_validation.py
+python3 docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_review.py
+python3 docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_integration.py
+python3 docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py
+```
+
+Use the shared `native-reader` preparation and full runner documented in its README for Android execution. The original CI dependency/bootstrap, SDK and package-build steps remain in the workflow.
+
+## Earlier evidence and concurrent work
+
+No old review JSON or receipt is overwritten. Fourteen explicit historical assertion successors are needed for the reviewed prose/ownership changes in **3:122, 3:142, 3:149, 3:185 and 3:188**. `native-fixture-transitions.json` records the exact old/new cases; original file hashes, lengths, indices, fields and Arabic identities are checked. Every original assertion still runs. Both independent reviewers approved the transitions; see `inherited-fixture-transition-review.json` and the two integration review receipts.
+
+The new integration gate authenticates the accepted **3,889-file** tree, exact allowed successors, new evidence and native inventory. It executes the original accepted offline commands from a separate, authenticated copy of that tree and also executes the live current content checks, all 117 existing Hindi validation tests, pack checks and current native suite. A historical check is not silently interpreted as a check of changed content. The old command bodies and arguments remain exact. The sealed publication rejects changes outside the explicitly reviewed scope.
+
+The starting tree is deliberately fixed. If `main` advances before merge, reconcile the new accepted baseline and review/verify its exact successors. Never restore another para's new work to satisfy an older fingerprint. Merge with an expected head SHA after current CI is green.
+
+## References and limits
+
+The canonical Arabic and stored reference translations are unchanged. Review references include `source-vault/tanzil/quran-uthmani.txt`, the archived Hindi Omari and English Saheeh translations, and targeted primary-source checks documented in the reading receipts. Useful targeted checks include [3:122 hammat morphology](https://corpus.quran.com/wordmorphology.jsp?location=(3:122:2)), [3:122 full context](https://quran.com/ali-imran/122), [3:158 emphatic prefix and gathering verb](https://corpus.quran.com/wordbyword.jsp?chapter=3&verse=158), [4:6 full context](https://quran.com/an-nisa/6), and the separate [4:19:14 partitive](https://corpus.quran.com/wordmorphology.jsp?location=(4:19:14)) and [4:19:15 relative pronoun](https://corpus.quran.com/wordmorphology.jsp?location=(4:19:15)). Existing documented interpretation choices and cross-ayah continuations were preserved.
+
+This records two complete AI readings and real native test execution. It does not claim review by a human Quran scholar or a test on a physical phone. A native test can prove the implemented selection/card behavior, not independently establish a translation's religious authority.
