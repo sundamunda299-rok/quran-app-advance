@@ -65,7 +65,7 @@ All 2,443 final base/context/note triplets match the Android-loaded values. An i
 
 ## Native interaction evidence
 
-The focused final run used **Robolectric 4.16.1, Android API 35, native graphics**, production reader classes and real `MotionEvent` delivery. All seven selected methods passed, with zero failures, errors or skipped tests, in 77.927 test seconds. All 587 captured inputs were unchanged during the run.
+The focused final run used **Robolectric 4.16.1, Android API 35, native graphics**, production reader classes and real `MotionEvent` delivery. All seven selected methods passed, with zero failures, errors or skipped tests, in 80.454 test seconds. All 587 captured inputs were unchanged during the run.
 
 | Interaction check | Observed result |
 | --- | --- |
@@ -83,6 +83,8 @@ The focused final run used **Robolectric 4.16.1, Android API 35, native graphics
 | Parallel-runner controls after completing their synthetic inputs | All 32 passed |
 
 These independent literals supplement exhaustive structural traversal: the traversal alone cannot establish whether a self-consistent owner is semantically correct. Baseline negative controls reproduced the missing possessive in 21:1 and wrong “मन” owner in 21:102 before the fixes. One newly authored forward expectation initially omitted the conjunction in 21:84 word 15 (`وَذِكْرَىٰ`); the Arabic and application correctly included “और.” Only that expectation was corrected, followed by the complete seven-method passing run.
+
+A final reread of the audit record corrected transition 81 to name the exact canonical forms `ٱشْتَهَتْ` and `أَنفُسُهُمْ`, replacing different grammatical forms in its explanation. Application data, all eight retained expectations and all native assertions stayed unchanged; only the explanation and its authenticated digest changed. The seven-method run and its 587-input capture were repeated after that correction.
 
 All **257 previous native test methods remain**, with four new methods bringing the inventory to **261**. The focused local run does not claim to execute all 261; the full inventory remains in the repository CI workflow. This evidence is native simulation, not physical-device or AVD testing, and the content review is AI review rather than human scholar certification.
 
@@ -125,6 +127,7 @@ For unchanged predecessor replay, prepare a separate clean checkout of `363add2e
 - `peer-integration-review.json`: independent integration/workflow code review.
 - `ci-fixture-repair.json`, `parallel-reader-controls.log`, `ci-followup-peer-review.json`: the reproduced CI fixture omission, passing controls and independent review of its narrow fix.
 - `local-verification.json`, `validation-tests.log`: observed local validation and accepted-baseline replay results.
+- `explanation-correction-record.json`, `wordform-peer-review.json`: exact canonical-word correction to an audit explanation, its independent confirmation and unchanged-program proof.
 - `publication.json`, `integration.py`, `test_review.py`: sealed publication boundary and semantic/mutation controls.
 
 Primary reference URLs consulted for interpretive questions are recorded in the per-surah review ledgers. Final PR/merge status and full CI results belong to the repository's actual pull request and check records, rather than a pre-publication claim in this report.

@@ -6277,7 +6277,7 @@ public class ReaderHitTest {
         Path path = REPO.resolve("docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-retained-transitions.json");
         byte[] bytes = Files.readAllBytes(path);
         assertEquals("Only the independently reviewed Para 17 transition document is accepted",
-                "f34d972248c55d2025899da3b8c4f3d53b56143bd2e9f0c2a985612a2b0bb4bb", ReadingAlignment.sha256(bytes));
+                "e1a3b493825da5d362b096292afc2c2b8f06fe93281c8757c6027fd2de52e82b", ReadingAlignment.sha256(bytes));
         JSONObject overlay = new JSONObject(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
         assertEquals("Para 17 successors follow the retained Para 19 overlay",
                 PARA_19_FRESH_REREAD + "/native-fixture-transitions.json", overlay.getString("appliesAfter"));

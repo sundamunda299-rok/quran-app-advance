@@ -1,20 +1,20 @@
 <?xml version='1.0' encoding='utf-8'?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="77.927" tests="7" errors="0" skipped="0" failures="0">
-  <testcase name="juzSeventeenFreshReverseOwnersAtBothWidthsAndLayouts" classname="com.aaris.quran.ReaderHitTest" time="10.489">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="80.454" tests="7" errors="0" skipped="0" failures="0">
+  <testcase name="juzSeventeenFreshReverseOwnersAtBothWidthsAndLayouts" classname="com.aaris.quran.ReaderHitTest" time="10.328">
     <system-out>Fresh Para 17 reverse oracles: 43 cases, 456 exact tap/hold checks at both widths/layouts
 </system-out>
   </testcase>
-  <testcase name="juzSeventeenReviewedCardsAreVisible" classname="com.aaris.quran.ReaderHitTest" time="0.342">
+  <testcase name="juzSeventeenReviewedCardsAreVisible" classname="com.aaris.quran.ReaderHitTest" time="0.268">
     <system-out>Fresh Para 17 visible cards: 7 independent cases, 28 real Arabic taps
 </system-out>
   </testcase>
-  <testcase name="juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas" classname="com.aaris.quran.ReaderHitTest" time="0.233" />
-  <testcase name="juzSeventeenFreshLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.975">
+  <testcase name="juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas" classname="com.aaris.quran.ReaderHitTest" time="0.24" />
+  <testcase name="juzSeventeenFreshLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.907">
     <system-out>Independent literal phrase oracles at 360 px checked: 33
 Independent literal phrase oracles at 510 px checked: 33
 </system-out>
   </testcase>
-  <testcase name="productionTapsForEveryJuzSeventeenWord" classname="com.aaris.quran.ReaderHitTest" time="30.509">
+  <testcase name="productionTapsForEveryJuzSeventeenWord" classname="com.aaris.quran.ReaderHitTest" time="31.214">
     <system-out>Starting para 17 at 360 px: 21:1 through 22:78
 Native Android reader at 360 px checked 190 ayahs, 2,443 exact Arabic body touch targets, 8 opening touch targets, 5,155 Hindi touch targets, and 14 group member meanings
 All 5,155 Hindi targets also passed expanded-clause taps at 360 px
@@ -27,14 +27,14 @@ All 2,451 Arabic targets also passed taps from a different selected word at 510 
 All 5,155 Para 17 Hindi targets passed fresh taps and long presses in collapsed and expanded layouts at 510 px
 </system-out>
   </testcase>
-  <testcase name="juzSeventeenToTwentyIndependentMeaningsAndHindiHolds" classname="com.aaris.quran.ReaderHitTest" time="34.598">
+  <testcase name="juzSeventeenToTwentyIndependentMeaningsAndHindiHolds" classname="com.aaris.quran.ReaderHitTest" time="36.643">
     <system-out>Independent para 17–20 literals at 360 px: 1527 Arabic selections, 13992 Hindi tap/hold checks in both layouts
 Independently specified Hindi-to-Arabic targets at 360 px: 3212 tap/hold checks in both layouts
 Independent para 17–20 literals at 510 px: 1527 Arabic selections, 13992 Hindi tap/hold checks in both layouts
 Independently specified Hindi-to-Arabic targets at 510 px: 3212 tap/hold checks in both layouts
 </system-out>
   </testcase>
-  <testcase name="juzSeventeenPublishedCardsMatchRuntime" classname="com.aaris.quran.ReaderHitTest" time="0.105">
+  <testcase name="juzSeventeenPublishedCardsMatchRuntime" classname="com.aaris.quran.ReaderHitTest" time="0.088">
     <system-out>All 2,443 Para 17 base/context/note triplets match the Android-loaded edition.
 </system-out>
   </testcase>

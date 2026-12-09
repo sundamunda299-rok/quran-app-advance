@@ -17,8 +17,9 @@
     "unchangedVerificationSuiteTests": 43
   },
   "notes": [
-    "Local content/native and accepted-baseline checks passed before the first commit; repository-wide CI is a separate publication requirement.",
-    "The CI follow-up changes only the synthetic fixture list and its exact publication guard/evidence. The 587 inputs to the successful focused native run remain unchanged."
+    "Local content/native and accepted-baseline checks passed before publication; repository-wide CI is a separate publication requirement.",
+    "The fixture follow-up adds only the five missing synthetic inputs and their exact guard/evidence. The later explanation correction changes one record reason and its one authenticated Java digest; all production data and literal expectations remain unchanged.",
+    "The final seven-method run repeated against the corrected record and all 587 inputs remained unchanged during that run."
   ],
   "parallelRunnerControlTests": 32,
   "ciFixtureFollowup": {
@@ -29,5 +30,14 @@
     "fix": "Add only the five dummy input paths; preserve every assertion and mandatory input check.",
     "missingInputNegativeProbes": 5,
     "evidence": "ci-fixture-repair.json"
+  },
+  "finalNativeExplanationFollowup": {
+    "focusedMethods": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 80.454,
+    "stableInputCount": 587,
+    "record": "explanation-correction-record.json"
   }
 }

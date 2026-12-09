@@ -46,7 +46,7 @@
     "log": "native-run.log",
     "junit": "native-results.xml",
     "junitTransformation": "Removed only host JVM properties; testcase results and captured output retained.",
-    "originalJunitSha256": "2226bd74238ea48a415dc491431d3f661f1dae7da8d9eafecb880fbd2f5cf705",
+    "originalJunitSha256": "0af1e9e1e81b88cd003463ac63151ee900062d312548778c5243c555ed72db84",
     "focusedMethods": 7,
     "failures": 0,
     "errors": 0,
@@ -60,8 +60,21 @@
   "textLogPreservation": {
     "normalization": "Removed trailing horizontal whitespace only; all original output lines retained.",
     "originalSha256": {
-      "native-run.log": "0b1db840a5d406b2cf6907825a3066d242805861154ee378b801a2226d842c76",
+      "native-run.log": "3aa961b3da31f19edf37dc8240248b926d2e2f49ce65010851a40d7d8b7fac27",
       "baseline-negative-controls.log": "4fbe5f8a9018eb1ca0c03d39eda71102471a8431982f59f23fc5a2fcfe5b3c2d"
     }
+  },
+  "explanationFollowup": {
+    "artifact": "explanation-correction-record.json",
+    "ref": "21:102",
+    "reason": "Replace different grammatical forms in an audit explanation with the exact canonical/export surfaces.",
+    "canonicalForms": {
+      "w7": "ٱشْتَهَتْ",
+      "w8": "أَنفُسُهُمْ"
+    },
+    "allTransitionExpectationsUnchanged": true,
+    "javaOnlySingleDigestLiteralChanged": true,
+    "freshFocusedTests": 7,
+    "freshFocusedSeconds": 80.454
   }
 }

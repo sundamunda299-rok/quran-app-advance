@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "kind": "explanation-only audit-record correction",
+  "timeUtc": "2026-12-09T08:00:36.411203+00:00",
+  "transitionIndex": 81,
+  "ref": "21:102",
+  "word": 7,
+  "reasonBefore": "تشتهي supplies चाही, while the मन part of मनचाही belongs to الأنفس. The precise written subword boundary is independently tested in both directions.",
+  "reasonAfter": "ٱشْتَهَتْ supplies चाही, while the मन part of मनचाही belongs to أَنفُسُهُمْ. The precise written subword boundary is independently tested in both directions.",
+  "transitionSha256Before": "f34d972248c55d2025899da3b8c4f3d53b56143bd2e9f0c2a985612a2b0bb4bb",
+  "transitionSha256After": "e1a3b493825da5d362b096292afc2c2b8f06fe93281c8757c6027fd2de52e82b",
+  "javaSha256Before": "4b8032a163b5c078309c53f585487d8bbb3451ba6a33388edaa070227b02f879",
+  "javaSha256After": "038f73bb772794e59b935f7882724f8a9eaf319c200347611fae1614922e3869",
+  "exactJsonIdentityExceptOneReason": true,
+  "allBeforeAfterExpectationsUnchanged": true,
+  "allTransitionIndicesUnchanged": true,
+  "allOtherReasonsUnchanged": true,
+  "javaBytesIdenticalAfterNormalizingSingleDigestLiteral": true,
+  "javaAstUnchangedAfterNormalizingSingleDigestLiteral": true,
+  "transitionCount": 8,
+  "changes": [
+    "transition index 81 reason: exact canonical forms ٱشْتَهَتْ and أَنفُسُهُمْ",
+    "ReaderHitTest.java: the single authenticated transition SHA-256 literal"
+  ],
+  "productionDataChanged": false,
+  "assertionsChanged": false
+}
