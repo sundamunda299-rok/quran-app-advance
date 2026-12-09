@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "reviewer": "tap_runtime",
+  "scope": {
+    "firstRef": "17:1",
+    "lastRef": "18:74",
+    "ayahs": 185,
+    "arabicBodyWords": 2684,
+    "openingWords": 8
+  },
+  "baselineCommit": "079a7cd8834f3fbb2105a865ed2def12ebc937e3",
+  "baselineInputsSha256": {
+    "app/src/main/java/com/aaris/quran/QuranText.java": "5d0ea6b8cc091636d61a18c5c9450ee8c9a1cf304a18cc00865da961f2df78fb",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "5f46abd6c383ee5930f7d05b6f9050046e3dfad6c39951751dcf30f2a7859a99",
+    "app/src/main/java/com/aaris/quran/ReadingAlignment.java": "018e05a5fca8157f0c0018a83057127c93e6c4721d822c4d5ed7a950829fda59",
+    "app/src/main/java/com/aaris/quran/EasyHindiStore.java": "f48e3943ad3d14463aa533c093f5d64115079de264d6c4646c6d8331c70d8e8c",
+    "app/src/main/java/com/aaris/quran/RoundedTextHighlight.java": "834ca19a6e03e851da0d8e45a68841f4c8fc96ba4e37bc09db644ba556b1bee6",
+    "source-vault/tanzil/quran-uthmani.txt": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f",
+    "source-vault/easy-hindi/surah-017.json": "47c726aa260ab7f531d5778ddef8dd6f4d601b923328db03d20dec1005111aa1",
+    "source-vault/easy-hindi/surah-018.json": "4044d225f62b6d174412f52ec03b829a8f7d04715e273ffe3727a18993347a45",
+    "app/src/main/assets/easy-hindi/017.json": "7a3674a3edd2694dfb82eef88616e44945d6b0dc3981b5006a496883c01e6263",
+    "app/src/main/assets/easy-hindi/018.json": "c8285e4c1912848cc1270517c28bd487d57518a618ff367e1abe13e890a4b114"
+  },
+  "sourceReviewCredit": "Engineering tracing, executable interaction checks and the separately recorded independent semantic cross-review in root-fixture-review.json. Earlier baseline execution and final publication execution are distinct stages.",
+  "runtimeTrace": [
+    "ReadingAlignment.loadSurah authenticates the runtime file against the manifest, checks complete ordered Arabic link coverage and reconstructs the full Hindi paragraph.",
+    "Each Hindi segment has a primary reverse owner plus optional explicitly enumerated shared forward owners. LinkedAyahTranslation.renderTranslation builds a separate HindiSpan for each segment.",
+    "Arabic tap selects the actual canonical word; an explicit individual group member card overrides the phrase card and narrows the Arabic underline to that member.",
+    "Hindi tap routes to the exact primary link; retained multiword idioms select all members, while shared Hindi fragments retain a deterministic primary reverse owner.",
+    "hindiSpanAt uses rendered glyph bounds and the active line, including short fragments inside longer Hindi words. The same bounds govern taps and long presses.",
+    "The explicit 17:51 continued verb dispatches to Q:17:50:W:2 and cannot silently select a neighbouring local Arabic word.",
+    "Concurrent accepted main3494 adds the actual MainActivity page-routing entry point connectDisplayedContinuations. It resolves earlier source word IDs, including nonadjacent18:1 to18:4, and supports one source with multiple dependent readers. This incoming production repair is preserved byte-for-byte.",
+    "The preserved incoming runtime invalidates every dependent Hindi view, disconnects detached relationships, and scrolls immediately before selecting the earlier word so the page clear-on-scroll listener cannot erase the new selection. Exact incoming connected-page, bitmap, fallback, detach, scroll and legacy-policy regressions remain active."
+  ],
+  "findings": [
+    {
+      "kind": "test_coverage",
+      "finding": "Para15 was omitted from the exhaustive prior-word Arabic-start flag and the every-target fresh Hindi tap/hold flag.",
+      "resolution": "Added exact Para15 scope and a separate metadata-bound traversal. Concurrent main independently added the same coverage; its accepted helpers and tests are preserved during the three-way merge."
+    },
+    {
+      "kind": "test_coverage",
+      "finding": "No dedicated Para15 complete Android-loaded source/export/card parity method existed.",
+      "resolution": "Added all185 paragraph checks and all2684 exact base/context/note comparisons, including every explicit source override, plus independent fixture entrypoints."
+    },
+    {
+      "kind": "semantic_alignment",
+      "finding": "Supplied Hindi predicates had been assigned to neighboring Arabic words. Three additional contextual phrases are neutral after this reread:17:60 याद करो,18:38 कहता हूँ,18:60 याद करो. The three previously accepted neutral fragments remain exact.",
+      "resolution": "Exact six-span allowlist with clause bounds and visible explanations; all17lexical targets are checked at both widths, tap/hold, and five selected/pinned states.17:10 retains the accepted exact prior-source continuation rather than becoming neutral."
+    },
+    {
+      "kind": "merge_regression_prevented",
+      "finding": "The draft reconciliation lost incoming complete bases at17:44w5 and17:54w14. Inherited card comparisons exposed the dropped conjunction and unnecessary बनाकर in the lexical base.",
+      "resolution": "Restored incoming source bases before creating any fixture successors. These old card assertions remain unchanged."
+    },
+    {
+      "kind": "semantic_alignment",
+      "finding": "18:8w2 is a plural active participle, not a first-person suffix. The draft added an overbroad हम share from the explicit previous pronoun.",
+      "resolution": "Semantic reviewer agreed to retain incoming narrower ownership and explain plural agreement in the card; the inherited forward assertion remains active."
+    }
+  ],
+  "baselineRuntimeInventory": {
+    "clauses": 402,
+    "links": 2673,
+    "multiwordGroups": 11,
+    "individualGroupMembers": 22,
+    "sharedHindiSegments": 30,
+    "localHindiTargetsPerWidthAndLayout": 5767,
+    "continuationSpans": 1,
+    "continuationLexicalTargets": 2,
+    "neutralLexicalSpans": 0
+  },
+  "nativeTests": {
+    "historicalTests": 280,
+    "byteIdenticalCurrentBodies": 279,
+    "exactVersionedBodySuccessors": [
+      "juzFifteenExactSuppliedTextKeepsSelectionAndPinState: neutralCount3→6 only"
+    ],
+    "currentTests": 286,
+    "addedTests": [
+      "juzFifteenFreshLiteralTargetsAtBothWidths",
+      "juzFifteenFreshReverseTargetsAtBothWidthsAndLayouts",
+      "juzFifteenFreshWordCardsAtBothWidths",
+      "juzFifteenOpeningsAndContinuationRetainExactIdentities",
+      "juzFifteenSuppliedContextNeverSelectsNeighbors",
+      "productionTapsForEveryJuzFifteenWordFromBothStates"
+    ],
+    "historicalReplay": "All280accepted bodies remain byte-exact in the pinned3494historical checkout. The current assertion successor is explicitly documented and hash-authenticated."
+  },
+  "baselineExecution": {
+    "status": "PASS",
+    "testMethods": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 35.717,
+    "androidApi": 35,
+    "robolectric": "4.16.1",
+    "graphics": "NATIVE",
+    "widths": [
+      360,
+      510
+    ],
+    "arabicStartingStates": [
+      "clear",
+      "different selected word"
+    ],
+    "hindiLayouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "hindiGestures": [
+      "tap",
+      "long press"
+    ],
+    "arabicTraversalTaps": 10768,
+    "localHindiTraversalGestures": 46136,
+    "additionalOpeningArabicTaps": 32,
+    "additionalOpeningHindiGestures": 136,
+    "continuationGestures": 16,
+    "note": "Opening and fixture checks overlap exhaustive content; do not add them as new unique words.",
+    "evidenceStage": "Preliminary diagnostic execution before the final publication reconciliation; it is not a receipt for the final frozen inputs."
+  },
+  "runnerControls": {
+    "serialTests": 21,
+    "parallelTests": 32,
+    "failures": 0,
+    "errors": 0,
+    "status": "PASS"
+  },
+  "finalExecution": {
+    "status": "PASS",
+    "scope": "Focused native execution on final frozen publication content",
+    "testMethods": 26,
+    "uniqueExecutedMethods": 26,
+    "batches": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junitSeconds": 154.792,
+    "wallSeconds": 165.934,
+    "inputFingerprintCount": 454,
+    "inputChanges": [],
+    "receipt": "native-focused/receipt.json",
+    "androidApi": 35,
+    "robolectric": "4.16.1",
+    "graphics": "NATIVE",
+    "widths": [
+      360,
+      510
+    ],
+    "arabicStartingStates": [
+      "clear",
+      "different selected word"
+    ],
+    "hindiLayouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "hindiGestures": [
+      "tap",
+      "long press"
+    ],
+    "dedicatedTraversal": {
+      "ayahs": 185,
+      "arabicBodyWords": 2684,
+      "openingWords": 8,
+      "arabicTaps": 10768,
+      "hindiTargetsPerWidthAndLayout": 5754,
+      "freshHindiTapHoldGestures": 46032,
+      "note": "Counts describe one complete traversal. Incoming dedicated and combined regressions repeat Para 15; those repetitions are not added as unique coverage."
+    },
+    "independentFreshCases": {
+      "literal": 159,
+      "reverse": 154,
+      "wordCards": 99,
+      "continuation": 8,
+      "neutral": 6,
+      "reverseTapHoldGestures": 1408,
+      "continuationTapHoldGestures": 128,
+      "neutralTapHoldGesturesInFiveSelectionStates": 340,
+      "additionalBismillahArabicTaps": 32,
+      "additionalBismillahHindiTapHoldGestures": 136,
+      "additionalBismillahSharedPronounChecks": 32
+    },
+    "incomingPreservedCases": {
+      "literal": 114,
+      "reverse": 103,
+      "wordCards": 213,
+      "exactVersionedFixtureSuccessors": 77,
+      "connectedPageArabicGestures": 40,
+      "connectedPageHindiGestures": 128,
+      "missingSourceFallbackGestures": 128,
+      "actualScrollViewContinuationChecks": 4,
+      "legacyContinuationPolicyChecks": 32,
+      "note": "Each incoming case retains its original slot, ayah and Arabic identity. Exact semantically reviewed successors are applied by a hash-authenticated additive overlay; the original fixture files remain byte-identical."
+    },
+    "androidLoadedParity": {
+      "paragraphs": 185,
+      "baseContextNoteTriplets": 2684,
+      "explicitSourceOverrideFields": 1664,
+      "assetArchiveEntries": 115,
+      "assetArchiveEvidence": "The unmodified contextWithAssets method snapshots Fatiha, the easy-Hindi manifest and all113 surah assets once per fresh JVM, then Android AssetManager loads that archive. All corresponding file inputs are frozen by the before/after hashes."
+    },
+    "adjacentAndLegacyRegressionScope": [
+      "Para16 complete269ayah/2747body-word traversal and Android card parity",
+      "Para16 independent literal/reverse/card cases",
+      "Para21 connected praise continuation",
+      "Para29 connected continuation",
+      "existing Para10–20 precise phrases and lexical bases"
+    ],
+    "completeNativeSuite": {
+      "methodCount": 286,
+      "status": "Separate publication gate; not claimed by this focused26method receipt"
+    },
+    "physicalDevice": false,
+    "androidEmulator": false,
+    "reproduction": {
+      "prepare": "python3 docs/easy-hindi-reviews/native-reader/prepare.py --repo <repository> --workdir <empty-directory>",
+      "run": "In the prepared Maven directory, use -Daaris.repo=<repository> -Dtest=ReaderHitTest#<plus-separated methods from each receipt batch> -Dsurefire.rerunFailingTestsCount=0 test. Use three fresh JVM batches in the recorded order; capture input_hashes before and after.",
+      "networkSettings": "The local Maven settings use the environment-provided outbound proxy. Credentials are not part of the evidence."
+    },
+    "evidenceSha256": {
+      "batch-001.log": "de307b673d8b807b921a8eb4a52953f0585b450ea63b6ab1402496f0386433ee",
+      "batch-001.xml": "e64e68ed461148f712323a40b61edefe6bb9e65ff2c11eb4afdde24883fa53ab",
+      "batch-002.log": "032b4189b6775c5323d499ac39e09c7e5c111c56ae63e6c03885792d732196b6",
+      "batch-002.xml": "c5a7fb10d7c21f39db1ca4766a52b365726765a8471ceb41853a5080464e46c1",
+      "batch-003.log": "3d69c61929efa91dabc264cea5ddefbfa3daca77ec028ccc85738f33fe560f2e",
+      "batch-003.xml": "3ca67bf3e68383ccabe8e565cc82555ff9a595a2104693d23107a18a2857ea1d",
+      "inputs-after.sha256.json": "fb3cba01546223f60816b6a939bf495ce93208117262fe7ba21890c00234ea5f",
+      "inputs-before.sha256.json": "fb3cba01546223f60816b6a939bf495ce93208117262fe7ba21890c00234ea5f",
+      "receipt.json": "48efc9bf1c0f3215ad7150275e9754b5d06f600500145a8313861dcc603d0f95"
+    }
+  },
+  "limits": [
+    "Native Android API35 Robolectric simulation, not physical-device or Android-emulator QA.",
+    "Data-derived exhaustive traversal proves mapping implementation consistency; independent semantic fixtures and actual verse readings determine linguistic correctness."
+  ],
+  "publicationBaselineCommit": "3494c42760bf614c649965ddd54f609eb302202b",
+  "mergeCompilation": {
+    "status": "PASS",
+    "command": "Maven test-compile -DskipTests",
+    "methods": 286,
+    "note": "The initial merged class compiled successfully; the final frozen26method execution compiled and exercised the sealed fixture loader and all six added methods."
+  },
+  "baselineNegativeControl": {
+    "status": "EXPECTED_FAILURE",
+    "baselineCommit": "079a7cd8834f3fbb2105a865ed2def12ebc937e3",
+    "test": "juzFifteenSuppliedContextNeverSelectsNeighbors",
+    "ref": "17:87",
+    "assertion": "Only an exact reviewed ellipsis is neutral",
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "limitation": "The independent source-ownership assertion fails before the gesture loop. This evidence does not claim physical taps or dynamic reproduction of the old gesture behavior.",
+    "evidenceStage": "Preliminary independent-neutral fixture before the final six-span test was sealed. The assertion failure establishes the old ownership mismatch; final content has a separate complete focused receipt."
+  },
+  "baselineEvidence": {
+    "traversal.xml": "d35893683c7a62ee4e2f05c707a235f568e82e4e3b1ffd49341fa77845da3331",
+    "traversal.log": "686d7c58d14f8bc4f6fed6f879a635309f33b3527bd75cc7f45d6c7d55948515",
+    "neutral-negative-control.xml": "7a9b6924a1dc8af8175b3bf0ebe2ce837d52cad7f09b79953408c4a9a3f7cd42",
+    "neutral-negative-control.log": "cda41c85e53be34bb3b17d161dc9d7cdabce78a94da3f54bbae9dc58ac819cdb"
+  },
+  "finalRuntimeInventory": {
+    "clauses": 402,
+    "links": 2677,
+    "multiwordGroups": 7,
+    "individualGroupMembers": 14,
+    "sharedHindiSegments": 102,
+    "localHindiTargetsPerWidthAndLayout": 5754,
+    "bodyHindiTargetsPerWidthAndLayout": 5730,
+    "openingHindiTargetsPerWidthAndLayout": 24,
+    "continuationSpans": 8,
+    "neutralLexicalSpans": 6,
+    "neutralLexicalTargets": 17
+  },
+  "canonicalDatabasePreparation": {
+    "status": "PASS",
+    "path": "app/src/main/assets/quran.sqlite",
+    "bytes": 19828736,
+    "sha256": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+    "matchesAcceptedManifest": true,
+    "trackedContentManifestChanged": false,
+    "method": "The existing build_content.build function ran with an isolated ROOT and ASSETS and the repository source vault, then only the generated ignored database was copied for native input fingerprinting. Its exact SHA256 matches the unchanged accepted content manifest."
+  },
+  "fixtureTransitionEvidence": {
+    "path": "native-fixture-transition-cases.json",
+    "sha256": "05036e48121aca572e4d92a06366cee238d58af06ea4bd5aed1bc713cc071b0b",
+    "noteSuccessors": 68,
+    "literalSuccessors": 6,
+    "reverseSuccessors": 3,
+    "beforeFileHashesAndCountsPinned": true,
+    "beforeObjectsPinned": true,
+    "sameArabicIdentityEnforced": true,
+    "oldFilesModified": false,
+    "exactException": "17:84 reverse case43 drops the old [8,9] multiword group because जो belongs to word8 while उसे is separately shared with word9; text/ayah identity is unchanged."
+  }
+}
