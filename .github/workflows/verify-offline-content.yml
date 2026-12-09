@@ -54,6 +54,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
@@ -141,6 +142,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
@@ -259,7 +261,7 @@ jobs:
 
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
@@ -612,12 +614,23 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para9-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
-      - name: Prepare exact accepted main before Para 5
+      - name: Prepare accepted main before the Para 8 reread
         run: |
           set -euo pipefail
           accepted=5d376b0c7badfb3937517aa85a1144480b0c1f09
           git fetch --no-tags --depth=1 origin "$accepted"
           test "$(git rev-parse "$accepted^{tree}")" = 9a2fb64db9579e083fdd152a6e05fb85f8f8240f
+          snapshot="$RUNNER_TEMP/accepted-para8-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted main before Para 5
+        run: |
+          set -euo pipefail
+          accepted=42623728faa491c0e9920d131172e8d2de71662b
+          reviewed_para5=2ea5f8b9dfca4bc44a9324e7b40d5ee6db825984
+          git fetch --no-tags --depth=1 origin "$accepted" "$reviewed_para5"
+          test "$(git rev-parse "$accepted^{tree}")" = 2d217d901c789a0ff831f1dd518fc66f22fbc559
+          test "$(git rev-parse "$reviewed_para5^{tree}")" = 1aa90e25cac9c5bd92fd58497942ac1a55fda3ce
           python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para5-prepare-snapshot "$RUNNER_TEMP/accepted-para5-baseline"
       - name: Rebuild and verify all evidence with networking disabled
         run: |
@@ -657,9 +670,12 @@ jobs:
           python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para9-accepted-script docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verify.py
           python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para9-accepted-script docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_review.py
           python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para9-accepted-script docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py
-          python3 docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/verify.py --json
-          python3 docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/test_review.py
-          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para5-accepted-script docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para8-accepted-script docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/verify.py --json
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para8-accepted-script docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/test_review.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para8-accepted-script docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para5-accepted-script docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/verify_taps.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para5-accepted-script docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_review.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para5-accepted-script docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_integration.py
           python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/verify_content.py
           python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/test_content.py
           python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/test_integration.py
@@ -1080,12 +1096,23 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para9-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
-      - name: Prepare exact accepted main before Para 5
+      - name: Prepare accepted main before the Para 8 reread
         run: |
           set -euo pipefail
           accepted=5d376b0c7badfb3937517aa85a1144480b0c1f09
           git fetch --no-tags --depth=1 origin "$accepted"
           test "$(git rev-parse "$accepted^{tree}")" = 9a2fb64db9579e083fdd152a6e05fb85f8f8240f
+          snapshot="$RUNNER_TEMP/accepted-para8-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted main before Para 5
+        run: |
+          set -euo pipefail
+          accepted=42623728faa491c0e9920d131172e8d2de71662b
+          reviewed_para5=2ea5f8b9dfca4bc44a9324e7b40d5ee6db825984
+          git fetch --no-tags --depth=1 origin "$accepted" "$reviewed_para5"
+          test "$(git rev-parse "$accepted^{tree}")" = 2d217d901c789a0ff831f1dd518fc66f22fbc559
+          test "$(git rev-parse "$reviewed_para5^{tree}")" = 1aa90e25cac9c5bd92fd58497942ac1a55fda3ce
           python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para5-prepare-snapshot "$RUNNER_TEMP/accepted-para5-baseline"
       - name: Replay the exact historical offline workflow
         run: |

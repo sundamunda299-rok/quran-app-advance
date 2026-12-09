@@ -45,13 +45,17 @@ class ParaFiveIntegration(unittest.TestCase):
     def test_current_publication_and_retained_live_gates(self):
         result = review.verify()
         self.assertEqual(result['status'], 'PASS')
-        self.assertEqual(result['preservedAcceptedFiles'], 3667)
-        self.assertEqual(result['nativeMethods'], 307)
+        self.assertEqual(result['preservedAcceptedFiles'], 3707)
+        self.assertEqual(result['nativeMethods'], 313)
         self.assertEqual(result['scope'], {'reviewedLayerRows': 372, 'preservedNeighbourLayerRows': 156})
         self.assertEqual(result['semanticAudit']['ayahCount'], 124)
         self.assertEqual(result['semanticAudit']['wordCardCount'], 2579)
         self.assertEqual((result['retainedLivePara9'], result['retainedLivePara11'], result['retainedLivePara14']),
                          ('PASS', 'PASS', 'PASS'))
+        self.assertEqual(result['retainedLivePara8'], 'PASS')
+        self.assertEqual(result['para8PreservationBaseline'], '2ea5f8b9dfca4bc44a9324e7b40d5ee6db825984')
+        self.assertEqual((result['retainedLivePara8Counts']['ayahs'], result['retainedLivePara8Counts']['bodyWords']),
+                         (142, 2566))
 
     def test_precise_para_boundaries(self):
         self.assertTrue(all(map(review.in_scope, ('4:24', '4:91', '4:147'))))
@@ -112,8 +116,23 @@ class ParaFiveIntegration(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
                     review.verify_files()
 
+    def test_accepted_para8_assets_runners_and_validation_remain_immutable(self):
+        for path in ('app/src/main/assets/easy-hindi/006.json',
+                     'docs/easy-hindi-reviews/native-reader/run_all.py',
+                     'docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py',
+                     'tools/test_easy_hindi_validation.py',
+                     review.PREVIOUS + '/native-fixture-transitions.json'):
+            with self.subTest(path=path), self.altered_bytes(path, lambda raw: raw + b'\n'):
+                with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
+                    review.verify_files()
+
+    def test_live_para8_preservation_baseline_must_be_the_published_tree(self):
+        with patch.object(review, 'PARA_FIVE_REVIEW_TREE', '0' * 40):
+            with self.assertRaisesRegex(ValueError, 'Published Para 5 preservation tree differs'):
+                review.verify_live_para8()
+
     def test_existing_metadata_and_review_history_cannot_change(self):
-        for key in ('reviewStatus', 'paraNineFreshReview', 'paraElevenFreshReview'):
+        for key in ('reviewStatus', 'paraEightFreshReview', 'paraNineFreshReview', 'paraElevenFreshReview'):
             def mutate(value):
                 del value[key]
             with self.subTest(key=key), self.altered_manifests(mutate):
@@ -134,7 +153,7 @@ class ParaFiveIntegration(unittest.TestCase):
                 review.verify_metadata(self.helper)
 
     def test_builder_metadata_cannot_disagree_with_the_manifest(self):
-        marker = b"'version': '1.3.91'"
+        marker = b"'version': '1.3.92'"
         self.assertEqual(review.safe_bytes(review.ROOT, review.BUILDER).count(marker), 1)
         with self.altered_bytes(review.BUILDER, lambda raw: raw.replace(marker, b"'version': '9.9.9'", 1)):
             with self.assertRaisesRegex(ValueError, 'Builder Para 5 metadata differs'):
@@ -169,6 +188,22 @@ class ParaFiveIntegration(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Accepted native method changed'):
                 review.verify_native(self.helper)
 
+    def test_accepted_para8_native_assertions_cannot_change(self):
+        methods, _ = self.helper.native_methods(review.original(review.NATIVE))
+        names = ('juzEightFreshLiteralSelectionsAtBothWidths',
+                 'juzEightFreshExactReverseTargetsAtBothWidthsAndLayouts',
+                 'juzEightFreshIndividualMeaningsAndNotesAtBothWidths',
+                 'juzEightPublishedCardsMatchActualAndroidRuntime',
+                 'juzEightDisplayedContinuationsSelectOnlyExactEarlierWords',
+                 'juzEightDisplayedContinuationsKeepMissingSourceFallback')
+        for name in names:
+            body = methods[name]
+            wrong = body.replace('{', '{\n        // unreviewed accepted assertion change\n', 1)
+            with self.subTest(method=name), self.altered_bytes(
+                    review.NATIVE, lambda raw: raw.replace(body.encode(), wrong.encode(), 1)):
+                with self.assertRaisesRegex(ValueError, 'Accepted native method changed'):
+                    review.verify_native(self.helper)
+
     def test_accepted_native_method_cannot_be_removed(self):
         methods, _ = self.helper.native_methods(review.original(review.NATIVE))
         body = methods['productionTapsForEveryJuzFiveWord']
@@ -186,6 +221,7 @@ class ParaFiveIntegration(unittest.TestCase):
 
     def test_complete_hindi_gestures_and_exact_count_cannot_be_relaxed(self):
         for before, after in ((b'completeFreshGestures = paraFive ||', b'completeFreshGestures = false ||'),
+                              (b'paraFive || paraEight ||', b'paraFive || false ||'),
                               (b'5447, hindiTouches', b'5444, hindiTouches')):
             self.assertIn(before, review.safe_bytes(review.ROOT, review.NATIVE))
             with self.subTest(before=before), self.altered_bytes(
@@ -198,18 +234,24 @@ class ParaFiveIntegration(unittest.TestCase):
         old = f'python3 {review.PREVIOUS}/integration.py'
         new = f'python3 {review.DIRECTORY}/integration.py'
         inherited = [line for line in before.splitlines() if old in line]
-        self.assertEqual(len(inherited), 28)
+        self.assertEqual(len(inherited), 31)
         for line in inherited:
             self.assertIn(line.replace(old, new), after)
-        for marker in ('--prior-accepted-snapshot', '--para9-accepted-script', '--main13-lineage',
+        for marker in ('--prior-accepted-snapshot', '--para9-accepted-script', '--para8-accepted-script', '--main13-lineage',
                        'docs/easy-hindi-reviews/native-reader/prepare.py',
                        'tools/test_easy_hindi_validation.py', 'tools/check.py',
                        ':app:assembleDebug', ':app:assembleRelease', ':app:bundleRelease'):
             self.assertGreater(before.count(marker), 0)
             self.assertEqual(before.count(marker), after.count(marker))
-        old_direct = f'python3 {review.PREVIOUS}/test_integration.py'
-        self.assertNotIn(old_direct, after)
-        self.assertIn(f'{new} --para5-accepted-script {review.PREVIOUS}/test_integration.py', after)
+        for target in sorted(review.ACCEPTED_SCRIPTS):
+            self.assertNotIn(f'python3 {target}\n', after)
+            self.assertIn(f'{new} --para5-accepted-script {target}', after)
+        budget = '  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 60\n'
+        self.assertEqual(before.count(budget), 1)
+        self.assertEqual(after.count(budget), 1)
+        self.assertEqual(after.count('snapshot="$RUNNER_TEMP/accepted-para8-baseline"'), 2)
+        self.assertEqual(after.count('reviewed_para5=' + review.PARA_FIVE_REVIEW), 2)
+        self.assertEqual(after.count('"$reviewed_para5^{tree}")" = ' + review.PARA_FIVE_REVIEW_TREE), 2)
         self.assertEqual(review.safe_bytes(review.ROOT, review.WORKFLOW), review.expected_workflow())
 
     def test_dropped_historical_workflow_argument_is_rejected(self):
@@ -273,8 +315,10 @@ class ParaFiveIntegration(unittest.TestCase):
 
     def test_all_historical_option_names_and_order_are_forwarded_once(self):
         cases = [
+            ['--para8-verify-current-only'],
+            ['--para8-accepted-script', 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/verify.py', '--json'],
             ['--para9-current-only'],
-            ['--para9-accepted-script', review.PREVIOUS + '/verify.py'],
+            ['--para9-accepted-script', 'docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verify.py'],
             ['--para14-baseline-snapshot', '/tmp/accepted14'],
             ['--para11-test', 'test_review.py'],
             ['--accepted-baseline', '/tmp/accepted11'],
@@ -298,10 +342,11 @@ class ParaFiveIntegration(unittest.TestCase):
                 self.assertEqual((verify.call_count, authenticate.call_count), (2, 2))
 
     def test_direct_old_tests_run_on_accepted_archive(self):
-        target = review.PREVIOUS + '/test_integration.py'
-        verify, authenticate, run = self.run_route(['--para5-accepted-script', target])
-        self.assertEqual(run.call_args.args[0], [sys.executable, '-B', str(self.snapshot / target)])
-        self.assertEqual((verify.call_count, authenticate.call_count, run.call_count), (2, 2, 1))
+        for target in sorted(review.ACCEPTED_SCRIPTS):
+            with self.subTest(target=target):
+                verify, authenticate, run = self.run_route(['--para5-accepted-script', target])
+                self.assertEqual(run.call_args.args[0], [sys.executable, '-B', str(self.snapshot / target)])
+                self.assertEqual((verify.call_count, authenticate.call_count, run.call_count), (2, 2, 1))
 
     def test_failed_replay_still_authenticates_both_trees(self):
         failure = subprocess.CalledProcessError(1, ['accepted'])

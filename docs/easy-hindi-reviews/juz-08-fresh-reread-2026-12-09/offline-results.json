@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "acceptedMainBaseline": "590a42962349cf02859fca1803766ddddeaaa18c",
+  "currentPublication": {
+    "acceptedFiles": 3614,
+    "exactReviewedSuccessors": 15,
+    "preservedNeighborRowsAcrossThreeRepresentations": 687,
+    "reviewedRowsAcrossThreeRepresentations": 426,
+    "acceptedNativeMethodsPreserved": 299,
+    "totalNativeMethods": 305,
+    "definedValidationTestMethodsPreserved": 90,
+    "validationSuiteInstancesPreserved": 117
+  },
+  "rootExecutedControls": [
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_integration.py",
+      "tests": 36,
+      "seconds": 7.096,
+      "status": "passed",
+      "log": "integration-tests.log"
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_review.py",
+      "tests": 15,
+      "seconds": 2.716,
+      "status": "passed",
+      "log": "semantic-tests.log"
+    }
+  ],
+  "independentlyExecutedValidation": {
+    "command": "python3 tools/test_easy_hindi_validation.py",
+    "tests": 117,
+    "seconds": 25.71,
+    "status": "passed",
+    "evidence": "native-oracle-independent-review.json"
+  },
+  "acceptedNestedReplay": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py",
+      "--verify-current-only"
+    ],
+    "returncode": 0,
+    "elapsedSeconds": 20.34,
+    "log": "accepted-replay.log",
+    "logSha256": "1bbe96227bb4db7ea32e08729f2d1cd054049b9bc4d67fd25c6097263f289f6f"
+  },
+  "logSha256": {
+    "integration-tests.log": "f6318adc57f3d922054014861780b36edbc0d0738efb14349c1266a1c8393257",
+    "semantic-tests.log": "9e591c1024d151a9db0c4cc626e1a325371074795084d14d8c57243c200c8f10",
+    "accepted-replay.log": "1bbe96227bb4db7ea32e08729f2d1cd054049b9bc4d67fd25c6097263f289f6f"
+  },
+  "notes": [
+    "Hosted full305-method native suite and fullworkflow are separate PR checks.",
+    "Evidence files added after the initial passing seal are covered by the final publication receipt; final publication is reverified before pushing."
+  ]
+}

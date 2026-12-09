@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "reviewer": "review_araf",
+  "date": "2026-12-09",
+  "verdict": "APPROVED_NO_FINDINGS",
+  "acceptedMain": "590a42962349cf02859fca1803766ddddeaaa18c",
+  "reviewedHead": "7c3506de0136bf6ee0deeba074ee798f47ef9600",
+  "scope": "All sixteen historical fixture successors, all three inline anchors, the bounded successor loader, and six new native methods. Read-only code/data review; only this report is written.",
+  "snapshotSha256": {
+    "transitionFile": "141ca8399c42851227f46b28be3ff60155d4b3e6233d088efccdd7c9dd0abe69",
+    "nativeTestFile": "c739295f437d02a6e5d19ad1f74f9b5af049026e8bdd7e8b8bc932431f447892",
+    "surah006Source": "31ecea070d27635eee9ba76089eb351cd9c7e270c99809d3da9d08e71a028958",
+    "surah007Source": "b4f7ae4a1ea267d4a993c66e6bc190bafb6789644c0d6f4dc775aad3494b2628"
+  },
+  "historicalFiles": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/literal-cases.json",
+      "caseCount": 345,
+      "sha256": "c8aa3b8a3fc1fa31f9e36c6a62d4fb56440fec67984132b040a5b6cc34a1b12a",
+      "acceptedMainBytesPreserved": true
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/reverse-cases.json",
+      "caseCount": 354,
+      "sha256": "1edb11ae0e99dc0a98bec55db8dd806d879b992e71b4870f7172c97ad9d5e6d7",
+      "acceptedMainBytesPreserved": true
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/base-cases.json",
+      "caseCount": 323,
+      "sha256": "93b2922dd55a619a1a2362a631e9c5c0de13e5d886fff1370364b678d73fd74b",
+      "acceptedMainBytesPreserved": true
+    }
+  ],
+  "externalCases": [
+    {
+      "file": "literal-cases.json",
+      "index": 15,
+      "ref": "6:141",
+      "word": 7,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "literal-cases.json",
+      "index": 35,
+      "ref": "7:21",
+      "word": 4,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "literal-cases.json",
+      "index": 198,
+      "ref": "6:157",
+      "word": 2,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "literal-cases.json",
+      "index": 283,
+      "ref": "6:124",
+      "word": 16,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "literal-cases.json",
+      "index": 290,
+      "ref": "6:145",
+      "word": 4,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "literal-cases.json",
+      "index": 291,
+      "ref": "6:145",
+      "word": 5,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "reverse-cases.json",
+      "index": 16,
+      "ref": "6:141",
+      "word": 6,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "reverse-cases.json",
+      "index": 190,
+      "ref": "6:157",
+      "word": 2,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "reverse-cases.json",
+      "index": 246,
+      "ref": "6:124",
+      "word": 16,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "reverse-cases.json",
+      "index": 251,
+      "ref": "6:145",
+      "word": 5,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "reverse-cases.json",
+      "index": 252,
+      "ref": "6:145",
+      "word": 4,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "base-cases.json",
+      "index": 12,
+      "ref": "6:141",
+      "word": 7,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "base-cases.json",
+      "index": 248,
+      "ref": "6:124",
+      "word": 16,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "base-cases.json",
+      "index": 272,
+      "ref": "7:56",
+      "word": 6,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "base-cases.json",
+      "index": 273,
+      "ref": "7:58",
+      "word": 4,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    },
+    {
+      "file": "base-cases.json",
+      "index": 277,
+      "ref": "7:85",
+      "word": 31,
+      "verdict": "APPROVED",
+      "predecessorMatchesAcceptedMain": true,
+      "assertionKeysAndArabicIdentityPreserved": true,
+      "successorMatchesFinalOwnershipOrCard": true
+    }
+  ],
+  "inlineCases": [
+    {
+      "ref": "6:157",
+      "word": 1,
+      "beforeAnchor": "या यह कहो",
+      "afterAnchor": "या यह न कहो",
+      "verdict": "APPROVED_SAME_ARABIC_TARGET"
+    },
+    {
+      "ref": "6:157",
+      "word": 2,
+      "beforeAnchor": "या यह कहो",
+      "afterAnchor": "या यह न कहो",
+      "verdict": "APPROVED_SAME_ARABIC_TARGET"
+    },
+    {
+      "ref": "6:124",
+      "word": 16,
+      "beforeAnchor": "अपना संदेश कहाँ रखना है",
+      "afterAnchor": "अपना संदेश किसे सौंपना है",
+      "verdict": "APPROVED_SAME_ARABIC_TARGET"
+    }
+  ],
+  "semanticDecisions": [
+    "6:141 معروشات remains the positive support/trellis participle. Hindi सहारे वाले belongs to word 7; बिना remains with preceding وغير word 6. The updated card note explicitly protects that separation.",
+    "7:21 لمن contributes both the emphatic सचमुच and में हूँ. Adding the shared emphasis strengthens complete-forward selection; Hindi सचमुच retains primary إني word 2.",
+    "6:157 تقولوا owns यह and कहो only. The inserted न is an exact continuation of 6:156 word 1 and must be excluded from the local verb selection.",
+    "6:124 حيث retains literal कहाँ in its base card and maps to the approved recipient-oriented contextual किसे. The inline/reverse target stays word 16.",
+    "6:145 moves मैं after उसमें without changing lexical identity: ما word 5 retains जो/उस and في word 4 retains में. Four fixture changes update only anchors.",
+    "7:56 إصلاحها, 7:58 نباته, and 7:85 إصلاحها include the shared antecedent ज़मीन through their attached pronouns. The changed context cards preserve the independent base gloss and existing note checks."
+  ],
+  "loaderReview": {
+    "verdict": "APPROVED",
+    "exactOverlayHashPinned": true,
+    "exactHistoricalHashesPinned": true,
+    "explicitPermittedPaths": 3,
+    "explicitPermittedIndices": 16,
+    "fullPredecessorCompared": true,
+    "arabicIdentityPreserved": true,
+    "assertionKeysPreserved": true,
+    "inheritedCaseCountsPreserved": true,
+    "existingTransitionChainPreserved": true,
+    "noSourceFixtureRewrite": true,
+    "assertionWeakeningFound": false
+  },
+  "sixNewTests": [
+    {
+      "method": "juzEightFreshLiteralSelectionsAtBothWidths",
+      "assessment": "43 fixed-inventory independently authored forward oracles. Actual Arabic taps are compared against the complete set of expected Hindi meaning characters at 360/510 pixels."
+    },
+    {
+      "method": "juzEightFreshExactReverseTargetsAtBothWidthsAndLayouts",
+      "assessment": "65 fixed-inventory reverse oracles; each lexical target is tapped/held in collapsed and expanded layouts at both widths. Expected Arabic IDs come from fixtures, with actual underline and details equality. Expansion is seeded outside the expected target; only the two reviewed two-word idioms may select plural words."
+    },
+    {
+      "method": "juzEightFreshIndividualMeaningsAndNotesAtBothWidths",
+      "assessment": "32 fixed-inventory independent card oracles check visible Arabic-tap popup base/context/note expectations at both widths. These are complemented by all-card parity, not used as a claim of complete semantic correctness alone."
+    },
+    {
+      "method": "juzEightPublishedCardsMatchActualAndroidRuntime",
+      "assessment": "All 142 paragraphs and 2,566 unique base/context/note triplets are compared between reviewed export and Android-loaded EasyHindiStore; missing and duplicate cards fail."
+    },
+    {
+      "method": "juzEightDisplayedContinuationsSelectOnlyExactEarlierWords",
+      "assessment": "Two exact source identities and nine child fragments exercise the production routing helper. Both directions check source selection, exact Arabic underline/details, all child highlights, unrelated readers clear, tap/hold pin state, invalidations and native bitmap paint. Selecting a neighbor and clearing the source must clear dependents."
+    },
+    {
+      "method": "juzEightDisplayedContinuationsKeepMissingSourceFallback",
+      "assessment": "Removing each exact source leaves other ayahs with same-position words present. Every child lexical target must open only the canonical missing source ID, emit no local selection callback, and leave every displayed reader unselected/unpinned/clear at both widths/layouts and gestures."
+    }
+  ],
+  "connectedFixtureVerification": {
+    "exactSourceIdentities": [
+      "Q:6:156:W:1",
+      "Q:7:59:W:2"
+    ],
+    "fragmentCount": 9,
+    "allSourceAndChildPiecesMatchFinalOwnership": true
+  },
+  "executionClaim": "This independent reviewer did not execute the native suite. Native run results are separately recorded by the audit agent. The checks here compare accepted fixture bytes, exact predecessor values, final semantic ownership and code assertion behavior.",
+  "findings": [],
+  "offlineValidationFollowup": {
+    "authorization": "Root assigned the eight concrete legacy Para 8 failures to this reviewer after the independent oracle review.",
+    "changedFile": "tools/test_easy_hindi_validation.py",
+    "sha256": "ed7be8280e4ccc13edc935d7fdfa7cc7cde3fe0d9ca24d5c2423243d62928419",
+    "addedHelper": "para8_fresh_reviewed_fixture_rows",
+    "changedExistingAstNodes": [
+      "reviewed_fixture_rows",
+      "JuzEightNineTenGate.test_final_juz_boundaries_and_complete_word_notes"
+    ],
+    "definedTestMethodsPreserved": 90,
+    "executedTestInstances": 117,
+    "changes": [
+      "The common historical fixture path composes the exact hash-pinned sixteen Para 8 successors after all existing overlays. Three immutable historical fixture JSON files remain untouched.",
+      "The existing Para 8–10 boundary test preserves its neutral-text, ayah-count and word-note assertions. It additionally authenticates the nine independent continuation cases, compares every continued Hindi meaning character with its exact source ID, verifies both canonical Arabic source words, and checks the complete source pieces retain those words as primary owners. Missing, extra, wrong-source or locally reassigned continuations fail."
+    ],
+    "command": "python tools/test_easy_hindi_validation.py",
+    "result": "PASS",
+    "tests": 117,
+    "failures": 0,
+    "errors": 0,
+    "reportedSeconds": 25.71,
+    "historicalAssertionsRemoved": false,
+    "historicalFixtureBytesChanged": false,
+    "reviewNote": "This follow-up is an implementation and validation record by the author; review_anam independently checks its bounded AST successor and negative controls."
+  },
+  "laterNativeDeltaReview": {
+    "inventoryAssertions": "The added 43/65/32 fixture-count assertions strengthen the three new tests.",
+    "localTraversalCount": "5689 is the reviewed 5677 local body targets plus twelve opening Bismillah targets; the nine earlier-ayah fragments retain separate exact-source tests. The old hard-coded 5686 is replaced by this current count.",
+    "verdict": "APPROVED",
+    "nativeSha256": "c739295f437d02a6e5d19ad1f74f9b5af049026e8bdd7e8b8bc932431f447892"
+  }
+}

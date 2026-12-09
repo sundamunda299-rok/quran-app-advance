@@ -1,6 +1,6 @@
 # पारा 5 — नई अरबी, आसान हिंदी और टैप समीक्षा
 
-**तारीख:** 2026-12-09 · **आधार:** `5d376b0c7badfb3937517aa85a1144480b0c1f09` · **नई आसान हिंदी edition:** `1.3.91`
+**तारीख:** 2026-12-09 · **आधार:** `5d376b0c7badfb3937517aa85a1144480b0c1f09` · **नई आसान हिंदी edition:** `1.3.92`
 
 ऐप की तंज़ील पारा-सूची से सीमा लेकर **अन-निसा 4:24–4:147 की सभी 124 आयतें और 2,579 अरबी शब्द** नए सिरे से पढ़े गए। हर आयत के मूल अरबी, पूरे हिंदी वाक्य, सार, clause, शब्द के मूल/संदर्भगत अर्थ, नोट और हिंदी के primary/shared owners देखे गए। अर्थ के निर्णय पढ़कर किए गए; स्क्रिप्टों ने पाठ छोटे हिस्सों में दिखाया, डेटा बनाया और उन निर्णयों के बाद संरचना व व्यवहार की जाँच की।
 
@@ -66,9 +66,11 @@
 | मौजूदा `tools/test_easy_hindi_validation.py` | **117 tests PASS** |
 | इस पारे का structural/literal gate | **124 आयतें, 2,579 cards, 91 literal fixtures PASS** |
 | नए content tests | **10 tests PASS**, जिनमें गलत पड़ोसी, छूटा सर्वनाम, झूठा مِنْ अर्थ, गलत continuation और stale data के negative controls हैं |
-| वास्तविक production Java native-layout tests | **27 methods PASS**, कोई failure/error/skip नहीं |
-| नए integration tests | **32 tests PASS** |
-| अपरिवर्तित पिछले integration tests | authenticated baseline में **38 tests PASS** |
+| संयुक्त production Java native-layout tests | **37 methods PASS**, कोई failure/error/skip नहीं |
+| पहले प्रकाशित पारा 5 snapshot का पूरा GitHub reader suite | **307/307 PASS**, शून्य failure/error/skip |
+| नए integration tests | **35 tests PASS** |
+| पुराने पारा 8 commands का अंतिम authenticated replay | verifier + **15 review tests** + **42 integration tests PASS** |
+| पहले प्रकाशित snapshot के अपरिवर्तित पुराने integration tests | authenticated `5d376b0` baseline में **38 tests PASS** |
 
 Native परीक्षण **Robolectric 4.16.1, Android API 35 native graphics, bundled Amiri font और वास्तविक MotionEvent dispatch** पर हुए। दोनों **360 और 510 px** widths पर इस पारे के **2,579 Arabic targets** और **5,447 Hindi lexical targets प्रति width**, Hindi tap/long-press, collapsed/expanded layout तथा Arabic clear/previously-selected states जाँचे गए। **49 छोटे phrase groups में सभी 103 individual member cards** सुरक्षित हैं। यह वास्तविक फ़ोन या emulator पर प्रदर्शन का दावा नहीं है।
 
@@ -81,8 +83,16 @@ Machine-readable प्रमाण: [content verification](verification.json), 
 - मूल अरबी और तंज़ील पारा-सूची अपरिवर्तित हैं।
 - सूरह 4 की पारा 5 के बाहर वाली **52 आयतें** source/runtime/export में समान हैं; authored source की उनकी पंक्तियाँ byte-for-byte समान हैं।
 - अन्य सूरहों का content तथा सभी पुराने audit metadata और fixtures सुरक्षित हैं। Edition और केवल नया `paraFiveFreshReview` record जोड़ा गया।
-- सभी **303 inherited native test methods** सुरक्षित हैं; चार नए methods से inventory **307** हुई। दो fixture-loader routes पर sealed successor overlay केवल इस समीक्षा के 12 exact literal transitions लागू करता है; पुराने JSON fixtures और assertions नहीं हटाए गए।
-- पुराने publication gates exact पुराने tree पर आधारित हैं। नया integration wrapper उसी authenticated `5d376b0` archive में सभी **28 पुराने commands और उनके arguments** चलाता है, और वर्तमान tree को पहले/बाद में जाँचता है। नए Para 5 checks तथा मौजूदा live content/native/build checks वर्तमान bytes पर चलते हैं। कोई `git worktree` नहीं बनाया गया।
+- स्वीकृत पारा 8 main के सभी **309 inherited native test methods** सुरक्षित हैं; चार नए पारा 5 methods से संयुक्त inventory **313** हुई। दो fixture-loader routes पर sealed successor overlay केवल इस समीक्षा के 12 exact literal transitions लागू करता है; पुराने JSON fixtures और assertions नहीं हटाए गए।
+- पुराने publication gates exact पुराने tree पर आधारित हैं। नया integration wrapper उसी authenticated `42623728` archive में सभी **31 पुराने commands और उनके arguments** चलाता है, और वर्तमान tree को पहले/बाद में जाँचता है। नए Para 5 checks तथा मौजूदा live content/native/build checks वर्तमान bytes पर चलते हैं। नए पारा 5 archive की अपनी `.git` directory है।
+
+## बीच में आए पारा 8 के काम का संरक्षण
+
+समीक्षा का मूल आधार ऊपर दर्ज `5d376b0` था। प्रकाशन के दौरान दूसरे एजेंट का [पारा 8 PR #200](https://github.com/sundamunda299-rok/quran-app-advance/pull/200) `main` में आया: **`42623728faa491c0e9920d131172e8d2de71662b`**। उसके source, runtime, export और सभी 40 समीक्षा-रिकॉर्ड सुरक्षित रखकर दोनों काम मिलाए गए। पारा 8 के दोनों सूरहों `006`/`007` की सभी छह content files उसके स्वीकृत main से byte-for-byte समान हैं।
+
+पारा 8 का `paraEightFreshReview` record, उसका edition `1.3.91`, reviewStatus और सभी पुरानी metadata entries अपनी जगह हैं। संयुक्त आसान हिंदी edition **`1.3.92`** है। पूरे संयुक्त build के बाद schema, मौजूदा 117 validation tests और इस पारे के 124 आयत/2,579 कार्ड वाले gate फिर पास हुए।
+
+पारा 5 के बदलावों का मूल प्रकाशित snapshot **`2ea5f8b9dfca4bc44a9324e7b40d5ee6db825984`** है। उसके शुरुआती 27-method native receipt को इसी folder में सुरक्षित रखा गया है। अंतिम merge के साझा reader/control परिवर्तन, संयुक्त **37 native tests**, **35 integration tests**, और संरक्षण की जाँच [merge evidence](merge-main8-review.md) में दर्ज हैं। पारा 8 की स्वीकार की गई शाखा का पूरा GitHub CI भी सफल था।
 
 ## दोहराने के मुख्य commands
 

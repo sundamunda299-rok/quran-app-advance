@@ -22,10 +22,12 @@ import tarfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '5d376b0c7badfb3937517aa85a1144480b0c1f09'
-BASELINE_TREE = '9a2fb64db9579e083fdd152a6e05fb85f8f8240f'
-BASELINE_FILES = 3667
-PREVIOUS = 'docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09'
+BASELINE = '42623728faa491c0e9920d131172e8d2de71662b'
+BASELINE_TREE = '2d217d901c789a0ff831f1dd518fc66f22fbc559'
+BASELINE_FILES = 3707
+PARA_FIVE_REVIEW = '2ea5f8b9dfca4bc44a9324e7b40d5ee6db825984'
+PARA_FIVE_REVIEW_TREE = '1aa90e25cac9c5bd92fd58497942ac1a55fda3ce'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 SOURCE = 'source-vault/easy-hindi/surah-004.json'
 EXPORT = 'data/easy-hindi/004.json'
@@ -39,16 +41,17 @@ ASSET_MANIFEST = 'app/src/main/assets/easy-hindi/manifest.json'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 MODIFIED = {SOURCE, EXPORT, RUNTIME, BUILDER, NATIVE, RENDERER, WORKFLOW, MANIFEST, ASSET_MANIFEST}
 METADATA_KEY = 'paraFiveFreshReview'
-EDITION = '1.3.91'
+EDITION = '1.3.92'
 NATIVE_CONTRACT = DIRECTORY + '/native-contract.json'
-NATIVE_CONTRACT_SHA256 = '7caa02e0b8ea9cef1a6676c91525c8eb4fc5d4faa77f75216b1121d704505400'
+NATIVE_CONTRACT_SHA256 = '35c89ae69d70f6e63cdd22c9e034eaee144e89d327ca30d0310b4eed50c4b29f'
 NATIVE_TRANSITIONS = DIRECTORY + '/native-transition-cases.json'
 NATIVE_TRANSITIONS_SHA256 = 'ebe59bcfcaa307cf0ce3653dc51208bcab4c1c6be3d17b3ffceeaf6e9d3a96f0'
 ADDED_METHODS = {'paraFiveDisplayedContinuationSelectsExactPriorPredicateBothWays',
                  'paraFiveContinuationWithoutPriorAyahKeepsExactFallback',
                  'paraFiveContinuationScrollKeepsNewSourceSelection',
                  'paraFiveFreshSharedPronounsSelectOnlyTheirOwnPredicates'}
-ACCEPTED_SCRIPTS = {PREVIOUS + '/test_integration.py'}
+ACCEPTED_SCRIPTS = {PREVIOUS + '/' + name for name in
+                    ('verify_taps.py', 'test_review.py', 'test_integration.py')}
 
 
 def require(value, message):
@@ -223,17 +226,14 @@ def verify_metadata(helper, root=ROOT):
 
 def expected_renderer():
     before = original(RENDERER)
-    old = b'''                || surah == 9 && ayah == 118 || surah == 10 && ayah == 105)) {
-            // Para 11 carries verbs from the exact adjacent 9:117 and 10:104
-            // sources. Preserve the adjacent-only policy outside Paras 14\xe2\x80\x9315.
-'''
-    new = b'''                || surah == 4 && ayah == 24
-                || surah == 9 && ayah == 118 || surah == 10 && ayah == 105)) {
-            // Para 5 carries the predicate from 4:23; Para 11 carries verbs
-            // from 9:117 and 10:104. Keep the exact adjacent-source policy.
-'''
+    old = b'                || surah == 9 && ayah == 118 || surah == 10 && ayah == 105\n'
+    new = b'                || surah == 4 && ayah == 24\n' + old
     require(before.count(old) == 1, 'Accepted renderer predecessor differs')
-    return before.replace(old, new, 1)
+    result = before.replace(old, new, 1)
+    old_comment = b'            // Para 11 carries verbs from the exact adjacent 9:117 and 10:104\n'
+    new_comment = b'            // Para 5 carries the predicate from the exact adjacent 4:23 source.\n' + old_comment
+    require(result.count(old_comment) == 1, 'Accepted continuation policy comment differs')
+    return result.replace(old_comment, new_comment, 1)
 
 
 def verify_native(helper, root=ROOT):
@@ -243,11 +243,11 @@ def verify_native(helper, root=ROOT):
     require(sha(raw) == NATIVE_CONTRACT_SHA256, 'Native successor receipt changed or is not sealed')
     contract = read_json(raw)
     require(set(contract['additions']) == ADDED_METHODS, 'Native additions escaped Para 5')
-    require(contract['baselineMethodCount'] == 303 and contract['methodCount'] == 307,
+    require(contract['baselineMethodCount'] == 309 and contract['methodCount'] == 313,
             'Native test inventory changed outside four Para 5 additions')
     before, _ = helper.native_methods(original(NATIVE))
     current, helper_hash = helper.native_methods(safe_bytes(root, NATIVE))
-    return helper.verify_test_inventory(before, current, helper_hash, contract, 303, 'native')
+    return helper.verify_test_inventory(before, current, helper_hash, contract, 309, 'native')
 
 
 def expected_workflow():
@@ -259,8 +259,10 @@ def expected_workflow():
         run: |
           set -euo pipefail
           accepted={BASELINE}
-          git fetch --no-tags --depth=1 origin "$accepted"
+          reviewed_para5={PARA_FIVE_REVIEW}
+          git fetch --no-tags --depth=1 origin "$accepted" "$reviewed_para5"
           test "$(git rev-parse "$accepted^{{tree}}")" = {BASELINE_TREE}
+          test "$(git rev-parse "$reviewed_para5^{{tree}}")" = {PARA_FIVE_REVIEW_TREE}
           python3 {DIRECTORY}/integration.py --para5-prepare-snapshot "$RUNNER_TEMP/accepted-para5-baseline"
 '''
     for name in ('Rebuild and verify all evidence with networking disabled', 'Replay the exact historical offline workflow'):
@@ -268,16 +270,30 @@ def expected_workflow():
         require(text.count(anchor) == 1, 'Accepted offline step differs')
         text = text.replace(anchor, prep + anchor, 1)
     old_command = f'python3 {PREVIOUS}/integration.py'
-    require(text.count(old_command) == 28, 'Accepted historical command inventory differs')
+    require(text.count(old_command) == 31, 'Accepted historical command inventory differs')
     text = text.replace(old_command, f'python3 {DIRECTORY}/integration.py')
-    old_test = f'          python3 {PREVIOUS}/test_integration.py\n'
-    require(text.count(old_test) == 1, 'Accepted integration test route differs')
-    new_test = f'          python3 {DIRECTORY}/integration.py --para5-accepted-script {PREVIOUS}/test_integration.py\n'
-    new_test += f'          python3 {DIRECTORY}/verify_content.py\n'
-    new_test += f'          python3 {DIRECTORY}/test_content.py\n'
-    new_test += f'          python3 {DIRECTORY}/test_integration.py\n'
-    text = text.replace(old_test, new_test, 1)
+    for target in sorted(ACCEPTED_SCRIPTS):
+        old_test = f'          python3 {target}\n'
+        require(text.count(old_test) == 1, 'Accepted Para 8 direct route differs: ' + target)
+        new_test = f'          python3 {DIRECTORY}/integration.py --para5-accepted-script {target}\n'
+        if target.endswith('/test_integration.py'):
+            new_test += f'          python3 {DIRECTORY}/verify_content.py\n'
+            new_test += f'          python3 {DIRECTORY}/test_content.py\n'
+            new_test += f'          python3 {DIRECTORY}/test_integration.py\n'
+        text = text.replace(old_test, new_test, 1)
     return text.encode()
+
+
+def verify_live_para8(root=ROOT):
+    # The published Para 5 commit supplies unchanged outside-Para8 bytes. The
+    # independent outer 426 gate simultaneously pins every accepted Para8 file.
+    require(git('rev-parse', PARA_FIVE_REVIEW + '^{tree}', root=root).decode().strip()
+            == PARA_FIVE_REVIEW_TREE, 'Published Para 5 preservation tree differs')
+    audit = module('para5_retained_live_para8', Path(root) / PREVIOUS / 'verify_taps.py').verify(
+        root=root, baseline=PARA_FIVE_REVIEW)
+    require(audit.get('status') == 'passed' and audit['totals']['ayahs'] == 142
+            and audit['totals']['bodyWords'] == 2566, 'Retained live Para 8 semantics failed')
+    return audit
 
 
 def verify(root=ROOT):
@@ -290,15 +306,20 @@ def verify(root=ROOT):
     require(safe_bytes(root, WORKFLOW) == expected_workflow(), 'Workflow changed outside exact Para 5 replay routing')
     audit = module('para5_current_content_gate', root / DIRECTORY / 'verify_content.py').verify(root=root)
     require(audit.get('status') == 'PASS', 'Current Para 5 semantic gate failed')
-    # Unchanged current Para 9, 11 and 14 data retain their original live checks.
+    # The incoming Para8 implementation retains all current Para9/11/14
+    # semantic assertions while its original frozen publication checks replay
+    # unchanged on the exact accepted main archive.
+    eight = verify_live_para8(root)
     accepted = module('para5_retained_live_gates', root / PREVIOUS / 'integration.py')
-    nine = module('para5_retained_para9', root / 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/verify.py').verify(root=root)
-    eleven = accepted.verify_live_para11(root)
-    fourteen = accepted.verify_live_para14(root)
+    retained = accepted.verify_retained_live_semantics(root)
     return {'status': 'PASS', 'baseline': BASELINE, 'preservedAcceptedFiles': BASELINE_FILES,
             'reviewedSuccessorPaths': sorted(MODIFIED), 'scope': scope, 'nativeMethods': methods,
-            'semanticAudit': audit, 'retainedLivePara9': nine['status'],
-            'retainedLivePara11': eleven['status'], 'retainedLivePara14': fourteen['status']}
+            'semanticAudit': audit, 'retainedLivePara8': 'PASS',
+            'para8PreservationBaseline': PARA_FIVE_REVIEW,
+            'retainedLivePara8Counts': eight['totals'],
+            'retainedLivePara9': retained['para9']['status'],
+            'retainedLivePara11': retained['para11']['status'],
+            'retainedLivePara14': retained['para14']['status']}
 
 
 def authenticate_snapshot(snapshot):

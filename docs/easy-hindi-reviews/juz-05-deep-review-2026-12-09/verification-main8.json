@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "baseline": "42623728faa491c0e9920d131172e8d2de71662b",
+  "preservedAcceptedFiles": 3707,
+  "reviewedSuccessorPaths": [
+    ".github/workflows/verify-offline-content.yml",
+    "app/src/main/assets/easy-hindi/004.json",
+    "app/src/main/assets/easy-hindi/manifest.json",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+    "data/easy-hindi/004.json",
+    "data/easy-hindi/manifest.json",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+    "source-vault/easy-hindi/surah-004.json",
+    "tools/build_easy_hindi.py"
+  ],
+  "scope": {
+    "reviewedLayerRows": 372,
+    "preservedNeighbourLayerRows": 156
+  },
+  "nativeMethods": 313,
+  "semanticAudit": {
+    "status": "PASS",
+    "firstRef": "4:24",
+    "lastRef": "4:147",
+    "baseline": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+    "ayahCount": 124,
+    "wordCount": 2579,
+    "wordCardCount": 2579,
+    "sourceClauseCount": 316,
+    "runtimeClauseCount": 358,
+    "alignmentGroupCount": 2525,
+    "phraseGroupCount": 49,
+    "phraseMemberCount": 103,
+    "lexicalHindiSpanCount": 3065,
+    "continuationCount": 1,
+    "semanticFixtureCount": 91,
+    "outsideScopeAyahCount": 52,
+    "changedSourceAyahCount": 26,
+    "changedMainParagraphCount": 10,
+    "changedSummaryCount": 2,
+    "changedEffectiveWordCardCount": 40,
+    "evidenceKind": "STRUCTURAL_AND_LITERAL_REGRESSION_CHECKS"
+  },
+  "retainedLivePara8": "PASS",
+  "para8PreservationBaseline": "2ea5f8b9dfca4bc44a9324e7b40d5ee6db825984",
+  "retainedLivePara8Counts": {
+    "ayahs": 142,
+    "bodyWords": 2566,
+    "runtimeClauses": 387,
+    "linkedSegments": 3099,
+    "sharedSegments": 82,
+    "localHindiTargets": 5677,
+    "continuedHindiTargets": 9,
+    "neutralHindiTargets": 0,
+    "phraseGroups": 2
+  },
+  "retainedLivePara9": "PASS",
+  "retainedLivePara11": "PASS",
+  "retainedLivePara14": "PASS",
+  "completedTests": {
+    "globalValidation": 117,
+    "contentRegression": 10,
+    "successorIntegration": 35,
+    "focusedNativeUnion": 37,
+    "acceptedPara8Review": 15,
+    "acceptedPara8Integration": 42
+  },
+  "completedCommands": {
+    "fullEasyHindiBuild": "PASS",
+    "globalSchemaValidator": "PASS",
+    "acceptedPara8VerifyTaps": "PASS",
+    "acceptedPara8ReviewTests": "PASS",
+    "acceptedPara8IntegrationTests": "PASS"
+  },
+  "inputSha256": {
+    "source-vault/easy-hindi/surah-004.json": "4190a595e1db3f51d72398d61c3515c4a5afc80a7c42b25347598613fbcc47ea",
+    "app/src/main/assets/easy-hindi/004.json": "f6f9686f0022a9b7ce569d1ab2c0327cb7234c59abfde62b459848cf2d2442fc",
+    "data/easy-hindi/004.json": "c1978f166a0e5343d4f304fc85e3517f5e5e4cfd9d7a55130b7cdfc9f34d3487",
+    "app/src/main/assets/easy-hindi/manifest.json": "dd3cf0f47cd4ea04c7b41dfba7e99940273b187aae8cd999ed8719db4271e7ed",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "fa5738de3653b54fcf9717e67d1298410b4689dd06cb9143de08976e475a2899",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "f2a19fb5ba1b363a45880a45e24340801a9f66ec2fe8608fd2dda5b65e1df14f",
+    "tools/build_easy_hindi.py": "0626885a6eae92d9ce83e8322d05c421059cff88cf7fb46e0d68f78abefa389e",
+    ".github/workflows/verify-offline-content.yml": "04169921359431fc6329841d8f4501c51a7286e6901251a2a3df61f6ba0c8ad5"
+  }
+}

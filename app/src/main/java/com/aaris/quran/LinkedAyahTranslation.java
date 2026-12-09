@@ -99,16 +99,22 @@ final class LinkedAyahTranslation extends LinearLayout {
     void connectDisplayedContinuations(int surah, int ayah, List<LinkedAyahTranslation> earlierReaders) {
         boolean paraFourteen = surah == 15 || surah == 16;
         boolean paraFifteen = surah == 17 || surah == 18 && ayah <= 74;
-        if (paraFourteen || paraFifteen) {
+        boolean paraEightSending = surah == 7 && (ayah == 65 || ayah == 73 || ayah == 80 || ayah == 85);
+        if (paraFourteen || paraFifteen || paraEightSending) {
             // A source can be several ayahs earlier and can serve more than one
-            // later ayah: 16:8 continues 16:5, and 18:1 serves 18:2 and 18:4.
+            // later ayah: 16:8 continues 16:5, 18:1 serves 18:2/4, and
+            // 7:59 serves 7:65/73/80/85.
+            // connectContinuationFrom still requires the exact authored word ID.
             for (LinkedAyahTranslation source : earlierReaders) connectContinuationFrom(source);
         } else if (!earlierReaders.isEmpty()
                 && (surah >= 67 && surah <= 77 || surah == 30 && ayah == 18
                 || surah == 4 && ayah == 24
-                || surah == 9 && ayah == 118 || surah == 10 && ayah == 105)) {
-            // Para 5 carries the predicate from 4:23; Para 11 carries verbs
-            // from 9:117 and 10:104. Keep the exact adjacent-source policy.
+                || surah == 9 && ayah == 118 || surah == 10 && ayah == 105
+                || surah == 6 && ayah == 157)) {
+            // Para 5 carries the predicate from the exact adjacent 4:23 source.
+            // Para 11 carries verbs from the exact adjacent 9:117 and 10:104
+            // sources; 6:157 carries the negative purpose from 6:156.
+            // These reviewed adjacent continuations retain their narrow policy.
             connectContinuationFrom(earlierReaders.get(earlierReaders.size() - 1));
         }
     }
