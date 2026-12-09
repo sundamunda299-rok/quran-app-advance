@@ -34,6 +34,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
@@ -100,6 +101,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-16-precision-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/**'
+      - 'docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
@@ -405,6 +407,15 @@ jobs:
           git -C "$snapshot" fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a 7200dccee529bcfaae322b8278fa1da0a2737def 8578ddd508b53b78df2295a4a92f5f7c2d316787 5c2e1e987112bcfbe9b571cc11b8642d3613969f dd3e027c6f2488f11214347a2594b03641857771 4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2 c25ac9e70ad5109fa8dfca226e4559770ed9f370
           git -C "$snapshot" checkout --detach "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare accepted Para 26 integration publication
+        run: |
+          set -euo pipefail
+          accepted=ff57365da24d0e55777268a089fd5726fb685173
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 940cca31adc4d0746741e3b5038dd8afad8dbdd2
+          snapshot="$RUNNER_TEMP/accepted-para26-main-publication"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Rebuild and verify all evidence with networking disabled
         run: |
           set -euo pipefail
@@ -417,13 +428,15 @@ jobs:
             ANDROID_HOME="${ANDROID_HOME:-}" RUNNER_TEMP="$RUNNER_TEMP" \
             bash -euo pipefail <<'OFFLINE'
           # Current data and semantic regressions always exercise the live checkout.
+          python3 docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py
           python3 tools/build_easy_hindi.py
+          python3 docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py
+          python3 docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/test_review.py
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py LiveReviewControls
           # The live integration guard also checks the accepted Para 20, 21 and 24 semantics.
           # The unchanged full parent workflows run in the two isolated historical jobs.
-          python3 docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/verify_integration.py
-          python3 docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_integration.py
+          python3 docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication"
           python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/verify_semantics.py
           python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/test_semantics.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py
@@ -455,7 +468,7 @@ jobs:
           # SQLite serialization varies by host; core checks authenticate the
           # current generated pack and manifest together after this rebuild.
           python3 tools/build_content.py
-          python3 docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/verify_integration.py
+          python3 docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
@@ -681,6 +694,15 @@ jobs:
           git -C "$snapshot" fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a 7200dccee529bcfaae322b8278fa1da0a2737def 8578ddd508b53b78df2295a4a92f5f7c2d316787 5c2e1e987112bcfbe9b571cc11b8642d3613969f dd3e027c6f2488f11214347a2594b03641857771 4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2 c25ac9e70ad5109fa8dfca226e4559770ed9f370
           git -C "$snapshot" checkout --detach "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare accepted Para 26 integration publication
+        run: |
+          set -euo pipefail
+          accepted=ff57365da24d0e55777268a089fd5726fb685173
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 940cca31adc4d0746741e3b5038dd8afad8dbdd2
+          snapshot="$RUNNER_TEMP/accepted-para26-main-publication"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Replay the exact historical offline workflow
         run: |
           set -euo pipefail
@@ -692,5 +714,5 @@ jobs:
             env PATH="$PATH" JAVA_HOME="$JAVA_HOME" HOME="$HOME" \
             ANDROID_HOME="${ANDROID_HOME:-}" RUNNER_TEMP="$RUNNER_TEMP" \
             bash -euo pipefail <<'OFFLINE'
-          python3 docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/verify_integration.py --replay-parent "${{ matrix.parent }}" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --para26-snapshot "$RUNNER_TEMP/reviewed-para26-before-main"
+          python3 docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication" --replay-parent "${{ matrix.parent }}" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --para26-snapshot "$RUNNER_TEMP/reviewed-para26-before-main"
           OFFLINE

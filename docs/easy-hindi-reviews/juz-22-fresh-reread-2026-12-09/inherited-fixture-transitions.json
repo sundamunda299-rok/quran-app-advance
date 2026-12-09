@@ -1,0 +1,165 @@
+{
+  "baselineCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "appliesAfter": "juz-25-fresh-reread-2026-12-09/native-fixture-transitions.json",
+  "files": {
+    "docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/literal-cases.json": "5d8e1ca6e96f993cd46ce8ddebd19ce7d771fcadfb27b8f8b824181ab316b167"
+  },
+  "transitions": [
+    {
+      "directory": "juz-22-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 44,
+      "identity": {
+        "ref": "34:19",
+        "word": 10
+      },
+      "before": {
+        "ref": "34:19",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "और उन्हें पूरी तरह तितर-बितर कर दिया",
+            "text": "और उन्हें"
+          },
+          {
+            "anchor": "और उन्हें पूरी तरह तितर-बितर कर दिया",
+            "text": "कर दिया"
+          }
+        ]
+      },
+      "after": {
+        "ref": "34:19",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "तो हमने उन्हें",
+            "text": "हमने"
+          },
+          {
+            "anchor": "और उन्हें पूरी तरह तितर-बितर कर दिया",
+            "text": "और उन्हें"
+          },
+          {
+            "anchor": "और उन्हें पूरी तरह तितर-बितर कर दिया",
+            "text": "तितर-बितर कर दिया"
+          }
+        ]
+      },
+      "reason": "34:19 وَمَزَّقْنَاهُمْ contains the first-person subject and the dispersal verb. The corrected selection adds shared हमने and तितर-बितर while preserving its own conjunction, object and auxiliary. The cognate noun remains the reverse primary for तितर-बितर."
+    },
+    {
+      "directory": "juz-22-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 57,
+      "identity": {
+        "ref": "34:33",
+        "word": 34
+      },
+      "before": {
+        "ref": "34:33",
+        "word": 34,
+        "pieces": [
+          {
+            "anchor": "जो काम वे करते थे, उसके",
+            "text": "काम"
+          },
+          {
+            "anchor": "जो काम वे करते थे, उसके",
+            "text": "करते"
+          }
+        ]
+      },
+      "after": {
+        "ref": "34:33",
+        "word": 34,
+        "pieces": [
+          {
+            "anchor": "जो काम वे करते थे, उसके",
+            "text": "काम"
+          },
+          {
+            "anchor": "जो काम वे करते थे, उसके",
+            "text": "वे"
+          },
+          {
+            "anchor": "जो काम वे करते थे, उसके",
+            "text": "करते"
+          }
+        ]
+      },
+      "reason": "34:33 يَعْمَلُونَ includes the plural subject. Share only वे with كَانُوا; काम and करते remain on the predicate, and थे remains exclusive to كَانُوا."
+    },
+    {
+      "directory": "juz-22-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 63,
+      "identity": {
+        "ref": "34:41",
+        "word": 9
+      },
+      "before": {
+        "ref": "34:41",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "वे जिन्नों की इबादत करते थे",
+            "text": "इबादत करते"
+          }
+        ]
+      },
+      "after": {
+        "ref": "34:41",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "वे जिन्नों की इबादत करते थे",
+            "text": "वे"
+          },
+          {
+            "anchor": "वे जिन्नों की इबादत करते थे",
+            "text": "इबादत करते"
+          }
+        ]
+      },
+      "reason": "34:41 يَعْبُدُونَ includes the plural subject. The expected predicate selection adds only shared वे; जिन्नों की and थे retain their independent owners."
+    },
+    {
+      "directory": "juz-22-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 84,
+      "identity": {
+        "ref": "35:21",
+        "word": 3
+      },
+      "before": {
+        "ref": "35:21",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "और जलती गर्मी",
+            "text": "और"
+          },
+          {
+            "anchor": "बराबर नहीं",
+            "text": "नहीं"
+          }
+        ]
+      },
+      "after": {
+        "ref": "35:21",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "और तपती गर्मी",
+            "text": "और"
+          },
+          {
+            "anchor": "बराबर नहीं",
+            "text": "नहीं"
+          }
+        ]
+      },
+      "reason": "35:21 replaces the awkward जलती गर्मी with natural तपती गर्मी. The fixture still requires the second coordinated negative to select exactly its conjunction and the shared नहीं."
+    }
+  ]
+}
