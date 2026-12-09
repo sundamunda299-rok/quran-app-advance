@@ -1,0 +1,116 @@
+{
+  "reviewer": "root integrating agent",
+  "date": "2026-12-09",
+  "baseline": "363add2e85716f52d06115f24e80ca88079acf4e",
+  "scope": {
+    "firstRef": "21:1",
+    "lastRef": "22:78",
+    "ayahs": 190,
+    "bodyArabicWords": 2443,
+    "openingWords": 8
+  },
+  "secondReading": {
+    "arabicSequence": "All 190 ayahs, every body word",
+    "mainHindi": "All 190 complete paragraphs and all displayed clause/owner fragments",
+    "batches": [
+      "21:1–28",
+      "21:29–56",
+      "21:57–84",
+      "21:85–112",
+      "22:1–20",
+      "22:21–40",
+      "22:41–60",
+      "22:61–78"
+    ],
+    "changedRows": "All 45 source rows reread with their cards, notes and primary/shared owners",
+    "unchangedGenericCardNotes": "Primary per-surah reviewers read all; root does not claim a second independent reading of every unchanged generic note."
+  },
+  "independentCrossReview": {
+    "surah21ChangedRows": 23,
+    "surah22ChangedRows": 22,
+    "generatedSourceRuntimeExportRows": 45,
+    "status": "passed"
+  },
+  "rootLiteralSelections": 25,
+  "decisions": [
+    "Keep the joined Hindi word मनचाही while splitting मन and चाही at their actual Arabic owners.",
+    "Use shared ownership only for expressed grammatical referents; retain a single precise reverse owner.",
+    "Render 22:11 as the complete turning-back idiom, retain all three distinct Arabic word cards, and protect exact three-member reverse selection.",
+    "Keep established defensible readings rather than introduce unsupported interpretive changes.",
+    "Synchronize 29 runtime/export context differences in the scoped source rather than alter the global build algorithm.",
+    "Preserve the accepted predecessor publication byte for byte and replay its unchanged gates on its exact checkout."
+  ],
+  "nativeEvidence": {
+    "receipt": "native-receipt.json",
+    "inputComparison": "native-inputs.json",
+    "log": "native-run.log",
+    "junit": "native-results.xml",
+    "junitTransformation": "Removed only host JVM properties; testcase results and captured output retained.",
+    "originalJunitSha256": "0af1e9e1e81b88cd003463ac63151ee900062d312548778c5243c555ed72db84",
+    "focusedMethods": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "limits": [
+    "AI review, not a human scholar certification.",
+    "Robolectric native graphics with production reader classes and MotionEvent, not a physical phone or AVD.",
+    "Focused seven-method local execution is distinct from the full 261-method CI run. CI outcome belongs to the actual PR checks."
+  ],
+  "textLogPreservation": {
+    "normalization": "Removed trailing horizontal whitespace only; all original output lines retained.",
+    "originalSha256": {
+      "native-run.log": "3aa961b3da31f19edf37dc8240248b926d2e2f49ce65010851a40d7d8b7fac27",
+      "baseline-negative-controls.log": "4fbe5f8a9018eb1ca0c03d39eda71102471a8431982f59f23fc5a2fcfe5b3c2d"
+    }
+  },
+  "explanationFollowup": {
+    "artifact": "explanation-correction-record.json",
+    "ref": "21:102",
+    "reason": "Replace different grammatical forms in an audit explanation with the exact canonical/export surfaces.",
+    "canonicalForms": {
+      "w7": "ٱشْتَهَتْ",
+      "w8": "أَنفُسُهُمْ"
+    },
+    "allTransitionExpectationsUnchanged": true,
+    "javaOnlySingleDigestLiteralChanged": true,
+    "freshFocusedTests": 7,
+    "freshFocusedSeconds": 80.454
+  },
+  "concurrentMainIntegration": {
+    "acceptedMain": "a50724bc7840c8003a481c65a4d17259ddb44407",
+    "acceptedTree": "172c0d867c35f42147412cc1f260d4c618c7626e",
+    "edition": "1.3.82",
+    "acceptedFiles": 3159,
+    "preservedPara18Files": 34,
+    "para17DataFilesPreservedExactly": 6,
+    "acceptedNativeMethods": 262,
+    "mergedNativeMethods": 266,
+    "fullSuiteBatches": 60,
+    "focusedNativeMethods": 20,
+    "focusedBatches": 6,
+    "focusedTestSeconds": 243.412,
+    "stableNativeInputs": 593,
+    "sourceAndArtifactProof": "main18-data-preservation.json",
+    "workflowAndGuardProof": "main18-integration-review.json",
+    "nativeReceipt": "merged-native-receipt.json",
+    "nativeInputs": "merged-native-inputs.json",
+    "nativeLog": "merged-native.log",
+    "originalNativeLogSha256": "ccac53eb9ce124048a8a9a97277468ed8af7cf5520ddeb8713614966a860401d",
+    "originalBatchXmlSha256": {
+      "batch-001.xml": "2c3ef56f633c72e8f0339ae9801c808883f4371fcb2c7b914426d64319f17786",
+      "batch-002.xml": "739010751784af4fe86cc6436308eb63d364d5daded2e1ed010540b188fffc35",
+      "batch-003.xml": "d2aafe4069fd5247f918f2b8a33cd00b2d70fc57c03252b1565680b3985b59e0",
+      "batch-004.xml": "6d01563e10d0654090b7a1ff45576471f25c78d9d2ce8e781fdfcf43e26d04c2",
+      "batch-005.xml": "6a6521d0bcdc99b3ee88ccbfa66e33834b3e3b876bcb7e6e2f9c0ad49c729fe9",
+      "batch-006.xml": "54d519eecdf4850b6cb33bc98cd3041a77555dadd1ef3c741532aad62b2fa756"
+    },
+    "artifactNormalization": "Removed JVM host properties from XML and trailing horizontal whitespace from the copied log; outcomes and all log lines retained.",
+    "dependencyControls": {
+      "runner": 21,
+      "parallel": 32,
+      "missingInputProbes": 12
+    },
+    "limits": "The 20-method merged local result is distinct from full 266-method CI, whose actual result belongs to the final PR checks."
+  }
+}

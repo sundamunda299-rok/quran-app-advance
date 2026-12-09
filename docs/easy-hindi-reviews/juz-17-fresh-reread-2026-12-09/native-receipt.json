@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "scope": "Para17 and retained Juz17–20 independent fixtures/routes",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "runtime": "Temurin21.0.13.1+2; Maven3.9.9 offline pinned cache",
+  "physicalDevice": false,
+  "counts": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "testSeconds": 80.454,
+  "methods": [
+    {
+      "name": "juzSeventeenFreshReverseOwnersAtBothWidthsAndLayouts",
+      "seconds": 10.328,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenReviewedCardsAreVisible",
+      "seconds": 0.268,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas",
+      "seconds": 0.24,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenFreshLiteralTargetsAtBothWidths",
+      "seconds": 0.907,
+      "status": "passed"
+    },
+    {
+      "name": "productionTapsForEveryJuzSeventeenWord",
+      "seconds": 31.214,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+      "seconds": 36.643,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenPublishedCardsMatchRuntime",
+      "seconds": 0.088,
+      "status": "passed"
+    }
+  ],
+  "exactCoverage": true,
+  "recordedInputCount": 587,
+  "inputsUnchanged": true,
+  "widthsPx": [
+    360,
+    510
+  ],
+  "hindiLayouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "sourceAyahs": 190,
+  "bodyWords": 2443,
+  "openingWords": 8,
+  "hindiTargetsPerWidthAndLayout": 5155,
+  "allArabicGestures": 9804,
+  "allHindiGestures": 41240,
+  "literalCases": 33,
+  "literalChecks": 66,
+  "reverseCases": 43,
+  "reverseGestures": 456,
+  "visibleCardCases": 7,
+  "visibleCardArabicTaps": 28,
+  "cardParityCount": 2443,
+  "retainedCases": 1527,
+  "retainedArabicSelectionsPerWidth": 1527,
+  "retainedHindiGesturesPerWidth": 13992,
+  "retainedExplicitHindiGesturesPerWidth": 3212,
+  "runnerControlTests": 21,
+  "finalJavaSha256": "038f73bb772794e59b935f7882724f8a9eaf319c200347611fae1614922e3869",
+  "finalRunnerSha256": "f83e6125c84aadcabf1a16bd6c57a6102c6bd62f49618e76830dae82984d4e29",
+  "transitionSha256": "e1a3b493825da5d362b096292afc2c2b8f06fe93281c8757c6027fd2de52e82b",
+  "notes": [
+    "This is a seven-method focused native run, not execution of all261 retained test methods.",
+    "The first new forward fixture omitted the conjunction of21:84W15; only that new expected literal was corrected after checking وَذِكْرَىٰ. Production content stayed unchanged.",
+    "The runner input recorder gained five actual dependencies and passed all21unchanged runner controls; the final native execution captured its final hash.",
+    "The authenticated overlay preserves all1527historical cases and all their assertion counts; exactly8reviewed stale expectations transition.",
+    "After the explanation-only 21:102 W7/W8 canonical-form correction and its authenticated SHA-256 literal, the same seven methods were rerun from a fresh harness with all 587 inputs captured before and after. All eight historical transition before/after expectations and all Java assertions remained unchanged."
+  ],
+  "artifacts": {
+    "log": "/tmp/para17-engine/explanation-corrected-native.log",
+    "surefire": "/tmp/para17-engine/explanation-corrected-harness/target/surefire-reports/TEST-com.aaris.quran.ReaderHitTest.xml",
+    "inputs": "/tmp/para17-engine/explanation-corrected-inputs.json",
+    "staticAlignment": "/tmp/para17-engine/final-overlay-alignment.json",
+    "explanationCorrection": "/tmp/para17-engine/explanation-correction-record.json"
+  },
+  "wallSeconds": 88.503,
+  "finishedUtc": "2026-12-09T08:02:49.418494+00:00",
+  "mavenExit": 0,
+  "command": [
+    "/tmp/juz23-native-deps/apache-maven-3.9.9/bin/mvn",
+    "-o",
+    "-s",
+    "/tmp/juz23-native-deps/settings.xml",
+    "-Dmaven.repo.local=/tmp/juz23-native-deps/m2",
+    "-Daaris.repo=/workspace/scratch/525bf0966460/quran-app-advance",
+    "-Dtest=ReaderHitTest#productionTapsForEveryJuzSeventeenWord+juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas+juzSeventeenToTwentyIndependentMeaningsAndHindiHolds+juzSeventeenFreshLiteralTargetsAtBothWidths+juzSeventeenFreshReverseOwnersAtBothWidthsAndLayouts+juzSeventeenPublishedCardsMatchRuntime+juzSeventeenReviewedCardsAreVisible",
+    "-DargLine=-Xmx1536m",
+    "test"
+  ],
+  "environment": {
+    "JAVA_HOME": "/tmp/juz23-jdk/jdk-21.0.13.1+2"
+  }
+}

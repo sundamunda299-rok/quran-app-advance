@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "counts": {
+    "base": 257,
+    "para17": 261,
+    "para18": 262,
+    "union": 266
+  },
+  "unionBatchCount": 60,
+  "newPara17Methods": [
+    "juzSeventeenFreshLiteralTargetsAtBothWidths",
+    "juzSeventeenFreshReverseOwnersAtBothWidthsAndLayouts",
+    "juzSeventeenPublishedCardsMatchRuntime",
+    "juzSeventeenReviewedCardsAreVisible"
+  ],
+  "newPara18Methods": [
+    "juzEighteenFreshRereadClausesKeepTheirBoundariesAndNotes",
+    "juzEighteenFreshRereadFullParagraphsAtBothWidths",
+    "juzEighteenFreshRereadLiteralTargetsAtBothWidths",
+    "juzEighteenFreshRereadReverseTargetsAtBothWidths",
+    "juzEighteenFreshRereadWordCardsAtBothWidths"
+  ],
+  "allFourPara17NewBodiesExact": true,
+  "allFivePara18NewBodiesExact": true,
+  "changedFromPara17": [
+    "juzEighteenReviewedClausesKeepTheirBoundariesAndNotes"
+  ],
+  "changedFromAcceptedPara18": [
+    "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds"
+  ],
+  "incomingPara18HelperBodiesExact": [
+    "verifyParaEighteenReviewedClauses",
+    "verifyParaEighteenFreshArabicFixtures",
+    "applyParaEighteenFreshFixtureTransitions"
+  ],
+  "javaSha256": "a567be982b2a9969d3dd4f568f146b462f7de6ad1590a37164db4f951032c570"
+}

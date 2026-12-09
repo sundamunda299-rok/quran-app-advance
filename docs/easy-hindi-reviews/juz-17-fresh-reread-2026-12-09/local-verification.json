@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-09",
+  "status": "passed",
+  "deterministicRebuild": "all 587 recorded native inputs remained unchanged",
+  "contentValidation": {
+    "expectedAyahs": 6229,
+    "missingAyahs": 0,
+    "pendingClauses": 0,
+    "validatorRegressionTests": 111
+  },
+  "newReviewRegressionTests": 7,
+  "acceptedPredecessor": {
+    "commit": "363add2e85716f52d06115f24e80ca88079acf4e",
+    "separateSnapshotAuthenticatedBeforeAndAfter": true,
+    "unchangedIntegrationReplay": "passed",
+    "unchangedIntegrationSuiteTests": 20,
+    "unchangedVerificationSuiteTests": 43,
+    "stage": "before concurrent Para18 integration; unchanged Para19 suites"
+  },
+  "notes": [
+    "Local content/native and accepted-baseline checks passed before publication; repository-wide CI is a separate publication requirement.",
+    "The fixture follow-up adds only the five missing synthetic inputs and their exact guard/evidence. The later explanation correction changes one record reason and its one authenticated Java digest; all production data and literal expectations remain unchanged.",
+    "The final seven-method run repeated against the corrected record and all 587 inputs remained unchanged during that run.",
+    "Concurrent accepted Para 18 was composed afterward; its 34 data/evidence files and all six Para 17 data files were independently preserved exactly. The merged 20-method native result has 593 stable inputs; earlier seven-method results remain historical stage evidence."
+  ],
+  "parallelRunnerControlTests": 32,
+  "ciFixtureFollowup": {
+    "firstRun": 48253529832,
+    "job": 148129539590,
+    "initialParallelControlErrors": 26,
+    "cause": "The synthetic repository omitted five mandatory inputs recorded by the new native checks.",
+    "fix": "Add only the five dummy input paths; preserve every assertion and mandatory input check.",
+    "missingInputNegativeProbes": 5,
+    "evidence": "ci-fixture-repair.json"
+  },
+  "finalNativeExplanationFollowup": {
+    "focusedMethods": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 80.454,
+    "stableInputCount": 587,
+    "record": "explanation-correction-record.json"
+  },
+  "mergedMainValidation": {
+    "edition": "1.3.82",
+    "acceptedMain": "a50724bc7840c8003a481c65a4d17259ddb44407",
+    "contentValidatorTests": 111,
+    "missingAyahs": 0,
+    "pendingClauses": 0,
+    "nativeSelectedMethods": 20,
+    "nativeBatches": 6,
+    "nativeInputCount": 593,
+    "nativeInputsUnchanged": true,
+    "nativeFailures": 0,
+    "nativeErrors": 0,
+    "nativeSkipped": 0,
+    "runnerControls": 21,
+    "parallelControls": 32,
+    "missingInputProbes": 12,
+    "reviewMutationTests": 7,
+    "acceptedSnapshotAuthenticatedBeforeAndAfter": true,
+    "unchangedAcceptedGate": "passed",
+    "unchangedAcceptedIntegrationSuiteTests": 18,
+    "unchangedAcceptedVerificationSuiteTests": 36,
+    "replayExecutions": [
+      {
+        "name": "merged-accepted-gate",
+        "returncode": 0,
+        "seconds": 9.489,
+        "log": "/tmp/para17-root/merged-accepted-gate.log"
+      },
+      {
+        "name": "merged-parent-integration",
+        "returncode": 0,
+        "seconds": 4.836,
+        "log": "/tmp/para17-root/merged-parent-integration.log"
+      },
+      {
+        "name": "merged-parent-verification",
+        "returncode": 0,
+        "seconds": 9.651,
+        "log": "/tmp/para17-root/merged-parent-verification.log"
+      }
+    ]
+  }
+}

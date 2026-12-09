@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "workflowRun": 48254307807,
+  "jobId": 148132261550,
+  "head": "3352716b2dbd8a7303cde94c32ba956675ed7c30",
+  "artifactId": 16261911032,
+  "artifactSha256": "c41b423044f8c1d3a8360c579f7c75fbdf07a3f15d94af4bf026ecab8dd44550",
+  "allExpectedMethods": 261,
+  "independentlyParsedXmlMethods": 261,
+  "uniqueMethods": 261,
+  "allMethodsExecutedExactlyOnce": true,
+  "batchCount": 59,
+  "allBatchReceiptsAndXmlMatchPlan": true,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "flakyOrRerunOutcomes": 0,
+  "checkoutInputCount": 418,
+  "allFiveNewDependenciesRecorded": true,
+  "workers": {
+    "a": {
+      "checkoutInputs": 418,
+      "preparedInputs": 38,
+      "allUnchanged": true
+    },
+    "b": {
+      "checkoutInputs": 418,
+      "preparedInputs": 38,
+      "allUnchanged": true
+    }
+  },
+  "inputsUnchanged": true,
+  "para17SourceExportAndRuntimeMatchCurrentCheckout": true,
+  "localComparisonDifferences": {
+    "app/src/main/assets/content-manifest.json": {
+      "ci": "fc8d9b7da37b35f5c0fc579fa5f67ee83ae394c27f9e9de6f4f4c85fafddb235",
+      "current": "cbf3abbfc641293af2ab9e9063dc42463b8ff1c53c2972622573313157f1f3df"
+    },
+    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-retained-transitions.json": {
+      "ci": "f34d972248c55d2025899da3b8c4f3d53b56143bd2e9f0c2a985612a2b0bb4bb",
+      "current": "e1a3b493825da5d362b096292afc2c2b8f06fe93281c8757c6027fd2de52e82b"
+    },
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": {
+      "ci": "4b8032a163b5c078309c53f585487d8bbb3451ba6a33388edaa070227b02f879",
+      "current": "038f73bb772794e59b935f7882724f8a9eaf319c200347611fae1614922e3869"
+    }
+  },
+  "ciGeneratedInputsNotPresentInLocalCheckout": [
+    "app/src/main/assets/quran.sqlite"
+  ],
+  "localComparisonNote": "Full CI rebuilds its SQLite pack and content manifest. Its unchanged input receipts were checked directly; the generated SQLite pack is absent locally and its manifest differs. The only other differing files are the subsequently corrected explanation and the Java digest literal.",
+  "wallSeconds": 1260.595,
+  "testSeconds": 2209.454,
+  "fullCiEvidencePrecedesExplanationCorrection": true,
+  "finalCorrectionFocusedRun": "/tmp/para17-engine/explanation-corrected-receipt.json"
+}

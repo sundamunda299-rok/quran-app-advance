@@ -1,0 +1,44 @@
+{
+  "reviewer": "surah21_review independent agent",
+  "date": "2026-12-09",
+  "decision": "APPROVE_FOLLOWUP_CODE_REVIEW_PENDING_RESEALED_PUBLICATION_AND_CI",
+  "scope": [
+    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/integration.py",
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py"
+  ],
+  "baseline": "363add2e85716f52d06115f24e80ca88079acf4e",
+  "baselineTree": "4d4f105d056ad61acb2c9b4ab140452d521b6f4d",
+  "finding": "The current native runner requires five newly authenticated input paths. The synthetic repository fixture now creates exactly those five paths, allowing its existing controls to reach execution. Production reader, source data and native runner are unchanged by this follow-up.",
+  "addedFixtureInputs": [
+    "data/easy-hindi/021.json",
+    "data/easy-hindi/022.json",
+    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-retained-transitions.json",
+    "source-vault/easy-hindi/surah-021.json",
+    "source-vault/easy-hindi/surah-022.json"
+  ],
+  "checks": {
+    "verify_parallel_fixture": "executed PASS",
+    "fixtureDiff": "exactly three inserted lines comprising five path constants in ParallelReaderChecks.setUp existing fixture list; no deletions or other edits",
+    "guardStrength": "Requires exactly five constants with exact distinct values in one setUp list; after removing just those constants, entire file AST must equal accepted363add baseline AST",
+    "allOriginalTestMethodBodiesUnchanged": true,
+    "staticTestMethodsPreserved": 9,
+    "changedExistingMethods": [
+      "ParallelReaderChecks.setUp"
+    ],
+    "requiredSuccessors": 13,
+    "acceptedHistoricalTestFile": "Pre-follow-up HEAD fixture is byte-identical to accepted363add baseline; original baseline replay reads its original file",
+    "historicalAuthenticationAndRouting": "authenticate_snapshot and main AST remain identical to pre-follow-up HEAD; separate exact baseline checkout, file authentication and forwarded predecessor command routing unchanged",
+    "nativeRunnerAndData": "No working-tree diff in either native runner or data files during this review"
+  },
+  "hashes": {
+    "acceptedFixtureSha256": "94eece8e7c2ddac7cc11126f03c26713a49679b17a04bd6a8658be59937768a1",
+    "currentFixtureSha256": "30799ac41e2d39e9078bb0b79c05bb1d89ce767848bac7bcfdb01ac8bab87946",
+    "integrationNormalizedSha256": "73f0a34e1ab20f0063b70b041d7403092fbc7b5692e5c2732adb19a7485bd672"
+  },
+  "limits": [
+    "No CI success claimed; this is an independent code review and direct verify_parallel_fixture execution",
+    "Engineering reported32 parallel controls plus21 runner controls passing and5 missing-dependency probes rejected; these executions were not independently rerun by this peer",
+    "Full resealed integration and historical replay are root responsibilities after adding this report and exact13th successor",
+    "Original independent integration review record was not modified"
+  ]
+}

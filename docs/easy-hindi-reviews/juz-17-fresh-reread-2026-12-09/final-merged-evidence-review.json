@@ -1,0 +1,175 @@
+{
+  "reviewer": "surah21_review independent final evidence reviewer",
+  "date": "2026-12-09",
+  "decision": "APPROVE_NO_BLOCKING_CONCERN",
+  "publicationBaseline": "a50724bc7840c8003a481c65a4d17259ddb44407",
+  "publicationTree": "172c0d867c35f42147412cc1f260d4c618c7626e",
+  "linguisticBaseline": "363add2e85716f52d06115f24e80ca88079acf4e",
+  "edition": "1.3.82",
+  "scope": [
+    "README.md",
+    "root-reading-review.json",
+    "local-verification.json",
+    "original and merged native receipts/results/input records",
+    "six merged JUnit reports",
+    "merged inventory and historical composition",
+    "integration.py and workflow preservation"
+  ],
+  "stageLabels": {
+    "originalFocusedLocal": {
+      "receipt": "native-receipt.json",
+      "methods": 7,
+      "recordedInputs": 587,
+      "testSeconds": 80.454,
+      "stage": "Before concurrent Para18 integration; exact data review retained as historical execution evidence"
+    },
+    "historicalCompleteCI": {
+      "receipt": "premerge-ci-reader-verification.json",
+      "head": "3352716b2dbd8a7303cde94c32ba956675ed7c30",
+      "methods": 261,
+      "batches": 59,
+      "stage": "Earlier Para17 PR head, before explanation correction and concurrent-main merge; record inspected, CI not rerun by this peer"
+    },
+    "finalMergedLocal": {
+      "receipt": "merged-native-receipt.json",
+      "methods": 20,
+      "freshJvmBatches": 6,
+      "recordedInputs": 593,
+      "testSeconds": 243.412,
+      "status": "passed",
+      "fullSuiteExecuted": false
+    },
+    "finalMergedInventory": {
+      "methods": 266,
+      "batches": 60,
+      "stage": "Complete planned suite inventory; final-commit CI result remains separate from selected local execution"
+    }
+  },
+  "independentlyExecutedChecks": {
+    "currentSealedIntegrationVerify": "PASS before adding this peer record and final filename correction",
+    "currentGateResult": {
+      "status": "PASS",
+      "baseline": "a50724bc7840c8003a481c65a4d17259ddb44407",
+      "preservedAcceptedFiles": 3159,
+      "changedAyahs": [
+        "21:1",
+        "21:9",
+        "21:13",
+        "21:15",
+        "21:25",
+        "21:29",
+        "21:34",
+        "21:36",
+        "21:39",
+        "21:40",
+        "21:41",
+        "21:42",
+        "21:44",
+        "21:52",
+        "21:71",
+        "21:77",
+        "21:81",
+        "21:84",
+        "21:90",
+        "21:97",
+        "21:101",
+        "21:102",
+        "21:111",
+        "22:5",
+        "22:9",
+        "22:11",
+        "22:20",
+        "22:25",
+        "22:28",
+        "22:34",
+        "22:35",
+        "22:37",
+        "22:40",
+        "22:41",
+        "22:44",
+        "22:45",
+        "22:46",
+        "22:48",
+        "22:53",
+        "22:54",
+        "22:57",
+        "22:59",
+        "22:65",
+        "22:71",
+        "22:78"
+      ],
+      "changedParagraphs": [
+        "21:84",
+        "22:5",
+        "22:9",
+        "22:11",
+        "22:53",
+        "22:78"
+      ],
+      "independentLiteralSelections": 25,
+      "preservedNativeMethods": 262,
+      "currentNativeMethods": 266,
+      "ayahs": 190,
+      "bodyWords": 2443,
+      "runtimeClauses": 380,
+      "links": 2435,
+      "groups": 6,
+      "sharedSegments": 39,
+      "hindiBodyTargets": 5131,
+      "neutralTargets": 0,
+      "continuedTargets": 0,
+      "openingWords": 8,
+      "openingHindiTargets": 24,
+      "hindiTargets": 5155
+    },
+    "acceptedSnapshotAuthentication": "PASS exact a507 commit/tree and3159 tracked inputs at /tmp/para17-accepted-main18",
+    "mergedJUnit": {
+      "reports": 6,
+      "uniqueSelectedMethods": 20,
+      "matchesBothReceiptAndExpectedMethodList": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testSeconds": 243.412,
+      "hostPropertyBlocksRemaining": 0
+    },
+    "mergedInputRecords": {
+      "beforeAfterMapsExactlyEqual": true,
+      "recordedEntries": 593,
+      "changedPaths": []
+    },
+    "currentCriticalFileHashesMatchMergedReceipt": {
+      "finalJavaSha256": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "finalRunnerSha256": "docs/easy-hindi-reviews/native-reader/run_all.py",
+      "finalFixtureSetupSha256": "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py",
+      "transitionSha256": "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-retained-transitions.json",
+      "acceptedPara18TransitionSha256": "docs/easy-hindi-reviews/juz-18-fresh-reread-2026-12-09/native-fixture-transitions.json"
+    },
+    "exactWorkflowDerivation": "PASS; accepted Para18 routes and three historical parameter sequences remain intact",
+    "exactTwelveFixtureInputs": "PASS; full remaining AST equals accepted a507",
+    "metadataAndBuilderLogic": "PASS; edition1.3.82 and accepted Para18 metadata preserved",
+    "stageClaims": "README and merged root/local records distinguish old seven-method evidence, older complete CI, current selected execution and complete planned inventory"
+  },
+  "hashes": {
+    "integrationNormalizedSha256": "28a4484a57997bb451c0774c1b59710616464974e401d1ca4d273e766dd92e5a",
+    "workflowSha256": "ee43e3bdc28f4523fd13cf6200db6332f31cdb2352e93507508f472465292f0c",
+    "mergedJavaSha256": "a567be982b2a9969d3dd4f568f146b462f7de6ad1590a37164db4f951032c570",
+    "mergedRunnerSha256": "aba9c9eddb99e7456cb35dde24a841ff06cdc905e21c7f5ec8a0d36f15724be6",
+    "mergedFixtureSha256": "442765e08ee45b727e19299a5eb4d5cd29e7a40416211bd45e98898171f24a9d"
+  },
+  "nonblockingHandoff": [
+    {
+      "file": "merged-historical-composition.json",
+      "field": "subsequentAuthorizedDependencyRecording",
+      "finding": "Prose names staging file union-final-required-input-controls.json; copied publication filename is merged-required-input-controls.json.",
+      "resolution": "Root acknowledged and will correct the reference before final reseal."
+    }
+  ],
+  "limits": [
+    "No physical-device or AVD execution claimed.",
+    "No new native or CI execution performed by this peer; actual saved JUnit outcomes and receipts independently parsed.",
+    "Input-map equality establishes recorded before/after identity; this peer separately hashed the five critical current files listed above.",
+    "Root will add this evidence record, repair the filename reference, reseal and rerun publication verification before committing.",
+    "No existing repository files edited during this read-only review."
+  ]
+}

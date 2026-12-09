@@ -1,0 +1,426 @@
+{
+  "status": "passed",
+  "scope": "Combined Para17 and accepted Para18 native review plus retained Para17–20 fixtures/routes/regression",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "runtime": "Temurin21.0.13.1+2; Maven3.9.9 offline pinned cache",
+  "physicalDevice": false,
+  "counts": {
+    "tests": 20,
+    "passed": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "testSeconds": 243.412,
+  "methods": [
+    {
+      "name": "juzSeventeenFreshReverseOwnersAtBothWidthsAndLayouts",
+      "seconds": 9.882,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenReviewedCardsAreVisible",
+      "seconds": 0.302,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenFreshLiteralTargetsAtBothWidths",
+      "seconds": 0.892,
+      "status": "passed"
+    },
+    {
+      "name": "productionTapsForEveryJuzSeventeenWord",
+      "seconds": 32.729,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenPublishedCardsMatchRuntime",
+      "seconds": 0.056,
+      "status": "passed"
+    },
+    {
+      "name": "juzEighteenFreshRereadLiteralTargetsAtBothWidths",
+      "seconds": 13.341,
+      "status": "passed"
+    },
+    {
+      "name": "juzEighteenFreshRereadClausesKeepTheirBoundariesAndNotes",
+      "seconds": 0.472,
+      "status": "passed"
+    },
+    {
+      "name": "juzEighteenFreshRereadWordCardsAtBothWidths",
+      "seconds": 2.386,
+      "status": "passed"
+    },
+    {
+      "name": "juzEighteenFreshRereadReverseTargetsAtBothWidths",
+      "seconds": 6.745,
+      "status": "passed"
+    },
+    {
+      "name": "juzEighteenFreshRereadFullParagraphsAtBothWidths",
+      "seconds": 0.477,
+      "status": "passed"
+    },
+    {
+      "name": "juzEighteenReviewedWordMeaningsAtBothWidths",
+      "seconds": 13.347,
+      "status": "passed"
+    },
+    {
+      "name": "juzEighteenReviewedClausesKeepTheirBoundariesAndNotes",
+      "seconds": 2.064,
+      "status": "passed"
+    },
+    {
+      "name": "juzEighteenOpeningWordsKeepTheirOwnIdentities",
+      "seconds": 1.01,
+      "status": "passed"
+    },
+    {
+      "name": "juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "seconds": 5.353,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas",
+      "seconds": 0.22,
+      "status": "passed"
+    },
+    {
+      "name": "juzEighteenReviewedLiteralTargetsAtBothWidths",
+      "seconds": 2.579,
+      "status": "passed"
+    },
+    {
+      "name": "juzEighteenContinuedVerbsOpenTheirExactArabicWord",
+      "seconds": 0.101,
+      "status": "passed"
+    },
+    {
+      "name": "productionTapsForEveryJuzEighteenWord",
+      "seconds": 31.301,
+      "status": "passed"
+    },
+    {
+      "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+      "seconds": 52.596,
+      "status": "passed"
+    },
+    {
+      "name": "regressionTapsForJuzSeventeenThroughTwenty",
+      "seconds": 63.524,
+      "status": "passed"
+    }
+  ],
+  "exactCoverage": true,
+  "recordedInputCount": 593,
+  "inputsUnchanged": true,
+  "widthsPx": [
+    360,
+    510
+  ],
+  "hindiLayouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "sourceAyahs": 190,
+  "bodyWords": 2443,
+  "openingWords": 8,
+  "hindiTargetsPerWidthAndLayout": 5155,
+  "allArabicGestures": 9804,
+  "allHindiGestures": 41240,
+  "literalCases": 33,
+  "literalChecks": 66,
+  "reverseCases": 43,
+  "reverseGestures": 456,
+  "visibleCardCases": 7,
+  "visibleCardArabicTaps": 28,
+  "cardParityCount": 2443,
+  "retainedCases": 1527,
+  "retainedArabicSelectionsPerWidth": 1527,
+  "retainedHindiGesturesPerWidth": 14004,
+  "retainedExplicitHindiGesturesPerWidth": 3212,
+  "runnerControlTests": 21,
+  "finalJavaSha256": "a567be982b2a9969d3dd4f568f146b462f7de6ad1590a37164db4f951032c570",
+  "finalRunnerSha256": "aba9c9eddb99e7456cb35dde24a841ff06cdc905e21c7f5ec8a0d36f15724be6",
+  "transitionSha256": "4411dc35dc208a31131167f8063b921a6b3cc380c4eb7da15726beabc41ef8d0",
+  "notes": [
+    "This focused run executes 20 unique methods in six fresh JVM batches. It does not claim execution of all 266 union methods.",
+    "All four new Para17 method bodies and all five new Para18 method bodies remain byte-identical to their respective reviewed branches. The accepted Para18 clause test and three Para18-specific helper bodies are also exact.",
+    "The historical fixture chain composes Para20, Para19, Para18, then Para17; all 1527 cases survive, all exact predecessor checks pass, and the eight Para17 expectations are unchanged.",
+    "All 593 local input hashes were captured before and after the final 20-method run. The CI recorder now unconditionally includes all twelve additional source/export/overlay dependencies and all 21+32 original controls remain unchanged.",
+    "The previous 261-method CI artifact belongs to the pre-merge Para17 branch. The complete union inventory has 266 methods across 60 bounded batches."
+  ],
+  "artifacts": {
+    "log": "/tmp/para17-engine/union-focused/native.log",
+    "surefire": [
+      "/tmp/para17-engine/union-focused/batch-001/surefire/TEST-com.aaris.quran.ReaderHitTest.xml",
+      "/tmp/para17-engine/union-focused/batch-002/surefire/TEST-com.aaris.quran.ReaderHitTest.xml",
+      "/tmp/para17-engine/union-focused/batch-003/surefire/TEST-com.aaris.quran.ReaderHitTest.xml",
+      "/tmp/para17-engine/union-focused/batch-004/surefire/TEST-com.aaris.quran.ReaderHitTest.xml",
+      "/tmp/para17-engine/union-focused/batch-005/surefire/TEST-com.aaris.quran.ReaderHitTest.xml",
+      "/tmp/para17-engine/union-focused/batch-006/surefire/TEST-com.aaris.quran.ReaderHitTest.xml"
+    ],
+    "inputs": "/tmp/para17-engine/union-focused/inputs.json",
+    "results": "/tmp/para17-engine/union-focused/results.json",
+    "inventory": "/tmp/para17-engine/merge-native-inventory.json",
+    "historicalComposition": "/tmp/para17-engine/merge-historical-composition.json",
+    "dependencyControls": "/tmp/para17-engine/union-final-required-input-controls.json"
+  },
+  "wallSeconds": 263.281,
+  "finishedUtc": "2026-12-09T08:19:59.031211+00:00",
+  "environment": {
+    "JAVA_HOME": "/tmp/juz23-jdk/jdk-21.0.13.1+2"
+  },
+  "batches": [
+    {
+      "id": "batch-001",
+      "selected": [
+        "juzSeventeenFreshLiteralTargetsAtBothWidths",
+        "juzSeventeenFreshReverseOwnersAtBothWidthsAndLayouts",
+        "juzSeventeenPublishedCardsMatchRuntime",
+        "juzSeventeenReviewedCardsAreVisible",
+        "productionTapsForEveryJuzSeventeenWord"
+      ],
+      "methods": [
+        {
+          "name": "juzSeventeenFreshReverseOwnersAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 9.882
+        },
+        {
+          "name": "juzSeventeenReviewedCardsAreVisible",
+          "outcome": "passed",
+          "seconds": 0.302
+        },
+        {
+          "name": "juzSeventeenFreshLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.892
+        },
+        {
+          "name": "productionTapsForEveryJuzSeventeenWord",
+          "outcome": "passed",
+          "seconds": 32.729
+        },
+        {
+          "name": "juzSeventeenPublishedCardsMatchRuntime",
+          "outcome": "passed",
+          "seconds": 0.056
+        }
+      ],
+      "mavenExit": 0,
+      "exactCoverage": true,
+      "status": "passed",
+      "testSeconds": 44.381,
+      "wallSeconds": 50.941
+    },
+    {
+      "id": "batch-002",
+      "selected": [
+        "juzEighteenFreshRereadLiteralTargetsAtBothWidths",
+        "juzEighteenFreshRereadReverseTargetsAtBothWidths",
+        "juzEighteenFreshRereadWordCardsAtBothWidths",
+        "juzEighteenFreshRereadFullParagraphsAtBothWidths",
+        "juzEighteenFreshRereadClausesKeepTheirBoundariesAndNotes"
+      ],
+      "methods": [
+        {
+          "name": "juzEighteenFreshRereadLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 13.341
+        },
+        {
+          "name": "juzEighteenFreshRereadClausesKeepTheirBoundariesAndNotes",
+          "outcome": "passed",
+          "seconds": 0.472
+        },
+        {
+          "name": "juzEighteenFreshRereadWordCardsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.386
+        },
+        {
+          "name": "juzEighteenFreshRereadReverseTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 6.745
+        },
+        {
+          "name": "juzEighteenFreshRereadFullParagraphsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.477
+        }
+      ],
+      "mavenExit": 0,
+      "exactCoverage": true,
+      "status": "passed",
+      "testSeconds": 24.222,
+      "wallSeconds": 26.841
+    },
+    {
+      "id": "batch-003",
+      "selected": [
+        "juzEighteenReviewedLiteralTargetsAtBothWidths",
+        "juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "juzEighteenContinuedVerbsOpenTheirExactArabicWord",
+        "juzEighteenReviewedWordMeaningsAtBothWidths",
+        "juzEighteenOpeningWordsKeepTheirOwnIdentities",
+        "juzEighteenReviewedClausesKeepTheirBoundariesAndNotes",
+        "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas"
+      ],
+      "methods": [
+        {
+          "name": "juzEighteenReviewedWordMeaningsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 13.347
+        },
+        {
+          "name": "juzEighteenReviewedClausesKeepTheirBoundariesAndNotes",
+          "outcome": "passed",
+          "seconds": 2.064
+        },
+        {
+          "name": "juzEighteenOpeningWordsKeepTheirOwnIdentities",
+          "outcome": "passed",
+          "seconds": 1.01
+        },
+        {
+          "name": "juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 5.353
+        },
+        {
+          "name": "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas",
+          "outcome": "passed",
+          "seconds": 0.22
+        },
+        {
+          "name": "juzEighteenReviewedLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.579
+        },
+        {
+          "name": "juzEighteenContinuedVerbsOpenTheirExactArabicWord",
+          "outcome": "passed",
+          "seconds": 0.101
+        }
+      ],
+      "mavenExit": 0,
+      "exactCoverage": true,
+      "status": "passed",
+      "testSeconds": 25.219,
+      "wallSeconds": 27.932
+    },
+    {
+      "id": "batch-004",
+      "selected": [
+        "productionTapsForEveryJuzEighteenWord"
+      ],
+      "methods": [
+        {
+          "name": "productionTapsForEveryJuzEighteenWord",
+          "outcome": "passed",
+          "seconds": 31.301
+        }
+      ],
+      "mavenExit": 0,
+      "exactCoverage": true,
+      "status": "passed",
+      "testSeconds": 32.002,
+      "wallSeconds": 34.468
+    },
+    {
+      "id": "batch-005",
+      "selected": [
+        "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds"
+      ],
+      "methods": [
+        {
+          "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+          "outcome": "passed",
+          "seconds": 52.596
+        }
+      ],
+      "mavenExit": 0,
+      "exactCoverage": true,
+      "status": "passed",
+      "testSeconds": 53.396,
+      "wallSeconds": 56.054
+    },
+    {
+      "id": "batch-006",
+      "selected": [
+        "regressionTapsForJuzSeventeenThroughTwenty"
+      ],
+      "methods": [
+        {
+          "name": "regressionTapsForJuzSeventeenThroughTwenty",
+          "outcome": "passed",
+          "seconds": 63.524
+        }
+      ],
+      "mavenExit": 0,
+      "exactCoverage": true,
+      "status": "passed",
+      "testSeconds": 64.192,
+      "wallSeconds": 66.876
+    }
+  ],
+  "suiteInventoryCount": 266,
+  "fullSuiteBatchCount": 60,
+  "fullSuiteExecuted": false,
+  "acceptedMain": "a50724bc7840c8003a481c65a4d17259ddb44407",
+  "parallelRunnerControlTests": 32,
+  "requiredDependencyNegativeControls": 12,
+  "finalFixtureSetupSha256": "442765e08ee45b727e19299a5eb4d5cd29e7a40416211bd45e98898171f24a9d",
+  "acceptedPara18TransitionSha256": "271533fbab2a977416a9183bc00524979c325dc9e6c5fe962a8543efe0afb4a1",
+  "execution": "Six sequential fresh JVM batches, at most seven methods each",
+  "commandBase": [
+    "/tmp/juz23-native-deps/apache-maven-3.9.9/bin/mvn",
+    "-o",
+    "-s",
+    "/tmp/juz23-native-deps/settings.xml",
+    "-Dmaven.repo.local=/tmp/juz23-native-deps/m2",
+    "-Daaris.repo=/workspace/scratch/525bf0966460/quran-app-advance",
+    "-DargLine=-Xmx1536m"
+  ],
+  "incomingPara18Coverage": {
+    "sourceAyahs": 202,
+    "bodyWords": 2641,
+    "openingWords": 12,
+    "hindiTargetsPerWidthAndLayout": 5499,
+    "freshLiteralCases": 173,
+    "freshLiteralArabicTaps": 692,
+    "freshCardCases": 105,
+    "freshCardArabicTaps": 420,
+    "freshReverseCases": 180,
+    "freshReverseGesturesPerWidth": 1188,
+    "freshClauseCases": 11,
+    "freshClauseBoundaryTaps": 124,
+    "freshClauseVisibleNoteAssertions": 64,
+    "freshFullParagraphCases": 23,
+    "freshFullParagraphChecks": 138,
+    "retainedLiteralCases": 157,
+    "retainedReverseCases": 171,
+    "retainedReverseGesturesPerWidth": 688,
+    "retainedCardCases": 205,
+    "retainedClauseCases": 60,
+    "retainedClauseBoundaryTaps": 412,
+    "retainedClauseVisibleNoteAssertions": 272,
+    "continuationGestures": 16
+  },
+  "broadPara17Through20Regression": {
+    "widthsPx": [
+      360,
+      510
+    ],
+    "ayahs": 902,
+    "bodyWords": 10249,
+    "openingWords": 36,
+    "hindiTargetsPerWidth": 21711
+  }
+}

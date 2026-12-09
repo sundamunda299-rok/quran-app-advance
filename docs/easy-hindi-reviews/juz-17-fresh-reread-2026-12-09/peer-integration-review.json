@@ -1,0 +1,72 @@
+{
+  "reviewer": "surah21_review independent agent",
+  "date": "2026-12-09",
+  "scope": [
+    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/integration.py",
+    ".github/workflows/verify-offline-content.yml",
+    "predecessor integration and helper routing",
+    "native test/helper diff",
+    "native run_all input-hash inventory addition",
+    "new semantic mutation controls"
+  ],
+  "baseline": "363add2e85716f52d06115f24e80ca88079acf4e",
+  "baselineTree": "4d4f105d056ad61acb2c9b4ab140452d521b6f4d",
+  "decision": "APPROVE_CODE_REVIEW_PENDING_FINAL_SEAL_AND_CI",
+  "findings": [
+    {
+      "id": "metadata-alignment-groups",
+      "severity": "blocking",
+      "status": "resolved and independently rerun PASS",
+      "description": "alignmentGroups is the established count of every clause link, not only multiword links. Prior formula expected3/3 instead of1165/1270. Root restored all-link count; verify_metadata now passes."
+    },
+    {
+      "id": "generated-sqlite-safe-path",
+      "severity": "guard regression",
+      "status": "resolved and exact safe_bytes restoration independently inspected",
+      "description": "Predecessor uses safe_bytes for generated quran.sqlite. Direct Path.read_bytes accepts redirected local file paths because the inherited extra-path scanner exempts that generated filename. Restore safe_bytes to retain the existing no-symlink guarantee."
+    }
+  ],
+  "verified": {
+    "baselineTrackedFiles": 3134,
+    "changedAyahs": 45,
+    "changedParagraphs": [
+      "21:84",
+      "22:5",
+      "22:9",
+      "22:11",
+      "22:53",
+      "22:78"
+    ],
+    "independentLiteralSelections": 25,
+    "metadataAndBuilderLogic": "PASS",
+    "surah21AlignmentGroups": 1165,
+    "surah22AlignmentGroups": 1270,
+    "acceptedNativeMethods": 257,
+    "currentNativeMethods": 261,
+    "removedNativeMethods": [],
+    "changedExistingNativeMethods": [
+      "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds"
+    ],
+    "predecessorGateAndBothTestSuites": "all byte-identical to exact baseline",
+    "parentRouting": "new wrapper authenticates separate exact363add/tree checkout before and after; forwards publication-checks and historical matrix parameters unchanged to predecessor; parent tests use their unchanged accepted checkout",
+    "workflow": "Both trigger path filters and both jobs gain new Para17 snapshot; replaced predecessor invocations are replayed, no prior unrelated command removed",
+    "nativeRunner": "Only five new declared test inputs added to input_hashes; no scheduling or existing hash-input removals",
+    "semanticMutationsExecuted": [
+      "missing possessive share",
+      "man/chahi wrong verb owner",
+      "his attached to pronoun-free help verb",
+      "negation attached to fall verb"
+    ],
+    "semanticMutationsResult": "4 tests PASS"
+  },
+  "limits": [
+    "publication.json seal remained all-zero pending final native/report freeze; full integration.verify not executed by this peer",
+    "CI and historical workflow replay were not executed by this peer",
+    "Native Java suite was inspected but not executed by this peer; root and engineering own execution evidence",
+    "No production files edited during this integration review"
+  ],
+  "reviewedHashes": {
+    "integrationNormalizedSha256": "6e4f285270eb856afe2b9e93b60914cca58b3c4e4de6337a1309bec30b476385",
+    "workflowSha256": "559530f7c2cf80154541766deebfeb5b93208704fc7fd266240a0e4cec3e017a"
+  }
+}

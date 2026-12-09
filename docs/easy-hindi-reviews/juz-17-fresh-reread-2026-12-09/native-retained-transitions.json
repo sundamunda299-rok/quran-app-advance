@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "path": "docs/easy-hindi-reviews/juz-17-20-literal-cases.json",
+  "sourceSha256": "80d869badd499edd427c1063041e25d5810f2a0e8cad5ed689b683598d788f0a",
+  "caseCount": 1527,
+  "appliesAfter": "juz-18-fresh-reread-2026-12-09/native-fixture-transitions.json",
+  "reviewedSourceSha256": {
+    "source-vault/easy-hindi/surah-021.json": "da304fc2731f80bd2e9cce0f3499cc07863b9592b0cf2bb0df713ef9ae991386",
+    "source-vault/easy-hindi/surah-022.json": "81c650f6e17903c7a9fce47a64910b77767dd1826ce641b75f889db44cee330b"
+  },
+  "transitions": [
+    {
+      "index": 0,
+      "before": {
+        "ref": "21:1",
+        "word": 3,
+        "hindi": "हिसाब",
+        "base": "उनका हिसाब",
+        "noteContains": [
+          "उनका"
+        ]
+      },
+      "after": {
+        "ref": "21:1",
+        "word": 3,
+        "hindi": "का हिसाब",
+        "base": "उनका हिसाब",
+        "noteContains": [
+          "उनका"
+        ]
+      },
+      "reason": "حسابهم includes the possessive suffix. The single written का remains primary word2 and is also highlighted by word3; the new independent reverse test fixes that primary identity."
+    },
+    {
+      "index": 81,
+      "before": {
+        "ref": "21:102",
+        "word": 7,
+        "hindi": "मनचाही",
+        "base": "चाहा"
+      },
+      "after": {
+        "ref": "21:102",
+        "word": 7,
+        "hindi": "चाही",
+        "base": "चाहा"
+      },
+      "reason": "ٱشْتَهَتْ supplies चाही, while the मन part of मनचाही belongs to أَنفُسُهُمْ. The precise written subword boundary is independently tested in both directions."
+    },
+    {
+      "index": 82,
+      "before": {
+        "ref": "21:102",
+        "word": 8,
+        "hindi": "अपनी",
+        "base": "उनके मन / स्वयं"
+      },
+      "after": {
+        "ref": "21:102",
+        "word": 8,
+        "hindi": "अपनी मन",
+        "base": "उनके मन / स्वयं"
+      },
+      "reason": "أنفسهم supplies their selves/minds, realized as अपनी and the मन part of मनचाही. It must not acquire चाही from the separate desire verb."
+    },
+    {
+      "index": 102,
+      "before": {
+        "ref": "22:5",
+        "word": 24,
+        "hindi": "आकार की",
+        "base": "आकार पाई हुई"
+      },
+      "after": {
+        "ref": "22:5",
+        "word": 24,
+        "hindi": "आकार की",
+        "base": "आकार ले चुकी"
+      },
+      "reason": "The formed participle مُخَلَّقَة is expressed in natural Hindi as आकार ले चुकी; the contrasted unformed reading and existing आकार की selection remain preserved."
+    },
+    {
+      "index": 115,
+      "before": {
+        "ref": "22:11",
+        "word": 17,
+        "hindi": "के बल",
+        "base": "पर",
+        "noteContains": [
+          "मुँह के बल"
+        ],
+        "reverse": [
+          {
+            "anchor": "मुँह के बल पलट",
+            "text": "के बल",
+            "word": 17
+          },
+          {
+            "anchor": "मुँह के बल पलट",
+            "text": "मुँह",
+            "word": 18
+          }
+        ]
+      },
+      "after": {
+        "ref": "22:11",
+        "word": 17,
+        "hindi": "वह ईमान से पीछे हट जाता है",
+        "base": "पर",
+        "noteContains": [
+          "मुँह के बल"
+        ],
+        "reverse": [
+          {
+            "anchor": "वह ईमान से पीछे हट जाता है",
+            "text": "पीछे",
+            "word": 16,
+            "expectedWords": [
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "anchor": "वह ईमान से पीछे हट जाता है",
+            "text": "हट जाता है",
+            "word": 16,
+            "expectedWords": [
+              16,
+              17,
+              18
+            ]
+          }
+        ]
+      },
+      "reason": "انقلب على وجهه is an idiom for turning back from faith here. Its natural Hindi phrase belongs to the complete three-word idiom; each Arabic member keeps its literal base, context and note. Both inherited reverse checks remain and require the exact three Arabic members."
+    },
+    {
+      "index": 147,
+      "before": {
+        "ref": "22:37",
+        "word": 17,
+        "hindi": "जो",
+        "reverse": [
+          {
+            "anchor": "जो राह उसने",
+            "text": "जो",
+            "word": 17
+          },
+          {
+            "anchor": "जो राह उसने",
+            "text": "राह",
+            "word": 18
+          }
+        ]
+      },
+      "after": {
+        "ref": "22:37",
+        "word": 17,
+        "hindi": "जो उस",
+        "reverse": [
+          {
+            "anchor": "जो राह उसने",
+            "text": "जो",
+            "word": 17
+          },
+          {
+            "anchor": "जो राह उसने",
+            "text": "राह",
+            "word": 18
+          }
+        ]
+      },
+      "reason": "The relative ما is realized by जो and the anaphoric उस. The attached Hindi case phrase के लिए belongs to على; existing जो/राह reverse checks remain."
+    },
+    {
+      "index": 149,
+      "before": {
+        "ref": "22:40",
+        "word": 28,
+        "hindi": "उसकी ज़रूर मदद करेगा",
+        "reverse": [
+          {
+            "anchor": "अल्लाह उसकी ज़रूर मदद",
+            "text": "उसकी",
+            "word": 28
+          },
+          {
+            "anchor": "जो उसकी मदद करे",
+            "text": "उसकी",
+            "word": 31
+          }
+        ]
+      },
+      "after": {
+        "ref": "22:40",
+        "word": 28,
+        "hindi": "ज़रूर मदद करेगा",
+        "reverse": [
+          {
+            "anchor": "अल्लाह उसकी ज़रूर मदद",
+            "text": "उसकी",
+            "word": 30
+          },
+          {
+            "anchor": "जो उसकी मदद करे",
+            "text": "उसकी",
+            "word": 31
+          }
+        ]
+      },
+      "reason": "ولينصرن is the emphatic helping verb and has no object suffix. The second उसकी refers back to من at word30; the first उसकी is the suffix of ينصره at word31. Both inherited reverse assertions are retained with their correct distinct owners."
+    },
+    {
+      "index": 167,
+      "before": {
+        "ref": "22:65",
+        "word": 17,
+        "hindi": "ताकि",
+        "base": "कि",
+        "noteContains": [
+          "थामे रखता है"
+        ],
+        "reverse": [
+          {
+            "anchor": "ताकि वह उसकी",
+            "text": "ताकि",
+            "word": 17
+          },
+          {
+            "anchor": "पर न गिर पड़े",
+            "text": "न",
+            "word": 18
+          },
+          {
+            "anchor": "ज़मीन पर न गिर पड़े",
+            "text": "पर",
+            "word": 19
+          }
+        ]
+      },
+      "after": {
+        "ref": "22:65",
+        "word": 17,
+        "hindi": "ताकि",
+        "base": "कि",
+        "noteContains": [
+          "थामे रखने"
+        ],
+        "reverse": [
+          {
+            "anchor": "ताकि वह उसकी",
+            "text": "ताकि",
+            "word": 17
+          },
+          {
+            "anchor": "पर न गिर पड़े",
+            "text": "न",
+            "word": 15
+          },
+          {
+            "anchor": "ज़मीन पर न गिर पड़े",
+            "text": "पर",
+            "word": 19
+          }
+        ]
+      },
+      "reason": "أن links the falling clause to يمسك. The Hindi preventive negation न belongs to the restraint predicate at word15, not the positive fall verb at word18. The updated note assertion preserves the restraint explanation; all three reverse assertions remain."
+    }
+  ]
+}

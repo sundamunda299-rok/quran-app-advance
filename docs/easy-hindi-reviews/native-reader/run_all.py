@@ -81,6 +81,20 @@ def input_hashes(repo, work):
         Path('docs/easy-hindi-reviews/native-reader/run_all.py'),
         Path('source-vault/tanzil/quran-uthmani.txt'),
         Path('source-vault/tanzil/quran-data.js'),
+        # Para 17's card-parity checks read these four source/export files.
+        Path('data/easy-hindi/021.json'),
+        Path('data/easy-hindi/022.json'),
+        Path('source-vault/easy-hindi/surah-021.json'),
+        Path('source-vault/easy-hindi/surah-022.json'),
+        # Record every transition file read by the composed fixture loaders.
+        Path('docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-retained-transitions.json'),
+        Path('docs/easy-hindi-reviews/juz-18-fresh-reread-2026-12-09/native-fixture-transitions.json'),
+        Path('docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/native-fixture-transitions.json'),
+        Path('docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-fixture-transitions.json'),
+        Path('docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/inherited-fixture-transitions.json'),
+        Path('docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/inherited-fixture-transitions.json'),
+        Path('docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/native-fixture-transitions.json'),
+        Path('docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/native-fixture-transitions.json'),
     }
     assets = repo / 'app/src/main/assets'
     paths.update(path.relative_to(repo) for path in (assets / 'easy-hindi').glob('*.json'))

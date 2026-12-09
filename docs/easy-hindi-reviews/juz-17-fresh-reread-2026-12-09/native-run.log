@@ -1,0 +1,73 @@
+[INFO] Scanning for projects...
+[WARNING]
+[WARNING] Some problems were encountered while building the effective model for audit:arabic-hit-test:jar:1
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test:monitor:jar should not point at files within the project directory, ${project.basedir}/libs/monitor.jar will be unresolvable by dependent projects @ line 15, column 138
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test.espresso:espresso-idling-resource:jar should not point at files within the project directory, ${project.basedir}/libs/idling.jar will be unresolvable by dependent projects @ line 16, column 164
+[WARNING]
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING]
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING]
+[INFO]
+[INFO] -----------------------< audit:arabic-hit-test >------------------------
+[INFO] Building arabic-hit-test 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/para17-engine/explanation-corrected-harness/src/main/resources
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ arabic-hit-test ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/para17-engine/explanation-corrected-harness/src/test/resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ arabic-hit-test ---
+[INFO] Recompiling the module because of changed source code.
+[WARNING] File encoding has not been set, using platform encoding UTF-8, i.e. build is platform dependent!
+[INFO] Compiling 31 source files with javac [debug target 17] to target/test-classes
+[WARNING] system modules path not set in conjunction with -source 17
+[INFO] /tmp/para17-engine/explanation-corrected-harness/src/test/java/com/aaris/quran/Glass.java: Some input files use or override a deprecated API.
+[INFO] /tmp/para17-engine/explanation-corrected-harness/src/test/java/com/aaris/quran/Glass.java: Recompile with -Xlint:deprecation for details.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ arabic-hit-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aaris.quran.ReaderHitTest
+Fresh Para 17 reverse oracles: 43 cases, 456 exact tap/hold checks at both widths/layouts
+Fresh Para 17 visible cards: 7 independent cases, 28 real Arabic taps
+Independent literal phrase oracles at 360 px checked: 33
+Independent literal phrase oracles at 510 px checked: 33
+Starting para 17 at 360 px: 21:1 through 22:78
+Native Android reader at 360 px checked 190 ayahs, 2,443 exact Arabic body touch targets, 8 opening touch targets, 5,155 Hindi touch targets, and 14 group member meanings
+All 5,155 Hindi targets also passed expanded-clause taps at 360 px
+All 2,451 Arabic targets also passed taps from a different selected word at 360 px
+All 5,155 Para 17 Hindi targets passed fresh taps and long presses in collapsed and expanded layouts at 360 px
+Starting para 17 at 510 px: 21:1 through 22:78
+Native Android reader at 510 px checked 190 ayahs, 2,443 exact Arabic body touch targets, 8 opening touch targets, 5,155 Hindi touch targets, and 14 group member meanings
+All 5,155 Hindi targets also passed expanded-clause taps at 510 px
+All 2,451 Arabic targets also passed taps from a different selected word at 510 px
+All 5,155 Para 17 Hindi targets passed fresh taps and long presses in collapsed and expanded layouts at 510 px
+Independent para 17–20 literals at 360 px: 1527 Arabic selections, 13992 Hindi tap/hold checks in both layouts
+Independently specified Hindi-to-Arabic targets at 360 px: 3212 tap/hold checks in both layouts
+Independent para 17–20 literals at 510 px: 1527 Arabic selections, 13992 Hindi tap/hold checks in both layouts
+Independently specified Hindi-to-Arabic targets at 510 px: 3212 tap/hold checks in both layouts
+All 2,443 Para 17 base/context/note triplets match the Android-loaded edition.
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 80.45 s -- in com.aaris.quran.ReaderHitTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:26 min
+[INFO] Finished at: 2026-12-09T13:32:49+05:30
+[INFO] ------------------------------------------------------------------------

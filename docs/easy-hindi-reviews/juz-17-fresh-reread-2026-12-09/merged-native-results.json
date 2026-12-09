@@ -1,0 +1,261 @@
+{
+  "status": "passed",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "physicalDevice": false,
+  "runtime": "Temurin21.0.13.1+2; Maven3.9.9 offline pinned cache",
+  "execution": "Six sequential fresh JVM batches, at most seven methods each",
+  "expectedMethods": [
+    "juzSeventeenFreshLiteralTargetsAtBothWidths",
+    "juzSeventeenFreshReverseOwnersAtBothWidthsAndLayouts",
+    "juzSeventeenPublishedCardsMatchRuntime",
+    "juzSeventeenReviewedCardsAreVisible",
+    "productionTapsForEveryJuzSeventeenWord",
+    "juzEighteenFreshRereadLiteralTargetsAtBothWidths",
+    "juzEighteenFreshRereadReverseTargetsAtBothWidths",
+    "juzEighteenFreshRereadWordCardsAtBothWidths",
+    "juzEighteenFreshRereadFullParagraphsAtBothWidths",
+    "juzEighteenFreshRereadClausesKeepTheirBoundariesAndNotes",
+    "juzEighteenReviewedLiteralTargetsAtBothWidths",
+    "juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+    "juzEighteenContinuedVerbsOpenTheirExactArabicWord",
+    "juzEighteenReviewedWordMeaningsAtBothWidths",
+    "juzEighteenOpeningWordsKeepTheirOwnIdentities",
+    "juzEighteenReviewedClausesKeepTheirBoundariesAndNotes",
+    "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas",
+    "productionTapsForEveryJuzEighteenWord",
+    "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+    "regressionTapsForJuzSeventeenThroughTwenty"
+  ],
+  "suiteInventoryCount": 266,
+  "fullSuiteBatchCount": 60,
+  "batches": [
+    {
+      "id": "batch-001",
+      "selected": [
+        "juzSeventeenFreshLiteralTargetsAtBothWidths",
+        "juzSeventeenFreshReverseOwnersAtBothWidthsAndLayouts",
+        "juzSeventeenPublishedCardsMatchRuntime",
+        "juzSeventeenReviewedCardsAreVisible",
+        "productionTapsForEveryJuzSeventeenWord"
+      ],
+      "methods": [
+        {
+          "name": "juzSeventeenFreshReverseOwnersAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 9.882
+        },
+        {
+          "name": "juzSeventeenReviewedCardsAreVisible",
+          "outcome": "passed",
+          "seconds": 0.302
+        },
+        {
+          "name": "juzSeventeenFreshLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.892
+        },
+        {
+          "name": "productionTapsForEveryJuzSeventeenWord",
+          "outcome": "passed",
+          "seconds": 32.729
+        },
+        {
+          "name": "juzSeventeenPublishedCardsMatchRuntime",
+          "outcome": "passed",
+          "seconds": 0.056
+        }
+      ],
+      "mavenExit": 0,
+      "exactCoverage": true,
+      "status": "passed",
+      "testSeconds": 44.381,
+      "wallSeconds": 50.941
+    },
+    {
+      "id": "batch-002",
+      "selected": [
+        "juzEighteenFreshRereadLiteralTargetsAtBothWidths",
+        "juzEighteenFreshRereadReverseTargetsAtBothWidths",
+        "juzEighteenFreshRereadWordCardsAtBothWidths",
+        "juzEighteenFreshRereadFullParagraphsAtBothWidths",
+        "juzEighteenFreshRereadClausesKeepTheirBoundariesAndNotes"
+      ],
+      "methods": [
+        {
+          "name": "juzEighteenFreshRereadLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 13.341
+        },
+        {
+          "name": "juzEighteenFreshRereadClausesKeepTheirBoundariesAndNotes",
+          "outcome": "passed",
+          "seconds": 0.472
+        },
+        {
+          "name": "juzEighteenFreshRereadWordCardsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.386
+        },
+        {
+          "name": "juzEighteenFreshRereadReverseTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 6.745
+        },
+        {
+          "name": "juzEighteenFreshRereadFullParagraphsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.477
+        }
+      ],
+      "mavenExit": 0,
+      "exactCoverage": true,
+      "status": "passed",
+      "testSeconds": 24.222,
+      "wallSeconds": 26.841
+    },
+    {
+      "id": "batch-003",
+      "selected": [
+        "juzEighteenReviewedLiteralTargetsAtBothWidths",
+        "juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "juzEighteenContinuedVerbsOpenTheirExactArabicWord",
+        "juzEighteenReviewedWordMeaningsAtBothWidths",
+        "juzEighteenOpeningWordsKeepTheirOwnIdentities",
+        "juzEighteenReviewedClausesKeepTheirBoundariesAndNotes",
+        "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas"
+      ],
+      "methods": [
+        {
+          "name": "juzEighteenReviewedWordMeaningsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 13.347
+        },
+        {
+          "name": "juzEighteenReviewedClausesKeepTheirBoundariesAndNotes",
+          "outcome": "passed",
+          "seconds": 2.064
+        },
+        {
+          "name": "juzEighteenOpeningWordsKeepTheirOwnIdentities",
+          "outcome": "passed",
+          "seconds": 1.01
+        },
+        {
+          "name": "juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 5.353
+        },
+        {
+          "name": "juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas",
+          "outcome": "passed",
+          "seconds": 0.22
+        },
+        {
+          "name": "juzEighteenReviewedLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.579
+        },
+        {
+          "name": "juzEighteenContinuedVerbsOpenTheirExactArabicWord",
+          "outcome": "passed",
+          "seconds": 0.101
+        }
+      ],
+      "mavenExit": 0,
+      "exactCoverage": true,
+      "status": "passed",
+      "testSeconds": 25.219,
+      "wallSeconds": 27.932
+    },
+    {
+      "id": "batch-004",
+      "selected": [
+        "productionTapsForEveryJuzEighteenWord"
+      ],
+      "methods": [
+        {
+          "name": "productionTapsForEveryJuzEighteenWord",
+          "outcome": "passed",
+          "seconds": 31.301
+        }
+      ],
+      "mavenExit": 0,
+      "exactCoverage": true,
+      "status": "passed",
+      "testSeconds": 32.002,
+      "wallSeconds": 34.468
+    },
+    {
+      "id": "batch-005",
+      "selected": [
+        "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds"
+      ],
+      "methods": [
+        {
+          "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+          "outcome": "passed",
+          "seconds": 52.596
+        }
+      ],
+      "mavenExit": 0,
+      "exactCoverage": true,
+      "status": "passed",
+      "testSeconds": 53.396,
+      "wallSeconds": 56.054
+    },
+    {
+      "id": "batch-006",
+      "selected": [
+        "regressionTapsForJuzSeventeenThroughTwenty"
+      ],
+      "methods": [
+        {
+          "name": "regressionTapsForJuzSeventeenThroughTwenty",
+          "outcome": "passed",
+          "seconds": 63.524
+        }
+      ],
+      "mavenExit": 0,
+      "exactCoverage": true,
+      "status": "passed",
+      "testSeconds": 64.192,
+      "wallSeconds": 66.876
+    }
+  ],
+  "widthsPx": [
+    360,
+    510
+  ],
+  "startedUtc": "2026-12-09T08:15:35.750478+00:00",
+  "baseCommand": [
+    "/tmp/juz23-native-deps/apache-maven-3.9.9/bin/mvn",
+    "-o",
+    "-s",
+    "/tmp/juz23-native-deps/settings.xml",
+    "-Dmaven.repo.local=/tmp/juz23-native-deps/m2",
+    "-Daaris.repo=/workspace/scratch/525bf0966460/quran-app-advance",
+    "-DargLine=-Xmx1536m"
+  ],
+  "environment": {
+    "JAVA_HOME": "/tmp/juz23-jdk/jdk-21.0.13.1+2"
+  },
+  "exactCoverage": true,
+  "counts": {
+    "tests": 20,
+    "passed": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "recordedInputCount": 593,
+  "inputsUnchanged": true,
+  "unexecutedBatches": [],
+  "wallSeconds": 263.281,
+  "testSeconds": 243.412,
+  "finishedUtc": "2026-12-09T08:19:59.031211+00:00",
+  "finalJavaSha256": "a567be982b2a9969d3dd4f568f146b462f7de6ad1590a37164db4f951032c570",
+  "transitionSha256": "4411dc35dc208a31131167f8063b921a6b3cc380c4eb7da15726beabc41ef8d0",
+  "acceptedPara18TransitionSha256": "271533fbab2a977416a9183bc00524979c325dc9e6c5fe962a8543efe0afb4a1"
+}
