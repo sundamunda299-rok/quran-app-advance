@@ -1,0 +1,132 @@
+{
+  "baselineCommit": "0f71b7f554913a80c2bad45e7d4c341e3f794fe4",
+  "files": [
+    {
+      "file": "evidence/primary-a.json",
+      "originalWorkingFile": "/tmp/para9-a/reading-ledger.json",
+      "sha256": "b65f3d7ac2898edc1ce933b32966bba509bbe7c7b4060e96f1b342693eff9b8b",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/primary-b.json",
+      "originalWorkingFile": "/tmp/para9-b/review-ledger.json",
+      "sha256": "0d39bfb84a2b13bd936221b8017d7a2e795ef0431cf53cc43a965f3d116d8cc1",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/primary-c.json",
+      "originalWorkingFile": "/tmp/para9-c/reading-ledger.json",
+      "sha256": "aa3bed3a511cc93c078ef6b494b60ab7e23e8054de4dcb55b9f00e0e5791be36",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/primary-root.json",
+      "originalWorkingFile": "/tmp/para9-root/reading-ledger.json",
+      "sha256": "8817a44726015f936ded245cb2a55de571e21a8fba0d8ada39ff140cd114135b",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/peer-a-on-root.json",
+      "originalWorkingFile": "/tmp/para9-a/peer-8-1-40.json",
+      "sha256": "0ff6812b02a9743c47e9bc772d0313d85efb92e695a29c8e590c764b310b5416",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/peer-b-on-c.json",
+      "originalWorkingFile": "/tmp/para9-b/peer-7-168-206.json",
+      "sha256": "8fc2e2277b3d5cb0681af25a1a7920a74b85b39ec2cb3cffdaf24aaddaa9bae7",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/peer-c-on-b.json",
+      "originalWorkingFile": "/tmp/para9-c/peer-7-128-167.json",
+      "sha256": "a0ecc48a0f73c5b83be1949dc91c92cacf62abfc5f61d03c13fa40d807feb354",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/peer-b-addition-validation.json",
+      "originalWorkingFile": "/tmp/para9-b/peer-additions-validation.json",
+      "sha256": "56367225d687f38e320a153c1bfa6cc6ae04f8058214c81dbd8bb466ae60d9aa",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/primary-a-findings.json",
+      "originalWorkingFile": "/tmp/para9-a/changes.json",
+      "sha256": "74dc7621a00e18bf21ebe559a37558f9922199ce5586e7f41ff8ed6c72cc71e5",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/primary-b-findings.json",
+      "originalWorkingFile": "/tmp/para9-b/findings.json",
+      "sha256": "839cdb9aaa57eec76579aa4480f2c1f2a75b314004c06ade04f542128baffa2b",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/primary-c-findings.json",
+      "originalWorkingFile": "/tmp/para9-c/changes.json",
+      "sha256": "084e89d8e350d0403b496dedaa9d3694e01f404b10ffd33ad71a0c0d260d4ba0",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/primary-root-findings.json",
+      "originalWorkingFile": "/tmp/para9-root/change-reasons.json",
+      "sha256": "e6cc07801a41e549016dccdaac715246047c0c715d23de308a0fd4139e5f3a91",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/primary-c-sources.json",
+      "originalWorkingFile": "/tmp/para9-c/sources.json",
+      "sha256": "6d5ba81545299b858673120a73b0f52452bbaf7fa2ec61eae20aae64ef924364",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/root-fixture-source-preflight.json",
+      "originalWorkingFile": "/tmp/para9-a/root-fixture-validation.json",
+      "sha256": "3e394c46fcf30bb4c92a13cd1317a0d78bd51faaebd72864566d5637c2110b6a",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/c-fixture-source-preflight.json",
+      "originalWorkingFile": "/tmp/para9-c/native-fixture-preflight.json",
+      "sha256": "6cc982a3b792a6e1e0ad3c4ae2cd8b989da743779a4ca73a8b3ef37f910911e7",
+      "copyStatus": "EXACT_UNMODIFIED_BYTES"
+    },
+    {
+      "file": "evidence/peer-root-on-a-attestation.json",
+      "sha256": "d88c8b7a904b7406c5488ffe7f9d5af4e901a872c6ad3f5d25a7dbee3452c385",
+      "copyStatus": "NEW_EXPLICITLY_ATTRIBUTED_SESSION_ATTESTATION"
+    }
+  ],
+  "proposalInputs": [
+    {
+      "owner": "a",
+      "workingFile": "/tmp/para9-a/proposed-source-rows.json",
+      "sha256": "1a40836d76a4973bedb8e718752e4aa82cd655b808873be48a76f5f2fef05f43"
+    },
+    {
+      "owner": "b",
+      "workingFile": "/tmp/para9-b/proposed-rows.json",
+      "sha256": "f3ef89f1131738ede71c51f9700d9feb201cc8ada3954b4d03b954054b70ca8e"
+    },
+    {
+      "owner": "b",
+      "workingFile": "/tmp/para9-b/proposed-additions-v2.json",
+      "sha256": "10340f138ece9ada3e6638dde191bb7505cf72e22d21af2a5dfd13375dacea32"
+    },
+    {
+      "owner": "c",
+      "workingFile": "/tmp/para9-c/proposed_rows.json",
+      "sha256": "21646bbdf0cd676ce7d916342a7dcb851ca73df94a2358c07311617c42702e8d"
+    },
+    {
+      "owner": "c",
+      "workingFile": "/tmp/para9-c/peer-addition-7-200.json",
+      "sha256": "f2ed5af68403a3ff574bc19923e66745c9ad4d4b55be998f2cfdb6d0d4a1d39e"
+    },
+    {
+      "owner": "root",
+      "workingFile": "/tmp/para9-root/proposed-rows.json",
+      "sha256": "d930c1ba62a03a0062224b19fb9d03acc634e19c09342974f2142bc531dc1965"
+    }
+  ]
+}

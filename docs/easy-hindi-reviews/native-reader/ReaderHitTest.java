@@ -2562,6 +2562,60 @@ public class ReaderHitTest {
         verifyTraversal(7, 88, 8, 40, 159, 2487, 4, 510);
     }
 
+    @Test public void juzNineFreshReviewedSelectionsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-09-deep-review-2026-12-09", 9, 9, "literal-cases.json");
+    }
+
+    @Test public void juzNineFreshReviewedHindiOwnersAtBothWidths() throws Exception {
+        verifyReviewedReverseTargets("juz-09-deep-review-2026-12-09", 9, 9, "reverse-cases.json");
+    }
+
+    @Test public void juzNineFreshReviewedWordCardsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-09-deep-review-2026-12-09", 9, 9, "base-cases.json");
+    }
+
+    @Test public void juzNinePublishedCardsMatchActualAndroidRuntime() throws Exception {
+        EasyHindiStore store = new EasyHindiStore(contextWithAssets());
+        assertTrue(store.available());
+        Set<String> seen = new HashSet<>();
+        int ayahs = 0;
+        for (int surah : new int[] {7, 8}) {
+            JSONArray rows = new JSONArray(Files.readString(REPO.resolve(
+                    String.format(java.util.Locale.ROOT, "data/easy-hindi/%03d.json", surah))));
+            for (int index = 0; index < rows.length(); index++) {
+                int number = index + 1;
+                if (surah == 7 && (number < 88 || number > 206)
+                        || surah == 8 && (number < 1 || number > 40)) continue;
+                JSONObject row = rows.getJSONObject(index);
+                String ref = surah + ":" + number;
+                assertEquals("Reviewed ayahs retain their canonical identity", ref, row.getString("ref"));
+                assertEquals("Reviewed paragraph reaches the Android reader " + ref,
+                        row.getString("fullAyahEasy"), store.text("Q:" + ref));
+                JSONArray clauses = row.getJSONArray("clauses");
+                for (int c = 0; c < clauses.length(); c++) {
+                    JSONArray tokens = clauses.getJSONObject(c).getJSONArray("arTokens");
+                    for (int t = 0; t < tokens.length(); t++) {
+                        JSONObject expected = tokens.getJSONObject(t);
+                        int position = Integer.parseInt(expected.getString("id").substring(1));
+                        String id = "Q:" + ref + ":W:" + position;
+                        assertTrue("Each reviewed card appears once " + id, seen.add(id));
+                        ReadingAlignment.WordMeaning actual = store.wordMeaning(id, "Q:" + ref, position);
+                        assertNotNull("Every word exposes its own Android-loaded card " + id, actual);
+                        assertEquals("Reviewed base meaning " + id,
+                                expected.getString("baseMeaning"), actual.baseMeaning);
+                        assertEquals("Reviewed contextual meaning " + id,
+                                expected.getString("contextMeaning"), actual.contextMeaning);
+                        assertEquals("Reviewed teaching note " + id,
+                                expected.getString("teacherNote"), actual.teacherNote);
+                    }
+                }
+                ayahs++;
+            }
+        }
+        assertEquals("Every Para 9 ayah is checked", 159, ayahs);
+        assertEquals("Every Para 9 word card is checked", 2487, seen.size());
+    }
+
     @Test public void juzTenSelectsPreciseHindiPhrases() throws Exception {
         verifyLiteralPhrases(List.of(
                 o(8, 41, 4, p("जो भी माल", "भी")), o(8, 41, 5, p("जो भी माल", "माल")),
@@ -9713,7 +9767,7 @@ public class ReaderHitTest {
         // continuation runs have separate exact-source tap and hold tests.
         if (eighthJuzOnly) assertEquals("Linked Hindi words in the eighth juz", 5689, hindiTouches);
         // Para 9 includes the rephrased continuations and separately selectable case markers.
-        if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5505, hindiTouches);
+        if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5514, hindiTouches);
         // The fresh Para 10 wording and segment review has 1,405 Anfal runs
         // and 3,975 Tawbah runs; every lexical run has an explicit local owner.
         if (tenthJuzOnly) assertEquals("Linked Hindi words in the tenth juz", 5380, hindiTouches);

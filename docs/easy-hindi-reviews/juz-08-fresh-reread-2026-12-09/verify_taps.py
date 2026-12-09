@@ -24,7 +24,7 @@ from build_easy_hindi import expanded, runtime_clause
 from easy_hindi_clauses import refine
 from easy_hindi_notes import enrich
 
-BASELINE = '590a42962349cf02859fca1803766ddddeaaa18c'
+BASELINE = '5d376b0c7badfb3937517aa85a1144480b0c1f09'
 DIRECTORY = HERE.relative_to(ROOT)
 REFS = [f'6:{a}' for a in range(111, 166)] + [f'7:{a}' for a in range(1, 88)]
 

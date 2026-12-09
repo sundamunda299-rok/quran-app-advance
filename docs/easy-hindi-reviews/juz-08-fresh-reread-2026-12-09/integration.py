@@ -25,11 +25,12 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '590a42962349cf02859fca1803766ddddeaaa18c'
-BASELINE_TREE = 'dfa200d25633506a1eb2786333e12d5b701848a0'
-BASELINE_FILE_COUNT = 3614
-EDITION = '1.3.90'
-PREVIOUS = 'docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09'
+BASELINE = '5d376b0c7badfb3937517aa85a1144480b0c1f09'
+BASELINE_TREE = '9a2fb64db9579e083fdd152a6e05fb85f8f8240f'
+BASELINE_FILE_COUNT = 3667
+EDITION = '1.3.91'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09'
+PARA_NINE = 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
@@ -44,7 +45,7 @@ CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
 # The integrating reviewer seals this only after reviewing the complete receipt.
-CONTRACT_SHA256 = '9149eeb871e47f03641f371bd00f81a1965be1b07fa7a829996af11de5474d6a'
+CONTRACT_SHA256 = 'e425890bcccee64d50a0a593a5cb9b31e9a286d12b7fd6aa5bac010512845a0c'
 SURAHS = (6, 7)
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in SURAHS}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi')
@@ -53,9 +54,7 @@ SUCCESSORS = SOURCES | GENERATED | {
     BUILDER, NATIVE, NATIVE_RUNNER, PARALLEL_TESTS, VALIDATION_TESTS, LINKED_READER, WORKFLOW, MANIFEST, ASSET_MANIFEST}
 NATIVE_INPUT_ADDITIONS = (
     'data/easy-hindi/006.json',
-    'data/easy-hindi/007.json',
     'source-vault/easy-hindi/surah-006.json',
-    'source-vault/easy-hindi/surah-007.json',
     DIRECTORY + '/native-fixture-transitions.json',
 )
 NATIVE_ADDITIONS = {
@@ -66,7 +65,12 @@ NATIVE_ADDITIONS = {
     'juzEightDisplayedContinuationsSelectOnlyExactEarlierWords',
     'juzEightDisplayedContinuationsKeepMissingSourceFallback',
 }
-ACCEPTED_SCRIPTS = {PREVIOUS + '/' + name for name in ('verify.py', 'test_review.py', 'test_integration.py')}
+ACCEPTED_SCRIPT_ARGUMENTS = {
+    PARA_NINE + '/verify.py': ['--json'],
+    PARA_NINE + '/test_review.py': [],
+    PREVIOUS + '/test_integration.py': [],
+}
+ACCEPTED_SCRIPTS = set(ACCEPTED_SCRIPT_ARGUMENTS)
 STATUS = 'JUZ_08_FRESH_TWO_COMPLETE_ARABIC_HINDI_WORD_READINGS_WITH_PRECISE_SHARED_OWNERS_AND_CONTINUATIONS_COMPLETED'
 TRANSITIONS = DIRECTORY + '/native-fixture-transitions.json'
 READING_BASELINE = '0e6b6c88084d6959e15a15cc624acd9dc6bd3a21'
@@ -221,6 +225,14 @@ def verify_scope(root=ROOT):
             require([v['ref'] for v in before] == [v['ref'] for v in after],
                     'Verse inventory changed: ' + path)
             pairs = [(old['ref'], old, new) for old, new in zip(before, after)]
+            if path in SOURCES:
+                old_lines = original(path).splitlines(keepends=True)
+                new_lines = safe_bytes(root, path).splitlines(keepends=True)
+                require(len(old_lines) == len(new_lines) == len(before) + 2,
+                        'Authored row-per-line format changed: ' + path)
+                require(all(new_lines[index] == old_lines[index]
+                            for index, row in enumerate(before, 1) if not in_scope(row['ref'])),
+                        'Out-of-scope authored ayah bytes changed: ' + path)
         for ref, old, new in pairs:
             if in_scope(ref):
                 reviewed += 1
@@ -265,7 +277,7 @@ def verify_metadata(helper, root=ROOT):
 
 
 def expected_workflow():
-    """Preserve all 25 accepted routes and every argument in their original order."""
+    """Preserve all 28 accepted routes and every argument in their original order."""
     text = original(WORKFLOW).decode()
     anchor = f"      - '{PREVIOUS}/**'\n"
     require(text.count(anchor) == 2, 'Accepted workflow path filters differ')
@@ -286,15 +298,17 @@ def expected_workflow():
         require(text.count(anchor) == 1, 'Accepted offline job differs: ' + name)
         text = text.replace(anchor, preparation + anchor, 1)
     old_gate = f'python3 {PREVIOUS}/integration.py'
-    require(text.count(old_gate) == 25, 'Accepted Para 14 gate routes differ')
+    require(text.count(old_gate) == 28, 'Accepted Para 9 gate routes differ')
     text = text.replace(old_gate, f'python3 {DIRECTORY}/integration.py')
-    # Their exact whole-publication receipts belong to the accepted checkout.
-    # Distinct Para 8 flags cannot consume --accepted-script, --para11-test,
-    # --current-only, --para14-baseline-snapshot or any older wrapper option.
-    for name in ('verify.py', 'test_review.py', 'test_integration.py'):
-        before = f'          python3 {PREVIOUS}/{name}\n'
-        require(text.count(before) == 1, 'Accepted direct Para 14 route differs: ' + name)
-        after = f'          python3 {DIRECTORY}/integration.py --para8-accepted-script {PREVIOUS}/{name}\n'
+    # The accepted Para9 verifier pins 7:1-87 to its pre-review state. Its full
+    # verifier and controls therefore retain their original arguments in 5d;
+    # current Para9 semantics run below under our stricter successor boundary.
+    # Para8-prefixed flags never consume any historical wrapper option.
+    for script, arguments in ACCEPTED_SCRIPT_ARGUMENTS.items():
+        suffix = ''.join(' ' + value for value in arguments)
+        before = f'          python3 {script}{suffix}\n'
+        require(text.count(before) == 1, 'Accepted direct Para 9 route differs: ' + script)
+        after = f'          python3 {DIRECTORY}/integration.py --para8-accepted-script {script}{suffix}\n'
         text = text.replace(before, after, 1)
     anchor = f'          python3 {DIRECTORY}/integration.py --para8-accepted-script {PREVIOUS}/test_integration.py\n'
     text = text.replace(anchor, anchor + ''.join(f'          python3 {DIRECTORY}/{name}\n'
@@ -304,7 +318,7 @@ def expected_workflow():
 
 def verify_workflow(root=ROOT):
     require(safe_bytes(root, WORKFLOW) == expected_workflow(),
-            'Workflow differs beyond exact accepted Para 14 preservation and Para 8 replay routing')
+            'Workflow differs beyond exact accepted Para 9 preservation and Para 8 replay routing')
 
 
 def replace_once(text, before, after, label):
@@ -439,7 +453,7 @@ def verify_native(helper, root=ROOT):
     before, after = original(NATIVE), safe_bytes(root, NATIVE)
     old, _ = helper.native_methods(before)
     new, _ = helper.native_methods(after)
-    require(len(old) == 299 and set(new) == set(old) | NATIVE_ADDITIONS,
+    require(len(old) == 303 and set(new) == set(old) | NATIVE_ADDITIONS,
             'Native test inventory changed outside the six Para 8 additions')
     inline = verify_fixture_successors(root)
     for name, body in old.items():
@@ -465,10 +479,9 @@ def verify_native(helper, root=ROOT):
 
 def expected_parallel_reader_tests():
     before = original(PARALLEL_TESTS)
-    anchor = b"                         'data/easy-hindi/008.json', 'source-vault/easy-hindi/surah-008.json',\n"
-    addition = ("                         'data/easy-hindi/006.json', 'source-vault/easy-hindi/surah-006.json',\n"
-                "                         'data/easy-hindi/007.json', 'source-vault/easy-hindi/surah-007.json',\n").encode()
-    require(before.count(anchor) == 1, 'Accepted parallel source setup differs')
+    anchor = b"                         'data/easy-hindi/007.json', 'source-vault/easy-hindi/surah-007.json',\n"
+    addition = b"                         'data/easy-hindi/006.json', 'source-vault/easy-hindi/surah-006.json',\n"
+    require(before.count(anchor) == 1 and addition not in before, 'Accepted parallel source setup differs')
     before = before.replace(anchor, addition + anchor, 1)
     anchor = b"                         'docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-fixture-transitions.json',\n"
     addition = f"                         '{TRANSITIONS}',\n".encode()
@@ -478,7 +491,7 @@ def expected_parallel_reader_tests():
 
 def verify_parallel_reader_scope(root=ROOT):
     require(safe_bytes(root, PARALLEL_TESTS) == expected_parallel_reader_tests(),
-            'Parallel reader test changed beyond the five required setup inputs')
+            'Parallel reader test changed beyond the three required setup inputs')
 
 
 def verify_reader_scope(root=ROOT):
@@ -521,7 +534,7 @@ def verify_reader_scope(root=ROOT):
         matches = [i for i, item in enumerate(values) if ast.dump(item) == addition]
         require(len(matches) == 1, 'Native runner omitted a required review input: ' + path)
         values.pop(matches[0])
-    require(ast.dump(new_tree) == ast.dump(old_tree), 'Native runner changed beyond the five reviewed inputs')
+    require(ast.dump(new_tree) == ast.dump(old_tree), 'Native runner changed beyond the three reviewed inputs')
     verify_parallel_reader_scope(root)
 
 
@@ -597,6 +610,38 @@ def verify_validation_scope(root=ROOT):
     return {'definedMethods': 90, 'inheritedSuiteInstances': 117}
 
 
+
+def verify_retained_live_semantics(root=ROOT):
+    """Run accepted Para9/11/14 semantic checks on the actual merged data.
+
+    Their complete original preservation gates still replay unchanged in 5d.
+    Current preservation is supplied by verify_files/verify_scope, which pin
+    every Para9/11/14 source/runtime row to that accepted publication.
+    """
+    root = Path(root)
+    nine = module('para8_retained_para9_semantics', root / PARA_NINE / 'verify.py')
+    fixtures = nine.load_fixtures(root / PARA_NINE)
+    layers = nine.load_layers(lambda relative: safe_bytes(root, relative))
+    counts, views = nine.data_checks(root, layers)
+    require((counts['ayahs'], counts['arabicWords'], counts['cardsPassed']) == (159, 2487, 2487),
+            'Retained Para9 complete semantic coverage differs')
+    independent = nine.fixture_checks(views, fixtures)
+    require(not independent['failures'], 'Retained Para9 independent semantic cases failed')
+    old = nine.Baseline(root, nine.BASELINE)
+    negative = nine.fixture_checks(nine.all_views(nine.load_layers(old.read)), fixtures)
+    require({failure['kind'] for failure in negative['failures']} == {'literal', 'reverse', 'note'},
+            'Retained Para9 historical defects no longer fail the independent cases')
+    accepted = module('para8_retained_para9_integration', root / PREVIOUS / 'integration.py')
+    eleven = accepted.verify_live_para11(root)
+    fourteen = accepted.verify_live_para14(root)
+    require(eleven.get('status') == fourteen.get('status') == 'PASS',
+            'Accepted live Para11/14 semantic checks failed')
+    return {'para9': {'status': 'PASS', 'counts': counts, 'independentCases': independent,
+                     'negativeControl': {'failedCases': len(negative['failures']),
+                                         'failuresByKind': dict(Counter(f['kind'] for f in negative['failures']))}},
+            'para11': eleven, 'para14': fourteen}
+
+
 def verify(root=ROOT):
     root = Path(root).resolve()
     receipt = load_contract(root)
@@ -610,10 +655,12 @@ def verify(root=ROOT):
     audit = module('para8_current_semantics', root / DIRECTORY / 'verify_taps.py').verify(root=root, baseline=BASELINE)
     require(audit.get('status') == 'passed' and not audit.get('errors'),
             'Current Para 8 semantic verification failed: ' + json.dumps(audit, ensure_ascii=False))
+    retained = verify_retained_live_semantics(root)
     return {'status': 'PASS', 'baseline': BASELINE, 'preservedAcceptedFiles': count,
             'reviewedSuccessors': len(receipt['successors']), 'sealedReviewFiles': len(receipt['addedFiles']),
             'preservedNativeMethods': old_count, 'currentNativeMethods': new_count,
-            'scope': scope, 'preservedValidationTests': validation, 'semanticAudit': audit}
+            'scope': scope, 'preservedValidationTests': validation, 'semanticAudit': audit,
+            'retainedLiveSemantics': retained}
 
 
 def authenticate_snapshot(snapshot):
@@ -644,7 +691,8 @@ def main():
     args, forwarded = parser.parse_known_args()
     require(not args.para8_verify_current_only or not (forwarded or args.para8_accepted_script),
             'Current-only cannot skip a requested replay')
-    require(not args.para8_accepted_script or not forwarded, 'Accepted script cannot replace a historical replay')
+    require(not args.para8_accepted_script or forwarded == ACCEPTED_SCRIPT_ARGUMENTS[args.para8_accepted_script],
+            'Accepted script cannot replace a historical replay or alter its exact arguments')
     result = verify()
     if not args.para8_verify_current_only:
         snapshot = args.para8_accepted_baseline.resolve()

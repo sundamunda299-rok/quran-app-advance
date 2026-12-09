@@ -30,9 +30,11 @@ class Para8Integration(unittest.TestCase):
         result = review.verify()
         self.assertEqual(result['status'], 'PASS')
         self.assertEqual((result['preservedAcceptedFiles'], result['reviewedSuccessors'],
-                          result['preservedNativeMethods'], result['currentNativeMethods']), (3614, 15, 299, 305))
+                          result['preservedNativeMethods'], result['currentNativeMethods']), (3667, 15, 303, 309))
         self.assertEqual(result['scope'], {'reviewedLayerRows': 426, 'preservedNeighbourLayerRows': 687})
         self.assertEqual(result['semanticAudit']['status'], 'passed')
+        self.assertEqual({key: value['status'] for key, value in result['retainedLiveSemantics'].items()},
+                         {'para9': 'PASS', 'para11': 'PASS', 'para14': 'PASS'})
 
     def test_changed_receipt_is_rejected(self):
         with self.altered_bytes(review.CONTRACT, lambda raw: raw + b' '):
@@ -43,7 +45,8 @@ class Para8Integration(unittest.TestCase):
         receipt = review.load_contract()
         for path in ('source-vault/tanzil/quran-uthmani.txt', 'source-vault/easy-hindi/surah-015.json',
                      'app/src/main/assets/easy-hindi/016.json', review.PREVIOUS + '/integration.py',
-                     review.PREVIOUS + '/fixture-successors.json',
+                     'docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/fixture-successors.json',
+                     review.PARA_NINE + '/verification.json',
                      'docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/integration.py'):
             with self.subTest(path=path), self.altered_bytes(path, lambda raw: raw + b'\n'):
                 with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
@@ -75,10 +78,26 @@ class Para8Integration(unittest.TestCase):
                 data = json.loads(raw)
                 row = data['verses'][ref.split(':')[1]] if isinstance(data, dict) else next(row for row in data if row['ref'] == ref)
                 row['fullAyahEasy'] += ' बदला'
+                if path.startswith('source-vault/'):
+                    lines = raw.splitlines(keepends=True)
+                    number = int(ref.split(':')[1])
+                    lines[number] = json.dumps(row, ensure_ascii=False, separators=(',', ':')).encode() + b',\n'
+                    return b''.join(lines)
                 return json.dumps(data, ensure_ascii=False).encode()
             with self.subTest(path=path), self.altered_bytes(path, mutate):
-                with self.assertRaisesRegex(ValueError, 'Out-of-scope ayah changed'):
+                with self.assertRaisesRegex(ValueError, 'Out-of-scope (ayah|authored ayah bytes) changed'):
                     review.verify_scope()
+
+    def test_neighboring_source_bytes_cannot_change_while_json_value_stays_equal(self):
+        def mutate(raw):
+            lines = raw.splitlines(keepends=True)
+            lines[88] = b' ' + lines[88]
+            changed = b''.join(lines)
+            self.assertEqual(json.loads(raw), json.loads(changed))
+            return changed
+        with self.altered_bytes('source-vault/easy-hindi/surah-007.json', mutate):
+            with self.assertRaisesRegex(ValueError, 'Out-of-scope authored ayah bytes changed'):
+                review.verify_scope()
 
     def test_reviewed_verse_cannot_be_omitted(self):
         def mutate(raw):
@@ -94,7 +113,7 @@ class Para8Integration(unittest.TestCase):
 
     def test_accepted_review_history_cannot_be_removed_or_relabelled(self):
         original = review.safe_bytes
-        for key in ('paraFourteenFreshReview', 'paraElevenFreshReview', 'paraThirteenFreshReview'):
+        for key in ('paraNineFreshReview', 'paraFourteenFreshReview', 'paraElevenFreshReview', 'paraThirteenFreshReview'):
             def read(root, path, mode=None):
                 raw = original(root, path, mode)
                 if path in (review.MANIFEST, review.ASSET_MANIFEST):
@@ -112,7 +131,7 @@ class Para8Integration(unittest.TestCase):
 
     def test_accepted_native_body_cannot_change(self):
         methods, _ = self.helper.native_methods(review.original(review.NATIVE))
-        for name in (next(iter(methods)), 'juzFourteenDisplayedContinuationsShareExactSourcesAcrossAyahs'):
+        for name in (next(iter(methods)), 'juzFourteenDisplayedContinuationsShareExactSourcesAcrossAyahs', 'juzNinePublishedCardsMatchActualAndroidRuntime'):
             body = methods[name]
             replacement = body.replace('{', '{\n        // Unapproved retained assertion change.\n', 1)
             with self.subTest(name=name), self.altered_bytes(review.NATIVE, lambda raw: raw.replace(body.encode(), replacement.encode(), 1)):
@@ -129,6 +148,13 @@ class Para8Integration(unittest.TestCase):
         marker = b'if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6084, hindiTouches);'
         self.assertIn(marker, review.safe_bytes(review.ROOT, review.NATIVE))
         with self.altered_bytes(review.NATIVE, lambda raw: raw.replace(marker, marker.replace(b'6084', b'6085'), 1)):
+            with self.assertRaisesRegex(ValueError, 'Retained native helper changed'):
+                review.verify_native(self.helper)
+
+    def test_incoming_para9_native_hindi_inventory_cannot_revert(self):
+        marker = b'if (ninthJuzOnly) assertEquals("Linked Hindi words in the ninth juz", 5514, hindiTouches);'
+        self.assertIn(marker, review.safe_bytes(review.ROOT, review.NATIVE))
+        with self.altered_bytes(review.NATIVE, lambda raw: raw.replace(marker, marker.replace(b'5514', b'5505'), 1)):
             with self.assertRaisesRegex(ValueError, 'Retained native helper changed'):
                 review.verify_native(self.helper)
 
@@ -180,8 +206,26 @@ class Para8Integration(unittest.TestCase):
         review.verify_parallel_reader_scope()
         old = b'self.assertEqual(code, 0, result)'
         with self.altered_bytes(review.PARALLEL_TESTS, lambda raw: raw.replace(old, b'self.assertEqual(code, 1, result)', 1)):
-            with self.assertRaisesRegex(ValueError, 'Parallel reader test changed beyond the five'):
+            with self.assertRaisesRegex(ValueError, 'Parallel reader test changed beyond the three'):
                 review.verify_parallel_reader_scope()
+
+    def test_retained_live_para9_11_14_semantics_stay_active(self):
+        result = review.verify_retained_live_semantics()
+        self.assertEqual({key: value['status'] for key, value in result.items()},
+                         {'para9': 'PASS', 'para11': 'PASS', 'para14': 'PASS'})
+        self.assertEqual((result['para9']['counts']['ayahs'], result['para9']['counts']['cardsPassed']), (159, 2487))
+        self.assertEqual(set(result['para9']['negativeControl']['failuresByKind']), {'literal', 'reverse', 'note'})
+        self.assertEqual(result['para11']['counts']['cardsPassed'], 2657)
+        self.assertEqual(result['para14']['counts']['cardsPassed'], 2499)
+
+    def test_retained_live_para9_card_corruption_is_rejected(self):
+        def mutate(raw):
+            data = json.loads(raw)
+            data['verses']['88']['clauses'][0]['links'][0][4] = 'गलत अर्थ'
+            return json.dumps(data, ensure_ascii=False).encode()
+        with self.altered_bytes('app/src/main/assets/easy-hindi/007.json', mutate):
+            with self.assertRaises(ValueError):
+                review.verify_retained_live_semantics()
 
     def test_shared_validation_preserves_all_tests_and_assertions(self):
         self.assertEqual(review.verify_validation_scope(), {'definedMethods': 90, 'inheritedSuiteInstances': 117})
@@ -218,13 +262,15 @@ class Para8Integration(unittest.TestCase):
         before = review.original(review.WORKFLOW).decode(); after = review.expected_workflow().decode()
         old = f'python3 {review.PREVIOUS}/integration.py'; new = f'python3 {review.DIRECTORY}/integration.py'
         inherited = [line for line in before.splitlines() if old in line]
-        self.assertEqual(len(inherited), 25)
+        self.assertEqual(len(inherited), 28)
         for line in inherited:
             self.assertIn(line.replace(old, new, 1), after)
-        for name in ('verify.py', 'test_review.py', 'test_integration.py'):
-            self.assertIn(f'{new} --para8-accepted-script {review.PREVIOUS}/{name}', after)
+        for script, arguments in review.ACCEPTED_SCRIPT_ARGUMENTS.items():
+            suffix = ''.join(' ' + value for value in arguments)
+            self.assertIn(f'{new} --para8-accepted-script {script}{suffix}', after)
         self.assertEqual(after.count('name: Prepare accepted main before the Para 8 reread'), 2)
         self.assertEqual(after.count('name: Prepare accepted main before the Para 14 reread'), 2)
+        self.assertEqual(after.count('name: Prepare accepted main before the Para 9 reread'), 2)
         review.verify_workflow()
 
     def test_historical_workflow_argument_cannot_disappear(self):
@@ -262,7 +308,9 @@ class Para8Integration(unittest.TestCase):
         return verify, authenticate, run
 
     def test_every_prior_option_is_forwarded_unchanged_once(self):
-        cases = [['--accepted-script', 'docs/easy-hindi-reviews/juz-10-main13-integration-2026-12-09/test_integration.py'],
+        cases = [['--para9-accepted-script', 'docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verify.py'],
+                 ['--para9-current-only'], ['--para9-baseline', '/tmp/accepted9', '--verify-current-only'],
+                 ['--accepted-script', 'docs/easy-hindi-reviews/juz-10-main13-integration-2026-12-09/test_integration.py'],
                  ['--para11-test', 'test_review.py'], ['--current-only'], ['--verify-current-only'],
                  ['--para14-baseline-snapshot', '/tmp/prior14', '--parent-review-test'],
                  ['--accepted-baseline', '/tmp/prior11', '--parent-test', 'test_integration.py'],
@@ -281,10 +329,19 @@ class Para8Integration(unittest.TestCase):
     def test_direct_accepted_script_runs_exactly_once(self):
         for name in sorted(review.ACCEPTED_SCRIPTS):
             with self.subTest(script=name):
-                verify, authenticate, run = self.run_route(['--para8-accepted-script', name])
+                verify, authenticate, run = self.run_route(['--para8-accepted-script', name, *review.ACCEPTED_SCRIPT_ARGUMENTS[name]])
                 self.assertEqual(run.call_count, 1)
-                self.assertEqual(run.call_args.args[0], [sys.executable, '-B', str(self.snapshot / name)])
+                self.assertEqual(run.call_args.args[0], [sys.executable, '-B', str(self.snapshot / name), *review.ACCEPTED_SCRIPT_ARGUMENTS[name]])
                 self.assertEqual((verify.call_count, authenticate.call_count), (2, 2))
+
+    def test_accepted_para9_verify_must_keep_its_exact_json_argument(self):
+        for arguments in ([], ['--skip-negative-control'], ['--json', '--parent-review-test']):
+            with self.subTest(arguments=arguments), patch.object(sys, 'argv',
+                    ['integration.py', '--para8-accepted-script', review.PARA_NINE + '/verify.py', *arguments]), \
+                    patch.object(review, 'verify') as verify:
+                with self.assertRaisesRegex(ValueError, 'alter its exact arguments'):
+                    review.main()
+                verify.assert_not_called()
 
     def test_replay_failure_still_reauthenticates_both_trees(self):
         verify, authenticate, run = self.run_route(['--parent-review-test'], subprocess.CalledProcessError(1, ['accepted']))
