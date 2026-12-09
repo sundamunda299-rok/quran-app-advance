@@ -136,7 +136,7 @@ REVIEWED_ROWS = {
 }
 MAIN_HINDI_REFS = {'28:21', '29:8', '28:73', '27:88', '29:44', '29:18', '29:33'}
 EVIDENCE_SHA256 = {
-    "README.md": "c8e5099c31711c369053f3ad6b5039c3a2764cf31912a3a022129e96d36dc4e9",
+    "README.md": "71195b740c92d7b9ecb0ba272fa9bd858794a54a78680d37d36d23a0c2faa2cf",
     "changes.json": "e9f897dae56de64bbb0c36914c201b17203370c8d624d8c0fd6c40f921f51972",
     "final-cross-review.json": "f48b5e8920e1509187f627300c3d7086190be64b64ab50e85f8ba49dc19aa2d5",
     "latest-audit.json": "59c78445973795196edc2457770eccb223aaf4a70ba5c21e7769ceceaf201cd2",
@@ -150,10 +150,10 @@ EVIDENCE_SHA256 = {
     "reading-qasas.json": "4fa014b8d432733e91fcaf7835ce35785b80a07cadad3277c4441ab1a90fb41e",
     "reading-root.json": "23b32ad1e5e33935a6ce37c9d781a0aab3f4a3fe3c0280e3b4d34d3a389b0e94",
     "sources.json": "ae483d9a43847ba4293a1fcf9f53280c4dda0d5f2a5a7d555fef2685a3676ae0",
-    "test-input-transitions.json": "85f3fcfa2251822245af9f2c410f6e1d74826add6b06b85dd2c740fd648871d7",
+    "test-input-transitions.json": "db33d40f3ba5e60f961b37b76721a4a74dad424d058d9ad398fdbcd5282aa276",
     "word-card-transitions.json": "d39621d4592026ae79a9bf0125a8a5bab47f094de85efad418d95640f9161670"
 }
-NATIVE_SHA256 = '6a0c93db6df7a244087199efc671a064f1194bd23852b8d41ca5f6ed83e81ded'
+NATIVE_SHA256 = 'e49954b9a1fa89402b19bd0fb000917cd55d12733875049940d6c6274ba886fd'
 PYTHON_TESTS_SHA256 = 'b4e49b53a480fecb2f6a738e8379390a99b886885eab311607456fecd2c226f1'
 
 

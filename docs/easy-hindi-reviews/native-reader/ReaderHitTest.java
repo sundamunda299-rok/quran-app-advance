@@ -3148,7 +3148,8 @@ public class ReaderHitTest {
                 QuranText arabic = reader(ayah, words, (w, owner) -> fail("Unexpected fallback " + w.id), width);
                 HindiSelectionProbe hindiSelection = new HindiSelectionProbe();
                 LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words, clauses,
-                        List.of(), theme, false, hindiSelection,
+                        number == 1 && (surah == 28 || surah == 29) ? store.clauses(1, 1) : List.of(),
+                        theme, false, hindiSelection,
                         w -> fail("Unexpected details " + w.words.get(0).id));
                 assertNotNull(word.id, linked);
                 Layout layout = arabic.getLayout();
@@ -3245,7 +3246,8 @@ public class ReaderHitTest {
                 if ((paraTwentyNine || paraTwenty) && words.size() > 1) {
                     assertNotSame("Reviewed independent reverse starts on a different word", expected, seed);
                 }
-                assertTrue("Open the reading clauses", linked.select(seed, true, false));
+                assertTrue("Open the reading clauses for " + expected.id + " from seed " + seed.id,
+                        linked.select(seed, true, false));
             }
             int fragmentStart = hindiFragmentStart(view, anchor, fragment);
             int start = fragmentStart + tokens.start();
@@ -3297,6 +3299,16 @@ public class ReaderHitTest {
             HindiSelectionProbe hindiSelection) throws Exception {
         TextView view = (TextView) privateField(linked, "translation");
         int offset = 0, count = 0;
+        String firstWordId = words.get(0).id;
+        if (firstWordId.equals("Q:28:1:B:1") || firstWordId.equals("Q:29:1:B:1")) {
+            // These two inherited fixtures now include their real opening so
+            // even the sole body word has a distinct selectable Arabic seed.
+            // The opening/body separator is two newlines in both reader layouts.
+            String openingPrefix = "अल्लाह के नाम से, जो बहुत मेहरबान, बेहद रहम करने वाला है।\n\n";
+            assertTrue("Exact opening precedes inherited body targets for " + firstWordId,
+                    view.getText().toString().startsWith(openingPrefix));
+            offset = openingPrefix.length();
+        }
         Pattern token = Pattern.compile("[\\p{L}\\p{M}\\p{N}]+");
         for (int clauseIndex = 0; clauseIndex < clauses.size(); clauseIndex++) {
             if (clauseIndex > 0) offset += expanded ? 2 : 1;
