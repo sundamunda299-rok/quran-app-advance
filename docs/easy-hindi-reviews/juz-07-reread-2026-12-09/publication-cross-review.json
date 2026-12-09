@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-09",
+  "reviewer": "review_6_last",
+  "method": "Independent read-only inspection; no new test execution or edits by this reviewer.",
+  "baseline": "590a42962349cf02859fca1803766ddddeaaa18c",
+  "files": [
+    "integration.py",
+    "freeze_publication.py",
+    "test_integration.py",
+    "PUBLICATION.md",
+    ".github/workflows/verify-offline-content.yml diff"
+  ],
+  "findings": [],
+  "observations": [
+    "The private outer option names do not consume any immediate or older wrapper option. Forwarded arguments preserve their order.",
+    "Current-only cannot consume a requested replay, and direct accepted-test mode rejects leftover historical requests.",
+    "The workflow retains all 25 accepted wrapper commands and arguments. Only the three direct Para 14 scripts move to authenticated accepted-snapshot execution, and the five current Para 7 commands are added.",
+    "The accepted tree, all 3614 file identities and modes, fourteen-successor inventory, 408 neighboring layer rows and older receipt hashes remain checked.",
+    "Precise native method and helper successors, all 299 accepted test identities, four added methods and runner AST preservation remain checked.",
+    "The exact accepted and current checkouts are authenticated before and after replay, including failed replay.",
+    "The content-manifest SQLite exception retains the prior accepted policy.",
+    "The freeze command validates current semantics and preservation before writing. Only the integration control's receipt hash is normalized.",
+    "The corrected helper mutation control first asserts that the chosen single-method body is present, so it performs a real mutation."
+  ],
+  "conclusion": "No material preservation or replay mistake found. Execution outcomes are recorded separately."
+}

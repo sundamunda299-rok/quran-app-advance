@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "status": "PASS",
+  "baseline": "1f8e215ace453f1726da3cd7a26d82cb77c87a81",
+  "reviewers": [
+    "review_6_last",
+    "root"
+  ],
+  "scope": "Read-only review of preserved Para5 live checks, retained Para8 live semantics, exact preparation and replay routing, snapshot identity, controls and publication-history attribution.",
+  "reviewedHashes": {
+    "integrationNormalizedSha256": "e54bdf0494403460b95f59b20d77330857c5a019f4b241186fdd76c58802c2ca",
+    "testIntegrationSha256": "e9930d663f4785616c61a62f1aee3ce74519ae8ff82745ec6b75de5366970282",
+    "workflowSha256": "ad38fb4ac255295520aebd2bd80ce7b982bf1bcc7d9547e87086dd3aad863e41"
+  },
+  "findings": [
+    "The accepted main Git inventory contains exactly 3,730 files; all 14 successors remain bounded and every other accepted file is preserved.",
+    "All 34 incoming verification/replay argument lists retain exact order and bytes. Both unchanged --para5-prepare-snapshot commands run before outer accepted1f8 preparation.",
+    "The original full Para5 verify_content.py and test_content.py remain live on the current union; only its integration controls replay on authenticated1f8.",
+    "The private --para5-test selector consumes none of the four incoming Para5 option families. All Para8 and older options forward unchanged.",
+    "Existing Para8 current-data checks and all three independent corruption controls remain explicitly bound to PARA_EIGHT, independently of the new immediate predecessor.",
+    "Every replay authenticates the complete current publication and accepted checkout before and after execution, including replay failures.",
+    "The exact incoming native job, all ancestor commands, Android gates and inherited 60-minute verify budget remain present.",
+    "All six archived predecessor files and the separate README archive match published0dd bytes. Earlier 31/42 controls and hosted-run state remain attributed to their original tested versions."
+  ],
+  "limitations": "This is code, routing and evidence review, not another Arabic/Hindi reading or a substitute for actual automated, native or hosted execution. Execution receipts are recorded separately."
+}

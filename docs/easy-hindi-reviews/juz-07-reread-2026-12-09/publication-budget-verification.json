@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "status": "PASS",
+  "baseline": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+  "publicationReceiptSha256UnderTest": "f6590ba867873caea3783b37dca79a4934bc12816657ba6d19c1c22a083e6542",
+  "integrationControlNormalizedSha256": "c4e100e10376b7bea9282f51ec28ef3d04b68ce743f3d974196b2c76b2e47bcd",
+  "scope": "Only the verify job timeout increases from 35 to 60 minutes; every command, assertion, native job and historical matrix remains unchanged.",
+  "evidenceNote": "These executions used the first budget seal. This result is added afterward, followed by one reseal and a final read-only guard. Normalized integration control, workflow, data, native methods and fixtures remain unchanged during that final evidence step.",
+  "preservedEarlierResults": [
+    "publication-verification.json",
+    "publication-main9-verification.json",
+    "ci-budget-successor.json"
+  ],
+  "currentPublication": {
+    "status": "PASS",
+    "preservedAcceptedFiles": 3667,
+    "reviewedSuccessors": 14,
+    "sealedReviewFiles": 88,
+    "preservedNativeMethods": 303,
+    "currentNativeMethods": 307,
+    "exactNativeSuccessors": 8,
+    "scope": {
+      "reviewedAyahsPerLayer": 149,
+      "layers": 3,
+      "preservedOtherRows": 408
+    }
+  },
+  "integrationControls": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_integration.py"
+    ],
+    "returnCode": 0,
+    "tests": 28,
+    "failures": 0,
+    "includesExactBudgetRegressionSubtest": true,
+    "output": "............................\n----------------------------------------------------------------------\nRan 28 tests in 11.511s\n\nOK"
+  },
+  "currentGuard": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py",
+      "--para7-current-only"
+    ],
+    "returnCode": 0,
+    "stdoutSha256": "23b5c2eb6d0d5772987fd942da093f3d0818bf6ba34310cd5d4efbfcc03fbc83"
+  },
+  "acceptedReplay": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py",
+      "--para9-current-only"
+    ],
+    "returnCode": 0,
+    "acceptedCheckout": "/tmp/accepted-para7-main9-baseline",
+    "acceptedCommit": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+    "acceptedWrapper": "juz-09-main-integration-2026-12-09/integration.py",
+    "acceptedGuardStatus": "PASS",
+    "outerReplayStatus": "PASS",
+    "scope": "Actual accepted Para9 current-publication guard including retained live Para11 and Para14 semantics. Inherited argument unchanged; full ancestor replay remains required in hosted CI.",
+    "stdoutSha256": "5d6d9d2da8e50afb94ff97c365975c1f9966b3583175b77776aec3c7b532cc5d"
+  },
+  "independentReview": {
+    "status": "PASS",
+    "reviewer": "review_6_last",
+    "checks": [
+      "Exactly one workflow setting changed, verify.timeout-minutes 35 to 60.",
+      "All five pre-budget archives match the published3890 bytes and recorded SHA256s.",
+      "Both complete cancelled-job logs match their recorded hashes and distinct observations.",
+      "No source, generated data, native code or fixture changes; all previous assertions retained."
+    ]
+  },
+  "expectedHostedGates": "The amended head must run the complete 307-method native suite, all current and historical offline checks, Android packaging and lint. Earlier-head success is not substituted. This receipt claims no hosted execution for the amendment."
+}

@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-09",
+  "baseline": "590a42962349cf02859fca1803766ddddeaaa18c",
+  "tree": "dfa200d25633506a1eb2786333e12d5b701848a0",
+  "status": "PASS",
+  "integrationControlNormalizedSha256": "3baa6ee19173b0a9d4d7e2f40664740e16c404b5653748a888ed99887276b0d1",
+  "publicationReceiptSha256UnderTest": "2c7004ade0526ec79c0202fb51f9d5c13d1af95daf9cc02fab495e46db8124ac",
+  "evidenceNote": "This result records the completed commands against the initial seal. Adding this result file requires one reseal; it changes no source, generated data, native code, fixture, workflow, or normalized integration control. The final guard is then rerun read-only, with output in scratch.",
+  "currentPublication": {
+    "status": "PASS",
+    "preservedAcceptedFiles": 3614,
+    "reviewedSuccessors": 14,
+    "sealedReviewFiles": 63,
+    "preservedNativeMethods": 299,
+    "currentNativeMethods": 303,
+    "exactNativeSuccessors": 8,
+    "scope": {
+      "reviewedAyahsPerLayer": 149,
+      "layers": 3,
+      "preservedOtherRows": 408
+    }
+  },
+  "integrationControls": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_integration.py"
+    ],
+    "returnCode": 0,
+    "tests": 28,
+    "failures": 0,
+    "output": "............................\n----------------------------------------------------------------------\nRan 28 tests in 10.563s\n\nOK"
+  },
+  "currentGuard": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py",
+      "--para7-current-only"
+    ],
+    "returnCode": 0,
+    "stdoutSha256": "9eab12fcf8e47baf398d7d6d34d574863fc9928664937e3216ab4bff30ac71aa"
+  },
+  "acceptedReplay": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py",
+      "--current-only"
+    ],
+    "returnCode": 0,
+    "acceptedCheckout": "/tmp/accepted-para7-baseline",
+    "acceptedCommit": "590a42962349cf02859fca1803766ddddeaaa18c",
+    "acceptedWrapper": "juz-14-fresh-reread-2026-12-09/integration.py",
+    "acceptedGuardStatus": "PASS",
+    "outerReplayStatus": "PASS",
+    "scope": "Actual accepted Para 14 current-publication verification. The inherited --current-only is forwarded unchanged and stops within that accepted wrapper; full ancestor replay remains a hosted workflow gate.",
+    "stdoutSha256": "f44503d601f0a1a3f8de3da6f6332cd3c438fb0e802ce7ae44901cc6ede2df0d"
+  },
+  "acceptedControls": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py"
+    ],
+    "cwd": "/tmp/accepted-para7-baseline",
+    "tests": 59,
+    "returnCode": 0,
+    "receipt": "tests/publication/accepted-para14-integration-tests.json"
+  },
+  "expectedHostedGates": "The complete 303-method native suite, all current and historical offline checks, Android packaging and lint remain required by the unchanged job structure. This record does not claim hosted execution."
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "status": "PASS",
+  "baseline": "42623728faa491c0e9920d131172e8d2de71662b",
+  "tree": "2d217d901c789a0ff831f1dd518fc66f22fbc559",
+  "edition": "1.3.92",
+  "integrationControlNormalizedSha256": "42377122a3e59824842a82808a238cc5ceb40ff15ea39eace382eced42cd2ec0",
+  "publicationReceiptSha256UnderTest": "e4b3b10177645c3947bf3f112aeaa87c3884a84bd95521060ac7e7a52f78fa81",
+  "evidenceNote": "These commands ran against the first main8 composition seal. Adding this actual result requires one final reseal and a read-only current guard. No source/generated/native/fixture/workflow or normalized control changes occur during that evidence step.",
+  "preservedEarlierResults": "All before-main8 archives and earlier local/hosted receipts remain attributed to their actual published heads, including the successful271 CI run; none is relabelled as current union CI.",
+  "currentPublication": {
+    "status": "PASS",
+    "preservedAcceptedFiles": 3707,
+    "reviewedSuccessors": 14,
+    "sealedReviewFiles": 125,
+    "preservedNativeMethods": 309,
+    "currentNativeMethods": 313,
+    "exactNativeSuccessors": 8,
+    "scope": {
+      "reviewedAyahsPerLayer": 149,
+      "layers": 3,
+      "preservedOtherRows": 408
+    }
+  },
+  "livePara8": {
+    "status": "PASS",
+    "totals": {
+      "ayahs": 142,
+      "bodyWords": 2566,
+      "runtimeClauses": 387,
+      "linkedSegments": 3099,
+      "sharedSegments": 82,
+      "localHindiTargets": 5677,
+      "continuedHindiTargets": 9,
+      "neutralHindiTargets": 0,
+      "phraseGroups": 2
+    },
+    "fixtureCounts": {
+      "literal-cases.json": 43,
+      "reverse-cases.json": 65,
+      "base-cases.json": 32,
+      "clause-cases.json": 21,
+      "continuation-cases.json": 9
+    },
+    "localHindiTargetsIncludingOpening": 5689,
+    "preservationAuthority": "Exact accepted426 file/scope guard plus unchanged full verifier replay"
+  },
+  "integrationControls": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_integration.py"
+    ],
+    "returnCode": 0,
+    "tests": 31,
+    "failures": 0,
+    "output": "...............................\n----------------------------------------------------------------------\nRan 31 tests in 15.000s\n\nOK"
+  },
+  "currentGuard": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py",
+      "--para7-current-only"
+    ],
+    "returnCode": 0,
+    "stdoutSha256": "a028e97d5b2d9d2061eeee18d1b1c78035a57957e21cbf8a1a0837e2312dbfd7"
+  },
+  "acceptedReplay": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py",
+      "--para8-verify-current-only"
+    ],
+    "returnCode": 0,
+    "acceptedCheckout": "/tmp/accepted-para7-main8-baseline",
+    "acceptedCommit": "42623728faa491c0e9920d131172e8d2de71662b",
+    "acceptedWrapper": "juz-08-fresh-reread-2026-12-09/integration.py",
+    "acceptedGuardStatus": "PASS",
+    "outerReplayStatus": "PASS",
+    "stdoutSha256": "39bf602fe4bb28384ea73b558b56fe4665a2ed2b7820d30a6e871502e544be7c",
+    "scope": "Actual unchanged accepted Para8 current-publication verification, including its retained live semantics. The inherited argument is forwarded unchanged; full ancestor replay remains required in hosted CI."
+  },
+  "acceptedControls": {
+    "command": [
+      "python3",
+      "-B",
+      "/tmp/accepted-para7-main8-baseline/docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_integration.py"
+    ],
+    "returnCode": 0,
+    "tests": 42,
+    "failures": 0,
+    "output": "..........................................\n----------------------------------------------------------------------\nRan 42 tests in 13.722s\n\nOK",
+    "stdoutSha256": "6db74a007a2ff7beda0f2ad638d94da064d175663bbc2ad5ec20d6523a3ff617"
+  },
+  "independentReview": "publication-main8-cross-review.json",
+  "expectedHostedGates": "The current union needs the full313 native methods, every current/historical offline command, and Android debug/release packaging, bundle and lint. The accepted60-minute verification budget remains exact; this local receipt claims no new hosted execution."
+}

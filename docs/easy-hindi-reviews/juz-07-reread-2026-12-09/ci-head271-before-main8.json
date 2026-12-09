@@ -1,0 +1,944 @@
+{
+  "schemaVersion": 1,
+  "scope": "Historical hosted validation of published Para 7 head before the incoming Para 8 merge. These results do not stand in for CI of the combined Para 7/8 head.",
+  "status": "PASS",
+  "repository": "sundamunda299-rok/quran-app-advance",
+  "pullRequest": 201,
+  "headSha": "271dcb2e8c157ed953d8811fc430a3fa0925b5ad",
+  "baseSha": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+  "testedMergeSha": "706fc5fd359a4a6d33450c81bed1e8b951d47806",
+  "testedTreeSha": "9f591947c443e8202513ac07fb34204d4301b0e9",
+  "runId": 48330242818,
+  "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48330242818",
+  "jobs": [
+    {
+      "id": 148396484268,
+      "name": "verify",
+      "headSha": "271dcb2e8c157ed953d8811fc430a3fa0925b5ad",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48330242818/job/148396484268",
+      "startedUtc": "2026-12-09T14:57:41Z",
+      "finishedUtc": "2026-12-09T15:52:53Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:42Z",
+          "finishedUtc": "2026-12-09T14:57:43Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:43Z",
+          "finishedUtc": "2026-12-09T14:57:51Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:51Z",
+          "finishedUtc": "2026-12-09T14:57:56Z"
+        },
+        {
+          "name": "Bootstrap pinned host search test dependencies",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:56Z",
+          "finishedUtc": "2026-12-09T14:57:56Z"
+        },
+        {
+          "name": "Prepare the accepted Para 27 snapshot",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:56Z",
+          "finishedUtc": "2026-12-09T14:58:04Z"
+        },
+        {
+          "name": "Fetch the accepted Para 29 review base",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:04Z",
+          "finishedUtc": "2026-12-09T14:58:09Z"
+        },
+        {
+          "name": "Prepare the accepted Para 29 snapshot and Para 28 publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:09Z",
+          "finishedUtc": "2026-12-09T14:58:22Z"
+        },
+        {
+          "name": "Prepare the accepted baseline for the second Para 27 review",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:22Z",
+          "finishedUtc": "2026-12-09T14:58:29Z"
+        },
+        {
+          "name": "Prepare the accepted baseline for the fresh Para 27 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:29Z",
+          "finishedUtc": "2026-12-09T14:58:36Z"
+        },
+        {
+          "name": "Prepare accepted main for the fresh Para 25 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:36Z",
+          "finishedUtc": "2026-12-09T14:58:42Z"
+        },
+        {
+          "name": "Prepare the accepted Para 25 reread publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:42Z",
+          "finishedUtc": "2026-12-09T14:58:48Z"
+        },
+        {
+          "name": "Prepare the accepted Para 29 main and Para 24 publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:48Z",
+          "finishedUtc": "2026-12-09T14:58:54Z"
+        },
+        {
+          "name": "Fetch accepted main for the fresh Para 20 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:54Z",
+          "finishedUtc": "2026-12-09T14:58:59Z"
+        },
+        {
+          "name": "Prepare exact Para 20 and Para 24 publication worktrees",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:59Z",
+          "finishedUtc": "2026-12-09T14:59:06Z"
+        },
+        {
+          "name": "Prepare the accepted Para 24 integration and Para 21 baseline",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:06Z",
+          "finishedUtc": "2026-12-09T14:59:12Z"
+        },
+        {
+          "name": "Prepare the accepted Para 27 publication for Para 26 integration",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:12Z",
+          "finishedUtc": "2026-12-09T14:59:25Z"
+        },
+        {
+          "name": "Prepare accepted main before Para 26",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:25Z",
+          "finishedUtc": "2026-12-09T14:59:34Z"
+        },
+        {
+          "name": "Prepare reviewed Para 26 before main integration",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:34Z",
+          "finishedUtc": "2026-12-09T14:59:46Z"
+        },
+        {
+          "name": "Prepare accepted Para 26 integration publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:46Z",
+          "finishedUtc": "2026-12-09T14:59:51Z"
+        },
+        {
+          "name": "Prepare exact accepted Para22 and published Para24 inputs",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:51Z",
+          "finishedUtc": "2026-12-09T15:00:10Z"
+        },
+        {
+          "name": "Prepare accepted Para24 and Para22 union publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:10Z",
+          "finishedUtc": "2026-12-09T15:00:15Z"
+        },
+        {
+          "name": "Prepare accepted Para 23 main publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:15Z",
+          "finishedUtc": "2026-12-09T15:00:20Z"
+        },
+        {
+          "name": "Prepare accepted Para 19 main publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:20Z",
+          "finishedUtc": "2026-12-09T15:00:24Z"
+        },
+        {
+          "name": "Prepare accepted main before Para 17",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:24Z",
+          "finishedUtc": "2026-12-09T15:00:28Z"
+        },
+        {
+          "name": "Prepare accepted main before fresh Para 16",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:28Z",
+          "finishedUtc": "2026-12-09T15:00:32Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 15 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:32Z",
+          "finishedUtc": "2026-12-09T15:00:36Z"
+        },
+        {
+          "name": "Prepare accepted main before the fresh Para 12 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:36Z",
+          "finishedUtc": "2026-12-09T15:00:40Z"
+        },
+        {
+          "name": "Prepare accepted main before the fresh Para 13 review",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:40Z",
+          "finishedUtc": "2026-12-09T15:00:44Z"
+        },
+        {
+          "name": "Prepare exact Para 10 and Para 12 accepted publications",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:44Z",
+          "finishedUtc": "2026-12-09T15:00:53Z"
+        },
+        {
+          "name": "Prepare exact Para 10 main12 and Para 13 accepted publications",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:53Z",
+          "finishedUtc": "2026-12-09T15:00:59Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 11 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:59Z",
+          "finishedUtc": "2026-12-09T15:01:03Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 14 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:01:03Z",
+          "finishedUtc": "2026-12-09T15:01:06Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 9 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:01:06Z",
+          "finishedUtc": "2026-12-09T15:01:09Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 7 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:01:09Z",
+          "finishedUtc": "2026-12-09T15:01:12Z"
+        },
+        {
+          "name": "Rebuild and verify all evidence with networking disabled",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:01:12Z",
+          "finishedUtc": "2026-12-09T15:48:37Z"
+        },
+        {
+          "name": "Verify Android debug and release packaging and lint",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:48:37Z",
+          "finishedUtc": "2026-12-09T15:52:46Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:52:46Z",
+          "finishedUtc": "2026-12-09T15:52:47Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:52:47Z",
+          "finishedUtc": "2026-12-09T15:52:47Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:52:47Z",
+          "finishedUtc": "2026-12-09T15:52:47Z"
+        }
+      ]
+    },
+    {
+      "id": 148396484833,
+      "name": "Historical offline (para26)",
+      "headSha": "271dcb2e8c157ed953d8811fc430a3fa0925b5ad",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48330242818/job/148396484833",
+      "startedUtc": "2026-12-09T14:57:41Z",
+      "finishedUtc": "2026-12-09T15:11:44Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:42Z",
+          "finishedUtc": "2026-12-09T14:57:43Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:43Z",
+          "finishedUtc": "2026-12-09T14:57:51Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:51Z",
+          "finishedUtc": "2026-12-09T14:57:55Z"
+        },
+        {
+          "name": "Bootstrap pinned host search test dependencies",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:55Z",
+          "finishedUtc": "2026-12-09T14:57:56Z"
+        },
+        {
+          "name": "Prepare the accepted Para 27 snapshot",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:56Z",
+          "finishedUtc": "2026-12-09T14:58:04Z"
+        },
+        {
+          "name": "Fetch the accepted Para 29 review base",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:04Z",
+          "finishedUtc": "2026-12-09T14:58:10Z"
+        },
+        {
+          "name": "Prepare the accepted Para 29 snapshot and Para 28 publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:10Z",
+          "finishedUtc": "2026-12-09T14:58:21Z"
+        },
+        {
+          "name": "Prepare the accepted baseline for the second Para 27 review",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:21Z",
+          "finishedUtc": "2026-12-09T14:58:29Z"
+        },
+        {
+          "name": "Prepare the accepted baseline for the fresh Para 27 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:29Z",
+          "finishedUtc": "2026-12-09T14:58:36Z"
+        },
+        {
+          "name": "Prepare accepted main for the fresh Para 25 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:36Z",
+          "finishedUtc": "2026-12-09T14:58:42Z"
+        },
+        {
+          "name": "Prepare the accepted Para 25 reread publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:42Z",
+          "finishedUtc": "2026-12-09T14:58:47Z"
+        },
+        {
+          "name": "Prepare the accepted Para 29 main and Para 24 publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:47Z",
+          "finishedUtc": "2026-12-09T14:58:53Z"
+        },
+        {
+          "name": "Fetch accepted main for the fresh Para 20 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:53Z",
+          "finishedUtc": "2026-12-09T14:58:57Z"
+        },
+        {
+          "name": "Prepare exact Para 20 and Para 24 publication worktrees",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:57Z",
+          "finishedUtc": "2026-12-09T14:59:03Z"
+        },
+        {
+          "name": "Prepare the accepted Para 24 integration and Para 21 baseline",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:03Z",
+          "finishedUtc": "2026-12-09T14:59:08Z"
+        },
+        {
+          "name": "Prepare the accepted Para 27 publication for Para 26 integration",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:08Z",
+          "finishedUtc": "2026-12-09T14:59:19Z"
+        },
+        {
+          "name": "Prepare accepted main before Para 26",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:19Z",
+          "finishedUtc": "2026-12-09T14:59:27Z"
+        },
+        {
+          "name": "Prepare reviewed Para 26 before main integration",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:27Z",
+          "finishedUtc": "2026-12-09T14:59:39Z"
+        },
+        {
+          "name": "Prepare accepted Para 26 integration publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:39Z",
+          "finishedUtc": "2026-12-09T14:59:45Z"
+        },
+        {
+          "name": "Prepare exact accepted Para22 and published Para24 inputs",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:45Z",
+          "finishedUtc": "2026-12-09T14:59:59Z"
+        },
+        {
+          "name": "Prepare accepted Para24 and Para22 union publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:59Z",
+          "finishedUtc": "2026-12-09T15:00:04Z"
+        },
+        {
+          "name": "Prepare accepted Para 23 main publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:04Z",
+          "finishedUtc": "2026-12-09T15:00:09Z"
+        },
+        {
+          "name": "Prepare accepted Para 19 main publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:09Z",
+          "finishedUtc": "2026-12-09T15:00:13Z"
+        },
+        {
+          "name": "Prepare accepted main before Para 17",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:13Z",
+          "finishedUtc": "2026-12-09T15:00:16Z"
+        },
+        {
+          "name": "Prepare accepted main before fresh Para 16",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:16Z",
+          "finishedUtc": "2026-12-09T15:00:20Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 15 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:20Z",
+          "finishedUtc": "2026-12-09T15:00:24Z"
+        },
+        {
+          "name": "Prepare accepted main before the fresh Para 12 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:24Z",
+          "finishedUtc": "2026-12-09T15:00:27Z"
+        },
+        {
+          "name": "Prepare accepted main before the fresh Para 13 review",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:27Z",
+          "finishedUtc": "2026-12-09T15:00:30Z"
+        },
+        {
+          "name": "Prepare exact Para 10 and Para 12 accepted publications",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:30Z",
+          "finishedUtc": "2026-12-09T15:00:35Z"
+        },
+        {
+          "name": "Prepare exact Para 10 main12 and Para 13 accepted publications",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:35Z",
+          "finishedUtc": "2026-12-09T15:00:40Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 11 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:40Z",
+          "finishedUtc": "2026-12-09T15:00:43Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 14 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:43Z",
+          "finishedUtc": "2026-12-09T15:00:46Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 9 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:46Z",
+          "finishedUtc": "2026-12-09T15:00:49Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 7 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:49Z",
+          "finishedUtc": "2026-12-09T15:00:51Z"
+        },
+        {
+          "name": "Replay the exact historical offline workflow",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:51Z",
+          "finishedUtc": "2026-12-09T15:11:37Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:11:37Z",
+          "finishedUtc": "2026-12-09T15:11:37Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:11:37Z",
+          "finishedUtc": "2026-12-09T15:11:37Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:11:37Z",
+          "finishedUtc": "2026-12-09T15:11:37Z"
+        }
+      ]
+    },
+    {
+      "id": 148396484999,
+      "name": "reader-taps",
+      "headSha": "271dcb2e8c157ed953d8811fc430a3fa0925b5ad",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48330242818/job/148396484999",
+      "startedUtc": "2026-12-09T14:57:42Z",
+      "finishedUtc": "2026-12-09T15:28:49Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:42Z",
+          "finishedUtc": "2026-12-09T14:57:44Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:44Z",
+          "finishedUtc": "2026-12-09T14:57:50Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:50Z",
+          "finishedUtc": "2026-12-09T14:57:51Z"
+        },
+        {
+          "name": "Run the API 35 reader test suite",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:51Z",
+          "finishedUtc": "2026-12-09T15:28:43Z"
+        },
+        {
+          "name": "Show the failed native reader batch",
+          "conclusion": "skipped",
+          "startedUtc": "2026-12-09T15:28:43Z",
+          "finishedUtc": "2026-12-09T15:28:43Z"
+        },
+        {
+          "name": "Preserve native reader verification",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:28:43Z",
+          "finishedUtc": "2026-12-09T15:28:45Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:28:45Z",
+          "finishedUtc": "2026-12-09T15:28:45Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:28:45Z",
+          "finishedUtc": "2026-12-09T15:28:45Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:28:45Z",
+          "finishedUtc": "2026-12-09T15:28:45Z"
+        }
+      ]
+    },
+    {
+      "id": 148396485097,
+      "name": "Historical offline (main)",
+      "headSha": "271dcb2e8c157ed953d8811fc430a3fa0925b5ad",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48330242818/job/148396485097",
+      "startedUtc": "2026-12-09T14:57:42Z",
+      "finishedUtc": "2026-12-09T15:22:55Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:43Z",
+          "finishedUtc": "2026-12-09T14:57:44Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:44Z",
+          "finishedUtc": "2026-12-09T14:57:55Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:57:55Z",
+          "finishedUtc": "2026-12-09T14:58:03Z"
+        },
+        {
+          "name": "Bootstrap pinned host search test dependencies",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:03Z",
+          "finishedUtc": "2026-12-09T14:58:03Z"
+        },
+        {
+          "name": "Prepare the accepted Para 27 snapshot",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:03Z",
+          "finishedUtc": "2026-12-09T14:58:10Z"
+        },
+        {
+          "name": "Fetch the accepted Para 29 review base",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:10Z",
+          "finishedUtc": "2026-12-09T14:58:15Z"
+        },
+        {
+          "name": "Prepare the accepted Para 29 snapshot and Para 28 publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:15Z",
+          "finishedUtc": "2026-12-09T14:58:23Z"
+        },
+        {
+          "name": "Prepare the accepted baseline for the second Para 27 review",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:23Z",
+          "finishedUtc": "2026-12-09T14:58:30Z"
+        },
+        {
+          "name": "Prepare the accepted baseline for the fresh Para 27 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:30Z",
+          "finishedUtc": "2026-12-09T14:58:37Z"
+        },
+        {
+          "name": "Prepare accepted main for the fresh Para 25 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:37Z",
+          "finishedUtc": "2026-12-09T14:58:43Z"
+        },
+        {
+          "name": "Prepare the accepted Para 25 reread publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:43Z",
+          "finishedUtc": "2026-12-09T14:58:49Z"
+        },
+        {
+          "name": "Prepare the accepted Para 29 main and Para 24 publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:49Z",
+          "finishedUtc": "2026-12-09T14:58:55Z"
+        },
+        {
+          "name": "Fetch accepted main for the fresh Para 20 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:55Z",
+          "finishedUtc": "2026-12-09T14:58:59Z"
+        },
+        {
+          "name": "Prepare exact Para 20 and Para 24 publication worktrees",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:58:59Z",
+          "finishedUtc": "2026-12-09T14:59:06Z"
+        },
+        {
+          "name": "Prepare the accepted Para 24 integration and Para 21 baseline",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:06Z",
+          "finishedUtc": "2026-12-09T14:59:11Z"
+        },
+        {
+          "name": "Prepare the accepted Para 27 publication for Para 26 integration",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:11Z",
+          "finishedUtc": "2026-12-09T14:59:22Z"
+        },
+        {
+          "name": "Prepare accepted main before Para 26",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:22Z",
+          "finishedUtc": "2026-12-09T14:59:31Z"
+        },
+        {
+          "name": "Prepare reviewed Para 26 before main integration",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:31Z",
+          "finishedUtc": "2026-12-09T14:59:44Z"
+        },
+        {
+          "name": "Prepare accepted Para 26 integration publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:44Z",
+          "finishedUtc": "2026-12-09T14:59:49Z"
+        },
+        {
+          "name": "Prepare exact accepted Para22 and published Para24 inputs",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T14:59:49Z",
+          "finishedUtc": "2026-12-09T15:00:03Z"
+        },
+        {
+          "name": "Prepare accepted Para24 and Para22 union publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:03Z",
+          "finishedUtc": "2026-12-09T15:00:08Z"
+        },
+        {
+          "name": "Prepare accepted Para 23 main publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:08Z",
+          "finishedUtc": "2026-12-09T15:00:13Z"
+        },
+        {
+          "name": "Prepare accepted Para 19 main publication",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:13Z",
+          "finishedUtc": "2026-12-09T15:00:18Z"
+        },
+        {
+          "name": "Prepare accepted main before Para 17",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:18Z",
+          "finishedUtc": "2026-12-09T15:00:22Z"
+        },
+        {
+          "name": "Prepare accepted main before fresh Para 16",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:22Z",
+          "finishedUtc": "2026-12-09T15:00:26Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 15 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:26Z",
+          "finishedUtc": "2026-12-09T15:00:30Z"
+        },
+        {
+          "name": "Prepare accepted main before the fresh Para 12 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:30Z",
+          "finishedUtc": "2026-12-09T15:00:34Z"
+        },
+        {
+          "name": "Prepare accepted main before the fresh Para 13 review",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:34Z",
+          "finishedUtc": "2026-12-09T15:00:37Z"
+        },
+        {
+          "name": "Prepare exact Para 10 and Para 12 accepted publications",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:37Z",
+          "finishedUtc": "2026-12-09T15:00:43Z"
+        },
+        {
+          "name": "Prepare exact Para 10 main12 and Para 13 accepted publications",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:43Z",
+          "finishedUtc": "2026-12-09T15:00:49Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 11 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:49Z",
+          "finishedUtc": "2026-12-09T15:00:53Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 14 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:53Z",
+          "finishedUtc": "2026-12-09T15:00:56Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 9 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:56Z",
+          "finishedUtc": "2026-12-09T15:00:58Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 7 reread",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:00:58Z",
+          "finishedUtc": "2026-12-09T15:01:01Z"
+        },
+        {
+          "name": "Replay the exact historical offline workflow",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:01:01Z",
+          "finishedUtc": "2026-12-09T15:22:44Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:22:44Z",
+          "finishedUtc": "2026-12-09T15:22:44Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:22:44Z",
+          "finishedUtc": "2026-12-09T15:22:45Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedUtc": "2026-12-09T15:22:45Z",
+          "finishedUtc": "2026-12-09T15:22:45Z"
+        }
+      ]
+    }
+  ],
+  "verifyLog": {
+    "sha256": "7b7d8ee6f98ec7b0f85ca1f3842f85ad10e91fc34b6213995db3d3f46eaab572",
+    "bytes": 2337528,
+    "errorLines": [],
+    "gradleBuildSuccesses": 4
+  },
+  "verifyBudgetMinutes": 60,
+  "verifyWallSeconds": 3312,
+  "nativeArtifact": {
+    "pr": 201,
+    "headSha": "271dcb2e8c157ed953d8811fc430a3fa0925b5ad",
+    "baseSha": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+    "testedMergeSha": "706fc5fd359a4a6d33450c81bed1e8b951d47806",
+    "runId": 48330242818,
+    "jobId": 148396484999,
+    "jobUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48330242818/job/148396484999",
+    "status": "passed",
+    "counts": {
+      "tests": 307,
+      "passed": 307,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "batchCount": 67,
+    "completeBatchPlan": true,
+    "unexecutedBatches": [],
+    "exactCoverage": true,
+    "inputsUnchanged": true,
+    "problems": [],
+    "wallSeconds": 1840.844,
+    "startedUtc": "2026-12-09T14:58:02.655051+00:00",
+    "finishedUtc": "2026-12-09T15:28:43.499066+00:00",
+    "artifactId": 16302286458,
+    "artifactUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48330242818/artifacts/16302286458",
+    "artifactSha256": "a8a186f9deda69a9b08fc1665457abbc5f69aa435733c09bbe99860473fd30b6",
+    "resultsSha256": "02438cf24edde51e8ef8d278483a23c99328d355aeed9c1cbc15dde3aadd82f3",
+    "inputsSha256": "afd66a40e63f7cdd79fcbc6dcfbb5f55827b4941d4d4ab75ab4080d03f1b4734",
+    "jobLogSha256": "503a6959e0e3fba23b6946c5ea6fc9aa929ec1a83568cc24f962bfd8b065b52b",
+    "recordedInputCount": 499,
+    "allInputsEqualToEarlierRun48322160947": true,
+    "independentlyVerifiedEachExpectedMethodRanExactlyOnce": true,
+    "independentlyVerifiedEveryBatchMavenExitZero": true,
+    "independentlyVerifiedInputBeforeAfterEqual": true,
+    "para7RelatedMethods": [
+      {
+        "batch": "batch-008",
+        "name": "juzSevenFreshRereadLiteralTargetsAtBothWidths",
+        "outcome": "passed",
+        "seconds": 3.694
+      },
+      {
+        "batch": "batch-008",
+        "name": "juzSevenFreshRereadClausesKeepCompleteSentences",
+        "outcome": "passed",
+        "seconds": 0.455
+      },
+      {
+        "batch": "batch-009",
+        "name": "juzSevenFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+        "outcome": "passed",
+        "seconds": 6.065
+      },
+      {
+        "batch": "batch-009",
+        "name": "juzSevenSelectsPreciseHindiPhrases",
+        "outcome": "passed",
+        "seconds": 0.519
+      },
+      {
+        "batch": "batch-009",
+        "name": "juzSevenFreshRereadWordCardsAtBothWidths",
+        "outcome": "passed",
+        "seconds": 1.851
+      },
+      {
+        "batch": "batch-009",
+        "name": "juzSevenSeparatesWordEndingsAndClauseConnectors",
+        "outcome": "passed",
+        "seconds": 0.611
+      },
+      {
+        "batch": "batch-010",
+        "name": "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+        "outcome": "passed",
+        "seconds": 11.292
+      },
+      {
+        "batch": "batch-010",
+        "name": "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "outcome": "passed",
+        "seconds": 1.628
+      },
+      {
+        "batch": "batch-010",
+        "name": "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+        "outcome": "passed",
+        "seconds": 1.773
+      },
+      {
+        "batch": "batch-051",
+        "name": "productionTapsForEveryJuzSevenWord",
+        "outcome": "passed",
+        "seconds": 66.542
+      }
+    ],
+    "para7Traversal": {
+      "batch": "batch-051",
+      "ayahs": 149,
+      "arabicBodyTargets": 2774,
+      "arabicOpeningTargets": 4,
+      "hindiTargets": 6054,
+      "widthsPx": [
+        360,
+        510
+      ],
+      "arabicInitialStates": [
+        "fresh",
+        "different_word_previously_selected"
+      ],
+      "hindiGestures": [
+        "tap",
+        "long_press"
+      ],
+      "hindiLayouts": [
+        "collapsed",
+        "expanded"
+      ]
+    },
+    "para7TraversalEvidenceFile": "/workspace/scratch/a037e755d6a1/tooling/pr201-native-final-run48330242818/batch-051/maven.log",
+    "environment": {
+      "runtime": "Robolectric4.16.1",
+      "androidApi": 35,
+      "graphicsMode": "NATIVE",
+      "java": "Temurin17.0.21+2"
+    }
+  }
+}

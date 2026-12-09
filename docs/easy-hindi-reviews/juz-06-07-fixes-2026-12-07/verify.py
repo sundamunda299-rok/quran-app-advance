@@ -456,6 +456,10 @@ def restore_para4_before_combined_para5_para6(data, path, para4_changes, para6_f
 
 def before_para5_context_followup(repo, path):
     data = (repo / path).read_bytes()
+    # Authenticate and reverse only the fresh Para 7 corrections first.
+    import runpy
+    helper = repo / "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/preserve_previous.py"
+    data = runpy.run_path(str(helper))["restore_previous_bytes"](repo, path, data)
     if path not in {"source-vault/easy-hindi/surah-004.json", "data/easy-hindi/004.json",
                     "app/src/main/assets/easy-hindi/004.json"}:
         return data

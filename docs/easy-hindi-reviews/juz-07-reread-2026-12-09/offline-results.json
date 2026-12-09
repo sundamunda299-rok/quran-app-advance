@@ -1,0 +1,38 @@
+{
+  "status": "TARGETED_CHECKS_PASSED_FULL_JAVA_GATE_REQUIRED_IN_HOSTED_CI",
+  "commands": [
+    {
+      "command": "python3 tools/build_content.py",
+      "exitCode": 0,
+      "log": "tests/local/para7-build-final.log"
+    },
+    {
+      "command": "python3 tools/build_easy_hindi.py",
+      "exitCode": 0,
+      "log": "tests/local/para7-hindi-build.log"
+    },
+    {
+      "command": "python3 tools/validate_easy_hindi.py",
+      "exitCode": 0,
+      "log": "tests/local/para7-validation.log"
+    },
+    {
+      "command": "python3 tools/test_easy_hindi_validation.py",
+      "exitCode": 0,
+      "tests": 117,
+      "log": "tests/local/para7-validation-controls.log"
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_review.py",
+      "exitCode": 0,
+      "tests": 12,
+      "log": "tests/local/para7-review-controls.log"
+    },
+    {
+      "command": "python3 tools/check.py",
+      "exitCode": 1,
+      "result": "Data hashes, source text identities and preliminary checks passed; local JRE lacks javac/ct.sym for --release17. Complete check is retained in hosted CI with full JDK17.",
+      "log": "tests/local/para7-check.log"
+    }
+  ]
+}

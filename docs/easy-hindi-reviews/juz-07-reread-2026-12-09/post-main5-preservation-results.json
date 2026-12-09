@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "acceptedMainCommit": "1f8e215ace453f1726da3cd7a26d82cb77c87a81",
+  "publishedPara7Commit": "0ddc6a11023129f40f0f483bb94d34dea3326910",
+  "unchangedMain8CompositionReceiptSha256": "6a204b8a752900922d0709f4279942083b37c215c63258f01f57c3e62ed240fb",
+  "unchangedSemanticControls": 12,
+  "unchangedPreservationControls": 14,
+  "retainedHistoricalEvidenceFiles": 214,
+  "commands": [
+    {
+      "command": "python docs/easy-hindi-reviews/juz-07-reread-2026-12-09/verify.py --output docs/easy-hindi-reviews/juz-07-reread-2026-12-09/post-main5-verification.json",
+      "exitCode": 0,
+      "log": "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/tests/main5-preservation/para7-semantic.log"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_review.py",
+      "exitCode": 0,
+      "log": "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/tests/main5-preservation/para7-review-controls.log"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-07-reread-2026-12-09/verify_preservation.py",
+      "exitCode": 0,
+      "log": "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/tests/main5-preservation/preservation-verify.log"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_preservation.py",
+      "exitCode": 0,
+      "log": "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/tests/main5-preservation/preservation-controls.log"
+    }
+  ]
+}

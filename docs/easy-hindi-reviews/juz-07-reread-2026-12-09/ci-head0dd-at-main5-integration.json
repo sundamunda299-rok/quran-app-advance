@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "scope": "Observed status of published Para7/8 head before composing the newer accepted Para5 main. This is not a completed CI pass or evidence for the later combined head.",
+  "observedUtc": "2026-12-09 16:22:18 UTC",
+  "headSha": "0ddc6a11023129f40f0f483bb94d34dea3326910",
+  "treeSha": "7a6e9f9a67504e66c285c80da79aefcc86af9864",
+  "runId": 48344811012,
+  "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48344811012",
+  "newAcceptedMain": "1f8e215ace453f1726da3cd7a26d82cb77c87a81",
+  "jobs": [
+    {
+      "id": 148449012081,
+      "name": "verify",
+      "status": "in_progress",
+      "conclusion": null,
+      "active": "Rebuild and verify all evidence with networking disabled"
+    },
+    {
+      "id": 148449012643,
+      "name": "Historical offline (main)",
+      "status": "in_progress",
+      "conclusion": null,
+      "active": "Replay the exact historical offline workflow"
+    },
+    {
+      "id": 148449012724,
+      "name": "Historical offline (para26)",
+      "status": "in_progress",
+      "conclusion": null,
+      "active": "Replay the exact historical offline workflow"
+    },
+    {
+      "id": 148449012814,
+      "name": "reader-taps",
+      "status": "in_progress",
+      "conclusion": null,
+      "active": "Run the API 35 reader test suite"
+    }
+  ]
+}

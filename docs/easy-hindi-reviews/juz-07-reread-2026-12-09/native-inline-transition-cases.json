@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "transitions": [
+    {
+      "method": "juzSevenSeparatesWordEndingsAndClauseConnectors",
+      "before": {
+        "ref": "6:72",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "जिसके पास",
+            "text": "के पास"
+          }
+        ]
+      },
+      "after": {
+        "ref": "6:72",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "जिसके पास",
+            "text": "जिसके पास"
+          }
+        ]
+      },
+      "reason": "The pronoun in إِلَيْهِ is realized in the same Hindi जिस as ٱلَّذِي; forward selection now includes that shared pronoun while reverse जिस keeps primary word6 and के keeps primary word7."
+    },
+    {
+      "method": "juzSevenSelectsPreciseHindiPhrases",
+      "before": {
+        "ref": "6:32",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "की ज़िंदगी",
+            "text": "की ज़िंदगी"
+          }
+        ]
+      },
+      "after": {
+        "ref": "6:32",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "दुनिया की ज़िंदगी",
+            "text": "ज़िंदगी"
+          }
+        ]
+      },
+      "reason": "ٱلْحَيَوٰةُ names life and owns ज़िंदगी. The following adjective ٱلدُّنْيَا supplies the worldly qualification, which Hindi realizes as दुनिया की; the genitive marker is not part of life alone."
+    },
+    {
+      "method": "juzSevenSelectsPreciseHindiPhrases",
+      "before": {
+        "ref": "6:32",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "दुनिया",
+            "text": "दुनिया"
+          }
+        ]
+      },
+      "after": {
+        "ref": "6:32",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "दुनिया की ज़िंदगी",
+            "text": "दुनिया की"
+          }
+        ]
+      },
+      "reason": "ٱلدُّنْيَا qualifies the life as worldly. Hindi expresses that adjective as दुनिया की, so its complete selection must include की while the adjacent ٱلْحَيَوٰةُ retains ज़िंदगी."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "status": "PASS",
+  "baseline": "42623728faa491c0e9920d131172e8d2de71662b",
+  "reviewers": [
+    "review_6_last",
+    "root"
+  ],
+  "scope": "Read-only review of Para8 live semantic composition, exact workflow routing, snapshot identity/forwarding and new corruption controls.",
+  "reviewedHashes": {
+    "integrationNormalizedSha256": "42377122a3e59824842a82808a238cc5ceb40ff15ea39eace382eced42cd2ec0",
+    "testIntegrationSha256": "de697aee367ebebd8469b96681a73550405c4cd70186b7b01c7df2a643fb6531",
+    "workflowSha256": "a7de83caeabf0c86cc62bb886dce464dda897f80da6cf826b72bedd3d432d270"
+  },
+  "findings": [
+    "All142 current Para8 rows are independently compiled and compared with actual current export/runtime; all2566 cards and canonical identities are checked.",
+    "All170 unchanged original fixtures are evaluated on current data, including9 continued fragments; independent expectations remain external to the implementation.",
+    "The31 incoming wrapper argument lists retain exact order and bytes. The three original direct Para8 commands replay unchanged on authenticated426.",
+    "The private --para8-test route does not consume --para8-verify-current-only, --para8-accepted-baseline or --para8-accepted-script. All older options forward unchanged.",
+    "Complete current/accepted authentication happens before and after replay, including replay failures.",
+    "Current-only cannot consume a historical request, and direct accepted commands reject leftover replay arguments.",
+    "New controls are substantive: current export/runtime corruption, base/continuation fixture corruption, and a consistently wrong source/export/runtime card are rejected.",
+    "Incoming production behavior, native inventory, all review evidence and the60minute budget remain preserved by the accepted426 exact-file scope."
+  ],
+  "limitations": "This is code/routing review, not a new Arabic/Hindi reading or a substitute for current automated/native/hosted execution. Actual execution results are recorded separately."
+}
