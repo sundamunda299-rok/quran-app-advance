@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-09",
+  "status": "PASS",
+  "candidatePublicationSha256": "bc1df60de547fd8657c0b642835f10a11e696f29d74dece2351d71ac68f44567",
+  "stage": "These successful runs precede addition of their own logs, this receipt and README result rows. The final current verifier runs after sealing, with output outside the repository; the normalized implementation stays unchanged.",
+  "checks": [
+    {
+      "log": "boundary-controls.log",
+      "status": "PASS",
+      "tests": 17,
+      "description": "All new exact-union, mutation and routing controls passed.",
+      "sha256": "4297b2c1cdbd354444b930d44eb5b571ffdba66e9e71c3ee09cbac0c107f1ccc"
+    },
+    {
+      "log": "accepted-para13-controls-route.log",
+      "status": "PASS",
+      "tests": 20,
+      "description": "The new wrapper authenticated exact2982 and ran the original Para13 controls unchanged; current Para10/13 semantic and retainedPara12 checks passed before and after.",
+      "sha256": "7fab4160533458f737c1e8c41f4b301b0b3aed0c563882439bff6443aecce6c4"
+    },
+    {
+      "log": "accepted-combined-controls-route.log",
+      "status": "PASS",
+      "tests": 16,
+      "description": "The new wrapper authenticated exact8703 and ran its original boundary controls unchanged; current Para10/13 semantic and retainedPara12 checks passed before and after.",
+      "sha256": "a52ec8c00ddf9ba50a78c44be1d93e26392d5edb1683e541a105e8c552d49b4b"
+    }
+  ],
+  "authenticatedUnionFiles": 3484,
+  "exactPublishedImports": 89,
+  "mergedFiles": 5,
+  "retainedPara12Ayahs": 170,
+  "retainedPara12LayerRows": 510,
+  "combinedNativeMethodInventory": 285,
+  "focusedNativeMethodsExecuted": 23,
+  "unchangedNativeInputHashes": 465,
+  "combinedPythonAlignmentTests": 117
+}

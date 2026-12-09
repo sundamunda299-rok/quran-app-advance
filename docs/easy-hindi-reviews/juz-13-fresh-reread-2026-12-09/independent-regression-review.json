@@ -1,0 +1,448 @@
+{
+  "reviewer": "review_rad",
+  "status": "PASS_FOR_FROZEN_REVIEW_SNAPSHOT",
+  "scope": "Independent final read-only gate/code/fixture review, actual post-build inspection of all19 changed Ar-Rad runtime cards, exact retained-successor checks, handwritten guard comparisons, and in-memory negative controls. No repository, source or fixture mutations.",
+  "reviewedArtifacts": {
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/test_review.py": "f4e58019e32594f4a64a60132b3ca5d33ac4aefd73f3424e9d1304289a109300",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py": "8102a0ecf18bb3a2794e00a8ead4afcde82ea8aaf42574c4a75281640ac1a53b",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/integration.py": "1518845b2d2601484a6c94fef161b7e0cbd19758fe11201a4cbaf52643e1fef0",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/workflow_transition.py": "aa838497368b4e9b9ae199bf9456c3ed5a67b14f001676ef7e452745e810a6d4",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/reading-ledger.json": "a88b15a4b59478e282ea97e6f07b4019832c1d0d97f1b42575ef555f7efc21ee",
+    "source-vault/easy-hindi/surah-013.json": "3158de0c2b75eb17d554ad7bf943bbe7c1be986c9aae5340374c844e06b70ac5",
+    "app/src/main/assets/easy-hindi/013.json": "1217e0acd8bc51eb30764e829d8f8679a87f4ae98038c0294953e678fd88fe60",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "c04713037425f9b4edd361388a7d1a4b263f0b871c173420d6bb5844554124ce",
+    ".github/workflows/verify-offline-content.yml": "d4d31d826a038055109aea07718bedc82882ef3380f1b79d7190f543d8a4fec2"
+  },
+  "normalizedPublicationCodeSha256": "1518845b2d2601484a6c94fef161b7e0cbd19758fe11201a4cbaf52643e1fef0",
+  "runtimeCards": {
+    "count": 19,
+    "result": "All19 actual compact base/context/visible-note triples manually reread and accepted; all match the final source and have independent exact card guards. Corrected13:13 note, four final subject repairs, and three-owner13:41 are present.",
+    "cards": [
+      {
+        "ref": "13:2",
+        "word": 23,
+        "actualCard": {
+          "baseMeaning": "ताकि तुम",
+          "contextMeaning": "ताकि तुम",
+          "teacherNote": "इस शब्द में ताकि का भाव और तुम का सर्वनाम है। हिंदी में एक ही तुम इस शब्द और यक़ीन करने की क्रिया से जुड़ता है। ताकि केवल इसी शब्द का अर्थ है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:2",
+        "word": 26,
+        "actualCard": {
+          "baseMeaning": "तुम यक़ीन करते हो",
+          "contextMeaning": "तुम … यक़ीन करो",
+          "teacherNote": "इस क्रिया में यक़ीन करने वाले तुम हो। हिंदी का तुम पिछले शब्द के सर्वनाम और इस क्रिया से साझा है; ताकि का भाव पिछले शब्द में है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:10",
+        "word": 9,
+        "actualCard": {
+          "baseMeaning": "और जो / कोई",
+          "contextMeaning": "कोई",
+          "teacherNote": "वमन अगले व्यक्ति का ज़िक्र जोड़ता है। यहाँ हिंदी में तीसरा कोई उसी व्यक्ति का नाम लिए बिना परिचय देता है; अगले हुव के सर्वनाम का संबंध भी उसी कोई से साझा है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:10",
+        "word": 10,
+        "actualCard": {
+          "baseMeaning": "वह",
+          "contextMeaning": "कोई",
+          "teacherNote": "हुव व्यक्ति की ओर लौटने वाला सर्वनाम है, होने की क्रिया नहीं। हिंदी के तीसरे कोई में पिछले मन और इस सर्वनाम का एक ही व्यक्ति साझा है; हो अगले छिपा हुआ की क्रिया-रचना का हिस्सा है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:10",
+        "word": 11,
+        "actualCard": {
+          "baseMeaning": "छिपा हुआ",
+          "contextMeaning": "छिपा हुआ हो",
+          "teacherNote": "यह छिपे हुए व्यक्ति की हालत बताता है। हिंदी में छिपा हुआ हो इसकी हालत बताने वाला पूरा हिस्सा है; हो को पिछले हुव सर्वनाम का शब्दार्थ न समझें।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:13",
+        "word": 13,
+        "actualCard": {
+          "baseMeaning": "और वे / जबकि वे",
+          "contextMeaning": "वे",
+          "teacherNote": "वाव यहाँ उनकी साथ चल रही हालत को जोड़ता है: अल्लाह की कुदरत के बीच वे उसके बारे में झगड़ते हैं। हिंदी में नया वाक्य वे से शुरू है। यही हिंदी शब्द आगे झगड़ने की क्रिया से भी जुड़ा है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:13",
+        "word": 14,
+        "actualCard": {
+          "baseMeaning": "वे झगड़ते हैं",
+          "contextMeaning": "वे … झगड़ते हैं",
+          "teacherNote": "इस क्रिया में झगड़ने वाले वे लोग हैं। हिंदी का वे पिछले शब्द के सर्वनाम और इस क्रिया से साझा है; झगड़ते हैं इसी क्रिया का अपना अर्थ है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:30",
+        "word": 5,
+        "actualCard": {
+          "baseMeaning": "पूर्णता पर ज़ोर",
+          "contextMeaning": "चुकी थीं",
+          "teacherNote": "क़द पहले ही पूरा हो चुके काम पर ज़ोर देता है। हिंदी में चुकी थीं, गुज़रने की भूतकाल की क्रिया और इस पूर्णता-भाव का साझा रूप है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:30",
+        "word": 6,
+        "actualCard": {
+          "baseMeaning": "गुज़र गईं",
+          "contextMeaning": "गुज़र चुकी थीं",
+          "teacherNote": "ख़लत भूतकाल की क्रिया है: क़ौमें गुज़र गईं। हिंदी का चुकी थीं इस क्रिया और पिछले क़द के पूर्णता-भाव से साझा है; गुज़र इसी क्रिया का अपना अर्थ है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:30",
+        "word": 15,
+        "actualCard": {
+          "baseMeaning": "और वे",
+          "contextMeaning": "और वे",
+          "teacherNote": "इस शब्द में और का जोड़ और वे का सर्वनाम है। हिंदी का वे इस सर्वनाम और अगली इनकार करने की क्रिया से साझा है। और केवल इसी शब्द का हिस्सा है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:30",
+        "word": 16,
+        "actualCard": {
+          "baseMeaning": "वे इनकार करते हैं",
+          "contextMeaning": "वे … इनकार करते हैं",
+          "teacherNote": "इस क्रिया में इनकार करने वाले वे हैं। हिंदी का वे पिछले शब्द के सर्वनाम और इस क्रिया से साझा है; और का जोड़ पिछले शब्द का हिस्सा है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:33",
+        "word": 22,
+        "actualCard": {
+          "baseMeaning": "ऊपरी / ज़ाहिर",
+          "contextMeaning": "यह बस … भर",
+          "teacherNote": "यह किसी वास्तविक आधार के बिना केवल ज़बानी दावा होने का भाव है। हिंदी में बस और कहने भर में भर इसी ऊपरी दावे का भाव देते हैं; की अगले मिन का संबंधसूचक रूप है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:33",
+        "word": 23,
+        "actualCard": {
+          "baseMeaning": "से / का",
+          "contextMeaning": "की",
+          "teacherNote": "मिन यहाँ ज़बानी बात से संबंध जोड़ता है। हिंदी में कहने भर की बात का की इसी संबंध का रूप है; भर पिछले ज़ाहिर के केवल ऊपरी दावा होने के भाव से जुड़ा है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:33",
+        "word": 24,
+        "actualCard": {
+          "baseMeaning": "कहना / बात",
+          "contextMeaning": "कहने … बात है",
+          "teacherNote": "क़ौल का अर्थ कहना या बात है। हिंदी में कहने और बात है इसी शब्द से जुड़े हैं; बस और भर पिछले ज़ाहिर से जुड़े हैं।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:41",
+        "word": 3,
+        "actualCard": {
+          "baseMeaning": "कि हम या कि हमने",
+          "contextMeaning": "कि हम",
+          "teacherNote": "अन्ना में कि का जोड़ और हम का सर्वनाम है। आगे आने और घटाने का काम इसी हम से जुड़ा है। हिंदी का एक हम इस शब्द और दोनों क्रियाओं से साझा है; कि केवल इसी शब्द से जुड़ा है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:41",
+        "word": 4,
+        "actualCard": {
+          "baseMeaning": "हम आते हैं",
+          "contextMeaning": "हम … चले आ रहे हैं",
+          "teacherNote": "नअ्ती में हम आते हैं का अर्थ है। यहाँ आने की क्रिया घटाने के साथ जुड़ी है, इसलिए हिंदी में घटाते चले आ रहे हैं कहा गया है। हिंदी का एक हम अन्ना और घटाने की क्रिया के साथ साझा है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:41",
+        "word": 6,
+        "actualCard": {
+          "baseMeaning": "हम उसे घटाते हैं",
+          "contextMeaning": "हम … घटाते",
+          "teacherNote": "इस क्रिया का अर्थ है हम उसे घटाते हैं। उसे का संबंध ज़मीन से है। हिंदी का एक हम अन्ना और आने की क्रिया से भी जुड़ा है। उसके किनारों से घटाने की बात है; इससे अपने-आप पृथ्वी के भौतिक आकार का कोई वैज्ञानिक निष्कर्ष नहीं निकलता।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:43",
+        "word": 12,
+        "actualCard": {
+          "baseMeaning": "और वह जो",
+          "contextMeaning": "और वह भी … जिस",
+          "teacherNote": "मन उस व्यक्ति की पहचान जोड़ता है जिसके पास किताब का ज्ञान है। हिंदी जिसके में जिस इसी संबंधवाचक शब्द का हिस्सा है; के पास अगले शब्द से जुड़ा है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      },
+      {
+        "ref": "13:43",
+        "word": 13,
+        "actualCard": {
+          "baseMeaning": "उसके पास",
+          "contextMeaning": "के पास",
+          "teacherNote": "इन्दहु में पास और उसका जुड़ा सर्वनाम है। हिंदी जिसके पास में जिस पिछले मन से आता है; सर्वनाम का संबंध के में और पास का अर्थ पास में है। इसलिए इस शब्द का चयन केवल के पास है।"
+        },
+        "sourceParity": true,
+        "independentExactCardFixture": true
+      }
+    ]
+  },
+  "semanticBaseline": {
+    "status": "PASS",
+    "literalCases": 495,
+    "reverseCases": 401,
+    "wordCardCases": 395,
+    "clauseCases": 58,
+    "sharedFragmentCases": 77,
+    "quotationCases": 38,
+    "ellipsisCases": 2,
+    "boundaryCases": 1,
+    "runtimeClauses": 410,
+    "hindiTargetsPerWidthAndLayout": 5855
+  },
+  "mutationChecks": [
+    {
+      "test": "huwa-copula",
+      "actualFieldHits": 1,
+      "changedSnapshot": true,
+      "failure": "Wrong source literal selection: 13:10 w10"
+    },
+    {
+      "test": "subject-sharing",
+      "actualFieldHits": 1,
+      "changedSnapshot": true,
+      "failure": "Wrong runtime literal selection: 13:10 w10"
+    },
+    {
+      "test": "emphasis-overhighlight",
+      "actualFieldHits": 1,
+      "changedSnapshot": true,
+      "failure": "Wrong source literal selection: 14:21 w9"
+    },
+    {
+      "test": "jis-overhighlight",
+      "actualFieldHits": 1,
+      "changedSnapshot": true,
+      "failure": "Wrong source literal selection: 13:43 w13"
+    },
+    {
+      "test": "bhar-min",
+      "actualFieldHits": 1,
+      "changedSnapshot": true,
+      "failure": "Wrong runtime literal selection: 13:33 w22"
+    },
+    {
+      "test": "unlinked-first-fragment",
+      "actualFieldHits": 1,
+      "changedSnapshot": true,
+      "failure": "Wrong source literal selection: 12:53 w1"
+    },
+    {
+      "test": "visible-note-regression",
+      "actualFieldHits": 1,
+      "changedSnapshot": true,
+      "failure": "Runtime lost reviewed teacherNote: ('12:88', 15)"
+    },
+    {
+      "test": "third-subject-owner-1341",
+      "actualFieldHits": 1,
+      "changedSnapshot": true,
+      "failure": "Wrong runtime literal selection: 13:41 w6"
+    }
+  ],
+  "unitTestsExecuted": {
+    "count": 14,
+    "result": "PASS",
+    "suite": "All12 SemanticControls plus PublicationControls.test_previous_para12_row_is_preserved and PublicationControls.test_snapshot_must_be_separate",
+    "note": "These executed against the frozen sources/runtime before the final append-only independent-guard supplement; the final resolved semantic baseline and all8 mutation-hit checks were repeated after supplementation."
+  },
+  "fixturePreservation": {
+    "migrationCount": 22,
+    "additionCount": 240,
+    "fixtureSha256": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc",
+    "files": [
+      {
+        "file": "literal-cases.json",
+        "before": 444,
+        "replacements": 11,
+        "removed": 0,
+        "added": 51,
+        "resolved": 495,
+        "untouchedPreserved": true
+      },
+      {
+        "file": "reverse-cases.json",
+        "before": 316,
+        "replacements": 0,
+        "removed": 0,
+        "added": 85,
+        "resolved": 401,
+        "untouchedPreserved": true
+      },
+      {
+        "file": "note-cases.json",
+        "before": 317,
+        "replacements": 5,
+        "removed": 0,
+        "added": 78,
+        "resolved": 395,
+        "untouchedPreserved": true
+      },
+      {
+        "file": "shared-cases.json",
+        "before": 56,
+        "replacements": 5,
+        "removed": 5,
+        "added": 26,
+        "resolved": 77,
+        "untouchedPreserved": true
+      },
+      {
+        "file": "clause-cases.json",
+        "before": 58,
+        "replacements": 1,
+        "removed": 0,
+        "added": 0,
+        "resolved": 58,
+        "untouchedPreserved": true
+      },
+      {
+        "file": "quotation-cases.json",
+        "before": 38,
+        "replacements": 0,
+        "removed": 0,
+        "added": 0,
+        "resolved": 38,
+        "untouchedPreserved": true
+      },
+      {
+        "file": "ellipsis-cases.json",
+        "before": 2,
+        "replacements": 0,
+        "removed": 0,
+        "added": 0,
+        "resolved": 2,
+        "untouchedPreserved": true
+      },
+      {
+        "file": "boundary-cases.json",
+        "before": 1,
+        "replacements": 0,
+        "removed": 0,
+        "added": 0,
+        "resolved": 1,
+        "untouchedPreserved": true
+      }
+    ],
+    "allUntouchedInheritedExpectationsPreserved": true,
+    "nativeLoaderPinsSameFinalFixtureHash": true,
+    "deletions": "Only five reasoned obsolete shared allowances:13:43 jis and14:9/14/16/17 lexical baad/aage. Complete individual owner expectations remain enforced.",
+    "successorReview": "All22 exact before/after entries read. Required new13:41 literal4/6 and card4 replacements are present;14:36 feminine clause-note correction retained. No missing required supersession or unexpected inherited expectation loss found."
+  },
+  "independentExpectationCoverage": [
+    {
+      "file": "/tmp/para13-review/rad/second-ibrahim-expectations.json",
+      "expectedCasesCompared": 12,
+      "missing": 0
+    },
+    {
+      "file": "/tmp/para13-review/rad/expectations.json",
+      "expectedCasesCompared": 69,
+      "missing": 0
+    },
+    {
+      "file": "/tmp/para13-review/ibrahim/expectations.json",
+      "expectedCasesCompared": 88,
+      "missing": 0
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/ibrahim-independent.json",
+      "expectedCasesCompared": 12,
+      "missing": 0
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/ibrahim.json",
+      "expectedCasesCompared": 88,
+      "missing": 0
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/rad.json",
+      "expectedCasesCompared": 69,
+      "missing": 0
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/yusuf-independent.json",
+      "expectedCasesCompared": 76,
+      "missing": 0
+    },
+    {
+      "file": "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/yusuf.json",
+      "expectedCasesCompared": 105,
+      "missing": 0
+    }
+  ],
+  "independentExpectationComparisonMethod": "Compare each handwritten explicit fragment, word and owner set by Hindi lexical positions, preserving semantic identity for equivalent inherited anchors. Compare card base/context/note assertions literally. Expected owners are never generated from runtime ownership.",
+  "publicationStructure": {
+    "sourceRowsChanged": 32,
+    "runtimeRowsChanged": 30,
+    "expandedRowsChanged": 30,
+    "exactBeforeAfterRecord": "PASS",
+    "metadataAndBuilderScope": "PASS",
+    "nativeTestMethodsRetained": 280,
+    "nativeTestMethodsUnchanged": true,
+    "workflowMatchesExactReviewedTransition": true,
+    "history": "The new native fixture route authenticates every original Para13 fixture and the final successor manifest. Existing other-juz fixture transition records do not target this Para13 directory. Existing tests and replay arguments are retained.",
+    "publicationContractPresent": false,
+    "publicationSealed": false,
+    "status": "NOT_YET_SEALED",
+    "limits": "Publication.json is absent and the seal declaration is zero at this inspection. Full authenticated publication verification and native execution remain with root after sealing; this reviewer does not claim those results."
+  },
+  "resolvedEarlierFindings": [
+    "Exact-predecessor test now mutates the selected13:43 predecessor inside valid scope and rejects its changed owner set.",
+    "Both initially missing card guards are integrated; every one of19 changed13 cards now has independent exact base/context/note assertions."
+  ],
+  "pendingReviewFindings": []
+}

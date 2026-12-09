@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "baseline": "68ccc016017975b207af586010ec9fc87b3f62fd",
+  "tree": "38813b9ba60e93e1fee6de7eeccc376a1f65ee73",
+  "successors": {
+    ".github/workflows/verify-offline-content.yml": {
+      "before": "47403df21be47d980d50295f6fdc2b18abbeca6a51a1137a4e92d80e5aed7cf0",
+      "after": "83997f2c7926c8c532317c74b5bd993bad081c1a8e67f8329f23c222b32c32f4",
+      "reason": "Add live Para 13 verification and an authenticated accepted-main snapshot; forward every historical argument without dropping checks."
+    },
+    "app/src/main/assets/easy-hindi/012.json": {
+      "before": "e6e2e817994f4844b92541c146ab6a68465bb8862a1d75c4303be79c8b55ee6e",
+      "after": "9ccf90f45f628dd5b6739c6423f553ac7d4e39e6bf8160958020cde63ef1aec1",
+      "reason": "Deterministic source-derived Para 13 compilation with unchanged Arabic and outside-scope rows; every effective card checked against source."
+    },
+    "app/src/main/assets/easy-hindi/013.json": {
+      "before": "4ac5edad7b51cd4317f9f51158754b73a773a00b0bc0c45a1051e358e9e213a8",
+      "after": "1217e0acd8bc51eb30764e829d8f8679a87f4ae98038c0294953e678fd88fe60",
+      "reason": "Deterministic source-derived Para 13 compilation with unchanged Arabic and outside-scope rows; every effective card checked against source."
+    },
+    "app/src/main/assets/easy-hindi/014.json": {
+      "before": "8c8d42b109cbe39b2b03c0442ba0d7e036bdfa0171ad9920165d1413cf9881aa",
+      "after": "3e7681fdc0a2a67918e6cc90d04482d790b43373c807532905fcaa9a2198ad9b",
+      "reason": "Deterministic source-derived Para 13 compilation with unchanged Arabic and outside-scope rows; every effective card checked against source."
+    },
+    "app/src/main/assets/easy-hindi/manifest.json": {
+      "before": "f2a48817351d6c274f9e7a9e32ce345825cdfe881e4b0057cb45fb5b913e1d8d",
+      "after": "560f110fe3f6c63d190a220949c62840de32bc5e697f2736b40c2a26ae5a6eab",
+      "reason": "Byte-identical shipped mirror of the reviewed easy-Hindi manifest."
+    },
+    "data/easy-hindi/012.json": {
+      "before": "7be0e89e2c6f67ee81be934cf036a409286e70fac3021089ab31a3101e590ba9",
+      "after": "66fa271aef0880d1c19fb00ecedff9606a9522ff148b8b987534af7707731f29",
+      "reason": "Deterministic source-derived Para 13 compilation with unchanged Arabic and outside-scope rows; every effective card checked against source."
+    },
+    "data/easy-hindi/013.json": {
+      "before": "d72853cd6aacbc5d32aa1865ec63538c61044c1ea79a697456201b18c98b4670",
+      "after": "78ac46c634d7d75bb9aca3b5a0665dddc997fa761554d7009ab22d3b2e556ee1",
+      "reason": "Deterministic source-derived Para 13 compilation with unchanged Arabic and outside-scope rows; every effective card checked against source."
+    },
+    "data/easy-hindi/014.json": {
+      "before": "a2223a4b5a43d5f7203fa383733243c00afaefd4d39e0f5c8c5df234faa24c73",
+      "after": "a3be27ec399717ffe651181c3ce80674341e4f2d5a71106155f89ac21817f966",
+      "reason": "Deterministic source-derived Para 13 compilation with unchanged Arabic and outside-scope rows; every effective card checked against source."
+    },
+    "data/easy-hindi/manifest.json": {
+      "before": "f2a48817351d6c274f9e7a9e32ce345825cdfe881e4b0057cb45fb5b913e1d8d",
+      "after": "560f110fe3f6c63d190a220949c62840de32bc5e697f2736b40c2a26ae5a6eab",
+      "reason": "Mirror the new edition, Para 13 review metadata and the exact hashes of its three source/runtime files."
+    },
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": {
+      "before": "c6b79c327b3bd657c73d9ac61dae738c1ffaa2746e2222c993d273a46d308d24",
+      "after": "9374858bcc7b8b7a08e045f9b41f47b3ee56a62a5150cf3e1fe754e759ceda08",
+      "reason": "Load exact pinned Para 13 fixture successors, including reviewed shared-owner sets; all 281 accepted test method bodies remain identical."
+    },
+    "source-vault/easy-hindi/surah-012.json": {
+      "before": "71896486a996121f0a4e21b28811ea72d1e3a578575f36db61437746c31ddcbf",
+      "after": "dbf0ee9e903a7c085d4f3489825d16a2b99a23b386af4e0dd8325bc92e78f878",
+      "reason": "Fresh primary and independent Arabic/Hindi reread; only documented Para 13 card, note or exact primary/shared-owner corrections. Full Hindi and summaries preserved."
+    },
+    "source-vault/easy-hindi/surah-013.json": {
+      "before": "1768a020d8dd5aac30097b25d1c5f69f55ef7acc38727d4f524c312c9adb4811",
+      "after": "3158de0c2b75eb17d554ad7bf943bbe7c1be986c9aae5340374c844e06b70ac5",
+      "reason": "Fresh primary and independent Arabic/Hindi reread; only documented Para 13 card, note or exact primary/shared-owner corrections. Full Hindi and summaries preserved."
+    },
+    "source-vault/easy-hindi/surah-014.json": {
+      "before": "0cdbb17acf536f12c672b8eb6496b374335284afeb782256992a62a27c120236",
+      "after": "2ed75446d4063ff9fb86d86330f1738ceb255f9cc44cfc312b959f682350e97a",
+      "reason": "Fresh primary and independent Arabic/Hindi reread; only documented Para 13 card, note or exact primary/shared-owner corrections. Full Hindi and summaries preserved."
+    },
+    "tools/build_easy_hindi.py": {
+      "before": "33e10e0e9c7f26316f749ad1b5e1226c256773bf1540b03298ad702bc33d389f",
+      "after": "8a50dee1a85cea95806b56bf292eecbe0d69cd27b07686f2496673a0768ae7ef",
+      "reason": "Edition and fresh Para 13 review metadata only; accepted manifest history and builder logic preserved."
+    }
+  },
+  "addedFiles": {
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/README.md": "14c66fcd5fc31e3aefccd7148128eebc6867ebc1290e1b8360854f9375051c34",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/accepted-publication-replay.log": "f1aec5c83296f7bda8974186a776c62bdbcb131c4ec9bc4d338e8c9b8119877a",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/changes.json": "c8dfd2e2d592512f8d4b6cac62d8cc89f8b997b51ddca40ff5262cd1c16e310a",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/core-check.log": "cc972e0c7664551292597b4d206f90baf98320483efec318e89cc9d734f520f3",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/hindi-structure.json": "e43f7009ce4a18c24dd425da8f867b4dd0b50479a78c38606133d4cab5e1a150",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/hindi-validation-tests.log": "7670d59435c9fe9718f39c9139d1c82c2e976593733d77e8031e4cd0d68386f7",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/independent-gate-review.json": "f6b9fb65d6f38d0096bdb30b0351332bbc03686fdeeaee79d8453d504c242fb6",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/independent-regression-review.json": "dffb90ed684e0e9a2a507fee58a39ddda6b598083a393e01211f8168c1492481",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/integration.py": "7b3cdb7d7d709fea7edd2b32a508e5143422309e50458fbfa8dfa19acdfff969",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/main12-integration-review.json": "3c39863651f7646a09b41089ef165bd623a07348a25bcc21b814dff6335d549c",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/main12-source-preservation.json": "fc3c3e1c57df53d7a2405387078a2a634aa934bcfbb0f5e6978ecd82b07111ba",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/native-inputs.json": "536b57b48b48a705ce2b395d6624389c2648c57cec17193253b5703082155400",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/native-prepared-sources.json": "5867a968bb3857ad6de4ede05a996686a3c347447635ac09a241de8a505cc92a",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/native-run.log": "c01990e745375fd3b8ff2b4fe3e0dfd67b4cc5f3a5f7c2f5987322ba646ebdca",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/native-verification.json": "e701dc8e59a88bffb85954b5f99861a7aea6b88026def760c29a02f5257302f1",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/ibrahim-independent.json": "1f6c9a906a93e94863b625f3064870ffceb6a2c40e6d211dd5bbdd032b5f3e49",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/ibrahim.json": "153f4493b04ce1ee362ec87e37b6d5ab9af85f064a7b34b8516d94b388a01bc7",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/rad.json": "3102ae1ae967b23aee4dc40e262cbfd683da282bfadf49a98572b49186dd03aa",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/yusuf-independent.json": "8672d5ff71c0f3203f9fea8a33ae2db13398ec4680fe37c2e7508c2c76190422",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/yusuf.json": "4a40401fee7456551b9afafc4b395b01c68885744d88a360ef721c19666decd8",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/publication-verification.json": "1830f9fbfaa43f5d238f655e01e4350589a5981242afd13dc134f9f055d6a39e",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/reading-ledger.json": "a88b15a4b59478e282ea97e6f07b4019832c1d0d97f1b42575ef555f7efc21ee",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/bounded-rad-ibrahim.json": "395060d444301c9aba8e970e7d06a136039fa1f942ecf2e512573713c90653d8",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/ibrahim-independent.json": "a25a1f239e8bfa804cc7fbfad4df10e88e1f98fd7c81f100c7cb7e6e5cd90d7a",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/ibrahim-primary.json": "8b36394e8461393031f372b76f85d179527fd88c13414bf7a6821811f59c2229",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/rad-independent.json": "5fa04732795475ede5af60ad302eff67514f525367d6bc1735af9aa4e3055d1f",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/rad-primary.json": "ff5201f44b5d5b886b0de0daeeb0266a64c1604455f67992ea33e5960c5ed85d",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/yusuf-independent.json": "6bd8f3575abde60003d3705c0a5eb2d366d128e1cbba1d969f017ea5ac63ccf1",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/yusuf-primary.json": "55f61e17575226fc4ad1bbed150cd55cf9c489f8b2a9833545cf417701fe60d5",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/review-regression-tests.log": "91d46d29f213eb37609630f32696ffdab50c1ad5c0c3e51ffb8dd0abd9290425",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/semantic-verification.json": "9650056d56082f6568c395730a98e07db86f750f78b7a551843f08e5c2af43b6",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/sources.json": "bdc9c7bd59824e62a8aff584eadbe30f73d8b08de8143d0550bd66a32c162d8d",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/test_review.py": "60c566026212898c9600c4ee9ebd84c1a39c7923cd1ba49ad941828aa0049848",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/validation.json": "c5bfb4bd984bff3865a3c34ec8666d7db48eb438621fd2b1ace829192a5d50f5",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py": "bce9dfd2748f39b5ad8d393396b12e031975a27fa48e94395014a7d09aa45a40",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/workflow_transition.py": "86129fc8a4ef6660a719f22ed06fec42b473c0d376a753db2115eac8738e3a07"
+  }
+}

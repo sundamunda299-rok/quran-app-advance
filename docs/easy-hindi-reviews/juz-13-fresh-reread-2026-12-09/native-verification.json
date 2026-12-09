@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "publicationBaseline": "68ccc016017975b207af586010ec9fc87b3f62fd",
+  "runner": "Robolectric with production Android reader; no physical device",
+  "androidApi": 35,
+  "widthsPx": [
+    360,
+    510
+  ],
+  "hindiLayouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "tests": 8,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 62.6,
+  "caseResults": [
+    {
+      "name": "paraThirteenSeparatesNeighboursAndCaseMarkers",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "7.859"
+    },
+    {
+      "name": "paraThirteenWordReviewLiteralSelectionsAtBothWidths",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "9.965"
+    },
+    {
+      "name": "paraThirteenWordReviewIndependentReverseTargetsAtBothWidths",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "9.486"
+    },
+    {
+      "name": "productionTapsForEveryJuzThirteenAndFourteenWord",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "30.528"
+    },
+    {
+      "name": "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "0.338"
+    },
+    {
+      "name": "paraThirteenOpeningWordsKeepTheirOwnIdentities",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "0.147"
+    },
+    {
+      "name": "paraThirteenWordReviewIndividualMeaningsAndNotesAtBothWidths",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "3.53"
+    },
+    {
+      "name": "juzTwelveFreshVerbCardKeepsExactIndependentHindiOwners",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "0.049"
+    }
+  ],
+  "pinnedInputs": 277,
+  "changedPinnedInputs": [],
+  "fixtureSha256": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc",
+  "harnessSourceManifest": "native-prepared-sources.json",
+  "inputHashes": "native-inputs.json",
+  "output": "native-run.log"
+}
