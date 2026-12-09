@@ -23,9 +23,10 @@ import unicodedata
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '363add2e85716f52d06115f24e80ca88079acf4e'
-BASELINE_TREE = '4d4f105d056ad61acb2c9b4ab140452d521b6f4d'
-PREVIOUS = 'docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09'
+BASELINE = 'a50724bc7840c8003a481c65a4d17259ddb44407'
+BASELINE_TREE = '172c0d867c35f42147412cc1f260d4c618c7626e'
+READING_BASELINE = '363add2e85716f52d06115f24e80ca88079acf4e'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-18-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
@@ -35,7 +36,7 @@ MANIFEST = 'data/easy-hindi/manifest.json'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
-CONTRACT_SHA256 = '1d1ab61a3823bfa9251b6f39f8e742e05b84ae7684750803d00d2132a101673f'
+CONTRACT_SHA256 = 'd3f18917c38a3f073b239f4b29442ddb3c037eea41428533114a07f5623502c2'
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in (21, 22)}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi') for s in (21, 22)}
 REQUIRED = SOURCES | GENERATED | {BUILDER, NATIVE, PARALLEL_TEST, WORKFLOW, MANIFEST, 'app/src/main/assets/easy-hindi/manifest.json',
@@ -166,7 +167,7 @@ def verify_metadata(helper, root=ROOT):
     require(safe_bytes(root, MANIFEST) == safe_bytes(root, 'app/src/main/assets/easy-hindi/manifest.json'), 'Manifest mirrors differ')
     changed_keys = {'version', 'reviewStatus', 'paraSeventeenFreshReview'}
     require(set(after) == set(before) | {'paraSeventeenFreshReview'}, 'Unrelated manifest fields added or removed')
-    require(after['version'] == '1.3.81' and after['paraSeventeenFreshReview']['edition'] == after['version'], 'Review edition differs')
+    require(after['version'] == '1.3.82' and after['paraSeventeenFreshReview']['edition'] == after['version'], 'Review edition differs')
     expected_status = before['reviewStatus'].split('; ')
     expected_status.insert(-1, 'JUZ_17_FRESH_ARABIC_HINDI_READING_WITH_CHANGED_ROW_CROSS_REVIEW_AND_CARD_PARITY_COMPLETED')
     require(after['reviewStatus'].split('; ') == expected_status, 'Accepted review history changed')
@@ -197,7 +198,10 @@ def verify_readings_and_changes(root=ROOT):
     changed, paragraphs = [], []
     for surah, count in ((21, 112), (22, 78)):
         relative = f'source-vault/easy-hindi/surah-{surah:03}.json'
-        old, new = read_json(original(relative)), read_json(safe_bytes(root, relative))
+        accepted = original(relative)
+        require(accepted == git('show', READING_BASELINE + ':' + relative),
+                'Concurrent publication changed an original Para 17 reading input: ' + relative)
+        old, new = read_json(accepted), read_json(safe_bytes(root, relative))
         require([row['ref'] for row in new] == [f'{surah}:{n}' for n in range(1, count + 1)], 'Missing or reordered ayah')
         ledger = read_json(safe_bytes(root, f'{DIRECTORY}/surah-{surah}-changes.json'))
         indexed = {item['ref']: item for item in ledger['changes']}
@@ -249,11 +253,18 @@ def verify_targets(rows):
 
 
 def verify_parallel_fixture(root=ROOT):
-    """Only five new mandatory inputs may be added to the synthetic fixture."""
+    """Only twelve mandatory inputs may be added to the accepted synthetic fixture."""
     before = ast.parse(original(PARALLEL_TEST))
     after = ast.parse(safe_bytes(root, PARALLEL_TEST))
     additions = SOURCES | {f'data/easy-hindi/{s:03}.json' for s in (21, 22)} | {
-        DIRECTORY + '/native-retained-transitions.json'}
+        DIRECTORY + '/native-retained-transitions.json',
+        PREVIOUS + '/native-fixture-transitions.json',
+        'docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/native-fixture-transitions.json',
+        'docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-fixture-transitions.json',
+        'docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/inherited-fixture-transitions.json',
+        'docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/inherited-fixture-transitions.json',
+        'docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/native-fixture-transitions.json',
+        'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/native-fixture-transitions.json'}
     test_class = next(node for node in after.body if isinstance(node, ast.ClassDef)
                       and node.name == 'ParallelReaderChecks')
     setup = next(node for node in test_class.body if isinstance(node, ast.FunctionDef) and node.name == 'setUp')
@@ -263,12 +274,46 @@ def verify_parallel_fixture(root=ROOT):
             continue
         found = [item for item in node.elts if isinstance(item, ast.Constant) and item.value in additions]
         if found:
-            require(len(found) == 5 and {item.value for item in found} == additions,
-                    'Synthetic fixture must add exactly the five actual Para 17 inputs')
+            require(len(found) == 12 and {item.value for item in found} == additions,
+                    'Synthetic fixture must add exactly the twelve actual merged-reader inputs')
             node.elts = [item for item in node.elts if item not in found]
             changed_lists += 1
     require(changed_lists == 1 and ast.dump(before) == ast.dump(after),
-            'Parallel runner assertions or setup changed beyond the five required input fixtures')
+            'Parallel runner assertions or setup changed beyond the twelve required input fixtures')
+
+
+def expected_workflow():
+    """Wrap accepted Para 18 routes without changing its older replay arguments."""
+    text = original(WORKFLOW).decode()
+    anchor = f"      - '{PREVIOUS}/**'\n"
+    require(text.count(anchor) == 2, 'Accepted workflow path filters differ')
+    text = text.replace(anchor, anchor + f"      - '{DIRECTORY}/**'\n")
+    preparation = f'''      - name: Prepare accepted main before Para 17
+        run: |
+          set -euo pipefail
+          accepted={BASELINE}
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{{tree}}")" = {BASELINE_TREE}
+          snapshot="$RUNNER_TEMP/accepted-para17-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+'''
+    for name in ('Rebuild and verify all evidence with networking disabled',
+                 'Replay the exact historical offline workflow'):
+        anchor = '      - name: ' + name + '\n'
+        require(text.count(anchor) == 1, 'Accepted offline job differs: ' + name)
+        text = text.replace(anchor, preparation + anchor, 1)
+    old_gate = f'python3 {PREVIOUS}/integration.py'
+    require(text.count(old_gate) == 6, 'Accepted Para 18 gate routes differ')
+    text = text.replace(old_gate, f'python3 {DIRECTORY}/integration.py')
+    for filename in ('test_integration.py', 'test_verification.py'):
+        old = f'          python3 {PREVIOUS}/{filename}\n'
+        require(text.count(old) == 1, 'Accepted Para 18 test route differs: ' + filename)
+        new = f'          python3 {DIRECTORY}/integration.py --parent-test {filename}\n'
+        if filename == 'test_verification.py':
+            new += f'          python3 {DIRECTORY}/test_review.py\n'
+        text = text.replace(old, new, 1)
+    return text.encode()
 
 
 def verify(root=ROOT):
@@ -281,6 +326,8 @@ def verify(root=ROOT):
     allowed = {'juzSeventeenToTwentyIndependentMeaningsAndHindiHolds'}
     require(all(new[name] == body for name, body in old.items() if name not in allowed), 'Unrelated native test body changed')
     verify_parallel_fixture(root)
+    require(safe_bytes(root, WORKFLOW) == expected_workflow(),
+            'Workflow differs beyond exact Para 18 preservation and Para 17 replay routing')
     changed, paragraphs = verify_readings_and_changes(root)
     rows = {row['ref']: row for s in (21, 22) for row in read_json(safe_bytes(root, f'data/easy-hindi/{s:03}.json'))}
     literals = verify_targets(rows)

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="25.219" tests="7" errors="0" skipped="0" failures="0">
+  <testcase name="juzEighteenReviewedWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="13.347">
+    <system-out>Independent visible base/context/note cases at both widths: 205
+</system-out>
+  </testcase>
+  <testcase name="juzEighteenReviewedClausesKeepTheirBoundariesAndNotes" classname="com.aaris.quran.ReaderHitTest" time="2.064">
+    <system-out>Independent Para 18 clauses: 60 cases, 412 boundary taps, 272 visible note assertions at both widths
+</system-out>
+  </testcase>
+  <testcase name="juzEighteenOpeningWordsKeepTheirOwnIdentities" classname="com.aaris.quran.ReaderHitTest" time="1.01">
+    <system-out>Independent Bismillah checks: 3 surah openings, 12 width/layout instances, 48 Arabic taps, 204 fresh Hindi tap/hold checks, 48 shared jo/hai checks; both widths and both layouts
+</system-out>
+  </testcase>
+  <testcase name="juzEighteenIndependentReverseTargetsAtBothWidthsAndLayouts" classname="com.aaris.quran.ReaderHitTest" time="5.353">
+    <system-out>Independent Juz18–18 reverse fixtures at 360 px: 171 cases, 688 fresh tap/hold checks in both layouts
+Independent Juz18–18 reverse fixtures at 510 px: 171 cases, 688 fresh tap/hold checks in both layouts
+</system-out>
+  </testcase>
+  <testcase name="juzSeventeenToTwentyTouchScopePreservesReviewedNeighboringParas" classname="com.aaris.quran.ReaderHitTest" time="0.22" />
+  <testcase name="juzEighteenReviewedLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.579">
+    <system-out>Independent literal phrase oracles at 360 px checked: 157
+Independent literal phrase oracles at 510 px checked: 157
+</system-out>
+  </testcase>
+  <testcase name="juzEighteenContinuedVerbsOpenTheirExactArabicWord" classname="com.aaris.quran.ReaderHitTest" time="0.101">
+    <system-out>Independent Para 18–18 continuation tap/hold checks in both widths/layouts: 16
+</system-out>
+  </testcase>
+</testsuite>

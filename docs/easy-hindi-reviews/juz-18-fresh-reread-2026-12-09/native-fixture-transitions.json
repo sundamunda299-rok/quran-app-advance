@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "363add2e85716f52d06115f24e80ca88079acf4e",
+  "appliesAfter": {
+    "reviewedCases": "juz-23-fresh-reread-2026-12-09/inherited-fixture-transitions.json",
+    "historical": "juz-19-fresh-reread-2026-12-09/native-fixture-transitions.json"
+  },
+  "files": {
+    "docs/easy-hindi-reviews/juz-17-20-literal-cases.json": {
+      "sourceSha256": "80d869badd499edd427c1063041e25d5810f2a0e8cad5ed689b683598d788f0a",
+      "caseCount": 1527
+    },
+    "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/clause-cases.json": {
+      "sourceSha256": "bd3e888a0a05eaed1a4ccbc21624961b26d88bec58baa749ae52aa73c347a308",
+      "caseCount": 60
+    },
+    "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/literal-cases.json": {
+      "sourceSha256": "e6d9a5d2c49556cfd06946ed4e330a9e242ee04d1375f469074db4cc248938dc",
+      "caseCount": 157
+    },
+    "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/note-cases.json": {
+      "sourceSha256": "ee9683f2163ae5e8b6c3519f7f8b220c9cac70a952ce7cd5aaad004517e520b4",
+      "caseCount": 205
+    },
+    "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/reverse-cases.json": {
+      "sourceSha256": "6cdbcc897afa1df1a1f8172d75e9beb33092fbdfa63412b61f813995c346100d",
+      "caseCount": 171
+    }
+  },
+  "transitions": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-17-20-literal-cases.json",
+      "index": 243,
+      "before": {
+        "ref": "23:45",
+        "word": 7,
+        "hindi": "और दलील"
+      },
+      "after": {
+        "ref": "23:45",
+        "word": 7,
+        "hindi": "और दलील के साथ"
+      },
+      "reason": "The coordinated genitive evidence noun shares the narrow Hindi के साथ relationship of prefixed bi; और and दलील retain their original owner."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-17-20-literal-cases.json",
+      "index": 293,
+      "before": {
+        "ref": "23:104",
+        "word": 6,
+        "hindi": "मुँह खिंचे हुए होंगे",
+        "noteContains": [
+          "होंठ खिंचकर दाँत"
+        ]
+      },
+      "after": {
+        "ref": "23:104",
+        "word": 6,
+        "hindi": "होंठ खिंचे हुए होंगे",
+        "noteContains": [
+          "होंठ खिंचकर दाँत"
+        ]
+      },
+      "reason": "The corrected Hindi names drawn-back lips, matching the retained independent note about lips and exposed teeth; it removes the ungrammatical mouth construction."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-17-20-literal-cases.json",
+      "index": 356,
+      "before": {
+        "ref": "24:24",
+        "word": 9,
+        "hindi": "कामों करते",
+        "base": "वे करते हैं"
+      },
+      "after": {
+        "ref": "24:24",
+        "word": 9,
+        "hindi": "कामों वे करते",
+        "base": "वे करते हैं"
+      },
+      "reason": "The finite doing verb includes the shared explicit वे of kanu while its separate थे remains on kanu; the two existing lexical pieces are retained."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-17-20-literal-cases.json",
+      "index": 494,
+      "before": {
+        "ref": "25:2",
+        "word": 7,
+        "hindi": "उसने बनाया",
+        "base": "अपनाया या बना लिया",
+        "noteContains": [
+          "बच्चों को पैदा करने का नकार नहीं"
+        ]
+      },
+      "after": {
+        "ref": "25:2",
+        "word": 7,
+        "hindi": "उसने बनाया",
+        "base": "अपनाया या बना लिया",
+        "noteContains": [
+          "किसी को अपनी औलाद बनाने या मान लेने का नकार",
+          "अल्लाह की कोई औलाद नहीं है"
+        ]
+      },
+      "reason": "Remove an erroneous inherited assertion suggesting offspring are not denied. The reviewed note explicitly denies Allah having offspring while retaining the same adopted/taken base and exact Hindi target."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-17-20-literal-cases.json",
+      "index": 509,
+      "before": {
+        "ref": "25:8",
+        "word": 9,
+        "hindi": "कि खाता",
+        "base": "वह खाता है"
+      },
+      "after": {
+        "ref": "25:8",
+        "word": 9,
+        "hindi": "यह खाता",
+        "base": "वह खाता है"
+      },
+      "reason": "The eating verb expresses its third-person subject with यह खाता; the garden relation जिसमें से is a separate Arabic word and supplies no कि to this verb."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/clause-cases.json",
+      "index": 10,
+      "before": {
+        "ref": "23:51",
+        "ranges": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "noteCases": [
+          {
+            "start": 1,
+            "end": 2,
+            "contains": "23:52"
+          }
+        ]
+      },
+      "after": {
+        "ref": "23:51",
+        "ranges": [
+          [
+            1,
+            7
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "noteCases": [
+          {
+            "start": 1,
+            "end": 7,
+            "contains": "23:52"
+          }
+        ]
+      },
+      "reason": "Keep the vocative with the eating and good-work commands, rather than an orphan address. Retain the original following-verse note check on its complete clause."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/clause-cases.json",
+      "index": 30,
+      "before": {
+        "ref": "23:109",
+        "ranges": [
+          [
+            1,
+            7
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            12,
+            14
+          ]
+        ],
+        "noteCases": [
+          {
+            "start": 1,
+            "end": 7,
+            "contains": "भीतर का उद्धरण"
+          }
+        ]
+      },
+      "after": {
+        "ref": "23:109",
+        "ranges": [
+          [
+            1,
+            11
+          ],
+          [
+            12,
+            14
+          ]
+        ],
+        "noteCases": [
+          {
+            "start": 1,
+            "end": 11,
+            "contains": "भीतर का उद्धरण"
+          }
+        ]
+      },
+      "reason": "Keep the nested address with the believers’ prayer. Retain the independent nested-quotation assertion and final-praise clause."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/clause-cases.json",
+      "index": 44,
+      "before": {
+        "ref": "24:27",
+        "ranges": [
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            14,
+            18
+          ]
+        ],
+        "noteCases": []
+      },
+      "after": {
+        "ref": "24:27",
+        "ranges": [
+          [
+            1,
+            13
+          ],
+          [
+            14,
+            18
+          ]
+        ],
+        "noteCases": [
+          {
+            "start": 1,
+            "end": 13,
+            "contains": "अनुमति या सलाम की मनाही नहीं है"
+          }
+        ]
+      },
+      "reason": "Keep the address with the entrance, permission and greeting instructions; the reason remains a separate complete clause."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/literal-cases.json",
+      "index": 87,
+      "before": {
+        "ref": "23:74",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "यक़ीनन जो आख़िरत",
+            "text": "यक़ीनन"
+          },
+          {
+            "anchor": "वे हटे हुए हैं",
+            "text": "हटे हुए हैं"
+          }
+        ]
+      },
+      "after": {
+        "ref": "23:74",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "यक़ीनन जो आख़िरत",
+            "text": "यक़ीनन"
+          },
+          {
+            "anchor": "रास्ते से हटे हुए हैं",
+            "text": "हटे हुए हैं"
+          }
+        ]
+      },
+      "reason": "Natural Hindi moves the path relation between वे and हटे हुए हैं; certainty remains shared and only the anchor changes."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/literal-cases.json",
+      "index": 137,
+      "before": {
+        "ref": "25:20",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "खाना खाते ही थे",
+            "text": "खाते ही थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "25:20",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "भेजे, वे सब",
+            "text": "वे"
+          },
+          {
+            "anchor": "खाना खाते ही थे",
+            "text": "खाते ही थे"
+          }
+        ]
+      },
+      "reason": "The plural subject of the finite eating verb shares वे with explicit innahum; retain the entire emphatic predicate without borrowing खाना."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/literal-cases.json",
+      "index": 140,
+      "before": {
+        "ref": "24:2",
+        "word": 18,
+        "pieces": [
+          {
+            "anchor": "ईमान रखते हो",
+            "text": "ईमान रखते"
+          }
+        ]
+      },
+      "after": {
+        "ref": "24:2",
+        "word": 18,
+        "pieces": [
+          {
+            "anchor": "अगर तुम अल्लाह",
+            "text": "तुम"
+          },
+          {
+            "anchor": "ईमान रखते हो",
+            "text": "ईमान रखते"
+          }
+        ]
+      },
+      "reason": "The finite believing verb includes shared तुम; हो remains exclusive to kuntum. Retain the original predicate check and add the subject."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/literal-cases.json",
+      "index": 151,
+      "before": {
+        "ref": "24:47",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "हम ईमान लाए",
+            "text": "हम"
+          },
+          {
+            "anchor": "और बात मानी",
+            "text": "और बात मानी"
+          }
+        ]
+      },
+      "after": {
+        "ref": "24:47",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "और हमने बात मानी",
+            "text": "और हमने बात मानी"
+          }
+        ]
+      },
+      "reason": "Natural transitive perfect Hindi uses its own हमने in और हमने बात मानी. The obedience verb no longer borrows the separate earlier हम of believing."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/note-cases.json",
+      "index": 30,
+      "before": {
+        "ref": "23:53",
+        "word": 2,
+        "base": "उनका मामला / उनका दीन",
+        "context": "अपने मामले को",
+        "noteContains": "दीन के मामले"
+      },
+      "after": {
+        "ref": "23:53",
+        "word": 2,
+        "base": "उनका मामला / उनका दीन",
+        "context": "अपने दीन को",
+        "noteContains": "आशय दीन का मामला है"
+      },
+      "reason": "The contextual matter is explicitly the religion divided by the peoples; preserve base meaning while making the referent and explanatory note clear."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/note-cases.json",
+      "index": 54,
+      "before": {
+        "ref": "23:95",
+        "word": 6,
+        "base": "हम उनसे वादा करते हैं",
+        "context": "वादा इनसे करते हैं",
+        "noteContains": "हुम में उनसे"
+      },
+      "after": {
+        "ref": "23:95",
+        "word": 6,
+        "base": "हम उनसे वादा करते हैं",
+        "context": "इनसे … वादा करते हैं",
+        "noteContains": "हुम में उनसे"
+      },
+      "reason": "Natural relative clause order places इनसे before जिसका and वादा करते हैं after it; the card accurately shows the separated Hindi pieces."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/note-cases.json",
+      "index": 161,
+      "before": {
+        "ref": "25:20",
+        "word": 8,
+        "base": "वे ज़रूर खाते हैं",
+        "context": "खाते ही थे",
+        "noteContains": "लाम"
+      },
+      "after": {
+        "ref": "25:20",
+        "word": 8,
+        "base": "वे ज़रूर खाते हैं",
+        "context": "वे … खाते ही थे",
+        "noteContains": "लाम"
+      },
+      "reason": "The card includes the finite verb’s shared plural subject as well as its own emphatic eating predicate."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/note-cases.json",
+      "index": 169,
+      "before": {
+        "ref": "24:2",
+        "word": 18,
+        "base": "तुम ईमान रखते हो",
+        "context": "ईमान रखते",
+        "noteContains": "तुमिनून विश्वास रखने की "
+      },
+      "after": {
+        "ref": "24:2",
+        "word": 18,
+        "base": "तुम ईमान रखते हो",
+        "context": "तुम … ईमान रखते",
+        "noteContains": "ईमान रखने की क्रिया"
+      },
+      "reason": "The finite believing verb card includes shared तुम and explains why the separate हो still belongs to kuntum."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/note-cases.json",
+      "index": 175,
+      "before": {
+        "ref": "24:24",
+        "word": 5,
+        "base": "और उनके हाथ",
+        "context": "उनकी … हाथ",
+        "noteContains": "हम का स्वामित्व हाथों के"
+      },
+      "after": {
+        "ref": "24:24",
+        "word": 5,
+        "base": "और उनके हाथ",
+        "context": "उनके हाथ",
+        "noteContains": "हम का स्वामित्व हाथों के"
+      },
+      "reason": "An isolated masculine plural hand card requires उनके हाथ; the complete coordinated sentence correctly retains shared उनकी for the list."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/note-cases.json",
+      "index": 176,
+      "before": {
+        "ref": "24:24",
+        "word": 6,
+        "base": "और उनके पैर",
+        "context": "उनकी … और पैर",
+        "noteContains": "हम का सर्वनाम पैर उन्हीं"
+      },
+      "after": {
+        "ref": "24:24",
+        "word": 6,
+        "base": "और उनके पैर",
+        "context": "और उनके पैर",
+        "noteContains": "हम पैर उन्हीं लोगों के होने"
+      },
+      "reason": "An isolated masculine plural foot card requires उनके पैर; the explanatory note retains the common possessive relation in the full list."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/note-cases.json",
+      "index": 185,
+      "before": {
+        "ref": "24:47",
+        "word": 2,
+        "base": "हम ईमान लाए",
+        "context": "हम ईमान लाए",
+        "noteContains": "ना में हम है। हिंदी में "
+      },
+      "after": {
+        "ref": "24:47",
+        "word": 2,
+        "base": "हम ईमान लाए",
+        "context": "हम ईमान लाए",
+        "noteContains": "आमन्ना में ना हम का सर्वनाम है"
+      },
+      "reason": "Believing keeps its own हम and complete predicate; the note no longer incorrectly shares that subject with the independently written हमने of obedience."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/note-cases.json",
+      "index": 192,
+      "before": {
+        "ref": "24:47",
+        "word": 5,
+        "base": "और हमने बात मानी",
+        "context": "हम … और बात मानी",
+        "noteContains": "अतअना में ना हमने का सर्"
+      },
+      "after": {
+        "ref": "24:47",
+        "word": 5,
+        "base": "और हमने बात मानी",
+        "context": "और हमने बात मानी",
+        "noteContains": "अतअना में ना हमने का सर्"
+      },
+      "reason": "The obedience card matches its complete natural Hindi phrase, with attached na expressed as its own हमने."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/reverse-cases.json",
+      "index": 165,
+      "before": {
+        "ref": "24:47",
+        "word": 5,
+        "anchor": "और बात मानी",
+        "text": "मानी"
+      },
+      "after": {
+        "ref": "24:47",
+        "word": 5,
+        "anchor": "और हमने बात मानी",
+        "text": "मानी"
+      },
+      "reason": "The repaired sentence inserts the correct separate subject हमने; tapping मानी retains the same exact Arabic obedience verb."
+    }
+  ]
+}

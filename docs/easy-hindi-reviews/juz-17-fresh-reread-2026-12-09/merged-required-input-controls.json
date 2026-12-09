@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "acceptedBaseline": "a50724bc7840c8003a481c65a4d17259ddb44407",
+  "requiredInputAdditions": [
+    "data/easy-hindi/021.json",
+    "data/easy-hindi/022.json",
+    "source-vault/easy-hindi/surah-021.json",
+    "source-vault/easy-hindi/surah-022.json",
+    "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-retained-transitions.json",
+    "docs/easy-hindi-reviews/juz-18-fresh-reread-2026-12-09/native-fixture-transitions.json",
+    "docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/native-fixture-transitions.json",
+    "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-fixture-transitions.json",
+    "docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/inherited-fixture-transitions.json",
+    "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/inherited-fixture-transitions.json",
+    "docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/native-fixture-transitions.json",
+    "docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/native-fixture-transitions.json"
+  ],
+  "inputCount": 12,
+  "checks": [
+    {
+      "path": "data/easy-hindi/021.json",
+      "recordedWhenPresent": true,
+      "missingRaisesFileNotFound": true
+    },
+    {
+      "path": "data/easy-hindi/022.json",
+      "recordedWhenPresent": true,
+      "missingRaisesFileNotFound": true
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-021.json",
+      "recordedWhenPresent": true,
+      "missingRaisesFileNotFound": true
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-022.json",
+      "recordedWhenPresent": true,
+      "missingRaisesFileNotFound": true
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-retained-transitions.json",
+      "recordedWhenPresent": true,
+      "missingRaisesFileNotFound": true
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-18-fresh-reread-2026-12-09/native-fixture-transitions.json",
+      "recordedWhenPresent": true,
+      "missingRaisesFileNotFound": true
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/native-fixture-transitions.json",
+      "recordedWhenPresent": true,
+      "missingRaisesFileNotFound": true
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-fixture-transitions.json",
+      "recordedWhenPresent": true,
+      "missingRaisesFileNotFound": true
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/inherited-fixture-transitions.json",
+      "recordedWhenPresent": true,
+      "missingRaisesFileNotFound": true
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/inherited-fixture-transitions.json",
+      "recordedWhenPresent": true,
+      "missingRaisesFileNotFound": true
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/native-fixture-transitions.json",
+      "recordedWhenPresent": true,
+      "missingRaisesFileNotFound": true
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/native-fixture-transitions.json",
+      "recordedWhenPresent": true,
+      "missingRaisesFileNotFound": true
+    }
+  ],
+  "runnerControls": 21,
+  "parallelControls": 32,
+  "beforeAfterIdentities": {
+    "docs/easy-hindi-reviews/native-reader/run_all.py": {
+      "acceptedA507Sha256": "0cd890adba8e45fd73326c4b3b683a678bd6f1a551256ccc91c06f218aab9ee0",
+      "preUnionBranchSha256": "f83e6125c84aadcabf1a16bd6c57a6102c6bd62f49618e76830dae82984d4e29",
+      "finalSha256": "aba9c9eddb99e7456cb35dde24a841ff06cdc905e21c7f5ec8a0d36f15724be6",
+      "onlyTwelveAstInputAdditions": true
+    },
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py": {
+      "acceptedA507Sha256": "94eece8e7c2ddac7cc11126f03c26713a49679b17a04bd6a8658be59937768a1",
+      "preUnionBranchSha256": "30799ac41e2d39e9078bb0b79c05bb1d89ce767848bac7bcfdb01ac8bab87946",
+      "finalSha256": "442765e08ee45b727e19299a5eb4d5cd29e7a40416211bd45e98898171f24a9d",
+      "onlyTwelveAstInputAdditions": true
+    }
+  },
+  "allSevenAcceptedOverlayFilesUnchanged": true,
+  "assertionsAndSchedulingUnchanged": true
+}

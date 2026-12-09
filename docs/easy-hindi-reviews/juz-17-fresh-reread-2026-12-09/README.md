@@ -1,8 +1,8 @@
 # Para 17: fresh Arabic–Hindi reading and exact tap review
 
-Review date: 9 December 2026. Accepted baseline: `363add2e85716f52d06115f24e80ca88079acf4e`.
+Review date: 9 December 2026. Original reading baseline: `363add2e85716f52d06115f24e80ca88079acf4e`. Accepted integration baseline: `a50724bc7840c8003a481c65a4d17259ddb44407`, which brought in the concurrent Para 18 review while this work was being verified.
 
-This review covers **all of Al-Anbiya (21:1–112) and Al-Hajj (22:1–78)**: 190 ayahs, 2,443 body Arabic words and eight opening Bismillah words. The resulting easy-Hindi edition is **1.3.81**. Arabic source text is unchanged.
+This review covers **all of Al-Anbiya (21:1–112) and Al-Hajj (22:1–78)**: 190 ayahs, 2,443 body Arabic words and eight opening Bismillah words. The resulting merged easy-Hindi edition is **1.3.82**. Arabic source text is unchanged.
 
 ## Reading coverage and decisions
 
@@ -65,7 +65,7 @@ All 2,443 final base/context/note triplets match the Android-loaded values. An i
 
 ## Native interaction evidence
 
-The focused final run used **Robolectric 4.16.1, Android API 35, native graphics**, production reader classes and real `MotionEvent` delivery. All seven selected methods passed, with zero failures, errors or skipped tests, in 80.454 test seconds. All 587 captured inputs were unchanged during the run.
+The Para 17-focused run before the concurrent main integration used **Robolectric 4.16.1, Android API 35, native graphics**, production reader classes and real `MotionEvent` delivery. All seven selected methods passed, with zero failures, errors or skipped tests, in 80.454 test seconds. All 587 captured inputs were unchanged during that run. Its records remain stage-specific evidence; the final merged run is described below.
 
 | Interaction check | Observed result |
 | --- | --- |
@@ -86,17 +86,21 @@ These independent literals supplement exhaustive structural traversal: the trave
 
 A final reread of the audit record corrected transition 81 to name the exact canonical forms `ٱشْتَهَتْ` and `أَنفُسُهُمْ`, replacing different grammatical forms in its explanation. Application data, all eight retained expectations and all native assertions stayed unchanged; only the explanation and its authenticated digest changed. The seven-method run and its 587-input capture were repeated after that correction.
 
-All **257 previous native test methods remain**, with four new methods bringing the inventory to **261**. The focused local run does not claim to execute all 261; the full inventory remains in the repository CI workflow. This evidence is native simulation, not physical-device or AVD testing, and the content review is AI review rather than human scholar certification.
+The incoming Para 18 publication retained the original 257 native methods and added five. All **262 accepted main methods remain**, with four Para 17 additions bringing the final inventory to **266 methods in 60 bounded batches**. The earlier complete CI run on head `3352716b…` verified its then-current 261 methods in 59 batches; that historical result is recorded separately from final-commit CI.
+
+After combining both reviews, **20 selected methods passed in six fresh JVM batches**, with zero failures, errors or skips, in **243.412 test seconds**. All **593 recorded inputs stayed unchanged**. This run includes both complete Para 17/18 traversals, all fresh and retained Para 18 checks, the composed 1,527-case historical test, and the broad Para 17–20 regression. Para 17 retains every coverage count in the table above. The broad regression additionally covers **902 ayahs, 10,249 Arabic body targets, 36 openings and 21,711 Hindi targets per width**. The composed historical test now performs 14,004 Hindi gestures plus 3,212 explicit reverse gestures per width; its 1,527 cases remain intact.
+
+The merged local run covers those 20 selected methods; the full 266-method result belongs to the final PR's CI. This evidence is native simulation, not physical-device or AVD testing, and the content review is AI review rather than human scholar certification.
 
 ## Preserving accepted work
 
-The original 1,527-case fixture and the accepted Para 20/19 overlays remain byte-identical. `native-retained-transitions.json` binds eight exact successor expectations to the reviewed source hashes. It preserves each case's ayah, tapped Arabic word, assertion categories and reverse/visible-note assertion counts. No historical case is removed or skipped.
+The original 1,527-case fixture and all accepted overlays remain byte-identical. The merged loader composes **Para 20 → Para 19 → Para 18 → Para 17**. Their 29, 27, 5 and 8 transitions have disjoint indices, and each exact predecessor matches. Our transition document changes only its predecessor label to include Para 18; all eight Para 17 before/after expectations remain unchanged. It preserves each case's ayah, tapped Arabic word, assertion categories and reverse/visible-note assertion counts. No historical case is removed or skipped.
 
-The new publication guard checks all 3,134 accepted baseline files. Only the explicitly recorded Para 17 source/generated assets, review metadata, native tests/recorded inputs, the five required synthetic fixture inputs and CI routing may differ. Every added review artifact is sealed. The builder's non-metadata syntax tree, unrelated source data, canonical Arabic, and earlier review evidence must remain unchanged.
+The publication guard checks all **3,159 accepted main files** and permits exactly thirteen reviewed successors: Para 17 source/generated assets, review metadata, native tests and input recording, the synthetic test setup, and CI routing. Every added review artifact is sealed. All **34 incoming Para 18 data/evidence files** match accepted main exactly, and all **six Para 17 source/runtime/export files** match our reviewed pre-integration branch exactly. The builder's non-metadata syntax tree, canonical Arabic, accepted Para 18 metadata and all other Surah entries remain preserved.
 
-Earlier publication guards and their two test suites execute **unchanged** on a separate authenticated checkout of the exact accepted commit and tree. The wrapper verifies that snapshot before and after execution, forwards all existing historical replay parameters, and rechecks the live review afterward. The full historical matrix and current native suite remain enabled. Two issues found during independent integration review—the established alignment-link count and safe loading of generated SQLite—were corrected before sealing.
+The accepted Para 18 publication guard and its two test suites execute **unchanged** on a separate authenticated checkout of `a50724bc…`. The gate and all **18 + 36 parent tests passed**, as did all seven new review/mutation tests. The wrapper verifies that snapshot before and after execution, forwards all existing historical replay parameters, and rechecks the live review afterward. The workflow preserves Para 18's prior snapshot preparations and replay routes, including its Para 19/23 chain; an exact workflow derivation guards those routes. The full historical matrix and current native suite remain enabled. Two earlier issues found during independent integration review—the established alignment-link count and safe loading of generated SQLite—were corrected before sealing.
 
-The first PR CI run exposed an additional fixture setup omission before Android tests could start: the parallel-runner controls construct a small synthetic repository, which lacked the five newly recorded Para 17 inputs. Exactly five filenames were added to its existing dummy-file list. All 32 parallel controls and 21 runner controls then passed locally, and five negative probes confirmed that deleting any required input still fails. The publication guard removes only those five added list entries from a temporary syntax tree and requires the entire remaining test file to equal the original; no assertions, scenarios or runner logic may change. The original test file remains unchanged in the accepted historical checkout.
+The first PR CI run exposed a fixture setup omission before Android tests could start: its small synthetic repository lacked the five new Para 17 inputs. The subsequent concurrent-main review also found seven accepted transition documents consumed by the composed reader but absent from CI input receipts. The final recorder therefore adds **exactly twelve mandatory paths**: four Para 17 source/export files and eight transition documents. The synthetic fixture supplies the same twelve files. All **21 runner controls, 32 parallel controls and twelve delete-one-input probes pass**; every missing input still fails. Removing only those twelve additions restores both complete Python ASTs to accepted main, preserving all assertions and scheduling. The original accepted files remain unchanged in the historical checkout.
 
 ## Reproduce the checks
 
@@ -110,7 +114,7 @@ python3 docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/integration.py --
 python3 docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/test_review.py
 ```
 
-For unchanged predecessor replay, prepare a separate clean checkout of `363add2e85716f52d06115f24e80ca88079acf4e`, then run the new integration script with `--baseline-snapshot /absolute/path/to/checkout`. Its `--parent-test test_integration.py` and `--parent-test test_verification.py` routes execute the accepted predecessor suites. The workflow prepares all additional historical snapshots and runs the existing complete offline/native checks.
+For unchanged predecessor replay, prepare a separate clean checkout of `a50724bc7840c8003a481c65a4d17259ddb44407`, then run the new integration script with `--baseline-snapshot /absolute/path/to/checkout`. Its `--parent-test test_integration.py` and `--parent-test test_verification.py` routes execute the accepted Para 18 suites. A shallow checkout must also fetch the original `363add2…` reading baseline. The workflow prepares all additional historical snapshots and runs the existing complete offline/native checks.
 
 ## Evidence index
 
@@ -121,13 +125,18 @@ For unchanged predecessor replay, prepare a separate clean checkout of `363add2e
 - `effective-card-deltas.json`: actual effective runtime card changes.
 - `baseline-card-mismatches.json`: the 29 original export/runtime mismatches.
 - `structural-card-audit.json`, `audit_alignment.py`: complete canonical/card/owner audit and reproducible implementation.
-- `native-receipt.json`, `native-inputs.json`, `native-run.log`, `native-results.xml`: final focused execution and stable input evidence. The XML omits host JVM properties; its testcase results and captured output are retained. The receipt records original scratch paths; the corresponding evidence is preserved here under these filenames.
+- `native-receipt.json`, `native-inputs.json`, `native-run.log`, `native-results.xml`: the seven-method execution before concurrent-main integration and its stable input evidence. The XML omits host JVM properties; its testcase results and captured output are retained. The receipt records original scratch paths; the corresponding evidence is preserved here under these filenames.
 - `baseline-negative-controls.log`, `native-runner-tests.log`: original-defect reproduction and runner controls.
 - `native-retained-transitions.json`: eight exact reviewed successors to retained assertions.
 - `peer-integration-review.json`: independent integration/workflow code review.
 - `ci-fixture-repair.json`, `parallel-reader-controls.log`, `ci-followup-peer-review.json`: the reproduced CI fixture omission, passing controls and independent review of its narrow fix.
 - `local-verification.json`, `validation-tests.log`: observed local validation and accepted-baseline replay results.
 - `explanation-correction-record.json`, `wordform-peer-review.json`: exact canonical-word correction to an audit explanation, its independent confirmation and unchanged-program proof.
+- `main18-data-preservation.json`, `main18-integration-review.json`: independent concurrent-main preservation and workflow/guard review.
+- `merged-native-inventory.json`, `merged-historical-composition.json`, `merged-required-input-controls.json`: exact method preservation, composed historical cases and the twelve mandatory dependencies.
+- `merged-native-receipt.json`, `merged-native-results.json`, `merged-native-inputs.json`, `merged-native.log`, `merged-native-batches/`: final 20-method combined execution, stable inputs and six JUnit reports with host properties removed.
+- `final-merged-evidence-review.json`: independent parsing of all six merged reports, input records, stage labels and current publication controls.
+- `premerge-ci-reader-verification.json`: independent verification of the earlier complete 261-method CI artifact; it does not substitute for final-commit CI.
 - `publication.json`, `integration.py`, `test_review.py`: sealed publication boundary and semantic/mutation controls.
 
 Primary reference URLs consulted for interpretive questions are recorded in the per-surah review ledgers. Final PR/merge status and full CI results belong to the repository's actual pull request and check records, rather than a pre-publication claim in this report.
