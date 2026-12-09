@@ -103,8 +103,10 @@ final class LinkedAyahTranslation extends LinearLayout {
             // later ayah, as 18:1 does for both 18:2 and 18:4.
             for (LinkedAyahTranslation source : earlierReaders) connectContinuationFrom(source);
         } else if (!earlierReaders.isEmpty()
-                && (surah >= 67 && surah <= 77 || surah == 30 && ayah == 18)) {
-            // Preserve the existing adjacent-only policy outside Para 15.
+                && (surah >= 67 && surah <= 77 || surah == 30 && ayah == 18
+                || surah == 9 && ayah == 118 || surah == 10 && ayah == 105)) {
+            // Para 11 carries verbs from the exact adjacent 9:117 and 10:104
+            // sources. Preserve the adjacent-only policy outside Para 15.
             connectContinuationFrom(earlierReaders.get(earlierReaders.size() - 1));
         }
     }

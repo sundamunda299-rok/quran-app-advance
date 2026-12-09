@@ -1,0 +1,934 @@
+{
+  "reviewer": "reference_review",
+  "scope": "Juz 11: At-Tawbah 9:93–129 and Hud 11:1–5 only",
+  "head_reviewed": "3494c42760bf614c649965ddd54f609eb302202b",
+  "coverage": {
+    "ayahs": 42,
+    "arabic_words": 824,
+    "runtime_clauses": 120
+  },
+  "method": "Fresh read of every current runtime ayah, token/card and Hindi owner; compare original Arabic and local English Saheeh; external primary Quranic Arabic Corpus verification of ambiguous grammar. Prior reports were not used as reading evidence. No repository files edited. Root independently reread all 42 verses.",
+  "boundaries_source": "https://qul.tarteel.ai/resources/quran-metadata/68?juz=11",
+  "findings": [
+    {
+      "id": "P11-TWH-01",
+      "ref": "9:116",
+      "kind": "word_card_function",
+      "severity": "meaning_clarification",
+      "wordIds": [
+        14
+      ],
+      "old": {
+        "baseMeaning": "से या में से",
+        "contextMeaning": "कोई",
+        "teacherNote": "यह शुरुआत, जगह या किसी समूह में से होने की बात जोड़ता है।"
+      },
+      "proposed": {
+        "baseMeaning": "कोई भी",
+        "contextMeaning": "कोई",
+        "teacherNote": "नकारात्मक वाक्य में यह मिन किसी भी रखवाले या मददगार के न होने पर ज़ोर देता है। यहाँ इसका अर्थ किसी समूह में से नहीं है।"
+      },
+      "reason": "Min before indefinite wali in negative existential is emphatic/min zaida, not separation or partitive source. Context already correctly translates कोई.",
+      "sources": [
+        "https://corpus.quran.com/grammar.jsp?chapter=9&verse=116"
+      ]
+    },
+    {
+      "id": "P11-TWH-02",
+      "ref": "9:118",
+      "kind": "continued_word_alignment",
+      "severity": "required",
+      "wordIds": [
+        1
+      ],
+      "old": {
+        "hindi": [
+          1,
+          "भी तौबा कबूल की "
+        ],
+        "contextMeaning": "और … की भी तौबा कबूल की"
+      },
+      "proposed": {
+        "hindi": [
+          [
+            1,
+            "भी "
+          ],
+          [
+            0,
+            "तौबा कबूल की ",
+            "Q:9:117:W:22"
+          ]
+        ],
+        "contextMeaning": "और … की भी",
+        "baseMeaning": "और पर",
+        "teacherNote": "वअला इन तीन लोगों को पिछली आयत के लोगों से जोड़ता है। तौबा कबूल की की क्रिया पिछली आयत 9:117 के ताबा से पूरी होती है।"
+      },
+      "reason": "Local وَعَلَى is conjunction + preposition, not forgiveness verb. Grammar explicitly coordinates this phrase with prior عَلَيْهِمْ, governed by 9:117 w22 تَابَ. Cross-ayah target must be w22, not first tab w2. Keep original verse wording.",
+      "sources": [
+        "https://corpus.quran.com/grammar.jsp?chapter=9&verse=118"
+      ],
+      "root_concurred": true
+    },
+    {
+      "id": "P11-TWH-03",
+      "ref": "9:118",
+      "kind": "language_simplification",
+      "severity": "recommended",
+      "wordIds": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "old": "अल्लाह से बचने की पनाह उसके पास के सिवा कहीं नहीं",
+      "proposed": "अल्लाह से बचने के लिए पनाह सिर्फ़ उसी के पास है",
+      "proposed_segments": [
+        [
+          20,
+          "अल्लाह "
+        ],
+        [
+          19,
+          "से बचने के लिए "
+        ],
+        [
+          18,
+          "पनाह "
+        ],
+        [
+          21,
+          "सिर्फ़ ",
+          [
+            17
+          ]
+        ],
+        [
+          22,
+          "उसी के पास है, "
+        ]
+      ],
+      "proposed_wordMeanings": {
+        "17": {
+          "baseMeaning": "नहीं",
+          "contextMeaning": "नहीं",
+          "teacherNote": "ला और आगे का इल्ला मिलकर पनाह सिर्फ़ अल्लाह ही के पास होने का सीमित भाव देते हैं।"
+        },
+        "19": {
+          "contextMeaning": "से बचने के लिए"
+        },
+        "21": {
+          "baseMeaning": "सिवा",
+          "contextMeaning": "सिर्फ़",
+          "teacherNote": "ला और इल्ला की पूरी बनावट का सहज हिंदी भाव सिर्फ़ है।"
+        },
+        "22": {
+          "baseMeaning": "उसकी ओर",
+          "contextMeaning": "उसी के पास है"
+        }
+      },
+      "reason": "Existing पास के सिवा phrase is awkward Hindi. Proposed exclusivity preserves refuge FROM Allah only TO/WITH Him; no new doctrine or omitted negation meaning.",
+      "sources": [
+        "https://corpus.quran.com/translation.jsp?chapter=9&verse=118"
+      ]
+    },
+    {
+      "id": "P11-TWH-04",
+      "ref": "9:122",
+      "kind": "shared_owner_spillover",
+      "severity": "required",
+      "wordIds": [
+        16,
+        17
+      ],
+      "old": {
+        "hindi": [
+          17,
+          "उसे",
+          [
+            16
+          ]
+        ],
+        "w16_contextMeaning": "और उसे ख़बरदार करें"
+      },
+      "proposed": {
+        "hindi": [
+          17,
+          "उसे"
+        ],
+        "w16_contextMeaning": "और ख़बरदार करें",
+        "w16_linkMeaning": "और ख़बरदार करें"
+      },
+      "reason": "वَلِيُنذِرُوا has conjunction + purpose + verb + SUBJECT pronoun only. Hindi उसे is object referring to separate accusative قَوْمَهُمْ w17. Tapping warning verb should not select this separate object. Existing teacher note already attributes उसे to qawm.",
+      "sources": [
+        "https://corpus.quran.com/wordmorphology.jsp?location=(9:122:16)",
+        "https://corpus.quran.com/wordmorphology.jsp?location=(9:122:17)"
+      ],
+      "root_concurred": true
+    },
+    {
+      "id": "P11-TWH-05",
+      "ref": "11:3",
+      "kind": "word_card_lexical_meaning",
+      "severity": "required",
+      "wordIds": [
+        7
+      ],
+      "old": {
+        "baseMeaning": "वह तुम्हें रहने देगा",
+        "contextMeaning": "वह तुम्हें रहने देगा",
+        "teacherNote": "यहाँ इस शब्द का मतलब है: वह तुम्हें रहने देगा।"
+      },
+      "proposed": {
+        "baseMeaning": "वह तुम्हें सुख उठाने देगा",
+        "contextMeaning": "वह तुम्हें रहने देगा",
+        "teacherNote": "युमत्तिअकुम का अर्थ तुम्हें सुख या फ़ायदा उठाने देना है। आगे के मताअन हसनन के साथ पूरी बात सहज हिंदी में सुख से रहने देगा कही गई है।"
+      },
+      "reason": "Standalone base card residence/permission to stay loses core enjoyment/provision sense of mattaa. Full-verse सुख से रहने देगा remains semantically accurate and its phrase split need not change.",
+      "sources": [
+        "https://corpus.quran.com/wordmorphology.jsp?location=(11:3:7)",
+        "https://corpus.quran.com/qurandictionary.jsp?q=mtE"
+      ]
+    },
+    {
+      "id": "P11-TWH-06",
+      "ref": "11:5",
+      "kind": "missing_shared_pronoun",
+      "severity": "required",
+      "wordIds": [
+        13,
+        15
+      ],
+      "old": {
+        "hindi": [
+          13,
+          "उनकी छिपी"
+        ],
+        "w15_contextMeaning": "खुली"
+      },
+      "proposed": {
+        "hindi": [
+          [
+            13,
+            "उनकी ",
+            [
+              15
+            ]
+          ],
+          [
+            13,
+            "छिपी"
+          ]
+        ],
+        "w15_contextMeaning": "उनकी खुली",
+        "w15_linkMeaning": "उनकी खुली",
+        "w15_teacherNote": "युलिनून खुलकर बताने की क्रिया है और इसमें वे का सर्वनाम भी है। हिंदी में उनकी छिपी और खुली बात कहा गया है; उनकी दोनों क्रियाओं के लिए साझा है।"
+      },
+      "reason": "Both conceal and reveal verbs contain their own explicit plural subject. Nominalized Hindi shares उनकी across the two. Share only pronoun; do not extend w15 highlighting onto छिपी.",
+      "sources": [
+        "https://corpus.quran.com/wordmorphology.jsp?location=(11:5:15)"
+      ]
+    },
+    {
+      "id": "P11-TWH-07",
+      "ref": "9:124",
+      "kind": "phrase_group_spillover",
+      "severity": "required",
+      "wordIds": [
+        1,
+        2
+      ],
+      "old": {
+        "links": [
+          [
+            1,
+            2,
+            "और जब"
+          ]
+        ],
+        "hindi": [
+          [
+            1,
+            "और जब "
+          ]
+        ]
+      },
+      "proposed": {
+        "links": [
+          [
+            1,
+            1,
+            "और जब"
+          ],
+          [
+            2,
+            2,
+            "जब पर ज़ोर"
+          ]
+        ],
+        "hindi": [
+          [
+            1,
+            "और "
+          ],
+          [
+            1,
+            "जब ",
+            [
+              2
+            ]
+          ]
+        ],
+        "w1_teacherNote": "वइज़ा में और और जब हैं। जब से शुरू हुई स्थिति का हिंदी परिणाम तो से जुड़ता है।",
+        "w2_teacherNote": "यह मा जब की बात पर ज़ोर देता है। इसका अलग अर्थ नहीं या क्या नहीं है; हिंदी में यह केवल जब के साथ साझा है।"
+      },
+      "reason": "Emphatic ma reinforces temporal إذا but does not encode conjunction wa; existing whole group incorrectly makes ma select और. In9:127 retain तो solely underw1, not sharedw2.",
+      "sources": [
+        "https://corpus.quran.com/grammar.jsp?chapter=9&verse=124"
+      ],
+      "sourceNote": "The detailed Arabic iʿrab explicitly describes ma as zaʾidah (emphatic); this is more specific than the morphology page’s broad relative-pronoun tag."
+    },
+    {
+      "id": "P11-TWH-08",
+      "ref": "9:127",
+      "kind": "phrase_group_spillover",
+      "severity": "required",
+      "wordIds": [
+        1,
+        2
+      ],
+      "old": {
+        "links": [
+          [
+            1,
+            2,
+            "और जब"
+          ]
+        ],
+        "hindi": [
+          [
+            1,
+            "और जब "
+          ]
+        ]
+      },
+      "proposed": {
+        "links": [
+          [
+            1,
+            1,
+            "और जब"
+          ],
+          [
+            2,
+            2,
+            "जब पर ज़ोर"
+          ]
+        ],
+        "hindi": [
+          [
+            1,
+            "और "
+          ],
+          [
+            1,
+            "जब ",
+            [
+              2
+            ]
+          ]
+        ],
+        "w1_teacherNote": "वइज़ा में और और जब हैं। जब से शुरू हुई स्थिति का हिंदी परिणाम तो से जुड़ता है।",
+        "w2_teacherNote": "यह मा जब की बात पर ज़ोर देता है। इसका अलग अर्थ नहीं या क्या नहीं है; हिंदी में यह केवल जब के साथ साझा है।"
+      },
+      "reason": "Emphatic ma reinforces temporal إذا but does not encode conjunction wa; existing whole group incorrectly makes ma select और. In9:127 retain तो solely underw1, not sharedw2.",
+      "sources": [
+        "https://corpus.quran.com/grammar.jsp?chapter=9&verse=127"
+      ],
+      "sourceNote": "The detailed Arabic iʿrab explicitly describes ma as zaʾidah (emphatic); this is more specific than the morphology page’s broad relative-pronoun tag."
+    }
+  ],
+  "ayah_reviews": [
+    {
+      "ref": "9:93",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 19,
+      "runtime_clause_count": 3,
+      "observation": "Checked restriction innama and contextual blame/sabil; permission verb includes context-supplied staying behind; shared rahna correctly carries bi-an + yakunu, seal and negation distinct.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:94",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 30,
+      "runtime_clause_count": 7,
+      "observation": "Checked future excuses, no/never distinction, reported information, future action, unseen/witnessed shared noun, and past tense from kuntum. No substantive semantic error.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:95",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 18,
+      "runtime_clause_count": 4,
+      "observation": "Checked oath bi-Allah, turning away, moral impurity, hell and recompense. Oath card correctly avoids help-request interpretation. No new required change.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:96",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 14,
+      "runtime_clause_count": 2,
+      "observation": "Checked conditional رضوا and concessive response, not-pleased negation and lawbreaking people. Hindi particles retain distinct owners.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:97",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 16,
+      "runtime_clause_count": 2,
+      "observation": "Checked bedouin scope, kufr/nifaq, more-likely-not-to-know construction and limits of revelation. Shared में between kufr/nifaq is justified.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:98",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 16,
+      "runtime_clause_count": 3,
+      "observation": "Checked expenditure counted as loss, awaited misfortunes and misfortune returning upon them. Bura/dawr/emphatic-unhin ownership is coherent.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:99",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 27,
+      "runtime_clause_count": 4,
+      "observation": "Checked faith, expenditure as nearness, and prophet’s prayers. Salawat correctly means prayers here; shared रास्ता and पर represent real ellipsis/coordination.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:100",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 25,
+      "runtime_clause_count": 4,
+      "observation": "Checked Muhajirun/Ansar distinction, following with good conduct, reciprocal approval, gardens/streams and permanence. No required change.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:101",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 22,
+      "runtime_clause_count": 3,
+      "observation": "Checked two groups of hypocrites, persistence, Prophet-versus-Allah knowledge contrast, two punishments and later greater punishment. Slightly unusual Hindi order remains intelligible.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:102",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 17,
+      "runtime_clause_count": 4,
+      "observation": "Checked confession, mixed deeds, hoped-for acceptance and mercy. Repeated काम on bad adjective is explained ellipsis of earlier عمل; retaining it avoids speculative remapping.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:103",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 16,
+      "runtime_clause_count": 4,
+      "observation": "Checked taking charity, purification/growth, prayers as reassurance. Different senses of salat and tazkiya are explained in notes.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:104",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 16,
+      "runtime_clause_count": 2,
+      "observation": "Checked acceptance of repentance/charity and divine tawwab adjective. Main and mapped meanings accurate; sentence split is a presentation choice.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:105",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 16,
+      "runtime_clause_count": 4,
+      "observation": "Checked work command, seeing by Allah/Messenger/believers, future return, shared hidden/witnessed noun and past deeds. No required change.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:106",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 12,
+      "runtime_clause_count": 2,
+      "observation": "Checked deferred judgment, punish-or-accept-repentance alternatives. Divine yatub is accurately distinguished from servants repenting.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:107",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 24,
+      "runtime_clause_count": 3,
+      "observation": "Checked harmful mosque purposes, earlier adversary, exclusive intention claim and emphatic liars. Shared purpose को across four purposes and in/illa restriction are legitimate.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:108",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 23,
+      "runtime_clause_count": 4,
+      "observation": "Checked prohibition on prayer in that mosque, first-day piety foundation and purifying people. Wording is somewhat literal but clear; no unsupported doctrinal change.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:109",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 27,
+      "runtime_clause_count": 2,
+      "observation": "Checked opposing building foundations, collapsing bank, fall with builder into hellfire, and guide-negation. Genitive के/की are linked to correct possessors.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:110",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 15,
+      "runtime_clause_count": 2,
+      "observation": "Checked continuing doubt, la-yazalu group and illa-an threshold. Idiomatic paired-word ownership justified; no gap or word spillover found.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:111",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 37,
+      "runtime_clause_count": 6,
+      "observation": "Checked purchase metaphor, fight/kill/be-killed voices, promised recompense, comparative covenant, contracted bargain and achievement. Relative pronoun shared with bihi is justified.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:112",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 16,
+      "runtime_clause_count": 2,
+      "observation": "Checked all listed qualities; saihun fasting interpretation is explicitly identified as a traditional interpretation alongside travel in note, consistent with parallel translations.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:113",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 20,
+      "runtime_clause_count": 1,
+      "observation": "Checked scope of forgiveness prohibition after knowledge, kinship concession and maqana-lam idiom. No required meaning change.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:114",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 22,
+      "runtime_clause_count": 3,
+      "observation": "Checked Abraham’s promise, break with father after knowledge, exclusive reason and compassion/forbearance. No required mapping change.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:115",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 18,
+      "runtime_clause_count": 2,
+      "observation": "Checked guided-then-straying construction and until clarification. Hindi न belongs to boundary phrase, not affirmative clarify verb; source preserves this.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:116",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 17,
+      "runtime_clause_count": 3,
+      "observation": "Checked sovereignty, life/death, no protector/helper apart from Allah. Flagged min w14 emphatic-any context: generic from/among base and note misteach its actual function.",
+      "finding_ids": [
+        "P11-TWH-01"
+      ]
+    },
+    {
+      "ref": "9:117",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 27,
+      "runtime_clause_count": 3,
+      "observation": "Checked divine turning in mercy versus servants’ repentance, first hardship, almost wavering hearts, second tab and pronoun roles. This supplies explicit continued verb for following ayah.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:118",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 31,
+      "runtime_clause_count": 3,
+      "observation": "Checked deferred three, vast earth seeming narrow, inward anguish, certainty of refuge only with Allah and repentance purpose. Flagged carried-forward tab wrongly attached to local wa-ala; source grammar confirms 9:117 w22. Also recommend natural Hindi refuge syntax.",
+      "finding_ids": [
+        "P11-TWH-02",
+        "P11-TWH-03"
+      ]
+    },
+    {
+      "ref": "9:119",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 8,
+      "runtime_clause_count": 1,
+      "observation": "Checked address, fear of Allah and company of truthful people. Address division allo/iman is legitimate compound rendering.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:120",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 52,
+      "runtime_clause_count": 4,
+      "observation": "Checked stay-behind restriction, preferring lives, every hardship/advance/success credited, and retained reward. Nonlocal shared exception/negation spans reflect the Arabic cumulative construction and are justified.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:121",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 18,
+      "runtime_clause_count": 2,
+      "observation": "Checked any expenditure and valley crossing recorded, then best reward. Shared खर्च noun/verb and exception universality are justified.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:122",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 22,
+      "runtime_clause_count": 2,
+      "observation": "Checked all-at-once restriction and traditional alternative learning-party interpretation disclosed in note. Flagged Hindi उसे shared with warning verb despite no Arabic object suffix there; sole local object owner should remain qawmahum w17.",
+      "finding_ids": [
+        "P11-TWH-04"
+      ]
+    },
+    {
+      "ref": "9:123",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 16,
+      "runtime_clause_count": 2,
+      "observation": "Checked nearby adversaries, firmness and support for muttaqin. No unlinked or shifted lexical Hindi found.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:124",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 18,
+      "runtime_clause_count": 2,
+      "observation": "Checked revelation timing, challenge to increased faith and believers’ joy. Shared किसका with verb object suffix accurately reflects its reference. Second-pass refinement: emphatic ma should share only जब; preserve conjunction और and result तो exclusively under वइज़ा.",
+      "finding_ids": [
+        "P11-TWH-07"
+      ]
+    },
+    {
+      "ref": "9:125",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 12,
+      "runtime_clause_count": 2,
+      "observation": "Checked illness/evil increase and dying in disbelief. Shared उनकी with increase verb object suffix is justified. Main Hindi is literal but meaning intact.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:126",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 16,
+      "runtime_clause_count": 2,
+      "observation": "Checked one/two annual trials, no repentance and no lesson. No required correction.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:127",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 21,
+      "runtime_clause_count": 3,
+      "observation": "Checked look-at-each-other, anybody seeing, departure and hearts turned. min-ahad emphatic-any pair already has correct local card meaning unlike 9:116 w14. Second-pass refinement: emphatic ma should share only जब; preserve conjunction और and result तो exclusively under वइज़ा.",
+      "finding_ids": [
+        "P11-TWH-08"
+      ]
+    },
+    {
+      "ref": "9:128",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 14,
+      "runtime_clause_count": 4,
+      "observation": "Checked messenger from among audience, suffering weighing upon him, eagerness for welfare and mercy towards believers. No required correction.",
+      "finding_ids": []
+    },
+    {
+      "ref": "9:129",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 15,
+      "runtime_clause_count": 3,
+      "observation": "Checked turning-away conditional, Allah sufficiency, deity exclusion, reliance and great throne. Genitive owner and meaning notes accurate.",
+      "finding_ids": []
+    },
+    {
+      "ref": "11:1",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 10,
+      "runtime_clause_count": 2,
+      "observation": "Checked disconnected letters, book introduction, perfected/passive verses, detailed exposition and wise/aware source. min-ladun phrase sharing justified.",
+      "finding_ids": []
+    },
+    {
+      "ref": "11:2",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 9,
+      "runtime_clause_count": 2,
+      "observation": "Checked worship restriction and Prophet as speaker for warning/good news. Supplied kisi ki correctly belongs to restriction, not Allah or worship verb.",
+      "finding_ids": []
+    },
+    {
+      "ref": "11:3",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 25,
+      "runtime_clause_count": 3,
+      "observation": "Checked repentance commands, provision until fixed time, reward for virtue and feared great-day punishment. Flagged w7 base meaning: residence-only रहने देगा omits lexical enjoyment/provision; context phrase can remain with explanatory note.",
+      "finding_ids": [
+        "P11-TWH-05"
+      ]
+    },
+    {
+      "ref": "11:4",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 8,
+      "runtime_clause_count": 1,
+      "observation": "Checked return to Allah and ability over everything. Exact Hindi ownership and cardinal pronoun meanings are clear.",
+      "finding_ids": []
+    },
+    {
+      "ref": "11:5",
+      "reviewed_fields": [
+        "fullAyahEasy",
+        "every clauseHindi",
+        "every arToken text/baseMeaning/contextMeaning/teacherNote",
+        "every hiToken primary/shared owner"
+      ],
+      "arabic_word_count": 19,
+      "runtime_clause_count": 3,
+      "observation": "Checked folding breasts/hiding, clothing cover, Allah knowing what they conceal/reveal and inward thoughts. Flagged shared उनकी missing for w15: split pronoun from छिपी and share only pronoun across conceal/reveal verbs.",
+      "finding_ids": [
+        "P11-TWH-06"
+      ]
+    }
+  ],
+  "retained_interpretations": [
+    {
+      "ref": "9:112",
+      "word": 4,
+      "reason": "saihoun fasting remains a traditional interpretation disclosed alongside travel; no forced semantic rewrite.",
+      "source": "https://corpus.quran.com/translation.jsp?chapter=9&verse=112"
+    },
+    {
+      "ref": "9:122",
+      "word": 13,
+      "reason": "Existing learning-party interpretation is explicitly disclosed alongside stay-behind learning interpretation; avoid replacing accepted interpretive choice."
+    },
+    {
+      "ref": "9:102",
+      "word": 8,
+      "reason": "Second काम is legitimate omitted noun restated with bad adjective; base is correctly बुरा and note discloses repetition."
+    }
+  ]
+}
