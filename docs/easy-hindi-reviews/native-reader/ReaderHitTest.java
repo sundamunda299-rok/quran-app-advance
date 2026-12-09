@@ -2800,6 +2800,18 @@ public class ReaderHitTest {
                 cases.length(), boundaryTaps, noteChecks);
     }
 
+    @Test public void juzNineteenFreshLiteralTargetsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("para19-fresh-2026-12-09", 19, 19, "native-literal-cases.json");
+    }
+
+    @Test public void juzNineteenFreshReverseTargetsAtBothWidthsAndLayouts() throws Exception {
+        verifyReviewedReverseTargets("para19-fresh-2026-12-09", 19, 19, "native-reverse-cases.json");
+    }
+
+    @Test public void juzNineteenFreshWordCardsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("para19-fresh-2026-12-09", 19, 19, "native-card-cases.json");
+    }
+
     @Test public void productionTapsForEveryJuzNineteenWord() throws Exception {
         verifyTanzilJuz(19, 339, 2611, 8);
         verifyOpeningBismillah(26, 27);

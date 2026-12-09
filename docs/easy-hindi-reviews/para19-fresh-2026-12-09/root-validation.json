@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "baselineCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "sourceChanges": 35,
+  "mainParagraphChanges": 9,
+  "checks": [
+    {
+      "command": "python3 tools/build_easy_hindi.py",
+      "result": "PASS",
+      "authoredAyahs": 6229,
+      "existingFatihaAyahs": 7
+    },
+    {
+      "command": "python3 tools/build_content.py",
+      "result": "PASS",
+      "ayahs": 6236,
+      "words": 77881,
+      "completeTranslations": 5,
+      "translationCoordinates": 31180,
+      "quranSqliteSha256": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57"
+    },
+    {
+      "command": "python3 tools/validate_easy_hindi.py",
+      "result": "PASS",
+      "missingAyahs": 0,
+      "pendingClauses": 0
+    },
+    {
+      "command": "python3 tools/test_easy_hindi_validation.py",
+      "result": "PASS",
+      "tests": 110
+    },
+    {
+      "command": "python3 tools/check.py with complete OpenJDK21.0.2 bin first on PATH",
+      "result": "PASS",
+      "coreChecks": 163,
+      "audioBoundaryTests": 7,
+      "ayahCoordinates": 6236,
+      "sourceTokenMappings": 6236,
+      "consecutiveAyahTransitions": 6122,
+      "localHadithPackBundled": false,
+      "androidResourceCompilerUsed": false
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/para19-fresh-2026-12-09/verify.py",
+      "result": "PASS",
+      "evidence": "final-data-verification.json"
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/para19-fresh-2026-12-09/test_review.py",
+      "result": "PASS",
+      "tests": 8,
+      "evidence": "adversarial-tests.log"
+    },
+    {
+      "command": "current workflow Para29 line, Para24 deep, Para28 deep/preservation and follow-up gates",
+      "result": "PASS",
+      "commands": 9,
+      "tests": 59
+    },
+    {
+      "command": "unchanged preceding Para25 integration gate on authenticated accepted tree",
+      "result": "PASS",
+      "evidence": "retained-para25-baseline-check.json"
+    },
+    {
+      "command": "final five-method native reader run",
+      "result": "PASS",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "evidence": "final-native.json"
+    },
+    {
+      "command": "recompute all final native input hashes after remaining review/documentation work",
+      "result": "PASS",
+      "inputCount": 386,
+      "changedInputs": []
+    },
+    {
+      "command": "git diff --check over all changed files except the two verbatim native stdout logs",
+      "result": "PASS",
+      "note": "The native logs retain Maven original trailing spaces; their exact bytes are authenticated by the execution receipts. Source, data, tests and documentation have no whitespace errors."
+    }
+  ],
+  "environmentResolution": "The installed runtime lacked lib/ct.sym, so initial core-check attempts stopped at javac --release17. A separate complete official OpenJDK21.0.2 archive was downloaded into scratch, verified against publisher SHA256 a2def047a73941e01a73739f92755f86b895811afb1f91243db214cff5bdac3f, and used to rerun the unchanged gate successfully. No system JDK, compiler flags or repository checks were weakened.",
+  "ciScope": "The complete226-method native suite and Android packaging/lint are executed by the pull-request workflow. Their server result is reported on the PR, rather than inferred from these focused local checks."
+}

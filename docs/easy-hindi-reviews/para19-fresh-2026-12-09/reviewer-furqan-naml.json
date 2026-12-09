@@ -1,0 +1,2458 @@
+{
+  "reviewer": "review_furqan_naml",
+  "date": "2026-12-09",
+  "baseCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "scope": {
+    "ranges": [
+      "25:21-25:77",
+      "27:1-27:55"
+    ],
+    "ayahCount": 112,
+    "bodyWords": 1293
+  },
+  "method": "Fresh manual ayah-by-ayah reading of Arabic/effective Hindi main text, all word bases/context meanings and explicit Hindi ownership; checked all principal local Jalandhari comparison verses, and local Omari/Saheeh for disputed or modified readings. Read all distinct effective non-default notes and each custom note; simple generated notes that only repeat the already-read context were not represented as a new independent reference. Truncated output at 25:70 and 27:42 was explicitly re-opened and read in full.",
+  "tapReviewLimit": "These records are semantic and source-ownership reasoning, not a claim of Android execution. Native 360/510px validation is performed separately by the engineering agent/root. Hand-authored literal/reverse/card fixtures are included for the changes.",
+  "sources": [
+    {
+      "path": "source-vault/tanzil/quran-uthmani.txt",
+      "role": "canonical Arabic; unchanged"
+    },
+    {
+      "path": "source-vault/translations/urdu_jalandhari.json",
+      "role": "all112 assigned comparison verses read; original snapshot unchanged"
+    },
+    {
+      "path": "source-vault/translations/hindi_omari.json",
+      "role": "targeted cross-checks:25:22,50,59,68;27:8,12,19,33,42,43,49"
+    },
+    {
+      "path": "source-vault/translations/english_saheeh.json",
+      "role": "same targeted cross-checks, distinguishing established interpretive variants"
+    },
+    {
+      "url": "https://quran.com/juz/19",
+      "role": "opened primary Quran page; verifies25:21 opening"
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=25&verse=77",
+      "role": "opened grammatical morphology of prayer and enduring consequence"
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=27&verse=19",
+      "role": "opened morphology of bestowed favor and recipients"
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=27&verse=33",
+      "role": "opened feminine command and future command choice"
+    },
+    {
+      "url": "https://corpus.quran.com/wordbyword.jsp?chapter=27&verse=49",
+      "role": "opened reciprocal oath and oath preposition"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(27:42:7)",
+      "role": "Opened morphology: kaanna has attached third-person subject pronoun; Hindi यह belongs to7."
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(27:16:16)",
+      "role": "Opened morphology: emphatic lam plus separate third-person pronoun; Hindi यही shared with15, तो remains16."
+    }
+  ],
+  "changeSummary": {
+    "changedAyahs": 22,
+    "mainTextChanges": [
+      "25:63",
+      "25:68",
+      "27:19",
+      "27:33"
+    ],
+    "unchangedMainTextAyahs": 108,
+    "arabicChanges": 0,
+    "outOfScopeContentChanges": 0
+  },
+  "fixtureFiles": {
+    "literal": "reviewer-furqan-naml-literal-cases.json",
+    "reverse": "reviewer-furqan-naml-reverse-cases.json",
+    "card": "reviewer-furqan-naml-card-cases.json"
+  },
+  "sourceOnlyFixtureCheck": {
+    "literalCases": 30,
+    "reverseCases": 35,
+    "unambiguousAnchors": true,
+    "exactSourceOwnershipMatches": true,
+    "nativeRenderingExecutedByThisReviewer": false,
+    "unchangedRowsOutside22CorrectionsVerified": true
+  },
+  "records": [
+    {
+      "ref": "25:21",
+      "canonicalBodyWords": 19,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the demand for angels and seeing the Lord, the negative expectation of meeting, and the emphatic rebellion. Rabbana is the object of seeing here, not an address in a prayer; its card says so.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "11284f13e6a2e2b7405b5a8ee17dad65a7fc9079d698259ee228452c6fbb1026"
+    },
+    {
+      "ref": "25:22",
+      "canonicalBodyWords": 10,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Retained the documented angels-as-speakers interpretation of hijran mahjura, also present in the local Saheeh reference. The emphatic prohibition selects separately from the identified speakers and sinners.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "18dbc61c70494b996e86fb7d1afb2cd840d230d945ea1e9716c3f98aa664b9b0"
+    },
+    {
+      "ref": "25:23",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked deeds turned into scattered fine dust. The note correctly treats सारे as the scope of ma amilu min amal, not the independent dictionary meaning of min; the verb’s split spans keep the dust adjectives separate.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "fb001adc81fb492706d4cb4367df833a7f78f2bf691c048a824f519e0b40a874"
+    },
+    {
+      "ref": "25:24",
+      "canonicalBodyWords": 7,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked Paradise dwellers, better settlement and best resting place. Maqil retains the midday-rest lexical image in its card without adding a time restriction to the main promise.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "b0974debdf854786e7f9f81f89693d709cd8e4746db3d213f0deb6aa9877bf98"
+    },
+    {
+      "ref": "25:25",
+      "canonicalBodyWords": 7,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked sky, clouds and passive descent of angels. Tanzilan supplies emphatic force in the Hindi and retains descent as its base meaning; it is not confused with the angel noun.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "27cbfe008d68ca320ad41d8fc6bf4fa89a231b2df38e4fbbfe6d7106a241daac"
+    },
+    {
+      "ref": "25:26",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked true kingship on that day and its difficulty for disbelievers. Haqq, Rahman and the difficulty adjective each retain separate Hindi ownership.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "666ba7e37bc284277dd86934d3756f4da5309f3a11d190404dfc881765eef478"
+    },
+    {
+      "ref": "25:27",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the dual hands and biting as regret, plus the wished-for path with the Messenger. The two-hand detail survives; रसूल, साथ and रास्ता are not merged.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "9c1574da8533cb010a512fcdf7a85b70ec1ea47c92fb2545ce0068fcb97f5be6"
+    },
+    {
+      "ref": "25:28",
+      "canonicalBodyWords": 6,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked unnamed fulan, intimate friend, negative wish and lament. The main text does not invent the unnamed friend’s identity; the continuing quote is intentional.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "25ec4b6f1828855f71992bfed6261ec952a62b233d5f871b1d0f3f3e8f4ef7f4"
+    },
+    {
+      "ref": "25:29",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked reminder arriving before misguidance and Satan’s abandonment. The repeated reference to the reminder is correctly linked to dhikr, while the adjacent उस/से remain distinct owners.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "af9b3ec8d5a4f17bcddb00680ea286eba0eb5adeae6521d322d02befa7b52254"
+    },
+    {
+      "ref": "25:30",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the Messenger’s complaint about neglecting the Quran. Future reporting is contextual to the scene; mahjuran keeps the abandoned/neglected meaning rather than a changed meaning of Quran.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "0f3cd1b79a0af7a446e713d3d803c83499bdb669803e99c54b061b5acfe5234d"
+    },
+    {
+      "ref": "25:31",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked each prophet’s enemies and the Lord as guide and helper. Corrected the single Hindi के लिए to be shared by both role words while keeping रास्ता दिखाने and मदद करने distinct.",
+      "decision": "corrected",
+      "changes": "Split the final shared purpose phrase के लिए from the helper noun so both هاديا and نصيرا select it without selecting each other’s noun.",
+      "reviewedSourceRowSha256": "cff7b91ecc05b9515f6efff36f7c1b70c431eb77a2ee1fa032fefbbe5ddfff3a",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "1438b1a781c6c04eb80df98453a5dcb7272fc4d8b850d52692746c90df33f979",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 11,
+        "effectiveClauses": 2,
+        "authoredCardFieldsPreservedExactly": 7,
+        "authoredNotesPreservedExactly": 2,
+        "meaningCharactersWithExactSourceOwners": 87,
+        "observation": "Read both final clauses and every effective card. Only the final के लिए is shared by हादी/नसीर; रास्ता दिखाने and और मदद करने retain separate owners. Both authored explanatory notes survive.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:32",
+      "canonicalBodyWords": 15,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the objection to gradual revelation and the stated strengthening of the heart. Full/one-time, the supplied revelation verb and measured recitation are explicitly distinguished in notes and links.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "0accda4fe79383a692c6a6ed17b21ccc76012b2e085695616c5d8ae59a11da65"
+    },
+    {
+      "ref": "25:33",
+      "canonicalBodyWords": 8,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the negative-exception construction as any objection with a true, best-explained answer. Shared कोई भी is intentional; the existing ordinary educational term व्याख्या is retained to avoid an awkward longer paraphrase.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "868ae60a645366a9a5cb6380f503e86a99561a1125fee430442ec2a705d08f35"
+    },
+    {
+      "ref": "25:34",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked faces-down gathering toward Hell, worst place and greater straying. The repeated Hindi subject refers to the same gathered group; place and path are separate Arabic nouns.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "3907abb31aeed1a2abe34da52cb5f4de9c768f3965fe617a622c0365fb31ea21"
+    },
+    {
+      "ref": "25:35",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked Moses receiving the book and Aaron, his brother, made a helper. The brother relation and Harun’s name remain separate and correctly ordered despite Hindi reordering.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "01f03de517f26dba11a9a634e73a1b5c17065031244e1d50b6947def08a72d65"
+    },
+    {
+      "ref": "25:36",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the dual imperative to go, rejection of signs and complete destruction. The dual addressees survive as तुम दोनों; the emphatic destruction noun is not misread as a second event.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "dac80e35cb70a40b97200974cf79a6a061f70478aab8e466416adb9abc4ab542"
+    },
+    {
+      "ref": "25:37",
+      "canonicalBodyWords": 13,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked Noah’s people rejecting messengers, drowning and becoming a sign. The card explains the Arabic accusative topic rephrased naturally in Hindi; the later punishment is for wrongdoers.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "434afd7052be76975ab860b5aa8a912fc091ff6022b35e97a59491bee24578af"
+    },
+    {
+      "ref": "25:38",
+      "canonicalBodyWords": 8,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked all four members of the destroyed-peoples list. The supplied destruction clause remains an explicitly documented shared continuation; the names do not acquire destruction as their standalone base meaning.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "fa4066965f43d6cee0bd8e229943e4595d5a99f02233877e9b5fd66536d16bc1"
+    },
+    {
+      "ref": "25:39",
+      "canonicalBodyWords": 7,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked examples for each people and their complete destruction. Added the single Hindi हमने as a shared realization of the explicit first-person plural subjects in darabna and tabbarna.",
+      "decision": "corrected",
+      "changes": "The single explicit Hindi हमने realizes the first-person plural subject in both ضربنا and تبرنا; share only that pronoun.",
+      "reviewedSourceRowSha256": "63dc722523ef0439f65c3986c7c8622d12906b162691d630e821acc83f14126c",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "3eade9adc6531441ab10ffef848a441fdd51d84fae5f9f47bcda3354ae3582f0",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 7,
+        "effectiveClauses": 1,
+        "authoredCardFieldsPreservedExactly": 12,
+        "authoredNotesPreservedExactly": 4,
+        "meaningCharactersWithExactSourceOwners": 48,
+        "observation": "Read the final single clause and all cards. हमने is shared only by the two first-person-plural verbs; the existing हर एक pronoun sharing remains separate. बताईं and मिटा दिया have their own verb owners.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:40",
+      "canonicalBodyWords": 16,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the previously visited ruined town and denial of resurrection. Nushur here is rising after death, distinguished from daytime rising at 25:47; the rhetorical question remains a question.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "7731e0471d9fbd2527858d0e9e097cf0ae2f28d5121f66f1b57de7e2fe7e49f9"
+    },
+    {
+      "ref": "25:41",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the mockery and question about the Messenger. In here is negative with illa; its combined बस is shared, unlike the emphatic in of the following ayah.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "44123535ae0251a21c7d244102ea477967c1fcb6ea204e57d41025bac01fc4d2"
+    },
+    {
+      "ref": "25:42",
+      "canonicalBodyWords": 17,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the speakers’ claimed steadfastness to idols and their counterfactual condition. Worship is a documented referent of عليها; negation and future recognition of misguidance retain different owners.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "cc58512ba55b2a0860c24b0e9892e315db2d9caa2b6c8d8d605f662ce0ba5ef6"
+    },
+    {
+      "ref": "25:43",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked desire made a deity and the rhetorical question about being a guardian. Desire and deity are not reversed, and the question is not converted into a command.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "a74f22393b177f784fbfde6803d64c1b97e1d5b81a92f7bf6786ddb82aa009b8"
+    },
+    {
+      "ref": "25:44",
+      "canonicalBodyWords": 15,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked hearing/understanding, the negative-exception comparison and worse straying. Animal comparison remains the verse’s statement; shared तो बस correctly represents the two Arabic limiting particles.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "3f0b591c6225571cd2fcfa864ffa8c82b05ee5325907417aea31b235a99ed290"
+    },
+    {
+      "ref": "25:45",
+      "canonicalBodyWords": 16,
+      "sourceClauseCount": 3,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked extended shadow, the hypothetical stationary state and the sun as its indicator. The cards separate the directional preposition from considering/seeing and identify the supplied Hindi relational wording.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "49d86997ef98cf59e9434b0d1b3b5569ff6e6e04dc8f541f5eed5c70bdc78b62"
+    },
+    {
+      "ref": "25:46",
+      "canonicalBodyWords": 5,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked gradual withdrawing of the shadow. समेट is shared by the action and its cognate verbal noun; धीरे-धीरे remains on yasira and is not attributed to qabdan.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "17fe43b2768708283fed521255a9cb2d1603c18a92cb2dc7cf7fe193b1b5c8db"
+    },
+    {
+      "ref": "25:47",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked night as covering, sleep as rest and day as rising/activity. The two occurrences of बनाया reflect the Arabic verbs; daytime nushur is explained separately from resurrection.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "7736ae0b67fbe3bac176db5881fd11e917f344767f8034bca368f3518535246f"
+    },
+    {
+      "ref": "25:48",
+      "canonicalBodyWords": 13,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked winds preceding merciful rain and purifying water. The bayna-yaday idiom shares only से पहले, while the rain referent and the water’s purifying quality are documented separately.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "4c4dd20cf311c142e3507756d2c6faab32274f514b7f7eeae43356c7c4084063"
+    },
+    {
+      "ref": "25:49",
+      "canonicalBodyWords": 10,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked reviving dead land and giving water to many created animals and humans. The land image is not a claim that soil is an animal; min/ma and created creatures are explained in the cards.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "af513a087f0e7765749479174612ca501c893fc7561082509510ede06e8811ec"
+    },
+    {
+      "ref": "25:50",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Retained the documented water-distribution reading from the preceding rain context. The principal Jalandhari comparison has a Quran referent, while the local Saheeh translation supports distribution; this is a recognized reading choice, not silently changed.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "24e134b78a8d903ba22954575668de94ef5fcb32933765a880df5e3311652076"
+    },
+    {
+      "ref": "25:51",
+      "canonicalBodyWords": 7,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the conditional ability to send a warner to every town. The hypothetical form and emphatic answer remain intact; it is not presented as an actual extra mission.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "1c50d1d0d8fb2b77e559bb744ac7ad88930aa550c828fee682ac7bee43a998b7"
+    },
+    {
+      "ref": "25:52",
+      "canonicalBodyWords": 7,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked refusal to obey disbelievers and struggle through the Quran. Bihi explicitly refers to the Quran in its card; the rendered strength of effort does not introduce a weapon or an unrelated command.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "3780e7405952555dd05e35571f6b56c10e74ebacc9923d67048fedf8c5572844"
+    },
+    {
+      "ref": "25:53",
+      "canonicalBodyWords": 15,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked two bodies of water, sweet/palatable versus salty/bitter and an intervening barrier. The main image is retained without adding a modern scientific claim; the emphatic restraint is separately linked.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "04377c1136a4b8a4e55aca482646ecdd765b25c3a63a3b330ade10eb65bb72d5"
+    },
+    {
+      "ref": "25:54",
+      "canonicalBodyWords": 12,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked human creation from water, blood kinship and marriage kinship, then divine power. Nasab and sihr remain two different relation nouns; no marriage relation is assigned to the creation verb.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "1e9275576d75afebe3fcf1c08ff5d3cff7728d92c66aab465aa199d3cddc4c03"
+    },
+    {
+      "ref": "25:55",
+      "canonicalBodyWords": 14,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked worshipped objects’ inability to benefit or harm, and support against the Lord. Split and shared only उन्हें between both explicit object suffixes, keeping लाभ/हानि wording on its own verb.",
+      "decision": "corrected",
+      "changes": "The object suffix هم occurs in both ينفعهم and يضرهم. Split उन्हें from फ़ायदा and share only the object, leaving benefit and harm separate.",
+      "reviewedSourceRowSha256": "40e400a019124b8d158dadc6078960c2b87e3d736e3c53b0fb7ad34f02666ace",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "9cb1a9671580af87be9a34a87c21da98e66d6653aae013293dd3ab959d1316db",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 14,
+        "effectiveClauses": 2,
+        "authoredCardFieldsPreservedExactly": 9,
+        "authoredNotesPreservedExactly": 3,
+        "meaningCharactersWithExactSourceOwners": 129,
+        "observation": "Read both final clauses and all cards. Only उन्हें is newly shared by the benefit/harm verbs; फ़ायदा and नुक़सान remain separate. The explanatory context for खड़े लोगों is retained and unrelated to the new sharing.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:56",
+      "canonicalBodyWords": 5,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the restriction to bearer of good news and warner. Shared सिर्फ़ remains on the negative-exception pair, and the one Hindi वाला now completes both role words without sharing their distinctive nouns.",
+      "decision": "corrected",
+      "changes": "The Hindi participial ending वाला completes both good-news bearer and warner; share only वाला, keeping the two descriptions separate.",
+      "reviewedSourceRowSha256": "1dbd5ab495ba3cb30b402d27990733c3c2047a20fa29f95cb35a2cd0bc290bea",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "5b24288fd3f3d584e125d8a07b282f599cc201e6c4085009d4fc07f11959019a",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 5,
+        "effectiveClauses": 1,
+        "authoredCardFieldsPreservedExactly": 10,
+        "authoredNotesPreservedExactly": 4,
+        "meaningCharactersWithExactSourceOwners": 58,
+        "observation": "Read the final clause and every card. Only वाला is shared between the two participles; खुशखबरी and warning phrases remain separate. Existing मा/इल्ला restriction ownership survives.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:57",
+      "canonicalBodyWords": 14,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked refusal of payment and the open choice to take a path to the Lord. The emphatic min after negation is explained as कोई; an connects choosing/adopting without being taught as the verb itself.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "06796ff0ea3145d3962fed1570dd962981a65b8184282a47a2bb852a95467564"
+    },
+    {
+      "ref": "25:58",
+      "canonicalBodyWords": 13,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked trust in the ever-living who does not die, glorification with praise and awareness of servants’ sins. The no-death clause and expertise clause retain separate grammatical owners.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "ec92c95411194495ab48f2748b2c1cac99a51c1b6cb07157368c47a6c3c2e9f2"
+    },
+    {
+      "ref": "25:59",
+      "canonicalBodyWords": 17,
+      "sourceClauseCount": 3,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked creation in six days, the established Throne wording and the informed inquiry. The existing Arabic-based interpretive phrasing is preserved; between the two means heavens and earth.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "7e40e6a8620d216db30085eabecbabc30c407e6a42d5b644b42d83261126c2b0"
+    },
+    {
+      "ref": "25:60",
+      "canonicalBodyWords": 13,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the command to prostrate, the speakers’ question and increasing aversion. The supplied prostration object in the command is documented, and distance/aversion is not confused with physical travel.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "fb951565a81d917ffcb3a384507ea9e645c3d32b6b8c9d667a3b9c1185920b3e"
+    },
+    {
+      "ref": "25:61",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked constellations, lamp and shining moon. The lamp’s solar image is described in a note; moon and lamp stay separate and no additional astronomical detail is invented.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "17adda9ed40e6f62268ed7321a860a361fa11fba61b635b0989070d3000f479f"
+    },
+    {
+      "ref": "25:62",
+      "canonicalBodyWords": 13,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked alternation of night and day for learning or gratitude. The infinitival connector an shares the Hindi learning expression with the verb and remains a connector in its base card.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "57803d64d1659ee8c885f2cd542d1fcd44627a9fcfee77dba62f04ba545469f8"
+    },
+    {
+      "ref": "25:63",
+      "canonicalBodyWords": 12,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the servants of Rahman, humble conduct and peaceful response to ignorant speech. Replaced formal विनम्रता से by everyday बिना घमंड के, retaining the calm/gentle sense in the card.",
+      "decision": "corrected",
+      "changes": "Use everyday Hindi बिना घमंड के for هونا while retaining gentleness and humility in its base meaning and explanation.",
+      "reviewedSourceRowSha256": "b4a880798dc5fdd92d9ea2780e06e93e3d645e75cc1718b6371c05579dc4dfbf",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "041379fe0e27a9b418a0d1fb23fb49535ddd891d072d319a2085d3a7374290fc",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 12,
+        "effectiveClauses": 2,
+        "authoredCardFieldsPreservedExactly": 9,
+        "authoredNotesPreservedExactly": 3,
+        "meaningCharactersWithExactSourceOwners": 88,
+        "observation": "Read both final clauses and all cards. बिना घमंड के belongs only to هونا and agrees with the retained gentle/humble base and note. The second-clause subject वे remains with the servants’ saying verb.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:64",
+      "canonicalBodyWords": 5,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked nighttime worship in prostration and standing. Replaced the generic other-people note: this relative clause adds another quality of the same servants introduced in 25:63.",
+      "decision": "corrected",
+      "changes": "Replace the generic other-people teaching note with the actual continuity: another quality of the same servants of the Most Merciful described at 25:63.",
+      "reviewedSourceRowSha256": "0d672f716f9eb900e9f343565ae9fcb26096ed47310569c281dacde532f5f93d",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "9e53e35035dd42d72d3d321a28c5cd23fb2a98eaac7c5c03d2337ab2ec5eaedc",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 5,
+        "effectiveClauses": 1,
+        "authoredCardFieldsPreservedExactly": 2,
+        "authoredNotesPreservedExactly": 1,
+        "meaningCharactersWithExactSourceOwners": 51,
+        "observation": "Read the final clause and every card. The localized first-card note names the same servants from 25:63. The separate वे हैं and जो spans remain on that relative expression; night, worship, and standing spans remain distinct.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:65",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked prayer for removal of Hell’s persistent torment. Gharam retains the clinging/unrelenting meaning; the connector note now correctly continues the same servants’ qualities.",
+      "decision": "corrected",
+      "changes": "Replace the generic other-people teaching note with the actual continuity: another quality of the same servants of the Most Merciful described at 25:63.",
+      "reviewedSourceRowSha256": "5368ef04301c5f69ade119fb10a5589f637bee95572d49d29f121adf8f51772a",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "6c55a8af731e1ad4fa8f05aea283bec8967c2b6bd7fe82906b99de4f32328b49",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 11,
+        "effectiveClauses": 1,
+        "authoredCardFieldsPreservedExactly": 4,
+        "authoredNotesPreservedExactly": 2,
+        "meaningCharactersWithExactSourceOwners": 71,
+        "observation": "Read the final clause and every card. The same-servants note survives. The prayer continues into 25:66; the possessive punishment phrase and persistent suffering remain separately owned.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:66",
+      "canonicalBodyWords": 4,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the bad place for settling and staying. Both स्थान nouns already shared जगह; added the grammatically shared की while leaving ठहरने and रहने separate.",
+      "decision": "corrected",
+      "changes": "The Hindi place phrase shares both की and जगह between the two place nouns. Split की from रहने so neither word steals its neighbour’s action.",
+      "reviewedSourceRowSha256": "56c50179416dacbc047b0e9bbf193d1629140391bd9bd8f9a6f7e261e00bf170",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "52612c0479faac24030fd36f7908b23c804542564e08e841c6e8bea464bfb6ad",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 4,
+        "effectiveClauses": 1,
+        "authoredCardFieldsPreservedExactly": 12,
+        "authoredNotesPreservedExactly": 4,
+        "meaningCharactersWithExactSourceOwners": 32,
+        "observation": "Read the final clause and every card. Only की and जगह are shared by the two place nouns. बहुत बुरी and है remain with ساءت, with no widening into either place noun.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:67",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked spending without extravagance or stinginess and the balanced middle. The conditional जब/तो stays on idha; the connector card correctly refers to the same servants rather than different people.",
+      "decision": "corrected",
+      "changes": "Replace the generic other-people teaching note with the actual continuity: another quality of the same servants of the Most Merciful described at 25:63.",
+      "reviewedSourceRowSha256": "b554a1f4da9796bdc16f4e1c5345d29eb3b24b86fa5051b9a0dc1ee3af886b9d",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "d10a48345fed812536ef884ae50270f5b02f36060ae250e31735c83a47ee5f91",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 11,
+        "effectiveClauses": 2,
+        "authoredCardFieldsPreservedExactly": 8,
+        "authoredNotesPreservedExactly": 3,
+        "meaningCharactersWithExactSourceOwners": 81,
+        "observation": "Read both final clauses and all cards. The same-servants note survives. Both negatives, the when/then relation, excess, stinginess, and final balance retain their distinct owners.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:68",
+      "canonicalBodyWords": 22,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked exclusive worship, prohibition on taking life except by right, and zina. Corrected जान को मारना to natural जान को लेना, preserving the separate negation/exception and contextual definition of zina; same-servants note corrected.",
+      "decision": "corrected",
+      "changes": "Correct the awkward Hindi collocation जान को मारना to जान को लेना while preserving the prohibition, lawful exception and exact killing-verb owners. Replace the generic other-people teaching note with the actual continuity: another quality of the same servants of the Most Merciful described at 25:63.",
+      "reviewedSourceRowSha256": "ce04202c9ab55d2e242c77ffc3d89aa14b60368dfef846d0f9e6901add48a9a7",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "38e336a6b19b7456a84f20455154aa8de582c2ad8e95916f412e69a022f12036",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 22,
+        "effectiveClauses": 2,
+        "authoredCardFieldsPreservedExactly": 10,
+        "authoredNotesPreservedExactly": 4,
+        "meaningCharactersWithExactSourceOwners": 147,
+        "observation": "Read both final clauses and every effective card. जान को लेना now reads naturally; the verb keeps its earlier life-taking idiom sharing and both verbal realizations. Negatives, exception, lawful reason, and the later consequence remain separate. The same-servants note survives.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:69",
+      "canonicalBodyWords": 8,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked doubled punishment, enduring in it and humiliation. The continuing sentence into the repentance exception at 25:70 is retained and no exception is dropped.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "855bc52ccac0e46f4bec8f9b2322c1199b0d53dbd63ca3547b7d489a19a39832"
+    },
+    {
+      "ref": "25:70",
+      "canonicalBodyWords": 16,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Re-read the full row after output truncation. Checked repentance, faith, good deeds and replacement of bad deeds with good; pronoun suffix in their bad deeds is linked to the Hindi की.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "b5280f1e2c75380729b42b87d06eb18c1ae1280a1df0aee316d45a85c51120b5"
+    },
+    {
+      "ref": "25:71",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked genuine return to Allah through repentance and good action. Mataban is retained as an emphatic return, with its base distinct from the contextual सच्चे तौर पर.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "c37c4cc61915b178e1f58f6c6ef86eb15c2c0f148221bfcd76b51a0126014c20"
+    },
+    {
+      "ref": "25:72",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked false testimony and dignified passing by useless speech. Kept the established false-testimony reading; the card now explains continuation of the same servants’ qualities.",
+      "decision": "corrected",
+      "changes": "Replace the generic other-people teaching note with the actual continuity: another quality of the same servants of the Most Merciful described at 25:63.",
+      "reviewedSourceRowSha256": "73bab2fcdd6523150c95f87ccb13abc6e586651a0af122b2cfc4d8661e6bacc1",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "4544c6bd2a542bf7f3ed66b94911d5cb94c61500ece21c3d72307c05c4aaa50a",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 9,
+        "effectiveClauses": 2,
+        "authoredCardFieldsPreservedExactly": 10,
+        "authoredNotesPreservedExactly": 4,
+        "meaningCharactersWithExactSourceOwners": 75,
+        "observation": "Read both final clauses and every card. The same-servants note survives. False testimony and the two different passing verbs remain distinct; the when/then relation is unchanged.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:73",
+      "canonicalBodyWords": 10,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked attentive response to signs using the existing natural Hindi paraphrase. Literal falling/deaf/blind imagery remains in bases and notes, and the connector no longer implies a new group of people.",
+      "decision": "corrected",
+      "changes": "Replace the generic other-people teaching note with the actual continuity: another quality of the same servants of the Most Merciful described at 25:63.",
+      "reviewedSourceRowSha256": "068c0492cf80f69bdbd1786527c1d1d6600ca74a7dac1a63c1986025152a6f19",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "2f969398050b4b955a42a5e6949d6e823dc4c9e56d404b85788a84d10a1aa597",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 10,
+        "effectiveClauses": 1,
+        "authoredCardFieldsPreservedExactly": 15,
+        "authoredNotesPreservedExactly": 6,
+        "meaningCharactersWithExactSourceOwners": 76,
+        "observation": "Read the final clause and every card. The same-servants note survives. The existing figurative paraphrase retains literal deaf/blind bases and its explanatory notes; pronouns, negation, and the figurative action remain distinct.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:74",
+      "canonicalBodyWords": 13,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked spouses, offspring, comfort of the eyes and leadership among the God-conscious. The two parts of the eye-comfort idiom remain individually linked and explained; same-servants continuity note corrected.",
+      "decision": "corrected",
+      "changes": "Replace the generic other-people teaching note with the actual continuity: another quality of the same servants of the Most Merciful described at 25:63.",
+      "reviewedSourceRowSha256": "18a2518b57d1bec83a7597a3d3bbe2a743407931f3aa1c6ada78368f175dee54",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "518e857b4caf921873a53d6b467c15de3f2334f29bb70538e2432d7fffacc9c0",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 13,
+        "effectiveClauses": 1,
+        "authoredCardFieldsPreservedExactly": 7,
+        "authoredNotesPreservedExactly": 3,
+        "meaningCharactersWithExactSourceOwners": 103,
+        "observation": "Read the final clause and every card. The same-servants note survives. The coolness-of-eyes idiom retains separate noun ownership and explicit explanatory notes; family and leadership request spans remain distinct.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:75",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked high dwellings for patience and greeting with goodwill and peace. Shared only के साथ between tahiyya and salam so each Arabic greeting still selects its own distinct Hindi noun.",
+      "decision": "corrected",
+      "changes": "The one Hindi के साथ belongs to both greetings and peace; share it while keeping दुआओं and सलाम attached to their own Arabic nouns.",
+      "reviewedSourceRowSha256": "ec5b0f1cbdea10a7b75acd4ef41714065effab385f99b9a0b333e56956c72557",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "c2483101480d79840dbd7e6d6170cad2b225ee878db7122c4a6f551a9de7e64d",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 9,
+        "effectiveClauses": 2,
+        "authoredCardFieldsPreservedExactly": 11,
+        "authoredNotesPreservedExactly": 4,
+        "meaningCharactersWithExactSourceOwners": 77,
+        "observation": "Read both final clauses and all cards. Only के साथ is shared by the greeting expressions; अच्छी दुआओं and और सलाम remain separate. Both authored greeting notes survive.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:76",
+      "canonicalBodyWords": 5,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked eternal residence and good place for settling/staying. Added shared की alongside the already shared जगह; neither place noun now steals the other’s action wording.",
+      "decision": "corrected",
+      "changes": "The Hindi place phrase shares both की and जगह between the two place nouns. Split की from रहने so neither word steals its neighbour’s action.",
+      "reviewedSourceRowSha256": "97cfca4711ba51064f0e516e32bfcbf22ee7ac2f82d4c51768c3f037ab0c2154",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/025.json",
+        "rowSha256": "dc309904dcb130465e5c067b90c27cdd3e571bcca969d5a2f083dfc13356dbcf",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 5,
+        "effectiveClauses": 2,
+        "authoredCardFieldsPreservedExactly": 10,
+        "authoredNotesPreservedExactly": 3,
+        "meaningCharactersWithExactSourceOwners": 47,
+        "observation": "Read both final clauses and all cards. Only की and जगह are shared by the two place nouns. वह, कितनी अच्छी, and है remain with حسنت and are not swept into either place noun.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "25:77",
+      "canonicalBodyWords": 12,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the established prayer-to-God interpretation and the inescapable consequence of denial. The supplied punishment is explained as the implicit subject of yakunu; no new historical event or name is added.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "5094c7cfb1b9476cbd794797fba93dba73e33797b27443ac9c5bf4542228159f"
+    },
+    {
+      "ref": "27:1",
+      "canonicalBodyWords": 6,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked separated-letter names without an invented meaning, Quran and clear book. The sentence deliberately continues into the guidance description in 27:2.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "272bd095c3500ee5eac4349f3bbd7340a26db659c79e0ce18e005b71fd45baec"
+    },
+    {
+      "ref": "27:2",
+      "canonicalBodyWords": 3,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked guidance and good news for believers. The descriptive feminine Hindi agrees with the preceding ayat; no unrelated new subject is inserted.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "51ff8cb467f647f7e07f3fb3ec0f4aa04fb7e76d3079d856e5bc86ae9f24458b"
+    },
+    {
+      "ref": "27:3",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked prayer, zakat and certainty in the hereafter. The repeated hum shares वे while ही retains its emphasis; the relative clause refers to the believers of 27:2.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "612aa76128e3c0927d47382c0d5cd8c2019ffebfdee907e5b696d67bb290f77e"
+    },
+    {
+      "ref": "27:4",
+      "canonicalBodyWords": 10,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked beautified deeds for those denying the hereafter and consequent wandering. The action is not reassigned to Satan here; the explicit first-person plural divine verb remains intact.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "b71ec1a93d0372a6139400b7acd0bc9d268cc17477db7aee2f77bd629734e5f2"
+    },
+    {
+      "ref": "27:5",
+      "canonicalBodyWords": 10,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked bad punishment and the greatest loss in the hereafter. जिन and के लिए are separate linked parts, and the repeated pronoun emphasizes the same group.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "d6e1db4a9ca2b8db235670e042bbb9b4585524df180e90efa09c0f66577f6249"
+    },
+    {
+      "ref": "27:6",
+      "canonicalBodyWords": 7,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked revelation received from the wise and knowing source. Min/l adun retain distinct pieces of की ओर से; wisdom and knowledge are not merged.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "ee763b37ea42055a00c868d3f4a327776ac7794cdeafbb7d624e57fb8a765c61"
+    },
+    {
+      "ref": "27:7",
+      "canonicalBodyWords": 16,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked Moses’ speech, seen fire, possible information or a burning piece to warm by. The card identifies the supplied याद करो and the distinction between flame and taken ember.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "b013ea0e2e4bc36c9fb8e75832b3dcadffa9959d21b5691bf7e498e80f1fc6c8"
+    },
+    {
+      "ref": "27:8",
+      "canonicalBodyWords": 14,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the passive call and blessing of whoever is in/around the fire, followed by divine transcendence. Retained the text without assigning an unspecified identity to those in the fire.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "99ffbfd5a1bfea11db12078f879561e6e5a4b98fae37a52cbb8873c68863d798"
+    },
+    {
+      "ref": "27:9",
+      "canonicalBodyWords": 6,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the first-person divine identification and power/wisdom attributes. The inna-hu note correctly prevents reading it as a separate third-person speaker.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "8a1d331563bc33db026239fbaf233e80bfaad04d72c956df98089250960eb9d5"
+    },
+    {
+      "ref": "27:10",
+      "canonicalBodyWords": 19,
+      "sourceClauseCount": 3,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked staff, snake-like motion, fleeing without turning and the reassurance. The imperative मत and descriptive नहीं remain distinct la occurrences; the snake is not mistaken for a jinn. Root second-pass finding, independently adjudicated: the explicit first-person in إني is realized by the same मेरे as the following possessive. Share only मेरे, never पास or a neighbouring noun.",
+      "decision": "corrected after independent root cross-review",
+      "changes": "Root second-pass finding, independently adjudicated: the explicit first-person in إني is realized by the same मेरे as the following possessive. Share only मेरे, never पास or a neighbouring noun.",
+      "reviewedSourceRowSha256": "ff04c0939764dbb42a75c2eb0768731fae26e2763153735ec5fdedb0ff68ae47",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/027.json",
+        "rowSha256": "cd87d99597d45c7f0cebeb70c896557c2d17015eb09217f954ba5009ada24a5f",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 19,
+        "effectiveClauses": 3,
+        "authoredCardFieldsPreservedExactly": 20,
+        "authoredNotesPreservedExactly": 4,
+        "meaningCharactersWithExactSourceOwners": 116,
+        "observation": "Read all three final clauses and every card. إني selects यक़ीनन and the shared मेरे only; पास remains exclusive to لدي. The imperative मत and declarative नहीं retain separate owners. The explicit first-person note survives.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "27:11",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the exception/adversative relation and forgiveness after wrongdoing followed by good. Baddala remains change/adoption of good, not merely verbal regret.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "c67e5698cae6c0065f6ab93f82b0573766f027d7a3c6b1d037f380316569d610"
+    },
+    {
+      "ref": "27:12",
+      "canonicalBodyWords": 19,
+      "sourceClauseCount": 4,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the garment opening, white hand without disease and the nine-sign setting. The local Omari one-of-nine rendering supports the retained main phrase; disease is contextual soow, not its universal dictionary meaning.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "ed06556eaa294603c50adc1228a46981d725dd08b73d22ebf158bb081cc44557"
+    },
+    {
+      "ref": "27:13",
+      "canonicalBodyWords": 8,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked manifest/enlightening signs and the allegation of clear magic. The visible signs and the speakers’ magic accusation remain distinct; the accusation is not endorsed by narration.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "03dbb7bc2847c93354e96c4ec227075aaaa88d4055dab88b0d15cd43cd3ff8d8"
+    },
+    {
+      "ref": "27:14",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked knowingly denying signs despite inner certainty through injustice/arrogance. Juhud and certainty are explicitly contrasted, and inner selves are appropriately rendered दिल.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "b3d7c54472a26a469cdeddc96a019c5a60aa3f75975872ca98a7cf8f68be9009"
+    },
+    {
+      "ref": "27:15",
+      "canonicalBodyWords": 15,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked knowledge given to David and Solomon and gratitude for favor over many believers. The partitive min and comparative ala have separate Hindi links, avoiding the two से relations being swapped.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "d109bb5957952eabff0056f64ed7b2d665f69c91d80521d965193b42bca472e3"
+    },
+    {
+      "ref": "27:16",
+      "canonicalBodyWords": 18,
+      "sourceClauseCount": 3,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked Solomon’s succession, teaching of bird speech and royal gifts. The contextual all-kinds expression does not claim possession of all creation; min/kull sharing remains explained. Root second-pass finding, independently adjudicated: لهو both refers back to the same favor and emphasizes its identity. Share यही with هذا, retaining तो only on لهو and excluding the following adjectives.",
+      "decision": "corrected after independent root cross-review",
+      "changes": "Root second-pass finding, independently adjudicated: لهو both refers back to the same favor and emphasizes its identity. Share यही with هذا, retaining तो only on لهو and excluding the following adjectives.",
+      "reviewedSourceRowSha256": "f75d6463736a829fb5911c353f53f1c528da7796bcadbb8f5f8d2c6c36c2a818",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/027.json",
+        "rowSha256": "1cd60705f075b6595e0e586b139659a7c572502666540aee9ba629dc9a196746",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 18,
+        "effectiveClauses": 3,
+        "authoredCardFieldsPreservedExactly": 12,
+        "authoredNotesPreservedExactly": 4,
+        "meaningCharactersWithExactSourceOwners": 128,
+        "observation": "Read all three final clauses and every card. यही is shared by هذا and لهو, while तो remains on لهو and the following adjective and favor noun remain separate. The detailed pronoun/emphasis note survives.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "27:17",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked troops from jinn, humans and birds assembled and held in order. Yuzaun means restrained/organized here, not the different imperative awzi at 27:19.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "7d6768395f25d1e90884340c5ace2d657733da3e3636b69d08b10a9c36d800bf"
+    },
+    {
+      "ref": "27:18",
+      "canonicalBodyWords": 19,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the ant’s warning, entry into dwellings and possible unaware crushing. The unawareness pronoun refers to Solomon and his troops, not to the ants.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "b2d6f21647951f31a2af6f100cac1f7c9418776602c321d8ddb2e83a3cb83625"
+    },
+    {
+      "ref": "27:19",
+      "canonicalBodyWords": 24,
+      "sourceClauseCount": 3,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked amusement, prayer for gratitude and good action, and admission among righteous servants. Repaired the recipient construction to मुझे/माँ-बाप को दी है and kept the mother-father dual intact.",
+      "decision": "corrected",
+      "changes": "Replace the awkward नेमत ... पर की है with the natural नेमत ... मुझे/माँ-बाप को दी है, preserving the same recipients and updating their exact links and notes.",
+      "reviewedSourceRowSha256": "f5337c30e11338d0fb1f6e29252e6d30549c9f62e0abe065a6773e05779d032b",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/027.json",
+        "rowSha256": "d2696af7ff28d00619e98ec3efc667461d754baa29f31ce124e7f431580da956",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 24,
+        "effectiveClauses": 3,
+        "authoredCardFieldsPreservedExactly": 19,
+        "authoredNotesPreservedExactly": 6,
+        "meaningCharactersWithExactSourceOwners": 172,
+        "observation": "Read all three final clauses and every card; repeated this row separately after a truncated combined display. तूने and दी है stay on أنعمت; मुझे is on علي; और/को are on وعلى; मेरे माँ-बाप stays on والدي. All recipient-grammar notes survive.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "27:20",
+      "canonicalBodyWords": 12,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked inspection of birds, the question about not seeing the hoopoe and possible absence. Ma is interrogative here; li and ara retain their distinct roles in मुझे दिखाई.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "85e70d5a43615ed11942c024a997acc954cd4e1d54e4747a2fd7a8ab78ad0fc7"
+    },
+    {
+      "ref": "27:21",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked threatened punishment or slaughter and the alternative of a clear justification. Sultan is evidence for absence here, not governmental authority; the strong future remains a threat in reported speech.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "7e81483a9764413c3ca28edea905412a9bc3543b4e55cfc0564407a04c330d50"
+    },
+    {
+      "ref": "27:22",
+      "canonicalBodyWords": 14,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked short delay, knowledge unknown to Solomon and certain news from Sheba. Ihata is explained as knowing fully, and the speech is assigned to the hoopoe without inventing extra events.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "098f306ef2fccabf2221342ee980d102ce6ed69203500c3147974e5e641e8537"
+    },
+    {
+      "ref": "27:23",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the woman ruling her people, things provided and her great throne. No name is invented; the royal throne is differentiated from Allah’s Throne later.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "5fd32260e5a59b788af0416e763f5cc7024e9619b88c3985c07df37fe10f48d0"
+    },
+    {
+      "ref": "27:24",
+      "canonicalBodyWords": 17,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked sun-prostration instead of Allah and Satan’s deceptive beautification/blocking. The creator of the deception is explicitly Satan in this ayah; min/dun remain narrow Hindi links.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "c16d5a10994f32099b3a465ed11352a4c3f07490a889052702c876ecd8b36e21"
+    },
+    {
+      "ref": "27:25",
+      "canonicalBodyWords": 14,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the connection to the previous blocking of guidance and non-prostration, divine disclosure of hidden things, and knowledge of concealed/revealed conduct. Alla here is not the letter’s prohibition of 27:31.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "b2e909ea084ba463d0eb1c5976c32b37516cde7bd744c6ec3563c70cd4457464"
+    },
+    {
+      "ref": "27:26",
+      "canonicalBodyWords": 8,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked exclusive deity and the Lord of the great Throne. The pronoun’s split जिस/वही refers to Allah; the Throne card excludes confusion with the queen’s throne.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "2e0f34a9761673a82213791057ea54eb183b3e29eadafb73785415f2cbd7b49f"
+    },
+    {
+      "ref": "27:27",
+      "canonicalBodyWords": 7,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked Solomon’s announced verification of the hoopoe’s report. The interrogative hamza and alternative truth/lie remain a test of the report, not an assertion that it is false.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "ccd0cff7055a04ca7407682c284e265828110fe0a4a6e0485c64a33f391eeb78"
+    },
+    {
+      "ref": "27:28",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked taking and delivering the letter, withdrawing and observing the answer. Kitab is a letter here, and returning speech is idiomatically answering.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "8fecc94169d2cec5255e60fef6eb7d269d02e78e6de3e4f117eb9064360df317"
+    },
+    {
+      "ref": "27:29",
+      "canonicalBodyWords": 8,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the queen’s introduction of the respected letter to her council. The supplied रानी identifies the contextual feminine speaker; the letter’s receipt remains passive. Root second-pass finding, independently adjudicated: the explicit first-person in إني is realized by the same मेरे as the following possessive. Share only मेरे, never पास or a neighbouring noun.",
+      "decision": "corrected after independent root cross-review",
+      "changes": "Root second-pass finding, independently adjudicated: the explicit first-person in إني is realized by the same मेरे as the following possessive. Share only मेरे, never पास or a neighbouring noun.",
+      "reviewedSourceRowSha256": "7f7702bb84bde679f6db51c2ff057609f1676df8c7292e7ceac01ab3539fb946",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/027.json",
+        "rowSha256": "f6cf4a86024d8efc6e9ca70a74df3e805a4066494dbe8328b1dd68ddc20ddac9",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 8,
+        "effectiveClauses": 1,
+        "authoredCardFieldsPreservedExactly": 15,
+        "authoredNotesPreservedExactly": 4,
+        "meaningCharactersWithExactSourceOwners": 60,
+        "observation": "Read the complete final row and every card separately after the combined display truncated. إني selects यक़ीनन and shared मेरे only; पास remains with إلي. Letter, respect, and passive delivery remain separate. Both pronoun notes survive.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "27:30",
+      "canonicalBodyWords": 8,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked sender Solomon and the basmala quoted inside the letter. Divine-name words retain their exact identities; the letter’s reported introduction is distinguished from the names themselves.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "df2611e7c51d6972e2f2bb6a1fd97f5296e9ed8c070b4832e40c5f7ab6e651cc"
+    },
+    {
+      "ref": "27:31",
+      "canonicalBodyWords": 5,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the prohibition on arrogance and invitation to come in submission. Alla is explained as a command-level negation, distinct from the earlier non-prostration statement.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "c108fe43c6fa0eeb4019d4b54cfdeb0519625d6fd667ed574f4d1bc805c1ef70"
+    },
+    {
+      "ref": "27:32",
+      "canonicalBodyWords": 12,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked consultation and not deciding before the council is present. The Hindi न in जब तक ... न correctly belongs to the temporal construction, not the positive attendance verb.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "ecb8fa1d8ac6cea96172e273e98f1d62a04f50b0da0d3933dc3146412f01d4b6"
+    },
+    {
+      "ref": "27:33",
+      "canonicalBodyWords": 12,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked military strength and the queen’s authority over the decision. Replaced the awkward closing question with तो आप सोच लीजिए कि क्या हुक्म देंगी, retaining the feminine prospective command and a separate क्या.",
+      "decision": "corrected",
+      "changes": "Make the queen’s prospective decision natural Hindi: तो आप सोच लीजिए कि क्या हुक्म देंगी. Preserve the feminine addressee and the distinct question word.",
+      "reviewedSourceRowSha256": "3f41b6ac09314b0bac014a17ffc8c4206e8c97dcf964deac2b0ab205df5585e1",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/027.json",
+        "rowSha256": "13f32bc521b7d5ee5efe76497a13f44276292c90094f62f4266671b3ece4c942",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 12,
+        "effectiveClauses": 3,
+        "authoredCardFieldsPreservedExactly": 21,
+        "authoredNotesPreservedExactly": 7,
+        "meaningCharactersWithExactSourceOwners": 94,
+        "observation": "Read all three final clauses and every card. The polite future sentence survives: तो आप सोच लीजिए कि / क्या / हुक्म देंगी have separate intended owners. Notes distinguish the feminine future decision and the literal direction phrase from the Hindi authority idiom.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "27:34",
+      "canonicalBodyWords": 13,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the queen’s description of invading kings ruining towns and humiliating honored residents. The existing attribution of the final confirming clause is preserved as a documented reading choice.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "6d9e7330c1ed3cd9ba7d0c4777708cba96f8991b3255855a2a4d481be3bf8cc6"
+    },
+    {
+      "ref": "27:35",
+      "canonicalBodyWords": 8,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the plan to send a gift and see what the envoys bring back. Mursalun here means dispatched envoys, not prophets; return and what-with remain separate.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "6d9609234345c5061661ec8c1811f3b57238296fe7d72ed8341270f6b8138057"
+    },
+    {
+      "ref": "27:36",
+      "canonicalBodyWords": 16,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the envoy’s arrival, rejection of enrichment and the superiority of Allah’s gifts. The text distinguishes the giver and recipients and does not confuse the queen’s gift with Solomon’s gift.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "3bb346328a868e34a5a693bc860dc34b01d318602f419b111f516bdc0bb82e34"
+    },
+    {
+      "ref": "27:37",
+      "canonicalBodyWords": 13,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked return to her people, irresistible forces and expulsion/humiliation. Qibala is capability to confront here, not the similar temporal qabla, and its card explicitly says so.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "7e49f3f64d20c86e71fcc4c4f2ad26f6e3f2ff9881948fe64352e9682e7c4902"
+    },
+    {
+      "ref": "27:38",
+      "canonicalBodyWords": 10,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the question about bringing her throne before her people arrive submissively. The two arrival verbs have distinct first/third-person objects; no throne owner is swapped.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "6de6679880f947ba51dee343a84f0bae44a6a140a5d3f29b701a7268900ea334"
+    },
+    {
+      "ref": "27:39",
+      "canonicalBodyWords": 16,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the powerful jinn’s offer before Solomon rises and his strength/trustworthiness. The time comparison, place of sitting and entrusted task are individually linked.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "32ffc0f68ac4a67089535af0e5054d750772489d61e95092f76f207fcf245878"
+    },
+    {
+      "ref": "27:40",
+      "canonicalBodyWords": 38,
+      "sourceClauseCount": 3,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the unnamed knowledgeable person, blink idiom, throne in place and gratitude test. Kept person unnamed; returning glance is explained in the blink idiom, while gratitude benefits the grateful person.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "ae415bff12a02fa5b8d9edecf14711a4c64e04967ce8751aaa9eac36374180ef"
+    },
+    {
+      "ref": "27:41",
+      "canonicalBodyWords": 12,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked altering the throne and testing recognition. Guidance verbs here mean finding the correct identification in context, rather than changing the test into an explicit faith test.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "eebf78af27aa679dc1af0e9352051c901ed243497e373106962f9e0892adeb00"
+    },
+    {
+      "ref": "27:42",
+      "canonicalBodyWords": 14,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Re-read the full final clause and all notes after output truncation. Retained the documented Solomon-side attribution for prior knowledge/submission; the queen’s tentative recognition is kept tentative. Root second-pass finding, independently adjudicated: Hindi यह corresponds to the subject pronoun of كأنه; वही है corresponds to predicate هو. Move only यह from8 to7; keep the third-clause speaker interpretation unchanged.",
+      "decision": "corrected after independent root cross-review",
+      "changes": "Root second-pass finding, independently adjudicated: Hindi यह corresponds to the subject pronoun of كأنه; वही है corresponds to predicate هو. Move only यह from8 to7; keep the third-clause speaker interpretation unchanged.",
+      "reviewedSourceRowSha256": "689ecef579673bfded5a0f391e2c309d5ca098b52233882477475cc4b50aeea5",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/027.json",
+        "rowSha256": "3683317eed01e5a0995ffb61d63cb895ef682f687e181f1faccb29a98dfe3843",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 14,
+        "effectiveClauses": 3,
+        "authoredCardFieldsPreservedExactly": 23,
+        "authoredNotesPreservedExactly": 8,
+        "meaningCharactersWithExactSourceOwners": 110,
+        "observation": "Read all three final clauses and every card. كأنه owns लगता है and यह; هو owns वही है only. The identity notes survive. The existing speaker-interpretation notes in the third clause remain unchanged.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "27:43",
+      "canonicalBodyWords": 12,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked former worship as the impediment to the queen’s right guidance. Retained this reading supported by local Omari and Saheeh rather than substituting Jalandhari’s alternate subject interpretation.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "b7e750e3080c5b766e2ac53e5d0b56197293d5ffa9be244b43075040d07c46f0"
+    },
+    {
+      "ref": "27:44",
+      "canonicalBodyWords": 28,
+      "sourceClauseCount": 3,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked entry into the palace, mistaken deep water, both shins, smooth glass flooring and surrender to Allah with Solomon. The dual body detail survives; surrender is not reduced to a bodily bow.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "c6da926ab5ccba826f86838e4d1d561c110ec8bee590e92e9394a1a29bfac22e"
+    },
+    {
+      "ref": "27:45",
+      "canonicalBodyWords": 13,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked Salih sent to Thamud, worship of Allah and division into two disputing groups. Brother denotes membership in their people and is explicitly explained.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "8744febba84fd804102023f0ac52008abcc25845acd5a1f4a6a193185ce74aaf"
+    },
+    {
+      "ref": "27:46",
+      "canonicalBodyWords": 12,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked why punishment is hastened before good and the call to ask forgiveness. Sayyia here is the threatened bad outcome/punishment, not a demand to commit a bad act.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "d4fc8613abe2480dc6f7a0857af2baa54d76c58a82a1adfdd4fa3f0cee384a8e"
+    },
+    {
+      "ref": "27:47",
+      "canonicalBodyWords": 13,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the people’s bad-omen accusation and Salih’s response about divine determination/testing. The card does not validate superstition or assign blame to the prophet.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "f9f78ca113e0e0a68a6b5e3fd2e613b6f9f3dcf5bac009fe0b06a446fa4a8986"
+    },
+    {
+      "ref": "27:48",
+      "canonicalBodyWords": 10,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the nine troublemakers, destructive conduct and absence of reform. Raht is the group of men in context; the nine people are not turned into nine unrelated tribes.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "2a4c9bc68f58517e8d21da704cffe100648c42fd616eb44705bbdff5fe76bea1"
+    },
+    {
+      "ref": "27:49",
+      "canonicalBodyWords": 14,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the mutual oath, planned night attack, heirs and planned lie. Shared only क़सम with billah’s oath relation while keeping खाओ कि on the oath-taking verb.",
+      "decision": "corrected",
+      "changes": "The oath preposition in بالله shares the Hindi क़सम with تقاسموا. Keep खाओ कि exclusively on the reciprocal oath-taking verb.",
+      "reviewedSourceRowSha256": "4a36da19a7cc0e78472b66ccc991b270e507160ec545729409258d19c7b7b46f",
+      "finalGeneratedReread": {
+        "date": "2026-12-09",
+        "artifact": "data/easy-hindi/027.json",
+        "rowSha256": "3d7ddf2fd5e8e74dd6382484f1862270cbd26235a9c6dcea76a193175e805c06",
+        "reviewedSurfaces": [
+          "fullAyahEasy",
+          "teacherSummary",
+          "every final clause",
+          "every effective Arabic base/context/teacher-note card",
+          "all primary and shared Hindi spans"
+        ],
+        "effectiveArabicCards": 14,
+        "effectiveClauses": 2,
+        "authoredCardFieldsPreservedExactly": 13,
+        "authoredNotesPreservedExactly": 4,
+        "meaningCharactersWithExactSourceOwners": 155,
+        "observation": "Read both final clauses and every card. Only क़सम is shared by تقاسموا and بالله; खाओ कि remains exclusive to the command. The night attack, family, denial, witness, and truth-claim spans retain distinct ownership.",
+        "findings": [],
+        "nativeExecutionPerformedByThisReviewer": false
+      }
+    },
+    {
+      "ref": "27:50",
+      "canonicalBodyWords": 7,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked both the human plot and the divine counter-plan plus their unawareness. Both Arabic verbs are present in Hindi even though the local principal Urdu source snapshot omits the second plan.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "24cafb488388b4e048dd9da91086a04627b215dc217949859a47d41f6ae5ba95"
+    },
+    {
+      "ref": "27:51",
+      "canonicalBodyWords": 9,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the plot’s outcome: destruction of plotters and their people together. The causal/outcome connective and all-inclusive ajmain remain separate from the destruction verb.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "c740af38bc12087482ac439d8ad11a527e9431820bd6945b561a4729f63a434d"
+    },
+    {
+      "ref": "27:52",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 2,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked their desolate houses as consequence of wrongdoing and a sign to knowing people. The cause phrase and split इस/में have distinct owners.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "263fa01b7b2071c7e84d2fb31114dbd472161ac897f3a5025111597d8d7435ad"
+    },
+    {
+      "ref": "27:53",
+      "canonicalBodyWords": 5,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked rescue of believers who exercised taqwa. Taqwa is explained as God-conscious avoidance of disobedience rather than generic physical fear.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "6a089f35dd51755dadb49e413c83262d2928745cb2a2e645fabb664a6b7186e8"
+    },
+    {
+      "ref": "27:54",
+      "canonicalBodyWords": 8,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the introduction of Lot and the rhetorical reproach. याद करो is an explicitly explained supplied narrative verb; seeing remains in the actual question.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "93862569ee41b1e78794c6b15f2745453cd82fc2e026e7549ed0d4ecd409726c"
+    },
+    {
+      "ref": "27:55",
+      "canonicalBodyWords": 11,
+      "sourceClauseCount": 1,
+      "reviewedSurfaces": [
+        "canonical Arabic words",
+        "fullAyahEasy",
+        "teacherSummary",
+        "all clause links and Hindi fragments",
+        "effective base/context cards",
+        "custom and non-default shared lexicon teacher notes"
+      ],
+      "semanticAndReasonedTapObservation": "Checked the sexual-desire meaning and the contrast with women, followed by reproach for ignorance. Desire is not reduced to nonsexual friendship; min/dun keep को and छोड़कर precisely separated.",
+      "decision": "retained after reading",
+      "changes": null,
+      "reviewedSourceRowSha256": "9bbd3a614236b9a366d3d10438af48ceef38e176c9dd15fe59698412a38c2eac"
+    }
+  ],
+  "finalGeneratedReread": {
+    "date": "2026-12-09",
+    "scope": "All 22 corrected ayahs, after the final source build.",
+    "headAtRead": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+    "generatedFiles": [
+      {
+        "path": "data/easy-hindi/025.json",
+        "sha256": "a3f6a488347703ffefbd675e791b971413829bebebadec144b7beb9a55db23d0"
+      },
+      {
+        "path": "data/easy-hindi/027.json",
+        "sha256": "f36c41738b975bb7af550464c9c3d8c7677e287bd230422ec049b8d18c89f578"
+      }
+    ],
+    "rowIdentitySerialization": "SHA-256 of UTF-8 JSON with ensure_ascii=False, sort_keys=True, separators=(comma,colon).",
+    "manuallyRereadAyahs": 22,
+    "authoredCardFieldsPreservedExactly": 259,
+    "authoredNotesPreservedExactly": 87,
+    "meaningCharactersWithExactSourcePrimaryAndSharedOwners": 2005,
+    "meaningCharacterDefinition": "Unicode letters, numbers and combining marks; whitespace and punctuation excluded from ownership comparison.",
+    "outputTruncationHandling": "27:19 and 27:29 were reread separately in full after the first combined display was truncated.",
+    "findings": [],
+    "newSourceEditsNeeded": false,
+    "nativeExecutionPerformedByThisReviewer": false,
+    "nativeExecutionOwner": "tap_engineering; this record documents manual generated-data rereading and exact source/effective preservation checks only."
+  }
+}
