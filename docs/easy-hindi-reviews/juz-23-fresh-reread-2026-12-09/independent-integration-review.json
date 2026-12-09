@@ -1,0 +1,234 @@
+{
+  "reviewer": "review_surah38",
+  "date": "2026-12-09",
+  "scope": [
+    "Read test_mapping.py and all121 literal,114 reverse,59 word-card,6 neutral fixtures.",
+    "Read all26 exact inherited fixture transitions and native helper additions.",
+    "Read all94 baseline-to-checkpoint source deltas, then final39:15/24 note-only refinements.",
+    "Read complete new publication verifier and all15 corruption controls plus exact workflow changes and underlying historical wrapper entry points."
+  ],
+  "sourceReview": {
+    "readingBaseline": "c3d3baeebbf023ca6e46cbbface4cfdd1fd6f07e",
+    "checkpoint": "f0ab5c2",
+    "integrationBaseline": "31aaaede180cda2b1ee81ca315a44479f3475b68",
+    "changedRowsReviewed": 94,
+    "changedRowsBySurah": {
+      "36": 27,
+      "37": 27,
+      "38": 22,
+      "39": 18
+    },
+    "preservedOutOfScopeSourceRows": 5872,
+    "sourceFilesCompared": 113,
+    "allChangedRefs": [
+      "36:30",
+      "36:32",
+      "36:34",
+      "36:36",
+      "36:38",
+      "36:39",
+      "36:43",
+      "36:45",
+      "36:47",
+      "36:49",
+      "36:50",
+      "36:51",
+      "36:63",
+      "36:65",
+      "36:66",
+      "36:67",
+      "36:68",
+      "36:69",
+      "36:70",
+      "36:74",
+      "36:76",
+      "36:78",
+      "36:79",
+      "36:80",
+      "36:81",
+      "36:82",
+      "36:83",
+      "37:14",
+      "37:19",
+      "37:21",
+      "37:22",
+      "37:28",
+      "37:35",
+      "37:39",
+      "37:47",
+      "37:56",
+      "37:60",
+      "37:69",
+      "37:70",
+      "37:94",
+      "37:95",
+      "37:98",
+      "37:102",
+      "37:106",
+      "37:113",
+      "37:116",
+      "37:117",
+      "37:125",
+      "37:137",
+      "37:143",
+      "37:150",
+      "37:151",
+      "37:159",
+      "37:180",
+      "38:1",
+      "38:2",
+      "38:10",
+      "38:12",
+      "38:13",
+      "38:20",
+      "38:27",
+      "38:29",
+      "38:35",
+      "38:37",
+      "38:45",
+      "38:48",
+      "38:51",
+      "38:54",
+      "38:55",
+      "38:61",
+      "38:62",
+      "38:66",
+      "38:69",
+      "38:75",
+      "38:85",
+      "38:88",
+      "39:1",
+      "39:3",
+      "39:5",
+      "39:7",
+      "39:9",
+      "39:13",
+      "39:15",
+      "39:16",
+      "39:18",
+      "39:19",
+      "39:21",
+      "39:22",
+      "39:23",
+      "39:24",
+      "39:26",
+      "39:27",
+      "39:28",
+      "39:31"
+    ],
+    "remainingMeaningOrOwnerDefectsConfirmed": []
+  },
+  "fixedFindings": [
+    {
+      "ref": "38:75",
+      "finding": "Literal fixture retained pre-reordering anchor.",
+      "resolution": "Anchor now uses इब्लीस! जिसे मैंने; exact same relative-word expectation remains."
+    },
+    {
+      "ref": "38:62",
+      "finding": "Two transition explanations misnamed كُنَّا as kuntum.",
+      "resolution": "Both now say kunna; no assertion was weakened."
+    },
+    {
+      "ref": "39:15",
+      "finding": "New teacher-note sentence had plural agreement defect.",
+      "resolution": "Final note reads अहलीहिम में उनके घर वालों का भाव है।"
+    },
+    {
+      "ref": "39:24",
+      "finding": "Older editorial note still implied first-word ownership of supplied comparison.",
+      "resolution": "Final editorial note explicitly says contextual completion has no lexical/tap owner; KSU source link preserved."
+    }
+  ],
+  "fixtureAssessment": {
+    "fixedExpectedData": "Forward selections and reverse owners come from separately authored fixed anchor/text/word expectations, never from current ownership arrays. All121/114 expectations were reread against canonical Arabic and sentence context.",
+    "structuralParity": "Source/runtime parity compares exact lexical code-point primary and shared owners; full paragraph reconstruction and explicit separator-space checks remain. Ignoring separator ownership does not change any lexical expectation.",
+    "inheritance": "Exactly26 authenticated row successors preserve historical fixture bytes and exact predecessor case equality. No fixture deletion;The only reverse identity migration is37:60 index11 w3-to-w2 for fused यही, while forwardw3 remains tested.",
+    "neutral": "Only six full ref/phrase pairs with owner0 and visible अलग अरबी शब्द explanation. Other neutral words, aliases, different refs and changed text remain rejected.",
+    "sourceOnlyExecution": {
+      "literal": 121,
+      "reverse": 114,
+      "cards": 59,
+      "inherited": 392,
+      "exactTransitions": 26,
+      "ayahsSourceOwned": 357
+    }
+  },
+  "compatibilityUpdate": {
+    "file": "tools/test_easy_hindi_validation.py",
+    "sha256": "d16ee6f6c8f8189a53083e52bee914d6dd3082e24de87273ff832071682907f8",
+    "changedExistingHelpers": [
+      "reviewed_fixture_rows",
+      "JuzTwentyThreeAndFourGate.assert_reviewed_owner_zero"
+    ],
+    "newHelper": "para23_fresh_reviewed_fixture_rows",
+    "unchangedExistingTestMethodDefinitions": 88,
+    "unchangedConcreteTestCases": 111,
+    "overlayContractSha256": "09c59f8ca32845af6905db1a4f195f616c57f05de67ea556ee3eba737f947b41",
+    "fullSuite": {
+      "result": "PASS",
+      "tests": 111,
+      "durationSeconds": 23.18,
+      "logFilename": "juz23-validation111.log",
+      "logSha256": "4b987cde0599c96ffad69d41eec15389dffe339bf43fe79b34fa657820f4db53"
+    },
+    "negativeControls": {
+      "result": "PASS",
+      "rejectedMutations": [
+        "exact inherited predecessor changed",
+        "historical fixture bytes changed",
+        "sealed expected successor changed",
+        "neutral exemption crosses ayah",
+        "neutral phrase changed",
+        "neutral aliases local neighbor",
+        "neutral receives local primary",
+        "visible explanation removed",
+        "neutral completion duplicated"
+      ],
+      "count": 9
+    }
+  },
+  "publicationGateAssessment": {
+    "result": "No concrete scope, inherited-test bypass, or false native-provenance defect found in code review.",
+    "scopeGuard": "357 allowed ayahs plus sealed exact94 predecessor/successor row hashes. Every unlisted ayah and unrelated accepted file must remain exact.",
+    "historicalReplay": "Both seven-snapshot bounded and four-snapshot matrix routes preserve all old arguments and invoke unchanged31aaaed gate in a distinct authenticated worktree before and after replay. c3d3bae reading predecessor remains separately authenticated.",
+    "nativeProof": "Receipt requires actual12-method passing XML, final input hashes, both widths/API35/native graphics and explicit physicalDeviceTested=false. Metadata explicitly keeps humanScholarReviewPerformed=false.",
+    "sealStateAtCodeReview": "UNSEALED by design. This reviewer does not claim successful final publication verification or native execution; root and tap agent perform them after final receipts exist.",
+    "additionalHardeningReviewed": "Final authenticate_snapshot now rejects unexpected untracked inputs using the authenticated preserved verify_extra_paths helper before historical execution. Agent37 authored the change; this reviewer read and accepted it.",
+    "independentControlExecution": {
+      "prior14Controls": {
+        "result": "PASS",
+        "tests": 14,
+        "durationSeconds": 1.558,
+        "logFilename": "juz23-publication-controls14.log",
+        "logSha256": "11a6f8050b3b177e9efaae5dc87b49c3bd9a58493d934b362d7e00bfd9eab115"
+      },
+      "newUntrackedModuleControl": {
+        "result": "PASS",
+        "tests": 1,
+        "durationSeconds": 0.801,
+        "logFilename": "juz23-publication-untracked-control.log",
+        "logSha256": "be26220a60a548bbdc3838044a25e413e71d52f72c1f40ed03abc77cd5a76399"
+      },
+      "finalControlInventory": 15
+    }
+  },
+  "reviewTimeFileSha256": {
+    "tools/test_easy_hindi_validation.py": "d16ee6f6c8f8189a53083e52bee914d6dd3082e24de87273ff832071682907f8",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "17afa0ca5d94c88dfc537974e98dcf25a1d86bbe3f9dcef7d55da84ac85be70d",
+    ".github/workflows/verify-offline-content.yml": "bb7ec07c2b7df4e58b78807a14a9d54d28814b004f1c41370affb902a9e8f1fa",
+    "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/test_mapping.py": "844dc55f9da72358848d047331562ad5319722b20227ad08caccc7a21082faab",
+    "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/literal-cases.json": "4ee7401771ad206e454dcb503d2856a86cf039322184b5160b9ab2f689912ed1",
+    "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/reverse-cases.json": "4cc999e2eb41939f766a0fbed8f72452c3d145ccbde13f95891048e6b469de99",
+    "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/note-cases.json": "35f1fa13505981cc2423647071e101c73cae4ab918b2fcfba061f17f1b458b42",
+    "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/neutral-cases.json": "5f70600effde91343fbbe1e6e82dedb0565fbdc3a4218304a3f6f7c29c9a3ff0",
+    "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/inherited-fixture-transitions.json": "09c59f8ca32845af6905db1a4f195f616c57f05de67ea556ee3eba737f947b41",
+    "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/verify.py": "f27b06c59c6d2777db92c741a0da904331c9a014c2b87768fc01cbfe0b5a9132",
+    "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/test_review.py": "dc147ef10bb5948131cd0c739eed08e30b671f9b2d0eb5dbea1674eb0c4215f2"
+  },
+  "repoFilesChangedByThisAudit": [
+    "tools/test_easy_hindi_validation.py"
+  ],
+  "sourceOrFixturesChangedByThisAudit": false,
+  "temporaryWorkingArtifacts": "Intermediate snapshots and execution logs were temporary; only files explicitly copied into the repository by root are persistent deliverables."
+}

@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "status": "passed",
+  "integrationBaselineCommit": "31aaaede180cda2b1ee81ca315a44479f3475b68",
+  "contentEdition": "1.3.79",
+  "coverage": {
+    "ayahs": 357,
+    "arabicBodyWords": 2628,
+    "openingWords": 12,
+    "changedSourceRows": 94,
+    "changedFullHindiParagraphs": 27,
+    "changedEffectiveWordCards": 124
+  },
+  "checks": [
+    {
+      "command": "python3 tools/build_content.py",
+      "status": "passed",
+      "log": "tests/build.log"
+    },
+    {
+      "command": "python3 tools/validate_easy_hindi.py",
+      "status": "passed",
+      "authoredAyahs": 6229,
+      "missingAyahs": 0,
+      "log": "tests/structural.log"
+    },
+    {
+      "command": "python3 tools/test_easy_hindi_validation.py",
+      "status": "passed",
+      "tests": 111,
+      "log": "tests/validation-tests.log"
+    },
+    {
+      "command": "python3 tools/check.py",
+      "status": "passed",
+      "coreChecks": 163,
+      "corpusAyahs": 6236,
+      "sourceTranslationCoordinates": 31180,
+      "log": "tests/core.log"
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/test_mapping.py",
+      "status": "passed",
+      "tests": 7,
+      "log": "tests/mapping.log"
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/test_review.py",
+      "status": "passed",
+      "tests": 15,
+      "log": "tests/publication-controls.log"
+    }
+  ],
+  "outsideScopePreservation": {
+    "baseline": "31aaaede180cda2b1ee81ca315a44479f3475b68",
+    "unchangedAuthoredRowsPerLayer": {
+      "source": 5872,
+      "runtime": 5872,
+      "expanded": 5872
+    },
+    "boundaryExamples": [
+      "36:27",
+      "39:32",
+      "39:42",
+      "39:48"
+    ],
+    "canonicalArabicSha256": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f"
+  },
+  "native": {
+    "receipt": "native-receipt.json",
+    "receiptSha256": "7ed6bf4ceb1a5a35c45416dc2cc3c6520a65df26d87a2c5e547ca6aee884c29f",
+    "result": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 57.535
+    },
+    "counts": {
+      "ayahs": 357,
+      "bodyArabicWords": 2628,
+      "sourceClauses": 374,
+      "runtimeClauses": 527,
+      "sourceHindiSpans": 3115,
+      "runtimeHindiSpans": 3115,
+      "sourceSharedSpans": 154,
+      "runtimeSharedSpans": 154,
+      "bodyLinkedHindiLexicalTargets": 5653,
+      "neutralHindiSpans": 6,
+      "neutralLexicalTargets": 23,
+      "openingLinkedHindiLexicalTargets": 36,
+      "linkedHindiLexicalTargetsPerWidth": 5689,
+      "openingArabicWords": 12,
+      "arabicTargetsPerWidth": 2640,
+      "arabicTapChecksBothWidthsAndStates": 10560,
+      "hindiTapAndHoldChecksBothWidthsAndLayouts": 45512,
+      "neutralGestureChecks": 460,
+      "independentLiteralCases": 121,
+      "independentReverseCases": 114,
+      "independentReverseGestureChecks": 936,
+      "independentWordCardCases": 59,
+      "inheritedTransitionCases": 26,
+      "independentClauseBoundaryCases": 15,
+      "visibleClauseNoteChecks": 48
+    }
+  },
+  "acceptedHistoricalSnapshots": {
+    "main31": "tests/accepted-main31.log",
+    "main22Verify": "tests/accepted-main22-verify.log",
+    "main22Controls": "tests/accepted-main22-controls.log",
+    "scope": "Direct accepted gates and the 15 original Para22 controls ran unchanged on authenticated Git snapshots. The existing full historical publication routes remain in GitHub CI."
+  },
+  "environment": {
+    "coreCompiler": "Verified official Temurin21.0.13.1+2 with Java17 release support. Initial stripped system JDK lacked ct.sym; the unchanged check.py passed after selecting this complete JDK.",
+    "jdkProvenance": "tests/jdk-provenance.json",
+    "nativeRuntime": "See native-receipt.json for the separate system Java, Maven and Android runtime."
+  },
+  "publication": "Final content input hashes are bound in native-receipt.json; the final commit and GitHub CI follow evidence sealing. This file does not claim a future CI result.",
+  "physicalDeviceTestPerformed": false,
+  "humanScholarReviewPerformed": false,
+  "evidenceHashes": {
+    "tests/accepted-main22-controls.log": "21e540facefba6aaf685872c7fe9a656ded1ae0dcbf1775feb02417af0417c72",
+    "tests/accepted-main22-verify.log": "fddd378326e2650cf50740b284aba8787c95230a22d3ef5b24aa1aef452de047",
+    "tests/accepted-main31.log": "1243907416985887eb039604d4e9eb2e7c0e07bab468e7503303579b616ac328",
+    "tests/build.log": "46a6a12c7864d2831f7e85ac30381f337283d6869ebf5ec47381ba280564084d",
+    "tests/core.log": "b21e4f2c9222de96872014721ee8a97cab4ca4d8af7a803cbf89fa94bb4c67c4",
+    "tests/jdk-provenance.json": "5a3a61480df321e20f638cec589015a34111ab60d155dc60c9af6f2dd89d433a",
+    "tests/mapping.log": "75e1084e8a6a8d19e6781baefca9b9869c82ef28ce6cee96e737fe2da6838a02",
+    "tests/native/TEST-com.aaris.quran.ReaderHitTest.xml": "f50a4f01cce8e6dad5fb321da66b2e30eee39e1d6d928a64a46518f06477a0f2",
+    "tests/native/maven.log": "a48943127e17637a91e1d46dd7794c318028ccf5aff1d8a0f8b795f2893b7111",
+    "tests/publication-controls.log": "f7820a598be4a17145a26863bb24ff9548af2cd3ce5438da6589dc4889fbd2b6",
+    "tests/structural.log": "bb224e4ed186239cb1d8dfae9381d4dd05f1b7e44591e15a5bb2353496b130a7",
+    "tests/test-mapping.log": "84e90a693332892ad1732e31af195070a6f2b1c5a1f95f756705e8a5d399ce1e",
+    "tests/validation-tests.log": "4b987cde0599c96ffad69d41eec15389dffe339bf43fe79b34fa657820f4db53"
+  },
+  "independentFinalIntegrationAudit": "independent-integration-review.json"
+}

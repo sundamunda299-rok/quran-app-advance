@@ -34,7 +34,9 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
     raw = path.read_bytes() if raw is None else raw
     rows = json.loads(raw)
     if relative not in known_files:
-        return para24_fresh_reviewed_fixture_rows(path, raw, para25_fresh_reviewed_fixture_rows(path, raw, rows))
+        return para23_fresh_reviewed_fixture_rows(path, raw,
+                para24_fresh_reviewed_fixture_rows(path, raw,
+                        para25_fresh_reviewed_fixture_rows(path, raw, rows)))
     assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Immutable fixture file hash changed'
     result, seen = copy.deepcopy(rows), set()
     for item in contract['transitions']:
@@ -55,7 +57,56 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
         assert index < len(rows) and rows[index] == before, 'Immutable fixture row no longer matches the reviewed before value'
         result[index] = copy.deepcopy(after)
     assert len(result) == len(rows), 'A fixture transition must not drop a case'
-    return para24_fresh_reviewed_fixture_rows(path, raw, para25_fresh_reviewed_fixture_rows(path, raw, fresh_reviewed_fixture_rows(path, raw, result)))
+    return para23_fresh_reviewed_fixture_rows(path, raw,
+            para24_fresh_reviewed_fixture_rows(path, raw,
+                    para25_fresh_reviewed_fixture_rows(path, raw,
+                            fresh_reviewed_fixture_rows(path, raw, result))))
+
+
+def para23_fresh_reviewed_fixture_rows(path, raw, rows, *, contract_raw=None):
+    """Replay only the 26 sealed Para 23 successors, retaining all older checks."""
+    audit = ROOT / 'docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09'
+    contract_raw = ((audit / 'inherited-fixture-transitions.json').read_bytes()
+                    if contract_raw is None else contract_raw)
+    assert hashlib.sha256(contract_raw).hexdigest() == '09c59f8ca32845af6905db1a4f195f616c57f05de67ea556ee3eba737f947b41', 'Para 23 exact transition contract changed'
+    contract = json.loads(contract_raw)
+    assert contract['baselineCommit'] == 'c3d3baeebbf023ca6e46cbbface4cfdd1fd6f07e', 'Unknown Para 23 fixture baseline'
+    assert contract['appliesAfter'] == 'juz-22-fresh-reread-2026-12-09/inherited-fixture-transitions.json', 'Retain the reviewed inherited overlay lineage'
+    known_files = {
+        'docs/easy-hindi-reviews/juz-23-24-review/literal-cases.json',
+        'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/literal-cases.json',
+        'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/reverse-cases.json',
+        'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/note-cases.json',
+    }
+    assert set(contract['files']) == known_files, 'Only four immutable Para 23 fixture files may transition'
+    assert len(contract['transitions']) == 26, 'Exactly 26 inherited assertions were independently reconciled'
+    relative = path.relative_to(ROOT).as_posix()
+    if relative not in known_files:
+        return rows
+    assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Historical Para 23 fixture bytes changed'
+    result, seen, observed_files = copy.deepcopy(rows), set(), set()
+    for item in contract['transitions']:
+        file = f'docs/easy-hindi-reviews/{item["directory"]}/{item["file"]}'
+        assert file in known_files, 'Unreviewed Para 23 fixture path'
+        observed_files.add(file)
+        identity, before, after, index = item['identity'], item['before'], item['after'], item['index']
+        assert identity == {'ref': before['ref'], 'word': before['word']}, 'Inherited Para 23 identity changed'
+        assert (36, 28) <= tuple(map(int, identity['ref'].split(':'))) < (39, 32), 'Transition outside Para 23'
+        assert after['ref'] == identity['ref'] and item['reason'].strip(), 'Missing transition identity or reason'
+        assert 'kind' not in after and type(after.get('word')) is int, 'These successors retain local word identities'
+        if after['word'] != identity['word']:
+            assert (file == 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/reverse-cases.json'
+                    and index == 11 and identity == {'ref': '37:60', 'word': 3}
+                    and after['word'] == 2 and after['text'] == 'यही'), 'Only the exact fused यही reverse owner may migrate'
+        assert before != after, 'An inherited transition must make its reviewed correction'
+        assert type(index) is int and index >= 0 and (file, index) not in seen, 'Duplicate or invalid Para 23 transition index'
+        seen.add((file, index))
+        if file != relative:
+            continue
+        assert index < len(rows) and rows[index] == before, 'Exact historical Para 23 predecessor differs'
+        result[index] = copy.deepcopy(after)
+    assert observed_files == known_files and len(result) == len(rows), 'All exact transitions must retain every inherited case'
+    return result
 
 
 def para24_fresh_reviewed_fixture_rows(path, raw, rows):
@@ -1310,7 +1361,21 @@ class JuzTwentyThreeAndFourGate(unittest.TestCase):
         return unicodedata.category(character)[0] in 'LMN'
 
     def assert_reviewed_owner_zero(self, row, clause, part):
-        self.fail((row['ref'], part, 'Meaningful Hindi has no reviewed Arabic owner'))
+        supplied = {
+            '38:55': 'नेक लोगों का हाल।',
+            '39:3': 'वे कहते हैं,',
+            '39:9': 'इनकार करने वाले जैसा है?',
+            '39:19': 'बच सकेगा?',
+            '39:22': 'सख़्त दिल वाले जैसा है?',
+            '39:24': 'सुरक्षित आदमी जैसा है?',
+        }
+        self.assertIn(row['ref'], supplied, 'Meaningful Hindi has no reviewed Arabic owner')
+        self.assertEqual(part, [0, part[1]], 'Supplied text must have neither a local nor an earlier word target')
+        self.assertEqual(part[1].strip(), supplied[row['ref']], 'Only the complete reviewed supplied phrase may be neutral')
+        self.assertIn('अलग अरबी शब्द', clause['note'], 'The visible clause note must explain the supplied words')
+        self.assertEqual(sum(candidate[1].strip() == supplied[row['ref']]
+                             for current in row['clauses'] for candidate in current['hindi']), 1,
+                         'The exact supplied phrase must occur only once in its ayah')
 
     def test_final_juz_boundaries_and_complete_word_notes(self):
         metadata = (ROOT / 'source-vault/tanzil/quran-data.js').read_text()
