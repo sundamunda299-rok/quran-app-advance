@@ -1,0 +1,198 @@
+{
+  "status": "PREPUBLICATION_LOCAL_GATES_PASS",
+  "acceptedMain": "d11874a4b6bab6253733fcbd065a08bb7f6c1a7a",
+  "para24Publication": "8578ddd508b53b78df2295a4a92f5f7c2d316787",
+  "edition": "1.3.73",
+  "integrationSealSha256": "d59bcbca437f35cecb296c936a9f99245ac78bdcaf80a783f280c2f80e7896fc",
+  "liveIntegrationVerification": {
+    "status": "PASS",
+    "edition": "1.3.73",
+    "acceptedMain": "d11874a4b6bab6253733fcbd065a08bb7f6c1a7a",
+    "acceptedMainTree": "b56a42dca93a3f3ac60b7ba1e9b666061503c608",
+    "para24Publication": "8578ddd508b53b78df2295a4a92f5f7c2d316787",
+    "para24PublicationTree": "2fabbab134d11c11b663b5eae4f02b75cbb00acc",
+    "exactParentFilesPreserved": 2756,
+    "publishedPara24ReviewFilesPreserved": 29,
+    "productionReaderPreservedFromAcceptedMain": true,
+    "nativeMethods": 228,
+    "acceptedMainNativeMethodsPreserved": 224,
+    "publishedPara24NativeMethodsPreserved": 3,
+    "newAddendumNativeMethods": 1,
+    "pythonTests": 110,
+    "para24": {
+      "ayahs": 175,
+      "arabicBodyWords": 2520,
+      "hindiBodyTargets": 5311,
+      "sharedHindiSpans": 174,
+      "neutralPunctuationSpans": 0,
+      "groupedArabicLinks": 0,
+      "unlinkedHindiLexicalSpans": 0,
+      "retainedPara24Cases": 473,
+      "retainedCombinedPara23And24LiteralCases": 284,
+      "publishedSemanticCases": 569,
+      "additionalSemanticCases": 53,
+      "newSemanticCases": 622,
+      "newLiteralCases": 197,
+      "newReverseCases": 274,
+      "newCardCases": 151,
+      "changedWordCards": 148,
+      "additionalChangedWordCards": 14,
+      "changedStandaloneBaseMeanings": 116,
+      "publishedChangedAyahs": 82,
+      "additionalChangedAyahs": 9,
+      "changedAyahs": 91,
+      "changedMainHindi": 16,
+      "additionalMainHindiChanges": 0,
+      "exactHistoricalTransitions": 18
+    },
+    "para29": {
+      "ayahs": 431,
+      "arabicBodyWords": 2661,
+      "openingWords": 44,
+      "wordCards": 2661,
+      "localHindiTargets": 5878,
+      "sharedHindiParts": 179,
+      "groupedArabicLinks": 0,
+      "independentCases": {
+        "literal": 70,
+        "reverse": 138,
+        "note": 65,
+        "native-clause": 6,
+        "full-text": 21
+      }
+    },
+    "retainedPara25": {
+      "retainedPara25Cases": 659,
+      "retainedPara25DeepCases": 494,
+      "newSemanticCases": 146,
+      "changedWordCards": 27,
+      "changedStandaloneBaseMeanings": 9
+    },
+    "retainedPara25Transitions": 3,
+    "retainedPara27": {
+      "retainedPara27Cases": 276,
+      "retainedPara27Transitions": 16
+    },
+    "physicalDeviceTestPerformed": false
+  },
+  "integrationNegativeControls": {
+    "tests": 40,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "test_a_shared_saying_subject_still_requires_the_relative_reverse_primary (__main__.AdditionalSourceAndMeaningControls.test_a_shared_saying_subject_still_requires_the_relative_reverse_primary) ... ok\ntest_additional_source_rows_cannot_be_removed_or_reordered (__main__.AdditionalSourceAndMeaningControls.test_additional_source_rows_cannot_be_removed_or_reordered) ... ok\ntest_an_additional_change_cannot_claim_a_false_publication_predecessor (__main__.AdditionalSourceAndMeaningControls.test_an_additional_change_cannot_claim_a_false_publication_predecessor) ... ok\ntest_an_originally_reviewed_ayah_outside_the_addendum_cannot_change_again (__main__.AdditionalSourceAndMeaningControls.test_an_originally_reviewed_ayah_outside_the_addendum_cannot_change_again) ... ok\ntest_contextual_emphasis_cannot_replace_the_hiya_pronoun_base_meaning (__main__.AdditionalSourceAndMeaningControls.test_contextual_emphasis_cannot_replace_the_hiya_pronoun_base_meaning) ... ok\ntest_every_additional_change_needs_its_exact_receipt (__main__.AdditionalSourceAndMeaningControls.test_every_additional_change_needs_its_exact_receipt) ... ok\ntest_exactly_the_nine_explained_additional_rows_pass (__main__.AdditionalSourceAndMeaningControls.test_exactly_the_nine_explained_additional_rows_pass) ... ok\ntest_forged_additional_ledger_and_live_row_cannot_replace_the_independent_seal (__main__.AdditionalSourceAndMeaningControls.test_forged_additional_ledger_and_live_row_cannot_replace_the_independent_seal) ... ok\ntest_the_addendum_cannot_change_the_main_hindi_paragraph (__main__.AdditionalSourceAndMeaningControls.test_the_addendum_cannot_change_the_main_hindi_paragraph) ... ok\ntest_the_shared_list_conjunction_cannot_include_the_moon_noun (__main__.AdditionalSourceAndMeaningControls.test_the_shared_list_conjunction_cannot_include_the_moon_noun) ... ok\ntest_actual_combined_manifest_and_workflow_pass (__main__.CombinedMetadataAndWorkflowControls.test_actual_combined_manifest_and_workflow_pass) ... ok\ntest_an_older_edition_cannot_describe_the_combined_payload (__main__.CombinedMetadataAndWorkflowControls.test_an_older_edition_cannot_describe_the_combined_payload) ... ok\ntest_both_surah_sets_require_their_exact_source_and_asset_digests (__main__.CombinedMetadataAndWorkflowControls.test_both_surah_sets_require_their_exact_source_and_asset_digests) ... ok\ntest_neither_parent_publication_can_replace_the_combined_manifest (__main__.CombinedMetadataAndWorkflowControls.test_neither_parent_publication_can_replace_the_combined_manifest) ... ok\ntest_older_review_status_cannot_be_lost (__main__.CombinedMetadataAndWorkflowControls.test_older_review_status_cannot_be_lost) ... ok\ntest_para29_or_para25_audit_history_cannot_be_dropped (__main__.CombinedMetadataAndWorkflowControls.test_para29_or_para25_audit_history_cannot_be_dropped) ... ok\ntest_workflow_cannot_drop_semantic_replay_or_native_routes (__main__.CombinedMetadataAndWorkflowControls.test_workflow_cannot_drop_semantic_replay_or_native_routes) ... ok\ntest_actual_union_keeps_all_228_native_and_110_python_cases (__main__.CombinedTestInventoryControls.test_actual_union_keeps_all_228_native_and_110_python_cases) ... ok\ntest_either_parent_new_native_test_cannot_disappear (__main__.CombinedTestInventoryControls.test_either_parent_new_native_test_cannot_disappear) ... ok\ntest_exact_single_arabic_word_requirement_cannot_be_removed (__main__.CombinedTestInventoryControls.test_exact_single_arabic_word_requirement_cannot_be_removed) ... ok\ntest_main_continuation_test_body_cannot_be_weakened (__main__.CombinedTestInventoryControls.test_main_continuation_test_body_cannot_be_weakened) ... ok\ntest_main_python_expectations_cannot_revert_to_the_older_para24_parent (__main__.CombinedTestInventoryControls.test_main_python_expectations_cannot_revert_to_the_older_para24_parent) ... ok\ntest_native_fixture_overlay_cannot_be_bypassed (__main__.CombinedTestInventoryControls.test_native_fixture_overlay_cannot_be_bypassed) ... ok\ntest_old_native_body_cannot_be_silently_edited (__main__.CombinedTestInventoryControls.test_old_native_body_cannot_be_silently_edited) ... ok\ntest_python_fixture_overlay_cannot_be_bypassed (__main__.CombinedTestInventoryControls.test_python_fixture_overlay_cannot_be_bypassed) ... ok\ntest_a_retargeted_published_reverse_oracle_cannot_be_resealed_by_the_merge (__main__.FiniteParentPreservationControls.test_a_retargeted_published_reverse_oracle_cannot_be_resealed_by_the_merge) ... ok\ntest_actual_main_reader_and_both_reviewed_source_sets_pass (__main__.FiniteParentPreservationControls.test_actual_main_reader_and_both_reviewed_source_sets_pass) ... ok\ntest_an_unlisted_file_cannot_gain_permission_from_the_merge (__main__.FiniteParentPreservationControls.test_an_unlisted_file_cannot_gain_permission_from_the_merge) ... ok\ntest_concurrent_para29_source_cannot_be_replaced_by_our_older_parent (__main__.FiniteParentPreservationControls.test_concurrent_para29_source_cannot_be_replaced_by_our_older_parent) ... ok\ntest_main_continuation_reader_cannot_be_reverted_to_the_para24_parent (__main__.FiniteParentPreservationControls.test_main_continuation_reader_cannot_be_reverted_to_the_para24_parent) ... ok\ntest_para24_source_cannot_be_replaced_by_concurrent_main (__main__.FiniteParentPreservationControls.test_para24_source_cannot_be_replaced_by_concurrent_main) ... ok\ntest_the_published_guard_and_receipts_remain_immutable (__main__.FiniteParentPreservationControls.test_the_published_guard_and_receipts_remain_immutable) ... ok\ntest_unrelated_surah_cannot_change_during_the_merge (__main__.FiniteParentPreservationControls.test_unrelated_surah_cannot_change_during_the_merge) ... ok\ntest_a_runtime_only_card_drift_is_rejected (__main__.LiveSemanticControls.test_a_runtime_only_card_drift_is_rejected) ... ok\ntest_a_shared_subject_cannot_pull_in_the_neighbouring_predicate (__main__.LiveSemanticControls.test_a_shared_subject_cannot_pull_in_the_neighbouring_predicate) ... ok\ntest_actual_live_structural_and_independent_semantic_checks_pass (__main__.LiveSemanticControls.test_actual_live_structural_and_independent_semantic_checks_pass) ... ok\ntest_an_anchor_cannot_span_two_expanded_clauses_even_when_its_text_exists (__main__.LiveSemanticControls.test_an_anchor_cannot_span_two_expanded_clauses_even_when_its_text_exists) ... ok\ntest_matching_wrong_runtime_and_export_cards_still_fail_the_independent_meaning (__main__.LiveSemanticControls.test_matching_wrong_runtime_and_export_cards_still_fail_the_independent_meaning) ... ok\ntest_shared_membership_does_not_excuse_the_wrong_reverse_primary (__main__.LiveSemanticControls.test_shared_membership_does_not_excuse_the_wrong_reverse_primary) ... ok\ntest_the_canonical_arabic_cannot_change_with_hindi (__main__.LiveSemanticControls.test_the_canonical_arabic_cannot_change_with_hindi) ... ok\n\n----------------------------------------------------------------------\nRan 40 tests in 9.329s\n\nOK\n"
+  },
+  "pythonTests": {
+    "tests": 110,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "evidence": "integration-python-validation.txt",
+    "sha256": "e10698d60b37c5193b8c48846bcf7621710ce639b997a93202d8c3b55ee37614"
+  },
+  "nativeRunnerTests": {
+    "tests": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "evidence": "integration-runner-validation.txt",
+    "sha256": "8ee1aaddff7707d3671d39c4b9816869aa15ac9e95df70056fcf7c0a59cf1542"
+  },
+  "structuralValidation": {
+    "check": "STRUCTURE_ONLY_NOT_SCHOLARLY_APPROVAL",
+    "ayahs": 6229,
+    "expectedAyahs": 6229,
+    "missingAyahs": 0,
+    "clauses": 9544,
+    "groups": 76933,
+    "pendingClauses": 0,
+    "readyForStructuralRelease": true
+  },
+  "nativeFocusedTests": {
+    "methods": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "evidence": "integration-native-focused.json",
+    "sha256": "ad1a3f69a19f10d0d6159b3f4cb5c0ecb2c48395f36b033050e48f38f0417d84"
+  },
+  "independentIntegrationReview": {
+    "reviewer": "review_ghafir",
+    "reviewType": "Independent read-only final integration CI and preservation review",
+    "reviewedFiles": [
+      ".github/workflows/verify-offline-content.yml",
+      "docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/verify_integration.py",
+      "docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/test_integration.py",
+      "docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/integration-seals.json"
+    ],
+    "sha256": {
+      ".github/workflows/verify-offline-content.yml": "9b43bd475618f82652fb1b1880bcfbdd1e48a6c8f6dacaffaa33d2f2a54f40ea",
+      "docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/verify_integration.py": "56ab1d8e00844e688c903b001687499a8ae79683dded94af868c7a23bce7be36",
+      "docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/test_integration.py": "bc438550741555b61f18b606980de9867ef9ee80d266114a203865f1a09cf24d",
+      "docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/integration-seals.json": "d59bcbca437f35cecb296c936a9f99245ac78bdcaf80a783f280c2f80e7896fc"
+    },
+    "sealedEvidenceFiles": 15,
+    "sealsAuthenticated": true,
+    "exactNineAdditionalRefs": [
+      "40:25",
+      "40:39",
+      "40:48",
+      "40:60",
+      "40:61",
+      "40:70",
+      "41:23",
+      "41:29",
+      "41:37"
+    ],
+    "original82ReviewEvidence": "All published review-directory paths remain immutable entries from 8578, including original verify.py, test_review_gate.py, changes.json, review-seals.json and native fixture transitions. New nine rows are separately sealed, use exact 8578 predecessors and have no overlap with the published 82.",
+    "bothParentsTestPreservation": {
+      "nativeMethods": 228,
+      "acceptedMainNativeMethodsPreserved": 224,
+      "publishedPara24NativeMethodsPreserved": 3,
+      "newAddendumNativeMethods": 1,
+      "pythonTests": 110
+    },
+    "workflow": "Exact accepted-main workflow transformation: all main gates/native runner kept; original24current-tree gate moves into authenticated replay through the immutable8578 contract and its23dc predecessor. Original25/27/29 routes survive. No continue-on-error or reduced native filter added.",
+    "shallowAuthentication": "Independent isolated shallow object probe passed. Raw cat-file parent headers authenticate both sibling commits when rev-list hides parents; all 2756 immutable combined entries resolve.",
+    "shallowWorktreeFix": "Separate isolated bare repository with shallow 23dc/8578 objects successfully created detached worktrees, read all 2740/2769 tree entries respectively and checked out exact source bytes. Historical replay executes no clone/shared commands; the remaining historical clone text is only an authenticated expected-YAML string.",
+    "negativeControlReview": "Read all finite source, owner, base-card, parent-file, manifest, test-body and workflow adversarial controls. They reject unrelated/source-row mutations, false predecessors, missing source transitions, conjunction noun over-sharing, correlative reverse retargeting, reverted hiya base, deleted/weakened parent tests and disabled gate routes.",
+    "oracleProvenanceClarification": "Supplementary receipt hashes the original manual combined oracle artifact. Final split fixtures retain identical literal/reverse/base/context expectations; only two 41:37 note substrings were independently strengthened and final fixture files are separately sealed.",
+    "findings": [],
+    "conclusion": "No unresolved concrete gate weakening, scope escape, parent-test loss or remaining shared-clone/shallow assumption found in the reviewed final integration.",
+    "nativeRunsStartedByReviewer": 0,
+    "productionFilesModifiedByReviewer": false,
+    "limits": "Static/source review plus lightweight hash, exact-test-inventory and isolated shallow Git probes. Full negative-control execution and CI/native results are supplied by the owning agents/root."
+  },
+  "shallowWorktreeReview": {
+    "reviewer": "review_ghafir",
+    "isolatedShallowWorktreeReadTreeChecks": [
+      {
+        "snapshot": "baseline23dc",
+        "commit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+        "allTreeEntriesRead": 2740,
+        "exactSourceCheckout": true
+      },
+      {
+        "snapshot": "published8578",
+        "commit": "8578ddd508b53b78df2295a4a92f5f7c2d316787",
+        "allTreeEntriesRead": 2769,
+        "exactSourceCheckout": true
+      }
+    ],
+    "historicalReplayCloneAssessment": "The only remaining clone --shared text in the replay chain is the immutable published24 verify.py expected_workflow string. It authenticates old YAML but is not executed. All replay subprocess command lists use already-prepared authenticated worktrees; no clone/shared operations execute in the chain.",
+    "productionModified": false,
+    "nativeRunStarted": false
+  },
+  "oldWorkflowPreparationFailure": {
+    "run": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48207330245",
+    "cause": "The original published workflow tried cloning a shallow checkout with --shared and could not read the fetched 23dc tree. No semantic test ran in that failed job.",
+    "correction": "The integrated workflow prepares authenticated worktrees from the shared fetched object store; isolated shallow checkout probes pass. The immutable original workflow is authenticated as historical evidence, not reexecuted."
+  },
+  "remainingRequiredRemoteGatesBeforeMerge": [
+    "Complete API35 native inventory of 228 methods on the combined PR head",
+    "Full offline evidence and historical snapshot replay",
+    "Android build and existing core verification"
+  ],
+  "fullNativeRunStatusAtPublication": "RUNNING; completion is required before merge and will be recorded in GitHub Actions artifacts",
+  "physicalDeviceTestPerformed": false
+}
