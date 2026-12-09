@@ -1,0 +1,978 @@
+{
+  "path": "docs/easy-hindi-reviews/juz-17-20-literal-cases.json",
+  "sourceSha256": "80d869badd499edd427c1063041e25d5810f2a0e8cad5ed689b683598d788f0a",
+  "caseCount": 1527,
+  "transitions": [
+    {
+      "index": 982,
+      "before": {
+        "ref": "27:67",
+        "word": 4,
+        "hindi": "जब तो",
+        "base": "क्या जब",
+        "reverse": [
+          {
+            "anchor": "तो क्या हमें सचमुच",
+            "text": "तो",
+            "word": 4
+          }
+        ]
+      },
+      "after": {
+        "ref": "27:67",
+        "word": 4,
+        "hindi": "जब तो क्या",
+        "base": "क्या जब",
+        "reverse": [
+          {
+            "anchor": "तो क्या हमें सचमुच",
+            "text": "तो",
+            "word": 4
+          }
+        ]
+      },
+      "reason": "أَإِذَا and the later interrogative share the single visible क्या; the time clause retains जब and तो."
+    },
+    {
+      "index": 1008,
+      "before": {
+        "ref": "27:74",
+        "word": 6,
+        "hindi": "उनके दिलों में",
+        "base": "उनके सीने",
+        "noteContains": [
+          "सीने यहाँ भीतर की छिपी बातों का बिंब"
+        ],
+        "reverse": [
+          {
+            "anchor": "उनके दिलों में क्या",
+            "text": "उनके",
+            "word": 6
+          },
+          {
+            "anchor": "उनके दिलों में क्या",
+            "text": "में",
+            "word": 6
+          }
+        ]
+      },
+      "after": {
+        "ref": "27:74",
+        "word": 6,
+        "hindi": "उनके दिलों में",
+        "base": "उनके सीने",
+        "noteContains": [
+          "उनके दिलों में छिपी बातों का भाव"
+        ],
+        "reverse": [
+          {
+            "anchor": "उनके दिलों में क्या",
+            "text": "उनके",
+            "word": 6
+          },
+          {
+            "anchor": "उनके दिलों में क्या",
+            "text": "में",
+            "word": 6
+          }
+        ]
+      },
+      "reason": "Replace the stale heavy-word explanation with the corrected simple Hindi explanation of literal chests and contextual hidden thoughts."
+    },
+    {
+      "index": 1020,
+      "before": {
+        "ref": "27:76",
+        "word": 11,
+        "hindi": "में",
+        "base": "उसमें",
+        "noteContains": [
+          "में इसी फ़ी से आता है"
+        ],
+        "reverse": [
+          {
+            "anchor": "जिनमें वे अलग-अलग राय",
+            "text": "में",
+            "word": 11
+          }
+        ]
+      },
+      "after": {
+        "ref": "27:76",
+        "word": 11,
+        "hindi": "जिनमें",
+        "base": "उसमें",
+        "noteContains": [
+          "में फ़ी का अपना अर्थ"
+        ],
+        "reverse": [
+          {
+            "anchor": "जिनमें वे अलग-अलग राय",
+            "text": "में",
+            "word": 11
+          }
+        ]
+      },
+      "reason": "فِيهِ includes its resumed relative pronoun, so the full forward selection is जिनमें; reverse में still selects the same primary preposition."
+    },
+    {
+      "index": 1040,
+      "before": {
+        "ref": "27:83",
+        "word": 1,
+        "hindi": "उस दिन को याद करो जब",
+        "base": "और उस दिन",
+        "noteContains": [
+          "अनकही याद दिलाने की क्रिया"
+        ],
+        "reverse": [
+          {
+            "anchor": "उस दिन को याद करो जब",
+            "text": "को",
+            "word": 1
+          },
+          {
+            "anchor": "उस दिन को याद करो जब",
+            "text": "याद",
+            "word": 1
+          }
+        ]
+      },
+      "after": {
+        "ref": "27:83",
+        "word": 1,
+        "hindi": "उस दिन को जब",
+        "base": "और उस दिन",
+        "noteContains": [
+          "यौम का अर्थ दिन है"
+        ],
+        "reverse": [
+          {
+            "anchor": "उस दिन को याद करो जब",
+            "text": "को",
+            "word": 1
+          },
+          {
+            "anchor": "उस दिन को याद करो जब",
+            "text": "दिन",
+            "word": 1
+          }
+        ]
+      },
+      "reason": "يَوْم contains day, not a remembering verb. Retain day/को/जब assertions here; the formerly mislinked याद is independently required to be neutral by the exact no-op fixture at both widths, clear/selected/pinned states, tap and hold."
+    },
+    {
+      "index": 1058,
+      "before": {
+        "ref": "27:87",
+        "word": 1,
+        "hindi": "उस दिन को याद करो जब",
+        "base": "और उस दिन",
+        "noteContains": [
+          "अनकही याद दिलाने की क्रिया"
+        ],
+        "reverse": [
+          {
+            "anchor": "उस दिन को याद करो जब",
+            "text": "याद",
+            "word": 1
+          }
+        ]
+      },
+      "after": {
+        "ref": "27:87",
+        "word": 1,
+        "hindi": "उस दिन को जब",
+        "base": "और उस दिन",
+        "noteContains": [
+          "यौम का अर्थ दिन है"
+        ],
+        "reverse": [
+          {
+            "anchor": "उस दिन को याद करो जब",
+            "text": "दिन",
+            "word": 1
+          }
+        ]
+      },
+      "reason": "The supplied याद करो has no Arabic remember verb. This case retains the true day owner; the exact neutral gesture test separately preserves and strengthens coverage of the formerly incorrect remembered-word assertion."
+    },
+    {
+      "index": 1204,
+      "before": {
+        "ref": "28:48",
+        "word": 18,
+        "hindi": "इससे",
+        "base": "से",
+        "noteContains": [
+          "संयुक्त"
+        ]
+      },
+      "after": {
+        "ref": "28:48",
+        "word": 18,
+        "hindi": "इससे",
+        "base": "से",
+        "noteContains": [
+          "दोनों के लक्ष्य अलग हैं"
+        ]
+      },
+      "reason": "The min/qabl note no longer falsely claims a combined target; current इससे and पहले are separately owned."
+    },
+    {
+      "index": 1240,
+      "before": {
+        "ref": "28:62",
+        "word": 1,
+        "hindi": "उस दिन को याद करो जब",
+        "base": "और उस दिन",
+        "noteContains": [
+          "अलग याद करो क्रिया नहीं"
+        ]
+      },
+      "after": {
+        "ref": "28:62",
+        "word": 1,
+        "hindi": "उस दिन को जब",
+        "base": "और उस दिन",
+        "noteContains": [
+          "अलग अरबी क्रिया"
+        ]
+      },
+      "reason": "याद करो is explicitly supplied and now neutral; the day/time word must select only उस दिन को and जब."
+    },
+    {
+      "index": 1272,
+      "before": {
+        "ref": "28:73",
+        "word": 11,
+        "hindi": "उसके फ़ज़्ल रोज़ी",
+        "base": "उसकी मेहरबानी; उसका फ़ज़्ल",
+        "noteContains": [
+          "रोज़ी"
+        ],
+        "reverse": [
+          {
+            "anchor": "में से रोज़ी तलाश करो",
+            "text": "रोज़ी",
+            "word": 11
+          }
+        ]
+      },
+      "after": {
+        "ref": "28:73",
+        "word": 11,
+        "hindi": "उसकी मेहरबानी रोज़ी",
+        "base": "उसकी मेहरबानी",
+        "noteContains": [
+          "रोज़ी"
+        ],
+        "reverse": [
+          {
+            "anchor": "मेहरबानी से रोज़ी तलाश करो",
+            "text": "रोज़ी",
+            "word": 11
+          }
+        ]
+      },
+      "reason": "Root accepted everyday मेहरबानी in place of फ़ज़्ल; update exact lexical expectation and reverse anchor while retaining रोज़ी on bounty."
+    },
+    {
+      "index": 1277,
+      "before": {
+        "ref": "28:76",
+        "word": 10,
+        "hindi": "में से",
+        "base": "में से",
+        "noteContains": [
+          "छोटा संयुक्त"
+        ]
+      },
+      "after": {
+        "ref": "28:76",
+        "word": 10,
+        "hindi": "में से",
+        "base": "में से",
+        "noteContains": [
+          "में से इसी का लक्ष्य"
+        ]
+      },
+      "reason": "The old small-group note describes obsolete combined targets; min now explicitly describes only its own में से."
+    },
+    {
+      "index": 1280,
+      "before": {
+        "ref": "28:76",
+        "word": 15,
+        "hindi": "झुका देता था",
+        "base": "ज़रूर बोझ से झुका देतीं",
+        "noteContains": [
+          "चाबियों का बोझ"
+        ]
+      },
+      "after": {
+        "ref": "28:76",
+        "word": 15,
+        "hindi": "बोझ झुका देता था",
+        "base": "ज़रूर बोझ से झुका देतीं",
+        "noteContains": [
+          "बोझ से झुका",
+          "चाबियाँ अलग संज्ञा"
+        ]
+      },
+      "reason": "Burden is part of tanūu rather than the separate keys noun, so add बोझ to its exact semantic selection."
+    },
+    {
+      "index": 1283,
+      "before": {
+        "ref": "28:76",
+        "word": 19,
+        "hindi": "याद करो जब",
+        "noteContains": [
+          "कथन अगली आयत"
+        ],
+        "reverse": [
+          {
+            "anchor": "याद करो, जब उसकी",
+            "text": "जब",
+            "word": 19
+          }
+        ]
+      },
+      "after": {
+        "ref": "28:76",
+        "word": 19,
+        "hindi": "जब",
+        "noteContains": [
+          "अगली आयत तक",
+          "अलग अरबी क्रिया"
+        ],
+        "reverse": [
+          {
+            "anchor": "याद करो, जब उसकी",
+            "text": "जब",
+            "word": 19
+          }
+        ]
+      },
+      "reason": "Supplied याद करो, is neutral; idh only means/selects जब. The teaching note continues to identify continuation into next ayah."
+    },
+    {
+      "index": 1288,
+      "before": {
+        "ref": "28:78",
+        "word": 18,
+        "hindi": "थे",
+        "base": "वह",
+        "noteContains": [
+          "उसी इंसान की पहचान"
+        ]
+      },
+      "after": {
+        "ref": "28:78",
+        "word": 18,
+        "hindi": "जो",
+        "base": "वह",
+        "noteContains": [
+          "उन्हीं लोगों",
+          "सर्वनाम"
+        ]
+      },
+      "reason": "Huwa is a personal pronoun resuming the relative, not a past-tense auxiliary. Expected selection is shared जो, not थे."
+    },
+    {
+      "index": 1320,
+      "before": {
+        "ref": "28:87",
+        "word": 7,
+        "hindi": "जब",
+        "base": "जब",
+        "noteContains": [
+          "अलग जब न होने"
+        ]
+      },
+      "after": {
+        "ref": "28:87",
+        "word": 7,
+        "hindi": "जब",
+        "base": "जब",
+        "noteContains": [
+          "जब इसी इज़ का अलग लक्ष्य"
+        ]
+      },
+      "reason": "Obsolete note claimed no separate जब; current source explicitly keeps जब on idh and now explains that."
+    },
+    {
+      "index": 1355,
+      "before": {
+        "ref": "29:8",
+        "word": 12,
+        "hindi": "के बारे में",
+        "base": "उसके बारे में",
+        "noteContains": [
+          "बिही"
+        ],
+        "reverse": [
+          {
+            "anchor": "जिसके बारे में",
+            "text": "के",
+            "word": 12
+          },
+          {
+            "anchor": "जिसके बारे में",
+            "text": "बारे",
+            "word": 12
+          },
+          {
+            "anchor": "जिसके बारे में",
+            "text": "में",
+            "word": 12
+          }
+        ]
+      },
+      "after": {
+        "ref": "29:8",
+        "word": 12,
+        "hindi": "जिसके बारे में",
+        "base": "उसके बारे में",
+        "noteContains": [
+          "बिही"
+        ],
+        "reverse": [
+          {
+            "anchor": "जिसके बारे में",
+            "text": "के",
+            "word": 12
+          },
+          {
+            "anchor": "जिसके बारे में",
+            "text": "बारे",
+            "word": 12
+          },
+          {
+            "anchor": "जिसके बारे में",
+            "text": "में",
+            "word": 12
+          }
+        ]
+      },
+      "reason": "The suffix in بِهِ resumes the relative: forward selection includes shared जिस plus its own के बारे में; the three retained reverse case-word assertions keep their original primary owner."
+    },
+    {
+      "index": 1357,
+      "before": {
+        "ref": "29:8",
+        "word": 19,
+        "hindi": "जो वह",
+        "base": "जो कुछ … उसके बारे में",
+        "noteContains": [
+          "जो और उसके जवाब का वह"
+        ]
+      },
+      "after": {
+        "ref": "29:8",
+        "word": 19,
+        "hindi": "कि क्या",
+        "base": "जो कुछ … उसके बारे में",
+        "noteContains": [
+          "बता दूँगा कि तुम क्या करते रहे थे"
+        ]
+      },
+      "reason": "The sentence now uses natural बता दूँगा कि तुम क्या करते रहे थे. بِمَا retains the relation to the deeds through कि and क्या rather than stale जो/वह wording."
+    },
+    {
+      "index": 1358,
+      "before": {
+        "ref": "29:8",
+        "word": 20,
+        "hindi": "तुम रहे थे",
+        "base": "तुम रहे थे",
+        "noteContains": [
+          "कुन्तुम"
+        ],
+        "reverse": [
+          {
+            "anchor": "जो तुम करते रहे थे",
+            "text": "तुम",
+            "word": 20
+          },
+          {
+            "anchor": "जो तुम करते रहे थे",
+            "text": "रहे",
+            "word": 20
+          },
+          {
+            "anchor": "जो तुम करते रहे थे",
+            "text": "थे",
+            "word": 20
+          }
+        ]
+      },
+      "after": {
+        "ref": "29:8",
+        "word": 20,
+        "hindi": "तुम रहे थे",
+        "base": "तुम रहे थे",
+        "noteContains": [
+          "कुन्तुम"
+        ],
+        "reverse": [
+          {
+            "anchor": "कि तुम क्या करते रहे थे",
+            "text": "तुम",
+            "word": 20
+          },
+          {
+            "anchor": "कि तुम क्या करते रहे थे",
+            "text": "रहे",
+            "word": 20
+          },
+          {
+            "anchor": "कि तुम क्या करते रहे थे",
+            "text": "थे",
+            "word": 20
+          }
+        ]
+      },
+      "reason": "Only the unique anchor changes to the naturally reordered final sentence; all three original तुम/रहे/थे reverse fragments and their primary word identity remain unchanged."
+    },
+    {
+      "index": 1359,
+      "before": {
+        "ref": "29:8",
+        "word": 21,
+        "hindi": "करते",
+        "base": "तुम काम करते हो",
+        "noteContains": [
+          "मुख्य क्रिया"
+        ],
+        "reverse": [
+          {
+            "anchor": "जो तुम करते रहे थे",
+            "text": "करते",
+            "word": 21
+          }
+        ]
+      },
+      "after": {
+        "ref": "29:8",
+        "word": 21,
+        "hindi": "करते",
+        "base": "तुम काम करते हो",
+        "noteContains": [
+          "मुख्य क्रिया"
+        ],
+        "reverse": [
+          {
+            "anchor": "कि तुम क्या करते रहे थे",
+            "text": "करते",
+            "word": 21
+          }
+        ]
+      },
+      "reason": "Only the unique anchor changes after the final sentence reorder; the main verb करते still has the original primary Arabic owner."
+    },
+    {
+      "index": 1364,
+      "before": {
+        "ref": "29:10",
+        "word": 23,
+        "hindi": "थे",
+        "base": "हम थे",
+        "noteContains": [
+          "हम पहले इन्ना"
+        ]
+      },
+      "after": {
+        "ref": "29:10",
+        "word": 23,
+        "hindi": "हम थे",
+        "base": "हम थे",
+        "noteContains": [
+          "हम पहले इन्ना"
+        ]
+      },
+      "reason": "كُنَّا contains both we and past tense. Its full Hindi selection shares हम with إِنَّا and retains its own थे."
+    },
+    {
+      "index": 1385,
+      "before": {
+        "ref": "29:16",
+        "word": 1,
+        "hindi": "और इबराहीम को याद करो",
+        "base": "और इबराहीम को",
+        "noteContains": [
+          "समझी जाने वाली क्रिया"
+        ],
+        "reverse": [
+          {
+            "anchor": "इबराहीम को याद करो",
+            "text": "याद",
+            "word": 1
+          },
+          {
+            "anchor": "इबराहीम को याद करो",
+            "text": "करो",
+            "word": 1
+          }
+        ]
+      },
+      "after": {
+        "ref": "29:16",
+        "word": 1,
+        "hindi": "और इबराहीम को",
+        "base": "और इबराहीम को",
+        "noteContains": [
+          "समझी जाने वाली अलग क्रिया"
+        ],
+        "reverse": [
+          {
+            "anchor": "इबराहीम को याद करो",
+            "text": "इबराहीम",
+            "word": 1
+          },
+          {
+            "anchor": "इबराहीम को याद करो",
+            "text": "को",
+            "word": 1
+          }
+        ]
+      },
+      "reason": "إِبْرَاهِيم is a proper name without a remembering verb. Keep both reverse assertions on the actual name and object case; याद and करो each have exact independent neutral gesture checks in the new supplied-verb test."
+    },
+    {
+      "index": 1400,
+      "before": {
+        "ref": "29:18",
+        "word": 12,
+        "hindi": "पहुँचा देना है",
+        "base": "पहुँचाना",
+        "noteContains": [
+          "पैग़ाम पहुँचाने"
+        ]
+      },
+      "after": {
+        "ref": "29:18",
+        "word": 12,
+        "hindi": "पैग़ाम पहुँचा देना है",
+        "base": "पैग़ाम पहुँचाना",
+        "noteContains": [
+          "पैग़ाम पहुँचाने"
+        ]
+      },
+      "reason": "الْبَلَاغ explicitly conveys delivering the message; simple Hindi now states पैग़ाम in the sentence and card."
+    },
+    {
+      "index": 1415,
+      "before": {
+        "ref": "29:23",
+        "word": 11,
+        "hindi": "के लिए",
+        "base": "उनके लिए",
+        "noteContains": [
+          "लहुम"
+        ],
+        "reverse": [
+          {
+            "anchor": "उन्हीं के लिए दर्दनाक",
+            "text": "के",
+            "word": 11
+          },
+          {
+            "anchor": "उन्हीं के लिए दर्दनाक",
+            "text": "लिए",
+            "word": 11
+          }
+        ]
+      },
+      "after": {
+        "ref": "29:23",
+        "word": 11,
+        "hindi": "उन्हीं के लिए",
+        "base": "उनके लिए",
+        "noteContains": [
+          "लहुम"
+        ],
+        "reverse": [
+          {
+            "anchor": "उन्हीं के लिए दर्दनाक",
+            "text": "के",
+            "word": 11
+          },
+          {
+            "anchor": "उन्हीं के लिए दर्दनाक",
+            "text": "लिए",
+            "word": 11
+          }
+        ]
+      },
+      "reason": "لَهُمْ includes the people pronoun as well as for; share only उन्हीं from the preceding demonstrative while keeping the two reverse case words on this link."
+    },
+    {
+      "index": 1435,
+      "before": {
+        "ref": "29:28",
+        "word": 1,
+        "hindi": "और लूत को याद करो",
+        "base": "और लूत को",
+        "noteContains": [
+          "समझी हुई क्रिया"
+        ],
+        "reverse": [
+          {
+            "anchor": "लूत को याद करो",
+            "text": "याद",
+            "word": 1
+          }
+        ]
+      },
+      "after": {
+        "ref": "29:28",
+        "word": 1,
+        "hindi": "और लूत को",
+        "base": "और लूत को",
+        "noteContains": [
+          "समझी जाने वाली अलग क्रिया"
+        ],
+        "reverse": [
+          {
+            "anchor": "लूत को याद करो",
+            "text": "लूत",
+            "word": 1
+          }
+        ]
+      },
+      "reason": "لُوط is a proper name; supplied याद करो has no separate Arabic word. The retained reverse case now checks लूत, and the exact neutral fixture checks both remembered words in every required gesture state."
+    },
+    {
+      "index": 1459,
+      "before": {
+        "ref": "29:33",
+        "word": 8,
+        "hindi": "और अपने को पाया",
+        "base": "और वह तंग पड़ गया",
+        "noteContains": [
+          "ज़ाक़ ज़रअन"
+        ],
+        "reverse": [
+          {
+            "anchor": "अपने को बेबस पाया",
+            "text": "को",
+            "word": 8
+          },
+          {
+            "anchor": "अपने को बेबस पाया",
+            "text": "पाया",
+            "word": 8
+          }
+        ]
+      },
+      "after": {
+        "ref": "29:33",
+        "word": 8,
+        "hindi": "और खुद को महसूस करने लगे",
+        "base": "और वह तंग पड़ गया",
+        "noteContains": [
+          "ज़ाक़ ज़रअन"
+        ],
+        "reverse": [
+          {
+            "anchor": "खुद को बेबस महसूस करने लगे",
+            "text": "को",
+            "word": 8
+          },
+          {
+            "anchor": "खुद को बेबस महसूस करने लगे",
+            "text": "महसूस",
+            "word": 8
+          }
+        ]
+      },
+      "reason": "The revised idiom keeps Lūt’s honorific plural and natural Hindi: खुद को ... महसूस करने लगे. Both existing reverse checks retain this verb’s exact owner with successor wording."
+    },
+    {
+      "index": 1461,
+      "before": {
+        "ref": "29:33",
+        "word": 10,
+        "hindi": "मदद करने में बेबस",
+        "base": "नाप या पहुँच",
+        "noteContains": [
+          "नाप या पहुँच कम पड़ने"
+        ],
+        "reverse": [
+          {
+            "anchor": "उनकी मदद करने में",
+            "text": "में",
+            "word": 10
+          },
+          {
+            "anchor": "अपने को बेबस पाया",
+            "text": "बेबस",
+            "word": 10
+          }
+        ]
+      },
+      "after": {
+        "ref": "29:33",
+        "word": 10,
+        "hindi": "मदद करने में बेबस",
+        "base": "नाप या पहुँच",
+        "noteContains": [
+          "नाप या पहुँच कम पड़ने"
+        ],
+        "reverse": [
+          {
+            "anchor": "उनकी मदद करने में",
+            "text": "में",
+            "word": 10
+          },
+          {
+            "anchor": "खुद को बेबस महसूस करने लगे",
+            "text": "बेबस",
+            "word": 10
+          }
+        ]
+      },
+      "reason": "The capacity idiom keeps the complete forward selection and both original reverse fragment/owner assertions. Only the second anchor adopts the corrected honorific Hindi wording."
+    },
+    {
+      "index": 1476,
+      "before": {
+        "ref": "29:38",
+        "word": 1,
+        "hindi": "आद",
+        "base": "और आद को",
+        "noteContains": [
+          "तबाह करने की क्रिया यहाँ वाक्य से समझी जाती है"
+        ],
+        "reverse": [
+          {
+            "anchor": "आद और समूद",
+            "text": "आद",
+            "word": 1
+          }
+        ]
+      },
+      "after": {
+        "ref": "29:38",
+        "word": 1,
+        "hindi": "आद को",
+        "base": "और आद को",
+        "noteContains": [
+          "तबाह करने की क्रिया यहाँ वाक्य से समझी जाती है"
+        ],
+        "reverse": [
+          {
+            "anchor": "आद और समूद",
+            "text": "आद",
+            "word": 1
+          }
+        ]
+      },
+      "reason": "The shared final object marker को applies to आद as well as समूद; the independently checked destruction verb remains neutral."
+    },
+    {
+      "index": 1479,
+      "before": {
+        "ref": "29:39",
+        "word": 1,
+        "hindi": "क़ारून",
+        "base": "और क़ारून को",
+        "noteContains": [
+          "तबाह करने की क्रिया यहाँ वाक्य से समझी जाती है"
+        ],
+        "reverse": [
+          {
+            "anchor": "क़ारून, फ़िरऔन",
+            "text": "क़ारून",
+            "word": 1
+          }
+        ]
+      },
+      "after": {
+        "ref": "29:39",
+        "word": 1,
+        "hindi": "क़ारून को",
+        "base": "और क़ारून को",
+        "noteContains": [
+          "तबाह करने की क्रिया यहाँ वाक्य से समझी जाती है"
+        ],
+        "reverse": [
+          {
+            "anchor": "क़ारून, फ़िरऔन",
+            "text": "क़ारून",
+            "word": 1
+          }
+        ]
+      },
+      "reason": "The single final object marker को applies to all three coordinated names; क़ारून must include that shared case without neighboring names."
+    },
+    {
+      "index": 1480,
+      "before": {
+        "ref": "29:39",
+        "word": 2,
+        "hindi": "फ़िरऔन",
+        "base": "और फ़िरऔन को",
+        "noteContains": [
+          "तबाह किए गए लोगों का नाम"
+        ]
+      },
+      "after": {
+        "ref": "29:39",
+        "word": 2,
+        "hindi": "फ़िरऔन को",
+        "base": "और फ़िरऔन को",
+        "noteContains": [
+          "तबाह किए गए लोगों में फ़िरऔन का नाम"
+        ]
+      },
+      "reason": "The single final object marker को also applies to फ़िरऔन; the corrected teaching note describes that name and shared grammatical case."
+    },
+    {
+      "index": 1499,
+      "before": {
+        "ref": "29:43",
+        "word": 3,
+        "hindi": "हम बताते हैं",
+        "base": "हम उन्हें लगाते हैं",
+        "noteContains": [
+          "मिसाल लगाना"
+        ]
+      },
+      "after": {
+        "ref": "29:43",
+        "word": 3,
+        "hindi": "हम ये बताते हैं",
+        "base": "हम उन्हें बताते हैं",
+        "noteContains": [
+          "मिसाल लगाना"
+        ]
+      },
+      "reason": "نَضْرِبُهَا contains we and the resumed object pronoun. Share only ये with the demonstrative and use the simple word-specific base हम उन्हें बताते हैं; keep the existing idiom lesson."
+    },
+    {
+      "index": 1501,
+      "before": {
+        "ref": "29:44",
+        "word": 5,
+        "hindi": "सच्चे उद्देश्य के साथ",
+        "base": "सच्चाई के साथ",
+        "noteContains": [
+          "उचित उद्देश्य"
+        ]
+      },
+      "after": {
+        "ref": "29:44",
+        "word": 5,
+        "hindi": "सही मक़सद से",
+        "base": "सच्चाई के साथ",
+        "noteContains": [
+          "सच्चाई और सही मक़सद का भाव"
+        ]
+      },
+      "reason": "The accepted purpose interpretation of بِالْحَق is retained in everyday Hindi सही मक़सद से; only the awkward former phrase and stale note excerpt change."
+    }
+  ]
+}
