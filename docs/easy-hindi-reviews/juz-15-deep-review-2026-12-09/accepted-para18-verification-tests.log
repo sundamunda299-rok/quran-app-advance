@@ -1,0 +1,190 @@
+test_additional_unreviewed_scoped_change_is_rejected (__main__.SemanticControls.test_additional_unreviewed_scoped_change_is_rejected) ... ok
+test_ambiguous_anchor_cannot_silently_pick_first_match (__main__.SemanticControls.test_ambiguous_anchor_cannot_silently_pick_first_match) ... ok
+test_arabic_text_change_with_same_word_count_is_rejected (__main__.SemanticControls.test_arabic_text_change_with_same_word_count_is_rejected) ... ok
+test_attached_subject_cannot_lose_its_shared_hindi (__main__.SemanticControls.test_attached_subject_cannot_lose_its_shared_hindi) ... ok
+test_causal_word_card_cannot_regress_to_forgot_you (__main__.SemanticControls.test_causal_word_card_cannot_regress_to_forgot_you) ... ok
+test_changed_word_card_oracle_cannot_be_dropped (__main__.SemanticControls.test_changed_word_card_oracle_cannot_be_dropped) ... ok
+test_clause_explanation_is_an_independent_assertion (__main__.SemanticControls.test_clause_explanation_is_an_independent_assertion) ... ok
+test_complete_current_review_passes (__main__.SemanticControls.test_complete_current_review_passes) ... ok
+test_context_sync_stage_cannot_hide_another_source_change (__main__.SemanticControls.test_context_sync_stage_cannot_hide_another_source_change) ... ok
+test_continuation_cannot_become_local_or_ownerless (__main__.SemanticControls.test_continuation_cannot_become_local_or_ownerless) ... ok
+test_dropped_or_duplicate_change_record_is_rejected (__main__.SemanticControls.test_dropped_or_duplicate_change_record_is_rejected) ... ok
+test_duplicate_json_keys_are_rejected (__main__.SemanticControls.test_duplicate_json_keys_are_rejected) ... ok
+test_false_before_or_after_change_record_is_rejected (__main__.SemanticControls.test_false_before_or_after_change_record_is_rejected) ... ok
+test_fixture_migration_cannot_drop_note_assertions (__main__.SemanticControls.test_fixture_migration_cannot_drop_note_assertions) ... ok
+test_fixture_migration_cannot_touch_another_para (__main__.SemanticControls.test_fixture_migration_cannot_touch_another_para) ... ok
+test_fixture_migration_requires_exact_before_identity (__main__.SemanticControls.test_fixture_migration_requires_exact_before_identity) ... ok
+test_full_generic_note_completion_cannot_drop_an_ayah (__main__.SemanticControls.test_full_generic_note_completion_cannot_drop_an_ayah) ... ok
+test_full_generic_note_completion_rejects_stale_input_hashes (__main__.SemanticControls.test_full_generic_note_completion_rejects_stale_input_hashes) ... ok
+test_full_generic_note_completion_rejects_wrong_identity_or_text (__main__.SemanticControls.test_full_generic_note_completion_rejects_wrong_identity_or_text) ... ok
+test_full_generic_note_completion_requires_exact_note_inventory (__main__.SemanticControls.test_full_generic_note_completion_requires_exact_note_inventory) ... ok
+test_immutable_historical_fixture_bytes_cannot_be_edited (__main__.SemanticControls.test_immutable_historical_fixture_bytes_cannot_be_edited) ... ok
+test_invisible_arabic_word_is_rejected (__main__.SemanticControls.test_invisible_arabic_word_is_rejected) ... ok
+test_metadata_must_report_actual_changed_card_count (__main__.SemanticControls.test_metadata_must_report_actual_changed_card_count) ... ok
+test_missing_canonical_source_row_is_rejected (__main__.SemanticControls.test_missing_canonical_source_row_is_rejected) ... ok
+test_outside_para18_rows_are_immutable_in_all_layers (__main__.SemanticControls.test_outside_para18_rows_are_immutable_in_all_layers) ... ok
+test_plural_participle_cannot_acquire_a_false_subject (__main__.SemanticControls.test_plural_participle_cannot_acquire_a_false_subject) ... ok
+test_reading_receipt_cannot_drop_an_ayah (__main__.SemanticControls.test_reading_receipt_cannot_drop_an_ayah) ... ok
+test_reading_receipt_cannot_forge_or_remove_input_hash (__main__.SemanticControls.test_reading_receipt_cannot_forge_or_remove_input_hash) ... ok
+test_required_teacher_note_cannot_disappear (__main__.SemanticControls.test_required_teacher_note_cannot_disappear) ... ok
+test_retained_continuation_requires_its_exact_earlier_verb (__main__.SemanticControls.test_retained_continuation_requires_its_exact_earlier_verb) ... ok
+test_reverse_primary_cannot_be_swapped_with_shared_owner (__main__.SemanticControls.test_reverse_primary_cannot_be_swapped_with_shared_owner) ... ok
+test_same_hindi_word_at_wrong_occurrence_is_rejected (__main__.SemanticControls.test_same_hindi_word_at_wrong_occurrence_is_rejected) ... ok
+test_singleton_runtime_context_must_match_export (__main__.SemanticControls.test_singleton_runtime_context_must_match_export) ... ok
+test_stale_export_arabic_identity_is_rejected (__main__.SemanticControls.test_stale_export_arabic_identity_is_rejected) ... ok
+test_stale_runtime_card_is_rejected (__main__.SemanticControls.test_stale_runtime_card_is_rejected) ... ok
+test_vocative_cannot_become_an_orphan_clause (__main__.SemanticControls.test_vocative_cannot_become_an_orphan_clause) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 4.592s
+
+OK
+{
+  "status": "PASS",
+  "baseline": "a50724bc7840c8003a481c65a4d17259ddb44407",
+  "preservedAcceptedFiles": 3159,
+  "changedAyahs": [
+    "21:1",
+    "21:9",
+    "21:13",
+    "21:15",
+    "21:25",
+    "21:29",
+    "21:34",
+    "21:36",
+    "21:39",
+    "21:40",
+    "21:41",
+    "21:42",
+    "21:44",
+    "21:52",
+    "21:71",
+    "21:77",
+    "21:81",
+    "21:84",
+    "21:90",
+    "21:97",
+    "21:101",
+    "21:102",
+    "21:111",
+    "22:5",
+    "22:9",
+    "22:11",
+    "22:20",
+    "22:25",
+    "22:28",
+    "22:34",
+    "22:35",
+    "22:37",
+    "22:40",
+    "22:41",
+    "22:44",
+    "22:45",
+    "22:46",
+    "22:48",
+    "22:53",
+    "22:54",
+    "22:57",
+    "22:59",
+    "22:65",
+    "22:71",
+    "22:78"
+  ],
+  "changedParagraphs": [
+    "21:84",
+    "22:5",
+    "22:9",
+    "22:11",
+    "22:53",
+    "22:78"
+  ],
+  "independentLiteralSelections": 25,
+  "preservedNativeMethods": 262,
+  "currentNativeMethods": 266,
+  "ayahs": 190,
+  "bodyWords": 2443,
+  "runtimeClauses": 380,
+  "links": 2435,
+  "groups": 6,
+  "sharedSegments": 39,
+  "hindiBodyTargets": 5131,
+  "neutralTargets": 0,
+  "continuedTargets": 0,
+  "openingWords": 8,
+  "openingHindiTargets": 24,
+  "hindiTargets": 5155,
+  "acceptedPublicationReplay": "PASS"
+}
+{
+  "status": "PASS",
+  "baseline": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+  "preservedAcceptedFiles": 3208,
+  "reviewedSuccessors": 11,
+  "sealedReviewFiles": 30,
+  "preservedNativeMethods": 266,
+  "currentNativeMethods": 272,
+  "semanticAudit": {
+    "status": "passed",
+    "errors": [],
+    "scope": "17:1–111;18:1–74",
+    "baseline": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+    "counts": {
+      "cardsCompared": 2684,
+      "cardsPassed": 2684,
+      "ayahs": 185,
+      "arabicWords": 2684,
+      "sourceClauses": 284,
+      "runtimeClauses": 402,
+      "hindiSegments": 3454,
+      "phraseGroups": 9,
+      "sharedSegments": 55,
+      "linkedHindiSegments": 3283
+    },
+    "neutralLexicalFragments": 3,
+    "continuationFragments": 8,
+    "independentCases": {
+      "counts": {
+        "literalCompared": 84,
+        "literalPassed": 84,
+        "reverseCompared": 64,
+        "reversePassed": 64,
+        "noteCompared": 76,
+        "notePassed": 76,
+        "continuationCompared": 8,
+        "continuationPassed": 8,
+        "neutralCompared": 3,
+        "neutralPassed": 3
+      },
+      "failures": []
+    },
+    "preservation": {
+      "outsideSurahFilesUnchanged": 334,
+      "outsideSurah18RowsPerLayer": 36,
+      "outsideSurah18Layers": 3,
+      "originalArabicUnchanged": true,
+      "fatihaRuntimeUnchanged": true
+    },
+    "negativeControl": {
+      "baseline": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+      "failedCases": 148,
+      "failuresByKind": {
+        "literal": 43,
+        "reverse": 19,
+        "note": 76,
+        "continuation": 7,
+        "neutral": 3
+      },
+      "missingRestrictionOwnerCaught": true,
+      "result": "historical defects rejected"
+    },
+    "reviewedFileSha256": {
+      "source-vault/easy-hindi/surah-017.json": "0d4fe1dcd156c404665c85baea2b33f86951e401069ae326185b682deb64afbb",
+      "data/easy-hindi/017.json": "e412fe477846defcde41e82bf626242c5339cd1b20c36683c7bf3478028aa8b3",
+      "app/src/main/assets/easy-hindi/017.json": "340cef088741fa6c64329cbc486863ecc8e99984c6b2fdca45c67de3e1e782fe",
+      "source-vault/easy-hindi/surah-018.json": "a645b08a9aa684c119d83fb6bf4c8325779d5e7fed3036067c692275ba939a18",
+      "data/easy-hindi/018.json": "b88cc7e0698c720914e2a780027eb7059fbdf04930f7e449188816bbfaee4918",
+      "app/src/main/assets/easy-hindi/018.json": "d65ed1c5608952f46de0f5cbe3060a0a83bcd20ff2546f506da2b9dfa9fb2e24"
+    }
+  },
+  "acceptedPublicationReplay": "PASS"
+}

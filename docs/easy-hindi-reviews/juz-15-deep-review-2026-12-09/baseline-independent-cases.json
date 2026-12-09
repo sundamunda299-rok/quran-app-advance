@@ -1,0 +1,175 @@
+[
+  {
+    "type": "literal",
+    "ref": "17:66",
+    "word": 8,
+    "pass": false,
+    "extra": "र ो ज ़ ी",
+    "missing": ""
+  },
+  {
+    "type": "literal",
+    "ref": "17:66",
+    "word": 10,
+    "pass": false,
+    "extra": "",
+    "missing": "र ो ज ़ ी"
+  },
+  {
+    "type": "literal",
+    "ref": "17:80",
+    "word": 3,
+    "pass": true,
+    "extra": "",
+    "missing": ""
+  },
+  {
+    "type": "literal",
+    "ref": "17:80",
+    "word": 4,
+    "pass": false,
+    "extra": "स च ् च ा ई क े स ा थ",
+    "missing": "द ा ख ़ ि ल क र"
+  },
+  {
+    "type": "literal",
+    "ref": "17:80",
+    "word": 5,
+    "pass": true,
+    "extra": "",
+    "missing": ""
+  },
+  {
+    "type": "literal",
+    "ref": "17:80",
+    "word": 6,
+    "pass": true,
+    "extra": "",
+    "missing": ""
+  },
+  {
+    "type": "literal",
+    "ref": "17:80",
+    "word": 7,
+    "pass": false,
+    "extra": "स च ् च ा ई क े स ा थ",
+    "missing": "ब ा ह र न ि क ा ल"
+  },
+  {
+    "type": "literal",
+    "ref": "17:80",
+    "word": 8,
+    "pass": true,
+    "extra": "",
+    "missing": ""
+  },
+  {
+    "type": "literal",
+    "ref": "17:85",
+    "word": 9,
+    "pass": false,
+    "extra": "",
+    "missing": "ह ी"
+  },
+  {
+    "type": "literal",
+    "ref": "17:85",
+    "word": 13,
+    "pass": true,
+    "extra": "",
+    "missing": ""
+  },
+  {
+    "type": "literal",
+    "ref": "18:56",
+    "word": 1,
+    "pass": false,
+    "extra": "",
+    "missing": "स ि र ् फ ़"
+  },
+  {
+    "type": "literal",
+    "ref": "18:56",
+    "word": 4,
+    "pass": true,
+    "extra": "",
+    "missing": ""
+  },
+  {
+    "type": "reverse",
+    "ref": "17:66",
+    "expected": 10,
+    "actual": 8,
+    "pass": false
+  },
+  {
+    "type": "reverse",
+    "ref": "17:80",
+    "expected": 3,
+    "actual": 3,
+    "pass": true
+  },
+  {
+    "type": "reverse",
+    "ref": "17:80",
+    "expected": 5,
+    "actual": 4,
+    "pass": false
+  },
+  {
+    "type": "reverse",
+    "ref": "17:80",
+    "expected": 6,
+    "actual": 6,
+    "pass": true
+  },
+  {
+    "type": "reverse",
+    "ref": "17:80",
+    "expected": 8,
+    "actual": 7,
+    "pass": false
+  },
+  {
+    "type": "reverse",
+    "ref": "17:85",
+    "expected": 13,
+    "actual": 13,
+    "pass": true
+  },
+  {
+    "type": "reverse",
+    "ref": "18:56",
+    "expected": 4,
+    "actual": 4,
+    "pass": true
+  },
+  {
+    "type": "continuation",
+    "ref": "17:51",
+    "text": "बन जाओ",
+    "expected": "Q:17:50:W:2",
+    "pass": true
+  },
+  {
+    "type": "continuation",
+    "ref": "18:2",
+    "text": "उसने इसे",
+    "expected": "Q:18:1:W:4",
+    "pass": false
+  },
+  {
+    "type": "continuation",
+    "ref": "18:2",
+    "text": "उतारा है",
+    "expected": "Q:18:1:W:4",
+    "pass": false
+  },
+  {
+    "type": "continuation",
+    "ref": "18:24",
+    "text": "यह कहने के",
+    "expected": "Q:18:23:W:2",
+    "pass": false
+  }
+]

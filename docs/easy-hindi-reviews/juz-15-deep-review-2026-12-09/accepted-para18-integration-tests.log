@@ -1,0 +1,154 @@
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 0.715s
+
+OK
+{
+  "status": "PASS",
+  "baseline": "a50724bc7840c8003a481c65a4d17259ddb44407",
+  "preservedAcceptedFiles": 3159,
+  "changedAyahs": [
+    "21:1",
+    "21:9",
+    "21:13",
+    "21:15",
+    "21:25",
+    "21:29",
+    "21:34",
+    "21:36",
+    "21:39",
+    "21:40",
+    "21:41",
+    "21:42",
+    "21:44",
+    "21:52",
+    "21:71",
+    "21:77",
+    "21:81",
+    "21:84",
+    "21:90",
+    "21:97",
+    "21:101",
+    "21:102",
+    "21:111",
+    "22:5",
+    "22:9",
+    "22:11",
+    "22:20",
+    "22:25",
+    "22:28",
+    "22:34",
+    "22:35",
+    "22:37",
+    "22:40",
+    "22:41",
+    "22:44",
+    "22:45",
+    "22:46",
+    "22:48",
+    "22:53",
+    "22:54",
+    "22:57",
+    "22:59",
+    "22:65",
+    "22:71",
+    "22:78"
+  ],
+  "changedParagraphs": [
+    "21:84",
+    "22:5",
+    "22:9",
+    "22:11",
+    "22:53",
+    "22:78"
+  ],
+  "independentLiteralSelections": 25,
+  "preservedNativeMethods": 262,
+  "currentNativeMethods": 266,
+  "ayahs": 190,
+  "bodyWords": 2443,
+  "runtimeClauses": 380,
+  "links": 2435,
+  "groups": 6,
+  "sharedSegments": 39,
+  "hindiBodyTargets": 5131,
+  "neutralTargets": 0,
+  "continuedTargets": 0,
+  "openingWords": 8,
+  "openingHindiTargets": 24,
+  "hindiTargets": 5155,
+  "acceptedPublicationReplay": "PASS"
+}
+{
+  "status": "PASS",
+  "baseline": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+  "preservedAcceptedFiles": 3208,
+  "reviewedSuccessors": 11,
+  "sealedReviewFiles": 30,
+  "preservedNativeMethods": 266,
+  "currentNativeMethods": 272,
+  "semanticAudit": {
+    "status": "passed",
+    "errors": [],
+    "scope": "17:1–111;18:1–74",
+    "baseline": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+    "counts": {
+      "cardsCompared": 2684,
+      "cardsPassed": 2684,
+      "ayahs": 185,
+      "arabicWords": 2684,
+      "sourceClauses": 284,
+      "runtimeClauses": 402,
+      "hindiSegments": 3454,
+      "phraseGroups": 9,
+      "sharedSegments": 55,
+      "linkedHindiSegments": 3283
+    },
+    "neutralLexicalFragments": 3,
+    "continuationFragments": 8,
+    "independentCases": {
+      "counts": {
+        "literalCompared": 84,
+        "literalPassed": 84,
+        "reverseCompared": 64,
+        "reversePassed": 64,
+        "noteCompared": 76,
+        "notePassed": 76,
+        "continuationCompared": 8,
+        "continuationPassed": 8,
+        "neutralCompared": 3,
+        "neutralPassed": 3
+      },
+      "failures": []
+    },
+    "preservation": {
+      "outsideSurahFilesUnchanged": 334,
+      "outsideSurah18RowsPerLayer": 36,
+      "outsideSurah18Layers": 3,
+      "originalArabicUnchanged": true,
+      "fatihaRuntimeUnchanged": true
+    },
+    "negativeControl": {
+      "baseline": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+      "failedCases": 148,
+      "failuresByKind": {
+        "literal": 43,
+        "reverse": 19,
+        "note": 76,
+        "continuation": 7,
+        "neutral": 3
+      },
+      "missingRestrictionOwnerCaught": true,
+      "result": "historical defects rejected"
+    },
+    "reviewedFileSha256": {
+      "source-vault/easy-hindi/surah-017.json": "0d4fe1dcd156c404665c85baea2b33f86951e401069ae326185b682deb64afbb",
+      "data/easy-hindi/017.json": "e412fe477846defcde41e82bf626242c5339cd1b20c36683c7bf3478028aa8b3",
+      "app/src/main/assets/easy-hindi/017.json": "340cef088741fa6c64329cbc486863ecc8e99984c6b2fdca45c67de3e1e782fe",
+      "source-vault/easy-hindi/surah-018.json": "a645b08a9aa684c119d83fb6bf4c8325779d5e7fed3036067c692275ba939a18",
+      "data/easy-hindi/018.json": "b88cc7e0698c720914e2a780027eb7059fbdf04930f7e449188816bbfaee4918",
+      "app/src/main/assets/easy-hindi/018.json": "d65ed1c5608952f46de0f5cbe3060a0a83bcd20ff2546f506da2b9dfa9fb2e24"
+    }
+  },
+  "acceptedPublicationReplay": "PASS"
+}
