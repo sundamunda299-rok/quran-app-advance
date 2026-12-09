@@ -1,0 +1,23 @@
+{
+  "reviewer": "review_anfal",
+  "scope": [
+    "integration.py",
+    "test_integration.py",
+    ".github/workflows/verify-offline-content.yml"
+  ],
+  "method": "Independent read-only source and workflow-diff review before publication sealing; no edits to historical files and no repeated full test suite.",
+  "status": "approved after resolving one relative-path CLI issue",
+  "preservationFindings": [
+    "All 3339 accepted paths are authenticated; only 14 explicit sealed successors may differ.",
+    "Six source/export/runtime files independently reject any changed ayah outside 8:41–75/9:1–92.",
+    "All 11 prior Para 15 wrapper command tails and all 3 direct scripts are preserved and replay on accepted 3494c427.",
+    "Forwarded historical flags are not consumed by the new --accepted-para15-test or --para10-baseline-snapshot flags.",
+    "Both accepted and live trees are reauthenticated after a failed parent replay."
+  ],
+  "resolvedFinding": {
+    "problem": "A relative snapshot argument was authenticated as an absolute path but then reused relatively under subprocess cwd, potentially duplicating its path prefix.",
+    "fix": "Resolve the Para 10 snapshot once and use the same canonical Path for authentication, command, cwd and final reauthentication. Historical forwarded arguments remain unchanged.",
+    "verification": "The historical-flag routing test now supplies a relative snapshot; it and direct-script/failure routing controls pass."
+  },
+  "publicationSeal": "Intentionally pending during this review; final byte hashes are sealed after root completes native receipts and documentation."
+}

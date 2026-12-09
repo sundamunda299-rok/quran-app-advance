@@ -34,9 +34,10 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
     raw = path.read_bytes() if raw is None else raw
     rows = json.loads(raw)
     if relative not in known_files:
-        return para23_fresh_reviewed_fixture_rows(path, raw,
+        return para10_reviewed_fixture_rows(path, raw,
+                para23_fresh_reviewed_fixture_rows(path, raw,
                 para24_fresh_reviewed_fixture_rows(path, raw,
-                        para25_fresh_reviewed_fixture_rows(path, raw, rows)))
+                        para25_fresh_reviewed_fixture_rows(path, raw, rows))))
     assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Immutable fixture file hash changed'
     result, seen = copy.deepcopy(rows), set()
     for item in contract['transitions']:
@@ -57,10 +58,48 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
         assert index < len(rows) and rows[index] == before, 'Immutable fixture row no longer matches the reviewed before value'
         result[index] = copy.deepcopy(after)
     assert len(result) == len(rows), 'A fixture transition must not drop a case'
-    return para23_fresh_reviewed_fixture_rows(path, raw,
+    return para10_reviewed_fixture_rows(path, raw,
+            para23_fresh_reviewed_fixture_rows(path, raw,
             para24_fresh_reviewed_fixture_rows(path, raw,
                     para25_fresh_reviewed_fixture_rows(path, raw,
-                            fresh_reviewed_fixture_rows(path, raw, result))))
+                            fresh_reviewed_fixture_rows(path, raw, result)))))
+
+
+def para10_reviewed_fixture_rows(path, raw, rows):
+    """Retain old fixture bytes while replaying the reviewed Para 10 corrections."""
+    audit = ROOT / 'docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09'
+    contract = json.loads((audit / 'native-fixture-transition-cases.json').read_text())
+    assert contract['baselineCommit'] == '3494c42760bf614c649965ddd54f609eb302202b', 'Unknown Para 10 fixture baseline'
+    assert contract['scope'] == {'first': '8:41', 'last': '9:92'}, 'Only Para 10 may transition'
+    permitted = {
+        f'docs/easy-hindi-reviews/{directory}/{name}'
+        for directory in ('juz-08-10-final-audit-2026-12-07', 'juz-05-10-rereview-2026-12-07')
+        for name in ('literal-cases.json', 'reverse-cases.json', 'base-cases.json', 'note-cases.json')
+    }
+    files = set(contract['files'])
+    assert files and files <= permitted, 'Only retained Para 5–10 fixture families may transition'
+    relative = path.relative_to(ROOT).as_posix()
+    if relative not in files:
+        return rows
+    assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Historical Para 10 fixture bytes changed'
+    result, seen, observed = copy.deepcopy(rows), set(), set()
+    for item in contract['transitions']:
+        file = f'docs/easy-hindi-reviews/{item["directory"]}/{item["file"]}'
+        assert file in files, 'Unreviewed Para 10 fixture path'
+        observed.add(file)
+        index, identity, before, after = item['index'], item['identity'], item['before'], item['after']
+        assert type(index) is int and index >= 0 and (file, index) not in seen, 'Duplicate/invalid Para 10 transition'
+        seen.add((file, index))
+        assert identity == {'ref': before['ref'], 'word': before['word']}, 'Para 10 predecessor identity changed'
+        assert (8, 41) <= tuple(map(int, identity['ref'].split(':'))) < (9, 93), 'Transition outside Para 10'
+        assert after['ref'] == identity['ref'] and after['word'] == identity['word'], 'Retain each reviewed Arabic identity'
+        assert before != after and item['reason'].strip(), 'Each transition needs an actual correction and reason'
+        if file != relative:
+            continue
+        assert index < len(rows) and rows[index] == before, 'Exact historical Para 10 predecessor differs'
+        result[index] = copy.deepcopy(after)
+    assert observed == files and len(result) == len(rows), 'Preserve every historical fixture and apply every reviewed file'
+    return result
 
 
 def para23_fresh_reviewed_fixture_rows(path, raw, rows, *, contract_raw=None):
@@ -2105,6 +2144,44 @@ class JuzEightNineTenGate(JuzTwentyThreeAndFourGate):
                 covered.add(next(i+8 for i in range(3)
                                  if self.BOUNDARIES[i] <= coordinate < self.BOUNDARIES[i+1]))
             self.assertEqual(covered, {8, 9, 10}, name)
+
+
+class JuzTenDeepReviewGate(JuzTwentyThreeAndFourGate):
+    """Protect the fresh Arabic/Hindi readings with independent semantic cases."""
+
+    AUDIT = ROOT / 'docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09'
+    JUZ = (10,)
+    BOUNDARIES = [(8, 41), (9, 93)]
+    AYAH_TOTALS = [127]
+
+    def assert_reviewed_owner_zero(self, row, clause, part):
+        self.fail(f'{row["ref"]}: every Para 10 Hindi lexical fragment needs its reviewed owner: {part!r}')
+
+    def test_final_juz_reviewed_meanings_reach_runtime_and_export(self):
+        self.assert_meaning_cases('base-cases.json', base_only=True)
+
+    def test_complete_paragraph_and_summary_corrections(self):
+        cases = json.loads((self.AUDIT / 'text-cases.json').read_text())
+        self.assertTrue(cases)
+        packs = {surah: json.loads((ROOT / f'app/src/main/assets/easy-hindi/{surah:03}.json').read_text())['verses']
+                 for surah in (8, 9)}
+        seen = set()
+        for case in cases:
+            ref = self.coordinate(case['ref'])
+            self.assertTrue(self.BOUNDARIES[0] <= ref < self.BOUNDARIES[1])
+            self.assertNotIn(case['ref'], seen)
+            seen.add(case['ref'])
+            row = packs[ref[0]][str(ref[1])]
+            for field in ('fullAyahEasy', 'teacherSummary'):
+                if field in case:
+                    self.assertEqual(case[field], row[field], (case['ref'], field))
+        for case in json.loads((self.AUDIT / 'clause-cases.json').read_text()):
+            surah, number = self.coordinate(case['ref'])
+            self.assertTrue(self.BOUNDARIES[0] <= (surah, number) < self.BOUNDARIES[1])
+            clauses = [c for c in packs[surah][str(number)]['clauses']
+                       if c['links'][0][0] == case['startWord']]
+            self.assertEqual(len(clauses), 1, case)
+            self.assertEqual(clauses[0]['note'], case['note'], case)
 
 
 class JuzSeventeenReaderDataGate(unittest.TestCase):

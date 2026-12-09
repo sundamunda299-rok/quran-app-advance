@@ -1,0 +1,738 @@
+{
+  "baselineCommit": "3494c42760bf614c649965ddd54f609eb302202b",
+  "scope": {
+    "first": "8:41",
+    "last": "9:92"
+  },
+  "policy": "Retain every historical fixture byte and every case; change only explicitly reviewed expectations for Para 10 after all existing overlays.",
+  "files": {
+    "docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/literal-cases.json": "c8aa3b8a3fc1fa31f9e36c6a62d4fb56440fec67984132b040a5b6cc34a1b12a",
+    "docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/reverse-cases.json": "1edb11ae0e99dc0a98bec55db8dd806d879b992e71b4870f7172c97ad9d5e6d7",
+    "docs/easy-hindi-reviews/juz-08-10-final-audit-2026-12-07/base-cases.json": "93b2922dd55a619a1a2362a631e9c5c0de13e5d886fff1370364b678d73fd74b",
+    "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/literal-cases.json": "9150d358c0d53b0b55b84dd69cda29f6a3657575796a5c768e7ce996ef8eb0ed"
+  },
+  "transitions": [
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "literal-cases.json",
+      "index": 163,
+      "identity": {
+        "ref": "9:40",
+        "word": 17
+      },
+      "before": {
+        "ref": "9:40",
+        "word": 17,
+        "pieces": [
+          {
+            "anchor": "अपने साथी से वे कह रहे थे",
+            "text": "वे कह रहे थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:40",
+        "word": 17,
+        "pieces": [
+          {
+            "anchor": "वे अपने साथी से कह रहे थे",
+            "text": "वे"
+          },
+          {
+            "anchor": "वे अपने साथी से कह रहे थे",
+            "text": "कह रहे थे"
+          }
+        ]
+      },
+      "reason": "9:40 places the subject before its complement in natural Hindi. The verb still selects its subject and predicate, excluding its companion complement.",
+      "independentSecondConfirmation": "The improved natural order separates the verb’s subject वे from कह रहे थे around word 18’s own साथी phrase."
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "literal-cases.json",
+      "index": 175,
+      "identity": {
+        "ref": "9:65",
+        "word": 9
+      },
+      "before": {
+        "ref": "9:65",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "क्या अल्लाह, उसकी आयतों",
+            "text": "क्या अल्लाह"
+          },
+          {
+            "anchor": "और उसके रसूल का तुम",
+            "text": "का"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:65",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "क्या तुम अल्लाह",
+            "text": "क्या"
+          },
+          {
+            "anchor": "क्या तुम अल्लाह",
+            "text": "अल्लाह"
+          },
+          {
+            "anchor": "और उसके रसूल का मज़ाक",
+            "text": "का"
+          }
+        ]
+      },
+      "reason": "9:65 moves तुम before the objects. The interrogative preposition still owns क्या, अल्लाह and the shared final का, without selecting तुम."
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "literal-cases.json",
+      "index": 176,
+      "identity": {
+        "ref": "9:65",
+        "word": 10
+      },
+      "before": {
+        "ref": "9:65",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "उसकी आयतों और उसके रसूल",
+            "text": "उसकी आयतों"
+          },
+          {
+            "anchor": "और उसके रसूल का तुम",
+            "text": "का"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:65",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "उसकी आयतों और उसके रसूल",
+            "text": "उसकी आयतों और"
+          },
+          {
+            "anchor": "और उसके रसूल का मज़ाक",
+            "text": "का"
+          }
+        ]
+      },
+      "reason": "وَآيَاتِهِ includes its own conjunction. The Hindi object list compresses repeated Arabic conjunctions into final और, so word10 now selects उसकी आयतों और and shared का. The successor also retains first-pass natural word order (का मज़ाक rather than का तुम). Replace the previous successor at this same file/index; retain the original immutable before value.",
+      "firstPassReason": "9:65 keeps the verse-object and shared का while using the corrected natural sentence order."
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "literal-cases.json",
+      "index": 183,
+      "identity": {
+        "ref": "9:76",
+        "word": 8
+      },
+      "before": {
+        "ref": "9:76",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "मुँह फेरते हुए पलट",
+            "text": "हुए"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:76",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "तो वे उसमें कंजूसी",
+            "text": "वे"
+          },
+          {
+            "anchor": "मुँह फेरते हुए पलट",
+            "text": "हुए"
+          }
+        ]
+      },
+      "reason": "9:76 وَهُم explicitly includes its plural pronoun. The existing Hindi वे is shared with the other plural subjects; हुए retains the circumstantial construction."
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "literal-cases.json",
+      "index": 192,
+      "identity": {
+        "ref": "9:90",
+        "word": 4
+      },
+      "before": {
+        "ref": "9:90",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "और रेगिस्तान में रहने वालों में से",
+            "text": "रेगिस्तान में रहने वालों"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:90",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "और रेगिस्तान में रहने वाले अरबों में से",
+            "text": "रेगिस्तान में रहने वाले अरबों"
+          }
+        ]
+      },
+      "reason": "9:90 الأعراب refers specifically to desert-dwelling Arabs; the complete corrected noun phrase is selected."
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "literal-cases.json",
+      "index": 233,
+      "identity": {
+        "ref": "8:59",
+        "word": 5
+      },
+      "before": {
+        "ref": "8:59",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "अपने बच निकलने का गुमान",
+            "text": "अपने बच निकलने का"
+          }
+        ]
+      },
+      "after": {
+        "ref": "8:59",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "यह न समझें कि वे बच निकले हैं",
+            "text": "वे बच निकले हैं"
+          }
+        ]
+      },
+      "reason": "8:59 expresses the completed escape assertion directly; all of वे बच निकले हैं belongs to سَبَقُوا."
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "literal-cases.json",
+      "index": 321,
+      "identity": {
+        "ref": "9:77",
+        "word": 10
+      },
+      "before": {
+        "ref": "9:77",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "जो अल्लाह से उन्होंने वादा",
+            "text": "अल्लाह से"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:77",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "उन्होंने अल्लाह से जो वादा",
+            "text": "अल्लाह से"
+          }
+        ]
+      },
+      "reason": "9:77 places the subject first without changing the Allah referent or its shared prepositional meaning."
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "literal-cases.json",
+      "index": 322,
+      "identity": {
+        "ref": "9:77",
+        "word": 12
+      },
+      "before": {
+        "ref": "9:77",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "अल्लाह से उन्होंने वादा किया था",
+            "text": "अल्लाह से उन्होंने वादा किया था"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:77",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "उन्होंने अल्लाह से जो वादा",
+            "text": "उन्होंने"
+          },
+          {
+            "anchor": "उन्होंने अल्लाह से जो वादा",
+            "text": "अल्लाह से"
+          },
+          {
+            "anchor": "जो वादा किया था",
+            "text": "वादा किया था"
+          }
+        ]
+      },
+      "reason": "9:77 وَعَدُوهُ owns the plural subject, the referent of its suffix, and the vow predicate; the intervening relative जो is excluded."
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "reverse-cases.json",
+      "index": 164,
+      "identity": {
+        "ref": "9:65",
+        "word": 11
+      },
+      "before": {
+        "ref": "9:65",
+        "anchor": "और उसके रसूल का तुम",
+        "text": "का",
+        "word": 11
+      },
+      "after": {
+        "ref": "9:65",
+        "anchor": "और उसके रसूल का मज़ाक",
+        "text": "का",
+        "word": 11
+      },
+      "reason": "9:65 retains word 11 as primary owner of the shared final का after natural word-order correction."
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "reverse-cases.json",
+      "index": 215,
+      "identity": {
+        "ref": "8:59",
+        "word": 5
+      },
+      "before": {
+        "ref": "8:59",
+        "anchor": "अपने बच निकलने का",
+        "text": "बच",
+        "word": 5
+      },
+      "after": {
+        "ref": "8:59",
+        "anchor": "वे बच निकले हैं",
+        "text": "बच",
+        "word": 5
+      },
+      "reason": "8:59 keeps the same Arabic escape verb for a tap on बच in the corrected predicate."
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "reverse-cases.json",
+      "index": 273,
+      "identity": {
+        "ref": "9:77",
+        "word": 10
+      },
+      "before": {
+        "ref": "9:77",
+        "anchor": "जो अल्लाह से उन्होंने वादा",
+        "text": "अल्लाह से",
+        "word": 10
+      },
+      "after": {
+        "ref": "9:77",
+        "anchor": "उन्होंने अल्लाह से जो वादा",
+        "text": "अल्लाह से",
+        "word": 10
+      },
+      "reason": "9:77 retains अल्लाह as the primary Hindi target for अल्लाह से after the subject-first rewrite."
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "base-cases.json",
+      "index": 160,
+      "identity": {
+        "ref": "9:76",
+        "word": 8
+      },
+      "before": {
+        "ref": "9:76",
+        "word": 8,
+        "base": "जबकि वे",
+        "context": "हुए"
+      },
+      "after": {
+        "ref": "9:76",
+        "word": 8,
+        "base": "जबकि वे",
+        "context": "वे … हुए"
+      },
+      "reason": "9:76 the circumstantial pronoun card must expose its shared वे as well as हुए."
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "base-cases.json",
+      "index": 210,
+      "identity": {
+        "ref": "8:59",
+        "word": 5
+      },
+      "before": {
+        "ref": "8:59",
+        "word": 5,
+        "base": "वे बच निकले हैं",
+        "context": "अपने बच निकलने का"
+      },
+      "after": {
+        "ref": "8:59",
+        "word": 5,
+        "base": "वे बच निकले हैं",
+        "context": "वे बच निकले हैं"
+      },
+      "reason": "8:59 the contextual card follows the corrected complete escape predicate."
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "base-cases.json",
+      "index": 313,
+      "identity": {
+        "ref": "9:77",
+        "word": 12
+      },
+      "before": {
+        "ref": "9:77",
+        "word": 12,
+        "base": "उन्होंने उससे वादा किया था",
+        "context": "अल्लाह से उन्होंने वादा किया था",
+        "noteContains": "अल्लाह की ओर लौटता है"
+      },
+      "after": {
+        "ref": "9:77",
+        "word": 12,
+        "base": "उन्होंने उससे वादा किया था",
+        "context": "उन्होंने अल्लाह से वादा किया था",
+        "noteContains": "अल्लाह की ओर लौटता है"
+      },
+      "reason": "9:77 the word-card context uses the natural subject-first Hindi order and preserves the divine suffix referent."
+    },
+    {
+      "directory": "juz-05-10-rereview-2026-12-07",
+      "file": "literal-cases.json",
+      "index": 139,
+      "identity": {
+        "ref": "9:47",
+        "word": 1
+      },
+      "before": {
+        "ref": "9:47",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "अगर तुम्हारे साथ",
+            "text": "अगर"
+          },
+          {
+            "anchor": "तो तुम्हारे बीच सिर्फ़",
+            "text": "तो"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:47",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "अगर वे तुम्हारे साथ",
+            "text": "अगर"
+          },
+          {
+            "anchor": "तो तुम्हारे बीच सिर्फ़",
+            "text": "तो"
+          }
+        ]
+      },
+      "reason": "9:47 moves the explicit plural subject before तुम्हारे साथ; the conditional still selects only अगर and तो."
+    },
+    {
+      "file": "literal-cases.json",
+      "index": 269,
+      "before": {
+        "ref": "8:60",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "तुम्हारे दुश्मन और उनके अलावा",
+            "text": "तुम्हारे दुश्मन"
+          },
+          {
+            "anchor": "दूसरे लोगों को डराओगे",
+            "text": "को"
+          }
+        ]
+      },
+      "after": {
+        "ref": "8:60",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "तुम्हारे दुश्मन और उनके अलावा",
+            "text": "तुम्हारे दुश्मन और"
+          },
+          {
+            "anchor": "दूसरे लोगों को डराओगे",
+            "text": "को"
+          }
+        ]
+      },
+      "reason": "وَعَدُوَّكُمْ includes a conjunction. The one final Hindi और in the list realizes that conjunction together with the conjunction of وَآخَرِينَ. It now shares14 while primary15 remains unchanged.",
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "identity": {
+        "ref": "8:60",
+        "word": 14
+      }
+    },
+    {
+      "file": "base-cases.json",
+      "index": 237,
+      "before": {
+        "ref": "8:60",
+        "word": 14,
+        "base": "तुम्हारे दुश्मन",
+        "context": "तुम्हारे दुश्मन को"
+      },
+      "after": {
+        "ref": "8:60",
+        "word": 14,
+        "base": "और तुम्हारे दुश्मन",
+        "context": "और तुम्हारे दुश्मन को"
+      },
+      "reason": "The word contains prefixed وَ. Restoring और in both meanings keeps the card consistent with the newly complete selection, including the already shared को.",
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "identity": {
+        "ref": "8:60",
+        "word": 14
+      }
+    },
+    {
+      "file": "literal-cases.json",
+      "index": 149,
+      "before": {
+        "ref": "9:16",
+        "word": 16,
+        "pieces": [
+          {
+            "anchor": "करीबी राज़दार नहीं बनाते",
+            "text": "नहीं"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:16",
+        "word": 16,
+        "pieces": [
+          {
+            "anchor": "उसके रसूल और ईमान वालों",
+            "text": "और"
+          },
+          {
+            "anchor": "करीबी राज़दार नहीं बनाते",
+            "text": "नहीं"
+          }
+        ]
+      },
+      "reason": "The repeated وَلَا contributes both the shared list conjunction and the already shared final negative.",
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "identity": {
+        "ref": "9:16",
+        "word": 16
+      }
+    },
+    {
+      "file": "literal-cases.json",
+      "index": 156,
+      "before": {
+        "ref": "9:21",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "उनसे राज़ी होने और बागों",
+            "text": "उनसे राज़ी होने"
+          },
+          {
+            "anchor": "और बागों की खुशखबरी",
+            "text": "की"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:21",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "उनसे राज़ी होने और बागों",
+            "text": "उनसे राज़ी होने"
+          },
+          {
+            "anchor": "होने और बागों की",
+            "text": "और"
+          },
+          {
+            "anchor": "और बागों की खुशखबरी",
+            "text": "की"
+          }
+        ]
+      },
+      "reason": "The approval noun includes wa and must select the one written list conjunction in addition to its existing phrase and shared की.",
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "identity": {
+        "ref": "9:21",
+        "word": 5
+      }
+    },
+    {
+      "file": "literal-cases.json",
+      "index": 277,
+      "before": {
+        "ref": "9:31",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "अपने धार्मिक तपस्वियों और मरयम",
+            "text": "अपने धार्मिक तपस्वियों"
+          },
+          {
+            "anchor": "मसीह को अल्लाह",
+            "text": "को"
+          }
+        ]
+      },
+      "after": {
+        "ref": "9:31",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "अपने धार्मिक तपस्वियों और मरयम",
+            "text": "अपने धार्मिक तपस्वियों"
+          },
+          {
+            "anchor": "तपस्वियों और मरयम",
+            "text": "और"
+          },
+          {
+            "anchor": "मसीह को अल्लाह",
+            "text": "को"
+          }
+        ]
+      },
+      "reason": "The monks noun includes wa and shares the existing list conjunction; मसीह remains solely word 8.",
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "identity": {
+        "ref": "9:31",
+        "word": 3
+      }
+    },
+    {
+      "file": "base-cases.json",
+      "index": 132,
+      "before": {
+        "ref": "9:16",
+        "word": 16,
+        "base": "और न",
+        "context": "नहीं",
+        "noteContains": "पूरी सूची"
+      },
+      "after": {
+        "ref": "9:16",
+        "word": 16,
+        "base": "और न",
+        "context": "और नहीं",
+        "noteContains": "पूरी सूची"
+      },
+      "reason": "The card now reflects both selected portions of repeated वला; base and the existing पूरी सूची note condition are preserved.",
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "identity": {
+        "ref": "9:16",
+        "word": 16
+      }
+    },
+    {
+      "file": "base-cases.json",
+      "index": 139,
+      "before": {
+        "ref": "9:21",
+        "word": 5,
+        "base": "और राज़ी होना",
+        "context": "उनसे राज़ी होने की",
+        "noteContains": "साझा"
+      },
+      "after": {
+        "ref": "9:21",
+        "word": 5,
+        "base": "और राज़ी होना",
+        "context": "और उनसे राज़ी होने की",
+        "noteContains": "साझा"
+      },
+      "reason": "The card now includes its represented conjunction; the approval sense and shared genitive remain unchanged.",
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "identity": {
+        "ref": "9:21",
+        "word": 5
+      }
+    },
+    {
+      "file": "base-cases.json",
+      "index": 244,
+      "before": {
+        "ref": "9:31",
+        "word": 3,
+        "base": "अपने धार्मिक तपस्वियों",
+        "context": "अपने धार्मिक तपस्वियों को"
+      },
+      "after": {
+        "ref": "9:31",
+        "word": 3,
+        "base": "और अपने धार्मिक तपस्वियों",
+        "context": "और अपने धार्मिक तपस्वियों को"
+      },
+      "reason": "Restore the attached wa in both card levels, matching the newly shared conjunction target.",
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "identity": {
+        "ref": "9:31",
+        "word": 3
+      }
+    },
+    {
+      "directory": "juz-08-10-final-audit-2026-12-07",
+      "file": "base-cases.json",
+      "index": 156,
+      "identity": {
+        "ref": "9:65",
+        "word": 10
+      },
+      "before": {
+        "ref": "9:65",
+        "word": 10,
+        "base": "और उसकी आयतें",
+        "context": "उसकी आयतों का",
+        "noteContains": "साझा"
+      },
+      "after": {
+        "ref": "9:65",
+        "word": 10,
+        "base": "और उसकी आयतें",
+        "context": "और उसकी आयतों का",
+        "noteContains": "साझा"
+      },
+      "reason": "The original base already preserved prefixed وَ as और. The contextual card must also expose और after adding its precise shared Hindi selection; the divine signs and shared का remain unchanged."
+    }
+  ]
+}
