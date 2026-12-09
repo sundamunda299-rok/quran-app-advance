@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "new-cases",
-  "executionLabel": "final-new-cases",
+  "executionLabel": "para23-integration-new-cases",
   "runner": "Robolectric 4.16.1",
   "androidApi": 35,
   "graphicsMode": "NATIVE",
@@ -25,8 +25,8 @@
     "juzNineteenFreshRereadFullParagraphsAtBothWidths",
     "juzNineteenFreshRereadSuppliedVerbsNeverSelectNeighbors"
   ],
-  "startedUtc": "2026-12-09T05:44:52.580428+00:00",
-  "gitHead": "40e67f6f44f1d6fa12639368c3c267187f5fc79d",
+  "startedUtc": "2026-12-09T06:10:34.591467+00:00",
+  "gitHead": "f48fc872dad237fb735efae388c2404390996411",
   "command": [
     "/workspace/scratch/a57fd7731823/para19-tools/apache-maven-3.9.9/bin/mvn",
     "-B",
@@ -49,39 +49,39 @@
   ],
   "status": "passed",
   "mavenExit": 0,
-  "finishedUtc": "2026-12-09T05:45:28.712582+00:00",
-  "wallSeconds": 36.128,
+  "finishedUtc": "2026-12-09T06:11:16.528349+00:00",
+  "wallSeconds": 41.934,
   "methods": [
     {
       "name": "juzNineteenFreshRereadReverseTargetsAtBothWidths",
       "outcome": "passed",
-      "seconds": 17.563
+      "seconds": 22.884
     },
     {
       "name": "juzNineteenFreshRereadFullParagraphsAtBothWidths",
       "outcome": "passed",
-      "seconds": 0.884
+      "seconds": 0.655
     },
     {
       "name": "juzNineteenFreshRereadLiteralTargetsAtBothWidths",
       "outcome": "passed",
-      "seconds": 3.567
+      "seconds": 3.051
     },
     {
       "name": "juzNineteenFreshRereadSuppliedVerbsNeverSelectNeighbors",
       "outcome": "passed",
-      "seconds": 0.536
+      "seconds": 0.637
     },
     {
       "name": "juzNineteenFreshRereadWordCardsAtBothWidths",
       "outcome": "passed",
-      "seconds": 2.488
+      "seconds": 2.554
     }
   ],
   "exactMethodCoverage": true,
   "inputsUnchanged": true,
-  "rawSurefireSha256": "d8cc19ba72170e1fb5388126ec66faf4768fa8049c1fed0b34fc115a5ca78f2b",
-  "logSha256": "36ee824ef2ca6292af5f729366fbfc69b4c1def9a83ad0ea9262f9ca23f67a80",
+  "rawSurefireSha256": "c721f68848d7fe622a2a5f36c63a6b1626a695bc439bf389961d0733f2022444",
+  "logSha256": "2aebe41d2dcc4ab94686c0aad0abd1eb8fadfc0bc187bd20fa8f0672bb961049",
   "counts": {
     "tests": 5,
     "passed": 5,
@@ -89,6 +89,6 @@
     "errors": 0,
     "skipped": 0
   },
-  "publishedSurefireSha256": "fdaf0e29efe28cd7d9c82f33363bb10157c290e075509e5da0923b7e8b47dbfe",
+  "publishedSurefireSha256": "19567ff1f844e50d9cdb09e6bad14246afb217803c2ffbf8e3ef880e15674f87",
   "xmlPublication": "Removed only system properties; all testcase outcomes, counts, timing and captured output retained. Raw XML remains in original local execution evidence and is authenticated by rawSurefireSha256."
 }

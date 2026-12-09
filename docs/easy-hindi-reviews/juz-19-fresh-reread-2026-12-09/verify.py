@@ -82,7 +82,7 @@ SEALED_FILES = tuple(DIRECTORY + '/' + name for name in (
       'tools/easy_hindi_notes.py', 'tools/validate_easy_hindi.py')
 # Final integrator fills this only after accepting the complete stable receipt.
 # Its own declaration is normalized to zero when the verifier file is sealed.
-REVIEWED_INPUTS_SHA256 = 'f2eda2c4e1d29be945434eb8f0ab53ad9dd423649edefd317efb8196855ccea2'
+REVIEWED_INPUTS_SHA256 = '6f724c1878d633043337755a000bc5d4bfada36383a9e667972cfdc1a45e8a21'
 
 
 def require(condition, message):

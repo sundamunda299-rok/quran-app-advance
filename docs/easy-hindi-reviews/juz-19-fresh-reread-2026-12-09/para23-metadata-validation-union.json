@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "reviewer": "independent Para19 Shuara-second reviewer",
+  "kind": "metadata and validation union AST proof",
+  "priorPara19Head": "8991035799515d3b45140cf1a32d3430120270cd",
+  "incomingAcceptedMain": "384725bbde52980b8785809624c01bf1b8d84fba",
+  "incomingAcceptedTree": "31228efd5c06c08610c2ba0f6885bf13d9b3f000",
+  "currentInputSha256": {
+    "tools/build_easy_hindi.py": "3f7a96fd0c2faa22a5c2769266cd784772262ae0c606b1f7edc87236986df002",
+    "tools/test_easy_hindi_validation.py": "e9508e1812daf067359ed708ee45dd3dc26cb6ae6343efb894aba9c3232ee48c"
+  },
+  "builder": {
+    "executableAstUnchangedAgainstBothParents": true,
+    "version": "1.3.80",
+    "preservedIncomingFieldsExceptVersionStatusLatestAudit": true,
+    "exactArchive": "paraTwentyTwoFreshReread",
+    "archiveEqualsIncomingLatestAudit": true,
+    "paraTwentyThreeFreshReviewExact": true,
+    "incomingStatusOrderPreserved": true,
+    "onlyAppendedStatus": "JUZ_19_FRESH_TWO_READINGS_AND_PRECISE_WORD_LINKS_COMPLETED",
+    "prior19LatestAuditOnlyChangedIntegrationCommitAndTree": true,
+    "readingBaselineCommit": "c3d3baeebbf023ca6e46cbbface4cfdd1fd6f07e",
+    "integrationBaselineCommit": "384725bbde52980b8785809624c01bf1b8d84fba",
+    "integrationBaselineTree": "31228efd5c06c08610c2ba0f6885bf13d9b3f000"
+  },
+  "validation": {
+    "declaredTestBodies": 88,
+    "discoveredRuntimeTestCases": 111,
+    "allPrior19DeclaredTestBodiesExact": true,
+    "allIncomingTopLevelFunctionAstExact": true,
+    "incoming23NeutralHelperExact": true,
+    "prior19ExactThreeNeutralInventoryPreserved": true,
+    "inheritedOverlayContractSha256": "09c59f8ca32845af6905db1a4f195f616c57f05de67ea556ee3eba737f947b41",
+    "inheritedOverlayTransitions": 26,
+    "otherClassMethodAstUnchanged": true,
+    "autoMergedFileRequiredNoManualEdits": true
+  },
+  "interimExecution": {
+    "command": "python3 -B tools/test_easy_hindi_validation.py",
+    "tests": 111,
+    "durationSeconds": 28.899,
+    "result": "PASS",
+    "finalEvidence": false,
+    "limitation": "Both manifests were still merge-conflicted; root must rebuild and rerun on the stable complete union before using results as final publication evidence."
+  },
+  "writesByReviewer": [
+    "tools/build_easy_hindi.py"
+  ],
+  "filesLeftUnstaged": true,
+  "productionSourceRuntimeAndSemanticFixturesEditedByReviewer": false
+}

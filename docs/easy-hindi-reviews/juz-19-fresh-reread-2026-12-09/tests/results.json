@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "passed",
-  "scope": "Final Para19 review: five independent fixture methods, complete Para19 traversal, preserved Para17–20 historical regression",
+  "scope": "Final Para19 review after preserved Para23 main integration: five independent fixture methods, complete Para19 traversal, preserved Para17–20 historical regression",
   "runner": "Robolectric 4.16.1 native graphics, Android API35, production reader classes",
   "counts": {
     "tests": 7,
@@ -14,37 +14,37 @@
     {
       "name": "juzNineteenFreshRereadReverseTargetsAtBothWidths",
       "outcome": "passed",
-      "seconds": 17.563
+      "seconds": 22.884
     },
     {
       "name": "juzNineteenFreshRereadFullParagraphsAtBothWidths",
       "outcome": "passed",
-      "seconds": 0.884
+      "seconds": 0.655
     },
     {
       "name": "juzNineteenFreshRereadLiteralTargetsAtBothWidths",
       "outcome": "passed",
-      "seconds": 3.567
+      "seconds": 3.051
     },
     {
       "name": "juzNineteenFreshRereadSuppliedVerbsNeverSelectNeighbors",
       "outcome": "passed",
-      "seconds": 0.536
+      "seconds": 0.637
     },
     {
       "name": "juzNineteenFreshRereadWordCardsAtBothWidths",
       "outcome": "passed",
-      "seconds": 2.488
+      "seconds": 2.554
     },
     {
       "name": "productionTapsForEveryJuzNineteenWord",
       "outcome": "passed",
-      "seconds": 53.293
+      "seconds": 52.639
     },
     {
       "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
       "outcome": "passed",
-      "seconds": 67.935
+      "seconds": 73.294
     }
   ],
   "freshJvmRuns": 3,
@@ -53,7 +53,7 @@
   "mavenHeap": "384m",
   "allRunsSameInputs": true,
   "allRunsInputsUnchanged": true,
-  "capturedInputSetSha256": "d8bdf2002358878b850844e34625146c96a57fb3aa403b9a78b71f133420b5ac",
+  "capturedInputSetSha256": "5f9c142f07964db59a2563417ad5cd8e4c8e26015200190fdead7d15d2b9e89f",
   "runReceipts": [
     "new-cases/receipt.json",
     "full-19/receipt.json",
@@ -108,5 +108,6 @@
     "para19ExplainedSuccessors": 27,
     "explicitReverseItemsAfterBothOverlays": 747
   },
-  "preReconciliationEvidence": "pre-reconciliation/ contains the earlier67-row revision and is not evidence for the final79-row revision."
+  "preReconciliationEvidence": "pre-reconciliation/ contains the earlier67-row revision and is not evidence for the final79-row revision.",
+  "prePara23IntegrationEvidence": "pre-para23-integration/ preserves the earlier 253-method harness receipts byte-for-byte. Those are pre-integration evidence; the three current run receipts authenticate the merged 257-method harness and all incoming Para23 assets and fixtures."
 }

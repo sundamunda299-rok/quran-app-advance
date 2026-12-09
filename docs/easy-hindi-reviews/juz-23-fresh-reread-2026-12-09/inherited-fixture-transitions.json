@@ -1,0 +1,834 @@
+{
+  "baselineCommit": "c3d3baeebbf023ca6e46cbbface4cfdd1fd6f07e",
+  "appliesAfter": "juz-22-fresh-reread-2026-12-09/inherited-fixture-transitions.json",
+  "files": {
+    "docs/easy-hindi-reviews/juz-23-24-review/literal-cases.json": "bacc560a7d4e5bb40824f4d15aa85cc68edd26c88dda8b1442183f1903e34334",
+    "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/literal-cases.json": "ab652d589b1485bba7419c2dfe3cf76c720a8a29f7ffcf90acdeb2d6e962fb7c",
+    "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/reverse-cases.json": "c47a003e7048d3c6e5c580c34edc15c51f677013c0726ff75a0fbfb4a48db909",
+    "docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/note-cases.json": "1b8e1190cec85af279d573d0ae0828838211513fd3e9791509736830fa3076fd"
+  },
+  "transitions": [
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 42,
+      "identity": {
+        "ref": "37:60",
+        "word": 2
+      },
+      "before": {
+        "ref": "37:60",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "बेशक यह ही बड़ी",
+            "text": "यह"
+          }
+        ]
+      },
+      "after": {
+        "ref": "37:60",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "बेशक यही बड़ी",
+            "text": "यही"
+          }
+        ]
+      },
+      "reason": "Natural Hindi fuses यह + ही into यही. Both Arabic words still own the full fused Hindi word; the Hindi reverse target is its explicit primary owner हाज़ा, word 2."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 43,
+      "identity": {
+        "ref": "37:60",
+        "word": 3
+      },
+      "before": {
+        "ref": "37:60",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "बेशक यह ही बड़ी",
+            "text": "ही"
+          }
+        ]
+      },
+      "after": {
+        "ref": "37:60",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "बेशक यही बड़ी",
+            "text": "यही"
+          }
+        ]
+      },
+      "reason": "Natural Hindi fuses यह + ही into यही. Both Arabic words still own the full fused Hindi word; the Hindi reverse target is its explicit primary owner हाज़ा, word 2."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 127,
+      "identity": {
+        "ref": "38:54",
+        "word": 4
+      },
+      "before": {
+        "ref": "38:54",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "ख़त्म होना नहीं है",
+            "text": "नहीं है"
+          }
+        ]
+      },
+      "after": {
+        "ref": "38:54",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "ख़त्म नहीं होगी",
+            "text": "नहीं होगी"
+          }
+        ]
+      },
+      "reason": "The awkward nominal Hindi phrase is reread as जो कभी ख़त्म नहीं होगी; the same negation, pronoun, reinforcement and ending words retain their separate semantic positions."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 128,
+      "identity": {
+        "ref": "38:54",
+        "word": 5
+      },
+      "before": {
+        "ref": "38:54",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "जिसका कभी ख़त्म होना",
+            "text": "जिसका"
+          }
+        ]
+      },
+      "after": {
+        "ref": "38:54",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "है, जो कभी",
+            "text": "जो"
+          }
+        ]
+      },
+      "reason": "The awkward nominal Hindi phrase is reread as जो कभी ख़त्म नहीं होगी; the same negation, pronoun, reinforcement and ending words retain their separate semantic positions."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 129,
+      "identity": {
+        "ref": "38:54",
+        "word": 6
+      },
+      "before": {
+        "ref": "38:54",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "जिसका कभी ख़त्म होना",
+            "text": "कभी"
+          }
+        ]
+      },
+      "after": {
+        "ref": "38:54",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "जो कभी ख़त्म",
+            "text": "कभी"
+          }
+        ]
+      },
+      "reason": "The awkward nominal Hindi phrase is reread as जो कभी ख़त्म नहीं होगी; the same negation, pronoun, reinforcement and ending words retain their separate semantic positions."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 130,
+      "identity": {
+        "ref": "38:54",
+        "word": 7
+      },
+      "before": {
+        "ref": "38:54",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "ख़त्म होना नहीं है",
+            "text": "ख़त्म होना"
+          }
+        ]
+      },
+      "after": {
+        "ref": "38:54",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "कभी ख़त्म नहीं",
+            "text": "ख़त्म"
+          }
+        ]
+      },
+      "reason": "The awkward nominal Hindi phrase is reread as जो कभी ख़त्म नहीं होगी; the same negation, pronoun, reinforcement and ending words retain their separate semantic positions."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 136,
+      "identity": {
+        "ref": "38:69",
+        "word": 4
+      },
+      "before": {
+        "ref": "38:69",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "कोई इल्म नहीं था",
+            "text": "कोई"
+          }
+        ]
+      },
+      "after": {
+        "ref": "38:69",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "कोई जानकारी नहीं थी",
+            "text": "कोई"
+          }
+        ]
+      },
+      "reason": "Replace इल्म with easier जानकारी and agree थी with that feminine noun. The independent assertion follows the same Arabic word or its unchanged neighboring कोई."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 137,
+      "identity": {
+        "ref": "38:69",
+        "word": 5
+      },
+      "before": {
+        "ref": "38:69",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "कोई इल्म नहीं था",
+            "text": "इल्म"
+          }
+        ]
+      },
+      "after": {
+        "ref": "38:69",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "कोई जानकारी नहीं थी",
+            "text": "जानकारी"
+          }
+        ]
+      },
+      "reason": "Replace इल्म with easier जानकारी and agree थी with that feminine noun. The independent assertion follows the same Arabic word or its unchanged neighboring कोई."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 26,
+      "identity": {
+        "ref": "37:28",
+        "word": 4
+      },
+      "before": {
+        "ref": "37:28",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "बेशक तुम दाईं",
+            "text": "तुम"
+          },
+          {
+            "anchor": "हमारे पास आते थे",
+            "text": "हमारे पास आते"
+          },
+          {
+            "anchor": "हमारे पास आते थे",
+            "text": "थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "37:28",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "बेशक तुम दाईं",
+            "text": "तुम"
+          },
+          {
+            "anchor": "हमारे पास आते थे",
+            "text": "हमारे पास आते"
+          }
+        ]
+      },
+      "reason": "The past auxiliary थे belongs only to كُنتُمْ (word 3); تَأْتُونَنَا (word 4) retains shared तुम and its own हमारे पास आते without borrowing the neighboring past auxiliary."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 28,
+      "identity": {
+        "ref": "37:60",
+        "word": 2
+      },
+      "before": {
+        "ref": "37:60",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "बेशक यह ही बड़ी",
+            "text": "यह"
+          }
+        ]
+      },
+      "after": {
+        "ref": "37:60",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "बेशक यही बड़ी",
+            "text": "यही"
+          }
+        ]
+      },
+      "reason": "Natural Hindi fuses यह + ही into यही. Both Arabic words still own the full fused Hindi word; the Hindi reverse target is its explicit primary owner हाज़ा, word 2."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 29,
+      "identity": {
+        "ref": "37:60",
+        "word": 3
+      },
+      "before": {
+        "ref": "37:60",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "बेशक यह ही बड़ी",
+            "text": "ही"
+          }
+        ]
+      },
+      "after": {
+        "ref": "37:60",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "बेशक यही बड़ी",
+            "text": "यही"
+          }
+        ]
+      },
+      "reason": "Natural Hindi fuses यह + ही into यही. Both Arabic words still own the full fused Hindi word; the Hindi reverse target is its explicit primary owner हाज़ा, word 2."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 32,
+      "identity": {
+        "ref": "37:106",
+        "word": 2
+      },
+      "before": {
+        "ref": "37:106",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "बेशक यह ही खुली",
+            "text": "यह"
+          }
+        ]
+      },
+      "after": {
+        "ref": "37:106",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "बेशक यही खुली",
+            "text": "यही"
+          }
+        ]
+      },
+      "reason": "Natural Hindi fuses यह + ही into यही. Both Arabic words still own the full fused Hindi word; the Hindi reverse target is its explicit primary owner हाज़ा, word 2."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 33,
+      "identity": {
+        "ref": "37:106",
+        "word": 3
+      },
+      "before": {
+        "ref": "37:106",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "बेशक यह ही खुली",
+            "text": "ही"
+          },
+          {
+            "anchor": "खुली आज़माइश थी",
+            "text": "थी"
+          }
+        ]
+      },
+      "after": {
+        "ref": "37:106",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "बेशक यही खुली",
+            "text": "यही"
+          },
+          {
+            "anchor": "आज़माइश थी",
+            "text": "थी"
+          }
+        ]
+      },
+      "reason": "Natural Hindi fuses यह + ही into यही. Both Arabic words still own the full fused Hindi word; the Hindi reverse target is its explicit primary owner हाज़ा, word 2."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 50,
+      "identity": {
+        "ref": "38:20",
+        "word": 5
+      },
+      "before": {
+        "ref": "38:20",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "हिकमत और बात",
+            "text": "और"
+          },
+          {
+            "anchor": "साफ़ फैसला करने की समझ",
+            "text": "साफ़ फैसला करने की समझ"
+          }
+        ]
+      },
+      "after": {
+        "ref": "38:20",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "समझ-बूझ और बात",
+            "text": "और"
+          },
+          {
+            "anchor": "साफ़ फैसला करने की समझ",
+            "text": "साफ़ फैसला करने की समझ"
+          }
+        ]
+      },
+      "reason": "Replace हिकमत with easy Hindi समझ-बूझ; retain every word and update only the literal anchor around the unchanged following conjunction."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "reverse-cases.json",
+      "index": 10,
+      "identity": {
+        "ref": "37:60",
+        "word": 2
+      },
+      "before": {
+        "ref": "37:60",
+        "text": "यह",
+        "word": 2,
+        "anchor": "बेशक यह ही बड़ी"
+      },
+      "after": {
+        "ref": "37:60",
+        "word": 2,
+        "anchor": "बेशक यही बड़ी",
+        "text": "यही"
+      },
+      "reason": "Natural Hindi fuses यह + ही into यही. Both Arabic words still own the full fused Hindi word; the Hindi reverse target is its explicit primary owner हाज़ा, word 2."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "reverse-cases.json",
+      "index": 11,
+      "identity": {
+        "ref": "37:60",
+        "word": 3
+      },
+      "before": {
+        "ref": "37:60",
+        "text": "ही",
+        "word": 3,
+        "anchor": "बेशक यह ही बड़ी"
+      },
+      "after": {
+        "ref": "37:60",
+        "word": 2,
+        "anchor": "बेशक यही बड़ी",
+        "text": "यही"
+      },
+      "reason": "Natural Hindi fuses यह + ही into यही. Both Arabic words still own the full fused Hindi word; the Hindi reverse target is its explicit primary owner हाज़ा, word 2."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 6,
+      "identity": {
+        "ref": "36:30",
+        "word": 11
+      },
+      "before": {
+        "ref": "36:30",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "मज़ाक न उड़ाते",
+            "text": "मज़ाक"
+          },
+          {
+            "anchor": "मज़ाक न उड़ाते",
+            "text": "उड़ाते"
+          }
+        ]
+      },
+      "after": {
+        "ref": "36:30",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "जिसका वे मज़ाक",
+            "text": "वे"
+          },
+          {
+            "anchor": "मज़ाक न उड़ाते",
+            "text": "मज़ाक"
+          },
+          {
+            "anchor": "मज़ाक न उड़ाते",
+            "text": "उड़ाते"
+          }
+        ]
+      },
+      "reason": "The plural verb yastahziun includes its subject. Share the existing Hindi वे with word 11 while retaining word 9 as the reverse owner; the negative/exclusion particles remain separate."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 26,
+      "identity": {
+        "ref": "37:21",
+        "word": 7
+      },
+      "before": {
+        "ref": "37:21",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "जिसे तुम झुठलाते थे",
+            "text": "झुठलाते"
+          }
+        ]
+      },
+      "after": {
+        "ref": "37:21",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "जिसे तुम झुठलाते थे",
+            "text": "तुम"
+          },
+          {
+            "anchor": "जिसे तुम झुठलाते थे",
+            "text": "झुठलाते"
+          }
+        ]
+      },
+      "reason": "The plural verb tukadhdhibun includes तुम. Share that existing subject with word 7 and keep the past थे owned only by kuntum, word 5."
+    },
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 131,
+      "identity": {
+        "ref": "38:55",
+        "word": 1
+      },
+      "before": {
+        "ref": "38:55",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "यह है नेक लोगों का हाल",
+            "text": "यह है नेक लोगों का हाल"
+          }
+        ]
+      },
+      "after": {
+        "ref": "38:55",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "यह है नेक लोगों का हाल",
+            "text": "यह है"
+          }
+        ]
+      },
+      "reason": "Hadhā lexically realizes यह है. नेक लोगों का हाल is a documented Hindi completion referring to the preceding description; it has no separate Arabic word and stays neutral."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 58,
+      "identity": {
+        "ref": "38:48",
+        "word": 4
+      },
+      "before": {
+        "ref": "38:48",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "अल-यसअ और ज़ुल-किफ़्ल",
+            "text": "और ज़ुल"
+          }
+        ]
+      },
+      "after": {
+        "ref": "38:48",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "अल-यसअ और ज़ुल-किफ़्ल",
+            "text": "और ज़ुल"
+          },
+          {
+            "anchor": "ज़ुल-किफ़्ल को याद",
+            "text": "को"
+          }
+        ]
+      },
+      "reason": "The accusative head dhā belongs to the object Dhul-Kifl. Share the common Hindi को with word 4 as well as the other named objects, without sharing neighboring names or conjunctions."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 60,
+      "identity": {
+        "ref": "38:55",
+        "word": 1
+      },
+      "before": {
+        "ref": "38:55",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "यह है नेक लोगों का हाल",
+            "text": "यह है नेक लोगों का हाल"
+          }
+        ]
+      },
+      "after": {
+        "ref": "38:55",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "यह है नेक लोगों का हाल",
+            "text": "यह है"
+          }
+        ]
+      },
+      "reason": "Hadhā selects only यह है; the supplied completion नेक लोगों का हाल remains documented neutral text with its own native tap/hold preservation tests."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 64,
+      "identity": {
+        "ref": "38:62",
+        "word": 8
+      },
+      "before": {
+        "ref": "38:62",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "को हम नहीं",
+            "text": "हम"
+          },
+          {
+            "anchor": "जिन्हें",
+            "text": "जिन्हें"
+          },
+          {
+            "anchor": "गिनते",
+            "text": "गिनते"
+          },
+          {
+            "anchor": "थे",
+            "text": "थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "38:62",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "को हम नहीं",
+            "text": "हम"
+          },
+          {
+            "anchor": "जिन्हें",
+            "text": "जिन्हें"
+          },
+          {
+            "anchor": "गिनते",
+            "text": "गिनते"
+          }
+        ]
+      },
+      "reason": "Nauddhum realizes हम, जिन्हें, and गिनते. The separate auxiliary kunna, word 7, supplies the past थे; remove that neighbor from word 8 while preserving the shared subject."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "literal-cases.json",
+      "index": 102,
+      "identity": {
+        "ref": "39:22",
+        "word": 4
+      },
+      "before": {
+        "ref": "39:22",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "तो क्या वह जिसका",
+            "text": "का"
+          },
+          {
+            "anchor": "सीना",
+            "text": "सीना"
+          }
+        ]
+      },
+      "after": {
+        "ref": "39:22",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "तो क्या वह जिसका",
+            "text": "जिसका"
+          },
+          {
+            "anchor": "सीना",
+            "text": "सीना"
+          }
+        ]
+      },
+      "reason": "The suffix hu in sadrahu returns to the person introduced by aman. Share जिस between word 1 and word 4, preserving word 1 as its reverse owner and word 4 ownership of का सीना."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "note-cases.json",
+      "index": 3,
+      "identity": {
+        "ref": "36:68",
+        "word": 3
+      },
+      "before": {
+        "ref": "36:68",
+        "word": 3,
+        "base": "हम उसे उलटकर कमज़ोर कर देते हैं",
+        "context": "हम उसे उलटकर कमज़ोर कर देते हैं",
+        "noteContains": "बुढ़ापे"
+      },
+      "after": {
+        "ref": "36:68",
+        "word": 3,
+        "base": "हम उसे उलट देते हैं",
+        "context": "हम उसे फिर कमज़ोर कर देते हैं",
+        "noteContains": "बुढ़ापे"
+      },
+      "reason": "Separate the lexical return/reversal in nunakkishu from the contextual weakening with age. The Hindi card explains this verse-specific context without presenting weakness as the complete lexical base."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "note-cases.json",
+      "index": 25,
+      "identity": {
+        "ref": "38:55",
+        "word": 1
+      },
+      "before": {
+        "ref": "38:55",
+        "word": 1,
+        "base": "यह",
+        "context": "यह है नेक लोगों का हाल",
+        "noteContains": "शाब्दिक अर्थ नहीं"
+      },
+      "after": {
+        "ref": "38:55",
+        "word": 1,
+        "base": "यह",
+        "context": "यह है",
+        "noteContains": "शाब्दिक अर्थ नहीं"
+      },
+      "reason": "Keep the base यह and context यह है for hadhā. Preserve the teaching warning that the neutral supplied completion is not this single Arabic word’s literal meaning."
+    },
+    {
+      "directory": "juz-23-deep-review-2026-12-08",
+      "file": "note-cases.json",
+      "index": 26,
+      "identity": {
+        "ref": "38:62",
+        "word": 8
+      },
+      "before": {
+        "ref": "38:62",
+        "word": 8,
+        "base": "हम उन्हें गिनते हैं",
+        "context": "हम जिन्हें गिनते थे",
+        "noteContains": "बीते समय"
+      },
+      "after": {
+        "ref": "38:62",
+        "word": 8,
+        "base": "हम उन्हें गिनते हैं",
+        "context": "हम जिन्हें गिनते",
+        "noteContains": "बीते समय"
+      },
+      "reason": "Keep the subject and object of nauddhum in its card, but reserve the past auxiliary थे for the separate preceding kunna; the teaching note continues to explain the past tense."
+    }
+  ]
+}

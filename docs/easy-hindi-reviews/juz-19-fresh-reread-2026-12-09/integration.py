@@ -22,9 +22,11 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '31aaaede180cda2b1ee81ca315a44479f3475b68'
-BASELINE_TREE = '696ded60a636a3c706854d36737226517adc71b8'
-PREVIOUS = 'docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09'
+BASELINE = '384725bbde52980b8785809624c01bf1b8d84fba'
+BASELINE_TREE = '31228efd5c06c08610c2ba0f6885bf13d9b3f000'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09'
+PREVIOUS_GATE = PREVIOUS + '/verify.py'
+ACCEPTED24 = 'docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09'
 PARA22 = 'docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 MAIN26 = 'docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09'
@@ -50,7 +52,7 @@ REQUIRED_ADDITIONS = {SELF, CONTRACT, DIRECTORY + '/verify.py', DIRECTORY + '/te
                       DIRECTORY + '/test_verification.py'}
 # The final reviewer fills this only after accepting the exact successor bytes.
 # The receipt includes this file with this single declaration normalized to zero.
-INTEGRATION_INPUTS_SHA256 = 'df6b7e9bb6b039be6b4e31c724343f7da9c3a30539009e5bb563694921957d96'
+INTEGRATION_INPUTS_SHA256 = 'd1305cb156a318db1da9b61a71656fb44a3a85b57682430f9da8810e90ec5986'
 
 
 def require(value, message):
@@ -261,7 +263,7 @@ def verify_metadata(helper, root=ROOT):
     before, after = read_json(original(MANIFEST)), read_json(safe_bytes(root, MANIFEST))
     require(safe_bytes(root, MANIFEST) == safe_bytes(root, RUNTIME_MANIFEST), 'Runtime and exported manifests differ')
     require(set(after) == set(before) | {archive} and after[archive] == before['latestAudit']
-            and after['version'] == '1.3.79', 'Current edition or archived Para 22 audit differs')
+            and after['version'] == '1.3.80', 'Current edition or archived Para 22 audit differs')
     tags = after['reviewStatus'].split('; ')
     prior_tags = before['reviewStatus'].split('; ')
     new_tags = [tag for tag in tags if tag not in prior_tags]
@@ -285,13 +287,13 @@ def expected_workflow():
     anchor = f"      - '{PREVIOUS}/**'\n"
     require(text.count(anchor) == 2, 'Accepted workflow path filters differ')
     text = text.replace(anchor, anchor + f"      - '{DIRECTORY}/**'\n")
-    preparation = f'''      - name: Prepare accepted Para 24 main publication
+    preparation = f'''      - name: Prepare accepted Para 23 main publication
         run: |
           set -euo pipefail
           accepted={BASELINE}
           git fetch --no-tags --depth=1 origin "$accepted"
           test "$(git rev-parse "$accepted^{{tree}}")" = {BASELINE_TREE}
-          snapshot="$RUNNER_TEMP/accepted-para24-main22-publication"
+          snapshot="$RUNNER_TEMP/accepted-para23-publication"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
 '''
@@ -300,18 +302,24 @@ def expected_workflow():
         anchor = '      - name: ' + name + '\n'
         require(text.count(anchor) == 1, 'Accepted offline job differs: ' + name)
         text = text.replace(anchor, preparation + anchor, 1)
-    plain = f'          python3 {PREVIOUS}/verify_integration.py\n'
+    plain = f'          python3 {PREVIOUS_GATE}\n'
     require(text.count(plain) == 3, 'Accepted live publication gate routing differs')
     text = text.replace(plain, f'          python3 {DIRECTORY}/integration.py\n')
     after_build = ('          python3 tools/build_easy_hindi.py\n'
-                   f'          python3 {DIRECTORY}/integration.py\n')
+                   f'          python3 {DIRECTORY}/integration.py\n'
+                   f'          python3 {PREVIOUS}/test_review.py\n')
     require(text.count(after_build) == 1, 'Accepted build and current gate route differs')
-    replay = f'python3 {DIRECTORY}/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para24-main22-publication"'
-    text = text.replace(after_build, after_build
+    replay = f'python3 {DIRECTORY}/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para23-publication"'
+    # The inherited Para23 mutation suite authenticates its complete publication,
+    # including its old native-file hash and workflow. Replay it unchanged in384;
+    # its semantic mapping suite also runs against the live union below.
+    current_build = ('          python3 tools/build_easy_hindi.py\n'
+                     f'          python3 {DIRECTORY}/integration.py\n')
+    text = text.replace(after_build, current_build
                         + f'          python3 {DIRECTORY}/test_integration.py\n'
                         + f'          python3 {DIRECTORY}/test_verification.py\n'
                         + f'          {replay}\n', 1)
-    prior_replays = f'python3 {PREVIOUS}/verify_integration.py '
+    prior_replays = f'python3 {PREVIOUS_GATE} '
     require(text.count(prior_replays) == 2, 'Accepted historical publication routes differ')
     text = text.replace(prior_replays, replay + ' ')
     adapter = retained_module('para19_workflow_inventory', MAIN26 + '/verify_integration.py')
@@ -325,11 +333,22 @@ def verify_test_inventory(helper, root=ROOT):
     old_native, _ = helper.native_methods(original(NATIVE))
     new_native, _ = helper.native_methods(safe_bytes(root, NATIVE))
     require(set(old_native) <= set(new_native), 'An accepted native reader test was removed')
+    # The sole accepted test-body successor is the exactly sealed Para17–20
+    # historical overlay. All other incoming bodies, including Para23's four
+    # new procedures, retain their accepted text.
+    permitted = {'juzSeventeenToTwentyIndependentMeaningsAndHindiHolds'}
+    require(all(new_native[name] == body for name, body in old_native.items() if name not in permitted),
+            'An unrelated accepted native test body changed')
     old_python = helper.python_test_cases(original(PYTHON_TESTS))
     new_python = helper.python_test_cases(safe_bytes(root, PYTHON_TESTS))
     require(old_python <= new_python, 'An accepted validation test was removed')
     return {'preservedNativeTestMethods': len(old_native), 'currentNativeTestMethods': len(new_native),
             'preservedValidationTestCases': len(old_python), 'currentValidationTestCases': len(new_python)}
+
+
+def verify_workflow(raw):
+    require(raw == expected_workflow(),
+            'Workflow differs beyond the exact accepted-publication replay route')
 
 
 def historical_reverse_count(inherited, contract):
@@ -392,7 +411,10 @@ def verify_retained_para20(previous, current, root=ROOT):
 def verify_retained_semantics(root=ROOT, current=None):
     previous = retained_module('para19_retained_para22', PARA22 + '/verify.py', root)
     receipt = previous.reviewed_inputs(root)
-    previous.verify_changes(receipt, root)
+    # Accepted Para23 changed the later rows of shared036. As in its published
+    # dispatcher, use the original scoped Para22 controls here; verify_files
+    # authenticates every entire out-of-19 pack against the accepted384 union.
+    # The old whole-file publication assertions still replay unchanged below.
     layers, counts = previous.compile_scope(root)
     semantics = previous.verify_semantics(layers, receipt, root)
     readings = previous.verify_readings(receipt, root)
@@ -403,13 +425,14 @@ def verify_retained_semantics(root=ROOT, current=None):
     # The concurrent accepted Para 24 publication supplies four exact card/note
     # successors and a scoped Para 25 adapter for shared surah 41. Reuse those
     # published controls, preserving their complete original replay below.
-    accepted24 = retained_module('para19_retained_main24', PREVIOUS + '/verify_integration.py', root)
+    accepted24 = retained_module('para19_retained_main24', ACCEPTED24 + '/verify_integration.py', root)
     incoming = accepted24.P.accepted_gate(root)
     para20 = verify_retained_para20(previous, current, root)
     para21 = previous.verify_retained_para21(root)
     note = retained_module('para19_retained_para24_note', accepted24.NOTE + '/verify_integration.py', root)
-    para24_source = note.verify_sources(root)
-    para24 = {**para24_source, **accepted24.P.verify_para24(note, root)}
+    # Shared039 also contains accepted Para23 successors. Keep the original
+    # Para24 compiler and every scoped oracle, as the accepted23 dispatcher does.
+    para24 = accepted24.P.verify_para24(note, root)
     para25 = accepted24.P.verify_para25_and27(incoming, root)
     para26_gate = retained_module('para19_retained_para26_semantics', previous.PARA26 + '/verify_semantics.py', root)
     para26 = para26_gate.verify(para26_gate.load_data(Path(root)), para26_gate.load_cases(Path(root) / previous.PARA26))
@@ -425,27 +448,50 @@ def verify_retained_semantics(root=ROOT, current=None):
     return {'para22': {**counts, **semantics, **readings, **native}, 'otherParas': other_paras}
 
 
+def verify_retained_para23(root=ROOT):
+    """Run the accepted Para23 semantic controls on the exact live successor.
+
+    Only global edition, workflow and native-file receipts have a new reviewed
+    successor. The complete original gate and its mutation suite also replay
+    unchanged on authenticated384, retaining those publication assertions.
+    """
+    gate = retained_module('para19_retained_para23', PREVIOUS_GATE, root)
+    receipt = gate.reviewed_inputs(root)
+    changed, paragraphs = gate.verify_changes(receipt, root)
+    layers = gate.compile_scope(root)
+    measurements = gate.measured_changes(layers, changed, paragraphs)
+    metadata = read_json(safe_bytes(root, MANIFEST))['paraTwentyThreeFreshReview']
+    require(gate.row_hash(metadata) == receipt['metadataSha256']
+            and all(metadata[key] == value for key, value in {**gate.SCOPE, **measurements}.items()),
+            'Accepted Para23 metadata or measured live scope differs')
+    readings = gate.verify_reading_coverage(receipt, layers, changed, root)
+    subprocess.run([sys.executable, '-B', str(Path(root) / PREVIOUS / 'test_mapping.py')],
+                   cwd=root, check=True)
+    return {'status': 'PASS', **gate.SCOPE, **measurements, **readings,
+            'acceptedPublicationCommit': BASELINE, 'wholePublicationReplayRequired': True}
+
+
 def verify(root=ROOT, run_semantics=True):
     root = Path(root).resolve()
     receipt = load_contract(root)
     helper, preserved = verify_files(receipt, root)
     changed = verify_scope(root)
     verify_metadata(helper, root)
-    require(safe_bytes(root, WORKFLOW) == expected_workflow(),
-            'Workflow differs beyond the exact accepted-publication replay route')
+    verify_workflow(safe_bytes(root, WORKFLOW))
     inventory = verify_test_inventory(helper, root)
     result = {'status': 'PASS', 'baselineCommit': BASELINE, 'baselineTree': BASELINE_TREE,
               'preservedAcceptedFiles': preserved, 'changedPara19Refs': changed, **inventory}
     if run_semantics:
         semantic = module('para19_current_semantics', root / DIRECTORY / 'verify.py')
         result['para19'] = semantic.verify(root)
+        result['para23'] = verify_retained_para23(root)
         result['retainedLiveSemantics'] = verify_retained_semantics(root, semantic)
     return result
 
 
 def check_snapshot_identity(commit, tree):
     require((commit, tree) == (BASELINE, BASELINE_TREE),
-            'Historical replay requires its exact accepted 31aaaede Para 24 main publication')
+            'Historical replay requires its exact accepted 384725bb Para 23 main publication')
 
 
 def authenticate_snapshot(snapshot, root=ROOT):
@@ -466,7 +512,7 @@ def authenticate_snapshot(snapshot, root=ROOT):
     helper.verify_extra_paths(snapshot, set(entries))
 
 
-SNAPSHOT_ARGUMENTS = ('accepted-main-snapshot', 'para24-snapshot', 'para26-publication-snapshot',
+SNAPSHOT_ARGUMENTS = ('accepted-publication-snapshot', 'accepted-main-snapshot', 'para24-snapshot', 'para26-publication-snapshot',
                       'previous-para24-snapshot', 'main-snapshot', 'followup-snapshot',
                       'accepted-snapshot', 'para26-snapshot')
 
@@ -475,23 +521,23 @@ def replay_commands(publication_checks=False, replay_parent=None, **snapshots):
     require(set(snapshots) <= set(SNAPSHOT_ARGUMENTS), 'Unrecognized historical snapshot argument')
     selected = {name for name, value in snapshots.items() if value is not None}
     require(not (publication_checks and replay_parent), 'Choose one accepted historical replay mode')
-    command = [PREVIOUS + '/verify_integration.py']
+    command = [PREVIOUS_GATE]
     if publication_checks:
         require(selected == set(SNAPSHOT_ARGUMENTS) - {'para26-snapshot'},
-                'Publication checks require exactly seven accepted parent snapshots')
+                'Publication checks require the accepted31 publication and exactly seven parent snapshots')
         command.append('--publication-checks')
     elif replay_parent is not None:
         require(replay_parent in ('main', 'para26'), 'Unrecognized accepted parent replay')
-        require(selected == {'accepted-main-snapshot', 'para26-publication-snapshot',
+        require(selected == {'accepted-publication-snapshot', 'accepted-main-snapshot', 'para26-publication-snapshot',
                              'main-snapshot', 'para26-snapshot'},
-                'Historical matrix replay requires both publications and both original parents')
+                'Historical matrix replay requires accepted31, both publications and both original parents')
         command.extend(['--replay-parent', replay_parent])
     else:
         require(not selected, 'Historical snapshot arguments require an explicit replay mode')
     for name in SNAPSHOT_ARGUMENTS:
         if name in selected:
             command.extend(['--' + name, str(Path(snapshots[name]).resolve())])
-    return [command]
+    return [command] if selected else [command, [PREVIOUS + '/test_review.py']]
 
 
 def replay_accepted(snapshot, publication_checks=False, replay_parent=None, **snapshots):
@@ -521,7 +567,7 @@ def replay_accepted(snapshot, publication_checks=False, replay_parent=None, **sn
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--replay-accepted', type=Path,
-                        help='Run the unchanged Para 24/22 publication gate and its exact historical routes')
+                        help='Run the unchanged Para23 gate and controls, or its exact older historical routes')
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument('--publication-checks', action='store_true')
     selection.add_argument('--replay-parent', choices=('main', 'para26'))

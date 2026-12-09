@@ -9,8 +9,19 @@ The reading started from accepted main `c3d3baeebbf023ca6e46cbbface4cfdd1fd6f07e
 While the review was in progress, Para 24 PR #185 reached main. Its accepted
 publication `31aaaede180cda2b1ee81ca315a44479f3475b68` was merged into the review
 branch, including its source, generated data, metadata, native assertions, and
-workflow. The integration gate authenticates that complete newer publication
-around the explicit Para 19 successors. The edition is **1.3.79**.
+workflow. While PR #187 was in CI, Para 23 PR #186 also reached main at
+`384725bbde52980b8785809624c01bf1b8d84fba`. That accepted publication was then
+merged into this review. Its surah 36–39 data, review evidence, metadata, and
+four new native methods are preserved. The integration gate authenticates the
+complete **3,031-file** accepted publication around the explicit Para 19
+successors. The final edition is **1.3.80**.
+
+All Para 19 source/runtime/export rows and independent semantic fixtures remain
+byte-for-byte identical to the initially published PR head
+`8991035799515d3b45140cf1a32d3430120270cd`. The concurrent merge changes the
+shared publication metadata and combines the two sets of reader tests. The
+merged inventory has **257 native methods in 59 bounded batches**. Fresh local
+native evidence and the PR's new complete CI run verify that combined version.
 
 ## What changed
 
@@ -157,6 +168,15 @@ not treated as proof that a different established interpretation was wrong.
 These are AI readings and software checks. A human scholar review and a
 physical-device test are not claimed.
 
+`final-peer-review.json` records the final 79-row content approval at the first
+publication boundary, before the concurrent Para 23 merge. Its recorded hashes
+identify that exact earlier publication. The later combined publication is
+reviewed separately in
+[para23-integration-independent-review.json](para23-integration-independent-review.json),
+with exact helper/metadata preservation proofs in
+[para23-harness-union.json](para23-harness-union.json) and
+[para23-metadata-validation-union.json](para23-metadata-validation-union.json).
+
 ## Executable evidence
 
 `verify.py` rebuilds the entire Para 19 scope from its authored rows and checks
@@ -195,9 +215,12 @@ needed replacement.
 
 `integration.py` authenticates every accepted-main file, permits only sealed
 Para 19 successors and new review evidence, and retains the other paras' live
-semantic checks. Unchanged historical publication gates run on authenticated
-accepted snapshots; the current 1,527-case fixture view composes the exact
-reviewed successors. The full native CI job remains required before merge.
+semantic checks, including the accepted Para 23 source, compilation, reading,
+and mapping controls. Its unchanged complete publication gate and controls
+run on the authenticated Para 23 snapshot; all older historical routes remain
+intact through the accepted Para 24/22 publication. The current 1,527-case
+fixture view composes the exact reviewed successors. The full native CI job
+remains required before merge.
 
 Local commands and observed results are recorded in [verification.md](verification.md).
 The PR's workflow results establish the final publication check after merge

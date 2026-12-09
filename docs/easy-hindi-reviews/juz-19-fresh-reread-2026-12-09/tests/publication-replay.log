@@ -1,3 +1,249 @@
+
+COMMAND 1: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "-B", "/workspace/scratch/a57fd7731823/para19-accepted384-replay/docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/verify.py"]
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.443s
+
+OK
+{
+  "status": "PASS",
+  "edition": "1.3.79",
+  "baselineCommit": "31aaaede180cda2b1ee81ca315a44479f3475b68",
+  "baselineTree": "696ded60a636a3c706854d36737226517adc71b8",
+  "readingBaselineCommit": "c3d3baeebbf023ca6e46cbbface4cfdd1fd6f07e",
+  "readingBaselineTree": "d921d26b4db2054fe70476e4f8f290fd31e11c5b",
+  "firstRef": "36:28",
+  "lastRef": "39:31",
+  "ayahs": 357,
+  "arabicBodyWords": 2628,
+  "openingWords": 12,
+  "changedSourceAyahs": 94,
+  "changedMainParagraphs": 27,
+  "effectiveClauses": 527,
+  "changedSourceRows": 94,
+  "changedFullHindiParagraphs": 27,
+  "changedEffectiveWordCards": 124,
+  "contextualNeutralSpans": 6,
+  "preservedAcceptedFiles": 2978,
+  "preservedAcceptedNativeMethods": 248,
+  "freshNativeMethods": 4,
+  "preservedAcceptedPythonTests": 111,
+  "nativeExecutedTests": 12,
+  "nativeFailures": 0,
+  "nativeWidthsPx": [
+    360,
+    510
+  ],
+  "readingCoverageAyahs": 357,
+  "retainedLiveSemantics": {
+    "para20": {
+      "status": "PASS",
+      "acceptedPara20Commit": "7200dccee529bcfaae322b8278fa1da0a2737def",
+      "acceptedPara20Tree": "b363fe71b304550cf905cbca053dc980295d014c",
+      "preservedAcceptedPara20Rows": {
+        "source": 171,
+        "runtime": 171,
+        "expanded": 171
+      },
+      "ayahs": 171,
+      "bodyWords": 2554,
+      "openingWords": 8,
+      "authoredClauses": 275,
+      "clauses": 416,
+      "hindiFragments": 3147,
+      "localHindiLexicalTargets": 5353,
+      "neutralHindiLexicalTargets": 21,
+      "neutralHindiFragments": 11,
+      "newSemanticCases": 322,
+      "changedWordCards": 92,
+      "changedStandaloneBaseMeanings": 33,
+      "retainedPara17To20FixtureCases": 1527,
+      "retainedPara20FixtureCases": 572,
+      "retainedPara17To20ExplicitReverseCases": 746,
+      "explainedHistoricalFixtureTransitions": 29,
+      "neutralSemanticCases": 11,
+      "individuallyDocumentedAyahReadings": 171,
+      "finalCrossReviewedAyahs": 63
+    },
+    "para21": {
+      "ayahs": 178,
+      "bodyWords": 2582,
+      "openingWords": 16,
+      "runtimeClauses": 390,
+      "authoredClauses": 224,
+      "localHindiBodyTargets": 5410,
+      "openingHindiTargets": 48,
+      "continuedHindiTargets": 4,
+      "neutralHindiTargets": 3,
+      "sharedHindiSpans": 168,
+      "groupedArabicLinks": [
+        [
+          "30:38",
+          2,
+          3
+        ],
+        [
+          "30:38",
+          6,
+          7
+        ]
+      ],
+      "independentCases": {
+        "literal": 269,
+        "reverse": 269,
+        "meaning": 176,
+        "continuation": 2,
+        "neutral": 3
+      },
+      "recordedPrimaryReadAyahs": 178,
+      "recordedIndependentReadAyahs": 178,
+      "nativeLocalHindiTargets": 5458,
+      "changedSourceAyahs": 150,
+      "changedMainParagraphs": 43,
+      "exactAcceptedRows": {
+        "source": 178,
+        "runtime": 178,
+        "expanded": 178
+      }
+    },
+    "para22": {
+      "ayahs": 169,
+      "arabicBodyWords": 2638,
+      "openingWords": 12,
+      "authoredClauses": 203,
+      "runtimeClauses": 383,
+      "hindiFragments": 3077,
+      "localHindiLexicalTargets": 5462,
+      "continuedHindiLexicalTargets": 2,
+      "neutralHindiLexicalTargets": 17,
+      "continuedFragments": 2,
+      "neutralFragments": 5,
+      "openingHindiLexicalTargets": 36,
+      "inheritedSemanticCases": 273,
+      "freshSemanticCases": 564,
+      "earlierRetainedSemanticCases": 0,
+      "exactInheritedFixtureTransitions": 4,
+      "changedEffectiveWordCards": 200,
+      "changedStandaloneBaseMeanings": 121,
+      "semanticCoverage": {
+        "ayahs": 169,
+        "bodyWords": 2638,
+        "openingWords": 12,
+        "localHindiBodyTargets": 5462,
+        "continuedHindiTargets": 2,
+        "neutralHindiTargets": 17,
+        "literalCases": 258,
+        "reverseCases": 299,
+        "noteCases": 242,
+        "clauseCases": 22,
+        "continuationCases": 2,
+        "ellipsisCases": 5,
+        "quotationCases": 9
+      },
+      "authenticatedReadingReceipts": 6
+    },
+    "para24": {
+      "ayahs": 175,
+      "arabicBodyWords": 2520,
+      "hindiBodyTargets": 5311,
+      "sharedHindiSpans": 174,
+      "neutralPunctuationSpans": 0,
+      "groupedArabicLinks": 0,
+      "unlinkedHindiLexicalSpans": 0,
+      "retainedDeepCases": 473,
+      "retainedCombinedLiteralCases": 284,
+      "retainedFreshCases": 622,
+      "existingFixtureTransitions": 18,
+      "publishedFollowupCardCases": 3
+    },
+    "para25And27": {
+      "ayahs": 246,
+      "bodyWords": 2668,
+      "openingWords": 16,
+      "authoredClauses": 373,
+      "clauses": 464,
+      "hindiFragments": 3088,
+      "continuedFragments": 4,
+      "localHindiLexicalTargets": 5685,
+      "continuedHindiLexicalTargets": 5,
+      "neutralHindiLexicalTargets": 0,
+      "authenticatedReadingReceipts": 5,
+      "finalCrossReviewedAyahs": 22,
+      "retainedPara25Cases": 659,
+      "retainedPara25DeepCases": 494,
+      "newSemanticCases": 146,
+      "changedWordCards": 27,
+      "changedStandaloneBaseMeanings": 9,
+      "retainedPara27Cases": 276,
+      "retainedPara27Transitions": 16,
+      "unchangedScopedSourceRows": 246,
+      "acceptedPara25FixtureTransitions": 3
+    },
+    "para26": {
+      "status": "PASS",
+      "scope": "46:1–51:30",
+      "ayahs": 195,
+      "arabicWords": 2612,
+      "caseCounts": {
+        "literal": 173,
+        "reverse": 159,
+        "note": 176,
+        "neutral": 13,
+        "text": 17,
+        "clause": 1
+      },
+      "independentCases": 539,
+      "exactContinuations": 3
+    },
+    "para29": {
+      "ayahs": 431,
+      "arabicBodyWords": 2661,
+      "openingWords": 44,
+      "wordCards": 2661,
+      "localHindiTargets": 5878,
+      "sharedHindiParts": 179,
+      "groupedArabicLinks": 0,
+      "independentCases": {
+        "literal": 70,
+        "reverse": 138,
+        "note": 65,
+        "native-clause": 6,
+        "full-text": 21
+      }
+    }
+  },
+  "semanticReadingPerformedByThisScript": false,
+  "physicalDeviceTestPerformed": false
+}
+
+COMMAND 2: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "-B", "/workspace/scratch/a57fd7731823/para19-accepted384-replay/docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/test_review.py"]
+test_a_revised_row_must_match_its_independently_reviewed_successor (__main__.ReviewControls.test_a_revised_row_must_match_its_independently_reviewed_successor) ... ok
+test_an_existing_native_test_cannot_be_removed_even_with_a_new_file_hash (__main__.ReviewControls.test_an_existing_native_test_cannot_be_removed_even_with_a_new_file_hash) ... ok
+test_an_unlisted_in_scope_change_is_not_authorized_by_the_juz_range (__main__.ReviewControls.test_an_unlisted_in_scope_change_is_not_authorized_by_the_juz_range) ... ok
+test_another_commit_cannot_be_used_as_the_accepted_publication (__main__.ReviewControls.test_another_commit_cannot_be_used_as_the_accepted_publication) ... ok
+test_both_shared_surah_boundaries_reject_unreviewed_source_edits (__main__.ReviewControls.test_both_shared_surah_boundaries_reject_unreviewed_source_edits) ... ok
+test_concurrent_para24_successors_remain_exact_in_both_generated_layers (__main__.ReviewControls.test_concurrent_para24_successors_remain_exact_in_both_generated_layers) ... ok
+test_duplicate_json_keys_cannot_hide_an_owner_or_receipt_value (__main__.ReviewControls.test_duplicate_json_keys_cannot_hide_an_owner_or_receipt_value) ... ok
+test_existing_python_case_bodies_cannot_be_replaced_by_a_rehashed_adapter (__main__.ReviewControls.test_existing_python_case_bodies_cannot_be_replaced_by_a_rehashed_adapter) ... ok
+test_historical_routing_preserves_every_existing_parent_argument (__main__.ReviewControls.test_historical_routing_preserves_every_existing_parent_argument) ... ok
+test_rehashed_candidate_receipt_cannot_change_the_manual_seal (__main__.ReviewControls.test_rehashed_candidate_receipt_cannot_change_the_manual_seal) ... ok
+test_reordered_or_missing_source_rows_are_rejected (__main__.ReviewControls.test_reordered_or_missing_source_rows_are_rejected) ... ok
+test_reviewed_successors_keep_complete357_ayah_identity (__main__.ReviewControls.test_reviewed_successors_keep_complete357_ayah_identity) ... ok
+test_same_length_arabic_substitution_is_rejected (__main__.ReviewControls.test_same_length_arabic_substitution_is_rejected) ... ok
+test_stale_predecessor_runtime_cannot_masquerade_as_a_rebuild (__main__.ReviewControls.test_stale_predecessor_runtime_cannot_masquerade_as_a_rebuild) ... ok
+test_untracked_python_module_cannot_shadow_an_exact_historical_gate (__main__.ReviewControls.test_untracked_python_module_cannot_shadow_an_exact_historical_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.026s
+
+OK
+
+COMMAND 3: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "-B", "/workspace/scratch/a57fd7731823/para19-accepted384-replay/docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/verify.py", "--publication-checks", "--accepted-publication-snapshot", "/workspace/scratch/a57fd7731823/para19-accepted31-replay", "--accepted-main-snapshot", "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication", "--para24-snapshot", "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main26", "--para26-publication-snapshot", "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para26-main-publication", "--previous-para24-snapshot", "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main21", "--main-snapshot", "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main-before-para26", "--followup-snapshot", "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-note-followup", "--accepted-snapshot", "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para24-main20-publication"]
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.562s
+
+OK
 Exact publication /workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication: tools/build_easy_hindi.py
 PASS: 6,229 authored ayahs + 7 existing Fatiha ayahs; complete offline Hindi layer
 Exact publication /workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication: docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py
@@ -218,7 +464,7 @@ test_stale_generated_pack_is_rejected (__main__.ReviewControls.test_stale_genera
 test_stale_native_traversal_total_is_rejected (__main__.ReviewControls.test_stale_native_traversal_total_is_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 1.904s
+Ran 15 tests in 2.116s
 
 OK
 Exact publication /workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication: docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py --para26-publication-snapshot /workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para26-main-publication
@@ -462,7 +708,7 @@ test_wrong_parent_tree_is_rejected (__main__.IntegrationControls.test_wrong_pare
 test_wrong_parent_working_directory_is_rejected (__main__.IntegrationControls.test_wrong_parent_working_directory_is_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 61 tests in 4.168s
+Ran 61 tests in 3.878s
 
 OK
 Accepted ff57365d: tools/build_content.py
@@ -1111,7 +1357,7 @@ test_wrong_parent_tree_is_rejected (__main__.IntegrationControls.test_wrong_pare
 test_wrong_parent_working_directory_is_rejected (__main__.IntegrationControls.test_wrong_parent_working_directory_is_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 61 tests in 4.227s
+Ran 61 tests in 4.172s
 
 OK
 Exact publication /workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main21: tools/build_easy_hindi.py
@@ -1167,7 +1413,7 @@ Exact publication /workspace/scratch/a57fd7731823/para19-publication-replay/acce
 Exact publication /workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main-before-para26: docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09/test_review.py
 ................
 ----------------------------------------------------------------------
-Ran 16 tests in 10.300s
+Ran 16 tests in 9.403s
 
 OK
 Exact publication /workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main-before-para26: tools/build_content.py
@@ -1487,7 +1733,7 @@ test_shared_membership_does_not_excuse_the_wrong_reverse_primary (__main__.Publi
 test_the_canonical_arabic_cannot_change_with_hindi (__main__.PublishedParaTwentyFourSemanticControls.test_the_canonical_arabic_cannot_change_with_hindi) ... ok
 
 ----------------------------------------------------------------------
-Ran 57 tests in 14.470s
+Ran 57 tests in 14.389s
 
 OK
 {
@@ -2061,4 +2307,33 @@ Exact publication /workspace/scratch/a57fd7731823/para19-publication-replay/publ
   "publishedPara24BoundedPublicationReplayPreserved": true,
   "nestedHistoricalChainExecutedHere": false,
   "completeNestedHistoricalChainOwner": "Historical offline (main)"
+}
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.477s
+
+OK
+{
+  "status": "PASS",
+  "acceptedPublication": "31aaaede180cda2b1ee81ca315a44479f3475b68",
+  "acceptedTree": "696ded60a636a3c706854d36737226517adc71b8",
+  "unchangedAcceptedGate": "docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/verify_integration.py",
+  "forwardedArguments": [
+    "--publication-checks",
+    "--accepted-main-snapshot",
+    "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication",
+    "--para24-snapshot",
+    "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main26",
+    "--para26-publication-snapshot",
+    "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para26-main-publication",
+    "--previous-para24-snapshot",
+    "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main21",
+    "--main-snapshot",
+    "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main-before-para26",
+    "--followup-snapshot",
+    "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-note-followup",
+    "--accepted-snapshot",
+    "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para24-main20-publication"
+  ],
+  "liveAndHistoricalInputsAuthenticatedBeforeAndAfter": true
 }

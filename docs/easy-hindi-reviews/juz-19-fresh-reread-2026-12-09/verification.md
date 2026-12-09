@@ -6,7 +6,11 @@ The final reviewed scope is **25:21–77, 26:1–227, and 27:1–55**: 339 ayahs
 2,611 Arabic body words, and eight opening words. The content readings began
 at `c3d3baeebbf023ca6e46cbbface4cfdd1fd6f07e`. The review branch subsequently
 merged accepted main `31aaaede180cda2b1ee81ca315a44479f3475b68`, including the
-concurrent Para 24 publication, before final validation.
+concurrent Para 24 publication. While the first PR head was in CI, Para 23
+PR #186 reached main at `384725bbde52980b8785809624c01bf1b8d84fba` (tree
+`31228efd5c06c08610c2ba0f6885bf13d9b3f000`). The final publication integrates
+that commit as well, preserving its surah 36–39 data and review evidence.
+The combined edition is **1.3.80**.
 
 There are **79 changed source rows, 79 runtime rows, 79 expanded export rows,
 14 full Hindi paragraphs, and 110 effective word cards**. All 2,611 effective
@@ -18,7 +22,7 @@ The 35 older PR #180 corrections have individual reconciliation decisions;
 
 `reviewed-inputs.json` binds the accepted semantic data and independent
 fixtures. Its SHA-256 is
-`f2eda2c4e1d29be945434eb8f0ab53ad9dd423649edefd317efb8196855ccea2`.
+`6f724c1878d633043337755a000bc5d4bfada36383a9e667972cfdc1a45e8a21`.
 `integration-inputs.json` separately binds the accepted-main successors and
 the complete new evidence directory. The two controls do not accept an
 unsealed receipt or generate approval during ordinary verification.
@@ -26,7 +30,10 @@ unsealed receipt or generate approval during ordinary verification.
 ## Local content and control checks
 
 All commands below run from the repository root. These results concern the
-final 79-row revision, rather than the earlier 67-row checkpoint.
+final 79-row revision after integrating Para 23. All 339 source/runtime/export
+row hashes and all independent Para 19 fixtures remained unchanged during that
+merge; the only changed semantic-seal input was the builder's publication
+metadata. Earlier checkpoints are retained separately.
 
 | Command | Observed result | Evidence |
 | --- | --- | --- |
@@ -36,7 +43,7 @@ final 79-row revision, rather than the earlier 67-row checkpoint.
 | `python3 tools/check.py` | 163 core checks passed; all 6,236 coordinates, 77,881 word ranges, and 31,180 archived translation texts/notes checked | [core.log](tests/core.log) |
 | `python3 docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/verify.py` | PASS: complete scope, exact compilation, meanings, targets, readings, reconciliation, and retained historical cases | [semantic.log](tests/semantic.log) |
 | `python3 docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/test_verification.py` | 43 semantic controls passed | [semantic-controls.log](tests/semantic-controls.log) |
-| `python3 docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/test_integration.py` | 16 integration controls passed | [integration-controls.log](tests/integration-controls.log) |
+| `python3 docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/test_integration.py` | 20 integration controls passed | [integration-controls.log](tests/integration-controls.log) |
 
 The semantic controls deliberately inject concrete failures: a missing shared
 pronoun, wrong primary reverse owner, identical Hindi words at the wrong
@@ -92,8 +99,12 @@ separately and recorded in the final execution table below.
 All **seven methods passed in three fresh JVMs**, without failure, error,
 skip, or retry. All three invocations captured the same input set, unchanged
 before and after execution, with input-set SHA-256
-`d8bdf2002358878b850844e34625146c96a57fb3aa403b9a78b71f133420b5ac`.
+`5f9c142f07964db59a2563417ad5cd8e4c8e26015200190fdead7d15d2b9e89f`.
 The aggregate is [tests/results.json](tests/results.json).
+These executions use the final combined Para 19/23 harness, whose SHA-256 is
+`6e3554f486a8e0721f29ad05fa32ffdca1c9dc34b726c70d3a946d733ba1bfe4`.
+All 418 captured inputs match across the three runs and match the current
+files, including the accepted Para 23 assets and successor overlay.
 
 At each width, the complete traversal checks all 2,619 Arabic body/opening
 words from a different selected word and all 5,680 local Hindi targets with
@@ -117,23 +128,36 @@ and 26:79. Those data were harmonized to the approved meanings, and strict
 all-card parity plus the later successful native executions cover the repair.
 No failing assertion was removed to obtain a pass.
 
+`tests/pre-para23-integration/` preserves the initially published 79-row
+revision's seven-method evidence and its other local results. That phase used
+the earlier 253-method harness. The current seven-method evidence above was
+rerun after the concurrent Para 23 merge and binds the combined 257-method
+harness. The source rows, cards, and semantic targets themselves did not change
+during that merge.
+
 ## Preserving other published work
 
-The accepted-main integration gate authenticates all 2,997 baseline files.
+The accepted-main integration gate authenticates all 3,031 baseline files.
 Only the 15 named Para 19 data, metadata, validation, reader-test, and workflow
 successors are permitted, plus the sealed new review directory. Source rows
 outside Para 19 remain exact accepted inputs. Canonical Arabic, production
 Android Java, and executable Hindi-builder logic are unchanged.
 
-All 248 accepted native test methods remain, with five added methods, for
-**253 methods** in the complete CI inventory. The native CI job itself is
-unchanged. The inherited current-content checks for the other paras remain
-active, including the exact Para 20 data and its 5,353 body Hindi targets.
+All 252 native test methods accepted with Para 23 remain, with five added
+Para 19 methods, for **257 methods in 59 batches** in the complete CI inventory.
+This also preserves all 248 methods from the earlier Para 24 publication.
+The native CI job itself is unchanged. The inherited current-content checks
+for the other paras remain active, including the exact Para 20 data and its
+5,353 body Hindi targets, and Para 23's original source, compilation, reading,
+and semantic mapping controls.
 
-The local historical publication preflight authenticated accepted main and
-all seven fixed publication snapshots before and after replay. All ten
-top-level commands and their bounded delegated checks passed. The exact
-arguments, snapshot identities, and outcomes are preserved in
+The initial historical publication preflight authenticated the accepted Para
+24/22 publication and seven fixed parent snapshots before and after replay.
+All ten top-level commands and their bounded delegated checks passed; that
+evidence remains under `tests/pre-para23-integration/`. The final preflight
+adds the authenticated Para 23 publication and runs its original full gate
+and mutation controls before forwarding the accepted Para 24/22 and older
+routes. The final exact arguments, snapshot identities, and outcomes are in
 [publication-replay-command.json](tests/publication-replay-command.json),
 [publication-replay-receipt.json](tests/publication-replay-receipt.json),
 [publication-replay-result.json](tests/publication-replay-result.json), and
@@ -141,18 +165,19 @@ arguments, snapshot identities, and outcomes are preserved in
 The complete deeper historical workflow chain is owned by the retained CI
 historical jobs; this bounded local preflight does not claim to execute it.
 
-The final live integration run passed: all 2,997 accepted files authenticated,
-79 scoped source/runtime/export successors matched, all 253 native methods
-retained in the current inventory, and the current Para 19 plus retained
-Para 20/21/22/24/25/26/27/29 semantic checks passed. Its complete result is
-[tests/integration.json](tests/integration.json). The final sealed inputs are
-verified again after adding this record; no content or native fixture changes
-are made during that publication step.
+The final live integration run passed: all **3,031** accepted files authenticated,
+all **79** scoped source/runtime/export successors matched, all **257** native
+methods retained in the current inventory, and both Para 19 and the accepted
+Para 23 scoped checks passed. The latter covers 357 ayahs and preserves its
+94 accepted changed rows. The retained Para 20/21/22/24/25/26/27/29 controls
+also passed. The complete result is [tests/integration.json](tests/integration.json).
+The final sealed inputs are verified again after adding this record; no
+content or native fixture changes occur during that publication step.
 
 ## Publication checks and limits
 
 Before merge, the PR must pass the complete `Verify offline content` workflow:
-the 253-method native reader suite, current offline generation and verification,
+the 257-method native reader suite, current offline generation and verification,
 debug/release Android packaging and lint, and both historical replay jobs.
 Those remote results belong to the PR's exact tested head/merge revision.
 This committed local report does not predeclare their outcome.

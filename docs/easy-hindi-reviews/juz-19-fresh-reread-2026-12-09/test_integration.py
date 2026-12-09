@@ -5,6 +5,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('para19_integration_controls', HERE / 'integration.py')
@@ -64,7 +65,7 @@ class IntegrationControls(unittest.TestCase):
             gate.check_scoped_rows(before, before + before[:1], path)
 
     def test_preserved_files_cannot_be_changed_or_blanket_exempted(self):
-        path = gate.PREVIOUS + '/verify_integration.py'
+        path = gate.PREVIOUS_GATE
         raw = gate.original(path)
         gate.check_publication_file(path, raw, gate.blob(raw), self.receipt['successors'])
         with self.assertRaisesRegex(ValueError, 'Preserved accepted input changed'):
@@ -141,41 +142,46 @@ class IntegrationControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Historical replay requires a separate accepted-main worktree'):
             gate.authenticate_snapshot(gate.ROOT)
 
-    def test_accepted_gate_and_its_para22_tests_remain_unmodified(self):
-        self.assertEqual(gate.replay_commands(), [[gate.PREVIOUS + '/verify_integration.py']])
-        for path in (gate.PREVIOUS + '/verify_integration.py', gate.PARA22 + '/verify.py',
-                     gate.PARA22 + '/test_review.py'):
+    def test_accepted_gate_and_its_para23_and_para22_tests_remain_unmodified(self):
+        self.assertEqual(gate.replay_commands(), [[gate.PREVIOUS_GATE], [gate.PREVIOUS + '/test_review.py']])
+        for path in (gate.PREVIOUS_GATE, gate.PREVIOUS + '/test_review.py',
+                     gate.PARA22 + '/verify.py', gate.PARA22 + '/test_review.py'):
             self.assertEqual(gate.safe_bytes(gate.ROOT, path), gate.original(path))
-        prior = gate.retained_module('para19_test_accepted_publication', gate.PREVIOUS + '/verify_integration.py')
-        self.assertIn("(main22, [ACCEPTED + '/test_review.py'])", gate.original(gate.PREVIOUS + '/verify_integration.py').decode())
-        self.assertEqual(prior.MAIN, 'c3d3baeebbf023ca6e46cbbface4cfdd1fd6f07e')
+        prior = gate.retained_module('para19_test_accepted_publication', gate.PREVIOUS_GATE)
+        self.assertEqual(prior.BASELINE, '31aaaede180cda2b1ee81ca315a44479f3475b68')
+        older = gate.retained_module('para19_test_accepted24_publication', gate.ACCEPTED24 + '/verify_integration.py')
+        self.assertIn("(main22, [ACCEPTED + '/test_review.py'])", gate.original(gate.ACCEPTED24 + '/verify_integration.py').decode())
+        self.assertEqual(older.MAIN, 'c3d3baeebbf023ca6e46cbbface4cfdd1fd6f07e')
 
     def test_existing_parent_replay_arguments_are_forwarded_without_weakening(self):
-        paths = {'accepted-main-snapshot': '/accepted22', 'para26-publication-snapshot': '/accepted26',
+        paths = {'accepted-publication-snapshot': '/accepted31',
+                 'accepted-main-snapshot': '/accepted22', 'para26-publication-snapshot': '/accepted26',
                  'main-snapshot': '/accepted-main', 'para26-snapshot': '/reviewed26'}
         command, = gate.replay_commands(replay_parent='main', **paths)
-        self.assertEqual(command, [gate.PREVIOUS + '/verify_integration.py', '--replay-parent', 'main',
+        self.assertEqual(command, [gate.PREVIOUS_GATE, '--replay-parent', 'main',
+                                   '--accepted-publication-snapshot', '/accepted31',
                                    '--accepted-main-snapshot', '/accepted22',
                                    '--para26-publication-snapshot', '/accepted26',
                                    '--main-snapshot', '/accepted-main', '--para26-snapshot', '/reviewed26'])
         partial = dict(paths)
         del partial['accepted-main-snapshot']
-        with self.assertRaisesRegex(ValueError, 'Historical matrix replay requires both publications'):
+        with self.assertRaisesRegex(ValueError, 'Historical matrix replay requires accepted31, both publications'):
             gate.replay_commands(replay_parent='main', **partial)
         with self.assertRaisesRegex(ValueError, 'Historical snapshot arguments require an explicit replay mode'):
             gate.replay_commands(**paths)
         publication = {name: '/accepted/' + name for name in gate.SNAPSHOT_ARGUMENTS if name != 'para26-snapshot'}
         command, = gate.replay_commands(publication_checks=True, **publication)
-        self.assertEqual(command[:2], [gate.PREVIOUS + '/verify_integration.py', '--publication-checks'])
+        self.assertEqual(command[:2], [gate.PREVIOUS_GATE, '--publication-checks'])
         self.assertEqual(command[2::2], ['--' + name for name in gate.SNAPSHOT_ARGUMENTS if name != 'para26-snapshot'])
-        with self.assertRaisesRegex(ValueError, 'Publication checks require exactly seven'):
+        with self.assertRaisesRegex(ValueError, 'Publication checks require the accepted31 publication and exactly seven'):
             gate.replay_commands(publication_checks=True, **paths)
 
     def test_workflow_keeps_the_native_job_and_all_prior_semantic_suites(self):
         workflow = gate.expected_workflow().decode()
         old = gate.original(gate.WORKFLOW).decode()
         self.assertEqual(workflow.count('accepted=' + gate.BASELINE), 2)
-        self.assertEqual(workflow.count('--replay-accepted "$RUNNER_TEMP/accepted-para24-main22-publication"'), 3)
+        self.assertEqual(workflow.count('--replay-accepted "$RUNNER_TEMP/accepted-para23-publication"'), 3)
+        self.assertEqual(workflow.count('--accepted-publication-snapshot "$RUNNER_TEMP/accepted-para24-main22-publication"'), 2)
         self.assertEqual(workflow.count('--para26-publication-snapshot'), old.count('--para26-publication-snapshot'))
         self.assertIn('parent: [main, para26]', workflow)
         adapter = gate.retained_module('para19_test_workflow', gate.MAIN26 + '/verify_integration.py')
@@ -201,6 +207,65 @@ class IntegrationControls(unittest.TestCase):
         other['after'].setdefault('reverse', []).append({'anchor': 'unreviewed', 'text': 'unreviewed', 'word': 1})
         with self.assertRaisesRegex(ValueError, 'An unrelated inherited reverse assertion was added or removed'):
             gate.historical_reverse_count(inherited, altered)
+
+
+    def test_incoming_para23_packs_cannot_be_changed_or_added_to_successor_exemptions(self):
+        for surah in (36, 37, 38, 39):
+            paths = (f'source-vault/easy-hindi/surah-{surah:03}.json',
+                     f'app/src/main/assets/easy-hindi/{surah:03}.json',
+                     f'data/easy-hindi/{surah:03}.json')
+            for path in paths:
+                raw = gate.original(path)
+                with self.subTest(path=path), self.assertRaisesRegex(ValueError, 'Preserved accepted input changed'):
+                    gate.check_publication_file(path, raw + b'\n', gate.blob(raw), self.receipt['successors'])
+                altered = copy.deepcopy(self.receipt)
+                altered['successors'][path] = {'beforeSha256': gate.sha(raw),
+                                              'afterSha256': gate.sha(raw + b'\n'),
+                                              'reason': 'Unapproved incoming Para23 replacement.'}
+                with self.subTest(exemption=path), self.assertRaisesRegex(
+                        ValueError, 'Exact reviewed successor inventory differs'):
+                    self.validate(altered)
+
+    def test_incoming_para23_original_semantic_successor_controls_remain_live(self):
+        prior = gate.retained_module('para19_incoming_semantic_mutation', gate.PREVIOUS_GATE)
+        receipt = prior.reviewed_inputs(gate.ROOT)
+        before = prior.read_json(prior.original('source-vault/easy-hindi/surah-037.json'))
+        after = gate.read_json(gate.original('source-vault/easy-hindi/surah-037.json'))
+        prior.check_source_transition(before, after, receipt['sourceTransitions'])
+        changed = copy.deepcopy(after)
+        changed[59]['fullAyahEasy'] += ' नहीं'
+        with self.assertRaisesRegex(ValueError, 'Reviewed source successor differs: 37:60'):
+            prior.check_source_transition(before, changed, receipt['sourceTransitions'])
+
+    def test_incoming_para23_native_procedures_cannot_be_removed_or_rewritten(self):
+        helper = gate.retained_module('para19_native_union_mutation', gate.HELPER)
+        raw = gate.original(gate.NATIVE)
+        methods, _ = helper.native_methods(raw)
+        name = 'juzTwentyThreeFreshRereadWordCardsAtBothWidths'
+        self.assertIn(name, methods)
+        body = methods[name].encode()
+        for changed, error in ((raw.replace(body, b'', 1), 'An accepted native reader test was removed'),
+                               (raw.replace(body, body.replace(b', 23, 23)', b', 22, 23)', 1), 1),
+                                'An unrelated accepted native test body changed')):
+            self.assertTrue(changed != raw, 'Mutation must alter the accepted native procedure')
+            def source(root, path, mode=None):
+                return changed if path == gate.NATIVE else gate.original(path)
+            with self.subTest(error=error), patch.object(gate, 'safe_bytes', side_effect=source), self.assertRaisesRegex(
+                    ValueError, error):
+                gate.verify_test_inventory(helper)
+
+    def test_incoming_para23_complete_historical_route_cannot_be_omitted(self):
+        raw = gate.expected_workflow()
+        gate.verify_workflow(raw)
+        line = (f'          python3 {gate.DIRECTORY}/integration.py'
+                ' --replay-accepted "$RUNNER_TEMP/accepted-para23-publication"\n').encode()
+        self.assertEqual(raw.count(line), 1)
+        with self.assertRaisesRegex(ValueError, 'Workflow differs beyond the exact accepted-publication replay route'):
+            gate.verify_workflow(raw.replace(line, b''))
+        old_parents_only = {name: '/accepted/' + name for name in gate.SNAPSHOT_ARGUMENTS
+                            if name not in ('accepted-publication-snapshot', 'para26-snapshot')}
+        with self.assertRaisesRegex(ValueError, 'Publication checks require the accepted31 publication'):
+            gate.replay_commands(publication_checks=True, **old_parents_only)
 
 
 if __name__ == '__main__':
