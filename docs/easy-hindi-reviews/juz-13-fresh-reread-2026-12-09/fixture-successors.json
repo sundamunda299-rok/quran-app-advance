@@ -1,0 +1,3447 @@
+{
+  "basis": "Exact expectations authored during fresh primary readings and independently checked in rotated second readings. Assembly compares authored expectations; expected owners and card values are never inferred from rendered selections. Original fixtures remain unchanged.",
+  "files": {
+    "literal-cases.json": "c9118fb20290b7bbad6e295d1859c754dab8b995431ce012b12df6bafbd38228",
+    "reverse-cases.json": "b0c58c44d56f7f4ac5d6c79a635525890a2aa96902ca1b0cbca67faf8c7121a2",
+    "note-cases.json": "bd24d8d843325d34a762765731f80118af9396836555046571fd0b52f20f8101",
+    "shared-cases.json": "635491ca0579ad96bb26da650d6e07644d0ab21b0e45f73d728d89e4c81e75c3",
+    "clause-cases.json": "304b089eaef823c7053a9e490028d788266e614e5e8042f1a294fc4fa0b46e0f",
+    "quotation-cases.json": "7bc0b3d9fd107bd8dc9c2cccfbb6756fff6c6dbec4a04aac63831aa2b2b53725",
+    "ellipsis-cases.json": "837c6ed0251042a705e69402b51965a3a221fdc51e5f87f0317b56de85fa7ce9",
+    "boundary-cases.json": "2599acd72b8f9b90c4788c13d8620b35833b285561fe547d02705186e815a29e"
+  },
+  "replacements": [
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "12:94",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "यक़ीनन",
+            "text": "यक़ीनन"
+          },
+          {
+            "anchor": "आ रही है",
+            "text": "आ रही है"
+          }
+        ]
+      },
+      "after": {
+        "ref": "12:94",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "मुझे यक़ीनन",
+            "text": "मुझे यक़ीनन"
+          },
+          {
+            "anchor": "महक आ रही है",
+            "text": "आ रही है"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "12:108",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "बुलाते हैं",
+            "text": "बुलाते हैं"
+          }
+        ]
+      },
+      "after": {
+        "ref": "12:108",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "मैं और जो",
+            "text": "मैं"
+          },
+          {
+            "anchor": "की ओर बुलाते हैं",
+            "text": "बुलाते हैं"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "12:110",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "झूठ कहा गया था",
+            "text": "झूठ कहा गया था"
+          }
+        ]
+      },
+      "after": {
+        "ref": "12:110",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "कि उनसे पहले",
+            "text": "उनसे"
+          },
+          {
+            "anchor": "झूठ कहा गया था",
+            "text": "झूठ कहा गया था"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "note-cases.json",
+      "before": {
+        "ref": "12:108",
+        "word": 4,
+        "base": "मैं बुलाता हूँ",
+        "context": "बुलाते हैं",
+        "noteContains": "पहली व्यक्ति एकवचन"
+      },
+      "after": {
+        "ref": "12:108",
+        "word": 4,
+        "base": "मैं बुलाता हूँ",
+        "context": "बुलाते हैं",
+        "noteContains": "अदऊ में बोलने वाला कहता है: मैं बुलाता हूँ। हिंदी में मैं और मेरे रास्ते पर चलने वाले को साथ कहा गया है, इसलिए बुलाते हैं आया है। हिंदी का पहला मैं अना और इस क्रिया दोनों से जुड़ा है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "before": {
+        "ref": "12:110",
+        "word": 8,
+        "base": "उनसे झूठ बोला गया",
+        "context": "झूठ कहा गया था",
+        "noteContains": "क़ौम का अनुमान"
+      },
+      "after": {
+        "ref": "12:110",
+        "word": 8,
+        "base": "उनसे झूठ बोला गया",
+        "context": "उनसे … झूठ कहा गया था",
+        "noteContains": "चुनी हुई व्याख्या में यह क़ौम का अनुमान है कि रसूलों की बताई बात सच नहीं होगी। आयत यह नहीं कहती कि अल्लाह का वादा झूठा था; दूसरी व्याख्याएँ भी प्रचलित हैं। हिंदी का उनसे इस क्रिया में शामिल लोगों को भी बताता है; कि केवल पिछले शब्द से जुड़ा है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "shared-cases.json",
+      "before": {
+        "ref": "13:43",
+        "anchor": "जिसके पास किताब का ज्ञान है",
+        "text": "जिस",
+        "primary": 12,
+        "owners": [
+          12,
+          13
+        ],
+        "reason": "मन का सापेक्ष व्यक्ति और इन्दहु का उसी व्यक्ति का सर्वनाम हिंदी में जिसके के जिस में साथ आते हैं।"
+      },
+      "after": null,
+      "reason": "Possessive hu already realized by ke; jis is relative man only, matching 12:75/79 split."
+    },
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "13:30",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "कई क़ौमें गुज़र चुकी थीं",
+            "text": "गुज़र"
+          }
+        ]
+      },
+      "after": {
+        "ref": "13:30",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "गुज़र चुकी थीं",
+            "text": "गुज़र चुकी थीं"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "13:43",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "जिसके पास",
+            "text": "जिसके पास"
+          }
+        ]
+      },
+      "after": {
+        "ref": "13:43",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "जिसके पास",
+            "text": "के पास"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "13:41",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "चले आ रहे हैं",
+            "text": "चले आ रहे हैं"
+          }
+        ]
+      },
+      "after": {
+        "ref": "13:41",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "देखा कि हम ज़मीन",
+            "text": "हम"
+          },
+          {
+            "anchor": "घटाते चले आ रहे हैं",
+            "text": "चले आ रहे हैं"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "13:41",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "घटाते",
+            "text": "घटाते"
+          }
+        ]
+      },
+      "after": {
+        "ref": "13:41",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "देखा कि हम ज़मीन",
+            "text": "हम"
+          },
+          {
+            "anchor": "घटाते चले आ रहे हैं",
+            "text": "घटाते"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "note-cases.json",
+      "before": {
+        "ref": "13:43",
+        "word": 12,
+        "base": "और वह जो",
+        "context": "और वह भी … जिस",
+        "noteContains": "मन सापेक्ष व्यक्ति"
+      },
+      "after": {
+        "ref": "13:43",
+        "word": 12,
+        "base": "और वह जो",
+        "context": "और वह भी … जिस",
+        "noteContains": "जिस इसी संबंधवाचक शब्द का हिस्सा"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "before": {
+        "ref": "13:41",
+        "word": 4,
+        "base": "हम आते हैं",
+        "context": "चले आ रहे हैं",
+        "noteContains": "घटाने के साथ"
+      },
+      "after": {
+        "ref": "13:41",
+        "word": 4,
+        "base": "हम आते हैं",
+        "context": "हम … चले आ रहे हैं",
+        "noteContains": "घटाने के साथ"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "shared-cases.json",
+      "before": {
+        "ref": "14:9",
+        "anchor": "उनके बाद थे",
+        "text": "बाद",
+        "primary": 13,
+        "owners": [
+          12,
+          13
+        ],
+        "reason": "The temporal/directional noun remains primary; min also realizes the complete relation rather than a false unrelated word."
+      },
+      "after": null,
+      "reason": "Lexical direction/time is not contributed by min; retain only separately recorded shared ke."
+    },
+    {
+      "file": "shared-cases.json",
+      "before": {
+        "ref": "14:14",
+        "anchor": "उनके बाद",
+        "text": "बाद",
+        "primary": 4,
+        "owners": [
+          3,
+          4
+        ],
+        "reason": "The temporal/directional noun remains primary; min also realizes the complete relation rather than a false unrelated word."
+      },
+      "after": null,
+      "reason": "Lexical direction/time is not contributed by min; retain only separately recorded shared ke."
+    },
+    {
+      "file": "shared-cases.json",
+      "before": {
+        "ref": "14:16",
+        "anchor": "उसके आगे",
+        "text": "आगे",
+        "primary": 2,
+        "owners": [
+          1,
+          2
+        ],
+        "reason": "The temporal/directional noun remains primary; min also realizes the complete relation rather than a false unrelated word."
+      },
+      "after": null,
+      "reason": "Lexical direction/time is not contributed by min; retain only separately recorded shared ke."
+    },
+    {
+      "file": "shared-cases.json",
+      "before": {
+        "ref": "14:17",
+        "anchor": "और उसके आगे",
+        "text": "आगे",
+        "primary": 14,
+        "owners": [
+          13,
+          14
+        ],
+        "reason": "The temporal/directional noun remains primary; min also realizes the complete relation rather than a false unrelated word."
+      },
+      "after": null,
+      "reason": "Lexical direction/time is not contributed by min; retain only separately recorded shared ke."
+    },
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "14:9",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "के बाद",
+            "text": "के बाद"
+          }
+        ]
+      },
+      "after": {
+        "ref": "14:9",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "और वे जो उनके बाद थे",
+            "text": "के"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "14:14",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "के बाद",
+            "text": "के बाद"
+          }
+        ]
+      },
+      "after": {
+        "ref": "14:14",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "और हम उनके बाद ज़मीन",
+            "text": "के"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "14:16",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "के आगे",
+            "text": "के आगे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "14:16",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "उसके आगे जहन्नम",
+            "text": "के"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "14:17",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "और उसके आगे",
+            "text": "और"
+          },
+          {
+            "anchor": "के आगे",
+            "text": "के आगे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "14:17",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "और उसके आगे भारी सज़ा",
+            "text": "और"
+          },
+          {
+            "anchor": "उसके आगे भारी सज़ा",
+            "text": "के"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "note-cases.json",
+      "before": {
+        "ref": "14:38",
+        "word": 3,
+        "base": "जानता है",
+        "context": "जानता है कि",
+        "noteContains": "जानता है"
+      },
+      "after": {
+        "ref": "14:38",
+        "word": 3,
+        "base": "तू जानता है",
+        "context": "तू … जानता है कि",
+        "noteContains": "हिंदी का कि आगे छिपी और खुली बातों को जोड़ता"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "clause-cases.json",
+      "before": {
+        "ref": "14:36",
+        "ranges": [
+          [
+            1,
+            6
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            11,
+            15
+          ]
+        ],
+        "noteCases": [
+          {
+            "start": 1,
+            "end": 6,
+            "contains": "संबोधन के साथ"
+          },
+          {
+            "start": 11,
+            "end": 15,
+            "contains": "अगले आयत में जारी"
+          }
+        ]
+      },
+      "after": {
+        "ref": "14:36",
+        "ranges": [
+          [
+            1,
+            6
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            11,
+            15
+          ]
+        ],
+        "noteCases": [
+          {
+            "start": 1,
+            "end": 6,
+            "contains": "संबोधन के साथ"
+          },
+          {
+            "start": 11,
+            "end": 15,
+            "contains": "अगली आयत में जारी"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; correct the feminine Hindi agreement अगले आयत to अगली आयत; preserve exact clause ranges and continuation meaning."
+    }
+  ],
+  "added": [
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:100",
+        "word": 41,
+        "pieces": [
+          {
+            "anchor": "जो चाहता है",
+            "text": "जो"
+          },
+          {
+            "anchor": "उसे बड़ी बारीकी",
+            "text": "उसे"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:100",
+        "word": 42,
+        "pieces": [
+          {
+            "anchor": "जो चाहता है",
+            "text": "चाहता है"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:59",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "कि मैं नाप",
+            "text": "कि मैं"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:59",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "कि मैं नाप",
+            "text": "मैं"
+          },
+          {
+            "anchor": "नाप पूरा देता हूँ",
+            "text": "पूरा देता हूँ"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:78",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "बेशक हम आपको",
+            "text": "बेशक हम"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:78",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "बेशक हम आपको",
+            "text": "हम"
+          },
+          {
+            "anchor": "हम आपको नेक",
+            "text": "आपको"
+          },
+          {
+            "anchor": "में से पाते हैं",
+            "text": "पाते हैं"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:96",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "कि मैं अल्लाह",
+            "text": "कि मैं"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:96",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "कि मैं अल्लाह",
+            "text": "मैं"
+          },
+          {
+            "anchor": "वे बातें जानता हूँ",
+            "text": "जानता हूँ"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:97",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "बेशक हम दोषी",
+            "text": "बेशक हम"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:97",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "बेशक हम दोषी",
+            "text": "हम"
+          },
+          {
+            "anchor": "दोषी थे",
+            "text": "थे"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "शायद वे जब",
+            "text": "शायद वे"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "शायद वे जब",
+            "text": "वे"
+          },
+          {
+            "anchor": "तो उसे पहचान लें",
+            "text": "उसे पहचान लें"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "शायद वे जब",
+            "text": "वे"
+          },
+          {
+            "anchor": "के पास लौटें",
+            "text": "लौटें"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "और शायद वे फिर",
+            "text": "और शायद वे"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "और शायद वे फिर",
+            "text": "वे"
+          },
+          {
+            "anchor": "वे फिर लौट आएँ",
+            "text": "फिर लौट आएँ"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:102",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "और वे चाल",
+            "text": "और वे"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:102",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "वे चाल चल रहे थे",
+            "text": "वे चाल चल रहे थे"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:107",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "और इन्हें ख़बर",
+            "text": "और इन्हें"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:107",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "इन्हें ख़बर भी",
+            "text": "इन्हें ख़बर"
+          },
+          {
+            "anchor": "भी न हो",
+            "text": "हो"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:108",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "मैं और जो",
+            "text": "मैं"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "12:110",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "समझा कि उनसे",
+            "text": "कि उनसे"
+          }
+        ]
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:88",
+        "anchor": "हिस्सा दे दीजिए",
+        "text": "हिस्सा",
+        "word": 15
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:100",
+        "anchor": "जो चाहता है",
+        "text": "जो",
+        "word": 41
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:100",
+        "anchor": "उसे बड़ी बारीकी",
+        "text": "उसे",
+        "word": 41
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:100",
+        "anchor": "जो चाहता है",
+        "text": "चाहता",
+        "word": 42
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:59",
+        "anchor": "कि मैं नाप",
+        "text": "मैं",
+        "word": 12
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:59",
+        "anchor": "नाप पूरा देता हूँ",
+        "text": "पूरा देता हूँ",
+        "word": 13
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:78",
+        "anchor": "बेशक हम आपको",
+        "text": "बेशक",
+        "word": 12
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:78",
+        "anchor": "बेशक हम आपको",
+        "text": "हम",
+        "word": 12
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:78",
+        "anchor": "में से पाते हैं",
+        "text": "पाते हैं",
+        "word": 13
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:78",
+        "anchor": "हम आपको नेक",
+        "text": "आपको",
+        "word": 13
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:96",
+        "anchor": "कि मैं अल्लाह",
+        "text": "कि",
+        "word": 14
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:96",
+        "anchor": "कि मैं अल्लाह",
+        "text": "मैं",
+        "word": 14
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:96",
+        "anchor": "वे बातें जानता हूँ",
+        "text": "जानता हूँ",
+        "word": 15
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:97",
+        "anchor": "बेशक हम दोषी",
+        "text": "बेशक",
+        "word": 6
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:97",
+        "anchor": "बेशक हम दोषी",
+        "text": "हम",
+        "word": 6
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:97",
+        "anchor": "दोषी थे",
+        "text": "थे",
+        "word": 7
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:62",
+        "anchor": "शायद वे जब",
+        "text": "शायद",
+        "word": 7
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:62",
+        "anchor": "शायद वे जब",
+        "text": "वे",
+        "word": 7
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:62",
+        "anchor": "तो उसे पहचान लें",
+        "text": "उसे पहचान लें",
+        "word": 8
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:62",
+        "anchor": "के पास लौटें",
+        "text": "लौटें",
+        "word": 10
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:62",
+        "anchor": "और शायद वे फिर",
+        "text": "शायद",
+        "word": 13
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:62",
+        "anchor": "और शायद वे फिर",
+        "text": "वे",
+        "word": 13
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:62",
+        "anchor": "वे फिर लौट आएँ",
+        "text": "फिर लौट आएँ",
+        "word": 14
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:94",
+        "anchor": "मुझे यक़ीनन",
+        "text": "मुझे",
+        "word": 6
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:94",
+        "anchor": "महक आ रही है",
+        "text": "आ रही है",
+        "word": 7
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:102",
+        "anchor": "और वे चाल",
+        "text": "और",
+        "word": 13
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:102",
+        "anchor": "और वे चाल",
+        "text": "वे",
+        "word": 13
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:102",
+        "anchor": "चाल चल रहे थे",
+        "text": "चाल चल रहे थे",
+        "word": 14
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:107",
+        "anchor": "और इन्हें ख़बर",
+        "text": "और",
+        "word": 12
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:107",
+        "anchor": "और इन्हें ख़बर",
+        "text": "इन्हें",
+        "word": 12
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:107",
+        "anchor": "इन्हें ख़बर भी",
+        "text": "ख़बर",
+        "word": 14
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:107",
+        "anchor": "भी न हो",
+        "text": "हो",
+        "word": 14
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:108",
+        "anchor": "मैं और जो",
+        "text": "मैं",
+        "word": 9
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:108",
+        "anchor": "की ओर बुलाते हैं",
+        "text": "बुलाते हैं",
+        "word": 4
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:110",
+        "anchor": "समझा कि उनसे",
+        "text": "कि",
+        "word": 6
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:110",
+        "anchor": "समझा कि उनसे",
+        "text": "उनसे",
+        "word": 6
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:110",
+        "anchor": "झूठ कहा गया था",
+        "text": "झूठ कहा गया था",
+        "word": 8
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:88",
+        "word": 15,
+        "base": "नाप / माप",
+        "context": "अनाज का … हिस्सा",
+        "noteContains": "पूरा देने का भाव पिछले फ़अव्फ़ि शब्द की क्रिया से आता है"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:100",
+        "word": 41,
+        "base": "जिस बात के लिए",
+        "context": "जो … उसे",
+        "noteContains": "हिंदी के जो और उसे रब की उसी चाही हुई बात की ओर लौटते हैं"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:59",
+        "word": 12,
+        "base": "कि मैं",
+        "context": "कि मैं",
+        "noteContains": "अन्नी में बात जोड़ने वाला कि और बोलने वाले का मैं साथ हैं। हिंदी का यही मैं अगले ऊफ़ी की क्रिया में बोलने वाले को भी बताता है; कि केवल अन्नी से जुड़ा है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:59",
+        "word": 13,
+        "base": "मैं पूरा देता हूँ",
+        "context": "मैं … पूरा देता हूँ",
+        "noteContains": "ऊफ़ी में पूरा देने की क्रिया और बोलने वाले का मैं शामिल है। हिंदी में पहले आया मैं इसी क्रिया से भी जुड़ा है; नाप अगले कैल का अर्थ है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:78",
+        "word": 12,
+        "base": "बेशक हम",
+        "context": "बेशक हम",
+        "noteContains": "इन्ना में बेशक के साथ हम भी शामिल है। हिंदी का यही हम अगले नराका की क्रिया में काम करने वालों को भी बताता है; बेशक केवल इन्ना से जुड़ा है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:78",
+        "word": 13,
+        "base": "हम आपको पाते हैं",
+        "context": "हम आपको … पाते हैं",
+        "noteContains": "नराका में हम, आपको और देखने या पाने की क्रिया साथ हैं। यहाँ किसी को नेक पाना मुराद है; हिंदी में पहले आया हम इसी क्रिया से भी जुड़ा है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:96",
+        "word": 14,
+        "base": "कि मैं",
+        "context": "कि मैं",
+        "noteContains": "इन्नी इस बात को जोड़ता है कि बोलने वाला अपने बारे में कह रहा है। हिंदी का मैं इन्नी और अगले अअलमु दोनों में मौजूद बोलने वाले को बताता है; कि केवल इन्नी से जुड़ा है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:96",
+        "word": 15,
+        "base": "मैं जानता हूँ",
+        "context": "मैं … जानता हूँ",
+        "noteContains": "अअलमु यहाँ मैं जानता हूँ की क्रिया है। हिंदी में पहले आया मैं इसी क्रिया से भी जुड़ा है; अल्लाह की ओर से और वे बातें अलग अरबी शब्दों के हिस्से हैं।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:97",
+        "word": 6,
+        "base": "बेशक हम",
+        "context": "बेशक हम",
+        "noteContains": "इन्ना में बेशक के साथ हम भी शामिल है। हिंदी का यही हम अगले कुन्ना में मौजूद लोगों को भी बताता है; बेशक केवल इन्ना से जुड़ा है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:97",
+        "word": 7,
+        "base": "हम थे",
+        "context": "हम … थे",
+        "noteContains": "कुन्ना में बीते समय का थे और अपना समूह बताने वाला हम साथ हैं। हिंदी में पहले आया हम इसी शब्द से भी जुड़ा है; दोषी अगले ख़ातिईन का अर्थ है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 7,
+        "base": "शायद वे",
+        "context": "शायद वे",
+        "noteContains": "लअल्लहुम यहाँ शायद वे बताता है। हिंदी का पहला वे पहचानने और जब घर लौटें वाली दोनों क्रियाओं में शामिल भाइयों का है; शायद केवल इस शब्द से जुड़ा है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 8,
+        "base": "वे उसे पहचानते हैं",
+        "context": "वे … उसे पहचान लें",
+        "noteContains": "यअरिफ़ूनहा में वे पहचानते हैं और उस माल को बताने वाला उसे साथ हैं। हिंदी का पहला वे इसी क्रिया से भी जुड़ा है; पहचान लेने की संभावना पिछले लअल्लहुम से आती है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 10,
+        "base": "वे लौटे",
+        "context": "वे … लौटें",
+        "noteContains": "इनक़लबू में उन्हीं भाइयों का लौटना है। यहाँ जब वाली शर्त में हिंदी का लौटें आया है; पहले लिखा वे लौटने और पहचानने दोनों कामों का है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 13,
+        "base": "शायद वे",
+        "context": "और शायद वे",
+        "noteContains": "इस लअल्लहुम में दूसरा संभावित नतीजा है कि वे फिर लौट आएँ। हिंदी का दूसरा वे इस शब्द और अगली क्रिया दोनों से जुड़ा है; और वाक्य के दोनों नतीजों को जोड़ता है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 14,
+        "base": "वे लौटते हैं",
+        "context": "वे फिर लौट आएँ",
+        "noteContains": "यर्जिऊन में उन्हीं भाइयों का फिर लौटना है। हिंदी का दूसरा वे इसी क्रिया से भी जुड़ा है; शायद पिछले शब्द का संभावना वाला अर्थ है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:94",
+        "word": 6,
+        "base": "बेशक मैं",
+        "context": "मुझे … यक़ीनन",
+        "noteContains": "इन्नी का ज़ोर अगले लअजिदु के लाम के साथ हिंदी के एक यक़ीनन में साझा है। पहले लिखा मुझे इन्नी और लअजिदु दोनों में मौजूद बोलने वाले को दिखाता है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:94",
+        "word": 7,
+        "base": "मैं ज़रूर पाता हूँ",
+        "context": "मुझे यक़ीनन … आ रही है",
+        "noteContains": "यहाँ महक पाने को महक आ रही है कहा गया है। हिंदी का पहला मुझे इस क्रिया में शामिल बोलने वाले को भी दिखाता है। यक़ीनन में इस लाम और इन्नी का संयुक्त ज़ोर है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:102",
+        "word": 13,
+        "base": "और वे",
+        "context": "और वे",
+        "noteContains": "वहुम में और के साथ उन्हीं भाइयों का वे भी है। हिंदी का वे अगले यमकुरून में चाल चलने वालों को भी बताता है; और केवल इस शब्द से जुड़ा है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:102",
+        "word": 14,
+        "base": "वे चाल चलते हैं",
+        "context": "वे चाल चल रहे थे",
+        "noteContains": "यमकुरून में उन भाइयों का चाल चलना है। हिंदी का पहले लिखा वे इस क्रिया से भी जुड़ा है; चल रहे थे कहानी के उस समय की बात बताता है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:107",
+        "word": 12,
+        "base": "और वे",
+        "context": "और इन्हें",
+        "noteContains": "वहुम में और के साथ वे भी है। हिंदी में ख़बर होने की बात के साथ उन्हीं लोगों के लिए इन्हें आया है; इन्हें अगली महसूस करने की क्रिया से भी जुड़ा है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:107",
+        "word": 14,
+        "base": "वे महसूस करते हैं",
+        "context": "इन्हें ख़बर … हो",
+        "noteContains": "यशउरून में उन्हीं लोगों का महसूस करना है। हिंदी में इन्हें ख़बर हो इसका रूप है; भी न पिछले ला का इनकार है, इस क्रिया का हिस्सा नहीं।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:108",
+        "word": 9,
+        "base": "मैं",
+        "context": "मैं",
+        "noteContains": "यह बोलने वाले का अलग लिखा मैं है। हिंदी का पहला मैं अना और पहले अदऊ दोनों से जुड़ा है; आगे नहीं हूँ वाले मैं का अरबी शब्द अलग है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:110",
+        "word": 6,
+        "base": "कि वे",
+        "context": "कि उनसे",
+        "noteContains": "अन्नहुम में कि के साथ उन्हीं लोगों का वे भी शामिल है। हिंदी में झूठ कहा गया था के साथ उनका रूप उनसे है; यह अगली क्रिया में शामिल लोगों को भी बताता है।"
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "12:59",
+        "anchor": "कि मैं नाप",
+        "text": "मैं",
+        "primary": 12,
+        "owners": [
+          12,
+          13
+        ],
+        "reason": "The Hindi subject expresses both the attached pronoun of the preceding particle and the finite verb person. Share only this subject; keep the connecting or emphatic particle and all neighboring meanings separate."
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; The Hindi subject expresses both the attached pronoun of the preceding particle and the finite verb person. Share only this subject; keep the connecting or emphatic particle and all neighboring meanings separate."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "12:78",
+        "anchor": "बेशक हम आपको",
+        "text": "हम",
+        "primary": 12,
+        "owners": [
+          12,
+          13
+        ],
+        "reason": "The Hindi subject expresses both the attached pronoun of the preceding particle and the finite verb person. Share only this subject; keep the connecting or emphatic particle and all neighboring meanings separate."
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; The Hindi subject expresses both the attached pronoun of the preceding particle and the finite verb person. Share only this subject; keep the connecting or emphatic particle and all neighboring meanings separate."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "12:96",
+        "anchor": "कि मैं अल्लाह",
+        "text": "मैं",
+        "primary": 14,
+        "owners": [
+          14,
+          15
+        ],
+        "reason": "The Hindi subject expresses both the attached pronoun of the preceding particle and the finite verb person. Share only this subject; keep the connecting or emphatic particle and all neighboring meanings separate."
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; The Hindi subject expresses both the attached pronoun of the preceding particle and the finite verb person. Share only this subject; keep the connecting or emphatic particle and all neighboring meanings separate."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "12:97",
+        "anchor": "बेशक हम दोषी",
+        "text": "हम",
+        "primary": 6,
+        "owners": [
+          6,
+          7
+        ],
+        "reason": "The Hindi subject expresses both the attached pronoun of the preceding particle and the finite verb person. Share only this subject; keep the connecting or emphatic particle and all neighboring meanings separate."
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; The Hindi subject expresses both the attached pronoun of the preceding particle and the finite verb person. Share only this subject; keep the connecting or emphatic particle and all neighboring meanings separate."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "12:62",
+        "anchor": "शायद वे जब",
+        "text": "वे",
+        "primary": 7,
+        "owners": [
+          7,
+          8,
+          10
+        ],
+        "reason": "The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "12:62",
+        "anchor": "और शायद वे फिर",
+        "text": "वे",
+        "primary": 13,
+        "owners": [
+          13,
+          14
+        ],
+        "reason": "The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "12:94",
+        "anchor": "मुझे यक़ीनन",
+        "text": "मुझे",
+        "primary": 6,
+        "owners": [
+          6,
+          7
+        ],
+        "reason": "The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "12:102",
+        "anchor": "और वे चाल",
+        "text": "वे",
+        "primary": 13,
+        "owners": [
+          13,
+          14
+        ],
+        "reason": "The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "12:107",
+        "anchor": "और इन्हें ख़बर",
+        "text": "इन्हें",
+        "primary": 12,
+        "owners": [
+          12,
+          14
+        ],
+        "reason": "The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "12:108",
+        "anchor": "मैं और जो",
+        "text": "मैं",
+        "primary": 9,
+        "owners": [
+          4,
+          9
+        ],
+        "reason": "The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "12:110",
+        "anchor": "समझा कि उनसे",
+        "text": "उनसे",
+        "primary": 6,
+        "owners": [
+          6,
+          8
+        ],
+        "reason": "The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+      },
+      "reason": "Fresh yusuf Arabic/Hindi reading and independent cross-review; The same existing Hindi personal subject realizes the explicit pronoun and the finite verb person. In 12:62 the first subject also supplies the embedded returning clause; the second subject remains separate. Connecting words, negation and neighboring lexical meanings stay with their own Arabic owners."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "13:10",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "कोई रात में",
+            "text": "कोई"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "13:10",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "कोई रात में",
+            "text": "कोई"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "13:10",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "छिपा हुआ हो",
+            "text": "छिपा हुआ हो"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "13:33",
+        "word": 22,
+        "pieces": [
+          {
+            "anchor": "यह बस कहने भर",
+            "text": "यह बस"
+          },
+          {
+            "anchor": "कहने भर की बात",
+            "text": "भर"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "13:33",
+        "word": 23,
+        "pieces": [
+          {
+            "anchor": "कहने भर की बात",
+            "text": "की"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "13:33",
+        "word": 24,
+        "pieces": [
+          {
+            "anchor": "कहने भर की बात",
+            "text": "कहने"
+          },
+          {
+            "anchor": "की बात है",
+            "text": "बात है"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "13:2",
+        "word": 23,
+        "pieces": [
+          {
+            "anchor": "ताकि तुम अपने रब",
+            "text": "ताकि तुम"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "13:2",
+        "word": 26,
+        "pieces": [
+          {
+            "anchor": "ताकि तुम अपने रब",
+            "text": "तुम"
+          },
+          {
+            "anchor": "मिलने का यक़ीन करो",
+            "text": "यक़ीन करो"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "13:13",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "वे अल्लाह के बारे में",
+            "text": "वे"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "13:13",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "वे अल्लाह के बारे में",
+            "text": "वे"
+          },
+          {
+            "anchor": "के बारे में झगड़ते हैं",
+            "text": "झगड़ते हैं"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "13:30",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "और वे रहमान का",
+            "text": "और वे"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "13:30",
+        "word": 16,
+        "pieces": [
+          {
+            "anchor": "और वे रहमान का",
+            "text": "वे"
+          },
+          {
+            "anchor": "रहमान का इनकार करते हैं",
+            "text": "इनकार करते हैं"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "13:41",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "देखा कि हम ज़मीन",
+            "text": "कि हम"
+          }
+        ]
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:10",
+        "word": 9,
+        "anchor": "कोई रात में",
+        "text": "कोई"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:10",
+        "word": 11,
+        "anchor": "छिपा हुआ हो",
+        "text": "छिपा"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:10",
+        "word": 11,
+        "anchor": "छिपा हुआ हो",
+        "text": "हुआ"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:10",
+        "word": 11,
+        "anchor": "छिपा हुआ हो",
+        "text": "हो"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:30",
+        "word": 5,
+        "anchor": "गुज़र चुकी थीं",
+        "text": "चुकी"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:30",
+        "word": 5,
+        "anchor": "गुज़र चुकी थीं",
+        "text": "थीं"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:30",
+        "word": 6,
+        "anchor": "गुज़र चुकी थीं",
+        "text": "गुज़र"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:33",
+        "word": 22,
+        "anchor": "कहने भर की बात",
+        "text": "भर"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:33",
+        "word": 23,
+        "anchor": "कहने भर की बात",
+        "text": "की"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:33",
+        "word": 24,
+        "anchor": "कहने भर की बात",
+        "text": "कहने"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:43",
+        "word": 13,
+        "anchor": "जिसके पास",
+        "text": "के"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:43",
+        "word": 13,
+        "anchor": "जिसके पास",
+        "text": "पास"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:2",
+        "word": 23,
+        "anchor": "ताकि तुम अपने रब",
+        "text": "ताकि"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:2",
+        "word": 23,
+        "anchor": "ताकि तुम अपने रब",
+        "text": "तुम"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:2",
+        "word": 26,
+        "anchor": "मिलने का यक़ीन करो",
+        "text": "यक़ीन करो"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:13",
+        "word": 13,
+        "anchor": "वे अल्लाह के बारे में",
+        "text": "वे"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:13",
+        "word": 14,
+        "anchor": "के बारे में झगड़ते हैं",
+        "text": "झगड़ते हैं"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:30",
+        "word": 15,
+        "anchor": "और वे रहमान का",
+        "text": "और"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:30",
+        "word": 15,
+        "anchor": "और वे रहमान का",
+        "text": "वे"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:30",
+        "word": 16,
+        "anchor": "रहमान का इनकार करते हैं",
+        "text": "इनकार करते हैं"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:41",
+        "word": 3,
+        "anchor": "देखा कि हम ज़मीन",
+        "text": "कि"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:41",
+        "word": 3,
+        "anchor": "देखा कि हम ज़मीन",
+        "text": "हम"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:41",
+        "word": 6,
+        "anchor": "घटाते चले आ रहे हैं",
+        "text": "घटाते"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "13:41",
+        "word": 4,
+        "anchor": "घटाते चले आ रहे हैं",
+        "text": "चले आ रहे हैं"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:10",
+        "word": 10,
+        "base": "वह",
+        "context": "कोई",
+        "noteContains": "होने की क्रिया नहीं"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:10",
+        "word": 11,
+        "base": "छिपा हुआ",
+        "context": "छिपा हुआ हो",
+        "noteContains": "हालत बताने वाला पूरा हिस्सा"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:30",
+        "word": 6,
+        "base": "गुज़र गईं",
+        "context": "गुज़र चुकी थीं",
+        "noteContains": "भूतकाल की क्रिया"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:33",
+        "word": 22,
+        "base": "ऊपरी / ज़ाहिर",
+        "context": "यह बस … भर",
+        "noteContains": "केवल ज़बानी दावा"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:33",
+        "word": 23,
+        "base": "से / का",
+        "context": "की",
+        "noteContains": "संबंध का रूप"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:33",
+        "word": 24,
+        "base": "कहना / बात",
+        "context": "कहने … बात है",
+        "noteContains": "बस और भर पिछले ज़ाहिर से जुड़े हैं"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:43",
+        "word": 13,
+        "base": "उसके पास",
+        "context": "के पास",
+        "noteContains": "चयन केवल के पास"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:2",
+        "word": 23,
+        "base": "ताकि तुम",
+        "context": "ताकि तुम",
+        "noteContains": "ताकि केवल इसी शब्द का अर्थ है"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:2",
+        "word": 26,
+        "base": "तुम यक़ीन करते हो",
+        "context": "तुम … यक़ीन करो",
+        "noteContains": "हिंदी का तुम पिछले शब्द के सर्वनाम और इस क्रिया से साझा"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:13",
+        "word": 14,
+        "base": "वे झगड़ते हैं",
+        "context": "वे … झगड़ते हैं",
+        "noteContains": "हिंदी का वे पिछले शब्द के सर्वनाम और इस क्रिया से साझा"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:30",
+        "word": 15,
+        "base": "और वे",
+        "context": "और वे",
+        "noteContains": "और केवल इसी शब्द का हिस्सा है"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:30",
+        "word": 16,
+        "base": "वे इनकार करते हैं",
+        "context": "वे … इनकार करते हैं",
+        "noteContains": "और का जोड़ पिछले शब्द का हिस्सा है"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:41",
+        "word": 3,
+        "base": "कि हम या कि हमने",
+        "context": "कि हम",
+        "noteContains": "हम इस शब्द और दोनों क्रियाओं से साझा है"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:41",
+        "word": 6,
+        "base": "हम उसे घटाते हैं",
+        "context": "हम … घटाते",
+        "noteContains": "पृथ्वी के भौतिक आकार का कोई वैज्ञानिक निष्कर्ष नहीं निकलता"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:10",
+        "word": 9,
+        "base": "और जो / कोई",
+        "context": "कोई",
+        "noteContains": "अगले हुव के सर्वनाम का संबंध भी उसी कोई से साझा"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "13:30",
+        "word": 5,
+        "base": "पूर्णता पर ज़ोर",
+        "context": "चुकी थीं",
+        "noteContains": "पहले ही पूरा हो चुके काम पर ज़ोर देता है"
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "13:10",
+        "anchor": "कोई रात में",
+        "text": "कोई",
+        "primary": 9,
+        "owners": [
+          9,
+          10
+        ],
+        "reason": "Man introduces the person and huwa resumes that same person as the subject; Hindi writes one third koi. The copula ho belongs to the hidden predicate, not the pronoun."
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; Man introduces the person and huwa resumes that same person as the subject; Hindi writes one third koi. The copula ho belongs to the hidden predicate, not the pronoun."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "13:30",
+        "anchor": "गुज़र चुकी थीं",
+        "text": "चुकी थीं",
+        "primary": 5,
+        "owners": [
+          5,
+          6
+        ],
+        "reason": "Qad asserts prior completion and perfect khalat already carries past event; the one Hindi completed-past auxiliary expresses both."
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; Qad asserts prior completion and perfect khalat already carries past event; the one Hindi completed-past auxiliary expresses both."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "13:2",
+        "primary": 23,
+        "owners": [
+          23,
+          26
+        ],
+        "anchor": "ताकि तुम अपने रब",
+        "text": "तुम",
+        "reason": "The explicit personal subject in lallakum and tuqinun is one written Hindi tum; purpose taaki stays with23."
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; The explicit personal subject in lallakum and tuqinun is one written Hindi tum; purpose taaki stays with23."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "13:13",
+        "primary": 13,
+        "owners": [
+          13,
+          14
+        ],
+        "anchor": "वे अल्लाह के बारे में",
+        "text": "वे",
+        "reason": "Wahum and finite yujadilun have the same personal subject, one written Hindi ve; disputing predicate stays14."
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; Wahum and finite yujadilun have the same personal subject, one written Hindi ve; disputing predicate stays14."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "13:30",
+        "primary": 15,
+        "owners": [
+          15,
+          16
+        ],
+        "anchor": "और वे रहमान का",
+        "text": "वे",
+        "reason": "Wahum and finite yakfurun have the same personal subject, one written Hindi ve; aur stays15."
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; Wahum and finite yakfurun have the same personal subject, one written Hindi ve; aur stays15."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "13:41",
+        "primary": 3,
+        "owners": [
+          3,
+          4,
+          6
+        ],
+        "anchor": "देखा कि हम ज़मीन",
+        "text": "हम",
+        "reason": "Anna explicitly names the first-person-plural subject of nati and concurrent nanqusuha. The Hindi compound predicate has one written hum; ki remains3 and the two lexical verb fragments remain4/6."
+      },
+      "reason": "Fresh rad Arabic/Hindi reading and independent cross-review; Anna explicitly names the first-person-plural subject of nati and concurrent nanqusuha. The Hindi compound predicate has one written hum; ki remains3 and the two lexical verb fragments remain4/6."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:8",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "अगर तुम और",
+            "text": "तुम"
+          },
+          {
+            "anchor": "सब नाशुक्री करो",
+            "text": "नाशुक्री करो"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:8",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "अगर तुम और",
+            "text": "तुम"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:21",
+        "word": 8,
+        "pieces": [
+          {
+            "anchor": "बेशक हम तुम्हारे",
+            "text": "बेशक हम"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:21",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "बेशक हम तुम्हारे",
+            "text": "हम"
+          },
+          {
+            "anchor": "पीछे चलने वाले थे",
+            "text": "थे"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:22",
+        "word": 35,
+        "pieces": [
+          {
+            "anchor": "बेशक मैं उसका",
+            "text": "मैं"
+          },
+          {
+            "anchor": "उसका इनकार करता हूँ",
+            "text": "इनकार करता हूँ"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:36",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "यक़ीनन इन बुतों ने लोगों",
+            "text": "यक़ीनन इन बुतों ने"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:36",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "यक़ीनन इन बुतों ने लोगों",
+            "text": "इन बुतों ने"
+          },
+          {
+            "anchor": "बहुतों को भटका दिया",
+            "text": "भटका दिया"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:37",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "बेशक मैंने अपनी औलाद",
+            "text": "बेशक मैंने"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:37",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "बेशक मैंने अपनी औलाद",
+            "text": "मैंने"
+          },
+          {
+            "anchor": "घाटी में बसाया है",
+            "text": "बसाया है"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:38",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "यक़ीनन तू जानता है",
+            "text": "यक़ीनन तू"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:38",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "यक़ीनन तू जानता है",
+            "text": "तू"
+          },
+          {
+            "anchor": "जानता है कि हम",
+            "text": "जानता है कि"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:9",
+        "word": 26,
+        "pieces": [
+          {
+            "anchor": "बेशक हम उस बात को",
+            "text": "बेशक हम"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:9",
+        "word": 27,
+        "pieces": [
+          {
+            "anchor": "बेशक हम उस बात को",
+            "text": "हम"
+          },
+          {
+            "anchor": "बात को नहीं मानते",
+            "text": "नहीं मानते"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:25",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "ताकि वे सीख लें",
+            "text": "ताकि वे"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:25",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "ताकि वे सीख लें",
+            "text": "वे सीख लें"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:37",
+        "word": 25,
+        "pieces": [
+          {
+            "anchor": "ताकि वे शुक्र करें",
+            "text": "ताकि वे"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "14:37",
+        "word": 26,
+        "pieces": [
+          {
+            "anchor": "ताकि वे शुक्र करें",
+            "text": "वे शुक्र करें"
+          }
+        ]
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; complete precise selection includes all discontinuous fragments and excludes unrelated neighbors."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:8",
+        "word": 5,
+        "anchor": "अगर तुम और",
+        "text": "तुम"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:21",
+        "word": 8,
+        "anchor": "बेशक हम तुम्हारे",
+        "text": "हम"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:22",
+        "word": 34,
+        "anchor": "बेशक मैं उसका",
+        "text": "मैं"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:36",
+        "word": 2,
+        "anchor": "यक़ीनन इन बुतों ने लोगों",
+        "text": "इन बुतों ने"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:37",
+        "word": 2,
+        "anchor": "बेशक मैंने अपनी औलाद",
+        "text": "मैंने"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:38",
+        "word": 2,
+        "anchor": "यक़ीनन तू जानता है",
+        "text": "तू"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:9",
+        "word": 26,
+        "anchor": "बेशक हम उस बात को",
+        "text": "बेशक"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:9",
+        "word": 26,
+        "anchor": "बेशक हम उस बात को",
+        "text": "हम"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:9",
+        "word": 27,
+        "anchor": "बात को नहीं मानते",
+        "text": "नहीं मानते"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:25",
+        "word": 11,
+        "anchor": "ताकि वे सीख लें",
+        "text": "ताकि"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:25",
+        "word": 11,
+        "anchor": "ताकि वे सीख लें",
+        "text": "वे"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:25",
+        "word": 12,
+        "anchor": "ताकि वे सीख लें",
+        "text": "सीख लें"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:37",
+        "word": 25,
+        "anchor": "ताकि वे शुक्र करें",
+        "text": "ताकि"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:37",
+        "word": 25,
+        "anchor": "ताकि वे शुक्र करें",
+        "text": "वे"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "14:37",
+        "word": 26,
+        "anchor": "ताकि वे शुक्र करें",
+        "text": "शुक्र करें"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:8",
+        "word": 4,
+        "base": "तुम इनकार / नाशुक्री करो",
+        "context": "तुम … नाशुक्री करो",
+        "noteContains": "हिंदी का एक «तुम» दोनों शब्दों से साझा"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:8",
+        "word": 5,
+        "base": "तुम सब",
+        "context": "तुम",
+        "noteContains": "हिंदी से टैप करने पर यही शब्द मुख्य कड़ी"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:21",
+        "word": 8,
+        "base": "बेशक हम",
+        "context": "बेशक हम",
+        "noteContains": "«बेशक» सिर्फ़ इसी शब्द"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:21",
+        "word": 9,
+        "base": "हम थे",
+        "context": "हम … थे",
+        "noteContains": "थे की क्रिया और हम का जुड़ा सर्वनाम"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:22",
+        "word": 34,
+        "base": "बेशक मैं",
+        "context": "बेशक मैं",
+        "noteContains": "«बेशक» केवल इसी शब्द"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:22",
+        "word": 35,
+        "base": "मैंने इनकार किया",
+        "context": "मैं … इनकार करता हूँ",
+        "noteContains": "क्रिया का जुड़ा कर्ता मैं"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:36",
+        "word": 2,
+        "base": "यक़ीनन वे",
+        "context": "यक़ीनन इन बुतों ने",
+        "noteContains": "«यक़ीनन» का ज़ोर केवल इसी शब्द"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:36",
+        "word": 3,
+        "base": "उन्होंने भटका दिया",
+        "context": "इन बुतों ने … भटका दिया",
+        "noteContains": "बहुवचन कर्ता जुड़ा"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:37",
+        "word": 2,
+        "base": "बेशक मैं",
+        "context": "बेशक मैंने",
+        "noteContains": "«बेशक» केवल इसी शब्द"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:37",
+        "word": 3,
+        "base": "मैंने बसाया है",
+        "context": "मैंने … बसाया है",
+        "noteContains": "बसाने वाला मैं"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:38",
+        "word": 2,
+        "base": "यक़ीनन तू",
+        "context": "यक़ीनन तू",
+        "noteContains": "«यक़ीनन» केवल इसी शब्द"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:9",
+        "word": 12,
+        "base": "से / की ओर से",
+        "context": "के",
+        "noteContains": "«बाद» का अपना अर्थ अगले शब्द में"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:9",
+        "word": 13,
+        "base": "उनके बाद",
+        "context": "उनके बाद थे",
+        "noteContains": "«बाद» केवल इसी शब्द का"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:14",
+        "word": 3,
+        "base": "से / की ओर से",
+        "context": "के",
+        "noteContains": "«बाद» का अपना अर्थ अगले शब्द में"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:14",
+        "word": 4,
+        "base": "उनके बाद",
+        "context": "उनके बाद",
+        "noteContains": "«बाद» केवल इसी शब्द का"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:16",
+        "word": 1,
+        "base": "से / की ओर से",
+        "context": "के",
+        "noteContains": "«आगे» का अपना अर्थ अगले शब्द में"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:16",
+        "word": 2,
+        "base": "उसके पीछे / उसके आगे",
+        "context": "उसके आगे",
+        "noteContains": "«आगे» केवल इसी शब्द का"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:17",
+        "word": 13,
+        "base": "और … से",
+        "context": "और … के",
+        "noteContains": "«आगे» का अपना अर्थ अगले शब्द में"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:17",
+        "word": 14,
+        "base": "उसके पीछे / उसके आगे",
+        "context": "उसके आगे",
+        "noteContains": "«आगे» केवल इसी शब्द का"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:9",
+        "word": 26,
+        "base": "बेशक हम",
+        "context": "बेशक हम",
+        "noteContains": "«बेशक» केवल इसी शब्द"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:9",
+        "word": 27,
+        "base": "हमने इनकार किया",
+        "context": "हम … नहीं मानते",
+        "noteContains": "इनकार के साथ हम का सर्वनाम"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:25",
+        "word": 11,
+        "base": "ताकि वे",
+        "context": "ताकि वे",
+        "noteContains": "«ताकि» केवल इसी शब्द"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:25",
+        "word": 12,
+        "base": "वे सीख लेते हैं",
+        "context": "वे सीख लें",
+        "noteContains": "वे लोग भी जुड़े हैं"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:37",
+        "word": 25,
+        "base": "ताकि वे",
+        "context": "ताकि वे",
+        "noteContains": "हिंदी का अंतिम «वे»"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "14:37",
+        "word": 26,
+        "base": "वे शुक्र करते हैं",
+        "context": "वे शुक्र करें",
+        "noteContains": "पहले नमाज़ वाले «वे» से अलग"
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "14:8",
+        "primary": 5,
+        "owners": [
+          4,
+          5
+        ],
+        "anchor": "अगर तुम और",
+        "text": "तुम",
+        "reason": "The same Hindi subject realizes both the explicit pronoun and the finite verb person. Only the subject is shared; emphasis, verbs and neighboring nouns remain separate."
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; The same Hindi subject realizes both the explicit pronoun and the finite verb person. Only the subject is shared; emphasis, verbs and neighboring nouns remain separate."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "14:21",
+        "primary": 8,
+        "owners": [
+          8,
+          9
+        ],
+        "anchor": "बेशक हम तुम्हारे",
+        "text": "हम",
+        "reason": "The same Hindi subject realizes both the explicit pronoun and the finite verb person. Only the subject is shared; emphasis, verbs and neighboring nouns remain separate."
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; The same Hindi subject realizes both the explicit pronoun and the finite verb person. Only the subject is shared; emphasis, verbs and neighboring nouns remain separate."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "14:22",
+        "primary": 34,
+        "owners": [
+          34,
+          35
+        ],
+        "anchor": "बेशक मैं उसका",
+        "text": "मैं",
+        "reason": "The same Hindi subject realizes both the explicit pronoun and the finite verb person. Only the subject is shared; emphasis, verbs and neighboring nouns remain separate."
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; The same Hindi subject realizes both the explicit pronoun and the finite verb person. Only the subject is shared; emphasis, verbs and neighboring nouns remain separate."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "14:36",
+        "primary": 2,
+        "owners": [
+          2,
+          3
+        ],
+        "anchor": "यक़ीनन इन बुतों ने लोगों",
+        "text": "इन बुतों ने",
+        "reason": "The same Hindi subject realizes both the explicit pronoun and the finite verb person. Only the subject is shared; emphasis, verbs and neighboring nouns remain separate."
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; The same Hindi subject realizes both the explicit pronoun and the finite verb person. Only the subject is shared; emphasis, verbs and neighboring nouns remain separate."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "14:37",
+        "primary": 2,
+        "owners": [
+          2,
+          3
+        ],
+        "anchor": "बेशक मैंने अपनी औलाद",
+        "text": "मैंने",
+        "reason": "The same Hindi subject realizes both the explicit pronoun and the finite verb person. Only the subject is shared; emphasis, verbs and neighboring nouns remain separate."
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; The same Hindi subject realizes both the explicit pronoun and the finite verb person. Only the subject is shared; emphasis, verbs and neighboring nouns remain separate."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "14:38",
+        "primary": 2,
+        "owners": [
+          2,
+          3
+        ],
+        "anchor": "यक़ीनन तू जानता है",
+        "text": "तू",
+        "reason": "The same Hindi subject realizes both the explicit pronoun and the finite verb person. Only the subject is shared; emphasis, verbs and neighboring nouns remain separate."
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; The same Hindi subject realizes both the explicit pronoun and the finite verb person. Only the subject is shared; emphasis, verbs and neighboring nouns remain separate."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "14:9",
+        "primary": 26,
+        "owners": [
+          26,
+          27
+        ],
+        "anchor": "बेशक हम उस बात को",
+        "text": "हम",
+        "reason": "The personal suffix in inna and attached first-plural subject in kafarna denote the same written हम; emphasis remains solely26."
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; The personal suffix in inna and attached first-plural subject in kafarna denote the same written हम; emphasis remains solely26."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "14:25",
+        "primary": 11,
+        "owners": [
+          11,
+          12
+        ],
+        "anchor": "ताकि वे सीख लें",
+        "text": "वे",
+        "reason": "The laallahum pronoun and attached plural subject in taking heed share written वे; purpose particle ताकि remains11."
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; The laallahum pronoun and attached plural subject in taking heed share written वे; purpose particle ताकि remains11."
+    },
+    {
+      "file": "shared-cases.json",
+      "case": {
+        "ref": "14:37",
+        "primary": 25,
+        "owners": [
+          25,
+          26
+        ],
+        "anchor": "ताकि वे शुक्र करें",
+        "text": "वे",
+        "reason": "The final laallahum and thanking verb share only final वे; the earlier prayer subject and purpose particles are not borrowed."
+      },
+      "reason": "Fresh ibrahim Arabic/Hindi reading and independent cross-review; The final laallahum and thanking verb share only final वे; the earlier prayer subject and purpose particles are not borrowed."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:59",
+        "word": 14,
+        "anchor": "मैं नाप पूरा",
+        "text": "नाप"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 9,
+        "anchor": "वे जब अपने घरवालों",
+        "text": "जब"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 9,
+        "anchor": "लौटें, तो उसे",
+        "text": "तो"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:94",
+        "word": 8,
+        "anchor": "यूसुफ़ की महक",
+        "text": "महक"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:94",
+        "word": 12,
+        "anchor": "तुम मुझे बहका हुआ",
+        "text": "मुझे"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:97",
+        "word": 8,
+        "anchor": "हम दोषी थे",
+        "text": "दोषी"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:108",
+        "word": 15,
+        "anchor": "और मैं शिर्क",
+        "text": "मैं"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:108",
+        "word": 10,
+        "anchor": "मैं और जो मेरे रास्ते",
+        "text": "और जो"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "12:110",
+        "word": 7,
+        "anchor": "उनसे पहले ही झूठ",
+        "text": "पहले ही"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; this Hindi fragment has the explicitly reviewed primary Arabic owner."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:59",
+        "word": 13,
+        "base": "मैं पूरा देता हूँ",
+        "context": "मैं … पूरा देता हूँ",
+        "noteContains": "बोलने वाले का मैं शामिल है"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 8,
+        "base": "वे उसे पहचानते हैं",
+        "context": "वे … उसे पहचान लें",
+        "noteContains": "पहला वे इसी क्रिया से भी जुड़ा है"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 10,
+        "base": "वे लौटे",
+        "context": "वे … लौटें",
+        "noteContains": "लौटने और पहचानने दोनों कामों का"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:62",
+        "word": 14,
+        "base": "वे लौटते हैं",
+        "context": "वे फिर लौट आएँ",
+        "noteContains": "दूसरा वे इसी क्रिया से भी जुड़ा है"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:78",
+        "word": 13,
+        "base": "हम आपको पाते हैं",
+        "context": "हम आपको … पाते हैं",
+        "noteContains": "हम, आपको और देखने या पाने"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:94",
+        "word": 7,
+        "base": "मैं ज़रूर पाता हूँ",
+        "context": "मुझे यक़ीनन … आ रही है",
+        "noteContains": "हिंदी का पहला मुझे"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:96",
+        "word": 15,
+        "base": "मैं जानता हूँ",
+        "context": "मैं … जानता हूँ",
+        "noteContains": "अल्लाह की ओर से और वे बातें अलग"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:97",
+        "word": 7,
+        "base": "हम थे",
+        "context": "हम … थे",
+        "noteContains": "दोषी अगले ख़ातिईन का अर्थ"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:102",
+        "word": 14,
+        "base": "वे चाल चलते हैं",
+        "context": "वे चाल चल रहे थे",
+        "noteContains": "कहानी के उस समय की बात"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:107",
+        "word": 14,
+        "base": "वे महसूस करते हैं",
+        "context": "इन्हें ख़बर … हो",
+        "noteContains": "भी न पिछले ला का इनकार"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:108",
+        "word": 4,
+        "base": "मैं बुलाता हूँ",
+        "context": "बुलाते हैं",
+        "noteContains": "इसलिए बुलाते हैं आया है"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:110",
+        "word": 8,
+        "base": "उनसे झूठ बोला गया",
+        "context": "उनसे … झूठ कहा गया था",
+        "noteContains": "अल्लाह का वादा झूठा था"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:88",
+        "word": 15,
+        "base": "नाप / माप",
+        "context": "अनाज का … हिस्सा",
+        "noteContains": "पिछले फ़अव्फ़ि शब्द की क्रिया"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "12:100",
+        "word": 41,
+        "base": "जिस बात के लिए",
+        "context": "जो … उसे",
+        "noteContains": "संबंध बताने वाला लाम"
+      },
+      "reason": "Fresh yusuf-independent Arabic/Hindi reading and independent cross-review; the individual base/context and visible note express the reviewed Arabic word."
+    }
+  ]
+}

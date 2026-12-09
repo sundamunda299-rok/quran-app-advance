@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "baseline": "68ccc016017975b207af586010ec9fc87b3f62fd",
-  "tree": "38813b9ba60e93e1fee6de7eeccc376a1f65ee73",
+  "baseline": "2982bc64c4e4096e349ae7ce9f8e612af0803485",
+  "tree": "fed4273c53c50809319f0068f707b3a8bda0b388",
   "successors": {
     ".github/workflows/verify-offline-content.yml": {
-      "before": "47403df21be47d980d50295f6fdc2b18abbeca6a51a1137a4e92d80e5aed7cf0",
-      "after": "f30abfca1fc3c70aaa5d4ea03bde3d404dc99964ca591288aa2b2e029650eed0",
-      "reason": "Preserve all14 accepted Para12 gate routes, its direct test and both predecessor snapshot preparations; add current Para11 checks and the accepted main68ccc checkout."
+      "before": "83997f2c7926c8c532317c74b5bd993bad081c1a8e67f8329f23c222b32c32f4",
+      "after": "f657afe4764714f9114765f56ffee1aca284962621e995bccc1efcacc37372a9",
+      "reason": "Preserve all15 accepted Para13 gate routes, both accepted direct scripts and all predecessor snapshot preparations; also run unchanged Para13 semantics live and add current Para11 checks against accepted main2982."
     },
     "app/src/main/assets/easy-hindi/009.json": {
       "before": "57897d24b025f609e4b28786d28a0d0ab4fca5db2550ab59cfc59da4f9e8ef09",
@@ -24,9 +24,9 @@
       "reason": "Regenerate reviewed Para11 Hud1–5 while preserving every accepted Para12 Hud6–123 runtime/export row."
     },
     "app/src/main/assets/easy-hindi/manifest.json": {
-      "before": "f2a48817351d6c274f9e7a9e32ce345825cdfe881e4b0057cb45fb5b913e1d8d",
-      "after": "fcb0e55f5f44725f517d5aac3acaf8af1bf461ef8aba5989f3f1ce9463480fd7",
-      "reason": "Mirror the combined verified Easy Hindi manifest and retain the accepted Para12 review metadata."
+      "before": "560f110fe3f6c63d190a220949c62840de32bc5e697f2736b40c2a26ae5a6eab",
+      "after": "5c77bef93bd746d1c5f497fddaed6edde2b46fb14eb4403e0d2ee07a3400656b",
+      "reason": "Mirror the combined verified Easy Hindi manifest with accepted Para12 and Para13 review metadata intact."
     },
     "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": {
       "before": "b244e56b83d5fba00055bb397106638a7f5153e2b4267f050f852c9f8172b2c4",
@@ -49,24 +49,24 @@
       "reason": "Regenerate reviewed Para11 Hud1–5 while preserving every accepted Para12 Hud6–123 runtime/export row."
     },
     "data/easy-hindi/manifest.json": {
-      "before": "f2a48817351d6c274f9e7a9e32ce345825cdfe881e4b0057cb45fb5b913e1d8d",
-      "after": "fcb0e55f5f44725f517d5aac3acaf8af1bf461ef8aba5989f3f1ce9463480fd7",
-      "reason": "Regenerate Para11 checksums and metadata at combined edition1.3.86 while retaining every accepted Para12 metadata field and Surah12 checksum."
+      "before": "560f110fe3f6c63d190a220949c62840de32bc5e697f2736b40c2a26ae5a6eab",
+      "after": "5c77bef93bd746d1c5f497fddaed6edde2b46fb14eb4403e0d2ee07a3400656b",
+      "reason": "Regenerate Para11 checksums and metadata at combined edition1.3.87 while retaining every accepted Para12/Para13 metadata field and all other surah checksums."
     },
     "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py": {
       "before": "98be88f251f0e67c5bfb214aaf0a1724992aaef3e1081fc17da71ae2854508d2",
-      "after": "e01cfdace6c472066c37788e4e29af6f33eef0e4968f2b4be81082d5fad20b4c",
-      "reason": "Add exactly the mandatory Para11 transition input to the synthetic test setup; preserve every parallel-reader control and production hashing requirement."
+      "after": "efb2fd5579d9b0bfc7b8c08004f93eb4c0f1b136c9b5ea556074497bd5cb400b",
+      "reason": "Add exactly the mandatory Para11 transition and Para13 fixture-successor inputs to synthetic setup; preserve every parallel-reader assertion and scenario."
     },
     "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": {
-      "before": "c6b79c327b3bd657c73d9ac61dae738c1ffaa2746e2222c993d273a46d308d24",
-      "after": "0abe6a6edc89550a5acf8a0835fbd586b2c3335498ea7669891456271e8a96a7",
-      "reason": "Preserve all281 accepted test method bodies including the fresh Para12 regression; add the six reviewed Para11 regressions and exact fixture transitions."
+      "before": "9374858bcc7b8b7a08e045f9b41f47b3ee56a62a5150cf3e1fe754e759ceda08",
+      "after": "122d68329b1a9e093e378e6b924510adb375ee0af8c05ac6982b079c94aa2a6f",
+      "reason": "Preserve all281 accepted test method bodies and incoming Para13 fixture semantics; retain the six reviewed Para11 regressions and exact fixture transitions."
     },
     "docs/easy-hindi-reviews/native-reader/run_all.py": {
       "before": "7fbc893b1a32be45e9966c2f7bdcdbe8c473e117dfd4c0a53743f40d12610a56",
-      "after": "0c402a9d4624075f399f945d023be98982d03b3f5d79547653da8a67c880fd00",
-      "reason": "Include the reviewed Para11 fixture-transition receipt among stable native inputs."
+      "after": "02028663a8973e026b2a19d8577543df4cfb84ee1840ea82d935f12897645f69",
+      "reason": "Require both the reviewed Para11 transition receipt and the accepted Para13 fixture-successors receipt among stable native inputs; preserve all other runner logic."
     },
     "source-vault/easy-hindi/surah-009.json": {
       "before": "b849da180a25bb53d0f50d0f50a0474c85b2d81f573e65d0a715daff12d42a56",
@@ -84,23 +84,25 @@
       "reason": "Apply only reviewed Para11 Hud1–5 changes while preserving all accepted Para12 Hud6–123 rows and their original authored bytes."
     },
     "tools/build_easy_hindi.py": {
-      "before": "33e10e0e9c7f26316f749ad1b5e1226c256773bf1540b03298ad702bc33d389f",
-      "after": "7d40886554331883700505e345f65d58729b8de9198fe59bd465450764054227",
-      "reason": "Publish combined edition1.3.86 and fresh Para11 metadata while preserving accepted Para12 edition1.3.85 metadata and all compiler logic."
+      "before": "8a50dee1a85cea95806b56bf292eecbe0d69cd27b07686f2496673a0768ae7ef",
+      "after": "8073eb91804552d632dbb7a8a618fde6e08ec6223a07faaa397e499ba97f2f82",
+      "reason": "Publish combined edition1.3.87 and fresh Para11 metadata while preserving accepted Para12 edition1.3.85, Para13 edition1.3.86 and all compiler logic."
     }
   },
   "addedFiles": {
-    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/README.md": "e87effe3333275cb44f5a2144cfdd4e630bd3a3ff27188c2944799afd2adc183",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/README.md": "54fe4ca2bdda8199945bacc17ce16beab44219e227aa6d9d141f1ecbe34f5bbe",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/change-ledger.json": "5bab08cfa9c0414f420f86c193da931ef579fc6b9030cd43d544d0636db850c6",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/changed-row-crossreview.json": "5effde26c6742a20c4ebf1de57a3cc47966940ab0de1043f591a6ce0297bf687",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/ci-reader-setup-followup.json": "fd45ef9df918dff1a268e957baa23629896025b7e3abf20c719b0e953276ebd1",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/clause-note-cases.json": "2c4f541b358763b49933b36b1e3934bbe022c83d0ad28d0b15c55205904ffea5",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/concurrent-native-receipt.json": "738976d6410c09abe7679bd133d8c26dc2fa003a1d2b6febabaca4fb543cc9f8",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/concurrent-para12-preservation.json": "2d2a3255764edd93fc579b8ce329624b19a6c2cd1aa7086a4d93accacbec54bf",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/concurrent-para13-native-receipt.json": "5cf1033648a733893755d50781025c1b81bec5db4559d5c3a91999c9aa70ecf6",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/concurrent-para13-preservation.json": "ec3c2bea0bbe75641f43bce1b0acc7ad278e30fc0e2c890b87a1c1a7a21f0b90",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/connected-continuation-cases.json": "e79321b90f3d7497230313d38f36d67899249a76b18d7967763a3383d351f4c0",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/continuation-cases.json": "55c92caf7292fc30d2f583503357b6999ff5cd50279295c92baba2b0428bddde",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/implementation-review.json": "5813ca7d57c03fe4bd5d5156015e4e76824e3fe7227f75a57bdc23176a16401b",
-    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/integration.py": "6501254f67904ef92f04cd2c37815f0d4c2a3c27f35c67197ed4ea70121fc7ad",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/integration.py": "e46abcd21b308b01b40e7c4eada6d9326b09da634e8fbdd34658d2f83c46fbec",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/literal-cases.json": "385006aea00ff079a8006fd6848110e3cc2e4d6c640d423371089ccd8e3fecde",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-fixture-transitions.json": "c88ce60c032685755632bbaf4a950fdab3653e0234471f38c6758833b2d8b556",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-focused-initial.json": "ff2d8eec74bfcec51aff310bdc63a4b144c9f4a4ab92da5d92cf8ef303c57507",
@@ -111,10 +113,11 @@
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/primary-yunus-056-109.json": "d1e1268016c5a5d2049f972ab91e772da2dbaa50f7b8172bc92a81c0b5a16cd8",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/reverse-cases.json": "3f0abba2d866e99aa271b59db591e6b04ad88e983a23949be47f0caa562ae8d8",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/root-second-reading.json": "6dadcdc40cf937b901de371018124331cfe7169ab27634dab1b63f1aa93c2e20",
-    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/test_integration.py": "3fb79898fd1f39bd7d3aa1975db92b4f9fd7d2dd3fc37691ddf516ea50380d02",
-    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/test_review.py": "dca0d9e2b27728bff5b38fed04d007b9447d10bc7b9974fde1e07a74de10e77c",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/test_integration.py": "9d59726ca3b48f57349014d51bd2e081337e27faff072d3f135e0d35e34f407e",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/test_review.py": "bc5aea494888ca978829d46da833669a6b6211e9440ca099e46df980e8f47075",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/verification-after-para12-merge.json": "a651c95290f87be7daad402e7e9e63492e03eec51a39408a9210a5668c72080d",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/verification-after-para13-merge.json": "b6bf74f43bf5ec75fd56afadafb1de8377791a3835791a91d08972052beae42c",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/verification.json": "bf30d59661844c5eb4ddf6568700a2100add96b9aad8df10d34ca749208ab1f3",
-    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/verify.py": "585db8876c35cefa7c64e4bf2d5f332b128ed929036cb63e47d378607fa9fe41"
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/verify.py": "edafaf5aa97673145796a5b91460d0e07bebef0b63688b9a38d386c3f7caca88"
   }
 }

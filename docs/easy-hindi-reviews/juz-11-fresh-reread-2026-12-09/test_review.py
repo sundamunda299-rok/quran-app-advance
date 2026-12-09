@@ -276,6 +276,19 @@ class ReviewMutations(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "Out-of-scope file changed"):
                         review.scope_checks(review.ROOT, self.baseline, self.layers)
 
+    def test_incoming_para_thirteen_files_cannot_roll_back(self):
+        before_para_thirteen = review.Baseline(review.ROOT, '68ccc016017975b207af586010ec9fc87b3f62fd')
+        original_read = Path.read_bytes
+        for surah in (12, 13, 14):
+            for relative in review.paths(surah):
+                with self.subTest(file=relative):
+                    target = review.ROOT / relative
+                    before = before_para_thirteen.read(relative)
+                    self.assertNotEqual(before, original_read(target))
+                    with mock.patch.object(Path, 'read_bytes', lambda path: before if path == target else original_read(path)):
+                        with self.assertRaisesRegex(ValueError, 'Out-of-scope file changed'):
+                            review.scope_checks(review.ROOT, self.baseline, self.layers)
+
     def test_missing_outside_surah_cannot_disappear_from_inventory(self):
         with tempfile.TemporaryDirectory(prefix="juz11-outside-inventory-") as folder:
             root = Path(folder)

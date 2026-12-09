@@ -33,7 +33,7 @@ class Para11Integration(unittest.TestCase):
         self.assertEqual(result['status'], 'PASS')
         self.assertEqual((result['preservedAcceptedFiles'], result['reviewedSuccessors'],
                           result['preservedNativeMethods'], result['currentNativeMethods']),
-                         (3367, 17, 281, 287))
+                         (3405, 17, 281, 287))
         self.assertEqual(result['scope']['reviewedLayerRows'], 453)
         self.assertEqual(result['semanticAudit']['status'], 'passed')
 
@@ -148,11 +148,13 @@ class Para11Integration(unittest.TestCase):
                 review.verify_reader_scope()
 
     def test_runner_must_hash_fresh_transition_receipt(self):
-        marker = f"        Path('{review.DIRECTORY}/native-fixture-transitions.json'),\n".encode()
-        self.assertIn(marker, review.safe_bytes(review.ROOT, review.NATIVE_RUNNER))
-        with self.altered_bytes(review.NATIVE_RUNNER, lambda raw: raw.replace(marker, b'', 1)):
-            with self.assertRaisesRegex(ValueError, 'runner omitted'):
-                review.verify_reader_scope()
+        for path in review.NATIVE_INPUT_ADDITIONS:
+            with self.subTest(input=path):
+                marker = f"        Path('{path}'),\n".encode()
+                self.assertIn(marker, review.safe_bytes(review.ROOT, review.NATIVE_RUNNER))
+                with self.altered_bytes(review.NATIVE_RUNNER, lambda raw: raw.replace(marker, b'', 1)):
+                    with self.assertRaisesRegex(ValueError, 'runner omitted'):
+                        review.verify_reader_scope()
 
     def test_historical_workflow_argument_cannot_disappear(self):
         marker = b' --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication"'
@@ -257,18 +259,21 @@ class Para11Integration(unittest.TestCase):
         self.assertEqual(env['PYTHONDONTWRITEBYTECODE'], '1')
 
     def test_parallel_reader_accepts_only_the_reviewed_setup_insertion(self):
-        addition = f"                         '{review.DIRECTORY}/native-fixture-transitions.json',\n".encode()
         current = review.safe_bytes(review.ROOT, review.PARALLEL_TESTS)
-        self.assertNotIn(addition, review.original(review.PARALLEL_TESTS))
-        self.assertEqual(current.count(addition), 1)
+        for path in review.NATIVE_INPUT_ADDITIONS:
+            addition = f"                         '{path}',\n".encode()
+            self.assertNotIn(addition, review.original(review.PARALLEL_TESTS))
+            self.assertEqual(current.count(addition), 1)
         self.assertEqual(current, review.expected_parallel_reader_tests())
         review.verify_parallel_reader_scope()
 
     def test_parallel_reader_cannot_omit_its_required_synthetic_input(self):
-        addition = f"                         '{review.DIRECTORY}/native-fixture-transitions.json',\n".encode()
-        with self.altered_bytes(review.PARALLEL_TESTS, lambda raw: raw.replace(addition, b'', 1)):
-            with self.assertRaisesRegex(ValueError, 'Parallel reader test changed beyond the single'):
-                review.verify_parallel_reader_scope()
+        for path in review.NATIVE_INPUT_ADDITIONS:
+            with self.subTest(input=path):
+                addition = f"                         '{path}',\n".encode()
+                with self.altered_bytes(review.PARALLEL_TESTS, lambda raw: raw.replace(addition, b'', 1)):
+                    with self.assertRaisesRegex(ValueError, 'Parallel reader test changed beyond the two'):
+                        review.verify_parallel_reader_scope()
 
     def test_parallel_reader_assertions_and_other_setup_remain_unchanged(self):
         for before, after in ((b'self.assertEqual(code, 0, result)', b'self.assertEqual(code, 1, result)'),
@@ -276,7 +281,7 @@ class Para11Integration(unittest.TestCase):
             with self.subTest(fragment=before):
                 self.assertIn(before, review.safe_bytes(review.ROOT, review.PARALLEL_TESTS))
                 with self.altered_bytes(review.PARALLEL_TESTS, lambda raw: raw.replace(before, after, 1)):
-                    with self.assertRaisesRegex(ValueError, 'Parallel reader test changed beyond the single'):
+                    with self.assertRaisesRegex(ValueError, 'Parallel reader test changed beyond the two'):
                         review.verify_parallel_reader_scope()
 
     def test_incoming_para_twelve_options_are_forwarded_unchanged(self):
@@ -291,19 +296,20 @@ class Para11Integration(unittest.TestCase):
 
     def test_incoming_para_twelve_metadata_is_not_reversioned_or_removed(self):
         original = review.safe_bytes
-        for remove in (False, True):
+        for key, remove in ((key, remove) for key in ('paraTwelveFreshReview', 'paraThirteenFreshReview')
+                            for remove in (False, True)):
             def read(root, path, mode=None):
                 raw = original(root, path, mode)
                 if path in (review.MANIFEST, review.ASSET_MANIFEST):
                     data = json.loads(raw)
                     if remove:
-                        del data['paraTwelveFreshReview']
+                        del data[key]
                     else:
-                        data['paraTwelveFreshReview']['edition'] = review.EDITION
+                        data[key]['edition'] = review.EDITION
                     return json.dumps(data, ensure_ascii=False).encode()
                 return raw
 
-            with self.subTest(remove=remove), patch.object(review, 'safe_bytes', side_effect=read):
+            with self.subTest(key=key, remove=remove), patch.object(review, 'safe_bytes', side_effect=read):
                 with self.assertRaisesRegex(ValueError, 'Unrelated (manifest fields|metadata changed)'):
                     review.verify_metadata(self.helper)
 
@@ -319,9 +325,10 @@ class Para11Integration(unittest.TestCase):
 
     def test_incoming_para_twelve_validator_remains_immutable(self):
         receipt = review.load_contract()
-        with self.altered_bytes(review.PREVIOUS + '/verify.py', lambda raw: raw + b'\n'):
-            with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
-                review.verify_files(receipt)
+        for directory in (review.PARA_TWELVE, review.PREVIOUS):
+            with self.subTest(review=directory), self.altered_bytes(directory + '/verify.py', lambda raw: raw + b'\n'):
+                with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
+                    review.verify_files(receipt)
 
     def test_incoming_workflow_keeps_every_route_and_both_snapshot_preparations(self):
         before = review.original(review.WORKFLOW).decode()
@@ -329,15 +336,40 @@ class Para11Integration(unittest.TestCase):
         old_command = f'python3 {review.PREVIOUS}/integration.py'
         new_command = f'python3 {review.DIRECTORY}/integration.py'
         inherited = [line for line in before.splitlines() if old_command in line]
-        self.assertEqual(len(inherited), 14)
+        self.assertEqual(len(inherited), 15)
         for line in inherited:
             self.assertIn(line.replace(old_command, new_command), after)
         preparation = '      - name: Prepare accepted main before the fresh Para 12 reread\n'
         self.assertEqual(before.count(preparation), 2)
         self.assertEqual(after.count(preparation), 2)
         self.assertEqual(after.count('snapshot="$RUNNER_TEMP/accepted-para12-baseline"'), 2)
+        self.assertEqual(after.count('snapshot="$RUNNER_TEMP/accepted-para13-baseline"'), 2)
         self.assertEqual(after.count('snapshot="$RUNNER_TEMP/accepted-para11-baseline"'), 2)
+        self.assertIn(f'{new_command} --accepted-script {review.PREVIOUS}/verify.py', after)
         self.assertIn(f'{new_command} --accepted-script {review.PREVIOUS}/test_review.py', after)
+        self.assertEqual(after.count(f'          python3 {review.PREVIOUS}/verify.py\n'), 1)
+
+    def test_incoming_para_thirteen_options_are_forwarded_unchanged(self):
+        for forwarded in (['--accepted-check', 'test_review.py'],
+                          ['--snapshot', '/tmp/prior13', '--previous-script', 'test_review.py']):
+            with self.subTest(arguments=forwarded):
+                verify, authenticate, run = self.run_route(forwarded)
+                self.assertEqual(run.call_count, 1)
+                self.assertEqual(run.call_args.args[0],
+                                 [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / 'integration.py'), *forwarded])
+                self.assertEqual((verify.call_count, authenticate.call_count), (2, 2))
+
+    def test_native_inputs_cannot_gain_an_unreviewed_path(self):
+        marker = f"        Path('{review.NATIVE_INPUT_ADDITIONS[0]}'),\n".encode()
+        extra = b"        Path('docs/unreviewed-input.json'),\n"
+        with self.altered_bytes(review.NATIVE_RUNNER, lambda raw: raw.replace(marker, extra + marker, 1)):
+            with self.assertRaisesRegex(ValueError, 'Native runner changed beyond the two'):
+                review.verify_reader_scope()
+        marker = f"                         '{review.NATIVE_INPUT_ADDITIONS[0]}',\n".encode()
+        extra = b"                         'docs/unreviewed-input.json',\n"
+        with self.altered_bytes(review.PARALLEL_TESTS, lambda raw: raw.replace(marker, extra + marker, 1)):
+            with self.assertRaisesRegex(ValueError, 'Parallel reader test changed beyond the two'):
+                review.verify_parallel_reader_scope()
 
 
 if __name__ == '__main__':
