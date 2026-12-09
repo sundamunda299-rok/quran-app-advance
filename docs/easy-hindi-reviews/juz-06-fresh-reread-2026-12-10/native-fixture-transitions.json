@@ -1,0 +1,1077 @@
+{
+  "schema": 1,
+  "baselineCommit": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "scope": "Para 6 only: 4:148–176 and 5:1–81",
+  "transitionCount": 41,
+  "policy": "Historical bytes, fixture inventories, indices and assertion keys remain unchanged. Each replacement authenticates its entire effective predecessor after existing overlays. No literal fragment assertion count decreases. The only Arabic primary identity change is the explicitly retained 5:49 Hindi न reverse case at complete-review reverse index40.",
+  "files": {
+    "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/literal-cases.json": {
+      "sha256": "9150d358c0d53b0b55b84dd69cda29f6a3657575796a5c768e7ce996ef8eb0ed",
+      "caseCount": 145,
+      "replacements": [
+        {
+          "index": 61,
+          "before": {
+            "ref": "5:81",
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "तो उन्हें अपने साथी",
+                "text": "उन्हें अपने"
+              },
+              {
+                "anchor": "साथी न बनाते",
+                "text": "बनाते"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:81",
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "अगर वे अल्लाह",
+                "text": "वे"
+              },
+              {
+                "anchor": "तो उन्हें अपने साथी",
+                "text": "उन्हें अपने"
+              },
+              {
+                "anchor": "साथी न बनाते",
+                "text": "बनाते"
+              }
+            ]
+          },
+          "reason": "The plural subject वे is written once and belongs to both belief and the conditional taking of allies (اتخذوهم); retain the existing object/verb assertions and add that shared subject."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/literal-cases.json": {
+      "sha256": "de96e662ae6a4757e94ef754bc7277455153b5d304e13a4fc03f678756be3ce3",
+      "caseCount": 27,
+      "replacements": [
+        {
+          "index": 1,
+          "before": {
+            "ref": "4:156",
+            "word": 2,
+            "pieces": [
+              {
+                "anchor": "इनकार करने और मरयम",
+                "text": "और"
+              },
+              {
+                "anchor": "झूठा इल्ज़ाम लगाने की वजह से भी",
+                "text": "लगाने की वजह से भी"
+              }
+            ]
+          },
+          "after": {
+            "ref": "4:156",
+            "word": 2,
+            "pieces": [
+              {
+                "anchor": "और उनके इनकार",
+                "text": "उनके"
+              },
+              {
+                "anchor": "इनकार करने और मरयम",
+                "text": "और"
+              },
+              {
+                "anchor": "झूठा इल्ज़ाम लगाने की वजह से भी",
+                "text": "लगाने की वजह से भी"
+              }
+            ]
+          },
+          "reason": "The same plural possessors are present in both كفرهم and قولهم. Shared उनके belongs to the saying/accusation as well as disbelief; the conjunction and causal phrase remain asserted."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/base-cases.json": {
+      "sha256": "9b57aabdee121191882ca1c255f9cf118057d35855cd0f01b593901cbdfbbfc8",
+      "caseCount": 42,
+      "replacements": [
+        {
+          "index": 1,
+          "before": {
+            "ref": "5:1",
+            "word": 2,
+            "base": "जो लोग",
+            "context": "वे लोग जो"
+          },
+          "after": {
+            "ref": "5:1",
+            "word": 2,
+            "base": "जो लोग",
+            "context": "वालो"
+          },
+          "reason": "The vocative relative الذين supplies वालो; ईमान is now separately owned by آمنوا, while the ordinary relative base remains जो लोग."
+        },
+        {
+          "index": 2,
+          "before": {
+            "ref": "5:1",
+            "word": 3,
+            "base": "वे ईमान लाए",
+            "context": "ईमान लाए"
+          },
+          "after": {
+            "ref": "5:1",
+            "word": 3,
+            "base": "वे ईमान लाए",
+            "context": "ईमान"
+          },
+          "reason": "The actual displayed vocative uses ईमान; the past verb retains its independent ordinary base वे ईमान लाए and its note explains the contextual noun."
+        },
+        {
+          "index": 4,
+          "before": {
+            "ref": "5:8",
+            "word": 14,
+            "base": "कि नहीं",
+            "context": "कि न"
+          },
+          "after": {
+            "ref": "5:8",
+            "word": 14,
+            "base": "कि नहीं",
+            "context": "छोड़ने"
+          },
+          "reason": "ألا carries the negative relation. In the natural Hindi इंसाफ़ छोड़ने it supplies the leaving/not-doing frame, while تعدلوا supplies the separately selectable justice action; the base still records कि नहीं."
+        },
+        {
+          "index": 5,
+          "before": {
+            "ref": "5:8",
+            "word": 15,
+            "base": "तुम इंसाफ़ करो",
+            "context": "इंसाफ़ करो"
+          },
+          "after": {
+            "ref": "5:8",
+            "word": 15,
+            "base": "तुम इंसाफ़ करो",
+            "context": "इंसाफ़"
+          },
+          "reason": "تعدلوا is the positive justice verb. Its contextual noun इंसाफ़ is separately selectable from the negative frame expressed by छोड़ने; its ordinary verb base stays unchanged."
+        },
+        {
+          "index": 11,
+          "before": {
+            "ref": "5:19",
+            "word": 13,
+            "base": "तुम कहो",
+            "context": "तुम कहो"
+          },
+          "after": {
+            "ref": "5:19",
+            "word": 13,
+            "base": "तुम कहो",
+            "context": "तुम … कहो"
+          },
+          "reason": "تقولوا owns the subject and saying verb on either side of the contextual negative scaffold, without absorbing the purpose connector or its contextual negative."
+        },
+        {
+          "index": 13,
+          "before": {
+            "ref": "5:24",
+            "word": 8,
+            "base": "वे बने रहे",
+            "context": "वे बने रहें"
+          },
+          "after": {
+            "ref": "5:24",
+            "word": 8,
+            "base": "वे बने रहें",
+            "context": "वे … हैं"
+          },
+          "reason": "داموا supplies the plural subject and continuing state in the duration clause; ما alone supplies जब तक. Keep both base and contextual assertions."
+        },
+        {
+          "index": 16,
+          "before": {
+            "ref": "5:37",
+            "word": 3,
+            "base": "वे निकलें",
+            "context": "बाहर निकलें"
+          },
+          "after": {
+            "ref": "5:37",
+            "word": 3,
+            "base": "वे बाहर निकलें",
+            "context": "बाहर निकलना"
+          },
+          "reason": "يخرجوا is the exiting verb; its card includes the plural subject and outside motion while the Hindi infinitive is shared with أن."
+        },
+        {
+          "index": 20,
+          "before": {
+            "ref": "5:41",
+            "word": 56,
+            "base": "कि",
+            "context": "कि"
+          },
+          "after": {
+            "ref": "5:41",
+            "word": 56,
+            "base": "कि",
+            "context": "करना"
+          },
+          "reason": "أن nominalizes the following purification verb after wanting; the Hindi करना is shared with that verb, without giving the connector the separate lexical meaning पाक."
+        },
+        {
+          "index": 21,
+          "before": {
+            "ref": "5:41",
+            "word": 57,
+            "base": "वह पाक करे",
+            "context": "वह पाक करे"
+          },
+          "after": {
+            "ref": "5:41",
+            "word": 57,
+            "base": "वह पाक करे",
+            "context": "पाक करना"
+          },
+          "reason": "يطهر supplies purification; its contextual पाक करना includes the Hindi infinitive shared with أن while the ordinary base retains the divine actor."
+        },
+        {
+          "index": 28,
+          "before": {
+            "ref": "5:49",
+            "word": 11,
+            "base": "कि",
+            "context": "कि"
+          },
+          "after": {
+            "ref": "5:49",
+            "word": 11,
+            "base": "कि",
+            "context": "कि … न"
+          },
+          "reason": "أن links the guarded-against outcome; the contextual Hindi purpose/prevention scaffold includes कि and न without claiming a lexical Arabic negative particle."
+        },
+        {
+          "index": 29,
+          "before": {
+            "ref": "5:49",
+            "word": 12,
+            "base": "वे तुम्हें भटकाएँ",
+            "context": "वे तुम्हें … भटका न दें"
+          },
+          "after": {
+            "ref": "5:49",
+            "word": 12,
+            "base": "वे तुम्हें भटकाएँ",
+            "context": "वे तुम्हें भटका … दें"
+          },
+          "reason": "يفتنوك owns the plural subject, second-person object and misleading action. The contextual preventive न belongs to the connector rather than this positive verb."
+        },
+        {
+          "index": 31,
+          "before": {
+            "ref": "5:61",
+            "word": 9,
+            "base": "बेशक हो चुका",
+            "context": "बेशक हो चुका"
+          },
+          "after": {
+            "ref": "5:61",
+            "word": 9,
+            "base": "हो चुका है",
+            "context": "चुके थे"
+          },
+          "reason": "قد supplies completion in the preceding past-verb construction; the base no longer falsely makes every occurrence an independent emphatic assertion."
+        },
+        {
+          "index": 32,
+          "before": {
+            "ref": "5:61",
+            "word": 10,
+            "base": "वे बाहर गए",
+            "context": "वे बाहर गए"
+          },
+          "after": {
+            "ref": "5:61",
+            "word": 10,
+            "base": "वे बाहर गए",
+            "context": "वे … बाहर जा"
+          },
+          "reason": "خرجوا owns the plural subject and exit verb; completion in चुके थे remains with the explicit قد construction."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/literal-cases.json": {
+      "sha256": "9699cd02810a819928a560408d6d00e78c7e0e0707d4fe6047524dc262faf30a",
+      "caseCount": 100,
+      "replacements": [
+        {
+          "index": 37,
+          "before": {
+            "ref": "5:19",
+            "word": 12,
+            "pieces": [
+              {
+                "anchor": "ताकि तुम यह न कहो",
+                "text": "ताकि तुम यह न कहो"
+              },
+              {
+                "anchor": "तुम यह न कहो कि",
+                "text": "कि"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:19",
+            "word": 12,
+            "pieces": [
+              {
+                "anchor": "ताकि तुम यह न कहो",
+                "text": "ताकि"
+              },
+              {
+                "anchor": "तुम यह न कहो",
+                "text": "यह न"
+              },
+              {
+                "anchor": "तुम यह न कहो कि",
+                "text": "कि"
+              }
+            ]
+          },
+          "reason": "أن supplies the preventive-purpose scaffold ताकि/यह न/कि. The separate تقولو verb now owns तुम and कहो, so their characters must no longer be included in the connector selection."
+        },
+        {
+          "index": 49,
+          "before": {
+            "ref": "5:42",
+            "word": 3,
+            "pieces": [
+              {
+                "anchor": "बहुत खाते हैं",
+                "text": "बहुत खाते हैं"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:42",
+            "word": 3,
+            "pieces": [
+              {
+                "anchor": "वे झूठ बहुत सुनते हैं",
+                "text": "वे"
+              },
+              {
+                "anchor": "बहुत खाते हैं",
+                "text": "बहुत खाते हैं"
+              }
+            ]
+          },
+          "reason": "أكالون and سماعون describe the same plural people; the single Hindi वे therefore belongs to the eating predicate as well as listening."
+        },
+        {
+          "index": 51,
+          "before": {
+            "ref": "5:49",
+            "word": 11,
+            "pieces": [
+              {
+                "anchor": "बचकर रहो कि वे",
+                "text": "कि"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:49",
+            "word": 11,
+            "pieces": [
+              {
+                "anchor": "सावधान रहो कि अल्लाह",
+                "text": "कि"
+              },
+              {
+                "anchor": "भटका न दें",
+                "text": "न"
+              }
+            ]
+          },
+          "reason": "أن carries the preventive-purpose connection, expressed as कि … न. The fresh sentence uses the ordinary Hindi सावधान रहो; no saying verb or subjects are swallowed by the connector."
+        },
+        {
+          "index": 52,
+          "before": {
+            "ref": "5:49",
+            "word": 12,
+            "pieces": [
+              {
+                "anchor": "कि वे तुम्हें",
+                "text": "वे तुम्हें"
+              },
+              {
+                "anchor": "भटका न दें",
+                "text": "भटका न दें"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:49",
+            "word": 12,
+            "pieces": [
+              {
+                "anchor": "वे तुम्हें भटका न दें",
+                "text": "वे तुम्हें भटका"
+              },
+              {
+                "anchor": "भटका न दें",
+                "text": "दें"
+              }
+            ]
+          },
+          "reason": "يفتنوك carries the plural actors, second-person object and misleading action. The contextual preventive न is separately asserted for أن rather than falsely coloring the lexical verb as negative."
+        },
+        {
+          "index": 61,
+          "before": {
+            "ref": "5:54",
+            "word": 18,
+            "pieces": [
+              {
+                "anchor": "मज़बूत होंगे",
+                "text": "मज़बूत होंगे"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:54",
+            "word": 18,
+            "pieces": [
+              {
+                "anchor": "वे ईमान वालों के साथ",
+                "text": "वे"
+              },
+              {
+                "anchor": "मज़बूत होंगे",
+                "text": "मज़बूत होंगे"
+              }
+            ]
+          },
+          "reason": "أعزة and أذلة describe the same people; the one written वे is shared, while the hard/strong predicate remains exactly selected."
+        },
+        {
+          "index": 68,
+          "before": {
+            "ref": "5:61",
+            "word": 16,
+            "pieces": [
+              {
+                "anchor": "छिपाते",
+                "text": "छिपाते"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:61",
+            "word": 16,
+            "pieces": [
+              {
+                "anchor": "जो वे छिपाते रहे हैं",
+                "text": "वे"
+              },
+              {
+                "anchor": "छिपाते",
+                "text": "छिपाते"
+              }
+            ]
+          },
+          "reason": "يكتمون contains the plural subject too; the previous كانوا supplies tense, and both share the one written वे."
+        },
+        {
+          "index": 72,
+          "before": {
+            "ref": "5:62",
+            "word": 13,
+            "pieces": [
+              {
+                "anchor": "जो वे करते रहे हैं",
+                "text": "करते"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:62",
+            "word": 13,
+            "pieces": [
+              {
+                "anchor": "जो वे करते रहे हैं",
+                "text": "वे"
+              },
+              {
+                "anchor": "जो वे करते रहे हैं",
+                "text": "करते"
+              }
+            ]
+          },
+          "reason": "The plural doing verb and preceding كانوا share वे, while the past/continuing auxiliary remains with كانوا. Both subject and lexical action must highlight."
+        },
+        {
+          "index": 74,
+          "before": {
+            "ref": "5:63",
+            "word": 13,
+            "pieces": [
+              {
+                "anchor": "जो वे करते रहे हैं",
+                "text": "करते"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:63",
+            "word": 13,
+            "pieces": [
+              {
+                "anchor": "जो वे करते रहे हैं",
+                "text": "वे"
+              },
+              {
+                "anchor": "जो वे करते रहे हैं",
+                "text": "करते"
+              }
+            ]
+          },
+          "reason": "The plural doing verb and preceding كانوا share वे, while the past/continuing auxiliary remains with كانوا. Both subject and lexical action must highlight."
+        },
+        {
+          "index": 96,
+          "before": {
+            "ref": "5:79",
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "जो वे करते रहे थे",
+                "text": "करते"
+              }
+            ]
+          },
+          "after": {
+            "ref": "5:79",
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "जो वे करते रहे थे",
+                "text": "वे"
+              },
+              {
+                "anchor": "जो वे करते रहे थे",
+                "text": "करते"
+              }
+            ]
+          },
+          "reason": "يفعلون and its preceding كانوا share the plural subject वे; the lexical action is asserted without absorbing the separate tense auxiliary."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/note-cases.json": {
+      "sha256": "d462bece5a58005bfeb0d5f50cca221416102990ece7ae10bff89e648b52ef8c",
+      "caseCount": 12,
+      "replacements": [
+        {
+          "index": 0,
+          "before": {
+            "ref": "4:150",
+            "word": 7,
+            "base": "कि",
+            "context": "कि",
+            "noteContains": "अन् अगली क्रिया को चाहने की बात से जोड़ता है।"
+          },
+          "after": {
+            "ref": "4:150",
+            "word": 7,
+            "base": "कि",
+            "context": "करना",
+            "noteContains": "अगली क्रिया को चाहने की बात से जोड़ता है"
+          },
+          "reason": "Preserve the connector explanation while naming Arabic أن precisely. The contextual Hindi infinitive करना is shared with the verb; फ़र्क़ belongs only to the lexical action."
+        },
+        {
+          "index": 1,
+          "before": {
+            "ref": "4:150",
+            "word": 8,
+            "base": "वे फ़र्क़ करें",
+            "context": "वे फ़र्क़ करें",
+            "noteContains": "यह फ़र्क़ करने की क्रिया है।"
+          },
+          "after": {
+            "ref": "4:150",
+            "word": 8,
+            "base": "वे फ़र्क़ करें",
+            "context": "फ़र्क़ करना",
+            "noteContains": "फ़र्क़ करने की क्रिया है"
+          },
+          "reason": "Keep the original lexical explanation and ordinary base. The new context matches the actual फ़र्क़ करना selection and distinguishes the shared infinitive from the connector."
+        },
+        {
+          "index": 8,
+          "before": {
+            "ref": "4:176",
+            "word": 45,
+            "base": "कि",
+            "context": "भटकने से बचाने का उद्देश्य",
+            "noteContains": "अकेले का अर्थ ‘नहीं’ नहीं है।"
+          },
+          "after": {
+            "ref": "4:176",
+            "word": 45,
+            "base": "कि",
+            "context": "ताकि … नहीं",
+            "noteContains": "أَن अपने आप नकार नहीं बनाता"
+          },
+          "reason": "Preserve the original warning that أن is not a negative particle; the clearer note distinguishes its purpose relation, contextual prevention and the separately owned verb."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/reverse-cases.json": {
+      "sha256": "7aedaede946a5b7ebe4120b2cf24e2ada8374ec65add06fd6f8dbd31f3f64a03",
+      "caseCount": 75,
+      "replacements": [
+        {
+          "index": 39,
+          "before": {
+            "ref": "5:49",
+            "word": 11,
+            "anchor": "बचकर रहो कि वे",
+            "text": "कि"
+          },
+          "after": {
+            "ref": "5:49",
+            "word": 11,
+            "anchor": "सावधान रहो कि अल्लाह",
+            "text": "कि"
+          },
+          "reason": "The reviewed Hindi sentence uses सावधान रहो and places the revelation clause before the prevented action; कि still selects the same أن word11."
+        },
+        {
+          "index": 40,
+          "before": {
+            "ref": "5:49",
+            "word": 12,
+            "anchor": "भटका न दें",
+            "text": "न"
+          },
+          "after": {
+            "ref": "5:49",
+            "word": 11,
+            "anchor": "भटका न दें",
+            "text": "न"
+          },
+          "reason": "The unchanged Hindi target न in भटका न दें expresses the preventive connection of أن (word11), not the positive misleading verb يفتنوك (word12). Only this exact documented reverse target changes primary Arabic identity."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-06-focused-audit-2026-12-05/literal-cases.json": {
+      "sha256": "bf46a8495262b61e34467a53b3f3a7810be4205c83b39de82e8f809dd62a4de4",
+      "caseCount": 118,
+      "replacements": [
+        {
+          "index": 34,
+          "before": {
+            "surah": 5,
+            "ayah": 4,
+            "word": 22,
+            "pieces": [
+              {
+                "anchor": "खाओ और",
+                "text": "और"
+              },
+              {
+                "anchor": "नाम लो",
+                "text": "नाम लो"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 4,
+            "word": 22,
+            "pieces": [
+              {
+                "anchor": "खाओ और",
+                "text": "और"
+              },
+              {
+                "anchor": "नाम लो",
+                "text": "लो"
+              }
+            ]
+          },
+          "reason": "واذكروا supplies the conjunction and mention action लो; the noun नाम is exactly the following اسم, so this verb must not also color that noun."
+        },
+        {
+          "index": 48,
+          "before": {
+            "surah": 5,
+            "ayah": 12,
+            "word": 24,
+            "pieces": [
+              {
+                "anchor": "और अल्लाह को अच्छा",
+                "text": "और"
+              },
+              {
+                "anchor": "कर्ज़ दोगे",
+                "text": "कर्ज़ दोगे"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 12,
+            "word": 24,
+            "pieces": [
+              {
+                "anchor": "अगर तुम नमाज़",
+                "text": "तुम"
+              },
+              {
+                "anchor": "और अल्लाह को अच्छा",
+                "text": "और"
+              },
+              {
+                "anchor": "कर्ज़ दोगे",
+                "text": "कर्ज़ दोगे"
+              }
+            ]
+          },
+          "reason": "وأقرضتم shares the single initial तुम with the other covenant conditions. Retain its conjunction and giving-loan predicate while adding the omitted subject."
+        },
+        {
+          "index": 56,
+          "before": {
+            "surah": 5,
+            "ayah": 14,
+            "word": 25,
+            "pieces": [
+              {
+                "anchor": "वे",
+                "text": "वे"
+              },
+              {
+                "anchor": "करते रहे थे",
+                "text": "करते रहे थे"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 14,
+            "word": 25,
+            "pieces": [
+              {
+                "anchor": "वे",
+                "text": "वे"
+              },
+              {
+                "anchor": "करते रहे थे",
+                "text": "करते रहे"
+              }
+            ]
+          },
+          "reason": "يصنعون supplies the plural people and doing; the explicit past auxiliary थे belongs to كانوا and must not remain in the lexical-verb selection."
+        },
+        {
+          "index": 60,
+          "before": {
+            "surah": 5,
+            "ayah": 15,
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "थे",
+                "text": "थे"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 15,
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "जो बातें तुम छिपाते थे",
+                "text": "तुम"
+              },
+              {
+                "anchor": "थे",
+                "text": "थे"
+              }
+            ]
+          },
+          "reason": "كنتم contains both the addressed plural तुम and past time थे. The subject is shared with the concealment verb, preserving the exact separate tense owner."
+        },
+        {
+          "index": 61,
+          "before": {
+            "surah": 5,
+            "ayah": 15,
+            "word": 11,
+            "pieces": [
+              {
+                "anchor": "तुम छिपाते थे",
+                "text": "तुम छिपाते थे"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 15,
+            "word": 11,
+            "pieces": [
+              {
+                "anchor": "तुम छिपाते थे",
+                "text": "तुम छिपाते"
+              }
+            ]
+          },
+          "reason": "تخفون owns तुम and the concealment action; थे is the explicit past auxiliary كنتم, so it is removed from this lexical-verb selection."
+        },
+        {
+          "index": 74,
+          "before": {
+            "surah": 5,
+            "ayah": 24,
+            "word": 5,
+            "pieces": [
+              {
+                "anchor": "हम कभी भी वहाँ दाख़िल नहीं होंगे",
+                "text": "वहाँ दाख़िल"
+              },
+              {
+                "anchor": "हम कभी भी वहाँ दाख़िल नहीं होंगे",
+                "text": "होंगे"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 24,
+            "word": 5,
+            "pieces": [
+              {
+                "anchor": "हम कभी भी वहाँ दाख़िल नहीं होंगे",
+                "text": "हम"
+              },
+              {
+                "anchor": "हम कभी भी वहाँ दाख़िल नहीं होंगे",
+                "text": "वहाँ दाख़िल"
+              },
+              {
+                "anchor": "हम कभी भी वहाँ दाख़िल नहीं होंगे",
+                "text": "होंगे"
+              }
+            ]
+          },
+          "reason": "ندخلها contains the first-person plural subject shared with the preceding إنا; the initial हम must select for this verb as well as its entry predicate."
+        },
+        {
+          "index": 76,
+          "before": {
+            "surah": 5,
+            "ayah": 24,
+            "word": 7,
+            "pieces": [
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "जब तक वे"
+              },
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "हैं"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 24,
+            "word": 7,
+            "pieces": [
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "जब"
+              },
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "तक"
+              }
+            ]
+          },
+          "reason": "The temporal ما supplies only जब तक. Preserve two independently asserted meaningful fragments while removing the subject/copula that belong to داموا."
+        },
+        {
+          "index": 77,
+          "before": {
+            "surah": 5,
+            "ayah": 24,
+            "word": 8,
+            "pieces": [
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "जब तक वे"
+              },
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "हैं"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 24,
+            "word": 8,
+            "pieces": [
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "वे"
+              },
+              {
+                "anchor": "जब तक वे वहाँ हैं",
+                "text": "हैं"
+              }
+            ]
+          },
+          "reason": "داموا supplies plural वे and continuing state हैं. The preceding temporal ما separately owns जब तक."
+        },
+        {
+          "index": 89,
+          "before": {
+            "surah": 5,
+            "ayah": 48,
+            "word": 49,
+            "pieces": [
+              {
+                "anchor": "जिनमें तुम अलग-अलग राय रखते थे",
+                "text": "थे"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 48,
+            "word": 49,
+            "pieces": [
+              {
+                "anchor": "जिनमें तुम अलग-अलग राय रखते थे",
+                "text": "तुम"
+              },
+              {
+                "anchor": "जिनमें तुम अलग-अलग राय रखते थे",
+                "text": "थे"
+              }
+            ]
+          },
+          "reason": "كنتم supplies the subject and past auxiliary around the disagreement verb; add its previously omitted तुम while keeping the exact tense assertion."
+        },
+        {
+          "index": 97,
+          "before": {
+            "surah": 5,
+            "ayah": 54,
+            "word": 18,
+            "pieces": [
+              {
+                "anchor": "मज़बूत होंगे",
+                "text": "मज़बूत होंगे"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 54,
+            "word": 18,
+            "pieces": [
+              {
+                "anchor": "वे ईमान वालों के साथ",
+                "text": "वे"
+              },
+              {
+                "anchor": "मज़बूत होंगे",
+                "text": "मज़बूत होंगे"
+              }
+            ]
+          },
+          "reason": "The same people are described as humble and strong, so أعزة shares the one written वे with the earlier plural predicate."
+        },
+        {
+          "index": 99,
+          "before": {
+            "surah": 5,
+            "ayah": 54,
+            "word": 21,
+            "pieces": [
+              {
+                "anchor": "अल्लाह की राह में पूरी कोशिश करेंगे",
+                "text": "पूरी कोशिश करेंगे"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 54,
+            "word": 21,
+            "pieces": [
+              {
+                "anchor": "वे ईमान वालों के साथ",
+                "text": "वे"
+              },
+              {
+                "anchor": "अल्लाह की राह में पूरी कोशिश करेंगे",
+                "text": "पूरी कोशिश करेंगे"
+              }
+            ]
+          },
+          "reason": "يجاهدون contains the plural actor already written as वे before the coordinated descriptions; retain the striving predicate and add that exact shared subject."
+        },
+        {
+          "index": 116,
+          "before": {
+            "surah": 5,
+            "ayah": 81,
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "तो उन्हें अपने साथी न बनाते",
+                "text": "उन्हें अपने"
+              },
+              {
+                "anchor": "तो उन्हें अपने साथी न बनाते",
+                "text": "बनाते"
+              }
+            ]
+          },
+          "after": {
+            "surah": 5,
+            "ayah": 81,
+            "word": 10,
+            "pieces": [
+              {
+                "anchor": "अगर वे अल्लाह",
+                "text": "वे"
+              },
+              {
+                "anchor": "तो उन्हें अपने साथी न बनाते",
+                "text": "उन्हें अपने"
+              },
+              {
+                "anchor": "तो उन्हें अपने साथी न बनाते",
+                "text": "बनाते"
+              }
+            ]
+          },
+          "reason": "اتخذوهم contains the same plural actors as the preceding belief condition; the one written वे must highlight for this consequent verb as well."
+        }
+      ]
+    }
+  }
+}

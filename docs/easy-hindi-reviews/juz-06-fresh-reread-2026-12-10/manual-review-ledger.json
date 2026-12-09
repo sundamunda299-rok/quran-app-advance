@@ -1,0 +1,3003 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-10",
+  "scope": {
+    "juz": 6,
+    "first": "4:148",
+    "last": "5:81",
+    "ayahCount": 110,
+    "arabicWordCount": 2503,
+    "runtimeClauseCountAtPrimaryRead": 368
+  },
+  "evidencePolicy": [
+    "Each primaryReadingRecord is preserved verbatim from its reviewer's actual authored row. Normalized counts outside it enable coverage checks without replacing the substantive reading observations.",
+    "Reviewer-level methods, sources, counts, limitations and any original baseline/proposal hashes are preserved under primaryReviewers. Original hashes identify the reviewer's earlier snapshot and are not relabeled as final.",
+    "rootSecondCoverage is separately attributed to the parent's declaration. It is not counted as a second primary-reader pass and does not claim a second reading of every generic teacher note.",
+    "The supplemental review records an actual independent review of the specified 18 changed rows. Resolving two note sentences does not create another full-range reading pass.",
+    "Per-row currentOutputVerification hashes were computed after consolidation against the current source. They verify current output identity only and are not evidence of reading."
+  ],
+  "currentOutputHashDefinition": {
+    "algorithm": "SHA-256",
+    "serialization": "Python json.dumps(source_row, ensure_ascii=False, sort_keys=True, separators=(\",\", \":\")), encoded as UTF-8, with no trailing newline",
+    "field": "rows[].currentOutputVerification.canonicalSourceRowSha256"
+  },
+  "primaryReviewers": [
+    {
+      "reviewer": "/root/read_nisa",
+      "originalReportName": "para6-nisa-review.json",
+      "originalReportMetadata": {
+        "scope": "4:148–4:176",
+        "baseline_commit": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+        "method": [
+          "Personally read Arabic, full easy Hindi, every source clause/marker/link, every effective base meaning/context meaning/teacher note for all 29 ayahs. Tool scripts only displayed records and counted structural coverage.",
+          "Personally compared every one of the 29 verses against the archived Jalandhari Urdu text. Examined archived Hindi Omari and English Noor/Saheeh for 149,154,155,156,157,163,166,171,176 and relevant footnotes.",
+          "Personally reread all 12 proposed changed paragraphs and each revised word card with its derived exact Hindi spans. Root independently read the complete 29-ayah scope.",
+          "Validated all 12 proposed replacements through existing check_row, enrich, refine and expanded in memory; no shared repository source was changed by this agent."
+        ],
+        "sources": [
+          {
+            "path": "source-vault/tanzil/quran-uthmani.txt",
+            "role": "canonical Arabic"
+          },
+          {
+            "path": "source-vault/translations/urdu_jalandhari.json",
+            "role": "comparison of all 29 ayahs"
+          },
+          {
+            "path": "source-vault/translations/hindi_omari.json",
+            "role": "comparison of selected difficult meanings and sibling note111"
+          },
+          {
+            "path": "source-vault/translations/english_saheeh.json",
+            "role": "comparison of selected meanings, interpretation alternatives, sibling note238"
+          },
+          {
+            "url": "https://quranenc.com/en/browse/hindi_omari/4-30",
+            "role": "official sibling scope confirmation"
+          },
+          {
+            "url": "https://quranenc.com/hi/browse/english_saheeh/4/176",
+            "role": "official sibling scope confirmation"
+          },
+          {
+            "url": "https://corpus.quran.com/translation.jsp?chapter=4&verse=154",
+            "role": "covenant and gate reference"
+          },
+          {
+            "url": "https://corpus.quran.com/translation.jsp?chapter=4&verse=166",
+            "role": "sufficient divine witness idiom"
+          }
+        ],
+        "limitations": "This is a manual semantic and mapping audit plus structural compilation check. It does not claim physical Android-device taps, screenshot review, scholarly certification, or a new full second independent card read by this agent.",
+        "coverage": {
+          "ayahs": 29,
+          "arabic_words": 566,
+          "runtime_clauses": 86,
+          "unread_ayahs": [],
+          "proposed_changed_ayahs": 12
+        }
+      }
+    },
+    {
+      "reviewer": "/root/read_maidah_a",
+      "originalReportName": "para6-maidah-a-review.json",
+      "originalReportMetadata": {
+        "reviewer": "read_maidah_a",
+        "scope": "5:1–40",
+        "method": "Actual manual Arabic/Hindi/card/target reading in contiguous batches; scripts only displayed text, applied explicit edits and checked structure. Root independently read the same range.",
+        "notClaimed": [
+          "scholarly certification",
+          "physical-phone testing",
+          "second complete unchanged-verse reading by this reviewer"
+        ],
+        "sources": [
+          "source-vault/tanzil/quran-uthmani.txt",
+          "data/easy-hindi/005.json",
+          "source-vault/easy-hindi/surah-005.json",
+          "source-vault/translations/urdu_jalandhari.json",
+          "source-vault/translations/hindi_omari.json",
+          "source-vault/translations/english_saheeh.json",
+          "https://quran.com/en/al-maidah/31",
+          "https://corpus.quran.com/translation.jsp?chapter=5&verse=31",
+          "https://quran.com/al-maidah/6/tafsirs/en-tafisr-ibn-kathir",
+          "https://muftiwp.gov.my/en/artikel/al-kafi-li-al-fatawi/3468-al-kafi-1281-adakah-batal-wuduk-apabila-bersentuhan-kulit-dengan-kanak-kanak-berlainan-jantina"
+        ],
+        "ayahCount": 40,
+        "arabicWordCount": 985,
+        "unchangedRefs": [
+          "5:10",
+          "5:16",
+          "5:21",
+          "5:27",
+          "5:36"
+        ]
+      }
+    },
+    {
+      "reviewer": "/root/read_maidah_b",
+      "originalReportName": "para6-maidah-b-review.json",
+      "originalReportMetadata": {
+        "reviewer": "read_maidah_b",
+        "scope": {
+          "first": "5:41",
+          "last": "5:81",
+          "ayahCount": 41,
+          "wordCount": 952
+        },
+        "baselineCommit": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+        "method": "Actual manual reading of every Arabic word, Hindi paragraph, runtime clause, base/context card, teacher note, and source Hindi ownership. Scripts only displayed rows and checked structure. All proposed changed cards and selections reread after real refine/enrich expansion. No native/device test claimed by this reader.",
+        "referenceFiles": [
+          "source-vault/tanzil/quran-uthmani.txt",
+          "source-vault/translations/urdu_jalandhari.json",
+          "source-vault/translations/hindi_omari.json",
+          "source-vault/translations/english_saheeh.json"
+        ],
+        "externalSources": [
+          {
+            "url": "https://corpus.quran.com/translation.jsp?chapter=5&verse=41",
+            "purpose": "Word places/usages and contextual fitnah comparison"
+          },
+          {
+            "url": "https://corpus.quran.com/translation.jsp?chapter=5&verse=55",
+            "purpose": "Bowing/ruku lexical versus retained devotional main wording"
+          },
+          {
+            "url": "https://corpus.quran.com/translation.jsp?chapter=5&verse=66",
+            "purpose": "Moderate community and deeds-relative clause"
+          }
+        ],
+        "proposal": {
+          "changedSourceRows": 31,
+          "changedFullHindiParagraphs": 7,
+          "structuralCheck": "PASS using actual refine/enrich/expanded and check_row, no repo source writes"
+        }
+      }
+    }
+  ],
+  "rootSecondCoverage": {
+    "declaredBy": "/root",
+    "recordType": "parent-declared-second-coverage",
+    "ayahCount": 110,
+    "arabicWordCount": 2503,
+    "covered": [
+      "Every Arabic word in all 110 ayahs",
+      "Every full Hindi paragraph",
+      "Every base and contextual word-card meaning",
+      "All clauses",
+      "Arabic-to-Hindi and Hindi-to-Arabic ownership",
+      "All explicit and changed explanatory notes"
+    ],
+    "genericNoteCoverage": "Every generic teacher note was covered by the primary reviewer. The root declaration does not claim another full read of all generic notes.",
+    "attribution": "Recorded from the parent's explicit instruction; the consolidating agent does not certify another agent's unobserved internal reading or manufacture extra reading passes."
+  },
+  "rows": [
+    {
+      "ref": "4:148",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 14,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:148",
+        "arabic_words": 14,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 14 words and both clauses. Public bad speech, the wronged-person exception, and divine hearing/knowledge are accurate. مِنَ الْقَوْلِ remains a genuine combined Hindi बातें expression, with distinct word notes. No correction proposed.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "d7580886ec472c5248aececba4d409e4a23eaa82b7db67d8807983784cf77e73"
+      }
+    },
+    {
+      "ref": "4:149",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 14,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:149",
+        "arabic_words": 14,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 14 words. Conditional good/public/hidden and forgiveness distinctions are accurate. The second है belonged to قَدِيرًا although كَانَ supplies both copulas. Split the final span and correct Qadir card; keep the full sentence.",
+        "proposed_change": true
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "cd75a87bb6c06c632c12de50b7ffdea9b9c89254ca1204130bffcff77a95c28c"
+      }
+    },
+    {
+      "ref": "4:150",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 22,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:150",
+        "arabic_words": 22,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 22 words and both clauses. Disbelief, distinguishing messengers, claiming partial belief and seeking a middle way are intact. अَن + verb infinitives remain genuine phrase groups; individual base meanings explain each member. Shared का and pronoun ownership retained.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "1e87d5eed8145564d740bcd82e3e31f293b05d6a21a35f602a011074be2bfa0d"
+      }
+    },
+    {
+      "ref": "4:151",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 8,
+      "runtimeClauseCountAtPrimaryRead": 1,
+      "primaryReadingRecord": {
+        "ref": "4:151",
+        "arabic_words": 8,
+        "runtime_clauses": 1,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 8 words. أُولَئِكَ is ये लोग and هُم is the separate emphatic ही; haq and humiliating punishment are not interchanged. No new correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "2c48a5867be7ca5f65cb72d0f3fa04a58e8e77fc557e9cbc1e0450b9d1283976"
+      }
+    },
+    {
+      "ref": "4:152",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 17,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:152",
+        "arabic_words": 17,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 17 words. بِاللّه and رسله share only पर, among-them and any-one links are distinct, and object pronoun is retained. Fix summary grammar वालों का इनाम मिलेगा to वालों को उनका इनाम मिलेगा. Do not turn future سوف into an unsupported deadline.",
+        "proposed_change": true
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "1ac0fd3c5ff974265276ecb073bf9d9b6773528fe8f70423460b983ead5c50a2"
+      }
+    },
+    {
+      "ref": "4:153",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 37,
+      "runtimeClauseCountAtPrimaryRead": 7,
+      "primaryReadingRecord": {
+        "ref": "4:153",
+        "arabic_words": 37,
+        "runtime_clauses": 7,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 37 words, all source clauses, and all seven refined runtime clauses. Demand for book, demand to see God, lightning, calf worship, pardon and Moses evidence are accurate. Separate temporal के/बाद, keep ma-event nominalization shared only with arrival (not their pronoun), and use उस बात को for exact عن/ذلك targets. Proof/authority is an accepted سلطان reading; no theological embellishment.",
+        "proposed_change": true
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "ce38884c966be24650e071e4d003aa8c6c86f65d58cac4a8840a9239346766b2"
+      }
+    },
+    {
+      "ref": "4:154",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 19,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "4:154",
+        "arabic_words": 19,
+        "runtime_clauses": 4,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 19 words. Covenant phrase was awkward and gate entry used दरवाज़े में. Jalandhari explicitly supports taking covenant; use उनसे वादा लेने के लिए and दरवाज़े से. Sabbath and solemn covenant remain intact. Source alternatives about enforcing/refusing covenant are not labeled errors.",
+        "proposed_change": true
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "e923466d4aa4859a8d69db801a70629af9ca3f6f709cddfb7fdff5735bb99fe6"
+      }
+    },
+    {
+      "ref": "4:155",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 22,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:155",
+        "arabic_words": 22,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 22 words; reread truncated tool section separately. A single initial उनके serves four possessive suffixes but only نقضهم owned it. Add shared ownership to كفرهم, قتلهم, قولهم and complete their cards. Preserve conditional/causal continuation and the existing little-faith versus few-believers note.",
+        "proposed_change": true
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "4c8e144eb5699b9830cf0320c621607da483e7b35722cf418f93b1b7aa405bf6"
+      }
+    },
+    {
+      "ref": "4:156",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 6,
+      "runtimeClauseCountAtPrimaryRead": 1,
+      "primaryReadingRecord": {
+        "ref": "4:156",
+        "arabic_words": 6,
+        "runtime_clauses": 1,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 6 words. Mary slander, greatness and causal chain are accurate. Split initial उनके from surrounding conjunction/noun and share it with قولهم. Keep ending की वजह से भी shared between both causes.",
+        "proposed_change": true
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "ed2fa525e9cedfcfafdd8741ba5e15be6faa210745351b434a88a1e4866e0f52"
+      }
+    },
+    {
+      "ref": "4:157",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 34,
+      "runtimeClauseCountAtPrimaryRead": 5,
+      "primaryReadingRecord": {
+        "ref": "4:157",
+        "arabic_words": 34,
+        "runtime_clauses": 5,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 34 words. Killing and crucifixion are separately negated; speaker and object pronouns are preserved; no extra claim about a substituted person is invented. Change vague अलग-अलग बातें to अलग-अलग राय for اختلاف. Remove neighbor शक from لفي link label. Keep certainty and conjecture separate.",
+        "proposed_change": true
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "221f9a86b3ebc873a8222de59521038c0016d2f276d9ce053094293e60519e3b"
+      }
+    },
+    {
+      "ref": "4:158",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 8,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:158",
+        "arabic_words": 8,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 8 words. Raising toward God and divine power/wisdom preserve source meaning. Own-direction pronoun and raising object have distinct spans. No correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "5f6382b2a9bf9613a4addac0ccf10464aad510313a5fda0935efce5f013f5b7b"
+      }
+    },
+    {
+      "ref": "4:159",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 14,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:159",
+        "arabic_words": 14,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 14 words. Negation-exception yields हर एक with shared ownership; day and resurrection remain separate. The chosen Jesus-death referent is retained, with the other well-known own-death interpretation already visible in the word note. No forced interpretation change.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "3b819f1c24a413990af917f49866afe3853851f6a6d32799e305a5a1afa0b615"
+      }
+    },
+    {
+      "ref": "4:160",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 14,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:160",
+        "arabic_words": 14,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 14 words. Wrongdoing from the named group, formerly lawful good things becoming prohibited, and obstruction are present. Separate source-of-wrong relation and shared Jewish-identity phrase are sound. Much obstruction is a valid كثيرا reading. No correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "89523b486f8578b88f2d704f2790e1bdf9026972331668fdc80c1c8c6591bc82"
+      }
+    },
+    {
+      "ref": "4:161",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 14,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:161",
+        "arabic_words": 14,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 14 words; reread effective cards separately after tool truncation. Interest-taking despite prior prohibition and wrongful wealth consumption are distinct. قد completion and passive verb share चुका था correctly. No correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "0f7beebde96f87f9ee76ad993b3149c2852b78eacb8208e82cdf71c55cfe7f8c"
+      }
+    },
+    {
+      "ref": "4:162",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 26,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "4:162",
+        "arabic_words": 26,
+        "runtime_clauses": 3,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 26 words. Firm knowledge, both revelations, prayer, alms, belief and promised reward are complete. Split مِنْ قَبْلِكَ so तुम and पहले belong to qablika and से is shared temporal grammar; preserve full paragraph. Shared पर for Allah and the Last Day is retained.",
+        "proposed_change": true
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "a05be3015433fcc782d0d1311b1381cb8ddaf24bfc70a8475e925728b244445f"
+      }
+    },
+    {
+      "ref": "4:163",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 25,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "4:163",
+        "arabic_words": 25,
+        "runtime_clauses": 3,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 25 words including every proper name. Revelation to Noah and subsequent prophets, Abraham, Ishmael, Isaac, Jacob, descendants, Jesus, Job, Jonah, Aaron, Solomon, and Psalms for David are correctly ordered. Named-list conjunctions can be Hindi commas; no omitted prophet. No correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "a50eb103238c99f50f8f849e3c86b3654f9e0c10e32018f2ef732658e83eeaa3"
+      }
+    },
+    {
+      "ref": "4:164",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 14,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:164",
+        "arabic_words": 14,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 14 words. Narrated and un-narrated messengers are distinct; qad completion and emphatic speaking to Moses are linked correctly. Min-qabl genuine temporal phrase retained. No correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "7b2a6fa8c531f8383ea895c5e23dc142c41bca7856e1748d56f8013d786ad6cc"
+      }
+    },
+    {
+      "ref": "4:165",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 15,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:165",
+        "arabic_words": 15,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 15 words. Glad tidings/warnings and eliminating excuses after messengers are correct. Lialla purpose and negation do not select adjacent Allah or messengers. No correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "7894624175fd2486e6fcb5b95602a32c01e09334b2e3210af241793981158512"
+      }
+    },
+    {
+      "ref": "4:166",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 13,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "4:166",
+        "arabic_words": 13,
+        "runtime_clauses": 4,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 13 words. Revelation, divine knowledge, angel testimony and sufficient divine witness are accurate. The بِاللّه card incorrectly suggested पर/से in كفى بالله; give this idiom its context-specific base/note. No sentence change.",
+        "proposed_change": true
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "acd4f5c5545647ec7a29ded1d7c79781abf25833f877fbbc57a5afb493298da9"
+      }
+    },
+    {
+      "ref": "4:167",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 11,
+      "runtimeClauseCountAtPrimaryRead": 1,
+      "primaryReadingRecord": {
+        "ref": "4:167",
+        "arabic_words": 11,
+        "runtime_clauses": 1,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 11 words. Disbelief, obstruction and far straying are accurate. Split verb/masdar group so ضلالا shares भटक गए but not plural pronoun वे. Preserve emphatic repetition and full paragraph.",
+        "proposed_change": true
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "4ffc31fb8df31c4cadee19f1d60f9b0eebe9db00f407aac2ad279804c51abc53"
+      }
+    },
+    {
+      "ref": "4:168",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 12,
+      "runtimeClauseCountAtPrimaryRead": 1,
+      "primaryReadingRecord": {
+        "ref": "4:168",
+        "arabic_words": 12,
+        "runtime_clauses": 1,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 12 words. Refusal to forgive and guide connects into 169 exception. Existing shared उन्हें and रास्ता preserve both verb-object and independent noun roles. No correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "cf97e946a2437193ceb293ed43686f02bf6f1ed62c72547a8d2913de1a2481a5"
+      }
+    },
+    {
+      "ref": "4:169",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 11,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:169",
+        "arabic_words": 11,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 11 words. Hell-path exception completes 168; abiding and always are distinct. Easy-for-God relation is correct. No correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "1b9c1c36bcb24f6f0dd3471d1599e75f4263584bccaaa113d23b9e6d06945b01"
+      }
+    },
+    {
+      "ref": "4:170",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 23,
+      "runtimeClauseCountAtPrimaryRead": 5,
+      "primaryReadingRecord": {
+        "ref": "4:170",
+        "arabic_words": 23,
+        "runtime_clauses": 5,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 23 words. Vocative, messenger bringing truth, imperative belief, benefit, disbelief conditional and all-creation ownership are complete. Clause boundaries and short targets have exact positions. No correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "6e2fa3f159510e4c1113f7318e45a93b7d86b3ea24d6516413ad7db762aa25fc"
+      }
+    },
+    {
+      "ref": "4:171",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 53,
+      "runtimeClauseCountAtPrimaryRead": 10,
+      "primaryReadingRecord": {
+        "ref": "4:171",
+        "arabic_words": 53,
+        "runtime_clauses": 10,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 53 words and ten refined runtime clauses. Excess prohibition, truth exception, Jesus/Mary/Word/Spirit, three/one contrast, childlessness, cosmic ownership and divine sufficiency are intact. Existing notes explain Word and Spirit without adding a new interpretation. Fix second كفى بالله generic पर/से card. No full-paragraph change.",
+        "proposed_change": true
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "5deca190ae526b071f865c04cba9cd80b31eca5bd3a782284985491f9960207e"
+      }
+    },
+    {
+      "ref": "4:172",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 18,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:172",
+        "arabic_words": 18,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 18 words. Disdain for servanthood, close angels, proud refusal and gathering are accurate. No physical-smallness reading is introduced. Genuine अَن + يكون होने को phrase retained. No correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "9776b18a3bfde33829339a2dc9e066605f717b784a3d746ae9fc2bc4e4457f35"
+      }
+    },
+    {
+      "ref": "4:173",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 26,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "4:173",
+        "arabic_words": 26,
+        "runtime_clauses": 3,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 26 words. Full rewards and additional bounty, proud refusal, painful punishment and absence of protector/helper are complete. Shared punishment noun/verb and separate negations are correctly linked. No correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "25dd4f6265cefb8bd16ad31d239b627e16c40d4abf673b72b397dd5d1fd47ae6"
+      }
+    },
+    {
+      "ref": "4:174",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 11,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:174",
+        "arabic_words": 11,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 11 words. Proof and clear light are distinct; qad and arrival share completion only. खुली रोशनी is literal but not a semantic defect; no unsupported expansion into a new sentence. No correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "b478de70c2efb28663879e9b1b467383a3bca869ed47edef3a6592de298ebc32"
+      }
+    },
+    {
+      "ref": "4:175",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 15,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "4:175",
+        "arabic_words": 15,
+        "runtime_clauses": 2,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 15 words. Holding fast is explicitly explained as seeking support/trust, not bodily grasping. Mercy, favor, entry and straight guidance preserve individual links. Chosen pronoun reference and source-of-mercy note are valid. No correction.",
+        "proposed_change": false
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "810fa6a2d2b2b11d421a86cd4fe3b83e380186503ee247c3f06393cf7d2c1f7c"
+      }
+    },
+    {
+      "ref": "4:176",
+      "primaryReviewer": "/root/read_nisa",
+      "arabicWordCount": 50,
+      "runtimeClauseCountAtPrimaryRead": 8,
+      "primaryReadingRecord": {
+        "ref": "4:176",
+        "arabic_words": 50,
+        "runtime_clauses": 8,
+        "read": "Arabic + paragraph + source spans + word cards + notes + reverse tap mapping",
+        "decision": "Read all 50 words and eight refined runtime clauses. Kalala condition, one-half, two-thirds and two-to-one fractions all checked. No false mother-absence requirement added. Bring existing editorial full/paternal-sibling qualification into visible sister/sibling notes. Split purpose marker from तुम भटको; explain that Hindi negation belongs to the full lest-purpose, not a standalone Arabic negative.",
+        "proposed_change": true
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-004.json",
+        "canonicalSourceRowSha256": "2fed56b0c61898ecc7fc82db35d650cfc5175969ffade124cb2a49aeb23b216e"
+      }
+    },
+    {
+      "ref": "5:1",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 23,
+      "runtimeClauseCountAtPrimaryRead": 5,
+      "primaryReadingRecord": {
+        "ref": "5:1",
+        "arabicWordCount": 23,
+        "runtimeClauseCountBefore": 5,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read contracts, permitted livestock exception, recitation, non-hunting while in ihram and divine choice; read every individual vocative card. Agreement with recited prohibition is retained; ईमान/वालो separates the two Arabic sources.",
+        "proposedCorrections": [
+          "Separated the vocative ईमान/वालो into Arabic 3/2 without changing the sentence."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "a54eda2459a7ac1f424a048a0a276ea0028fe5f5a79b90d93c0acc61e7166081",
+        "proposedRowSha256": "f378181217d36d75a851779eb10316b55d8838306fd957a97eda1a960314ddd4"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "7da0421fa4b75d13362fa7c9ab2de2ad5b084731ce196562049fb3b9fab2af9a"
+      }
+    },
+    {
+      "ref": "5:2",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 52,
+      "runtimeClauseCountAtPrimaryRead": 8,
+      "primaryReadingRecord": {
+        "ref": "5:2",
+        "arabicWordCount": 52,
+        "runtimeClauseCountBefore": 8,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read all sacred things, marked animals, pilgrims, training-state exit, hostility/prohibition and mutual assistance. The sacred-month adjective and collar metonym needed clearer Hindi; hunting permission and hostility causation remain intact.",
+        "proposedCorrections": [
+          "Separated the vocative ईमान/वालो into Arabic 3/2 without changing the sentence.",
+          "Made the sacred-month wording natural and explained the collars/marked-sacrificial-animal sense."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "d84a4e9f23fb13d7a1b892333a6ef7806a802ca5836948c3f99cd05b7918c1fb",
+        "proposedRowSha256": "1f057ecc7453ce222d6976134e96b557870a0d804c9932798a5f28b1f5b4f0ca"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "1495dbadfcc43b9bf752b83d8384a7464ffaf1a09c482d932270670318ffbf43"
+      }
+    },
+    {
+      "ref": "5:3",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 61,
+      "runtimeClauseCountAtPrimaryRead": 8,
+      "primaryReadingRecord": {
+        "ref": "5:3",
+        "arabicWordCount": 61,
+        "runtimeClauseCountBefore": 8,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read each prohibited animal/death cause and living-slaughter exception, divining arrows, perfected religion and hunger concession. All exceptions and pronouns retained; relative/inकार phrase separated and standalone conjunctions restored.",
+        "proposedCorrections": [
+          "Separated the disbelievers relative/verb phrase and restored omitted conjunctions in standalone cards."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "6df040fdc0317d21e504700b935a68b590f4adee68d7b997b6b00499cafd6132",
+        "proposedRowSha256": "90f3309c8081579925a4a7e8c42c11a145d9dd7e7a7774808a07f1126268b528"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "ecdc5f8cffc6ad82c764b8df848c519937c6037572e13cace90e6952c99c8d13"
+      }
+    },
+    {
+      "ref": "5:4",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 31,
+      "runtimeClauseCountAtPrimaryRead": 7,
+      "primaryReadingRecord": {
+        "ref": "5:4",
+        "arabicWordCount": 31,
+        "runtimeClauseCountBefore": 7,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read hunting animal training, divine teaching, capture for the owner, mention of the Name and accountability. Clarified noun नाम versus mention action; genuine shared training verb/condition and caught-prey explanation retained.",
+        "proposedCorrections": [
+          "Removed duplicate ownership of नाम: اسم alone owns the noun, while واذكروا owns और/लो."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "aa51ad76e7c5f8a014170746f250a11bbaa6705ad7e9071286355e202fae705e",
+        "proposedRowSha256": "7345452c890048477314f3ecaed84a45ddcfdd8cc62c65b66b3b9035c95ad20f"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "d5f86918f9c64147c0cffaa750a2c3c45498e7a2c7559d6af34f7f13078699ae"
+      }
+    },
+    {
+      "ref": "5:5",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 43,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:5",
+        "arabicWordCount": 43,
+        "runtimeClauseCountBefore": 4,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read reciprocal food permission, both groups of chaste women, prior Scripture, dower, chaste marriage/secret-lover exclusion and faith consequence. Reordered one awkward clause and separated the preposition within तुमसे पहले; no scope of permission changed.",
+        "proposedCorrections": [
+          "Smoothed the marriage sentence and separated तुम/से/पहले owners while retaining the chastity conditions.",
+          "Shared temporal से with قبلكم while retaining من as its primary reverse target, consistent with other before-you phrases."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "8c72ccbd3fbd5860f096411ee0d758dc54681dcb08f42bacca1cf101db0e6d52",
+        "proposedRowSha256": "537a1cb5d8234eee45d7c17f9e14a968e45f3e9f18b1ad2b53f0d67063423627"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "2289a3354ff47b45927381e5e731ffe11372f43f9d1979040051f4df289c5151"
+      }
+    },
+    {
+      "ref": "5:6",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 61,
+      "runtimeClauseCountAtPrimaryRead": 6,
+      "primaryReadingRecord": {
+        "ref": "5:6",
+        "arabicWordCount": 61,
+        "runtimeClauseCountBefore": 6,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read face/forearm/elbow, head-wiping/feet/ankles, janabah, illness/travel/toilet/intercourse, water/earth concession and purification goal. Retained established intercourse rendering with literal-touch note, preserved all body-part limits, corrected auxiliary and shared subject owners.",
+        "proposedCorrections": [
+          "Separated the vocative ईमान/वालो into Arabic 3/2 without changing the sentence.",
+          "Clarified the literal/contextual touching sense; fixed shared वह/तुम and the travel copula owner."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "763c64f91b35cc8e0609685e870ccad386663241de322d27dd0e6f8c5e82d6f0",
+        "proposedRowSha256": "728347701f0dd6b57b8c14d29e232c5722ae7fb5213912728f234a612b59264e"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "f7657fdaf05172b3faf7a745dc7ed0c8489a490f2787311e4a2dd9ac0f2f6204"
+      }
+    },
+    {
+      "ref": "5:7",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 19,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:7",
+        "arabicWordCount": 19,
+        "runtimeClauseCountBefore": 3,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read blessing, covenant binding, hearing/obedience and inward knowledge. The plural covenant actors and shared हमने were sound; explained literal chests versus inner thoughts.",
+        "proposedCorrections": [
+          "Explained the idiomatic chest/inner-thought sense without altering the main translation."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "233d493183e74f5007d1274bbd9f7541125934ffc07b110363f761eca1322458",
+        "proposedRowSha256": "7863bfa6dd4eb5fe99c48f48cd6e58de7399393c335dff3b960d7993fbb51c54"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "93eb61efd193142f0778b501b7c81b657efac4b7471000662fdbee512279ecba"
+      }
+    },
+    {
+      "ref": "5:8",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 26,
+      "runtimeClauseCountAtPrimaryRead": 6,
+      "primaryReadingRecord": {
+        "ref": "5:8",
+        "arabicWordCount": 26,
+        "runtimeClauseCountBefore": 6,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read steadfastness/testimony, hostility and justice prohibition, justice near taqwa, and divine awareness. Relative vocative split; कामों card restored to a verb. Genuine न-करने/छोड़ने phrase retained to avoid assigning a nonexistent leave verb.",
+        "proposedCorrections": [
+          "Separated the vocative ईमान/वालो into Arabic 3/2 without changing the sentence.",
+          "Restored the verb and subject in the standalone تعملون card."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "cb5aa043e68fbaf4866e6b4d1f577bc384968a755c94ce66b326928e108b422f",
+        "proposedRowSha256": "484a1589a004891a8c9d70c965b9c3d90a40e55e3c74a5b652b819c924b1dcdc"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "aa75c1d3d34e617bd30ac976c6d930947bee7d9a55cf8af3ad373993b146563f"
+      }
+    },
+    {
+      "ref": "5:9",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 10,
+      "runtimeClauseCountAtPrimaryRead": 1,
+      "primaryReadingRecord": {
+        "ref": "5:9",
+        "arabicWordCount": 10,
+        "runtimeClauseCountBefore": 1,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read Allah promising forgiveness/reward to believers and good-doers. Repeated जो लोग/उनसे ownership was correct; made its card readable without changing words.",
+        "proposedCorrections": [
+          "Made the split relative/pronoun contextual card readable."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "c9c9fdb21fda4362a94ea405d146101c61b34e6fd6c306b5ee2da94355b51824",
+        "proposedRowSha256": "51d952b7bbd161503587a134546bfbbf1dca0fde23281cef1d6043ec558b224e"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "cd3db34e362880ae11c57ac0f683c7527416a99009ebb727e9eecca6cfc2633a"
+      }
+    },
+    {
+      "ref": "5:10",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 7,
+      "runtimeClauseCountAtPrimaryRead": 1,
+      "primaryReadingRecord": {
+        "ref": "5:10",
+        "arabicWordCount": 7,
+        "runtimeClauseCountBefore": 1,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read disbelieving, denying the signs and fire-companions. Every seven Arabic words and reverse targets mapped correctly; no edit proposed.",
+        "proposedCorrections": [],
+        "correctionReread": false,
+        "sourceRowSha256": "9b471cb6eeccfdd62073208e340b243df70388a0d21bd32e95572be49fc83534",
+        "proposedRowSha256": "9b471cb6eeccfdd62073208e340b243df70388a0d21bd32e95572be49fc83534"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "adf94e5ddb6f32f04970f842f50a1867efe85444a76b0da581ad4546512e28a5"
+      }
+    },
+    {
+      "ref": "5:11",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 23,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:11",
+        "arabicWordCount": 23,
+        "runtimeClauseCountBefore": 4,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read danger from a group, their intended hand-stretch, Allah restraining those hands and trust. Separated the infinitive relation का from उठाने and corrected the first hand-card possessive; retained attack idiom.",
+        "proposedCorrections": [
+          "Separated the vocative ईमान/वालो into Arabic 3/2 without changing the sentence.",
+          "Separated उठाने/का and restored the possessive in أيديهم."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "19f9dfef538f28f5a7c5bc9592552d864ea10f61f97982c4dc3ddb1c9ef5814f",
+        "proposedRowSha256": "618f4e9780a3f830c16a7ac7b7c4f8fb59a3f5678b9b1bd244372662d39eb815"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "5d1b8bed3b4d7c46d006b05936e5f372047f18a35feaacae98fc4d68a8b2dfe3"
+      }
+    },
+    {
+      "ref": "5:12",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 45,
+      "runtimeClauseCountAtPrimaryRead": 5,
+      "primaryReadingRecord": {
+        "ref": "5:12",
+        "arabicWordCount": 45,
+        "runtimeClauseCountBefore": 5,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read covenant, twelve leaders, divine companionship and all five conditions, forgiveness/gardens and subsequent disbelief. Shared तुम/मैं had incomplete owners; now all coordinated predicates included. Genuine two-word बारह number retained.",
+        "proposedCorrections": [
+          "Separated the Bani/Israel name components and restored all shared तुम and मैं subjects."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "6e22e80fa607fadd70d7b72bee68e82eee310d65d324603cea47f146f2fccd71",
+        "proposedRowSha256": "b3765e440a27ebe27aeb6c9ee2013d8d944f4c0cfea070d1562dd1bd12653aee"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "f4c5573e6b60663d5dff1feb5894998aa8b3f720aac87eab67ca9b567a3d82f8"
+      }
+    },
+    {
+      "ref": "5:13",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 32,
+      "runtimeClauseCountAtPrimaryRead": 5,
+      "primaryReadingRecord": {
+        "ref": "5:13",
+        "arabicWordCount": 32,
+        "runtimeClauseCountBefore": 5,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read breach, curse/hardening, displacement of words, forgotten instruction, recurring treachery exception and pardon. Singular lesson-pronoun بِهِ had been grouped with plural people उन्हें; split with only सीख shared. Negated cessation idiom retained.",
+        "proposedCorrections": [
+          "Separated the reminded people from the singular lesson pronoun and shared the coordinated people subject."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "0b0237fb2da23c91069896c6b6d0beb4d3e70270f4e80263050ca515624b6a07",
+        "proposedRowSha256": "d65def35bdcdd58b96614a81d433328e49df434389c2d9795d217de7719b5de3"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "370378adaa6425bee88a65ee76b5ae99699377d8675e13aa43cc8e08486fc392"
+      }
+    },
+    {
+      "ref": "5:14",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 25,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:14",
+        "arabicWordCount": 25,
+        "runtimeClauseCountBefore": 4,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read Christian self-identification, taken covenant, forgotten instruction, discord until resurrection and disclosure of deeds. Existing lesson/people separation sound; clarified doing versus past auxiliary in the card.",
+        "proposedCorrections": [
+          "Separated the bare doing verb from the past-time contribution of كانوا, including exact थे ownership."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "e677428089e2930aeb5a93ec258d76966d7f348b871ee8704c54e0ab56d80403",
+        "proposedRowSha256": "bc6aca9a302a47e891d21ae319c7474fe9609e2f83b95ae0a064c2369be4897e"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "51555b85c14a2aa846cbd3fd5b220bd51f2d65b758857fd099f666030e00c256"
+      }
+    },
+    {
+      "ref": "5:15",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 23,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:15",
+        "arabicWordCount": 23,
+        "runtimeClauseCountBefore": 4,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read People-of-Scripture address, arrived Messenger, concealment/disclosure/overlooking, Light and clear Book. Restored omitted shared तुम and वह subjects; retained light/Book interpretation without narrowing theological alternatives.",
+        "proposedCorrections": [
+          "Restored shared तुम across كنتم/تخفون and shared वह across the two Messenger actions."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "3353bbaf511c97b58ea24841efbf6acb44f91f24f0c8d3fc109e70717b843306",
+        "proposedRowSha256": "e8ffdabff784fa282b57212a68c0c102adecbf26e86b08378c9533750e8e20b6"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "59716fa9a1c3ae7aa0f3bac48e99009e2352420fe72f2f43be1786bc7a34e37b"
+      }
+    },
+    {
+      "ref": "5:16",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 18,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:16",
+        "arabicWordCount": 18,
+        "runtimeClauseCountBefore": 2,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read following divine pleasure, safety paths, dark-to-light movement by permission and straight path. All 18 Arabic words and preposition owners sound; no changes proposed.",
+        "proposedCorrections": [],
+        "correctionReread": false,
+        "sourceRowSha256": "e15a34bbf7ef48e78ee67491a903ddfaf799098239018d260e44758d33ec8b61",
+        "proposedRowSha256": "e15a34bbf7ef48e78ee67491a903ddfaf799098239018d260e44758d33ec8b61"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "b1c78e8e36b0fa954f7fd7ab65374c57a54bd079912269c0dff6106e5ac9693c"
+      }
+    },
+    {
+      "ref": "5:17",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 42,
+      "runtimeClauseCountAtPrimaryRead": 5,
+      "primaryReadingRecord": {
+        "ref": "5:17",
+        "arabicWordCount": 42,
+        "runtimeClauseCountBefore": 5,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read quoted Messiah divinity claim and its rejection, conditional power over all creatures, sovereignty and creation. Kept the claim as a reported claim, not translator assertion. Corrected unnatural की क़ुदरत and shared creation/wish subject.",
+        "proposedCorrections": [
+          "Corrected the awkward की क़ुदरत construction to पर क़ुदरत."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "643889d0cfbe20d475183711f8d07e8354095f73a99ddb0af847de09dab90251",
+        "proposedRowSha256": "7007550eba0342871a6ee444bb88332f09ad763e4db92d7c7feb46f8f70e954d"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "f5a7c321a976e80e6c5ede387b994f539e0e2632c3adc8fb0ff2efc9406b356b"
+      }
+    },
+    {
+      "ref": "5:18",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 30,
+      "runtimeClauseCountAtPrimaryRead": 5,
+      "primaryReadingRecord": {
+        "ref": "5:18",
+        "arabicWordCount": 30,
+        "runtimeClauseCountBefore": 5,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read quoted sons/beloved claim, punishment counter-question, created humans, pardon/punishment and sovereignty. Shared divine subject was incomplete across four predicates; wording and argument preserved.",
+        "proposedCorrections": [
+          "Shared the explicit divine subject across pardon, punishment and both wishes."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "4eaf583e9c3e98c0914ecbf29dbfbb2257897640c4630b7639240ca4866f8508",
+        "proposedRowSha256": "093a341dd1b92562a82db0916a4d31ce8f250e3a7e38e9fe91e8a2bf1c0c50c4"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "aa7206102d22f10081d22cf6e6046ee601dcf793a6cca7b9e1c2b8663ec00626"
+      }
+    },
+    {
+      "ref": "5:19",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 28,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:19",
+        "arabicWordCount": 28,
+        "runtimeClauseCountBefore": 4,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read Messenger after cessation interval, preventative saying-clause, no messenger/warner claim, actual arrival and ability. Separated purpose/negative connector from saying subject/verb and corrected the Arabic-letter typo in explanation; ability relation corrected.",
+        "proposedCorrections": [
+          "Corrected the awkward की क़ुदरत construction to पर क़ुदरत.",
+          "Separated the purpose connector from the people and saying verb."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "9a45bfead47d0fa33221bb488512c1d735a056f8604432e4bd413f5290eff1ee",
+        "proposedRowSha256": "81a8e21e9208b92ac0421a35288ab3b64d54e9c845c9a44aee7cbbb062600746"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "d94357a8785e459840c114ff291181eb878db91c795ecabf0ea6ea1d963b9c4d"
+      }
+    },
+    {
+      "ref": "5:20",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 22,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:20",
+        "arabicWordCount": 22,
+        "runtimeClauseCountBefore": 2,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read Moses addressing his people, divine favors, prophets, kings and unique gifts. Retained literal बादशाह with possessor/freedom explanatory alternative, and shared the giver subject across coordinated actions.",
+        "proposedCorrections": [
+          "Shared the divine subject across the coordinated favors and clarified the sovereign/possessor sense."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "4e6a420a135a6760b98a4e515836cea0aefeb25a4136a03277399c9c4cbb197a",
+        "proposedRowSha256": "48548009ce240f913587073ab345ede62b695ea07a2b08104f3ba6f367fb9b73"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "4816e3dc21bf53d306e44a89699e96068804d69a02cb6355bbc764db89dc4e1c"
+      }
+    },
+    {
+      "ref": "5:21",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 14,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:21",
+        "arabicWordCount": 14,
+        "runtimeClauseCountBefore": 3,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read sacred-land command, assigned land and warning against turning back. Preserved genuine idiomatic على أدباركم group; all words/card scopes sound.",
+        "proposedCorrections": [],
+        "correctionReread": false,
+        "sourceRowSha256": "b237e728de3ff17593dec742891e6c638deb5d3d97a82d08545086e7fa260b3a",
+        "proposedRowSha256": "b237e728de3ff17593dec742891e6c638deb5d3d97a82d08545086e7fa260b3a"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "c6267406afc076a6fe9ff54dabc01259eaaa114e76e185e1923a305cfdaacc51"
+      }
+    },
+    {
+      "ref": "5:22",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 17,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:22",
+        "arabicWordCount": 17,
+        "runtimeClauseCountBefore": 4,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read group report of powerful inhabitants, absolute refusal until their departure and conditional entry promise. Shared the plural speaker with entering verb; no condition or polarity changed.",
+        "proposedCorrections": [
+          "Shared the first-person plural subject with ندخلها and restored the emphatic standalone card."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "02361c627dbaaff8650b2056f53a9cccd28539a60b972ffe4b2c43e5983dbd3f",
+        "proposedRowSha256": "ed7449eb8cac1882adbc0162d0109ee86a37db71e560ff5e048616af084ad364"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "adc5c46939733ef1b615c8212dd93f674e7d6eac9f034a0b385773b20ea8b102"
+      }
+    },
+    {
+      "ref": "5:23",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 21,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:23",
+        "arabicWordCount": 21,
+        "runtimeClauseCountBefore": 3,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read the two men, God-fear contextual sense, divine favor, gate entry, victory and trust condition. Corrected singular-looking قال base and split डरने/वालों; preserved contextual Allah supplement in note.",
+        "proposedCorrections": [
+          "Separated डरने/वालों and removed the misleading singular speaker from the base card."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "b70ccce4c2e9bc79797abf7af38817ec7682f7dda01ca9ee778a018a8052188d",
+        "proposedRowSha256": "d66b07c21e3dca19db7091759594c6577019eb1c29112fbbfbda8ad08d8bbf3a"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "a520cbfcd232dd8d9176ebe72dd4b68303c86bf6c04b51db87191de0288dcc70"
+      }
+    },
+    {
+      "ref": "5:24",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 16,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:24",
+        "arabicWordCount": 16,
+        "runtimeClauseCountBefore": 3,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read refusal while inhabitants remain, command to Moses/Lord to fight, and remaining seated. Separated duration marker ما from داموا and shared हम with entering; retained the speech as a rebuked reported response.",
+        "proposedCorrections": [
+          "Separated the duration connector from its plural verb and shared हम with entering."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "29a69eb39f24a9f51628d7b7c246c916bfe929ec7aeaa17642db98f1cc4ede36",
+        "proposedRowSha256": "b9e05e879eb6691759260365a2b0e5bfb1751715576ee933c3f5ad3d8ae6a6e5"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "5e1e822d3277937ed2de7bf61f729bc17f3c073ee772e49783cb8e43d155a9ae"
+      }
+    },
+    {
+      "ref": "5:25",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 13,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:25",
+        "arabicWordCount": 13,
+        "runtimeClauseCountBefore": 3,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read Moses praying, control only of himself/brother and separation from disobedient group. Contextual हमें is valid; standalone بيننا needed हमारे बीच to avoid losing its relational meaning.",
+        "proposedCorrections": [
+          "Restored the between-us sense in the standalone بيننا card."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "938372b03a6a5a94c80df4b76fefeaa49895dd09b04d573797267a967c3c2aea",
+        "proposedRowSha256": "0b188c8c589a5b5c93b00429b3536ee06d15e6842e1f87346fb233a0fce8cdc6"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "e81472755fc1f000bc67f2f3f0de81a9f496c38e14d02ede80a2e4b9fc1a6b77"
+      }
+    },
+    {
+      "ref": "5:26",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 14,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:26",
+        "arabicWordCount": 14,
+        "runtimeClauseCountBefore": 3,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read forty-year prohibition, wandering and instruction not to grieve. Kept duration and result intact; shifted इन to people-noun instead of disobedient adjective.",
+        "proposedCorrections": [
+          "Separated the people reference इन from the disobedient adjective."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "4b070ffe85d0666aaa5bfdca25878b9379529edd4e6f46628e17985d34bc754f",
+        "proposedRowSha256": "da6cd986681441ef3a967a0c9370ae866763560f5cf4e7556ffa033406db3a27"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "daa004178f34e698048bd03fc6c5e0e73ea8cb8cc9c1fef73e30fd34ba030d89"
+      }
+    },
+    {
+      "ref": "5:27",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 24,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:27",
+        "arabicWordCount": 24,
+        "runtimeClauseCountBefore": 4,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read Adam’s two sons, two offerings, one acceptance/rejection, murder threat and devout acceptance. Preserved unspecified names, source of threat and separate saying actors. No edit required.",
+        "proposedCorrections": [],
+        "correctionReread": false,
+        "sourceRowSha256": "ab520c35256c0e4088d6118d3d0def326da82c8ff89878d018dc9d2f3ef69665",
+        "proposedRowSha256": "ab520c35256c0e4088d6118d3d0def326da82c8ff89878d018dc9d2f3ef69665"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "a234607e4e202fc4ccbc77730b80216c168a9c96a734ffbafb655ed086df0d31"
+      }
+    },
+    {
+      "ref": "5:28",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 16,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:28",
+        "arabicWordCount": 16,
+        "runtimeClauseCountBefore": 2,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read hypothetical attack, refusal to mirror killing and fear of Lord of worlds. Shared first-person predicates needed owners; summary incorrectly sounded like a completed murder answered by revenge, so changed to threat.",
+        "proposedCorrections": [
+          "Shared the speaker across his first-person predicates and corrected the summary from completed murder to a threat."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "a0dfa6bc0ffd65c06130990366a21e401218510b5e13e78093e4f9a8e6f9c08d",
+        "proposedRowSha256": "3e8f5ffdeccb5679a7bad750a1c8c2d61f209b7e38535a9bcd346541bfd5863e"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "f8993066fecf30e6cabdaca9f084f39798ad1934d1a5b16d2f70143f7aa6a945"
+      }
+    },
+    {
+      "ref": "5:29",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 13,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:29",
+        "arabicWordCount": 13,
+        "runtimeClauseCountBefore": 2,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read desire that killer bear the killing sin/own sin and resultant fire punishment. Retained established contextual reading with explicit literal suffix explanation, and corrected shared first/second person subjects.",
+        "proposedCorrections": [
+          "Shared मैं/तू across their verbs and distinguished the literal suffix from its contextual killing sense."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "13a92e02aff4f9f18290e60b27a3ad656de55cb88f0f6d118b63e58cc0de7521",
+        "proposedRowSha256": "1e3f7fc361a9ee0d52b298a25b724b62d6b1111ff62c0073b3cd752ec1f5d2cf"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "d22dc00092f1f6d65e50fbd34a7e874328bcf2475e5e77c653f09009342ca03d"
+      }
+    },
+    {
+      "ref": "5:30",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 9,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:30",
+        "arabicWordCount": 9,
+        "runtimeClauseCountBefore": 2,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read inner self making murder easy/agreeable, actual killing and loss. Main meaning sound; shared killer subject added to subsequent loss predicate.",
+        "proposedCorrections": [
+          "Shared the killer subject with the following became-a-loser verb."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "e849b53313a2e7c3264dc8f46d7340a1ed462885941aca7c9136b5832a93d41b",
+        "proposedRowSha256": "89914cf93d36a5c03a03ee03e4ae15bb49cdc5a0e4839ed24cc66e75a90d8612"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "c8abc46cd1a9bc83809e0566120cc38060e2ff6833c33b64bf56fea2931eb3d3"
+      }
+    },
+    {
+      "ref": "5:31",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 25,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:31",
+        "arabicWordCount": 25,
+        "runtimeClauseCountBefore": 4,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read crow scratching earth, teaching corpse concealment, lament/inability and remorse. Awkward inability sentence rewritten in ordinary Hindi, with separate कि/बनूँ and shared first person; no crow details or names invented.",
+        "proposedCorrections": [
+          "Rewrote the unnatural inability sentence and separated أن/أكون, retaining the remorse and corpse-covering meaning."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "2717ac4f7bf1ceca68f94c6d3fe7e0b094fb19527e7eb8af4406ac6765a126d1",
+        "proposedRowSha256": "c7c8ce2bdd477cbf3d6b8650a444638007b09780b6b2a264d88e994f0c450207"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "ab77db2b21d53df646c0abf5364285e11290bf259b9528094c1036bf45595f5f"
+      }
+    },
+    {
+      "ref": "5:32",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 40,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:32",
+        "arabicWordCount": 40,
+        "runtimeClauseCountBefore": 4,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read decree to Bani Israel, innocent life prohibition with both exceptions, one-life rescue analogy and later excess despite messengers. Kept both exceptions and supplied-killing explanation; separated Bani/Israel name components.",
+        "proposedCorrections": [
+          "Separated the two name components without changing the life-protection rule or its exceptions."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "7bdc42d679629bd7369a3c3a66281071d83c9cf3249a040ed9a76071da13f739",
+        "proposedRowSha256": "2add41150a86a92be7a8d5e7428d90c5acf0f31b2dc5c29f57822073e92b644f"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "dc4f77bdcf2d039a8208032e75d2214cf749c99a15f19734c6aa2d719684500b"
+      }
+    },
+    {
+      "ref": "5:33",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 34,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:33",
+        "arabicWordCount": 34,
+        "runtimeClauseCountBefore": 2,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read war/corruption and all four punishment alternatives, opposite-side limb condition, earthly disgrace and hereafter consequence. Shared से and affected people pronoun corrected; no legal scope added or removed.",
+        "proposedCorrections": [
+          "Shared से across Allah and His Messenger, and the affected-people pronoun across passive alternatives."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "db0984d508578b26af23641e7c3af9730f4c3122b4a43e3ad9bddbcc2e05c7ba",
+        "proposedRowSha256": "682eb5ccc687c32887231ceeeabf43b2ca31c2437184ee9d1c2981d037ad2187"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "8fb2a30c1811c66ac13400ce0338f8d0705e65a6077656445bd1b84cbf6c76dc"
+      }
+    },
+    {
+      "ref": "5:34",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 13,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:34",
+        "arabicWordCount": 13,
+        "runtimeClauseCountBefore": 2,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read repentance-before-apprehension exception continuing previous verse, then mercy conclusion. Split time relation से/पहले; retained genuine inversion group أن تقدروا عليهم rather than fabricate exact word equivalence.",
+        "proposedCorrections": [
+          "Separated से/पहले while preserving the genuine syntactic inversion in the capture phrase."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "7cb5ee8d75da2420998878dc30871498a6fb42ce82fee8d1cd4899d8654e0056",
+        "proposedRowSha256": "8bcb6951614aea01552336ab0d09f3802126d34146fd847b9288c663d06d2de4"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "1a63882dbea83ce8eff772ce323442dd96d1fbde408ec98c61bdd3d25a792450"
+      }
+    },
+    {
+      "ref": "5:35",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 13,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:35",
+        "arabicWordCount": 13,
+        "runtimeClauseCountBefore": 2,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read fear, seeking means of nearness, striving in divine path and purpose of success. Vocative split; existing explicit/shared तुम before success remained correct.",
+        "proposedCorrections": [
+          "Separated the vocative ईमान/वालो into Arabic 3/2 without changing the sentence."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "db5757a1741d929b5c01e5b9192ea518890948bd5b5955dfb259da27cc639c10",
+        "proposedRowSha256": "2ca638df48189be649db178148a79797194de026ecc49c077bb455109034f673"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "8073ecc88f69824041b9b0b9379f424244f43d32f372636f403c8aa60f4267c2"
+      }
+    },
+    {
+      "ref": "5:36",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 24,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:36",
+        "arabicWordCount": 24,
+        "runtimeClauseCountBefore": 2,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read hypothetical possession of all earth plus equal amount, ransom aim, nonacceptance and painful punishment. Genuine لو أن compound retained; all 24 cards, pronouns, negation and time links sound.",
+        "proposedCorrections": [],
+        "correctionReread": false,
+        "sourceRowSha256": "8310800b126eeaafe275d65a22655b4e89de2598565a9f74abd3dc03d4ec2c86",
+        "proposedRowSha256": "8310800b126eeaafe275d65a22655b4e89de2598565a9f74abd3dc03d4ec2c86"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "f1c2a9d8e7a92e02259f661c0e57d719659366a87fc556715a3f5634f0e1d732"
+      }
+    },
+    {
+      "ref": "5:37",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 12,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:37",
+        "arabicWordCount": 12,
+        "runtimeClauseCountBefore": 2,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read wishing to leave fire, inability to leave and abiding punishment. Separated बाहर and the shared Hindi infinitive from its complementizer, restoring the exit verb’s plural subject.",
+        "proposedCorrections": [
+          "Separated the exit verb from the connector while retaining the genuinely shared Hindi infinitive."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "23a8f47b63c2a3c25c8a6a9db430685776d0f58f6158333a0f20c4773f673620",
+        "proposedRowSha256": "c50cec46cdbcf6b8b47e37c2bc9e62fb053d98eb3b1aa34e8f67d7e2e0fd148d"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "82ccc46364e8195ee27f8d2577efbbd8400e9788591386aa0b7d4880c3a89e29"
+      }
+    },
+    {
+      "ref": "5:38",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 13,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:38",
+        "arabicWordCount": 13,
+        "runtimeClauseCountBefore": 2,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read male/female theft, dual hands, recompense and deterrence from Allah, might/wisdom. Completed dangling deterrence phrase in Hindi and clarified dual actors; did not alter punishment text.",
+        "proposedCorrections": [
+          "Completed the deterrent-punishment phrase in natural Hindi and restored the dual actor in the card."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "f77444b9c716fcacbf25d4aa72f8d9e1d0b89c0fe03775396810c9a9cb83b3ba",
+        "proposedRowSha256": "b53207a8f54b1e89093cdc5cb346426e6db24da0d4f0bb95d6bf328820c214b2"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "96e97567408bfbe70ca07e6fa08c9892193ab0548c7bc14733c672ec2590c2fb"
+      }
+    },
+    {
+      "ref": "5:39",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 14,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:39",
+        "arabicWordCount": 14,
+        "runtimeClauseCountBefore": 2,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read repentance after wrongdoing, reform, accepted repentance and mercy. Split temporal के/बाद for exact reverse taps; kept action sequence unchanged.",
+        "proposedCorrections": [
+          "Separated the temporal relation के from बाद."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "0f02cfc99c6e61f1e652c3517678c6832ffb9276f92591e02b8ff2e1749812d8",
+        "proposedRowSha256": "57bd82f929c2f5784de6fb9ddc8064ad669fbaa8c63f2b167c2a41b371ec9d84"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "8ebe615618207d72bdbc30428472086bc745e66835f76fe387f70e560342555a"
+      }
+    },
+    {
+      "ref": "5:40",
+      "primaryReviewer": "/root/read_maidah_a",
+      "arabicWordCount": 19,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:40",
+        "arabicWordCount": 19,
+        "runtimeClauseCountBefore": 3,
+        "fullArabicHindiWordCardsClauseNotesAndTargetsRead": true,
+        "readingObservation": "Read rhetorical knowledge question, heavens/earth sovereignty, punishment/pardon by will and ability. Added shared पर and divine subject across all predicates; corrected की क़ुदरत to पर क़ुदरत.",
+        "proposedCorrections": [
+          "Corrected the awkward की क़ुदरत construction to पर क़ुदरत.",
+          "Shared the sovereignty relation and the divine subject across the parallel verbs."
+        ],
+        "correctionReread": true,
+        "sourceRowSha256": "0eedf68e882b31a34970eab98b0e9a92f8570fc0440084eab4112423a80f5615",
+        "proposedRowSha256": "5cd161f2a42998878b417b232f76dd99ef96ae7119600214f376bc7837211655"
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "a4bc84beb6795f8367cd852cd6fb5d9a40c7c73d2502029f34f2c443a302bd65"
+      }
+    },
+    {
+      "ref": "5:41",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 67,
+      "runtimeClauseCountAtPrimaryRead": 9,
+      "primaryReadingRecord": {
+        "ref": "5:41",
+        "wordCount": 67,
+        "runtimeClauseCountBefore": 9,
+        "sourceRowSha256": "4bc034cb04cd429e28f0fc00917a460d2a90b2a9ac038a51afc975968a909606",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 67 words, every note and every clause. Distinguish the two listening participles, false oral faith from unpersuaded hearts, distortion after settled usage, and fitnah’s contextual misleading sense from its lexical trial sense. Preserve the true word-level meanings inside the Jewish-community and infinitive groups. Fix shared subjects, separate مِنْ/بَعْدِ and explain مَوَاضِعِهِ in natural Hindi.",
+        "findings": [
+          {
+            "kind": "alignment",
+            "detail": "Separate वे from तुम्हें दुखी and share it with relative word 5; shared listeners subject with word 22; split مِنْ / بَعْدِ into के / बाद."
+          },
+          {
+            "kind": "language_and_card",
+            "detail": "Replace opaque ठिकाने तय होने with सही मतलब तय होने; give مَوَاضِعِهِ its own lexical sense and explain contextual use."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "579ff9ef078758f2d593748e3c924e24c49048e8b5055285b930277b50bf64c5"
+      }
+    },
+    {
+      "ref": "5:42",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 26,
+      "runtimeClauseCountAtPrimaryRead": 5,
+      "primaryReadingRecord": {
+        "ref": "5:42",
+        "wordCount": 26,
+        "runtimeClauseCountBefore": 5,
+        "sourceRowSha256": "dc870077f6e78e711f616dda0aee7bb2e29243ff44a77d3d234ae7168dcd8337",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 26 words. The four opening words describe habitual listening/eating; the rest distinguish permission to adjudicate or decline from the demand for justice if adjudicating. The single opening वे also serves the eating participle, so share only that subject. Negations and conditional तो remain with their own particles.",
+        "findings": [
+          {
+            "kind": "alignment",
+            "detail": "One Hindi वे supplies both listening and eating participles; share only that pronoun with word 3."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "7217e0512fb349d703254c3b5680812ab17cef5772e721dc95e59ed62c46ec85"
+      }
+    },
+    {
+      "ref": "5:43",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 15,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:43",
+        "wordCount": 15,
+        "runtimeClauseCountBefore": 3,
+        "sourceRowSha256": "009590c478319e61a873498e9dfe714bfcc3981d0567e798462fa330311869d3",
+        "status": "MANUALLY_READ_RETAINED",
+        "reading": "Read all 15 words. The question is why they seek judgment while possessing the Torah’s ruling, followed by their turning away. The both-way targets correctly distinguish तौरात, जिसमें, हुक्म and अल्लाह का. The short after-expression remains a real संयुक्त temporal phrase; no new semantic defect found.",
+        "findings": []
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "b1ef97ce0f27f2c3685fb68a1de120b03a938b79086116ad6e7d6ec47ad3b0f6"
+      }
+    },
+    {
+      "ref": "5:44",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 41,
+      "runtimeClauseCountAtPrimaryRead": 5,
+      "primaryReadingRecord": {
+        "ref": "5:44",
+        "wordCount": 41,
+        "runtimeClauseCountBefore": 5,
+        "sourceRowSha256": "833425e1fdc23c14027d0ae0e90f18885aeaef6ae12fc6c9d1454d530fb77a20",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 41 words. Verify Torah guidance/light, obedient prophets, rabbani teachers and scholars, custody/witness roles, fear-of-people prohibition, and the final ruling statement. The existing main reading is preserved. Add missing first-person subject sharing and explain rabbani as learned guides/teachers rather than leaving the isolated card vague.",
+        "findings": [
+          {
+            "kind": "alignment_and_card",
+            "detail": "Share हमने with أَنْزَلْنَا; clarify the rabbani teaching role without changing the accepted main wording."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "f35cdd25c73245c85b7c36ce4d5e616a06a9286ae51a3b2c793756768bf039c2"
+      }
+    },
+    {
+      "ref": "5:45",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 31,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:45",
+        "wordCount": 31,
+        "runtimeClauseCountBefore": 4,
+        "sourceRowSha256": "5186728009fd6071b1d371521edf19d79ea3c37a0369431d2c614bb600b3fccf",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 31 words. Check each paired injury/retribution target separately, including identical repeated body-part nouns. Preserve voluntary remission and its expiation promise. Add a card explaining تَصَدَّقَ as charitable giving/relinquishing the retaliation right; do not replace the contextual main माफ़ कर दे with a money-payment claim.",
+        "findings": [
+          {
+            "kind": "word_card",
+            "detail": "Distinguish lexical charitable giving from the contextual remission of retaliation."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "b4a979db2afdac0258ff9caed244555b494529e66b811ff94354fcb737abd525"
+      }
+    },
+    {
+      "ref": "5:46",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 26,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:46",
+        "wordCount": 26,
+        "runtimeClauseCountBefore": 3,
+        "sourceRowSha256": "17b1d7234bd385e3cd9b06a055b4fbcd5772d49d5f0ac9fc03ea1df5c5a8717e",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 26 words. Distinguish Jesus confirming Torah from the Gospel confirming Torah. Retain both बَيْنَ يَدَيْهِ idiom groups with individual lexical notes. Reorder the final beneficiary and the two qualities so guidance and instruction are both expressed in a natural Hindi sentence.",
+        "findings": [
+          {
+            "kind": "language",
+            "detail": "Move the beneficiary before the two coordinated qualities so the Hindi ends naturally, preserving guidance and instruction."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "5b23a92674370cc06a4d49f22fccf267f2d02215a2c38d50a2f4cd00f7c37125"
+      }
+    },
+    {
+      "ref": "5:47",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 16,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:47",
+        "wordCount": 16,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "a6771909beba79f6199b07e49231064a225bb8ec9fe9fef34425e0d1e87f3689",
+        "status": "MANUALLY_READ_RETAINED",
+        "reading": "Read all 16 words. Retain the Gospel community’s commanded judgment and the subsequent disobedience conclusion. The negative न is isolated from the judgment verb, and the books and divine subject remain separate. No additional correction needed.",
+        "findings": []
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "e467b7cfe332361aa2318c1d46689893d35df8331ec8f1666f4fe13f975ffc7e"
+      }
+    },
+    {
+      "ref": "5:48",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 51,
+      "runtimeClauseCountAtPrimaryRead": 9,
+      "primaryReadingRecord": {
+        "ref": "5:48",
+        "wordCount": 51,
+        "runtimeClauseCountBefore": 9,
+        "sourceRowSha256": "c1d7f6b95a42b4a62cea1388ca903ce6463385332864970aa4fa0c81967a7c0d",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 51 words. Verify confirmation/criterion, judgment, rejecting desire, differing law and method, testing in what was given, racing in good deeds, return, and final disclosure. Correct the double-object Hindi to उन बातों के बारे में बता देगा. Share तुम across كُنْتُمْ and تَخْتَلِفُونَ; preserve literal/idiomatic distinctions and the authored criterion note.",
+        "findings": [
+          {
+            "kind": "language_and_alignment",
+            "detail": "Use बता देगा … उन बातों के बारे में; separate the shared तुम of كُنْتُمْ and تَخْتَلِفُونَ from the lexical disagreement span."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "09148ad761f14058a3a2accc8482352b6122aebd428e75ec688a727f1d4c5c94"
+      }
+    },
+    {
+      "ref": "5:49",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 33,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:49",
+        "wordCount": 33,
+        "runtimeClauseCountBefore": 4,
+        "sourceRowSha256": "f137ba9c87e634ca88248d7658388e12f6758e89c18b91470748fb4b1eb814f1",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 33 words. Reorder the nested revelation clause for intelligible Hindi while preserving every referent. The Hindi warning न is a construction generated by caution + أَنْ, not an Arabic negative in يَفْتِنُوكَ. Isolate कि…न and retain the positive lexical verb. Preserve some sins and many people qualifiers.",
+        "findings": [
+          {
+            "kind": "language_and_alignment",
+            "detail": "Reorder embedded revelation clause before वे तुम्हें; isolate Hindi warning न with أَنْ instead of treating it as part of the positive Arabic verb."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "455686d2c196777f58c0c433fd56ee37bc469f527944574b285daf37c51b9f79"
+      }
+    },
+    {
+      "ref": "5:50",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 10,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:50",
+        "wordCount": 10,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "36241b94150568682082cc6a86d9204db807eec56e8913aba8f4b301e8950f9b",
+        "status": "MANUALLY_READ_RETAINED",
+        "reading": "Read all 10 words. Verify rhetorical question and comparative judgment without turning it into an imperative. Separate नासमझी के दौर, judgment, desire, comparative से and better. No semantic change needed.",
+        "findings": []
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "d8aa097d9b86da0ed730e194c5746d3007a2fd6d9658a9f15235739bcb279e6b"
+      }
+    },
+    {
+      "ref": "5:51",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 22,
+      "runtimeClauseCountAtPrimaryRead": 5,
+      "primaryReadingRecord": {
+        "ref": "5:51",
+        "wordCount": 22,
+        "runtimeClauseCountBefore": 5,
+        "sourceRowSha256": "042baa856025ae07cfe276bd87076cbba085cd924751e146bee39c4ca5c563e0",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 22 words. Preserve the protective/supporting-allies interpretation already documented in the edition. Separate ईमान and वालो, share only final को over the two coordinated community nouns, and correct बَعْضُهُمْ’s base from वे to उनमें से कुछ with a note explaining the reciprocal phrase. No blanket casual-friendship gloss is introduced.",
+        "findings": [
+          {
+            "kind": "alignment_and_card",
+            "detail": "Split ईमान/वालो; share only को across the coordinated objects; correct बَعْضُهُمْ base and explain reciprocal wording."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "b79ef5f543831526b458fae75025e82be8b938c841ea6ee027859980d6b01efb"
+      }
+    },
+    {
+      "ref": "5:52",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 28,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:52",
+        "wordCount": 28,
+        "runtimeClauseCountBefore": 4,
+        "sourceRowSha256": "7602f9c483a3d1a405608574736d6b6d58d33421588a3da613f1f5de80a9d722",
+        "status": "MANUALLY_READ_RETAINED",
+        "reading": "Read all 28 words. Confirm the feared change of fortune, possible victory/decision, and regret for concealed intentions. Existing जिनके/दिलों sharing and the conditional/hope structure are coherent. The qawm-oriented pronouns have no new wrong target. No forced stylistic or interpretive rewrite.",
+        "findings": []
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "ef6345bb19cc2ad14af9b3ad0cf4f2c150e3e4d89b42999b6df04418dcc23166"
+      }
+    },
+    {
+      "ref": "5:53",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 15,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:53",
+        "wordCount": 15,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "7c91566aafc0126b9390d106daf88b5a84a8ea3fa89635e861e5d3efc9c71b8b",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 15 words. Preserve direct-speech हम within the reported oath and its explicit note explaining the Arabic third-person form. Split the believer noun phrase and replace a generic بِاللَّهِ card with the oath-specific अल्लाह की construction. The shared कसमें with the swearing verb remains valid.",
+        "findings": [
+          {
+            "kind": "alignment_and_card",
+            "detail": "Separate ईमान/वाले; give بِاللَّهِ its oath construction rather than unrelated generic alternatives."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "a09c6a7ab76c12b8a0224bdd8f9231d43639bd366ca204ff5ee97173ce1ab367"
+      }
+    },
+    {
+      "ref": "5:54",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 37,
+      "runtimeClauseCountAtPrimaryRead": 6,
+      "primaryReadingRecord": {
+        "ref": "5:54",
+        "wordCount": 37,
+        "runtimeClauseCountBefore": 6,
+        "sourceRowSha256": "e958d10392bde3b20020dbe126ddf771975d2cc2ad2ce3edcbf4a07a0ffe7914",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 37 words. Check apostasy condition, reciprocal love, gentleness/strength, striving, fearlessness, grace, giving, and knowledge. Explain future سَوْفَ, separate ईमान/वालो and अल्लाह की/राह, and share only common subjects across the coordinated predicates. No new main-paragraph doctrine is added.",
+        "findings": [
+          {
+            "kind": "alignment_and_card",
+            "detail": "Separate faith phrase; include future sense of فَسَوْفَ; share only pronouns across coordinated predicates; move की from राह to अल्लाह की."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "70c33e25aab6b2a2f292703a6548e55f143facd4ea188c5d1ce23551e580ed66"
+      }
+    },
+    {
+      "ref": "5:55",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 13,
+      "runtimeClauseCountAtPrimaryRead": 1,
+      "primaryReadingRecord": {
+        "ref": "5:55",
+        "wordCount": 13,
+        "runtimeClauseCountBefore": 1,
+        "sourceRowSha256": "22ff6a6d06a3beb15ead9b69a13676d47452310fb083e6499080a2a90c238d52",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 13 words. The existing ally/supporter wording is coherent with the surrounding verses. Preserve the accepted main devotional rendering; explicitly teach the lexical ruku/bowing sense of رَاكِعُونَ in the card. No choice among disputed historical identifications is invented.",
+        "findings": [
+          {
+            "kind": "word_card",
+            "detail": "Retain contextual humility while explicitly identifying the lexical bowing/ruku sense."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "59af36d4b016c4a604ec88bd3906f6f411e6ef73b12121d89a6c864c3f03cb07"
+      }
+    },
+    {
+      "ref": "5:56",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 11,
+      "runtimeClauseCountAtPrimaryRead": 1,
+      "primaryReadingRecord": {
+        "ref": "5:56",
+        "wordCount": 11,
+        "runtimeClauseCountBefore": 1,
+        "sourceRowSha256": "a22d1ea49df36153aeba5a5949c96c4d76dbaf4421784ae938ab4b16c75d89aa",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 11 words. Verify the coordinated objects of allegiance and the concluding victorious divine party. Split ईमान/वालों; share the final का with Allah and Messenger while keeping their names out of each other’s selections.",
+        "findings": [
+          {
+            "kind": "alignment",
+            "detail": "Separate ईमान/वालों and share only the final का with अल्लाह and रसूल, without highlighting neighbouring nouns."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "42b3227678b900cf4c3d63e478f45b0bdb7efd44c6993d6c35a0f788f3f1fc23"
+      }
+    },
+    {
+      "ref": "5:57",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 23,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:57",
+        "wordCount": 23,
+        "runtimeClauseCountBefore": 3,
+        "sourceRowSha256": "bcfbdf2cbb5865f95c46e6463bf59acb989ffb1b4f8240c101bfa7bc1e5077c7",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 23 words. Preserve the qualification concerning mockers among prior scripture recipients and the further unbelievers. Split the vocative and split तुम/से/पहले so a tap on مِنْ does not select the independent attached person of قَبْلِكُمْ. Both directions preserve the prohibition and conditional piety clause.",
+        "findings": [
+          {
+            "kind": "alignment",
+            "detail": "Separate faith phrase; split तुम/से/पहले so مِنْ does not select the independent pronoun तुम."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "1bdafbc398e87f53816b8965f1d8054bada789fa446422c8e6efa89076125610"
+      }
+    },
+    {
+      "ref": "5:58",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 12,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:58",
+        "wordCount": 12,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "10c8aabbe45d92cb550497a9de01c4c17b1d3767b47e05c1b9d84e90f6727452",
+        "status": "MANUALLY_READ_RETAINED",
+        "reading": "Read all 12 words. The conditional when/then, prayer invitation, mocking action, reason, and lack of understanding all have coherent owners. हँसी और खेल expresses the mockery sense in the established main text. No new error found.",
+        "findings": []
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "cafc6b3eff77c14a242d2ef511c02b84138efc1a6090a940be1bc492a6e264fc"
+      }
+    },
+    {
+      "ref": "5:59",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 20,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:59",
+        "wordCount": 20,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "385faacb0d98ff5eacee42c1ca4318f7e83adab102f5c3ca63ff77f79bf192ba",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 20 words. The two revelations and faith in Allah remain coordinated, not conflated into the objection verb. Preserve the established explanatory reading of the final disobedience clause; no alteration based on preference alone. All phrases and negation/exclusivity targets checked. The main paragraph remains unchanged; the isolated بِاللَّهِ card is tightened to the faith-specific पर.",
+        "findings": [
+          {
+            "kind": "word_card",
+            "detail": "Use the faith-specific अल्लाह पर sense of بِاللَّهِ instead of a generic list of unrelated prepositional alternatives."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "facf34d10d4c740d6d30fa7babd98cb301f0756f26f36da77b62b988f9671ef6"
+      }
+    },
+    {
+      "ref": "5:60",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 27,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:60",
+        "wordCount": 27,
+        "runtimeClauseCountBefore": 3,
+        "sourceRowSha256": "c303882e919af0d236f3a83babb4956a5fb7263e519b2f8ed96df91c10bf3f2f",
+        "status": "MANUALLY_READ_RETAINED",
+        "reading": "Read all 27 words. Distinguish penalty comparison, the relative group, curse/wrath, transformation of some, worship of taghut, position, and greater deviation. In particular وَعَبَدَ belongs to the people described, not to Allah. Existing fine shared pronouns and the literal/contextual notes are retained.",
+        "findings": []
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "d7ddd04e431f65d01a3bfcbeed68834db303b7490a802695561aebb46b887643"
+      }
+    },
+    {
+      "ref": "5:61",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 16,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:61",
+        "wordCount": 16,
+        "runtimeClauseCountBefore": 3,
+        "sourceRowSha256": "bd0b9a5225cfe8c9f57c3d59df4ed159a21343daba9ecfafa1c6fe0ce7cbb7cc",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 16 words. Verify arrival, verbal profession, unchanged disbelief on entering/leaving, and knowledge of concealment. Split قَدْ from خَرَجُوا so the shared वे no longer attaches to the non-pronominal particle. Express completion naturally with चुके थे, and share the final continuous-action subject with the concealment verb.",
+        "findings": [
+          {
+            "kind": "alignment_and_language",
+            "detail": "Split قَدْ / خَرَجُوا into चुके थे / बाहर जा; shared वे now points to the verb, not قَدْ. Share the later वे with छिपाते."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "94372fe5559e446469253aec1482f70612fc074d2f161aac35f8207143cc37e0"
+      }
+    },
+    {
+      "ref": "5:62",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 13,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:62",
+        "wordCount": 13,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "67bedd4306482e82999a437de3d7f632e8e242f611ce55f93e6ab7950055aa70",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 13 words. Preserve many-of-them scope rather than all people. Check the three coordinated offenses and the final evaluative relative clause. Add the omitted attached possessor to the eating word card and share only the explicit continuous-action subject.",
+        "findings": [
+          {
+            "kind": "alignment_and_card",
+            "detail": "Share repeated predicate subject; retain the eating noun’s attached pronoun in its individual card."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "3ed55e5d93c7cba5d01188f126e96bfcf8f5567762f12c6d23008461c42a29a4"
+      }
+    },
+    {
+      "ref": "5:63",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 13,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:63",
+        "wordCount": 13,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "64949ff9fc19613bdedc4c0b416922bde31524330259941eae8ab19d2d877e16",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 13 words. Verify that the rebuke concerns religious teachers’ failure to forbid sinful speaking and unlawful consumption. Clarify rabbani, retain the attached subjects/possessors in the saying/eating cards, and share only the final continuous-action subject. Existing principal content remains intact.",
+        "findings": [
+          {
+            "kind": "alignment_and_card",
+            "detail": "Share the continuous-action subject; clarify rabbani and the attached pronouns of saying/eating."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "11450dd40ffb618c8d3dc5f87762265cae735e6055c4f5caa58a625a2574f523"
+      }
+    },
+    {
+      "ref": "5:64",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 47,
+      "runtimeClauseCountAtPrimaryRead": 8,
+      "primaryReadingRecord": {
+        "ref": "5:64",
+        "wordCount": 47,
+        "runtimeClauseCountBefore": 8,
+        "sourceRowSha256": "7e97db711788691cf3ff74dd3d13157eadf50668590e14688e3d8d5cafb17d3c",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 47 words. Preserve the accusation and its rebuttal, the explanatory generosity note, escalation caused by their response to revelation, lasting enmity, war/fire imagery, and corruption. Do not replace the transmitted hand language with an invented theological choice. Fix only shared वह and the common object marker को.",
+        "findings": [
+          {
+            "kind": "alignment",
+            "detail": "Share only वह with wanting and giving; share the isolated object marker को across बगावत and इनकार."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "2713343c9ee249366770b337a2e1c461af45279259eed605558d96a2b80ea61a"
+      }
+    },
+    {
+      "ref": "5:65",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 12,
+      "runtimeClauseCountAtPrimaryRead": 1,
+      "primaryReadingRecord": {
+        "ref": "5:65",
+        "wordCount": 12,
+        "runtimeClauseCountBefore": 1,
+        "sourceRowSha256": "3374d47903fe47dd38d50189ef545df608e3847bb9d087d905a983c47419ed58",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 12 words. Verify the counterfactual condition of belief and piety, removing misdeeds, and admission to blissful gardens. Separate and share हम across both first-person plural verbs; do not attach the result particle तो to the second verb.",
+        "findings": [
+          {
+            "kind": "alignment_and_card",
+            "detail": "Share only हम with the second divine first-person verb, preserving तो on its own owner."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "4fd540e7d94931f331e419b845037be123040053ae4cf0bea39a638d8492e46e"
+      }
+    },
+    {
+      "ref": "5:66",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 24,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:66",
+        "wordCount": 24,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "9e73c2325eb56a264a09cc33dbbf7e8fa24edcffce697c78b42a690d781867bb",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 24 words. Preserve all three revelations, abundance from above/below, and the moderate/rightly directed subgroup. Correct the exact relative-object defect: मَا refers to deeds, not the people denoted by जिनके. Use बुरे काम करते हैं with काम and करते हैं separately linked. Also move correlative उस off the upholding verb to وَمَا.",
+        "findings": [
+          {
+            "kind": "language_and_alignment",
+            "detail": "Natural deed clause: लेकिन उनमें बहुत-से लोग बुरे काम करते हैं. काम belongs to मَا and करते हैं to يَعْمَلُونَ; isolated उस returns to وَمَا, not the verb أَقَامُوا."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "d4420b493388a0284315224a04c60502991500f982d92fc7b0b25403731d0484"
+      }
+    },
+    {
+      "ref": "5:67",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 24,
+      "runtimeClauseCountAtPrimaryRead": 5,
+      "primaryReadingRecord": {
+        "ref": "5:67",
+        "wordCount": 24,
+        "runtimeClauseCountBefore": 5,
+        "sourceRowSha256": "e8b60fa64a059ec303aa43631d789214c7fff084af93be7d197bb8bcf0969d8c",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 24 words. Check command to convey, the conditional failure, protection from people, and the final guidance statement. Share तुमने between the conditional and consequent addressed verbs while keeping ऐसा with the first. No added historical occasion or specific group is asserted.",
+        "findings": [
+          {
+            "kind": "alignment_and_card",
+            "detail": "Share only तुमने with the second addressed verb; keep ऐसा on the first predicate."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "24c9865ee24bc14a813ce5c7de8c0217b7ed88f2f4dde63431666683b4843733"
+      }
+    },
+    {
+      "ref": "5:68",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 30,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:68",
+        "wordCount": 30,
+        "runtimeClauseCountBefore": 4,
+        "sourceRowSha256": "19fe9f37a04c8e6a5649355cf2443bc30797e703e1c5388eb3aacf971bdae3bb",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 30 words. Verify the condition before having a religious basis, the revelation’s effect on many, and the instruction not to grieve. The main reading and its explanatory idiom note are retained. Move correlative उस from تُقِيمُوا to وَمَا so it points to the revealed matter.",
+        "findings": [
+          {
+            "kind": "alignment",
+            "detail": "Separate correlative उस from the verb and attach it to وَمَا, matching जो कुछ."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "26f50fde4326d29f109335e5ad1d7acf84b470639ca247d4bda7a35ec2c1e9d4"
+      }
+    },
+    {
+      "ref": "5:69",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 20,
+      "runtimeClauseCountAtPrimaryRead": 1,
+      "primaryReadingRecord": {
+        "ref": "5:69",
+        "wordCount": 20,
+        "runtimeClauseCountBefore": 1,
+        "sourceRowSha256": "06debb6b644f4928913f6575d315e532bb8592f56ddbdf6a96c2f63b3dd128dd",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 20 words. Preserve the named communities and the explicit conditions of faith and good deeds. Do not add an exclusivist or universalist interpretation to the verse. Separate the belief noun phrase and share वे with its sorrow predicate. Existing shared पर across belief objects is correct.",
+        "findings": [
+          {
+            "kind": "alignment",
+            "detail": "Split ईमान/वाले; share only the subject वे with the sorrow verb."
+          },
+          {
+            "kind": "word_card",
+            "detail": "Use the faith-specific अल्लाह पर sense of بِاللَّهِ instead of a generic list of unrelated prepositional alternatives."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "c2bb530e7e0d4c52bedf9a8f488dc694545a0e61739579eb2cfea09744bd70c6"
+      }
+    },
+    {
+      "ref": "5:70",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 19,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:70",
+        "wordCount": 19,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "862a92517a5e65b9509b5b16cd692741370668ee4d106c06b3105ad99043fc66",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 19 words. Verify the covenant, sent messengers, disliked message, denial of some and killing of others. Share हमने and उन्होंने across coordinated predicates. Keep the historical main translation while clarifying the actor and lexical verb in each relevant card.",
+        "findings": [
+          {
+            "kind": "alignment_and_card",
+            "detail": "Share first-person हम/ने and third-person उन्होंने across their coordinated verbs; preserve lexical actor of both words."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "e416e5853c9f620e5ac3bf60cc533579dc36144058d375ed1b5d6b5a751e21b2"
+      }
+    },
+    {
+      "ref": "5:71",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 19,
+      "runtimeClauseCountAtPrimaryRead": 4,
+      "primaryReadingRecord": {
+        "ref": "5:71",
+        "wordCount": 19,
+        "runtimeClauseCountBefore": 4,
+        "sourceRowSha256": "ef616419fa79957d864a43c9a338b8eb238901e85c2b2b3eafe6f7196bc74cc2",
+        "status": "MANUALLY_READ_RETAINED",
+        "reading": "Read all 19 words. Preserve the trial/punishment expectation, metaphorical blindness/deafness, repentance accepted, recurrence among many, and divine sight. Existing shared copulas and explicit idiom note already avoid physical disability as the claim. No new fix needed.",
+        "findings": []
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "c975366ffb10181be61d25a85ff1427ad7abf1aefe48513ff4824deca5f0e5d9"
+      }
+    },
+    {
+      "ref": "5:72",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 33,
+      "runtimeClauseCountAtPrimaryRead": 5,
+      "primaryReadingRecord": {
+        "ref": "5:72",
+        "wordCount": 33,
+        "runtimeClauseCountBefore": 5,
+        "sourceRowSha256": "a7731af2ad486a96d1d685ead0375d43cfc50a09edc88f1eeccb1d2b13fd53f4",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 33 words. Check the quoted identity claim, its rejection, the Messiah’s address and worship command, shirk condition, forbidden paradise, abode, and lack of helpers. Preserve speaker/quotation boundaries and existing literal/contextual phrase notes. No unsupported theological rewrite. Only the isolated بِاللَّهِ card changes to the association-specific के साथ.",
+        "findings": [
+          {
+            "kind": "word_card",
+            "detail": "Give بِاللَّهِ its actual association-with sense in the shirk clause."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "6ea6fd099cfb0e347cca567ce0ff9efbf10c7a3936fedfc4062a66db55d69b0d"
+      }
+    },
+    {
+      "ref": "5:73",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 25,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:73",
+        "wordCount": 25,
+        "runtimeClauseCountBefore": 3,
+        "sourceRowSha256": "a2eabf3fb7914e6c6e506f65c5ebde14b49ea45039bf3d91b2f5208cdbf94604",
+        "status": "MANUALLY_READ_RETAINED",
+        "reading": "Read all 25 words. Verify the rejected three-in-one claim, the third/one-of-three lexical distinction, two separate deity nouns, exception, and warning if speech persists. Existing مِنْ=कोई and negative/exception ownership is sound. No further change proposed.",
+        "findings": []
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "b2054984ce4b77f948c0ee248d133778282be5a68e79062f3feafce47df67ade"
+      }
+    },
+    {
+      "ref": "5:74",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 8,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:74",
+        "wordCount": 8,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "cec9a258dd9b62aa2e2f17782e5ca57d99a8770d306aad99d61547a957dff077",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 8 words. The question invites repentance and asking forgiveness, followed by forgiveness and mercy. The Arabic preposition, divine name, repentance action, and forgiveness action each retain separate targets. No new semantic fault found. The single explicit वे is shared by both repentance and forgiveness predicates.",
+        "findings": [
+          {
+            "kind": "alignment",
+            "detail": "Share only वे across repentance and asking forgiveness, keeping their objects distinct."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "45a45aaa7be76372417428f85f8bcc41a11a208776e7e5bf6936f15ff50a9a25"
+      }
+    },
+    {
+      "ref": "5:75",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 25,
+      "runtimeClauseCountAtPrimaryRead": 6,
+      "primaryReadingRecord": {
+        "ref": "5:75",
+        "wordCount": 25,
+        "runtimeClauseCountBefore": 6,
+        "sourceRowSha256": "6eb8e1bdc0781e6f99dd84f0e7a1e8e33d91e4754114b77dab7a2014038e2ba2",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 25 words. Verify Messenger status, prior messengers, the mother’s truthfulness, both eating, and the two see/how clauses. Retain the main wording. Split the temporal person/case expression and share the dual दोनों with the eating verb; its card now explicitly shows dual number.",
+        "findings": [
+          {
+            "kind": "alignment_and_card",
+            "detail": "Split उन/से/पहले in the temporal phrase; show the dual subject on the eating verb without moving the food noun."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "6db3dd1a5bcce36a97504b196d266fb7e44832fa984e881b7821768bd8ff0bdf"
+      }
+    },
+    {
+      "ref": "5:76",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 16,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:76",
+        "wordCount": 16,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "2f5de7795c1b7b5ca53560f8dcb263a69ba04c498a36c4467ac8cb453a6c3bf8",
+        "status": "MANUALLY_READ_RETAINED",
+        "reading": "Read all 16 words. Check worship-other-than construction, inability to harm/benefit, and the divine hearing/knowing conclusion. Preserve the genuine مِنْ دُونِ phrase group with individually authored word senses. Relative their/whose and negations point to the intended sources.",
+        "findings": []
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "41c8b3a2161a34c5ece75d8f68e320b02126d86e8567a4a7711c8a5cf3161209"
+      }
+    },
+    {
+      "ref": "5:77",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 23,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:77",
+        "wordCount": 23,
+        "runtimeClauseCountBefore": 3,
+        "sourceRowSha256": "7d6d79db3b57f2ee6f42603db2368fa047981c0957d8a6e89eb4329162bcc4f4",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 23 words. Verify exceeding bounds away from truth and the three successive going-astray/misleading descriptions. Separate قَدْ from ضَلُّوا into completion/emphasis versus lexical deviation. Restore the auxiliary हैं so the relative clause reads naturally. Keep genuine مِنْ قَبْلُ single-word Hindi prior-time relation.",
+        "findings": [
+          {
+            "kind": "alignment_and_language",
+            "detail": "Separate قَدْ (ही … चुके हैं) from ضَلُّوا (जो … खुद भटक); restore the natural auxiliary हैं in the relative clause."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "389c735d1ee5d6dd37afa91f42901ec35673370f855eb99f14a85cced5042efe"
+      }
+    },
+    {
+      "ref": "5:78",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 17,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:78",
+        "wordCount": 17,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "71c28ed18684743308168b64aa9876892a0c95b3e3e46e0f05f7742f8ae4fc6b",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 17 words. Preserve scope to the disbelieving subgroup, the two speakers, and their disobedience/transgression as reasons. Isolate the shared genitive की across दाऊद and ईसा so one name does not select the other. The continuation note to 5:79 is retained. Also share the explicit वे over the coordinated continuous predicates.",
+        "findings": [
+          {
+            "kind": "alignment",
+            "detail": "Share only की with दाऊद and ईसा; do not highlight the other proper name."
+          },
+          {
+            "kind": "alignment",
+            "detail": "Share only वे across disobeying, continuing, and transgressing; do not share the offence words."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "743d02432fb20c2c2703304a2d723eafb9184b8c27c0e280d633226aaec92dcf"
+      }
+    },
+    {
+      "ref": "5:79",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 10,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:79",
+        "wordCount": 10,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "dc93ff2d07c63dda07b79d2bfb190fb1778c35a89339197e4f0d140185ee79aa",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 10 words. Verify reciprocal forbidding, the evil done, and the final censure. Existing فعلوه attached pronoun note is retained. Share only the explicit final वे with its doing verb; no change to the main paragraph. Both initial and final continuous-action subjects are shared precisely.",
+        "findings": [
+          {
+            "kind": "alignment",
+            "detail": "Share the explicit subject वे with the finite doing verb as well as كَانُوا."
+          },
+          {
+            "kind": "alignment",
+            "detail": "Share the opening subject वे with the reciprocal forbidding verb as well as كَانُوا."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "f4a08dd7ad1595ececb95a07e73cc86df04ae5204d6e3b185f0980d2a44dc6e1"
+      }
+    },
+    {
+      "ref": "5:80",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 19,
+      "runtimeClauseCountAtPrimaryRead": 3,
+      "primaryReadingRecord": {
+        "ref": "5:80",
+        "wordCount": 19,
+        "runtimeClauseCountBefore": 3,
+        "sourceRowSha256": "4b72824b9b06046c0b3f9d15324f54cd8d3e7d89fb2d5538178ed419cff2e76f",
+        "status": "MANUALLY_READ_RETAINED",
+        "reading": "Read all 19 words. Verify becoming allies, what the people sent ahead for themselves, resulting divine anger, and permanence of punishment. The qaddamat idiom note already explains preparation of a result rather than shipping an object. Existing main wording is somewhat formal but semantically valid; no forced new consequence wording.",
+        "findings": []
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "abd6ef593123c658d41dd4624bb26632a2873412cc91d50542d2a9420707ede6"
+      }
+    },
+    {
+      "ref": "5:81",
+      "primaryReviewer": "/root/read_maidah_b",
+      "arabicWordCount": 15,
+      "runtimeClauseCountAtPrimaryRead": 2,
+      "primaryReadingRecord": {
+        "ref": "5:81",
+        "wordCount": 15,
+        "runtimeClauseCountBefore": 2,
+        "sourceRowSha256": "2128794a1a98156d5d474d1bfc611c518ebfa03dc883e3335244c3bf56ca2cb9",
+        "status": "MANUALLY_READ_WITH_PROPOSED_CORRECTION",
+        "reading": "Read all 15 words. Preserve faith in Allah, the prophet and what was revealed to him, the counterfactual ally conclusion, and many-of-them limitation. The text does not arbitrarily name which prophet where the source leaves it implicit. Existing shared पर and conditional तो are already accurate. No further correction needed. A final cross-check adds the shared वे to the two coordinated verbs and tightens the faith preposition card.",
+        "findings": [
+          {
+            "kind": "word_card",
+            "detail": "Use the faith-specific अल्लाह पर sense of بِاللَّهِ instead of a generic list of unrelated prepositional alternatives."
+          },
+          {
+            "kind": "alignment_and_card",
+            "detail": "Share only वे across the faith condition and ally-making consequence; preserve the conditional time in the كَانُوا note."
+          }
+        ]
+      },
+      "currentOutputVerification": {
+        "purpose": "Current source output identity only; this hash is not proof that a human or agent read the text.",
+        "sourceFile": "source-vault/easy-hindi/surah-005.json",
+        "canonicalSourceRowSha256": "345f332b4f0277981374f3797c4cb7e06dd9e486b9d47200dd5c0711697facec"
+      }
+    }
+  ],
+  "supplementalReview": {
+    "ayahCount": 18,
+    "reviewer": "/root/read_maidah_b",
+    "independentReadingRecord": {
+      "reviewer": "/root/read_maidah_b",
+      "scope": "Independent semantic, note and tap-mask review of 18 root supplemental rows against /tmp/para6-root-supplement-before.json and current source/data",
+      "judgment": "Accept all 15 ownership refinements and 3 note-only cleanup rows. No mask or base-meaning blocker found. Two small explanatory-note wording corrections are recommended before finalizing; one optional clarity edit is also identified. Contextual support-word mappings are justified by explicit lexical bases and notes; they are not claimed as isolated dictionary equivalences.",
+      "reviewMethod": "Read each complete Arabic ayah and Hindi paragraph, every changed source link and Hindi token, and every changed card/note. Traced forward masks and reverse primary ownership manually. Source/group membership was inspected to assess the proposal; expected semantic judgments were made independently. Checked the four sensitive morphological cases against the Quranic Arabic Corpus and confirmed the worship verb's location in 5:76.",
+      "sourceWrites": false,
+      "requiredNoteCorrections": [
+        {
+          "ref": "5:8",
+          "word": 14,
+          "issue": "The phrase छोड़ने इस नकार वाला संदर्भ है is awkward Hindi.",
+          "replacementSentence": "यहाँ छोड़ने नकार का भाव दिखाता है; इस अरबी शब्द का शाब्दिक अर्थ छोड़ना नहीं है।",
+          "maskJudgment": "Keep छोड़ने assigned to أَلَّا, with इंसाफ़ assigned to تَعْدِلُوا. The existing base कि नहीं and an explicit contextual/nonliteral explanation are essential. Do not share the negative phrase back onto the affirmative justice verb."
+        },
+        {
+          "ref": "5:76",
+          "word": 4,
+          "issue": "पूजा आगे अलग शब्द में है is ambiguous about word order. The Arabic worship verb is word 2, before دُونِ at word 4; only Hindi places पूजा later.",
+          "replacementSentence": "पूजा करने की क्रिया أَتَعْبُدُونَ में है।",
+          "maskJudgment": "Keep مِنْ → को and دُونِ → छोड़कर. Neither should select पूजा."
+        }
+      ],
+      "optionalNoteClarity": [
+        {
+          "ref": "5:69",
+          "word": 4,
+          "issue": "में और और लोगों की पहचान has two adjacent और with different grammatical roles, making it momentarily hard to read.",
+          "replacementSentence": "وَٱلَّذِينَ में ‘और’ के साथ लोगों की पहचान भी जुड़ी है।"
+        }
+      ],
+      "rows": [
+        {
+          "ref": "4:148",
+          "status": "accept",
+          "reading": "Read the public-speech exception and its wording. The only supplement replaces mixed-script مِنَ in the مِنَ الْقَوْلِ note. The shared बातें remains defensible for the explanatory speech relation; ownership and meaning are unchanged."
+        },
+        {
+          "ref": "4:150",
+          "status": "accept",
+          "reading": "أَن introduces the wished-for differentiating action; يُفَرِّقُوا supplies फ़र्क़ करना. Narrowing AN to shared करना prevents it selecting lexical फ़र्क़. Reverse करना should select the verb as primary. Both verbs' subjects remain coherent in the full paragraph. Remaining AN notes receive spelling corrections only."
+        },
+        {
+          "ref": "4:153",
+          "status": "accept",
+          "reading": "Read the requests to Moses and subsequent calf-worship sequence. Corrected مَا and بَعْدِ spellings restore actual Arabic in explanatory notes. The existing shared आ जाने and अलग के/बाद भी ownership is unchanged and sensible."
+        },
+        {
+          "ref": "4:163",
+          "status": "accept",
+          "reading": "مِنْ بَعْدِهِ refers to prophets after Noah. बَعْدِهِ contains the temporal noun and pronoun, corresponding to उनके बाद; مِنْ receives the final relation के in उनके बाद के नबियों. This is a contextual Hindi construction, correctly described in both notes. No person shift."
+        },
+        {
+          "ref": "4:172",
+          "status": "accept",
+          "reading": "أَن يَكُونَ expresses the complement of not disdaining to be a servant. होने contains the being action and को marks the complement as the object of disdain. Separate selection is coherent; AN base कि and yakuna base वह हो preserve the grammatical information."
+        },
+        {
+          "ref": "4:173",
+          "status": "accept",
+          "reading": "مِنْ دُونِ ٱللَّهِ is rendered अल्लाह के अलावा. Split के/अलावा is a useful exact Hindi decomposition; the explicit notes prevent treating the relation marker as a literal lexical synonym of مِنْ in every sentence."
+        },
+        {
+          "ref": "5:4",
+          "status": "accept",
+          "reading": "The hunting/training clause and مِمَّا teaching relation were read. Only mixed-script مِنْ in the link/card note changes. Shared वह/जो meaning and existing hunting semantics remain unchanged."
+        },
+        {
+          "ref": "5:8",
+          "status": "accept_mask_note_wording_fix",
+          "reading": "أَلَّا is subordinate conjunction plus negation, while تَعْدِلُوا is affirmative justice-doing. The paragraph's idiomatic इंसाफ़ छोड़ने represents not doing justice. Mapping छोड़ने to ALLA and इंसाफ़ to TA'DILU avoids placing negation on the affirmative verb. This is contextual alignment, not a dictionary definition; base कि नहीं and the explicit nonliteral note correctly protect that distinction. Smooth the one awkward note sentence."
+        },
+        {
+          "ref": "5:17",
+          "status": "accept",
+          "reading": "أَن يُهْلِكَ is an infinitive complement of चाहना. The lexical destruction sense belongs to मिटा and the verb; shared देना carries the Hindi infinitive support form. The single वह correctly belongs to both चाहना and मिटाना, with the चाहना verb remaining primary on reverse वह. No noun/object is absorbed into AN."
+        },
+        {
+          "ref": "5:36",
+          "status": "accept",
+          "reading": "لَوْ introduces the hypothetical ransom condition, while أَنَّ introduces its proposition. Shared अगर is an appropriate contextual realization of لَوْ أَنَّ. तब भी belongs only to the conditional relation, not ANNA. Reverse अगर should use لو as primary. The sentence's negation remains separately with مَا."
+        },
+        {
+          "ref": "5:41",
+          "status": "accept",
+          "reading": "أَن يُطَهِّرَ introduces the purification action Allah did not will. The lexical पाक belongs solely to يُطَهِّرَ, with करना shared as the Hindi complement form. AN no longer claims purification itself. The unchanged negative remains لَمْ and wanting remains يُرِدِ."
+        },
+        {
+          "ref": "5:43",
+          "status": "accept",
+          "reading": "مِنْ بَعْدِ ذَٰلِكَ is precisely decomposed into के / बाद भी / उस. The visual word उसके is intentionally split into demonstrative उस and relational के. The concessive भी is explained contextually; it is not a separate dictionary meaning of بعد. Reverse substrings now have specific owners."
+        },
+        {
+          "ref": "5:49",
+          "status": "accept",
+          "reading": "أَن يُصِيبَهُم introduces the punishment/affliction that Allah wills. उन्हें is the verb's object suffix and सज़ा is its contextual lexical sense; both correctly leave the nominalizer. Only देना is shared. Base वह उन्हें पकड़े appropriately preserves the lexical range with contextual punishment explained."
+        },
+        {
+          "ref": "5:69",
+          "status": "accept_optional_note_clarity",
+          "reading": "وَٱلَّذِينَ supplies conjunction plus people-identification; هَادُوا supplies Jewish identity with plural subject. यहूदी is a legitimate indivisible shared people label, but और must only belong to the prefixed wa. New forward selection prevents HĀDŪ from taking the conjunction. Reverse यहूदी should choose HĀDŪ as the specific lexical primary."
+        },
+        {
+          "ref": "5:72",
+          "status": "accept",
+          "reading": "فَقَدْ consists of condition-result fa and certainty qad; حَرَّمَ is the prohibition verb. Base तो बेशक is accurate. With the existing Hindi perfect-result sentence, shared दी है is the closest visible aspect/result realization, while lexical हराम कर remains solely with the verb. The note includes पक्का to preserve certainty and explains a contextual form; it does not assign the lexical prohibition to qad. Treat this as contextual aspect sharing, not a claim that qad independently means दी है or always marks completion."
+        },
+        {
+          "ref": "5:73",
+          "status": "accept",
+          "reading": "ٱلَّذِينَ identifies people and كَفَرُوا supplies the rejection action. Separate वालों को / इनकार करने is exact in the existing Hindi expression. The case marker follows the people phrase naturally; no extra subject should be invented."
+        },
+        {
+          "ref": "5:76",
+          "status": "accept_mask_note_order_fix",
+          "reading": "مِنْ دُونِ ٱللَّهِ renders the relation अल्लाह को छोड़कर. Separate को and छोड़कर are defensible contextual units. Worship is in أَتَعْبُدُونَ at word 2 and must not be selected by either relational word. Replace the ambiguous forward-word-order note with the explicit Arabic verb."
+        },
+        {
+          "ref": "5:80",
+          "status": "accept",
+          "reading": "ٱلَّذِينَ كَفَرُوا is accurately separated into वालों का and इनकार करने. The ally-taking action remains in يَتَوَلَّوْنَ. The rest of the ayah, including the explanation of what they sent ahead, is preserved without introducing a new interpretation."
+        }
+      ],
+      "primaryChecks": [
+        {
+          "url": "https://corpus.quran.com/wordmorphology.jsp?location=(5:8:14)",
+          "supports": "ALLA comprises subordinating conjunction and negative particle."
+        },
+        {
+          "url": "https://corpus.quran.com/wordmorphology.jsp?location=(5:36:4)",
+          "supports": "LAW is a conditional particle."
+        },
+        {
+          "url": "https://corpus.quran.com/wordmorphology.jsp?location=(5:36:5)",
+          "supports": "ANNA is an accusative particle introducing the proposition, distinct from the conditional LAW."
+        },
+        {
+          "url": "https://corpus.quran.com/wordmorphology.jsp?location=(5:69:4)",
+          "supports": "WA-ALLADHINA is conjunction plus masculine plural relative pronoun."
+        },
+        {
+          "url": "https://corpus.quran.com/wordmorphology.jsp?location=(5:69:5)",
+          "supports": "HADU is a plural perfect verb with attached subject pronoun, conveying Jewish identity."
+        },
+        {
+          "url": "https://corpus.quran.com/wordmorphology.jsp?location=(5:72:23)",
+          "supports": "FAQAD is condition-result fa plus certainty particle qad; contextual mapping must preserve that distinction."
+        },
+        {
+          "url": "https://corpus.quran.com/wordmorphology.jsp?location=(5:76:2)",
+          "supports": "The worship verb is Arabic word 2, preceding the MIN DUN phrase."
+        }
+      ]
+    },
+    "rootChangeReasons": {
+      "4:150": "Nominalizer selects shared करना without taking lexical फ़र्क़; Arabic note spelling corrected.",
+      "4:163": "Separates temporal relation के from बाद and its attached pronoun.",
+      "4:172": "Separate being from the complement relation: होने / को.",
+      "4:173": "Separates case relation के from अलावा.",
+      "5:8": "Separates justice from its contextual negation; the card explicitly explains the nonliteral छोड़ने.",
+      "5:17": "Nominalizer selects shared देना; the lexical verb owns मिटा and shares its subject वह.",
+      "5:36": "Clause introducer shares अगर without incorrectly selecting the later तब भी.",
+      "5:41": "Nominalizer selects shared करना without the lexical पाक.",
+      "5:43": "Removes a temporal group: उस / के / बाद भी each now has its own exact owner.",
+      "5:49": "Nominalizer no longer takes the verb’s object उन्हें or lexical सज़ा.",
+      "5:69": "Keeps the people label shared while preventing هادوا from selecting the preceding conjunction और.",
+      "5:72": "Completion particle selects the shared completed aspect rather than the lexical prohibition.",
+      "5:73": "Separates इनकार करने from the people/case expression वालों को.",
+      "5:80": "Separates इनकार करने from the people/case expression वालों का.",
+      "5:76": "Separates the case marker को from the contextual अलावा/छोड़कर relation.",
+      "4:148": "Corrects mixed Devanagari/Arabic characters in the explanatory Arabic spelling.",
+      "4:153": "Corrects mixed Devanagari/Arabic characters in the explanatory Arabic spelling.",
+      "5:4": "Corrects mixed Devanagari/Arabic characters in the explanatory Arabic spelling."
+    },
+    "requiredNoteCorrections": [
+      {
+        "ref": "5:8",
+        "word": 14,
+        "status": "resolved_in_current_source",
+        "reportedFixAppliedBy": "/root",
+        "verification": "Read the updated complete teacherNote and confirmed the specific sentence is present. This does not add a new full ayah-reading pass.",
+        "currentTeacherNote": "أَلَّا में أَنْ और नकार لَا मिले हैं। इंसाफ़ न करने को सहज हिंदी में इंसाफ़ छोड़ने कहा गया है; यहाँ छोड़ने नकार का भाव दिखाता है; इस अरबी शब्द का शाब्दिक अर्थ छोड़ना नहीं है।"
+      },
+      {
+        "ref": "5:76",
+        "word": 4,
+        "status": "resolved_in_current_source",
+        "reportedFixAppliedBy": "/root",
+        "verification": "Read the updated complete teacherNote and confirmed the specific sentence is present. This does not add a new full ayah-reading pass.",
+        "currentTeacherNote": "دُونِ यहाँ अलावा का भाव है, जिसे हिंदी में छोड़कर कहा गया है। यह पूजा करने की क्रिया नहीं है; पूजा करने की क्रिया أَتَعْبُدُونَ में है।"
+      }
+    ],
+    "optionalNoteClarity": [
+      {
+        "ref": "5:69",
+        "word": 4,
+        "status": "resolved_in_current_source",
+        "currentTeacherNote": "وَٱلَّذِينَ में ‘और’ के साथ लोगों की पहचान भी जुड़ी है। यहूदियों की पहचान अगले هَادُوا से बनती है, इसलिए यहूदी दोनों से साझा है; और केवल इसी शब्द से है।"
+      }
+    ],
+    "maskBlockers": 0
+  },
+  "coverageChecks": {
+    "expectedRefs": [
+      "4:148",
+      "4:149",
+      "4:150",
+      "4:151",
+      "4:152",
+      "4:153",
+      "4:154",
+      "4:155",
+      "4:156",
+      "4:157",
+      "4:158",
+      "4:159",
+      "4:160",
+      "4:161",
+      "4:162",
+      "4:163",
+      "4:164",
+      "4:165",
+      "4:166",
+      "4:167",
+      "4:168",
+      "4:169",
+      "4:170",
+      "4:171",
+      "4:172",
+      "4:173",
+      "4:174",
+      "4:175",
+      "4:176",
+      "5:1",
+      "5:2",
+      "5:3",
+      "5:4",
+      "5:5",
+      "5:6",
+      "5:7",
+      "5:8",
+      "5:9",
+      "5:10",
+      "5:11",
+      "5:12",
+      "5:13",
+      "5:14",
+      "5:15",
+      "5:16",
+      "5:17",
+      "5:18",
+      "5:19",
+      "5:20",
+      "5:21",
+      "5:22",
+      "5:23",
+      "5:24",
+      "5:25",
+      "5:26",
+      "5:27",
+      "5:28",
+      "5:29",
+      "5:30",
+      "5:31",
+      "5:32",
+      "5:33",
+      "5:34",
+      "5:35",
+      "5:36",
+      "5:37",
+      "5:38",
+      "5:39",
+      "5:40",
+      "5:41",
+      "5:42",
+      "5:43",
+      "5:44",
+      "5:45",
+      "5:46",
+      "5:47",
+      "5:48",
+      "5:49",
+      "5:50",
+      "5:51",
+      "5:52",
+      "5:53",
+      "5:54",
+      "5:55",
+      "5:56",
+      "5:57",
+      "5:58",
+      "5:59",
+      "5:60",
+      "5:61",
+      "5:62",
+      "5:63",
+      "5:64",
+      "5:65",
+      "5:66",
+      "5:67",
+      "5:68",
+      "5:69",
+      "5:70",
+      "5:71",
+      "5:72",
+      "5:73",
+      "5:74",
+      "5:75",
+      "5:76",
+      "5:77",
+      "5:78",
+      "5:79",
+      "5:80",
+      "5:81"
+    ],
+    "primaryRowCount": 110,
+    "distinctPrimaryRefCount": 110,
+    "missingRefs": [],
+    "duplicateRefs": [],
+    "primaryArabicWordSum": 2503,
+    "supplementalRowCount": 18,
+    "requiredSupplementalNoteFixesResolved": 2
+  }
+}
