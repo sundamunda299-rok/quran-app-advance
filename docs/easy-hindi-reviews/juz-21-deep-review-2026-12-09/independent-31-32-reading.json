@@ -1,0 +1,909 @@
+{
+  "reviewer": "/root/review_surah30",
+  "scope": "31:1–34 and32:1–30, all64 ayahs",
+  "method": "Independent second reading of every canonical Arabic token, final source main Hindi, summary, all effective base/context/teacher cards, all Hindi spans/primary/shared owners, and clause boundaries; source→enrich→refine→expanded was constructed in memory. The author’s change log was not used as the reading substitute.",
+  "complete": true,
+  "inputs": [
+    "Canonical Tanzil words via validate_easy_hindi.canonical_words",
+    "Current source-vault/easy-hindi/surah-031.json andsurah-032.json",
+    "Archived English Saheeh all64 verse texts alongside each ayah",
+    "Archived Urdu Jalandhari31:32, independently read to assess the qualified muqtasid interpretation"
+  ],
+  "files": [
+    {
+      "path": "source-vault/easy-hindi/surah-031.json",
+      "sha256": "1037a7fc1760c0b6d1e173f359abc6a0359e1701cc6360c6816c55768c898149"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-032.json",
+      "sha256": "c0131079f2f521daae350b8b635ad10d944d9485e740e724d021ed2d90ba2d56"
+    }
+  ],
+  "totalAyahs": 64,
+  "bodyWords": 918,
+  "runtimeClauses": 128,
+  "findings": [
+    {
+      "ref": "31:11",
+      "finding": "Reverse primary of सिवा was مِن8 rather than دُونِهِ9.",
+      "resolution": "Author changed primary to9 with shared8; final entire ayah reread and accepted."
+    },
+    {
+      "ref": "31:33",
+      "finding": "Parent requested reassessment of the noun/pronoun group13–14; independently confirmed singleton cards with shared referent.",
+      "resolution": "Only बच्चा shared with14; कोई belongs13. Full final ayah reread."
+    },
+    {
+      "ref": "31:34",
+      "finding": "Common वही did not include knowing verb8.",
+      "resolution": "Conjunction split; वही primary6 shared8; visible note and final ayah reread."
+    },
+    {
+      "ref": "32:3",
+      "finding": "Common वे did not include guidance verb18.",
+      "resolution": "ताकि excluded from sharing; वे primary17 shared18. Final full ayah reread."
+    },
+    {
+      "ref": "32:12",
+      "finding": "Automatic punctuation split left our-Lord address attached to preceding narrative.",
+      "resolution": "Explicit source clauses1–8,9–11 keepTogether,12–14,15–16; paragraph unchanged. All final clauses/cards reread."
+    },
+    {
+      "ref": "32:15",
+      "finding": "Common वे did not include arrogance verb15.",
+      "resolution": "Conjunction excluded; वे primary13 shared15. Final full ayah reread."
+    },
+    {
+      "ref": "32:16",
+      "finding": "Common वे covered calling but not coordinated spending.",
+      "resolution": "वे primary5 shared11. Final full ayah reread."
+    },
+    {
+      "ref": "32:27",
+      "finding": "Common हम did not include both coordinated first-person verbs.",
+      "resolution": "कि split off; हम primary3 shared4/9. Final full ayah reread."
+    },
+    {
+      "ref": "32:20",
+      "finding": "During later native-oracle review the author found that the past auxiliary थे was additionally shared with imperfect verb21 and its card repeated that standalone past meaning. This initial independent pass had not caught it.",
+      "resolution": "Independently assessed before editing, then fully reread the corrected source/effective ayah: retain shared तुम19/21, assign थे only19, set21 context तुम झुठलाते and base तुम झुठलाते हो, and explain that past tense comes from كُنتُم. Main paragraph unchanged.",
+      "laterNativeOracleFinding": true
+    },
+    {
+      "ref": "31:15",
+      "finding": "Controlled later follow-up found that the separately written past auxiliary was additionally shared with the action. The initial independent reading had not caught this precise ownership detail.",
+      "resolution": "Full final source/effective ayah reread: retain the shared subject and any justified work noun, assign थे only to the explicit auxiliary, and align the action base/context/note. Full paragraph unchanged.",
+      "laterNativeOracleFinding": true
+    },
+    {
+      "ref": "32:14",
+      "finding": "Controlled later follow-up found that the separately written past auxiliary was additionally shared with the action. The initial independent reading had not caught this precise ownership detail.",
+      "resolution": "Full final source/effective ayah reread: retain the shared subject and any justified work noun, assign थे only to the explicit auxiliary, and align the action base/context/note. Full paragraph unchanged.",
+      "laterNativeOracleFinding": true
+    },
+    {
+      "ref": "32:17",
+      "finding": "Controlled later follow-up found that the separately written past auxiliary was additionally shared with the action. The initial independent reading had not caught this precise ownership detail.",
+      "resolution": "Full final source/effective ayah reread: retain the shared subject and any justified work noun, assign थे only to the explicit auxiliary, and align the action base/context/note. Full paragraph unchanged.",
+      "laterNativeOracleFinding": true
+    },
+    {
+      "ref": "32:19",
+      "finding": "Controlled later follow-up found that the separately written past auxiliary was additionally shared with the action. The initial independent reading had not caught this precise ownership detail.",
+      "resolution": "Full final source/effective ayah reread: retain the shared subject and any justified work noun, assign थे only to the explicit auxiliary, and align the action base/context/note. Full paragraph unchanged.",
+      "laterNativeOracleFinding": true
+    },
+    {
+      "ref": "32:24",
+      "finding": "Controlled later follow-up found that the separately written past auxiliary was additionally shared with the action. The initial independent reading had not caught this precise ownership detail.",
+      "resolution": "Full final source/effective ayah reread: retain the shared subject and any justified work noun, assign थे only to the explicit auxiliary, and align the action base/context/note. Full paragraph unchanged.",
+      "laterNativeOracleFinding": true
+    },
+    {
+      "ref": "32:25",
+      "finding": "Controlled later follow-up found that the separately written past auxiliary was additionally shared with the action. The initial independent reading had not caught this precise ownership detail.",
+      "resolution": "Full final source/effective ayah reread: retain the shared subject and any justified work noun, assign थे only to the explicit auxiliary, and align the action base/context/note. Full paragraph unchanged.",
+      "laterNativeOracleFinding": true
+    }
+  ],
+  "unresolvedFindings": [],
+  "sourceMutatedByThisReviewer": false,
+  "mechanicalValidation": "All64 source, enriched/refined and expanded rows pass check_row. Native runtime tests are owned by root/tap_architecture; this receipt does not claim them.",
+  "readingDisclosure": "Each observation was manually written after actually reading the named ayah. A truncated middle clause of31:15 was explicitly reread. Final eight modified ayahs were reread in their entirety after the author signaled source stability. Three later context-only parity edits reported by root were independently assessed and then confirmed in actual final Arabic/card/link/Hindi output against their unchanged full paragraphs, bases and notes; these were targeted card confirmations, not another full64-ayah reading. During a later native-oracle review, the author identified an extra past-auxiliary share in32:20 that my initial pass had missed. I independently assessed the proposed correction and then reread that entire final source/effective ayah, including all21 Arabic cards and all Hindi owners. This later confirmation is recorded separately with the original observation and hashes preserved; it is not another full64-ayah reading. The same controlled follow-up then corrected six more rows31:15,32:14,32:17,32:19,32:24,32:25. I read all six final source/effective ayahs completely, including all89 canonical words/cards and all Hindi owners, and separately recorded their former observations/hashes. These are later row rereadings, not a repeated64-ayah pass.",
+  "ayahs": [
+    {
+      "ref": "31:1",
+      "independentlyReadInFull": true,
+      "observation": "Opening letters retain their reading names; the single canonical token has one complete Hindi target without invented lexical meaning.",
+      "sourceRowSHA256": "8689093977cb29075a708390b9b50bd3c32bb27c92dd378fbb6516921db4d00c",
+      "effectiveRowSHA256": "a5ec96e4f466944b95c53bb4418ada1e8c5602131a9e64bc4bd9bdd6d62e8cde",
+      "bodyWords": 1,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:2",
+      "independentlyReadInFull": true,
+      "observation": "Demonstrative, verses, Book and wisdom descriptor remain separate; reordered Hindi preserves the wise Book construction.",
+      "sourceRowSHA256": "225d703e828bfdd1fb42bb1159d4cf6afd397d68d728d2c149e1ed53ceba67f6",
+      "effectiveRowSHA256": "ef039242665a2d1746d708ed05ae57ae9afcd8fecda9b2503c3bb32161adf9aa",
+      "bodyWords": 4,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:3",
+      "independentlyReadInFull": true,
+      "observation": "Guidance, mercy and their beneficiary are distinct; the continuation from the Book statement is clear.",
+      "sourceRowSHA256": "6a27fab7d62088a32bd2fd53a38c7507eff9f9488b4bba679c637a805fbc4d89",
+      "effectiveRowSHA256": "e9d75c2bee7cdedcc0153cebc87c44bbcaeeb6104c4789f0583b78d83f4a3045",
+      "bodyWords": 3,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:4",
+      "independentlyReadInFull": true,
+      "observation": "Prayer, zakat and certainty about the hereafter are complete; repeated plural pronouns share the written Hindi subject without losing emphasis.",
+      "sourceRowSHA256": "1c911092ea0e0880e484916f1dd1023d422484b0432552bc4df32c7dcf3a99e0",
+      "effectiveRowSHA256": "21b14bbf430b5199a5a51d5872b1b6f974616f57988a91509c6761cc12b6987d",
+      "bodyWords": 9,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:5",
+      "independentlyReadInFull": true,
+      "observation": "Guidance from their Lord and success remain distinct; repeated demonstrative and pronoun share the same Hindi referent with emphasis.",
+      "sourceRowSHA256": "3baa8ac5e1d89658cda6f732f76abad69042c0100046cff9167b68c12dfc566d",
+      "effectiveRowSHA256": "46e782e8f4d99387d6ca5bc4ac3330f6baef3c35ae4f742c3dfb0801b24f8fd1",
+      "bodyWords": 8,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:6",
+      "independentlyReadInFull": true,
+      "observation": "Amusing speech, acquisition, ignorant misleading and mocking the way are all present; the text is not narrowed to music alone. Beneficiary/pronoun scope was traced.",
+      "sourceRowSHA256": "e3acd1dbd161ca50d0c6449786b0ba3f15abe000e6a2a85f6c394729ff36d784",
+      "effectiveRowSHA256": "58533377616ef34988fd1f2efd2af7d4c1d89a6b89f92c6544d3f48d2d815e0d",
+      "bodyWords": 18,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:7",
+      "independentlyReadInFull": true,
+      "observation": "Arrogant turning from recited verses, both as-if comparisons, not hearing and heaviness in the two ears are complete; punishment tidings are explained as warning.",
+      "sourceRowSHA256": "aeb0e400548e363a79fa1ab55344244ef772d13328aeb173b68268781a1f70b3",
+      "effectiveRowSHA256": "8fd5c4e9dcd053ec2f9bc89678a40783910b6f49b2770a4327210c6e14d4a576",
+      "bodyWords": 16,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:8",
+      "independentlyReadInFull": true,
+      "observation": "Belief, righteous deeds and gardens of pleasure are complete; their links and the possessive beneficiary are distinct.",
+      "sourceRowSHA256": "e1bda3d8b9461694667862fed25b4932a06e020dc2ce9f97a0446b743aac4d2d",
+      "effectiveRowSHA256": "04e87b11bda291e2f4e9c4e610a1f5f3c0974a8d3bd8e53ce3265c79943ffc3e",
+      "bodyWords": 8,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:9",
+      "independentlyReadInFull": true,
+      "observation": "Eternal remaining, a true divine promise and the two attributes are separately mapped; the promise is not falsely attributed to the previous action.",
+      "sourceRowSHA256": "668b87f7397113ef8e7ec439c33321ad857248ab8c1a90c5b699616f33a8d0f8",
+      "effectiveRowSHA256": "c31db09baa658c52e1a55662368929cb6e37010cc7d94836695913fe28086993",
+      "bodyWords": 8,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:10",
+      "independentlyReadInFull": true,
+      "observation": "Heavens/pillars interpretation is explicitly documented; mountains, prevention of shaking, living creatures, water and growth preserve every relation and shared subject.",
+      "sourceRowSHA256": "32569d3aba224a30c475f889e4bb6a0c3d24357dd6568fa3ba1a6d35a64536dd",
+      "effectiveRowSHA256": "e1312d07b71e1a48b0f6ad9bd860f33ef9a1452a819df67d178fc8ee38ad7a48",
+      "bodyWords": 27,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:11",
+      "independentlyReadInFull": true,
+      "observation": "Creation challenge and open error read correctly. Found reverse-primary सिवा attached to مِن instead of دُونِهِ; final row now uses primary9 and shared8.",
+      "sourceRowSHA256": "0a6ecafdb7d5e57329454cf7f00adbacc9efb8eac4eda474062cd98b56b4df28",
+      "effectiveRowSHA256": "68ff40c3e6afc20a7875b39538bf809df16f43d900d72ea069a0dfa6e55c7ba7",
+      "bodyWords": 14,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": true
+    },
+    {
+      "ref": "31:12",
+      "independentlyReadInFull": true,
+      "observation": "Wisdom granted to Luqman, gratitude benefiting oneself, ingratitude and divine independence/praiseworthiness are all present with appropriate subject changes.",
+      "sourceRowSHA256": "e7c0811b5b06e33805a73b3a02a3982640c5c84a6b6e4c6338b538421505ed68",
+      "effectiveRowSHA256": "428b7f61a696979adc3b45bf6b71a6991b247bf182294f6b4585c44ff35f1aa8",
+      "bodyWords": 18,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:13",
+      "independentlyReadInFull": true,
+      "observation": "Fatherly counsel, son address, worship partnership prohibition and great wrongdoing are complete; exhortation, relationship and emphatic particles do not steal neighboring spans.",
+      "sourceRowSHA256": "c492cd2aa2d5aed4dde5fe027c0554c996b97479f55a502aed13cee54c1fea47",
+      "effectiveRowSHA256": "9af2393c4999ba98c0525f856c146d2bed9b46b26f7f035dff55d4fd26beb044",
+      "bodyWords": 14,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:14",
+      "independentlyReadInFull": true,
+      "observation": "Parent injunction, maternal weakness upon weakness, two-year weaning, gratitude to God and parents, and final return are complete. Repeated Hindi injunction uses its actual source verb.",
+      "sourceRowSHA256": "3129f899bc41e8ea741d2bbc1137656d39efe084df43340e9c7f1559c5f6d996",
+      "effectiveRowSHA256": "39c6fcd656d03b58e33df6e57ce2609d019478864bc602deea2661cbf90d4eee",
+      "bodyWords": 17,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:15",
+      "independentlyReadInFull": true,
+      "observation": "Parental pressure does not override worship; noncompliance is bounded by that demand while worldly kindness remains. Reviewed all three clauses, including the middle clause separately after output truncation. A later full reread confirmed the separate past auxiliary owns थे alone, while the action retains the shared subject and work noun. The action base, contextual phrase and visible note now distinguish its meaning from the auxiliary; main Hindi is unchanged.",
+      "sourceRowSHA256": "54ea36ae940b92a0297df3662798a1d56c86f34c83a99cd27c0040d1ef7784f3",
+      "effectiveRowSHA256": "d3e0e564364390c38c8e8ccc8896eb22e4c6145bcd684fa57a14c6acdc0a8759",
+      "bodyWords": 29,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
+    },
+    {
+      "ref": "31:16",
+      "independentlyReadInFull": true,
+      "observation": "Mustard-seed weight, inside rock/heavens/earth, bringing it forth and subtle all-awareness are preserved; condition, alternatives and prepositions are individually traced.",
+      "sourceRowSHA256": "73ce97ed7536cce6fea44a9c89c7aa809a4035aa91ff278aeabf7af8f1ae7405",
+      "effectiveRowSHA256": "fc3589d328156df9709472e248c773518a0938c1158f65130d4d1e3a120cd630",
+      "bodyWords": 24,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:17",
+      "independentlyReadInFull": true,
+      "observation": "Prayer, commanding good, forbidding wrong, patience under what befalls and firm resolve are complete; relative/resumptive Hindi and list conjunctions are properly scoped.",
+      "sourceRowSHA256": "60a761e7d557e9be14c398f5a0379fd42ed444df4b4decb9c68494fb878ea8cf",
+      "effectiveRowSHA256": "6e121047631a9e3c782ba69abd25611b46ee95f7b34c1b4ddb528d622132ad53",
+      "bodyWords": 17,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:18",
+      "independentlyReadInFull": true,
+      "observation": "Cheek/face turning is explained as contempt; walking arrogantly is distinct. Shared object case belongs to both pride/boastfulness descriptors without moving negation.",
+      "sourceRowSHA256": "6b718a870a6abfd1248600684fb96d2ac3f7d573b57ddba2982cd8ae7ca6d577",
+      "effectiveRowSHA256": "32f2b886248edede85073f727d59a066557409c18e034d5ed553f8a0b6beca0f",
+      "bodyWords": 16,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:19",
+      "independentlyReadInFull": true,
+      "observation": "Moderation in pace, lowering voice and the donkey-voice comparison are clear; min has its limiting role, and emphatic lam shares the single Hindi emphasis.",
+      "sourceRowSHA256": "3b5e71cfb646df82cfaea19f4f53a51115b4d01532ce0162a996173ddcbfdbb4",
+      "effectiveRowSHA256": "4770714aacfd70b0a6e1e882dcda3a3277c2c1e43a125cb375e816e09c98471a",
+      "bodyWords": 11,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:20",
+      "independentlyReadInFull": true,
+      "observation": "Subjection of heaven/earth contents and outward/inward favors are complete. Argument without knowledge, guidance or illuminating scripture preserves separate relation and negation spans.",
+      "sourceRowSHA256": "d2e8b107884dba1c39f7ab47344b3f5500c503ead989b99a5dcd63a810a8f675",
+      "effectiveRowSHA256": "e907dbbe411a8b1d65c24b5183bf31e68b15277cb90f8def2048e6f4db46b29b",
+      "bodyWords": 30,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:21",
+      "independentlyReadInFull": true,
+      "observation": "Following revelation contrasts with inherited practice; both relative/returning pronouns in the ancestral-path sentence are shared precisely. Satan and invitation to the blaze remain a conditional question.",
+      "sourceRowSHA256": "a22e82533f6025a7590ad99911d604a64c4e7d48f2744a3f832140a5d098b952",
+      "effectiveRowSHA256": "a53421ee015c5c47c2b5608f7303b8ff8738cca54662e6d899a61a80d15098ad",
+      "bodyWords": 21,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:22",
+      "independentlyReadInFull": true,
+      "observation": "Face surrender is visibly explained as self-surrender; the firm handhold metaphor keeps its noun and superlative separate. Return of all matters to God is complete. Final singleton contextMeaning was also independently confirmed to match the exact existing rendered phrase; base and explanatory note remain unchanged.",
+      "sourceRowSHA256": "4621e667cf8a981f6f28da32acd91b8443a8ad5425ce79733996cea462052054",
+      "effectiveRowSHA256": "27d84b97ca57640b2883f0818e30e23d3bb8e2fe0f39e2aadd0685885dcbe522",
+      "bodyWords": 15,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false,
+      "laterContextParityConfirmed": true
+    },
+    {
+      "ref": "31:23",
+      "independentlyReadInFull": true,
+      "observation": "Disbelief should not cause grief; return, disclosure of deeds and knowledge of hearts are complete. The relative refers to the disbeliever, and the inner-chest idiom is explicitly scoped.",
+      "sourceRowSHA256": "6c45b1933e004a71995c20a501c30ccb3ca9590d3de776daf10b2eb54598d591",
+      "effectiveRowSHA256": "d45f85cfe946b6cdbb7278898a111800575ee27ef3ccef824e3785fe865c2a59",
+      "bodyWords": 15,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:24",
+      "independentlyReadInFull": true,
+      "observation": "Brief enjoyment and subsequent forced punishment are distinct; the common first-person subject serves both verbs without sharing unrelated pronoun objects.",
+      "sourceRowSHA256": "e63cbdac26be286e0951cbc56b7e246aae66ebaec03a503ea0dd1335911ec562",
+      "effectiveRowSHA256": "c0fee01ef3ad4d7b1eb43f5325e7c70ed726b9fa0e52c6e23b0e9d4b47935288",
+      "bodyWords": 7,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:25",
+      "independentlyReadInFull": true,
+      "observation": "Creator question, certain response, praise command and knowledge contrast are complete; common object case for heavens/earth and individual speech subjects are preserved.",
+      "sourceRowSHA256": "f3b139ca30a301873fdca7fa8e7517cee90996c80c5c88bf6997f618df3e2a14",
+      "effectiveRowSHA256": "dccff3ec18e51b160436df420fcab0e8585c5e7084509730610872a3bdee03e7",
+      "bodyWords": 15,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:26",
+      "independentlyReadInFull": true,
+      "observation": "Heaven/earth ownership, divine independence and praiseworthiness are complete. The separate huwa pronoun shares its Hindi divine referent and retains its emphasis.",
+      "sourceRowSHA256": "56e37ae2189e1703374eb2de365ada6cd5fd480c3c5d5b15e278f3372b6d51c9",
+      "effectiveRowSHA256": "ea79e8a53c742c034937326fb4b5fcc0dcff71d6b2ca29841a721697d6e5c779",
+      "bodyWords": 10,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:27",
+      "independentlyReadInFull": true,
+      "observation": "Trees as pens and replenished seas as ink remain a documented hypothetical image. Classifying min shares पेड़, not भी; seven, after-relation and inexhaustible words are distinct.",
+      "sourceRowSHA256": "68a8a1b2fc648402bed29debc5a94ec72032934a76585be6c7fc3961ae92d375",
+      "effectiveRowSHA256": "c6f266a10ba301269d4398b69e7c26d487992c641c92fbb0cedf754773e47955",
+      "bodyWords": 21,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:28",
+      "independentlyReadInFull": true,
+      "observation": "Creation and resurrection compared with one soul preserve the repeated actions and common recipient. Negative/exception combination shares बस without absorbing unrelated content.",
+      "sourceRowSHA256": "9945c8beabb89f889494b9f190c462d624e29bf74368f8fc1bf965e68bbe0cbe",
+      "effectiveRowSHA256": "0f8b506420fdf04ae4fcdda6e30c16168d7a401b7731221595e6cb2b5be791a1",
+      "bodyWords": 11,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:29",
+      "independentlyReadInFull": true,
+      "observation": "Night/day entry reversals, sun/moon subjection, appointed term and awareness of deeds are complete. Reordered Hindi keeps both directions and the distinct time preposition.",
+      "sourceRowSHA256": "c5a9e3f22bf63392e46abd73d51e51858ec92a2e565587fdc39f810fe1603409",
+      "effectiveRowSHA256": "f7b8130c64ffa6b48c9554b5b59afb8ddcd42ca220655339655a8b050bd02a4c",
+      "bodyWords": 25,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:30",
+      "independentlyReadInFull": true,
+      "observation": "True divinity versus false objects of worship is explicitly bounded. Both emphatic pronouns and the false-deity relative/resumptive spans point correctly; alternate preposition ownership is sound.",
+      "sourceRowSHA256": "88604ee4778c11c5cd205ee01e75fd9149f6acab14dc4746b294e14ff4d87750",
+      "effectiveRowSHA256": "76fbdf4141e1e2803eeacc4c455344c7d0b5a395f5174a5dd416dde6c5fdf641",
+      "bodyWords": 16,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:31",
+      "independentlyReadInFull": true,
+      "observation": "Ships, sea, divine favor and showing some signs are complete. Emphasis and shared करने वाले cover both patient and thankful attributes without attaching the other adjective.",
+      "sourceRowSHA256": "1d0ebc317ac78fd0f44d61fb01ef0423bf75c1a85fbc76dfc948a6b061b1dc9d",
+      "effectiveRowSHA256": "93e27f2d31f62be5ba7a2a9a745fc18745710566a1c02831160b55d37fade995",
+      "bodyWords": 19,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "31:32",
+      "independentlyReadInFull": true,
+      "observation": "Canopy-like waves, sincere worship and deliverance are complete. The selected upright/moderate meaning is qualified with alternatives; archived Jalandhari was independently read for this verse. Final singleton contextMeaning was also independently confirmed to match the exact existing rendered phrase; base and explanatory note remain unchanged.",
+      "sourceRowSHA256": "dd27a6909526c3bc4a1bf32e0a9e5aeb612029e4bef6eb32cfdc0bc9cda2287b",
+      "effectiveRowSHA256": "6b775fcfca3d392f96792e0b3bf7dbaa5559418d6e1d7135283ace707326f1b8",
+      "bodyWords": 22,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": false,
+      "laterContextParityConfirmed": true
+    },
+    {
+      "ref": "31:33",
+      "independentlyReadInFull": true,
+      "observation": "Both parent/child inability relations and the deceiver warning were read. Independently confirmed splitting child noun13 and resumptive14: only बच्चा is shared; indefinite कोई remains13.",
+      "sourceRowSHA256": "f48c8c839d3a3e7c64c4711596cd7f108c384515f54eee746d0dca73252a25a6",
+      "effectiveRowSHA256": "6bde4c472872f6779751746efd84eb7e0307b916bbc47adce3d48f6d6847d82e",
+      "bodyWords": 30,
+      "runtimeClauses": 4,
+      "finalChangedResultReread": true
+    },
+    {
+      "ref": "31:34",
+      "independentlyReadInFull": true,
+      "observation": "Knowledge of the Hour, rain, all that is in wombs, tomorrow’s earning and place of death retain broad scope. Added and reread common वही for raining/knowing, excluding the first conjunction.",
+      "sourceRowSHA256": "79d7b8a42ad03e7b9e6192bca13293720e1b5082d6e0a1f0dbf01c290d1be1c9",
+      "effectiveRowSHA256": "0ce3a397fa287a89219be1f51b6f6e71e16f4028d56a6bfba9f80fa43c8fd72d",
+      "bodyWords": 27,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": true
+    },
+    {
+      "ref": "32:1",
+      "independentlyReadInFull": true,
+      "observation": "Opening letters are reading names only, with one canonical token and complete Hindi span.",
+      "sourceRowSHA256": "4e54b9aa28cccc9705b7cbacd3093db2c68ee8d61b1315f13daed1322cd887ac",
+      "effectiveRowSHA256": "b08c2505dd9c0034e6a92ddd5371e84fc2e58683d57e33651aaec5a33f5c9bf3",
+      "bodyWords": 1,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:2",
+      "independentlyReadInFull": true,
+      "observation": "Revelation, Book, no-doubt statement and origin from the Lord of all worlds remain distinct despite Hindi reordering.",
+      "sourceRowSHA256": "8da4b7669cd71683cc94d47008b086bfba5eb3925f2049feb847dd6a3e50dee8",
+      "effectiveRowSHA256": "3eddc89be778435b0c3b0a1683e531ebebe07ac966841fb8067147a5a1114d3b",
+      "bodyWords": 8,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:3",
+      "independentlyReadInFull": true,
+      "observation": "Fabrication accusation versus revealed truth and the unwarned people are complete. Before-pronoun case is shared precisely; added and reread common वे for the final guidance verb without ताकि.",
+      "sourceRowSHA256": "67c4cd17e47ae6fa9234d801b2feac99cde6ad907014dad8e7ee36d82ddf8a67",
+      "effectiveRowSHA256": "241dfef3ccd83641421a52c27fa7a4f293f8fd3bf41d44bf6c4793cf0076ed99",
+      "bodyWords": 18,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": true
+    },
+    {
+      "ref": "32:4",
+      "independentlyReadInFull": true,
+      "observation": "Creation of heavens/earth/between in six days and the existing throne wording are preserved. Protector/intercessor negations and reminder question remain complete; no physical modality is invented.",
+      "sourceRowSHA256": "fc45a93d8e3e1d58f18957ef34f4d92b7078b06ec13e5fdf78ae7a0bcf28929b",
+      "effectiveRowSHA256": "d728e768a117616835d6b0f70e56a91b78ca1ddc991bed3fa5bf76b4e5687e6c",
+      "bodyWords": 24,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:5",
+      "independentlyReadInFull": true,
+      "observation": "Divine management, ascent of the affair and a thousand years by human reckoning are complete. Repeated Hindi काम correctly returns to its earlier noun rather than being taught as the ascent verb.",
+      "sourceRowSHA256": "caf51fca57f8d5fd65a12d740d100723a716fdcd1f4bcc0e3a2fd23b9d7af93a",
+      "effectiveRowSHA256": "41ef08bccc141a12086357ee4d35e22c5537681fde8e53ebb6e59b7540b09b88",
+      "bodyWords": 17,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:6",
+      "independentlyReadInFull": true,
+      "observation": "Unseen and witnessed things share the supplied common noun phrase बातों का; knowledge, might and mercy retain separate Arabic owners.",
+      "sourceRowSHA256": "37a8a63f31796791fc82522c4676b3d006cb68bd539825cd67c92cb6c4755271",
+      "effectiveRowSHA256": "299469509a63e651a4121cfeb4727bf83bcd484a3522dc605985b0ba5a058c9f",
+      "bodyWords": 6,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:7",
+      "independentlyReadInFull": true,
+      "observation": "Perfecting each created thing and beginning human creation from clay are distinct. Relative continuation from the previous description is preserved and every creation term has its own span.",
+      "sourceRowSHA256": "f62349dbbb7faa0fdc41e7b1e9f5bbc600d94eef8b7b6f6a4925abc7c802f911",
+      "effectiveRowSHA256": "095669a2888eb415dc4027b53506eef1cafa805385c7eb50c7f0f38c28d17e82",
+      "bodyWords": 10,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:8",
+      "independentlyReadInFull": true,
+      "observation": "Posterity from an extract of a lowly liquid is complete. Water is visibly explained in its reproductive context, and the descriptor does not invent a number.",
+      "sourceRowSHA256": "1b83438e125c437368ef61f59b0eccdfa6a069360ce27f306bb4bfba0d44f0d1",
+      "effectiveRowSHA256": "64f1be2a7b23543ee50b47eb7543d1b0ad9029cfdaf4ddd4ba8d6afc7de15e0f",
+      "bodyWords": 8,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:9",
+      "independentlyReadInFull": true,
+      "observation": "Proportioning and the honored spirit relation are explicitly distinguished from a divine part. Hearing, eyes, hearts and little gratitude are complete; emphatic ma is not misread as negation.",
+      "sourceRowSHA256": "362c1ab3530bc6e9cb96c74e826e9184da04fb12728e4ce192cd7fdc34acf0bd",
+      "effectiveRowSHA256": "03963459148379979ed0ce6b96388acae4ffcaf0f6ec46cdb9b5bc4ca995830a",
+      "bodyWords": 14,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:10",
+      "independentlyReadInFull": true,
+      "observation": "Being lost in earth is correctly understood as bodily disintegration. New creation, question/emphasis sharing and denial of meeting the Lord remain distinct.",
+      "sourceRowSHA256": "4b3744f05c49b16caaa9e676231867181fb85497da591e71a1d2524574ed33de",
+      "effectiveRowSHA256": "5b232d7db80e4b62192b7fc6eb39be131d8a5723111580442bd7ce18d668c01e",
+      "bodyWords": 14,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:11",
+      "independentlyReadInFull": true,
+      "observation": "Entrusted angel of death, taking lives and return to the Lord are complete. The relative identifies the angel, and the second clause retains passive return.",
+      "sourceRowSHA256": "e1797f032e153b749fd20002000142a4ec94a64c6b9ef8cd29559c802bc5734e",
+      "effectiveRowSHA256": "3f3e756150646d651541bc13db0c40c2613bafdf0b34af525cc8e188e37fcc50",
+      "bodyWords": 11,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:12",
+      "independentlyReadInFull": true,
+      "observation": "All words and quotation actions were read. Found automatic boundary after vocative wrongly attached it to narrative; final four clauses now isolate narrative1–8 and keep address+confession9–11 together.",
+      "sourceRowSHA256": "29cb45edaa4171319ee103ddb07ee31696f9e00349fce0970003f1796f98e39b",
+      "effectiveRowSHA256": "9f6dd80c6a56e9e5a50613d57a46e86d3991170b35f7b3a2774abb99556d7d29",
+      "bodyWords": 16,
+      "runtimeClauses": 4,
+      "finalChangedResultReread": true
+    },
+    {
+      "ref": "32:13",
+      "independentlyReadInFull": true,
+      "observation": "Hypothetical universal guidance and the declared filling of hell retain speaker/person changes. Common हम is shared by willing/giving; both groups are named without claiming every individual is condemned.",
+      "sourceRowSHA256": "cd4baf31df6016ce87a8a9fa65087b437f4f811092c807d74adfec4ba0c2fe2f",
+      "effectiveRowSHA256": "4978c7785d2cc2b23b8e9be834f97900c20e052fb238f167202ccef07276999d",
+      "bodyWords": 16,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:14",
+      "independentlyReadInFull": true,
+      "observation": "Forgetting this day’s encounter, being left in punishment and eternal punishment for deeds are clear. Divine forgetting is explained rather than literal forgetfulness; work noun, subject and past auxiliary are shared precisely. A later full reread confirmed the separate past auxiliary owns थे alone, while the action retains the shared subject and work noun. The action base, contextual phrase and visible note now distinguish its meaning from the auxiliary; main Hindi is unchanged.",
+      "sourceRowSHA256": "c22fe65063d07a5d3c203f314ac455aba0a8522f04cd6c09ed1e7b83ebb0592a",
+      "effectiveRowSHA256": "4c85adf48c6c52adf7b52413b74a6649e0d4f2d45cea49bc1dab1ce555c63a79",
+      "bodyWords": 14,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
+    },
+    {
+      "ref": "32:15",
+      "independentlyReadInFull": true,
+      "observation": "Exclusive belief, reminder, prostration, praise/glorification and lack of arrogance are complete. Final वे now shares the arrogance verb while its conjunction and negation remain separate.",
+      "sourceRowSHA256": "4c0ace528d610779b4bfe40fb13425e48cde505a16f1003b1415c32d29daa43f",
+      "effectiveRowSHA256": "96715652559895badfbcef8230cab37bb6e39a6fd435304e5eea944f42985230",
+      "bodyWords": 15,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": true
+    },
+    {
+      "ref": "32:16",
+      "independentlyReadInFull": true,
+      "observation": "Sides leaving beds is visibly explained as rising for worship. Fear/hope share their relation; final common वे now covers calling and spending, with correct provision-relative ownership.",
+      "sourceRowSHA256": "7e6d817f5eeea876757304f35985b89a1feec024601fa86ad6e9205718638ceb",
+      "effectiveRowSHA256": "559e6d0bf33e6d7e54f729393daa988d41d332d90252038766ab4a7034d572c3",
+      "bodyWords": 11,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": true
+    },
+    {
+      "ref": "32:17",
+      "independentlyReadInFull": true,
+      "observation": "Hidden comfort for eyes and reward for deeds are complete. Classifying min shares the comfort noun; eyes, reward, relative work noun and past construction remain distinct. A later full reread confirmed the separate past auxiliary owns थे alone, while the action retains the shared subject and work noun. The action base, contextual phrase and visible note now distinguish its meaning from the auxiliary; main Hindi is unchanged.",
+      "sourceRowSHA256": "ccbabb73650766891bc41765a251398bee04e1a6e6ac18f323cf2ef1fcbb9ea2",
+      "effectiveRowSHA256": "1c8aae1b2cc8e084c882d09fcd9e4704d72a17e9194bbf65c8be884b3b7f89f8",
+      "bodyWords": 13,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
+    },
+    {
+      "ref": "32:18",
+      "independentlyReadInFull": true,
+      "observation": "Believer/disobedient comparison and denial of equality preserve both conditional/copular forms and their independent negation.",
+      "sourceRowSHA256": "f68b03f9f29292e92172794177a211ba89b5b66a7f1455091ff8b2c2ed1ee714",
+      "effectiveRowSHA256": "885cf03aa78b348f72b73cc23b408eefdbd8473034a1b65ef047dbeccc58850c",
+      "bodyWords": 8,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:19",
+      "independentlyReadInFull": true,
+      "observation": "Faith and righteous deeds lead to gardens as lodging/hospitality. The later deeds clause preserves shared noun, plural subject and past, with no omitted reward relation. A later full reread confirmed the separate past auxiliary owns थे alone, while the action retains the shared subject and work noun. The action base, contextual phrase and visible note now distinguish its meaning from the auxiliary; main Hindi is unchanged.",
+      "sourceRowSHA256": "09058a8811d4eb4c1b0a557998b2925d8a8e247086d6728e4ebbd830c8e2fb7d",
+      "effectiveRowSHA256": "bd772588b86e842369c07d665a5b4fd7343994ea3ee7a05b3c1378e6d4746480",
+      "bodyWords": 12,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
+    },
+    {
+      "ref": "32:20",
+      "independentlyReadInFull": true,
+      "observation": "Fire refuge, repeated attempts to leave, being returned and spoken punishment are complete. Singular relative correctly refers to punishment; the returning pronoun and past subject are shared. A later native-oracle review exposed a missed extra share of the past auxiliary: I independently reread the complete corrected source and effective ayah. तुम remains shared by كُنتُم19 and تُكَذِّبُونَ21; थे belongs only to19, and21 selects तुम झुठलाते with a separate present-form base and an explicit note assigning past tense to19. The full Hindi paragraph is unchanged.",
+      "sourceRowSHA256": "ddee0281d56aa506c49a47698e007a87cbab819e2d78a1bc561e31ef6ee6e2f3",
+      "effectiveRowSHA256": "847adb5b502cb2d1fd2bab36c6f52d37511e3306d1538d21989fe15124d412e0",
+      "bodyWords": 21,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
+    },
+    {
+      "ref": "32:21",
+      "independentlyReadInFull": true,
+      "observation": "Nearer/lesser punishment before greater punishment is explained in its worldly context; purpose of returning, partitive relation and emphatic promise retain distinct owners.",
+      "sourceRowSHA256": "0b91e40a2ca8d56b23b11038ffb88749e228a4baf4c017e4be8dae5ae11ad9b3",
+      "effectiveRowSHA256": "e592df016a4d1afb9277f9f783465f995e2a426ba14d486a9560f199995869f7",
+      "bodyWords": 9,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:22",
+      "independentlyReadInFull": true,
+      "observation": "Reminder through divine verses followed by turning away and retribution are complete. Comparative question, relative, recalled pronoun and source preposition are separately traced.",
+      "sourceRowSHA256": "9abdd23faae63c412fc39dba743e85ca7dd49892446caa2687c94442f80e6cf8",
+      "effectiveRowSHA256": "0f8332c89eabcf33975640db04dba12751def48882863fe67dcf3f1dfb11b9b5",
+      "bodyWords": 13,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:23",
+      "independentlyReadInFull": true,
+      "observation": "Moses receives the Book; the chosen meeting-Moses interpretation is explicitly documented. The subsequent guidance pronoun refers to the Book, and Children of Israel remain distinct lexical cards. Final singleton contextMeaning was also independently confirmed to match the exact existing rendered phrase; base and explanatory note remain unchanged.",
+      "sourceRowSHA256": "6449742ba75a8220624cb3d00fc0afde5e798e83bd170b98fab7235f023e7bde",
+      "effectiveRowSHA256": "cb3057c981c3f0219320ae5a2b3fa6cf43d450dde34dc1500fd1eaab253396e9",
+      "bodyWords": 14,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false,
+      "laterContextParityConfirmed": true
+    },
+    {
+      "ref": "32:24",
+      "independentlyReadInFull": true,
+      "observation": "Leaders guiding by divine command, patience and certainty about signs are complete. Past and plural-subject sharing in the second clause are correct. A later full reread confirmed the separate past auxiliary owns थे alone, while the action retains the shared subject. The action base, contextual phrase and visible note now distinguish its meaning from the auxiliary; main Hindi is unchanged.",
+      "sourceRowSHA256": "463c0e43b7f89b7c09bdafbd51ee810e09e91261690a8752e79cb476d0b339d7",
+      "effectiveRowSHA256": "ba96f4449f7eeb0127622acb120522056617b752ecc7a3eb638bf308af2bb61c",
+      "bodyWords": 10,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
+    },
+    {
+      "ref": "32:25",
+      "independentlyReadInFull": true,
+      "observation": "Divine judgment on disputed matters at resurrection is complete. Emphatic pronoun, relative/returning pronoun and past plural subject all preserve their semantic owners. A later full reread confirmed the separate past auxiliary owns थे alone, while the action retains the shared subject. The action base, contextual phrase and visible note now distinguish its meaning from the auxiliary; main Hindi is unchanged.",
+      "sourceRowSHA256": "302e325cc28c866d5bcd4a5e333397c61c283d237cdbe1464c76c808ec1d3415",
+      "effectiveRowSHA256": "be646a9d0f7472060ebc27bb1cf8ac2d90ac3cdfcd04a2f4a5a06bab8435518a",
+      "bodyWords": 11,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
+    },
+    {
+      "ref": "32:26",
+      "independentlyReadInFull": true,
+      "observation": "Clarity from destroyed generations and walking through their dwellings is complete. Before-pronoun case and classifying min are shared accurately; emphatic signs and hearing question remain separate.",
+      "sourceRowSHA256": "77b1a1581f3f10136d9fcf94cf358f94128d8deb9835267d1e1f2d9a013fae63",
+      "effectiveRowSHA256": "98da48a45cdc45f58614115427e528e45f2cc5dfcfa35a9013417348867cf0fc",
+      "bodyWords": 18,
+      "runtimeClauses": 3,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:27",
+      "independentlyReadInFull": true,
+      "observation": "Water conveyed to barren land and crops eaten by livestock/people are complete. Added and reread common हम for conveying and growing; कि and फिर remain outside those shared targets.",
+      "sourceRowSHA256": "9df83eb8f64b017abcbe5a00603c03f7d99d544e5f20fe86f7deca91f1c47b85",
+      "effectiveRowSHA256": "be53de59f62029d77a1ec1f7ac2b7a4431effdda874cf6d0be621c5dad209632",
+      "bodyWords": 17,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": true
+    },
+    {
+      "ref": "32:28",
+      "independentlyReadInFull": true,
+      "observation": "The demand for the time of decision uses a visibly documented judgment meaning of fath, retaining the conditional claim of truthfulness.",
+      "sourceRowSHA256": "d56a68e502be085cfa38dbbdbcd745477978c0d8160a2acfbf7c61b1d280bd0a",
+      "effectiveRowSHA256": "f9a39e004a7139dc903eef77dd71cadbd2b995673048cb83e753438273fb9261",
+      "bodyWords": 7,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:29",
+      "independentlyReadInFull": true,
+      "observation": "On the decisive day, belief by previous rejectors no longer benefits and no reprieve is granted. Time, relative, possessive belief and separate plural pronoun are correctly mapped.",
+      "sourceRowSHA256": "7b484ef131743e9537c3a940988fce23b230b51ae565453c8f2ce18b4add31bd",
+      "effectiveRowSHA256": "58ef3df80206fb3c5b5e82d926931ed34d1b529b60f4dff938ac4999183f5e03",
+      "bodyWords": 11,
+      "runtimeClauses": 1,
+      "finalChangedResultReread": false
+    },
+    {
+      "ref": "32:30",
+      "independentlyReadInFull": true,
+      "observation": "Turning from them, waiting and their waiting are complete; conjunction, source object pronoun and emphatic statement remain distinct.",
+      "sourceRowSHA256": "0d519d30a63703b122c038739a361ef8293dedd014b1ce05d050e29cd964944d",
+      "effectiveRowSHA256": "4f8963dbcc57ff999bb4482c863a53e365da6a131b44ca11c9143320910d7517",
+      "bodyWords": 5,
+      "runtimeClauses": 2,
+      "finalChangedResultReread": false
+    }
+  ],
+  "laterContextParityConfirmations": [
+    {
+      "ref": "31:22",
+      "word": 3,
+      "contextMeaning": "खुद को",
+      "assessment": "Equivalent self-surrender idiom; literal face base and explanatory note unchanged."
+    },
+    {
+      "ref": "31:32",
+      "word": 15,
+      "contextMeaning": "सीधी राह पर रहते हैं",
+      "assessment": "Contextual predicate agrees with rendered plural कुछ; literal singular base and qualified interpretation note unchanged."
+    },
+    {
+      "ref": "32:23",
+      "word": 10,
+      "contextMeaning": "उनसे मिलने",
+      "assessment": "Rendered pronominal meeting phrase is preserved; note still identifies the selected Moses-meeting interpretation."
+    }
+  ],
+  "laterOwnershipCorrectionConfirmations": [
+    {
+      "ref": "32:20",
+      "reportedBy": "/root/review_surah31_32",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Fire refuge, repeated attempts to leave, being returned and spoken punishment are complete. Singular relative correctly refers to punishment; the returning pronoun and past subject are shared.",
+      "previousSourceRowSHA256": "e0311966924f2ffc5a405afae2b9cbd1eb649687980d9a9bdc956d05572c2e26",
+      "previousEffectiveRowSHA256": "0714f0fffdedebb9457f9969d6389bee7f7138efb3b00973557161f4b8dab4c8",
+      "previousSourceFileSHA256": "7ef44ab73fc732522942cb8fff51221d6ccbce54a86356b30192726dea541790",
+      "sourceRowSHA256": "ddee0281d56aa506c49a47698e007a87cbab819e2d78a1bc561e31ef6ee6e2f3",
+      "effectiveRowSHA256": "847adb5b502cb2d1fd2bab36c6f52d37511e3306d1538d21989fe15124d412e0",
+      "sourceFileSHA256": "73ca38bc1747c8fa45d529a7fab29aae8400561280232e5b476fd1d07551e3de",
+      "word": 21,
+      "baseMeaning": "तुम झुठलाते हो",
+      "contextMeaning": "तुम झुठलाते",
+      "teacherNote": "تُكَذِّبُونَ झुठलाने का काम और उसका कर्ता तुम बताता है। बीता हुआ समय كُنتُم से आता है; हिंदी का “थे” केवल उसी से जुड़ा है।",
+      "forwardSelection": "तुम झुठलाते",
+      "reversePastAuxiliaryWord": 19,
+      "mainHindiUnchanged": true
+    },
+    {
+      "ref": "31:15",
+      "reportedBy": "controlled follow-up to the 32:20 native-oracle finding",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Parental pressure does not override worship; noncompliance is bounded by that demand while worldly kindness remains. Reviewed all three clauses, including the middle clause separately after output truncation.",
+      "previousSourceRowSHA256": "5e771ac1aedd3a788e9abe2682bb5b61ab12e10186bd1be7baca461212f8df25",
+      "previousEffectiveRowSHA256": "26fe1249147eaafdd57b4784103baf86361cfcf49b06dd5b301f413a4544ec5e",
+      "sourceRowSHA256": "54ea36ae940b92a0297df3662798a1d56c86f34c83a99cd27c0040d1ef7784f3",
+      "effectiveRowSHA256": "d3e0e564364390c38c8e8ccc8896eb22e4c6145bcd684fa57a14c6acdc0a8759",
+      "word": 29,
+      "baseMeaning": "तुम काम करते हो",
+      "contextMeaning": "तुम काम करते",
+      "teacherNote": "यह काम करने की क्रिया है। हिंदी का «काम» इस क्रिया और بِمَا के रिश्ते, दोनों से जुड़ा है। «तुम» दोनों क्रियाओं का साझा कर्ता है। बीता हुआ समय كُنتُمْ से आता है; हिंदी का «थे» केवल उसी से जुड़ता है।",
+      "reversePastAuxiliaryWord": 28,
+      "mainHindiUnchanged": true
+    },
+    {
+      "ref": "32:14",
+      "reportedBy": "controlled follow-up to the 32:20 native-oracle finding",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Forgetting this day’s encounter, being left in punishment and eternal punishment for deeds are clear. Divine forgetting is explained rather than literal forgetfulness; work noun, subject and past auxiliary are shared precisely.",
+      "previousSourceRowSHA256": "eb79c101628dbb255edaa87bb5aeb56017bbacd7398936c163cac1369f900973",
+      "previousEffectiveRowSHA256": "3423b0b95d3c54fe6cb92d6516d2aa211f625faf6c21ea10ed0e70f57812d66c",
+      "sourceRowSHA256": "c22fe65063d07a5d3c203f314ac455aba0a8522f04cd6c09ed1e7b83ebb0592a",
+      "effectiveRowSHA256": "4c85adf48c6c52adf7b52413b74a6649e0d4f2d45cea49bc1dab1ce555c63a79",
+      "word": 14,
+      "baseMeaning": "तुम काम करते हो",
+      "contextMeaning": "तुम काम करते",
+      "teacherNote": "यह काम करने की क्रिया है। हिंदी का «कामों» بِمَا के रिश्ते और इस क्रिया, दोनों से साझा जुड़ता है। «तुम» दोनों क्रियाओं का साझा कर्ता है। बीता हुआ समय كُنتُمْ से आता है; हिंदी का «थे» केवल उसी से जुड़ता है।",
+      "reversePastAuxiliaryWord": 13,
+      "mainHindiUnchanged": true
+    },
+    {
+      "ref": "32:17",
+      "reportedBy": "controlled follow-up to the 32:20 native-oracle finding",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Hidden comfort for eyes and reward for deeds are complete. Classifying min shares the comfort noun; eyes, reward, relative work noun and past construction remain distinct.",
+      "previousSourceRowSHA256": "853fc9dde1cb69585d14be41e580faea9724208311a58e6f785344ef8327cd5b",
+      "previousEffectiveRowSHA256": "9b8eb30fb6021130d416c316bd742f2c936eb69db636d7c2f8c9e5fc426b7e3a",
+      "sourceRowSHA256": "ccbabb73650766891bc41765a251398bee04e1a6e6ac18f323cf2ef1fcbb9ea2",
+      "effectiveRowSHA256": "1c8aae1b2cc8e084c882d09fcd9e4704d72a17e9194bbf65c8be884b3b7f89f8",
+      "word": 13,
+      "baseMeaning": "वे काम करते हैं",
+      "contextMeaning": "वे काम करते",
+      "teacherNote": "यह काम करने की क्रिया है। हिंदी का «कामों» بِمَا के रिश्ते और इस क्रिया, दोनों से साझा जुड़ता है। «वे» दोनों क्रियाओं का साझा कर्ता है। बीता हुआ समय كَانُوا से आता है; हिंदी का «थे» केवल उसी से जुड़ता है।",
+      "reversePastAuxiliaryWord": 12,
+      "mainHindiUnchanged": true
+    },
+    {
+      "ref": "32:19",
+      "reportedBy": "controlled follow-up to the 32:20 native-oracle finding",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Faith and righteous deeds lead to gardens as lodging/hospitality. The later deeds clause preserves shared noun, plural subject and past, with no omitted reward relation.",
+      "previousSourceRowSHA256": "1deaf2a9a15be0da68b08dd482ab3b27686ac65280ad50088c4cd6d7c81e57c6",
+      "previousEffectiveRowSHA256": "b218ccac1d0b67f1a1267010f9782463366769e0b840580a827c9b6967e6fb43",
+      "sourceRowSHA256": "09058a8811d4eb4c1b0a557998b2925d8a8e247086d6728e4ebbd830c8e2fb7d",
+      "effectiveRowSHA256": "bd772588b86e842369c07d665a5b4fd7343994ea3ee7a05b3c1378e6d4746480",
+      "word": 12,
+      "baseMeaning": "वे काम करते हैं",
+      "contextMeaning": "वे काम करते",
+      "teacherNote": "यह काम करने की क्रिया है। हिंदी का «कामों» بِمَا के रिश्ते और इस क्रिया, दोनों से साझा जुड़ता है। «वे» दोनों क्रियाओं का साझा कर्ता है। बीता हुआ समय كَانُوا से आता है; हिंदी का «थे» केवल उसी से जुड़ता है।",
+      "reversePastAuxiliaryWord": 11,
+      "mainHindiUnchanged": true
+    },
+    {
+      "ref": "32:24",
+      "reportedBy": "controlled follow-up to the 32:20 native-oracle finding",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Leaders guiding by divine command, patience and certainty about signs are complete. Past and plural-subject sharing in the second clause are correct.",
+      "previousSourceRowSHA256": "02e04a0a004e4743287d427f91663803e292141ee351ee3602865e6d4be2c15b",
+      "previousEffectiveRowSHA256": "08f8101fc31e2ea978a33e683402addc93c91ab7a336ef6619007da384344c7f",
+      "sourceRowSHA256": "463c0e43b7f89b7c09bdafbd51ee810e09e91261690a8752e79cb476d0b339d7",
+      "effectiveRowSHA256": "ba96f4449f7eeb0127622acb120522056617b752ecc7a3eb638bf308af2bb61c",
+      "word": 10,
+      "baseMeaning": "वे पक्का यक़ीन रखते हैं",
+      "contextMeaning": "वे पक्का यक़ीन रखते",
+      "teacherNote": "पक्का यक़ीन रखना इस क्रिया का अर्थ है। हिंदी का «वे» وَكَانُوا के साथ साझा है। बीता हुआ समय وَكَانُوا से आता है; हिंदी का «थे» केवल उसी से जुड़ता है।",
+      "reversePastAuxiliaryWord": 8,
+      "mainHindiUnchanged": true
+    },
+    {
+      "ref": "32:25",
+      "reportedBy": "controlled follow-up to the 32:20 native-oracle finding",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Divine judgment on disputed matters at resurrection is complete. Emphatic pronoun, relative/returning pronoun and past plural subject all preserve their semantic owners.",
+      "previousSourceRowSHA256": "63ff04562e5adb979a9ba57a26f4175114c213493aca7bda317598f313044911",
+      "previousEffectiveRowSHA256": "f50a20029ce8b9acfee4e3e78815ce5534a0cc2a44f46804b93fc52fec23641b",
+      "sourceRowSHA256": "302e325cc28c866d5bcd4a5e333397c61c283d237cdbe1464c76c808ec1d3415",
+      "effectiveRowSHA256": "be646a9d0f7472060ebc27bb1cf8ac2d90ac3cdfcd04a2f4a5a06bab8435518a",
+      "word": 11,
+      "baseMeaning": "वे अलग-अलग राय रखते हैं",
+      "contextMeaning": "वे अलग-अलग राय रखते",
+      "teacherNote": "यह अलग-अलग राय रखने की क्रिया है। हिंदी का «वे» كَانُوا के साथ साझा है। बीता हुआ समय كَانُوا से आता है; हिंदी का «थे» केवल उसी से जुड़ता है।",
+      "reversePastAuxiliaryWord": 9,
+      "mainHindiUnchanged": true
+    }
+  ]
+}

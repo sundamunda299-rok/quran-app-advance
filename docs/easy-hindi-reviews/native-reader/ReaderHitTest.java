@@ -519,11 +519,15 @@ public class ReaderHitTest {
                 o(29,46,2,p("बहस करो")),
                 o(29,46,3,p("वालों से")),
                 o(29,46,5,p("केवल")),
-                o(31,28,2,p("तुम सबको पैदा करना"),p("को पैदा करने")),
+                // خَلْقُكُمْ repeats the creation action; كَنَفْسٍ retains
+                // the complete comparison object जान को.
+                o(31,28,2,p("तुम सबको पैदा करना"),p("को पैदा करने", "पैदा करने")),
                 o(31,28,4,p("तुम सबको"),p("दोबारा उठाना"),p("और उठाने जैसा", "उठाने")),
                 o(32,20,20,p("जिसको")),
-                o(32,20,21,p("तुम झुठलाते थे")),
-                o(33,17,6,p("उससे तुम्हें","उससे")),
+                // كُنتُم alone supplies थे; تُكَذِّبُونَ retains the action and shared तुम.
+                o(32,20,21,p("तुम झुठलाते थे", "तुम झुठलाते")),
+                // مِن supplies only से; the pronoun उस refers to الله next door.
+                o(33,17,6,p("उससे तुम्हें","से")),
                 o(35,22,3,p("ज़िंदा")),
                 o(35,22,5,p("मुर्दे")),
                 o(40,56,10,p("कुछ नहीं")),
@@ -3217,17 +3221,38 @@ public class ReaderHitTest {
 
     private static int verifyExplicitReverseTouches(LinkedAyahTranslation linked, List<ContentStore.Word> words,
             JSONObject oracle, int width, boolean expanded, boolean hold,
-            HindiSelectionProbe hindiSelection, boolean requireSingleArabicWord) throws Exception {
+            HindiSelectionProbe hindiSelection, boolean requireExactArabicWords) throws Exception {
         // Expected identity is authored in the fixture. Do not infer it from the
         // rendered span, its primary owner, a phrase group or the forward oracle.
         int expectedPosition = oracle.getInt("word");
         ContentStore.Word expected = words.stream().filter(word -> word.position == expectedPosition
                 && word.id.contains(":W:")).findFirst().orElseThrow();
         int expectedSurah = Integer.parseInt(expected.id.split(":")[1]);
-        boolean paraTwentyNine = expectedSurah >= 67 && expectedSurah <= 77;
         int expectedAyah = Integer.parseInt(expected.id.split(":")[2]);
+        boolean paraTwentyOne = expectedSurah == 29 && expectedAyah >= 46
+                || expectedSurah >= 30 && expectedSurah <= 32
+                || expectedSurah == 33 && expectedAyah <= 30;
+        boolean paraTwentyNine = expectedSurah >= 67 && expectedSurah <= 77;
         boolean paraTwenty = expectedSurah == 27 && expectedAyah >= 56 || expectedSurah == 28
                 || expectedSurah == 29 && expectedAyah <= 45;
+        List<ContentStore.Word> expectedArabic = List.of(expected);
+        if (paraTwentyOne && expectedSurah == 30 && expectedAyah == 38
+                && (expectedPosition == 2 || expectedPosition == 6)) {
+            // Dhu al-qurba and ibn al-sabil are genuine two-word idioms.
+            // Their complete Arabic target is independently stated in each
+            // Hindi reverse fixture, while each member keeps its own card.
+            JSONArray positions = oracle.getJSONArray("expectedWords");
+            assertEquals("Only the two exact Para 21 idioms have plural reverse targets", 2, positions.length());
+            assertEquals("The idiom retains its independently specified primary word", expectedPosition, positions.getInt(0));
+            assertEquals("The idiom includes exactly its second Arabic member", expectedPosition + 1, positions.getInt(1));
+            ContentStore.Word second = words.stream().filter(word -> word.position == expectedPosition + 1
+                    && word.id.contains(":W:")).findFirst().orElseThrow();
+            expectedArabic = List.of(expected, second);
+        } else if (paraTwentyOne && oracle.has("expectedWords")) {
+            JSONArray positions = oracle.getJSONArray("expectedWords");
+            assertEquals("Every other reviewed Para 21 reverse target is one Arabic word", 1, positions.length());
+            assertEquals(expectedPosition, positions.getInt(0));
+        }
         String anchor = oracle.getString("anchor"), fragment = oracle.getString("text");
         assertFalse("Explicit Hindi anchor is nonempty", anchor.isBlank());
         assertFalse("Explicit Hindi fragment is nonempty", fragment.isBlank());
@@ -3241,9 +3266,9 @@ public class ReaderHitTest {
         while (tokens.find()) {
             linked.clearSelection();
             if (expanded) {
-                ContentStore.Word seed = (paraTwentyNine || paraTwenty) && words.size() > 1
+                ContentStore.Word seed = (paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1
                         ? words.get((words.indexOf(expected) + 1) % words.size()) : expected;
-                if ((paraTwentyNine || paraTwenty) && words.size() > 1) {
+                if ((paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1) {
                     assertNotSame("Reviewed independent reverse starts on a different word", expected, seed);
                 }
                 assertTrue("Open the reading clauses for " + expected.id + " from seed " + seed.id,
@@ -3278,12 +3303,12 @@ public class ReaderHitTest {
                     + " in " + anchor + " at " + width + " expanded=" + expanded + " hold=" + hold,
                     expected, privateField(linked, "selectedWord"));
             assertEquals("Independent long press pins its expected word", hold, privateField(linked, "pinned"));
-            if (requireSingleArabicWord) {
-                assertArabicUnderlinedWords((QuranText) privateField(linked, "arabic"), List.of(expected));
+            if (requireExactArabicWords) {
+                assertArabicUnderlinedWords((QuranText) privateField(linked, "arabic"), expectedArabic);
                 LinkedAyahTranslation.DetailsSelection details = linked.detailsSelection();
                 assertNotNull("Independent reverse gesture retains exact word details", details);
-                assertEquals("Independent reverse gesture cannot include a neighboring word",
-                        List.of(expected), details.words);
+                assertEquals("Independent reverse gesture includes exactly its reviewed Arabic word or idiom",
+                        expectedArabic, details.words);
             }
             TextView note = (TextView) privateField(linked, "note");
             assertEquals("Independent reverse tap opens the note", TextView.VISIBLE, note.getVisibility());
@@ -3740,6 +3765,8 @@ public class ReaderHitTest {
         String[] firstWordId = words.get(0).id.split(":");
         int verseSurah = Integer.parseInt(firstWordId[1]);
         int verseNumber = Integer.parseInt(firstWordId[2]);
+        boolean paraTwentyOne = verseSurah == 29 && verseNumber >= 46
+                || verseSurah >= 30 && verseSurah <= 32 || verseSurah == 33 && verseNumber <= 30;
         boolean paraTwentyFour = verseSurah == 39 && verseNumber >= 32
                 || verseSurah == 40 || verseSurah == 41 && verseNumber <= 46;
         boolean paraTwentySeven = verseSurah == 51 && verseNumber >= 31 || verseSurah >= 52 && verseSurah <= 57;
@@ -3747,7 +3774,7 @@ public class ReaderHitTest {
         boolean paraTwentyNine = verseSurah >= 67 && verseSurah <= 77;
         boolean paraTwenty = verseSurah == 27 && verseNumber >= 56 || verseSurah == 28
                 || verseSurah == 29 && verseNumber <= 45;
-        boolean completeFreshGestures = paraTwenty || paraTwentyFour || paraTwentySeven || paraTwentyEight || paraTwentyNine;
+        boolean completeFreshGestures = paraTwenty || paraTwentyOne || paraTwentyFour || paraTwentySeven || paraTwentyEight || paraTwentyNine;
         for (int index = 0; index < clauses.size(); index++) {
             boolean afterOpening = !opening.isEmpty() && index == opening.size();
             if (index > 0) offset += expanded || afterOpening ? 2 : 1;
@@ -3761,6 +3788,7 @@ public class ReaderHitTest {
                                 !hindiWord.matcher(segment.text).find()
                                 || isReviewedParaTwelveImpliedVerb(words, clauses.get(index), segment)
                                 || isReviewedParaTwentyImpliedVerb(words, clauses.get(index), segment)
+                                || isReviewedParaTwentyOneImpliedText(words, clauses.get(index), segment)
                                 || isReviewedParaTwentyTwoImpliedText(words, clauses.get(index), segment)
                                 || isReviewedParaTwentySevenImpliedText(words, clauses.get(index), segment)
                                 || isReviewedParaTwentyEightSuppliedConsequent(words, clauses.get(index), segment)
@@ -3772,6 +3800,14 @@ public class ReaderHitTest {
                 ContentStore.Word expected = words.get(prefix + segment.link.firstWord - 1);
                 List<ContentStore.Word> expectedArabic = words.subList(prefix + segment.link.firstWord - 1,
                         prefix + segment.link.lastWord);
+                if (paraTwentyOne) {
+                    boolean reviewedIdiom = verseSurah == 30 && verseNumber == 38
+                            && (segment.link.firstWord == 2 || segment.link.firstWord == 6);
+                    assertEquals("Every Para 21 reverse target is one word except its two exact reviewed idioms",
+                            reviewedIdiom ? 2 : 1, expectedArabic.size());
+                    if (reviewedIdiom) assertEquals("The reviewed idiom cannot include another neighbor",
+                            segment.link.firstWord + 1, segment.link.lastWord);
+                }
                 List<String> expectedHindi = clauses.get(index).hindi.stream()
                         .filter(piece -> piece.owners.contains(segment.link))
                         .map(piece -> piece.text.stripLeading()).toList();
@@ -3926,6 +3962,32 @@ public class ReaderHitTest {
                 && clause.note.contains("किसी पास के अरबी शब्द से नहीं");
     }
 
+    private static boolean isReviewedParaTwentyOneImpliedText(List<ContentStore.Word> words,
+            ReadingAlignment.Clause clause, ReadingAlignment.Segment segment) {
+        // Three independently read Hindi additions express an unwritten
+        // imperative, an understood endorsement and an understood consequence.
+        // None may acquire a neighboring Arabic owner. No other lexical fragment
+        // is exempt from the exhaustive Para 21 reverse traversal.
+        if (segment.link != null || !segment.owners.isEmpty() || segment.continuedFrom != null) return false;
+        String id = words.get(0).id;
+        int first = clause.links.get(0).firstWord;
+        int last = clause.links.get(clause.links.size() - 1).lastWord;
+        if (id.equals("Q:30:30:W:1")) {
+            return first == 5 && last == 10 && segment.text.equals("रहो ")
+                    && clause.links.get(0).teacherNote.contains("हिंदी रहो के लिए अलग अरबी क्रिया नहीं है");
+        }
+        if (id.equals("Q:30:35:W:1")) {
+            return first == 1 && last == 10 && segment.text.equals("सही ")
+                    && clause.note.contains("उसका अलग अरबी शब्द नहीं है")
+                    && clause.links.stream().anyMatch(link -> link.firstWord == 7 && link.lastWord == 7
+                            && link.teacherNote.contains("“सही” समझाया गया संदर्भ है, इसका शब्दार्थ नहीं"));
+        }
+        return id.equals("Q:30:41:W:1") && first == 1 && last == 15 && segment.text.equals("अंजाम ")
+                && clause.note.contains("अंजाम का अलग अरबी शब्द नहीं है")
+                && clause.links.stream().anyMatch(link -> link.firstWord == 10 && link.lastWord == 10
+                        && link.teacherNote.contains("अंजाम का अलग अरबी शब्द नहीं है"));
+    }
+
     private static boolean isReviewedParaTwentyTwoImpliedText(List<ContentStore.Word> words,
             ReadingAlignment.Clause clause, ReadingAlignment.Segment segment) {
         // These three additions complete Arabic ellipses. They are not meanings
@@ -3953,9 +4015,265 @@ public class ReaderHitTest {
 
     @Test public void productionTapsForEveryJuzTwentyOneAndTwentyTwoWord() throws Exception {
         for (int width : new int[] {360, 510}) {
-            verifyTraversal(29, 46, 33, 30, 178, 2582, 16, width);
+            verifyTraversal(29, 46, 33, 30, 178, 2582, 16, width, true);
             verifyTraversal(33, 31, 36, 27, 169, 2638, 12, width, true);
         }
+    }
+
+    @Test public void juzTwentyOneReviewedLiteralTargetsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets("juz-21-deep-review-2026-12-09", 21, 21);
+    }
+
+    @Test public void juzTwentyOneIndependentReverseTargetsAtBothWidthsAndLayouts() throws Exception {
+        verifyReviewedReverseTargets("juz-21-deep-review-2026-12-09", 21, 21);
+    }
+
+    @Test public void juzTwentyOneReviewedWordMeaningsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings("juz-21-deep-review-2026-12-09", 21, 21, "meaning-cases.json");
+    }
+
+    @Test public void juzTwentyOneContinuedPraiseOpensItsExactEarlierWords() throws Exception {
+        // Keep the details fallback when the prior ayah is not on this page.
+        verifyReviewedContinuations("juz-21-deep-review-2026-12-09", 21, 21);
+        verifyJuzTwentyOneConnectedPraise();
+    }
+
+    private void verifyJuzTwentyOneConnectedPraise() throws Exception {
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        Appearance appearance = new Appearance();
+        appearance.reducedEffects = true;
+        Ayah sourceAyah = ayah(30, 17), continuedAyah = ayah(30, 18);
+        List<ContentStore.Word> sourceWords = words(sourceAyah), continuedWords = words(continuedAyah);
+        // These four Hindi lexical targets are independently read continuations:
+        // praise comes from subhana (1), and its possessive refers to Allah (2).
+        String[][] cases = {{"1", "पाकी बयान करो", "पाकी बयान करो"}, {"2", "अल्लाह की", "उसकी"}};
+        int arabicChecks = 0, hindiChecks = 0;
+        try (var controller = org.robolectric.Robolectric.buildActivity(android.app.Activity.class).setup().visible()) {
+            for (int width : new int[] {360, 510}) {
+                QuranText sourceArabic = reader(sourceAyah, sourceWords, (word, owner) -> fail("Unexpected source fallback"), width);
+                QuranText continuedArabic = reader(continuedAyah, continuedWords, (word, owner) -> fail("Unexpected continued fallback"), width);
+                HindiSelectionProbe probe = new HindiSelectionProbe();
+                AtomicReference<LinkedAyahTranslation> active = new AtomicReference<>();
+                // The real reader clears the previously active ayah when a different
+                // ayah receives a word selection. Keep that behavior in this pair.
+                LinkedAyahTranslation.Selection selection = (owner, word, fromArabic, hold) -> {
+                    LinkedAyahTranslation previous = active.get();
+                    if (previous != null && previous != owner) previous.clearSelection();
+                    probe.choose(owner, word, fromArabic, hold);
+                    active.set(owner);
+                };
+                LinkedAyahTranslation source = LinkedAyahTranslation.create(context, sourceArabic, sourceWords,
+                        store.clauses(30, 17), List.of(), appearance, false, selection,
+                        details -> fail("Unexpected source details"));
+                LinkedAyahTranslation continued = LinkedAyahTranslation.create(context, continuedArabic, continuedWords,
+                        store.clauses(30, 18), List.of(), appearance, false, selection,
+                        details -> fail("Unexpected continued details"));
+                assertNotNull(source); assertNotNull(continued);
+                // View.postDelayed queues callbacks until attachment. Attach both
+                // actual reader panels so Arabic long presses use Android's real
+                // delayed callback instead of being released as ordinary taps.
+                android.widget.LinearLayout panel = new android.widget.LinearLayout(controller.get());
+                panel.setOrientation(android.widget.LinearLayout.VERTICAL);
+                for (android.view.View view : List.of(sourceArabic, source, continuedArabic, continued)) {
+                    panel.addView(view, new android.widget.LinearLayout.LayoutParams(width,
+                            android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
+                }
+                controller.get().setContentView(panel);
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+                assertTrue("The source Arabic view receives real delayed touch callbacks", sourceArabic.isAttachedToWindow());
+                assertTrue("The continued Arabic view is on the same actual window", continuedArabic.isAttachedToWindow());
+                continued.setContinuationListener(target -> fail("A displayed source must select inline: " + target));
+                continued.connectContinuationFrom(source);
+                TextView sourceHindi = (TextView) privateField(source, "translation");
+                TextView continuedHindi = (TextView) privateField(continued, "translation");
+                ContentStore.Word neighbor = sourceWords.get(2);
+                assertEquals("The clearing neighbor is the independent time word", "Q:30:17:W:3", neighbor.id);
+                for (String[] oracle : cases) {
+                    ContentStore.Word expected = sourceWords.get(Integer.parseInt(oracle[0]) - 1);
+                    for (boolean expanded : new boolean[] {false, true}) for (boolean hold : new boolean[] {false, true}) {
+                        source.clearSelection(); continued.clearSelection(); active.set(null);
+                        if (expanded) selection.choose(source, neighbor, true, false);
+                        int callbacks = probe.totalCallbacks;
+                        touchJuzTwentyOneSourceWord(sourceAyah, expected, sourceArabic, hold);
+                        assertEquals("One fresh Arabic gesture selects its source", callbacks + 1, probe.totalCallbacks);
+                        assertSame(expected, privateField(source, "selectedWord"));
+                        assertArabicUnderlinedWords(sourceArabic, List.of(expected));
+                        assertHindiFragment(source, sourceHindi, "अल्लाह की पाकी बयान करो", oracle[1]);
+                        assertHindiFragment(continued, continuedHindi, "तब भी उसकी पाकी बयान करो", oracle[2]);
+                        assertNull("Arabic selection in the source never invents a local continued word",
+                                privateField(continued, "selectedWord"));
+                        assertEquals("Only a source hold pins the source word", hold, privateField(source, "pinned"));
+                        tapArabicNoteFixture(sourceAyah, neighbor, sourceArabic);
+                        assertTrue("The neighboring source word clears all continued Hindi paint",
+                                selectedHindiCharacters(continued).isEmpty());
+                        source.clearSelection();
+                        assertTrue("Source clear keeps the continued Hindi clear", selectedHindiCharacters(continued).isEmpty());
+                        arabicChecks++;
+
+                        for (String token : oracle[2].split(" ")) {
+                            source.clearSelection(); continued.clearSelection(); active.set(null);
+                            if (expanded) selection.choose(continued, continuedWords.get(0), true, false);
+                            int hindiCallbacks = probe.callbacks;
+                            callbacks = probe.totalCallbacks;
+                            touchHindiFragment(continuedHindi, "तब भी उसकी पाकी बयान करो", token, hold, width);
+                            probe.assertGesture(hindiCallbacks, expected, hold,
+                                    "30:18 connected " + token + " at " + width + " expanded=" + expanded);
+                            assertEquals("Exactly one callback goes to the earlier source", callbacks + 1, probe.totalCallbacks);
+                            assertSame(expected, privateField(source, "selectedWord"));
+                            assertArabicUnderlinedWords(sourceArabic, List.of(expected));
+                            assertHindiFragment(source, sourceHindi, "अल्लाह की पाकी बयान करो", oracle[1]);
+                            assertHindiFragment(continued, continuedHindi, "तब भी उसकी पाकी बयान करो", oracle[2]);
+                            assertNull("The continued gesture leaves no local selected word", privateField(continued, "selectedWord"));
+                            assertEquals("The continued gesture leaves no local Arabic underline", -1,
+                                    privateField(continuedArabic, "linkedStart"));
+                            assertEquals("Only the continued hold pins the actual earlier source", hold,
+                                    privateField(source, "pinned"));
+                            LinkedAyahTranslation.DetailsSelection details = source.detailsSelection();
+                            assertNotNull("The source details remain exact", details);
+                            assertEquals("No neighboring source word enters details", List.of(expected), details.words);
+                            assertTrue("The selected source note explains its later continuation",
+                                    ((TextView) privateField(source, "note")).getText().toString().contains("30:18"));
+                            tapArabicNoteFixture(sourceAyah, neighbor, sourceArabic);
+                            assertTrue("A different Arabic word removes the continued highlight",
+                                    selectedHindiCharacters(continued).isEmpty());
+                            source.clearSelection();
+                            assertTrue("Clearing the earlier source removes continued paint", selectedHindiCharacters(continued).isEmpty());
+                            hindiChecks++;
+                        }
+                    }
+                }
+                source.clearSelection(); continued.clearSelection();
+            }
+        }
+        assertEquals("Two source words, two widths, two starting layouts and tap/hold", 16, arabicChecks);
+        assertEquals("Four continued Hindi words, two widths, two starting layouts and tap/hold", 32, hindiChecks);
+        System.out.printf("Para 21 connected continuation: %d Arabic and %d Hindi tap/hold gestures, exact two-ayah paint and neighbor clearing%n",
+                arabicChecks, hindiChecks);
+    }
+
+    private static void touchJuzTwentyOneSourceWord(Ayah ayah, ContentStore.Word word,
+            QuranText arabic, boolean hold) {
+        if (!hold) {
+            tapArabicNoteFixture(ayah, word, arabic);
+            return;
+        }
+        assertTrue("Arabic hold requires a real attached view", arabic.isAttachedToWindow());
+        Layout layout = arabic.getLayout();
+        int first = start(ayah, word), line = layout.getLineForOffset(first);
+        RectF bounds = new RectF();
+        assertTrue("The continued-source Arabic hold has a glyph box", new RoundedTextHighlight(arabic.getContext())
+                .boundsForLine(layout, first, Math.min(end(ayah, word), layout.getLineVisibleEnd(line)), line, bounds));
+        float x = bounds.centerX() + arabic.getTotalPaddingLeft();
+        float y = (layout.getLineTop(line) + layout.getLineBottom(line)) / 2f + arabic.getTotalPaddingTop();
+        long time = SystemClock.uptimeMillis();
+        MotionEvent down = MotionEvent.obtain(time, time, MotionEvent.ACTION_DOWN, x, y, 0);
+        try { assertTrue("Source hold down is handled", arabic.onTouchEvent(down)); }
+        finally { down.recycle(); }
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(
+                java.time.Duration.ofMillis(android.view.ViewConfiguration.getLongPressTimeout()
+                        + android.view.ViewConfiguration.getTapTimeout() + 25L));
+        MotionEvent up = MotionEvent.obtain(time, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, x, y, 0);
+        try { assertTrue("Source hold release is handled", arabic.onTouchEvent(up)); }
+        finally { up.recycle(); }
+    }
+
+    @Test public void juzTwentyOneOpeningWordsKeepTheirOwnIdentities() throws Exception {
+        verifyOpeningBismillah(30, 33);
+    }
+
+    @Test public void juzTwentyOneSuppliedImperativePreservesSelectionAndPinState() throws Exception {
+        JSONArray cases = reviewedCases("juz-21-deep-review-2026-12-09", "neutral-cases.json");
+        assertEquals("Exactly three independently reviewed supplied Hindi words in Para 21", 3, cases.length());
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        Set<String> seen = new HashSet<>();
+        int checks = 0;
+        for (int index = 0; index < cases.length(); index++) {
+            JSONObject oracle = cases.getJSONObject(index);
+            String ref = oracle.getString("ref");
+            assertTrue("Each supplied word has its own exact reviewed ayah", seen.add(ref));
+            String expectedText = switch (ref) {
+                case "30:30" -> "रहो";
+                case "30:35" -> "सही";
+                case "30:41" -> "अंजाम";
+                default -> throw new AssertionError("Unreviewed supplied Hindi: " + ref);
+            };
+            int notePosition = switch (ref) { case "30:30" -> 5; case "30:35" -> 7; default -> 10; };
+            // Exact Arabic words on both sides of each supplied fragment:
+            // fitrah/allati, bima/kanu, and the tasting verb/ba'da.
+            int[] seeds = switch (ref) {
+                case "30:30" -> new int[] {5, 7};
+                case "30:35" -> new int[] {7, 8};
+                default -> new int[] {10, 11};
+            };
+            assertEquals("Exact independently reviewed supplied Hindi", expectedText, oracle.getString("text"));
+            assertEquals("The explanation belongs to the independently reviewed word card",
+                    notePosition, oracle.getInt("noteWord"));
+            int number = Integer.parseInt(ref.split(":")[1]);
+            Ayah ayah = ayah(30, number);
+            List<ContentStore.Word> words = words(ayah);
+            List<ReadingAlignment.Clause> clauses = store.clauses(30, number);
+            long reviewed = clauses.stream().flatMap(clause -> clause.hindi.stream()
+                    .filter(segment -> isReviewedParaTwentyOneImpliedText(words, clause, segment))).count();
+            assertEquals("One exact explained neutral segment is published in " + ref, 1, reviewed);
+            for (int width : new int[] {360, 510}) {
+                QuranText arabic = reader(ayah, words, (word, owner) -> fail("Unexpected neutral fallback"), width);
+                HindiSelectionProbe selection = new HindiSelectionProbe();
+                LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words,
+                        clauses, List.of(), new Appearance(), false, selection,
+                        details -> fail("Supplied Hindi cannot open details"));
+                assertNotNull(linked);
+                linked.setContinuationListener(target -> fail("Supplied Hindi has no earlier source word"));
+                ContentStore.Word explainedWord = words.stream().filter(word -> word.position == notePosition
+                        && word.id.contains(":W:")).findFirst().orElseThrow();
+                assertTrue(linked.select(explainedWord, true, false));
+                assertTrue("The actual word card explains the supplied Hindi",
+                        ((TextView) privateField(linked, "note")).getText().toString().contains(oracle.getString("noteContains")));
+                TextView hindi = (TextView) privateField(linked, "translation");
+                for (int state = 0; state < 5; state++) for (boolean hold : new boolean[] {false, true}) {
+                    linked.clearSelection();
+                    boolean pinned = state > 2;
+                    if (state != 0) {
+                        int position = seeds[(state - 1) % 2];
+                        ContentStore.Word seed = words.stream().filter(word -> word.position == position
+                                && word.id.contains(":W:")).findFirst().orElseThrow();
+                        assertTrue(linked.select(seed, true, pinned));
+                    }
+                    String fragment = oracle.getString("text");
+                    int first = hindiFragmentStart(hindi, oracle.getString("anchor"), fragment);
+                    Spanned rendered = (Spanned) hindi.getText();
+                    for (ClickableSpan span : rendered.getSpans(first, first + fragment.length(), ClickableSpan.class)) {
+                        assertFalse("Supplied Hindi has no clickable Arabic owner",
+                                rendered.getSpanStart(span) < first + fragment.length()
+                                        && rendered.getSpanEnd(span) > first);
+                    }
+                    Object beforeWord = privateField(linked, "selectedWord");
+                    Set<Integer> beforeHindi = selectedHindiCharacters(linked);
+                    Set<Integer> suppliedCharacters = new HashSet<>();
+                    addMeaningCharacters(suppliedCharacters, hindi.getText().toString(), first, first + fragment.length());
+                    assertTrue("Neither neighbor paints the supplied Hindi",
+                            beforeHindi.stream().noneMatch(suppliedCharacters::contains));
+                    Object beforeStart = privateField(arabic, "linkedStart");
+                    Object beforeEnd = privateField(arabic, "linkedEnd");
+                    int beforeCallbacks = selection.totalCallbacks;
+                    touchHindiFragment(hindi, oracle.getString("anchor"), fragment, hold, width);
+                    String label = ref + " supplied " + fragment + " at " + width + " state=" + state + " hold=" + hold;
+                    assertEquals(label + " emits no callback", beforeCallbacks, selection.totalCallbacks);
+                    assertSame(label + " preserves the selected word", beforeWord, privateField(linked, "selectedWord"));
+                    assertEquals(label + " preserves Hindi paint", beforeHindi, selectedHindiCharacters(linked));
+                    assertEquals(label + " preserves Arabic start", beforeStart, privateField(arabic, "linkedStart"));
+                    assertEquals(label + " preserves Arabic end", beforeEnd, privateField(arabic, "linkedEnd"));
+                    assertEquals(label + " preserves the pin state", pinned, privateField(linked, "pinned"));
+                    checks++;
+                }
+                linked.clearSelection();
+            }
+        }
+        assertEquals("The neutral inventory cannot spread beyond its three exact ayahs",
+                Set.of("30:30", "30:35", "30:41"), seen);
+        assertEquals("Three supplied words, two widths, five selection states and both gestures", 60, checks);
+        System.out.println("Para 21 supplied Hindi preserved selection, paint and pin state: " + checks);
     }
 
     @Test public void juzTwentyTwoReviewedLiteralTargetsAtBothWidths() throws Exception {
@@ -5028,6 +5346,7 @@ public class ReaderHitTest {
                         checks += verifyExplicitReverseTouches(linked, words, oracle,
                                 width, expanded, hold, selection, firstJuz == 18 && lastJuz == 18
                                         || firstJuz == 20 && lastJuz == 20
+                                        || firstJuz == 21 && lastJuz == 21
                                         || firstJuz == 24 && lastJuz == 24
                                         || firstJuz == 25 && lastJuz == 25
                                         || (surah > 51 || surah == 51 && number >= 31) && surah < 58
@@ -6046,6 +6365,7 @@ public class ReaderHitTest {
         boolean fifteenOrSixteen = (firstSurah == 17 && firstAyah == 1 && lastSurah == 18 && lastAyah == 74)
                 || sixteenthJuzOnly;
         boolean twentiethJuzOnly = firstSurah == 27 && firstAyah == 56 && lastSurah == 29 && lastAyah == 45;
+        boolean twentyFirstJuzOnly = firstSurah == 29 && firstAyah == 46 && lastSurah == 33 && lastAyah == 30;
         boolean twentySecondJuzOnly = firstSurah == 33 && firstAyah == 31 && lastSurah == 36 && lastAyah == 27;
         boolean twentyFourthJuzOnly = firstSurah == 39 && firstAyah == 32 && lastSurah == 41 && lastAyah == 46;
         boolean twentyNinthJuzOnly = firstSurah == 67 && firstAyah == 1 && lastSurah == 77 && lastAyah == 50;
@@ -6055,8 +6375,7 @@ public class ReaderHitTest {
         boolean twentyEighthJuzOnly = firstSurah == 58 && firstAyah == 1 && lastSurah == 66 && lastAyah == 12;
         boolean thirtiethJuzOnly = firstSurah == 78 && firstAyah == 1 && lastSurah == 114 && lastAyah == 6;
         boolean juz17through20 = firstSurah == 21 && firstAyah == 1 && lastSurah == 29 && lastAyah == 45;
-        boolean juz21or22 = (firstSurah == 29 && firstAyah == 46 && lastSurah == 33 && lastAyah == 30)
-                || twentySecondJuzOnly;
+        boolean juz21or22 = twentyFirstJuzOnly || twentySecondJuzOnly;
         boolean juz23or24 = (firstSurah == 36 && firstAyah == 28 && lastSurah == 39 && lastAyah == 31)
                 || twentyFourthJuzOnly;
         int hindiTouches = 0;
@@ -6127,7 +6446,7 @@ public class ReaderHitTest {
                     boolean bothArabicStates = secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly
                             || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly
                             || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly
-                            || eighteenthJuzOnly || nineteenthJuzOnly || twentiethJuzOnly
+                            || eighteenthJuzOnly || nineteenthJuzOnly || twentiethJuzOnly || twentyFirstJuzOnly
                             || twentySecondJuzOnly || twentyFourthJuzOnly || twentyFifthJuzOnly || twentySixthJuzOnly
                             || twentySeventhJuzOnly || twentyEighthJuzOnly || twentyNinthJuzOnly || thirtiethJuzOnly;
                     for (boolean expandedStart : bothArabicStates && words.size() > 1
@@ -6248,8 +6567,11 @@ public class ReaderHitTest {
         // separate exact neutral tap/hold checks and no invented owner.
         if (twentiethJuzOnly) assertEquals("5,353 local body targets and two openings in Para 20",
                 5377, hindiTouches);
+        // Para 21 has 5,410 local body runs plus four twelve-run openings.
+        // Four continued runs and three supplied words have separate exact
+        // navigation/paired-highlight and neutral-gesture checks above.
         if (juz21or22) assertEquals("Every linked Hindi word in the reviewed juz",
-                firstSurah == 29 ? 5452 : 5494, hindiTouches);
+                firstSurah == 29 ? 5458 : 5494, hindiTouches);
         // Four continued fragments (five Hindi runs) navigate to their real
         // prior-ayah words in the separate continuation gesture test above.
         // The fresh 41:49 wording adds one local Hindi run (20 -> 21).
@@ -6274,7 +6596,8 @@ public class ReaderHitTest {
                 width, ayahCount, bodyCount, openingCount, hindiTouches, localGroupNotes);
         if (exhaustiveHindi || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
         if (nineteenthJuzOnly || twentySecondJuzOnly || twentySeventhJuzOnly || twentyNinthJuzOnly || thirtiethJuzOnly) System.out.printf("All eligible Arabic targets also passed taps from a different selected word at %d px; one-word ayahs use a clear start only%n", width);
-        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly || twentiethJuzOnly || twentyFourthJuzOnly || twentyEighthJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly || twentiethJuzOnly || twentyFirstJuzOnly || twentyFourthJuzOnly || twentyEighthJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (twentyFirstJuzOnly) System.out.printf("All %,d Para 21 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px%n", hindiTouches, width);
         if (twentyFourthJuzOnly) System.out.printf("All %,d Para 24 Hindi targets also passed fresh long presses in collapsed and expanded layouts at %d px%n", hindiTouches, width);
         if (twentySeventhJuzOnly) System.out.printf("All %,d Para 27 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px; nine continued and three neutral fragments have independent gestures%n", hindiTouches, width);
         if (twentyEighthJuzOnly) System.out.printf("All %,d Para 28 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px; five continued fragments and the supplied consequence have separate independent gestures%n", hindiTouches, width);
