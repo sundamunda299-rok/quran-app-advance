@@ -81,6 +81,11 @@ def input_hashes(repo, work):
         Path('docs/easy-hindi-reviews/native-reader/run_all.py'),
         Path('source-vault/tanzil/quran-uthmani.txt'),
         Path('source-vault/tanzil/quran-data.js'),
+        # Para 8 compares every Android-loaded word card with its reviewed export.
+        Path('data/easy-hindi/006.json'),
+        Path('data/easy-hindi/007.json'),
+        Path('source-vault/easy-hindi/surah-006.json'),
+        Path('source-vault/easy-hindi/surah-007.json'),
         # Para 10 compares every Android-loaded word card with its reviewed export.
         Path('data/easy-hindi/008.json'),
         Path('data/easy-hindi/009.json'),
@@ -99,6 +104,7 @@ def input_hashes(repo, work):
         Path('source-vault/easy-hindi/surah-021.json'),
         Path('source-vault/easy-hindi/surah-022.json'),
         # Record every transition file read by the composed fixture loaders.
+        Path('docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/native-fixture-transitions.json'),
         Path('docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-fixture-transitions.json'),
         Path('docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json'),
         Path('docs/easy-hindi-reviews/juz-16-fresh-reread-2026-12-09/fixture-migrations.json'),
