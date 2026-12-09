@@ -42,7 +42,7 @@ CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
 # Seal only after the lead reviews the final data, fixtures, controls and native diff.
-CONTRACT_SHA256 = '1550fa3f6507bfa0aa116f39af314ecbf6e32d33dd706ec3d56b4996124746f8'
+CONTRACT_SHA256 = 'd2188ba9db69fd97e29c4eb1836d3040304088a29bf37567783cd9415b7573e8'
 SURAHS = (4, 5)
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in SURAHS}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi') for s in SURAHS}
@@ -350,6 +350,8 @@ def expected_workflow():
     native_preparation = f'''      - name: Authenticate the Para 6 predecessor for live native checks
         run: |
           set -euo pipefail
+          git fetch --no-tags --depth=1 origin 5d376b0c7badfb3937517aa85a1144480b0c1f09
+          test "$(git rev-parse '5d376b0c7badfb3937517aa85a1144480b0c1f09^{{tree}}')" = 9a2fb64db9579e083fdd152a6e05fb85f8f8240f
           git fetch --no-tags --depth=1 origin {INITIAL_PARA6}
           test "$(git rev-parse '{INITIAL_PARA6}^{{tree}}')" = {INITIAL_PARA6_TREE}
           git fetch --no-tags --depth=1 origin {BASELINE}

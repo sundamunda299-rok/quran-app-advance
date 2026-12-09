@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "reviewer": "reference_audit",
+  "status": "PASS: LEAD_REVIEW_ACCEPTED_AND_ISOLATED_SHALLOW_DEPENDENCY_FIX_VERIFIED",
+  "observed": {
+    "runId": 48343393353,
+    "jobId": 148444121680,
+    "url": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48343393353/job/148444121680",
+    "failedStep": "Authenticate the Para 6 predecessor for live native checks",
+    "error": "git show 5d376b0c7badfb3937517aa85a1144480b0c1f09:source-vault/easy-hindi/surah-004.json exited128 because the semantic baseline was absent in the shallow checkout.",
+    "nativeTestsExecutedInFailedJob": false,
+    "log": "/tmp/para6-pr947-native-auth-failure.log"
+  },
+  "cause": "The main8 merge changed the integration publication baseline to42623728 while Para6 semantic verification intentionally retained5d376b0. Fetching42623728 and initialpublication6bfc0d5 withdepth1 does not fetch their parent commits. The local audit repository already contained5d, so its normal verification did not expose the missing CI bootstrap input.",
+  "fix": "Explicitly fetch and authenticate the exact5d376b0 tree before running the native-job gate. Existing6bfc0d5 and42623728 pins remain. Other jobs already fetch5d through their inherited Para8 preparation and are unchanged. No content, runtime, test assertion, suite inventory or timeout change.",
+  "requiredPins": [
+    {
+      "role": "Para6 semantic reading baseline",
+      "commit": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+      "tree": "9a2fb64db9579e083fdd152a6e05fb85f8f8240f"
+    },
+    {
+      "role": "Initial publishedPara6 tree for full livePara8 outside-scope preservation",
+      "commit": "6bfc0d570d558955474b2d05e7ef0ba879d7fe34",
+      "tree": "2bcc17869ff35818ae7f57a11075aa0568b1f85f"
+    },
+    {
+      "role": "Accepted main8 publication baseline",
+      "commit": "42623728faa491c0e9920d131172e8d2de71662b",
+      "tree": "2d217d901c789a0ff831f1dd518fc66f22fbc559"
+    }
+  ],
+  "changedControlFiles": [
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py",
+    ".github/workflows/verify-offline-content.yml"
+  ],
+  "nativeHarnessSha256": "999d6c1222240592f8ad30dff7c15276304813fe1ea0ee068ba375f2f597ddf2",
+  "normalizedIntegrationSha256": "471ea20279d9de41fa1741360730cb27a62b3570a360c247d65cd329736973ff",
+  "workflowSha256": "06c46370cad7911b421c9d4b34e22f68c555a3ae2605cc2ff6b6f1a9b345228d",
+  "validationPlan": "After independent review and final seal, run the full gate from an isolated shallow repository that starts with none of the three required history commits; fetch only these three pinned inputs using the workflow bootstrap, then require complete sealed Para6+Para8 verification. Existing26integration controls remain mandatory.",
+  "leadReview": {
+    "reviewer": "root",
+    "observedFailedJobLogDirectly": true,
+    "acceptedDiff": "Only two native-job fetch/tree-authentication lines plus the identical expected-workflow specification; publication receipt is resealed. No source, runtime handler, native method, test assertion, suite count, or timeout changes.",
+    "decision": "ACCEPT"
+  },
+  "isolatedBootstrapExecution": {
+    "status": "PASS",
+    "isolatedCheckout": "/tmp/para6-ci-shallow",
+    "head": "2bdcdfc4ea2727227256cc4df0e73749c20efe30",
+    "shallow": true,
+    "historyInitiallyAbsent": {
+      "6bfc0d570d558955474b2d05e7ef0ba879d7fe34": true,
+      "42623728faa491c0e9920d131172e8d2de71662b": true,
+      "5d376b0c7badfb3937517aa85a1144480b0c1f09": true
+    },
+    "missingSemanticBaselineFailureReproduced": true,
+    "beforeExitCode": 1,
+    "allThreeTreePinsAuthenticated": true,
+    "afterExitCode": 0,
+    "fullGateStatus": "PASS",
+    "para6CardTriplets": 2503,
+    "para8CardTriplets": 2566,
+    "nativeInventory": 313,
+    "note": "Runs the original published sealed gate before/after adding the missing exact history input; data, native methods and gate semantics are unchanged by the two-line bootstrap correction."
+  },
+  "postSealRequirement": "Recheck the final sealed gate in the same isolated checkout with all three authenticated history inputs, then require full CI before merge."
+}

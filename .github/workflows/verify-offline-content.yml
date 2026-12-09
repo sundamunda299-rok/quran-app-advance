@@ -208,6 +208,8 @@ jobs:
       - name: Authenticate the Para 6 predecessor for live native checks
         run: |
           set -euo pipefail
+          git fetch --no-tags --depth=1 origin 5d376b0c7badfb3937517aa85a1144480b0c1f09
+          test "$(git rev-parse '5d376b0c7badfb3937517aa85a1144480b0c1f09^{tree}')" = 9a2fb64db9579e083fdd152a6e05fb85f8f8240f
           git fetch --no-tags --depth=1 origin 6bfc0d570d558955474b2d05e7ef0ba879d7fe34
           test "$(git rev-parse '6bfc0d570d558955474b2d05e7ef0ba879d7fe34^{tree}')" = 2bcc17869ff35818ae7f57a11075aa0568b1f85f
           git fetch --no-tags --depth=1 origin 42623728faa491c0e9920d131172e8d2de71662b
