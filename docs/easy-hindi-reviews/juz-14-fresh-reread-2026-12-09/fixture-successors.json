@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "baseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "basis": "Exact reviewed successors of embedded Para 14 native assertions; historical external fixtures and all other accepted test bodies remain unchanged.",
+  "replacements": [
+    {
+      "kind": "helper",
+      "name": "verifyHindiTouches",
+      "before": "        boolean paraFifteen = verseSurah == 17 || verseSurah == 18 && verseNumber <= 74;",
+      "after": "        boolean paraFourteen = verseSurah == 15 || verseSurah == 16;\n        boolean paraFifteen = verseSurah == 17 || verseSurah == 18 && verseNumber <= 74;",
+      "reason": "Name the exact Para 14 range for full gesture verification; all earlier para membership expressions remain intact.",
+      "ref": null,
+      "word": null
+    },
+    {
+      "kind": "helper",
+      "name": "verifyHindiTouches",
+      "before": "        boolean completeFreshGestures = paraFifteen || paraSixteen || paraSeventeen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyThree || paraTwentyFour || paraTwentySix || paraTwentySeven || paraTwentyEight || paraTwentyNine;",
+      "after": "        boolean completeFreshGestures = paraFourteen || paraFifteen || paraSixteen || paraSeventeen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyThree || paraTwentyFour || paraTwentySix || paraTwentySeven || paraTwentyEight || paraTwentyNine;",
+      "reason": "Strengthen every Para 14 Hindi target to fresh callbacks and tap/hold checks without removing any prior range.",
+      "ref": null,
+      "word": null
+    },
+    {
+      "kind": "helper",
+      "name": "verifyExplicitReverseTouches",
+      "before": "        boolean paraFifteen = expectedSurah == 17 || expectedSurah == 18 && expectedAyah <= 74;",
+      "after": "        boolean paraFourteen = expectedSurah == 15 || expectedSurah == 16;\n        boolean paraFifteen = expectedSurah == 17 || expectedSurah == 18 && expectedAyah <= 74;",
+      "reason": "Identify Para 14 for independent reverse-tap checks seeded from a different word.",
+      "ref": null,
+      "word": null
+    },
+    {
+      "kind": "helper",
+      "name": "verifyExplicitReverseTouches",
+      "before": "                ContentStore.Word seed = (paraFifteen || paraSixteen || paraSeventeen || paraEighteen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1",
+      "after": "                ContentStore.Word seed = (paraFourteen || paraFifteen || paraSixteen || paraSeventeen || paraEighteen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1",
+      "reason": "Require an already selected different Arabic word when opening expanded Para 14 reverse tests.",
+      "ref": null,
+      "word": null
+    },
+    {
+      "kind": "helper",
+      "name": "verifyExplicitReverseTouches",
+      "before": "                if ((paraFifteen || paraSixteen || paraSeventeen || paraEighteen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1) {",
+      "after": "                if ((paraFourteen || paraFifteen || paraSixteen || paraSeventeen || paraEighteen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1) {",
+      "reason": "Assert that the expanded Para 14 reverse gesture starts with another selected word.",
+      "ref": null,
+      "word": null
+    },
+    {
+      "kind": "test",
+      "name": "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+      "before": "o(16, 84, 14, p(\"अपनी गलती सुधारने का मौक़ा मिलेगा\"))",
+      "after": "o(16, 84, 14, p(\"न उन्हें\", \"उन्हें\"), p(\"अपनी गलती सुधारने का मौक़ा मिलेगा\"))",
+      "reason": "The plural passive يُسْتَعْتَبُونَ carries the people who receive the opportunity; its full forward target includes the repeated Hindi उन्हें. The primary reverse owner remains the explicit pronoun where present.",
+      "ref": "16:84",
+      "word": 14
+    },
+    {
+      "kind": "test",
+      "name": "paraFourteenSeparatesParticlesAndPredicates",
+      "before": "o(15, 93, 3, p(\"करते\"))",
+      "after": "o(15, 93, 3, p(\"कामों\"), p(\"जो वे\", \"वे\"), p(\"करते\"))",
+      "reason": "The finite plural verb يَعْمَلُونَ supplies both the doing and its plural subject, and the Hindi nominalization कामों represents that doing; the complete selection therefore includes कामों, वे, and करते.",
+      "ref": "15:93",
+      "word": 3
+    },
+    {
+      "kind": "test",
+      "name": "paraFourteenSeparatesParticlesAndPredicates",
+      "before": "o(16, 59, 8, p(\"बात की\", \"की\"))",
+      "after": "o(16, 59, 8, p(\"जिस बात\"), p(\"बात की\", \"की\"))",
+      "reason": "The attached object in بُشِّرَ بِهِ resumes the preceding matter; فيه-style relational ownership is incomplete if only की is selected. Share जिस बात with this suffix while retaining the explicit relative as its primary owner.",
+      "ref": "16:59",
+      "word": 8
+    },
+    {
+      "kind": "test",
+      "name": "paraFourteenSeparatesParticlesAndPredicates",
+      "before": "o(16, 96, 15, p(\"काम करते\"))",
+      "after": "o(16, 96, 15, p(\"वे जो\", \"वे\"), p(\"काम करते\"))",
+      "reason": "The plural subject of يَعْمَلُونَ is expressed by वे in the Hindi periphrastic clause. Include that subject together with काम करते, preserving the independent auxiliary selection.",
+      "ref": "16:96",
+      "word": 15
+    },
+    {
+      "kind": "test",
+      "name": "paraFourteenSeparatesParticlesAndPredicates",
+      "before": "o(16, 97, 18, p(\"काम करते\"))",
+      "after": "o(16, 97, 18, p(\"वे जो\", \"वे\"), p(\"काम करते\"))",
+      "reason": "The plural subject of يَعْمَلُونَ is expressed by वे in the Hindi periphrastic clause. Include that subject together with काम करते, preserving the independent auxiliary selection.",
+      "ref": "16:97",
+      "word": 18
+    },
+    {
+      "kind": "helper",
+      "name": "verifyParaFourteenContinuationsAndCaseMarkers",
+      "before": "o(16, 44, 2, p(\"और किताबों\"))",
+      "after": "o(16, 44, 2, p(\"और किताबों\"), p(\"के साथ\"))",
+      "reason": "The preposition in بِالْبَيِّنَاتِ also governs coordinated وَالزُّبُرِ; both clear proofs and books are brought के साथ. Keep the preposition primary on word 1 and share its Hindi phrase with word 2.",
+      "ref": "16:44",
+      "word": 2
+    },
+    {
+      "kind": "helper",
+      "name": "verifyParaFourteenContinuationsAndCaseMarkers",
+      "before": "verifyContinuedHindiOpensArabic(16, 44, \"Q:16:43:W:2\", \"उन्हें भेजा था\", \"उन्हें\", \"भेजा\", \"था\");",
+      "after": "verifyContinuedHindiOpensArabic(16, 44, \"Q:16:43:W:6\", \"उन्हें भेजा था\", \"उन्हें\");\n        verifyContinuedHindiOpensArabic(16, 44, \"Q:16:43:W:2\", \"उन्हें भेजा था\", \"भेजा\", \"था\");",
+      "reason": "In the supplied continuation उन्हें भेजा था, उन्हें resumes the men (رِجَالًا, 16:43 word 6), while भेजा था continues the act أَرْسَلْنَا (16:43 word 2). The verb has no attached object pronoun, so it must not own उन्हें.",
+      "ref": "16:44",
+      "word": 2
+    },
+    {
+      "kind": "helper",
+      "name": "verifyTraversal",
+      "before": "        if (fourteenthJuzOnly) assertEquals(\"Para 14 local Hindi targets, including both openings\",\n                5679, hindiTouches);",
+      "after": "        // The reviewed nine row deltas add four local targets; the 12 continued\n        // lexical runs have their own exact-source tap/hold tests.\n        if (fourteenthJuzOnly) assertEquals(\"Para 14 local Hindi targets, including both openings\",\n                5683, hindiTouches);",
+      "reason": "Only the Para 14 local Hindi target inventory changes from 5,679 to 5,683. Nine independently explained row deltas sum to +4: 16:8 +1 local भी, 16:9 +1 सब/को split, 16:13 +1 local तुम्हारे, 16:17 +1 learning wording, 16:28 −1 surrender wording, 16:69 +2 healing wording, 16:87 −1 surrender wording, 16:92 −1 restriction wording, and 16:111 +1 work noun. The twelve continued lexical targets have separate exact-source gestures. Every earlier para count and all traversal behavior remain exact. See hindi-target-counts.json.",
+      "ref": null,
+      "word": null
+    }
+  ]
+}

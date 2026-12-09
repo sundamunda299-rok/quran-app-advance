@@ -1,0 +1,231 @@
+{
+  "review": "Independent engineering cross-review of Para14 integration and page-continuation routing",
+  "reviewDate": "2026-12-09",
+  "reviewer": "reference_review",
+  "baselineCommit": "3494c42760bf614c649965ddd54f609eb302202b",
+  "baselineTree": "70483e2ab008bffa55d3a263612f9bbc5e501463",
+  "status": "review_complete_one_test_fixture_finding_resolved_no_remaining_known_regression",
+  "publicationSeal": "Not created or modified by this reviewer. This is pre-seal review evidence.",
+  "scope": {
+    "authenticatedAcceptedFiles": 3339,
+    "reviewedProductionSuccessors": 12,
+    "retainedNativeTestMethods": 280,
+    "newNativeTestMethods": 8,
+    "currentNativeTestMethods": 288,
+    "embeddedNativeSuccessors": 13,
+    "semanticAssertionUpdates": 7,
+    "gestureControlStrengthenings": 5,
+    "traversalInventoryUpdates": 1
+  },
+  "reviewedChecks": [
+    {
+      "area": "Production routing",
+      "assessment": "The sole LinkedAyahTranslation change extends existing all-earlier-displayed-source resolution to Surahs 15 and16. MainActivity still supplies at most its current page of earlier readers. Exact full word IDs, one-word source lookup, null/self guards, missing-source fallback, scroll-before-select ordering and continuation invalidation/disconnection are unchanged."
+    },
+    {
+      "area": "Scope preservation",
+      "assessment": "Para15 still uses all earlier displayed readers. Other supported ranges retain their existing adjacent-only branch. Source IDs include surah, ayah and word, preventing a same-position or opening-bismillah substitution. No production routing outside the newly included Para14 range was altered."
+    },
+    {
+      "area": "Publication boundary",
+      "assessment": "The baseline commit, tree and 3,339-file inventory are fixed. Successor scope is exactly 12 files; other baseline bytes/modes and existing external fixtures are preserved. The existing generated-SQLite exception permits only its content-manifest checksum field and verifies that checksum against the actual database. Safe-path and symlink rejection, duplicate-key rejection, exact old/new successor hashes and the normalized self-control seal constrain the receipt. Final sealing and full receipt-dependent execution remain the integrating agent responsibility."
+    },
+    {
+      "area": "Native fixture succession",
+      "assessment": "All 13 replacements have exact predecessor strings and reasons. Five add Para14 to existing fresh-gesture and alternate-seed checks without removing prior ranges. Seven change only reviewed Para14 semantic assertions. One updates the Para14 local Hindi target count from 5,679 to 5,683 after an independent source/runtime recount. Retained test bodies and every overload of modified helpers, including verifyTraversal, are compared in full after applying these exact successors."
+    },
+    {
+      "area": "Workflow and forwarding",
+      "assessment": "The workflow is an exact transformation of the accepted workflow: both path filters, both baseline preparations, all 11 inherited integration routes and all 3 direct Para15 verifier/test routes remain accounted for. The new unique baseline flag does not intercept inherited --baseline-snapshot or --accepted-test. Unknown historical arguments pass unchanged to the authenticated Para15 integration. Conflicting current-only or direct-test bypass combinations are rejected."
+    },
+    {
+      "area": "Replay isolation",
+      "assessment": "A separate checkout with exact baseline HEAD/tree/files is required. Current and accepted trees are authenticated before replay and again in nested finally blocks even when replay fails. Replay uses check=True and removes Python/Git path-redirection variables from the child environment."
+    },
+    {
+      "area": "Native additions",
+      "assessment": "The eight additions cover 227 ayahs, 2,499 body words and 8 opening words at 360/510 widths, independent literal/reverse/card fixtures, seven continuation fragments, all displayed source/child cases, absent-source fallback, tap/hold in collapsed/expanded states, exact callbacks, details/paint/invalidation and actual ScrollView navigation plus later ordinary scroll clearing. This reviewer inspected the code; native execution belongs to the integrating agent."
+    }
+  ],
+  "findings": [
+    {
+      "id": "connected_negative_control_16_43_w6",
+      "severity": "test_failure",
+      "status": "resolved_verified",
+      "originalProblem": "The 16:43 sourceWord 6 case used neighborWord 2. That neighbor is the legitimate source for the same child 16:44 phrase भेजा था, so the native assertion that a neighboring word leaves every child unpainted would fail on correct production behavior.",
+      "resolution": "Root changed neighborWord to 1 and added a connected_checks guard rejecting any clear-selection neighbor that is itself a source of a displayed continuation.",
+      "independentEvidence": "The corrected seven connected cases pass. Mutating only this neighbor back to 2 is rejected with Clear-selection control cannot itself be another displayed continuation source.",
+      "productionImpact": "No production defect; the inconsistency was in the negative-control fixture."
+    }
+  ],
+  "executedValidation": {
+    "unsealedInvariantFunctions": {
+      "entries": 3339,
+      "verify_native": [
+        280,
+        288
+      ],
+      "verify_fixture_successors": 13,
+      "verify_metadata": "passed",
+      "verify_workflow": "passed"
+    },
+    "selectedIntegrationTests": {
+      "run": 20,
+      "failures": 0,
+      "errors": 0,
+      "names": [
+        "test_accepted_native_test_body_cannot_change",
+        "test_accepted_native_test_cannot_be_removed",
+        "test_accepted_review_history_cannot_be_removed",
+        "test_builder_logic_cannot_change_with_metadata",
+        "test_current_only_cannot_skip_requested_historical_replay",
+        "test_direct_para15_tests_use_exact_baseline_snapshot",
+        "test_direct_parent_test_cannot_replace_historical_flags",
+        "test_duplicate_receipt_key_is_rejected",
+        "test_earlier_parent_flags_stay_with_accepted_parent",
+        "test_failed_replay_reauthenticates_both_trees",
+        "test_fresh_gestures_strengthening_cannot_be_undone",
+        "test_historical_flags_are_forwarded_without_reinterpretation",
+        "test_historical_workflow_arguments_cannot_be_dropped",
+        "test_incoming_para15_native_body_cannot_change",
+        "test_inherited_accepted_test_flag_stays_with_para15",
+        "test_inherited_baseline_flag_stays_with_para15",
+        "test_native_successor_cannot_target_other_para",
+        "test_old_para15_direct_verifier_cannot_be_dropped",
+        "test_retained_native_helper_cannot_drop_adjacent_assertion",
+        "test_reviewed_native_successor_cannot_be_omitted"
+      ]
+    },
+    "connectedCases": {
+      "sourcesCompared": 7,
+      "sourcesPassed": 7,
+      "childConnectionsPassed": 7,
+      "fragmentsCovered": 7,
+      "failures": []
+    },
+    "resolvedFindingMutation": {
+      "oldNeighborRestored": 2,
+      "rejected": true,
+      "message": "Clear-selection control cannot itself be another displayed continuation source"
+    },
+    "countSuccessorFollowup": {
+      "nativePreservation": "passed after the thirteenth successor was added",
+      "nativeMethods": [
+        280,
+        288
+      ],
+      "fixtureSuccessors": 13,
+      "targetedMutationTest": "test_retained_traversal_cannot_change_another_para_count",
+      "run": 1,
+      "failures": 0,
+      "errors": 0,
+      "mutation": "Changing the adjacent retained Para13 count from5,855 to5,854 is rejected by full verifyTraversal helper preservation.",
+      "previousTests": "The earlier20 successful mutation/forwarding checks were not repeated because their behavior was unchanged."
+    }
+  },
+  "validationLimits": [
+    "Receipt-dependent integration tests and actual authenticated historical replay were not run by this reviewer before sealing.",
+    "Native Android/Robolectric tests were inspected but not executed by this reviewer; the integrating agent is running them.",
+    "No code, workflow, fixtures or publication receipt was edited by this reviewer during this task."
+  ],
+  "reviewedFileSha256": {
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py": "a4265ff8bf03017f5c3bb23c216fd3f8899bc0743989a4759e635990eba9a401",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py": "4eb2e9bda931e121684c6926e15a6677aa0be5d9a09246d3d4d3fe509019d8e4",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/fixture-successors.json": "c1d4bf695a60333d9fd1eccfcf9e22136e4fc5150062ad5cc701cec0c99abe2a",
+    ".github/workflows/verify-offline-content.yml": "d93c93f9fbd184e339c4ef79c2a4e4cd09b838f4f6fdf313490d6728d404c15c",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "51cb766e0f0912bc05be0c4fef5c5527963e6657d1f02484a3da90008d87b5ba",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "5b6e87b296133ff2ecafe6452a149ad4b04c45a029e010e2f9754e6ce753debf",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/connected-continuation-cases.json": "af011880d91b71878e7208404f5619eb68097fc089f07f382e82284b5719f46f",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verify.py": "5d93bf510e5b8eacb5ce69e0a2d0f8139eb48b85706517b270a46b1623965e3e",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/hindi-target-counts.json": "a3ca2ed069b05932b560cf293d917bbf52c52939b8645adcfe823923f4e21403"
+  },
+  "independentHindiTargetRecount": {
+    "method": "Count maximal runs of Unicode categories L/M/N separately inside each locally owned span. Count shared spans once. Compute independently for every authored source row and compact runtime row from baseline3494 and the reviewed tree; the two layers agree on every row. Opening counts use the unchanged fatiha-hindi.json verse1 twice.",
+    "baseline": {
+      "localBodyTargets": 5655,
+      "openingTargets": 24,
+      "localTotal": 5679,
+      "continuedLexicalTargets": 14,
+      "meaningfulNeutralTargets": 0
+    },
+    "reviewed": {
+      "localBodyTargets": 5659,
+      "openingTargets": 24,
+      "localTotal": 5683,
+      "continuedLexicalTargets": 12,
+      "meaningfulNeutralTargets": 0
+    },
+    "netLocalDelta": 4,
+    "changedRows": [
+      {
+        "ref": "16:8",
+        "before": 29,
+        "after": 30,
+        "delta": 1,
+        "reason": "भी is a local conjunction realization, not a continued verb."
+      },
+      {
+        "ref": "16:9",
+        "before": 23,
+        "after": 24,
+        "delta": 1,
+        "reason": "Split सब/को so the collective owns सब and the object suffix owns को."
+      },
+      {
+        "ref": "16:13",
+        "before": 28,
+        "after": 29,
+        "delta": 1,
+        "reason": "तुम्हारे is local لكم; only काम में लगा दिया continues the earlier verb."
+      },
+      {
+        "ref": "16:17",
+        "before": 20,
+        "after": 21,
+        "delta": 1,
+        "reason": "सोचते becomes सीख लेते to express remembering/taking heed."
+      },
+      {
+        "ref": "16:28",
+        "before": 40,
+        "after": 39,
+        "delta": -1,
+        "reason": "दबकर समर्पण करेंगे becomes झुक जाएँगे."
+      },
+      {
+        "ref": "16:69",
+        "before": 47,
+        "after": 49,
+        "delta": 2,
+        "reason": "शिफ़ा becomes बीमारी से राहत."
+      },
+      {
+        "ref": "16:87",
+        "before": 21,
+        "after": 20,
+        "delta": -1,
+        "reason": "समर्पण कर देंगे becomes झुक जाएँगे."
+      },
+      {
+        "ref": "16:92",
+        "before": 69,
+        "after": 68,
+        "delta": -1,
+        "reason": "इसी के ज़रिए and तो become इसके ज़रिए and बस, preserving the restrictive source."
+      },
+      {
+        "ref": "16:111",
+        "before": 29,
+        "after": 30,
+        "delta": 1,
+        "reason": "The explicit कामों separates action meaning from the nominal relative/possessive relation."
+      }
+    ],
+    "allOtherBodyRows": {
+      "count": 218,
+      "localCountUnchanged": true
+    },
+    "receiptMatchesIndependentRecount": true,
+    "assessment": "The count update reflects nine previously reviewed wording/ownership changes. It removes no traversal or gesture checks. Two formerly continued lexical targets become correctly owned locally; all12 current continued targets keep separate exact-source gesture coverage."
+  }
+}

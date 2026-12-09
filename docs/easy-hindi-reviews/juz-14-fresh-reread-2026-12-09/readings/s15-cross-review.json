@@ -1,0 +1,443 @@
+{
+  "reviewer": "nahl_last (independent of S15 primary author)",
+  "date": "2026-12-09",
+  "baselineCommit": "3494c42760bf614c649965ddd54f609eb302202b",
+  "sourcePath": "source-vault/easy-hindi/surah-015.json",
+  "reviewedSourceSha256": "f940708267b4daff56e14c8ba2b00f90c646f483f2f5a061ed2fd77b548caf99",
+  "coverage": {
+    "allFinalArabicAndFullHindiParagraphsRead": [
+      "15:1",
+      "15:2",
+      "15:3",
+      "15:4",
+      "15:5",
+      "15:6",
+      "15:7",
+      "15:8",
+      "15:9",
+      "15:10",
+      "15:11",
+      "15:12",
+      "15:13",
+      "15:14",
+      "15:15",
+      "15:16",
+      "15:17",
+      "15:18",
+      "15:19",
+      "15:20",
+      "15:21",
+      "15:22",
+      "15:23",
+      "15:24",
+      "15:25",
+      "15:26",
+      "15:27",
+      "15:28",
+      "15:29",
+      "15:30",
+      "15:31",
+      "15:32",
+      "15:33",
+      "15:34",
+      "15:35",
+      "15:36",
+      "15:37",
+      "15:38",
+      "15:39",
+      "15:40",
+      "15:41",
+      "15:42",
+      "15:43",
+      "15:44",
+      "15:45",
+      "15:46",
+      "15:47",
+      "15:48",
+      "15:49",
+      "15:50",
+      "15:51",
+      "15:52",
+      "15:53",
+      "15:54",
+      "15:55",
+      "15:56",
+      "15:57",
+      "15:58",
+      "15:59",
+      "15:60",
+      "15:61",
+      "15:62",
+      "15:63",
+      "15:64",
+      "15:65",
+      "15:66",
+      "15:67",
+      "15:68",
+      "15:69",
+      "15:70",
+      "15:71",
+      "15:72",
+      "15:73",
+      "15:74",
+      "15:75",
+      "15:76",
+      "15:77",
+      "15:78",
+      "15:79",
+      "15:80",
+      "15:81",
+      "15:82",
+      "15:83",
+      "15:84",
+      "15:85",
+      "15:86",
+      "15:87",
+      "15:88",
+      "15:89",
+      "15:90",
+      "15:91",
+      "15:92",
+      "15:93",
+      "15:94",
+      "15:95",
+      "15:96",
+      "15:97",
+      "15:98",
+      "15:99"
+    ],
+    "changedAyahCount": 56,
+    "changedFieldsReviewed": [
+      "fullAyahEasy",
+      "teacherSummary",
+      "all changed custom baseMeaning/contextMeaning/teacherNote",
+      "all changed compact link glosses and notes",
+      "all changed primary/shared Hindi span owners",
+      "clause boundaries in context"
+    ],
+    "unchangedExpandedCards": "Not claimed as a second exhaustive card reread; the primary S15 ledger covers them.",
+    "deviceExecution": "Not performed by this reviewer; the integrating agent owns executable runtime checks."
+  },
+  "findings": [
+    {
+      "type": "generated_clause_boundary",
+      "refs": [
+        "15:32",
+        "15:36",
+        "15:39"
+      ],
+      "observedBeforeFix": "refine split words1–2 (speaker and vocative) from the following question, request or speech.",
+      "recommendation": "Set keepTogether=True on these first source clauses.",
+      "status": "Resolved by integrating agent; actual refine result independently checked.",
+      "verifiedRefinedRanges": {
+        "15:32": [
+          [
+            1,
+            8
+          ]
+        ],
+        "15:36": [
+          [
+            1,
+            6
+          ]
+        ],
+        "15:39": [
+          [
+            1,
+            10
+          ]
+        ]
+      }
+    }
+  ],
+  "semanticResult": "No further semantic, changed-card or changed-span correction requested after reviewing all55 primary-author changed rows plus the extra15:32 clause fix against baseline and canonical Arabic context.",
+  "changedAyahAssessments": [
+    {
+      "ref": "15:4",
+      "reviewedRowSha256": "fc7881f53a1d11da054edeafe5289a0d31008e20eb7c9947ab02f8cd64b77c6e",
+      "assessment": "जिस भी correctly expresses the negative-plus-exception universal construction. Shared ownership by wa-ma, min and illa is justified. Kitab remains a written decree/time in this context."
+    },
+    {
+      "ref": "15:6",
+      "reviewedRowSha256": "bb48162eee1d9147b328763aaaa51f147ab961e5fbd639b1c72b1d5c5c2f25cf",
+      "assessment": "عليه resumes الذي, justifying shared जिस. Innaka carries the addressee and emphasis, supporting the साझा ज़रूर with the predicate."
+    },
+    {
+      "ref": "15:8",
+      "reviewedRowSha256": "d92e8f097aa23b8bc84209ef6555dd861209580c42e21565a508b58478e844df",
+      "assessment": "The counterfactual auxiliary base वे होते and passive reprieve card preserve grammar. Contextual उन्हें remains grammatical in Hindi passive wording."
+    },
+    {
+      "ref": "15:9",
+      "reviewedRowSha256": "14882e69aada4daed93a90eadfa8aae4954a29299dd9a4702e9cdc0f744918e8",
+      "assessment": "نزلنا contains first-person plural; shared हमने with the emphatic pronoun chain correctly restores that subject."
+    },
+    {
+      "ref": "15:16",
+      "reviewedRowSha256": "0674fa6b5df51eaf79b90a7c76e2c1b0f0ac2efa4d96a70363eaaafc3f10976e",
+      "assessment": "زينّاها includes we and its feminine object. Shared हमने links the coordinated acts without losing the decorated sky."
+    },
+    {
+      "ref": "15:18",
+      "reviewedRowSha256": "6163efb4f237c754c7ba6e5bb107ae15e70aa7e551bf3905073a82e6a0943bb2",
+      "assessment": "استرق and السمع together express stealing a hearing; both must select सुन ले. एक belongs to the indefinite flame noun rather than adjective. The prose remains easy and precise."
+    },
+    {
+      "ref": "15:19",
+      "reviewedRowSha256": "983108776a292c12eb2a3c2c88a6e8d13f3112acb89645879d3828b567c0ef06",
+      "assessment": "مددناها resumes earth and includes we; the other two verbs also include we. Shared ज़मीन and हमने follow their actual suffixes. Final root correction restricts the partitive min share to तरह की, leaving हर solely with kull. This avoids attributing universality to min alone."
+    },
+    {
+      "ref": "15:20",
+      "reviewedRowSha256": "1abe695dc5ffd5c092c269588753a0b0ff5465b7d70d05f7a3f90bd9a7f746c9",
+      "assessment": "The resumed plural in the provision expression refers to من; sharing जिन्हें preserves that relative relationship."
+    },
+    {
+      "ref": "15:21",
+      "reviewedRowSha256": "6bd2d058efad799697eae5c88dce4c5c2d9c7b2836df1825ec03ee4c209e3c81",
+      "assessment": "The Hindi genitive के belongs to the possessive suffix of خزائنه, not bare شيء. The changed primary owner is correct. Final root correction also removes stale के from the thing card, restores its in the treasury base/context, and shares चीज़ with the suffix-bearing treasury word. The forward card and reverse owners now agree."
+    },
+    {
+      "ref": "15:22",
+      "reviewedRowSha256": "039218ebff453c31aabbe98c969e3cef24b017e4baff3788eab82b85fa1e5512",
+      "assessment": "Both rain and drink verbs contain we. The drinking verb retains water as object and you as recipient; neither attached pronoun is lost."
+    },
+    {
+      "ref": "15:23",
+      "reviewedRowSha256": "5c84b393f5640b6986f39b5e4d04724a56c1f5739b059963162d276f91d8c5bc",
+      "assessment": "The explicit हम and first-person life/death verbs share a Hindi subject while keeping their distinct predicates."
+    },
+    {
+      "ref": "15:24",
+      "reviewedRowSha256": "804517171105fff3e75991afbfcd5bd82efd4278d92b8cefed8aebed183ec860",
+      "assessment": "Both forms of علمنا include we, so shared हम correctly serves both knowledge clauses."
+    },
+    {
+      "ref": "15:27",
+      "reviewedRowSha256": "c5107474a60633e62555fe17763c97e4f4867c2a9fb8b5bee7e2f86e7b4026fc",
+      "assessment": "The fronted jinn noun is resumed by the suffix of خلقناه. Shared जिन्न को gives the verb its real object."
+    },
+    {
+      "ref": "15:28",
+      "reviewedRowSha256": "1b2754575816bf553cf6d295a6207c0c07dff0beed3a652aceafbdcb493bc323",
+      "assessment": "Contextual याद करो is an explained supplied introduction to إذ; base और जब preserves the literal conjunction/time expression."
+    },
+    {
+      "ref": "15:29",
+      "reviewedRowSha256": "50c947c1766b006648cb55a5dfd0271c1c3c22759ba8daea4236c0e22c660c10",
+      "assessment": "نفخت and the preceding fashioned verb have the same first-person singular subject; shared मैं follows that agreement."
+    },
+    {
+      "ref": "15:31",
+      "reviewedRowSha256": "5192f54a632f9d44b7925c21e0b5fd1f40389dfee9ef1b0874a1eb3acd48863a",
+      "assessment": "The exception owns both सिवा and के, leaving the proper name separate. The infinitive complement after refusal naturally uses से."
+    },
+    {
+      "ref": "15:32",
+      "reviewedRowSha256": "ec0c310cce073efccde2c703f21cb51a4835e49c3986b2de60f7027212165dd6",
+      "assessment": "The first source clause now has keepTogether=True. refine retains speaker, vocative and question together as words1–8."
+    },
+    {
+      "ref": "15:33",
+      "reviewedRowSha256": "4172328c76117d3d1d1c025444d43514e70748f1555b1185e8d52ef1a585fc4f",
+      "assessment": "Explicit أنا and أكن share first-person मैं; the third-person description of the created human remains separate."
+    },
+    {
+      "ref": "15:36",
+      "reviewedRowSha256": "1a7240691f6ee38ae2465c83a9fdf0312a099e0c74dfa2bfd55f1e9756f70f57",
+      "assessment": "The named day owns temporal जब; يُبعثون is the passive raising action. keepTogether now preserves the full vocative/request as words1–6."
+    },
+    {
+      "ref": "15:39",
+      "reviewedRowSha256": "5f965f4841987c1ad358b51b4c8086f28e1b666393a6d3d4c46dbd368758ca01",
+      "assessment": "The second emphatic verb includes I and them. Shared मैं and separate सब correctly preserve both. keepTogether now retains words1–10 as one speech clause."
+    },
+    {
+      "ref": "15:42",
+      "reviewedRowSha256": "e7089034344dc9fc41d7b92d65cef271275f1ae0b91cf60087fbc41134f9e942",
+      "assessment": "The suffix in عليهم resumes the servants; share बंदों but exclude its possessor मेरे. The revised span does exactly this."
+    },
+    {
+      "ref": "15:43",
+      "reviewedRowSha256": "44e4db8b304ae453292eeca334129d2a7400737cb26f67952312aac95a7a4121",
+      "assessment": "The emphatic prefix of لموعدهم shares यक़ीनन, while its final pronoun remains the people whose place is appointed. Final root correction restores the conjunction waw in the opening card base और बेशक. The note accurately separates conjunction and assertion/emphasis."
+    },
+    {
+      "ref": "15:44",
+      "reviewedRowSha256": "a14a6e9ef288f8fa3c6a0f93519ee3ba7837f1d42228a0a99deb90f68b90a107",
+      "assessment": "The base is an apportioned portion; contextual group fits the occupants distributed among gates. The card makes that distinction clear."
+    },
+    {
+      "ref": "15:45",
+      "reviewedRowSha256": "57ec0747d1ba01d1f6159b24ecf13babe179c99f925ce2b9f8fe325939f651c2",
+      "assessment": "The conjunction attached to springs is restored in the card. Water springs remain distinct from eyeglasses in the note."
+    },
+    {
+      "ref": "15:47",
+      "reviewedRowSha256": "33ef1f1f00bc7bc8894007e892a47e0da2c24a35f5eec24499b64937764331d6",
+      "assessment": "Literal chest and contextual heart are distinguished; the emotional idiom is preserved without replacing the base noun."
+    },
+    {
+      "ref": "15:49",
+      "reviewedRowSha256": "4ff32cc11ebff429119e807166994faa455dc50546c8e7b685fcdecce4244514",
+      "assessment": "Explicit أنا repeats the first-person suffix of أني; shared मैं correctly reflects both forms."
+    },
+    {
+      "ref": "15:52",
+      "reviewedRowSha256": "fb98fc02393d39c4d974b01937fb9009bd740acde9d6a6d0f0ca35de21987b87",
+      "assessment": "The visitors are plural subjects of entry and speech. Shared वे for فقالوا is correct; Ibrahim remains speaker of the following answer."
+    },
+    {
+      "ref": "15:53",
+      "reviewedRowSha256": "8992a467c18cc1da8192be2742a2581489c4c1f44e647a5b0e230660fab72ceb",
+      "assessment": "The good-news verb contains we and you. Shared हम restores its subject without dropping the addressee."
+    },
+    {
+      "ref": "15:54",
+      "reviewedRowSha256": "b73fa8a4a4058f8f622fb2dd230f771d23e40c2dbd1a8601eccb122f42360870",
+      "assessment": "The later verb contains तुम, without an explicit मुझे suffix. Sharing only तुम avoids importing an unexpressed object into the literal selection."
+    },
+    {
+      "ref": "15:56",
+      "reviewedRowSha256": "32c1d54e77c808436cb4ea7fa3182e8918a26892e262619f0969352a1881f1c8",
+      "assessment": "के सिवा belongs to إلا together; the misguided people remain the exception noun."
+    },
+    {
+      "ref": "15:58",
+      "reviewedRowSha256": "4122ae62b2da1fc82ddfaa86a715213bc4d6016aa74e72f0f464b0770d867866",
+      "assessment": "The sent predicate agrees with explicit हम. Shared subject preserves passive sending rather than an active agent sending others."
+    },
+    {
+      "ref": "15:59",
+      "reviewedRowSha256": "fe258966eef1a614d5450910ff0229a961c2c8efd1b3b80d716dc860fc259ef4",
+      "assessment": "The exception frame remains separate from household. Rescue shares हम and emphasis, while retaining them as the object."
+    },
+    {
+      "ref": "15:60",
+      "reviewedRowSha256": "a9a1d9fc807d97b650cf7ba86bd8ba07ef67fe9bc511b0fccb6cf3989a0827c3",
+      "assessment": "The exception owns सिवा … के; wife retains its possessor. The emphatic assertion shares ज़रूर correctly."
+    },
+    {
+      "ref": "15:61",
+      "reviewedRowSha256": "fa5977dfda121070fdbbe5a69e1d70a22b43b4e4a52269f1e99f0089051b3d5f",
+      "assessment": "The household base remains explicit. Contextual उनके पास is explained by the messengers arriving at Lot’s household."
+    },
+    {
+      "ref": "15:63",
+      "reviewedRowSha256": "36c5fa83880f1c3ec47e6adaeff17df49c9e51fa87f9cb2ead3463894999bde7",
+      "assessment": "بما names the brought matter and فيه resumes it, justifying shared जिस. كانوا and يمترون are third-person plural and share वे."
+    },
+    {
+      "ref": "15:64",
+      "reviewedRowSha256": "bca71d6fc91613979613f759746eadce521af6063844553490c2265b441e7dd4",
+      "assessment": "The emphatic prefix of the truthful predicate participates in ज़रूर without changing its subject."
+    },
+    {
+      "ref": "15:65",
+      "reviewedRowSha256": "15f662295b02f77e1714ca457b2a0029eb1b472ea4814e0aa6e092b23fc1d0c0",
+      "assessment": "The night-travel verb shares रात; the follow verb shares पीछे. The plural possessive stays on the backs noun."
+    },
+    {
+      "ref": "15:66",
+      "reviewedRowSha256": "d60434c95313d126781585b4c4d7a62e20b825668c8e08c1a1f1ffcd1a4e39af",
+      "assessment": "قضينا plus direction conveys a settled decision to Lot. Respectful Hindi उन्हें is correctly explained as one person."
+    },
+    {
+      "ref": "15:72",
+      "reviewedRowSha256": "364df59f178e9321c782101baf09329c32a8d4d155e0310ef5bebe5e72c8d3e5",
+      "assessment": "The emphatic prepositional prefix shares यक़ीनन and the plural verb shares वे. Intoxication and wandering remain distinct."
+    },
+    {
+      "ref": "15:74",
+      "reviewedRowSha256": "f1206f49879ecfc2a25257908c7ff7f322b856ad46305c7736eaea2851452b4e",
+      "assessment": "The lower-part suffix shares only उस बस्ती के, excluding ऊपरी हिस्से को. The rain verb restores its first-person plural."
+    },
+    {
+      "ref": "15:75",
+      "reviewedRowSha256": "ed5866571259a2f97c2e165ecce2bfb1937a908c823b99f36a32671eb6efec13",
+      "assessment": "The emphatic sign predicate shares यक़ीनन while signs and the audience remain separately owned."
+    },
+    {
+      "ref": "15:76",
+      "reviewedRowSha256": "97b09d3650ed030041cbba822f084c0221f7467580bbb2f941006eaeb9781d23",
+      "assessment": "The feminine referent is the ruined settlement and its expansion is explained. The road card retains emphasis and location."
+    },
+    {
+      "ref": "15:77",
+      "reviewedRowSha256": "d222b6dc45e434139347bc48a9de566f94062adf3cc2203fbcf4b3e3d43448cd",
+      "assessment": "The emphatic sign predicate shares यक़ीनन; singular sign and believers retain their own selections."
+    },
+    {
+      "ref": "15:78",
+      "reviewedRowSha256": "e4f5c956aa8b4a099e7e0d1e1f19db6818922a62ef9bf521388b394c3bd2c985",
+      "assessment": "The reduced emphatic construction and predicate marker jointly support यक़ीनन; people, area and wrongdoing remain separate."
+    },
+    {
+      "ref": "15:79",
+      "reviewedRowSha256": "0a0dfbbe70a7db55264bfad4c882a4e05e637e8f49becd6beba69590edd67860",
+      "assessment": "Imam means road here and the note states that context. The emphatic prefix shares यक़ीनन without changing the two-settlement referent."
+    },
+    {
+      "ref": "15:82",
+      "reviewedRowSha256": "3863a58e7c0a086d2c87a8ecba4b1ce3a6a089f18f8f26fc2379222b190b9f2b",
+      "assessment": "Both auxiliary and carving verb identify the plural subject. Shared वे is correct and does not absorb the homes object."
+    },
+    {
+      "ref": "15:84",
+      "reviewedRowSha256": "d7af7f85bc4452be65807b68db792ddd133f374ea397e787aa1e1cded8497893",
+      "assessment": "The earning verb restores its subject. عنهم participates in the Hindi idiom of being no use to them; negative scope remains correct."
+    },
+    {
+      "ref": "15:85",
+      "reviewedRowSha256": "9e09a4a34740652d52a4e22df3a609f21e072491b53d2ae35b09f164eeaa75ea",
+      "assessment": "Final को governs the three coordinated objects. The forgiveness verb and verbal noun share माफ़ while manner belongs to the adjective."
+    },
+    {
+      "ref": "15:87",
+      "reviewedRowSha256": "a77701993498dff676ec0f48d9188976bbf18f5fdd6136bca1a712e0ff77d002",
+      "assessment": "सात remains the numeral. Supplied आयतें is explained and shared with the repeated-passages expression."
+    },
+    {
+      "ref": "15:88",
+      "reviewedRowSha256": "064295b1e88bd8ef69cb16d2cb04fc6ef4efa86c0904519dd5ca2b0204c339e8",
+      "assessment": "The directing-gaze idiom justifies sharing ललचाई नज़र with the verb. به resumes the furnished enjoyment, not a new object."
+    },
+    {
+      "ref": "15:89",
+      "reviewedRowSha256": "18e497e9fc45ce5cef151dd814afb0054800dd8f8746069030e5192ff7aa454c",
+      "assessment": "Explicit أنا repeats the speaker in إني; shared मैं and separate emphatic ही preserve that structure."
+    },
+    {
+      "ref": "15:91",
+      "reviewedRowSha256": "9a6a4deca39ff1eabbcd6b085704f1310e809d32f8361c929551b6ede8062b90",
+      "assessment": "The plural verb subject is the relative group; shared जिन्होंने preserves reference to the previous dividers."
+    },
+    {
+      "ref": "15:93",
+      "reviewedRowSha256": "9fb9b707a560687e45fde919ef8389bea1d8d626e0ac68f61ea6515cc17ff7a9",
+      "assessment": "The work noun comes from lexical يعملون. The relative/prepositional operator owns उन … के बारे में जो; plural वे is shared with كانوا."
+    },
+    {
+      "ref": "15:95",
+      "reviewedRowSha256": "f56b963cac931d170a1fb5eeaff039f6374887e2624729d982a8e24eca4bf7dd",
+      "assessment": "The sufficing verb includes we and you. Its protection context is explained, and shared हम restores the forward subject."
+    },
+    {
+      "ref": "15:96",
+      "reviewedRowSha256": "ff3807ad0ebb6fbacff7907abfea01d7405223e0e2f45add0b5ccd524b16b021",
+      "assessment": "The plural verb refers to the relative group; shared जो preserves that subject. The later knowing clause stays separate."
+    },
+    {
+      "ref": "15:97",
+      "reviewedRowSha256": "c21268bf3d5b9f1b6e7e5edc6b03f94df829d7c20ab33dcbec873770ae2cc29e",
+      "assessment": "The speech verb supplies बातें and कहते; بما supplies relative/causal जो … उनसे. Shared तुम्हारे remains tied to both attached addressee forms."
+    }
+  ],
+  "previousReviewedSourceSha256": "f940708267b4daff56e14c8ba2b00f90c646f483f2f5a061ed2fd77b548caf99",
+  "integratingAgentCorrectionsRechecked": [
+    "15:19 min restriction",
+    "15:21 base/context and resumed possessive",
+    "15:43 conjunction in base card"
+  ]
+}

@@ -1,0 +1,796 @@
+{
+  "review": "Independent cross-review of Surah 16 changes and final full-ayah Hindi",
+  "reviewDate": "2026-12-09",
+  "reviewer": "reference_review (primary Surah 15 reader; independent of Surah 16 authors)",
+  "baselineCommit": "3494c42760bf614c649965ddd54f609eb302202b",
+  "sourceSha256": "8d986625f1dc85da83fa8b89812a4f53b21660be3bd6da0888dcc698403a82e7",
+  "generatedExportSha256": "685ae0da807ec5a149d99a1e0d72a1dd6b690c3a75ede0b3f295dfa1950789a5",
+  "coverage": {
+    "fullParagraphsRead": 128,
+    "paragraphRefs": [
+      "16:1",
+      "16:2",
+      "16:3",
+      "16:4",
+      "16:5",
+      "16:6",
+      "16:7",
+      "16:8",
+      "16:9",
+      "16:10",
+      "16:11",
+      "16:12",
+      "16:13",
+      "16:14",
+      "16:15",
+      "16:16",
+      "16:17",
+      "16:18",
+      "16:19",
+      "16:20",
+      "16:21",
+      "16:22",
+      "16:23",
+      "16:24",
+      "16:25",
+      "16:26",
+      "16:27",
+      "16:28",
+      "16:29",
+      "16:30",
+      "16:31",
+      "16:32",
+      "16:33",
+      "16:34",
+      "16:35",
+      "16:36",
+      "16:37",
+      "16:38",
+      "16:39",
+      "16:40",
+      "16:41",
+      "16:42",
+      "16:43",
+      "16:44",
+      "16:45",
+      "16:46",
+      "16:47",
+      "16:48",
+      "16:49",
+      "16:50",
+      "16:51",
+      "16:52",
+      "16:53",
+      "16:54",
+      "16:55",
+      "16:56",
+      "16:57",
+      "16:58",
+      "16:59",
+      "16:60",
+      "16:61",
+      "16:62",
+      "16:63",
+      "16:64",
+      "16:65",
+      "16:66",
+      "16:67",
+      "16:68",
+      "16:69",
+      "16:70",
+      "16:71",
+      "16:72",
+      "16:73",
+      "16:74",
+      "16:75",
+      "16:76",
+      "16:77",
+      "16:78",
+      "16:79",
+      "16:80",
+      "16:81",
+      "16:82",
+      "16:83",
+      "16:84",
+      "16:85",
+      "16:86",
+      "16:87",
+      "16:88",
+      "16:89",
+      "16:90",
+      "16:91",
+      "16:92",
+      "16:93",
+      "16:94",
+      "16:95",
+      "16:96",
+      "16:97",
+      "16:98",
+      "16:99",
+      "16:100",
+      "16:101",
+      "16:102",
+      "16:103",
+      "16:104",
+      "16:105",
+      "16:106",
+      "16:107",
+      "16:108",
+      "16:109",
+      "16:110",
+      "16:111",
+      "16:112",
+      "16:113",
+      "16:114",
+      "16:115",
+      "16:116",
+      "16:117",
+      "16:118",
+      "16:119",
+      "16:120",
+      "16:121",
+      "16:122",
+      "16:123",
+      "16:124",
+      "16:125",
+      "16:126",
+      "16:127",
+      "16:128"
+    ],
+    "changedRowsComparedToBaseline": 95,
+    "detailedChangedRowChecks": [
+      "canonical Arabic words",
+      "fullAyahEasy changes and semantic context",
+      "authored baseMeaning/contextMeaning/teacherNote changes",
+      "clause/link changes",
+      "Hindi primary and shared-owner changes",
+      "cross-verse continuation target semantics"
+    ],
+    "scopeQualification": "All128 final full-ayah Hindi paragraphs were read. Detailed independent card/owner delta review covers the95 changed rows; the primary Surah16 reviewers separately performed the exhaustive whole-surah word-card audit.",
+    "runtimeTesting": "No runtime or device testing performed by this reviewer; integrating agent owns those checks."
+  },
+  "result": "No meaning reversal found in the reviewed final text and changes. All concrete cross-review corrections listed below are present in the reviewed source snapshot.",
+  "comparisonSources": [
+    "source-vault/translations/urdu_jalandhari.json",
+    "source-vault/translations/hindi_omari.json",
+    "source-vault/translations/english_saheeh.json",
+    "source-vault/translations/english_rwwad.json",
+    "Canonical Tanzil words via tools/validate_easy_hindi.py canonical_words()",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=16&verse=67",
+    "https://corpus.quran.com/wordbyword.jsp?chapter=16&verse=92"
+  ],
+  "findings": [
+    {
+      "ref": "16:11",
+      "status": "applied_verified",
+      "issue": "Partitive min originally highlighted only and.",
+      "resolution": "Share तरह के with word8, while हर remains solely word9. This preserves the difference between type/source and universal scope."
+    },
+    {
+      "ref": "16:14",
+      "status": "applied_verified",
+      "issue": "Second purpose marker had no highlight on its shared purpose phrase.",
+      "resolution": "यह इसलिए भी है कि is primary17/shared20; the nearby तुम remains word17."
+    },
+    {
+      "ref": "16:28",
+      "status": "applied_verified",
+      "issue": "The submission verb could select auxiliary-only Hindi around the lexical झुक.",
+      "resolution": "झुक is primary7/shared6."
+    },
+    {
+      "ref": "16:35",
+      "status": "applied_verified_in_source_and_export",
+      "issue": "The first-person plural prohibition verb lacked the once-expressed Hindi subject because of a source-clause boundary.",
+      "resolution": "Compatible quoted clauses merged and हम primary13 now shared8 and17."
+    },
+    {
+      "ref": "16:44",
+      "status": "applied_verified_in_source_and_export",
+      "issue": "Inherited उन्हें भेजा था initially pointed entirely to arsalna despite its lack of a them suffix.",
+      "resolution": "उन्हें continues Q:16:43:W:6 (the named men); भेजा था continues Q:16:43:W:2 (sending)."
+    },
+    {
+      "ref": "16:87",
+      "status": "applied_verified",
+      "issue": "The second surrender verb likewise lacked the Hindi lexical core.",
+      "resolution": "झुक is primary5/shared1."
+    },
+    {
+      "ref": "16:111",
+      "status": "applied_verified_in_source_and_export",
+      "issue": "Added कामों was assigned only to the nominal-relative ma, leaving the action without its explicit lexical deeds.",
+      "resolution": "कामों is primary12/shared11; का remains11. The action card context is उसके किए कामों."
+    }
+  ],
+  "surah15IntegrationFollowups": [
+    {
+      "refs": [
+        "15:32",
+        "15:36",
+        "15:39"
+      ],
+      "decision": "Agree with keepTogether on addressed question/request/quoted utterance to prevent a vocative-only generated clause."
+    },
+    {
+      "ref": "15:19",
+      "decision": "Agree to narrow min sharing to तरह की, excluding the quantifier हर."
+    },
+    {
+      "ref": "15:21",
+      "decision": "Verified noun card चीज़ and possessive card उसके ख़ज़ाने. चीज़ shared with word6 represents its suffix referent without adding हर. Independent cases updated to चीज़ के ख़ज़ाने."
+    }
+  ],
+  "changedAyahs": [
+    {
+      "ref": "16:1",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The completed-action form conveys the certainty of the coming decree; the note avoids claiming the punishment already occurred. The relative/preposition in amma has both Hindi pieces.",
+      "sourceRowSha256": "265ca07b0d0a64ea1a7228eacec0c3e0f6f069e6320dd19cd8a58d4cf7a17983"
+    },
+    {
+      "ref": "16:3",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The relative and comparative-prepositional phrase retains both whom and above them; creation and its true purpose are unaffected.",
+      "sourceRowSha256": "be8d4c66e61e52d76be9f061e6f3541acc18a122df761b1573c44f186fd984e4"
+    },
+    {
+      "ref": "16:4",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Khasim names an arguing person and mubin qualifies the open character of the dispute. The contextual became is explained as Hindi sentence completion, not an additional Arabic verb.",
+      "sourceRowSha256": "bcd74b2a569bdae6f906e593c9d6c052166d805e0e545f9b76716a9a774f8d3d"
+    },
+    {
+      "ref": "16:5",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The object suffix of created points to the named cattle; that noun is shared without borrowing the separate benefits or food.",
+      "sourceRowSha256": "27218cd2b7b2af6bf256b3680e99e60fe1ca97c6ef2b370d6a24a1390597e618"
+    },
+    {
+      "ref": "16:6",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The repeated plural subject is traced through evening return and morning departure; their coordinated actions retain the same you.",
+      "sourceRowSha256": "8171eb02c00a0bfd78e7ee62a6850de2bbfea1aa5c0398e33153bd52bc6b1261"
+    },
+    {
+      "ref": "16:8",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The supplied created in the list of animals continues the actual creation verb at 16:5 word2; the animals themselves are not made the verb owner.",
+      "sourceRowSha256": "683c14f3baffb49954d14535d6fd84ccdca9c23f9c54777037bb1ba6410ed459"
+    },
+    {
+      "ref": "16:9",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The direction of the straight path is distinguished from the surrounding responsibility construction; all and its object marker remain separately traced.",
+      "sourceRowSha256": "24d59035da78b41427f72f5985fec54bd0c78a2bd65e3047760875b576500b63"
+    },
+    {
+      "ref": "16:10",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Shajar remains the plant noun in the base card; growing is properly described as the contextual sentence completion supplied by the water-and-vegetation relation.",
+      "sourceRowSha256": "4913b89bef5d95eebe906ef71646cc06daa7fd70ff2390f3a3604654e9c88c69"
+    },
+    {
+      "ref": "16:11",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "List conjunctions are explained without stuffing and into every natural Hindi item. Min shares only तरह के, while हर remains exclusively the universal quantifier.",
+      "sourceRowSha256": "f4b490863ca984dd0599898b2fee747146991a9e8a04a5ba433c4caa18b7de9c"
+    },
+    {
+      "ref": "16:12",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The shared final object marker applies to night, day, sun and moon; the coordinated astronomical objects retain their individual lexical targets.",
+      "sourceRowSha256": "08154fcf685265042ad0033ece1071253ef78bd091cc3d0466c91db9800368d2"
+    },
+    {
+      "ref": "16:13",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The inherited making-available phrase points to the preceding taskhir verb at 16:12 word1. Differences of colour and the concluding sign remain independent.",
+      "sourceRowSha256": "20d540c960e7d668b34340c97ff375bb3de1e436b748493cdf00306292e900ee"
+    },
+    {
+      "ref": "16:14",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The two extraction/eating verbs share the same you. The second purpose marker shares यह इसलिए भी है कि without borrowing the first purpose verb's you.",
+      "sourceRowSha256": "e4757f6757a8f84e09a2c6fa1aa05e82fa6ac81190fad5d62d53ca6606490b1c"
+    },
+    {
+      "ref": "16:15",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The coordinated placing of mountains, rivers and paths preserves the common subject. The stabilizing purpose and guidance purpose remain distinct.",
+      "sourceRowSha256": "91903c22b01334109d7e9bb4e594cb2d86afb261400ae4824e90b1a8ecdec3ab"
+    },
+    {
+      "ref": "16:16",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The supplied made for landmarks continues the real placing verb at 16:15 word1. Guidance by stars remains this ayah's own action.",
+      "sourceRowSha256": "664545f40a15f556107a9b8c93f77a65d5cc451f68ed5bbedf5fef1c70ac7c64"
+    },
+    {
+      "ref": "16:17",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "सीख लेते preserves the reminder/admonition sense of tadhakkarun and is natural in the contrast between creator and noncreator.",
+      "sourceRowSha256": "6d0495df3b7615e292c4f11599aa78e384b01c787459a02f6b8d4dd764e642c0"
+    },
+    {
+      "ref": "16:18",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Repeated second-person subjects are present in the cards and shared where Hindi expresses them once; counting blessings does not acquire an unrelated object.",
+      "sourceRowSha256": "db1af3c031c3389a1230855028c0f89f7715508d441cb6df318590b90841fc94"
+    },
+    {
+      "ref": "16:19",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Concealing and disclosing retain the same you without changing their opposition or Allah's knowledge.",
+      "sourceRowSha256": "e6e19439ddf5e690e3b4a99a3832703acbb1f9b5dbbd90d86569681297610ebe"
+    },
+    {
+      "ref": "16:20",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The invoked beings' failure to create and their being created are distinct active/passive assertions; pronoun sharing does not reverse them.",
+      "sourceRowSha256": "c0b24b1e735a0c8d6ba1b5153d0d10ffe559408cbfdc342cf38f418d5e94afb1"
+    },
+    {
+      "ref": "16:23",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The hidden/open pair retains its common subject; the statement about arrogant people remains a separate object of Allah's displeasure.",
+      "sourceRowSha256": "df9b4cda308d0f26f2988a0336858edf50fdbeebe9d1abf107b42222c09c9574"
+    },
+    {
+      "ref": "16:25",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The misguidance verb includes both its plural subject and the relative object referring to those they mislead; full burdens and additional burdens remain distinct.",
+      "sourceRowSha256": "e9a68bd0e1c27e1904552bdca7a16e9ae0f4025c6987985c1e82efaf82222200"
+    },
+    {
+      "ref": "16:27",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The relational जिनके, the second-person disputing subject and the recipients of knowledge are traced separately; the reported humiliation remains in the correct speaker's statement.",
+      "sourceRowSha256": "e52de16affe744e31afed466f07575b47ea5675920f99deb5f3eb1b525973209"
+    },
+    {
+      "ref": "16:28",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The surrender idiom is natural as झुक जाएँगे. Its verbal owner shares the lexical core झुक with the surrender noun, and the following denial is not turned into a divine assertion.",
+      "sourceRowSha256": "cf86e61c020fba3a9c90d2287fe3c9284fac08098f7351a7777a59edfca35547"
+    },
+    {
+      "ref": "16:30",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The beneficiary-relative links जिन लोगों ने with उनके लिए. The emphatic house expression is rendered with तो without altering the contrast between present good and the better hereafter.",
+      "sourceRowSha256": "1b8c7d143bf7380f74498eb3fb00a17cc930bb26d395a7db68aecfba069cddb3"
+    },
+    {
+      "ref": "16:32",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The angels remain the subject of taking souls and greeting; the plural command to enter and its addressees retain the appropriate Arabic words.",
+      "sourceRowSha256": "a01665a6c7a45b35c489e8a591e14361e52d34117693976587c81e951e6e2005"
+    },
+    {
+      "ref": "16:33",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The exception question is naturally expressed with बस इसी बात का. The wronging verb shares वे with its past auxiliary while the negation of Allah's wronging stays separate.",
+      "sourceRowSha256": "ee3e062c1c7999089d53bdbb366740c22d452e4590ee06c1d03019d3c7b41879"
+    },
+    {
+      "ref": "16:34",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The relative and resumptive pronoun jointly identify जिस चीज़; habitual action and its plural subject are correctly linked.",
+      "sourceRowSha256": "c4e16490b26cb27ad32a946c8295931eb062b48b2178e28f5dc39da4b9d30561"
+    },
+    {
+      "ref": "16:35",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The prohibition verb harramna means we made forbidden. Root merged the compatible quoted clauses and shared the existing हम with word17, preserving both worship and prohibition subjects.",
+      "sourceRowSha256": "74554c3e722662b83d21fa1458048d6e6c9271eea5045f36abd45fc5ed72cbcd"
+    },
+    {
+      "ref": "16:36",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Taghut is explained through false objects of worship and powers drawing people from Allah's service; the note does not reduce the term to one unrelated modern entity.",
+      "sourceRowSha256": "5bcd847e4e9a18fc60ccafebd3a14a19f0bf52252e6acfaa329e6211d218cc4c"
+    },
+    {
+      "ref": "16:38",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The swearing verb shares the Hindi oath noun so its tap selects the actual oath action; no literal eating sense is introduced by the Hindi idiom.",
+      "sourceRowSha256": "ecbbcfc65c3baed9d6da2e017eac8fe25f5a0971dd1c1d88dfdf16b958aceb2a"
+    },
+    {
+      "ref": "16:39",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The relative phrase जिन में and its resumed disagreement are correctly distributed; the purpose of clarifying and making rejectors know is preserved.",
+      "sourceRowSha256": "656232f87f5bf1e78e9e62716f0f920c2c4b9072bb72a44aa7eea45ddbdc9d4e"
+    },
+    {
+      "ref": "16:40",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The intending verb's object and the subsequent command refer to the same thing. The first-person plural and command-to-exist remain separate grammatical contributions.",
+      "sourceRowSha256": "206ea7ab2c622cbb7bfdf02c590d65e4c97a6078f0ed08c2575574da8ba20870"
+    },
+    {
+      "ref": "16:41",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Min ba'd keeps its after relation rather than a literal standalone source. The wish clause shares वे with the knowing verb and does not force an unnatural additional होते.",
+      "sourceRowSha256": "65eac721dbf319b552bf71802d5601922065a51c4118c04616b4b9af4421e70f"
+    },
+    {
+      "ref": "16:42",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The patient migrants and those relying on their Lord remain the same group; plural verb cards preserve their person without changing the Hindi relative construction.",
+      "sourceRowSha256": "3867806b98cdde1bdbce87e5f0cb2cec18a991bb78ef5808c865378339df4fc4"
+    },
+    {
+      "ref": "16:43",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The if-you-do-not-know condition separates its subject, knowledge verb and negation. The imperative to ask retains the same plural addressees.",
+      "sourceRowSha256": "f05fd6e3cb0d305df27e589a9f7a049b7433151934c7b40604f173d75cefc51e"
+    },
+    {
+      "ref": "16:44",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The continued object उन्हें targets the previously named men at 16:43 word6; भेजा था targets the sending verb at word2. This avoids inventing a them suffix on arsalna.",
+      "sourceRowSha256": "9b0370ee245e09f59be08dc21bf3fe2075c00aff508a53a25c6c6cbbf54cfb62"
+    },
+    {
+      "ref": "16:47",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The diminishing/fear reading is qualified in the note. The existing Hindi follows the archived fear interpretation, with no unsupported replacement of a recognized reading.",
+      "sourceRowSha256": "aa4d259bf43d54b15855242d89bf19408ef0aa3644bc600d20d1c2cda40ea79b"
+    },
+    {
+      "ref": "16:48",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The things noun, directional movement of shadows and their bowing remain distinct; the revised cards do not make the noun itself a movement verb.",
+      "sourceRowSha256": "d4aa2c6b3a63439d23f1c0f9a807c60d55f2df73f75f63442d692bfa1aa0962b"
+    },
+    {
+      "ref": "16:49",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Both relative groups and their resumed all-they relation remain traceable; the nonarrogance statement retains its plural subject.",
+      "sourceRowSha256": "b0d9d0484dbed3851f85ba8246af4fc263f7bb7479f14a05562143871b245a5c"
+    },
+    {
+      "ref": "16:50",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Fear of the Lord and performance of commands share the same they. The phrase above them is not reassigned to the command.",
+      "sourceRowSha256": "faa9ffd7ab61cdd4c1b9970ce39226b580ed44fb94e3244b06e191118c525e6f"
+    },
+    {
+      "ref": "16:51",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The dual count is represented on the dual noun and explicit numeral without selecting a different object; the final fear command retains its first-person object.",
+      "sourceRowSha256": "492ca69498e459c82a9c2e23f98b8ade37a6bb399611bd6e1e670f1441578808"
+    },
+    {
+      "ref": "16:52",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "What belongs to Allah is not narrowed to a detached pronoun; repeated locative and possessive relations select their proper pieces.",
+      "sourceRowSha256": "ca67ab44375fbc5363a3563d74c9c3d770470336ea0ee5fb6b89831b60fbb7e0"
+    },
+    {
+      "ref": "16:56",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The customary fabrication verb shares तुम with its past auxiliary; the oath and ensuing questioning remain distinct from the earlier allotment to false recipients.",
+      "sourceRowSha256": "a59442430d91bfdc3ac06d79a3c551f8f7ab85651f5e391f74291234f7e93a1b"
+    },
+    {
+      "ref": "16:59",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The relative/resumptive wording points to the very news he was given. The concealment and burial-or-retention question preserve their separate grammatical roles.",
+      "sourceRowSha256": "399c59c86b960546042390d3713fab10e412bcd33d66d8477614150df081d0ea"
+    },
+    {
+      "ref": "16:61",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "वह belongs to the postponing verb's subject, not the contrastive conjunction. The delayed appointed term and inability to advance or delay it remain faithful.",
+      "sourceRowSha256": "50a537d24557631df25a64b0361aacddae463c7cf67cfc854f8dea41e142ad2b"
+    },
+    {
+      "ref": "16:64",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The unnecessary supplied यह is removed from the separate sentence without losing its understood Book subject. Clarification, guidance and mercy retain their separate roles.",
+      "sourceRowSha256": "cedd55bc990714aeb862d6004d053eee3ac7d7611c9764a13fa8cba504d15cf7"
+    },
+    {
+      "ref": "16:66",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The shared genitive relation covers the named material sources while pure milk remains a distinct result; first-person giving-to-drink and its addressee are maintained.",
+      "sourceRowSha256": "d6855fb5da987daa27989bea9c1da86173a1342c773d2777894b9a371db31a39"
+    },
+    {
+      "ref": "16:67",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The shared relation covers both date palms and grapes. Sakar remains an intoxicating drink, not sugar; good provision remains a separately coordinated item.",
+      "sourceRowSha256": "d544cb8dfef9760a9bb2fb9459d6b407fa9181cfe6051a3a03b0e957ab039d4c"
+    },
+    {
+      "ref": "16:68",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The feminine imperative to take homes is distinct from the house noun. Conjunction notes explain the natural Hindi list and constructed structures retain their own verb.",
+      "sourceRowSha256": "16f21d60021e2835bc8e511660d8b11b4360152b35597d9d0ca3afed79e88fe8"
+    },
+    {
+      "ref": "16:69",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "बीमारी से राहत is a natural simplification of healing in the drink. The base card retains healing/recovery and adds no modern medical efficacy claim.",
+      "sourceRowSha256": "11f57e35fd4db2d0de2093b4b07fb269c57a47abf0c80538a84a0290f89a5d1d"
+    },
+    {
+      "ref": "16:70",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The purpose/result connector is contextualized as यहाँ तक कि in the account of frail old age. The noun phrase does not claim every elderly person loses all knowledge.",
+      "sourceRowSha256": "d91402b3f3bb3d8c2e711ea45413983b33ee84590118f4294a22719fe77f4ec7"
+    },
+    {
+      "ref": "16:71",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The right-hand-possession idiom is distributed by shared ownership without assigning the whole social relation to an unrelated verb; equal provision is still the argument being made.",
+      "sourceRowSha256": "a8c05218a447966a598f54f85e16dec8fe04f1d03f8a086dbd6641a33e5ba8a9"
+    },
+    {
+      "ref": "16:72",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The shared वे correctly supplies the subject of both belief in falsehood and denial of favour; spouses, descendants and provision remain separate gifts.",
+      "sourceRowSha256": "a308bc4dc363306210f0c4b240ca00f2993109c97e17ef778831cc8b82cb898b"
+    },
+    {
+      "ref": "16:73",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Min dun preserves the exclusion relation. Rizq remains the provision noun in its base; the ability-to-give expression is explained through the surrounding verb.",
+      "sourceRowSha256": "0f8db4407c390a41d5d6fd5a4f6be12e49ca32ab2415269e43b0d13958a5141d"
+    },
+    {
+      "ref": "16:74",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The comparison note clarifies the prohibition of equalizing Allah with others; it does not contradict the explanatory parables in the next two ayahs.",
+      "sourceRowSha256": "5c1397ab0d68dc87a41df20109b9a4c38238e34010698b37fe8627b53c00016a"
+    },
+    {
+      "ref": "16:75",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The giving-provision verb retains its object and provision relation through the shared Hindi expression. The two contrasted examples remain separate.",
+      "sourceRowSha256": "16b59bdc80977ea9408e7a1e23f31dcae816fc4b214df01dbb41d1f0b0a16f76"
+    },
+    {
+      "ref": "16:76",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The coming/bringing construction shares लेकर with the relevant verb and prepositional relation; the burden and unsuccessful mission are not confused.",
+      "sourceRowSha256": "e249c48cd725f87b55c1de4499e2072b457e1e6e07f4746d1dae4416a7f5f63f"
+    },
+    {
+      "ref": "16:77",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Heavens and earth share the genitive construction correctly; the concealed knowledge and suddenness comparison retain their own Arabic roots.",
+      "sourceRowSha256": "6c4495cb6ce88469fb79b524a583f2b7e0515ac7a9c22b632a3f45bbcf99a7ba"
+    },
+    {
+      "ref": "16:78",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The conjunction before eyes and the plural thanking subject are restored to the independent cards; birth, ignorance, faculties and gratitude keep their sequence.",
+      "sourceRowSha256": "ae5e462ace56b7b7b9f8ad5a371c4f3cee43fd16ca8d11f6abcb91957f2a8feb"
+    },
+    {
+      "ref": "16:80",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Possessive suffixes in home, travel, settlement and animal-material cards are explicit. Their contextual Hindi wording remains natural without introducing extra actions into the material nouns.",
+      "sourceRowSha256": "afdb932b906af251742ec859bedcc629b5f0b223028894b9a118cb3821759847"
+    },
+    {
+      "ref": "16:81",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The clothing and protection cards retain their object/possessive morphology. Shade, shelters, heat protection and battle protection stay separate benefits.",
+      "sourceRowSha256": "99e9d8bbdc1435ca49ce94b166826710198d7823590dcda4f08c24c8c306f5c7"
+    },
+    {
+      "ref": "16:82",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The limiting particle is represented by both तो and ही in Hindi. It limits the messenger's duty to clear delivery without borrowing the turning-away action.",
+      "sourceRowSha256": "f39474ffed5cc369747046d82c5efacbfcd87a25de967dc9a50fbd15c6ad06e6"
+    },
+    {
+      "ref": "16:83",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The note preserves both denial and ingratitude as the semantic range of kafirun in the specific context of recognized favour.",
+      "sourceRowSha256": "1fe1a15a41db5556f9a4c7138ccb0f224f17f3cd92432c9da151def5533223f0"
+    },
+    {
+      "ref": "16:84",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The passive and its affected people remain distinct from the witness raised from each community; denial of permission is not converted into an active request.",
+      "sourceRowSha256": "fd864aab291109ab6cb9e8d0308995ff727280664196ee011356678941921777"
+    },
+    {
+      "ref": "16:85",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The affected people remain the targets of the punishment that is neither lightened nor delayed; the updated passive/object cards preserve this direction.",
+      "sourceRowSha256": "bcb9047fcb17ae6500ebcc0798e593d10ef2fc8fb7acac2a537116349b9b9ad8"
+    },
+    {
+      "ref": "16:86",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The common हम is shared with the invoking verb. The addressed हमारे रब and its following identification are kept together as one speech unit.",
+      "sourceRowSha256": "8d04cc7cc438c24a256d58c928de6ae149f73de4ea2d8b9725ee4a24c84fa44e"
+    },
+    {
+      "ref": "16:87",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The submission verb shares झुक with the surrender noun, so the verb selects its lexical action and not merely an auxiliary. The disappearance of fabricated claims remains separate.",
+      "sourceRowSha256": "739dd606aef8982f4e834bfc6e1804736631da3c5ed46bd343530bcbd4ddf10d"
+    },
+    {
+      "ref": "16:88",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The possessive their is supplied by the verb's suffix rather than misattributed to the bare punishment noun. The additional punishment remains causally connected to corruption.",
+      "sourceRowSha256": "3a485684dcd5272e2e75fd57fd693d8bba8714c5547a1957046b25919c385b57"
+    },
+    {
+      "ref": "16:89",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The distributive beneficiary relation and its Hindi का are attributed to the proper preposition; the witness and the Book's explanatory purpose remain distinct.",
+      "sourceRowSha256": "4d1626ce2c0998b02d4f9efac9a769afe0e99f51ec6d55d12368d3c6a4ca8cc5"
+    },
+    {
+      "ref": "16:90",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "List conjunction notes preserve the three commanded and three forbidden classes; the reminder purpose keeps the shared plural subject.",
+      "sourceRowSha256": "e9e2e1fbcb4d09a4d219ba89e4c19f9ec94344b03eec93c6a648c68938f3e1c2"
+    },
+    {
+      "ref": "16:91",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "गवाह for kafil is supported directly by archived Omari, Saheeh and Rowwad wording. The easier Hindi preserves the force of making Allah witness to the solemn undertaking.",
+      "sourceRowSha256": "35fe1b18efb717483ef37e8c90afa017d582abf2ab80dedc7f061c3ac604713f"
+    },
+    {
+      "ref": "16:92",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "रेशा fits untwisted yarn. The particle's restriction belongs to testing, while मत is inherited from the earlier prohibition rather than invented on the verb. Comparative group size stays separate.",
+      "sourceRowSha256": "33c57612c863a5ba6d1a4402ddf33fd62aad30222650f6972fb073ba58f052f1"
+    },
+    {
+      "ref": "16:93",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The doing verb shares तुम with the habitual auxiliary; questioning about deeds remains after the distinct divine-will and guidance statements.",
+      "sourceRowSha256": "7169218ed9d0ef523e0f2d1af5a1ee800e8593e83e993858ae0716cec7626e7a"
+    },
+    {
+      "ref": "16:95",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The trade/exchange verb's base and contextual taking of a small price are compatible; the promise to Allah and what is with Him are not treated as the same object.",
+      "sourceRowSha256": "a6f08d1612bd5a75397a78b465ef7ac442d873b52a86a76fbf5a0897c361e0d8"
+    },
+    {
+      "ref": "16:96",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The rewarding verb shares the actual Hindi reward expression and its first-person subject; what perishes versus what remains is unchanged.",
+      "sourceRowSha256": "5d6dc6f4ad82c196f2f3d72670c084659ceb9089b900da582b9ebad88634d4bd"
+    },
+    {
+      "ref": "16:97",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The giving-life and rewarding verbs retain their objects and lexical life/reward expressions; gender inclusion and the faith condition remain explicit.",
+      "sourceRowSha256": "88f3e52819a4138eefbb83dffa7674735c1549c030d6efd7362eb2a77b6e6852"
+    },
+    {
+      "ref": "16:99",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The note qualifies the pronoun in innahu, including the recognized pronoun-of-affair analysis. The restriction of Satan's authority over believers who rely on their Lord remains clear.",
+      "sourceRowSha256": "e64593097559d07a6ae62d6e64143506b5b7629c29f8a4cb2c224c1caacf9d28"
+    },
+    {
+      "ref": "16:100",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The causal reading of bihi is consistent with archived Jalandhari, Omari and Saheeh. Repeated पर belongs to the proper prepositional relations, not a nearby noun.",
+      "sourceRowSha256": "bdb422b0905fdeeaae3f1650eaecf4303a5ff35b12072caecce5868d4ad4f522"
+    },
+    {
+      "ref": "16:101",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The replacement verb's base is we replaced; its contextual placing one ayah in another's place is explained by the separate ayah nouns, not imported into the base word meaning.",
+      "sourceRowSha256": "5f2016d677f145adcd6229d5cc806917c96aa6ba8e04b4a8167d3c318a1c9f25"
+    },
+    {
+      "ref": "16:102",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The source and purpose of the Spirit's bringing the revelation remain distinct. Firmness, guidance and glad tidings keep their beneficiaries; the existing Gabriel explanation is unchanged.",
+      "sourceRowSha256": "d77a0f981a6c071f29c585effce245237a11c04020b2eb0a4a20191e250bc4a3"
+    },
+    {
+      "ref": "16:103",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The relational उसकी belongs to the relative phrase rather than the bare language noun. Direction toward the alleged teacher and the contrast of languages remain accurate.",
+      "sourceRowSha256": "850dd0dd4c647e8459a06e1b3a3a4064eef724fe8e142db6da02bac652e96b98"
+    },
+    {
+      "ref": "16:106",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Compulsion with settled faith is distinguished from willing opening of the heart to disbelief. The exception's scope does not erase the later culpable case.",
+      "sourceRowSha256": "5f387ace7569412091b9325de0bc38830c1e6b86d4a4dd6d3a7aab9f1d090da9"
+    },
+    {
+      "ref": "16:107",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The preferring verb shares उन्होंने and preserves its causal relation to choosing present life over the hereafter; the subsequent guidance statement remains separate.",
+      "sourceRowSha256": "95ca501fd1b505ac62889dd11364c3138225f384e1833efa9c5084aecf4df17b"
+    },
+    {
+      "ref": "16:108",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The possessed relative जिनके is shared across hearts, hearing and sight; the sealing action and inattentive description retain their own owners.",
+      "sourceRowSha256": "cfef6d773c4c6ae9aaa86a3ee48b4264c649e8d548aafb0ebd3e1af59345f40b"
+    },
+    {
+      "ref": "16:109",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The emphatic subject relation jointly selects यही लोग; the unqualified loss in the hereafter remains the predicate.",
+      "sourceRowSha256": "6ac093e0feabb2bdbb310113478d89b27e231ba2bf1ae4e39ccb53b9788a851c"
+    },
+    {
+      "ref": "16:110",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The beneficiary-relative construction links जिन लोगों ने with उनके लिए; persecution, migration, striving and patience are maintained in their sequence.",
+      "sourceRowSha256": "46f34d67ab82d4a51ef26ff99980fbe9ea602819610b7c96f2f23622b9822d6d"
+    },
+    {
+      "ref": "16:111",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "कामों is primary to the action word12 and shared with nominal-relative word11; का remains word11. उसके किए is not misattributed to ma. The full recompense and absence of injustice remain intact.",
+      "sourceRowSha256": "f4cd77b67a082459b738d149f7dfa1cb76e35c99565fb561959527dc412dc369"
+    },
+    {
+      "ref": "16:112",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The singular settlement and plural inhabitants are reflected in the cards. The garment metaphor for hunger and fear is preserved and habitual conduct shares its plural subject.",
+      "sourceRowSha256": "679c86eae622e828cf7ca8a8b2ab150dc02247087c748f4f8dd62647a032315c"
+    },
+    {
+      "ref": "16:114",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The worship verb shares तुम with its conditional auxiliary; lawful good food and gratitude remain separate imperatives.",
+      "sourceRowSha256": "6e21b13c503155045f3ebeef07b6812e92595890a090de997d39e5a6f04f957f"
+    },
+    {
+      "ref": "16:115",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Conjunctions preserve the prohibited-food list and the relative जिस पर traces the invoked name. The necessity exception remains limited by the following conditions.",
+      "sourceRowSha256": "10da66e8659141dfc45a7a1267e7e0c4db20752fd908b3590416ae1b2710c117"
+    },
+    {
+      "ref": "16:116",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The prohibitive conjunction card does not borrow the unrelated demonstrative यह; the false attribution and lack of success remain their own clauses.",
+      "sourceRowSha256": "3cc1235e1f01d405cd2fc4891480f2ff4e16d788caeb1abdb4bdc053e7ffbb61"
+    },
+    {
+      "ref": "16:118",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "Both first-person verbs share हमने while the people's own wrongdoing retains its plural subject; the distinction between former prohibition and self-inflicted wrong is preserved.",
+      "sourceRowSha256": "a561f432c74dc920084209fd6ab895acf08a64f6fdf85a4e60c2ec36c2cd8b71"
+    },
+    {
+      "ref": "16:119",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The beneficiary-relative construction links repentance after ignorance and subsequent reform with the promise for those people; mercy does not attach to the unreformed action.",
+      "sourceRowSha256": "7e90901591cbe14a4bde56e1240fc75fe237e0199d1f3ce238494bdc842e882d"
+    },
+    {
+      "ref": "16:121",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The choosing verb includes its subject and object in the base card, with Allah contextualized as subject. Guidance remains its own action and straight path its goal.",
+      "sourceRowSha256": "88a0f6dd936804c8b690faf7a3c310f5c93a00ee5a5aad3b39352924d766a7e2"
+    },
+    {
+      "ref": "16:124",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The relative and resumed pronoun keep the same disputing people, and habitual disagreement shares its plural subject; final judgement remains the Lord's action.",
+      "sourceRowSha256": "1c1a801973a81d17cef0e64db488846200d3fcaa72b608b2438740c95af7c5dd"
+    },
+    {
+      "ref": "16:125",
+      "status": "reviewed_no_remaining_semantic_finding",
+      "assessment": "The common instrumental देकर is shared with the wisdom/admonition relation without shifting the independent dispute command. Both best manner and divine knowledge remain correctly scoped.",
+      "sourceRowSha256": "ac530dc076d34dcc08d16f7b2f7aa0407cfd42a0bfbd580d817ba070f23c1b61"
+    }
+  ]
+}

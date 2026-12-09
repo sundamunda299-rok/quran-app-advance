@@ -1,0 +1,158 @@
+{
+  "status": "passed",
+  "completedUtc": "2026-12-09T11:21:33.077915+00:00",
+  "gitHeadAtStart": "3494c42760bf614c649965ddd54f609eb302202b",
+  "gitHeadAtCompletion": "3494c42760bf614c649965ddd54f609eb302202b",
+  "scope": "Existing workflow offline content build, full easy-Hindi structure/unit gates, and unchanged host Java core/corpus gate on the current Para14 working tree.",
+  "gates": [
+    {
+      "name": "build-content",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/build_content.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 7.556,
+      "log": "/workspace/scratch/aa0fe6207b1e/para14-offline-build-content.log",
+      "logSha256": "46a6a12c7864d2831f7e85ac30381f337283d6869ebf5ec47381ba280564084d",
+      "protectedFilesChanged": []
+    },
+    {
+      "name": "validate-easy-hindi",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_easy_hindi.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.926,
+      "log": "/workspace/scratch/aa0fe6207b1e/para14-offline-validate-easy-hindi.log",
+      "logSha256": "1530b8544faedf33cf149fcf746313650458ffa1ebd7618483a783310a37407d"
+    },
+    {
+      "name": "validation-unittests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/test_easy_hindi_validation.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 24.125,
+      "log": "/workspace/scratch/aa0fe6207b1e/para14-offline-validation-unittests.log",
+      "logSha256": "64c6aabf2c6cdfefb851987443850290cacd1cf07fd6aef009926f584a1f3827"
+    },
+    {
+      "name": "core-checks-temurin17",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/check.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 12.672,
+      "log": "/workspace/scratch/aa0fe6207b1e/para14-offline-core-checks-temurin17.log",
+      "logSha256": "d505dc3a78e28bd8ee25bc246d81c59a615cc279c8b383b5f7ea606616ec2fbd",
+      "jdkHome": "/workspace/scratch/aa0fe6207b1e/tooling/para14-temurin17/jdk-17.0.21.1+2",
+      "inputsChangedDuringCheck": []
+    }
+  ],
+  "counts": {
+    "contentBuild": {
+      "surahs": 114,
+      "ayahs": 6236,
+      "words": 77881,
+      "source_aligned_words": 77795,
+      "audio_alignment_words": 77326,
+      "audio_deferred_text_aligned_words": 21,
+      "unmapped_ayah_count": 6,
+      "backup_quran_verified_ayahs": 6230,
+      "backup_quran_unverified_ayahs": 6,
+      "source_gloss_spans": 30,
+      "reviewed_source_alignment_ayahs": 1
+    },
+    "easyHindiStructure": {
+      "check": "STRUCTURE_ONLY_NOT_SCHOLARLY_APPROVAL",
+      "ayahs": 6229,
+      "expectedAyahs": 6229,
+      "missingAyahs": 0,
+      "clauses": 9557,
+      "groups": 76935,
+      "pendingClauses": 0,
+      "readyForStructuralRelease": true
+    },
+    "validationUnitTests": 111,
+    "glossMappingUnitTests": 7,
+    "javaCoreChecksPassed": 163,
+    "corpusCoordinates": 6236,
+    "retrievalCasesPassed": 15,
+    "retrievalCasesTotal": 15,
+    "absentQueries": 20,
+    "mrrAt10": 0.967,
+    "jvmP95Milliseconds": 293.5,
+    "sourceTokenMappings": 6236,
+    "consecutiveAyahTransitions": 6122,
+    "archivedTranslationTextsAndFootnotes": 31180,
+    "wholeAyahAudioCoordinates": 6236
+  },
+  "preservation": {
+    "protectedSourceAndEasyHindiFiles": 437,
+    "allProtectedFilesByteUnchangedByChecks": true,
+    "protectedInventorySha256": "84a05612232ad5e53d540840246dc1a6fdfd277bc924591be3f291ca2daefbf2",
+    "coreInputFiles": 178,
+    "coreInputInventorySha256": "00b41ec3774e43daeccd15a6e424292e6cfdf13b4b0bb58a445ecfb5515ef186",
+    "allCoreInputsByteStableDuringCheckAndAtReceipt": true
+  },
+  "inputSha256": {
+    "tools/build_content.py": "e21ec5f9aebdf35e49d3fa0b68cd024035829878eab1bee9a264a78362fe1001",
+    "tools/build_translations.py": "9741ae4f0d7b88eb3da4697554bc193c7c443d36781f1147cf53df75131eaa22",
+    "tools/build_easy_hindi.py": "cd880d525eaef8c44d68b346cd5a5375060d71cff6b0a5872c3712aba54b6e84",
+    "tools/validate_easy_hindi.py": "0f5bc2e1503d9a57d781aabe5446b9675aa3cd73c551e5368b59558d2b7e931e",
+    "tools/test_easy_hindi_validation.py": "e9508e1812daf067359ed708ee45dd3dc26cb6ae6343efb894aba9c3232ee48c",
+    "tools/check.py": "96d54a7657995cb596171741f4522de42cbc3850911527056b7e606dc48dea19",
+    "tools/check_offline_contract.py": "d4c9ede3789fdb64ba5f596a272ea111da55cb4742c6aa6c014d0f4b74469fb8",
+    "tools/test_quran_gloss_mapping.py": "e27546ce239f234c913727e2f823ffab674dd8851dfa6fa6a0a616ef5df6ac91",
+    "tools/source-lock.json": "eb913f88367987cba1e68ce58f59ac6e3fead97dda2197cbaa76d4e037b4be06",
+    "tools/quran_source_gloss_review.json": "3e7c3162b3874d4a148abf1a4d2a660f2d819f82aea0c8627050c6b30fe78717",
+    ".github/workflows/verify-offline-content.yml": "d93c93f9fbd184e339c4ef79c2a4e4cd09b838f4f6fdf313490d6728d404c15c",
+    "source-vault/tanzil/quran-uthmani.txt": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f",
+    "source-vault/easy-hindi/surah-015.json": "f940708267b4daff56e14c8ba2b00f90c646f483f2f5a061ed2fd77b548caf99",
+    "source-vault/easy-hindi/surah-016.json": "8d986625f1dc85da83fa8b89812a4f53b21660be3bd6da0888dcc698403a82e7",
+    "data/easy-hindi/015.json": "a9d71053cab6087d71e2d3790d3a27615bf93ed7606e7c27392831321e0c4361",
+    "data/easy-hindi/016.json": "685ae0da807ec5a149d99a1e0d72a1dd6b690c3a75ede0b3f295dfa1950789a5",
+    "data/easy-hindi/manifest.json": "e282c3314105ec17185c534ffd8c5a00559543156eb4d9bc636dc6420d5076b1",
+    "app/src/main/assets/easy-hindi/015.json": "4b88399f8cede689991982dcda9c36dc712c82acca941176a6a7368fc052a8b3",
+    "app/src/main/assets/easy-hindi/016.json": "9b605751c9d1d1b21a1b8c2cfed37c8326990dd8dc44d3e89a99ddc68369d63d",
+    "app/src/main/assets/easy-hindi/manifest.json": "e282c3314105ec17185c534ffd8c5a00559543156eb4d9bc636dc6420d5076b1",
+    "app/src/main/assets/content-manifest.json": "cbf3abbfc641293af2ab9e9063dc42463b8ff1c53c2972622573313157f1f3df",
+    "app/src/main/assets/quran.sqlite": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
+    "app/src/main/assets/translations-manifest.json": "3df01c2dea8001eba5e06215dc36584e102e3c512b2851872093541654f5faa1",
+    "app/src/main/assets/translations.sqlite": "d6474e62bd2e5b53d0921e9a487e8d53a0e4957bac3285d8ea4081dd25a1fefe",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "51cb766e0f0912bc05be0c4fef5c5527963e6657d1f02484a3da90008d87b5ba"
+  },
+  "javaEnvironment": {
+    "jdkHome": "/workspace/scratch/aa0fe6207b1e/tooling/para14-temurin17/jdk-17.0.21.1+2",
+    "release": "jdk-17.0.21.1+2",
+    "metadataUrl": "https://api.github.com/repos/adoptium/temurin17-binaries/releases/latest",
+    "releaseUrl": "https://github.com/adoptium/temurin17-binaries/releases/tag/jdk-17.0.21.1%2B2",
+    "archiveUrl": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+    "checksumUrl": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz.sha256.txt",
+    "archiveBytes": 193630735,
+    "archiveSha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4",
+    "ctSymSha256": "13f5f941be19378cb22569fed3c472e71d4761ccf08bfeaecb713d9f5759c50e",
+    "elapsedSeconds": 30.561
+  },
+  "initialEnvironmentFailure": {
+    "name": "core-checks",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "tools/check.py"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 5.73,
+    "log": "/workspace/scratch/aa0fe6207b1e/para14-offline-core-checks.log",
+    "logSha256": "31285fe4776327045454aa99bce3ca1ff3174920d95d64e7f183e89b3efec5fe",
+    "reason": "The preinstalled Java21 runtime lacked ct.sym and rejected unchanged --release17 compilation. The same gate passed with a complete, publisher-checksummed Temurin17 JDK; no gate or language-release flag was weakened."
+  },
+  "executionLimits": {
+    "physicalAndroidDeviceTest": false,
+    "androidResourceOrAppCompilationInThisReceipt": false,
+    "hadithCorpusBundledLocally": false
+  }
+}

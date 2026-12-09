@@ -97,14 +97,15 @@ final class LinkedAyahTranslation extends LinearLayout {
 
     /** Resolve reviewed on-page continuations using their exact earlier word IDs. */
     void connectDisplayedContinuations(int surah, int ayah, List<LinkedAyahTranslation> earlierReaders) {
+        boolean paraFourteen = surah == 15 || surah == 16;
         boolean paraFifteen = surah == 17 || surah == 18 && ayah <= 74;
-        if (paraFifteen) {
+        if (paraFourteen || paraFifteen) {
             // A source can be several ayahs earlier and can serve more than one
-            // later ayah, as 18:1 does for both 18:2 and 18:4.
+            // later ayah: 16:8 continues 16:5, and 18:1 serves 18:2 and 18:4.
             for (LinkedAyahTranslation source : earlierReaders) connectContinuationFrom(source);
         } else if (!earlierReaders.isEmpty()
                 && (surah >= 67 && surah <= 77 || surah == 30 && ayah == 18)) {
-            // Preserve the existing adjacent-only policy outside Para 15.
+            // Preserve the existing adjacent-only policy outside Paras 14–15.
             connectContinuationFrom(earlierReaders.get(earlierReaders.size() - 1));
         }
     }

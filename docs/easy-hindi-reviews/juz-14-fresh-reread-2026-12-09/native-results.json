@@ -1,0 +1,165 @@
+{
+  "status": "passed",
+  "runtime": "Robolectric4.16.1, AndroidAPI35, native graphics, production Java classes and real MotionEvent dispatch",
+  "physicalDeviceTestPerformed": false,
+  "widthsPx": [
+    360,
+    510
+  ],
+  "hindiLayouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "arabicStates": [
+    "clear",
+    "anotherWordSelected"
+  ],
+  "hindiGestures": [
+    "tap",
+    "longPress"
+  ],
+  "completeTraversal": {
+    "ayahs": 227,
+    "arabicBodyTargets": 2499,
+    "arabicOpeningTargets": 8,
+    "arabicTapChecks": 10028,
+    "localHindiTargetsIncludingOpenings": 5683,
+    "localHindiTapHoldChecks": 45464,
+    "continuedHindiLexicalTargets": 12
+  },
+  "focused": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "paraFourteenSeparatesParticlesAndPredicates",
+        "seconds": 9.388,
+        "outcome": "passed"
+      },
+      {
+        "name": "juzFourteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+        "seconds": 2.44,
+        "outcome": "passed"
+      },
+      {
+        "name": "juzFourteenDisplayedContinuationsKeepMissingSourceFallback",
+        "seconds": 0.357,
+        "outcome": "passed"
+      },
+      {
+        "name": "juzFourteenReviewedWordMeaningsAtBothWidths",
+        "seconds": 1.207,
+        "outcome": "passed"
+      },
+      {
+        "name": "juzFourteenReviewedContinuationsAtBothWidthsAndLayouts",
+        "seconds": 0.325,
+        "outcome": "passed"
+      },
+      {
+        "name": "continuationPageRoutingPreservesLegacyAdjacentPolicy",
+        "seconds": 0.316,
+        "outcome": "passed"
+      },
+      {
+        "name": "juzFourteenContinuationScrollKeepsNewSourceSelection",
+        "seconds": 0.338,
+        "outcome": "passed"
+      },
+      {
+        "name": "juzFourteenReviewedLiteralTargetsAtBothWidths",
+        "seconds": 1.569,
+        "outcome": "passed"
+      },
+      {
+        "name": "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+        "seconds": 0.504,
+        "outcome": "passed"
+      },
+      {
+        "name": "juzFourteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "seconds": 2.157,
+        "outcome": "passed"
+      }
+    ],
+    "readerSourceSha256": "833dc3c6bcb1597e0239c9590d1ff097fbf6f399df546622cbf56ae377a69246",
+    "sourceDifferenceFromFinalTraversal": "The only subsequent ReaderHitTest change is the authenticated Para14 lexical count assertion,5679→5683 with its explanatory comment, inside verifyTraversal; none of these ten focused methods calls that helper."
+  },
+  "traversalAndPara15Regression": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "juzFifteenContinuationGraphDetachesWithoutStaleSelection",
+        "seconds": 7.321,
+        "outcome": "passed"
+      },
+      {
+        "name": "juzFifteenContinuationScrollKeepsNewSourceSelection",
+        "seconds": 0.737,
+        "outcome": "passed"
+      },
+      {
+        "name": "productionTapsForEveryJuzFourteenWordAtBothWidthsAndLayouts",
+        "seconds": 27.959,
+        "outcome": "passed"
+      },
+      {
+        "name": "juzFifteenDisplayedContinuationsKeepMissingSourceFallback",
+        "seconds": 0.347,
+        "outcome": "passed"
+      },
+      {
+        "name": "juzFifteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+        "seconds": 1.125,
+        "outcome": "passed"
+      }
+    ],
+    "readerSourceSha256": "5b6e87b296133ff2ecafe6452a149ad4b04c45a029e010e2f9754e6ce753debf"
+  },
+  "baselineRuntimeNegativeControl": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "juzFourteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+        "seconds": 7.315,
+        "outcome": "failure",
+        "message": "Q:15:49:W:1 displayed at 360 expanded=false hold=false 15:50 paints exactly the earlier word's reviewed Hindi expected:<[9, 10, 11, 13, 14]> but was:<[]>"
+      }
+    ],
+    "productionSourceSha256": "b244e56b83d5fba00055bb397106638a7f5153e2b4267f050f852c9f8172b2c4",
+    "productionBaseline": "3494c42760bf614c649965ddd54f609eb302202b",
+    "interpretation": "Expected failure with final reviewed data/fixtures and the accepted-baseline LinkedAyahTranslation. Exact earlier Arabic selection does not paint its displayed15:50 continuation. Current production passes the corresponding focused case."
+  },
+  "logSha256": {
+    "native-focused.log": "3753b7c7aa4d6122f5e7b8362ea76e29c2060c4d674e03785f1bc0b3a5da839e",
+    "native-traversal.log": "8de0ea22b82d6513aa69ccfa54c76a79431369934b0d66e91f0041a1a5a7f9a0",
+    "baseline-native.log": "629ca39517a39c27a8f3f4ac11e505eefc93d5988313cbe04e55ed098dae4e9b"
+  },
+  "finalInputSha256": {
+    "app/src/main/assets/easy-hindi/015.json": "4b88399f8cede689991982dcda9c36dc712c82acca941176a6a7368fc052a8b3",
+    "app/src/main/assets/easy-hindi/016.json": "9b605751c9d1d1b21a1b8c2cfed37c8326990dd8dc44d3e89a99ddc68369d63d",
+    "app/src/main/assets/fatiha-hindi.json": "6697e2932cbeb85503b378f73c8a13f762a4445c31452ac069d1fe6b28c6903a",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "51cb766e0f0912bc05be0c4fef5c5527963e6657d1f02484a3da90008d87b5ba",
+    "data/easy-hindi/015.json": "a9d71053cab6087d71e2d3790d3a27615bf93ed7606e7c27392831321e0c4361",
+    "data/easy-hindi/016.json": "685ae0da807ec5a149d99a1e0d72a1dd6b690c3a75ede0b3f295dfa1950789a5",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/clause-cases.json": "9b0ee94b8502a77f55ff888716903c4e835861eb0e2b2f4a5067c9ea96e1df7b",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/connected-continuation-cases.json": "af011880d91b71878e7208404f5619eb68097fc089f07f382e82284b5719f46f",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/continuation-cases.json": "1b9fb90c2867348f3d202fa8f725782fa653222114c77af5a859c22d4418a570",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/literal-cases.json": "e728e1c51b76fff7a6119b96374a83ad0f686e57726db9364d313c509fc9348b",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/negative-cases.json": "796b65a8e2c7c6075383ebfce572740c36819d16d9bc4b15821862b19b0cde6f",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/neutral-cases.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/note-cases.json": "0301e6435b98b83795b7dffb8a1a2f666514aea01927fbd777123baaca27476c",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/reverse-cases.json": "7fefe7988685c3256282ab703c1c29da99befc24e3c5a188217f409b4f26a5d4",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "5b6e87b296133ff2ecafe6452a149ad4b04c45a029e010e2f9754e6ce753debf",
+    "source-vault/tanzil/quran-uthmani.txt": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f"
+  },
+  "fullRepositoryNativeCiRequiredBeforeMerge": true
+}
