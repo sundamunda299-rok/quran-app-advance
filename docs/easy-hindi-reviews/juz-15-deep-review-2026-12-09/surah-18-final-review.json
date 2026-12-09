@@ -1,0 +1,1115 @@
+{
+  "scope": "18:1–74 only",
+  "baselineCommit": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+  "reviewer": "independent kahf_semantics agent",
+  "stages": [
+    {
+      "stage": "initial complete manual reading",
+      "ayahs": 74,
+      "arabicWords": 1128,
+      "evidence": "surah-18-first-review.json"
+    },
+    {
+      "stage": "complete manual reading after original repairs",
+      "ayahs": 74,
+      "arabicWords": 1128,
+      "evidence": "surah-18-postfix-review.json",
+      "sourceSha256": "a645b08a9aa684c119d83fb6bf4c8325779d5e7fed3036067c692275ba939a18"
+    },
+    {
+      "stage": "concurrent PR190 comparison",
+      "ayahRowsCompared": 74,
+      "changedPrSourceRowsRead": 53,
+      "wordCardTargetDeltasClassified": 101,
+      "comparedHead": "843fc6930e3f345a614d0e895c78999d93176c6f",
+      "evidence": "reconciliation.json"
+    },
+    {
+      "stage": "post-reconciliation generated delta rereading",
+      "incrementalAyahsRead": 47,
+      "incrementalCardsRead": 76,
+      "completeParagraphsChanged": 3,
+      "method": "Read every incremental generated card/note/owner and the complete Hindi paragraph alongside its Arabic word sequence. Confirmed retained continuations and neutral text in changed rows. Unchanged rows retain the earlier complete manual coverage; no third complete rereading is claimed."
+    }
+  ],
+  "automatedCoverage": {
+    "sourceExpandedRuntimeRowsCompared": 74,
+    "canonicalAndCardTripletsPassed": 1128,
+    "runtimeClauses": 172,
+    "sourceExpandedRuntimeReproduction": "exact",
+    "sourceTail18_75_110RawLinesUnchanged": true
+  },
+  "fileSha256": {
+    "source-vault/easy-hindi/surah-018.json": "fe88d8e2753c9e49d5ce1863fc74608cb86f2b0a6c46450442ccb98534231f52",
+    "data/easy-hindi/018.json": "228b3d0b3b56feb53938cb0c158b6eea7b11e3e60b3b0637b888798dc82f6a4e",
+    "app/src/main/assets/easy-hindi/018.json": "c96fa9fed4043be7dba46b01447a8465fb358950dc00bc89d70912f90824e58a"
+  },
+  "rowHashFormat": "SHA256 UTF8 json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(comma,colon))",
+  "ayahReviews": [
+    {
+      "ref": "18:1",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "0d19b5289e34ba7aea8edb5c5e017d7cf44d719e50ad6933f9402cce0842447c",
+      "sourceRowSha256": "0d19b5289e34ba7aea8edb5c5e017d7cf44d719e50ad6933f9402cce0842447c",
+      "expandedRowSha256": "4a8799b3895ba910376315def7ee460daa94ef3bf164bf20e0b91054262ce9bb",
+      "runtimeRowSha256": "ca141f9e29b75968896ee0496b8f327f259c9aeef3e25abbb93ab3f5f7c2c487"
+    },
+    {
+      "ref": "18:2",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "db9de17d163bf4abb3a9b04cbb2af32eccfe06017832252a71e8c526147d9a4a",
+      "sourceRowSha256": "db9de17d163bf4abb3a9b04cbb2af32eccfe06017832252a71e8c526147d9a4a",
+      "expandedRowSha256": "35df417833405fb494f2fa8da9998c6499cf033193da987b699a18559b9304dd",
+      "runtimeRowSha256": "05ac4d57bc7e7008bbc3e77d4e6f3c91a363c434eeeb3dd7b3b72b3f2547d189"
+    },
+    {
+      "ref": "18:3",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "63fbc02bb554911e6d08c052554cb2f558bf9b3f15bbc1e06edc2c773fde41ad",
+      "sourceRowSha256": "63fbc02bb554911e6d08c052554cb2f558bf9b3f15bbc1e06edc2c773fde41ad",
+      "expandedRowSha256": "8de32d7a31d438876f57d0d6f5647677991573607e29f3af5e953f1b799cc2ea",
+      "runtimeRowSha256": "1e4dd29e9be77bf3ea55bbd68b6570c22393e35328225af81ccf8b8e841bf827"
+    },
+    {
+      "ref": "18:4",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "e823f106a6b56f15383e104ad4de33a17065bfa8bda7ddd0ac5967ad345bacab",
+      "sourceRowSha256": "e823f106a6b56f15383e104ad4de33a17065bfa8bda7ddd0ac5967ad345bacab",
+      "expandedRowSha256": "14f815dc980ab32b254c543ed5addb4cd83726223139b5bf1b9be3fb14dd1d83",
+      "runtimeRowSha256": "30e79d3a5c007af5b057ae9cda06150f7b720e3d74a91ef1da3a7df7bd18060a"
+    },
+    {
+      "ref": "18:5",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "0219496225c086b25a3fae3627f3d80d44373a1c0246fe598f07de71e09572f5",
+      "sourceRowSha256": "0219496225c086b25a3fae3627f3d80d44373a1c0246fe598f07de71e09572f5",
+      "expandedRowSha256": "534d416b4a28f084657e93aac36b90ed58e08f61bc4eb2d886403f5b4f581666",
+      "runtimeRowSha256": "9d231d855f2ed6c1217943181254c5d12b8e4861e79cf75cc7eecb3954e166e9"
+    },
+    {
+      "ref": "18:6",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w9: Move पर from الْحَدِيث to the prefixed preposition in بِهَٰذَا; preserve the paragraph.",
+        "w10: The noun denotes the message; the following Hindi पर belongs to w9."
+      ],
+      "incrementalCardWords": [
+        9,
+        10
+      ],
+      "priorSourceRowSha256": "83c16fedb853b8b18060b2195e205d8ddd9d2ad37218c6b84d14d91bba3dd0e1",
+      "sourceRowSha256": "00ae4950bc6f7208273fd98a1e809bb6c6209ba555896966a7b13409458bcfb7",
+      "expandedRowSha256": "36234b614544e1af9b0607c241c284da567df8aa3ca5cb2e574370019c93aab8",
+      "runtimeRowSha256": "2db436c4d41336205397f55b3e2b4228df59b47b976618f4d2fd001acd0483ed"
+    },
+    {
+      "ref": "18:7",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w11: Distinguish the noun عَمَلًا from the fluent Hindi predicate काम करता है."
+      ],
+      "incrementalCardWords": [
+        11
+      ],
+      "priorSourceRowSha256": "0c8d15742eafb2527dd87b201c42f8a5e1a754e5335a0a65f0f61c7829ebe177",
+      "sourceRowSha256": "5cced01d349984f28385115631c4215d463e857ce789c0cba8489f15a5c86026",
+      "expandedRowSha256": "0b7a8e75cf541a342bee907bc2d5edf86e9fc0b1c6f1964d1bf9da3ca859b2b3",
+      "runtimeRowSha256": "20c90923762d1258ff393ecff9cb38a5f85fcdc89bbb42eb7bfde590c43e66c5"
+    },
+    {
+      "ref": "18:8",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Restore the conjunction and emphasis; ज़रूर has primary w2 and shared w1 ownership.",
+        "Move ज़रूर before बंजर मैदान for natural reading, while keeping the making verb and both emphasis owners exact."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "3bbc0e82049e73f4d2eb600071d4d004c14aad5d8e90c14d4adada31e679001f",
+      "sourceRowSha256": "486c6ee99aebea3dc3624595be38347943f225855e35d12e93175745c1cd9a35",
+      "expandedRowSha256": "e3c96fe8d57fe087a0376c8b4f4394657e0886df7951e037ff027364badcdf80",
+      "runtimeRowSha256": "cdf3783cf05975dcfa51929540f738cca45bba75b4a7e6681a0da48a7e13e902"
+    },
+    {
+      "ref": "18:9",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "6bbca5006f58d20b890271a5e256ed35640e7d18c19001cd6c7963c9471ba8b9",
+      "sourceRowSha256": "6bbca5006f58d20b890271a5e256ed35640e7d18c19001cd6c7963c9471ba8b9",
+      "expandedRowSha256": "fca9798f68018b5ddbc91f6711466bae1c425e3f290ae59eb4f6079dab452106",
+      "runtimeRowSha256": "7485bc850fd225fed9322104b7dfd6e9bcd0fc7e8a42982fd95c0709297db526"
+    },
+    {
+      "ref": "18:10",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "ca03e8581eea056939fa18a9b0e2633f4c92f89d77582b8d3d277cd99c51b5fc",
+      "sourceRowSha256": "ca03e8581eea056939fa18a9b0e2633f4c92f89d77582b8d3d277cd99c51b5fc",
+      "expandedRowSha256": "aa8feccb37d37ec27b6d90600dc46def239107ae3c4e3ed839396782e60ff256",
+      "runtimeRowSha256": "a8363f8f0028d9ae1f90cbde2e3cbd0258f64a4a885355be8c61440f733d2f0e"
+    },
+    {
+      "ref": "18:11",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "bb53ea4bb91ad460c9c39a871c975f446ad601552ffecfeb5d2017d775d42c89",
+      "sourceRowSha256": "bb53ea4bb91ad460c9c39a871c975f446ad601552ffecfeb5d2017d775d42c89",
+      "expandedRowSha256": "591076308df65f09d5dc2b088919e933e2377f4a221871dfaa178a6c39b51463",
+      "runtimeRowSha256": "4614c5955f366e9846f5e184cf319d5348aeb3e9be81a0b4b0cf5ce7df222ede"
+    },
+    {
+      "ref": "18:12",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "4386d6a54c8e60503018af3cffd271b92f95c1935aec7fc2877a1c27e7ed948a",
+      "sourceRowSha256": "4386d6a54c8e60503018af3cffd271b92f95c1935aec7fc2877a1c27e7ed948a",
+      "expandedRowSha256": "1f9d97d699ab9ff632d8b2dde4e20a2af3bb88fd37bd9d0e42259490fec83c07",
+      "runtimeRowSha256": "1baf18cafae70138bbe1333bb4ab53e457bb858779e058a682273a3e9128eaf7"
+    },
+    {
+      "ref": "18:13",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "65bf43a6fa4d2b94bf680427a95b2cfe1c8ea1e7246343ce36714c5c83aac6bb",
+      "sourceRowSha256": "65bf43a6fa4d2b94bf680427a95b2cfe1c8ea1e7246343ce36714c5c83aac6bb",
+      "expandedRowSha256": "b0291e49e9b12057cca962b01c6bfeccf04bfae1f13218c8298df597fb5186b6",
+      "runtimeRowSha256": "bfa637e68aaabf7c488228058fbaac15edd983e651882eb0d4fdd79592fbb359"
+    },
+    {
+      "ref": "18:14",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "9f9240257077a0104d2052337c8e0f6ec527fae78258420af35d76a45ac091b6",
+      "sourceRowSha256": "67cc838b5ae804b7402300b8f4d46005955736b7380be8ab713318adc9c4220c",
+      "expandedRowSha256": "6761b2200a3989cfc98a1beab1be663173e01bddef3a4d44953abf3b2a6cfc48",
+      "runtimeRowSha256": "a22776471322eb3129ffaf0220c33e1da6edd4c799b2489fef37f600fbefb416"
+    },
+    {
+      "ref": "18:15",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "551441ddde05aa6b2da61faae5bda80b67e2d98e95f3ca05071ca5f6b4881132",
+      "sourceRowSha256": "551441ddde05aa6b2da61faae5bda80b67e2d98e95f3ca05071ca5f6b4881132",
+      "expandedRowSha256": "addabead6a1bd0dc64143c9824042bb9faa2232fbc57bb8b75910b1a511a7077",
+      "runtimeRowSha256": "818afda9275781635accf1b34c768c2d23b627b51b672e031c2ad5b12f69ef15"
+    },
+    {
+      "ref": "18:16",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "59467e0aa63cb11c5bf7083b2461945e6c1e753f0f427941a57b2661326ac119",
+      "sourceRowSha256": "2e4fd3f5b23ed3683163833ae6d3ef7d930b9f0762133ea249963df2ada5b8b3",
+      "expandedRowSha256": "37c1f37b31de597fb0187b10d43fcd8925783bad2827971ef76affbe2c4ac642",
+      "runtimeRowSha256": "3370e927c47cb7872c730c18ae3b3ed3dd4ffd49cd4578bff27d66c0595d6cf4"
+    },
+    {
+      "ref": "18:17",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w10: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w28: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1,
+        10,
+        28
+      ],
+      "priorSourceRowSha256": "c08833c18814170d8755b48a15ff0adb9a3781524cf1df9a42442df083955a4d",
+      "sourceRowSha256": "d41eb22ed277e2ad821069b247f0c68a98ee3157b6294b7e09e24e30d7b1369a",
+      "expandedRowSha256": "54cfbc54a5e10ab848eb55dccb51e52144d5ab9c78701bd3c2e3f13ff9f3373e",
+      "runtimeRowSha256": "b21998c047b78a171ce9829f942f2e8f18fe5198e9d016c76112f6de9559f8b1"
+    },
+    {
+      "ref": "18:18",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w5: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w10: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1,
+        5,
+        10
+      ],
+      "priorSourceRowSha256": "c020efbd5134318e20513f4d3326eacce9f2f048fe9fada02f46b3d88175b9fb",
+      "sourceRowSha256": "56644b09fd66320395a8093954bdfbad3c827d3bff44f8528a602d74ec43ded5",
+      "expandedRowSha256": "235a7a2429fa07b7c27ea68e0601fe112436791b640e83eb9cc5f0e30617eb5b",
+      "runtimeRowSha256": "061d831e0c15a944bdb9e860fb0ef16706862e19e9b858a266de5495ea9b2ff4"
+    },
+    {
+      "ref": "18:19",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "Reorder ये अपने चाँदी के सिक्के to अपने ये चाँदी के सिक्के; w23 keeps अपने and the silver phrase, while w24 keeps ये."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "a261184ae3e7fd7948331864c8eec8a48981e8bab296479e663d564c03360afc",
+      "sourceRowSha256": "5c79ce7255a7322d000221cac185cfd84321da469ec6da24e21ab035e364500d",
+      "expandedRowSha256": "c6a36e01fae71d9518136ec4f103bfcc9d763adf9054aac7865106a09c3f07f3",
+      "runtimeRowSha256": "e942cbba89258529a537fe26e927f1220b41f4148625c466fd3c28bbea94383a"
+    },
+    {
+      "ref": "18:20",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w10: Restore the conjunction without teaching an unconditional never as the sole lexical meaning of lan."
+      ],
+      "incrementalCardWords": [
+        10
+      ],
+      "priorSourceRowSha256": "0547cc49d9b9292c38bc45c36932c5d2623b292c6d1440f03e88493c7231a17c",
+      "sourceRowSha256": "5a28e7df50e5fe0d4bd8053c360aa21d6126127481f6d6833ef2ad272b3e93d1",
+      "expandedRowSha256": "68b9c254d95056dd8fab72ff8d0ef07ac060c2496c39e06cce07a766184940ed",
+      "runtimeRowSha256": "bd07d2371d18d8bc7a4a56091e19cc195a13a56d827c24a7264023f9599a4dd2"
+    },
+    {
+      "ref": "18:21",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w9: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1,
+        9
+      ],
+      "priorSourceRowSha256": "085c2a1afa377dd9879150fd78da0f1368441cc7c4562c3cf8ca79a36e2b6591",
+      "sourceRowSha256": "de1bf341ae742ba12a6a3cbe3b970c956b4c87426a2693e56ef122faa568fb34",
+      "expandedRowSha256": "c9c3470a5e8995be0498b6918ee6f751e9289ecfa8d3cf0fe4cf3a5d9a2b9abe",
+      "runtimeRowSha256": "bb16574cc2e6ac6828b224c2c97918ad4be46e7e9242c5ba6e553003630dd198"
+    },
+    {
+      "ref": "18:22",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "4856c9c078c9b97c29544087c50dcad6adff3f90d2fe44c909a221e09014c944",
+      "sourceRowSha256": "4856c9c078c9b97c29544087c50dcad6adff3f90d2fe44c909a221e09014c944",
+      "expandedRowSha256": "907b1a44c3c46a260b3eefeae0c46275081b0c9e99223198650faf064675043e",
+      "runtimeRowSha256": "88dc97571e51fe59af6934b0f42ebeabb7acb5a45d40a3c86a10720ea3a1b416"
+    },
+    {
+      "ref": "18:23",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the prohibition card and explain its partnership with the emphatic verb.",
+        "w2: Share हरगिज़ with the emphatic nūn in تَقُولَنَّ instead of assigning the entire emphasis only to لا.",
+        "w4: Complete the emphatic first-person standalone card."
+      ],
+      "incrementalCardWords": [
+        1,
+        2,
+        4
+      ],
+      "priorSourceRowSha256": "49cb4d9a4808b23c3856e3eb09831928fe86188f67dc35d538b0ad95217d4c06",
+      "sourceRowSha256": "429cb687454dbc8216b50892c1be2781cf26b99118f6e5f9b337aa1f2e23d6ab",
+      "expandedRowSha256": "e803469700a780633b4b94229d743e905841ec6bb7526b6b126787cf3858e4f1",
+      "runtimeRowSha256": "badb7381ab2a0593631298e73b0f264318240051621cbe2d1e8af653033d485d"
+    },
+    {
+      "ref": "18:24",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w5: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w9: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w1: Keep के with the Hindi exception construction सिवाय … के; continue only यह कहने from the preceding saying verb."
+      ],
+      "incrementalCardWords": [
+        1,
+        5,
+        9
+      ],
+      "priorSourceRowSha256": "f87a9aaacb74611cf046efb91a165f095bf9fb3a9b67f43c234bf7d7fef09062",
+      "sourceRowSha256": "c4e22196c070e7de21c2ff056218f282c00ce576fb85651ece38e30d18764aac",
+      "expandedRowSha256": "830802fb125c9975e6c5f038fc6b431caebad0f1db4901f0eb448f49ff9b6289",
+      "runtimeRowSha256": "49d121ed05c64649da6698475c988ba404985d6dc685532a84bebe17ba124204"
+    },
+    {
+      "ref": "18:25",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "7452b2d16bfe540a8c63a8822fdad6c5f07ce4d7052965f20287de2e29b270d1",
+      "sourceRowSha256": "fe4b0091f4b327e97ab9e3ba232e46ae3c5821f8f1d75dc196183818ad39503c",
+      "expandedRowSha256": "29c4ee6066b63216427032d8bcee18a3b2d74e3c52b06dc209e0606b68ba2d3e",
+      "runtimeRowSha256": "89856b4a10a06e91286e4ef70fe0ba9a6e9df73fe441ba377e3ac008286ee4d1"
+    },
+    {
+      "ref": "18:26",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "6a199334e664c081c6280bb5fa22ad7a0b4e3cc441db5cb11ae34e7ec663edbb",
+      "sourceRowSha256": "6a199334e664c081c6280bb5fa22ad7a0b4e3cc441db5cb11ae34e7ec663edbb",
+      "expandedRowSha256": "6be87cd0dfc50c26df4370651a14a8776f4f02eaf1eb611961765075d78046ed",
+      "runtimeRowSha256": "b3b91b93ad9dbca7daa18f837d0fb9a78aca2f365588f5c8c59b348b2502c07e"
+    },
+    {
+      "ref": "18:27",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "7110a2f66b1148c71f76f3fb81ecc648264c8d65ad99821e9e53871910a1cf2c",
+      "sourceRowSha256": "78fd3c36dcc2ec0978d09b8e10a73d3f4ece451d1fd83c16c07c1a81ca8e1c40",
+      "expandedRowSha256": "52a60591ab8104b81ec89a19858a7fadcfa83ac3ae9b809d605bb4da431fa009",
+      "runtimeRowSha256": "1eec1298bd9220f3ee9b6f9c65b1b6908fde7206936a06f9ca96c800531f4764"
+    },
+    {
+      "ref": "18:28",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "f9e94e46b3ed49838347fa01bced74b074f8b3e0d16edde9e423d0b7a620d18f",
+      "sourceRowSha256": "864d86a30050cfd3ccc7c2784f2b40e5300e3435d059e88e0782e4a25451ae62",
+      "expandedRowSha256": "97f43e1f70a89fa283d006e62bd0034a99b1ca8ad2865330384044b90b3a0071",
+      "runtimeRowSha256": "826211399e8b9ecb6400348e4b952db1c0955e12f9b5efaf907764217f9717ff"
+    },
+    {
+      "ref": "18:29",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w11: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w18: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1,
+        11,
+        18
+      ],
+      "priorSourceRowSha256": "d2268cd43b765d5cdce6fa6c87ca98424df1e95a882fed943dbcc1c074ac42b8",
+      "sourceRowSha256": "39ebcdd8a230b96d4641a132b1c63938930471ac69e0aea001b8adcfcd5309d4",
+      "expandedRowSha256": "bea505d8875808c0d702293bf579995b8f563a64733991097ff59a576de08388",
+      "runtimeRowSha256": "b8b65e94518e127cdd6be12aca174e6fba43e951eaf71eb0338cfcd867b2c558"
+    },
+    {
+      "ref": "18:30",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w6: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        6
+      ],
+      "priorSourceRowSha256": "ee3766acaca9a09daa3f3b261c79d215c33a927366129f3b7be1abf7e8020edb",
+      "sourceRowSha256": "458879f5507043954e6a73cdcad6012559d039887e34d5cb0db61f28f8bf775d",
+      "expandedRowSha256": "9c0638e3a73dddd423bf66514774ea8ec994341155cc0ded61ef39e2b73f9b73",
+      "runtimeRowSha256": "7b3057531721b9713b14b2a56fe04dd1bca53f35881b1d792bfa2932f4dbfd26"
+    },
+    {
+      "ref": "18:31",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "09eae0064a33f81deccc01e9b0c2632b80ce82a03d124a8764638746080f5ced",
+      "sourceRowSha256": "09eae0064a33f81deccc01e9b0c2632b80ce82a03d124a8764638746080f5ced",
+      "expandedRowSha256": "11343a8b21a8a428bccbf93a5d269242380578159a48cb2438a071eeb9cf24df",
+      "runtimeRowSha256": "16b0a5d4f1a647c4178d5143bb34b607856fd8c9dc0b93435a9bf79b25626117"
+    },
+    {
+      "ref": "18:32",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w10: Restore the first-person plural subject and dual object in وَحَفَفْنَاهُمَا; retain the idiomatic surrounding-with-date-palms context."
+      ],
+      "incrementalCardWords": [
+        1,
+        10
+      ],
+      "priorSourceRowSha256": "5fe4037779c6bf17b16bd414b33d1db47c045668ead3cc72286e73478032c540",
+      "sourceRowSha256": "fca813aa0cbf83af48d2dcd6de2c3b148b0329e834ac2c4c7b6d52ee1ad6c654",
+      "expandedRowSha256": "15620c737b0c78bb4acaaf8562ca0a4a6725fb266907f93c373e8235e0ac99f4",
+      "runtimeRowSha256": "0e50bfe974424bbeb4d987b623cc32ada97d74f7243b746d08308c07855c2e1d"
+    },
+    {
+      "ref": "18:33",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w9: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        9
+      ],
+      "priorSourceRowSha256": "cdb0f90b1f3800736efcd71c1d8cf51729c22d8415b1631ee40eaaec67d15bda",
+      "sourceRowSha256": "ec882ee7f2528c851a29f64910ea48deafd0650f7455d9060163917cf7fbdb01",
+      "expandedRowSha256": "0f202e90bb43c9be192a16d00f298e416dec9df70fa53360f0a4eaf438061ebb",
+      "runtimeRowSha256": "d9d014dc6dce4ee11d6718a46d02787a50b4b78360c847fd987b7c4ffddb211d"
+    },
+    {
+      "ref": "18:34",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w6: Use the circumstantial meaning of وَهُوَ in this sentence, rather than mechanically treating every waw as additive."
+      ],
+      "incrementalCardWords": [
+        1,
+        6
+      ],
+      "priorSourceRowSha256": "7d3e40fcad4407b226ef9e2ad0ee4d4fdc2c17442725d6c900ae540c173de3f4",
+      "sourceRowSha256": "e5170651e3c9f1e00b561812c61d20fbab3066f00f3fde0780dba2d79e97d69d",
+      "expandedRowSha256": "32edb9626e87962c33796945dd82a027398491def44dfbdac1d3663fe0d2107c",
+      "runtimeRowSha256": "2ed410c8b2e5547d07d874d292660a70d57cd49edabd828617ededb3e0c3126d"
+    },
+    {
+      "ref": "18:35",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "af266c63cccef7fbda5ed9bdfa64fb9dafe7bac34462a34f40d55b85b3c07895",
+      "sourceRowSha256": "c55a3475a58258721b4bda3434bac968c8d2fa45232ba12fd10b56deab741ba0",
+      "expandedRowSha256": "b2b4f6636862a938f23feae7cbf501ada150f4ec27e46caba10c19c06e3a61c4",
+      "runtimeRowSha256": "ddbb1e02f1d40bea670f7cb2f493233724db95204e3ad1932f9aa3f6deb570ec"
+    },
+    {
+      "ref": "18:36",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w5: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        5
+      ],
+      "priorSourceRowSha256": "6331b41c473adf17524311ec1a745631e2f7e70f6ae16f5ca7e9c1b8d68a7208",
+      "sourceRowSha256": "3dcf4c9995aaa91900c7919ba75c2a437d2db22df8e90938406326ffee01c04a",
+      "expandedRowSha256": "64ebd9a0aa8a7a153aed3848e4503f3ef1d9925a5ad7832ebc364208b2dc5406",
+      "runtimeRowSha256": "b283d4aad75a3765927fbe2bf88d875564b2b77aee62d530d7563dac7df4f5c6"
+    },
+    {
+      "ref": "18:37",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "52ee4b1e213690c920df89a100eb84f09fae93ee06e5e0e8815cc7da45ec46eb",
+      "sourceRowSha256": "52ee4b1e213690c920df89a100eb84f09fae93ee06e5e0e8815cc7da45ec46eb",
+      "expandedRowSha256": "deeb5d15b5d83cb5ca858398ac20c424469388ad04e9eb87b751fd59e5a25cb5",
+      "runtimeRowSha256": "02e87424f8cd34235a9022a1c2954b5a47e4a8e9e6eb6a23bb84a77049bc1462"
+    },
+    {
+      "ref": "18:38",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w5: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w1: Separate the lexical contrast/pronoun from the Hindi way of introducing the speaker’s own declaration."
+      ],
+      "incrementalCardWords": [
+        1,
+        5
+      ],
+      "priorSourceRowSha256": "b819f9192bc6978579041a482f8bb69ae3700417bda2a18cd456524fbf5a15ce",
+      "sourceRowSha256": "3b1e9e2eaf5681e65041ff196578937fa482c2a65353b95d19b9a3dff3094499",
+      "expandedRowSha256": "8e3909f8faaa5788601c2fa1d4b14d660ae93dec52d0347ec0abb34bf66334cf",
+      "runtimeRowSha256": "ef27a7c952fb28266e828f381e4c934f71b842bcd8cbb29ad8ba70e1b4f830a5"
+    },
+    {
+      "ref": "18:39",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "Share में with both coordinated comparative nouns धन and औलाद; retain w19 as the explicit reverse primary."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "2f3de6ea4d4e17af3f14793a4f381c4227ab2d6488f76e5124b7cb0b3476bcf5",
+      "sourceRowSha256": "9614a8b32c3024725eddd2919527530a967158f7dad35b01ab5671b93d7579c5",
+      "expandedRowSha256": "d416760f37a3e3a59056ce1e5771a6fb00e5a9c883e25669c706027b4f93750b",
+      "runtimeRowSha256": "ac678ae5b096ea8209f9b0524021907ec1f743c07e90f8ea6167806832beaeda"
+    },
+    {
+      "ref": "18:40",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "f6b5adff78fd31a3762ab8b8f3dc7a4a31c68b0027a211121d67b3a1a89af80b",
+      "sourceRowSha256": "f6b5adff78fd31a3762ab8b8f3dc7a4a31c68b0027a211121d67b3a1a89af80b",
+      "expandedRowSha256": "0077c29c31db9d75b6c89fb2f4addec0de47061de9debd601a25bc9eb472acb3",
+      "runtimeRowSha256": "92d952f48ecb06f1f3a78666ba51c42d654c61e85dcc5f34e5fb022c5213f202"
+    },
+    {
+      "ref": "18:41",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "3e75221ed69b2fcfcf838228eb0d2b6f9f96ccc02a5cb166bcd69a84e37ad509",
+      "sourceRowSha256": "3e75221ed69b2fcfcf838228eb0d2b6f9f96ccc02a5cb166bcd69a84e37ad509",
+      "expandedRowSha256": "47b3c9043b1bb3d465b2179976c1b43e500d5a6f58ec00d3a4d9dff96e09ee83",
+      "runtimeRowSha256": "822a7611ff0087007546470f1fa1fcccfb98d10a4e59a16b54387e225938638e"
+    },
+    {
+      "ref": "18:42",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w14: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w1: Expose passive voice in وَأُحِيطَ while retaining the natural contextual description of destruction."
+      ],
+      "incrementalCardWords": [
+        1,
+        14
+      ],
+      "priorSourceRowSha256": "b6a804d8078f85f2409248d56446eb5c44aea1ef9fe7f465b02a0e17cde40633",
+      "sourceRowSha256": "682d62cf6b97fad04535c7cfdeb5a473190848f2eba7d18dca12e3a2fdb33c27",
+      "expandedRowSha256": "fe93693913bff3b4897dcf495def9ba7b584ebc5cb6c9fa17aa6f712e820548c",
+      "runtimeRowSha256": "a3a9a122a70cd8cc2bf8bf33468b5be5572bd5a0754ac8da86b383b34048f03a"
+    },
+    {
+      "ref": "18:43",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w9: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1,
+        9
+      ],
+      "priorSourceRowSha256": "2b8783f68d2320e93e2ac6f02cd8996a1ba0c9df40e1d4d95f520c6ef8d1beca",
+      "sourceRowSha256": "f06132bc74cdacdcaea5364078c000d4ec7a713dfd8abfebced94d5cb1af9e59",
+      "expandedRowSha256": "030fa6415e61bb834b714d83b5f1871657f0a0af6710a0b59417e8c0f91fcefd",
+      "runtimeRowSha256": "399757b2edb21a3c06c1456f9c7cfa57a2cd326d06b4f5f08eda4ff9e9bfdead"
+    },
+    {
+      "ref": "18:44",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "86db1cc22c0ed1bf30fdfb566b3e5a1d76a698ee85353beecf01928e20d78f45",
+      "sourceRowSha256": "86db1cc22c0ed1bf30fdfb566b3e5a1d76a698ee85353beecf01928e20d78f45",
+      "expandedRowSha256": "f9978b8ebca268dc71b19aca06f51c25e60df0c3092de3320301be02c38b668f",
+      "runtimeRowSha256": "c1bca6f883a103ec4b31a038c54f733d0a826b50a765e8d3c02ee8bf6d5e266b"
+    },
+    {
+      "ref": "18:45",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w18: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1,
+        18
+      ],
+      "priorSourceRowSha256": "e01154ed7a4af795ab11e7e384a83af3ed2be94c672c96262b4341d624ee1d32",
+      "sourceRowSha256": "72d479ba252368dd9245d85c6eded711bd4eb7fc1a0a5a57c4ffec1f83212f81",
+      "expandedRowSha256": "e519eba0dcf9b165aff4c2df4e9508d3012eaf15e072b80e466467796508296c",
+      "runtimeRowSha256": "11b4a5855f8f6cebf922a2991ecaeabba57106f3ae91eb565753832bd051d4bf"
+    },
+    {
+      "ref": "18:46",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w6: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        6
+      ],
+      "priorSourceRowSha256": "7de55d5f5c42c3ce1747fb196f6908f1fd0612d6f7a146a5f36de25a965c39d6",
+      "sourceRowSha256": "dd46d7ff26b49cdbec861671e60c09d35fa5cf0bc11df44028f2ef2a38fdd61c",
+      "expandedRowSha256": "c51a2a29073f71720568c23a6f44a91297e392b171bdd35f0ae1e0977b43883b",
+      "runtimeRowSha256": "87a149bc4978dd5f710e26cca031cdd950988b1ff1e5fd8a573a100841450f9f"
+    },
+    {
+      "ref": "18:47",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w7: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1,
+        7
+      ],
+      "priorSourceRowSha256": "3a080049072f06709cbd150a38e4657d7de7621976bbd33c91f87bb8ae5b8778",
+      "sourceRowSha256": "9a407e85d878e246fdd12f7cfe9d2b73171c29996b6998efd838b30f2104010e",
+      "expandedRowSha256": "e9d6dd8d6628978901546b14542560fc3e252cff3762239bf314cd439ba2e63d",
+      "runtimeRowSha256": "d1d2be3e22ae58b0f746a7283e2139fdc955c5656fd1ada83e9df7a566328bdd"
+    },
+    {
+      "ref": "18:48",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "09b689dd96a7445dd1655cef40f5fa7b196a78cbc1394a9b0757b0a94383270a",
+      "sourceRowSha256": "86a70f002d82f6539bd01309456a7b06da7727f344e6527217a166aa79a78430",
+      "expandedRowSha256": "f2c0f33449fdbb30c67f3c80279a5f1e9c5a6223cc10c74f9a1dce59fc83377d",
+      "runtimeRowSha256": "7954c62027b722f774065fc31352ce79ab87af07296c61392ae51d905b7752b9"
+    },
+    {
+      "ref": "18:49",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w8: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w20: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1,
+        8,
+        20
+      ],
+      "priorSourceRowSha256": "83a1805a42a516b4268914557aa8d948e80f5a47b11b3e500f68abce2f816ad1",
+      "sourceRowSha256": "8868b8a346a16a424a6069b02a50c304745a48da21eec9472ba76f86c45d8175",
+      "expandedRowSha256": "bfdbc1f2aba10c90b838f960e1b50a58b8fb91a9024cd3f5d4ac919fd48c1c88",
+      "runtimeRowSha256": "790869815784d8ec212a9e4a01a530ba94a9c209069a24f4a27c87c8200392f4"
+    },
+    {
+      "ref": "18:50",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "051008ca8a196ea80b48450c9884b856a1c006aa8723b29d917a4433cea31b4d",
+      "sourceRowSha256": "963b494bc5e0cd0fd51362e22951ebd1ec2688dcb7252e55a1c23f9c318f471f",
+      "expandedRowSha256": "33fe742ac37c3b71ddf27651a02df08569c67249e6f4a6ed62a3e9ade686312d",
+      "runtimeRowSha256": "fc4fadd1c56175817f8a7b460a51335b32f8fa5dfc368bc4e43aba9289d1e034"
+    },
+    {
+      "ref": "18:51",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w9: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        9
+      ],
+      "priorSourceRowSha256": "0a7aba11574bd1628b5cb4cf077aaa8f0583eb6cff726c52c7ea089a2473276b",
+      "sourceRowSha256": "678eac68ac020fd9fc282f129f256e07a8f87d225d4f731e536c5edf1c6695bb",
+      "expandedRowSha256": "ba8ccdd684d46f22c672ed917ec4a93a01edb3852818028b8a378c1bd02b1860",
+      "runtimeRowSha256": "fca9a971c048a553804fcff15413e8f23096580946f9475f18c80720d1c6b3b7"
+    },
+    {
+      "ref": "18:52",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w11: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1,
+        11
+      ],
+      "priorSourceRowSha256": "bf1829e13c436e5384c53c36cfcf4090f04dae2e95bbf5992e4e0592d8ce9aeb",
+      "sourceRowSha256": "01e64387879b3eca2520192f8469b27a40d2ed234216a12be6562a82ae724bbc",
+      "expandedRowSha256": "6a2f9dcd0b070a080a594cfc63e42e303f0ef313a7357466efe8f5814817b15f",
+      "runtimeRowSha256": "6573dfcb56b85a7efd732982f6d229da316c2dc02df0b47d8e18a5c3d9da2436"
+    },
+    {
+      "ref": "18:53",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w7: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1,
+        7
+      ],
+      "priorSourceRowSha256": "c3ae2807fd30467fae11e3fee0add5315d378ca6fc1ef3efae7335a225442665",
+      "sourceRowSha256": "b1df59dffc6784c72cb8eabd45c0fb00784b16843dd45f2d2ceec41f62e58a5e",
+      "expandedRowSha256": "c6694e732ed8542b3abaea76a74dfc864a2accf664e1b49177e5f6fe617c12f0",
+      "runtimeRowSha256": "4d4541b6d3c95b9cbaf759872820a0560faf40a84106630deb9026f23ed5cc69"
+    },
+    {
+      "ref": "18:54",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w10: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1,
+        10
+      ],
+      "priorSourceRowSha256": "9ea23e25d540ed3d4372f1214f9f7e7ba34f9b4dcc7a256dcbdc19ec46e973ce",
+      "sourceRowSha256": "13e8e770618dafbbcd7c055f0c244636ee0f5ef2848d48c696cef3955cfc0a8e",
+      "expandedRowSha256": "585fdf5ad9c6651e5ee834fe126eb4f97015275538262918e8ffda681422b238",
+      "runtimeRowSha256": "f26420843769dbb582a10fabf6a57077247fbf860d068e728eab0b2fdf1ff60c"
+    },
+    {
+      "ref": "18:55",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "4c834ae39daec0339bcd48542c2094d187c057976e754b57339f1e48d09c34a4",
+      "sourceRowSha256": "0e3e821bb72c9128c97eec9dea602d73044454e1644be1c59af3f310cd6038ba",
+      "expandedRowSha256": "f55d3491ab64eead0f5696c7d7d961b4990471e6512504372fc7344a44f4a109",
+      "runtimeRowSha256": "370ed7da6115021ec919e509291643b108c74205feeb853e32890f9e5e23a11e"
+    },
+    {
+      "ref": "18:56",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "e893aecdfe17909623afe8477a3dde5dcbe24f15b9e2f0d080e5bb8ca0ded72f",
+      "sourceRowSha256": "e893aecdfe17909623afe8477a3dde5dcbe24f15b9e2f0d080e5bb8ca0ded72f",
+      "expandedRowSha256": "a8f76a67269599bae91bbe2f29e49fc100e2755a70a16d75e51ce0c6db0004a8",
+      "runtimeRowSha256": "8347dee3b9c32989eda00486e7be487d160ec38cf95f3d3c74aec5c08e399ecb"
+    },
+    {
+      "ref": "18:57",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w13: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w23: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w18: Separate the basic complement marker from its contextual lest/negative-purpose expression."
+      ],
+      "incrementalCardWords": [
+        1,
+        13,
+        18,
+        23
+      ],
+      "priorSourceRowSha256": "33e1d9609a98a075c43edcafa9bdbb239dc90816bd0766c8b9697238f75e01a6",
+      "sourceRowSha256": "b0925c2ff92f3b279745c6327a8fcd634bbaa1694b6bb43910fa118cfa217a2f",
+      "expandedRowSha256": "f8e71331a84a816c78cd921cb3b2b78e3eb5b9d9cf3fe35d340028aefc5fee3f",
+      "runtimeRowSha256": "0059fbb8f420257858ee241720bb0ed44d36792dbf0d0bb5b28df3ed3d11fd87"
+    },
+    {
+      "ref": "18:58",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "da2b6b494926275e6474e811da68b6f07b666c4e2b94282534ce0d3fad5631c8",
+      "sourceRowSha256": "1ddbc989394d0b8eab4e1799a75a3c1475d35612f8f4d8f49194f9fe5e5e3bd5",
+      "expandedRowSha256": "0e7a6f42239a1bd931a171afecadc241230e4930704d633452fefc53e3890b2d",
+      "runtimeRowSha256": "d374fc9163451892c5cd6c0e4074e3a8c5721082e51b24f5cf5bd53f1d86a48d"
+    },
+    {
+      "ref": "18:59",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w6: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        6
+      ],
+      "priorSourceRowSha256": "8bd5e6510f67157d077a6ab8e7ab56a420f944462bdce11be0f2ad1600da1915",
+      "sourceRowSha256": "b1c35e59a2e64a04632ec6084375ca6793d789f8d8dec82c430cb876ed74740c",
+      "expandedRowSha256": "7577bb3acec39c3daa55aa731fe51bbef27ebfb0ae3f789dd59312c0d3d88f80",
+      "runtimeRowSha256": "07465c646401f9906268a9cc97993d6c137385cb01413aea60a52d740d82055f"
+    },
+    {
+      "ref": "18:60",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Distinguish the temporal reminder construction’s base from its contextual याद करो expansion."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "c2b9212a8b1ea8b299b8f4f89b308c2d5bc1b85a431310660a0211171e1f3a6d",
+      "sourceRowSha256": "dbfa63c2fa878100a1ac53a5d3204fbd0a7f37d47e7c0b66c861662fe5df9fc0",
+      "expandedRowSha256": "b4541feb11e9e3f386563c24250b20391424d6dfaa7d03c6cbdaf23ce550829b",
+      "runtimeRowSha256": "38a1da3b1c6d5f6fa9acd25e893c79578571f26f55a9dd4b687827f588edd8c5"
+    },
+    {
+      "ref": "18:61",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "0abce4607e474155c999d45df81083fc8c7da6bb7dfe04034f08657020d5cc56",
+      "sourceRowSha256": "0abce4607e474155c999d45df81083fc8c7da6bb7dfe04034f08657020d5cc56",
+      "expandedRowSha256": "30dc492b77534b6d9619b8c77b88abecf7d81a90165b01b4e8063f093c0b316a",
+      "runtimeRowSha256": "e99768ef6d6340a701908df86fff9b86ee0dd606b5a6f3d3a7d6bf0b3cca24d1"
+    },
+    {
+      "ref": "18:62",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "a21cb5c1330b4ae8f4abc798d2ff62dd65b590c0dcd0d7d8f7ea09a46aeb21a9",
+      "sourceRowSha256": "a21cb5c1330b4ae8f4abc798d2ff62dd65b590c0dcd0d7d8f7ea09a46aeb21a9",
+      "expandedRowSha256": "9f58e7e950c882d7ea60174bbe7675f258166d43992850abdc21f23e7c28dbcb",
+      "runtimeRowSha256": "f60cb4beb78bf979d8fcf623e078ad1286ea31c507d3afd6669ceb8eaa50d0fc"
+    },
+    {
+      "ref": "18:63",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w7: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w10: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading.",
+        "w16: Replace a fragmented contextual phrase with the complete lexical verb and conjunction."
+      ],
+      "incrementalCardWords": [
+        7,
+        10,
+        16
+      ],
+      "priorSourceRowSha256": "a7fdfd45bed17a8d5fdc39a949826e9deb81664a4eef3bd673d9a13a60865d39",
+      "sourceRowSha256": "7eb771fd56925b4ac610c8ad187f23fb2224a0dadaa3635ca7f2948894b7933d",
+      "expandedRowSha256": "5167247c18896810876748c0cf5d92c46b5a8227c36b500468f0df0364b3655b",
+      "runtimeRowSha256": "ed7dd4cf0951acd58fd7eb41eedfdae69172ca45bd119e2979adce91dfa96df0"
+    },
+    {
+      "ref": "18:64",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "ec8377c2b696ba7c6013509afd8f69a69c1ec8c8ede5613d86fd2e9f6937ed30",
+      "sourceRowSha256": "ec8377c2b696ba7c6013509afd8f69a69c1ec8c8ede5613d86fd2e9f6937ed30",
+      "expandedRowSha256": "a7bf77fa14b36e2c392076bfab794b86686a4945cef92d2159abcc05c45c32de",
+      "runtimeRowSha256": "617b52ab04ac9968d5a13b1fcac1932fa6ec146763e369ba3f0477b4bdd80def"
+    },
+    {
+      "ref": "18:65",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w9: Restore both the first-person plural subject and singular object carried by وَعَلَّمْنَاهُ."
+      ],
+      "incrementalCardWords": [
+        9
+      ],
+      "priorSourceRowSha256": "fd825aef9d2849808aeb208fa947e2c1f4e88c95a001b5c634d0e59f0a5a01c0",
+      "sourceRowSha256": "6db200db28281cd59524fd9229375c76ee63ca4d981127068653bb73688063c2",
+      "expandedRowSha256": "d3c1677dfecc7f1f70c25325fe4882a0f6bd2bf8e355ba7ef7d5ba12d41c9870",
+      "runtimeRowSha256": "31e5075d1755c74e61f49f90e31af3282accd41e65b6a5b30867cb897ecb9d61"
+    },
+    {
+      "ref": "18:66",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "de37642b7d5f0ce355d1ff460744d3f11055866d6ce50c7992a58fa59055eb49",
+      "sourceRowSha256": "de37642b7d5f0ce355d1ff460744d3f11055866d6ce50c7992a58fa59055eb49",
+      "expandedRowSha256": "072b5e979455eb7fc2a6771efb43697388116ecf0c644ffc7daf23df0dde665c",
+      "runtimeRowSha256": "a8a4d79d4f0ac5099b5190cbe75925320860282a5c4f14cd2f130034af8b9080"
+    },
+    {
+      "ref": "18:67",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w2: Render the explicit emphasis and second-person pronoun in إِنَّكَ."
+      ],
+      "incrementalCardWords": [
+        2
+      ],
+      "priorSourceRowSha256": "cae40145f3032f0505dc30ef982ace0ba91fa905736b9fd13f018c669b928992",
+      "sourceRowSha256": "eec24ed29c5c174f7e0a65ccd0f84f1183f888b56a992761f2414f806ca74eeb",
+      "expandedRowSha256": "174a6b1c7ba4df7d23058422000d2865515702a349b013ddb353064db64848bb",
+      "runtimeRowSha256": "06f2cdcac8cd85b65ed842deb79efdf353b87db803214e3141e05f09250e41ed"
+    },
+    {
+      "ref": "18:68",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w1: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        1
+      ],
+      "priorSourceRowSha256": "df5270e7375e7c5ae5e7f7e0e6263247fda92d5b3d1fe6fa53944971d374dacc",
+      "sourceRowSha256": "9c3a4a8c396dacbd445b044887b7214fc118d9183ba6d288f0573e03a6bfa38b",
+      "expandedRowSha256": "3e51cf17b68c66ec58982a3ca66da3aad1e8ede883000210f2aa1773307cbab9",
+      "runtimeRowSha256": "a6c36ac2262c28aa2c42ef221d4c6b8131ca6e4b06e970d80c929d2bfa816258"
+    },
+    {
+      "ref": "18:69",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w7: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        7
+      ],
+      "priorSourceRowSha256": "2fe85fad300b4971c430533504d299fe2b2c9951a5b0eb374d879054a369ae76",
+      "sourceRowSha256": "50e243f1dfb492814754ad704aec688959390fb39622561fb5685d626d1708cc",
+      "expandedRowSha256": "642c1dca299b0f7c8e2d50744cd6b1c6835b575f158cd9eea95b6b06eb824e85",
+      "runtimeRowSha256": "182da312489469dad2a398fc161a6465c69cd9eb1ced565fd27e872dc4ab418d"
+    },
+    {
+      "ref": "18:70",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "836441094de094d329e3d4d5a3cedc8345fb38c588f76e373ec223a5048e6d00",
+      "sourceRowSha256": "836441094de094d329e3d4d5a3cedc8345fb38c588f76e373ec223a5048e6d00",
+      "expandedRowSha256": "6c2c1a1daa1a54a8b7e32170f011ff5e2cc69656cd6eaa20dcf54839c12e432d",
+      "runtimeRowSha256": "34ebbdc3189cc73cf9b4b4eae6cd87d7104f9a6bd2fa33f058f0a889620134e5"
+    },
+    {
+      "ref": "18:71",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "5734b732862c9b0e25117e4cb80a0e4d5e55d9bb5a00065b68291f9f8e2d65bf",
+      "sourceRowSha256": "5734b732862c9b0e25117e4cb80a0e4d5e55d9bb5a00065b68291f9f8e2d65bf",
+      "expandedRowSha256": "7dadbf421d065116d8d3192b0247a31aca84eb4ff7e8ce2809d1bfb9a6f65552",
+      "runtimeRowSha256": "df12febcc495d1c51dcad6ac2b5468ff1b8a1850f14509ded3d3cbe783acac3a"
+    },
+    {
+      "ref": "18:72",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "c158ddc3c5728fc20633f701ae5b7e0e7d3fa1ec0de77a010a4856580c24ba5e",
+      "sourceRowSha256": "c158ddc3c5728fc20633f701ae5b7e0e7d3fa1ec0de77a010a4856580c24ba5e",
+      "expandedRowSha256": "4d8e2b875a44749425d82f19f5320ef4153cdd2c88bc46b1b902b9eb9a6dfd66",
+      "runtimeRowSha256": "501029a092da7ec5af5fc603d4821ca4224c08f613ba9fafd93a3cf3816fe15f"
+    },
+    {
+      "ref": "18:73",
+      "incrementalGeneratedDeltaRead": true,
+      "decision": "Accepted after reading the complete updated paragraph, incremental Arabic/card/note/target changes, and retained exceptions.",
+      "reasons": [
+        "w6: Complete the attached conjunction/emphasis and, where present, subject/object in the standalone base card; retain the fluent contextual reading."
+      ],
+      "incrementalCardWords": [
+        6
+      ],
+      "priorSourceRowSha256": "1730bb47af6c3b003e6a484d17ed79112f8edc565d57b4dd8fe595d0a7f848f9",
+      "sourceRowSha256": "9d4e86f8c43573d041572d9a787b2fe97ef46194d78b2747ee08def7c5a4d95b",
+      "expandedRowSha256": "a8a729da5fcf11d14debb6fc0f65a3440607e586ea5e3377cd2059a52ee8b957",
+      "runtimeRowSha256": "9508b06096df154e93c5168c2c9649413afcb93b7d0d78d3dba759acb3535467"
+    },
+    {
+      "ref": "18:74",
+      "incrementalGeneratedDeltaRead": false,
+      "decision": "Unchanged from the complete original post-fix manual rereading; retained that prior semantic decision and verified current data parity.",
+      "reasons": [],
+      "incrementalCardWords": [],
+      "priorSourceRowSha256": "72161d8dde3db32648b6997e435a8ace0942e67cdeb9a94f0960cfc280b25f8b",
+      "sourceRowSha256": "72161d8dde3db32648b6997e435a8ace0942e67cdeb9a94f0960cfc280b25f8b",
+      "expandedRowSha256": "fc56ea2632867eb54d04489c4bd9a321364dc66f3072e249a1bcca58ee2f3539",
+      "runtimeRowSha256": "21a52e36f02017d4b11b4e6741e91d344887208a0690fe02bf11b69e223fb742"
+    }
+  ],
+  "unresolvedDefects": [],
+  "limits": "Manual semantic rereading and static data tracing. Production-page native interaction results are independently owned by the tap reviewer."
+}

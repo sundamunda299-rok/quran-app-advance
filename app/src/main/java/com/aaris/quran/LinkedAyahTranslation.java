@@ -73,23 +73,62 @@ final class LinkedAyahTranslation extends LinearLayout {
     private boolean selectedFromArabic;
     private boolean hindiHeld;
     private Consumer<String> openContinuation;
-    private LinkedAyahTranslation continuationSource;
-    private LinkedAyahTranslation continuationReader;
+    private final Map<String, LinkedAyahTranslation> continuationSources = new HashMap<>();
+    private final List<LinkedAyahTranslation> continuationReaders = new ArrayList<>();
 
     void setContinuationListener(Consumer<String> listener) {
         openContinuation = listener;
     }
 
     void connectContinuationFrom(LinkedAyahTranslation source) {
+        if (source == null || source == this) return;
         for (Passage passage : passages) {
             for (ReadingAlignment.Segment segment : passage.clause.hindi) {
                 if (segment.continuedFrom != null && source.continuationWord(segment.continuedFrom) != null) {
-                    continuationSource = source;
-                    source.continuationReader = this;
-                    return;
+                    LinkedAyahTranslation previous = continuationSources.put(segment.continuedFrom, source);
+                    if (previous != null && previous != source && !continuationSources.containsValue(previous)) {
+                        previous.continuationReaders.remove(this);
+                    }
+                    if (!source.continuationReaders.contains(this)) source.continuationReaders.add(this);
                 }
             }
         }
+    }
+
+    /** Resolve reviewed on-page continuations using their exact earlier word IDs. */
+    void connectDisplayedContinuations(int surah, int ayah, List<LinkedAyahTranslation> earlierReaders) {
+        boolean paraFifteen = surah == 17 || surah == 18 && ayah <= 74;
+        if (paraFifteen) {
+            // A source can be several ayahs earlier and can serve more than one
+            // later ayah, as 18:1 does for both 18:2 and 18:4.
+            for (LinkedAyahTranslation source : earlierReaders) connectContinuationFrom(source);
+        } else if (!earlierReaders.isEmpty()
+                && (surah >= 67 && surah <= 77 || surah == 30 && ayah == 18)) {
+            // Preserve the existing adjacent-only policy outside Para 15.
+            connectContinuationFrom(earlierReaders.get(earlierReaders.size() - 1));
+        }
+    }
+
+    private boolean hasContinuationSelection() {
+        for (Map.Entry<String, LinkedAyahTranslation> entry : continuationSources.entrySet()) {
+            ContentStore.Word word = entry.getValue().selectedWord;
+            if (word != null && entry.getKey().equals(word.id)) return true;
+        }
+        return false;
+    }
+
+    private void invalidateContinuationReaders() {
+        for (LinkedAyahTranslation reader : continuationReaders) reader.translation.invalidate();
+    }
+
+    private void disconnectContinuations() {
+        for (LinkedAyahTranslation source : continuationSources.values()) source.continuationReaders.remove(this);
+        continuationSources.clear();
+        for (LinkedAyahTranslation reader : continuationReaders) {
+            reader.continuationSources.entrySet().removeIf(entry -> entry.getValue() == this);
+            reader.translation.invalidate();
+        }
+        continuationReaders.clear();
     }
 
     private ContentStore.Word continuationWord(String id) {
@@ -167,7 +206,7 @@ final class LinkedAyahTranslation extends LinearLayout {
         translationColor = Appearance.readableAcross(appearance.translationInk(), surface, clauseColor);
         translation = new TextView(context) {
             @Override protected void onDraw(Canvas canvas) {
-                if ((selected != null || continuationSource != null && continuationSource.hasSelection())
+                if ((selected != null || hasContinuationSelection())
                         && getText() instanceof Spanned) {
                     Spanned hindi = (Spanned) getText();
                     for (HindiSpan span : hindi.getSpans(0, hindi.length(), HindiSpan.class)) {
@@ -299,12 +338,15 @@ final class LinkedAyahTranslation extends LinearLayout {
         void activate(boolean hold) {
             if (continuedFrom != null) {
                 clearSelection();
-                ContentStore.Word sourceWord = continuationSource == null
-                        ? null : continuationSource.continuationWord(continuedFrom);
+                LinkedAyahTranslation source = continuationSources.get(continuedFrom);
+                ContentStore.Word sourceWord = source == null ? null : source.continuationWord(continuedFrom);
                 if (sourceWord != null) {
-                    continuationSource.selection.choose(continuationSource, sourceWord, false, hold);
-                    QuranText sourceArabic = continuationSource.arabic;
-                    sourceArabic.requestRectangleOnScreen(new Rect(0, 0, sourceArabic.getWidth(), sourceArabic.getHeight()));
+                    QuranText sourceArabic = source.arabic;
+                    // The page clears its old selection on scroll. Finish the
+                    // navigation first so it cannot clear the new source word.
+                    sourceArabic.requestRectangleOnScreen(
+                            new Rect(0, 0, sourceArabic.getWidth(), sourceArabic.getHeight()), true);
+                    source.selection.choose(source, sourceWord, false, hold);
                 } else if (openContinuation != null) {
                     openContinuation.accept(continuedFrom);
                 }
@@ -313,8 +355,9 @@ final class LinkedAyahTranslation extends LinearLayout {
             selection.choose(LinkedAyahTranslation.this, target.passage.wordAt(target.link.firstWord), false, hold);
         }
         boolean isActive() {
-            return owners.contains(selected) || continuedFrom != null && continuationSource != null
-                    && continuationSource.selectedWord != null && continuedFrom.equals(continuationSource.selectedWord.id);
+            LinkedAyahTranslation source = continuationSources.get(continuedFrom);
+            return owners.contains(selected) || source != null && source.selectedWord != null
+                    && continuedFrom.equals(source.selectedWord.id);
         }
         @Override public void updateDrawState(TextPaint paint) {
             boolean active = isActive();
@@ -453,7 +496,7 @@ final class LinkedAyahTranslation extends LinearLayout {
         selectedFromArabic = fromArabic;
         if (firstSelection) renderTranslation(true);
         translation.invalidate();
-        if (continuationReader != null) continuationReader.translation.invalidate();
+        invalidateContinuationReaders();
         arabic.selectAligned(passage.wordAt(passage.first).start, passage.wordAt(passage.last).end,
                 first.start, last.end, clauseColor, wordColor);
         showGloss(next, word, fromArabic);
@@ -543,7 +586,7 @@ final class LinkedAyahTranslation extends LinearLayout {
         pinned = false;
         renderTranslation(false);
         translation.invalidate();
-        if (continuationReader != null) continuationReader.translation.invalidate();
+        invalidateContinuationReaders();
         arabic.select(null);
         explanation.animate().cancel();
         explanation.setAlpha(1);
@@ -552,6 +595,7 @@ final class LinkedAyahTranslation extends LinearLayout {
 
     @Override protected void onDetachedFromWindow() {
         clearSelection();
+        disconnectContinuations();
         super.onDetachedFromWindow();
     }
 }

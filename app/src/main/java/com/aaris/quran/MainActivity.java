@@ -1382,7 +1382,7 @@ public final class MainActivity extends Activity {
         List<String> pageWordIds=new ArrayList<>();
         for(List<ContentStore.Word> words:pageWords.values())for(ContentStore.Word word:words)pageWordIds.add(word.id);
         Map<String,Recall.State> learningStates=learning.states(pageWordIds);long recallNow=System.currentTimeMillis();
-        LinkedAyahTranslation previousAlignment = null;
+        List<LinkedAyahTranslation> displayedAlignments = new ArrayList<>();
         for(Ayah a:ayahs){
             LinearLayout panel=card(page,Surface.Kind.MUSHAF);panel.setBackground(Glass.touch(this,Surface.Kind.MUSHAF,highContrast));Glass.cardMotion(panel);
             pad(panel,16,linkedFatiha?8:12);
@@ -1421,10 +1421,7 @@ public final class MainActivity extends Activity {
                     ContentStore.Word sourceWord = content.word(wordId);
                     if (sourceWord != null) wordDetails(sourceWord, "hi");
                 });
-                if (previousAlignment != null && ((a.surah >= 67 && a.surah <= 77)
-                        || (a.surah == 30 && a.number == 18))) {
-                    aligned.connectContinuationFrom(previousAlignment);
-                }
+                aligned.connectDisplayedContinuations(a.surah, a.number, displayedAlignments);
                 panel.setOnClickListener(v->{
                     if(activeLinkedTranslation!=null&&activeLinkedTranslation.hasSelection()){hidePeek();return;}
                     v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);ayahActions(a);
@@ -1437,7 +1434,7 @@ public final class MainActivity extends Activity {
                 rule.topMargin=dp(this,3);rule.bottomMargin=dp(this,9);panel.addView(divider,rule);
                 panel.addView(aligned,new LinearLayout.LayoutParams(-1,-2));
             }else renderTranslation(panel,pageTranslations.get(a.id));
-            previousAlignment = aligned;
+            displayedAlignments.add(aligned);
             for(ContentStore.Word w:words){Recall.State memory=learningStates.get(w.id);if(memory!=null&&memory.active&&memory.reviews>0&&memory.due<=recallNow){
                 gap(panel,12);TextView recall=button("Review due word",()->review(w.id));panel.addView(recall);break;
             }}

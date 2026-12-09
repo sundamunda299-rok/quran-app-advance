@@ -1,0 +1,44 @@
+{
+  "acceptedCommit": "079a7cd8834f3fbb2105a865ed2def12ebc937e3",
+  "acceptedGitBlob": "9aff339a4e0044a09130106730fcd4078902984e",
+  "acceptedMethods": 269,
+  "previousPara15Methods": 277,
+  "integratedMethods": 280,
+  "defaultBatches": 62,
+  "allAcceptedTestBodiesByteIdentical": true,
+  "allPreviousPara15TestBodiesByteIdentical": true,
+  "acceptedMigrationAndCardHelpersByteIdentical": true,
+  "narrow17_47LiteralRetained": true,
+  "newIncomingTests": [
+    "juzSixteenFreshRereadLiteralTargetsAtBothWidths",
+    "juzSixteenFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+    "juzSixteenFreshRereadWordCardsAtBothWidths"
+  ],
+  "para15Additions": [
+    "continuationPageRoutingPreservesLegacyAdjacentPolicy",
+    "juzFifteenContinuationGraphDetachesWithoutStaleSelection",
+    "juzFifteenContinuationScrollKeepsNewSourceSelection",
+    "juzFifteenDisplayedContinuationsKeepMissingSourceFallback",
+    "juzFifteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+    "juzFifteenExactSuppliedTextKeepsSelectionAndPinState",
+    "juzFifteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+    "juzFifteenReviewedContinuationsAtBothWidthsAndLayouts",
+    "juzFifteenReviewedLiteralTargetsAtBothWidths",
+    "juzFifteenReviewedWordMeaningsAtBothWidths",
+    "productionTapsForEveryJuzFifteenWordAtBothWidthsAndLayouts"
+  ],
+  "sha256": "54f41974190e12ad5b1593ae9fa0ec50ac75057e57bb24cfa6ee4d99a2937e27",
+  "mergedConflicts": "Five shared-scope conflict blocks resolved by retaining both disjoint Para15/Para16 predicates and both sets of fresh-gesture/exact-owner checks.",
+  "acceptedRunnerFiles": {
+    "docs/easy-hindi-reviews/native-reader/run_all.py": {
+      "acceptedGitBlob": "402ae109b2481a78ed2bbbca7404fc8ed8078488",
+      "currentGitBlob": "402ae109b2481a78ed2bbbca7404fc8ed8078488",
+      "byteIdentical": true
+    },
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py": {
+      "acceptedGitBlob": "2c020079ecb09458613723f102300f256e91a4b3",
+      "currentGitBlob": "2c020079ecb09458613723f102300f256e91a4b3",
+      "byteIdentical": true
+    }
+  }
+}

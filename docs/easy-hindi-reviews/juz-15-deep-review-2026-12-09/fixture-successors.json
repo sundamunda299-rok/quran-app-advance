@@ -1,0 +1,2638 @@
+{
+  "basis": "Independently authored second-reading fixture proposals; no expected values are generated from selection results.",
+  "replacements": [
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "18:24",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "सिवाय",
+            "text": "सिवाय"
+          }
+        ]
+      },
+      "after": {
+        "ref": "18:24",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "सिवाय यह कहने के कि",
+            "text": "सिवाय"
+          },
+          {
+            "anchor": "सिवाय यह कहने के कि",
+            "text": "के"
+          }
+        ]
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "before": {
+        "ref": "18:24",
+        "word": 1,
+        "base": "सिवा",
+        "context": "सिवाय",
+        "noteContains": "कहने के वाला भाग पिछली आयत के कहो से जारी है"
+      },
+      "after": {
+        "ref": "18:24",
+        "word": 1,
+        "base": "सिवा",
+        "context": "सिवाय … के",
+        "noteContains": "इल्ला यहाँ सिवाय … के का भाव देता है। यह कहने वाला भाग पिछली आयत के तक़ूलन्न से जारी है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "continuation-cases.json",
+      "before": {
+        "ref": "18:24",
+        "anchor": "सिवाय यह कहने के कि",
+        "text": "यह कहने के",
+        "continuedFrom": "Q:18:23:W:2"
+      },
+      "after": {
+        "ref": "18:24",
+        "anchor": "सिवाय यह कहने के कि",
+        "text": "यह कहने",
+        "continuedFrom": "Q:18:23:W:2"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "17:7",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "ताकि वे",
+            "text": "ताकि वे"
+          },
+          {
+            "anchor": "का रंग ग़म से बदल दें",
+            "text": "का रंग ग़म से बदल दें"
+          }
+        ]
+      },
+      "after": {
+        "ref": "17:7",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "भेजा ताकि वे तुम्हारे",
+            "text": "ताकि वे"
+          },
+          {
+            "anchor": "चेहरों का रंग ग़म से बदल दें और",
+            "text": "रंग ग़म से बदल दें"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Attach the Hindi genitive ka to your-faces, not the purpose verb; preserve our documented neutral sending bridge and explicit purpose base."
+    },
+    {
+      "file": "literal-cases.json",
+      "before": {
+        "ref": "17:104",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "उसके बाद",
+            "text": "उसके बाद"
+          }
+        ]
+      },
+      "after": {
+        "ref": "17:104",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "उसके बाद बनी",
+            "text": "बाद"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Split FROM+AFTER-HIM into precise individual links; HIS remains only with AFTER, with AFTER shared to FROM."
+    },
+    {
+      "file": "reverse-cases.json",
+      "before": {
+        "ref": "17:104",
+        "word": 2,
+        "anchor": "उसके बाद",
+        "text": "उसके बाद",
+        "expectedWords": [
+          2,
+          3
+        ]
+      },
+      "after": {
+        "ref": "17:104",
+        "word": 3,
+        "anchor": "उसके बाद",
+        "text": "उसके बाद"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Split FROM+AFTER-HIM into precise individual links; HIS remains only with AFTER, with AFTER shared to FROM."
+    }
+  ],
+  "added": [
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "18:6",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "इस पैगाम पर",
+            "text": "इस"
+          },
+          {
+            "anchor": "इस पैगाम पर",
+            "text": "पर"
+          }
+        ]
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "18:6",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "इस पैगाम पर",
+            "text": "पैगाम"
+          }
+        ]
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "18:8",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "और जो कुछ",
+            "text": "और"
+          },
+          {
+            "anchor": "हम उसे ज़रूर",
+            "text": "हम"
+          },
+          {
+            "anchor": "हम उसे ज़रूर",
+            "text": "ज़रूर"
+          }
+        ]
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "18:8",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "हम उसे ज़रूर",
+            "text": "ज़रूर"
+          },
+          {
+            "anchor": "बंजर मैदान बना देंगे",
+            "text": "बना देंगे"
+          }
+        ]
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "18:19",
+        "word": 23,
+        "pieces": [
+          {
+            "anchor": "अपने ये चाँदी के सिक्के देकर",
+            "text": "अपने"
+          },
+          {
+            "anchor": "अपने ये चाँदी के सिक्के देकर",
+            "text": "चाँदी के सिक्के देकर"
+          }
+        ]
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "18:19",
+        "word": 24,
+        "pieces": [
+          {
+            "anchor": "अपने ये चाँदी के सिक्के देकर",
+            "text": "ये"
+          }
+        ]
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "18:23",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "हरगिज़ यह न कहो",
+            "text": "हरगिज़"
+          },
+          {
+            "anchor": "हरगिज़ यह न कहो",
+            "text": "न"
+          }
+        ]
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "18:23",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "हरगिज़ यह न कहो",
+            "text": "हरगिज़"
+          },
+          {
+            "anchor": "हरगिज़ यह न कहो",
+            "text": "यह"
+          },
+          {
+            "anchor": "हरगिज़ यह न कहो",
+            "text": "कहो"
+          }
+        ]
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "18:23",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "मैं यह कल कर दूँगा",
+            "text": "मैं"
+          }
+        ]
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "18:39",
+        "word": 18,
+        "pieces": [
+          {
+            "anchor": "धन और औलाद में",
+            "text": "धन"
+          },
+          {
+            "anchor": "धन और औलाद में",
+            "text": "में"
+          }
+        ]
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "18:39",
+        "word": 19,
+        "pieces": [
+          {
+            "anchor": "धन और औलाद में",
+            "text": "और औलाद में"
+          }
+        ]
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "18:67",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "बेशक तुम मेरे साथ",
+            "text": "बेशक तुम"
+          }
+        ]
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:6",
+        "word": 9,
+        "anchor": "इस पैगाम पर",
+        "text": "पर"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:6",
+        "word": 10,
+        "anchor": "इस पैगाम पर",
+        "text": "पैगाम"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:8",
+        "word": 1,
+        "anchor": "और जो कुछ",
+        "text": "और"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:8",
+        "word": 1,
+        "anchor": "हम उसे ज़रूर",
+        "text": "हम"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:8",
+        "word": 2,
+        "anchor": "हम उसे ज़रूर",
+        "text": "ज़रूर"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:8",
+        "word": 2,
+        "anchor": "बंजर मैदान बना देंगे",
+        "text": "बना देंगे"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:19",
+        "word": 23,
+        "anchor": "अपने ये चाँदी के सिक्के देकर",
+        "text": "अपने"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:19",
+        "word": 24,
+        "anchor": "अपने ये चाँदी के सिक्के देकर",
+        "text": "ये"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:19",
+        "word": 23,
+        "anchor": "अपने ये चाँदी के सिक्के देकर",
+        "text": "चाँदी के सिक्के देकर"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:23",
+        "word": 1,
+        "anchor": "हरगिज़ यह न कहो",
+        "text": "हरगिज़"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:23",
+        "word": 2,
+        "anchor": "हरगिज़ यह न कहो",
+        "text": "कहो"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:23",
+        "word": 4,
+        "anchor": "मैं यह कल कर दूँगा",
+        "text": "मैं"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:24",
+        "word": 1,
+        "anchor": "सिवाय यह कहने के कि",
+        "text": "सिवाय"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:24",
+        "word": 1,
+        "anchor": "सिवाय यह कहने के कि",
+        "text": "के"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:39",
+        "word": 18,
+        "anchor": "धन और औलाद में",
+        "text": "धन"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:39",
+        "word": 19,
+        "anchor": "धन और औलाद में",
+        "text": "में"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:39",
+        "word": 19,
+        "anchor": "धन और औलाद में",
+        "text": "औलाद"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "18:67",
+        "word": 2,
+        "anchor": "बेशक तुम मेरे साथ",
+        "text": "बेशक तुम"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:6",
+        "word": 9,
+        "base": "इस पर",
+        "context": "इस … पर",
+        "noteContains": "इस शब्द की शुरुआत में बि का भाव पर है। बीच में आने वाले पैगाम के लिए अलग अरबी शब्द है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:6",
+        "word": 10,
+        "base": "पैगाम",
+        "context": "पैगाम",
+        "noteContains": "यहाँ इस शब्द का मतलब है: पैगाम।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:7",
+        "word": 11,
+        "base": "काम",
+        "context": "काम करता है",
+        "noteContains": "यह काम का नाम है। वाक्य में कौन अच्छे काम करता है कहकर इसी बात को समझाया गया है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:8",
+        "word": 1,
+        "base": "और बेशक हम",
+        "context": "और हम … ज़रूर",
+        "noteContains": "इन्ना और अगले शब्द की शुरुआत में लाम, दोनों बात पर ज़ोर देते हैं। हिंदी में ज़रूर उसी ज़ोर को दिखाता है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:14",
+        "word": 1,
+        "base": "और हमने मज़बूत किया",
+        "context": "हमने मज़बूत किया",
+        "noteContains": "यहाँ इस शब्द का मतलब है: हमने मज़बूत किया।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:16",
+        "word": 1,
+        "base": "और जब",
+        "context": "जब",
+        "noteContains": "यहाँ इस शब्द का मतलब है: जब।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:17",
+        "word": 1,
+        "base": "और तुम देखते",
+        "context": "तुम देखते",
+        "noteContains": "यहाँ इस शब्द का मतलब है: तुम देखते।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:17",
+        "word": 10,
+        "base": "और जब",
+        "context": "जब",
+        "noteContains": "यहाँ इस शब्द का मतलब है: जब।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:17",
+        "word": 28,
+        "base": "और जो",
+        "context": "जिसे",
+        "noteContains": "यहाँ इस शब्द का मतलब है: जिसे।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:18",
+        "word": 1,
+        "base": "और तुम उन्हें समझते",
+        "context": "तुम उन्हें समझते",
+        "noteContains": "यहाँ इस शब्द का मतलब है: तुम उन्हें समझते।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:18",
+        "word": 5,
+        "base": "और हम उनकी करवट बदलते हैं",
+        "context": "हम उनकी करवट बदलते थे",
+        "noteContains": "यहाँ इस शब्द का मतलब है: हम उनकी करवट बदलते थे।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:18",
+        "word": 10,
+        "base": "और उनका कुत्ता",
+        "context": "उनका कुत्ता",
+        "noteContains": "यहाँ इस शब्द का मतलब है: उनका कुत्ता।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:19",
+        "word": 1,
+        "base": "और इसी तरह",
+        "context": "इसी तरह",
+        "noteContains": "यहाँ इस शब्द का मतलब है: इसी तरह।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:20",
+        "word": 10,
+        "base": "और नहीं",
+        "context": "नहीं",
+        "noteContains": "लन आगे किसी काम के न होने का भाव देता है। इस आयत में कभी भी का अर्थ आख़िर में आए अबदा से भी जुड़ता है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:21",
+        "word": 1,
+        "base": "और इसी तरह",
+        "context": "इसी तरह",
+        "noteContains": "यहाँ इस शब्द का मतलब है: इसी तरह।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:21",
+        "word": 9,
+        "base": "और यह कि",
+        "context": "और यह कि",
+        "noteContains": "यह किसी बात पर ज़ोर देता है या उसे पिछली बात से जोड़ता है। यहाँ का रूप वाक्य में देखो।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:23",
+        "word": 1,
+        "base": "और मत",
+        "context": "हरगिज़ न",
+        "noteContains": "ला मना करता है। अगले शब्द के आख़िर का नून उस मनाही पर ज़ोर देता है; दोनों का भाव हरगिज़ न में आता है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:23",
+        "word": 2,
+        "base": "तुम कहो",
+        "context": "कहो",
+        "noteContains": "आख़िर का नून बात पर ज़ोर देता है। ला के साथ यह हरगिज़ न कहो का भाव देता है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:23",
+        "word": 4,
+        "base": "बेशक मैं",
+        "context": "मैं",
+        "noteContains": "इन्ना बोलने वाले के दावे पर ज़ोर देता है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:24",
+        "word": 5,
+        "base": "और याद करो",
+        "context": "याद करो",
+        "noteContains": "यहाँ इस शब्द का मतलब है: याद करो।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:24",
+        "word": 9,
+        "base": "और कहो",
+        "context": "कहो",
+        "noteContains": "यहाँ इस शब्द का मतलब है: कहो।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:25",
+        "word": 1,
+        "base": "और वे ठहरे रहे",
+        "context": "वे रहे",
+        "noteContains": "यहाँ इस शब्द का मतलब है: वे रहे।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:27",
+        "word": 1,
+        "base": "और पढ़ो",
+        "context": "पढ़ते रहो",
+        "noteContains": "यहाँ इस शब्द का मतलब है: पढ़ते रहो।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:28",
+        "word": 1,
+        "base": "और सब्र से जमे रहो",
+        "context": "सब्र से जमे रहो",
+        "noteContains": "यह हिदायत सुबह-शाम अपने रब को पुकारने वालों की संगत में रहने के बारे में है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:29",
+        "word": 1,
+        "base": "और कहो",
+        "context": "कह दो",
+        "noteContains": "यहाँ इस शब्द का मतलब है: कह दो।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:29",
+        "word": 11,
+        "base": "बेशक हमने",
+        "context": "हमने",
+        "noteContains": "यहाँ इस शब्द का मतलब है: हमने।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:29",
+        "word": 18,
+        "base": "और अगर",
+        "context": "अगर",
+        "noteContains": "यहाँ इस शब्द का मतलब है: अगर।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:30",
+        "word": 6,
+        "base": "बेशक हम",
+        "context": "हम",
+        "noteContains": "यहाँ इस शब्द का मतलब है: हम।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:32",
+        "word": 1,
+        "base": "और सुनाओ",
+        "context": "सुनाओ",
+        "noteContains": "यहाँ इस शब्द का मतलब है: सुनाओ।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:32",
+        "word": 10,
+        "base": "और हमने दोनों को घेर दिया",
+        "context": "चारों ओर … लगाए",
+        "noteContains": "यहाँ खजूर के पेड़ अंगूर के दोनों बाग़ों के चारों ओर लगाए गए थे।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:33",
+        "word": 9,
+        "base": "और हमने बहा दी",
+        "context": "हमने बहाई थी",
+        "noteContains": "यहाँ इस शब्द का मतलब है: हमने बहाई थी।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:34",
+        "word": 1,
+        "base": "और थी",
+        "context": "थी",
+        "noteContains": "यहाँ इस शब्द का मतलब है: थी।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:34",
+        "word": 6,
+        "base": "जबकि वह",
+        "context": "वह",
+        "noteContains": "वह उसी साथी से बात करते हुए यह बात कह रहा था। यहाँ वाव उसी समय की हालत जोड़ता है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:35",
+        "word": 1,
+        "base": "और वह दाख़िल हुआ",
+        "context": "वह दाख़िल हुआ",
+        "noteContains": "यहाँ इस शब्द का मतलब है: वह दाख़िल हुआ।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:36",
+        "word": 5,
+        "base": "और अगर",
+        "context": "अगर",
+        "noteContains": "यहाँ इस शब्द का मतलब है: अगर।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:38",
+        "word": 1,
+        "base": "मगर मैं",
+        "context": "मगर मैं तो कहता हूँ",
+        "noteContains": "लाकिन्ना यहाँ मगर मैं का भाव देता है। हिंदी में मैं तो कहता हूँ बोलने वाले की अपनी बात पर ज़ोर देने का सहज ढंग है; यहाँ अलग कहने की क्रिया नहीं लिखी है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:38",
+        "word": 5,
+        "base": "और नहीं",
+        "context": "नहीं",
+        "noteContains": "यहाँ इस शब्द का मतलब है: नहीं।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:39",
+        "word": 1,
+        "base": "और क्यों नहीं",
+        "context": "क्यों न",
+        "noteContains": "यहाँ इस शब्द का मतलब है: क्यों न।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:42",
+        "word": 1,
+        "base": "और घेर लिया गया",
+        "context": "तबाही ने घेर लिया",
+        "noteContains": "यह घेर लिए जाने की क्रिया है। यहाँ पैदावार के तबाही से घिरने की बात है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:42",
+        "word": 14,
+        "base": "और वह कहता है",
+        "context": "वह कहने लगा",
+        "noteContains": "यहाँ इस शब्द का मतलब है: वह कहने लगा।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:43",
+        "word": 1,
+        "base": "और नहीं",
+        "context": "नहीं",
+        "noteContains": "यहाँ इस शब्द का मतलब है: नहीं।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:43",
+        "word": 9,
+        "base": "और नहीं",
+        "context": "और … न",
+        "noteContains": "यहाँ इस शब्द का मतलब है: और … न।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:45",
+        "word": 1,
+        "base": "और बताओ",
+        "context": "बताओ",
+        "noteContains": "यहाँ इस शब्द का मतलब है: बताओ।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:45",
+        "word": 18,
+        "base": "और है",
+        "context": "है",
+        "noteContains": "यहाँ इस शब्द का मतलब है: है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:46",
+        "word": 6,
+        "base": "और बाक़ी रहने वाले",
+        "context": "बाक़ी रहने वाले",
+        "noteContains": "यहाँ इस शब्द का मतलब है: बाक़ी रहने वाले।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:47",
+        "word": 1,
+        "base": "और जिस दिन",
+        "context": "जिस दिन",
+        "noteContains": "यहाँ इस शब्द का मतलब है: जिस दिन।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:47",
+        "word": 7,
+        "base": "और हम उन्हें इकट्ठा करेंगे",
+        "context": "हम सबको इकट्ठा करेंगे",
+        "noteContains": "यहाँ इस शब्द का मतलब है: हम सबको इकट्ठा करेंगे।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:48",
+        "word": 1,
+        "base": "और वे पेश किए जाएँगे",
+        "context": "वे पेश किए जाएँगे",
+        "noteContains": "यहाँ इस शब्द का मतलब है: वे पेश किए जाएँगे।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:49",
+        "word": 1,
+        "base": "और रखी जाएगी",
+        "context": "सामने रखी जाएगी",
+        "noteContains": "यहाँ इस शब्द का मतलब है: सामने रखी जाएगी।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:49",
+        "word": 8,
+        "base": "और वे कहेंगे",
+        "context": "वे कहेंगे",
+        "noteContains": "यहाँ इस शब्द का मतलब है: वे कहेंगे।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:49",
+        "word": 20,
+        "base": "और वे पाएँगे",
+        "context": "पाएँगे",
+        "noteContains": "यहाँ इस शब्द का मतलब है: पाएँगे।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:50",
+        "word": 1,
+        "base": "और जब",
+        "context": "जब",
+        "noteContains": "यहाँ इस शब्द का मतलब है: जब।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:51",
+        "word": 9,
+        "base": "और नहीं",
+        "context": "नहीं",
+        "noteContains": "यहाँ इस शब्द का मतलब है: नहीं।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:52",
+        "word": 1,
+        "base": "और जिस दिन",
+        "context": "जिस दिन",
+        "noteContains": "यहाँ इस शब्द का मतलब है: जिस दिन।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:52",
+        "word": 11,
+        "base": "और हम बना देंगे",
+        "context": "हम बना देंगे",
+        "noteContains": "यहाँ इस शब्द का मतलब है: हम बना देंगे।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:53",
+        "word": 1,
+        "base": "और देखेंगे",
+        "context": "देखेंगे",
+        "noteContains": "यहाँ इस शब्द का मतलब है: देखेंगे।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:53",
+        "word": 7,
+        "base": "और नहीं",
+        "context": "नहीं",
+        "noteContains": "यहाँ इस शब्द का मतलब है: नहीं।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:54",
+        "word": 1,
+        "base": "और ज़रूर",
+        "context": "ज़रूर",
+        "noteContains": "यहाँ इस शब्द का मतलब है: ज़रूर।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:54",
+        "word": 10,
+        "base": "और है",
+        "context": "है",
+        "noteContains": "यहाँ इस शब्द का मतलब है: है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:55",
+        "word": 1,
+        "base": "और किसी चीज़ ने नहीं",
+        "context": "किसी चीज़ ने नहीं",
+        "noteContains": "यहाँ इस शब्द का मतलब है: किसी चीज़ ने नहीं।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:57",
+        "word": 1,
+        "base": "और कौन",
+        "context": "कौन",
+        "noteContains": "यहाँ इस शब्द का मतलब है: कौन।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:57",
+        "word": 13,
+        "base": "बेशक हमने",
+        "context": "हमने",
+        "noteContains": "यहाँ इस शब्द का मतलब है: हमने।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:57",
+        "word": 18,
+        "base": "कि",
+        "context": "कि … न",
+        "noteContains": "अन आगे की बात जोड़ता है। दिलों पर परदे होने की वजह से पूरी रचना में न समझ पाने का भाव आता है, जिसे हिंदी में कि … न कहा गया है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:57",
+        "word": 23,
+        "base": "और अगर",
+        "context": "अगर",
+        "noteContains": "यहाँ इस शब्द का मतलब है: अगर।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:58",
+        "word": 1,
+        "base": "और तुम्हारा रब",
+        "context": "तुम्हारा रब",
+        "noteContains": "यहाँ इस शब्द का मतलब है: तुम्हारा रब।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:59",
+        "word": 6,
+        "base": "और हमने तय किया था",
+        "context": "हमने तय किया था",
+        "noteContains": "यहाँ इस शब्द का मतलब है: हमने तय किया था।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:60",
+        "word": 1,
+        "base": "और जब",
+        "context": "याद करो, जब",
+        "noteContains": "इज़ बीती हुई घटना की ओर ध्यान दिलाता है। इसलिए हिंदी में याद करो, जब कहा गया है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:63",
+        "word": 7,
+        "base": "तो बेशक मैं",
+        "context": "तो मैं",
+        "noteContains": "यहाँ इस शब्द का मतलब है: तो मैं।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:63",
+        "word": 10,
+        "base": "और किसी ने नहीं",
+        "context": "किसी ने नहीं",
+        "noteContains": "यहाँ इस शब्द का मतलब है: किसी ने नहीं।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:63",
+        "word": 16,
+        "base": "और उसने बना लिया",
+        "context": "वह बनाकर निकल गई",
+        "noteContains": "इत्तख़ज़ का भाव अपना लेना या बना लेना है। यहाँ मछली के समुद्र में रास्ता बना लेने की बात है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:65",
+        "word": 9,
+        "base": "और हमने उसे सिखाया",
+        "context": "और सिखाया था",
+        "noteContains": "इस शब्द में हमने और उसे दोनों का अर्थ जुड़ा है। यहाँ अल्लाह के उस बंदे को ज्ञान सिखाने की बात है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:67",
+        "word": 2,
+        "base": "बेशक तुम",
+        "context": "बेशक तुम",
+        "noteContains": "इन्ना यहाँ बात पर ज़ोर देता है और काफ़ मूसा को संबोधित करता है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:68",
+        "word": 1,
+        "base": "और कैसे",
+        "context": "कैसे",
+        "noteContains": "यहाँ इस शब्द का मतलब है: कैसे।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:69",
+        "word": 7,
+        "base": "और नहीं",
+        "context": "नहीं",
+        "noteContains": "यहाँ इस शब्द का मतलब है: नहीं।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "18:73",
+        "word": 6,
+        "base": "और मत",
+        "context": "मत",
+        "noteContains": "यहाँ किसी को उस काम से रोका जा रहा है।"
+      },
+      "basis": "Literal/reverse expectations are hand-authored independently of production targets. Card expectations reproduce the exact manually selected semantic proposals captured before the generated rebuild, with the full independently reread note as the required substring."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:5",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "इन दोनों में से पहले वादे",
+            "text": "इन दोनों में से पहले"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Add natural partitive in dono me se to the first-of-two phrase while preserving our independently repaired homes-between/searching sentence."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:7",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "तुम्हारे चेहरों का रंग",
+            "text": "तुम्हारे चेहरों का"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Attach the Hindi genitive ka to your-faces, not the purpose verb; preserve our documented neutral sending bridge and explicit purpose base."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:30",
+        "word": 5,
+        "pieces": [
+          {
+            "anchor": "जिसके लिए चाहता है, रोज़ी",
+            "text": "जिसके लिए"
+          },
+          {
+            "anchor": "जिसके लिए चाहता है, कम",
+            "text": "जिसके लिए"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Use the clearer for-whomever-He-wills recipient construction; align both occurrences to LIMAN and preserve divine agency."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:30",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "जिसके लिए चाहता है, रोज़ी",
+            "text": "चाहता है"
+          },
+          {
+            "anchor": "जिसके लिए चाहता है, कम",
+            "text": "चाहता है"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Use the clearer for-whomever-He-wills recipient construction; align both occurrences to LIMAN and preserve divine agency."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:38",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "इन सब बातों में",
+            "text": "सब"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Clarify evil among the preceding matters, avoiding an apparent condemnation of every preceding good instruction; preserve exact word boundaries."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:38",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "इन सब बातों में",
+            "text": "इन"
+          },
+          {
+            "anchor": "सब बातों में जो",
+            "text": "बातों में"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Clarify evil among the preceding matters, avoiding an apparent condemnation of every preceding good instruction; preserve exact word boundaries."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:38",
+        "word": 4,
+        "pieces": [
+          {
+            "anchor": "जो बुराई है, वह तुम्हारे रब",
+            "text": "जो बुराई है, वह"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Clarify evil among the preceding matters, avoiding an apparent condemnation of every preceding good instruction; preserve exact word boundaries."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:47",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "तुम तो बस ऐसे",
+            "text": "तो बस"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Share BAS with negative IN as well as ILLA; restore toward-you as ILAYKA lexical base while contextual your-speech remains."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:47",
+        "word": 17,
+        "pieces": [
+          {
+            "anchor": "तुम तो बस ऐसे",
+            "text": "बस"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Share BAS with negative IN as well as ILLA; restore toward-you as ILAYKA lexical base while contextual your-speech remains."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:55",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "नबियों में से कुछ को दूसरों",
+            "text": "में से कुछ को"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move partitive me se from prophets to SOME-OF, keeping prophets alone; restore WE in the giving verb base."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:55",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "नबियों में से कुछ को",
+            "text": "नबियों"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move partitive me se from prophets to SOME-OF, keeping prophets alone; restore WE in the giving verb base."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:83",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "जब हम इंसान",
+            "text": "हम"
+          },
+          {
+            "anchor": "पर मेहरबानी करते हैं, वह",
+            "text": "मेहरबानी करते हैं"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Replace awkward nemat karna with natural meharbani karna, separating literal completed form from habitual context."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:88",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "अगर इंसान और जिन्न",
+            "text": "अगर"
+          },
+          {
+            "anchor": "ले आएँ, तो इसके जैसा",
+            "text": "तो"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move supplied THEN from comparison noun to IF construction; comparison base/context must mean only like-this."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:88",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "तो इसके जैसा नहीं",
+            "text": "इसके जैसा"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move supplied THEN from comparison noun to IF construction; comparison base/context must mean only like-this."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:94",
+        "word": 2,
+        "pieces": [
+          {
+            "anchor": "इस बात ने रोका कि",
+            "text": "रोका"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move THEN from prevent verb to WHEN construction; restore nominalizer AN lexical base while preserving our negative WA-MA note."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:94",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "और जब उनके पास",
+            "text": "जब"
+          },
+          {
+            "anchor": "राह आई, तो लोगों",
+            "text": "तो"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move THEN from prevent verb to WHEN construction; restore nominalizer AN lexical base while preserving our negative WA-MA note."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:107",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "इससे पहले ज्ञान",
+            "text": "से"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Share SE with QABLIHI to repair broken is pahle context; retain our accurate chin editorial note."
+    },
+    {
+      "file": "literal-cases.json",
+      "case": {
+        "ref": "17:107",
+        "word": 12,
+        "pieces": [
+          {
+            "anchor": "इससे पहले ज्ञान",
+            "text": "इससे पहले"
+          }
+        ]
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Share SE with QABLIHI to repair broken is pahle context; retain our accurate chin editorial note."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:5",
+        "word": 4,
+        "anchor": "इन दोनों में से पहले वादे",
+        "text": "इन दोनों में से पहले"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Add natural partitive in dono me se to the first-of-two phrase while preserving our independently repaired homes-between/searching sentence."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:7",
+        "word": 13,
+        "anchor": "तुम्हारे चेहरों का रंग",
+        "text": "तुम्हारे चेहरों का"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Attach the Hindi genitive ka to your-faces, not the purpose verb; preserve our documented neutral sending bridge and explicit purpose base."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:7",
+        "word": 12,
+        "anchor": "चेहरों का रंग ग़म से बदल दें और",
+        "text": "रंग ग़म से बदल दें"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Attach the Hindi genitive ka to your-faces, not the purpose verb; preserve our documented neutral sending bridge and explicit purpose base."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:30",
+        "word": 5,
+        "anchor": "जिसके लिए चाहता है, रोज़ी",
+        "text": "जिसके लिए"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Use the clearer for-whomever-He-wills recipient construction; align both occurrences to LIMAN and preserve divine agency."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:30",
+        "word": 5,
+        "anchor": "जिसके लिए चाहता है, कम",
+        "text": "जिसके लिए"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Use the clearer for-whomever-He-wills recipient construction; align both occurrences to LIMAN and preserve divine agency."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:38",
+        "word": 1,
+        "anchor": "इन सब बातों में",
+        "text": "सब"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Clarify evil among the preceding matters, avoiding an apparent condemnation of every preceding good instruction; preserve exact word boundaries."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:38",
+        "word": 2,
+        "anchor": "इन सब बातों में",
+        "text": "इन"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Clarify evil among the preceding matters, avoiding an apparent condemnation of every preceding good instruction; preserve exact word boundaries."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:38",
+        "word": 2,
+        "anchor": "सब बातों में जो",
+        "text": "बातों में"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Clarify evil among the preceding matters, avoiding an apparent condemnation of every preceding good instruction; preserve exact word boundaries."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:38",
+        "word": 4,
+        "anchor": "जो बुराई है, वह तुम्हारे रब",
+        "text": "जो बुराई है, वह"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Clarify evil among the preceding matters, avoiding an apparent condemnation of every preceding good instruction; preserve exact word boundaries."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:47",
+        "word": 15,
+        "anchor": "तुम तो बस ऐसे",
+        "text": "तो"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Share BAS with negative IN as well as ILLA; restore toward-you as ILAYKA lexical base while contextual your-speech remains."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:47",
+        "word": 17,
+        "anchor": "तुम तो बस ऐसे",
+        "text": "बस"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Share BAS with negative IN as well as ILLA; restore toward-you as ILAYKA lexical base while contextual your-speech remains."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:55",
+        "word": 9,
+        "anchor": "नबियों में से कुछ को दूसरों",
+        "text": "में से कुछ को"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move partitive me se from prophets to SOME-OF, keeping prophets alone; restore WE in the giving verb base."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:55",
+        "word": 10,
+        "anchor": "नबियों में से कुछ को",
+        "text": "नबियों"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move partitive me se from prophets to SOME-OF, keeping prophets alone; restore WE in the giving verb base."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:83",
+        "word": 2,
+        "anchor": "पर मेहरबानी करते हैं, वह",
+        "text": "मेहरबानी करते हैं"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Replace awkward nemat karna with natural meharbani karna, separating literal completed form from habitual context."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:88",
+        "word": 2,
+        "anchor": "ले आएँ, तो इसके जैसा",
+        "text": "तो"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move supplied THEN from comparison noun to IF construction; comparison base/context must mean only like-this."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:88",
+        "word": 14,
+        "anchor": "तो इसके जैसा नहीं",
+        "text": "इसके जैसा"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move supplied THEN from comparison noun to IF construction; comparison base/context must mean only like-this."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:94",
+        "word": 2,
+        "anchor": "इस बात ने रोका कि",
+        "text": "रोका"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move THEN from prevent verb to WHEN construction; restore nominalizer AN lexical base while preserving our negative WA-MA note."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:94",
+        "word": 6,
+        "anchor": "राह आई, तो लोगों",
+        "text": "तो"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move THEN from prevent verb to WHEN construction; restore nominalizer AN lexical base while preserving our negative WA-MA note."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:107",
+        "word": 12,
+        "anchor": "इससे पहले ज्ञान",
+        "text": "इस"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Share SE with QABLIHI to repair broken is pahle context; retain our accurate chin editorial note."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:107",
+        "word": 11,
+        "anchor": "इससे पहले ज्ञान",
+        "text": "से"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Share SE with QABLIHI to repair broken is pahle context; retain our accurate chin editorial note."
+    },
+    {
+      "file": "reverse-cases.json",
+      "case": {
+        "ref": "17:107",
+        "word": 12,
+        "anchor": "इससे पहले ज्ञान",
+        "text": "पहले"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Share SE with QABLIHI to repair broken is pahle context; retain our accurate chin editorial note."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:1",
+        "word": 18,
+        "base": "बेशक वह",
+        "context": "बेशक",
+        "noteContains": "बेशक"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore the attached third-person pronoun in INNAHU base; retain our suffix-aware hawlahu and precise mosque ownership."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:2",
+        "word": 12,
+        "base": "सहारा या ज़िम्मा लेने वाला",
+        "context": "किसी को अपना सहारा",
+        "noteContains": "किसी को अपना सहारा"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Complete WAKILAN standalone base and context including someone; retain our precise dun-primary/min-shared ownership and notes."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:3",
+        "word": 2,
+        "base": "जो",
+        "context": "उन लोगों की … जिन्हें",
+        "noteContains": "नूह के साथ सवार"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Complete MAN contextual relative phrase after the earlier ownership split, and distinguish literal he from Noah in INNAHU; retain our concise offspring base and split."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:3",
+        "word": 6,
+        "base": "बेशक वह",
+        "context": "बेशक नूह",
+        "noteContains": "बेशक नूह"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Complete MAN contextual relative phrase after the earlier ownership split, and distinguish literal he from Noah in INNAHU; retain our concise offspring base and split."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:5",
+        "word": 4,
+        "base": "इन दोनों में से पहले",
+        "context": "इन दोनों में से पहले",
+        "noteContains": "इन दोनों में से पहले"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Add natural partitive in dono me se to the first-of-two phrase while preserving our independently repaired homes-between/searching sentence."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:6",
+        "word": 3,
+        "base": "तुम्हारे लिए",
+        "context": "तुम्हारे पक्ष में … तुम",
+        "noteContains": "तुम्हारे पक्ष में"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore standalone for-you and and-sons base meanings; retain our return verb repair."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:6",
+        "word": 8,
+        "base": "और बेटे",
+        "context": "और बेटों से",
+        "noteContains": "और बेटों से"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore standalone for-you and and-sons base meanings; retain our return verb repair."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:7",
+        "word": 13,
+        "base": "तुम्हारे चेहरे",
+        "context": "तुम्हारे चेहरों का",
+        "noteContains": "हार का अपमान"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Attach the Hindi genitive ka to your-faces, not the purpose verb; preserve our documented neutral sending bridge and explicit purpose base."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:12",
+        "word": 5,
+        "base": "फिर हमने मिटा दिया",
+        "context": "फिर अँधेरा किया",
+        "noteContains": "मिटाने या फीका करने"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Distinguish literal erased and bounty from contextual darkened and livelihood; retain our shared night/day object marker."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:12",
+        "word": 13,
+        "base": "मेहरबानी",
+        "context": "रोज़ी",
+        "noteContains": "रोज़ी की तलाश"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Distinguish literal erased and bounty from contextual darkened and livelihood; retain our shared night/day object marker."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:13",
+        "word": 4,
+        "base": "उसका पक्षी",
+        "context": "कर्म",
+        "noteContains": "कर्मों और उनके अंजाम"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore attached his in the literal bird card; preserve the explained deeds metaphor."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:18",
+        "word": 2,
+        "base": "वह था",
+        "context": "है",
+        "noteContains": "सामान्य चाहत"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "KANA has habitual contextual hai here, while literal past base remains; make blamed/driven-away standalone bases complete instead of phrase fragments."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:18",
+        "word": 17,
+        "base": "निंदा झेलता हुआ",
+        "context": "निंदा और",
+        "noteContains": "निंदा और"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "KANA has habitual contextual hai here, while literal past base remains; make blamed/driven-away standalone bases complete instead of phrase fragments."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:18",
+        "word": 18,
+        "base": "धुत्कारा हुआ",
+        "context": "धुत्कार के साथ",
+        "noteContains": "धुत्कार के साथ"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "KANA has habitual contextual hai here, while literal past base remains; make blamed/driven-away standalone bases complete instead of phrase fragments."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:24",
+        "word": 8,
+        "base": "मेरे रब",
+        "context": "मेरे रब",
+        "noteContains": "पैदा करता, पालता और सँभालता"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore my in the vocative Lord base and synchronize a stale glossary description."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:26",
+        "word": 2,
+        "base": "वाला",
+        "context": "वाला",
+        "noteContains": "रिश्ते वाला"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Give DHA the possessor meaning wala within kinship phrase; restore AND on the prohibition base."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:26",
+        "word": 8,
+        "base": "और मत",
+        "context": "और मत",
+        "noteContains": "और के साथ किसी काम"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Give DHA the possessor meaning wala within kinship phrase; restore AND on the prohibition base."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:29",
+        "word": 1,
+        "base": "और मत",
+        "context": "और मत",
+        "noteContains": "और के साथ किसी काम"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore conjunction and attached neck/hand pronouns in bases; preserve our precise totality/action sharing."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:29",
+        "word": 6,
+        "base": "तुम्हारी गर्दन",
+        "context": "गर्दन",
+        "noteContains": "गर्दन"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore conjunction and attached neck/hand pronouns in bases; preserve our precise totality/action sharing."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:29",
+        "word": 8,
+        "base": "उसे खोल दो",
+        "context": "खोल दो",
+        "noteContains": "हाथ बाँधना कंजूसी"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore conjunction and attached neck/hand pronouns in bases; preserve our precise totality/action sharing."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:30",
+        "word": 5,
+        "base": "जिसके लिए",
+        "context": "जिसके लिए",
+        "noteContains": "जिसके लिए"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Use the clearer for-whomever-He-wills recipient construction; align both occurrences to LIMAN and preserve divine agency."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:31",
+        "word": 1,
+        "base": "और मत",
+        "context": "और मत",
+        "noteContains": "और के साथ किसी काम"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore attached AND in the prohibition base."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:32",
+        "word": 1,
+        "base": "और मत",
+        "context": "और मत",
+        "noteContains": "और के साथ किसी काम"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore attached AND in the prohibition base."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:33",
+        "word": 2,
+        "base": "मार डालो",
+        "context": "लो",
+        "noteContains": "मतलब है: लो"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Replace ambiguous isolated tum jaan lo with maar daalo; keep legal exception explanation as context and use a concise base."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:33",
+        "word": 8,
+        "base": "जायज़ हक़ के साथ",
+        "context": "ऐसे मामले के जहाँ इंसाफ़ के मुताबिक़ इसकी इजाज़त हो",
+        "noteContains": "जायज़ अधिकार"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Replace ambiguous isolated tum jaan lo with maar daalo; keep legal exception explanation as context and use a concise base."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:34",
+        "word": 1,
+        "base": "और मत",
+        "context": "और मत",
+        "noteContains": "और के साथ किसी काम"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore attached AND in prohibition; preserve our repaired relative card and reaching base rather than swapping equivalent contextual wording."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:36",
+        "word": 1,
+        "base": "और मत",
+        "context": "और मत",
+        "noteContains": "और के साथ किसी काम"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore AND, literal hearing/sight faculties and attached pronoun in about-it; retain natural organ-based main Hindi and synchronized context."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:36",
+        "word": 9,
+        "base": "सुनने की शक्ति",
+        "context": "कान",
+        "noteContains": "यह सुनने की शक्ति"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore AND, literal hearing/sight faculties and attached pronoun in about-it; retain natural organ-based main Hindi and synchronized context."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:36",
+        "word": 10,
+        "base": "और देखने की शक्ति",
+        "context": "आँख",
+        "noteContains": "यह देखने की शक्ति"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore AND, literal hearing/sight faculties and attached pronoun in about-it; retain natural organ-based main Hindi and synchronized context."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:36",
+        "word": 15,
+        "base": "उसके बारे में",
+        "context": "बारे में",
+        "noteContains": "बारे में"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore AND, literal hearing/sight faculties and attached pronoun in about-it; retain natural organ-based main Hindi and synchronized context."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:37",
+        "word": 1,
+        "base": "और मत",
+        "context": "और मत",
+        "noteContains": "और के साथ किसी काम"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore attached AND in prohibition base."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:38",
+        "word": 1,
+        "base": "हर या सब",
+        "context": "सब",
+        "noteContains": "पूरी गिनती"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Clarify evil among the preceding matters, avoiding an apparent condemnation of every preceding good instruction; preserve exact word boundaries."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:38",
+        "word": 2,
+        "base": "वह",
+        "context": "इन बातों में",
+        "noteContains": "बताई गई बात"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Clarify evil among the preceding matters, avoiding an apparent condemnation of every preceding good instruction; preserve exact word boundaries."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:38",
+        "word": 4,
+        "base": "उसकी बुराई",
+        "context": "जो बुराई है, वह",
+        "noteContains": "भलाई के हुक्मों को बुरा नहीं"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Clarify evil among the preceding matters, avoiding an apparent condemnation of every preceding good instruction; preserve exact word boundaries."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:39",
+        "word": 8,
+        "base": "और मत",
+        "context": "और मत",
+        "noteContains": "और के साथ किसी काम"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore attached AND in prohibition base."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:44",
+        "word": 5,
+        "base": "और ज़मीन",
+        "context": "ज़मीन",
+        "noteContains": "ज़मीन"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore attached AND to earth and literal AND-NOT for negative WA-IN, preserving the valid double-negative Hindi. Final generated reread explicitly quotes the Arabic particle and its Hindi explanation to remove grammatical ambiguity."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:44",
+        "word": 8,
+        "base": "और नहीं",
+        "context": "ऐसी नहीं",
+        "noteContains": "आगे इल्ला से जुड़कर"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore attached AND to earth and literal AND-NOT for negative WA-IN, preserving the valid double-negative Hindi. Final generated reread explicitly quotes the Arabic particle and its Hindi explanation to remove grammatical ambiguity."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:46",
+        "word": 5,
+        "base": "कि",
+        "context": "ताकि … न",
+        "noteContains": "दिलों के परदे समझने से रोकते"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Explain contextual prevention under AN and include the solitary referent in WAHDahu base; preserve the existing clause mapping."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:46",
+        "word": 15,
+        "base": "केवल उसी का",
+        "context": "सिर्फ़",
+        "noteContains": "सिर्फ़"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Explain contextual prevention under AN and include the solitary referent in WAHDahu base; preserve the existing clause mapping."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:47",
+        "word": 8,
+        "base": "तुम्हारी ओर",
+        "context": "तुम्हारी बात",
+        "noteContains": "तुम्हारी बात"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Share BAS with negative IN as well as ILLA; restore toward-you as ILAYKA lexical base while contextual your-speech remains."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:49",
+        "word": 2,
+        "base": "क्या जब",
+        "context": "जब",
+        "noteContains": "मतलब है: जब"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore interrogative prefix and emphatic/plural resurrection components in isolated bases."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:49",
+        "word": 7,
+        "base": "ज़रूर उठाए जाएँगे",
+        "context": "उठाया जाएगा",
+        "noteContains": "उठाया जाएगा"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore interrogative prefix and emphatic/plural resurrection components in isolated bases."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:51",
+        "word": 6,
+        "base": "तुम्हारे सीने",
+        "context": "तुम्हारे मन",
+        "noteContains": "तुम्हारे मन"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Separate literal chests from contextual minds, and bare when from supplied will-be; preserve the exact 17:50 word2 continuation."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:51",
+        "word": 19,
+        "base": "कब",
+        "context": "कब होगा",
+        "noteContains": "कब होगा"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Separate literal chests from contextual minds, and bare when from supplied will-be; preserve the exact 17:50 word2 continuation."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:52",
+        "word": 7,
+        "base": "तुम ठहरे थे",
+        "context": "ठहरे थे",
+        "noteContains": "ठहरे थे"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Restore the attached plural-you in stayed base; retain our explicit negative IN explanation and restriction owners."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:54",
+        "word": 13,
+        "base": "उन पर",
+        "context": "उनका",
+        "noteContains": "उनका"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Distinguish literal upon-them and custodian from Hindi contextual their/made-as constructions."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:54",
+        "word": 14,
+        "base": "ज़िम्मा लेने वाला",
+        "context": "ज़िम्मा लेने वाला बनाकर",
+        "noteContains": "ज़िम्मा लेने वाला बनाकर"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Distinguish literal upon-them and custodian from Hindi contextual their/made-as constructions."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:55",
+        "word": 9,
+        "base": "कुछ",
+        "context": "में से कुछ को",
+        "noteContains": "पूरे समूह की जगह"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move partitive me se from prophets to SOME-OF, keeping prophets alone; restore WE in the giving verb base."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:55",
+        "word": 10,
+        "base": "नबियों",
+        "context": "नबियों",
+        "noteContains": "नबियों"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move partitive me se from prophets to SOME-OF, keeping prophets alone; restore WE in the giving verb base."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:55",
+        "word": 13,
+        "base": "और हमने दी",
+        "context": "और दी",
+        "noteContains": "और दी"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move partitive me se from prophets to SOME-OF, keeping prophets alone; restore WE in the giving verb base."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:73",
+        "word": 1,
+        "base": "और यक़ीनन",
+        "context": "और",
+        "noteContains": "बात पर ज़ोर देने वाला शब्द"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Add an explicit note that IN is emphatic here, not conditional or negative; no main-text change. Final generated reread explicitly quotes the Arabic particle and its Hindi explanation to remove grammatical ambiguity."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:79",
+        "word": 1,
+        "base": "और … में से",
+        "context": "और … के कुछ हिस्से में",
+        "noteContains": "रात के कुछ हिस्से"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Repair broken standalone aur ke kuch hisse me card with a grammatical partitive base and contextual explanation."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:83",
+        "word": 2,
+        "base": "हमने मेहरबानी की",
+        "context": "हम मेहरबानी करते हैं",
+        "noteContains": "बार-बार होने वाले व्यवहार"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Replace awkward nemat karna with natural meharbani karna, separating literal completed form from habitual context."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:88",
+        "word": 2,
+        "base": "अगर",
+        "context": "अगर … तो",
+        "noteContains": "यह शर्त जोड़ता है"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move supplied THEN from comparison noun to IF construction; comparison base/context must mean only like-this."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:88",
+        "word": 14,
+        "base": "इसके जैसा",
+        "context": "इसके जैसा",
+        "noteContains": "क़ुरआन जैसा"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move supplied THEN from comparison noun to IF construction; comparison base/context must mean only like-this."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:94",
+        "word": 2,
+        "base": "रोका",
+        "context": "रोका",
+        "noteContains": "ईमान लाने से रोकने"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move THEN from prevent verb to WHEN construction; restore nominalizer AN lexical base while preserving our negative WA-MA note."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:94",
+        "word": 4,
+        "base": "कि",
+        "context": "से",
+        "noteContains": "अकेले इसका मूल अर्थ"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move THEN from prevent verb to WHEN construction; restore nominalizer AN lexical base while preserving our negative WA-MA note."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:94",
+        "word": 6,
+        "base": "जब",
+        "context": "जब … तो",
+        "noteContains": "हिंदी में यह संबंध"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Move THEN from prevent verb to WHEN construction; restore nominalizer AN lexical base while preserving our negative WA-MA note."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:104",
+        "word": 2,
+        "base": "से",
+        "context": "बाद",
+        "noteContains": "उसके का सर्वनाम बअ्दिहि"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Split FROM+AFTER-HIM into precise individual links; HIS remains only with AFTER, with AFTER shared to FROM."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:104",
+        "word": 3,
+        "base": "उसके बाद",
+        "context": "उसके बाद",
+        "noteContains": "बाद और उसके"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Split FROM+AFTER-HIM into precise individual links; HIS remains only with AFTER, with AFTER shared to FROM."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:107",
+        "word": 11,
+        "base": "से",
+        "context": "से",
+        "noteContains": "से दोनों का साझा"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Share SE with QABLIHI to repair broken is pahle context; retain our accurate chin editorial note."
+    },
+    {
+      "file": "note-cases.json",
+      "case": {
+        "ref": "17:107",
+        "word": 12,
+        "base": "इससे पहले",
+        "context": "इससे पहले",
+        "noteContains": "पहले और इस"
+      },
+      "basis": "Explicit independently reviewed Hindi slices and primary owners; no expectation calculated from runtime selection. Card table manually authored during generated-delta reread.",
+      "reason": "Share SE with QABLIHI to repair broken is pahle context; retain our accurate chin editorial note."
+    }
+  ],
+  "nativeLiteralSuccessors": [
+    {
+      "file": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "helper": "paraFifteenReviewedFragmentsAtBothWidths",
+      "ref": "17:47",
+      "word": 15,
+      "before": "o(17, 47, 15, p(\"तुम तो बस\", \"तो\"))",
+      "after": "o(17, 47, 15, p(\"तुम तो बस\", \"तो बस\"))",
+      "reason": "The negative particle and following except particle jointly express the restriction बस. Word 15 must own both its existing तो and the shared बस; word 17 remains the exact primary reverse owner of बस. The adjacent word-17 assertion is retained.",
+      "oldTestBodiesModified": false
+    }
+  ]
+}

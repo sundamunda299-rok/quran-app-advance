@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="12.026" tests="7" errors="0" skipped="0" failures="0">
+  <testcase name="juzFifteenContinuationGraphDetachesWithoutStaleSelection" classname="com.aaris.quran.ReaderHitTest" time="7.06" />
+  <testcase name="juzFifteenContinuationScrollKeepsNewSourceSelection" classname="com.aaris.quran.ReaderHitTest" time="0.522">
+    <system-out>Para 15 actual ScrollView continuation navigation checks: 4
+</system-out>
+  </testcase>
+  <testcase name="continuationPageRoutingPreservesLegacyAdjacentPolicy" classname="com.aaris.quran.ReaderHitTest" time="0.717">
+    <system-out>Preserved production continuation routing checks: 32
+</system-out>
+  </testcase>
+  <testcase name="juzTwentyOneContinuedPraiseOpensItsExactEarlierWords" classname="com.aaris.quran.ReaderHitTest" time="0.844">
+    <system-out>Independent Para 21–21 continuation tap/hold checks in both widths/layouts: 32
+Para 21 connected continuation: 16 Arabic and 32 Hindi tap/hold gestures, exact two-ayah paint and neighbor clearing
+</system-out>
+  </testcase>
+  <testcase name="juzFifteenDisplayedContinuationsKeepMissingSourceFallback" classname="com.aaris.quran.ReaderHitTest" time="0.534">
+    <system-out>Para 15 production routing missing-source fallback gestures: 128
+</system-out>
+  </testcase>
+  <testcase name="paraTwentyNineContinuationHighlightsBothAyahs" classname="com.aaris.quran.ReaderHitTest" time="0.166" />
+  <testcase name="juzFifteenDisplayedContinuationsShareExactSourcesAcrossAyahs" classname="com.aaris.quran.ReaderHitTest" time="1.443">
+    <system-out>Para 15 production page routing: 40 Arabic and 128 Hindi gestures, exact source/child paint, native bitmap paint and all-child invalidation
+</system-out>
+  </testcase>
+</testsuite>

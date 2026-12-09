@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "stage": "Merged accepted Para 16 main with the complete reconciled Para 15 source and production continuation fixes",
+  "scope": "Current Para 15 publication boundary, unchanged accepted Para 16 guard and test suites, and all retained earlier replay routes",
+  "baselineCommit": "079a7cd8834f3fbb2105a865ed2def12ebc937e3",
+  "baselineTree": "06109b9e978da9f903a3af2af063c73dba399a46",
+  "originalReadingBaseline": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+  "priorReviewCommit": "85aa323bb7c45640bc77604058e84a9e75f0e253",
+  "priorReviewTree": "6144a06dbb89738b64209defd58b6271f40e686c",
+  "preservedAcceptedFiles": 3251,
+  "reviewedSuccessors": 13,
+  "preservedNativeTestBodies": 269,
+  "additionalNativeTests": 11,
+  "currentNativeTests": 280,
+  "fixturePreservation": {
+    "priorFixtures": 235,
+    "reviewedReplacements": 6,
+    "independentAdditions": 206,
+    "currentFixtures": 441,
+    "retainedNativeLiteralSuccessors": 1
+  },
+  "status": "passed",
+  "publicationMutationTests": 22,
+  "acceptedPara16IntegrationTests": 18,
+  "acceptedPara16SemanticTests": 17,
+  "acceptedPara17Tests": 7,
+  "acceptedPara18IntegrationTests": 18,
+  "acceptedPara18VerificationTests": 36,
+  "acceptedGuardReplay": "Unchanged Para 16 integration on 079a7cd, recursively executing unchanged Para 17 on authenticated 82cef201 and unchanged Para 18 on authenticated a50724bc.",
+  "authentication": "Current review and accepted snapshot authenticated before and after every accepted invocation, including failure cleanup. Incoming Para 16 content/evidence and historical runner changes remain accepted inputs.",
+  "codeSha256": {
+    "integration.pyNormalizedSeal": "a6ca6cc59457bccf3b33614c94296fe58673b3beab14d1d5c6c2a1e53d8f9a13",
+    "test_integration.py": "b4d66164b6f0d9000007e534c8a2a9742981efab8e487d66cf8cb4d73ffc1dbe",
+    "verify.py": "0daf07e5700f35a446f5f0e8d1954808745a566948f3d91948a7ece852c5dfad",
+    "test_review.py": "cabfc1335793088a92c8e174ef238f89596831d79fe34e9b9856c1555d8c4726"
+  },
+  "testedSuccessorSha256": {
+    ".github/workflows/verify-offline-content.yml": "53104b130a6be0ab3194912b3f0a89187795e2dc2b992e6e69e68d949355624d",
+    "app/src/main/assets/easy-hindi/017.json": "65a7ff5ced712085c2cae044b2da27679b03fc4e3076fba5aa0a32a49632169b",
+    "app/src/main/assets/easy-hindi/018.json": "ff2c8830ffbdba00364ee712b60bb45e178e747404213279c3e287b6ad21107a",
+    "app/src/main/assets/easy-hindi/manifest.json": "967185caca899a6f3011968b57327fe51cd86d7152a5577c6295303c7ed2a827",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "b244e56b83d5fba00055bb397106638a7f5153e2b4267f050f852c9f8172b2c4",
+    "app/src/main/java/com/aaris/quran/MainActivity.java": "c25f2308059640a5e8d3e2bec7f3f2c74078f2e9e26e59d111e1de7bba6bf5d0",
+    "data/easy-hindi/017.json": "06025021667f7ceb3e0f1a2856c77f151f47959347442d8fa24a877c110cbdd9",
+    "data/easy-hindi/018.json": "cecee0db75f740dfbafc1d6fc1a061c404a1873cafbdf0e43b49dbf7c9297c1a",
+    "data/easy-hindi/manifest.json": "967185caca899a6f3011968b57327fe51cd86d7152a5577c6295303c7ed2a827",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "54f41974190e12ad5b1593ae9fa0ec50ac75057e57bb24cfa6ee4d99a2937e27",
+    "source-vault/easy-hindi/surah-017.json": "3686b6a8ada8f3427e410e492cea997190e6d8d4f1d8547e8488297ec0df75b8",
+    "source-vault/easy-hindi/surah-018.json": "4b958a3f151c37d9e70d9311ec3a6db280e572e89c189dd707420e1cce7ab95e",
+    "tools/build_easy_hindi.py": "91d27e59fff46f5be32178a25643e7839aa0c50816b59b4ff38c6f78b17664fc"
+  },
+  "peerReviewSha256": "cbf4ff44757e4fc71a6b41a24e00b3c34f1c4e5223b44adcb682510ce8f78c66",
+  "logs": [
+    {
+      "file": "publication-controls.log",
+      "sha256": "57237d8710609d0173891713e012805a16185fb300530f9e6244ac7783d7edd5",
+      "exitCode": 0,
+      "result": "passed",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/test_integration.py"
+      ],
+      "tests": 22,
+      "testSeconds": 7.272
+    },
+    {
+      "file": "accepted-para16-integration-tests.log",
+      "sha256": "cc8b4c6075bd7681ee29fe52b49e2a27a07d705bd21ae2484fcc1c4a055115ab",
+      "exitCode": 0,
+      "result": "passed",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/integration.py",
+        "--accepted-test",
+        "test_integration.py"
+      ],
+      "tests": 18,
+      "testSeconds": 4.26,
+      "acceptedPublicationReplay": "PASS"
+    },
+    {
+      "file": "accepted-para16-semantic-tests.log",
+      "sha256": "8e466358b8493848f025b557aa8dfd5b87fbf0ab1e603a0447562893266263a0",
+      "exitCode": 0,
+      "result": "passed",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/integration.py",
+        "--accepted-test",
+        "test_review.py"
+      ],
+      "tests": 17,
+      "testSeconds": 3.825,
+      "acceptedPublicationReplay": "PASS"
+    },
+    {
+      "file": "accepted-para17-tests.log",
+      "sha256": "8ff65485e91af31b51a93b1cf8fffe3d5e8747fcb270b8b42555fb9d37121203",
+      "exitCode": 0,
+      "result": "passed",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/integration.py",
+        "--parent-review-test"
+      ],
+      "tests": 7,
+      "testSeconds": 1.446,
+      "acceptedPublicationReplay": "PASS"
+    },
+    {
+      "file": "accepted-publication-replay.log",
+      "sha256": "fd0c54e328d75aa143f462d78e28b5a9c885ec3deb358b733ad8d6510bf75b79",
+      "exitCode": 0,
+      "result": "passed",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/integration.py"
+      ],
+      "acceptedPublicationReplay": "PASS"
+    },
+    {
+      "file": "accepted-para18-integration-tests.log",
+      "sha256": "23a15f765a794c0901f7004cce2b8461955b1a537a9549c2bff3dbcfa8228682",
+      "exitCode": 0,
+      "result": "passed",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/integration.py",
+        "--parent-test",
+        "test_integration.py"
+      ],
+      "tests": 18,
+      "testSeconds": 0.766,
+      "acceptedPublicationReplay": "PASS"
+    },
+    {
+      "file": "accepted-para18-verification-tests.log",
+      "sha256": "fb1f4c44c11bb7ad96e72b6b5a61d55568c9d133926b26d1a9d1328e9f8932e3",
+      "exitCode": 0,
+      "result": "passed",
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/integration.py",
+        "--parent-test",
+        "test_verification.py"
+      ],
+      "tests": 36,
+      "testSeconds": 4.683,
+      "acceptedPublicationReplay": "PASS"
+    }
+  ],
+  "executionContractSha256": "26ab934f89d6fd49caaae9b1defc17fa460bf7b6fbef2d89be385a68b656c31c",
+  "evidenceStage": "All executions used the final merged source, generated data, production reader code, native tests, fixtures, semantic controls, and wrapper code. Passing logs, this receipt and final README result wording were installed afterward before the final seal. Initial and pre-Para16 reconciliation evidence remains unchanged under stage-one-publication/ and stage-two-publication/.",
+  "notClaimed": [
+    "Physical-device execution",
+    "Full 280-method native suite locally",
+    "Remote PR CI completion",
+    "Main branch merge"
+  ]
+}
