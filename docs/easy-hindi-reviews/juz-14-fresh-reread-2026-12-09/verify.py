@@ -18,8 +18,8 @@ from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[3]
 BASELINE = "3494c42760bf614c649965ddd54f609eb302202b"
-# The complete accepted main is both the preservation boundary and negative control.
-SCOPE_BASELINE = "3494c42760bf614c649965ddd54f609eb302202b"
+# Preserve the newly accepted Para 12 main; the original reading/negative control stays pinned above.
+SCOPE_BASELINE = "68ccc016017975b207af586010ec9fc87b3f62fd"
 REVIEW = Path(__file__).resolve().parent
 LIMITS = {15: 99, 16: 128}
 FIXTURE_COUNTS = {'literal': 107, 'reverse': 93, 'note': 68, 'negative': 14, 'continuation': 7, 'neutral': 0}

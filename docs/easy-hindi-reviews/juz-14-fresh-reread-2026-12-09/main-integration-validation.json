@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "acceptedMain": "68ccc016017975b207af586010ec9fc87b3f62fd",
+  "edition": "1.3.86",
+  "scope": "Validation of the combined accepted Para12 and reviewed Para14 tree. Historical hosted 288-method evidence is recorded separately from the required later 289-method workflow.",
+  "hindiValidator": {
+    "check": "STRUCTURE_ONLY_NOT_SCHOLARLY_APPROVAL",
+    "ayahs": 6229,
+    "expectedAyahs": 6229,
+    "missingAyahs": 0,
+    "clauses": 9557,
+    "groups": 76935,
+    "pendingClauses": 0,
+    "readyForStructuralRelease": true
+  },
+  "hindiValidationTests": {
+    "status": "passed",
+    "tests": 111,
+    "seconds": 19.241,
+    "failures": 0,
+    "errors": 0
+  },
+  "validationLogs": {
+    "/workspace/scratch/aa0fe6207b1e/para14-integrated-validate.log": "1530b8544faedf33cf149fcf746313650458ffa1ebd7618483a783310a37407d",
+    "/workspace/scratch/aa0fe6207b1e/para14-integrated-validation-tests.log": "6b09a84db6372785c98d55459476ac9f88e071e0d3e77313080cf066890da031"
+  },
+  "focusedNative": {
+    "receipt": "integration-native-results.json",
+    "receiptSha256": "546fa96b4aae7d4714a71d073a4ad16384e05b2a9bdc6297ca69ead7aacb5586",
+    "counts": {
+      "tests": 19,
+      "passed": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "batches": 4,
+    "repositoryMethods": 289,
+    "allInputsUnchanged": true,
+    "readerSha256": "692de75bee76403ec73ee2e7b9575d4a9b1732b822b61f4a0782be8b749504fe"
+  },
+  "independentCompositionReview": {
+    "receipt": "readings/main-integration-cross-review.json",
+    "receiptSha256": "b4f5d3c1c447ee325cff623bb078924e1992faa9e8819550760a27926ae4c0c3"
+  },
+  "historicalHostedEvidence": {
+    "receipt": "hosted-before-main-integration.json",
+    "receiptSha256": "988b6bd2278fc42a5ea5b72f27914f07b25ac05895ab4e3f4b4c137439d5f36c",
+    "head": "20faea06c00f285eaef31e8537691c8a7a90164c",
+    "workflowRun": 48297422865,
+    "jobConclusions": {
+      "verify": "success",
+      "reader-taps": "success",
+      "Historical offline (main)": "success",
+      "Historical offline (para26)": "success"
+    },
+    "nativeMethods": 288,
+    "trackedInputsMatchingPublishedCommit": 457,
+    "generatedInputsRecordedSeparately": [
+      "app/src/main/assets/quran.sqlite",
+      "app/src/main/assets/content-manifest.json"
+    ]
+  },
+  "remainingPublicationChecks": [
+    "37 sealed integration controls",
+    "current-publication guard",
+    "full authenticated accepted Para12 and ancestor replay",
+    "all four latest combined-tree CI jobs, including all 289 native methods before merge"
+  ]
+}

@@ -1,6 +1,6 @@
 # Para 14: fresh Arabic–Hindi reading and precise bidirectional taps
 
-Date: 2026-12-09. Edition: **1.3.85**. Accepted main: `3494c42760bf614c649965ddd54f609eb302202b` (tree `70483e2ab008bffa55d3a263612f9bbc5e501463`).
+Date: 2026-12-09. Edition: **1.3.86**. Accepted main: `68ccc016017975b207af586010ec9fc87b3f62fd` (tree `38813b9ba60e93e1fee6de7eeccc376a1f65ee73`). The original reading and semantic negative-control baseline remains `3494c42760bf614c649965ddd54f609eb302202b`.
 
 ## Scope and outcome
 
@@ -50,12 +50,12 @@ There are twelve continued Hindi lexical targets. No meaningful Hindi text is le
 
 ### Independent semantics and data
 
-`verification.json` records:
+`verification.json` preserves the original reading verification. `verification-main-integration.json` repeats the current scope check against accepted Para12 main while keeping the original negative control. Both record:
 
 - 227 ayahs and2,499 complete base/context/note triplets compared across authored source, expanded export and compact Android assets.
 - 107 exact forward cases,93 independently specified reverse cases,68 card/note cases,14 neighbor-exclusion cases, seven continuation cases, seven connected source cases and six exact clause relationships.
 - 334 out-of-scope Hindi surah files unchanged, original Arabic unchanged, Fatiha runtime unchanged.
-- The accepted baseline fails216 of the new semantic expectations, including forward, reverse, card and continuation expectations. These are failing test assertions, not a claim of216 distinct translation errors.
+- The original `3494` reading baseline fails216 of the new semantic expectations, including forward, reverse, card and continuation expectations. These are failing test assertions, not a claim of216 distinct translation errors.
 
 `test_review.py` contains eight substantive mutation controls. They reject a structurally valid, consistently regenerated restriction-owner error; a primary-owner swap that preserves the complete forward owner set; a wrong continued antecedent; a lost life-giving meaning; stale exports; changed Arabic/out-of-scope files; and a severed vocative. All eight passed locally.
 
@@ -63,7 +63,7 @@ There are twelve continued Hindi lexical targets. No meaningful Hindi text is le
 
 `native-results.json`, `native-focused.log` and `native-traversal.log` record **15 passing native test methods**, with zero failures, errors or skips. They use Robolectric4.16.1, AndroidAPI35, native graphics and actual `MotionEvent` dispatch through production classes. This is not a physical-phone or emulator claim.
 
-`native-full-results.json` records the later complete local run: **288/288 methods in 64/64 batches**, with zero failures, errors, skips or retries and every method occurring exactly once. All 459 repository inputs and 38 prepared files per worker remained unchanged. The initial CI native failure exposed an older retained 16:114 word 13 assertion that omitted the already-reviewed shared तुम subject; that exact expectation was corrected without changing the translation data or production reader. `native-results.json` remains the earlier 15-method receipt: its traversal Reader hash `5b6e87b29613…` predates this isolated oracle correction. The full run used the final Reader hash `636e765d2da1…`; historical hashes remain intact, and the earlier receipt now points to the full-suite follow-up.
+`native-full-results.json` preserves the complete local run before accepted Para12 main was integrated: **288/288 methods in 64/64 batches**, with zero failures, errors, skips or retries and every method occurring exactly once. All 459 repository inputs and 38 prepared files per worker remained unchanged. The initial CI native failure exposed an older retained 16:114 word 13 assertion that omitted the already-reviewed shared तुम subject; that exact expectation was corrected without changing the translation data or production reader. `native-results.json` remains the earlier 15-method receipt: its traversal Reader hash `5b6e87b29613…` predates this isolated oracle correction. That pre-integration full run used Reader hash `636e765d2da1…`; historical hashes remain intact, and the earlier receipt now points to the full-suite follow-up.
 
 At both360px and510px:
 
@@ -80,9 +80,19 @@ For a runtime negative control, the final reviewed data/fixtures were run agains
 
 `offline-results.json` records successful content regeneration, the full Hindi validator,111 existing validation tests, and163 Java core checks, plus corpus/retrieval checks. Regeneration leaves all437 protected source/easy-Hindi files byte-identical. The stripped preinstalled JRE initially lacked the release17 compiler support; the unchanged core gate passed with an official publisher-checksummed Temurin17 JDK installed in scratch tooling. No flag or gate was weakened.
 
-`integration.py` authenticates all3,339 files in accepted main, permits exactly twelve successor files, seals the new evidence, and runs prior publication checks against exact accepted snapshots. It preserves all280 earlier native test methods, with fourteen documented exact changes: eight semantic fixture successors, five stronger gesture controls and one justified count update; eight methods are added for a total of288. It also preserves historical workflow arguments and all prior replay routes. `fixture-successors.json` explains each permitted old/new fragment.
+`integration.py` authenticates all 3,367 files in accepted Para12 main, permits exactly twelve successor files, seals the new evidence, and runs prior publication checks against exact accepted snapshots. It preserves all 281 accepted native test methods, with fourteen documented exact changes: eight semantic fixture successors, five stronger gesture controls and one justified count update; eight methods are added for a total of 289. The incoming Para12 method and all its review evidence remain exact. `fixture-successors.json` records the same fourteen predecessor fragments rechecked against accepted main.
 
-Publication requires all 30 integration mutation/forwarding tests and the current/accepted replay guards to pass. The GitHub workflow reruns **the entire 288-method native suite**, historical replay jobs, offline/core checks, Android debug/release packaging and lint before merge. Remote job outcomes belong to the tested commit's workflow record; the local full-suite receipt records its own execution and does not certify completion of a later remote workflow.
+Publication requires all 37 integration mutation/forwarding tests and the current/accepted replay guards to pass. The GitHub workflow reruns **the entire combined 289-method native suite**, historical replay jobs, offline/core checks, Android debug/release packaging and lint before merge. Remote job outcomes belong to the tested commit's workflow record; the local full-suite receipt records its own execution and does not certify completion of a later remote workflow.
+
+### Integration with the newly accepted Para12 review
+
+While this review was in CI, Para12 merged into main as `68ccc016`. `main-integration-data.json` records that its Surah 11/12 source, exports and runtime assets were preserved exactly, while our reviewed Surah 15/16 files stayed identical to the already tested Para14 tree. Rebuilding preserved all 342 protected pack files. Edition 1.3.86 retains every accepted metadata field and adds only this Para14 review and its updated manifest entries.
+
+The replay chain is now the live Para14 guard, the exact accepted Para12 publication, its accepted `3494` Para15 deep-review publication, and the existing ancestors. All fourteen incoming workflow gate routes and the incoming direct review-test route remain accounted for. The inherited `--previous-script` and `--accepted-current-snapshot` flags pass through unchanged; the outer guard uses its separate `--para12-test` flag for the accepted direct script. New controls reject changes to the incoming Para12 data, evidence, metadata and native method, and retain the original semantic negative-control identity.
+
+Before this integration, hosted CI run [48297422865](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48297422865) completed all four jobs successfully for remote Para14 commit `20faea06c00f285eaef31e8537691c8a7a90164c`, including the 288-method native suite and Android packaging/lint. `hosted-before-main-integration.json` authenticates that historical result: 457 captured tracked inputs match the published commit, while generated SQLite and content-manifest hashes are recorded separately. The earlier local 288-method receipt also remains unchanged.
+
+For the combined tree, `integration-native-results.json` records **19/19 selected methods passing in four fresh JVM batches**, with no failures, errors, skips or retries. Its 459 repository inputs and 38 prepared files remained unchanged. `main-integration-validation.json` records the full Hindi validator passing with 6,229 ayahs, zero missing ayahs and 9,557 clauses, plus all **111 validation tests passing**. The independent composition receipt verifies every accepted file outside the twelve scoped successors. The complete **289-method hosted suite is still required before merge**; the earlier hosted and local 288-method runs are pre-integration evidence.
 
 ## Reproduction
 

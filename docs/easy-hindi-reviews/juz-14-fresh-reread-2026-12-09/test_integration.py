@@ -31,7 +31,7 @@ class Para14Integration(unittest.TestCase):
         self.assertEqual(result['status'], 'PASS')
         self.assertEqual((result['preservedAcceptedFiles'], result['reviewedSuccessors'],
                           result['preservedNativeMethods'], result['currentNativeMethods']),
-                         (3339, 12, 280, 288))
+                         (3367, 12, 281, 289))
         self.assertEqual(result['semanticAudit']['status'], 'passed')
         self.assertEqual(result['fixturePreservation']['embeddedNativeSuccessors'], 14)
 
@@ -58,9 +58,27 @@ class Para14Integration(unittest.TestCase):
 
     def test_previous_para15_fixture_remains_exact(self):
         receipt = review.load_contract()
-        with self.altered_bytes(review.PREVIOUS + '/literal-cases.json', lambda raw: raw + b'\n'):
+        with self.altered_bytes('docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/literal-cases.json', lambda raw: raw + b'\n'):
             with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
                 review.verify_files(receipt)
+
+    def test_accepted_para12_evidence_remains_exact(self):
+        receipt = review.load_contract()
+        with self.altered_bytes(review.PREVIOUS + '/corrections.json', lambda raw: raw + b'\n'):
+            with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
+                review.verify_files(receipt)
+
+    def test_accepted_para12_runtime_remains_exact(self):
+        receipt = review.load_contract()
+        with self.altered_bytes('app/src/main/assets/easy-hindi/012.json', lambda raw: raw + b'\n'):
+            with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
+                review.verify_files(receipt)
+
+    def test_semantic_negative_control_keeps_original_reading_baseline(self):
+        semantics = review.module('para14_composed_semantic_baselines', review.ROOT / review.DIRECTORY / 'verify.py')
+        self.assertEqual(semantics.BASELINE, '3494c42760bf614c649965ddd54f609eb302202b')
+        self.assertEqual(semantics.SCOPE_BASELINE, review.BASELINE)
+        self.assertNotEqual(semantics.BASELINE, semantics.SCOPE_BASELINE)
 
     def test_changed_reading_evidence_is_rejected(self):
         receipt = review.load_contract()
@@ -79,6 +97,19 @@ class Para14Integration(unittest.TestCase):
             return raw
         with patch.object(review, 'safe_bytes', side_effect=read):
             with self.assertRaisesRegex(ValueError, 'Accepted review history changed'):
+                review.verify_metadata(self.helper)
+
+    def test_accepted_para12_metadata_cannot_change(self):
+        original = review.safe_bytes
+        def read(root, path, mode=None):
+            raw = original(root, path, mode)
+            if path in (review.MANIFEST, 'app/src/main/assets/easy-hindi/manifest.json'):
+                data = json.loads(raw)
+                data['paraTwelveFreshReview']['wordCardChanges'] += 1
+                return json.dumps(data, ensure_ascii=False).encode()
+            return raw
+        with patch.object(review, 'safe_bytes', side_effect=read):
+            with self.assertRaisesRegex(ValueError, 'Unrelated metadata changed: paraTwelveFreshReview'):
                 review.verify_metadata(self.helper)
 
     def test_builder_logic_cannot_change_with_metadata(self):
@@ -105,6 +136,15 @@ class Para14Integration(unittest.TestCase):
         methods, _ = self.helper.native_methods(review.original(review.NATIVE))
         body = methods['productionTapsForEveryJuzFifteenWordAtBothWidthsAndLayouts']
         changed = body.replace('verifyTraversal(', '// dropped traversal\n            skippedTraversal(')
+        self.assertNotEqual(body, changed)
+        with self.altered_bytes(review.NATIVE, lambda raw: raw.replace(body.encode(), changed.encode(), 1)):
+            with self.assertRaisesRegex(ValueError, 'accepted native test body changed'):
+                review.verify_native(self.helper)
+
+    def test_accepted_para12_native_method_cannot_change(self):
+        methods, _ = self.helper.native_methods(review.original(review.NATIVE))
+        body = methods['juzTwelveFreshVerbCardKeepsExactIndependentHindiOwners']
+        changed = body.replace('"वे चाल चलेंगे"', '"वे जाएंगे"')
         self.assertNotEqual(body, changed)
         with self.altered_bytes(review.NATIVE, lambda raw: raw.replace(body.encode(), changed.encode(), 1)):
             with self.assertRaisesRegex(ValueError, 'accepted native test body changed'):
@@ -165,8 +205,15 @@ class Para14Integration(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Workflow differs beyond exact'):
                 review.verify_workflow()
 
-    def test_old_para15_direct_verifier_cannot_be_dropped(self):
-        marker = f'          python3 {review.DIRECTORY}/integration.py --para15-test verify.py\n'.encode()
+    def test_inherited_para15_verifier_route_cannot_be_dropped(self):
+        marker = f'          python3 {review.DIRECTORY}/integration.py --previous-script verify.py\n'.encode()
+        self.assertIn(marker, review.safe_bytes(review.ROOT, review.WORKFLOW))
+        with self.altered_bytes(review.WORKFLOW, lambda raw: raw.replace(marker, b'', 1)):
+            with self.assertRaisesRegex(ValueError, 'Workflow differs beyond exact'):
+                review.verify_workflow()
+
+    def test_accepted_para12_direct_review_route_cannot_be_dropped(self):
+        marker = f'          python3 {review.DIRECTORY}/integration.py --para12-test test_review.py\n'.encode()
         self.assertIn(marker, review.safe_bytes(review.ROOT, review.WORKFLOW))
         with self.altered_bytes(review.WORKFLOW, lambda raw: raw.replace(marker, b'', 1)):
             with self.assertRaisesRegex(ValueError, 'Workflow differs beyond exact'):
@@ -204,15 +251,22 @@ class Para14Integration(unittest.TestCase):
         self.assertEqual(self.invoke_stubbed(forwarded),
                          [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / 'integration.py'), *forwarded])
 
-    def test_inherited_accepted_test_flag_stays_with_para15(self):
+    def test_inherited_accepted_test_flag_stays_with_earlier_chain(self):
         forwarded = ['--accepted-test', 'test_integration.py']
         self.assertEqual(self.invoke_stubbed(forwarded),
                          [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / 'integration.py'), *forwarded])
 
-    def test_inherited_baseline_flag_stays_with_para15(self):
+    def test_inherited_baseline_flag_stays_with_earlier_chain(self):
         forwarded = ['--baseline-snapshot', '/tmp/accepted-para15-custom']
         self.assertEqual(self.invoke_stubbed(forwarded),
                          [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / 'integration.py'), *forwarded])
+
+    def test_incoming_para12_flags_are_forwarded_without_reinterpretation(self):
+        for forwarded in (['--previous-script', 'test_integration.py'],
+                          ['--accepted-current-snapshot', '/tmp/accepted-para12-custom']):
+            with self.subTest(forwarded=forwarded):
+                self.assertEqual(self.invoke_stubbed(forwarded),
+                                 [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / 'integration.py'), *forwarded])
 
     def test_earlier_parent_flags_stay_with_accepted_parent(self):
         for forwarded in (['--parent-test', 'test_integration.py'], ['--parent-review-test']):
@@ -220,14 +274,14 @@ class Para14Integration(unittest.TestCase):
                 self.assertEqual(self.invoke_stubbed(forwarded),
                                  [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / 'integration.py'), *forwarded])
 
-    def test_direct_para15_tests_use_exact_baseline_snapshot(self):
-        for name in ('verify.py', 'test_integration.py', 'test_review.py'):
+    def test_direct_para12_tests_use_exact_baseline_snapshot(self):
+        for name in ('verify.py', 'test_review.py'):
             with self.subTest(name=name):
-                self.assertEqual(self.invoke_stubbed(['--para15-test', name]),
+                self.assertEqual(self.invoke_stubbed(['--para12-test', name]),
                                  [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / name)])
 
     def test_failed_replay_reauthenticates_both_trees(self):
-        args = ['integration.py', '--para14-baseline-snapshot', str(self.snapshot), '--para15-test', 'test_review.py']
+        args = ['integration.py', '--para14-baseline-snapshot', str(self.snapshot), '--para12-test', 'test_review.py']
         with patch.object(sys, 'argv', args), patch.object(review, 'verify', return_value={'status': 'PASS'}) as verify, \
                 patch.object(review, 'authenticate_snapshot') as authenticate, \
                 patch.object(subprocess, 'run', side_effect=subprocess.CalledProcessError(1, 'parent')):
@@ -244,7 +298,7 @@ class Para14Integration(unittest.TestCase):
         verify.assert_not_called()
 
     def test_direct_parent_test_cannot_replace_historical_flags(self):
-        args = ['integration.py', '--para15-test', 'test_review.py', '--replay-parent', 'para26']
+        args = ['integration.py', '--para12-test', 'test_review.py', '--replay-parent', 'para26']
         with patch.object(sys, 'argv', args), patch.object(review, 'verify') as verify:
             with self.assertRaisesRegex(ValueError, 'cannot replace a historical replay'):
                 review.main()

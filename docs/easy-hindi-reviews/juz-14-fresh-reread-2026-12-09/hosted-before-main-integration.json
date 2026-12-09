@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "scope": "Hosted verification of the published Para14 commit before incorporating accepted Para12 main. Historical evidence; combined289-method CI remains required before merge.",
+  "head": "20faea06c00f285eaef31e8537691c8a7a90164c",
+  "acceptedBase": "3494c42760bf614c649965ddd54f609eb302202b",
+  "testedMergeLabel": "8f86dfd2b576a1db29d7195e5e5db54ca8f021d1",
+  "workflowRun": 48297422865,
+  "workflowUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48297422865",
+  "jobConclusions": {
+    "verify": "success",
+    "reader-taps": "success",
+    "Historical offline (main)": "success",
+    "Historical offline (para26)": "success"
+  },
+  "nativeCounts": {
+    "tests": 288,
+    "passed": 288,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nativeBatches": 64,
+  "exactCoverage": true,
+  "repositoryInputs": 459,
+  "repositoryInputsUnchangedDuringRun": true,
+  "bothPreparedHarnessesUnchanged": true,
+  "trackedInputHashesMatchedPublishedCommit": 457,
+  "regeneratedBuildInputs": {
+    "app/src/main/assets/content-manifest.json": "fc8d9b7da37b35f5c0fc579fa5f67ee83ae394c27f9e9de6f4f4c85fafddb235",
+    "app/src/main/assets/quran.sqlite": "a683dd0a5da0159d9a1250ad99218d6d389e18bc48ab92778629c8fc15751c5a"
+  },
+  "regeneratedInputQualification": "CI rebuilds SQLite and content-manifest.json. Their hosted hashes are recorded separately; this receipt does not claim that generated build outputs are byte-identical across hosts. The current/offline publication gate passed. All other457 captured tracked inputs match the published commit.",
+  "readerSha256": "636e765d2da193205850e5f17a2912007ea5ebb91006d06ec5da558dfde2897e",
+  "artifactId": 16282962169,
+  "artifactSha256": "dfeb192f6c32134c337100406db95683da465e58529dd50bd3488eb83aad07ba",
+  "resultsSha256": "a5360b43364f6596f7e80c9fe32b531885657f147da71141454c4fd598607f5c",
+  "inputsSha256": "e15059b5e65cd7af278bfed4eaf7b0fcba01c7aef56d02ae436600ec1ce9408f"
+}

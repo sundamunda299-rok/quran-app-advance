@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "review": "Independent review of Para14 composition with accepted Para12 main",
+  "reviewer": "reference_review",
+  "reviewDate": "2026-12-09",
+  "status": "passed_no_remaining_review_finding",
+  "acceptedMain": "68ccc016017975b207af586010ec9fc87b3f62fd",
+  "acceptedTree": "38813b9ba60e93e1fee6de7eeccc376a1f65ee73",
+  "preIntegrationPara14Commit": "f1b53ccec7550a0a96f0c4479a01a7d69141580f",
+  "originalSemanticNegativeControlBaseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "scope": {
+    "acceptedFiles": 3367,
+    "reviewedSuccessorFiles": 12,
+    "preservedAcceptedFilesOutsideSuccessors": 3355,
+    "incomingChangedOrAddedNonsharedFilesPreserved": 34,
+    "edition": "1.3.86"
+  },
+  "nativeComposition": {
+    "preIntegrationMethods": 288,
+    "acceptedMainMethods": 281,
+    "combinedMethods": 289,
+    "all288PriorMethodBodiesByteIdentical": true,
+    "preservedPriorMethodBodiesSha256": "932c17faa6d53b5451d4d567f31d77f0788604a397606238baae1a1a23936714",
+    "incomingNewMethod": "juzTwelveFreshVerbCardKeepsExactIndependentHindiOwners",
+    "incomingMethodBodyExact": true,
+    "incomingMethodBodySha256": "c843cbd7be832b281b6a51f4c5ee99dae5d96ecdb4c48eb6abe7f76512fce06d",
+    "exactPredecessorSuccessorFragments": 14,
+    "successorBreakdown": {
+      "semanticAssertionUpdates": 8,
+      "gestureStrengthenings": 5,
+      "targetCountUpdate": 1
+    },
+    "assessment": "All previous Para14 test bodies survive exactly. The sole incoming method matches accepted main exactly. Every registered successor applies to its exact new accepted predecessor once, and each retained test/helper body, including all modified helper overloads, equals that predecessor plus only the registered replacements."
+  },
+  "dataAndMetadata": {
+    "acceptedPara12SourceExportRuntime": "All six11/12 files are byte-identical to accepted main.",
+    "reviewedPara14SourceExportRuntime": "All six15/16 files are byte-identical to the pre-integration Para14 commit.",
+    "allOtherAcceptedFileBytesAndModes": "All3355 files outside the12 successor paths were rehashed and their file modes checked with zero mismatches.",
+    "manifestMirrorsIdentical": true,
+    "addedMetadataKeys": [
+      "paraFourteenFreshReview"
+    ],
+    "changedExistingMetadataKeys": [
+      "version",
+      "reviewStatus",
+      "surahs"
+    ],
+    "changedSurahManifestEntries": [
+      15,
+      16
+    ],
+    "allIncomingPara12MetadataPreserved": true,
+    "builderExecutableAstUnchanged": true,
+    "builderMetadataChanges": [
+      "version",
+      "reviewStatus",
+      "new paraFourteenFreshReview block"
+    ],
+    "regenerationEvidence": "Root separately recorded342 protected pack files unchanged during regeneration in main-integration-data.json; this reviewer independently checked source/runtime/export preservation and builder AST without rerunning the build."
+  },
+  "workflowAndGuard": {
+    "immediatePredecessor": "docs/easy-hindi-reviews/juz-12-fresh-reread-2026-12-09",
+    "inheritedIntegrationRoutesPreserved": 14,
+    "inheritedDirectReviewRoutesPreserved": 1,
+    "inheritedFlagsForwardedUnchanged": [
+      "--previous-script",
+      "--accepted-current-snapshot",
+      "--accepted-test",
+      "--baseline-snapshot",
+      "--parent-test",
+      "--parent-review-test",
+      "all historical replay arguments"
+    ],
+    "outerPrivateFlags": [
+      "--para14-baseline-snapshot",
+      "--para12-test"
+    ],
+    "exactWorkflowTransformation": "passed",
+    "acceptedSnapshotAuthentication": "The separate default snapshot authenticated at accepted main; the dirty-snapshot mutation was rejected.",
+    "failureReauthentication": "Both trees remain authenticated on failed replay through nested finally blocks.",
+    "negativeControl": "Scope baseline is accepted68ccc016 while original3494 remains the semantic negative-control baseline.",
+    "scopeAssessment": "No incoming guard, evidence, fixture, source, or data was weakened. Only our outer guard and exact workflow wrapper are adapted to the new accepted predecessor. PR194 has not been integrated."
+  },
+  "executedChecks": {
+    "unsealedIntegrationControls": {
+      "run": 29,
+      "failures": 0,
+      "errors": 0
+    },
+    "nativePreservationGuard": [
+      281,
+      289
+    ],
+    "exactSuccessorGuard": 14,
+    "metadataGuard": "passed",
+    "workflowGuard": "passed",
+    "preservationHashAndModeCheck": "3355 accepted files passed",
+    "priorHistoricalReceipts": "readings/integration-cross-review.json, native-full-results.json and native-results.json remain byte-identical to the pre-integration commit."
+  },
+  "findings": [],
+  "limits": [
+    "This reviewer did not execute the combined Android native suite. Root is running separate combined focused checks, and the full289-method hosted run remains a required final gate.",
+    "The eight receipt-dependent controls await the final publication seal;29 controls were independently executed before sealing.",
+    "This receipt does not mark the historical288-method run as a combined289-method run."
+  ],
+  "reviewedFileSha256": {
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "692de75bee76403ec73ee2e7b9575d4a9b1732b822b61f4a0782be8b749504fe",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "51cb766e0f0912bc05be0c4fef5c5527963e6657d1f02484a3da90008d87b5ba",
+    "tools/build_easy_hindi.py": "203543785375b913ea28f1552ad0c3fcfcedabfa60f518a87d95b6561ac8b108",
+    "data/easy-hindi/manifest.json": "9232c3b06347c926fc63f60a0bec6a465ddcc53fb4e171224ecd59e71a584d3f",
+    "app/src/main/assets/easy-hindi/manifest.json": "9232c3b06347c926fc63f60a0bec6a465ddcc53fb4e171224ecd59e71a584d3f",
+    ".github/workflows/verify-offline-content.yml": "f18dd40f3743385d755d3a69e2b0693252090d83742bf8e922231699aa7afe8f",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py": "24284116e55c54b0f777b068bb4a8e72061a61b83ce6de741af97ba0983cd7ea",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py": "2d8c55374cdf62cbf34dcdf3bd26d714fab09955b1098d409245153c0b20de84",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/fixture-successors.json": "c133713c6079510151fbee4736366e753950f8314201ee01bec8d0b887ec720b",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verify.py": "8c2075377875c539c5acc2952383f791c60e5a55f1f5d62ce556009953d111e4",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/main-integration.json": "4ed6bcb5ba1d01c7aa0fd12091886a69933bf604e98b5b235e58049b9c5d85d1",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/main-integration-data.json": "043fe5c0477223f3aac76f5a93f787c0d65e929ef95772494466ee41c14f8f59",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verification-main-integration.json": "6c9c8ac122baa875a5daf2729f08a6b5c7bd3ca217d34ee2deb180718d325c85"
+  },
+  "integrationControlSha256Normalized": "24284116e55c54b0f777b068bb4a8e72061a61b83ce6de741af97ba0983cd7ea",
+  "hashQualification": "File hashes capture the reviewed pre-seal snapshot; the normalized control hash excludes only the later seal value.",
+  "editsByThisReviewer": "Created this new receipt only; earlier evidence, production files, workflow and publication seals were not edited."
+}
