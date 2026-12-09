@@ -159,7 +159,7 @@ para remain unchanged.
   unchanged. Sealed before/after transitions retain the same ayah and Arabic
   word identities, and both Python and Java apply the same transitions after
   the earlier accepted overlays.
-- The first complete native run exposed one additional stale **aggregate**
+- The first full-suite CI attempt exposed one additional stale **aggregate**
   assertion in the shared traversal helper. The rewritten 41:49 has 21 local
   Hindi lexical targets instead of 20; all other ayahs keep their totals.
   The exact expected traversal count is therefore **5,685 body targets + 48
