@@ -104,4 +104,10 @@ python docs/easy-hindi-reviews/juz-02-fresh-reread-2026-12-10/test_integration.p
 
 तीन अतिरिक्त वास्तविक Git regression tests बिना branch-ref वाले दो पुराने fetched commits की उपलब्धता, shallow history traversal, गलत tree की अस्वीकृति और पहले से मौजूद फ़ाइलों के संरक्षण की जाँच करते हैं। असफल CI तथा स्थानीय reproduction का विवरण [ci-snapshot-followup.json](ci-snapshot-followup.json) में है। यह तैयारी का सुधार है; अर्थ-पाठ, native assertions और पहले के receipts नहीं बदले।
 
+### पूरे CI चरण के लिए पर्याप्त समय
+
+स्वीकृत पुराने `c83` main के [run 48359096406](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48359096406) में offline चरण 56 मिनट 52 सेकंड में सफल हुआ। तैयारी सहित job का 60-मिनट बजट लगभग पूरा हो चुका था; Android packaging शुरू होने के 12 सेकंड बाद cancellation दर्ज हुआ। इसलिए केवल मुख्य `verify` job की समय-सीमा **120 मिनट** की गई है। दोनों historical jobs और reader job की 60-मिनट सीमाएँ तथा सभी commands/arguments समान हैं।
+
+इस समय-सीमा सुधार से पहले नए पारा 2 के [run 48424365027](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48424365027) में **325/325 native tests, 69/69 batches, शून्य failures/errors/skips**, exact coverage और unchanged inputs की पुष्टि हुई। दोनों historical jobs भी सफल हुईं। उस run का मुख्य verify चरण budget सुधार प्रकाशित होने के समय अभी चल रहा था; उसे पूरा CI pass नहीं कहा गया है। [ci-time-budget-followup.json](ci-time-budget-followup.json) वास्तविक परिणाम, पुराने budget की सीमा और reader inputs के संरक्षण का रिकॉर्ड रखता है। अंतिम पूरे CI का परिणाम PR के Checks में रहता है।
+
 यह स्रोतों से तुलना सहित दो पूर्ण AI पढ़ाइयों और स्वतंत्र अंतिम सुधार-जाँच का रिकॉर्ड है। मानव आलिम की स्वीकृति का दावा नहीं है; manifest में यह सीमा स्पष्ट है। उत्पादन वाले reader code में बदलाव आवश्यक नहीं मिला।

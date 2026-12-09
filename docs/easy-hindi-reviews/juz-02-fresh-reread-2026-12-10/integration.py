@@ -39,7 +39,7 @@ EXPORT = 'data/easy-hindi/002.json'
 RUNTIME = 'app/src/main/assets/easy-hindi/002.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
-CONTRACT_SHA256 = '7aaec28b6fdb626df7381b4da49c64eb1b021166456b0518dbd918f5a88926ca'
+CONTRACT_SHA256 = 'aa0ac7826215eb6d4d08e5ceb22da284cfbaf29d2088defe33f29f621b85975a'
 SUCCESSORS = {SOURCE, EXPORT, RUNTIME, BUILDER, NATIVE, WORKFLOW, MANIFEST, ASSET_MANIFEST}
 CURRENT_SCRIPTS = ('verify.py', 'test_review.py', 'test_integration.py')
 NATIVE_ACCEPTED_COUNT = 321
@@ -270,6 +270,9 @@ def replay_commands():
 
 def expected_workflow():
     text = original(WORKFLOW).decode()
+    verification_job = '  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 60\n'
+    require(text.count(verification_job) == 1, 'Accepted verification job budget changed')
+    text = text.replace(verification_job, verification_job.replace('60', '120'))
     marker = "      - 'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/**'\n"
     require(text.count(marker) == 2, 'Accepted workflow filter inventory changed')
     text = text.replace(marker, marker + f"      - '{DIRECTORY}/**'\n")
@@ -322,7 +325,7 @@ def verify(root=ROOT):
     verify_metadata(helper, root)
     native = verify_native(helper, root)
     require(safe_bytes(root, WORKFLOW) == expected_workflow(),
-            'Workflow changed beyond exact replay routing, shallow snapshot preparation and live Para 2 gates')
+            'Workflow changed beyond replay routing, snapshot preparation, verification budget and live Para 2 gates')
     return {'status': 'PASS', 'baseline': BASELINE, 'preservedAcceptedFiles': BASELINE_FILE_COUNT,
             'reviewedSuccessorFiles': len(SUCCESSORS), 'scope': scope, 'native': native,
             'retainedOfflineCommands': len(replay_commands()), 'historicalReadingCreditForCurrentRows': 0}

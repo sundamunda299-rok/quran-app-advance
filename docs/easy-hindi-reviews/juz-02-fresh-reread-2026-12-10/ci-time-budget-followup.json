@@ -1,0 +1,78 @@
+{
+  "scope": "CI time budget only; current reviewed native/content inputs are unchanged",
+  "observedAcceptedMainRun": {
+    "commit": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+    "runId": 48359096406,
+    "jobId": 148500625357,
+    "url": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48359096406",
+    "started": "2026-12-09T17:14:33Z",
+    "completed": "2026-12-09T18:14:54Z",
+    "conclusion": "cancelled",
+    "configuredTimeoutMinutes": 60,
+    "offline": {
+      "started": "2026-12-09T17:17:41Z",
+      "completed": "2026-12-09T18:14:33Z",
+      "conclusion": "success",
+      "seconds": 3412
+    },
+    "packaging": {
+      "started": "2026-12-09T18:14:33Z",
+      "completed": "2026-12-09T18:14:45Z",
+      "conclusion": "cancelled"
+    },
+    "logError": "The operation was canceled.",
+    "interpretation": "The job reached packaging at its configured 60-minute boundary. This observed budget exhaustion motivates a larger verification budget; the log does not spell out the cancellation cause."
+  },
+  "change": {
+    "job": "verify",
+    "timeoutMinutesBefore": 60,
+    "timeoutMinutesAfter": 120,
+    "otherJobTimeoutsChanged": false,
+    "commandsAndArgumentsChanged": false,
+    "beforeWorkflowSha256": "91af9b913964281b4ea22468b76e324946af77eec1625d3065badce3b5ef02c9",
+    "afterWorkflowSha256": "847295bfd2da36a6a4a42836047f87587753a53a0ee1af3494b184e37ac580f6",
+    "onlyVerifyTimeoutChanged": true,
+    "nativeInputsCompared": 522,
+    "nativeInputsUnchanged": true,
+    "retainedOfflineCommands": 54
+  },
+  "completedNativeBeforeBudgetChange": {
+    "runId": 48424365027,
+    "jobId": 148734027233,
+    "url": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48424365027/job/148734027233",
+    "status": "success",
+    "counts": {
+      "tests": 325,
+      "passed": 325,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "batches": 69,
+    "exactCoverage": true,
+    "inputsUnchanged": true,
+    "problems": [],
+    "artifactId": 16345374624,
+    "artifactZipSha256": "3de6e951b1ed1f0c8c14511c2272691ade6b9f3d082ac7d92edec2d484d40d65",
+    "source": "Completed GitHub job log; every batch reported and full runner summary checked."
+  },
+  "otherCompletedJobsBeforeBudgetChange": [
+    {
+      "name": "Historical offline (para26)",
+      "jobId": 148734026709,
+      "status": "success"
+    },
+    {
+      "name": "Historical offline (main)",
+      "jobId": 148734027267,
+      "status": "success"
+    }
+  ],
+  "remainingBeforeBudgetChange": {
+    "job": "verify",
+    "jobId": 148734027273,
+    "status": "in_progress",
+    "fullWorkflowPassClaimed": false
+  },
+  "note": "A follow-up publication restarts CI with the adequate budget. The earlier completed reader result is actual evidence for its unchanged inputs, not a claim that an unfinished full workflow passed."
+}
