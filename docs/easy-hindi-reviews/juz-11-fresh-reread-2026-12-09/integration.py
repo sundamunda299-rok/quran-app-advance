@@ -31,6 +31,7 @@ HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py
 BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
 NATIVE_RUNNER = 'docs/easy-hindi-reviews/native-reader/run_all.py'
+PARALLEL_TESTS = 'docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py'
 LINKED_READER = 'app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java'
 WORKFLOW = '.github/workflows/verify-offline-content.yml'
 MANIFEST = 'data/easy-hindi/manifest.json'
@@ -39,13 +40,13 @@ CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
 # The integrating reviewer seals this only after reviewing the complete receipt.
-CONTRACT_SHA256 = 'd068415f790c18832337df1b81240328cadefdaca739795a8005b7622d1ad728'
+CONTRACT_SHA256 = 'df4464aeb9a5f927577ffcb8d8cc86860dc1d6ec06f431d0f7b58de8e77dd1f4'
 SURAHS = (9, 10, 11)
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in SURAHS}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi')
              for s in SURAHS}
 SUCCESSORS = SOURCES | GENERATED | {
-    BUILDER, NATIVE, NATIVE_RUNNER, LINKED_READER, WORKFLOW, MANIFEST, ASSET_MANIFEST}
+    BUILDER, NATIVE, NATIVE_RUNNER, PARALLEL_TESTS, LINKED_READER, WORKFLOW, MANIFEST, ASSET_MANIFEST}
 NATIVE_ADDITIONS = {
     'paraElevenFreshLiteralSelectionsAtBothWidths',
     'paraElevenFreshReverseTargetsAtBothWidthsAndLayouts',
@@ -299,6 +300,20 @@ def verify_native(helper, root=ROOT):
     return len(old), len(new)
 
 
+def expected_parallel_reader_tests():
+    before = original(PARALLEL_TESTS)
+    anchor = b"                         'docs/easy-hindi-reviews/juz-16-fresh-reread-2026-12-09/fixture-migrations.json',\n"
+    addition = f"                         '{DIRECTORY}/native-fixture-transitions.json',\n".encode()
+    require(before.count(anchor) == 1 and addition not in before,
+            'Accepted parallel reader fixture setup differs')
+    return before.replace(anchor, addition + anchor, 1)
+
+
+def verify_parallel_reader_scope(root=ROOT):
+    require(safe_bytes(root, PARALLEL_TESTS) == expected_parallel_reader_tests(),
+            'Parallel reader test changed beyond the single Para 11 setup input')
+
+
 def verify_reader_scope(root=ROOT):
     old = original(LINKED_READER)
     before = b'''                && (surah >= 67 && surah <= 77 || surah == 30 && ayah == 18)) {
@@ -322,6 +337,7 @@ def verify_reader_scope(root=ROOT):
     require(len(matches) == 1, 'Native runner omitted the Para 11 fixture receipt')
     values.pop(matches[0])
     require(ast.dump(new_tree) == ast.dump(old_tree), 'Native runner changed beyond the Para 11 receipt input')
+    verify_parallel_reader_scope(root)
 
 
 def verify(root=ROOT):

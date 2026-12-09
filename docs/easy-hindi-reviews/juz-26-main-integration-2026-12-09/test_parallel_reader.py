@@ -60,6 +60,7 @@ class ParallelReaderChecks(unittest.TestCase):
                          'data/easy-hindi/020.json', 'source-vault/easy-hindi/surah-020.json',
                          'data/easy-hindi/021.json', 'data/easy-hindi/022.json',
                          'source-vault/easy-hindi/surah-021.json', 'source-vault/easy-hindi/surah-022.json',
+                         'docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-fixture-transitions.json',
                          'docs/easy-hindi-reviews/juz-16-fresh-reread-2026-12-09/fixture-migrations.json',
                          'docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/native-retained-transitions.json',
                          'docs/easy-hindi-reviews/juz-18-fresh-reread-2026-12-09/native-fixture-transitions.json',

@@ -85,7 +85,11 @@ python3 docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/integration.py --
 
 Local execution passed the full data verifier, all **111** existing structural validation tests, all **22** new semantic mutation tests, and the **11-method** focused native run. After strengthening exact reverse underlines and details, its targeted rerun also passed **912** fresh gestures. [Initial native receipt](native-focused-initial.json) and [final exact-reverse receipt](native-reverse-exact.json) preserve their separate actual input hashes; [data verification](verification.json) records the complete coverage and baseline failures.
 
-The repository workflow additionally runs the complete bounded native suite, offline-content gates, Android packaging/lint and historical-publication replays. Execution results belong to the checks for the published commit. The new integration guard authenticates all 3,339 accepted files, permits only the 16 reviewed successor files and sealed new review evidence, and forwards every previous verification command to its exact accepted checkout. It does not overwrite earlier review records or weaken their assertions to match this edition.
+The repository workflow additionally runs the complete bounded native suite, offline-content gates, Android packaging/lint and historical-publication replays. Execution results belong to the checks for the published commit. The new integration guard authenticates all 3,339 accepted files, permits only the 17 reviewed successor files and sealed new review evidence, and forwards every previous verification command to its exact accepted checkout. It does not overwrite earlier review records or weaken their assertions to match this edition.
+
+### CI setup follow-up
+
+The first CI execution stopped before launching the Android suite because the synthetic repository in the parallel-runner controls did not contain the new mandatory Para 11 transition-file input. One entry was added to that existing synthetic-input list. All **32** parallel-runner controls then passed, with every assertion and scenario unchanged. Production input hashing remains mandatory. The publication guard permits only that exact setup-line insertion as its seventeenth successor and now has **32** controls, including three checks for this precise boundary. [The follow-up receipt](ci-reader-setup-followup.json) records the failure, correction and unchanged test bodies.
 
 ## References and limits
 

@@ -33,7 +33,7 @@ class Para11Integration(unittest.TestCase):
         self.assertEqual(result['status'], 'PASS')
         self.assertEqual((result['preservedAcceptedFiles'], result['reviewedSuccessors'],
                           result['preservedNativeMethods'], result['currentNativeMethods']),
-                         (3339, 16, 280, 286))
+                         (3339, 17, 280, 286))
         self.assertEqual(result['scope']['reviewedLayerRows'], 453)
         self.assertEqual(result['semanticAudit']['status'], 'passed')
 
@@ -255,6 +255,29 @@ class Para11Integration(unittest.TestCase):
         for name in ('PYTHONPATH', 'PYTHONHOME', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE'):
             self.assertNotIn(name, env)
         self.assertEqual(env['PYTHONDONTWRITEBYTECODE'], '1')
+
+    def test_parallel_reader_accepts_only_the_reviewed_setup_insertion(self):
+        addition = f"                         '{review.DIRECTORY}/native-fixture-transitions.json',\n".encode()
+        current = review.safe_bytes(review.ROOT, review.PARALLEL_TESTS)
+        self.assertNotIn(addition, review.original(review.PARALLEL_TESTS))
+        self.assertEqual(current.count(addition), 1)
+        self.assertEqual(current, review.expected_parallel_reader_tests())
+        review.verify_parallel_reader_scope()
+
+    def test_parallel_reader_cannot_omit_its_required_synthetic_input(self):
+        addition = f"                         '{review.DIRECTORY}/native-fixture-transitions.json',\n".encode()
+        with self.altered_bytes(review.PARALLEL_TESTS, lambda raw: raw.replace(addition, b'', 1)):
+            with self.assertRaisesRegex(ValueError, 'Parallel reader test changed beyond the single'):
+                review.verify_parallel_reader_scope()
+
+    def test_parallel_reader_assertions_and_other_setup_remain_unchanged(self):
+        for before, after in ((b'self.assertEqual(code, 0, result)', b'self.assertEqual(code, 1, result)'),
+                              (b"self.mode = 'pass'", b"self.mode = 'failure'")):
+            with self.subTest(fragment=before):
+                self.assertIn(before, review.safe_bytes(review.ROOT, review.PARALLEL_TESTS))
+                with self.altered_bytes(review.PARALLEL_TESTS, lambda raw: raw.replace(before, after, 1)):
+                    with self.assertRaisesRegex(ValueError, 'Parallel reader test changed beyond the single'):
+                        review.verify_parallel_reader_scope()
 
 
 if __name__ == '__main__':

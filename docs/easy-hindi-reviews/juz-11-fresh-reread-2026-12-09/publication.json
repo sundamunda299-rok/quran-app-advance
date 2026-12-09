@@ -82,17 +82,23 @@
       "before": "91d27e59fff46f5be32178a25643e7839aa0c50816b59b4ff38c6f78b17664fc",
       "after": "7914d4ca77f3e052303eb48d400f2aa233f5c0008b2dc9af2f3346f200e0e70b",
       "reason": "Publish edition1.3.85 and the fresh Para11 reading metadata without changing compiler logic."
+    },
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py": {
+      "before": "98be88f251f0e67c5bfb214aaf0a1724992aaef3e1081fc17da71ae2854508d2",
+      "after": "e01cfdace6c472066c37788e4e29af6f33eef0e4968f2b4be81082d5fad20b4c",
+      "reason": "Add exactly the mandatory Para11 transition input to the synthetic test setup; preserve every parallel-reader control and production hashing requirement."
     }
   },
   "addedFiles": {
-    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/README.md": "7d3b6749a6d9229e343ab7eeeaf2564c49b9fdca77904886a3e30c1362d1114c",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/README.md": "8c66a2c2b19513c39fc88a5c5dc5eae7c58166ee20c319af19706a9a52507be9",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/change-ledger.json": "5bab08cfa9c0414f420f86c193da931ef579fc6b9030cd43d544d0636db850c6",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/changed-row-crossreview.json": "5effde26c6742a20c4ebf1de57a3cc47966940ab0de1043f591a6ce0297bf687",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/ci-reader-setup-followup.json": "fd45ef9df918dff1a268e957baa23629896025b7e3abf20c719b0e953276ebd1",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/clause-note-cases.json": "2c4f541b358763b49933b36b1e3934bbe022c83d0ad28d0b15c55205904ffea5",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/connected-continuation-cases.json": "e79321b90f3d7497230313d38f36d67899249a76b18d7967763a3383d351f4c0",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/continuation-cases.json": "55c92caf7292fc30d2f583503357b6999ff5cd50279295c92baba2b0428bddde",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/implementation-review.json": "5813ca7d57c03fe4bd5d5156015e4e76824e3fe7227f75a57bdc23176a16401b",
-    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/integration.py": "f861a98f7bb4c7ca5621d0252a7fc587819cb3dea8e3f0c7d8516b0fbb17490f",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/integration.py": "28facaa8b1599169b5d0f8141b37b56be667b5c5f96037931c1bd548fff8af0d",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/literal-cases.json": "385006aea00ff079a8006fd6848110e3cc2e4d6c640d423371089ccd8e3fecde",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-fixture-transitions.json": "c88ce60c032685755632bbaf4a950fdab3653e0234471f38c6758833b2d8b556",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-focused-initial.json": "ff2d8eec74bfcec51aff310bdc63a4b144c9f4a4ab92da5d92cf8ef303c57507",
@@ -103,7 +109,7 @@
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/primary-yunus-056-109.json": "d1e1268016c5a5d2049f972ab91e772da2dbaa50f7b8172bc92a81c0b5a16cd8",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/reverse-cases.json": "3f0abba2d866e99aa271b59db591e6b04ad88e983a23949be47f0caa562ae8d8",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/root-second-reading.json": "6dadcdc40cf937b901de371018124331cfe7169ab27634dab1b63f1aa93c2e20",
-    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/test_integration.py": "be8612b27f8b9f604cd5e9126bad1461c85d348973bfac71a4c161e5a6123482",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/test_integration.py": "6e552478ef722e5957aff51d0719ed923d5b4969b35ad49e46f46f73c2b3bc16",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/test_review.py": "a6b7f169f504740a11f3a12a5caa8eebd2b2df22ea83b5a8ae24a92b6852c4ab",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/verification.json": "bf30d59661844c5eb4ddf6568700a2100add96b9aad8df10d34ca749208ab1f3",
     "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/verify.py": "59c901a899700a3abb67d9bbbfe0d861c99f9e1e7b7b37fe6474346a1ee8d911"
