@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "failedRun": 48223554646,
+  "failedVerifyJob": 148029598138,
+  "failedHead": "54cba24bfa1aef174b4219c997290f3b9ab856ed",
+  "failedTree": "498020438f5abb78cd0822967458a30db11c9f5c",
+  "failure": "The oldest exact publication predates the shared helper; importing it from that snapshot failed before historical replay commands.",
+  "failedLogSha256": "180c6a88ec40291a783b2109d9936e827cfe546f8046d0c8c1f6b68cb5000f56",
+  "failedLogBytes": 59105,
+  "precondition": {
+    "commit": "0e39094e8b8f3c1006e3576400538d4b74d915b2",
+    "tree": "45e1149da22c172c2cb18152144a42c2a1c4cb4e",
+    "helperAbsentFromGitTree": true,
+    "helperAbsentFromWorktree": true,
+    "formerImportRaises": "[Errno 2] No such file or directory: '/tmp/para24-auth-0e390-baseline/docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'"
+  },
+  "fix": {
+    "changedOperation": "Import immutable helper from authenticated current ROOT; pass each historical snapshot explicitly to verify_extra_paths.",
+    "trackedCommitTreeModeAndBlobChecksChanged": false,
+    "helperArguments": [
+      "root",
+      "accepted"
+    ],
+    "helperUsesModuleROOT": false,
+    "helperUsesWorkingDirectoryOrGit": false,
+    "helperSha256": "159aa826e16484de3e7a3172cc4d1276b7fc3dcae9031aeb92b30de51605f75a",
+    "gateBeforeSha256": "7eeb377c8dba9646591582c9cf63f1774567651c275aae4da037b784402938cb",
+    "gateAfterSha256": "f81a449ba2f9a72730e94f4359d9fd06fd9f7f27e4947f675151e1cf443ac218"
+  },
+  "authenticationOnly": true,
+  "nestedHistoricalGateChainExecutedLocally": false,
+  "authenticatedSnapshots": [
+    {
+      "argument": "--accepted-main-snapshot",
+      "snapshot": "/tmp/para24-accepted-main21-publication",
+      "commit": "4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2",
+      "tree": "34f6cc5e516c7e96f832776c758b46836592a483",
+      "trackedFileCount": 2841,
+      "status": "PASS"
+    },
+    {
+      "argument": "--followup-snapshot",
+      "snapshot": "/tmp/para24-published-note-followup",
+      "commit": "f35f120f3577acc59d643630a4669921c804f99c",
+      "tree": "34e0099fe67b867b662dd3f15170ae1b2532db94",
+      "trackedFileCount": 2852,
+      "status": "PASS"
+    },
+    {
+      "argument": "--accepted-para24-main20-snapshot",
+      "snapshot": "/tmp/para24-accepted-dd3e-publication",
+      "commit": "dd3e027c6f2488f11214347a2594b03641857771",
+      "tree": "7d9c8d198397c38a11407c8f7c5bcf070a224b6f",
+      "trackedFileCount": 2816,
+      "status": "PASS"
+    },
+    {
+      "argument": "--para24-snapshot",
+      "snapshot": "/tmp/para24-auth-5c2-publication",
+      "commit": "5c2e1e987112bcfbe9b571cc11b8642d3613969f",
+      "tree": "255379f6a78c0f3e091a799976315369a28dda6b",
+      "trackedFileCount": 2789,
+      "status": "PASS"
+    },
+    {
+      "argument": "--para20-snapshot",
+      "snapshot": "/tmp/para24-accepted-para20-publication",
+      "commit": "7200dccee529bcfaae322b8278fa1da0a2737def",
+      "tree": "b363fe71b304550cf905cbca053dc980295d014c",
+      "trackedFileCount": 2758,
+      "status": "PASS"
+    },
+    {
+      "argument": "--published-snapshot",
+      "snapshot": "/tmp/para24-auth-8578-publication",
+      "commit": "8578ddd508b53b78df2295a4a92f5f7c2d316787",
+      "tree": "2fabbab134d11c11b663b5eae4f02b75cbb00acc",
+      "trackedFileCount": 2769,
+      "status": "PASS"
+    },
+    {
+      "argument": "--accepted-snapshot",
+      "snapshot": "/tmp/para24-accepted-repo",
+      "commit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+      "tree": "ea05a41690cf500a7b866c89b3c25eba6eb60b8c",
+      "trackedFileCount": 2740,
+      "status": "PASS"
+    },
+    {
+      "argument": "--para25-snapshot",
+      "snapshot": "/tmp/para24-auth-ae015-baseline",
+      "commit": "ae01510318a6ddf82c4bb7d3606fd6d9842864d8",
+      "tree": "1908ce14b7bf2987a21ec963edc336b5b7f86433",
+      "trackedFileCount": 2722,
+      "status": "PASS"
+    },
+    {
+      "argument": "--para27-fresh-snapshot",
+      "snapshot": "/tmp/para24-auth-78d1-baseline",
+      "commit": "78d1f837bf302a1491d2b22427d06a97987ff960",
+      "tree": "a3dc9ef6eb18cdee903fbfb5e034f5054d83d911",
+      "trackedFileCount": 2704,
+      "status": "PASS"
+    },
+    {
+      "argument": "--para27-second-snapshot",
+      "snapshot": "/tmp/para24-auth-0e390-baseline",
+      "commit": "0e39094e8b8f3c1006e3576400538d4b74d915b2",
+      "tree": "45e1149da22c172c2cb18152144a42c2a1c4cb4e",
+      "trackedFileCount": 2662,
+      "status": "PASS"
+    }
+  ],
+  "extraPathControl": {
+    "status": "REJECTED_AS_REQUIRED",
+    "reason": "Unexpected publication input: unexpected-authentication-probe.tmp",
+    "temporaryFileRemoved": true,
+    "oldestSnapshotReauthenticatedAfterRemoval": true
+  },
+  "currentLiveVerificationBefore": "PASS",
+  "currentLiveVerificationAfter": "PASS",
+  "currentLiveReportsIdentical": true,
+  "historicalScriptsModified": false,
+  "sourceRuntimeNativeInputsModified": false
+}

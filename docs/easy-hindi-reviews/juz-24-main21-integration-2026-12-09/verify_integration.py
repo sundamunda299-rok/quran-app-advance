@@ -372,7 +372,9 @@ def authenticate_snapshot(snapshot, commit, tree):
             content_manifest(raw, snapshot, commit)
         else:
             require(blob(raw) == digest, 'Historical publication input changed: ' + path)
-    module('main21_snapshot_utilities', snapshot / HELPER).verify_extra_paths(snapshot, set(accepted))
+    # The oldest publication predates this helper. Its root-parameter-scoped
+    # inventory check is already authenticated in the current accepted inputs.
+    module('main21_snapshot_utilities', ROOT / HELPER).verify_extra_paths(snapshot, set(accepted))
 
 
 def replay(*snapshots, parents_only=False):

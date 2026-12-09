@@ -56,6 +56,10 @@ Complete commands, before/after input hashes, batch receipts, Surefire reports, 
 
 ## Final CI requirement
 
+The first combined run, `48223554646`, passed the current live gate but stopped before historical commands: the oldest snapshot predates the shared inventory helper. The new authenticator now loads the already authenticated current helper while passing each historical snapshot explicitly. All commit/tree/path/mode/blob checks are retained. No source, runtime, native, workflow or contract input changed.
+
+The focused correction receipt `tests/ci-snapshot-authentication-fix.json` records successful authentication of **all ten exact snapshots**, reproduction of the absent-helper condition, rejection and removal of an unexpected-path probe, and identical passing live checks before/after. Its SHA-256 is `a240b8de13c41ec949fd84d58856f824c0d296e240577d33937201f525b95505`; the fixed gate SHA-256 is `f81a449ba2f9a72730e94f4359d9fd06fd9f7f27e4947f675151e1cf443ac218`. Independent review confirmed that the helper is scoped entirely to its supplied historical root. This targeted authentication result is separate from execution of the full nested chain in the CI retry.
+
 The final combined publication must pass the complete **240-method API 35 native reader suite**, with zero failures, errors or skipped methods, exact method coverage and unchanged inputs. It must also pass the offline build and publication gates, retained historical replay, Android debug/release builds, lint and release bundle.
 
 The earlier accepted 239-method run and the earlier Para 24 234-method run are evidence for their own trees. They are not used as substitutes for execution of the combined 1.3.76 tree. PR 185 and its CI artifact identify the final tested head, complete method inventory and input hashes.
