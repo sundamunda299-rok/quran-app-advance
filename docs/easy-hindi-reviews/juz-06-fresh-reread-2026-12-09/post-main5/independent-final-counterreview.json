@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "reviewer": "maidah_early_audit",
+  "observedAtUTC": "2026-12-09T16:32:26.115636+00:00",
+  "status": "APPROVED_RECONCILIATION_NO_BLOCKERS",
+  "blockers": [],
+  "incomingMain": "1f8e215ace453f1726da3cd7a26d82cb77c87a81",
+  "incomingMainTree": "a3e8b11ae27e7fbc0c8c1612bc3573560e73e93d",
+  "reviewedPara6Parent": "2604741b7145d67af3ce1a667d7f7ac8a923f3b1",
+  "contentCheckpoint": "d8a7de1a801ed62b91bf017c7f9bd28d695a77e4",
+  "contentCheckpointTree": "650639d537bacf3236519fdf98d96b38b1e6c3ee",
+  "edition": "1.3.93",
+  "repositoryWritesByReviewer": false,
+  "testSuitesExecutedByReviewer": false,
+  "reviewScope": "Independent read-only reconciliation review of incoming Para 5, preserved Para 8, and published Para 6 content; current tree and execution receipts inspected, without rerunning native or Python test suites.",
+  "findings": [
+    {
+      "topic": "Content union",
+      "decision": "ACCEPT",
+      "evidence": "All six current Surah 4/5 files byte-match independently constructed expected bytes from immutable parents. Surah 4 rows 1–147 come from incoming main and 148–176 from published Para 6; all of Surah 5 equals published Para 6. No candidate value was used to invent the expected union."
+    },
+    {
+      "topic": "Preservation reference",
+      "decision": "ACCEPT",
+      "evidence": "Published d8a7de1a commit identity, tree, and ordered parent headers match the previously approved content snapshot. Exactly six data blobs differ from incoming main; the other 3,724 tree entries including metadata, code, and fixtures remain incoming main. This object is a preservation input, not an app publication candidate."
+    },
+    {
+      "topic": "Incoming application behavior",
+      "decision": "ACCEPT",
+      "evidence": "The incoming LinkedAyahTranslation change adds only the adjacent 4:23-to-4:24 continuation condition. Existing exact source-ID and single-word link checks remain. Para 6 and the prior Para 8 routing retain their existing conditions. The merged production Java is byte-identical to incoming main."
+    },
+    {
+      "topic": "Concurrent tests and fixtures",
+      "decision": "ACCEPT",
+      "evidence": "Independent balanced-brace parsing confirms all 313 incoming native identities and 311 unchanged bodies. The two Para 6 loaders and four Para 6 additions equal the reviewed parent. Incoming four Para 5 additions and two approved Para 5 body updates equal incoming main. All accepted incoming review directories and other fixture blobs are preserved."
+    },
+    {
+      "topic": "Final native proof",
+      "decision": "ACCEPT_WITH_EXECUTION_SCOPE_STATED",
+      "evidence": "Independently hashed the three XML files and logs; inspected 54 distinct successful method results with no failures, errors, or skips. Their 499 frozen before/after inputs are byte-identical, and every recorded hash matches the current checkout. This is focused native execution, not an executed full 317-method local suite or a physical-device test."
+    },
+    {
+      "topic": "Metadata union",
+      "decision": "ACCEPT",
+      "evidence": "Both manifests match, edition is 1.3.93, prior Para 5/8 and other review metadata remain intact, and the Para 6 metadata record equals its reviewed parent apart from edition. Unrelated Surah manifest entries are unchanged."
+    }
+  ],
+  "baselinePreservation": {
+    "files": 3730,
+    "exactIncomingModeAndBlob": 3717,
+    "reviewedSuccessorPaths": [
+      ".github/workflows/verify-offline-content.yml",
+      "app/src/main/assets/easy-hindi/004.json",
+      "app/src/main/assets/easy-hindi/005.json",
+      "app/src/main/assets/easy-hindi/manifest.json",
+      "data/easy-hindi/004.json",
+      "data/easy-hindi/005.json",
+      "data/easy-hindi/manifest.json",
+      "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py",
+      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "docs/easy-hindi-reviews/native-reader/run_all.py",
+      "source-vault/easy-hindi/surah-004.json",
+      "source-vault/easy-hindi/surah-005.json",
+      "tools/build_easy_hindi.py"
+    ],
+    "modeMismatches": [],
+    "missingOrRedirectedFiles": []
+  },
+  "sixContentFiles": [
+    {
+      "path": "source-vault/easy-hindi/surah-004.json",
+      "currentSha256": "874adc37585d72374002cb7ce0a6d5de4f96b88eacf52b875820428fa3f135cc",
+      "matchesIndependentParentDerivedExpected": true,
+      "matchesPublishedCheckpoint": true
+    },
+    {
+      "path": "data/easy-hindi/004.json",
+      "currentSha256": "caed91e0243aa9d98e78c6af3a7f9b3918b5fd71fbc74a2b1c9a2d5a9daf5b69",
+      "matchesIndependentParentDerivedExpected": true,
+      "matchesPublishedCheckpoint": true
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/004.json",
+      "currentSha256": "31c66589f36f5e2b43687bb78e0f5e30532aa93817904fa92dc84657c1af13f4",
+      "matchesIndependentParentDerivedExpected": true,
+      "matchesPublishedCheckpoint": true
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-005.json",
+      "currentSha256": "e2c101dd734283f5d2eddcc10a6a3356963b98db30881a292e4cb5b5a8cb5a16",
+      "matchesIndependentParentDerivedExpected": true,
+      "matchesPublishedCheckpoint": true
+    },
+    {
+      "path": "data/easy-hindi/005.json",
+      "currentSha256": "aa18bcd1bdcf613ab7599bc60f899e15597af66103af29d25b27e55d4728c010",
+      "matchesIndependentParentDerivedExpected": true,
+      "matchesPublishedCheckpoint": true
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/005.json",
+      "currentSha256": "8376bd9a85b56cd953797817e374747fb9c02f1fe1511f9dbd85ef673fff0c13",
+      "matchesIndependentParentDerivedExpected": true,
+      "matchesPublishedCheckpoint": true
+    }
+  ],
+  "incomingReviewDirectories": {
+    "docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09": {
+      "files": 23,
+      "allIncomingModeAndBlobIdentitiesPreserved": true
+    },
+    "docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09": {
+      "files": 40,
+      "allIncomingModeAndBlobIdentitiesPreserved": true
+    }
+  },
+  "nativeInventory": {
+    "incomingMethods": 313,
+    "priorPara6Methods": 313,
+    "currentMethods": 317,
+    "incomingBodyExactCount": 311,
+    "priorPara6BodyExactCount": 311,
+    "reviewedPara6LoaderTransitions": [
+      "juzSixReviewedBaseMeaningsAndNotesStayVisible",
+      "reviewedJuzSixLiteralTargetsKeepCompleteContext"
+    ],
+    "approvedIncomingPara5BodyUpdates": [
+      "paraFiveInsertedConjunctionsRemainNeutral",
+      "paraFiveWordReviewSuppliedHindiStaysNeutralAtBothWidths"
+    ],
+    "newPara6MethodsExactParent": [
+      "juzSixFreshRereadLiteralTargetsAtBothWidths",
+      "juzSixFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+      "juzSixFreshRereadRuntimeCardParity",
+      "juzSixFreshRereadWordCardsAtBothWidths"
+    ],
+    "newPara5MethodsExactIncoming": [
+      "paraFiveContinuationScrollKeepsNewSourceSelection",
+      "paraFiveContinuationWithoutPriorAyahKeepsExactFallback",
+      "paraFiveDisplayedContinuationSelectsExactPriorPredicateBothWays",
+      "paraFiveFreshSharedPronounsSelectOnlyTheirOwnPredicates"
+    ],
+    "independentParser": "Comments and string/char literals masked; @Test methods extracted with balanced braces; no candidate-derived expected bodies."
+  },
+  "nativeExecutionReceiptInspection": {
+    "executionPerformedBy": "tap_runtime_audit",
+    "reviewerExecutedNativeSuite": false,
+    "localDistinctMethods": 54,
+    "completeSuite317ExecutedLocally": false,
+    "phases": [
+      {
+        "name": "para5",
+        "xmlSha256": "00d2a3f5363de32b7531428b39a6049f6126624a7c81694ce9787dd57c4a34a7",
+        "logSha256": "30242e46621478ad5e9aecc042749329c07ce993ea6dee1c2e143e0172ca3d58",
+        "testCases": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "methodNamesMatchDeclaredFinalSelection": true,
+        "allMethodsExistInCurrent317Suite": true
+      },
+      {
+        "name": "focused",
+        "xmlSha256": "ed3ed0022885fd60745fe59435ae57cbe2f46ab8201f8324ab3eaf552e8cdf99",
+        "logSha256": "5fdc8c0dd9e1d34f15951cd3bca71155d976f389c49de4bf8af207f79aad6335",
+        "testCases": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "methodNamesMatchDeclaredFinalSelection": true,
+        "allMethodsExistInCurrent317Suite": true
+      },
+      {
+        "name": "final-traversal",
+        "xmlSha256": "779b7772a1dd9d461fe492b162495ce08552678da0995ed9e5a0941cabf3df60",
+        "logSha256": "4be76f590decc860ad480f31353b9fe8a4b4cd04d748440b572a5807103fd5f2",
+        "testCases": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "methodNamesMatchDeclaredFinalSelection": true,
+        "allMethodsExistInCurrent317Suite": true
+      }
+    ],
+    "frozenInputCount": 499,
+    "beforeAfterSnapshotBytesEqual": true,
+    "snapshotSha256": "8858cc2c053e943d7c45d1aca1d59f38b46449272b2f1fd9a85762a3aff9d839",
+    "all499HashesStillMatchCurrentInputs": true,
+    "harnessSha256": "ce1b96d3338cf17a8cdb353fc33f4e30ef143dfc91020e1a3083bf5d89c1a1d6",
+    "productionJavaSha256": "fa5738de3653b54fcf9717e67d1298410b4689dd06cb9143de08976e475a2899",
+    "productionJavaByteExactIncoming": true
+  },
+  "genericValidation": {
+    "inheritedUnittestCaseCount": 117,
+    "fileByteExactIncoming": true,
+    "countMethod": "Static class-inheritance inventory, including inherited tests; no test execution by this reviewer."
+  },
+  "runnerFilesExactPriorPublication": [
+    "docs/easy-hindi-reviews/native-reader/run_all.py",
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py"
+  ],
+  "metadata": {
+    "edition": "1.3.93",
+    "manifestMirrorsExact": true,
+    "otherIncomingReviewMetadataPreserved": true,
+    "para6RecordExactPriorExceptEdition": true,
+    "unrelatedSurahEntriesPreserved": true
+  },
+  "contentReferenceIdentityChecks": {
+    "isCommitObject": true,
+    "rawGitCommitIdentityMatchesRemoteID": true,
+    "treeMatchesApprovedTree": true,
+    "orderedParentsMatchApprovedParents": true,
+    "entireTreeEntriesMatchPrepublicationApprovedSnapshot": true
+  },
+  "semanticReceiptHistory": {
+    "retainedAsHistorical": true,
+    "scope": "Original early, Nisa, and middle semantic approvals refer to their recorded proposal/source hashes and are not relabeled as a new whole-app execution. Final Para 6 source rows and generated rows remain the reviewed parent bytes through this merge. The old middle expanded preview remains non-authoritative after the final 5:31 context edit."
+  },
+  "scopeLimits": [
+    "Approval covers the observed immutable parents and recorded current input hashes. Any later content or runtime change needs its own review.",
+    "Final publication seal and complete CI execution are parent responsibilities; the normalized integration control hash below remains the semantic code identity when only the seal literal is regenerated."
+  ],
+  "controlHashes": {
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py": {
+      "rawSha256": "c99336a0551780188849a71e87a01a5b6fd4899a698871d5e5cb2b8453e72b52",
+      "normalizedSha256": "469f4920fe9b94775102173f83a9dcd2fc514b95fc0faaeed2ddcd3f20dc74d1"
+    },
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/test_integration.py": {
+      "rawSha256": "6135b447c66728002c462e080a78e2a5383330465cdb957bf91ea8ee260b8a91",
+      "normalizedSha256": "6135b447c66728002c462e080a78e2a5383330465cdb957bf91ea8ee260b8a91"
+    },
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/verify.py": {
+      "rawSha256": "90122a67efddadd57631f6adbb014f423d84aaf33927925b6d8af8b8276232eb",
+      "normalizedSha256": "90122a67efddadd57631f6adbb014f423d84aaf33927925b6d8af8b8276232eb"
+    },
+    ".github/workflows/verify-offline-content.yml": {
+      "rawSha256": "4894771983b6f727d58e8eff60eeb0c7a9f65beb0f21a5908a226723099a848f",
+      "normalizedSha256": "4894771983b6f727d58e8eff60eeb0c7a9f65beb0f21a5908a226723099a848f"
+    }
+  },
+  "supportingScratchReceipts": [
+    "/tmp/para6-main5-independent-row-preservation.json",
+    "/tmp/para6-main5-content-reference-counterreview.json",
+    "/tmp/para6-main5-independent-final-evidence.json"
+  ]
+}

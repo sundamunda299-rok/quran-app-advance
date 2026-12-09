@@ -1,0 +1,87 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for audit:arabic-hit-test:jar:1
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test:monitor:jar should not point at files within the project directory, ${project.basedir}/libs/monitor.jar will be unresolvable by dependent projects @ line 15, column 138
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test.espresso:espresso-idling-resource:jar should not point at files within the project directory, ${project.basedir}/libs/idling.jar will be unresolvable by dependent projects @ line 16, column 164
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -----------------------< audit:arabic-hit-test >------------------------
+[INFO] Building arabic-hit-test 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/para6-native-main5/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ arabic-hit-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /tmp/para6-native-main5/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ arabic-hit-test ---
+[INFO] Recompiling the module because of changed source code.
+[WARNING] File encoding has not been set, using platform encoding UTF-8, i.e. build is platform dependent!
+[INFO] Compiling 31 source files with javac [debug target 17] to target/test-classes
+[WARNING] system modules path not set in conjunction with -source 17
+[INFO] /tmp/para6-native-main5/src/test/java/com/aaris/quran/Glass.java: Some input files use or override a deprecated API.
+[INFO] /tmp/para6-native-main5/src/test/java/com/aaris/quran/Glass.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ arabic-hit-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aaris.quran.ReaderHitTest
+Independent Para 5 supplied Hindi: 37 cases, 24 exact span checks, 8 fresh visible token/punctuation tap/hold checks at both widths and layouts
+Para 5 neutral words and punctuation: 8 tap/hold checks at both widths and layouts, 2 ayah/width combinations
+Independent literal phrase oracles at 360 px checked: 204
+Independent literal phrase oracles at 510 px checked: 204
+Independent literal phrase oracles at 360 px checked: 105
+Independent literal phrase oracles at 510 px checked: 105
+Independent literal phrase oracles at 360 px checked: 3
+Independent literal phrase oracles at 510 px checked: 3
+Independent Juz5–5 reverse fixtures at 360 px: 82 cases, 600 fresh tap/hold checks in both layouts
+Independent Juz5–5 reverse fixtures at 510 px: 82 cases, 600 fresh tap/hold checks in both layouts
+Para 5 displayed predicate: 8 Arabic and 16 Hindi gestures
+Preserved production continuation routing checks: 32
+Independent visible base/context/note cases at both widths: 99
+Independent literal phrase oracles at 360 px checked: 2
+Independent literal phrase oracles at 510 px checked: 2
+Independent literal phrase oracles at 360 px checked: 3
+Independent literal phrase oracles at 510 px checked: 3
+Native Android reader at 510 px checked 124 ayahs, 2,579 exact Arabic body touch targets, 0 opening touch targets, 5,447 Hindi touch targets, and 103 group member meanings
+All 5,447 Hindi targets also passed expanded-clause taps at 510 px
+All 2,579 Arabic targets also passed taps from a different selected word at 510 px
+Native Android reader at 360 px checked 124 ayahs, 2,579 exact Arabic body touch targets, 0 opening touch targets, 5,447 Hindi touch targets, and 103 group member meanings
+All 5,447 Hindi targets also passed expanded-clause taps at 360 px
+All 2,579 Arabic targets also passed taps from a different selected word at 360 px
+Independent visible base/context/note cases at both widths: 29
+Independent visible base cases at both widths: 14
+Independent literal phrase oracles at 360 px checked: 8
+Independent literal phrase oracles at 510 px checked: 8
+Independent literal phrase oracles at 510 px checked: 113
+Para 5 added conjunctions: eight reviewed replacements at both widths and layouts.
+Independent Juz5–5 reverse fixtures at 360 px: 200 cases, 1136 fresh tap/hold checks in both layouts
+Independent Juz5–5 reverse fixtures at 510 px: 200 cases, 1136 fresh tap/hold checks in both layouts
+Independent visible base cases at both widths: 100
+Independent Para 5 visible meaning/note examples checked: 71
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 61.11 s -- in com.aaris.quran.ReaderHitTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:06 min
+[INFO] Finished at: 2026-12-09T21:55:48+05:30
+[INFO] ------------------------------------------------------------------------

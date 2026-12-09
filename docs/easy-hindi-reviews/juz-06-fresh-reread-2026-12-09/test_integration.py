@@ -14,7 +14,7 @@ class ParaSixIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.helper = review.module('para6_test_helpers', review.ROOT / review.HELPER)
-        cls.snapshot = Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para6-main8-baseline'
+        cls.snapshot = Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para6-main5-baseline'
 
     def altered_bytes(self, relative, transform):
         original = review.safe_bytes
@@ -30,11 +30,13 @@ class ParaSixIntegration(unittest.TestCase):
         self.assertEqual(result['status'], 'PASS')
         self.assertEqual((result['authenticatedBaselineFiles'], result['reviewedSuccessors'],
                           result['preservedNativeMethodIdentities'], result['unchangedNativeMethodBodies'],
-                          result['currentNativeMethods']), (3707, 13, 309, 307, 313))
+                          result['currentNativeMethods']), (3730, 13, 313, 311, 317))
         self.assertEqual(result['scope'], {'reviewedLayerRows': 330, 'preservedNeighbourLayerRows': 558})
         self.assertEqual(result['semanticAudit']['status'], 'PASS')
         self.assertEqual(result['retainedLivePara8']['status'], 'passed')
         self.assertEqual(result['retainedLivePara8']['totals']['bodyWords'], 2566)
+        self.assertEqual(result['retainedLivePara5']['status'], 'PASS')
+        self.assertEqual(result['retainedLivePara5']['wordCardCount'], 2579)
 
     def test_changed_or_unsealed_receipt_is_rejected(self):
         with self.altered_bytes(review.CONTRACT, lambda raw: raw + b' '):
@@ -223,12 +225,12 @@ class ParaSixIntegration(unittest.TestCase):
             end = old.index(b'          OFFLINE\n', start)
             self.assertIn(old[start:end], new)
         with self.altered_bytes(review.WORKFLOW, lambda raw: raw.replace(
-                b'cd "$RUNNER_TEMP/accepted-para6-main8-baseline"', b'cd "$current_repo"', 1)):
+                b'cd "$RUNNER_TEMP/accepted-para6-main5-baseline"', b'cd "$current_repo"', 1)):
             with self.assertRaisesRegex(ValueError, 'Workflow differs'):
                 review.verify_workflow()
 
     def test_retained_para8_card_corruption_is_rejected_live(self):
-        accepted = review.module('para6_para8_card_mutation', review.ROOT / review.PREVIOUS / 'verify_taps.py')
+        accepted = review.module('para6_para8_card_mutation', review.ROOT / review.PARA8 / 'verify_taps.py')
         original_read = accepted.read
 
         def read(path):
@@ -242,7 +244,7 @@ class ParaSixIntegration(unittest.TestCase):
                 review.verify_retained_para8()
 
     def test_retained_para8_wrong_earlier_source_is_rejected_live(self):
-        accepted = review.module('para6_para8_continuation_mutation', review.ROOT / review.PREVIOUS / 'verify_taps.py')
+        accepted = review.module('para6_para8_continuation_mutation', review.ROOT / review.PARA8 / 'verify_taps.py')
         original_read = accepted.read
 
         def read(path):
@@ -271,6 +273,76 @@ class ParaSixIntegration(unittest.TestCase):
             with self.assertRaisesRegex(AssertionError, 'Missing, extra or wrong-source continued Hindi text'):
                 review.verify_retained_para8()
 
+    def test_retained_para5_card_mutation_is_rejected_after_coherent_rebuild(self):
+        accepted = review.module('para6_para5_card_mutation', review.ROOT / review.PREVIOUS / 'verify_content.py')
+        layers = accepted.load_layers(review.ROOT)
+        build, validator = accepted.helpers(review.ROOT)
+        canonical = validator.canonical_words(review.ROOT)
+        row = layers['source']['4:127']
+        row['wordMeanings']['34'].update(baseMeaning='भलाई', contextMeaning='भलाई')
+        validator.check_row(row, canonical)
+        _, layers['runtime']['4:127'], layers['export']['4:127'] = accepted.compile_row(row, canonical, build)
+        with patch.object(accepted, 'load_layers', return_value=layers), patch.object(review, 'module', return_value=accepted):
+            with self.assertRaisesRegex(ValueError, '4:127: literal word-card fixture differs at word 34'):
+                review.verify_retained_para5()
+
+    def test_retained_para5_outside_scope_preservation_remains_mandatory(self):
+        accepted = review.module('para6_para5_preservation_mutation', review.ROOT / review.PREVIOUS / 'verify_content.py')
+        layers = accepted.load_layers(review.ROOT)
+        layers['source']['4:148']['teacherSummary'] += ' गलत'
+        with patch.object(accepted, 'load_layers', return_value=layers), patch.object(review, 'module', return_value=accepted):
+            with self.assertRaisesRegex(ValueError, '4:148: outside-scope source row changed'):
+                review.verify_retained_para5()
+
+    def test_checkpoint_tree_and_parent_lineage_are_pinned(self):
+        original = review.git
+        for mutation, message in [('tree', 'content checkpoint tree changed'),
+                                  ('published-tree', 'Published Para 6 parent tree changed'),
+                                  ('parents', 'Content checkpoint parent lineage changed')]:
+            def git(*args, root=review.ROOT):
+                if mutation == 'tree' and args == ('rev-parse', review.CONTENT_CHECKPOINT + '^{tree}'):
+                    return b'0' * 40 + b'\n'
+                if mutation == 'published-tree' and args == ('rev-parse', review.PUBLISHED_PARA6 + '^{tree}'):
+                    return b'0' * 40 + b'\n'
+                raw = original(*args, root=root)
+                if mutation == 'parents' and args == ('cat-file', '-p', review.CONTENT_CHECKPOINT):
+                    return raw.replace(('parent ' + review.PUBLISHED_PARA6).encode(), ('parent ' + review.INITIAL_PARA6).encode(), 1)
+                return raw
+            with self.subTest(mutation=mutation), patch.object(review, 'git', side_effect=git):
+                with self.assertRaisesRegex(ValueError, message):
+                    review.authenticate_content_checkpoint()
+
+    def test_checkpoint_cannot_change_a_seventh_file(self):
+        original = review.git
+
+        def git(*args, root=review.ROOT):
+            raw = original(*args, root=root)
+            if args == ('ls-tree', '-r', '-z', review.CONTENT_CHECKPOINT):
+                before = review.entries()[review.BUILDER][1].encode() + b'\t' + review.BUILDER.encode()
+                after = b'0' * 40 + b'\t' + review.BUILDER.encode()
+                self.assertIn(before, raw)
+                raw = raw.replace(before, after, 1)
+            return raw
+
+        with patch.object(review, 'git', side_effect=git):
+            with self.assertRaisesRegex(ValueError, 'outside its six reviewed data files'):
+                review.authenticate_content_checkpoint()
+
+    def test_checkpoint_rows_must_come_from_the_correct_immutable_parent(self):
+        original = review.git
+        path = 'data/easy-hindi/004.json'
+        for ref in ('4:24', '4:148'):
+            def git(*args, root=review.ROOT):
+                raw = original(*args, root=root)
+                if args == ('show', review.CONTENT_CHECKPOINT + ':' + path):
+                    rows = json.loads(raw)
+                    next(row for row in rows if row['ref'] == ref)['teacherSummary'] += ' गलत'
+                    raw = json.dumps(rows, ensure_ascii=False).encode()
+                return raw
+            with self.subTest(ref=ref), patch.object(review, 'git', side_effect=git):
+                with self.assertRaisesRegex(ValueError, 'Content checkpoint row differs from its reviewed parent'):
+                    review.authenticate_content_checkpoint()
+
     def test_initial_para6_lineage_is_pinned(self):
         original = review.git
 
@@ -281,7 +353,7 @@ class ParaSixIntegration(unittest.TestCase):
 
         with patch.object(review, 'git', side_effect=git):
             with self.assertRaisesRegex(ValueError, 'Initial Para 6 publication tree changed'):
-                review.verify_retained_para8()
+                review.verify_retained_para5()
 
     def test_exact_baseline_snapshot_and_wrong_head(self):
         review.authenticate_snapshot(self.snapshot)

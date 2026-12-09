@@ -55,6 +55,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
@@ -143,6 +144,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
@@ -212,8 +214,12 @@ jobs:
           test "$(git rev-parse '5d376b0c7badfb3937517aa85a1144480b0c1f09^{tree}')" = 9a2fb64db9579e083fdd152a6e05fb85f8f8240f
           git fetch --no-tags --depth=1 origin 6bfc0d570d558955474b2d05e7ef0ba879d7fe34
           test "$(git rev-parse '6bfc0d570d558955474b2d05e7ef0ba879d7fe34^{tree}')" = 2bcc17869ff35818ae7f57a11075aa0568b1f85f
-          git fetch --no-tags --depth=1 origin 42623728faa491c0e9920d131172e8d2de71662b
-          test "$(git rev-parse '42623728faa491c0e9920d131172e8d2de71662b^{tree}')" = 2d217d901c789a0ff831f1dd518fc66f22fbc559
+          git fetch --no-tags --depth=1 origin 2604741b7145d67af3ce1a667d7f7ac8a923f3b1
+          test "$(git rev-parse '2604741b7145d67af3ce1a667d7f7ac8a923f3b1^{tree}')" = 24698d56f27de3cdf6719934c6f87b865c0ffd9e
+          git fetch --no-tags --depth=1 origin 1f8e215ace453f1726da3cd7a26d82cb77c87a81
+          test "$(git rev-parse '1f8e215ace453f1726da3cd7a26d82cb77c87a81^{tree}')" = a3e8b11ae27e7fbc0c8c1612bc3573560e73e93d
+          git fetch --no-tags --depth=1 origin d8a7de1a801ed62b91bf017c7f9bd28d695a77e4
+          test "$(git rev-parse 'd8a7de1a801ed62b91bf017c7f9bd28d695a77e4^{tree}')" = 650639d537bacf3236519fdf98d96b38b1e6c3ee
           python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py
       - name: Run the API 35 reader test suite
         run: |
@@ -634,15 +640,30 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para8-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted main before Para 5
+        run: |
+          set -euo pipefail
+          accepted=42623728faa491c0e9920d131172e8d2de71662b
+          reviewed_para5=2ea5f8b9dfca4bc44a9324e7b40d5ee6db825984
+          git fetch --no-tags --depth=1 origin "$accepted" "$reviewed_para5"
+          test "$(git rev-parse "$accepted^{tree}")" = 2d217d901c789a0ff831f1dd518fc66f22fbc559
+          test "$(git rev-parse "$reviewed_para5^{tree}")" = 1aa90e25cac9c5bd92fd58497942ac1a55fda3ce
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para5-prepare-snapshot "$RUNNER_TEMP/accepted-para5-baseline"
       - name: Prepare exact accepted main before the Para 6 reread
         run: |
           set -euo pipefail
+          git fetch --no-tags --depth=1 origin 5d376b0c7badfb3937517aa85a1144480b0c1f09
+          test "$(git rev-parse '5d376b0c7badfb3937517aa85a1144480b0c1f09^{tree}')" = 9a2fb64db9579e083fdd152a6e05fb85f8f8240f
           git fetch --no-tags --depth=1 origin 6bfc0d570d558955474b2d05e7ef0ba879d7fe34
           test "$(git rev-parse '6bfc0d570d558955474b2d05e7ef0ba879d7fe34^{tree}')" = 2bcc17869ff35818ae7f57a11075aa0568b1f85f
-          accepted=42623728faa491c0e9920d131172e8d2de71662b
-          git fetch --no-tags --depth=1 origin "$accepted"
-          test "$(git rev-parse "$accepted^{tree}")" = 2d217d901c789a0ff831f1dd518fc66f22fbc559
-          snapshot="$RUNNER_TEMP/accepted-para6-main8-baseline"
+          git fetch --no-tags --depth=1 origin 2604741b7145d67af3ce1a667d7f7ac8a923f3b1
+          test "$(git rev-parse '2604741b7145d67af3ce1a667d7f7ac8a923f3b1^{tree}')" = 24698d56f27de3cdf6719934c6f87b865c0ffd9e
+          git fetch --no-tags --depth=1 origin 1f8e215ace453f1726da3cd7a26d82cb77c87a81
+          test "$(git rev-parse '1f8e215ace453f1726da3cd7a26d82cb77c87a81^{tree}')" = a3e8b11ae27e7fbc0c8c1612bc3573560e73e93d
+          git fetch --no-tags --depth=1 origin d8a7de1a801ed62b91bf017c7f9bd28d695a77e4
+          test "$(git rev-parse 'd8a7de1a801ed62b91bf017c7f9bd28d695a77e4^{tree}')" = 650639d537bacf3236519fdf98d96b38b1e6c3ee
+          accepted=1f8e215ace453f1726da3cd7a26d82cb77c87a81
+          snapshot="$RUNNER_TEMP/accepted-para6-main5-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$snapshot"
       - name: Rebuild and verify all evidence with networking disabled
@@ -658,48 +679,51 @@ jobs:
             bash -euo pipefail <<'OFFLINE'
           # Preserve this entire accepted command block in the exact baseline.
           current_repo="$PWD"
-          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main8-baseline"
-          cd "$RUNNER_TEMP/accepted-para6-main8-baseline"
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main5-baseline"
+          cd "$RUNNER_TEMP/accepted-para6-main5-baseline"
           # Current data and semantic regressions always exercise the live checkout.
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py
           python3 tools/build_easy_hindi.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --parent-test test_integration.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --parent-test test_verification.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --parent-review-test
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --accepted-test test_integration.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --accepted-test test_review.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --previous-script verify.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --previous-script test_review.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --accepted-check test_review.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --parent-test test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --parent-test test_verification.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --parent-review-test
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --accepted-test test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --accepted-test test_review.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --previous-script verify.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --previous-script test_review.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --accepted-check test_review.py
           python3 docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --main13-script test_review.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --main13-lineage combined --lineage-script test_review.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --main13-lineage combined --accepted-lineage para10 --lineage-current-only
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --main13-lineage combined --accepted-lineage para10 --lineage-script test_integration.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --main13-lineage combined --main13-lineage-current-only
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --main13-lineage combined --main13-script test_integration.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --accepted-script docs/easy-hindi-reviews/juz-10-main13-integration-2026-12-09/test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --main13-script test_review.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --main13-lineage combined --lineage-script test_review.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --main13-lineage combined --accepted-lineage para10 --lineage-current-only
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --main13-lineage combined --accepted-lineage para10 --lineage-script test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --main13-lineage combined --main13-lineage-current-only
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --main13-lineage combined --main13-script test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --accepted-script docs/easy-hindi-reviews/juz-10-main13-integration-2026-12-09/test_integration.py
           python3 tools/test_easy_hindi_validation.py JuzTenDeepReviewGate
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --para11-test verify.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --para11-test test_review.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --para11-test test_integration.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --para9-accepted-script docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verify.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --para9-accepted-script docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_review.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --para9-accepted-script docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --para8-accepted-script docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/verify.py --json
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --para8-accepted-script docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/test_review.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --para8-accepted-script docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/test_integration.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/verify_taps.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_review.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_integration.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --previous-script test_integration.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para19-publication" --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication"
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para11-test verify.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para11-test test_review.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para11-test test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para9-accepted-script docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verify.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para9-accepted-script docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_review.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para9-accepted-script docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para8-accepted-script docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/verify.py --json
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para8-accepted-script docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/test_review.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para8-accepted-script docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para5-accepted-script docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/verify_taps.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para5-accepted-script docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_review.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para5-accepted-script docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/verify_content.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/test_content.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --previous-script test_integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para19-publication" --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication"
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py LiveReviewControls
           # Para 20, 21 and 24 inputs stay fixed; their original semantic gates replay on accepted 363add2e.
           # The unchanged full parent workflows run in the two isolated historical jobs.
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para19-publication" --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication" --accepted-publication-snapshot "$RUNNER_TEMP/accepted-para24-main22-publication" --publication-checks --accepted-main-snapshot "$RUNNER_TEMP/accepted-main22-publication" --para24-snapshot "$RUNNER_TEMP/published-para24-main26" --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication" --previous-para24-snapshot "$RUNNER_TEMP/published-para24-main21" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --followup-snapshot "$RUNNER_TEMP/published-para24-note-followup" --accepted-snapshot "$RUNNER_TEMP/accepted-para24-main20-publication"
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para19-publication" --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication" --accepted-publication-snapshot "$RUNNER_TEMP/accepted-para24-main22-publication" --publication-checks --accepted-main-snapshot "$RUNNER_TEMP/accepted-main22-publication" --para24-snapshot "$RUNNER_TEMP/published-para24-main26" --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication" --previous-para24-snapshot "$RUNNER_TEMP/published-para24-main21" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --followup-snapshot "$RUNNER_TEMP/published-para24-note-followup" --accepted-snapshot "$RUNNER_TEMP/accepted-para24-main20-publication"
           python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/verify_semantics.py
           python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/test_semantics.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py
@@ -731,7 +755,7 @@ jobs:
           # SQLite serialization varies by host; core checks authenticate the
           # current generated pack and manifest together after this rebuild.
           python3 tools/build_content.py
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
@@ -747,7 +771,7 @@ jobs:
           python3 tools/check_hadith.py
           python3 tools/check_hadith_runtime.py --dependencies "$RUNNER_TEMP/hadith-host-search"
           cd "$current_repo"
-          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main8-baseline"
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main5-baseline"
           OFFLINE
       - name: Rebuild and verify live Para 6 content with networking disabled
         run: |
@@ -760,7 +784,7 @@ jobs:
           python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py
           python3 tools/build_content.py
           python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/verify.py --json
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/verify_taps.py --preserve-from 6bfc0d570d558955474b2d05e7ef0ba879d7fe34
+          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/verify_taps.py --preserve-from d8a7de1a801ed62b91bf017c7f9bd28d695a77e4
           python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/test_review.py
           python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/test_integration.py
           python3 tools/validate_easy_hindi.py
@@ -1151,15 +1175,30 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para8-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted main before Para 5
+        run: |
+          set -euo pipefail
+          accepted=42623728faa491c0e9920d131172e8d2de71662b
+          reviewed_para5=2ea5f8b9dfca4bc44a9324e7b40d5ee6db825984
+          git fetch --no-tags --depth=1 origin "$accepted" "$reviewed_para5"
+          test "$(git rev-parse "$accepted^{tree}")" = 2d217d901c789a0ff831f1dd518fc66f22fbc559
+          test "$(git rev-parse "$reviewed_para5^{tree}")" = 1aa90e25cac9c5bd92fd58497942ac1a55fda3ce
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --para5-prepare-snapshot "$RUNNER_TEMP/accepted-para5-baseline"
       - name: Prepare exact accepted main before the Para 6 reread
         run: |
           set -euo pipefail
+          git fetch --no-tags --depth=1 origin 5d376b0c7badfb3937517aa85a1144480b0c1f09
+          test "$(git rev-parse '5d376b0c7badfb3937517aa85a1144480b0c1f09^{tree}')" = 9a2fb64db9579e083fdd152a6e05fb85f8f8240f
           git fetch --no-tags --depth=1 origin 6bfc0d570d558955474b2d05e7ef0ba879d7fe34
           test "$(git rev-parse '6bfc0d570d558955474b2d05e7ef0ba879d7fe34^{tree}')" = 2bcc17869ff35818ae7f57a11075aa0568b1f85f
-          accepted=42623728faa491c0e9920d131172e8d2de71662b
-          git fetch --no-tags --depth=1 origin "$accepted"
-          test "$(git rev-parse "$accepted^{tree}")" = 2d217d901c789a0ff831f1dd518fc66f22fbc559
-          snapshot="$RUNNER_TEMP/accepted-para6-main8-baseline"
+          git fetch --no-tags --depth=1 origin 2604741b7145d67af3ce1a667d7f7ac8a923f3b1
+          test "$(git rev-parse '2604741b7145d67af3ce1a667d7f7ac8a923f3b1^{tree}')" = 24698d56f27de3cdf6719934c6f87b865c0ffd9e
+          git fetch --no-tags --depth=1 origin 1f8e215ace453f1726da3cd7a26d82cb77c87a81
+          test "$(git rev-parse '1f8e215ace453f1726da3cd7a26d82cb77c87a81^{tree}')" = a3e8b11ae27e7fbc0c8c1612bc3573560e73e93d
+          git fetch --no-tags --depth=1 origin d8a7de1a801ed62b91bf017c7f9bd28d695a77e4
+          test "$(git rev-parse 'd8a7de1a801ed62b91bf017c7f9bd28d695a77e4^{tree}')" = 650639d537bacf3236519fdf98d96b38b1e6c3ee
+          accepted=1f8e215ace453f1726da3cd7a26d82cb77c87a81
+          snapshot="$RUNNER_TEMP/accepted-para6-main5-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$snapshot"
       - name: Replay the exact historical offline workflow
@@ -1175,9 +1214,9 @@ jobs:
             bash -euo pipefail <<'OFFLINE'
           # Preserve this entire accepted command block in the exact baseline.
           current_repo="$PWD"
-          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main8-baseline"
-          cd "$RUNNER_TEMP/accepted-para6-main8-baseline"
-          python3 docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para19-publication" --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication" --accepted-publication-snapshot "$RUNNER_TEMP/accepted-para24-main22-publication" --accepted-main-snapshot "$RUNNER_TEMP/accepted-main22-publication" --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication" --replay-parent "${{ matrix.parent }}" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --para26-snapshot "$RUNNER_TEMP/reviewed-para26-before-main"
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main5-baseline"
+          cd "$RUNNER_TEMP/accepted-para6-main5-baseline"
+          python3 docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para19-publication" --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication" --accepted-publication-snapshot "$RUNNER_TEMP/accepted-para24-main22-publication" --accepted-main-snapshot "$RUNNER_TEMP/accepted-main22-publication" --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication" --replay-parent "${{ matrix.parent }}" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --para26-snapshot "$RUNNER_TEMP/reviewed-para26-before-main"
           cd "$current_repo"
-          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main8-baseline"
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main5-baseline"
           OFFLINE

@@ -1,0 +1,98 @@
+{
+  "reviewer": "maidah_early_audit",
+  "status": "APPROVED_PUBLISHED_PRESERVATION_REFERENCE_IDENTITY",
+  "checkpointCommit": "9a83ec7d9ea0a74a939b134b59d60163576a4976",
+  "checkpointTree": "650639d537bacf3236519fdf98d96b38b1e6c3ee",
+  "parents": [
+    "1f8e215ace453f1726da3cd7a26d82cb77c87a81",
+    "2604741b7145d67af3ce1a667d7f7ac8a923f3b1"
+  ],
+  "checks": {
+    "parentsExactlyMainThenReviewedPara6": true,
+    "treeMatchesRequestedIdentity": true,
+    "samePathInventoryAsMain": true,
+    "bothInventoriesExactly3730": true,
+    "onlySixApprovedDataPathsDiffer": true,
+    "allOtherModeKindBlobTriplesExactlyMain": true,
+    "allSixFilesMatchIndependentlyConstructedApprovedBytes": true
+  },
+  "baselineMainFileCount": 3730,
+  "checkpointFileCount": 3730,
+  "changedPaths": [
+    "app/src/main/assets/easy-hindi/004.json",
+    "app/src/main/assets/easy-hindi/005.json",
+    "data/easy-hindi/004.json",
+    "data/easy-hindi/005.json",
+    "source-vault/easy-hindi/surah-004.json",
+    "source-vault/easy-hindi/surah-005.json"
+  ],
+  "files": [
+    {
+      "path": "source-vault/easy-hindi/surah-004.json",
+      "checkpointSha256": "874adc37585d72374002cb7ce0a6d5de4f96b88eacf52b875820428fa3f135cc",
+      "approvedExpectedSha256": "874adc37585d72374002cb7ce0a6d5de4f96b88eacf52b875820428fa3f135cc",
+      "matchesIndependentParentUnion": true,
+      "fileModeMatchesMain": true,
+      "kindIsBlob": true
+    },
+    {
+      "path": "data/easy-hindi/004.json",
+      "checkpointSha256": "caed91e0243aa9d98e78c6af3a7f9b3918b5fd71fbc74a2b1c9a2d5a9daf5b69",
+      "approvedExpectedSha256": "caed91e0243aa9d98e78c6af3a7f9b3918b5fd71fbc74a2b1c9a2d5a9daf5b69",
+      "matchesIndependentParentUnion": true,
+      "fileModeMatchesMain": true,
+      "kindIsBlob": true
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/004.json",
+      "checkpointSha256": "31c66589f36f5e2b43687bb78e0f5e30532aa93817904fa92dc84657c1af13f4",
+      "approvedExpectedSha256": "31c66589f36f5e2b43687bb78e0f5e30532aa93817904fa92dc84657c1af13f4",
+      "matchesIndependentParentUnion": true,
+      "fileModeMatchesMain": true,
+      "kindIsBlob": true
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-005.json",
+      "checkpointSha256": "e2c101dd734283f5d2eddcc10a6a3356963b98db30881a292e4cb5b5a8cb5a16",
+      "approvedExpectedSha256": "e2c101dd734283f5d2eddcc10a6a3356963b98db30881a292e4cb5b5a8cb5a16",
+      "matchesIndependentParentUnion": true,
+      "fileModeMatchesMain": true,
+      "kindIsBlob": true
+    },
+    {
+      "path": "data/easy-hindi/005.json",
+      "checkpointSha256": "aa18bcd1bdcf613ab7599bc60f899e15597af66103af29d25b27e55d4728c010",
+      "approvedExpectedSha256": "aa18bcd1bdcf613ab7599bc60f899e15597af66103af29d25b27e55d4728c010",
+      "matchesIndependentParentUnion": true,
+      "fileModeMatchesMain": true,
+      "kindIsBlob": true
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/005.json",
+      "checkpointSha256": "8376bd9a85b56cd953797817e374747fb9c02f1fe1511f9dbd85ef673fff0c13",
+      "approvedExpectedSha256": "8376bd9a85b56cd953797817e374747fb9c02f1fe1511f9dbd85ef673fff0c13",
+      "matchesIndependentParentUnion": true,
+      "fileModeMatchesMain": true,
+      "kindIsBlob": true
+    }
+  ],
+  "purpose": "Immutable preservation-input reference only. Its tree equals accepted main except the six independently approved Surah4/5 content blobs. Metadata, production code, tests, fixtures and all other modes/blobs remain accepted main. This is not a standalone app-publication candidate.",
+  "scopeOfApproval": "The approved tree and exact two parents may be published as the requested preservation reference. If remote commit creation yields a different commit ID, it must retain this exact tree and ordered parents, and the final gate must pin the resulting commit/tree.",
+  "repositoryWritesByReviewer": false,
+  "nativeOrPythonTestSuitesExecutedByReviewer": false,
+  "prepublicationLocalCommit": "9a83ec7d9ea0a74a939b134b59d60163576a4976",
+  "publishedCheckpointCommit": "d8a7de1a801ed62b91bf017c7f9bd28d695a77e4",
+  "publishedCheckpointTree": "650639d537bacf3236519fdf98d96b38b1e6c3ee",
+  "publishedCheckpointParents": [
+    "1f8e215ace453f1726da3cd7a26d82cb77c87a81",
+    "2604741b7145d67af3ce1a667d7f7ac8a923f3b1"
+  ],
+  "publishedIdentityChecks": {
+    "isCommitObject": true,
+    "rawGitCommitIdentityMatchesRemoteID": true,
+    "treeMatchesApprovedTree": true,
+    "orderedParentsMatchApprovedParents": true,
+    "entireTreeEntriesMatchPrepublicationApprovedSnapshot": true
+  },
+  "publishedStatus": "APPROVED_PUBLISHED_PRESERVATION_REFERENCE_IDENTITY"
+}

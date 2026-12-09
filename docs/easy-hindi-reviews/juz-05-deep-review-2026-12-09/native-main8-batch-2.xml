@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="60.968" tests="10" errors="0" skipped="0" failures="0">
+  <testcase name="productionTapsForEveryJuzEightWord" classname="com.aaris.quran.ReaderHitTest" time="42.375">
+    <system-out>Native Android reader at 360 px checked 142 ayahs, 2,566 exact Arabic body touch targets, 4 opening touch targets, 5,689 Hindi touch targets, and 4 group member meanings
+All 5,689 Hindi targets also passed expanded-clause taps at 360 px
+All 2,570 Arabic targets also passed taps from a different selected word at 360 px
+Native Android reader at 510 px checked 142 ayahs, 2,566 exact Arabic body touch targets, 4 opening touch targets, 5,689 Hindi touch targets, and 4 group member meanings
+All 5,689 Hindi targets also passed expanded-clause taps at 510 px
+All 2,570 Arabic targets also passed taps from a different selected word at 510 px
+</system-out>
+  </testcase>
+  <testcase name="juzEightFreshIndividualMeaningsAndNotesAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.63">
+    <system-out>Independent visible base cases at both widths: 32
+</system-out>
+  </testcase>
+  <testcase name="juzEightFreshExactReverseTargetsAtBothWidthsAndLayouts" classname="com.aaris.quran.ReaderHitTest" time="1.171">
+    <system-out>Independent Juz8–8 reverse fixtures at 360 px: 65 cases, 268 fresh tap/hold checks in both layouts
+Independent Juz8–8 reverse fixtures at 510 px: 65 cases, 268 fresh tap/hold checks in both layouts
+</system-out>
+  </testcase>
+  <testcase name="juzEightFreshLiteralSelectionsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.583">
+    <system-out>Independent literal phrase oracles at 360 px checked: 43
+Independent literal phrase oracles at 510 px checked: 43
+</system-out>
+  </testcase>
+  <testcase name="juzEightDisplayedContinuationsSelectOnlyExactEarlierWords" classname="com.aaris.quran.ReaderHitTest" time="1.865">
+    <system-out>Para 8 production page routing: 16 Arabic and 72 Hindi gestures, exact source/child paint, native bitmap paint and all-child invalidation
+</system-out>
+  </testcase>
+  <testcase name="juzEightPublishedCardsMatchActualAndroidRuntime" classname="com.aaris.quran.ReaderHitTest" time="0.081" />
+  <testcase name="juzEightDisplayedContinuationsKeepMissingSourceFallback" classname="com.aaris.quran.ReaderHitTest" time="0.263">
+    <system-out>Para 8 production routing missing-source fallback gestures: 72
+</system-out>
+  </testcase>
+  <testcase name="juzEightToTenReviewedWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="4.306">
+    <system-out>Independent visible base cases at both widths: 323
+</system-out>
+  </testcase>
+  <testcase name="juzEightToTenReviewedLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="3.761">
+    <system-out>Independent literal phrase oracles at 360 px checked: 345
+Independent literal phrase oracles at 510 px checked: 345
+</system-out>
+  </testcase>
+  <testcase name="juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts" classname="com.aaris.quran.ReaderHitTest" time="5.377">
+    <system-out>Independent Juz8–10 reverse fixtures at 360 px: 354 cases, 1500 fresh tap/hold checks in both layouts
+Independent Juz8–10 reverse fixtures at 510 px: 354 cases, 1500 fresh tap/hold checks in both layouts
+</system-out>
+  </testcase>
+</testsuite>

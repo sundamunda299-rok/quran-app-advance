@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Authenticate Para 6, preserve other rows, and replay accepted checks unchanged.
 
-The exact accepted Para 8 main checkout remains the authority for inherited publication
+The exact accepted Para 5 main checkout remains the authority for inherited publication
 checks. The complete native suite and the new Para 6 semantic checks run on the
 live successor. A sealed, independently reviewed receipt fixes every permitted
 file transition; verification never derives expected hashes from the candidate.
@@ -23,14 +23,19 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '42623728faa491c0e9920d131172e8d2de71662b'
-BASELINE_TREE = '2d217d901c789a0ff831f1dd518fc66f22fbc559'
-BASELINE_FILE_COUNT = 3707
-EDITION = '1.3.92'
+BASELINE = '1f8e215ace453f1726da3cd7a26d82cb77c87a81'
+BASELINE_TREE = 'a3e8b11ae27e7fbc0c8c1612bc3573560e73e93d'
+BASELINE_FILE_COUNT = 3730
+EDITION = '1.3.93'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
-PREVIOUS = 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09'
+PARA8 = 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09'
 INITIAL_PARA6 = '6bfc0d570d558955474b2d05e7ef0ba879d7fe34'
 INITIAL_PARA6_TREE = '2bcc17869ff35818ae7f57a11075aa0568b1f85f'
+PUBLISHED_PARA6 = '2604741b7145d67af3ce1a667d7f7ac8a923f3b1'
+PUBLISHED_PARA6_TREE = '24698d56f27de3cdf6719934c6f87b865c0ffd9e'
+CONTENT_CHECKPOINT = 'd8a7de1a801ed62b91bf017c7f9bd28d695a77e4'
+CONTENT_CHECKPOINT_TREE = '650639d537bacf3236519fdf98d96b38b1e6c3ee'
 BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
 NATIVE_RUNNER = 'docs/easy-hindi-reviews/native-reader/run_all.py'
@@ -42,7 +47,7 @@ CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
 # Seal only after the lead reviews the final data, fixtures, controls and native diff.
-CONTRACT_SHA256 = 'd2188ba9db69fd97e29c4eb1836d3040304088a29bf37567783cd9415b7573e8'
+CONTRACT_SHA256 = '4abdbea561db206baff600fbdf3b2c2d3d79967120f06aa5f3d479b5e3af867b'
 SURAHS = (4, 5)
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in SURAHS}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi') for s in SURAHS}
@@ -268,7 +273,7 @@ def verify_metadata(helper, root=ROOT):
 def verify_native(helper, receipt, root=ROOT):
     old, before_helpers = helper.native_methods(original(NATIVE))
     new, after_helpers = helper.native_methods(safe_bytes(root, NATIVE))
-    require(len(old) == 309 and set(new) == set(old) | NATIVE_ADDITIONS, 'Native test inventory changed')
+    require(len(old) == 313 and set(new) == set(old) | NATIVE_ADDITIONS, 'Native test inventory changed')
     for name, body in old.items():
         if name in NATIVE_TRANSITIONS:
             transition = receipt['native']['methodTransitions'][name]
@@ -309,6 +314,21 @@ def verify_parallel_reader_scope(root=ROOT):
     require(ast.dump(new_tree) == ast.dump(old_tree), 'Parallel reader test changed beyond the five input fixtures')
 
 
+def history_preparation():
+    # Each object is fetched explicitly: a shallow fetch of a merge does not
+    # supply the parent trees needed by content or preservation verification.
+    pins = (
+        ('5d376b0c7badfb3937517aa85a1144480b0c1f09', '9a2fb64db9579e083fdd152a6e05fb85f8f8240f'),
+        (INITIAL_PARA6, INITIAL_PARA6_TREE),
+        (PUBLISHED_PARA6, PUBLISHED_PARA6_TREE),
+        (BASELINE, BASELINE_TREE),
+        (CONTENT_CHECKPOINT, CONTENT_CHECKPOINT_TREE),
+    )
+    return ''.join(f'          git fetch --no-tags --depth=1 origin {commit}\n'
+                   f'          test "$(git rev-parse \'{commit}^{{tree}}\')" = {tree}\n'
+                   for commit, tree in pins)
+
+
 def expected_workflow():
     text = original(WORKFLOW).decode()
     anchor = f"      - '{PREVIOUS}/**'\n"
@@ -317,12 +337,9 @@ def expected_workflow():
     preparation = f'''      - name: Prepare exact accepted main before the Para 6 reread
         run: |
           set -euo pipefail
-          git fetch --no-tags --depth=1 origin {INITIAL_PARA6}
-          test "$(git rev-parse '{INITIAL_PARA6}^{{tree}}')" = {INITIAL_PARA6_TREE}
+{history_preparation()}\
           accepted={BASELINE}
-          git fetch --no-tags --depth=1 origin "$accepted"
-          test "$(git rev-parse "$accepted^{{tree}}")" = {BASELINE_TREE}
-          snapshot="$RUNNER_TEMP/accepted-para6-main8-baseline"
+          snapshot="$RUNNER_TEMP/accepted-para6-main5-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           python3 {DIRECTORY}/integration.py --authenticate-snapshot "$snapshot"
 '''
@@ -336,11 +353,11 @@ def expected_workflow():
         end = text.index('          OFFLINE\n', body)
         before = f'''          # Preserve this entire accepted command block in the exact baseline.
           current_repo="$PWD"
-          python3 {DIRECTORY}/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main8-baseline"
-          cd "$RUNNER_TEMP/accepted-para6-main8-baseline"
+          python3 {DIRECTORY}/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main5-baseline"
+          cd "$RUNNER_TEMP/accepted-para6-main5-baseline"
 '''
         after = f'''          cd "$current_repo"
-          python3 {DIRECTORY}/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main8-baseline"
+          python3 {DIRECTORY}/integration.py --authenticate-snapshot "$RUNNER_TEMP/accepted-para6-main5-baseline"
 '''
         text = text[:body] + before + text[body:end] + after + text[end:]
         text = text.replace(anchor, preparation + anchor, 1)
@@ -350,12 +367,7 @@ def expected_workflow():
     native_preparation = f'''      - name: Authenticate the Para 6 predecessor for live native checks
         run: |
           set -euo pipefail
-          git fetch --no-tags --depth=1 origin 5d376b0c7badfb3937517aa85a1144480b0c1f09
-          test "$(git rev-parse '5d376b0c7badfb3937517aa85a1144480b0c1f09^{{tree}}')" = 9a2fb64db9579e083fdd152a6e05fb85f8f8240f
-          git fetch --no-tags --depth=1 origin {INITIAL_PARA6}
-          test "$(git rev-parse '{INITIAL_PARA6}^{{tree}}')" = {INITIAL_PARA6_TREE}
-          git fetch --no-tags --depth=1 origin {BASELINE}
-          test "$(git rev-parse '{BASELINE}^{{tree}}')" = {BASELINE_TREE}
+{history_preparation()}\
           python3 {DIRECTORY}/integration.py
 '''
     text = text.replace(anchor, native_preparation + anchor, 1)
@@ -373,7 +385,7 @@ def expected_workflow():
           python3 {DIRECTORY}/integration.py
           python3 tools/build_content.py
           python3 {DIRECTORY}/verify.py --json
-          python3 {PREVIOUS}/verify_taps.py --preserve-from {INITIAL_PARA6}
+          python3 {PARA8}/verify_taps.py --preserve-from {CONTENT_CHECKPOINT}
           python3 {DIRECTORY}/test_review.py
           python3 {DIRECTORY}/test_integration.py
           python3 tools/validate_easy_hindi.py
@@ -403,23 +415,126 @@ def verify_workflow(root=ROOT):
 
 
 
-def verify_retained_para8(root=ROOT):
-    """Run the complete unchanged Para 8 verifier against both reviewed parents.
+def authenticated_layer(raw, path):
+    data = read_json(raw)
+    if path.startswith('app/src/main/assets/'):
+        metadata = {key: value for key, value in data.items() if key != 'verses'}
+        return metadata, {f"{data['surah']}:{key}": value for key, value in data['verses'].items()}
+    rows = {row['ref']: row for row in data}
+    require(len(rows) == len(data), 'Duplicate content checkpoint row: ' + path)
+    return None, rows
 
-    The initial Para 6 publication already contains the exact current4/5 files.
-    The accepted Para 8 verifier can therefore preserve everything outside6/7
-    against that immutable tree while checking all live Para 8 data, cards and
-    continued fragments. Its preservation function is never replaced or skipped.
+
+def authored_row_bytes(raw):
+    rows = {}
+    for line in raw.splitlines(keepends=True):
+        item = line.strip().rstrip(b',')
+        if item.startswith(b'{"ref":'):
+            ref = read_json(item)['ref']
+            require(ref not in rows, 'Duplicate authored checkpoint row: ' + ref)
+            rows[ref] = line
+    return rows
+
+
+def authenticate_content_checkpoint(root=ROOT):
+    """Authenticate the independently reviewed union without using current data.
+
+    The immutable checkpoint has the accepted main tree except for exactly six
+    content files. Every row in those files is derived from one of its two
+    immutable parents: published Para 6 inside the scope, accepted main outside.
+    Its metadata and production code remain the accepted main bytes. This is a
+    preservation reference, not the candidate publication or a skipped guard.
     """
-    require(git('rev-parse', INITIAL_PARA6 + '^{tree}').decode().strip() == INITIAL_PARA6_TREE,
+    require(CONTENT_CHECKPOINT != '0' * 40
+            and git('rev-parse', CONTENT_CHECKPOINT + '^{tree}', root=root).decode().strip() == CONTENT_CHECKPOINT_TREE,
+            'Reviewed content checkpoint tree changed')
+    require(git('rev-parse', PUBLISHED_PARA6 + '^{tree}', root=root).decode().strip() == PUBLISHED_PARA6_TREE,
+            'Published Para 6 parent tree changed')
+    header = git('cat-file', '-p', CONTENT_CHECKPOINT, root=root).split(b'\n\n', 1)[0]
+    parents = [line.removeprefix(b'parent ').decode() for line in header.splitlines() if line.startswith(b'parent ')]
+    require(parents == [BASELINE, PUBLISHED_PARA6], 'Content checkpoint parent lineage changed')
+    checkpoint = {}
+    for record in git('ls-tree', '-r', '-z', CONTENT_CHECKPOINT, root=root).split(b'\0'):
+        if record:
+            meta, path = record.split(b'\t', 1)
+            mode, kind, digest = meta.decode().split()
+            require(kind == 'blob' and mode in ('100644', '100755'), 'Unexpected checkpoint entry')
+            checkpoint[path.decode()] = (mode, digest)
+    baseline = entries()
+    require(set(checkpoint) == set(baseline), 'Content checkpoint file inventory changed')
+    require({path for path in checkpoint if checkpoint[path] != baseline[path]} == SOURCES | GENERATED,
+            'Content checkpoint changed files outside its six reviewed data files')
+    reviewed = preserved = 0
+    hashes = {}
+    for path in sorted(SOURCES | GENERATED):
+        require(checkpoint[path][0] == baseline[path][0], 'Content checkpoint file mode changed: ' + path)
+        main_raw = original(path)
+        published_raw = git('show', PUBLISHED_PARA6 + ':' + path, root=root)
+        checkpoint_raw = git('show', CONTENT_CHECKPOINT + ':' + path, root=root)
+        main_meta, main_rows = authenticated_layer(main_raw, path)
+        published_meta, published_rows = authenticated_layer(published_raw, path)
+        checkpoint_meta, checkpoint_rows = authenticated_layer(checkpoint_raw, path)
+        require(main_meta == published_meta == checkpoint_meta, 'Content checkpoint metadata changed: ' + path)
+        require(list(main_rows) == list(published_rows) == list(checkpoint_rows),
+                'Content checkpoint row inventory changed: ' + path)
+        for ref, row in checkpoint_rows.items():
+            expected = published_rows[ref] if in_scope(ref) else main_rows[ref]
+            require(row == expected, 'Content checkpoint row differs from its reviewed parent: ' + path + ':' + ref)
+            if in_scope(ref):
+                reviewed += 1
+            else:
+                preserved += 1
+        if path in SOURCES:
+            main_lines, published_lines, checkpoint_lines = map(authored_row_bytes,
+                                                               (main_raw, published_raw, checkpoint_raw))
+            require(list(main_lines) == list(published_lines) == list(checkpoint_lines) == list(main_rows),
+                    'Authored checkpoint row layout changed: ' + path)
+            require(all(line == (published_lines[ref] if in_scope(ref) else main_lines[ref])
+                        for ref, line in checkpoint_lines.items()), 'Authored checkpoint parent row bytes changed: ' + path)
+        require(safe_bytes(root, path) == checkpoint_raw, 'Live content differs from the reviewed union: ' + path)
+        hashes[path] = sha(checkpoint_raw)
+    require((reviewed, preserved) == (330, 558), 'Content checkpoint layer coverage changed')
+    return {'commit': CONTENT_CHECKPOINT, 'tree': CONTENT_CHECKPOINT_TREE, 'parents': parents,
+            'authenticatedFiles': len(checkpoint), 'reviewedLayerRows': reviewed,
+            'preservedLayerRows': preserved, 'contentSha256': hashes}
+
+
+def verify_retained_para5(root=ROOT):
+    """Run every unchanged Para 5 assertion with its reviewed predecessor.
+
+    Initial Para 6 has the original Para 5 baseline rows and the exact current
+    Para 6 suffix. Configuring only BASELINE therefore retains the original 26
+    delta checks, all 52 outside-scope row/byte checks, and every semantic gate.
+    """
+    require(git('rev-parse', INITIAL_PARA6 + '^{tree}', root=root).decode().strip() == INITIAL_PARA6_TREE,
             'Initial Para 6 publication tree changed')
-    accepted = module('para6_retained_para8_semantics', Path(root) / PREVIOUS / 'verify_taps.py')
-    audit = accepted.verify(root=Path(root), baseline=INITIAL_PARA6)
+    path = PREVIOUS + '/verify_content.py'
+    require(safe_bytes(root, path) == original(path), 'Retained Para 5 verifier changed')
+    accepted = module('para6_retained_para5_semantics', Path(root) / path)
+    require(accepted.BASELINE == '5d376b0c7badfb3937517aa85a1144480b0c1f09', 'Original Para 5 baseline configuration changed')
+    accepted.BASELINE = INITIAL_PARA6
+    audit = accepted.verify(root=Path(root))
+    require(audit.get('status') == 'PASS' and audit['baseline'] == INITIAL_PARA6
+            and (audit['ayahCount'], audit['wordCount'], audit['wordCardCount'],
+                 audit['outsideScopeAyahCount'], audit['semanticFixtureCount'], audit['continuationCount'])
+            == (124, 2579, 2579, 52, 91, 1)
+            and tuple(audit[key] for key in ('changedSourceAyahCount', 'changedMainParagraphCount',
+                                             'changedSummaryCount', 'changedEffectiveWordCardCount')) == (26, 10, 2, 40),
+            'Retained live Para 5 complete verification failed')
+    return audit
+
+
+def verify_retained_para8(root=ROOT):
+    """Run every unchanged Para 8 assertion, including all preservation guards."""
+    checkpoint = authenticate_content_checkpoint(root)
+    accepted = module('para6_retained_para8_semantics', Path(root) / PARA8 / 'verify_taps.py')
+    audit = accepted.verify(root=Path(root), baseline=CONTENT_CHECKPOINT)
     require(audit.get('status') == 'passed'
             and audit['totals']['ayahs'] == 142 and audit['totals']['bodyWords'] == 2566
             and audit['totals']['continuedHindiTargets'] == 9,
             'Retained live Para 8 semantic/continuation verification failed')
-    return {key: audit[key] for key in ('status', 'scope', 'totals', 'fixtureCounts', 'preservation')}
+    return {**{key: audit[key] for key in ('status', 'scope', 'totals', 'fixtureCounts', 'preservation')},
+            'authenticatedContentCheckpoint': checkpoint}
 
 
 def verify(root=ROOT):
@@ -434,11 +549,13 @@ def verify(root=ROOT):
     verify_workflow(root)
     audit = module('para6_current_semantics', root / DIRECTORY / 'verify.py').verify(root=root)
     require(audit.get('status') == 'PASS', 'Current Para 6 semantic verification failed: ' + json.dumps(audit, ensure_ascii=False))
+    five = verify_retained_para5(root)
     retained = verify_retained_para8(root)
     return {'status': 'PASS', 'baseline': BASELINE, 'authenticatedBaselineFiles': count,
             'reviewedSuccessors': len(receipt['successors']), 'sealedReviewFiles': len(receipt['addedFiles']),
             'preservedNativeMethodIdentities': old_count, 'unchangedNativeMethodBodies': old_count - len(NATIVE_TRANSITIONS),
-            'currentNativeMethods': new_count, 'scope': scope, 'semanticAudit': audit, 'retainedLivePara8': retained}
+            'currentNativeMethods': new_count, 'scope': scope, 'semanticAudit': audit,
+            'retainedLivePara5': five, 'retainedLivePara8': retained}
 
 
 def authenticate_snapshot(snapshot):

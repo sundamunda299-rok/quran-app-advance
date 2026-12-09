@@ -18,7 +18,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
-BASELINE = '5d376b0c7badfb3937517aa85a1144480b0c1f09'
+BASELINE = '1f8e215ace453f1726da3cd7a26d82cb77c87a81'
 RANGES = {4: (148, 176), 5: (1, 81)}
 FIXTURES = {'literal': 'literal-cases.json', 'reverse': 'reverse-cases.json', 'note': 'note-cases.json'}
 
@@ -154,7 +154,7 @@ def verify_data():
     for path in ('source-vault/tanzil/quran-uthmani.txt', 'app/src/main/assets/fatiha-hindi.json'):
         require((ROOT / path).read_bytes() == baseline_bytes(path), 'Canonical/opening source changed: ' + path)
     manifest = read(ROOT / 'data/easy-hindi/manifest.json')
-    require(manifest['version'] == '1.3.92' and manifest['paraSixFreshReread']['wordCount'] == 2503,
+    require(manifest['version'] == '1.3.93' and manifest['paraSixFreshReread']['wordCount'] == 2503,
             'Publication identity differs')
     require((ROOT / 'data/easy-hindi/manifest.json').read_bytes() ==
             (ROOT / 'app/src/main/assets/easy-hindi/manifest.json').read_bytes(), 'Manifest copies differ')
