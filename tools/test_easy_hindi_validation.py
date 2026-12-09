@@ -755,8 +755,8 @@ class AlignmentReleaseGate(unittest.TestCase):
         row = next(row for row in rows if row['ref'] == '73:10')
         tokens = {t['id']:t for c in row['clauses'] for t in c['arTokens']}
         for word, base, context, note in (
-            ('w5', 'और उन्हें छोड़ दो', 'और उनसे अलग हो जाओ', 'उनसे अलग होने का हुक्म'),
-            ('w6', 'अलग होना', 'अलग होना', 'हो जाओ का हुक्म केवल उह्जुर वाली क्रिया'),
+            ('w5', 'और उन्हें छोड़ दो', 'और उनसे दूरी बना लो', 'उनसे अलग होने का हुक्म'),
+            ('w6', 'अलग होना / दूरी बनाना', 'दूरी', 'हज्र अलग होने या दूरी बनाने का काम'),
             ('w7', 'अच्छा / सुंदर', 'अच्छे ढंग से', 'व्यवहार अच्छा रहे'),
         ):
             with self.subTest(ref='73:10', word=word):
@@ -771,9 +771,9 @@ class AlignmentReleaseGate(unittest.TestCase):
         hindi = {t['text'].strip():t for c in row['clauses'] for t in c['hiTokens']}
         for text, primary, shared in (
             ('और उनसे', 'w5', []),
-            ('अलग', 'w6', ['w5']),
+            ('दूरी', 'w6', []),
             ('अच्छे ढंग से', 'w7', []),
-            ('हो जाओ।', 'w5', []),
+            ('बना लो।', 'w5', []),
         ):
             with self.subTest(ref='73:10', hindi=text):
                 self.assertEqual(hindi[text]['linkId'], primary)
@@ -1495,9 +1495,9 @@ class JuzTwentyNineNonlocalOwners:
             'part': [0, 'मेरे ज़िम्मे है।'], 'start': 1, 'end': 5,
             'text': 'मेरे ज़िम्मे है', 'note': 'अलग अरबी शब्द', 'fixture': 'neutral-cases.json',
         },
-        ('77:42', 'में, '): {
-            'part': [0, 'में, ', 'Q:77:41:W:3'], 'start': 1, 'end': 3,
-            'text': 'में', 'note': '77:41', 'fixture': 'continuation-cases.json',
+        ('77:42', 'के बीच, '): {
+            'part': [0, 'के बीच, ', 'Q:77:41:W:3'], 'start': 1, 'end': 3,
+            'text': 'के बीच', 'note': '77:41', 'fixture': 'continuation-cases.json',
         },
     }
 

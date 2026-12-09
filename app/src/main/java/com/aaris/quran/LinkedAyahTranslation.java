@@ -4,6 +4,7 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -72,9 +73,29 @@ final class LinkedAyahTranslation extends LinearLayout {
     private boolean selectedFromArabic;
     private boolean hindiHeld;
     private Consumer<String> openContinuation;
+    private LinkedAyahTranslation continuationSource;
+    private LinkedAyahTranslation continuationReader;
 
     void setContinuationListener(Consumer<String> listener) {
         openContinuation = listener;
+    }
+
+    void connectContinuationFrom(LinkedAyahTranslation source) {
+        for (Passage passage : passages) {
+            for (ReadingAlignment.Segment segment : passage.clause.hindi) {
+                if (segment.continuedFrom != null && source.continuationWord(segment.continuedFrom) != null) {
+                    continuationSource = source;
+                    source.continuationReader = this;
+                    return;
+                }
+            }
+        }
+    }
+
+    private ContentStore.Word continuationWord(String id) {
+        Target target = targets.get(id);
+        if (target == null || target.link.firstWord != target.link.lastWord) return null;
+        return target.passage.wordAt(target.link.firstWord);
     }
 
     private static final class Passage {
@@ -146,11 +167,11 @@ final class LinkedAyahTranslation extends LinearLayout {
         translationColor = Appearance.readableAcross(appearance.translationInk(), surface, clauseColor);
         translation = new TextView(context) {
             @Override protected void onDraw(Canvas canvas) {
-                Target active = selected;
-                if (active != null && getText() instanceof Spanned) {
+                if ((selected != null || continuationSource != null && continuationSource.hasSelection())
+                        && getText() instanceof Spanned) {
                     Spanned hindi = (Spanned) getText();
                     for (HindiSpan span : hindi.getSpans(0, hindi.length(), HindiSpan.class)) {
-                        if (span.owners.contains(active)) {
+                        if (span.isActive()) {
                             highlight.draw(canvas, this, hindi.getSpanStart(span), hindi.getSpanEnd(span), clauseColor);
                         }
                     }
@@ -278,13 +299,25 @@ final class LinkedAyahTranslation extends LinearLayout {
         void activate(boolean hold) {
             if (continuedFrom != null) {
                 clearSelection();
-                if (openContinuation != null) openContinuation.accept(continuedFrom);
+                ContentStore.Word sourceWord = continuationSource == null
+                        ? null : continuationSource.continuationWord(continuedFrom);
+                if (sourceWord != null) {
+                    continuationSource.selection.choose(continuationSource, sourceWord, false, hold);
+                    QuranText sourceArabic = continuationSource.arabic;
+                    sourceArabic.requestRectangleOnScreen(new Rect(0, 0, sourceArabic.getWidth(), sourceArabic.getHeight()));
+                } else if (openContinuation != null) {
+                    openContinuation.accept(continuedFrom);
+                }
                 return;
             }
             selection.choose(LinkedAyahTranslation.this, target.passage.wordAt(target.link.firstWord), false, hold);
         }
+        boolean isActive() {
+            return owners.contains(selected) || continuedFrom != null && continuationSource != null
+                    && continuationSource.selectedWord != null && continuedFrom.equals(continuationSource.selectedWord.id);
+        }
         @Override public void updateDrawState(TextPaint paint) {
-            boolean active = owners.contains(selected);
+            boolean active = isActive();
             paint.setColor(active ? wordColor : translationColor);
             paint.setUnderlineText(active);
         }
@@ -420,6 +453,7 @@ final class LinkedAyahTranslation extends LinearLayout {
         selectedFromArabic = fromArabic;
         if (firstSelection) renderTranslation(true);
         translation.invalidate();
+        if (continuationReader != null) continuationReader.translation.invalidate();
         arabic.selectAligned(passage.wordAt(passage.first).start, passage.wordAt(passage.last).end,
                 first.start, last.end, clauseColor, wordColor);
         showGloss(next, word, fromArabic);
@@ -509,6 +543,7 @@ final class LinkedAyahTranslation extends LinearLayout {
         pinned = false;
         renderTranslation(false);
         translation.invalidate();
+        if (continuationReader != null) continuationReader.translation.invalidate();
         arabic.select(null);
         explanation.animate().cancel();
         explanation.setAlpha(1);
