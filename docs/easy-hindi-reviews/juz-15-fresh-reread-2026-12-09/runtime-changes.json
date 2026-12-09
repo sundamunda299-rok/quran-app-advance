@@ -1,0 +1,8 @@
+[
+  {
+    "path": "app/src/main/java/com/aaris/quran/MainActivity.java",
+    "before": "                if (previousAlignment != null && ((a.surah >= 67 && a.surah <= 77)\n                        || (a.surah == 30 && a.number == 18))) {\n                    aligned.connectContinuationFrom(previousAlignment);\n                }",
+    "after": "                if (previousAlignment != null && ((a.surah == 17 && a.number == 51)\n                        || (a.surah == 18 && (a.number == 2 || a.number == 24))\n                        || (a.surah >= 67 && a.surah <= 77)\n                        || (a.surah == 30 && a.number == 18))) {\n                    aligned.connectContinuationFrom(previousAlignment);\n                }",
+    "reason": "Connect the three explicitly reviewed Para 15 continuation verses to their preceding visible readers. This allows Arabic selections in 17:50, 18:1 and 18:23 to paint the exact continued Hindi in 17:51, 18:2 and 18:24, and reverse taps to select the canonical previous source word. connectContinuationFrom accepts only a matching canonical source word ID backed by an individual source link; when the source is off-page, the existing exact-word details fallback remains active. All earlier para conditions are retained."
+  }
+]
