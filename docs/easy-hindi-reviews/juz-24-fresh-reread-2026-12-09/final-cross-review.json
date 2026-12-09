@@ -1,0 +1,2642 @@
+{
+  "baselineCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "scope": "Para 24: 39:32–75, 40:1–85, 41:1–46",
+  "reviewer": "review_zumar: independent 39:32–75 semantic reader; independent native oracle author for changed 39/41 and cross-reader of Ghafir oracle strings",
+  "method": [
+    "Initial Az-Zumar review read all 44 ayahs and 651 Arabic body words against full Hindi, individual cards, and handwritten clauses before reading any prior audit conclusion.",
+    "Forward and reverse expectations were written as literal Hindi fragments after semantic reading; expected owner sets were not extracted from production link arrays. Separate static comparison to compiled links was used only to validate those authored expectations.",
+    "Ghafir reviewer independently authored 55 forward, 55 reverse, and 55 card expectations after reading all 85 Ghafir ayahs. This reviewer read the supplied expectation strings, including final emphasis in 40:37, before incorporating them.",
+    "Exact selected-character equality includes every intended Hindi letter and excludes adjoining predicates, objects, conjunctions, negation, and different pronoun occurrences. Reverse expectations name one primary Arabic word even where Hindi is shared by more than one forward word.",
+    "Native fixtures invoke the existing production reader helpers at 360 and 510 widths. Reverse helper now additionally requires Para 24 taps and holds to underline and expose details for exactly one Arabic word in collapsed and expanded states.",
+    "Historical assertion files remain byte-identical. The 18 changes to their live answers require authenticated original-file hashes, exact predecessor rows, unique indexes, retained scope, a reason, and a sealed complete transition contract. Existing Para 27 and Para 25 overlays run first."
+  ],
+  "coverage": {
+    "changedAyahs": 82,
+    "changedMainParagraphs": 16,
+    "changedEffectiveCards": 134,
+    "newLiteralCases": 179,
+    "newReverseCases": 256,
+    "newCardCases": 134,
+    "newCasesTotal": 569,
+    "nativeInheritedTestMethodsPreserved": 223,
+    "nativeNewMethods": [
+      "juzTwentyFourFreshRereadLiteralTargetsAtBothWidths",
+      "juzTwentyFourFreshRereadReverseTargetsAtBothWidths",
+      "juzTwentyFourFreshRereadWordCardsAtBothWidths"
+    ],
+    "immutableFixtureFilesWithTransitions": 4,
+    "exactHistoricalTransitions": 18,
+    "preservedOldPara24Cases": {
+      "literal": 149,
+      "reverse": 201,
+      "note": 42,
+      "clause": 16,
+      "continuation-notes": 58,
+      "full-text": 7
+    },
+    "preservedCombinedPara23And24LiteralCasesInPara24": 284,
+    "bySurah": {
+      "39": {
+        "changedAyahs": 21,
+        "literal": 54,
+        "reverse": 83,
+        "card": 33
+      },
+      "40": {
+        "changedAyahs": 34,
+        "literal": 55,
+        "reverse": 55,
+        "card": 55
+      },
+      "41": {
+        "changedAyahs": 27,
+        "literal": 70,
+        "reverse": 118,
+        "card": 46
+      }
+    }
+  },
+  "independentSemanticDecisions": [
+    {
+      "ref": "39:61",
+      "decision": "उन्हें identifies the people named by अल्लधीन, word3. वयुनज्जी, word1, has conjunction plus saving verb and no object suffix. Both its forward removal and the reverse migration from1to3 are explicit."
+    },
+    {
+      "ref": "39:50",
+      "decision": "First वे is the correlative of जो लोग, primaryword3 and shared with saying-word2. Later वे belongs to the earning-clause auxiliaryword10 and is shared with earning-word11. The two occurrences remain distinct."
+    },
+    {
+      "refs": [
+        "39:38",
+        "39:44",
+        "39:46",
+        "39:63",
+        "40:21",
+        "40:27",
+        "40:57",
+        "40:82"
+      ],
+      "decision": "Share only the terminal case marker belonging to both coordinated nouns; do not absorb the second noun or conjunction into the first noun."
+    },
+    {
+      "refs": [
+        "39:64",
+        "40:26",
+        "40:66"
+      ],
+      "decision": "The explicit first-person object of command, permission, or prohibition also denotes the subject of its controlled act. Share the exact मुझे only; retain the surrounding command, object, negation, and infinitive markers with their own words."
+    },
+    {
+      "refs": [
+        "40:42",
+        "40:43",
+        "40:83",
+        "41:5"
+      ],
+      "decision": "A resumptive pronoun suffix shares only जिस with its relative antecedent. Extra nouns such as बात or चीज़ and separate conjunction कि remain excluded from the suffix word."
+    },
+    {
+      "refs": [
+        "40:20",
+        "40:77",
+        "40:84",
+        "41:38"
+      ],
+      "decision": "Pronouns from distinct clauses or different participants remain separate: worshipped beings versus worshippers, हम versus उन्हें, quoted speakers versus later auxiliary हम, and glorifying वे versus the later not-tiring वे."
+    },
+    {
+      "refs": [
+        "40:37",
+        "41:9",
+        "41:41",
+        "41:43",
+        "41:45"
+      ],
+      "decision": "The same written Hindi emphasis can represent both Arabic emphatic devices. Share only तो, सचमुच, or बेशक; retain question, subject, verb, and predicate pieces independently."
+    },
+    {
+      "refs": [
+        "39:49",
+        "39:56",
+        "39:67",
+        "39:73",
+        "40:7",
+        "40:11",
+        "40:36",
+        "40:37",
+        "41:11",
+        "41:20",
+        "41:38",
+        "41:41"
+      ],
+      "decision": "Existing contextual and theological explanatory notes remain part of the final source reading. Alignment fixes do not impose an alternative interpretation."
+    }
+  ],
+  "validationEvidence": {
+    "independentFixtureSelectionComparison": "Passed: all179forward,256reverse,134card cases against final compiled data; zero failures.",
+    "retainedOracleComparison": "Passed: all473 old24 fixtures and284 combined23/24 Para24 literal cases through authenticated overlays.",
+    "oldNativeBodies": "All223 inherited @Test bodies byte-identical; only3 new @Test bodies added.",
+    "pythonTestBodies": "Existing Python test bodies unchanged; only the reviewed fixture dispatcher and one exact Para24 helper were added.",
+    "nativeExecution": "Native execution logs and CI outcomes are recorded separately by the integrating root agent. This file does not claim a physical handset run."
+  },
+  "inputSha256": {
+    "docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/native-literal-cases.json": "b9a7f6ddd3ff0c9f0ca36b3e98ed0ddb468e74ed579bd5149a2bdd742cc06e99",
+    "docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/native-reverse-cases.json": "8edd38822c2770e5f6029435bb0e178c5f8864e4726f9443270a463269272306",
+    "docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/native-card-cases.json": "d5987ebd22c8f9be5da5a7bda103558ae22cf278624375e4dd3365b8d54144f5",
+    "docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/native-fixture-transitions.json": "155ad3d4a500847c1b9889c54c0d85a06dbacd3845984916d1892b8ece62dc39",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "ad3109d0bcdcfaefe6381e53069c4ba68fc046187783944bb2218f379e9dadb6",
+    "tools/test_easy_hindi_validation.py": "4eea076eeaae2ad8adb7dd1bc9087b0fc8717dacf9b4bd37ca8682ccae42e299"
+  },
+  "perChangedAyah": [
+    {
+      "ref": "39:35",
+      "semanticReview": "बदला is both the lexical content of rewarding and the cognate reward noun. Share only बदला, retaining उनका with أجْرَهُم and उन्हें with يَجْزِيَهُمْ.",
+      "forwardWords": [
+        7,
+        8
+      ],
+      "reverseTargets": [
+        {
+          "word": 8,
+          "anchor": "उनका बदला",
+          "text": "बदला"
+        },
+        {
+          "word": 7,
+          "anchor": "उन्हें दे",
+          "text": "उन्हें दे"
+        }
+      ],
+      "changedCardWords": [
+        7
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:38",
+      "semanticReview": "The terminal Hindi को applies to both coordinated nouns. The conjunction and second noun stay exclusive to w6.",
+      "forwardWords": [
+        5,
+        6
+      ],
+      "reverseTargets": [
+        {
+          "word": 5,
+          "anchor": "आसमानों",
+          "text": "आसमानों"
+        },
+        {
+          "word": 6,
+          "anchor": "और ज़मीन को",
+          "text": "को"
+        },
+        {
+          "word": 6,
+          "anchor": "और ज़मीन को",
+          "text": "ज़मीन"
+        }
+      ],
+      "changedCardWords": [],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:41",
+      "semanticReview": "Both إِنَّا and أَنزَلْنَا contain first-person plural. Split the certainty particle from the shared subject so the verb selects हमने plus उतारी, not बेशक.",
+      "forwardWords": [
+        1,
+        2
+      ],
+      "reverseTargets": [
+        {
+          "word": 1,
+          "anchor": "बेशक हमने",
+          "text": "हमने"
+        },
+        {
+          "word": 1,
+          "anchor": "बेशक हमने",
+          "text": "बेशक"
+        },
+        {
+          "word": 2,
+          "anchor": "उतारी",
+          "text": "उतारी"
+        }
+      ],
+      "changedCardWords": [
+        2
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:44",
+      "semanticReview": "The terminal Hindi की applies to both coordinated nouns. The conjunction and second noun stay exclusive to w8.",
+      "forwardWords": [
+        7,
+        8
+      ],
+      "reverseTargets": [
+        {
+          "word": 7,
+          "anchor": "आसमानों",
+          "text": "आसमानों"
+        },
+        {
+          "word": 8,
+          "anchor": "और ज़मीन की",
+          "text": "की"
+        },
+        {
+          "word": 8,
+          "anchor": "और ज़मीन की",
+          "text": "ज़मीन"
+        }
+      ],
+      "changedCardWords": [],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:45",
+      "semanticReview": "Share the pronoun वे between هُمْ and يَسْتَبْشِرُونَ. Show the two separated relative-pronoun fragments with an ellipsis in the card.",
+      "forwardWords": [
+        13,
+        17,
+        18
+      ],
+      "reverseTargets": [
+        {
+          "word": 13,
+          "anchor": "जब उनका ज़िक्र",
+          "text": "उनका"
+        },
+        {
+          "word": 13,
+          "anchor": "जो उसके सिवा हैं",
+          "text": "जो"
+        },
+        {
+          "word": 17,
+          "anchor": "तुरंत वे खुश",
+          "text": "वे"
+        },
+        {
+          "word": 18,
+          "anchor": "खुश हो जाते हैं",
+          "text": "खुश हो जाते हैं"
+        }
+      ],
+      "changedCardWords": [
+        13,
+        18
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:46",
+      "semanticReview": "The terminal Hindi को applies to both coordinated nouns. The conjunction and second noun stay exclusive to w5. The terminal Hindi को applies to both coordinated nouns. The conjunction and second noun stay exclusive to w8. أَنتَ fixes تَحْكُمُ as second-person masculine. Share तू only; do not share emphatic ही. Corpus labels this ambiguous verb form third-person feminine, which is inconsistent with its explicit subject and must not be copied.",
+      "forwardWords": [
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "reverseTargets": [
+        {
+          "word": 4,
+          "anchor": "आसमानों",
+          "text": "आसमानों"
+        },
+        {
+          "word": 5,
+          "anchor": "और ज़मीन को",
+          "text": "को"
+        },
+        {
+          "word": 5,
+          "anchor": "और ज़मीन को",
+          "text": "ज़मीन"
+        },
+        {
+          "word": 7,
+          "anchor": "छिपे",
+          "text": "छिपे"
+        },
+        {
+          "word": 8,
+          "anchor": "और खुले को",
+          "text": "को"
+        },
+        {
+          "word": 8,
+          "anchor": "और खुले को",
+          "text": "खुले"
+        },
+        {
+          "word": 9,
+          "anchor": "तू ही",
+          "text": "तू"
+        },
+        {
+          "word": 9,
+          "anchor": "तू ही",
+          "text": "ही"
+        },
+        {
+          "word": 10,
+          "anchor": "फैसला करेगा",
+          "text": "फैसला करेगा"
+        }
+      ],
+      "changedCardWords": [
+        10
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:47",
+      "semanticReview": "Replace ambiguous गुमान with the ordinary सोचा and an explicit subject. Keep the unseen outcome, negation and past expectation intact. Discontinuous card fragments are separated visibly.",
+      "forwardWords": [
+        3,
+        22,
+        24,
+        25
+      ],
+      "reverseTargets": [
+        {
+          "word": 3,
+          "anchor": "जिन्होंने",
+          "text": "जिन्होंने"
+        },
+        {
+          "word": 3,
+          "anchor": "उनके पास",
+          "text": "उनके पास"
+        },
+        {
+          "word": 22,
+          "anchor": "जिसके बारे में",
+          "text": "जिसके बारे में"
+        },
+        {
+          "word": 24,
+          "anchor": "उन्होंने सोचा",
+          "text": "उन्होंने"
+        },
+        {
+          "word": 24,
+          "anchor": "न था",
+          "text": "था"
+        },
+        {
+          "word": 25,
+          "anchor": "सोचा भी",
+          "text": "सोचा भी"
+        },
+        {
+          "word": 23,
+          "anchor": "भी न था",
+          "text": "न"
+        }
+      ],
+      "changedCardWords": [
+        3,
+        22,
+        24,
+        25
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "39:48",
+      "semanticReview": "The subject वे is expressed by both كَانُوا and يَسْتَهْزِئُونَ; retain the past auxiliary थे only with كَانُوا.",
+      "forwardWords": [
+        9,
+        11
+      ],
+      "reverseTargets": [
+        {
+          "word": 9,
+          "anchor": "जिसका वे मज़ाक",
+          "text": "वे"
+        },
+        {
+          "word": 9,
+          "anchor": "उड़ाते थे",
+          "text": "थे"
+        },
+        {
+          "word": 11,
+          "anchor": "मज़ाक उड़ाते",
+          "text": "मज़ाक उड़ाते"
+        }
+      ],
+      "changedCardWords": [
+        11
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:50",
+      "semanticReview": "Complete कह चुके with हैं and the relative clause जो with वह. Make the shared earning subject explicit without changing the failure of their earnings to benefit them. Final independent cross-review assigns the correlative वे primarily to अल्लज़ीन and shares it with the saying verb.",
+      "forwardWords": [
+        2,
+        9,
+        10,
+        11,
+        3
+      ],
+      "reverseTargets": [
+        {
+          "word": 2,
+          "anchor": "यही कह चुके हैं",
+          "text": "यही कह चुके हैं"
+        },
+        {
+          "word": 9,
+          "anchor": "तो जो वे",
+          "text": "जो"
+        },
+        {
+          "word": 9,
+          "anchor": "थे, वह उनके",
+          "text": "वह"
+        },
+        {
+          "word": 10,
+          "anchor": "जो वे कमाते",
+          "text": "वे"
+        },
+        {
+          "word": 10,
+          "anchor": "कमाते थे",
+          "text": "थे"
+        },
+        {
+          "word": 11,
+          "anchor": "कमाते",
+          "text": "कमाते"
+        },
+        {
+          "word": 3,
+          "anchor": "थे, वे यक़ीनन",
+          "text": "वे"
+        },
+        {
+          "word": 3,
+          "anchor": "जो लोग",
+          "text": "जो लोग"
+        }
+      ],
+      "changedCardWords": [
+        2,
+        3,
+        9,
+        10,
+        11
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "39:55",
+      "semanticReview": "أَنتُمْ and تَشْعُرُونَ express the same second-person plural experiencer; share only तुम्हें, never और or न.",
+      "forwardWords": [
+        14,
+        16
+      ],
+      "reverseTargets": [
+        {
+          "word": 14,
+          "anchor": "और तुम्हें",
+          "text": "तुम्हें"
+        },
+        {
+          "word": 14,
+          "anchor": "और तुम्हें",
+          "text": "और"
+        },
+        {
+          "word": 16,
+          "anchor": "खबर भी",
+          "text": "खबर भी"
+        },
+        {
+          "word": 15,
+          "anchor": "न हो",
+          "text": "न"
+        }
+      ],
+      "changedCardWords": [
+        16
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:59",
+      "semanticReview": "وَكُنتَ means and you were. Use था with an explicit nominative तू, while only the two transitive predicates share ergative तूने. Keep the connection with the excuses of 39:56–58.",
+      "forwardWords": [
+        5,
+        7,
+        8
+      ],
+      "reverseTargets": [
+        {
+          "word": 5,
+          "anchor": "तो तूने",
+          "text": "तूने"
+        },
+        {
+          "word": 7,
+          "anchor": "और घमंड किया",
+          "text": "और घमंड किया"
+        },
+        {
+          "word": 8,
+          "anchor": "और तू",
+          "text": "तू"
+        },
+        {
+          "word": 8,
+          "anchor": "में से था",
+          "text": "था"
+        }
+      ],
+      "changedCardWords": [
+        7,
+        8
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "39:61",
+      "semanticReview": "وَيُنَجِّي has no attached object pronoun: move उन्हें to its relative-pronoun object الَّذِينَ. Share the final वे between هُمْ and يَحْزَنُونَ.",
+      "forwardWords": [
+        1,
+        3,
+        10,
+        11
+      ],
+      "reverseTargets": [
+        {
+          "word": 1,
+          "anchor": "बचाएगा",
+          "text": "बचाएगा"
+        },
+        {
+          "word": 3,
+          "anchor": "अल्लाह उन्हें कामयाबी",
+          "text": "उन्हें"
+        },
+        {
+          "word": 3,
+          "anchor": "जिन्होंने",
+          "text": "जिन्होंने"
+        },
+        {
+          "word": 10,
+          "anchor": "न वे ग़म",
+          "text": "वे"
+        },
+        {
+          "word": 11,
+          "anchor": "ग़म करेंगे",
+          "text": "ग़म करेंगे"
+        }
+      ],
+      "changedCardWords": [
+        1,
+        3,
+        11
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:62",
+      "semanticReview": "देखभाल करना is the normal collocation; देखभाल रखना is awkward. Keep both guardianship and care in the meaning.",
+      "forwardWords": [
+        9
+      ],
+      "reverseTargets": [
+        {
+          "word": 9,
+          "anchor": "निगरानी रखने और देखभाल करने वाला है",
+          "text": "निगरानी रखने और देखभाल करने वाला है"
+        }
+      ],
+      "changedCardWords": [
+        9
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "39:63",
+      "semanticReview": "The terminal Hindi की applies to both coordinated nouns. The conjunction and second noun stay exclusive to w4.",
+      "forwardWords": [
+        3,
+        4
+      ],
+      "reverseTargets": [
+        {
+          "word": 3,
+          "anchor": "आसमानों",
+          "text": "आसमानों"
+        },
+        {
+          "word": 4,
+          "anchor": "और ज़मीन की",
+          "text": "की"
+        },
+        {
+          "word": 4,
+          "anchor": "और ज़मीन की",
+          "text": "ज़मीन"
+        }
+      ],
+      "changedCardWords": [],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:64",
+      "semanticReview": "Repair malformed afaghayra card. The first-person worshipper in أَعْبُدُ is the same person commanded by تَأْمُرُونِّي; Hindi expresses both through the controlled infinitive with मुझे. Share only मुझे, retaining कहते हो exclusive to w4. Root should independently approve this control-construction alignment.",
+      "forwardWords": [
+        2,
+        4,
+        5
+      ],
+      "reverseTargets": [
+        {
+          "word": 2,
+          "anchor": "तो क्या",
+          "text": "तो क्या"
+        },
+        {
+          "word": 2,
+          "anchor": "के सिवा किसी की",
+          "text": "के सिवा किसी की"
+        },
+        {
+          "word": 4,
+          "anchor": "मुझे कहते हो",
+          "text": "मुझे"
+        },
+        {
+          "word": 4,
+          "anchor": "कहते हो",
+          "text": "कहते हो"
+        },
+        {
+          "word": 5,
+          "anchor": "इबादत करने को",
+          "text": "इबादत करने को"
+        }
+      ],
+      "changedCardWords": [
+        2,
+        4,
+        5
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:65",
+      "semanticReview": "Separate two disjoint card fragments with an ellipsis while retaining the previously reviewed temporal मिन / क़ब्लिक construction.",
+      "forwardWords": [
+        4,
+        5
+      ],
+      "reverseTargets": [
+        {
+          "word": 4,
+          "anchor": "तुम्हारी ओर और उनकी",
+          "text": "और"
+        },
+        {
+          "word": 4,
+          "anchor": "उनकी ओर जो",
+          "text": "ओर"
+        },
+        {
+          "word": 5,
+          "anchor": "उनकी",
+          "text": "उनकी"
+        },
+        {
+          "word": 5,
+          "anchor": "ओर जो तुमसे",
+          "text": "जो"
+        }
+      ],
+      "changedCardWords": [
+        4,
+        5
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:67",
+      "semanticReview": "The unchanged translation remains valid; the card जिसे उससे without punctuation reads as a broken phrase. Display जिसـे ... उससे and retain all existing theological notes.",
+      "forwardWords": [
+        16
+      ],
+      "reverseTargets": [
+        {
+          "word": 16,
+          "anchor": "जिसे",
+          "text": "जिसे"
+        },
+        {
+          "word": 16,
+          "anchor": "उससे",
+          "text": "उससे"
+        }
+      ],
+      "changedCardWords": [
+        16
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:68",
+      "semanticReview": "Complete the idiom सिवा उनके जिन्हें. Share वे only between هُمْ and يَنظُرُونَ; do not share standing. Preserve the existing well-supported death interpretation of فَصَعِقَ.",
+      "forwardWords": [
+        12,
+        20,
+        22
+      ],
+      "reverseTargets": [
+        {
+          "word": 12,
+          "anchor": "उनके जिन्हें",
+          "text": "उनके जिन्हें"
+        },
+        {
+          "word": 20,
+          "anchor": "तुरंत वे खड़े",
+          "text": "वे"
+        },
+        {
+          "word": 21,
+          "anchor": "खड़े होकर",
+          "text": "खड़े होकर"
+        },
+        {
+          "word": 22,
+          "anchor": "देख रहे होंगे",
+          "text": "देख रहे होंगे"
+        }
+      ],
+      "changedCardWords": [
+        12,
+        22
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "39:69",
+      "semanticReview": "هُمْ and passive يُظْلَمُونَ express the same affected people, rendered by Hindi उन पर. The negation and conjunction must remain unshared.",
+      "forwardWords": [
+        13,
+        15
+      ],
+      "reverseTargets": [
+        {
+          "word": 13,
+          "anchor": "और उन पर",
+          "text": "उन पर"
+        },
+        {
+          "word": 15,
+          "anchor": "ज़ुल्म",
+          "text": "ज़ुल्म"
+        },
+        {
+          "word": 15,
+          "anchor": "नहीं होगा",
+          "text": "होगा"
+        },
+        {
+          "word": 14,
+          "anchor": "नहीं होगा",
+          "text": "नहीं"
+        }
+      ],
+      "changedCardWords": [
+        15
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:73",
+      "semanticReview": "The relative/correlative token attribution is already correct. Show its separated fragments clearly rather than as जिन्होंने उन्हें. Leave gate timing, purity and all existing interpretation untouched.",
+      "forwardWords": [
+        2
+      ],
+      "reverseTargets": [
+        {
+          "word": 2,
+          "anchor": "जिन्होंने",
+          "text": "जिन्होंने"
+        },
+        {
+          "word": 2,
+          "anchor": "उन्हें",
+          "text": "उन्हें"
+        }
+      ],
+      "changedCardWords": [
+        2
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "39:74",
+      "semanticReview": "Both نَتَبَوَّأُ and نَشَاءُ are first-person plural. Share हम only, leaving the settlement predicate and wish predicate separate.",
+      "forwardWords": [
+        9,
+        13
+      ],
+      "reverseTargets": [
+        {
+          "word": 9,
+          "anchor": "हम रह सकते हैं",
+          "text": "हम"
+        },
+        {
+          "word": 9,
+          "anchor": "रह सकते हैं",
+          "text": "रह सकते हैं"
+        },
+        {
+          "word": 13,
+          "anchor": "चाहें",
+          "text": "चाहें"
+        }
+      ],
+      "changedCardWords": [
+        13
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:5",
+      "semanticReview": "Replace the vague के बारे में इरादा construction with the hostile plan against the messenger; preserve explicit उसे on the capture verb.",
+      "forwardWords": [
+        11,
+        8
+      ],
+      "reverseTargets": [
+        {
+          "word": 11,
+          "anchor": "अपने रसूल के ख़िलाफ़",
+          "text": "अपने रसूल के ख़िलाफ़"
+        },
+        {
+          "word": 8,
+          "anchor": "यह इरादा किया",
+          "text": "यह इरादा किया"
+        }
+      ],
+      "changedCardWords": [
+        8,
+        11
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "40:7",
+      "semanticReview": "Use the transitive अपनाया after जिन्होंने, while retaining the meaning of following the divine path.",
+      "forwardWords": [
+        23,
+        24
+      ],
+      "reverseTargets": [
+        {
+          "word": 23,
+          "anchor": "को अपनाया",
+          "text": "अपनाया"
+        },
+        {
+          "word": 24,
+          "anchor": "तेरे रास्ते को",
+          "text": "तेरे रास्ते को"
+        }
+      ],
+      "changedCardWords": [
+        23,
+        24
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "40:8",
+      "semanticReview": "Share only उनके across the three explicit -hum possessives; keep each family noun separate.",
+      "forwardWords": [
+        11,
+        12
+      ],
+      "reverseTargets": [
+        {
+          "word": 10,
+          "anchor": "उनके बाप-दादा",
+          "text": "उनके"
+        },
+        {
+          "word": 11,
+          "anchor": "और जीवनसाथियों",
+          "text": "और जीवनसाथियों"
+        }
+      ],
+      "changedCardWords": [
+        11,
+        12
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:9",
+      "semanticReview": "Make the second-person perfect subject explicit in the Hindi result clause; retain the mercy and protection distinction.",
+      "forwardWords": [
+        8
+      ],
+      "reverseTargets": [
+        {
+          "word": 8,
+          "anchor": "तो तूने सच में",
+          "text": "तूने"
+        }
+      ],
+      "changedCardWords": [
+        8
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "40:10",
+      "semanticReview": "The second plural finite verb must include shared तुम, without taking बुलाए जाते थे.",
+      "forwardWords": [
+        15
+      ],
+      "reverseTargets": [
+        {
+          "word": 12,
+          "anchor": "तुम बुलाए जाते थे",
+          "text": "तुम"
+        }
+      ],
+      "changedCardWords": [
+        15
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:11",
+      "semanticReview": "Both first-clause verbs contain second-person subject and first-plural object; share only तूने हमें.",
+      "forwardWords": [
+        5
+      ],
+      "reverseTargets": [
+        {
+          "word": 3,
+          "anchor": "तूने हमें बेजान किया",
+          "text": "तूने हमें"
+        }
+      ],
+      "changedCardWords": [
+        5
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:20",
+      "semanticReview": "Add वे to distinguish the false objects of worship from ये, the people invoking them.",
+      "forwardWords": [
+        4,
+        9
+      ],
+      "reverseTargets": [
+        {
+          "word": 4,
+          "anchor": "वे किसी चीज़",
+          "text": "वे"
+        },
+        {
+          "word": 5,
+          "anchor": "ये पुकारते हैं",
+          "text": "ये"
+        }
+      ],
+      "changedCardWords": [
+        4,
+        9
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "40:21",
+      "semanticReview": "Complete कानू subject, and share the comparison marker में across ताक़त and निशान only.",
+      "forwardWords": [
+        17,
+        13
+      ],
+      "reverseTargets": [
+        {
+          "word": 18,
+          "anchor": "छोड़े हुए निशानों में",
+          "text": "में"
+        },
+        {
+          "word": 14,
+          "anchor": "वे ताक़त और",
+          "text": "वे"
+        }
+      ],
+      "changedCardWords": [
+        13,
+        17
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:26",
+      "semanticReview": "Share only मुझे between इन्नी and अख़ाफ़; keep बेशक exclusive to इन्नी. Share only the controlled first-person मुझे between let me and I kill; do not share मूसा or the imperative दो.",
+      "forwardWords": [
+        4,
+        9
+      ],
+      "reverseTargets": [
+        {
+          "word": 3,
+          "anchor": "मुझे मूसा को",
+          "text": "मुझे"
+        },
+        {
+          "word": 8,
+          "anchor": "बेशक मुझे डर है",
+          "text": "मुझे"
+        }
+      ],
+      "changedCardWords": [
+        4,
+        9
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:27",
+      "semanticReview": "Share मैंने with the first-person refuge verb and the final की across both coordinated Lord phrases.",
+      "forwardWords": [
+        4,
+        5
+      ],
+      "reverseTargets": [
+        {
+          "word": 3,
+          "anchor": "बेशक मैंने",
+          "text": "मैंने"
+        },
+        {
+          "word": 6,
+          "anchor": "तुम्हारे रब की",
+          "text": "की"
+        }
+      ],
+      "changedCardWords": [
+        4,
+        5
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:30",
+      "semanticReview": "Share only मुझे between इन्नी and अख़ाफ़; keep बेशक exclusive to इन्नी. Make उसने the correlative of जो, shared with قال only; leave कहा exclusive to the speaking verb.",
+      "forwardWords": [
+        2,
+        6
+      ],
+      "reverseTargets": [
+        {
+          "word": 2,
+          "anchor": "था उसने कहा",
+          "text": "उसने"
+        },
+        {
+          "word": 5,
+          "anchor": "बेशक मुझे",
+          "text": "मुझे"
+        }
+      ],
+      "changedCardWords": [
+        2,
+        6
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:32",
+      "semanticReview": "Share only मुझे between इन्नी and अख़ाफ़; keep बेशक exclusive to इन्नी.",
+      "forwardWords": [
+        3
+      ],
+      "reverseTargets": [
+        {
+          "word": 2,
+          "anchor": "बेशक मुझे",
+          "text": "मुझे"
+        }
+      ],
+      "changedCardWords": [
+        3
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:35",
+      "semanticReview": "Use ordinary Hindi की नज़र में for both evaluative عند phrases; preserve the gravity of the disapproval. Discontinuous conjunction/preposition card uses an ellipsis; new notes use everyday और.",
+      "forwardWords": [
+        11,
+        13,
+        14
+      ],
+      "reverseTargets": [
+        {
+          "word": 11,
+          "anchor": "अल्लाह की नज़र में",
+          "text": "की नज़र में"
+        },
+        {
+          "word": 13,
+          "anchor": "उन लोगों की नज़र में",
+          "text": "की नज़र में"
+        }
+      ],
+      "changedCardWords": [
+        11,
+        13,
+        14
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "40:36",
+      "semanticReview": "Share only मैं between लअल्ली and first-person अब्लुग़ु.",
+      "forwardWords": [
+        8
+      ],
+      "reverseTargets": [
+        {
+          "word": 7,
+          "anchor": "शायद मैं",
+          "text": "मैं"
+        }
+      ],
+      "changedCardWords": [
+        8
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:37",
+      "semanticReview": "Share मैं with the finite verb while preserving the distinct उसे object and झूठा predicate. Final independent oracle review shares only emphatic तो with the initial ल of the following verb; the context and note retain that emphasis.",
+      "forwardWords": [
+        8
+      ],
+      "reverseTargets": [
+        {
+          "word": 7,
+          "anchor": "और मैं तो उसे",
+          "text": "मैं"
+        },
+        {
+          "word": 7,
+          "anchor": "और मैं तो उसे",
+          "text": "तो"
+        }
+      ],
+      "changedCardWords": [
+        8
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:38",
+      "semanticReview": "Make उसने the correlative of जो, shared with قال only; leave कहा exclusive to the speaking verb.",
+      "forwardWords": [
+        2
+      ],
+      "reverseTargets": [
+        {
+          "word": 2,
+          "anchor": "था उसने कहा",
+          "text": "उसने"
+        }
+      ],
+      "changedCardWords": [
+        2
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:42",
+      "semanticReview": "Include resumptive -hi in जिस ownership and first-person subject in अद्ऊकुम; keep the two bihī occurrences distinct.",
+      "forwardWords": [
+        9,
+        12
+      ],
+      "reverseTargets": [
+        {
+          "word": 6,
+          "anchor": "जिसके बारे में",
+          "text": "जिस"
+        },
+        {
+          "word": 11,
+          "anchor": "और मैं सब",
+          "text": "मैं"
+        }
+      ],
+      "changedCardWords": [
+        6,
+        9,
+        12
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:43",
+      "semanticReview": "Share the relative pronoun जिस with the resumptive suffix in इलैहि without including कि.",
+      "forwardWords": [
+        5,
+        3
+      ],
+      "reverseTargets": [
+        {
+          "word": 3,
+          "anchor": "जिसकी ओर",
+          "text": "जिस"
+        },
+        {
+          "word": 5,
+          "anchor": "जिसकी ओर",
+          "text": "की ओर"
+        }
+      ],
+      "changedCardWords": [
+        3,
+        5
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:47",
+      "semanticReview": "Complete the auxiliary कुन्ना and share only हम, not the emphatic बेशक.",
+      "forwardWords": [
+        10
+      ],
+      "reverseTargets": [
+        {
+          "word": 9,
+          "anchor": "बेशक हम",
+          "text": "हम"
+        }
+      ],
+      "changedCardWords": [
+        10
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:49",
+      "semanticReview": "Add the Hindi correlative वे so the main subject of कहेंगे is explicit.",
+      "forwardWords": [
+        2,
+        1
+      ],
+      "reverseTargets": [
+        {
+          "word": 2,
+          "anchor": "वे जहन्नम",
+          "text": "वे"
+        }
+      ],
+      "changedCardWords": [
+        1,
+        2
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "40:51",
+      "semanticReview": "Include first-plural subject in the emphatic help verb and share only हम.",
+      "forwardWords": [
+        2
+      ],
+      "reverseTargets": [
+        {
+          "word": 1,
+          "anchor": "बेशक हम",
+          "text": "हम"
+        }
+      ],
+      "changedCardWords": [
+        2
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:53",
+      "semanticReview": "Restore explicit shared हमने for दोनों divine first-plural verbs and use ordinary Hindi subject order.",
+      "forwardWords": [
+        5
+      ],
+      "reverseTargets": [
+        {
+          "word": 2,
+          "anchor": "और बेशक हमने",
+          "text": "हमने"
+        }
+      ],
+      "changedCardWords": [
+        5
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "40:57",
+      "semanticReview": "Share only को across the two coordinated objects of creation.",
+      "forwardWords": [
+        2
+      ],
+      "reverseTargets": [
+        {
+          "word": 3,
+          "anchor": "और ज़मीन को",
+          "text": "को"
+        }
+      ],
+      "changedCardWords": [
+        2
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:58",
+      "semanticReview": "Use जिन्होंने with transitive किए while keeping both faith and good deeds attached to the same relative group.",
+      "forwardWords": [
+        5
+      ],
+      "reverseTargets": [
+        {
+          "word": 5,
+          "anchor": "और जिन्होंने नेक",
+          "text": "जिन्होंने"
+        }
+      ],
+      "changedCardWords": [
+        5
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "40:66",
+      "semanticReview": "Replace the awkward रोका गया है कि … करूँ with इबादत करने से मना किया गया है; share only मुझे and infinitival करने where justified.",
+      "forwardWords": [
+        3,
+        4,
+        5
+      ],
+      "reverseTargets": [
+        {
+          "word": 2,
+          "anchor": "बेशक मुझे",
+          "text": "मुझे"
+        },
+        {
+          "word": 5,
+          "anchor": "इबादत करने से",
+          "text": "करने"
+        },
+        {
+          "word": 3,
+          "anchor": "से मना किया गया है",
+          "text": "से"
+        }
+      ],
+      "changedCardWords": [
+        3,
+        4,
+        5
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "40:67",
+      "semanticReview": "Retain existing ताकि ownership, add missing तुम for the second purpose verb, and complete the -kum of वलअल्लकुम.",
+      "forwardWords": [
+        19,
+        29
+      ],
+      "reverseTargets": [
+        {
+          "word": 16,
+          "anchor": "ताकि आगे तुम",
+          "text": "तुम"
+        },
+        {
+          "word": 30,
+          "anchor": "और ताकि तुम समझो",
+          "text": "तुम"
+        }
+      ],
+      "changedCardWords": [
+        19,
+        29
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:68",
+      "semanticReview": "Share only the final auxiliary है across the two present-tense finite verbs.",
+      "forwardWords": [
+        3
+      ],
+      "reverseTargets": [
+        {
+          "word": 4,
+          "anchor": "मौत देता है",
+          "text": "है"
+        }
+      ],
+      "changedCardWords": [
+        3
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:71",
+      "semanticReview": "The nominal future copula होंगी applies to both neck restraints and chains; do not share the nouns or और.",
+      "forwardWords": [
+        2
+      ],
+      "reverseTargets": [
+        {
+          "word": 5,
+          "anchor": "ज़ंजीरें होंगी",
+          "text": "होंगी"
+        }
+      ],
+      "changedCardWords": [],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:73",
+      "semanticReview": "The source already shares थे with the lexical verb; also preserve the explicit plural subject तुम in कुन्तुम.",
+      "forwardWords": [
+        6
+      ],
+      "reverseTargets": [
+        {
+          "word": 7,
+          "anchor": "तुम साझेदार बनाते थे",
+          "text": "तुम"
+        }
+      ],
+      "changedCardWords": [
+        6
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:75",
+      "semanticReview": "Keep the two कुन्तुम occurrences separate, sharing each तुम only with its own lexical predicate.",
+      "forwardWords": [
+        3,
+        10
+      ],
+      "reverseTargets": [
+        {
+          "word": 4,
+          "anchor": "तुम खुश होते थे",
+          "text": "तुम"
+        },
+        {
+          "word": 11,
+          "anchor": "तुम इतराते थे",
+          "text": "तुम"
+        }
+      ],
+      "changedCardWords": [
+        3,
+        10
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:77",
+      "semanticReview": "Share only हम among the three first-plural verbs; never attach उन्हें to the two -ka words.",
+      "forwardWords": [
+        7,
+        12
+      ],
+      "reverseTargets": [
+        {
+          "word": 10,
+          "anchor": "चाहे हम उन्हें",
+          "text": "हम"
+        },
+        {
+          "word": 10,
+          "anchor": "चाहे हम उन्हें",
+          "text": "उन्हें"
+        }
+      ],
+      "changedCardWords": [
+        7,
+        12
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:82",
+      "semanticReview": "Preserve shared comparison case, make the final थे trace to कानू, and complete the separate earning-clause auxiliary subject.",
+      "forwardWords": [
+        15,
+        16,
+        24
+      ],
+      "reverseTargets": [
+        {
+          "word": 17,
+          "anchor": "छोड़े हुए निशानों में",
+          "text": "में"
+        },
+        {
+          "word": 12,
+          "anchor": "बढ़कर थे",
+          "text": "थे"
+        },
+        {
+          "word": 25,
+          "anchor": "जो वे कमाते थे",
+          "text": "वे"
+        }
+      ],
+      "changedCardWords": [
+        15,
+        16,
+        24
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:83",
+      "semanticReview": "Share only जिस with the resumptive suffix of बिही; preserve the separate enclosing subject उसने.",
+      "forwardWords": [
+        14
+      ],
+      "reverseTargets": [
+        {
+          "word": 12,
+          "anchor": "जिस चीज़ का",
+          "text": "जिस"
+        },
+        {
+          "word": 14,
+          "anchor": "जिस चीज़ का",
+          "text": "का"
+        }
+      ],
+      "changedCardWords": [
+        14
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "40:84",
+      "semanticReview": "Share the outer उन्होंने for saw/said, and only the first हम for believed/rejected; preserve the nested कुन्ना pronoun as separate.",
+      "forwardWords": [
+        4,
+        8
+      ],
+      "reverseTargets": [
+        {
+          "word": 2,
+          "anchor": "उन्होंने देखी",
+          "text": "उन्होंने"
+        },
+        {
+          "word": 5,
+          "anchor": "पर हम ईमान लाए",
+          "text": "हम"
+        }
+      ],
+      "changedCardWords": [
+        4,
+        8
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:4",
+      "semanticReview": "The overt hum in فهم and the plural subject of يسمعون share the Hindi वे. Therefore belongs only to fa-hum and hearing stays on the verb. Complete the plural verb card without absorbing its separately selectable negation.",
+      "forwardWords": [
+        5,
+        7
+      ],
+      "reverseTargets": [
+        {
+          "word": 5,
+          "anchor": "इसलिए वे",
+          "text": "वे"
+        },
+        {
+          "word": 5,
+          "anchor": "इसलिए वे",
+          "text": "इसलिए"
+        },
+        {
+          "word": 7,
+          "anchor": "सुनते",
+          "text": "सुनते"
+        },
+        {
+          "word": 6,
+          "anchor": "सुनते नहीं",
+          "text": "नहीं"
+        }
+      ],
+      "changedCardWords": [
+        7
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:5",
+      "semanticReview": "The current standalone card \"जिस बात उससे\" runs two separated fragments together; the new label makes the split explicit and the base preserves the preposition. The current card \"और में\" is not a natural standalone phrase; both meanings remain, with their separation shown. Final independent cross-review shares only जिस with the pronoun in इलैहि, retaining बात on मिम्मा and completing the direction card.",
+      "forwardWords": [
+        5,
+        8,
+        7
+      ],
+      "reverseTargets": [
+        {
+          "word": 5,
+          "anchor": "जिस बात",
+          "text": "जिस बात"
+        },
+        {
+          "word": 5,
+          "anchor": "उससे",
+          "text": "उससे"
+        },
+        {
+          "word": 8,
+          "anchor": "हैं, और हमारे कानों",
+          "text": "और"
+        },
+        {
+          "word": 8,
+          "anchor": "कानों में बोझ",
+          "text": "में"
+        },
+        {
+          "word": 5,
+          "anchor": "जिस बात की ओर",
+          "text": "जिस"
+        },
+        {
+          "word": 5,
+          "anchor": "जिस बात की ओर",
+          "text": "बात"
+        },
+        {
+          "word": 7,
+          "anchor": "जिस बात की ओर",
+          "text": "की ओर"
+        }
+      ],
+      "changedCardWords": [
+        5,
+        7,
+        8
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:6",
+      "semanticReview": "The existing lexicon base की ओर या तक drops the first-person suffix in إِلَىَّ; the visible contextual translation is already correct.",
+      "forwardWords": [
+        7
+      ],
+      "reverseTargets": [
+        {
+          "word": 7,
+          "anchor": "मुझ पर",
+          "text": "मुझ पर"
+        }
+      ],
+      "changedCardWords": [
+        7
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:9",
+      "semanticReview": "Make the separated relative expression legible as a card without moving either Hindi span. The same Hindi तुम supplies the second-person plural subject of أئنكم, لتكفرون and وتجعلون; सचमुच expresses both إن and the emphatic ل of لتكفرون. Share only those small spans, not क्या. The verb card should preserve its subject and emphatic prefix; the reverse selection now reaches their exact Hindi spans. Complete the second plural verb card and document its shared Hindi subject. The complete context card retains तुम as well as the shared emphasis, with an ellipsis for the intervening relative clause.",
+      "forwardWords": [
+        2,
+        3,
+        4,
+        9
+      ],
+      "reverseTargets": [
+        {
+          "word": 2,
+          "anchor": "क्या तुम सचमुच",
+          "text": "क्या"
+        },
+        {
+          "word": 2,
+          "anchor": "क्या तुम सचमुच",
+          "text": "तुम"
+        },
+        {
+          "word": 2,
+          "anchor": "क्या तुम सचमुच",
+          "text": "सचमुच"
+        },
+        {
+          "word": 3,
+          "anchor": "इनकार करते हो",
+          "text": "इनकार करते हो"
+        },
+        {
+          "word": 4,
+          "anchor": "उसका",
+          "text": "उसका"
+        },
+        {
+          "word": 4,
+          "anchor": "जिसने",
+          "text": "जिसने"
+        },
+        {
+          "word": 9,
+          "anchor": "किया, और उसके बराबर",
+          "text": "और"
+        },
+        {
+          "word": 9,
+          "anchor": "ठहराते हो",
+          "text": "ठहराते हो"
+        }
+      ],
+      "changedCardWords": [
+        3,
+        4,
+        9
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:10",
+      "semanticReview": "One overt Hindi उसने is the subject of جعل, بارك and قدر. Sharing only उसने avoids selecting रखे when the reader taps बरकत दी or तय किया. Preserve the understood third-person subject in the standalone card for the coordinated verb. Preserve the understood third-person subject in the standalone card for the coordinated verb.",
+      "forwardWords": [
+        1,
+        6,
+        8
+      ],
+      "reverseTargets": [
+        {
+          "word": 1,
+          "anchor": "और उसने उसमें",
+          "text": "उसने"
+        },
+        {
+          "word": 1,
+          "anchor": "रखे",
+          "text": "रखे"
+        },
+        {
+          "word": 6,
+          "anchor": "बरकत दी",
+          "text": "बरकत दी"
+        },
+        {
+          "word": 6,
+          "anchor": "रखे, और उसमें बरकत",
+          "text": "और"
+        },
+        {
+          "word": 8,
+          "anchor": "तय किया",
+          "text": "तय किया"
+        },
+        {
+          "word": 8,
+          "anchor": "बरकत दी और उसमें",
+          "text": "और"
+        }
+      ],
+      "changedCardWords": [
+        6,
+        8
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:11",
+      "semanticReview": "Use the natural Hindi construction उसने ... रुख़ किया for استوى إلى; this is a wording correction, not a new interpretation. रुख़ किया is the ordinary Hindi expression for directing attention toward; it matches the existing explanatory note and the published Hindi translation. وهي دخان is a circumstantial clause (while it was smoke). जबकि expresses that simultaneous state more clearly than a mere sequence introduced by और. Align the word card with the clearer Hindi sentence. Make the circumstantial function explicit in the word card.",
+      "forwardWords": [
+        2,
+        5
+      ],
+      "reverseTargets": [
+        {
+          "word": 2,
+          "anchor": "फिर उसने आसमान",
+          "text": "उसने"
+        },
+        {
+          "word": 2,
+          "anchor": "रुख़ किया",
+          "text": "रुख़ किया"
+        },
+        {
+          "word": 5,
+          "anchor": "जबकि वह",
+          "text": "जबकि"
+        },
+        {
+          "word": 5,
+          "anchor": "जबकि वह",
+          "text": "वह"
+        }
+      ],
+      "changedCardWords": [
+        2,
+        5
+      ],
+      "mainHindiChanged": true
+    },
+    {
+      "ref": "41:12",
+      "semanticReview": "The same Hindi उसने is the subject of both فقضاهن and وأوحى. Only the subject is shared; फिर and उन्हें remain exclusive to the first word. Complete the subject in the coordinated verb card.",
+      "forwardWords": [
+        1,
+        6
+      ],
+      "reverseTargets": [
+        {
+          "word": 1,
+          "anchor": "फिर उसने उन्हें",
+          "text": "उसने"
+        },
+        {
+          "word": 1,
+          "anchor": "फिर उसने उन्हें",
+          "text": "उन्हें"
+        },
+        {
+          "word": 1,
+          "anchor": "बना दिया",
+          "text": "बना दिया"
+        },
+        {
+          "word": 6,
+          "anchor": "दिया, और हर आसमान",
+          "text": "और"
+        },
+        {
+          "word": 6,
+          "anchor": "बताया",
+          "text": "बताया"
+        }
+      ],
+      "changedCardWords": [
+        6
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:15",
+      "semanticReview": "उन्होंने is shared by the two plural verbs فاستكبروا and وقالوا; तो belongs only to the first verb. Preserve the plural subject in the second coordinated verb card.",
+      "forwardWords": [
+        3,
+        8
+      ],
+      "reverseTargets": [
+        {
+          "word": 3,
+          "anchor": "तो उन्होंने ज़मीन",
+          "text": "उन्होंने"
+        },
+        {
+          "word": 3,
+          "anchor": "घमंड किया",
+          "text": "घमंड किया"
+        },
+        {
+          "word": 8,
+          "anchor": "और कहा",
+          "text": "और कहा"
+        }
+      ],
+      "changedCardWords": [
+        8
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:17",
+      "semanticReview": "Both كانوا and يكسبون contain the plural subject. The existing shared थे is retained; add only the missing shared वे. Replace the run-together card \"जो उसके कारण\" with a clear split expression. The existing base \"थे\" omits the plural subject present in كانوا.",
+      "forwardWords": [
+        12,
+        13,
+        14
+      ],
+      "reverseTargets": [
+        {
+          "word": 12,
+          "anchor": "जो वे कमाते",
+          "text": "जो"
+        },
+        {
+          "word": 12,
+          "anchor": "उसके कारण",
+          "text": "उसके कारण"
+        },
+        {
+          "word": 14,
+          "anchor": "जो वे कमाते",
+          "text": "वे"
+        },
+        {
+          "word": 14,
+          "anchor": "कमाते",
+          "text": "कमाते"
+        },
+        {
+          "word": 13,
+          "anchor": "कमाते थे",
+          "text": "थे"
+        }
+      ],
+      "changedCardWords": [
+        12,
+        13
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:20",
+      "semanticReview": "سمعهم, أبصارهم and جلودهم each contain the same possessive suffix. Hindi has one उनके for all three; share it, while कान stays exclusive to w7. The coordinated Arabic list has wa on both eyes and skins. Hindi expresses the list with one final और; share only the conjunction, preserving each noun separately. Both كانوا and يعملون encode the same plural subject. The existing shared रहे थे remains; share only वे as well. The current context card \"आँखें\" drops the possessive and conjunction contained in the Arabic word. The current base/context \"और खालें\" omits the possessive suffix. Make the card a readable split relative expression rather than the run-together \"उन कामों की जो\". Recover the plural subject omitted from the current base card.",
+      "forwardWords": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "reverseTargets": [
+        {
+          "word": 7,
+          "anchor": "तो उनके कान",
+          "text": "उनके"
+        },
+        {
+          "word": 7,
+          "anchor": "कान",
+          "text": "कान"
+        },
+        {
+          "word": 8,
+          "anchor": "आँखें",
+          "text": "आँखें"
+        },
+        {
+          "word": 9,
+          "anchor": "आँखें और खालें",
+          "text": "और"
+        },
+        {
+          "word": 9,
+          "anchor": "खालें",
+          "text": "खालें"
+        },
+        {
+          "word": 10,
+          "anchor": "उन कामों की",
+          "text": "उन कामों की"
+        },
+        {
+          "word": 10,
+          "anchor": "देंगी जो वे",
+          "text": "जो"
+        },
+        {
+          "word": 12,
+          "anchor": "जो वे करते",
+          "text": "वे"
+        },
+        {
+          "word": 12,
+          "anchor": "करते",
+          "text": "करते"
+        },
+        {
+          "word": 11,
+          "anchor": "रहे थे",
+          "text": "रहे थे"
+        }
+      ],
+      "changedCardWords": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:21",
+      "semanticReview": "The explicit هو in وهو is the subject of خلقكم. The same Hindi उसी ने supplies that subject for the finite third-person singular verb; पैदा किया and तुम्हें remain exclusive to w14. Keep the explicit subject complete in the card and document the shared Hindi ergative subject. Complete the verb participant structure without sharing its object or lexical action with the separate pronoun.",
+      "forwardWords": [
+        13,
+        14
+      ],
+      "reverseTargets": [
+        {
+          "word": 13,
+          "anchor": "उसी ने",
+          "text": "उसी ने"
+        },
+        {
+          "word": 14,
+          "anchor": "तुम्हें पैदा किया",
+          "text": "तुम्हें पैदा किया"
+        }
+      ],
+      "changedCardWords": [
+        13,
+        14
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:22",
+      "semanticReview": "كنتم and تستترون are both second-person plural. Share the overt Hindi तुम, without sharing छिपते or the negation. The past tense of the Hindi छिपते थे construction comes from كنتم together with تستترون. Share थे as in the other reviewed kana-plus-imperfect constructions; keep नहीं solely on मा.",
+      "forwardWords": [
+        2,
+        3
+      ],
+      "reverseTargets": [
+        {
+          "word": 2,
+          "anchor": "और तुम इस डर",
+          "text": "तुम"
+        },
+        {
+          "word": 2,
+          "anchor": "छिपते नहीं थे",
+          "text": "थे"
+        },
+        {
+          "word": 3,
+          "anchor": "छिपते",
+          "text": "छिपते"
+        },
+        {
+          "word": 1,
+          "anchor": "छिपते नहीं थे",
+          "text": "नहीं"
+        }
+      ],
+      "changedCardWords": [],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:25",
+      "semanticReview": "The explicit hum of إنهم and the plural subject in كانوا share the one Hindi वे. बेशक is only the emphatic particle, while थे stays on كانوا. The current base थे omits the plural subject.",
+      "forwardWords": [
+        23,
+        24
+      ],
+      "reverseTargets": [
+        {
+          "word": 23,
+          "anchor": "बेशक वे",
+          "text": "वे"
+        },
+        {
+          "word": 23,
+          "anchor": "बेशक वे",
+          "text": "बेशक"
+        },
+        {
+          "word": 24,
+          "anchor": "वाले थे",
+          "text": "थे"
+        }
+      ],
+      "changedCardWords": [
+        24
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:26",
+      "semanticReview": "The second-person plural suffix of لعلكم and the subject of تغلبون are both represented by one Hindi तुम. Share only that pronoun, never ताकि or जीत जाओ. Complete the standalone verb card and its shared addressee. Final independent cross-review shares only उन्होंने with the finite saying verb and completes its standalone meaning.",
+      "forwardWords": [
+        10,
+        11,
+        1,
+        2
+      ],
+      "reverseTargets": [
+        {
+          "word": 10,
+          "anchor": "ताकि तुम",
+          "text": "तुम"
+        },
+        {
+          "word": 10,
+          "anchor": "ताकि तुम",
+          "text": "ताकि"
+        },
+        {
+          "word": 11,
+          "anchor": "जीत जाओ",
+          "text": "जीत जाओ"
+        },
+        {
+          "word": 2,
+          "anchor": "उन्होंने कहा",
+          "text": "उन्होंने"
+        },
+        {
+          "word": 1,
+          "anchor": "उन्होंने कहा",
+          "text": "कहा"
+        }
+      ],
+      "changedCardWords": [
+        1,
+        11
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:27",
+      "semanticReview": "Both لنذيقن and لنجزينهم have a first-person plural subject. Hindi states हम once; share only that word between the two verbs. The plural subject of كانوا and يعملون is rendered once as वे; the shared tense already exists and is preserved. Complete all participants in the standalone verb card. Replace the unnatural card \"उन जो\" with a readable split label. Recover the plural subject omitted from the base card.",
+      "forwardWords": [
+        1,
+        6,
+        8,
+        9,
+        10
+      ],
+      "reverseTargets": [
+        {
+          "word": 1,
+          "anchor": "हम उन्हें ज़रूर",
+          "text": "हम"
+        },
+        {
+          "word": 1,
+          "anchor": "मज़ा चखाएँगे",
+          "text": "मज़ा चखाएँगे"
+        },
+        {
+          "word": 6,
+          "anchor": "और उन्हें",
+          "text": "और उन्हें"
+        },
+        {
+          "word": 6,
+          "anchor": "बदला ज़रूर देंगे",
+          "text": "बदला ज़रूर देंगे"
+        },
+        {
+          "word": 8,
+          "anchor": "उन सबसे",
+          "text": "उन"
+        },
+        {
+          "word": 8,
+          "anchor": "देंगे जो वे",
+          "text": "जो"
+        },
+        {
+          "word": 10,
+          "anchor": "जो वे करते",
+          "text": "वे"
+        },
+        {
+          "word": 10,
+          "anchor": "करते",
+          "text": "करते"
+        },
+        {
+          "word": 9,
+          "anchor": "रहे थे",
+          "text": "रहे थे"
+        }
+      ],
+      "changedCardWords": [
+        6,
+        8,
+        9
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:28",
+      "semanticReview": "Share the plural subject वे for كانوا and يجحدون, preserving the existing shared थे and the separate lexical action झुठलाते. The base card currently contains only the tense and omits the subject.",
+      "forwardWords": [
+        12,
+        14
+      ],
+      "reverseTargets": [
+        {
+          "word": 14,
+          "anchor": "को वे झुठलाते",
+          "text": "वे"
+        },
+        {
+          "word": 14,
+          "anchor": "झुठलाते",
+          "text": "झुठलाते"
+        },
+        {
+          "word": 12,
+          "anchor": "झुठलाते थे",
+          "text": "थे"
+        }
+      ],
+      "changedCardWords": [
+        12
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:30",
+      "semanticReview": "كنتم and توعدون both carry second-person plural reference. In the Hindi passive construction it appears as तुमसे; share that span, not वादा or किया जाता. The current card incorrectly reduces the complete word كنتم to only था. Use a complete and natural passive verb card that matches the reviewed participants.",
+      "forwardWords": [
+        18,
+        19
+      ],
+      "reverseTargets": [
+        {
+          "word": 19,
+          "anchor": "तुमसे",
+          "text": "तुमसे"
+        },
+        {
+          "word": 19,
+          "anchor": "वादा",
+          "text": "वादा"
+        },
+        {
+          "word": 19,
+          "anchor": "किया जाता",
+          "text": "किया जाता"
+        },
+        {
+          "word": 18,
+          "anchor": "जाता था",
+          "text": "था"
+        }
+      ],
+      "changedCardWords": [
+        18,
+        19
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:31",
+      "semanticReview": "The current standalone card \"और में भी\" collapses nonadjacent fragments.",
+      "forwardWords": [
+        6
+      ],
+      "reverseTargets": [
+        {
+          "word": 6,
+          "anchor": "हैं और आख़िरत",
+          "text": "और"
+        },
+        {
+          "word": 6,
+          "anchor": "आख़िरत में भी",
+          "text": "में भी"
+        }
+      ],
+      "changedCardWords": [
+        6
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:33",
+      "semanticReview": "Make the comparison/relative card readable without changing the main sentence.",
+      "forwardWords": [
+        4
+      ],
+      "reverseTargets": [
+        {
+          "word": 4,
+          "anchor": "उससे",
+          "text": "उससे"
+        },
+        {
+          "word": 4,
+          "anchor": "है जो अल्लाह",
+          "text": "जो"
+        }
+      ],
+      "changedCardWords": [
+        4
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:38",
+      "semanticReview": "The explicit hum in وهم and the plural subject of يسأمون share the same Hindi वे. Keep और and the lexical verb separate. The full verb card preserves the subject while leaving the negation with its own Arabic word. Final independent cross-review shares the earlier main-clause वे with the glorifying verb; the later वे stays with the separate tiring predicate.",
+      "forwardWords": [
+        10,
+        12,
+        3,
+        6
+      ],
+      "reverseTargets": [
+        {
+          "word": 10,
+          "anchor": "और वे ऊबते",
+          "text": "वे"
+        },
+        {
+          "word": 10,
+          "anchor": "और वे ऊबते",
+          "text": "और"
+        },
+        {
+          "word": 12,
+          "anchor": "ऊबते",
+          "text": "ऊबते"
+        },
+        {
+          "word": 11,
+          "anchor": "ऊबते नहीं",
+          "text": "नहीं"
+        },
+        {
+          "word": 3,
+          "anchor": "पास हैं, वे रात",
+          "text": "वे"
+        },
+        {
+          "word": 6,
+          "anchor": "पाकी बयान करते हैं",
+          "text": "पाकी बयान करते हैं"
+        }
+      ],
+      "changedCardWords": [
+        6,
+        12
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:39",
+      "semanticReview": "The pronoun in أنك is the addressee who sees in ترى. Share तुम only; कि and the seeing action remain distinct. One Hindi वह names the earth that both اهتزت and ربت describe; share only the subject, not the two distinct actions. Complete the coordinated verb card and keep its distinct lexical meaning. Root cross-review also shares only final है with the first finite predicate; its standalone word card now includes the subject and copula.",
+      "forwardWords": [
+        3,
+        4,
+        11,
+        12
+      ],
+      "reverseTargets": [
+        {
+          "word": 3,
+          "anchor": "कि तुम",
+          "text": "तुम"
+        },
+        {
+          "word": 3,
+          "anchor": "कि तुम",
+          "text": "कि"
+        },
+        {
+          "word": 4,
+          "anchor": "देखते हो",
+          "text": "देखते हो"
+        },
+        {
+          "word": 11,
+          "anchor": "तो वह हिल",
+          "text": "वह"
+        },
+        {
+          "word": 11,
+          "anchor": "हिल उठती",
+          "text": "हिल उठती"
+        },
+        {
+          "word": 12,
+          "anchor": "और फूलने लगती",
+          "text": "फूलने लगती"
+        },
+        {
+          "word": 12,
+          "anchor": "फूलने लगती है",
+          "text": "है"
+        }
+      ],
+      "changedCardWords": [
+        11,
+        12
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:40",
+      "semanticReview": "Replace the run-together card \"जो उसे\" with a readable split expression. Final independent cross-review shares only the first-clause वे with the finite concealment predicate; नहीं stays on ला.",
+      "forwardWords": [
+        24,
+        2,
+        7
+      ],
+      "reverseTargets": [
+        {
+          "word": 24,
+          "anchor": "बेशक वह जो तुम",
+          "text": "जो"
+        },
+        {
+          "word": 24,
+          "anchor": "हो, उसे देखता",
+          "text": "उसे"
+        },
+        {
+          "word": 2,
+          "anchor": "हैं, वे हमसे",
+          "text": "वे"
+        },
+        {
+          "word": 7,
+          "anchor": "छिपे",
+          "text": "छिपे"
+        },
+        {
+          "word": 7,
+          "anchor": "छिपे नहीं हैं।",
+          "text": "हैं"
+        }
+      ],
+      "changedCardWords": [
+        7,
+        24
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:41",
+      "semanticReview": "إن in وإنه and the emphatic ل in لكتاب are both expressed by the single Hindi बेशक. Only that span is shared; यह remains w7. The current base card drops the emphatic prefix.",
+      "forwardWords": [
+        7,
+        8
+      ],
+      "reverseTargets": [
+        {
+          "word": 7,
+          "anchor": "और बेशक यह",
+          "text": "बेशक"
+        },
+        {
+          "word": 7,
+          "anchor": "और बेशक यह",
+          "text": "यह"
+        },
+        {
+          "word": 8,
+          "anchor": "किताब है",
+          "text": "किताब है"
+        }
+      ],
+      "changedCardWords": [
+        8
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:43",
+      "semanticReview": "The emphatic lam of لذو and inna share the single Hindi बेशक; माफ़ी and देने वाला must stay separately selectable. Distinguish the word’s possessive base sense and emphatic prefix from its natural Hindi contextual phrasing. Give ذو a faithful standalone base meaning rather than treating देने as its literal lexical sense.",
+      "forwardWords": [
+        11,
+        13,
+        15
+      ],
+      "reverseTargets": [
+        {
+          "word": 11,
+          "anchor": "बेशक",
+          "text": "बेशक"
+        },
+        {
+          "word": 13,
+          "anchor": "माफ़ी देने वाला",
+          "text": "देने वाला"
+        },
+        {
+          "word": 15,
+          "anchor": "सज़ा देने वाला है",
+          "text": "देने वाला है"
+        }
+      ],
+      "changedCardWords": [
+        13,
+        15
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:44",
+      "semanticReview": "Clarify the separated relative card label.",
+      "forwardWords": [
+        13
+      ],
+      "reverseTargets": [
+        {
+          "word": 13,
+          "anchor": "यह उनके लिए सही",
+          "text": "उनके लिए"
+        },
+        {
+          "word": 13,
+          "anchor": "शिफ़ा है जो ईमान",
+          "text": "जो"
+        }
+      ],
+      "changedCardWords": [
+        13
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:45",
+      "semanticReview": "إن in وإنهم and the emphatic lam of لفي share one Hindi बेशक. The pronoun वे remains attached only to وإنهم. Recover the emphatic prefix in the standalone base while keeping the visible Hindi relation unchanged.",
+      "forwardWords": [
+        14,
+        15
+      ],
+      "reverseTargets": [
+        {
+          "word": 14,
+          "anchor": "बेशक वे",
+          "text": "बेशक"
+        },
+        {
+          "word": 14,
+          "anchor": "बेशक वे",
+          "text": "वे"
+        },
+        {
+          "word": 15,
+          "anchor": "में हैं",
+          "text": "में हैं"
+        }
+      ],
+      "changedCardWords": [
+        15
+      ],
+      "mainHindiChanged": false
+    },
+    {
+      "ref": "41:46",
+      "semanticReview": "The existing Hindi तो अपने ही लिए is an unfinished everyday sentence. The positive consequence for oneself is expressed clearly as उसका फ़ायदा उसी को है, a standard interpretation of فلنفسه. فعليها expresses the adverse consequence for the same self. उसका नुक़सान भी उसी को है keeps that meaning and makes the contrast with benefit easy to understand. Document the implied benefit while preserving the literal base meaning. Document the adverse consequence without confusing the feminine suffix with another person.",
+      "forwardWords": [
+        4,
+        7
+      ],
+      "reverseTargets": [
+        {
+          "word": 4,
+          "anchor": "तो उसका फ़ायदा उसी को है",
+          "text": "तो उसका फ़ायदा उसी को है"
+        },
+        {
+          "word": 7,
+          "anchor": "तो उसका नुक़सान भी उसी को है",
+          "text": "तो उसका नुक़सान भी उसी को है"
+        }
+      ],
+      "changedCardWords": [
+        4,
+        7
+      ],
+      "mainHindiChanged": true
+    }
+  ]
+}
