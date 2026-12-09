@@ -2821,6 +2821,291 @@ public class ReaderHitTest {
                 "को भी देखता है", "देखता", "है");
     }
 
+    @Test public void juzNineteenFreshRereadLiteralTargetsAtBothWidths() throws Exception {
+        verifyParaNineteenFreshArabicFixtures("native-literal-cases.json");
+    }
+
+    @Test public void juzNineteenFreshRereadReverseTargetsAtBothWidths() throws Exception {
+        assertEquals("All independently authored Para 19 reverse fixtures remain present", 121,
+                reviewedCases(PARA_19_FRESH_REREAD, "native-reverse-cases.json").length());
+        verifyReviewedReverseTargets(PARA_19_FRESH_REREAD, 19, 19, "native-reverse-cases.json");
+    }
+
+    @Test public void juzNineteenFreshRereadWordCardsAtBothWidths() throws Exception {
+        verifyParaNineteenFreshArabicFixtures("native-card-cases.json");
+    }
+
+    @Test public void juzNineteenFreshRereadFullParagraphsAtBothWidths() throws Exception {
+        JSONArray cases = reviewedCases(PARA_19_FRESH_REREAD, "native-text-cases.json");
+        assertEquals("Every independently reviewed complete-paragraph correction is retained", 14, cases.length());
+        Set<String> refs = new HashSet<>();
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        assertTrue(store.available());
+        Appearance theme = new Appearance();
+        theme.reducedEffects = true;
+        int checks = 0;
+        for (int width : new int[] {360, 510}) for (int i = 0; i < cases.length(); i++) {
+            JSONObject oracle = cases.getJSONObject(i);
+            String ref = oracle.getString("ref"), expected = oracle.getString("text");
+            assertFalse("The independent complete paragraph is nonempty", expected.isBlank());
+            if (width == 360) assertTrue("Each complete paragraph has one independent expectation", refs.add(ref));
+            String[] parts = ref.split(":");
+            int surah = Integer.parseInt(parts[0]), number = Integer.parseInt(parts[1]);
+            assertTrue("The complete paragraph belongs to Para 19", inTanzilJuzRange(19, 19, surah, number));
+            assertTrue("These fourteen reviewed paragraphs have no prefatory opening", number > 1);
+            Ayah ayah = ayah(surah, number);
+            List<ContentStore.Word> words = words(ayah);
+            List<ReadingAlignment.Clause> clauses = store.clauses(surah, number);
+            assertEquals("Stored Hindi retains every independently read word and punctuation mark in " + ref,
+                    expected, store.text(ayah.id));
+            QuranText arabic = reader(ayah, words, (word, owner) -> fail("Unexpected paragraph fallback"), width);
+            HindiSelectionProbe selection = new HindiSelectionProbe();
+            LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words, clauses, List.of(),
+                    theme, false, selection, details -> fail("Unexpected paragraph detail fallback"));
+            assertNotNull(linked);
+            TextView hindi = (TextView) privateField(linked, "translation");
+            assertEquals("Collapsed paragraph retains exact independently read Hindi in " + ref,
+                    expected, hindi.getText().toString());
+            checks++;
+            ContentStore.Word first = words.get(0), last = words.get(words.size() - 1);
+            assertNotSame("Complete paragraph checks both beginning and ending words", first, last);
+            for (ContentStore.Word word : List.of(first, last)) {
+                linked.clearSelection();
+                int callbacks = selection.totalCallbacks;
+                tapArabicNoteFixture(ayah, word, arabic);
+                assertEquals("Paragraph expansion follows a fresh Arabic gesture", callbacks + 1, selection.totalCallbacks);
+                assertSame("The exact tapped boundary word opens the paragraph", word, privateField(linked, "selectedWord"));
+                assertArabicUnderlinedWords(arabic, List.of(word));
+                assertEquals("Word details retain only the tapped paragraph boundary", List.of(word), linked.detailsSelection().words);
+                // Only the real clause separators change in expanded mode.
+                // Do not trim or normalize away quotation marks or punctuation.
+                assertEquals("Expanded clauses preserve the complete independent paragraph in " + ref,
+                        expected, hindi.getText().toString().replace("\n\n", " "));
+                checks++;
+            }
+            linked.clearSelection();
+            assertEquals("Clearing returns the identical complete paragraph in " + ref,
+                    expected, hindi.getText().toString());
+        }
+        assertEquals("Only the fourteen reviewed full paragraphs changed", Set.of(
+                "25:38", "25:45", "25:58", "25:63", "25:68", "25:69", "26:51", "26:97",
+                "26:101", "26:110", "26:215", "27:17", "27:19", "27:33"), refs);
+        assertEquals("Every complete paragraph runs at both widths and three reader states", 84, checks);
+        System.out.printf("Fresh Para 19 full paragraphs: %d independent cases, %d exact text checks at both widths and collapsed/expanded states%n",
+                cases.length(), checks);
+    }
+
+    private void verifyParaNineteenFreshArabicFixtures(String file) throws Exception {
+        // These expected strings and owners are authored during the independent
+        // Arabic/Hindi reading. Never obtain an oracle from the rendered links.
+        JSONArray cases = reviewedCases(PARA_19_FRESH_REREAD, file);
+        assertEquals("All independently authored Para 19 Arabic fixtures remain present",
+                file.equals("native-literal-cases.json") ? 110 : 114, cases.length());
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        assertTrue(store.available());
+        Appearance theme = new Appearance();
+        theme.reducedEffects = true;
+        int checks = 0;
+        for (int width : new int[] {360, 510}) for (int i = 0; i < cases.length(); i++) {
+            JSONObject oracle = cases.getJSONObject(i);
+            String[] ref = oracle.getString("ref").split(":");
+            int surah = Integer.parseInt(ref[0]), number = Integer.parseInt(ref[1]);
+            assertTrue("Fresh Arabic fixture belongs to Para 19", inTanzilJuzRange(19, 19, surah, number));
+            Ayah ayah = ayah(surah, number);
+            List<ContentStore.Word> words = words(ayah);
+            int position = oracle.getInt("word");
+            ContentStore.Word word = words.stream().filter(value -> value.id.contains(":W:")
+                    && value.position == position).findFirst().orElseThrow();
+            List<ReadingAlignment.Clause> clauses = store.clauses(surah, number);
+            List<ReadingAlignment.Clause> opening = number == 1 ? store.clauses(1, 1) : List.of();
+            QuranText arabic = reader(ayah, words, (value, owner) -> fail("Unexpected Para 19 fallback " + value.id), width);
+            HindiSelectionProbe selection = new HindiSelectionProbe();
+            LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words,
+                    clauses, opening, theme, false, selection,
+                    details -> fail("Unexpected Para 19 details fallback"));
+            assertNotNull(word.id, linked);
+            for (boolean expandedStart : new boolean[] {false, true}) {
+                linked.clearSelection();
+                if (expandedStart) {
+                    ContentStore.Word seed = words.get((words.indexOf(word) + 1) % words.size());
+                    assertNotSame("Independent Para 19 expanded start uses another word", word, seed);
+                    assertTrue("Independent Para 19 seed opens the reading clauses", linked.select(seed, true, false));
+                }
+                Layout layout = arabic.getLayout();
+                int from = start(ayah, word), line = layout.getLineForOffset(from);
+                RectF bounds = new RectF();
+                assertTrue(new RoundedTextHighlight(context).boundsForLine(layout, from,
+                        Math.min(end(ayah, word), layout.getLineVisibleEnd(line)), line, bounds));
+                int callbacks = selection.totalCallbacks;
+                assertTrue(word.id, tap(arabic, line, bounds.centerX()));
+                String label = word.id + " at " + width + " expandedStart=" + expandedStart;
+                assertEquals(label + " sends one fresh selection callback", callbacks + 1, selection.totalCallbacks);
+                assertSame(label + " selects the independently specified Arabic word", word, privateField(linked, "selectedWord"));
+                assertArabicUnderlinedWords(arabic, List.of(word));
+                assertEquals(label + " opens details for one word only", List.of(word), linked.detailsSelection().words);
+                if (oracle.has("pieces")) {
+                    String hindi = ((TextView) privateField(linked, "translation")).getText().toString();
+                    Set<Integer> expected = new HashSet<>();
+                    JSONArray pieces = oracle.getJSONArray("pieces");
+                    assertTrue("Complete independent Hindi selection is nonempty", pieces.length() > 0);
+                    for (int p = 0; p < pieces.length(); p++) {
+                        JSONObject piece = pieces.getJSONObject(p);
+                        String anchor = piece.getString("anchor"), fragment = piece.getString("text");
+                        int within = anchor.indexOf(fragment);
+                        assertFalse("Independent Hindi fragment is nonempty", fragment.isBlank());
+                        assertTrue("Independent Hindi fragment belongs to its anchor", within >= 0);
+                        assertEquals("Independent Hindi fragment occurs once in its anchor", -1,
+                                anchor.indexOf(fragment, within + 1));
+                        Matcher match = Pattern.compile(readerLiteral(anchor.substring(0, within))
+                                + "(" + readerLiteral(fragment) + ")"
+                                + readerLiteral(anchor.substring(within + fragment.length()))).matcher(hindi);
+                        assertTrue(label + " contains independent anchor " + anchor, match.find());
+                        addMeaningCharacters(expected, hindi, match.start(1), match.end(1));
+                        assertFalse(label + " has an unambiguous independent anchor " + anchor, match.find());
+                    }
+                    assertEquals(label + " selects all and only independently read Hindi characters; actual="
+                            + selectedHindi(linked), expected, selectedHindiCharacters(linked));
+                } else {
+                    ReadingAlignment.Clause clause = expectedClause(clauses, position);
+                    ReadingAlignment.Link link = clause.links.stream().filter(value -> value.firstWord == position
+                            && value.lastWord == position).findFirst().orElseThrow();
+                    ReadingAlignment.WordMeaning member = clause.wordMeanings.get(position);
+                    String actualBase = member == null ? link.baseMeaning : member.baseMeaning;
+                    String actualContext = member == null ? link.gloss : member.contextMeaning;
+                    String expectedBase = oracle.getString("base"), expectedContext = oracle.getString("context");
+                    String expectedNote = oracle.getString("noteContains");
+                    assertFalse("Independent base meaning is nonempty", expectedBase.isBlank());
+                    assertFalse("Independent context meaning is nonempty", expectedContext.isBlank());
+                    assertFalse("Independent note reason is nonempty", expectedNote.isBlank());
+                    assertEquals(label + " exact independent base meaning", expectedBase, actualBase);
+                    assertEquals(label + " exact independent context meaning", expectedContext, actualContext);
+                    TextView gloss = (TextView) privateField(linked, "gloss");
+                    assertTrue(label + " displays the exact context", gloss.getText().toString().endsWith("  ·  " + expectedContext));
+                    TextView note = (TextView) privateField(linked, "note");
+                    assertEquals(label + " displays the teaching note", TextView.VISIBLE, note.getVisibility());
+                    assertTrue(label + " explains the independently read reason; actual=" + note.getText(),
+                            note.getText().toString().contains(expectedNote));
+                    JSONArray moreNotes = oracle.optJSONArray("noteContainsAll");
+                    if (moreNotes != null) for (int n = 0; n < moreNotes.length(); n++) {
+                        String excerpt = moreNotes.getString(n);
+                        assertFalse("Each additional independent note expectation is nonempty", excerpt.isBlank());
+                        assertTrue(label + " retains every additional note assertion: " + excerpt,
+                                note.getText().toString().contains(excerpt));
+                    }
+                    if (oracle.has("clauseNoteContains")) {
+                        String excerpt = oracle.getString("clauseNoteContains");
+                        assertFalse("The independently read clause explanation is nonempty", excerpt.isBlank());
+                        assertTrue(label + " retains the exact reviewed clause explanation", clause.note.contains(excerpt));
+                        assertTrue(label + " visibly displays the reviewed clause explanation; actual=" + note.getText(),
+                                note.getText().toString().contains(excerpt));
+                    }
+                    if (!expectedBase.equals(expectedContext)) assertTrue(label + " displays the distinct base meaning",
+                            note.getText().toString().lines().anyMatch(value -> value.equals("आम अर्थ: " + expectedBase)));
+                }
+                checks++;
+            }
+            linked.clearSelection();
+        }
+        assertEquals("Every independent Arabic case runs at both widths and both selection states",
+                cases.length() * 4, checks);
+        System.out.printf("Fresh Para 19 %s: %d independent cases, %d exact Arabic checks at both widths and layouts%n",
+                file, cases.length(), checks);
+    }
+
+    @Test public void juzNineteenFreshRereadSuppliedVerbsNeverSelectNeighbors() throws Exception {
+        JSONArray cases = reviewedCases(PARA_19_FRESH_REREAD, "native-neutral-cases.json");
+        assertEquals("Exactly three independently reviewed supplied remembering verbs", 3, cases.length());
+        Set<String> reviewedRefs = new HashSet<>();
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        assertTrue(store.available());
+        int checks = 0;
+        for (int width : new int[] {360, 510}) for (int i = 0; i < cases.length(); i++) {
+            JSONObject oracle = cases.getJSONObject(i);
+            String[] ref = oracle.getString("ref").split(":");
+            int surah = Integer.parseInt(ref[0]), number = Integer.parseInt(ref[1]);
+            if (width == 360) assertTrue("Every reviewed neutral reference occurs once", reviewedRefs.add(oracle.getString("ref")));
+            assertTrue("Exact supplied verb belongs to Para 19", inTanzilJuzRange(19, 19, surah, number));
+            Ayah ayah = ayah(surah, number);
+            List<ContentStore.Word> words = words(ayah);
+            List<ReadingAlignment.Clause> clauses = store.clauses(surah, number);
+            int exact = 0;
+            for (ReadingAlignment.Clause clause : clauses) for (ReadingAlignment.Segment segment : clause.hindi) {
+                if (!segment.text.strip().equals(oracle.getString("sourceFragment"))) continue;
+                assertNull("Supplied verb has no invented local owner", segment.link);
+                assertTrue("Supplied verb has no invented shared owner", segment.owners.isEmpty());
+                assertNull("Supplied verb has no invented earlier-ayah source", segment.continuedFrom);
+                assertTrue("Only the exact reviewed Para 19 fragment is neutral", isReviewedParaNineteenImpliedVerb(words, clause, segment));
+                assertEquals("Supplied-verb clause begins at the reviewed Arabic word", oracle.getInt("startWord"),
+                        clause.links.get(0).firstWord);
+                assertEquals("Supplied-verb clause ends at the reviewed Arabic word", oracle.getInt("endWord"),
+                        clause.links.get(clause.links.size() - 1).lastWord);
+                assertTrue("Sentence note explains the understood verb", clause.note.contains(oracle.getString("noteContains")));
+                exact++;
+            }
+            assertEquals("One exact independently specified neutral fragment", 1, exact);
+            QuranText arabic = reader(ayah, words, (word, owner) -> fail("Unexpected neutral Para 19 fallback"), width);
+            HindiSelectionProbe selection = new HindiSelectionProbe();
+            LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words, clauses, List.of(),
+                    new Appearance(), false, selection, details -> fail("A supplied verb cannot open details"));
+            assertNotNull(linked);
+            linked.setContinuationListener(target -> fail("A supplied verb cannot navigate to a different ayah"));
+            TextView hindi = (TextView) privateField(linked, "translation");
+            JSONArray seeds = oracle.getJSONArray("seedWords");
+            assertEquals("Two independently specified neighbors exercise neutral gestures", 2, seeds.length());
+            for (int state = 0; state < 5; state++) for (boolean hold : new boolean[] {false, true}) {
+                Matcher tokens = Pattern.compile("[\\p{L}\\p{M}\\p{N}]+").matcher(oracle.getString("text"));
+                while (tokens.find()) {
+                    linked.clearSelection();
+                    boolean pinned = state > 2;
+                    if (state != 0) {
+                        int seedPosition = seeds.getInt((state - 1) % 2);
+                        ContentStore.Word seed = words.stream().filter(word -> word.position == seedPosition
+                                && word.id.contains(":W:")).findFirst().orElseThrow();
+                        assertTrue(linked.select(seed, true, pinned));
+                        TextView note = (TextView) privateField(linked, "note");
+                        assertEquals("The actual selected neighbor exposes the clause explanation", TextView.VISIBLE, note.getVisibility());
+                        assertTrue("The displayed clause note explains why the remembering verb is neutral",
+                                note.getText().toString().contains(oracle.getString("noteContains")));
+                    }
+                    // Selection opens the production clauses; clearing closes
+                    // them. Verify both real layouts rather than force an
+                    // expanded-but-unselected state the reader cannot show.
+                    String expectedLayout = String.join(state == 0 ? " " : "\n\n", clauses.stream()
+                            .map(clause -> String.join("", clause.hindi.stream().map(segment -> segment.text).toList()))
+                            .toList());
+                    assertEquals("Neutral gesture starts in the actual "
+                            + (state == 0 ? "collapsed" : "expanded") + " reader layout",
+                            expectedLayout, hindi.getText().toString());
+                    Object previousWord = privateField(linked, "selectedWord");
+                    Set<Integer> previousHindi = selectedHindiCharacters(linked);
+                    Object previousStart = privateField(arabic, "linkedStart"), previousEnd = privateField(arabic, "linkedEnd");
+                    int callbacks = selection.totalCallbacks;
+                    touchHindiFragment(hindi, oracle.getString("anchor"), tokens.group(), hold, width);
+                    String label = oracle.getString("ref") + " supplied " + tokens.group()
+                            + " at " + width + " state=" + state + " hold=" + hold;
+                    assertEquals(label + " sends no callback", callbacks, selection.totalCallbacks);
+                    assertSame(label + " keeps the previous Arabic word", previousWord, privateField(linked, "selectedWord"));
+                    assertEquals(label + " keeps the previous Hindi highlight", previousHindi, selectedHindiCharacters(linked));
+                    assertEquals(label + " keeps the Arabic underline start", previousStart, privateField(arabic, "linkedStart"));
+                    assertEquals(label + " keeps the Arabic underline end", previousEnd, privateField(arabic, "linkedEnd"));
+                    assertEquals(label + " keeps pin state", pinned, privateField(linked, "pinned"));
+                    assertEquals(label + " keeps its collapsed or expanded clause layout",
+                            expectedLayout, hindi.getText().toString());
+                    checks++;
+                }
+            }
+            linked.clearSelection();
+        }
+        assertEquals("Only the three exact Para 19 reminder clauses are exempt",
+                Set.of("26:10", "27:7", "27:54"), reviewedRefs);
+        assertEquals("Six supplied lexical runs, two widths, five states, and tap/hold", 120, checks);
+        System.out.printf("Fresh Para 19 supplied verbs: %d exact fragments, %d no-op checks at both widths, clear/selected/pinned states%n",
+                cases.length(), checks);
+    }
+
     @Test public void productionTapsForEveryJuzTwentyWord() throws Exception {
         verifyTanzilJuz(20, 171, 2554, 8);
         verifyNeutralHindiTouches(new int[][] {{29, 36, 36}, {29, 38, 39}}, "Para 20");
@@ -3125,7 +3410,7 @@ public class ReaderHitTest {
         // These literal expectations are authored by the Arabic/Hindi reviewer, never
         // exported from the link arrays whose correctness this test must establish.
         Path casesPath = REPO.resolve("docs/easy-hindi-reviews/juz-17-20-literal-cases.json");
-        JSONArray cases = reviewedParaTwentyHistoricalCases(casesPath);
+        JSONArray cases = reviewedParaNineteenHistoricalCases(casesPath);
         assertTrue("Independent para 17–20 examples are present", cases.length() > 0);
         Context context = contextWithAssets();
         EasyHindiStore store = new EasyHindiStore(context);
@@ -3157,7 +3442,8 @@ public class ReaderHitTest {
                 QuranText arabic = reader(ayah, words, (w, owner) -> fail("Unexpected fallback " + w.id), width);
                 HindiSelectionProbe hindiSelection = new HindiSelectionProbe();
                 LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words, clauses,
-                        number == 1 && (surah == 28 || surah == 29) ? store.clauses(1, 1) : List.of(),
+                        number == 1 && (surah == 26 || surah == 27 || surah == 28 || surah == 29)
+                                ? store.clauses(1, 1) : List.of(),
                         theme, false, hindiSelection,
                         w -> fail("Unexpected details " + w.words.get(0).id));
                 assertNotNull(word.id, linked);
@@ -3238,6 +3524,8 @@ public class ReaderHitTest {
                 || expectedSurah >= 30 && expectedSurah <= 32
                 || expectedSurah == 33 && expectedAyah <= 30;
         boolean paraTwentyNine = expectedSurah >= 67 && expectedSurah <= 77;
+        boolean paraNineteen = expectedSurah == 25 && expectedAyah >= 21 || expectedSurah == 26
+                || expectedSurah == 27 && expectedAyah <= 55;
         boolean paraTwenty = expectedSurah == 27 && expectedAyah >= 56 || expectedSurah == 28
                 || expectedSurah == 29 && expectedAyah <= 45;
         List<ContentStore.Word> expectedArabic = List.of(expected);
@@ -3271,9 +3559,9 @@ public class ReaderHitTest {
         while (tokens.find()) {
             linked.clearSelection();
             if (expanded) {
-                ContentStore.Word seed = (paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1
+                ContentStore.Word seed = (paraNineteen || paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1
                         ? words.get((words.indexOf(expected) + 1) % words.size()) : expected;
-                if ((paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1) {
+                if ((paraNineteen || paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1) {
                     assertNotSame("Reviewed independent reverse starts on a different word", expected, seed);
                 }
                 assertTrue("Open the reading clauses for " + expected.id + " from seed " + seed.id,
@@ -3330,8 +3618,9 @@ public class ReaderHitTest {
         TextView view = (TextView) privateField(linked, "translation");
         int offset = 0, count = 0;
         String firstWordId = words.get(0).id;
-        if (firstWordId.equals("Q:28:1:B:1") || firstWordId.equals("Q:29:1:B:1")) {
-            // These two inherited fixtures now include their real opening so
+        if (firstWordId.equals("Q:26:1:B:1") || firstWordId.equals("Q:27:1:B:1")
+                || firstWordId.equals("Q:28:1:B:1") || firstWordId.equals("Q:29:1:B:1")) {
+            // These four inherited fixtures now include their real opening so
             // even the sole body word has a distinct selectable Arabic seed.
             // The opening/body separator is two newlines in both reader layouts.
             String openingPrefix = "अल्लाह के नाम से, जो बहुत मेहरबान, बेहद रहम करने वाला है।\n\n";
@@ -3783,7 +4072,9 @@ public class ReaderHitTest {
         boolean paraTwentyNine = verseSurah >= 67 && verseSurah <= 77;
         boolean paraTwenty = verseSurah == 27 && verseNumber >= 56 || verseSurah == 28
                 || verseSurah == 29 && verseNumber <= 45;
-        boolean completeFreshGestures = paraTwenty || paraTwentyOne || paraTwentyThree || paraTwentyFour || paraTwentySix || paraTwentySeven || paraTwentyEight || paraTwentyNine;
+        boolean paraNineteen = verseSurah == 25 && verseNumber >= 21 || verseSurah == 26
+                || verseSurah == 27 && verseNumber <= 55;
+        boolean completeFreshGestures = paraNineteen || paraTwenty || paraTwentyOne || paraTwentyThree || paraTwentyFour || paraTwentySix || paraTwentySeven || paraTwentyEight || paraTwentyNine;
         for (int index = 0; index < clauses.size(); index++) {
             boolean afterOpening = !opening.isEmpty() && index == opening.size();
             if (index > 0) offset += expanded || afterOpening ? 2 : 1;
@@ -3796,6 +4087,7 @@ public class ReaderHitTest {
                         assertTrue("Unreviewed unlinked Hindi text: " + segment.text,
                                 !hindiWord.matcher(segment.text).find()
                                 || isReviewedParaTwelveImpliedVerb(words, clauses.get(index), segment)
+                                || isReviewedParaNineteenImpliedVerb(words, clauses.get(index), segment)
                                 || isReviewedParaTwentyImpliedVerb(words, clauses.get(index), segment)
                                 || isReviewedParaTwentyOneImpliedText(words, clauses.get(index), segment)
                                 || isReviewedParaTwentyTwoImpliedText(words, clauses.get(index), segment)
@@ -3911,6 +4203,23 @@ public class ReaderHitTest {
                 && (segment.text.strip().equals("हमने") || segment.text.strip().equals("भेजा।"))
                 && clause.note.contains("हमने") && clause.note.contains("भेजा")
                 && clause.note.contains("अलग") && clause.note.contains("अरबी शब्द");
+    }
+
+    private static boolean isReviewedParaNineteenImpliedVerb(List<ContentStore.Word> words,
+            ReadingAlignment.Clause clause, ReadingAlignment.Segment segment) {
+        // Only these three explicitly reviewed remembering directives supply
+        // an absent Arabic verb. Their actual Arabic time/name fragments keep
+        // exact local owners, and dedicated tests require visible explanations
+        // and no-op taps/holds from clear, selected and pinned reader states.
+        if (segment.link != null || !segment.owners.isEmpty() || segment.continuedFrom != null) return false;
+        int first = clause.links.get(0).firstWord, last = clause.links.get(clause.links.size() - 1).lastWord;
+        boolean exact = switch (words.get(0).id) {
+            case "Q:26:10:W:1" -> first == 1 && last == 8 && segment.text.equals("याद करो ");
+            case "Q:27:7:W:1" -> first == 1 && last == 7 && segment.text.equals("याद करो ");
+            case "Q:27:54:W:1" -> first == 1 && last == 8 && segment.text.equals("याद करो, ");
+            default -> false;
+        };
+        return exact && clause.note.contains("याद करो") && clause.note.contains("अलग अरबी शब्द");
     }
 
     private static boolean isReviewedParaTwentyImpliedVerb(List<ContentStore.Word> words,
@@ -5623,6 +5932,7 @@ public class ReaderHitTest {
                         // fixture, never from span ownership or an Arabic-forward selection.
                         checks += verifyExplicitReverseTouches(linked, words, oracle,
                                 width, expanded, hold, selection, firstJuz == 18 && lastJuz == 18
+                                        || firstJuz == 19 && lastJuz == 19
                                         || firstJuz == 20 && lastJuz == 20
                                         || firstJuz == 21 && lastJuz == 21
                                         || firstJuz == 22 && lastJuz == 22
@@ -5733,12 +6043,74 @@ public class ReaderHitTest {
                 o(35, 21, 2, p("छाँव")), o(36, 15, 11, p("कुछ"))));
     }
 
+    private static final String PARA_19_FRESH_REREAD = "juz-19-fresh-reread-2026-12-09";
     private static final String PARA_20_FRESH_REREAD = "juz-20-fresh-reread-2026-12-09";
     private static final String PARA_27_SECOND_REVIEW = "juz-27-second-review-2026-12-08";
     private static final String PARA_27_FRESH_REREAD = "juz-27-fresh-reread-2026-12-09";
     private static final String PARA_25_FRESH_REREAD = "juz-25-fresh-reread-2026-12-09";
     private static final String PARA_24_FRESH_REREAD = "juz-24-fresh-reread-2026-12-09";
     private static final String PARA_22_FRESH_REREAD = "juz-22-fresh-reread-2026-12-09";
+
+    private static JSONArray reviewedParaNineteenHistoricalCases(Path casesPath) throws Exception {
+        // Compose the exact Para 19 successors after the existing Para 20
+        // overlay. Neither review rewrites or removes any historical fixture.
+        JSONArray rows = reviewedParaTwentyHistoricalCases(casesPath);
+        JSONObject overlay = new JSONObject(Files.readString(REPO.resolve(
+                "docs/easy-hindi-reviews/" + PARA_19_FRESH_REREAD + "/native-fixture-transitions.json")));
+        assertEquals("Para 19 successors follow the existing Para 20 overlay",
+                PARA_20_FRESH_REREAD + "/native-fixture-transitions.json", overlay.getString("appliesAfter"));
+        assertEquals("Only the immutable Para 17–20 historical fixture can be overlaid",
+                REPO.resolve(overlay.getString("path")), casesPath);
+        String digest = java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
+                .digest(Files.readAllBytes(casesPath)));
+        assertEquals("Para 19 retains the exact inherited fixture bytes", overlay.getString("sourceSha256"), digest);
+        assertEquals("All 1,527 inherited cases remain active", 1527, overlay.getInt("caseCount"));
+        assertEquals("No historical case was removed by the earlier overlay", overlay.getInt("caseCount"), rows.length());
+        JSONArray transitions = overlay.getJSONArray("transitions");
+        Set<Integer> replaced = new HashSet<>();
+        for (int i = 0; i < transitions.length(); i++) {
+            JSONObject change = transitions.getJSONObject(i);
+            int index = change.getInt("index");
+            assertTrue("Each Para 19 inherited assertion changes at most once", replaced.add(index));
+            JSONObject before = change.getJSONObject("before"), after = change.getJSONObject("after");
+            assertTrue("Historical assertion exactly matches its reviewed predecessor at " + index,
+                    sameReviewedJson(before, rows.getJSONObject(index)));
+            assertEquals("Para 19 successor preserves its ayah identity", before.getString("ref"), after.getString("ref"));
+            assertEquals("Para 19 successor preserves its Arabic word identity", before.getInt("word"), after.getInt("word"));
+            String[] ref = before.getString("ref").split(":");
+            assertTrue("Only Para 19 assertions change in this overlay",
+                    inTanzilJuzRange(19, 19, Integer.parseInt(ref[0]), Integer.parseInt(ref[1])));
+            Set<String> beforeKeys = new HashSet<>(), afterKeys = new HashSet<>();
+            before.keys().forEachRemaining(beforeKeys::add);
+            after.keys().forEachRemaining(afterKeys::add);
+            assertEquals("Para 19 retains every inherited assertion type", beforeKeys, afterKeys);
+            if (before.has("noteContains")) assertTrue("Para 19 retains or strengthens every inherited note assertion",
+                    after.getJSONArray("noteContains").length() >= before.getJSONArray("noteContains").length());
+            if (before.has("reverse")) {
+                boolean splitReviewedVerb = index == 597;
+                if (splitReviewedVerb) {
+                    assertEquals("Only the exact reviewed discontinuous verb splits its reverse fixture", "25:45", before.getString("ref"));
+                    assertEquals("Both separated Hindi words still select the same Arabic verb", 2, before.getInt("word"));
+                    JSONArray reverse = after.getJSONArray("reverse");
+                    for (int r = 0; r < 2; r++) {
+                        JSONObject target = reverse.getJSONObject(r);
+                        assertEquals("The exact new Hindi order anchors both retained lexical checks", "ग़ौर नहीं किया कि", target.getString("anchor"));
+                        assertEquals("The intervening negation is excluded from both verb checks", r == 0 ? "ग़ौर" : "किया", target.getString("text"));
+                        assertEquals("Both retained reverse checks select the original verb", 2, target.getInt("word"));
+                    }
+                }
+                assertEquals("Para 19 retains every inherited reverse assertion; only index597 splits two old lexical checks",
+                        before.getJSONArray("reverse").length() + (splitReviewedVerb ? 1 : 0),
+                        after.getJSONArray("reverse").length());
+            }
+            assertFalse("Every Para 19 successor has an independently read semantic reason", change.getString("reason").isBlank());
+            rows.put(index, after);
+        }
+        assertEquals("All inherited cases survive the composed overlays", overlay.getInt("caseCount"), rows.length());
+        assertEquals("The independent inline-oracle review required no selection replacement", 0,
+                overlay.getJSONArray("inlineTransitions").length());
+        return rows;
+    }
 
     private static JSONArray reviewedParaTwentyHistoricalCases(Path casesPath) throws Exception {
         // Keep all inherited fixture bytes and all cases. The fresh word review
@@ -7048,6 +7420,11 @@ public class ReaderHitTest {
         // and have separate tap/hold checks; these are all local Hindi targets.
         if (eighteenthJuzOnly) assertEquals("5,455 local body targets and three openings in the eighteenth juz",
                 5491, hindiTouches);
+        // Final Para 19 reconciliation: 5,656 local body lexical targets plus
+        // two twelve-target openings. Eight continued lexical targets and the
+        // six supplied remembering words retain separate exact gesture tests.
+        if (nineteenthJuzOnly) assertEquals("5,656 local body targets and two openings in Para 19",
+                5680, hindiTouches);
         // Fresh Para 20 recount: 1,011 + 2,968 + 1,374 local body runs,
         // plus two twelve-run Bismillah openings. The 21 supplied runs have
         // separate exact neutral tap/hold checks and no invented owner.
@@ -7089,8 +7466,9 @@ public class ReaderHitTest {
         System.out.printf("Native Android reader at %d px checked %,d ayahs, %,d exact Arabic body touch targets, %,d opening touch targets, %,d Hindi touch targets, and %d group member meanings%n",
                 width, ayahCount, bodyCount, openingCount, hindiTouches, localGroupNotes);
         if (exhaustiveHindi || secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly) System.out.printf("All %,d Hindi targets also passed expanded-clause taps at %d px%n", hindiTouches, width);
-        if (nineteenthJuzOnly || twentySecondJuzOnly || twentySeventhJuzOnly || twentyNinthJuzOnly || thirtiethJuzOnly) System.out.printf("All eligible Arabic targets also passed taps from a different selected word at %d px; one-word ayahs use a clear start only%n", width);
-        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly || twentiethJuzOnly || twentyFirstJuzOnly || twentyFourthJuzOnly || twentyEighthJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (twentySecondJuzOnly || twentySeventhJuzOnly || twentyNinthJuzOnly || thirtiethJuzOnly) System.out.printf("All eligible Arabic targets also passed taps from a different selected word at %d px; one-word ayahs use a clear start only%n", width);
+        if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly || nineteenthJuzOnly || twentiethJuzOnly || twentyFirstJuzOnly || twentyFourthJuzOnly || twentyEighthJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
+        if (nineteenthJuzOnly) System.out.printf("All %,d Para 19 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px; three supplied remembering verbs and five continued fragments have separate exact gesture checks%n", hindiTouches, width);
         if (twentyFirstJuzOnly) System.out.printf("All %,d Para 21 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px%n", hindiTouches, width);
         if (twentyThirdJuzOnly) System.out.printf("All %,d Para 23 Arabic targets also passed taps from a different selected word, and all %,d Hindi targets passed fresh taps and long presses in collapsed and expanded layouts at %d px%n", bodyCount + openingCount, hindiTouches, width);
         if (twentyFourthJuzOnly) System.out.printf("All %,d Para 24 Hindi targets also passed fresh long presses in collapsed and expanded layouts at %d px%n", hindiTouches, width);

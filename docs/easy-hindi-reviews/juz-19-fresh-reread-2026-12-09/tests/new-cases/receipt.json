@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "scope": "new-cases",
+  "executionLabel": "para23-integration-new-cases",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "layouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "testHeap": "1536m",
+  "mavenHeap": "384m",
+  "forkCount": 1,
+  "reuseForks": false,
+  "automaticRetries": 0,
+  "expectedMethods": [
+    "juzNineteenFreshRereadLiteralTargetsAtBothWidths",
+    "juzNineteenFreshRereadReverseTargetsAtBothWidths",
+    "juzNineteenFreshRereadWordCardsAtBothWidths",
+    "juzNineteenFreshRereadFullParagraphsAtBothWidths",
+    "juzNineteenFreshRereadSuppliedVerbsNeverSelectNeighbors"
+  ],
+  "startedUtc": "2026-12-09T06:10:34.591467+00:00",
+  "gitHead": "f48fc872dad237fb735efae388c2404390996411",
+  "command": [
+    "/workspace/scratch/a57fd7731823/para19-tools/apache-maven-3.9.9/bin/mvn",
+    "-B",
+    "--no-transfer-progress",
+    "-s",
+    "/workspace/scratch/a57fd7731823/para19-native/local-settings.xml",
+    "-f",
+    "/workspace/scratch/a57fd7731823/para19-native/pom.xml",
+    "-Daaris.repo=/workspace/scratch/a57fd7731823/quran-app-advance",
+    "-Drobolectric.offline=true",
+    "-Drobolectric.dependency.dir=/workspace/scratch/a57fd7731823/para19-native/sdk",
+    "-DargLine=-Xmx1536m",
+    "-DforkCount=1",
+    "-DreuseForks=false",
+    "-Dsurefire.rerunFailingTestsCount=0",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-Dtest=ReaderHitTest#juzNineteenFreshRereadLiteralTargetsAtBothWidths+juzNineteenFreshRereadReverseTargetsAtBothWidths+juzNineteenFreshRereadWordCardsAtBothWidths+juzNineteenFreshRereadFullParagraphsAtBothWidths+juzNineteenFreshRereadSuppliedVerbsNeverSelectNeighbors",
+    "test"
+  ],
+  "status": "passed",
+  "mavenExit": 0,
+  "finishedUtc": "2026-12-09T06:11:16.528349+00:00",
+  "wallSeconds": 41.934,
+  "methods": [
+    {
+      "name": "juzNineteenFreshRereadReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 22.884
+    },
+    {
+      "name": "juzNineteenFreshRereadFullParagraphsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.655
+    },
+    {
+      "name": "juzNineteenFreshRereadLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 3.051
+    },
+    {
+      "name": "juzNineteenFreshRereadSuppliedVerbsNeverSelectNeighbors",
+      "outcome": "passed",
+      "seconds": 0.637
+    },
+    {
+      "name": "juzNineteenFreshRereadWordCardsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 2.554
+    }
+  ],
+  "exactMethodCoverage": true,
+  "inputsUnchanged": true,
+  "rawSurefireSha256": "c721f68848d7fe622a2a5f36c63a6b1626a695bc439bf389961d0733f2022444",
+  "logSha256": "2aebe41d2dcc4ab94686c0aad0abd1eb8fadfc0bc187bd20fa8f0672bb961049",
+  "counts": {
+    "tests": 5,
+    "passed": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "publishedSurefireSha256": "19567ff1f844e50d9cdb09e6bad14246afb217803c2ffbf8e3ef880e15674f87",
+  "xmlPublication": "Removed only system properties; all testcase outcomes, counts, timing and captured output retained. Raw XML remains in original local execution evidence and is authenticated by rawSurefireSha256."
+}

@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "reviewer": "Para19 Shuara-second independent integration reviewer",
+  "reviewScope": "Code, exact input retention and CI routing after incoming Para23 publication; not a new translation reading or completed final CI run",
+  "acceptedMainCommit": "384725bbde52980b8785809624c01bf1b8d84fba",
+  "acceptedMainTree": "31228efd5c06c08610c2ba0f6885bf13d9b3f000",
+  "priorPara19Head": "8991035799515d3b45140cf1a32d3430120270cd",
+  "edition": "1.3.80",
+  "integrationControlNormalizedSha256": "88ebdfc8421669f342a116bbf324174cbfd8ece6a5e8a71a5c3056c82faed51d",
+  "normalizedHashExplanation": "Only INTEGRATION_INPUTS_SHA256 is normalized to zeros so root can seal the reviewed code without changing this independent code fingerprint.",
+  "reviewedInputSha256": {
+    "docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/test_integration.py": "9db5007f453957a6f702547748c69a44d22cb937238b2a0ec02525097220324a",
+    ".github/workflows/verify-offline-content.yml": "d8908a3babe69af9496c2a8ade8a3f82737cb5491beffe056d21cb1c9bfca816",
+    "tools/build_easy_hindi.py": "3f7a96fd0c2faa22a5c2769266cd784772262ae0c606b1f7edc87236986df002",
+    "tools/test_easy_hindi_validation.py": "e9508e1812daf067359ed708ee45dd3dc26cb6ae6343efb894aba9c3232ee48c",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "6e3554f486a8e0721f29ad05fa32ffdca1c9dc34b726c70d3a946d733ba1bfe4",
+    "data/easy-hindi/manifest.json": "431b343de33397da085bf3a486a9d9fea6eafa89eb566c5e1316d036510b8402",
+    "app/src/main/assets/easy-hindi/manifest.json": "431b343de33397da085bf3a486a9d9fea6eafa89eb566c5e1316d036510b8402",
+    "app/src/main/assets/easy-hindi/025.json": "a9ee661fea2326024efd329627d5b8695fec843da9e4434d50603b6adc39a2d5",
+    "app/src/main/assets/easy-hindi/026.json": "c31a7b6f6427385fd2a79a7daef8915860791874baf5e4f8f1792fecd2534ab3",
+    "app/src/main/assets/easy-hindi/027.json": "c2f9a371df0cfe471b8b553159b7423337442ae3da2516a8f86eb871a64532cf",
+    "data/easy-hindi/025.json": "1261a28c54a58c70fc3d27ecd66b52c41aee78daadd4ad94aa4ab7e360180572",
+    "data/easy-hindi/026.json": "38d5d7de547fee3a6f4be9804f75cb7c75944a36d8e0a3f72c1ba21cb438eec6",
+    "data/easy-hindi/027.json": "b02a42b30f4d3061e2283bb71a286ade3eb8578ffcacae2c58ba8f9fa432d719",
+    "source-vault/easy-hindi/surah-025.json": "9d04a657d8c7280b319be0873ea1eaf4a4f1f7d177a7aca606e85c38f5eab8c4",
+    "source-vault/easy-hindi/surah-026.json": "3bb29e7137b57a5aad64bc02bfa3334739a6b19dc0e47927da2fce7962c969c4",
+    "source-vault/easy-hindi/surah-027.json": "a5156133ff84759d79caf75b4f9f2efef4283aeaddef206effd24b88f0155bba",
+    "docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/native-literal-cases.json": "d23cb4fa27d72f0659f8f03bec3d5742d1e5b5ff92ecb5fa690a509045e04195",
+    "docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/native-reverse-cases.json": "e9ebd692009776e3438552220c0dbff3e52e71267cf4bba9a384d25f21245667",
+    "docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/native-card-cases.json": "22dcca306e0b73481708a4428df6b30c821c2117ebc0a0dbfabe2138985161d3",
+    "docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/native-neutral-cases.json": "3e1cd8520adba0dbe6e85d368dc68082f27515de62a4372c5b3d4ef1e2772365",
+    "docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/native-text-cases.json": "bc5859d4d6c87d77e533403067c6bceadfaad6177264df1e6f1af458dd8311a0",
+    "docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/native-fixture-transitions.json": "34a69b7b2d121e6abe480d7d3808c953d3cd94a5f2288dff3a8e9bb50a156dde",
+    "data/easy-hindi/036.json": "0329237fe4c892313f77072d56ec20c63448ed28b0d0cae078fe7e00c4800ec8",
+    "app/src/main/assets/easy-hindi/036.json": "abe60b4bc547ee5d268566e407ac1d01e4be09a7d784d3cf1d72ca1d5d75c1df",
+    "data/easy-hindi/037.json": "49ea4c3989884b1a144682f48a1e9f2fefe5d8733143561c94254047c7f2e187",
+    "app/src/main/assets/easy-hindi/037.json": "aa9d5c9f2abd3f2a1255032a363eaa8e66c30af86e1baf6821206db5de2bfc64",
+    "data/easy-hindi/038.json": "64b91d8703d4732af89a2549afe277f34f1f981d7876cd09bdf4f50607ec4551",
+    "app/src/main/assets/easy-hindi/038.json": "fadc2c035a6d7029ffe5d3cc84d1bac14cbf6e0325344538c372b8a502c74ce3",
+    "data/easy-hindi/039.json": "563325888fc01096c9d9a1f28fa05c7d4d024a85f2ee31407ec8c6262849439b",
+    "app/src/main/assets/easy-hindi/039.json": "20b24015665b1f2a5a91c13bcd2b926c423a9111cf8e42309e764982b4c7b898",
+    "source-vault/easy-hindi/surah-036.json": "3cb4523d97e2bf15142f45b83deb0e5e0e4f96a5bd99393b7892b8dc414391d2",
+    "source-vault/easy-hindi/surah-037.json": "aec0d6623e5b3b67e08b22688ebb8a79b508f680e379b3ba7cf9f61054193f6a",
+    "source-vault/easy-hindi/surah-038.json": "185b1dc1a7196f405499a8fb7cfd2769a9e91e5ac64e783ceda3de488d1c6567",
+    "source-vault/easy-hindi/surah-039.json": "f8c04d1cff5f38c337c45e7c09744be70a0c3819b0f9c4ad8202a6d562a630ce"
+  },
+  "checks": {
+    "incomingPara23ReviewFilesByteExact": 34,
+    "incomingPara23SourceRuntimeExportPacksByteExact": 12,
+    "priorPara19SourceRuntimeExportPacksByteExact": 9,
+    "priorPara19NativeFixtureFilesByteExact": 6,
+    "changedPara19Refs": 79,
+    "workflowEqualsExactReviewedSuccessor": true,
+    "completeIncomingReaderTapsJobUnchanged": true,
+    "nativeMethods": 257,
+    "nativeBatches": 59,
+    "eachNativeMethodScheduledExactlyOnce": true,
+    "noNativeIgnoreAnnotations": true,
+    "preservedNativeTestMethods": 252,
+    "currentNativeTestMethods": 257,
+    "preservedValidationTestCases": 111,
+    "currentValidationTestCases": 111,
+    "referencedWorkflowPythonScriptsExist": 25,
+    "plainHistoricalReplayCommands": [
+      [
+        "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/verify.py"
+      ],
+      [
+        "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/test_review.py"
+      ]
+    ],
+    "original31HistoricalRoutesPreserved": [
+      {
+        "mode": "publication",
+        "parent": null,
+        "preservedPreviousFlags": [
+          "--publication-checks",
+          "--accepted-main-snapshot",
+          "/review/accepted-main-snapshot",
+          "--para24-snapshot",
+          "/review/para24-snapshot",
+          "--para26-publication-snapshot",
+          "/review/para26-publication-snapshot",
+          "--previous-para24-snapshot",
+          "/review/previous-para24-snapshot",
+          "--main-snapshot",
+          "/review/main-snapshot",
+          "--followup-snapshot",
+          "/review/followup-snapshot",
+          "--accepted-snapshot",
+          "/review/accepted-snapshot"
+        ],
+        "addedAcceptedPublication": "31aaaede180cda2b1ee81ca315a44479f3475b68"
+      },
+      {
+        "mode": "matrix",
+        "parent": "main",
+        "preservedPreviousFlags": [
+          "--replay-parent",
+          "main",
+          "--accepted-main-snapshot",
+          "/review/accepted-main-snapshot",
+          "--para26-publication-snapshot",
+          "/review/para26-publication-snapshot",
+          "--main-snapshot",
+          "/review/main-snapshot",
+          "--para26-snapshot",
+          "/review/para26-snapshot"
+        ],
+        "addedAcceptedPublication": "31aaaede180cda2b1ee81ca315a44479f3475b68"
+      },
+      {
+        "mode": "matrix",
+        "parent": "para26",
+        "preservedPreviousFlags": [
+          "--replay-parent",
+          "para26",
+          "--accepted-main-snapshot",
+          "/review/accepted-main-snapshot",
+          "--para26-publication-snapshot",
+          "/review/para26-publication-snapshot",
+          "--main-snapshot",
+          "/review/main-snapshot",
+          "--para26-snapshot",
+          "/review/para26-snapshot"
+        ],
+        "addedAcceptedPublication": "31aaaede180cda2b1ee81ca315a44479f3475b68"
+      }
+    ]
+  },
+  "manualFindings": [
+    "Live Para23 retained_module authenticates original verify.py; original sealed receipt, source transitions, compiler, measured metadata, full reading coverage and all seven test_mapping cases remain live.",
+    "Full original Para23 verify.py and test_review.py execute unchanged in the exact384 worktree; commit/tree and every accepted file are authenticated before and after.",
+    "Bounded publication and both historical matrix routes pass the exact original31 arguments through the new384 wrapper, adding only the required accepted-publication-snapshot31 layer.",
+    "Removed live whole-surah36/39 assertions duplicate obsolete whole-file publication fingerprints; all corresponding packs are fixed to384 by verify_files, scoped Para22/24 semantic controls remain live, and original whole gates replay unchanged on original snapshots.",
+    "Exact incoming Para23 metadata/status tags and all older audits are preserved; only edition80, appended19 tag and current19 latestAudit advance. The original c3 reading baseline remains unchanged.",
+    "Incoming252 native method identities survive, with all bodies exact except the sealed Para17–20 fixture successor; five19 methods produce257 total and59 mandatory batches. No full native CI job bypass was introduced.",
+    "The four new incoming23 negative controls reject pack edits/exemptions, a changed37:60 successor, missing/rewritten23 native procedures, and removal of the384 historical route. All earlier16 integration controls remain."
+  ],
+  "executedControls": {
+    "command": "python3 -B docs/easy-hindi-reviews/juz-19-fresh-reread-2026-12-09/test_integration.py",
+    "testCases": 20,
+    "durationSeconds": 1.008,
+    "result": "PASS"
+  },
+  "limits": [
+    "The final integration receipt is intentionally unsealed at this independent review; root owns final sealing after all evidence stabilizes.",
+    "This review does not claim final CI, Android packaging/lint or all257 native execution completion. Those remain required on the final merged tree.",
+    "The incoming Para23 primary and independent translation review is retained from its accepted publication; this task independently checks preservation and execution of that evidence."
+  ]
+}

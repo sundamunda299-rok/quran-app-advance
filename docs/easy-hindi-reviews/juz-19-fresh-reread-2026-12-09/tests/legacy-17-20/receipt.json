@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "scope": "legacy-17-20",
+  "executionLabel": "para23-integration-legacy-17-20",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "layouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "testHeap": "1536m",
+  "mavenHeap": "384m",
+  "forkCount": 1,
+  "reuseForks": false,
+  "automaticRetries": 0,
+  "expectedMethods": [
+    "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds"
+  ],
+  "startedUtc": "2026-12-09T06:12:25.988792+00:00",
+  "gitHead": "f48fc872dad237fb735efae388c2404390996411",
+  "command": [
+    "/workspace/scratch/a57fd7731823/para19-tools/apache-maven-3.9.9/bin/mvn",
+    "-B",
+    "--no-transfer-progress",
+    "-s",
+    "/workspace/scratch/a57fd7731823/para19-native/local-settings.xml",
+    "-f",
+    "/workspace/scratch/a57fd7731823/para19-native/pom.xml",
+    "-Daaris.repo=/workspace/scratch/a57fd7731823/quran-app-advance",
+    "-Drobolectric.offline=true",
+    "-Drobolectric.dependency.dir=/workspace/scratch/a57fd7731823/para19-native/sdk",
+    "-DargLine=-Xmx1536m",
+    "-DforkCount=1",
+    "-DreuseForks=false",
+    "-Dsurefire.rerunFailingTestsCount=0",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-Dtest=ReaderHitTest#juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+    "test"
+  ],
+  "status": "passed",
+  "mavenExit": 0,
+  "finishedUtc": "2026-12-09T06:13:43.820453+00:00",
+  "wallSeconds": 77.829,
+  "methods": [
+    {
+      "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+      "outcome": "passed",
+      "seconds": 73.294
+    }
+  ],
+  "exactMethodCoverage": true,
+  "inputsUnchanged": true,
+  "rawSurefireSha256": "46908eae5db841dbe9efc613759e2e73e2a89f689c33a9ed6bb8e6237691258d",
+  "logSha256": "5cf8a1772ecb0cd8b7b1a05e80063bdcc01297db6833b14f8340224e18de0449",
+  "counts": {
+    "tests": 1,
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "publishedSurefireSha256": "71131ad74bf59494883be3ac965b830b205166360b5990b7e6fa223211075ab4",
+  "xmlPublication": "Removed only system properties; all testcase outcomes, counts, timing and captured output retained. Raw XML remains in original local execution evidence and is authenticated by rawSurefireSha256."
+}

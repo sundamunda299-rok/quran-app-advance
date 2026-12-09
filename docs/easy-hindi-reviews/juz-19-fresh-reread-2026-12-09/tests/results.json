@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "Final Para19 review after preserved Para23 main integration: five independent fixture methods, complete Para19 traversal, preserved Para17–20 historical regression",
+  "runner": "Robolectric 4.16.1 native graphics, Android API35, production reader classes",
+  "counts": {
+    "tests": 7,
+    "passed": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "methods": [
+    {
+      "name": "juzNineteenFreshRereadReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 22.884
+    },
+    {
+      "name": "juzNineteenFreshRereadFullParagraphsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.655
+    },
+    {
+      "name": "juzNineteenFreshRereadLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 3.051
+    },
+    {
+      "name": "juzNineteenFreshRereadSuppliedVerbsNeverSelectNeighbors",
+      "outcome": "passed",
+      "seconds": 0.637
+    },
+    {
+      "name": "juzNineteenFreshRereadWordCardsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 2.554
+    },
+    {
+      "name": "productionTapsForEveryJuzNineteenWord",
+      "outcome": "passed",
+      "seconds": 52.639
+    },
+    {
+      "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+      "outcome": "passed",
+      "seconds": 73.294
+    }
+  ],
+  "freshJvmRuns": 3,
+  "automaticRetries": 0,
+  "testHeap": "1536m",
+  "mavenHeap": "384m",
+  "allRunsSameInputs": true,
+  "allRunsInputsUnchanged": true,
+  "capturedInputSetSha256": "5f9c142f07964db59a2563417ad5cd8e4c8e26015200190fdead7d15d2b9e89f",
+  "runReceipts": [
+    "new-cases/receipt.json",
+    "full-19/receipt.json",
+    "legacy-17-20/receipt.json"
+  ],
+  "fullPara19PerWidth": [
+    {
+      "widthPx": 360,
+      "ayahs": 339,
+      "arabicBodyTargets": 2611,
+      "arabicOpeningTargets": 8,
+      "localHindiTargets": 5680,
+      "groupMemberMeanings": 0
+    },
+    {
+      "widthPx": 510,
+      "ayahs": 339,
+      "arabicBodyTargets": 2611,
+      "arabicOpeningTargets": 8,
+      "localHindiTargets": 5680,
+      "groupMemberMeanings": 0
+    }
+  ],
+  "historicalPara17To20PerWidth": [
+    {
+      "widthPx": 360,
+      "arabicSelections": 1527,
+      "automaticHindiTapHoldChecks": 13964,
+      "independentReverseTapHoldChecks": 3208
+    },
+    {
+      "widthPx": 510,
+      "arabicSelections": 1527,
+      "automaticHindiTapHoldChecks": 13964,
+      "independentReverseTapHoldChecks": 3208
+    }
+  ],
+  "independentFixtures": {
+    "literalCases": 110,
+    "literalArabicChecks": 440,
+    "reverseCases": 121,
+    "reverseTapHoldChecksPerWidth": 656,
+    "cardCases": 114,
+    "visibleCardChecks": 456,
+    "neutralCases": 3,
+    "neutralNoOpChecks": 120,
+    "completeParagraphCases": 14,
+    "completeParagraphStateChecks": 84
+  },
+  "historicalFixturePreservation": {
+    "cases": 1527,
+    "para19ExplainedSuccessors": 27,
+    "explicitReverseItemsAfterBothOverlays": 747
+  },
+  "preReconciliationEvidence": "pre-reconciliation/ contains the earlier67-row revision and is not evidence for the final79-row revision.",
+  "prePara23IntegrationEvidence": "pre-para23-integration/ preserves the earlier 253-method harness receipts byte-for-byte. Those are pre-integration evidence; the three current run receipts authenticate the merged 257-method harness and all incoming Para23 assets and fixtures."
+}

@@ -1,0 +1,318 @@
+{
+  "reviewer": "review_shuara_second",
+  "scope": "All35source-row corrections from pre-existing unmerged PR180, reconciled against the independently accepted current67-row work",
+  "method": "Read all35complete Arabic/full-Hindi rows and every changed card/fragment/note in oldbefore/oldafter/current. Compare semantic targets and explanations, preserve current fixes, then separately author incremental successors and regression expectations. This reconciliation is not a claim of a third complete339-ayah card reading.",
+  "olderPr": 180,
+  "olderHead": "eeab9e9414ef7aecd43d8dc7033ef4f9930fb1fd",
+  "olderChangesPath": "docs/easy-hindi-reviews/para19-fresh-2026-12-09/changes.json",
+  "olderChangesSha256": "3cbcdc8a7e2af3ba5a9b84b5243fc4d69b014d28461fae21ccd069cfafc46676",
+  "oldRowsReviewed": 35,
+  "acceptedIncrementalRows": 17,
+  "alreadyCoveredRows": 18,
+  "newlyChangedReferences": 12,
+  "acceptedFinalChangedRows": 79,
+  "acceptedFinalChangedParagraphs": 14,
+  "additionalRootApprovedRefinements": [
+    "26:97 share exactबेशक with emphaticلَفِي; primary2 retained, separateसाफ़तौरपर remainsword6",
+    "27:33 share newlywrittenआप with commandverb12; primary10retained and questionword11separate",
+    "26:51 retain explicitउस मौकेपर interpretivequalification"
+  ],
+  "sourcesCompared": [
+    "source-vault/tanzil/quran-uthmani.txt",
+    "source-vault/translations/hindi_omari.json",
+    "source-vault/translations/english_rwwad.json",
+    "26:106–111 quotation continuity",
+    "26:97–98 acknowledged-error context"
+  ],
+  "oracleCounts": {
+    "literal": 22,
+    "reverse": 33,
+    "card": 24,
+    "paragraph": 14
+  },
+  "validation": "All17authored/refined/expanded rows passed actual check_row; all resultingruntime/exportcardtriples agree. Every22literal/33reverse/24card/14paragraph expectation passed finalcurrent appropriate source/runtime/expanded layers.",
+  "physicalDeviceTest": false,
+  "humanScholarReview": false,
+  "entries": [
+    {
+      "oldChangeIndex": 0,
+      "ref": "25:31",
+      "decision": "already_covered_retain_current",
+      "check": "Current shared के लिए already completes both guide and helper targets, with unchanged reverse primary11. Current notes already explain both roles; the old helper-note variant is optional wording.",
+      "acceptedCurrentRowSha256": "ef1d7c30925de545ca2d1a75db4ee3396d3ded7c357732203177fd726cb7ceb6",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 1,
+      "ref": "25:39",
+      "decision": "already_covered_retain_current",
+      "check": "Current हमने is already shared by ضربنا and تبرنا. Each action, every object, and examples/destruction remain separate; retain current correction.",
+      "acceptedCurrentRowSha256": "3dbd7f142a042f62bcf67df90d19a5e517a570ba2e329880176b61c5dad54d46",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 2,
+      "ref": "25:55",
+      "decision": "already_covered_retain_current",
+      "check": "Current object suffix -hum already owns साझा उन्हें for benefit and harm. The separate negations and opposite verbs are not shared; no new fix remains.",
+      "acceptedCurrentRowSha256": "fb52c35949ed911f1a384ae57ef9f8ac6ced45a0620865191dda3c10114f7b20",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 3,
+      "ref": "25:56",
+      "decision": "already_covered_retain_current",
+      "check": "Current good-news bearer owns the shared वाला and does not take the warning wording. Current explanatory notes are valid; no older-row replacement is needed.",
+      "acceptedCurrentRowSha256": "d806c4e2aac68ff7ff3a7d2b954fff52e560e135696632b02c1dfe829c5a4374",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 4,
+      "ref": "25:63",
+      "decision": "accepted_incremental_followup",
+      "check": "Read the humility adverb, ground relation and peaceful response. Without arrogance is explicitly supported by archived Omari footnote31 and Rowwad footnote36; adopt easier बिना घमंड के without changing the humility interpretation.",
+      "acceptedCurrentRowSha256": "b4a880798dc5fdd92d9ea2780e06e93e3d645e75cc1718b6371c05579dc4dfbf",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 5,
+      "ref": "25:64",
+      "decision": "accepted_incremental_followup",
+      "check": "The relative clause continues the same servants of63 through their night worship. Replace the other-people generic note; keep our already-correct shared हुए for prostrating/standing.",
+      "acceptedCurrentRowSha256": "07c2fa602e6d6bf34c4fdde55b146ee9f83dd38265133f357e541d7e881f5e85",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 6,
+      "ref": "25:65",
+      "decision": "accepted_incremental_followup",
+      "check": "The relative clause adds the same servants’ prayer against Hell, not another set of people. Replace only word1 explanation. The speech remains open here and correctly closes at66.",
+      "acceptedCurrentRowSha256": "5368ef04301c5f69ade119fb10a5589f637bee95572d49d29f121adf8f51772a",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 7,
+      "ref": "25:66",
+      "decision": "already_covered_retain_current",
+      "check": "Our current ठहरने की जगह selection already shares both की and जगह while excluding the other action रहने. Retain both valid noun notes and existing quotation closure.",
+      "acceptedCurrentRowSha256": "8af0df9187ef1a253a53c8bf9a94273ed0e6ea1770854743ce985ece1bafa7ca",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 8,
+      "ref": "25:67",
+      "decision": "accepted_incremental_followup",
+      "check": "The relative clause adds moderation in spending to the same servants’ qualities. Add the continuity note while retaining our extra shared हैं for both spending predicates.",
+      "acceptedCurrentRowSha256": "ef049ca8431ec8146c83865123121d2915a0858a38560e38db6372cad9d3fd21",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 9,
+      "ref": "25:68",
+      "decision": "accepted_incremental_followup",
+      "check": "The relative clause still describes the same servants. जान को लेना is the natural Hindi collocation. The killing verb retains जान को, लेना and लेते; noun primary10, negation, lawful exception and adultery remain distinct.",
+      "acceptedCurrentRowSha256": "ce04202c9ab55d2e242c77ffc3d89aa14b60368dfef846d0f9e6901add48a9a7",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 10,
+      "ref": "25:72",
+      "decision": "accepted_incremental_followup",
+      "check": "Truthful witness and dignified passing describe another quality of the same servants. Correct only the misleading other-people word1 note; keep the defensible false-testimony interpretation.",
+      "acceptedCurrentRowSha256": "73bab2fcdd6523150c95f87ccb13abc6e586651a0af122b2cfc4d8661e6bacc1",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 11,
+      "ref": "25:73",
+      "decision": "accepted_incremental_followup",
+      "check": "The same servants respond to their Lord’s signs. Correct only the group-continuity note; keep the established hearing/seeing interpretation and the word1 pronoun realization.",
+      "acceptedCurrentRowSha256": "068c0492cf80f69bdbd1786527c1d1d6600ca74a7dac1a63c1986025152a6f19",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 12,
+      "ref": "25:74",
+      "decision": "accepted_incremental_followup",
+      "check": "The final relative clause gives the same servants’ family/prayer quality. Word1 note now makes that continuity explicit; spouse/offspring recipients and both supplications remain unchanged.",
+      "acceptedCurrentRowSha256": "18a2518b57d1bec83a7597a3d3bbe2a743407931f3aa1c6ada78368f175dee54",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 13,
+      "ref": "25:75",
+      "decision": "accepted_incremental_followup",
+      "check": "Greeting and peace already share contextual के साथ correctly. Additional standalone noun correction: وَسَلَامًا means और सलाम; contextual with belongs in the context/card explanation, not its lexical base.",
+      "acceptedCurrentRowSha256": "a7f280c917933bdee072a31d001009a4646a5798d1fded714f0071be60e8a132",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 14,
+      "ref": "25:76",
+      "decision": "already_covered_retain_current",
+      "check": "Our current two place nouns already share की and जगह exactly. Their own actions, dwelling and permanence remain separate; retain current notes.",
+      "acceptedCurrentRowSha256": "b8a832f35266a71e92bbad61648270964fe0ca27cf86740a71d206747c3bd5ef",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 15,
+      "ref": "26:44",
+      "decision": "already_covered_retain_current",
+      "check": "Our current own/their and we sharing already matches both Arabic suffixes/pronouns and its runtime/export contexts were harmonized. Retain our contiguous हम ही ज़रूर, without importing older ellipsis notation.",
+      "acceptedCurrentRowSha256": "b05fe040c114491c776b014cc2e385618c9e1e8788e46a806540027e5352385e",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 16,
+      "ref": "26:49",
+      "decision": "already_covered_retain_current",
+      "check": "Current तुम्हारे sharing between hands and feet, the clean standalone possessive base, and its exact same-context runtime/export cards already solve the old finding.",
+      "acceptedCurrentRowSha256": "4b95779e7b23f4d975a990037a30aee6c83f0455868f7ddf817616ccea88654b",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 17,
+      "ref": "26:51",
+      "decision": "accepted_incremental_followup",
+      "check": "Read first-believer context and archived Omari/Rowwad renderings. हम सबसे पहले ईमान लाए हैं removes the awkward हुए construction, with हम/हैं on9, order on10 and belief on11. Retain the explicit occasion-specific note.",
+      "acceptedCurrentRowSha256": "4735e0721894d5aa381527c9078b74b359735e5ed79d156c66dfd9edeeacdd27",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 18,
+      "ref": "26:79",
+      "decision": "already_covered_retain_current",
+      "check": "Our current cards and targets already restore object मुझे to giving drink and additionally share the final Hindi है with feeding. Applying the older row wholesale would regress that accepted auxiliary fix.",
+      "acceptedCurrentRowSha256": "d44ac3b288c3dc2e716024be77cc5e9745d5fafc0f12dca312152e87ebfe20ac",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 19,
+      "ref": "26:97",
+      "decision": "accepted_incremental_followup",
+      "check": "Read97 with98: their acknowledged error was treating others as equal to the Lord. साफ़ तौर पर गलत राह पर is natural; last पर belongs to لفي, while साफ़ तौर पर remains entirely مبين. Share बेशक between إن primary2 and emphatic lam in4.",
+      "acceptedCurrentRowSha256": "5ebed161f647cb79a17b8b3c9c93265790e6fa35d97f4ac4e824ba26d07f31a0",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 20,
+      "ref": "26:101",
+      "decision": "already_covered_retain_current",
+      "check": "The current क़रीबी दोस्त paragraph and clean बहुत क़रीबी base already solve the old deep-friend wording; its note distinguishes friendship from the hot-water sense.",
+      "acceptedCurrentRowSha256": "bb1409d14c27cc73dcfb783f9ddfe5e07c971c6be46bd62756527e7167307fa7",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 21,
+      "ref": "26:110",
+      "decision": "accepted_incremental_followup",
+      "check": "Traced106–111: Noah’s quoted speech opens106 and runs through110, then opponents open a new quoted speech111. Close only110; no lexical word/owner changes.",
+      "acceptedCurrentRowSha256": "fcc6bbb6eed28d4ed84dc5a11d4b7405c23463f95f8ff2bf8a74f453d21a1ac6",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 22,
+      "ref": "26:136",
+      "decision": "already_covered_retain_current",
+      "check": "Current واعظين note already identifies its own नसीहत देने वालों noun phrase rather than the earlier verb नसीहत दो. The current mapping remains correct.",
+      "acceptedCurrentRowSha256": "6afd5b36b984f9bf09f99bfa8107957f79a155156a2a8da2f1ea8a26f8f90dd6",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 23,
+      "ref": "26:137",
+      "decision": "already_covered_retain_current",
+      "check": "Our current custom/practice interpretation and note already agree with the paragraph and summary; the note does not mix the separate old-tales reading. Retain current IbnKathir/archived Junagarhi justification and valid base.",
+      "acceptedCurrentRowSha256": "cb44576b7fb75ee17515d80cbd8af1b2c0e4e329e4c597c4291abcdc7ff5e728",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 24,
+      "ref": "26:183",
+      "decision": "already_covered_retain_current",
+      "check": "Current تَعْثَوْا already shares the full corruption phrase with مفْسدين, retaining primary9 on that phrase and its own फिरो. Keep the current additional clarified goods note.",
+      "acceptedCurrentRowSha256": "6b68199a9c64f9a1d449d77edb17b0e03c5808175c67ce7a4a5553fc10ba4f18",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 25,
+      "ref": "26:215",
+      "decision": "accepted_incremental_followup",
+      "check": "Retain the already-reviewed lower-wing metaphor, imperative target and literal wing base. Simplify the Hindi manner to नरमी से और बिना घमंड के; this is language refinement, not a new interpretive reading.",
+      "acceptedCurrentRowSha256": "f93787bba6daf4b5a5e1ce64a67fce05e15bbf3be5d32c775f175db60348150e",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 26,
+      "ref": "26:220",
+      "decision": "already_covered_retain_current",
+      "check": "Current इन्नहु already restores explicit He in its base and shares वही with separate هو while retaining reverse primary2. No older-row replacement is needed.",
+      "acceptedCurrentRowSha256": "a217c61cf7eff17838c79eee15a172a8722d5cff27f9f476d9f070f4a51b3797",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 27,
+      "ref": "26:227",
+      "decision": "accepted_incremental_followup",
+      "check": "Passive being-wronged needs existing होने as well as its noun phrase onword13. Add shared13 to primary12 nominalizing मा; retain our independent corrected second-clause warning note.",
+      "acceptedCurrentRowSha256": "40a036422ba87780f77e80134833deb363603f66e9079a95f66d220f2244d71e",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 28,
+      "ref": "27:10",
+      "decision": "already_covered_retain_current",
+      "check": "Current इन्नी already shares exact मेरे with लदैय्य, without stealing पास. The old finding is fully covered.",
+      "acceptedCurrentRowSha256": "5240c3fa7158a60d8af96df65c96c6764299a6c01d430328cae5336f814170ab",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 29,
+      "ref": "27:16",
+      "decision": "already_covered_retain_current",
+      "check": "Current emphatic pronoun already shares यही with demonstrative हाज़ा, retaining तो on16 and keeping favor/adjectives separate. No extra fix remains.",
+      "acceptedCurrentRowSha256": "7281634a9bc9dd93923b85a97c501bcc3d177895ef866a3d85e531d354e361f2",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 30,
+      "ref": "27:19",
+      "decision": "accepted_incremental_followup",
+      "check": "नेमत दी है with मुझे/माँ-बाप को is natural Hindi and preserves the same favor recipients. Retain literal preposition bases and our already-added shared कि for both prayer clauses; do not take the older row wholesale.",
+      "acceptedCurrentRowSha256": "23c6b85880bdadfdb7bffa912f916ec1233767c2a9ddce55424e65f0f3929656",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 31,
+      "ref": "27:29",
+      "decision": "already_covered_retain_current",
+      "check": "Current इन्नी already shares exact मेरे with इलय्य, without sharing पास. Retain current correction and explanation.",
+      "acceptedCurrentRowSha256": "e653b7f5b6851e84aace46c7d799e1c3178d6b91c8b2e76a795f024f843dd74e",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 32,
+      "ref": "27:33",
+      "decision": "accepted_incremental_followup",
+      "check": "Read the queen’s prospective command and feminine address. तो आप सोच लीजिए कि क्या हुक्म देंगी is natural. Share newly written आप between imperative10 and commandverb12; question क्या remains only11.",
+      "acceptedCurrentRowSha256": "f47e8bfd8dd1e2c837c239169f7584b38b86c54a13b24b1147de6b7cfbcd6f38",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 33,
+      "ref": "27:42",
+      "decision": "already_covered_retain_current",
+      "check": "Current लगता है यह / वही है already separates the two pronouns correctly and retains the accepted third-clause speaker interpretation. Splitting the same owner into two older fragments adds no semantic fix.",
+      "acceptedCurrentRowSha256": "c63290988cd4db7f706ec4bcc6ff8d3821ba7f2e60f9d39684457bbc1f6e3711",
+      "currentAcceptedCorrectionsPreserved": true
+    },
+    {
+      "oldChangeIndex": 34,
+      "ref": "27:49",
+      "decision": "accepted_incremental_followup",
+      "check": "The bā oath relation requires क़सम as part of بالله forward selection. Share only that noun with3, retain primary2 and keep आपस में/खाओ कि exclusively with reciprocal oath-taking.",
+      "acceptedCurrentRowSha256": "4a36da19a7cc0e78472b66ccc991b270e507160ec545729409258d19c7b7b46f",
+      "currentAcceptedCorrectionsPreserved": true
+    }
+  ]
+}

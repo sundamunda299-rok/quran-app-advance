@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="31.017" tests="5" errors="0" skipped="0" failures="0">
+  <testcase name="juzNineteenFreshRereadReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="22.884">
+    <system-out>Independent Juz19–19 reverse fixtures at 360 px: 121 cases, 656 fresh tap/hold checks in both layouts
+Independent Juz19–19 reverse fixtures at 510 px: 121 cases, 656 fresh tap/hold checks in both layouts
+</system-out>
+  </testcase>
+  <testcase name="juzNineteenFreshRereadFullParagraphsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.655">
+    <system-out>Fresh Para 19 full paragraphs: 14 independent cases, 84 exact text checks at both widths and collapsed/expanded states
+</system-out>
+  </testcase>
+  <testcase name="juzNineteenFreshRereadLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="3.051">
+    <system-out>Fresh Para 19 native-literal-cases.json: 110 independent cases, 440 exact Arabic checks at both widths and layouts
+</system-out>
+  </testcase>
+  <testcase name="juzNineteenFreshRereadSuppliedVerbsNeverSelectNeighbors" classname="com.aaris.quran.ReaderHitTest" time="0.637">
+    <system-out>Fresh Para 19 supplied verbs: 3 exact fragments, 120 no-op checks at both widths, clear/selected/pinned states
+</system-out>
+  </testcase>
+  <testcase name="juzNineteenFreshRereadWordCardsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.554">
+    <system-out>Fresh Para 19 native-card-cases.json: 114 independent cases, 456 exact Arabic checks at both widths and layouts
+</system-out>
+  </testcase>
+</testsuite>

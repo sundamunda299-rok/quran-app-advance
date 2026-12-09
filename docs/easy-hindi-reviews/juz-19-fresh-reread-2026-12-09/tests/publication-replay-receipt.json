@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "acceptedCommit": "384725bbde52980b8785809624c01bf1b8d84fba",
+  "acceptedTree": "31228efd5c06c08610c2ba0f6885bf13d9b3f000",
+  "integrationControlNormalizedSha256": "88ebdfc8421669f342a116bbf324174cbfd8ece6a5e8a71a5c3056c82faed51d",
+  "commandPlans": [
+    [
+      "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/verify.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/test_review.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/verify.py",
+      "--publication-checks",
+      "--accepted-publication-snapshot",
+      "/workspace/scratch/a57fd7731823/para19-accepted31-replay",
+      "--accepted-main-snapshot",
+      "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication",
+      "--para24-snapshot",
+      "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main26",
+      "--para26-publication-snapshot",
+      "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para26-main-publication",
+      "--previous-para24-snapshot",
+      "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main21",
+      "--main-snapshot",
+      "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main-before-para26",
+      "--followup-snapshot",
+      "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-note-followup",
+      "--accepted-snapshot",
+      "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para24-main20-publication"
+    ]
+  ],
+  "snapshots": {
+    "accepted-publication-snapshot": "/workspace/scratch/a57fd7731823/para19-accepted31-replay",
+    "accepted-main-snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication",
+    "para24-snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main26",
+    "para26-publication-snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para26-main-publication",
+    "previous-para24-snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main21",
+    "main-snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main-before-para26",
+    "followup-snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-note-followup",
+    "accepted-snapshot": "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para24-main20-publication"
+  },
+  "startedUtc": "2026-12-09T06:12:19.569736+00:00",
+  "results": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/a57fd7731823/para19-accepted384-replay/docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/verify.py"
+      ],
+      "returncode": 0,
+      "accepted384AuthenticatedAfterCommand": true
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/a57fd7731823/para19-accepted384-replay/docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/test_review.py"
+      ],
+      "returncode": 0,
+      "accepted384AuthenticatedAfterCommand": true
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/a57fd7731823/para19-accepted384-replay/docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09/verify.py",
+        "--publication-checks",
+        "--accepted-publication-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-accepted31-replay",
+        "--accepted-main-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main22-publication",
+        "--para24-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main26",
+        "--para26-publication-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para26-main-publication",
+        "--previous-para24-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-main21",
+        "--main-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-main-before-para26",
+        "--followup-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-publication-replay/published-para24-note-followup",
+        "--accepted-snapshot",
+        "/workspace/scratch/a57fd7731823/para19-publication-replay/accepted-para24-main20-publication"
+      ],
+      "returncode": 0,
+      "accepted384AuthenticatedAfterCommand": true
+    }
+  ],
+  "status": "PASS",
+  "returncode": 0,
+  "accepted384AuthenticatedBeforeAndAfter": true,
+  "finishedUtc": "2026-12-09T06:19:08.848099+00:00",
+  "logSha256": "19701871617a7513f0bd69957d3c00b1b1f8925653090363095309a3286bff85"
+}
