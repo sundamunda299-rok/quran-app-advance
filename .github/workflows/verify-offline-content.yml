@@ -45,7 +45,9 @@ on:
       - 'docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-16-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-12-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
@@ -123,7 +125,9 @@ on:
       - 'docs/easy-hindi-reviews/juz-17-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-16-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-12-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
@@ -521,15 +525,31 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para15-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
-      - name: Prepare accepted main before the Para 10 reread
+      - name: Prepare accepted main before the fresh Para 12 reread
         run: |
           set -euo pipefail
           accepted=3494c42760bf614c649965ddd54f609eb302202b
           git fetch --no-tags --depth=1 origin "$accepted"
           test "$(git rev-parse "$accepted^{tree}")" = 70483e2ab008bffa55d3a263612f9bbc5e501463
-          snapshot="$RUNNER_TEMP/accepted-para10-baseline"
+          snapshot="$RUNNER_TEMP/accepted-para12-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact Para 10 and Para 12 accepted publications
+        run: |
+          set -euo pipefail
+          accepted_para10=6f484c7991933ea3cb5976114646db009c11eb20
+          accepted_main12=68ccc016017975b207af586010ec9fc87b3f62fd
+          common=3494c42760bf614c649965ddd54f609eb302202b
+          git fetch --no-tags --depth=1 origin "$accepted_para10" "$accepted_main12" "$common"
+          test "$(git rev-parse "$accepted_para10^{tree}")" = f8eb8e361ac8d43ab5c3853acc8e5f069c2ad6e1
+          test "$(git rev-parse "$accepted_main12^{tree}")" = 38813b9ba60e93e1fee6de7eeccc376a1f65ee73
+          test "$(git rev-parse "$common^{tree}")" = 70483e2ab008bffa55d3a263612f9bbc5e501463
+          git worktree add --detach "$RUNNER_TEMP/accepted-para10" "$accepted_para10"
+          git worktree add --detach "$RUNNER_TEMP/accepted-main12" "$accepted_main12"
+          git worktree add --detach "$RUNNER_TEMP/accepted-para10-baseline" "$common"
+          git -C "$RUNNER_TEMP/accepted-para10" diff --exit-code "$accepted_para10" --
+          git -C "$RUNNER_TEMP/accepted-main12" diff --exit-code "$accepted_main12" --
+          git -C "$RUNNER_TEMP/accepted-para10-baseline" diff --exit-code "$common" --
       - name: Rebuild and verify all evidence with networking disabled
         run: |
           set -euo pipefail
@@ -542,24 +562,27 @@ jobs:
             ANDROID_HOME="${ANDROID_HOME:-}" RUNNER_TEMP="$RUNNER_TEMP" \
             bash -euo pipefail <<'OFFLINE'
           # Current data and semantic regressions always exercise the live checkout.
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py
           python3 tools/build_easy_hindi.py
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py --parent-test test_integration.py
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py --parent-test test_verification.py
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py --parent-review-test
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py --accepted-test test_integration.py
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py --accepted-test test_review.py
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py --accepted-para15-test verify.py
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py --accepted-para15-test test_review.py
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py --accepted-para15-test test_integration.py
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/test_integration.py
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para19-publication" --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication"
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --parent-test test_integration.py
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --parent-test test_verification.py
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --parent-review-test
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --accepted-test test_integration.py
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --accepted-test test_review.py
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --previous-script verify.py
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --previous-script test_review.py
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --lineage-script test_review.py
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --accepted-lineage para10 --lineage-current-only
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --accepted-lineage para10 --lineage-script test_integration.py
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/test_integration.py
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --previous-script test_integration.py
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para19-publication" --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication"
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py LiveReviewControls
           # Para 20, 21 and 24 inputs stay fixed; their original semantic gates replay on accepted 363add2e.
           # The unchanged full parent workflows run in the two isolated historical jobs.
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para19-publication" --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication" --accepted-publication-snapshot "$RUNNER_TEMP/accepted-para24-main22-publication" --publication-checks --accepted-main-snapshot "$RUNNER_TEMP/accepted-main22-publication" --para24-snapshot "$RUNNER_TEMP/published-para24-main26" --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication" --previous-para24-snapshot "$RUNNER_TEMP/published-para24-main21" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --followup-snapshot "$RUNNER_TEMP/published-para24-note-followup" --accepted-snapshot "$RUNNER_TEMP/accepted-para24-main20-publication"
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para19-publication" --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication" --accepted-publication-snapshot "$RUNNER_TEMP/accepted-para24-main22-publication" --publication-checks --accepted-main-snapshot "$RUNNER_TEMP/accepted-main22-publication" --para24-snapshot "$RUNNER_TEMP/published-para24-main26" --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication" --previous-para24-snapshot "$RUNNER_TEMP/published-para24-main21" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --followup-snapshot "$RUNNER_TEMP/published-para24-note-followup" --accepted-snapshot "$RUNNER_TEMP/accepted-para24-main20-publication"
           python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/verify_semantics.py
           python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/test_semantics.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py
@@ -591,7 +614,7 @@ jobs:
           # SQLite serialization varies by host; core checks authenticate the
           # current generated pack and manifest together after this rebuild.
           python3 tools/build_content.py
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
@@ -897,15 +920,31 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para15-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
-      - name: Prepare accepted main before the Para 10 reread
+      - name: Prepare accepted main before the fresh Para 12 reread
         run: |
           set -euo pipefail
           accepted=3494c42760bf614c649965ddd54f609eb302202b
           git fetch --no-tags --depth=1 origin "$accepted"
           test "$(git rev-parse "$accepted^{tree}")" = 70483e2ab008bffa55d3a263612f9bbc5e501463
-          snapshot="$RUNNER_TEMP/accepted-para10-baseline"
+          snapshot="$RUNNER_TEMP/accepted-para12-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact Para 10 and Para 12 accepted publications
+        run: |
+          set -euo pipefail
+          accepted_para10=6f484c7991933ea3cb5976114646db009c11eb20
+          accepted_main12=68ccc016017975b207af586010ec9fc87b3f62fd
+          common=3494c42760bf614c649965ddd54f609eb302202b
+          git fetch --no-tags --depth=1 origin "$accepted_para10" "$accepted_main12" "$common"
+          test "$(git rev-parse "$accepted_para10^{tree}")" = f8eb8e361ac8d43ab5c3853acc8e5f069c2ad6e1
+          test "$(git rev-parse "$accepted_main12^{tree}")" = 38813b9ba60e93e1fee6de7eeccc376a1f65ee73
+          test "$(git rev-parse "$common^{tree}")" = 70483e2ab008bffa55d3a263612f9bbc5e501463
+          git worktree add --detach "$RUNNER_TEMP/accepted-para10" "$accepted_para10"
+          git worktree add --detach "$RUNNER_TEMP/accepted-main12" "$accepted_main12"
+          git worktree add --detach "$RUNNER_TEMP/accepted-para10-baseline" "$common"
+          git -C "$RUNNER_TEMP/accepted-para10" diff --exit-code "$accepted_para10" --
+          git -C "$RUNNER_TEMP/accepted-main12" diff --exit-code "$accepted_main12" --
+          git -C "$RUNNER_TEMP/accepted-para10-baseline" diff --exit-code "$common" --
       - name: Replay the exact historical offline workflow
         run: |
           set -euo pipefail
@@ -917,5 +956,5 @@ jobs:
             env PATH="$PATH" JAVA_HOME="$JAVA_HOME" HOME="$HOME" \
             ANDROID_HOME="${ANDROID_HOME:-}" RUNNER_TEMP="$RUNNER_TEMP" \
             bash -euo pipefail <<'OFFLINE'
-          python3 docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para19-publication" --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication" --accepted-publication-snapshot "$RUNNER_TEMP/accepted-para24-main22-publication" --accepted-main-snapshot "$RUNNER_TEMP/accepted-main22-publication" --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication" --replay-parent "${{ matrix.parent }}" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --para26-snapshot "$RUNNER_TEMP/reviewed-para26-before-main"
+          python3 docs/easy-hindi-reviews/juz-10-main12-integration-2026-12-09/integration.py --replay-accepted "$RUNNER_TEMP/accepted-para19-publication" --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication" --accepted-publication-snapshot "$RUNNER_TEMP/accepted-para24-main22-publication" --accepted-main-snapshot "$RUNNER_TEMP/accepted-main22-publication" --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication" --replay-parent "${{ matrix.parent }}" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --para26-snapshot "$RUNNER_TEMP/reviewed-para26-before-main"
           OFFLINE

@@ -1,0 +1,96 @@
+{
+  "baselineCommit": "3494c42760bf614c649965ddd54f609eb302202b",
+  "baselineTree": "70483e2ab008bffa55d3a263612f9bbc5e501463",
+  "changes": [
+    {
+      "ref": "11:6",
+      "fields": [
+        {
+          "path": [
+            "clauses",
+            0,
+            "note"
+          ],
+          "before": "हर जीव का रोज़ी देने वाला अल्लाह है और उसके हर ठिकाने को जानता है।",
+          "after": "हर जीव को रोज़ी देने वाला अल्लाह है और वह उसके हर ठिकाने को जानता है।",
+          "reason": "Use the beneficiary case जीव को and an explicit subject for the second predicate."
+        },
+        {
+          "path": [
+            "clauses",
+            2,
+            "note"
+          ],
+          "before": "हर जीव का रोज़ी देने वाला अल्लाह है और उसके हर ठिकाने को जानता है।",
+          "after": "हर जीव को रोज़ी देने वाला अल्लाह है और वह उसके हर ठिकाने को जानता है।",
+          "reason": "The repeated clause note needs the same grammatical repair."
+        }
+      ]
+    },
+    {
+      "ref": "11:62",
+      "fields": [
+        {
+          "path": [
+            "teacherSummary"
+          ],
+          "before": "उन्होंने बाप-दादा की पूजा छोड़ने से इनकार किया और सालेह के पैगाम पर शक जताया।",
+          "after": "वे बाप-दादा से चली आ रही पूजा पर अड़े रहे और सालेह के पैगाम पर शक जताया।",
+          "reason": "مَا يَعْبُدُ ءَابَآؤُنَا refers to what the ancestors worshipped; remove the possible reading of worship directed at the ancestors."
+        },
+        {
+          "path": [
+            "clauses",
+            1,
+            "note"
+          ],
+          "before": "सालेह की क़ौम ने पुरखों की पूजा के कारण सच्चाई पर शक किया।",
+          "after": "सालेह की क़ौम ने बाप-दादा से चली आ रही पूजा छोड़ने की बात पर शक जताया।",
+          "reason": "Make the inherited worship practice explicit; ancestors themselves are not the object of worship."
+        }
+      ]
+    },
+    {
+      "ref": "12:5",
+      "fields": [
+        {
+          "path": [
+            "wordMeanings",
+            "8",
+            "contextMeaning"
+          ],
+          "before": "वरना वे चलेंगे",
+          "after": "वरना वे चाल चलेंगे",
+          "reason": "فَيَكِيدُوا۟ is the verb for plotting; the independently displayed context card must retain that sense. Paragraph ownership remains precise: the separate noun कोई चाल belongs to word 10."
+        },
+        {
+          "path": [
+            "clauses",
+            0,
+            "links",
+            7,
+            2
+          ],
+          "before": "वरना वे चलेंगे",
+          "after": "वरना वे चाल चलेंगे",
+          "reason": "The compact Android runtime reads the singleton link gloss as its contextual meaning. Keep that authored gloss in sync with the expanded word-card override; no Hindi span ownership changes."
+        }
+      ]
+    },
+    {
+      "ref": "12:34",
+      "fields": [
+        {
+          "path": [
+            "clauses",
+            0,
+            "note"
+          ],
+          "before": "रब ने यूसुफ़ की दुआ सुनी और उनकी चाल उनसे दूर कर दी।",
+          "after": "रब ने यूसुफ़ की दुआ सुनी और उन औरतों की चाल उनसे दूर कर दी।",
+          "reason": "كَيْدَهُنَّ refers explicitly to the women. Resolve the ambiguous pronoun after Yusuf in the teaching note."
+        }
+      ]
+    }
+  ]
+}

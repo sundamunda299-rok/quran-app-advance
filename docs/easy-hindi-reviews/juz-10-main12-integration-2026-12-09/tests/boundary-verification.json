@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-09",
+  "status": "PASS",
+  "candidatePublicationSha256": "c20b74f15045499919736e2d4cdff5285fee1b9eebdeac559038dcd53234968d",
+  "stage": "These successful executions precede addition of their own logs, this receipt and the README result rows. The final seal is verified again with output outside the repository.",
+  "checks": [
+    {
+      "log": "boundary-controls.log",
+      "status": "PASS",
+      "description": "All 16 combined publication controls passed.",
+      "sha256": "336761a96004da7edc758a6327221646a856b0050eaecdecfca426eb3cd58374"
+    },
+    {
+      "log": "accepted-para10-route.log",
+      "status": "PASS",
+      "description": "The new wrapper authenticated and ran the original Para 10 current-publication verifier on exact 6f48; both combined live semantic gates passed before and after.",
+      "sha256": "487ae041238531a9e7215050300ed7f0fbd592f99c049cb881e22277f373832d"
+    },
+    {
+      "log": "accepted-para12-route.log",
+      "status": "PASS",
+      "description": "The new wrapper authenticated and ran the original Para 12 verify.py on exact 68ccc; both combined live semantic gates passed before and after.",
+      "sha256": "89aeff8ba0ae7cdf4397a406d4ab294a5a87d87ea32c6f3efa892478cccbb672"
+    }
+  ],
+  "newControls": 16,
+  "exactPara10Imports": 59,
+  "explicitMergedFiles": 5,
+  "authenticatedUnionFiles": 3416,
+  "historicalControls": {
+    "para10": 14,
+    "para12": 11
+  },
+  "combinedPythonAlignmentTests": 117,
+  "combinedNativeMethodsExecuted": 16,
+  "combinedNativeMethodInventory": 285,
+  "nativeInputHashesUnchanged": 460
+}
