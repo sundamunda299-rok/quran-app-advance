@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="21.238" tests="5" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/tmp/para24-note-main21-native/target/test-classes:/tmp/para24-note-main21-native/target/classes:/tmp/para24-maven-repository/junit/junit/4.13.2/junit-4.13.2.jar:/tmp/para24-maven-repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/tmp/para24-maven-repository/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/tmp/para24-maven-repository/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/tmp/para24-maven-repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/tmp/para24-maven-repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/tmp/para24-maven-repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/tmp/para24-maven-repository/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/tmp/para24-maven-repository/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/tmp/para24-maven-repository/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/tmp/para24-maven-repository/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/tmp/para24-maven-repository/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/tmp/para24-maven-repository/org/ow2/asm/asm/9.8/asm-9.8.jar:/tmp/para24-maven-repository/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/tmp/para24-maven-repository/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/tmp/para24-maven-repository/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/tmp/para24-maven-repository/javax/inject/javax.inject/1/javax.inject-1.jar:/tmp/para24-maven-repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/tmp/para24-maven-repository/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/tmp/para24-maven-repository/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/tmp/para24-maven-repository/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/tmp/para24-maven-repository/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/tmp/para24-maven-repository/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/tmp/para24-maven-repository/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/tmp/para24-maven-repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/tmp/para24-maven-repository/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/tmp/para24-maven-repository/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/para24-note-main21-native/libs/monitor.jar:/tmp/para24-note-main21-native/libs/idling.jar:"/>
+    <property name="forkCount" value="1"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/workspace/scratch/c52b56bec121/tooling/jdk-17.0.17+10/lib"/>
+    <property name="sun.java.command" value="/tmp/para24-note-main21-native/target/surefire/surefirebooter-20261209034200365_3.jar /tmp/para24-note-main21-native/target/surefire 2026-12-09T03-42-00_173-jvmRun1 surefire-20261209034200365_1tmp surefire_0-20261209034200365_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="ReaderHitTest#juzTwentyFourFreshRereadLiteralTargetsAtBothWidths+juzTwentyFourFreshRereadReverseTargetsAtBothWidths+juzTwentyFourFreshRereadWordCardsAtBothWidths+juzTwentyFourFinalAddendumTargetsAndCardsAtBothWidths+juzTwentyFourFollowupWordCardsKeepPossessivesAndSkinSpeakerAtBothWidths"/>
+    <property name="surefire.test.class.path" value="/tmp/para24-note-main21-native/target/test-classes:/tmp/para24-note-main21-native/target/classes:/tmp/para24-maven-repository/junit/junit/4.13.2/junit-4.13.2.jar:/tmp/para24-maven-repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/tmp/para24-maven-repository/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/tmp/para24-maven-repository/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/tmp/para24-maven-repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/tmp/para24-maven-repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/tmp/para24-maven-repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/tmp/para24-maven-repository/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/tmp/para24-maven-repository/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/tmp/para24-maven-repository/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/tmp/para24-maven-repository/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/tmp/para24-maven-repository/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/tmp/para24-maven-repository/org/ow2/asm/asm/9.8/asm-9.8.jar:/tmp/para24-maven-repository/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/tmp/para24-maven-repository/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/tmp/para24-maven-repository/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/tmp/para24-maven-repository/javax/inject/javax.inject/1/javax.inject-1.jar:/tmp/para24-maven-repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/tmp/para24-maven-repository/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/tmp/para24-maven-repository/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/tmp/para24-maven-repository/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/tmp/para24-maven-repository/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/tmp/para24-maven-repository/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/tmp/para24-maven-repository/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/tmp/para24-maven-repository/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/tmp/para24-maven-repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/tmp/para24-maven-repository/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/tmp/para24-maven-repository/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/para24-note-main21-native/libs/monitor.jar:/tmp/para24-note-main21-native/libs/idling.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/home/agent"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="/workspace/scratch/c52b56bec121/tooling/jdk-17.0.17+10"/>
+    <property name="reuseForks" value="false"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/tmp/para24-note-main21-native"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="surefire.real.class.path" value="/tmp/para24-note-main21-native/target/surefire/surefirebooter-20261209034200365_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.17+10"/>
+    <property name="user.name" value="agent"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.18.64"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="aaris.repo" value="/workspace/scratch/c52b56bec121/quran-app-advance"/>
+    <property name="surefire.failIfNoSpecifiedTests" value="true"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="skipTests" value="false"/>
+    <property name="java.vendor.version" value="Temurin-17.0.17+10"/>
+    <property name="robolectric.dependency.dir" value="/workspace/scratch/c52b56bec121/tooling/downloads"/>
+    <property name="localRepository" value="/tmp/para24-maven-repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="17.0.17"/>
+    <property name="maven.test.skip" value="false"/>
+    <property name="surefire.rerunFailingTestsCount" value="0"/>
+    <property name="user.dir" value="/tmp/para24-note-main21-native"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="robolectric.dependency.repo.url" value="https://repo.maven.apache.org/maven2"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="failIfNoTests" value="true"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="17.0.17+10"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="/tmp/para24-maven-repository"/>
+    <property name="java.class.version" value="61.0"/>
+    <property name="argLine" value="-Xmx1536m"/>
+  </properties>
+  <testcase name="juzTwentyFourFreshRereadReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="14.071">
+    <system-out><![CDATA[Independent Juz24–24 reverse fixtures at 360 px: 256 cases, 1432 fresh tap/hold checks in both layouts
+Independent Juz24–24 reverse fixtures at 510 px: 256 cases, 1432 fresh tap/hold checks in both layouts
+]]></system-out>
+    <system-err><![CDATA[[Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+]]></system-err>
+  </testcase>
+  <testcase name="juzTwentyFourFollowupWordCardsKeepPossessivesAndSkinSpeakerAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.173">
+    <system-out><![CDATA[Para 24 follow-up cards: 3 independent cases, 12 visible-card checks at both widths and layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyFourFreshRereadWordCardsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.499">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 134
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyFourFreshRereadLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.965">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 179
+Independent literal phrase oracles at 510 px checked: 179
+]]></system-out>
+  </testcase>
+  <testcase name="juzTwentyFourFinalAddendumTargetsAndCardsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.973">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 18
+Independent literal phrase oracles at 510 px checked: 18
+Independent Juz24–24 reverse fixtures at 360 px: 18 cases, 84 fresh tap/hold checks in both layouts
+Independent Juz24–24 reverse fixtures at 510 px: 18 cases, 84 fresh tap/hold checks in both layouts
+Independent visible base/context/note cases at both widths: 17
+]]></system-out>
+  </testcase>
+</testsuite>

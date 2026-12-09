@@ -4705,6 +4705,77 @@ public class ReaderHitTest {
         verifyReviewedWordMeanings(PARA_24_FRESH_REREAD, 24, 24, "additional-card-cases.json");
     }
 
+    @Test public void juzTwentyFourFollowupWordCardsKeepPossessivesAndSkinSpeakerAtBothWidths() throws Exception {
+        JSONArray cases = reviewedCases("juz-24-note-followup-2026-12-09", "native-card-cases.json");
+        assertEquals("Three independently reviewed card corrections", 3, cases.length());
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        assertTrue(store.available());
+        Appearance theme = new Appearance();
+        theme.reducedEffects = true;
+        int checks = 0;
+        Set<String> identities = new HashSet<>();
+        for (int width : new int[] {360, 510}) for (int i = 0; i < cases.length(); i++) {
+            JSONObject oracle = cases.getJSONObject(i);
+            String[] ref = oracle.getString("ref").split(":");
+            int surah = Integer.parseInt(ref[0]), number = Integer.parseInt(ref[1]);
+            assertTrue("Follow-up cards belong to Para 24", inTanzilJuzRange(24, 24, surah, number));
+            Ayah ayah = ayah(surah, number);
+            List<ContentStore.Word> words = words(ayah);
+            int position = oracle.getInt("word");
+            ContentStore.Word word = words.stream().filter(value -> value.id.contains(":W:")
+                    && value.position == position).findFirst().orElseThrow();
+            identities.add(word.id);
+            List<ReadingAlignment.Clause> clauses = store.clauses(surah, number);
+            QuranText arabic = reader(ayah, words, (value, owner) -> fail("Unexpected card fallback " + value.id), width);
+            HindiSelectionProbe selection = new HindiSelectionProbe();
+            LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words,
+                    clauses, List.of(), theme, false, selection, details -> fail("Unexpected card detail fallback"));
+            assertNotNull(word.id, linked);
+            for (boolean expandedStart : new boolean[] {false, true}) {
+                linked.clearSelection();
+                if (expandedStart) {
+                    ContentStore.Word other = words.get((words.indexOf(word) + 1) % words.size());
+                    assertNotSame("Expanded card check starts on another word", word, other);
+                    assertTrue(linked.select(other, true, false));
+                }
+                int callbacks = selection.totalCallbacks;
+                tapArabicNoteFixture(ayah, word, arabic);
+                String label = word.id + " at " + width + " expandedStart=" + expandedStart;
+                assertEquals(label + " sends one fresh callback", callbacks + 1, selection.totalCallbacks);
+                assertSame(label + " selects the independently specified word", word, privateField(linked, "selectedWord"));
+                assertArabicUnderlinedWords(arabic, List.of(word));
+                assertEquals(label + " retains one exact word in details", List.of(word), linked.detailsSelection().words);
+                ReadingAlignment.Clause clause = expectedClause(clauses, position);
+                ReadingAlignment.Link link = clause.links.stream().filter(value -> value.firstWord == position
+                        && value.lastWord == position).findFirst().orElseThrow();
+                ReadingAlignment.WordMeaning specific = clause.wordMeanings.get(position);
+                String actualBase = specific == null ? link.baseMeaning : specific.baseMeaning;
+                String actualContext = specific == null ? link.gloss : specific.contextMeaning;
+                String expectedBase = oracle.getString("base"), expectedContext = oracle.getString("context");
+                assertEquals(label + " keeps the complete independent base", expectedBase, actualBase);
+                assertEquals(label + " keeps the unchanged context", expectedContext, actualContext);
+                TextView gloss = (TextView) privateField(linked, "gloss");
+                assertTrue(label + " displays the expected context", gloss.getText().toString().endsWith("  ·  " + expectedContext));
+                TextView note = (TextView) privateField(linked, "note");
+                assertEquals(label + " displays the teaching note", TextView.VISIBLE, note.getVisibility());
+                String visible = note.getText().toString();
+                assertTrue(label + " displays the complete base; actual=" + visible,
+                        visible.lines().anyMatch(value -> value.equals("आम अर्थ: " + expectedBase)));
+                assertTrue(label + " explains the independently reviewed meaning; actual=" + visible,
+                        visible.contains(oracle.getString("noteContains")));
+                if (oracle.has("noteNotContains")) assertFalse(label + " must not teach the obsolete human-speaker note",
+                        visible.contains(oracle.getString("noteNotContains")));
+                checks++;
+            }
+            linked.clearSelection();
+        }
+        assertEquals("Only the three reviewed word identities", Set.of("Q:39:42:W:5", "Q:41:21:W:6", "Q:41:42:W:9"), identities);
+        assertEquals("Every card is checked at both widths and both selection states", 12, checks);
+        System.out.printf("Para 24 follow-up cards: %d independent cases, %d visible-card checks at both widths and layouts%n",
+                cases.length(), checks);
+    }
+
     @Test public void paraTwentyFourOpeningWordsKeepIndependentIdentities() throws Exception {
         verifyOpeningBismillah(40, 41);
     }

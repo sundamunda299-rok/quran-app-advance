@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "method": "ONE_TIME_IN_MEMORY_INTEGRATION_RISK_CONTROLS",
+  "workingFilesMutated": false,
+  "controls": [
+    {
+      "control": "dropping_published_para24_source_fix",
+      "status": "REJECTED_AS_REQUIRED",
+      "reason": "Published Para24 content changed or disappeared: source-vault/easy-hindi/surah-039.json"
+    },
+    {
+      "control": "reverting_accepted_para21_activity",
+      "status": "REJECTED_AS_REQUIRED",
+      "reason": "Accepted Para21/main file changed: app/src/main/java/com/aaris/quran/MainActivity.java"
+    },
+    {
+      "control": "dropping_accepted_para21_native_methods",
+      "status": "REJECTED_AS_REQUIRED",
+      "reason": "All239 accepted native bodies/helpers plus the one published card method are required"
+    },
+    {
+      "control": "dropping_published_para24_native_method",
+      "status": "REJECTED_AS_REQUIRED",
+      "reason": "All239 accepted native bodies/helpers plus the one published card method are required"
+    },
+    {
+      "control": "substituting_followup_for_accepted_main_snapshot",
+      "status": "REJECTED_AS_REQUIRED",
+      "reason": "Historical replay requires its exact separate publication: 4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2"
+    }
+  ]
+}

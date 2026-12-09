@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "suite": "Para24 note followup focused10",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "heap": "1536m",
+  "execution": "Fresh JVM for each bounded Maven batch; no test reruns",
+  "startedUtc": "2026-12-09T03:08:47.943645+00:00",
+  "expectedMethods": [
+    "productionTapsForEveryJuzTwentyFourWord",
+    "paraTwentyFourReviewedLiteralSelectionsAtBothWidths",
+    "paraTwentyFourIndependentReverseTargetsAtBothWidthsAndLayouts",
+    "paraTwentyFourIndividualMeaningsAndNotesAtBothWidths",
+    "paraTwentyFourOpeningWordsKeepIndependentIdentities",
+    "juzTwentyFourFreshRereadLiteralTargetsAtBothWidths",
+    "juzTwentyFourFreshRereadReverseTargetsAtBothWidths",
+    "juzTwentyFourFreshRereadWordCardsAtBothWidths",
+    "juzTwentyFourFinalAddendumTargetsAndCardsAtBothWidths",
+    "juzTwentyFourFollowupWordCardsKeepPossessivesAndSkinSpeakerAtBothWidths"
+  ],
+  "expectedCount": 10,
+  "batchCount": 3,
+  "batches": [
+    {
+      "id": "batch-001",
+      "selected": [
+        "productionTapsForEveryJuzTwentyFourWord"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 36.531,
+      "methods": [
+        {
+          "name": "productionTapsForEveryJuzTwentyFourWord",
+          "outcome": "passed",
+          "seconds": 30.214
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-002",
+      "selected": [
+        "paraTwentyFourReviewedLiteralSelectionsAtBothWidths",
+        "paraTwentyFourIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "paraTwentyFourIndividualMeaningsAndNotesAtBothWidths",
+        "paraTwentyFourOpeningWordsKeepIndependentIdentities"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 20.185,
+      "methods": [
+        {
+          "name": "paraTwentyFourIndependentReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 14.019
+        },
+        {
+          "name": "paraTwentyFourIndividualMeaningsAndNotesAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.838
+        },
+        {
+          "name": "paraTwentyFourReviewedLiteralSelectionsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.379
+        },
+        {
+          "name": "paraTwentyFourOpeningWordsKeepIndependentIdentities",
+          "outcome": "passed",
+          "seconds": 0.193
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "batch-003",
+      "selected": [
+        "juzTwentyFourFreshRereadLiteralTargetsAtBothWidths",
+        "juzTwentyFourFreshRereadReverseTargetsAtBothWidths",
+        "juzTwentyFourFreshRereadWordCardsAtBothWidths",
+        "juzTwentyFourFinalAddendumTargetsAndCardsAtBothWidths",
+        "juzTwentyFourFollowupWordCardsKeepPossessivesAndSkinSpeakerAtBothWidths"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 23.186,
+      "methods": [
+        {
+          "name": "juzTwentyFourFreshRereadReverseTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 14.523
+        },
+        {
+          "name": "juzTwentyFourFollowupWordCardsKeepPossessivesAndSkinSpeakerAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.139
+        },
+        {
+          "name": "juzTwentyFourFreshRereadWordCardsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.295
+        },
+        {
+          "name": "juzTwentyFourFreshRereadLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.542
+        },
+        {
+          "name": "juzTwentyFourFinalAddendumTargetsAndCardsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.974
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "status": "passed",
+  "finishedUtc": "2026-12-09T03:10:08.131771+00:00",
+  "wallSeconds": 80.188,
+  "testSeconds": 68.116,
+  "exactCoverage": true,
+  "inputsUnchanged": true,
+  "counts": {
+    "tests": 10,
+    "passed": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "unexecutedMethods": []
+}

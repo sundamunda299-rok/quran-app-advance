@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "acceptedMain": "ff57365da24d0e55777268a089fd5726fb685173",
+  "acceptedMainTree": "940cca31adc4d0746741e3b5038dd8afad8dbdd2",
+  "publishedPara24": "32f3ff446cf5f4c4e7118303d308146e11a93a7f",
+  "publishedPara24Tree": "126099b6acd6bacae270bf1c3f4d17359b02e800",
+  "edition": "1.3.77",
+  "files": {
+    ".github/workflows/verify-offline-content.yml": "6ef25484d52b31dddbaac13690c1fd4bd64352af4d285103fc693e37c9d03421",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "f11185e6c469c83a7ffff50fa7d95e9b0aafd4d99c7d4e581838a77fdbbfc099",
+    "tools/build_easy_hindi.py": "ed5ab1edb6e6da24095f0c56456b94e9c9714d1bd9cd8f10d81c18c6b11eae23"
+  },
+  "nativeMethodCount": 244,
+  "preservedAcceptedNativeMethods": 243,
+  "publishedPara24NativeMethods": 1,
+  "pythonTestCount": 111,
+  "historicalCoverage": {
+    "acceptedHistoricalParents": [
+      "main",
+      "para26"
+    ],
+    "completeNestedChainJob": "Historical offline (main)",
+    "completeNestedChainCommit": "4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2",
+    "completeNestedChainTree": "34f6cc5e516c7e96f832776c758b46836592a483",
+    "completeHistoricalMainOfflineScriptSha256": "7e6ea15ec8542fc261330783e0d3dce9aa93ae55f7ada4ec7b62a2f6eed74688",
+    "completeNestedChainArguments": [
+      "--accepted-para24-main20-snapshot",
+      "--para24-snapshot",
+      "--para20-snapshot",
+      "--published-snapshot",
+      "--accepted-snapshot",
+      "--para25-snapshot",
+      "--para27-fresh-snapshot",
+      "--para27-second-snapshot"
+    ],
+    "publishedPara24ReplayMode": "parent-publications-only",
+    "publishedPara24ReplayCommit": "32f3ff446cf5f4c4e7118303d308146e11a93a7f",
+    "publishedPara24ReplayParents": [
+      {
+        "commit": "4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2",
+        "tree": "34f6cc5e516c7e96f832776c758b46836592a483"
+      },
+      {
+        "commit": "f35f120f3577acc59d643630a4669921c804f99c",
+        "tree": "34e0099fe67b867b662dd3f15170ae1b2532db94"
+      },
+      {
+        "commit": "dd3e027c6f2488f11214347a2594b03641857771",
+        "tree": "7d9c8d198397c38a11407c8f7c5bcf070a224b6f"
+      }
+    ],
+    "separateFullTenSnapshotPara24Invocation": false,
+    "coverageReason": "The identical complete4174 historical offline script runs in the accepted main matrix leg; the unchanged32f bounded replay supplies its4174/f35/dd3e gates, controls and authentication."
+  },
+  "semanticReadingPerformedByThisScript": false
+}

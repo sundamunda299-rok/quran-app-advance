@@ -35,6 +35,10 @@ on:
       - 'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-note-followup-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main21-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main26-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
@@ -102,6 +106,10 @@ on:
       - 'docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-note-followup-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main21-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main26-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
@@ -416,6 +424,33 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para26-main-publication"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted Para22 and published Para24 inputs
+        run: |
+          set -euo pipefail
+          accepted=c3d3baeebbf023ca6e46cbbface4cfdd1fd6f07e
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = d921d26b4db2054fe70476e4f8f290fd31e11c5b
+          snapshot="$RUNNER_TEMP/accepted-main22-publication"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+          accepted=4a6bf6c776c2e9d5536ab5fd9c765523fd14cbb0
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 8213598b1a409ca8b4ab9e0bea6cfb16a92d5cbb
+          snapshot="$RUNNER_TEMP/published-para24-main26"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+          accepted=32f3ff446cf5f4c4e7118303d308146e11a93a7f
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 126099b6acd6bacae270bf1c3f4d17359b02e800
+          snapshot="$RUNNER_TEMP/published-para24-main21"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+          accepted=f35f120f3577acc59d643630a4669921c804f99c
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 34e0099fe67b867b662dd3f15170ae1b2532db94
+          snapshot="$RUNNER_TEMP/published-para24-note-followup"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Rebuild and verify all evidence with networking disabled
         run: |
           set -euo pipefail
@@ -428,15 +463,14 @@ jobs:
             ANDROID_HOME="${ANDROID_HOME:-}" RUNNER_TEMP="$RUNNER_TEMP" \
             bash -euo pipefail <<'OFFLINE'
           # Current data and semantic regressions always exercise the live checkout.
-          python3 docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py
+          python3 docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/verify_integration.py
           python3 tools/build_easy_hindi.py
-          python3 docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py
-          python3 docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/test_review.py
+          python3 docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/verify_integration.py
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py LiveReviewControls
           # The live integration guard also checks the accepted Para 20, 21 and 24 semantics.
           # The unchanged full parent workflows run in the two isolated historical jobs.
-          python3 docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication"
+          python3 docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/verify_integration.py --publication-checks --accepted-main-snapshot "$RUNNER_TEMP/accepted-main22-publication" --para24-snapshot "$RUNNER_TEMP/published-para24-main26" --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication" --previous-para24-snapshot "$RUNNER_TEMP/published-para24-main21" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --followup-snapshot "$RUNNER_TEMP/published-para24-note-followup" --accepted-snapshot "$RUNNER_TEMP/accepted-para24-main20-publication"
           python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/verify_semantics.py
           python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/test_semantics.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py
@@ -468,7 +502,7 @@ jobs:
           # SQLite serialization varies by host; core checks authenticate the
           # current generated pack and manifest together after this rebuild.
           python3 tools/build_content.py
-          python3 docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py
+          python3 docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/verify_integration.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
@@ -703,6 +737,21 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para26-main-publication"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted Para22 and published Para24 inputs
+        run: |
+          set -euo pipefail
+          accepted=c3d3baeebbf023ca6e46cbbface4cfdd1fd6f07e
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = d921d26b4db2054fe70476e4f8f290fd31e11c5b
+          snapshot="$RUNNER_TEMP/accepted-main22-publication"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+          accepted=4a6bf6c776c2e9d5536ab5fd9c765523fd14cbb0
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 8213598b1a409ca8b4ab9e0bea6cfb16a92d5cbb
+          accepted=32f3ff446cf5f4c4e7118303d308146e11a93a7f
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 126099b6acd6bacae270bf1c3f4d17359b02e800
       - name: Replay the exact historical offline workflow
         run: |
           set -euo pipefail
@@ -714,5 +763,5 @@ jobs:
             env PATH="$PATH" JAVA_HOME="$JAVA_HOME" HOME="$HOME" \
             ANDROID_HOME="${ANDROID_HOME:-}" RUNNER_TEMP="$RUNNER_TEMP" \
             bash -euo pipefail <<'OFFLINE'
-          python3 docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication" --replay-parent "${{ matrix.parent }}" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --para26-snapshot "$RUNNER_TEMP/reviewed-para26-before-main"
+          python3 docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/verify_integration.py --accepted-main-snapshot "$RUNNER_TEMP/accepted-main22-publication" --para26-publication-snapshot "$RUNNER_TEMP/accepted-para26-main-publication" --replay-parent "${{ matrix.parent }}" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --para26-snapshot "$RUNNER_TEMP/reviewed-para26-before-main"
           OFFLINE
