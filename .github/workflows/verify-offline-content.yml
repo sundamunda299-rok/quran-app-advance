@@ -58,6 +58,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-07-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/**'
+      - 'docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
@@ -148,6 +149,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-07-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/**'
+      - 'docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
@@ -645,12 +647,17 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para7-main5-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted parent before the Para 6 reread
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin c83ce2e6da8cac3f3982211cea2a14fb8cf67980
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py --para6-prepare-parent "$RUNNER_TEMP/accepted-para6-parent"
       - name: Prepare exact accepted main before the Para 4 reread
         run: |
           set -euo pipefail
-          accepted=c83ce2e6da8cac3f3982211cea2a14fb8cf67980
+          accepted=c438d263e56978a47503aea43fc31714f90123d1
           git fetch --no-tags --depth=1 origin "$accepted"
-          test "$(git rev-parse "$accepted^{tree}")" = 0fb78d0fd06786b1e47566348c5d6119a1cf0849
+          test "$(git rev-parse "$accepted^{tree}")" = 1842ca332b85d7075311d18995acb41d953a260e
           snapshot="$RUNNER_TEMP/accepted-para4-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
@@ -1078,12 +1085,17 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para7-main5-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted parent before the Para 6 reread
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin c83ce2e6da8cac3f3982211cea2a14fb8cf67980
+          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py --para6-prepare-parent "$RUNNER_TEMP/accepted-para6-parent"
       - name: Prepare exact accepted main before the Para 4 reread
         run: |
           set -euo pipefail
-          accepted=c83ce2e6da8cac3f3982211cea2a14fb8cf67980
+          accepted=c438d263e56978a47503aea43fc31714f90123d1
           git fetch --no-tags --depth=1 origin "$accepted"
-          test "$(git rev-parse "$accepted^{tree}")" = 0fb78d0fd06786b1e47566348c5d6119a1cf0849
+          test "$(git rev-parse "$accepted^{tree}")" = 1842ca332b85d7075311d18995acb41d953a260e
           snapshot="$RUNNER_TEMP/accepted-para4-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --

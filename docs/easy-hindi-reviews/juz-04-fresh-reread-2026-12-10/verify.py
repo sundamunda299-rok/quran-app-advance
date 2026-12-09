@@ -18,7 +18,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BASELINE = 'c83ce2e6da8cac3f3982211cea2a14fb8cf67980'
+BASELINE = 'c438d263e56978a47503aea43fc31714f90123d1'
+FIXTURE_BASELINE = 'c83ce2e6da8cac3f3982211cea2a14fb8cf67980'
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
 REFS = [f'3:{a}' for a in range(93, 201)] + [f'4:{a}' for a in range(1, 24)]
 FIXTURES = {'literal': 'native-literal-cases.json',
@@ -49,8 +50,8 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def original(path, root=ROOT):
-    return subprocess.check_output(['git', '-C', str(root), 'show', BASELINE + ':' + path])
+def original(path, root=ROOT, baseline=BASELINE):
+    return subprocess.check_output(['git', '-C', str(root), 'show', baseline + ':' + path])
 
 
 def paths(surah):
@@ -186,14 +187,14 @@ def inherited_transition_checks(views, helper, root=ROOT):
     raw = (Path(root) / DIRECTORY / 'native-fixture-transitions.json').read_bytes()
     require(hashlib.sha256(raw).hexdigest() == TRANSITIONS_SHA256, 'Inherited fixture receipt changed')
     contract = json.loads(raw)
-    require(contract['schema'] == 1 and contract['baseline'] == BASELINE
+    require(contract['schema'] == 1 and contract['baseline'] == FIXTURE_BASELINE
             and set(contract['files']) == set(TRANSITION_INDICES), 'Inherited fixture scope changed')
-    accepted_runtime = {s: json.loads(original(paths(s)[2], root)) for s in (3, 4)}
+    accepted_runtime = {s: json.loads(original(paths(s)[2], root, FIXTURE_BASELINE)) for s in (3, 4)}
     before_views = {ref: helper.verse_view(accepted_runtime[int(ref.split(':')[0])]['verses'][ref.split(':')[1]])
                     for ref in REFS}
     counts = Counter()
     for path, entry in contract['files'].items():
-        original_raw = original(path, root)
+        original_raw = original(path, root, FIXTURE_BASELINE)
         require((Path(root) / path).read_bytes() == original_raw
                 and hashlib.sha256(original_raw).hexdigest() == entry['sha256'],
                 'An immutable inherited fixture file changed: ' + path)

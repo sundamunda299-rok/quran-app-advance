@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "baseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "edition": "1.3.94",
+  "coverage": {
+    "ayahs": 110,
+    "bodyWords": 2503,
+    "openingWords": 4,
+    "runtimeClauses": 366,
+    "lexicalHindiSegments": 2968,
+    "sharedHindiSegments": 124,
+    "retainedPhraseGroups": 19,
+    "groupedArabicWords": 45,
+    "cardTripletsCompared": 2503
+  },
+  "independentFixtures": {
+    "literalCompared": 188,
+    "literalPassed": 188,
+    "reverseCompared": 141,
+    "reversePassed": 141,
+    "noteCompared": 30,
+    "notePassed": 30,
+    "baseCompared": 48,
+    "basePassed": 48,
+    "fullAyahCasesPassed": 4
+  },
+  "recordedReadings": {
+    "primaryAyahRecords": 110,
+    "primaryArabicWords": 2503,
+    "currentSourceIdentitiesChecked": 110,
+    "independentlyCrossReadSupplementalRows": 18
+  },
+  "negativeControls": {
+    "baselineLiteralCasesRejected": 167,
+    "baselineLiteralCasesRetained": 21,
+    "recomputedChanges": {
+      "sourceRows": 88,
+      "fullParagraphs": 17,
+      "summaries": 2,
+      "runtimeCardTriplets": 211,
+      "expandedExportCardTriplets": 210
+    }
+  }
+}

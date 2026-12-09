@@ -23,15 +23,16 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 74.21,
-      "evidence": "native-focused-result.json"
+      "seconds": 89.07,
+      "evidence": "native-focused-result.json",
+      "context": "Merged Para4/Para6 harness"
     },
     {
       "command": "python tools/test_easy_hindi_validation.py",
       "status": "PASS",
       "tests": 117,
       "failures": 0,
-      "seconds": 32.842,
+      "seconds": 36.455,
       "evidence": "current-validation-tests.log.gz"
     },
     {
@@ -46,7 +47,7 @@
       "status": "PASS",
       "tests": 6,
       "failures": 0,
-      "seconds": 3.114,
+      "seconds": 5.168,
       "evidence": "review-controls.log.gz"
     },
     {
@@ -62,17 +63,17 @@
     {
       "command": "python docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py",
       "status": "PASS",
-      "acceptedBaselineFiles": 3889,
+      "acceptedBaselineFiles": 3919,
       "exactSuccessorFiles": 13,
-      "retainedNativeMethods": 317,
-      "currentNativeMethods": 323
+      "retainedNativeMethods": 321,
+      "currentNativeMethods": 327
     },
     {
       "command": "python docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_integration.py",
       "status": "PASS",
       "tests": 6,
       "failures": 0,
-      "seconds": 4.912,
+      "seconds": 5.385,
       "evidence": "integration-controls.log.gz"
     },
     {
@@ -80,18 +81,33 @@
       "status": "PASS",
       "tests": 32,
       "failures": 0,
-      "seconds": 0.965,
+      "seconds": 0.793,
       "evidence": "parallel-runner-controls.log.gz"
+    },
+    {
+      "command": "retained Para6 native union selection",
+      "status": "PASS",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 139.4,
+      "evidence": "native-para6-union-result.json"
+    },
+    {
+      "command": "unchanged Para6 content/fixture/reading/negative-control functions on current data",
+      "status": "PASS",
+      "ayahs": 110,
+      "cardTriplets": 2503,
+      "evidence": "retained-para6-verification.json"
     }
   ],
   "notCompletedLocally": [
     {
-      "command": "all 323 current native reader tests",
-      "status": "INTENTIONALLY_INTERRUPTED",
-      "completedPassingMethods": 24,
-      "completedPassingBatches": 3,
-      "reason": "Avoid serial duplication before the same complete, unchanged inventory runs on the concrete CI commit. Partial logs are retained outside published review evidence; no full local PASS is claimed.",
-      "requiredBeforeMerge": "All 323 current native methods must pass in preserved CI."
+      "command": "all 327 current native reader tests",
+      "status": "REQUIRED_IN_CI",
+      "reason": "The merged current suite has 327 methods. Two focused union batches passed 12 methods; complete execution remains required on the final merged commit. The earlier pre-merge323-method local run was intentionally interrupted and is not current union evidence.",
+      "requiredBeforeMerge": "All 327 current native methods must pass in preserved CI."
     },
     {
       "command": "tools/check.py, Android packaging and lint",
@@ -108,5 +124,27 @@
     "cause": "The parallel-runner synthetic repository lacked the five new mandatory Para 4 input paths; execution stopped in its controls before any Android native tests ran.",
     "repair": "Add exactly the five required paths to the synthetic fixture. Every original assertion, method and mandatory live input hash remains unchanged. The current integration gate authenticates the full file as accepted baseline bytes plus that exact insertion.",
     "localResult": "All 32 controls passed; fresh complete CI is required before merge."
+  },
+  "readingBaseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "acceptedConcurrentMain": "c438d263e56978a47503aea43fc31714f90123d1",
+  "concurrentMainReconciliation": {
+    "acceptedMain": "c438d263e56978a47503aea43fc31714f90123d1",
+    "acceptedTree": "1842ca332b85d7075311d18995acb41d953a260e",
+    "acceptedFiles": 3919,
+    "incomingNativeMethodsRetained": 321,
+    "currentNativeMethods": 327,
+    "incomingParaSixReviewFilesUnchanged": 30,
+    "incomingParaSixHelpersByteIdentical": [
+      "applyParaSixFreshFixtureTransitions",
+      "attachJuzSixArabic"
+    ],
+    "newMandatoryInputPathsRelativeIncoming": 3,
+    "sharedSurah004PathsRetainedOnce": true,
+    "fixtureBaselineRetained": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+    "historicalVerifyBodyLinesRetained": 96,
+    "historicalMatrixBodyLinesRetained": 1,
+    "independentTechnicalReview": "APPROVED by reference_audit",
+    "nativeFocusedTestsPassed": 12,
+    "nativeInputHashesUnchanged": true
   }
 }

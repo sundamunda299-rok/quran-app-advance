@@ -1,6 +1,6 @@
 # Para 4: fresh Arabic/Hindi reading and exact native taps
 
-Review date: **2026-12-10**. Accepted starting commit: **c83ce2e6da8cac3f3982211cea2a14fb8cf67980**. Easy Hindi edition: **1.3.94**.
+Review date: **2026-12-10**. Reading starting commit: **c83ce2e6da8cac3f3982211cea2a14fb8cf67980**. Integration accepts concurrent main **c438d263e56978a47503aea43fc31714f90123d1**, which merged Para 6 in PR #205. Easy Hindi edition: **1.3.95**.
 
 The app's immutable Tanzil Juz table defines Para 4 as **3:93–200 and 4:1–23**: **131 ayahs and 2,506 body words**, plus the four opening Bismillah words at Surah 4. This review follows those app boundaries. It does not change the Arabic, archived translations, other paras, or the 4:23–24 continuation.
 
@@ -54,7 +54,7 @@ Independent expectations contain **40 exact Arabic-to-Hindi selections, 43 Hindi
 
 Native execution uses **Android API 35, Robolectric 4.16.1 and native graphics** with the production reader/store classes. Both **360 px and 510 px** widths exercise collapsed/expanded Hindi, fresh selection and reselection, and actual touch/long-press events. The complete Para 4 traversal covers **131 ayahs, 2,506 body plus 4 opening Arabic targets, and 5,576 Hindi targets per width**. Target count changes from 5,574 are accounted for: 3:100 +1, 3:111 +1, 3:186 +1, 4:11 −2, and 4:19 +1.
 
-The focused suite also exercises **244 explicit reverse tap/hold checks per width**, **72 clause-boundary taps**, **280 neutral no-op checks**, and all Android-loaded card triplets. The full current native inventory retains every previous method and adds six: **317 → 323**, with none removed.
+The focused suite also exercises **244 explicit reverse tap/hold checks per width**, **72 clause-boundary taps**, **280 neutral no-op checks**, and all Android-loaded card triplets. The full current native inventory retains every method from the accepted concurrent main and adds six: **321 → 327**, with none removed. This includes the four native methods added by the concurrent Para 6 review.
 
 Execution evidence is stored under `tests/`:
 
@@ -62,7 +62,9 @@ Execution evidence is stored under `tests/`:
 - `native-focused-result.json`: the focused API 35 run and complete Para 4 traversal.
 - Compressed logs/XML preserve the underlying tool output.
 
-The completed local focused run passed **7 tests with zero failures, errors or skips**. All **117 existing Hindi validation tests**, **21 native-runner control tests** and **32 parallel-runner control tests** passed, and the complete offline pack rebuilt successfully. The **full 323-method current native suite and Android package build are required CI gates before merge**; their complete results, fingerprints and logs are published by the repository's [verification workflow](https://github.com/sundamunda299-rok/quran-app-advance/actions/workflows/verify-offline-content.yml). This report does not label a partial local full-suite run as a completed result.
+The completed local focused run passed **7 tests with zero failures, errors or skips**. All **117 existing Hindi validation tests**, **21 native-runner control tests** and **32 parallel-runner control tests** passed, and the complete offline pack rebuilt successfully. The **full 327-method current native suite and Android package build are required CI gates before merge**; their complete results, fingerprints and logs are published by the repository's [verification workflow](https://github.com/sundamunda299-rok/quran-app-advance/actions/workflows/verify-offline-content.yml). This report does not label a partial local full-suite run as a completed result.
+
+After the concurrent-main reconciliation, the Para 4 focused suite was rerun on the merged harness: **7/7 passed in 89.07 seconds**. A separate Para 6 preservation run also passed **5/5 in 139.4 seconds**, including its full 110-ayah traversal at both widths, all 2,503 Android-loaded cards and its independent literal/reverse/card expectations. Both runs had zero failures, errors or skips; their separate evidence is retained under `tests/`.
 
 Reproduce the content checks from the repository root:
 
@@ -81,9 +83,11 @@ Use the shared `native-reader` preparation and full runner documented in its REA
 
 No old review JSON or receipt is overwritten. Fourteen explicit historical assertion successors are needed for the reviewed prose/ownership changes in **3:122, 3:142, 3:149, 3:185 and 3:188**. `native-fixture-transitions.json` records the exact old/new cases; original file hashes, lengths, indices, fields and Arabic identities are checked. Every original assertion still runs. Both independent reviewers approved the transitions; see `inherited-fixture-transition-review.json` and the two integration review receipts.
 
-The new integration gate authenticates the accepted **3,889-file** tree, exact allowed successors, new evidence and native inventory. It executes the original accepted offline commands from a separate, authenticated copy of that tree and also executes the live current content checks, all 117 existing Hindi validation tests, pack checks and current native suite. A historical check is not silently interpreted as a check of changed content. The old command bodies and arguments remain exact. The sealed publication rejects changes outside the explicitly reviewed scope.
+The new integration gate authenticates the accepted **3,919-file** concurrent-main tree, exact allowed successors, new evidence and native inventory. It executes the original accepted offline commands from a separate, authenticated copy of that tree and also executes the live current content checks, all 117 existing Hindi validation tests, pack checks and current native suite. A historical check is not silently interpreted as a check of changed content. The old command bodies and arguments remain exact. The sealed publication rejects changes outside the explicitly reviewed scope.
 
-The existing parallel-runner controls construct a small synthetic repository. Its setup list now includes the five newly mandatory Para 4 source/export/transition paths. The integration gate permits exactly that five-line insertion in `juz-26-main-integration-2026-12-09/test_parallel_reader.py` as the thirteenth successor file; every pre-existing line and test assertion remains identical to the accepted baseline. The runner still requires all real inputs, and all 32 controls execute. Historical replay uses the original test file from its accepted tree.
+The existing parallel-runner controls construct a small synthetic repository. Its setup list includes all five required Para 4 source/export/transition paths. Concurrent main already provides the shared Surah 004 paths; the union adds only Surah 003 source/export and the Para 4 transition path. The integration gate permits exactly that three-line insertion in `juz-26-main-integration-2026-12-09/test_parallel_reader.py` as the thirteenth successor file; every pre-existing line and test assertion remains identical to the accepted concurrent-main baseline. The runner still requires all real inputs, and all 32 controls execute. Historical replay uses the original test file from its accepted tree.
+
+The concurrent merge changed 88 Para 6 source/runtime rows, disjoint from our 31 changed Para 4 rows. An independent comparison of all 340 source/export/runtime chapter files confirmed that all 131 Para 4 rows still match our reviewed result, all other rows match accepted `c438…`, and the incoming Para 6 evidence remains intact. The 87 expanded Para 6 deltas differ from its 88 source/runtime deltas only because its 4:148 edit changes a group note not represented in the expanded row. See `concurrent-main-data-review.json` for the exact identities and counts, and `concurrent-main-technical-review.json` for the independently checked native/helper/workflow union. The original `c83…` reading and inherited-fixture lineage remain explicitly historical; the final integration baseline is `c438…`.
 
 The starting tree is deliberately fixed. If `main` advances before merge, reconcile the new accepted baseline and review/verify its exact successors. Never restore another para's new work to satisfy an older fingerprint. Merge with an expected head SHA after current CI is green.
 

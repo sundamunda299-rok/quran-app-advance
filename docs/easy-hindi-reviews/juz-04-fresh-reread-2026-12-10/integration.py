@@ -22,10 +22,10 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = 'c83ce2e6da8cac3f3982211cea2a14fb8cf67980'
-BASELINE_TREE = '0fb78d0fd06786b1e47566348c5d6119a1cf0849'
-BASELINE_FILE_COUNT = 3889
-CONTRACT_SHA256 = '1430d9c9a4f86f54649fea87a7215aa7efb157b5318a4666f507dc253286d0ce'
+BASELINE = 'c438d263e56978a47503aea43fc31714f90123d1'
+BASELINE_TREE = '1842ca332b85d7075311d18995acb41d953a260e'
+BASELINE_FILE_COUNT = 3919
+CONTRACT_SHA256 = '7cd37027994aaa57f56b9f9f0fbda323b92ab60734f37221a39e8cf098c95640'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
 WORKFLOW = '.github/workflows/verify-offline-content.yml'
@@ -33,6 +33,7 @@ BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
 RUNNER = 'docs/easy-hindi-reviews/native-reader/run_all.py'
 PARALLEL_CONTROLS = 'docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py'
+PARA_SIX = 'docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 MANIFESTS = {'data/easy-hindi/manifest.json', 'app/src/main/assets/easy-hindi/manifest.json'}
@@ -142,17 +143,48 @@ def content_manifest(raw, root):
 
 
 def expected_parallel_controls():
-    """Add only the five newly mandatory synthetic inputs; retain all 32 controls."""
+    """Add only three Para 4 inputs; retain shared 004, Para 6 and all 32 controls."""
     before = original(PARALLEL_CONTROLS)
     anchor = b"                         'data/easy-hindi/006.json', 'source-vault/easy-hindi/surah-006.json',\n"
     inserted = b"""                         'data/easy-hindi/003.json',
                          'source-vault/easy-hindi/surah-003.json',
-                         'data/easy-hindi/004.json',
-                         'source-vault/easy-hindi/surah-004.json',
                          'docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-fixture-transitions.json',
 """
     require(before.count(anchor) == 1, 'Accepted synthetic input insertion point changed')
     return before.replace(anchor, inserted + anchor, 1)
+
+
+def verify_runner_scope(root):
+    """Keep all accepted runner logic, adding exactly the non-overlapping inputs."""
+    before, after = ast.parse(original(RUNNER)), ast.parse(safe_bytes(root, RUNNER))
+    additions = ('source-vault/easy-hindi/surah-003.json', 'data/easy-hindi/003.json',
+                 DIRECTORY + '/native-fixture-transitions.json')
+    function = next(n for n in after.body if isinstance(n, ast.FunctionDef) and n.name == 'input_hashes')
+    assignments = [n for n in ast.walk(function) if isinstance(n, ast.Assign)
+                   and any(isinstance(t, ast.Name) and t.id == 'paths' for t in n.targets)]
+    require(len(assignments) == 1 and isinstance(assignments[0].value, ast.Set),
+            'Native mandatory input inventory changed')
+    values = assignments[0].value.elts
+    for path in additions:
+        target = ast.dump(ast.parse(f'Path({path!r})', mode='eval').body)
+        matches = [i for i, node in enumerate(values) if ast.dump(node) == target]
+        require(len(matches) == 1, 'Para 4 mandatory input omitted or duplicated: ' + path)
+        values.pop(matches[0])
+    require(ast.dump(before) == ast.dump(after), 'Native runner changed beyond the three exact new inputs')
+
+
+def verify_retained_para_six(root):
+    """Exercise immutable Para 6 semantic functions on the current merged data."""
+    audit = module('para4_retained_para6_semantics', Path(root) / PARA_SIX / 'verify.py')
+    layers, helper = audit.load(root), audit.helpers(root)
+    views, coverage, canonical = audit.content_checks(root, layers, helper)
+    cases, fixtures = audit.fixture_checks(root, layers, views, helper)
+    # The exact version-pinned full gate is replayed on c438. Our metadata guard
+    # preserves its entire review block and validates the successor edition.
+    return {'coverage': coverage, 'independentFixtures': fixtures,
+            'recordedReadings': audit.reading_checks(root, layers, canonical),
+            'negativeControls': audit.baseline_controls(root, layers, cases, helper),
+            'freshReadingCredit': 0}
 
 
 def workflow_script(kind):
@@ -269,16 +301,18 @@ def verify(root=ROOT):
     helper.verify_extra_paths(root, set(baseline) | set(receipt['addedFiles']) | {CONTRACT})
     require(safe_bytes(root, WORKFLOW) == expected_workflow(), 'Historical workflow commands or current gates changed')
     require(safe_bytes(root, PARALLEL_CONTROLS) == expected_parallel_controls(),
-            'Parallel controls changed beyond the five mandatory synthetic input paths')
+            'Parallel controls changed beyond the three new mandatory synthetic input paths')
+    verify_runner_scope(root)
     before, _ = helper.native_methods(original(NATIVE))
     after, helper_hash = helper.native_methods(safe_bytes(root, NATIVE))
     native = json.loads(safe_bytes(root, DIRECTORY + '/native-contract.json'))
     require(set(native['additions']) == NATIVE_ADDITIONS, 'Unexpected added native tests')
-    helper.verify_test_inventory(before, after, helper_hash, native, 317, 'native')
+    helper.verify_test_inventory(before, after, helper_hash, native, 321, 'native')
     audit = module('para4_current_audit', root / DIRECTORY / 'verify.py').verify(root)
     return {'status': 'PASS', 'baseline': BASELINE, 'baselineFilesPreservedOrExplicitlySucceeded': len(baseline),
             'exactSuccessorFiles': len(receipt['successors']), 'sealedNewFiles': len(receipt['addedFiles']),
-            'retainedNativeMethods': len(before), 'currentNativeMethods': len(after), 'audit': audit}
+            'retainedNativeMethods': len(before), 'currentNativeMethods': len(after), 'audit': audit,
+            'retainedParaSix': verify_retained_para_six(root)}
 
 
 def authenticate_snapshot(snapshot):

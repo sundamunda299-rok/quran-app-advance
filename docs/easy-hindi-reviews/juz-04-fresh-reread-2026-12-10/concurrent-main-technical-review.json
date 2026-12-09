@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-12-10",
+  "reviewer": "/root/reference_audit",
+  "status": "APPROVED",
+  "scope": "Independent read-only review of the Para 4 technical union with incoming Para 6 main; no shared repository files or Git state modified by this reviewer.",
+  "acceptedMain": {
+    "commit": "c438d263e56978a47503aea43fc31714f90123d1",
+    "tree": "1842ca332b85d7075311d18995acb41d953a260e",
+    "trackedFileCount": 3919,
+    "identityIndependentlyVerified": true
+  },
+  "historicalLineage": {
+    "originalReadingBaseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+    "paraFourFixtureTransitionBaseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+    "paraFourFixtureTransitionCount": 14,
+    "paraFourFixtureTransitionSha256": "c1677768c9a745c865ceb413ccbb6087e76f30359804cbfab0c0a146cf28bcc0",
+    "readingAndTransitionHistoryRetained": true,
+    "machineScopeAndPublicationBaseline": "c438d263e56978a47503aea43fc31714f90123d1"
+  },
+  "incomingParaSixPreservation": {
+    "directory": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10",
+    "allThirtyTrackedFilesByteIdenticalToAcceptedMain": true,
+    "trackedEvidenceFilesCompared": 30,
+    "includes": [
+      "semantic fixtures",
+      "manual reading ledger",
+      "verification scripts",
+      "publication receipt",
+      "native evidence",
+      "parent replay receipts and logs"
+    ],
+    "helperBodiesByteIdentical": [
+      "applyParaSixFreshFixtureTransitions",
+      "attachJuzSixArabic"
+    ],
+    "allIncomingParaSixTestMethodBodiesByteIdentical": true,
+    "completeParaSixMetadataBlockRetained": true,
+    "acceptedEdition": "1.3.94",
+    "mergedEdition": "1.3.95",
+    "freshSemanticReadingCreditClaimedByThisTechnicalReview": 0
+  },
+  "nativeInventory": {
+    "acceptedMethodCount": 321,
+    "mergedMethodCount": 327,
+    "allAcceptedMethodNamesRetained": true,
+    "changedAcceptedMethods": [
+      "reviewedJuzFourLiteralTargetsKeepCompleteContext",
+      "productionTapsForEveryJuzFourWord"
+    ],
+    "changedAcceptedMethodsLimitedToPreviouslyApprovedParaFourEdits": true,
+    "addedMethods": [
+      "paraFourFreshClausesKeepCompleteSentences",
+      "paraFourFreshLiteralSelectionsAtBothWidths",
+      "paraFourFreshReverseTargetsAtBothWidthsAndLayouts",
+      "paraFourFreshWordCardsAtBothWidths",
+      "paraFourPublishedCardsMatchActualAndroidRuntime",
+      "paraFourSuppliedExplanationsNeverSelectAnUnrelatedWord"
+    ],
+    "nativeContractInventoryAndExactBodiesVerified": true,
+    "fixtureLoaderComposition": "Para4(Para6(Para7(existing overlays)))",
+    "bothPinnedFixtureTransitionReceiptsRetained": true,
+    "sharedHelperManualReview": [
+      "The Para 4 exact reverse-target branch precedes the unchanged Para 6 target branch; Para 6 target identity, uniqueness and adjacency assertions remain.",
+      "Para 6 reverse gestures still seed outside the complete expected Arabic target and remain included in completeFreshGestures.",
+      "Para 4 neutral exceptions are restricted to the five exact reviewed fragments and their verse/clause/note identities; no Para 6 exception was introduced.",
+      "The dedicated Para 6 individual-note assertions remain intact; Para 4 note coverage is added separately.",
+      "Relative to incoming main, traversal changes only the Para 4 lexical-touch expectation from 5574 to 5576; Para 6 attached-view tap/hold behavior and count remain."
+    ]
+  },
+  "runnerAndSyntheticControls": {
+    "runnerPath": "docs/easy-hindi-reviews/native-reader/run_all.py",
+    "syntheticControlPath": "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py",
+    "exactNewMandatoryInputs": [
+      "source-vault/easy-hindi/surah-003.json",
+      "data/easy-hindi/003.json",
+      "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-fixture-transitions.json"
+    ],
+    "newInputCount": 3,
+    "runnerAstOtherwiseIdenticalToAcceptedMain": true,
+    "syntheticFixtureIsExactAcceptedFilePlusThreeStrings": true,
+    "shared004AndIncoming005AndParaSixTransitionInputsRetainedWithoutDuplication": true,
+    "allThirtyTwoExistingControlTestsRetained": true
+  },
+  "workflowAndReplay": {
+    "workflowPath": ".github/workflows/verify-offline-content.yml",
+    "currentWorkflowEqualsAuthenticatedTransformationOfAcceptedMain": true,
+    "nativeReaderJobBodyByteIdenticalToAcceptedMain": true,
+    "acceptedOfflineBodiesExtractedVerbatim": [
+      "verify",
+      "historical"
+    ],
+    "acceptedOfflineBodySourceCommit": "c438d263e56978a47503aea43fc31714f90123d1",
+    "snapshotCommitTreeAndInputAuthenticationBeforeAndAfterReplayPreserved": true,
+    "replayCommandFailuresPropagate": true,
+    "fullLiveHindiValidationInvocationRetained": true,
+    "historicalReplayExecutionClaimedByThisReview": false,
+    "clarification": "The two accepted shell bodies are retained for exact snapshot replay. The new current workflow wraps those bodies and separately runs the current gates; this review checked the source transformation and authentication, not a full historical workflow execution."
+  },
+  "executedChecks": {
+    "parallelRunnerControls": {
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py"
+      ],
+      "testsRun": 32,
+      "secondsReportedByUnittest": 0.893,
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    "retainedParaSixLiveSemanticFunctions": {
+      "entryPoint": "juz-04-fresh-reread-2026-12-10/integration.py::verify_retained_para_six(root)",
+      "implementation": "Calls unchanged incoming Para 6 content_checks, fixture_checks, reading_checks and baseline_controls on current merged data.",
+      "status": "PASS",
+      "coverage": {
+        "ayahs": 110,
+        "bodyWords": 2503,
+        "openingWords": 4,
+        "runtimeClauses": 366,
+        "lexicalHindiSegments": 2968,
+        "sharedHindiSegments": 124,
+        "retainedPhraseGroups": 19,
+        "groupedArabicWords": 45,
+        "cardTripletsCompared": 2503
+      },
+      "independentFixtures": {
+        "literalCompared": 188,
+        "literalPassed": 188,
+        "reverseCompared": 141,
+        "reversePassed": 141,
+        "noteCompared": 30,
+        "notePassed": 30,
+        "baseCompared": 48,
+        "basePassed": 48,
+        "fullAyahCasesPassed": 4
+      },
+      "recordedReadings": {
+        "primaryAyahRecords": 110,
+        "primaryArabicWords": 2503,
+        "currentSourceIdentitiesChecked": 110,
+        "independentlyCrossReadSupplementalRows": 18
+      },
+      "negativeControls": {
+        "baselineLiteralCasesRejected": 167,
+        "baselineLiteralCasesRetained": 21,
+        "recomputedChanges": {
+          "sourceRows": 88,
+          "fullParagraphs": 17,
+          "summaries": 2,
+          "runtimeCardTriplets": 211,
+          "expandedExportCardTriplets": 210
+        }
+      },
+      "freshReadingCredit": 0
+    },
+    "readOnlyStructuralAssertions": [
+      "Accepted commit/tree and full tracked-file inventory",
+      "All 30 incoming Para 6 file bytes against Git blob identities",
+      "Native method inventory, replacements, additions and helper contract",
+      "Exact incoming Para 6 dedicated helper bodies and composed fixture loader",
+      "Exact three-input runner AST change and three-string synthetic fixture change",
+      "Exact workflow transformation, unchanged native job and both accepted offline shell bodies",
+      "Manifest metadata preservation and edition advancement",
+      "Separate current machine baseline and historical reading/fixture baseline"
+    ]
+  },
+  "limitations": [
+    "No Android/native test execution is claimed by this independent audit; the technical agent runs the native suites separately.",
+    "No final publication-seal PASS is claimed. Publication was intentionally unsealed pending final evidence when reviewed.",
+    "This is a technical preservation review, not a fresh Arabic/Hindi reading of Para 6."
+  ],
+  "remainingNormalGates": [
+    "Finalize and authenticate the publication receipt after collecting final evidence",
+    "Record actual native rerun results on the merged technical union"
+  ],
+  "blockers": []
+}
