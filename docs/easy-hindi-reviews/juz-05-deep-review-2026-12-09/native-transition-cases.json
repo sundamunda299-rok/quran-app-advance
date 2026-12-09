@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "baselineCommit": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+  "files": {
+    "docs/easy-hindi-reviews/juz-05-focused-audit-2026-12-05/literal-cases.json": {
+      "sha256": "f9785cdbd06c6e7c0885a89047539c6f4476b3440d276786378c30b322e3dd8b",
+      "caseCount": 113
+    },
+    "docs/easy-hindi-reviews/juz-05-focused-audit-2026-12-05/meaning-cases.json": {
+      "sha256": "37da56e6c7e5fa561eb6c1ca2943afda4ecb13794662d5dcf79b65c5cf109bc0",
+      "caseCount": 71
+    },
+    "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/base-cases.json": {
+      "sha256": "b22fc99839e66c6c6479a71303b20cecf30a5d9e0192b046f89571f7a4ce1180",
+      "caseCount": 100
+    },
+    "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/literal-cases.json": {
+      "sha256": "1411ffedb765ec9a939df4cc9916a2c39f535202eae6dc499d3a6634a35889de",
+      "caseCount": 105
+    },
+    "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/reverse-cases.json": {
+      "sha256": "a1126a45b42f24d13db777c5302b99023b33f782cfb6be506ad0d9d63fed7ed1",
+      "caseCount": 82
+    },
+    "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/neutral-cases.json": {
+      "sha256": "0685f13017c120ff5fe0b1629406aa6304ebd441a2526950fbd4ea7c6ae199ab",
+      "caseCount": 8
+    },
+    "docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/neutral-cases.json": {
+      "sha256": "dbdd7df3cb92cf252c7aa0230cdf8579febf5e57a71332c8350b2e2b1120cd90",
+      "caseCount": 37
+    },
+    "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/literal-cases.json": {
+      "sha256": "9150d358c0d53b0b55b84dd69cda29f6a3657575796a5c768e7ce996ef8eb0ed",
+      "caseCount": 145
+    },
+    "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/reverse-cases.json": {
+      "sha256": "d801ed2238d8523403f62e568abda31d279ba25b02cbe6acffae72ec97cf1314",
+      "caseCount": 218
+    }
+  },
+  "transitions": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-05-focused-audit-2026-12-05/literal-cases.json",
+      "index": 107,
+      "before": {
+        "surah": 4,
+        "ayah": 142,
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "लोगों के सामने दिखावा करते हैं और",
+            "text": "दिखावा करते हैं"
+          }
+        ]
+      },
+      "after": {
+        "surah": 4,
+        "ayah": 142,
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "जब वे नमाज़",
+            "text": "वे"
+          },
+          {
+            "anchor": "लोगों के सामने दिखावा करते हैं और",
+            "text": "दिखावा करते हैं"
+          }
+        ]
+      },
+      "reason": "يُرَاءُونَ contains the plural subject; include only the shared वे, retaining the exact दिखावा करते हैं predicate and excluding the neighboring standing/remembering predicates."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-05-focused-audit-2026-12-05/literal-cases.json",
+      "index": 112,
+      "before": {
+        "surah": 4,
+        "ayah": 147,
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "अल्लाह क़दर करने वाला है",
+            "text": "क़दर करने वाला"
+          }
+        ]
+      },
+      "after": {
+        "surah": 4,
+        "ayah": 147,
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "अल्लाह क़दर करने वाला",
+            "text": "क़दर करने वाला"
+          }
+        ]
+      },
+      "reason": "The common है now follows both attributes and belongs to وَكَانَ; retain the exact शَاكِرًا adjective selection without importing the copula."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-05-focused-audit-2026-12-05/meaning-cases.json",
+      "index": 68,
+      "before": {
+        "surah": 4,
+        "ayah": 142,
+        "word": 13,
+        "gloss": "दिखावा करते हैं",
+        "noteContains": [
+          "يُرَاءُونَ में दिखावा करना मुराद है। यहाँ वे नमाज़ लोगों को दिखाने और उनकी नज़र में अच्छा बनने के लिए करते हैं; केवल कोई चीज़ दिखाने की सामान्य क्रिया नहीं है।"
+        ]
+      },
+      "after": {
+        "surah": 4,
+        "ayah": 142,
+        "word": 13,
+        "gloss": "वे दिखावा करते हैं",
+        "noteContains": [
+          "इस क्रिया का कर्ता भी वही वे लोग हैं।",
+          "यहाँ दिखावा लोगों को अपनी नमाज़ दिखाने के अर्थ में है।"
+        ]
+      },
+      "reason": "The plural verb card explicitly retains its subject वे. Retain the independently checked worship/showing-off explanation and additionally require the new shared-subject explanation."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/base-cases.json",
+      "index": 85,
+      "before": {
+        "ref": "4:133",
+        "word": 3,
+        "base": "तुम्हें हटा दे",
+        "context": "तुम्हें हटा सकता है"
+      },
+      "after": {
+        "ref": "4:133",
+        "word": 3,
+        "base": "वह तुम्हें हटा दे",
+        "context": "वह तुम्हें हटा सकता है"
+      },
+      "reason": "يُذْهِبْكُمْ has Allah as its subject; restore वह in both individual meanings while retaining its object and conditional action."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/literal-cases.json",
+      "index": 18,
+      "before": {
+        "ref": "4:147",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": ", सब जानता है",
+            "text": "सब जानता है"
+          }
+        ]
+      },
+      "after": {
+        "ref": "4:147",
+        "word": 11,
+        "pieces": [
+          {
+            "anchor": "क़दर करने वाला, सब जानने वाला है",
+            "text": "सब जानने वाला"
+          }
+        ]
+      },
+      "reason": "عَلِيمًا is the knowing attribute; the following है belongs to وَكَانَ and must not be selected with this adjective."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/literal-cases.json",
+      "index": 48,
+      "before": {
+        "ref": "4:91",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "तुमसे भी सुरक्षित रहें",
+            "text": "भी"
+          },
+          {
+            "anchor": "सुरक्षित रहें और अपनी",
+            "text": "और"
+          },
+          {
+            "anchor": "अपनी क़ौम से भी सुरक्षित रहें",
+            "text": "भी सुरक्षित रहें"
+          }
+        ]
+      },
+      "after": {
+        "ref": "4:91",
+        "word": 6,
+        "pieces": [
+          {
+            "anchor": "कि वे तुमसे",
+            "text": "वे"
+          },
+          {
+            "anchor": "तुमसे भी सुरक्षित रहें",
+            "text": "भी"
+          },
+          {
+            "anchor": "सुरक्षित रहें और अपनी",
+            "text": "और"
+          },
+          {
+            "anchor": "अपनी क़ौम से भी सुरक्षित रहें",
+            "text": "भी सुरक्षित रहें"
+          }
+        ]
+      },
+      "reason": "وَيَأْمَنُوا carries the same plural subject as the prior verb; add only the shared वे and retain every existing conjunction, repeated भी, and safety-predicate expectation."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/literal-cases.json",
+      "index": 82,
+      "before": {
+        "ref": "4:133",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "तो तुम्हें हटा सकता है",
+            "text": "तुम्हें हटा सकता है"
+          }
+        ]
+      },
+      "after": {
+        "ref": "4:133",
+        "word": 3,
+        "pieces": [
+          {
+            "anchor": "अगर वह चाहे",
+            "text": "वह"
+          },
+          {
+            "anchor": "तो तुम्हें हटा सकता है",
+            "text": "तुम्हें हटा सकता है"
+          }
+        ]
+      },
+      "reason": "The subject of يُذْهِبْكُمْ is expressed once as वह; include that exact shared pronoun, retaining the original removal predicate and excluding चाहे."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/reverse-cases.json",
+      "index": 15,
+      "before": {
+        "ref": "4:147",
+        "word": 11,
+        "anchor": ", सब जानता है",
+        "text": "सब जानता है"
+      },
+      "after": {
+        "ref": "4:147",
+        "word": 11,
+        "anchor": "क़दर करने वाला, सब जानने वाला है",
+        "text": "सब जानने वाला"
+      },
+      "reason": "Each lexical word in the revised knowing attribute still selects عَلِيمًا at word11; the copula has its separate وَكَانَ owner."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/neutral-cases.json",
+      "index": 7,
+      "before": {
+        "ref": "4:147",
+        "word": 11,
+        "anchor": "और सब जानता है",
+        "text": "और",
+        "linkedRemainder": "सब जानता है",
+        "replacementAnchor": "क़दर करने वाला है, सब जानता",
+        "replacementText": "जानता",
+        "replacementWord": 11
+      },
+      "after": {
+        "ref": "4:147",
+        "word": 11,
+        "anchor": "और सब जानता है",
+        "text": "और",
+        "linkedRemainder": "सब जानता है",
+        "replacementAnchor": "क़दर करने वाला, सब जानने वाला",
+        "replacementText": "जानने",
+        "replacementWord": 11
+      },
+      "reason": "Keep the old false-conjunction rejection and exact word11 reverse target, relocating the lexical check to the corrected adjective जानने; no test is dropped."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/neutral-cases.json",
+      "index": 36,
+      "before": {
+        "ref": "4:147",
+        "sourceClauseStart": 8,
+        "kind": "lexical",
+        "anchor": "क़दर करने वाला है और सब जानता",
+        "text": "और",
+        "sourceText": "और ",
+        "reason": "Hindi joins two adjacent Arabic descriptions; there is no corresponding wa at this position. Do not borrow an earlier conjunction or attach it to one adjective.",
+        "noteAssessment": "Existing meaning notes and separate word cards suffice for the description. This inventory explicitly records the supplied Hindi conjunction; no clause merge or new Arabic owner is required.",
+        "replacementAnchor": "क़दर करने वाला है, सब जानता",
+        "replacementText": "जानता",
+        "replacementWord": 11
+      },
+      "after": {
+        "ref": "4:147",
+        "sourceClauseStart": 8,
+        "kind": "lexical",
+        "anchor": "क़दर करने वाला है और सब जानता",
+        "text": "और",
+        "sourceText": "और ",
+        "reason": "Hindi joins two adjacent Arabic descriptions; there is no corresponding wa at this position. Do not borrow an earlier conjunction or attach it to one adjective.",
+        "noteAssessment": "Existing meaning notes and separate word cards suffice for the description. This inventory explicitly records the supplied Hindi conjunction; no clause merge or new Arabic owner is required.",
+        "replacementAnchor": "क़दर करने वाला, सब जानने वाला",
+        "replacementText": "जानने",
+        "replacementWord": 11
+      },
+      "reason": "Keep the old false-conjunction rejection and exact word11 reverse target, relocating the lexical check to the corrected adjective जानने; no test is dropped."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/literal-cases.json",
+      "index": 9,
+      "before": {
+        "ref": "4:66",
+        "word": 22,
+        "pieces": [
+          {
+            "anchor": "उस दी हुई सीख पर",
+            "text": "उस"
+          },
+          {
+            "anchor": "उस दी हुई सीख पर",
+            "text": "पर"
+          }
+        ]
+      },
+      "after": {
+        "ref": "4:66",
+        "word": 22,
+        "pieces": [
+          {
+            "anchor": "उस सीख पर",
+            "text": "उस"
+          },
+          {
+            "anchor": "उस सीख पर",
+            "text": "पर"
+          }
+        ]
+      },
+      "reason": "The continuous passive يُوعَظُونَ is now जो उन्हें दी जाती है; بِهِ still owns only the shared उस and its preposition पर, not the adjacent noun or verb."
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/reverse-cases.json",
+      "index": 13,
+      "before": {
+        "ref": "4:66",
+        "word": 20,
+        "anchor": "उस दी हुई सीख पर",
+        "text": "उस"
+      },
+      "after": {
+        "ref": "4:66",
+        "word": 20,
+        "anchor": "उस सीख पर",
+        "text": "उस"
+      },
+      "reason": "The revised sentence keeps مَا word20 as primary reverse owner of उस while بِهِ word22 remains its additional forward owner."
+    }
+  ]
+}

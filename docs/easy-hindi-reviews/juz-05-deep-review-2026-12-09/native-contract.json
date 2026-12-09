@@ -1,0 +1,25 @@
+{
+  "baselineMethodCount": 309,
+  "methodCount": 313,
+  "additions": {
+    "paraFiveContinuationScrollKeepsNewSourceSelection": "ddb0de605b472c83b5369bd429dfb8e5bc8a35136ac71af7107e708648a4d6f9",
+    "paraFiveContinuationWithoutPriorAyahKeepsExactFallback": "1cf3e05ab9c4cda495853b3498a53fba62ab0586411d5716b4de7720733e8cef",
+    "paraFiveDisplayedContinuationSelectsExactPriorPredicateBothWays": "7c2d54cbf5b0224f3e642f91dcb33687fbc2d85c24a0a522fce9274f0fe18fb0",
+    "paraFiveFreshSharedPronounsSelectOnlyTheirOwnPredicates": "f36482be7db961c2f18e18591b54c79837f9b11ebb0dbc75919d08f4cdfac660"
+  },
+  "replacements": [
+    {
+      "method": "paraFiveWordReviewSuppliedHindiStaysNeutralAtBothWidths",
+      "before": "JSONArray rows = new JSONArray(Files.readString(REPO.resolve(\n                \"docs/easy-hindi-reviews/juz-05-word-review-2026-12-07/neutral-cases.json\")));",
+      "after": "JSONArray rows = reviewedCases(\"juz-05-word-review-2026-12-07\", \"neutral-cases.json\");",
+      "reason": "Use the authenticated literal successor loader for the revised 4:147 adjective. All original assertions, case counts, tap/hold loops, widths, neighbor checks and forbidden-conjunction checks stay byte-identical."
+    },
+    {
+      "method": "paraFiveInsertedConjunctionsRemainNeutral",
+      "before": "JSONArray rows = new JSONArray(Files.readString(REPO.resolve(\n                \"docs/easy-hindi-reviews/juz-05-final-audit-2026-12-06/neutral-cases.json\")));",
+      "after": "JSONArray rows = reviewedCases(\"juz-05-final-audit-2026-12-06\", \"neutral-cases.json\");",
+      "reason": "Use the authenticated literal successor loader for the revised 4:147 adjective. All original assertions, case counts, tap/hold loops, widths, neighbor checks and forbidden-conjunction checks stay byte-identical."
+    }
+  ],
+  "helpersSha256": "cd423f5bb66e0f6281a73a4fefaa98e406a4c3c3809d024f22818fa64c617553"
+}
