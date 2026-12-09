@@ -84,3 +84,13 @@ All 303 accepted native methods remain present; four new methods bring the total
 - [Publication boundary](PUBLICATION.md)
 
 This records careful AI editorial review and executed software checks. It does not claim human scholar certification, a physical-device run or a mathematical guarantee that no translation judgment can ever be improved.
+
+## CI verification budget follow-up
+
+The accepted Para 9 main run `48319228153` ended its `verify` job `148357165402` with conclusion **cancelled** at approximately 35 minutes 12 seconds. Its complete log contained no assertion failure or traceback: 163 core checks, the 6,236-address checks and corpus retrieval had passed, while Android packaging/lint had not yet been reached. The cancellation timing is consistent with the inherited 35-minute job budget; the log and normalized metadata do not definitively identify the cancellation mechanism.
+
+The first Para 7 PR run `48322160947` then reproduced the cancellation after approximately 35 minutes 12 seconds (`verify` job `148367599840`). Its only error line was “The operation was canceled.”; no assertion failure or traceback appeared. It had passed the 57 Para 24 addendum controls and a complete offline content build and was verifying the accepted Para 24 note follow-up when interrupted. Android packaging had not started. Both historical matrix jobs and all 307 native reader methods passed in this same run. These are earlier-head results; the amended head still requires the full hosted gates.
+
+The scoped follow-up gives only the current `verify` job **60 minutes**. Every command, assertion, network restriction, native job and historical matrix job remains unchanged. No translation, source, runtime asset, native method or fixture changes. The exact workflow transformation and its control also reject restoring the shorter budget. The new head must run the complete CI suite; an earlier run is not substituted for that gate.
+
+`ci-budget-successor.json` records the observed predecessor evidence and exact change. The pre-budget publication/control/workflow bytes and documentation are preserved separately. Earlier receipts keep their original outcomes and tested identities.

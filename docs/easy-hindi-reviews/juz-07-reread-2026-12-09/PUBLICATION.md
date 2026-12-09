@@ -14,7 +14,7 @@ The accepted predecessor is main commit `5d376b0c7badfb3937517aa85a1144480b0c1f0
 | `ReaderHitTest.java` | Four new Para 7 methods, a stronger existing Para 7 traversal, and seven precisely recorded helper successors. The other 302 accepted test bodies remain exact. The complete inventory grows from 303 to 307 methods. |
 | Native `run_all.py` and its parallel-runner control fixture | Only the new `native-fixture-transitions.json` input is added. All existing dependencies and execution logic remain unchanged. |
 | The original Juz 6–7 verifier | Four lines authenticate and reverse the new rows before its existing checks. Every previous assertion remains present. |
-| The offline-content workflow | The authenticated outer replay routing and the five current Para 7 commands described below. |
+| The offline-content workflow | The authenticated outer replay routing, the five current Para 7 commands and the exact verify-job budget increase from 35 to 60 minutes described below. |
 
 The fourteen-file list is closed. All other accepted files must match their original Git blob and mode. The existing generated SQLite allowance remains limited to a correct `sqlite_sha256` in the content manifest; it cannot change any other content-manifest field. New evidence is confined to this review directory and is individually hashed.
 
@@ -48,7 +48,7 @@ git worktree add --detach "$RUNNER_TEMP/accepted-para7-main9-baseline" "$accepte
 git -C "$RUNNER_TEMP/accepted-para7-main9-baseline" diff --exit-code "$accepted" --
 ```
 
-The current offline job adds `verify.py`, `test_review.py`, `verify_preservation.py`, `test_preservation.py`, and `test_integration.py` from this directory. The live Para 9, Para 10 and Para 13 semantic commands remain present. The complete native job, Android packaging and lint commands, historical replay matrix, networking restrictions and timeouts remain unchanged. Native execution discovers all 307 methods, including the four additions; it is never replaced by the focused review run.
+The current offline job adds `verify.py`, `test_review.py`, `verify_preservation.py`, `test_preservation.py`, and `test_integration.py` from this directory. The live Para 9, Para 10 and Para 13 semantic commands remain present. The complete native job, Android packaging and lint commands, historical replay matrix and networking restrictions remain unchanged. Only the current verify-job budget increases from 35 to 60 minutes for the observed runtime reason recorded below. Native execution discovers all 307 methods, including the four additions; it is never replaced by the focused review run.
 
 The current guard and its negative controls can be reproduced after preparing the exact snapshot:
 
@@ -66,3 +66,13 @@ Before Para 9 merged, the local Para 7 checkpoint was `beac302d33ec32e75f7cf7e47
 `publication-verification.json` and `tests/publication/accepted-para14-integration-tests.*` retain those actual outcomes. They do not claim to test the later Para 9 composition. `publication-before-main9.json`, `integration-before-main9.py.txt`, and `PUBLICATION-before-main9.md` preserve the exact checkpoint control/evidence bytes. `publication-tested-before-main9.json` preserves the exact earlier receipt named by the completed controls; its SHA-256 was checked against the recorded result before saving it. Current composition outcomes are recorded separately, without rewriting this history.
 
 The Para 9 merge changes no Para 7 source, expanded export or Android asset. Its four additional native tests and its ninth-para Hindi target-count correction remain accepted. The composed native contract records the same eight Para 7 method/helper successors against that new predecessor, keeping all 303 incoming method identities and adding the four reviewed Para 7 methods.
+
+## CI verification budget follow-up
+
+The accepted Para 9 main run `48319228153` ended its `verify` job `148357165402` with conclusion **cancelled** at approximately 35 minutes 12 seconds. Its complete log contained no assertion failure or traceback: 163 core checks, the 6,236-address checks and corpus retrieval had passed, while Android packaging/lint had not yet been reached. The cancellation timing is consistent with the inherited 35-minute job budget; the log and normalized metadata do not definitively identify the cancellation mechanism.
+
+The first Para 7 PR run `48322160947` then reproduced the cancellation after approximately 35 minutes 12 seconds (`verify` job `148367599840`). Its only error line was “The operation was canceled.”; no assertion failure or traceback appeared. It had passed the 57 Para 24 addendum controls and a complete offline content build and was verifying the accepted Para 24 note follow-up when interrupted. Android packaging had not started. Both historical matrix jobs and all 307 native reader methods passed in this same run. These are earlier-head results; the amended head still requires the full hosted gates.
+
+The scoped follow-up gives only the current `verify` job **60 minutes**. Every command, assertion, network restriction, native job and historical matrix job remains unchanged. No translation, source, runtime asset, native method or fixture changes. The exact workflow transformation and its control also reject restoring the shorter budget. The new head must run the complete CI suite; an earlier run is not substituted for that gate.
+
+`ci-budget-successor.json` records the observed predecessor evidence and exact change. The pre-budget publication/control/workflow bytes and documentation are preserved separately. Earlier receipts keep their original outcomes and tested identities.

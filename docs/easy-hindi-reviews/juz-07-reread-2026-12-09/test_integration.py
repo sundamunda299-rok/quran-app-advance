@@ -173,6 +173,13 @@ class Para7Integration(unittest.TestCase):
         review.verify_workflow()
 
     def test_historical_arguments_and_current_routes_cannot_be_dropped(self):
+        budget_after = b'  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 60\n'
+        budget_before = b'  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 35\n'
+        self.assertEqual(review.safe_bytes(review.ROOT, review.WORKFLOW).count(budget_after), 1)
+        with self.subTest(budget='restored inherited 35-minute limit'), self.altered_bytes(
+                review.WORKFLOW, lambda raw: raw.replace(budget_after, budget_before, 1)):
+            with self.assertRaisesRegex(ValueError, 'Workflow differs beyond exact'):
+                review.verify_workflow()
         markers = [b' --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication"',
                    b'          python3 tools/test_easy_hindi_validation.py JuzTenDeepReviewGate\n',
                    b'          python3 docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py\n']

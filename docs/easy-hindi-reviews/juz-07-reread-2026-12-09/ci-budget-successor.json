@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "acceptedBaseline": "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+  "publishedPara7HeadBeforeBudget": "3890dd132824479fd61fac849f8a179b1024a71f",
+  "publishedTreeBeforeBudget": "81c504cc68726305aa8e6a540f9df34ea239b659",
+  "change": {
+    "path": ".github/workflows/verify-offline-content.yml",
+    "job": "verify",
+    "setting": "timeout-minutes",
+    "before": 35,
+    "after": 60
+  },
+  "observedPredecessorRun": {
+    "runId": 48319228153,
+    "jobId": 148357165402,
+    "conclusion": "cancelled",
+    "approximateElapsed": "35 minutes 12 seconds",
+    "cancellationLogUTC": "2026-12-09T14:38:56.8511070Z",
+    "logSha256": "3afadc00d23848bd7e9f1f05f0a4cfd2eadc5c14c52ac164f1a53a1b4a02b0c0",
+    "observations": [
+      "No assertion failure or traceback was found in the complete log.",
+      "Core checks reported 163 passed; corpus routing, normalization and audio-boundary regressions passed.",
+      "The log reported all 6,236 audio addresses verified and successful corpus/retrieval checks.",
+      "The Android packaging and lint step was not reached.",
+      "The other three accepted-baseline jobs completed successfully and no newer main commit was present."
+    ],
+    "reasonExplicitlyConfirmed": false,
+    "interpretation": "The cancellation timing is consistent with the 35-minute job budget. Normalized metadata says cancelled; the log does not definitively identify its cancellation mechanism."
+  },
+  "preservedExecution": {
+    "allCommandsAndAssertions": true,
+    "nativeJobUnchanged": true,
+    "historicalJobsUnchanged": true,
+    "offlineNetworkingRestrictionUnchanged": true,
+    "sourceAndGeneratedContentUnchanged": true,
+    "fullCiRequiredOnNewHead": true
+  },
+  "preBudgetArchives": {
+    "publication-before-budget.json": "60dfcb797fc6b43d37669fb52b669f3334719f66fd1ab868322b5baca71b2902",
+    "integration-before-budget.py.txt": "88ce5da72e11852793f383b38d0460264dde4dce08e90e83ca78e348614ba312",
+    "PUBLICATION-before-budget.md": "080f01300644cc1b99eda6d7561d07bc54fbe42e6150e20eed8caf62be0b2dce",
+    "README-before-budget.md": "534b7ee7e1ccea56add1d94187c9843eec51f378c06e0e52bb50fbce96110e01",
+    "workflow-before-budget.yml.txt": "4e305eca5a928439730cb96c776e94d7aa4050f4faa43b290471710cca6af114"
+  },
+  "preBudgetPublishedHistoricalResults": [
+    {
+      "runId": 48322160947,
+      "jobId": 148367600118,
+      "matrix": "main",
+      "conclusion": "success",
+      "finalAcceptedPublicationReplay": "PASS"
+    },
+    {
+      "runId": 48322160947,
+      "jobId": 148367600278,
+      "matrix": "para26",
+      "conclusion": "success",
+      "finalAcceptedPublicationReplay": "PASS"
+    }
+  ],
+  "observedCurrentPrRun": {
+    "runId": 48322160947,
+    "jobId": 148367599840,
+    "conclusion": "cancelled",
+    "approximatelyElapsed": "35 minutes 12 seconds",
+    "firstLogUTC": "2026-12-09T14:18:29.7059521Z",
+    "cancellationLogUTC": "2026-12-09T14:53:41.5362999Z",
+    "logSha256": "457cc73e20e3f06e6c311b7565eae6fad99cdc2d859c5ad15931a605e35f46eb",
+    "observations": [
+      "The only error line was: The operation was canceled. No assertion failure or traceback was found in the complete log.",
+      "The offline step had most recently passed the 57 Para24 addendum controls and a complete attributed/offline content build; it was executing the accepted Para24 note-followup verification when cancelled.",
+      "The Android packaging and lint step was not reached.",
+      "Both historical matrix jobs and the full 307-method native reader job completed successfully."
+    ],
+    "reasonExplicitlyConfirmed": false,
+    "interpretation": "The cancellation timing is consistent with the inherited 35-minute job budget, as with the accepted baseline. The normalized metadata does not explicitly identify the cancellation mechanism."
+  },
+  "preBudgetPublishedNativeResult": {
+    "runId": 48322160947,
+    "jobId": 148367600289,
+    "conclusion": "success",
+    "methods": 307
+  }
+}

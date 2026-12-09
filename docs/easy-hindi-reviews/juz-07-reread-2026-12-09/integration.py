@@ -44,7 +44,7 @@ ASSET_MANIFEST = 'app/src/main/assets/easy-hindi/manifest.json'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
-CONTRACT_SHA256 = '60dfcb797fc6b43d37669fb52b669f3334719f66fd1ab868322b5baca71b2902'
+CONTRACT_SHA256 = 'b04784eb7e69f665e34a4d7dee82a539013a218bed2508d5948670bd45c84bde'
 SURAHS = (5, 6)
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in SURAHS}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi')
@@ -235,6 +235,13 @@ def verify_metadata(helper, root=ROOT):
 def expected_workflow():
     """Add a scoped outer gate; preserve each accepted command's exact arguments."""
     text = original(WORKFLOW).decode()
+    # The accepted verification job was cancelled near its 35-minute
+    # budget after passing core checks. Retain every command and allow
+    # the offline checks, Android packaging and lint time to finish.
+    budget_before = '  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 35\n'
+    budget_after = '  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 60\n'
+    require(text.count(budget_before) == 1, 'Accepted verify-job budget differs')
+    text = text.replace(budget_before, budget_after, 1)
     anchor = f"      - '{PREVIOUS}/**'\n"
     require(text.count(anchor) == 2, 'Accepted workflow path filters differ')
     text = text.replace(anchor, anchor + f"      - '{DIRECTORY}/**'\n")

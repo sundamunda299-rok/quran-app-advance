@@ -24,7 +24,7 @@ def reason(path):
         review.NATIVE_RUNNER: 'Capture the one new historical-fixture transition dependency.',
         review.PARALLEL_TESTS: 'Prepare the same one transition dependency in runner controls.',
         review.HISTORICAL_VERIFIER: 'Read-only authenticated reversal before existing historical gates.',
-        review.WORKFLOW: 'Preserve accepted commands/arguments and add Para 7 validation and snapshot.',
+        review.WORKFLOW: 'Preserve all accepted checks; add Para 7 validation/snapshot and the reviewed 60-minute verify budget.',
         review.MANIFEST: 'Mirror reviewed metadata and exact Surah 5/6 generated hashes.',
         review.ASSET_MANIFEST: 'Mirror reviewed metadata and exact Surah 5/6 generated hashes.',
     }[path]
