@@ -105,21 +105,35 @@ class ReviewControls(unittest.TestCase):
             gate.verify_native_counts(self.layers, self.counts, native_raw=stale)
 
     def test_prior_publication_gate_and_ci_replay_routing_are_preserved(self):
-        for filename in ('verify_integration.py', 'test_integration.py'):
-            path = gate.LATEST + '/' + filename
-            self.assertEqual(gate.safe_bytes(gate.ROOT, path), gate.original(path))
+        for directory in (gate.LATEST, gate.PARA20):
+            for filename in ('verify_integration.py', 'test_integration.py'):
+                path = directory + '/' + filename
+                self.assertEqual(gate.safe_bytes(gate.ROOT, path), gate.original(path))
         self.assertEqual(gate.safe_bytes(gate.ROOT, gate.WORKFLOW), gate.expected_workflow())
         workflow = gate.expected_workflow().decode()
         self.assertIn('accepted=' + gate.BASELINE, workflow)
         self.assertIn('accepted=' + gate.READING_BASELINE, workflow)
         self.assertIn('cd "$RUNNER_TEMP/accepted-para25-fresh-publication"', workflow)
         self.assertIn('--accepted-snapshot "$RUNNER_TEMP/accepted-para25-fresh-baseline"', workflow)
+        self.assertIn('--para20-snapshot "$RUNNER_TEMP/accepted-para20-fresh-publication"', workflow)
+        self.assertNotIn('python3 ' + gate.PARA20 + '/verify_integration.py', workflow)
+        self.assertNotIn('python3 ' + gate.PARA20 + '/test_integration.py', workflow)
         build = '          python3 tools/build_easy_hindi.py\n'
         gate_command = f'          python3 {gate.DIRECTORY}/verify.py\n'
         self.assertIn(gate_command + build, workflow)
         for directory in ('juz-24-deep-review-2026-12-08', 'juz-28-deep-review-2026-12-08',
                           'juz-28-followup-2026-12-08', 'juz-29-line-review-2026-12-08'):
             self.assertIn('python3 docs/easy-hindi-reviews/' + directory + '/verify_review.py', workflow)
+
+    def test_para20_replay_rejects_a_different_publication(self):
+        gate.check_para20_snapshot_identity(gate.BASELINE, gate.BASELINE_TREE)
+        for commit, tree in (
+            ('d11874a4b6bab6253733fcbd065a08bb7f6c1a7a', 'b56a42dca93a3f3ac60b7ba1e9b666061503c608'),
+            (gate.BASELINE, gate.READING_BASELINE_TREE),
+        ):
+            with self.subTest(commit=commit, tree=tree), self.assertRaisesRegex(
+                    ValueError, 'Historical Para 20 replay requires its exact 7200 publication'):
+                gate.check_para20_snapshot_identity(commit, tree)
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 # Para 22: complete fresh reading and precise Hindi selections
 
-Edition **1.3.73**, reviewed on **9 December 2026**, contains **85 source-ayah
+Edition **1.3.74**, reviewed on **9 December 2026**, contains **85 source-ayah
 corrections**, **10 changed main Hindi paragraphs**, and **200 changed effective
 word cards** within **33:31–36:27**. The starting point is accepted main commit
 `23dc4622397386c1f2b3b559bd116190f7648ad6`, tree
@@ -8,10 +8,18 @@ word cards** within **33:31–36:27**. The starting point is accepted main commi
 
 During this work, main accepted the Para29 reread as
 `d11874a4b6bab6253733fcbd065a08bb7f6c1a7a` (tree
-`b56a42dca93a3f3ac60b7ba1e9b666061503c608`). This publication integrates on that
-new accepted main. The four Para22 predecessor source files are byte-identical
+`b56a42dca93a3f3ac60b7ba1e9b666061503c608`). That first integration passed the complete 228-method CI suite on
+`881a5a514b0d6b1ee6ead627b6d4400fdb370535`. The four Para22 predecessor source files are byte-identical
 between the reading and integration baselines. The accepted Para29 data and
-production reader are preserved, and native validation is rerun after integration.
+production reader are preserved.
+
+While that CI was running, main accepted the Para20 reread as
+`7200dccee529bcfaae322b8278fa1da0a2737def` (tree
+`b363fe71b304550cf905cbca053dc980295d014c`). This publication integrates on
+that latest accepted main. The Para22 predecessor content and all reviewed
+Para22 successors remain identical. The accepted Para20 data, fixtures and
+publication checks are preserved; the combined native inventory is 233 methods.
+Validation is rerun after this integration.
 
 These are change counts, not a claim that 85 whole translations were wrong or
 that 200 cards each had a distinct mistranslation. Many corrections complete a
@@ -151,7 +159,7 @@ no grouped Arabic links within this para.
 | Quotation cases | 9 | 0 | 9 |
 | Total | **273** | **564** | **837** |
 
-All 837 assertions pass. The current publication gate also passes its **11
+All 837 assertions pass. The current publication gate also passes its **12
 negative controls** and protects the accepted main files outside the explicit
 change set. It checks the exact accepted predecessor and reviewed successors,
 compilation parity, metadata, workflow routing, source boundaries, independent
@@ -160,13 +168,13 @@ fixtures and the six reading records.
 The complete easy-Hindi structural validator passes all **6,229 authored
 ayahs**, with the seven existing Fatiha ayahs retained. The content build and
 seven Quran-gloss mapping tests also pass. All **110 easy-Hindi regression tests** also pass. The actual focused native run
-passed **14/14 methods**, with no failures, errors or skips and identical
+passed **23/23 methods**, with no failures, errors or skips and identical
 before/after input hashes. It includes the full Para 22 traversal and the adjacent
-Para 21 traversal at both widths, plus the newly accepted Para 29 continuation regression. Complete results are in `native-execution.json`
-and `native-execution.md`; the 228-method full CI suite is a separate gate.
+Para 21 traversal at both widths, plus all nine incoming Para 20 native paths and the accepted Para 29 continuation regression. Complete results are in `native-execution.json`
+and `native-execution.md`; the 233-method full CI suite is a separate gate.
 
-The native harness preserves **all 224 inherited test methods** and adds four,
-for **228 total**. The only changed inherited test body preserves the three
+The native harness preserves **all 229 inherited test methods** and adds four,
+for **233 total**. The only changed inherited test body preserves the three
 existing neutral cases and adds the two new cases. Its expected gesture count
 rises from 112 to **136**. The new complete-clause test checks **152 boundary
 taps** at 360/510 px in both starting layouts.
@@ -188,13 +196,15 @@ neutral span.
 
 The earlier Para 25 audit remains preserved verbatim in the manifest as
 `priorJuzTwentyFiveFreshRereadAudit`. The newly accepted Para29 latest audit is
-preserved as `priorJuzTwentyNineSecondReadingAudit`. Its historical Para25 publication verifier runs
+preserved as `priorJuzTwentyNineSecondReadingAudit`. The subsequently accepted
+Para20 audit is preserved as `priorJuzTwentyFreshRereadAudit`. Its unchanged
+publication gate and controls run on the authenticated 7200 snapshot. Its historical Para25 publication verifier runs
 unchanged on the authenticated accepted 23dc snapshot, with its own earlier
 snapshots retained. The new gate runs against the live checkout before and after
 Hindi rebuilding and after content rebuilding, so rebuilding cannot hide stale
 committed assets. Full native CI remains required before merge.
 
-Relative to accepted main d118, the canonical Quran, original archived
+Relative to accepted main 7200, the canonical Quran, original archived
 translations, fonts and production reader implementation remain unchanged. This is an AI textual review with
 automated native Android-view tests; no human scholarly certification or
 physical-device session is claimed. Primary Arabic/translation references and

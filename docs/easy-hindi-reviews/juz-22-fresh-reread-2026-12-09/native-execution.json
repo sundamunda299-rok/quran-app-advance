@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "FOCUSED_PARA22_PARA21_AND_ACCEPTED_PARA29_CONTINUATION_REGRESSIONS",
+  "scope": "FOCUSED_PARA22_AND_INTEGRATED_PARA20_PARA21_PARA29_REGRESSIONS",
   "runner": "Robolectric4.16.1",
   "androidApi": 35,
   "graphicsMode": "NATIVE",
@@ -14,8 +14,8 @@
   ],
   "physicalDevice": false,
   "completeNativeSuiteClaimed": false,
-  "preservedNativeMethods": 228,
-  "startedUtc": "2026-12-09T01:51:15.400556+00:00",
+  "preservedNativeMethods": 233,
+  "startedUtc": "2026-12-09T02:35:35.860541+00:00",
   "expectedMethods": [
     "productionTapsForEveryJuzTwentyOneAndTwentyTwoWord",
     "juzTwentyTwoFreshRereadLiteralTargetsAtBothWidths",
@@ -30,21 +30,30 @@
     "juzTwentyOneAndTwentyTwoUsePreciseHindiTouchesWithinTanzilBoundaries",
     "juzTwentyOneAndTwentyTwoSelectReviewedHindiWords",
     "openingBismillahAndAyahBodyKeepTheirExactIdentities",
-    "paraTwentyNineContinuationHighlightsBothAyahs"
+    "paraTwentyNineContinuationHighlightsBothAyahs",
+    "productionTapsForEveryJuzTwentyWord",
+    "juzTwentyFreshRereadLiteralTargetsAtBothWidths",
+    "juzTwentyFreshRereadReverseTargetsAtBothWidths",
+    "juzTwentyFreshRereadWordCardsAtBothWidths",
+    "juzTwentyFreshRereadOpeningWordsAtBothWidths",
+    "juzTwentyFreshRereadSuppliedVerbsNeverSelectNeighbors",
+    "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+    "juzTwentyToThirtyKeepsCompleteHindiMeanings",
+    "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds"
   ],
-  "expectedCount": 14,
+  "expectedCount": 23,
   "batches": [
     {
       "selected": [
         "productionTapsForEveryJuzTwentyOneAndTwentyTwoWord"
       ],
       "mavenExit": 0,
-      "seconds": 54.698,
+      "seconds": 59.381,
       "methods": [
         {
           "name": "productionTapsForEveryJuzTwentyOneAndTwentyTwoWord",
           "outcome": "passed",
-          "seconds": 46.198
+          "seconds": 49.578
         }
       ]
     },
@@ -56,27 +65,27 @@
         "juzTwentyTwoFreshRereadClausesKeepVocativesAndSharedSubjects"
       ],
       "mavenExit": 0,
-      "seconds": 30.302,
+      "seconds": 31.565,
       "methods": [
         {
           "name": "juzTwentyTwoFreshRereadLiteralTargetsAtBothWidths",
           "outcome": "passed",
-          "seconds": 13.726
+          "seconds": 13.502
         },
         {
           "name": "juzTwentyTwoFreshRereadClausesKeepVocativesAndSharedSubjects",
           "outcome": "passed",
-          "seconds": 0.555
+          "seconds": 0.633
         },
         {
           "name": "juzTwentyTwoFreshRereadReverseTargetsAtBothWidthsAndLayouts",
           "outcome": "passed",
-          "seconds": 7.905
+          "seconds": 9.051
         },
         {
           "name": "juzTwentyTwoFreshRereadWordCardsAtBothWidths",
           "outcome": "passed",
-          "seconds": 3.692
+          "seconds": 4.508
         }
       ]
     },
@@ -87,22 +96,22 @@
         "juzTwentyTwoReviewedWordMeaningsAtBothWidths"
       ],
       "mavenExit": 0,
-      "seconds": 20.813,
+      "seconds": 23.512,
       "methods": [
         {
           "name": "juzTwentyTwoReviewedLiteralTargetsAtBothWidths",
           "outcome": "passed",
-          "seconds": 11.061
+          "seconds": 12.496
         },
         {
           "name": "juzTwentyTwoIndependentReverseTargetsAtBothWidthsAndLayouts",
           "outcome": "passed",
-          "seconds": 5.149
+          "seconds": 5.346
         },
         {
           "name": "juzTwentyTwoReviewedWordMeaningsAtBothWidths",
           "outcome": "passed",
-          "seconds": 0.906
+          "seconds": 1.074
         }
       ]
     },
@@ -116,50 +125,128 @@
         "paraTwentyNineContinuationHighlightsBothAyahs"
       ],
       "mavenExit": 0,
-      "seconds": 13.093,
+      "seconds": 14.768,
       "methods": [
         {
           "name": "juzTwentyOneAndTwentyTwoSelectReviewedHindiWords",
           "outcome": "passed",
-          "seconds": 7.331
+          "seconds": 8.226
         },
         {
           "name": "juzTwentyOneAndTwentyTwoUsePreciseHindiTouchesWithinTanzilBoundaries",
           "outcome": "passed",
-          "seconds": 0.153
+          "seconds": 0.223
         },
         {
           "name": "juzTwentyTwoContinuedComparisonOpensItsSourceWordAtBothWidths",
           "outcome": "passed",
-          "seconds": 0.328
+          "seconds": 0.544
         },
         {
           "name": "openingBismillahAndAyahBodyKeepTheirExactIdentities",
           "outcome": "passed",
-          "seconds": 0.066
+          "seconds": 0.079
         },
         {
           "name": "juzTwentyTwoSuppliedContextIgnoresTapsAndHoldsAtBothWidths",
           "outcome": "passed",
-          "seconds": 1.041
+          "seconds": 1.415
         },
         {
           "name": "paraTwentyNineContinuationHighlightsBothAyahs",
           "outcome": "passed",
-          "seconds": 0.293
+          "seconds": 0.278
+        }
+      ]
+    },
+    {
+      "selected": [
+        "productionTapsForEveryJuzTwentyWord"
+      ],
+      "mavenExit": 0,
+      "seconds": 54.519,
+      "methods": [
+        {
+          "name": "productionTapsForEveryJuzTwentyWord",
+          "outcome": "passed",
+          "seconds": 50.34
+        }
+      ]
+    },
+    {
+      "selected": [
+        "juzTwentyFreshRereadLiteralTargetsAtBothWidths",
+        "juzTwentyFreshRereadReverseTargetsAtBothWidths",
+        "juzTwentyFreshRereadWordCardsAtBothWidths",
+        "juzTwentyFreshRereadOpeningWordsAtBothWidths",
+        "juzTwentyFreshRereadSuppliedVerbsNeverSelectNeighbors"
+      ],
+      "mavenExit": 0,
+      "seconds": 25.331,
+      "methods": [
+        {
+          "name": "juzTwentyFreshRereadSuppliedVerbsNeverSelectNeighbors",
+          "outcome": "passed",
+          "seconds": 10.52
+        },
+        {
+          "name": "juzTwentyFreshRereadOpeningWordsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.814
+        },
+        {
+          "name": "juzTwentyFreshRereadReverseTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 5.919
+        },
+        {
+          "name": "juzTwentyFreshRereadWordCardsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.11
+        },
+        {
+          "name": "juzTwentyFreshRereadLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.193
+        }
+      ]
+    },
+    {
+      "selected": [
+        "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+        "juzTwentyToThirtyKeepsCompleteHindiMeanings",
+        "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds"
+      ],
+      "mavenExit": 0,
+      "seconds": 65.332,
+      "methods": [
+        {
+          "name": "juzTwentyToThirtyKeepsCompleteHindiMeanings",
+          "outcome": "passed",
+          "seconds": 10.08
+        },
+        {
+          "name": "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+          "outcome": "passed",
+          "seconds": 2.501
+        },
+        {
+          "name": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+          "outcome": "passed",
+          "seconds": 49.143
         }
       ]
     }
   ],
   "status": "passed",
-  "passed": 14,
+  "passed": 23,
   "failed": 0,
   "errors": 0,
   "skipped": 0,
-  "inputFileCount": 385,
-  "wallSeconds": 119.067,
-  "completedUtc": "2026-12-09T01:53:14.467365+00:00",
-  "baselineCommit": "d11874a4b6bab6253733fcbd065a08bb7f6c1a7a",
+  "inputFileCount": 392,
+  "wallSeconds": 274.541,
+  "completedUtc": "2026-12-09T02:40:10.402290+00:00",
+  "baselineCommit": "7200dccee529bcfaae322b8278fa1da0a2737def",
   "java": "OpenJDK21.0.13.1",
   "maven": "Apache Maven3.9.9",
   "sdkArtifact": "android-all-instrumented-15-robolectric-13954326-i7.jar",
@@ -192,9 +279,9 @@
       "app/src/main/assets/easy-hindi/024.json": "179470c8a03fc43791b0229f4d3f8e4a9223bfb578ae2bb99d6511767f10e6e1",
       "app/src/main/assets/easy-hindi/025.json": "07f4bb87a788f407201495e28afc5617ae706607db411df585a8ab6ae1ac04de",
       "app/src/main/assets/easy-hindi/026.json": "7de4139b5d234fa439995260dc364b7db1a2e90b2ce370fcfbd46eba959ce875",
-      "app/src/main/assets/easy-hindi/027.json": "24f2b112a502e76712412a889ce0cad4578a6b04338830269e7708541db9e953",
-      "app/src/main/assets/easy-hindi/028.json": "e9b30f6daa64768d0df9310cb9423d40e1921a39a4c7a0b09e56b1cd7d91f4d0",
-      "app/src/main/assets/easy-hindi/029.json": "f9f662e905b40427d4a47a7431fa99b178480e0e92d4fda8baa1c34074f80d0e",
+      "app/src/main/assets/easy-hindi/027.json": "9dcc28bb7e449ec6d8296336f05f9fd0303350e222c02ffa1db573aa020632d7",
+      "app/src/main/assets/easy-hindi/028.json": "0023485944b22fc80f94befaa4e72617283677d2d2aa8a853b802f31208bab66",
+      "app/src/main/assets/easy-hindi/029.json": "6a1bb4a2c15f11a7e3cec7f721b78d6b44e735a162c803fde498f05c196bc0da",
       "app/src/main/assets/easy-hindi/030.json": "01c17fd5608af2c56213d2057d3943cda1bb6ce8731dbd37b399e18f4a11a31b",
       "app/src/main/assets/easy-hindi/031.json": "26132e2a83d26b5d6f537034631f3ac6dbf71bb58d6a3b73220a229aec726bda",
       "app/src/main/assets/easy-hindi/032.json": "b48940fd7605db0f13efaac08d1d57d087b5479eba03f520c2610bdfae8550f8",
@@ -280,7 +367,7 @@
       "app/src/main/assets/easy-hindi/112.json": "6c9e83b8d1ab9037ebd73b2013c037690338014e072d3967e6596b67bf86c899",
       "app/src/main/assets/easy-hindi/113.json": "9af38201b0d0f907ab53f4bce474d2a0437bbb420d8cbbe8faab778e7f93250c",
       "app/src/main/assets/easy-hindi/114.json": "32a4c23e9c260b0be4bc2dc230a167d5f8f8fd42af6189d7c7a055a12f701f2e",
-      "app/src/main/assets/easy-hindi/manifest.json": "6f40bbb80101cd366765bab0201cff102df1d758efbf9560a19874d281f4461c",
+      "app/src/main/assets/easy-hindi/manifest.json": "6cf18ba8f892b86eae63528179f681ab3f63f99e77dd7a40d15953138a806d91",
       "app/src/main/assets/fatiha-hindi.json": "6697e2932cbeb85503b378f73c8a13f762a4445c31452ac069d1fe6b28c6903a",
       "app/src/main/assets/fonts/AmiriQuran.ttf": "8fa95faaf7bd18b71789f6f57312003e30c5029218a035e5baf613a0222ab82d",
       "app/src/main/assets/quran.sqlite": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
@@ -427,6 +514,13 @@
       "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/quotation-cases.json": "fdd8c063d7a1a0b1c52c6d1a0bb7b5451830a722ce51a3d0e1ac69690f98e940",
       "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/reverse-cases.json": "6cdbcc897afa1df1a1f8172d75e9beb33092fbdfa63412b61f813995c346100d",
       "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/shared-cases.json": "3874d571f3fe24401c83d098508e5add8be6f8f305e67b9c014b0d80f2a8327c",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-card-cases.json": "5b00c874fed61dde1dca74e7218fd9a6913959bfd6b05740b9618972773fd9f7",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-fixture-transitions.json": "782be90da951e6cf9525826c10be4dece11d9428122e7a13ae30059cf140a5ab",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-literal-cases.json": "2b6cedc2b1a737567e108f85d9a9b9e6a77aaef44925aa32b1cdfc491a5381f2",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-neutral-cases.json": "6e0d6cff9345a46c573bf30ca26e2a2615ba3f5248460bf3efc81d53a5b117eb",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-reverse-cases.json": "ac9cf328a939e6f2b035e447b792d90a3ae8589da9a16983158fd6335b1a7861",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/test-input-transitions.json": "db33d40f3ba5e60f961b37b76721a4a74dad424d058d9ad398fdbcd5282aa276",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/word-card-transitions.json": "d39621d4592026ae79a9bf0125a8a5bab47f094de85efad418d95640f9161670",
       "docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/clause-cases.json": "5cf12814d6bd77b0b2ea2b6f8fb7c664c98112495fdf1bebc4cb489d715b9197",
       "docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/continuation-cases.json": "4488b85c30f1693e2a57b7326a4a3f8d170ea168f70e90505cd1393eacb33baf",
       "docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/ellipsis-cases.json": "1d5169a02036094207333d77cdc0ec149b1bd0780f533ea43573d15e1b652854",
@@ -546,7 +640,7 @@
       "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/native-clause-cases.json": "5b1067c3a7cab2f7b382f24cebe78fd201d592671de59277dc6b99ec9d0498d2",
       "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/note-cases.json": "9b038489fa4328dfd5f0cfeb1221f87a04344ea5d1766c7447b9e79b695ba703",
       "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/reverse-cases.json": "05845034fa0dd54c1171c91f1006c910cd641ec26191bd88d49c571923465faa",
-      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "cc2d06c9e1d63e3e2148c2e665a3fb0be37f2f5e93c47bd1b44809de7a43e3dc",
+      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "7d1c4e8c2e040838ea04ae2c7c183471438819de299e91f9d271c7e29f6ddda6",
       "docs/easy-hindi-reviews/native-reader/pom.xml": "6e76e9f4771d496e4dfd77b916eb91496cef07cc2f41b8e6d5401a09ff78b85b",
       "docs/easy-hindi-reviews/native-reader/run_all.py": "0cd890adba8e45fd73326c4b3b683a678bd6f1a551256ccc91c06f218aab9ee0",
       "source-vault/tanzil/quran-data.js": "aaf95d1dee4e7fa66f6d1fc6d08ecabdda334b424772ad128788bb06b6f6d66e",
@@ -579,9 +673,9 @@
       "app/src/main/assets/easy-hindi/024.json": "179470c8a03fc43791b0229f4d3f8e4a9223bfb578ae2bb99d6511767f10e6e1",
       "app/src/main/assets/easy-hindi/025.json": "07f4bb87a788f407201495e28afc5617ae706607db411df585a8ab6ae1ac04de",
       "app/src/main/assets/easy-hindi/026.json": "7de4139b5d234fa439995260dc364b7db1a2e90b2ce370fcfbd46eba959ce875",
-      "app/src/main/assets/easy-hindi/027.json": "24f2b112a502e76712412a889ce0cad4578a6b04338830269e7708541db9e953",
-      "app/src/main/assets/easy-hindi/028.json": "e9b30f6daa64768d0df9310cb9423d40e1921a39a4c7a0b09e56b1cd7d91f4d0",
-      "app/src/main/assets/easy-hindi/029.json": "f9f662e905b40427d4a47a7431fa99b178480e0e92d4fda8baa1c34074f80d0e",
+      "app/src/main/assets/easy-hindi/027.json": "9dcc28bb7e449ec6d8296336f05f9fd0303350e222c02ffa1db573aa020632d7",
+      "app/src/main/assets/easy-hindi/028.json": "0023485944b22fc80f94befaa4e72617283677d2d2aa8a853b802f31208bab66",
+      "app/src/main/assets/easy-hindi/029.json": "6a1bb4a2c15f11a7e3cec7f721b78d6b44e735a162c803fde498f05c196bc0da",
       "app/src/main/assets/easy-hindi/030.json": "01c17fd5608af2c56213d2057d3943cda1bb6ce8731dbd37b399e18f4a11a31b",
       "app/src/main/assets/easy-hindi/031.json": "26132e2a83d26b5d6f537034631f3ac6dbf71bb58d6a3b73220a229aec726bda",
       "app/src/main/assets/easy-hindi/032.json": "b48940fd7605db0f13efaac08d1d57d087b5479eba03f520c2610bdfae8550f8",
@@ -667,7 +761,7 @@
       "app/src/main/assets/easy-hindi/112.json": "6c9e83b8d1ab9037ebd73b2013c037690338014e072d3967e6596b67bf86c899",
       "app/src/main/assets/easy-hindi/113.json": "9af38201b0d0f907ab53f4bce474d2a0437bbb420d8cbbe8faab778e7f93250c",
       "app/src/main/assets/easy-hindi/114.json": "32a4c23e9c260b0be4bc2dc230a167d5f8f8fd42af6189d7c7a055a12f701f2e",
-      "app/src/main/assets/easy-hindi/manifest.json": "6f40bbb80101cd366765bab0201cff102df1d758efbf9560a19874d281f4461c",
+      "app/src/main/assets/easy-hindi/manifest.json": "6cf18ba8f892b86eae63528179f681ab3f63f99e77dd7a40d15953138a806d91",
       "app/src/main/assets/fatiha-hindi.json": "6697e2932cbeb85503b378f73c8a13f762a4445c31452ac069d1fe6b28c6903a",
       "app/src/main/assets/fonts/AmiriQuran.ttf": "8fa95faaf7bd18b71789f6f57312003e30c5029218a035e5baf613a0222ab82d",
       "app/src/main/assets/quran.sqlite": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57",
@@ -814,6 +908,13 @@
       "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/quotation-cases.json": "fdd8c063d7a1a0b1c52c6d1a0bb7b5451830a722ce51a3d0e1ac69690f98e940",
       "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/reverse-cases.json": "6cdbcc897afa1df1a1f8172d75e9beb33092fbdfa63412b61f813995c346100d",
       "docs/easy-hindi-reviews/juz-18-deep-review-2026-12-08/shared-cases.json": "3874d571f3fe24401c83d098508e5add8be6f8f305e67b9c014b0d80f2a8327c",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-card-cases.json": "5b00c874fed61dde1dca74e7218fd9a6913959bfd6b05740b9618972773fd9f7",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-fixture-transitions.json": "782be90da951e6cf9525826c10be4dece11d9428122e7a13ae30059cf140a5ab",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-literal-cases.json": "2b6cedc2b1a737567e108f85d9a9b9e6a77aaef44925aa32b1cdfc491a5381f2",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-neutral-cases.json": "6e0d6cff9345a46c573bf30ca26e2a2615ba3f5248460bf3efc81d53a5b117eb",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/native-reverse-cases.json": "ac9cf328a939e6f2b035e447b792d90a3ae8589da9a16983158fd6335b1a7861",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/test-input-transitions.json": "db33d40f3ba5e60f961b37b76721a4a74dad424d058d9ad398fdbcd5282aa276",
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/word-card-transitions.json": "d39621d4592026ae79a9bf0125a8a5bab47f094de85efad418d95640f9161670",
       "docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/clause-cases.json": "5cf12814d6bd77b0b2ea2b6f8fb7c664c98112495fdf1bebc4cb489d715b9197",
       "docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/continuation-cases.json": "4488b85c30f1693e2a57b7326a4a3f8d170ea168f70e90505cd1393eacb33baf",
       "docs/easy-hindi-reviews/juz-22-deep-review-2026-12-08/ellipsis-cases.json": "1d5169a02036094207333d77cdc0ec149b1bd0780f533ea43573d15e1b652854",
@@ -933,7 +1034,7 @@
       "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/native-clause-cases.json": "5b1067c3a7cab2f7b382f24cebe78fd201d592671de59277dc6b99ec9d0498d2",
       "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/note-cases.json": "9b038489fa4328dfd5f0cfeb1221f87a04344ea5d1766c7447b9e79b695ba703",
       "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/reverse-cases.json": "05845034fa0dd54c1171c91f1006c910cd641ec26191bd88d49c571923465faa",
-      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "cc2d06c9e1d63e3e2148c2e665a3fb0be37f2f5e93c47bd1b44809de7a43e3dc",
+      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "7d1c4e8c2e040838ea04ae2c7c183471438819de299e91f9d271c7e29f6ddda6",
       "docs/easy-hindi-reviews/native-reader/pom.xml": "6e76e9f4771d496e4dfd77b916eb91496cef07cc2f41b8e6d5401a09ff78b85b",
       "docs/easy-hindi-reviews/native-reader/run_all.py": "0cd890adba8e45fd73326c4b3b683a678bd6f1a551256ccc91c06f218aab9ee0",
       "source-vault/tanzil/quran-data.js": "aaf95d1dee4e7fa66f6d1fc6d08ecabdda334b424772ad128788bb06b6f6d66e",
@@ -959,7 +1060,10 @@
     "batch-01": "Native Android reader at 360 px checked 178 ayahs, 2,582 exact Arabic body touch targets, 16 opening touch targets, 5,452 Hindi touch targets, and 6 group member meanings\nNative Android reader at 360 px checked 169 ayahs, 2,638 exact Arabic body touch targets, 12 opening touch targets, 5,498 Hindi touch targets, and 0 group member meanings\nAll 5,498 Hindi targets also passed expanded-clause taps at 360 px\nAll eligible Arabic targets also passed taps from a different selected word at 360 px; one-word ayahs use a clear start only\nNative Android reader at 510 px checked 178 ayahs, 2,582 exact Arabic body touch targets, 16 opening touch targets, 5,452 Hindi touch targets, and 6 group member meanings\nNative Android reader at 510 px checked 169 ayahs, 2,638 exact Arabic body touch targets, 12 opening touch targets, 5,498 Hindi touch targets, and 0 group member meanings\nAll 5,498 Hindi targets also passed expanded-clause taps at 510 px\nAll eligible Arabic targets also passed taps from a different selected word at 510 px; one-word ayahs use a clear start only\n",
     "batch-02": "Independent literal phrase oracles at 360 px checked: 157\nIndependent literal phrase oracles at 510 px checked: 157\nPara 22 fresh clauses: 152 exact native boundary taps\nIndependent Juz22–22 reverse fixtures at 360 px: 199 cases, 800 fresh tap/hold checks in both layouts\nIndependent Juz22–22 reverse fixtures at 510 px: 199 cases, 800 fresh tap/hold checks in both layouts\nIndependent visible base/context/note cases at both widths: 200\n",
     "batch-03": "Independent literal phrase oracles at 360 px checked: 101\nIndependent literal phrase oracles at 510 px checked: 101\nIndependent Juz22–22 reverse fixtures at 360 px: 100 cases, 400 fresh tap/hold checks in both layouts\nIndependent Juz22–22 reverse fixtures at 510 px: 100 cases, 400 fresh tap/hold checks in both layouts\nIndependent visible base/context/note cases at both widths: 42\n",
-    "batch-04": "Independent literal phrase oracles at 510 px checked: 11\nIndependent literal phrase oracles at 510 px checked: 1\nPara 22 comparison continuations: 16 exact-source tap/hold checks\nPara 22 documented ellipses: 136 neutral tap/hold checks at both widths/layouts\n"
+    "batch-04": "Independent literal phrase oracles at 510 px checked: 11\nIndependent literal phrase oracles at 510 px checked: 1\nPara 22 comparison continuations: 16 exact-source tap/hold checks\nPara 22 documented ellipses: 136 neutral tap/hold checks at both widths/layouts\n",
+    "batch-05": "Starting para 20 at 360 px: 27:56 through 29:45\nNative Android reader at 360 px checked 171 ayahs, 2,554 exact Arabic body touch targets, 8 opening touch targets, 5,377 Hindi touch targets, and 0 group member meanings\nAll 5,377 Hindi targets also passed expanded-clause taps at 360 px\nAll 2,562 Arabic targets also passed taps from a different selected word at 360 px\nStarting para 20 at 510 px: 27:56 through 29:45\nNative Android reader at 510 px checked 171 ayahs, 2,554 exact Arabic body touch targets, 8 opening touch targets, 5,377 Hindi touch targets, and 0 group member meanings\nAll 5,377 Hindi targets also passed expanded-clause taps at 510 px\nAll 2,562 Arabic targets also passed taps from a different selected word at 510 px\nPara 20 neutral words and punctuation: 48 tap/hold checks at both widths and layouts, 6 ayah/width combinations\n",
+    "batch-06": "Fresh Para 20 supplied verbs: 11 exact fragments, 420 no-op checks at both widths, clear/selected/pinned states\nIndependent Bismillah checks: 2 surah openings, 8 width/layout instances, 32 Arabic taps, 136 fresh Hindi tap/hold checks, 32 shared jo/hai checks; both widths and both layouts\nIndependent Juz20–20 reverse fixtures at 360 px: 114 cases, 588 fresh tap/hold checks in both layouts\nIndependent Juz20–20 reverse fixtures at 510 px: 114 cases, 588 fresh tap/hold checks in both layouts\nFresh Para 20 native-card-cases.json: 93 independent cases, 372 exact Arabic checks at both widths and layouts\nFresh Para 20 native-literal-cases.json: 115 independent cases, 460 exact Arabic checks at both widths and layouts\n",
+    "batch-07": "Independent literal phrase oracles at 510 px checked: 54\nIndependent literal phrase oracles at 510 px checked: 80\nIndependent para 17–20 literals at 360 px: 1527 Arabic selections, 13876 Hindi tap/hold checks in both layouts\nIndependently specified Hindi-to-Arabic targets at 360 px: 3208 tap/hold checks in both layouts\nIndependent para 17–20 literals at 510 px: 1527 Arabic selections, 13876 Hindi tap/hold checks in both layouts\nIndependently specified Hindi-to-Arabic targets at 510 px: 3208 tap/hold checks in both layouts\n"
   },
   "fullNativeCiRequiredBeforeMerge": true,
   "executedMavenArguments": [
@@ -1030,8 +1134,84 @@
       "-Dsurefire.failIfNoSpecifiedTests=true",
       "-Dtest=ReaderHitTest#juzTwentyTwoSuppliedContextIgnoresTapsAndHoldsAtBothWidths+juzTwentyTwoContinuedComparisonOpensItsSourceWordAtBothWidths+juzTwentyOneAndTwentyTwoUsePreciseHindiTouchesWithinTanzilBoundaries+juzTwentyOneAndTwentyTwoSelectReviewedHindiWords+openingBismillahAndAyahBodyKeepTheirExactIdentities+paraTwentyNineContinuationHighlightsBothAyahs",
       "test"
+    ],
+    [
+      "-q",
+      "-B",
+      "-o",
+      "-f",
+      "<prepared-harness>/pom.xml",
+      "-Daaris.repo=<checkout>",
+      "-Drobolectric.dependency.dir=<verified-sdk-directory>",
+      "-DargLine=-Xmx1536m",
+      "-DforkCount=1",
+      "-DreuseForks=false",
+      "-Dsurefire.rerunFailingTestsCount=0",
+      "-DfailIfNoTests=true",
+      "-Dsurefire.failIfNoSpecifiedTests=true",
+      "-Dtest=ReaderHitTest#productionTapsForEveryJuzTwentyWord",
+      "test"
+    ],
+    [
+      "-q",
+      "-B",
+      "-o",
+      "-f",
+      "<prepared-harness>/pom.xml",
+      "-Daaris.repo=<checkout>",
+      "-Drobolectric.dependency.dir=<verified-sdk-directory>",
+      "-DargLine=-Xmx1536m",
+      "-DforkCount=1",
+      "-DreuseForks=false",
+      "-Dsurefire.rerunFailingTestsCount=0",
+      "-DfailIfNoTests=true",
+      "-Dsurefire.failIfNoSpecifiedTests=true",
+      "-Dtest=ReaderHitTest#juzTwentyFreshRereadLiteralTargetsAtBothWidths+juzTwentyFreshRereadReverseTargetsAtBothWidths+juzTwentyFreshRereadWordCardsAtBothWidths+juzTwentyFreshRereadOpeningWordsAtBothWidths+juzTwentyFreshRereadSuppliedVerbsNeverSelectNeighbors",
+      "test"
+    ],
+    [
+      "-q",
+      "-B",
+      "-o",
+      "-f",
+      "<prepared-harness>/pom.xml",
+      "-Daaris.repo=<checkout>",
+      "-Drobolectric.dependency.dir=<verified-sdk-directory>",
+      "-DargLine=-Xmx1536m",
+      "-DforkCount=1",
+      "-DreuseForks=false",
+      "-Dsurefire.rerunFailingTestsCount=0",
+      "-DfailIfNoTests=true",
+      "-Dsurefire.failIfNoSpecifiedTests=true",
+      "-Dtest=ReaderHitTest#reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings+juzTwentyToThirtyKeepsCompleteHindiMeanings+juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+      "test"
     ]
   ],
   "readingBaselineCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
-  "integrationBaselineCommit": "d11874a4b6bab6253733fcbd065a08bb7f6c1a7a"
+  "integrationBaselineCommit": "7200dccee529bcfaae322b8278fa1da0a2737def",
+  "integrationBaselineTree": "b363fe71b304550cf905cbca053dc980295d014c",
+  "precedingPublicationCi": {
+    "commit": "881a5a514b0d6b1ee6ead627b6d4400fdb370535",
+    "runId": 48209026915,
+    "artifactId": 16240883525,
+    "nativeTests": 228,
+    "passed": 228,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exactCoverage": true,
+    "inputsUnchanged": true,
+    "offlineAndAndroidJob": "success",
+    "completedNativeUtc": "2026-12-09T02:29:38.188Z",
+    "scopeNote": "This complete CI result belongs to the preceding 881a5a publication. The new 233-method integration requires its own full CI result."
+  },
+  "integratedPara20Focus": {
+    "acceptedCommit": "7200dccee529bcfaae322b8278fa1da0a2737def",
+    "additionalFocusedMethods": 9,
+    "ayahs": 171,
+    "bodyArabicWords": 2554,
+    "openingArabicWords": 8,
+    "localHindiTargetsPerWidth": 5377,
+    "coverage": "Every incoming native change: five fresh methods, three changed historical methods, and the complete Para20 traversal."
+  }
 }

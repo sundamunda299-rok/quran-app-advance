@@ -41,6 +41,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/**'
@@ -101,6 +102,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
       - 'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/**'
@@ -317,12 +319,21 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para25-fresh-publication"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
-      - name: Fetch accepted main for the fresh Para 22 integration
+      - name: Fetch accepted main for the fresh Para 20 reread
         run: |
           set -euo pipefail
           accepted=d11874a4b6bab6253733fcbd065a08bb7f6c1a7a
           git fetch --no-tags --depth=1 origin "$accepted"
           test "$(git rev-parse "$accepted^{tree}")" = b56a42dca93a3f3ac60b7ba1e9b666061503c608
+      - name: Prepare accepted Para 20 reread publication
+        run: |
+          set -euo pipefail
+          accepted=7200dccee529bcfaae322b8278fa1da0a2737def
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = b363fe71b304550cf905cbca053dc980295d014c
+          snapshot="$RUNNER_TEMP/accepted-para20-fresh-publication"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Rebuild and verify all evidence with networking disabled
         run: |
           set -euo pipefail
@@ -343,6 +354,7 @@ jobs:
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py LiveReviewControls
           python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/test_review_gate.py
+          python3 docs/easy-hindi-reviews/juz-22-fresh-reread-2026-12-09/verify.py --para20-snapshot "$RUNNER_TEMP/accepted-para20-fresh-publication"
           # The Para 25 integration checks attest the exact accepted publication.
           (
             cd "$RUNNER_TEMP/accepted-para25-fresh-publication"
