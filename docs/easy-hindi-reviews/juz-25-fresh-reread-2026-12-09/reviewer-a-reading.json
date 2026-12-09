@@ -1,0 +1,951 @@
+{
+  "reviewer": "juz25_part_a independent AI reviewer",
+  "baselineCommit": "ae01510318a6ddf82c4bb7d3606fd6d9842864d8",
+  "scope": [
+    "41:47-54",
+    "42:1-53"
+  ],
+  "ayahCount": 61,
+  "wordCount": 1004,
+  "runtimeClauseCount": 153,
+  "hindiSpanCount": 1144,
+  "method": "Two actual sequential manual readings of every assigned ayah. First reading covered every expanded word card including its base/context/note, source clauses and editorial notes, full translation and primary/shared/continuation owners. Second reading recomputed Arabic-to-Hindi selections and read every word and reverse owner again with full paragraphs and summaries. No claim of second complete note reread; changed-note verification remains after implementation.",
+  "limits": [
+    "No physical-device or native event tests executed by this reviewer. Parent handles runtime tests.",
+    "This is independent AI linguistic review, not human scholarly certification.",
+    "Read-only review; no production or git mutation."
+  ],
+  "findings": [
+    {
+      "ref": "41:49",
+      "words": [
+        10,
+        11
+      ],
+      "type": "main_text_fluency",
+      "confidence": "high",
+      "before": "तो मायूस, उम्मीद खो देने वाला हो जाता है।",
+      "after": "तो बहुत मायूस हो जाता है, उम्मीद खो बैठता है।",
+      "reason": "يَئُوسٌ and قَنُوطٌ are two intensive despair attributes. Natural Hindi predicates preserve both without a supplied conjunction. Each word owns its own whole predicate; remove obsolete shared final copula.",
+      "notes": "Update link meanings and word notes to match changed fragments; no claim the former main sentence reversed Arabic meaning."
+    },
+    {
+      "ref": "41:51",
+      "words": [
+        2,
+        3
+      ],
+      "type": "main_text_fluency",
+      "confidence": "high",
+      "before": "जब हम इंसान पर नेमत करते हैं",
+      "after": "जब हम इंसान को नेमत देते हैं",
+      "reason": "أَنْعَمْنَا عَلَى means bestow favour upon; everyday Hindi uses नेमत देना, not नेमत करना. Keep عَلَى base पर, context को; noun remains separate."
+    },
+    {
+      "ref": "42:11",
+      "words": [
+        9,
+        11
+      ],
+      "type": "word_card_and_link_precision",
+      "confidence": "high",
+      "before": [
+        [
+          11,
+          "जोड़े भी।"
+        ]
+      ],
+      "after": [
+        [
+          11,
+          "जोड़े "
+        ],
+        [
+          9,
+          "भी।"
+        ]
+      ],
+      "reason": "Additive भी belongs with conjunction وَمِنَ; أَزْوَاجًا means pairs. Preserve full sentence; refine noun card to जोड़े and connector context/note."
+    },
+    {
+      "ref": "42:26",
+      "words": [
+        9,
+        10
+      ],
+      "type": "shared_pronoun_ownership",
+      "confidence": "high",
+      "before": [
+        [
+          9,
+          "और इनकार करने वालों "
+        ],
+        [
+          10,
+          "के लिए "
+        ]
+      ],
+      "after": [
+        [
+          9,
+          "और "
+        ],
+        [
+          9,
+          "इनकार करने वालों ",
+          [
+            10
+          ]
+        ],
+        [
+          10,
+          "के लिए "
+        ]
+      ],
+      "reason": "هُمْ in لَهُمْ resumes الْكَافِرُونَ and collapses into the Hindi noun phrase. Share only noun phrase, keep conjunction owned solely by word 9 and reverse primary 9."
+    },
+    {
+      "ref": "42:41",
+      "words": [
+        5,
+        7
+      ],
+      "type": "shared_pronoun_ownership",
+      "confidence": "high",
+      "before": [
+        [
+          5,
+          "तो ऐसे लोगों "
+        ],
+        [
+          7,
+          "पर "
+        ]
+      ],
+      "after": [
+        [
+          5,
+          "तो "
+        ],
+        [
+          5,
+          "ऐसे लोगों ",
+          [
+            7
+          ]
+        ],
+        [
+          7,
+          "पर "
+        ]
+      ],
+      "reason": "هُمْ in عَلَيْهِم resumes أُولَٰئِكَ and collapses into Hindi such people. Share only noun phrase; result तो remains solely fa-ulaika."
+    },
+    {
+      "ref": "42:11",
+      "words": [
+        2,
+        3
+      ],
+      "type": "shared_coordinated_case_marker",
+      "confidence": "high",
+      "before": [
+        [
+          3,
+          "और ज़मीन का "
+        ]
+      ],
+      "after": [
+        [
+          3,
+          "और ज़मीन "
+        ],
+        [
+          3,
+          "का ",
+          [
+            2
+          ]
+        ]
+      ],
+      "reason": "Arabic idafa/genitive relation governs both coordinated heavens and earth; Hindi expresses that relation once at the end. Share only the common case marker, preserving the earth-word primary owner and excluding conjunction/earth noun from the shared span. Main translation unchanged."
+    },
+    {
+      "ref": "42:12",
+      "words": [
+        3,
+        4
+      ],
+      "type": "shared_coordinated_case_marker",
+      "confidence": "high",
+      "before": [
+        [
+          4,
+          "और ज़मीन की "
+        ]
+      ],
+      "after": [
+        [
+          4,
+          "और ज़मीन "
+        ],
+        [
+          4,
+          "की ",
+          [
+            3
+          ]
+        ]
+      ],
+      "reason": "Arabic idafa/genitive relation governs both coordinated heavens and earth; Hindi expresses that relation once at the end. Share only the common case marker, preserving the earth-word primary owner and excluding conjunction/earth noun from the shared span. Main translation unchanged."
+    },
+    {
+      "ref": "42:29",
+      "words": [
+        4,
+        5
+      ],
+      "type": "shared_coordinated_case_marker",
+      "confidence": "high",
+      "before": [
+        [
+          5,
+          "और ज़मीन का "
+        ]
+      ],
+      "after": [
+        [
+          5,
+          "और ज़मीन "
+        ],
+        [
+          5,
+          "का ",
+          [
+            4
+          ]
+        ]
+      ],
+      "reason": "Arabic idafa/genitive relation governs both coordinated heavens and earth; Hindi expresses that relation once at the end. Share only the common case marker, preserving the earth-word primary owner and excluding conjunction/earth noun from the shared span. Main translation unchanged."
+    },
+    {
+      "ref": "42:49",
+      "words": [
+        3,
+        4
+      ],
+      "type": "shared_coordinated_case_marker",
+      "confidence": "high",
+      "before": [
+        [
+          4,
+          "और ज़मीन की "
+        ]
+      ],
+      "after": [
+        [
+          4,
+          "और ज़मीन "
+        ],
+        [
+          4,
+          "की ",
+          [
+            3
+          ]
+        ]
+      ],
+      "reason": "Arabic idafa/genitive relation governs both coordinated heavens and earth; Hindi expresses that relation once at the end. Share only the common case marker, preserving the earth-word primary owner and excluding conjunction/earth noun from the shared span. Main translation unchanged."
+    }
+  ],
+  "retainedInterpretations": [
+    {
+      "ref": "42:23",
+      "reason": "Ibn Abbas kinship reading and alternative note are supported; no replacement proposed.",
+      "source": "https://quran.ksu.edu.sa/tafseer/katheer/sura42-aya23.html",
+      "sourceRef": "turn167142389view2"
+    },
+    {
+      "ref": "42:47",
+      "reason": "Documented nakir as denial is legitimate; do not substitute alternative hiding-place interpretation merely for preference."
+    },
+    {
+      "ref": "42:52-53",
+      "reason": "Ruh-as-revelation note and continued path relation remain correct. 42:53 continuation target is valid."
+    }
+  ],
+  "ayahs": [
+    {
+      "ref": "41:47",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 28,
+      "runtimeClauseCount": 4,
+      "hindiSpanCount": 31,
+      "sourceRowSha256": "86c63fdc83ae9fb6571a2dd89397763664a3240c4430125e4ff3d7a2ba1ae888",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "इलैहि/युरद्दु knowledge idiom, all three indefinite min words, fruit/womb/birth, and final witnesses traced separately."
+    },
+    {
+      "ref": "41:48",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 12,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 13,
+      "sourceRowSha256": "d5c97d60e332fb01c56c64cd500b26ec67577ba79e97f0061873d36e1b067723",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "First वे refers to former objects of invocation; inner वे/थे belongs to कानू. min-qablu shared पहले and certain sense of ज़न्नू retained."
+    },
+    {
+      "ref": "41:49",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 11,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 12,
+      "sourceRowSha256": "d4b77f0a3dc6b5f96c2991365c74611efc09436d96e2e6537ba553d75f79c41b",
+      "result": "CHANGE_RECOMMENDED",
+      "observations": "Both intensive despair attributes are present, but adjective-chain Hindi is awkward; propose natural separate predicates without adding a conjunction."
+    },
+    {
+      "ref": "41:50",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 32,
+      "runtimeClauseCount": 4,
+      "hindiSpanCount": 40,
+      "sourceRowSha256": "b30f9c4c5a001697c6a4480c493da36848563fa79ceca4c3a5fe85032cb888a9",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Prior pain, mercy, self-entitlement, conditional return and emphatic punishment read in order; quotation ownership and min-azab relation intact."
+    },
+    {
+      "ref": "41:51",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 13,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 16,
+      "sourceRowSha256": "6cff5fb46622c9b810f4973bf3fc56cf1d28f0eae45a94643bc218c1fdeaf0ed",
+      "result": "CHANGE_RECOMMENDED",
+      "observations": "Bestow-favour verb is accurate in intent but नेमत करते is awkward; recommend नेमत देते with recipient को. Turning-away idiom and broad prayer image retained."
+    },
+    {
+      "ref": "41:52",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 17,
+      "runtimeClauseCount": 1,
+      "hindiSpanCount": 20,
+      "sourceRowSha256": "ac8ea36331c5e4d093577eb994822757d99a29a20383fee2143b5f9b79c085ac",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Conditional rejection question complete; min-ind source relation, mimman/huwa shared जो and deep-opposition metaphor consistent."
+    },
+    {
+      "ref": "41:53",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 19,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 22,
+      "sourceRowSha256": "f979b25169c6298e7c48be6dfb50ecdc3f98478832f2aa17dfda4050db0bbab2",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Horizons/self signs, Quran referent, sufficient-witness question and shared rab/annahu subject checked."
+    },
+    {
+      "ref": "41:54",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 12,
+      "runtimeClauseCount": 4,
+      "hindiSpanCount": 13,
+      "sourceRowSha256": "acffd3f031d7db487bb5a7875fe2d251fe2ec3f6592238c2f42f8e3c21a9a599",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Both attention markers and emphasis, meeting-the-Lord doubt and all-encompassing predicate checked; no correction proposed."
+    },
+    {
+      "ref": "42:1",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 1,
+      "runtimeClauseCount": 1,
+      "hindiSpanCount": 1,
+      "sourceRowSha256": "be1bbdbea7da713a9a94f0413f3cf88f61bcb2d94c130cc9bf0977b6bf1fb188",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Disconnected letter pronunciation retained without inventing semantic meaning."
+    },
+    {
+      "ref": "42:2",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 1,
+      "runtimeClauseCount": 1,
+      "hindiSpanCount": 1,
+      "sourceRowSha256": "9fa174a188e04fcc7ef4cd1fbc2ef9f92fd452747d73be085c276b1ec4fe4a3e",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Disconnected ayn/sin/qaf pronunciation retained without guessed interpretation."
+    },
+    {
+      "ref": "42:3",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 10,
+      "runtimeClauseCount": 1,
+      "hindiSpanCount": 12,
+      "sourceRowSha256": "dd32d181aca059d9828663e327ee661e18a33644c558561b00a12181d7ad77e7",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Revelation to current and earlier messengers, min/qablika split and divine attributes checked."
+    },
+    {
+      "ref": "42:4",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 10,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 10,
+      "sourceRowSha256": "e9378721eb7e4465ab79a39ecb70c5eccb188b9f2db14ee9465bea0361279b0f",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Two relative ownership clauses and elevated/great attributes complete."
+    },
+    {
+      "ref": "42:5",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 19,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 20,
+      "sourceRowSha256": "a0db50588a0ab3ba1440daa0a812f168a00bed1cc719cd4c4317337c2f2ac298",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Heavens splitting, angel praise and intercession, attention/emphasis and divine attributes mapped without a forced tafsir narrowing."
+    },
+    {
+      "ref": "42:6",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 12,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 14,
+      "sourceRowSha256": "ae7a9e877e3c13fd0e97fb0262fc3a5f7c7579410263e849f4960d8cb542ad13",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Other protectors, divine oversight and messenger non-guardianship separately mapped; min-dun and negations sound."
+    },
+    {
+      "ref": "42:7",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 22,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 26,
+      "sourceRowSha256": "4338a73ea312c9b36d9b286be07ed33791dbf3bc5b1158404deebce8f21332de",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Umm al-qura as Mecca has individual lexical notes plus shared proper-name span; both warnings and two final parties traced."
+    },
+    {
+      "ref": "42:8",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 19,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 21,
+      "sourceRowSha256": "493b53dba548816e876e61e64400d16f4d0da88984a5d514df38bfbf1393ee11",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Counterfactual one-community clause, chosen mercy and shared wrongdoers/lahum noun mapping reviewed."
+    },
+    {
+      "ref": "42:9",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 16,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 18,
+      "sourceRowSha256": "a8ac85210ed6826236b8e5e33e605c6aebfcc3e9e9253adce15fb18fb5ea41ea",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "False protectors question, Allah as protector, life-giving and universal capacity mapped."
+    },
+    {
+      "ref": "42:10",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 15,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 15,
+      "sourceRowSha256": "b88cfdfb8b0203fef70e0c2fd7e0b4840e666d5e5061c5ac1ec81bd32d19f332",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Disagreement subject and divine judgment, speaker reliance/return, relative/locative construction checked."
+    },
+    {
+      "ref": "42:11",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 19,
+      "runtimeClauseCount": 5,
+      "hindiSpanCount": 22,
+      "sourceRowSha256": "e9e0cc0550513b5f2cd8f91044d5e1d80fd4cccc3c4ca5d6a591a181f4dad1e2",
+      "result": "CHANGE_RECOMMENDED",
+      "observations": "Creation, same-kind mates, livestock pairs and multiplying progeny complete. Additive भी should belong to wa-min, not to noun azwajan. Final coordinated genitive marker also belongs to the heavens noun; share marker only."
+    },
+    {
+      "ref": "42:12",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 13,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 14,
+      "sourceRowSha256": "8732d2c814725ce54d2b5645e1722a4d10ba0ac99d62503e0fd9cade7764ef00",
+      "result": "CHANGE_RECOMMENDED",
+      "observations": "Keys image explained, abundant/restricted provision distinguished from power sense, all-knowing object mapping sound. Final coordinated genitive marker also belongs to the heavens noun; share marker only."
+    },
+    {
+      "ref": "42:13",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 38,
+      "runtimeClauseCount": 4,
+      "hindiSpanCount": 45,
+      "sourceRowSha256": "3458a9d9aa0f49a056b3714ecc8714c8c4b0854e74e5f34eb4ed5dafde246d1b",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Noah/current revelation/Abraham/Moses/Jesus list, shared ko and bihī relation checked; command continuation and choosing/guiding kept."
+    },
+    {
+      "ref": "42:14",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 30,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 35,
+      "sourceRowSha256": "03baea430cb4e2cc917ff8184ff5e0bb00c45328f8d26009c0c827ff0ba15a16",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Knowledge-before-division restriction, envy note, deferred decision and doubtful later inheritors complete; min/baad/ma owners traced."
+    },
+    {
+      "ref": "42:15",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 34,
+      "runtimeClauseCount": 8,
+      "hindiSpanCount": 39,
+      "sourceRowSha256": "f55783bac8e2c812ed79a0e02172de586ea001eb679936b2ba00d38f2c688146",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Call/steadfastness, desires prohibition, scripture belief, justice, each party deeds, no continuing argument and gathering all complete."
+    },
+    {
+      "ref": "42:16",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 18,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 17,
+      "sourceRowSha256": "42b0165a5e591d8495dbb14a950b7b3c3ca366e5bc7bd4b925a15b6cd9ecb143",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Argument after accepted call, lahu contextual referent, invalid proof, wrath and severe punishment all traced."
+    },
+    {
+      "ref": "42:17",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 11,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 13,
+      "sourceRowSha256": "7041dd939fa342f5785634cecc56bb13b7ddd76654ab3ea6a8cbd696b453d747",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Truthful book and balance image retained with interpretation note; unknown nearness of Hour question mapped."
+    },
+    {
+      "ref": "42:18",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 22,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 26,
+      "sourceRowSha256": "091062bbfa4fcf11846b72bf725b83d82c81601f9174973a701b8c51104a0cca",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Unbeliever haste and believer fear differentiated, Hour debate and remote-error image retained."
+    },
+    {
+      "ref": "42:19",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 9,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 9,
+      "sourceRowSha256": "2bb0debac9959939764e5b281f17eca4cf8e48b7abc40784f98b334f4be2a4f8",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Divine gentleness/provision/power attributes are correct and independently selectable."
+    },
+    {
+      "ref": "42:20",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 22,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 25,
+      "sourceRowSha256": "b73c896df005b141a9766100941a0cab48250b207529e3ba0a3faddacb977396",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Afterlife/worldly harvest contrast retains increase vs mere granting, metaphor note and negated final share."
+    },
+    {
+      "ref": "42:21",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 22,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 26,
+      "sourceRowSha256": "23cf9fbe7bedbad2dce42cfa3d2d4a5e3a4f03b462f03b21ee348e1d9cb075d7",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Unauthorized religion question, postponed judgment and absorbed wrongdoers/lahum relation checked; candidate precedent for 42:26."
+    },
+    {
+      "ref": "42:22",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 24,
+      "runtimeClauseCount": 4,
+      "hindiSpanCount": 28,
+      "sourceRowSha256": "63319ce4c60eb5ed5e821e654d57885b5a12c5244fef8ec9449d68f9f5a1ad3b",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Fear of earned consequence, gardens, desired gifts and compound यही split checked without invented new scene."
+    },
+    {
+      "ref": "42:23",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 29,
+      "runtimeClauseCount": 4,
+      "hindiSpanCount": 33,
+      "sourceRowSha256": "dd5df06316141cd638e8fcd81f48f295fa70b8984fdf948e88f040bf290d4a52",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Chosen kinship-reading and alternative family-reading note supported by primary Ibn Kathir; reward and appreciating good deeds intact."
+    },
+    {
+      "ref": "42:24",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 22,
+      "runtimeClauseCount": 4,
+      "hindiSpanCount": 25,
+      "sourceRowSha256": "625646142687411a93acb4f96ed7d016d0975048581fab90b4c89451a43348de",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Fabrication is an attributed accusation; conditional sealing and independent erasing/establishing clauses distinguished."
+    },
+    {
+      "ref": "42:25",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 12,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 13,
+      "sourceRowSha256": "e9e35bcd45f2d7304bdbfa00177c0f1e227568e611f89b141c71f41856fbe636",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Acceptance of repentance, forgiveness prepositions and knowledge of deeds mapped separately."
+    },
+    {
+      "ref": "42:26",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 12,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 16,
+      "sourceRowSha256": "815a1c2be6b9ede0ad16537d203f8305f813427372c9dc826a1c675e035f58f2",
+      "result": "CHANGE_RECOMMENDED",
+      "observations": "Prayer acceptance is documented contextual sense; final lahum pronoun is absorbed by explicit disbeliever noun but absent shared owner; recommend precise co-owner."
+    },
+    {
+      "ref": "42:27",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 17,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 18,
+      "sourceRowSha256": "b141655f67540923c874c48b0b38fac51834e5bca5280619120d0fd94f3e71db",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Abundant provision leading to excess, measured sending and all-aware/all-seeing attributes complete."
+    },
+    {
+      "ref": "42:28",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 13,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 14,
+      "sourceRowSha256": "f7a0a6304657994a95bfd861c403f369ab9fd1de299d957e6c9f7069e7355af2",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Rain after despair, ma nominalization, spreading mercy and guardian/praiseworthy attributes checked."
+    },
+    {
+      "ref": "42:29",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 16,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 19,
+      "sourceRowSha256": "56634fb9ab58509d6e39f6a70a0b8a2e0cd8941fdef8701262675eb136ec4cbf",
+      "result": "CHANGE_RECOMMENDED",
+      "observations": "Heaven/earth creatures preserved without extra speculation; min type relation shares creature span; gathering conditional intact. Final coordinated genitive marker also belongs to the heavens noun; share marker only."
+    },
+    {
+      "ref": "42:30",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 10,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 12,
+      "sourceRowSha256": "0bec7ef6277f0fbab68241ae0d5fa11aab2326b03de81bf30265e3833e8fc6c7",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Calamity/earned deeds metaphor and forgiving-much phrase mapped; an shares forgiving verb, not quantity."
+    },
+    {
+      "ref": "42:31",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 14,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 17,
+      "sourceRowSha256": "feedb05b4c2e79fae12c7d56484e00243f5afd503d191cf571ff279931c001be",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Inability-to-escape rendering explained; both negative helper/protector and min-dun relation sound."
+    },
+    {
+      "ref": "42:32",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 6,
+      "runtimeClauseCount": 1,
+      "hindiSpanCount": 7,
+      "sourceRowSha256": "200321891f965747a472f4cb98d890bddf89e6e12961f70ef06cbace44d7755d",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Mountain-like moving ships image and sea location mapped."
+    },
+    {
+      "ref": "42:33",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 15,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 17,
+      "sourceRowSha256": "ccb3cbcfe2b1bc42a95bd211aa15969ce3fff81ffd5e70689b65bbd4479168f3",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Wind-stilling conditional and ship surface, patience/gratitude and next-ayah continuation note checked."
+    },
+    {
+      "ref": "42:34",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 7,
+      "runtimeClauseCount": 1,
+      "hindiSpanCount": 8,
+      "sourceRowSha256": "82da3fa56eb3746b3d70da270c5a44a4d1d91aac9315197885ee937ae64750e2",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Ship object and passenger deeds distinguished; conditional alternative plus forgiveness preserved."
+    },
+    {
+      "ref": "42:35",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 9,
+      "runtimeClauseCount": 1,
+      "hindiSpanCount": 12,
+      "sourceRowSha256": "3bf6083451c83ed8474fa24dfcae4a80fb8cbcaa9e3b2e997a60b13ab1da4070",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Knowing no escape relates to preceding conditional; continuation note prevents detached command reading."
+    },
+    {
+      "ref": "42:36",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 17,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 21,
+      "sourceRowSha256": "2d6a3e86da2cfe849bac2d26544865d0e065a6b0f783977e3176a116e5085b4f",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Temporary worldly provision vs better lasting reward, faith and reliance; continued list punctuation and note present."
+    },
+    {
+      "ref": "42:37",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 10,
+      "runtimeClauseCount": 1,
+      "hindiSpanCount": 10,
+      "sourceRowSha256": "0dab54aa82a8b58a415eda60fd5c2818ed7be633703505269112dc11775d791f",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Major sins, indecencies, whenever anger and forgiving complete; ma emphasis separated."
+    },
+    {
+      "ref": "42:38",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 11,
+      "runtimeClauseCount": 1,
+      "hindiSpanCount": 13,
+      "sourceRowSha256": "ad2ef7014781ae203edad59f41857a13135aa182aea463101b9bbf7a1a31cb67",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Response, prayer, mutual consultation and spending continue same list; each action separately linked."
+    },
+    {
+      "ref": "42:39",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 6,
+      "runtimeClauseCount": 1,
+      "hindiSpanCount": 7,
+      "sourceRowSha256": "9c34545168a527f51fdf9df0a68d2f1e8ff5cb058d3a60005cb69c8adca6c93e",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Oppression to believers and response conclude ongoing list; next ayah limits response."
+    },
+    {
+      "ref": "42:40",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 14,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 16,
+      "sourceRowSha256": "64bae2ebd69fe76eca049c9844430be5f1a5b85f8706cb89ce682a11be0aacb9",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Equal retaliation called same harm by verbal correspondence, forgiveness/reconciliation and divine reward; note explains semantic distinction."
+    },
+    {
+      "ref": "42:41",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 9,
+      "runtimeClauseCount": 1,
+      "hindiSpanCount": 9,
+      "sourceRowSha256": "28408c66b73ad39aa7f30f2f8541efe45c482f54cb5b653e8dd341f7622c2cf2",
+      "result": "CHANGE_RECOMMENDED",
+      "observations": "No blame for legitimate response retained. Explicit such people absorbs alayhim pronoun; share only noun phrase without attaching result particle."
+    },
+    {
+      "ref": "42:42",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 15,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 18,
+      "sourceRowSha256": "7d87fc6772526a96c7eb56a18ec6c23d763a6204f618e4f6eaca1c68e1aded02",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Blame restricted to unjust wrongdoers; no-right phrase and painful punishment complete."
+    },
+    {
+      "ref": "42:43",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 8,
+      "runtimeClauseCount": 1,
+      "hindiSpanCount": 8,
+      "sourceRowSha256": "38b61b1ecb208547a1ceceac822a87ff461f19239f50b2138e683ee28ca64dc9",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Patience/forgiveness as resolve-worthy deed retained; wording understandable without forced stylistic rewrite."
+    },
+    {
+      "ref": "42:44",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 20,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 24,
+      "sourceRowSha256": "8d29b1347ec6eaa06548758cdd33f45fe3c081c0b9e0a0546c6a88a371e8e42f",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "No alternate protector after divine misguidance; quoted return request and all particles mapped."
+    },
+    {
+      "ref": "42:45",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 27,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 29,
+      "sourceRowSha256": "1bb717abbf35e7a7c3b84e1a805ca14c86d9cd39f5d9cf121372c897ca183d42",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Presentation to fire and humiliated gaze, believers speech, self/family loss and lasting punishment distinguished."
+    },
+    {
+      "ref": "42:46",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 16,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 18,
+      "sourceRowSha256": "a4fe5db3f5e59d5fd313d2556c3867522ec2ac8a499d01988b2ece78185066bb",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "No helping protectors, separate helpers/helped pronouns and last guidance-path negation mapped."
+    },
+    {
+      "ref": "42:47",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 21,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 24,
+      "sourceRowSha256": "04ae3df6e9cefe7e8913dd8c167738b07bc8d052e2dc62887f579f37e128774c",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Unturnable coming day, refuge negation and documented nakir-denial reading retained rather than replacing valid interpretation."
+    },
+    {
+      "ref": "42:48",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 27,
+      "runtimeClauseCount": 4,
+      "hindiSpanCount": 29,
+      "sourceRowSha256": "011963bd83a25bc07317dc6649eaa10369f37709babdff38d44fedc59663dad0",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Messenger charge limited by shared in/illa; mercy, joy and prior-deeds distress retain singular/plural shifts and farِha root note."
+    },
+    {
+      "ref": "42:49",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 15,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 16,
+      "sourceRowSha256": "52cedf3ef9ffecd1fb8817e0bd943cfc53c8f340389fe93f80e272993f9d5dae",
+      "result": "CHANGE_RECOMMENDED",
+      "observations": "Dominion/creation, daughters and sons gift clauses complete. Final coordinated genitive marker also belongs to the heavens noun; share marker only."
+    },
+    {
+      "ref": "42:50",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 11,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 13,
+      "sourceRowSha256": "90e8a67befb6c1a7d60a82440b5191bb48f6d87a0a3cddfcfa77d278d4dc558d",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Pairing means both kinds of children rather than marriage; barrenness and knowledge/power retained."
+    },
+    {
+      "ref": "42:51",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 22,
+      "runtimeClauseCount": 3,
+      "hindiSpanCount": 25,
+      "sourceRowSha256": "cdd6582560a1c5c4c9bfd2e1e352c6fdfeffcf7f42020057575782a77fae7db2",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Three revelation methods distinguished; angel messenger vs divine will referents and elevated adjective checked."
+    },
+    {
+      "ref": "42:52",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 27,
+      "runtimeClauseCount": 4,
+      "hindiSpanCount": 32,
+      "sourceRowSha256": "3f553a1116b36b3d886d0707edb3d8a135ec6c45e27320c1d4f9388967e59321",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Ruh explained as revelation, two distinct ma senses, light/guidance and following path apposition complete."
+    },
+    {
+      "ref": "42:53",
+      "firstPass": "READ_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_NOTE_EVERY_CLAUSE_AND_PRIMARY_SHARED_OWNER",
+      "secondPass": "REREAD_FULL_ARABIC_HINDI_EVERY_WORD_BASE_CONTEXT_AND_BIDIRECTIONAL_SELECTIONS",
+      "wordCount": 15,
+      "runtimeClauseCount": 2,
+      "hindiSpanCount": 17,
+      "sourceRowSha256": "6e706a491b2c1c960dcc862c601789cf831efb857471d16adc7caa1339bcda85",
+      "result": "NO_DEFINITE_CORRECTION_FOUND",
+      "observations": "Appositional path continues 42:52; local null span is explicit continuedFrom Q:42:52:W:25, not an unlinked omission. Ownership and returning affairs checked."
+    }
+  ],
+  "changedAyahRecommendationCount": 8
+}

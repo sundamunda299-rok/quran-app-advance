@@ -34,7 +34,7 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
     raw = path.read_bytes() if raw is None else raw
     rows = json.loads(raw)
     if relative not in known_files:
-        return rows
+        return para25_fresh_reviewed_fixture_rows(path, raw, rows)
     assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Immutable fixture file hash changed'
     result, seen = copy.deepcopy(rows), set()
     for item in contract['transitions']:
@@ -55,7 +55,37 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
         assert index < len(rows) and rows[index] == before, 'Immutable fixture row no longer matches the reviewed before value'
         result[index] = copy.deepcopy(after)
     assert len(result) == len(rows), 'A fixture transition must not drop a case'
-    return fresh_reviewed_fixture_rows(path, raw, result)
+    return para25_fresh_reviewed_fixture_rows(path, raw, fresh_reviewed_fixture_rows(path, raw, result))
+
+
+def para25_fresh_reviewed_fixture_rows(path, raw, rows):
+    """Replay three exact Para 25 assertions while preserving historical fixture bytes."""
+    audit = ROOT / 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09'
+    contract = json.loads((audit / 'native-fixture-transitions.json').read_text())
+    assert contract['baselineCommit'] == 'ae01510318a6ddf82c4bb7d3606fd6d9842864d8', 'Unknown Para 25 fixture baseline'
+    assert contract['appliesAfter'] == 'juz-27-fresh-reread-2026-12-09/native-fixture-transition-cases.json', 'All older overlays must remain active'
+    known_file = 'docs/easy-hindi-reviews/juz-25-26-review/literal-cases.json'
+    assert set(contract['files']) == {known_file}, 'Only the reviewed immutable literal file may transition'
+    assert len(contract['transitions']) == 3, 'Exactly three earlier assertions were independently reconciled'
+    relative = path.relative_to(ROOT).as_posix()
+    if relative != known_file:
+        return rows
+    assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Historical Para 25/26 fixture bytes changed'
+    expected = {11: {'ref': '41:49', 'word': 10}, 12: {'ref': '41:49', 'word': 11}, 55: {'ref': '42:11', 'word': 9}}
+    result, seen = copy.deepcopy(rows), set()
+    for item in contract['transitions']:
+        file = f'docs/easy-hindi-reviews/{item["directory"]}/{item["file"]}'
+        assert file == known_file, 'Unreviewed Para 25 fixture path'
+        identity, before, after, index = item['identity'], item['before'], item['after'], item['index']
+        assert type(index) is int and index in expected and index not in seen, 'Duplicate or unreviewed Para 25 fixture index'
+        seen.add(index)
+        assert identity == expected[index] == {'ref': before['ref'], 'word': before['word']}, 'Para 25 predecessor identity changed'
+        assert after['ref'] == identity['ref'] and after['word'] == identity['word'], 'A corrected selection must retain its Arabic identity'
+        assert 'kind' not in after and after['pieces'] and item['reason'].strip(), 'Missing exact corrected selection or review reason'
+        assert index < len(rows) and rows[index] == before, 'The immutable predecessor no longer matches its exact reviewed row'
+        result[index] = copy.deepcopy(after)
+    assert seen == set(expected) and len(result) == len(rows), 'All three transitions must preserve every inherited case'
+    return result
 
 
 def fresh_reviewed_fixture_rows(path, raw, rows):
