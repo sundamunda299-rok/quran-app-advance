@@ -1,0 +1,95 @@
+Accepted 7200dcce: tools/build_easy_hindi.py
+PASS: 6,229 authored ayahs + 7 existing Fatiha ayahs; complete offline Hindi layer
+Accepted 7200dcce: docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/verify_integration.py
+{
+  "status": "PASS",
+  "baselineCommit": "d11874a4b6bab6253733fcbd065a08bb7f6c1a7a",
+  "baselineTree": "b56a42dca93a3f3ac60b7ba1e9b666061503c608",
+  "readingBaselineCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "preservedIncomingChangedFiles": 55,
+  "edition": "1.3.73",
+  "ayahs": 171,
+  "bodyWords": 2554,
+  "openingWords": 8,
+  "authoredClauses": 275,
+  "clauses": 416,
+  "hindiFragments": 3147,
+  "localHindiLexicalTargets": 5353,
+  "neutralHindiLexicalTargets": 21,
+  "neutralHindiFragments": 11,
+  "newSemanticCases": 322,
+  "changedWordCards": 92,
+  "changedStandaloneBaseMeanings": 33,
+  "nativeMethods": 229,
+  "pythonTests": 110,
+  "explainedNativeMethodTransitions": 3,
+  "explainedPythonMethodTransitions": 1,
+  "retainedPara17To20FixtureCases": 1527,
+  "retainedPara20FixtureCases": 572,
+  "retainedPara17To20ExplicitReverseCases": 746,
+  "explainedHistoricalFixtureTransitions": 29,
+  "retainedCurrentOtherParaSemantics": {
+    "retainedPara25Cases": 659,
+    "retainedPara25DeepCases": 494,
+    "newSemanticCases": 146,
+    "changedWordCards": 27,
+    "changedStandaloneBaseMeanings": 9,
+    "retainedPara27Cases": 276,
+    "retainedPara27Transitions": 16
+  },
+  "changedAyahs": 63,
+  "changedMainHindi": 7,
+  "finalCrossReviewedAyahs": 63,
+  "preservedAcceptedFiles": 2724,
+  "individuallyDocumentedAyahReadings": 171,
+  "neutralSemanticCases": 11,
+  "physicalDeviceTestPerformed": false
+}
+Accepted 7200dcce: docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/test_integration.py
+test_all_inherited_fixtures_and_reviewed_successors_still_pass (__main__.IntegrationControls.test_all_inherited_fixtures_and_reviewed_successors_still_pass) ... ok
+test_another_neutral_word_cannot_join_the_remembrance_exception (__main__.IntegrationControls.test_another_neutral_word_cannot_join_the_remembrance_exception) ... ok
+test_blank_change_explanation_is_rejected (__main__.IntegrationControls.test_blank_change_explanation_is_rejected) ... ok
+test_deleting_an_inherited_test_is_rejected (__main__.IntegrationControls.test_deleting_an_inherited_test_is_rejected) ... ok
+test_duplicate_historical_successor_is_rejected (__main__.IntegrationControls.test_duplicate_historical_successor_is_rejected) ... ok
+test_duplicate_json_keys_are_not_silently_accepted (__main__.IntegrationControls.test_duplicate_json_keys_are_not_silently_accepted) ... ok
+test_false_historical_fixture_predecessor_is_rejected (__main__.IntegrationControls.test_false_historical_fixture_predecessor_is_rejected) ... ok
+test_false_or_unexplained_test_transition_is_rejected (__main__.IntegrationControls.test_false_or_unexplained_test_transition_is_rejected) ... ok
+test_false_predecessor_is_rejected (__main__.IntegrationControls.test_false_predecessor_is_rejected) ... ok
+test_following_para_boundary_cannot_change (__main__.IntegrationControls.test_following_para_boundary_cannot_change) ... ok
+test_grouping_adjacent_arabic_words_is_rejected (__main__.IntegrationControls.test_grouping_adjacent_arabic_words_is_rejected) ... ok
+test_historical_fixture_cannot_change_another_para (__main__.IntegrationControls.test_historical_fixture_cannot_change_another_para) ... ok
+test_historical_fixture_cannot_move_to_a_different_word (__main__.IntegrationControls.test_historical_fixture_cannot_move_to_a_different_word) ... ok
+test_historical_para25_guard_remains_unchanged_and_routed (__main__.IntegrationControls.test_historical_para25_guard_remains_unchanged_and_routed) ... ok
+test_historical_para25_snapshot_cannot_use_the_new_preservation_head (__main__.IntegrationControls.test_historical_para25_snapshot_cannot_use_the_new_preservation_head) ... ok
+test_historical_successor_cannot_drop_note_or_reverse_assertions (__main__.IntegrationControls.test_historical_successor_cannot_drop_note_or_reverse_assertions) ... ok
+test_incoming_baseline_record_cannot_omit_an_accepted_change (__main__.IntegrationControls.test_incoming_baseline_record_cannot_omit_an_accepted_change) ... ok
+test_incoming_python_expectations_cannot_be_reverted (__main__.IntegrationControls.test_incoming_python_expectations_cannot_be_reverted) ... ok
+test_incoming_reader_behavior_cannot_be_reverted (__main__.IntegrationControls.test_incoming_reader_behavior_cannot_be_reverted) ... ok
+test_live_row_and_receipt_cannot_forge_reviewed_successor (__main__.IntegrationControls.test_live_row_and_receipt_cannot_forge_reviewed_successor) ... ok
+test_neutral_remembrance_cannot_select_an_arabic_neighbor (__main__.IntegrationControls.test_neutral_remembrance_cannot_select_an_arabic_neighbor) ... ok
+test_previous_para_boundary_cannot_change (__main__.IntegrationControls.test_previous_para_boundary_cannot_change) ... ok
+test_real_reviewed_rows_and_current_semantics_pass (__main__.IntegrationControls.test_real_reviewed_rows_and_current_semantics_pass) ... ok
+test_remembrance_requires_visible_clause_explanation (__main__.IntegrationControls.test_remembrance_requires_visible_clause_explanation) ... ok
+test_undeclared_native_test_changes_are_rejected (__main__.IntegrationControls.test_undeclared_native_test_changes_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.556s
+
+OK
+{
+  "status": "PASS",
+  "acceptedCommit": "7200dccee529bcfaae322b8278fa1da0a2737def",
+  "acceptedTree": "b363fe71b304550cf905cbca053dc980295d014c",
+  "historicalCommands": [
+    [
+      "tools/build_easy_hindi.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/verify_integration.py"
+    ],
+    [
+      "docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/test_integration.py"
+    ]
+  ],
+  "liveAndHistoricalInputsAuthenticatedBeforeAndAfter": true
+}

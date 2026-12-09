@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "kind": "Static preservation after the second accepted main integration; no new native execution claimed",
+  "acceptedMain": "7200dccee529bcfaae322b8278fa1da0a2737def",
+  "acceptedMainTree": "b363fe71b304550cf905cbca053dc980295d014c",
+  "previousVerifiedPublishedIntegration": "e2619a8a7c0e2271df99900838906ff7d2e9f2d2",
+  "priorNativeReceipt": "tests/native-integrated-focused/results.json",
+  "priorNativeStatus": "passed",
+  "nativeMethods": {
+    "acceptedMainCount": 229,
+    "combinedCount": 232,
+    "changedFromAcceptedMain": [],
+    "missingFromAcceptedMain": [],
+    "extraToAcceptedMain": [
+      "juzTwentyFourFreshRereadLiteralTargetsAtBothWidths",
+      "juzTwentyFourFreshRereadReverseTargetsAtBothWidths",
+      "juzTwentyFourFreshRereadWordCardsAtBothWidths"
+    ],
+    "ninePreviouslyRunMethodBodiesUnchanged": {
+      "productionTapsForEveryJuzTwentyFourWord": true,
+      "paraTwentyFourReviewedLiteralSelectionsAtBothWidths": true,
+      "paraTwentyFourIndependentReverseTargetsAtBothWidthsAndLayouts": true,
+      "paraTwentyFourIndividualMeaningsAndNotesAtBothWidths": true,
+      "paraTwentyFourOpeningWordsKeepIndependentIdentities": true,
+      "juzTwentyFourFreshRereadLiteralTargetsAtBothWidths": true,
+      "juzTwentyFourFreshRereadReverseTargetsAtBothWidths": true,
+      "juzTwentyFourFreshRereadWordCardsAtBothWidths": true,
+      "paraTwentyNineContinuationHighlightsBothAyahs": true
+    }
+  },
+  "python": {
+    "currentTestCount": 110,
+    "testIdentitiesMatchAcceptedMain": true,
+    "testClassesMatchAcceptedMain": true
+  },
+  "para24Layers": {
+    "data/easy-hindi/039.json": {
+      "sha256": "d51968ac8420ccc3b5a81caa50bb94a28bbf8652367edfa9353bb97910da4f97",
+      "unchangedFromPreviousIntegration": true
+    },
+    "data/easy-hindi/040.json": {
+      "sha256": "2dd3fe8f4613badab0e419413d1929a40a7f407307745de6a7b11be5d27ec41b",
+      "unchangedFromPreviousIntegration": true
+    },
+    "data/easy-hindi/041.json": {
+      "sha256": "11b9246fb94c2b9acdc2818373625179e1dc80395de2a0d3d5b3897d890b899e",
+      "unchangedFromPreviousIntegration": true
+    },
+    "app/src/main/assets/easy-hindi/039.json": {
+      "sha256": "b62047c82865595a48f8438c458293724a18d00e5c03c58c00993dfd87f6a9bd",
+      "unchangedFromPreviousIntegration": true
+    },
+    "app/src/main/assets/easy-hindi/040.json": {
+      "sha256": "58bbc15f29a93a17a212291f3fe57514325829c2dc3021a3b0578be85e805dec",
+      "unchangedFromPreviousIntegration": true
+    },
+    "app/src/main/assets/easy-hindi/041.json": {
+      "sha256": "6097585c4e9010d12508843ddf1a06e9b652ae0b9a79f3330f0335ea6f90397f",
+      "unchangedFromPreviousIntegration": true
+    },
+    "source-vault/easy-hindi/surah-039.json": {
+      "sha256": "cc659ba59662f5e66364e3124ab345da670d7273632d3b52cf666169999d3888",
+      "unchangedFromPreviousIntegration": true
+    },
+    "source-vault/easy-hindi/surah-040.json": {
+      "sha256": "6a0b9b63a5e4be7e71dc4874e03d7d96ecdf2a74f29a9961ead8376492d7a98f",
+      "unchangedFromPreviousIntegration": true
+    },
+    "source-vault/easy-hindi/surah-041.json": {
+      "sha256": "f04a5d282336a1936796c564fedea32183e56b6df49e03295d977f3c0f27c12d",
+      "unchangedFromPreviousIntegration": true
+    }
+  },
+  "productionJavaInputs": {
+    "app/src/main/java/com/aaris/quran/Appearance.java": {
+      "sha256": "c3437d752753d1c0ba4d338e25b96bcf7dd7261bbb36067f0ea35ac8ae181c1a",
+      "unchanged": true
+    },
+    "app/src/main/java/com/aaris/quran/ArabicText.java": {
+      "sha256": "265388a2763c6585e1fba09918a8fd8496ed94096e5c008722e9ccde34ed01e5",
+      "unchanged": true
+    },
+    "app/src/main/java/com/aaris/quran/ContentStore.java": {
+      "sha256": "f39e7820cdd20c281638e571017308fd426d1c0bd8c0c8b13616f46ad22fb88f",
+      "unchanged": true
+    },
+    "app/src/main/java/com/aaris/quran/EasyHindiStore.java": {
+      "sha256": "f48e3943ad3d14463aa533c093f5d64115079de264d6c4646c6d8331c70d8e8c",
+      "unchanged": true
+    },
+    "app/src/main/java/com/aaris/quran/Glass.java": {
+      "sha256": "2dad91cf6d110aa068495733f3244c4d434a7a4f8591a986dc15803cd9e11177",
+      "unchanged": true
+    },
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": {
+      "sha256": "5f46abd6c383ee5930f7d05b6f9050046e3dfad6c39951751dcf30f2a7859a99",
+      "unchanged": true
+    },
+    "app/src/main/java/com/aaris/quran/QuranText.java": {
+      "sha256": "5d0ea6b8cc091636d61a18c5c9450ee8c9a1cf304a18cc00865da961f2df78fb",
+      "unchanged": true
+    },
+    "app/src/main/java/com/aaris/quran/ReadingAlignment.java": {
+      "sha256": "018e05a5fca8157f0c0018a83057127c93e6c4721d822c4d5ed7a950829fda59",
+      "unchanged": true
+    },
+    "app/src/main/java/com/aaris/quran/RoundedTextHighlight.java": {
+      "sha256": "834ca19a6e03e851da0d8e45a68841f4c8fc96ba4e37bc09db644ba556b1bee6",
+      "unchanged": true
+    },
+    "app/src/main/java/com/aaris/quran/TranslationStore.java": {
+      "sha256": "37c9a932e1b8f82028e2a2359064fcddf0643b55b07e96f22aaedab74ad34847",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/AmbientSession.java": {
+      "sha256": "a4c6c6fcef1e7daecdec0a62b8f8518aec20f538f2eed79a099f859117790fe8",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/Arabic.java": {
+      "sha256": "cb6b0c257bb0da816e3d63a9a36a7edf3f18236ffe6c4eb42550442024f58759",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/Ayah.java": {
+      "sha256": "156a81db905d43d9bedc7df8beddacd313d67038ca918509c483c448ddb648a2",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/AyahTransition.java": {
+      "sha256": "369d2a4d419bdf88b27306845582a4d41ab6b8d4900a888a7f36d9f2616a84b7",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/ExportStaging.java": {
+      "sha256": "21fbc2185b9266025b2d602201e7f5f6cd9eed9b1f07e936395633aa398b82d4",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/FragmentSearch.java": {
+      "sha256": "4dc94709652f5c2133087646da8b24cf3b9a6b7d4da8fcb41d036301713ee82a",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/HadithQuery.java": {
+      "sha256": "7db4333e0d7f3bf1a2570c0a5f0f20537ecd9dc4e06ffafb01909cfda311fa15",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/HadithRecallQuery.java": {
+      "sha256": "c1491e842e27d9872a4f3ecc31d1020df707f342dd6c01f1903e4392931c4820",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/HadithSearchPlan.java": {
+      "sha256": "d52a47d9c7f2ffcfd6ed6cd71587ac3d9c4e96e362f2e6cebc729197f963a007",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/LongQuery.java": {
+      "sha256": "4d569f09d55dc54b63d4f565e11e91e586c0e9c5fa233ffd017dc05bff65483d",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/MeaningSearch.java": {
+      "sha256": "5dc564fbaf7cdc4bfc74aa08c97931c83f6ffdc87820e57bdebfff709fe5c83f",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/ReadingPosition.java": {
+      "sha256": "ed5a2101c631705e580878a323a0d5fb98ab1ed74c8efec669b97e5879978f77",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/Recall.java": {
+      "sha256": "02baa9b43c440d21868ec2efd9c98284ec75c567e62b481b3e804325f8d1d868",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/RecallTarget.java": {
+      "sha256": "3133ba18038e8acc36d89982841d87837d297a43ba362ac5acb4b41801c9ddd4",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/RecitationAddress.java": {
+      "sha256": "21afdfeeb8c9e16cecd777be93ad6acd05fc4c19fe6a59020600874963740093",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/References.java": {
+      "sha256": "d0b50524df71b50e41b6918ee74af85f398893f8a9a5f9e9771a9aae28980cd2",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/SearchEngine.java": {
+      "sha256": "4aa10a8cb2567c4525eac5964afd293a6263cf9ce9a1b725660fcbc1d2a5b6a8",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/SourceText.java": {
+      "sha256": "1a8839dcc8c7cd37ce49e8b9550dbff64acebcec0db4b2deddf497d1554d8b51",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/TextMatch.java": {
+      "sha256": "31b13fa601ad74feb4e307240421cd45e5b337a5b07349db00ed0fc02f555617",
+      "unchanged": true
+    },
+    "core/src/main/java/com/aaris/quran/core/UnifiedQuery.java": {
+      "sha256": "23bb5444e13260d8888bc44ab20e6cc27c8a031ed89c7c954055ca4db9f1fc7a",
+      "unchanged": true
+    }
+  },
+  "changedPreviouslyRecordedNativeInputs": {
+    "app/src/main/assets/easy-hindi/027.json": {
+      "recorded": "24f2b112a502e76712412a889ce0cad4578a6b04338830269e7708541db9e953",
+      "current": "9dcc28bb7e449ec6d8296336f05f9fd0303350e222c02ffa1db573aa020632d7"
+    },
+    "app/src/main/assets/easy-hindi/028.json": {
+      "recorded": "e9b30f6daa64768d0df9310cb9423d40e1921a39a4c7a0b09e56b1cd7d91f4d0",
+      "current": "0023485944b22fc80f94befaa4e72617283677d2d2aa8a853b802f31208bab66"
+    },
+    "app/src/main/assets/easy-hindi/029.json": {
+      "recorded": "f9f662e905b40427d4a47a7431fa99b178480e0e92d4fda8baa1c34074f80d0e",
+      "current": "6a1bb4a2c15f11a7e3cec7f721b78d6b44e735a162c803fde498f05c196bc0da"
+    },
+    "app/src/main/assets/easy-hindi/manifest.json": {
+      "recorded": "10ac5c069038a0081ec6d689ddd891c04a10c8b7efef6124e6440bd06679927f",
+      "current": "b4467336501e4e148cd5072e7e6b64ec98f99562f5c72f5d4461ee276badabe5"
+    },
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": {
+      "recorded": "1da5341b4afc83b2181e00e9c8ece5bcd99da4e236f343f25931a6d72991d9ae",
+      "current": "22cc8a5af15b6db06eca9c2ff90dd2d42096cb5aec0d9120b237ee0de71bd9d6"
+    }
+  },
+  "harnessSha256": "22cc8a5af15b6db06eca9c2ff90dd2d42096cb5aec0d9120b237ee0de71bd9d6",
+  "pythonTestsSha256": "38b2df9535dc9fab3bb9c86c9f616f1df4bb54846b0e5c319c39acfb09d2bd80",
+  "conflictResolution": "Retained both Para 20 and Para 24 guards in shared independent reverse-touch selection and exact singleton underline checks. Preserved the accepted main diagnostic message and every accepted main method body. No production Java changes.",
+  "scopeReasoning": "Para 20 ayah guards are false for Para 24. Its opening-prefix branch is limited to 28:1 and 29:1; its supplied-reminder whitelist is limited to 8 exact Para 20 fragments; its extra traversal count only applies to Para 20. Existing Para 24 gesture branches remain active.",
+  "remainingVerification": "Full 232-method native CI on the newly integrated commit. The earlier 9-method receipt is retained as earlier execution evidence and is not represented as a new run."
+}

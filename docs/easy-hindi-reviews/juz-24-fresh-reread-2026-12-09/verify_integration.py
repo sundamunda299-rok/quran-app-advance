@@ -5,8 +5,8 @@ This checks authored expectations and compilation, not Arabic/Hindi semantics.
 Para24 review scripts and fixtures retain their original reading provenance.
 Their historical contracts run in an authenticated accepted checkout; only
 enumerated, explained fixture successors are used for the current reader. The
-live preservation boundary is the later accepted main, including its Para29
-content, runtime changes and tests.
+live preservation boundary is the later accepted main, including its Para20
+and Para29 content, runtime changes and tests.
 """
 from __future__ import annotations
 
@@ -27,13 +27,14 @@ ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
 BASELINE = '23dc4622397386c1f2b3b559bd116190f7648ad6'
 BASELINE_TREE = 'ea05a41690cf500a7b866c89b3c25eba6eb60b8c'
-INTEGRATION_BASELINE = 'd11874a4b6bab6253733fcbd065a08bb7f6c1a7a'
-INTEGRATION_BASELINE_TREE = 'b56a42dca93a3f3ac60b7ba1e9b666061503c608'
-EDITION = '1.3.73'
-CONTRACT_SHA256 = '810aa0a6b2451f8a4e127b5af89058cf57d32487a4d7af01f6649c69e9c2ea97'
+INTEGRATION_BASELINE = '7200dccee529bcfaae322b8278fa1da0a2737def'
+INTEGRATION_BASELINE_TREE = 'b363fe71b304550cf905cbca053dc980295d014c'
+EDITION = '1.3.74'
+CONTRACT_SHA256 = 'f5fc7a60618d67b71d7b666f32645380d3e1043eb4ca8ec240f6d4f60a8950da'
 PREVIOUS = 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08'
 EARLIER = 'docs/easy-hindi-reviews/juz-23-24-review'
 PARA25 = 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09'
+PARA20 = 'docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09'
 PUBLICATION = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
 BUILDER = 'tools/build_easy_hindi.py'
@@ -341,8 +342,8 @@ def verify_fixtures(old, layers, root=ROOT):
 def verify_native(helper, root=ROOT):
     before, _ = helper.native_methods(accepted(NATIVE))
     after, _ = helper.native_methods(safe_bytes(root, NATIVE))
-    require(len(before) == 224 and set(after) == set(before) | NEW_NATIVE_METHODS,
-            'All224 inherited methods and exactly3 new methods must remain')
+    require(len(before) == 229 and set(after) == set(before) | NEW_NATIVE_METHODS,
+            'All229 inherited methods and exactly3 new methods must remain')
     require(all(after[name] == body for name, body in before.items()), 'Inherited native test body changed')
     old_python, new_python = accepted(PYTHON_TESTS), safe_bytes(root, PYTHON_TESTS)
     require(helper.python_test_cases(old_python) == helper.python_test_cases(new_python)
@@ -352,6 +353,15 @@ def verify_native(helper, root=ROOT):
                 if isinstance(node, ast.ClassDef)}
     require(classes(old_python) == classes(new_python), 'An inherited Python test class changed')
     return len(after)
+
+
+def verify_retained_para20(root=ROOT):
+    preserved = module('para24_preserved_para20_semantics', Path(root) / PARA20 / 'verify_integration.py')
+    layers, counts = preserved.verify_compilation(root)
+    cases = preserved.verify_semantic_fixtures(layers, root)
+    neutral = preserved.verify_neutral_fixtures(layers, root)
+    inherited = preserved.verify_historical_fixtures(root)
+    return {**counts, **cases, 'neutralSemanticCases': neutral, **inherited}
 
 
 def verify(root=ROOT):
@@ -365,64 +375,77 @@ def verify(root=ROOT):
     require(covered == changed, 'Every corrected ayah needs an independent fresh expectation')
     require(counts == receipt['coverage'], 'Published coverage differs from verified current inputs')
     methods = verify_native(helper, root)
+    para20 = verify_retained_para20(root)
     return {'status': 'PASS', 'baselineCommit': BASELINE, 'baselineTree': BASELINE_TREE,
             'integrationBaselineCommit': INTEGRATION_BASELINE,
             'integrationBaselineTree': INTEGRATION_BASELINE_TREE,
             'edition': EDITION, **counts, **fixtures, 'changedSourceAyahs': len(changed),
             'changedFullHindiParagraphs': len(paragraphs), 'preservedAcceptedFiles': preserved,
+            'retainedCurrentPara20Semantics': para20,
             'nativeMethods': methods, 'semanticReadingPerformedByThisScript': False,
             'physicalDeviceTestPerformed': False}
 
 
-def authenticate_snapshot(snapshot, entries):
+def authenticate_snapshot(snapshot, entries, commit=BASELINE, predecessor=original):
     snapshot = Path(snapshot).resolve()
     require(snapshot != ROOT and git('rev-parse', '--show-toplevel', root=snapshot).decode().strip() == str(snapshot)
-            and git('rev-parse', 'HEAD', root=snapshot).decode().strip() == BASELINE,
-            'Historical replay requires the exact accepted23dc checkout')
+            and git('rev-parse', 'HEAD', root=snapshot).decode().strip() == commit,
+            'Historical replay requires the exact accepted ' + commit[:8] + ' checkout')
     for path, (mode, digest) in entries.items():
         raw = safe_bytes(snapshot, path, mode)
         if path == CONTENT_MANIFEST:
-            content_manifest(raw, snapshot, predecessor=original)
+            content_manifest(raw, snapshot, predecessor=predecessor)
         else:
             require(blob(raw) == digest, 'Historical replay input changed: ' + path)
     module('para24_snapshot_publication', snapshot / PUBLICATION).verify_extra_paths(snapshot, set(entries))
 
 
-def replay(snapshot):
+def replay(snapshot, integration=False):
     snapshot = Path(snapshot).resolve()
-    entries = baseline_entries(BASELINE, BASELINE_TREE)
+    commit, tree, predecessor = ((INTEGRATION_BASELINE, INTEGRATION_BASELINE_TREE, accepted)
+                                if integration else (BASELINE, BASELINE_TREE, original))
+    entries = baseline_entries(commit, tree)
     verify()
-    authenticate_snapshot(snapshot, entries)
-    commands = [
+    authenticate_snapshot(snapshot, entries, commit, predecessor)
+    commands = ([
+        ['tools/build_easy_hindi.py'],
+        [PARA20 + '/verify_integration.py'],
+        [PARA20 + '/test_integration.py'],
+    ] if integration else [
         ['tools/build_easy_hindi.py'],
         [PREVIOUS + '/verify_review.py'],
         [PREVIOUS + '/test_review_gate.py'],
         [PARA25 + '/verify_integration.py'],
         [PARA25 + '/test_integration.py'],
-    ]
+    ])
     environment = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}
     environment.pop('PYTHONPATH', None)
     try:
         for command in commands:
-            print('Accepted23dc: ' + ' '.join(command), flush=True)
+            print('Accepted ' + commit[:8] + ': ' + ' '.join(command), flush=True)
             subprocess.run([sys.executable, '-B', str(snapshot / command[0]), *command[1:]],
                            cwd=snapshot, env=environment, check=True)
     finally:
         try:
-            authenticate_snapshot(snapshot, entries)
+            authenticate_snapshot(snapshot, entries, commit, predecessor)
         finally:
             verify()
-    return {'status': 'PASS', 'acceptedCommit': BASELINE, 'acceptedTree': BASELINE_TREE,
+    return {'status': 'PASS', 'acceptedCommit': commit, 'acceptedTree': tree,
             'historicalCommands': commands, 'liveAndHistoricalInputsAuthenticatedBeforeAndAfter': True}
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--accepted-snapshot', type=Path)
+    snapshots = parser.add_mutually_exclusive_group()
+    snapshots.add_argument('--accepted-snapshot', type=Path,
+                           help='Exact 23dc reading baseline for the preserved Para24/25 publication gates')
+    snapshots.add_argument('--integration-snapshot', type=Path,
+                           help='Exact 7200 accepted main for the preserved Para20 publication gate')
     args = parser.parse_args()
     try:
-        print(json.dumps(replay(args.accepted_snapshot) if args.accepted_snapshot else verify(),
-                         ensure_ascii=False, indent=2))
+        result = (replay(args.integration_snapshot, integration=True) if args.integration_snapshot
+                  else replay(args.accepted_snapshot) if args.accepted_snapshot else verify())
+        print(json.dumps(result, ensure_ascii=False, indent=2))
     except (ValueError, KeyError, TypeError, FileNotFoundError) as error:
         print(json.dumps({'status': 'FAIL', 'reason': str(error)}, ensure_ascii=False), file=sys.stderr)
         raise SystemExit(1)

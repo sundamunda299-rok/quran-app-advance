@@ -1,11 +1,11 @@
 # Para 24: fresh complete Hindi and word-selection reread
 
-Date: **9 December 2026**. Easy Hindi edition: **1.3.73**.
+Date: **9 December 2026**. Easy Hindi edition: **1.3.74**.
 
 Accepted starting commit: `23dc4622397386c1f2b3b559bd116190f7648ad6`.
 Accepted tree: `ea05a41690cf500a7b866c89b3c25eba6eb60b8c`.
 
-During verification, main advanced to `d11874a4b6bab6253733fcbd065a08bb7f6c1a7a` (tree `b56a42dca93a3f3ac60b7ba1e9b666061503c608`). The final integration preserves that accepted main, including its Para 29 changes. The three Para 24 source files are byte-identical between the two baselines, so the original readings and all reviewed source transitions retain their actual provenance.
+During verification, main first advanced to `d11874a4b6bab6253733fcbd065a08bb7f6c1a7a` and then to `7200dccee529bcfaae322b8278fa1da0a2737def` (tree `b363fe71b304550cf905cbca053dc980295d014c`). The final integration preserves the latter accepted main, including its Para 29 and Para 20 changes. The three Para 24 source files are byte-identical across these accepted baselines, so the original readings and all reviewed source transitions retain their actual provenance.
 
 ## Scope and completed reading
 
@@ -94,10 +94,10 @@ Fresh independent expectations were written as explicit literals, without derivi
 - `native-card-cases.json`: **114** exact base/context meaning and meaningful note assertions.
 - `summary-cases.json`: **2** exact expectations for the changed summaries.
 
-The historical Para 24 fixture files remain unchanged. Every affected historical expectation has an explicit before/after successor with its path, index and reason. The corrected `39:61` reverse owner is declared explicitly; obsolete wording at `41:10` has explicit successor phrase assertions. No inherited case is dropped or silently skipped. The separate Para 29 fixture changes already accepted on main are also preserved.
+The historical Para 24 fixture files remain unchanged. Every affected historical expectation has an explicit before/after successor with its path, index and reason. The corrected `39:61` reverse owner is declared explicitly; obsolete wording at `41:10` has explicit successor phrase assertions. No inherited case is dropped or silently skipped. The separate Para 29 and Para 20 changes already accepted on main are also preserved.
 
-The fresh integration gate checks current Para 24 source, expanded data and runtime assets, exact source successors, manifest metadata, fixture transitions, and preservation outside this scope against accepted main `d11874a4`. It additionally proves that the manually read source predecessors match `23dc4622`. Frozen earlier Para 24/25 gates and their corruption controls replay on that authenticated reading-baseline tree. Their original scripts and assertions remain intact. The older Para 25/27 replay chain also remains in CI.
+The fresh integration gate checks current Para 24 source, expanded data and runtime assets, exact source successors, manifest metadata, fixture transitions, and preservation outside this scope against accepted main `7200dcce`. It additionally proves that the manually read source predecessors match `23dc4622`. Frozen earlier Para 24/25 gates and their corruption controls replay on that authenticated reading-baseline tree. The unchanged Para 20 publication gate and controls replay on authenticated `7200dcce`, while its compilation and semantic fixtures also run against live data. Their original scripts and assertions remain intact. The older Para 25/27 replay chain also remains in CI.
 
-The native harness retains all **224** methods from the accepted integration baseline and adds three fresh Para 24 fixture methods, for **227** in total. It exercises the actual production reader using Robolectric API 35 native graphics at **360 px and 510 px**, with collapsed and expanded Hindi layouts. Full traversal, opening identities and fresh expectations are complementary checks. Final commands and observed results are recorded in [verification.md](verification.md).
+The native harness retains all **229** methods from the accepted integration baseline and adds three fresh Para 24 fixture methods, for **232** in total. It exercises the actual production reader using Robolectric API 35 native graphics at **360 px and 510 px**, with collapsed and expanded Hindi layouts. Full traversal, opening identities and fresh expectations are complementary checks. Final commands and observed results are recorded in [verification.md](verification.md).
 
 This is an AI semantic review and engineering verification. It is not a human scholarly sign-off. Native test execution is reported separately from manual tracing; no physical-device test is claimed.
