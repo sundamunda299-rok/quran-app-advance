@@ -35,8 +35,25 @@
     "sourceRows": 64,
     "effectiveExpandedRows": 64,
     "check_row": "PASS",
-    "manualFixtureValidation": "40 literal, 38 reverse, 33 card cases; 0 mismatches or ambiguous anchors",
-    "nativeAndroid": "Not performed by this reviewer; parent/harness reviewer handles it."
+    "manualFixtureValidation": "Original 40 literal, 38 reverse, 33 card cases passed. Late 32:20 added 2 literal, 1 reverse, 1 card; late six-row consistency correction adds 11 literal, 6 reverse, 7 card cases. All additions passed against actual final rows; aggregate reviewer fixtures: 53 literal, 45 reverse, 41 card cases. Root appends the last prepared additions to combined files.",
+    "nativeAndroid": "Not performed by this reviewer; parent/harness reviewer handles it.",
+    "latePastAuxiliaryConsistency": {
+      "refs": [
+        "31:15",
+        "32:14",
+        "32:17",
+        "32:19",
+        "32:24",
+        "32:25"
+      ],
+      "actualSourceAndEffectiveRowsValidated": 6,
+      "literalCasesValidated": 12,
+      "literalCasesAlreadyCovered": 1,
+      "reverseCasesValidated": 6,
+      "runtimeAndExpandedCardsValidated": 7,
+      "status": "PASS",
+      "combinedFixtureAppendOwner": "/root"
+    }
   },
   "ayahs": [
     {
@@ -199,13 +216,26 @@
       "ref": "31:15",
       "wordCount": 29,
       "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
-      "readingObservation": "Conditional pressure toward shirk versus continued kind companionship preserved; resumptive pronoun complete and relative cards scoped.",
+      "readingObservation": "Conditional pressure toward shirk versus continued kind companionship preserved; resumptive pronoun complete and relative cards scoped. Late consistency reread found a past-auxiliary over-share missed in the initial reading: थे now belongs only to auxiliary word 28, while action word 29 retains its shared subject and work/action meaning; the action card now distinguishes its present-form base from past time supplied by the auxiliary.",
       "changes": [
-        "Restored بِهِ resumptive pronoun ownership and kept relative-pronoun cards separate from their following descriptions."
+        "Restored بِهِ resumptive pronoun ownership and kept relative-pronoun cards separate from their following descriptions.",
+        "Late past-auxiliary consistency correction: removed action word 29 from separately written थे, retained all subject/work-noun sharing, and corrected the action card base/context/note; full Hindi unchanged."
       ],
       "changedResultReread": true,
       "beforeRowSha256": "dc69a4ec5375db28cbeec061f0060bac7412dafb8f6643ab1b37240accf0425c",
-      "afterRowSha256": "ee2a013815665ab850ce39693b543e31a6e3dad1c835b266f6db8a49e9bf40ce"
+      "afterRowSha256": "8cfb5159057b74a40e64ea3ad76fe304a56cfe992f44d8555c8ebd425e6733cf",
+      "lateCorrection": {
+        "findingStage": "late consistency review after32:20 native-oracle correction",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The initial reading missed shared past-auxiliary ownership. The later full-row consistency reread isolated थे to word28, retained shared तुम and all action/work-noun ownership, and corrected action word29 base/context/note.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete row/cards/owners manually read before preparation; actual final Arabic/full Hindi/all owners and affected cards reread after edit; source/effective validation and all independent planned cases passed, with runtime/export card parity.",
+        "previousAfterRowSha256": "ee2a013815665ab850ce39693b543e31a6e3dad1c835b266f6db8a49e9bf40ce",
+        "correctedAfterRowSha256": "8cfb5159057b74a40e64ea3ad76fe304a56cfe992f44d8555c8ebd425e6733cf",
+        "independentReread": "Requested from /root/review_surah30 after actual source edit; separate independent receipt records its outcome."
+      }
     },
     {
       "ref": "31:16",
@@ -591,13 +621,26 @@
       "ref": "32:14",
       "wordCount": 14,
       "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
-      "readingObservation": "Forgetting meeting/retributive abandonment and eternal punishment checked; literal theological note retained, shared subject/work noun and day-demonstrative scope repaired.",
+      "readingObservation": "Forgetting meeting/retributive abandonment and eternal punishment checked; literal theological note retained, shared subject/work noun and day-demonstrative scope repaired. Late consistency reread found a past-auxiliary over-share missed in the initial reading: थे now belongs only to auxiliary word 13, while action word 14 retains its shared subject and work/action meaning; the action card now distinguishes its present-form base from past time supplied by the auxiliary.",
       "changes": [
-        "Restored shared हमने and work noun, separated demonstrative from day card, and corrected obsolete phrase-group note."
+        "Restored shared हमने and work noun, separated demonstrative from day card, and corrected obsolete phrase-group note.",
+        "Late past-auxiliary consistency correction: removed action word 14 from separately written थे, retained all subject/work-noun sharing, and corrected the action card base/context/note; full Hindi unchanged."
       ],
       "changedResultReread": true,
       "beforeRowSha256": "ee10c8b30bdae8902711ef3b499d45e52cc4ff750612c21004e6b8aa4e3dbede",
-      "afterRowSha256": "a273d7332c4b1621b7cd30ecc7aa022ac018a46de117ddd28a93ad02611b266f"
+      "afterRowSha256": "c1309de95e1820f6746933a7daaa6b98d3babd7d6058b69e1bf66187ccf187b6",
+      "lateCorrection": {
+        "findingStage": "late consistency review after32:20 native-oracle correction",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The initial reading missed shared past-auxiliary ownership. The later full-row consistency reread isolated थे to word13, retained shared तुम and all action/work-noun ownership, and corrected action word14 base/context/note.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete row/cards/owners manually read before preparation; actual final Arabic/full Hindi/all owners and affected cards reread after edit; source/effective validation and all independent planned cases passed, with runtime/export card parity.",
+        "previousAfterRowSha256": "a273d7332c4b1621b7cd30ecc7aa022ac018a46de117ddd28a93ad02611b266f",
+        "correctedAfterRowSha256": "c1309de95e1820f6746933a7daaa6b98d3babd7d6058b69e1bf66187ccf187b6",
+        "independentReread": "Requested from /root/review_surah30 after actual source edit; separate independent receipt records its outcome."
+      }
     },
     {
       "ref": "32:15",
@@ -629,13 +672,26 @@
       "ref": "32:17",
       "wordCount": 13,
       "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
-      "readingObservation": "Hidden delight/eye-coolness and reward for deeds checked; idiom retained with explanatory note, classifying min and work noun clarified.",
+      "readingObservation": "Hidden delight/eye-coolness and reward for deeds checked; idiom retained with explanatory note, classifying min and work noun clarified. Late consistency reread found a past-auxiliary over-share missed in the initial reading: थे now belongs only to auxiliary word 12, while action word 13 retains its shared subject and work/action meaning; the action card now distinguishes its present-form base from past time supplied by the auxiliary.",
       "changes": [
-        "Clarified the person and classifying relation, and shared the work noun; retained the explained eye-coolness idiom."
+        "Clarified the person and classifying relation, and shared the work noun; retained the explained eye-coolness idiom.",
+        "Late past-auxiliary consistency correction: removed action word 13 from separately written थे, retained all subject/work-noun sharing, and corrected the action card base/context/note; full Hindi unchanged."
       ],
       "changedResultReread": true,
       "beforeRowSha256": "f2c4696f97355156e74491043d1ac3328fe2ba5bb0ca6ae5af919630eedf9bed",
-      "afterRowSha256": "7344b1ac1b4c173471faa4624024a38dc2b09068c917a790d95dccc1cedff416"
+      "afterRowSha256": "6fa1f09d3fcf82e234c6d69c4350eed27b932344f310a86b3d7e4098c032d45f",
+      "lateCorrection": {
+        "findingStage": "late consistency review after32:20 native-oracle correction",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The initial reading missed shared past-auxiliary ownership. The later full-row consistency reread isolated थे to word12, retained shared वे and all action/work-noun ownership, and corrected action word13 base/context/note.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete row/cards/owners manually read before preparation; actual final Arabic/full Hindi/all owners and affected cards reread after edit; source/effective validation and all independent planned cases passed, with runtime/export card parity.",
+        "previousAfterRowSha256": "7344b1ac1b4c173471faa4624024a38dc2b09068c917a790d95dccc1cedff416",
+        "correctedAfterRowSha256": "6fa1f09d3fcf82e234c6d69c4350eed27b932344f310a86b3d7e4098c032d45f",
+        "independentReread": "Requested from /root/review_surah30 after actual source edit; separate independent receipt records its outcome."
+      }
     },
     {
       "ref": "32:18",
@@ -651,25 +707,51 @@
       "ref": "32:19",
       "wordCount": 12,
       "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
-      "readingObservation": "Belief/good works, gardens of abode and hospitality/reward checked; abode noun card and shared work noun repaired.",
+      "readingObservation": "Belief/good works, gardens of abode and hospitality/reward checked; abode noun card and shared work noun repaired. Late consistency reread found a past-auxiliary over-share missed in the initial reading: थे now belongs only to auxiliary word 11, while action word 12 retains its shared subject and work/action meaning; the action card now distinguishes its present-form base from past time supplied by the auxiliary.",
       "changes": [
-        "Restored the abode noun as a noun in the card and shared the work noun with its doing verb."
+        "Restored the abode noun as a noun in the card and shared the work noun with its doing verb.",
+        "Late past-auxiliary consistency correction: removed action word 12 from separately written थे, retained all subject/work-noun sharing, and corrected the action card base/context/note; full Hindi unchanged."
       ],
       "changedResultReread": true,
       "beforeRowSha256": "25db8aeed16a9ec7107915b418b5e4b8d13eafd939a361cdb00595aebbf08b35",
-      "afterRowSha256": "b7314c338555b3f28db84c9b52a6fb693cb62592c1bfbd555d28a12c4156b58b"
+      "afterRowSha256": "d842e9ebe9b1e387ac736854de4299738af06b2d097eaa427615de0b425c519f",
+      "lateCorrection": {
+        "findingStage": "late consistency review after32:20 native-oracle correction",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The initial reading missed shared past-auxiliary ownership. The later full-row consistency reread isolated थे to word11, retained shared वे and all action/work-noun ownership, and corrected action word12 base/context/note.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete row/cards/owners manually read before preparation; actual final Arabic/full Hindi/all owners and affected cards reread after edit; source/effective validation and all independent planned cases passed, with runtime/export card parity.",
+        "previousAfterRowSha256": "b7314c338555b3f28db84c9b52a6fb693cb62592c1bfbd555d28a12c4156b58b",
+        "correctedAfterRowSha256": "d842e9ebe9b1e387ac736854de4299738af06b2d097eaa427615de0b425c519f",
+        "independentReread": "Requested from /root/review_surah30 after actual source edit; separate independent receipt records its outcome."
+      }
     },
     {
       "ref": "32:20",
       "wordCount": 21,
       "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
-      "readingObservation": "Fire as refuge, repeated failed exit and commanded taste checked; existing shared resumptive target retained and pronoun restored in card.",
+      "readingObservation": "Fire as refuge, repeated failed exit and commanded taste checked; existing shared resumptive target retained and pronoun restored in card. Late focused reread during the inherited-native-oracle investigation found a past-auxiliary over-share missed in the initial reading: थे is now exclusive to كُنتُم19; تُكَذِّبُونَ21 retains shared तुम and झुठलाते with an accurate present-form base and past-time explanation.",
       "changes": [
-        "Restored بِهِ attached pronoun in its individual card; its existing correct shared mapping is preserved."
+        "Restored بِهِ attached pronoun in its individual card; its existing correct shared mapping is preserved.",
+        "Late correction after publication: removed word21 shared ownership of थे, retained shared तुम, and corrected word21 gloss/context/base/note; full Hindi sentence unchanged."
       ],
       "changedResultReread": true,
       "beforeRowSha256": "7c26db8132c48cd4f2255a535cdaa91912aa017e454b86c17e172c3b434dc887",
-      "afterRowSha256": "67dbb2ec07328b0f05217b173cda7e3e1b52dc29f3888bcc97519ddbd3903734"
+      "afterRowSha256": "df059da1f099dc1c631df4adf0a98ad59cffa02883da8d27338d6f83279a5e0e",
+      "lateCorrection": {
+        "findingStage": "late inherited-native-oracle investigation after publication",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The first reading missed shared past-auxiliary ownership: تُكَذِّبُونَ also highlighted थे even though the separate كُنتُم supplies past time. The later focused reread isolated थे to word19, retained shared तुम, and corrected word21 card base/context and its explanation.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete actual source row and all21 expanded cards/owners reread; source/effective check_row; both literal cases and reverse case checked against source and effective clauses; new card checked in runtime and expanded output.",
+        "previousAfterRowSha256": "67dbb2ec07328b0f05217b173cda7e3e1b52dc29f3888bcc97519ddbd3903734",
+        "correctedAfterRowSha256": "df059da1f099dc1c631df4adf0a98ad59cffa02883da8d27338d6f83279a5e0e",
+        "independentReread": "Requested from /root/review_surah30 after the actual edit; separate independent receipt records its outcome."
+      }
     },
     {
       "ref": "32:21",
@@ -707,23 +789,50 @@
       "ref": "32:24",
       "wordCount": 10,
       "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
-      "readingObservation": "Leadership by command linked to patience and certainty checked; existing shared past plural selection is correct.",
-      "changes": [],
-      "changedResultReread": false,
+      "readingObservation": "Leadership by command linked to patience and certainty checked; existing shared past plural selection is correct. Late consistency reread found a past-auxiliary over-share missed in the initial reading: थे now belongs only to auxiliary word 8, while action word 10 retains its shared subject and work/action meaning; the action card now distinguishes its present-form base from past time supplied by the auxiliary.",
+      "changes": [
+        "Late past-auxiliary consistency correction: removed action word 10 from separately written थे, retained all subject/work-noun sharing, and corrected the action card base/context/note; full Hindi unchanged."
+      ],
+      "changedResultReread": true,
       "beforeRowSha256": "bcaaa032385281b6a2da6b9959124195445c2fd597f8eecb097140be7db8695a",
-      "afterRowSha256": "bcaaa032385281b6a2da6b9959124195445c2fd597f8eecb097140be7db8695a"
+      "afterRowSha256": "715801d1d875aff8f20d26c0215e8f10e1ddc088ec77904681a2be9f6643b7e9",
+      "lateCorrection": {
+        "findingStage": "late consistency review after32:20 native-oracle correction",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The initial reading missed shared past-auxiliary ownership. The later full-row consistency reread isolated थे to word8, retained shared वे and all action/work-noun ownership, and corrected action word10 base/context/note.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete row/cards/owners manually read before preparation; actual final Arabic/full Hindi/all owners and affected cards reread after edit; source/effective validation and all independent planned cases passed, with runtime/export card parity.",
+        "previousAfterRowSha256": "bcaaa032385281b6a2da6b9959124195445c2fd597f8eecb097140be7db8695a",
+        "correctedAfterRowSha256": "715801d1d875aff8f20d26c0215e8f10e1ddc088ec77904681a2be9f6643b7e9",
+        "independentReread": "Requested from /root/review_surah30 after actual source edit; separate independent receipt records its outcome."
+      }
     },
     {
       "ref": "32:25",
       "wordCount": 11,
       "actualFirstReading": "complete canonical Arabic, full Hindi, summary, every expanded base/context/note, every source/expanded Hindi span and clause",
-      "readingObservation": "Lord deciding disagreements on resurrection day checked; Hindi order made natural and complete emphatic/past/resumptive pronouns restored.",
+      "readingObservation": "Lord deciding disagreements on resurrection day checked; Hindi order made natural and complete emphatic/past/resumptive pronouns restored. Late consistency reread found a past-auxiliary over-share missed in the initial reading: थे now belongs only to auxiliary word 9, while action word 11 retains its shared subject and work/action meaning; the action card now distinguishes its present-form base from past time supplied by the auxiliary. The auxiliary card note was also corrected to stop claiming that थे is shared.",
       "changes": [
-        "Natural sentence order plus complete emphatic subject, past plural subject and resumed matter-pronoun links."
+        "Natural sentence order plus complete emphatic subject, past plural subject and resumed matter-pronoun links.",
+        "Late past-auxiliary consistency correction: removed action word 11 from separately written थे, retained all subject/work-noun sharing, and corrected the action card base/context/note; full Hindi unchanged. Corrected auxiliary word9 note to explain that only वे is shared."
       ],
       "changedResultReread": true,
       "beforeRowSha256": "9cf19fda55deefb218839e548300b58511c6589d46bcad327bd203d513448fa0",
-      "afterRowSha256": "dab385dbca1af1427b23884acb06b60bf56287525d5310fa8cf129558dd87d91"
+      "afterRowSha256": "5e538f2d0f17fdcb122721612fd05e92198989a8010a864cc400b2fdfbe979d9",
+      "lateCorrection": {
+        "findingStage": "late consistency review after32:20 native-oracle correction",
+        "missedInInitialReading": true,
+        "earlierObservationPreserved": true,
+        "finding": "The initial reading missed shared past-auxiliary ownership. The later full-row consistency reread isolated थे to word9, retained shared वे and all action/work-noun ownership, and corrected action word11 base/context/note. The auxiliary card9 note was also corrected because it previously claimed that थे was shared.",
+        "fullAyahEasyUnchanged": true,
+        "finalEditedRowActuallyReread": true,
+        "verificationStatus": "PASS: complete row/cards/owners manually read before preparation; actual final Arabic/full Hindi/all owners and affected cards reread after edit; source/effective validation and all independent planned cases passed, with runtime/export card parity.",
+        "previousAfterRowSha256": "dab385dbca1af1427b23884acb06b60bf56287525d5310fa8cf129558dd87d91",
+        "correctedAfterRowSha256": "5e538f2d0f17fdcb122721612fd05e92198989a8010a864cc400b2fdfbe979d9",
+        "independentReread": "Requested from /root/review_surah30 after actual source edit; separate independent receipt records its outcome."
+      }
     },
     {
       "ref": "32:26",

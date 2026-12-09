@@ -1075,9 +1075,9 @@
     },
     {
       "ref": "29:48",
-      "sourceSha256": "48c7b60eea4f94b5820cf67dd4b1d682fb5a7a6f71b62d2f2b96476c398d65a6",
-      "method": "Independently reread entire corrected paragraph and every rendered primary/shared target, plus all changed enriched word cards and source notes; unchanged cards had prior full baseline reading.",
-      "finding": "Negation stays only w1; tatlu receives subject/tense sharing but not negation; qablihi card and min split checked.",
+      "sourceSha256": "e0bf2308a890fdeb83fd36a174926920f35710ac6c14711ff3fb9975c24c9c21",
+      "method": "Actual complete late reread after consistent explicit-past-auxiliary correction; original final observation/hash preserved in latePastAuxiliaryReread.previousFinalEntries.",
+      "finding": "Actually reread all 13 Arabic words, the complete unchanged Hindi paragraph, every effective base/context/note card and every final owner after in-memory refinement/enrichment. كُنتَ word 2 now solely owns both written थे. The single visible तुम is shared by word 2 and both second-person action words 3 and 9; the reading and writing actions keep their own exact meanings. Both negative words remain separate. Cards and notes state the new ownership consistently; no new blocking issue found.",
       "blockingSemanticIssue": false
     },
     {
@@ -1124,9 +1124,9 @@
     },
     {
       "ref": "29:55",
-      "sourceSha256": "a2c86512d0aa72a9666d5b9e8dd39d1aabe959bcc3c92b407d6000d7aca1f048",
-      "method": "Independently reread entire corrected paragraph and every rendered primary/shared target, plus all changed enriched word cards and source notes; unchanged cards had prior full baseline reading.",
-      "finding": "Kuntum and tamalun jointly own tum/rahe-the; lexical action and negation remain distinct. Wayaqulu hidden subject note sound.",
+      "sourceSha256": "79ea1e2a68f6857898dc3d9ee453d76d7c626ac3796a6087acd205c05c980139",
+      "method": "Actual complete late reread after consistent explicit-past-auxiliary correction; original final observation/hash preserved in latePastAuxiliaryReread.previousFinalEntries.",
+      "finding": "Actually reread all 13 Arabic words, the complete unchanged Hindi paragraph, every effective base/context/note card and every final owner after in-memory refinement/enrichment. كُنتُمْ word 12 solely owns रहे थे, retaining shared तुम with action word 13. تَعْمَلُونَ selects तुम and करते without borrowing the past compound; both visible explanations match. The punishment, quoted imperative and relative/pronoun relations remain unchanged; no new blocking issue found.",
       "blockingSemanticIssue": false
     },
     {
@@ -1455,7 +1455,7 @@
     "construction": "Manually selected from the actual Arabic and intended Hindi meaning, not derived from production ownership arrays. Mechanical validation checked unique anchors, exact selected meaningful-character sets, primary reverse owners and card text afterward.",
     "mechanicalMismatches": 0
   },
-  "finalReviewStatus": "All 54 assigned ayahs and 847 Arabic words actually reread against the final root-owned source; no blocking semantic or ownership issues found. Baseline findings retained separately.",
+  "finalReviewStatus": "All 54 assigned ayahs and 847 Arabic words received actual complete final reading; after the late auxiliary consistency review, both changed 29:48/55 rows and all 26 of their Arabic words were actually reread again. Their current source seals now match, all 52 unchanged row seals still match, and no blocking semantic or ownership issue remains in this assigned range. Original observations and superseded hashes are preserved.",
   "postConcurrentMainIntegration": {
     "acceptedCommit": "d11874a4b6bab6253733fcbd065a08bb7f6c1a7a",
     "finalSourceSealsMatch": 54,
@@ -1470,5 +1470,44 @@
     "oldContext": "ईमान छोड़ देना",
     "finalContext": "ईमान छोड़ने के लिए",
     "actualReread": "Full14-word ayah, paragraph, summary, every enriched card and every primary/shared fragment reread; approved."
+  },
+  "latePastAuxiliaryReread": {
+    "acceptedConcurrentMain": "7200dccee529bcfaae322b8278fa1da0a2737def",
+    "reason": "An independently confirmed 32:20 precision issue prompted a consistent review of every explicitly separate كَان/كُنت plus imperfect action in Para21. This supersedes the earlier acceptance of shared past auxiliaries without deleting that historical evidence.",
+    "previousFinalReviewStatus": "All 54 assigned ayahs and 847 Arabic words actually reread against the final root-owned source; no blocking semantic or ownership issues found. Baseline findings retained separately.",
+    "previousFinalEntries": [
+      {
+        "ref": "29:48",
+        "sourceSha256": "48c7b60eea4f94b5820cf67dd4b1d682fb5a7a6f71b62d2f2b96476c398d65a6",
+        "method": "Independently reread entire corrected paragraph and every rendered primary/shared target, plus all changed enriched word cards and source notes; unchanged cards had prior full baseline reading.",
+        "finding": "Negation stays only w1; tatlu receives subject/tense sharing but not negation; qablihi card and min split checked.",
+        "blockingSemanticIssue": false
+      },
+      {
+        "ref": "29:55",
+        "sourceSha256": "a2c86512d0aa72a9666d5b9e8dd39d1aabe959bcc3c92b407d6000d7aca1f048",
+        "method": "Independently reread entire corrected paragraph and every rendered primary/shared target, plus all changed enriched word cards and source notes; unchanged cards had prior full baseline reading.",
+        "finding": "Kuntum and tamalun jointly own tum/rahe-the; lexical action and negation remain distinct. Wayaqulu hidden subject note sound.",
+        "blockingSemanticIssue": false
+      }
+    ],
+    "actualRereadAyat": 2,
+    "actualRereadArabicWords": 26,
+    "sourceHashEncoding": "SHA-256 of UTF-8 JSON with ensure_ascii=False, sort_keys=True, separators=(comma,colon).",
+    "finalEntries": [
+      {
+        "ref": "29:48",
+        "sourceSha256": "e0bf2308a890fdeb83fd36a174926920f35710ac6c14711ff3fb9975c24c9c21",
+        "observation": "Actually reread all 13 Arabic words, the complete unchanged Hindi paragraph, every effective base/context/note card and every final owner after in-memory refinement/enrichment. كُنتَ word 2 now solely owns both written थे. The single visible तुम is shared by word 2 and both second-person action words 3 and 9; the reading and writing actions keep their own exact meanings. Both negative words remain separate. Cards and notes state the new ownership consistently; no new blocking issue found."
+      },
+      {
+        "ref": "29:55",
+        "sourceSha256": "79ea1e2a68f6857898dc3d9ee453d76d7c626ac3796a6087acd205c05c980139",
+        "observation": "Actually reread all 13 Arabic words, the complete unchanged Hindi paragraph, every effective base/context/note card and every final owner after in-memory refinement/enrichment. كُنتُمْ word 12 solely owns रहे थे, retaining shared तुम with action word 13. تَعْمَلُونَ selects तुम and करते without borrowing the past compound; both visible explanations match. The punishment, quoted imperative and relative/pronoun relations remain unchanged; no new blocking issue found."
+      }
+    ],
+    "all54CurrentSourceSealsMatch": true,
+    "mainParagraphsUnchanged": true,
+    "newFixtureOwnership": "Root authored the late auxiliary literal/reverse/card successors; earlier independentFixtureOracles counts remain historical."
   }
 }

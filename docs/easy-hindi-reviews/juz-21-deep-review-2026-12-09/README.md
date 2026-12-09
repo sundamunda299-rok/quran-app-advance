@@ -1,6 +1,6 @@
 # पारा 21: अरबी, आसान हिंदी और दोनों दिशाओं में टैप की गहरी जाँच
 
-दिनांक: 9 दिसंबर 2026। आसान हिंदी संस्करण: **1.3.73**।
+दिनांक: 9 दिसंबर 2026। आसान हिंदी संस्करण: **1.3.74**।
 
 यह समीक्षा **29:46 से 33:30 तक सभी 178 आयतों** की है। दो स्वतंत्र AI पढ़ाइयों में हर मूल अरबी शब्द, पूरा हिंदी वाक्य, सार, शब्द का मूल और संदर्भगत अर्थ, पढ़ाने वाला नोट, क्लॉज़ तथा हिंदी के मुख्य और साझा जुड़ाव पढ़े गए। पहले लेखक के सुधारों को दूसरे समीक्षक ने फिर पढ़ा। हर आयत की वास्तविक reading observations और अंतिम source hashes साथ रखे गए हैं; hashes अथवा स्वचालित परीक्षणों को अर्थ पढ़ने का विकल्प नहीं माना गया है।
 
@@ -19,7 +19,7 @@
 
 ## क्या बदला
 
-**149 source आयतों** में पाठ, शब्द-कार्ड, नोट, क्लॉज़ या alignment का सुधार है। इनमें **43 मुख्य हिंदी अनुच्छेद** बदले हैं। Expanded export में **371 प्रभावी शब्द-कार्ड** के किसी मूल अर्थ, संदर्भगत अर्थ या नोट में बदलाव है। `changes.json` हर बदली आयत का पहले/बाद का hash, बदले fields, दोनों समीक्षकों की observations और बदला हुआ मुख्य पाठ देता है। `word-card-changes.json` हर बदले card को पुराने और नए रूप में रखता है।
+**150 source आयतों** में पाठ, शब्द-कार्ड, नोट, क्लॉज़ या alignment का सुधार है। इनमें **43 मुख्य हिंदी अनुच्छेद** बदले हैं। Expanded export में **382 प्रभावी शब्द-कार्ड** के किसी मूल अर्थ, संदर्भगत अर्थ या नोट में बदलाव है। `changes.json` हर बदली आयत का पहले/बाद का hash, बदले fields, दोनों समीक्षकों की observations और बदला हुआ मुख्य पाठ देता है। `word-card-changes.json` हर बदले card को पुराने और नए रूप में रखता है।
 
 कुछ ठोस उदाहरण:
 
@@ -40,7 +40,7 @@
 
 ## टैप और हाइलाइट का सटीक व्यवहार
 
-पारे में **390 runtime क्लॉज़**, **224 authored क्लॉज़**, और **180 साझा हिंदी spans** हैं। स्थानीय हिंदी body में **5,410 lexical targets** तथा चार openings में **48 targets** हैं: कुल **5,458 स्थानीय हिंदी targets**। पिछले संस्करण का 5,452 वाला हिसाब हटाकर नया स्पष्ट 5,458 assertion रखा गया है; प्रत्येक बदली आयत का count delta `native-aggregate-change.json` में है।
+पारे में **390 runtime क्लॉज़**, **224 authored क्लॉज़**, और **168 साझा हिंदी spans** हैं। स्थानीय हिंदी body में **5,410 lexical targets** तथा चार openings में **48 targets** हैं: कुल **5,458 स्थानीय हिंदी targets**। पिछले संस्करण का 5,452 वाला हिसाब हटाकर नया स्पष्ट 5,458 assertion रखा गया है; प्रत्येक बदली आयत का count delta `native-aggregate-change.json` में है।
 
 अरबी के हर body/opening शब्द और हिंदी के हर स्थानीय lexical target का production reader में पता जाँचा जाता है। हिंदी tap और long press, collapsed और expanded दोनों रूपों में, 360 और 510 px चौड़ाई पर चलते हैं। अरबी selection को clear state और पहले से चुने गए दूसरे शब्द की state से जाँचा जाता है।
 
@@ -72,13 +72,13 @@
 | review_surah30 | review_surah31_32 | 30:1–60: 60 आयतें, 817 शब्द |
 | review_surah31_32 | review_surah30 | 31:1–34 और 32:1–30: 64 आयतें, 918 शब्द |
 
-`reading-coverage.json` सभी 178 आयतों को दोनों वास्तविक receipts, व्यक्तिगत observations और अंतिम source hash से बाँधता है। मूल receipts अलग रखे गए हैं। शुरुआती reading baseline `23dc4622` था। बीच में आया Para 29 commit **`d11874a4`** साथ लिया गया; उसने इस पारे के पाँच source files नहीं बदले। वर्तमान preservation gate उसी नए accepted main को आधार बनाता है।
+`reading-coverage.json` सभी 178 आयतों को दोनों वास्तविक receipts, व्यक्तिगत observations और अंतिम source hash से बाँधता है। मूल receipts अलग रखे गए हैं। शुरुआती reading baseline `23dc4622` था। बीच में आया Para 29 commit **`d11874a4`** साथ लिया गया; उसने इस पारे के पाँच source files नहीं बदले। इसके बाद पारा 20 का accepted commit **`7200dcce`** (tree `b363fe71`) भी साथ लिया गया। सूरह 29 में उसकी 1–45 आयतें और हमारी 46–69 आयतें दोनों सुरक्षित हैं। वर्तमान preservation gate इसी नए accepted main को आधार बनाता है और 2735 unaffected tracked files की रक्षा करता है। पारा 20 की पूरी sealed publication जाँच उसी authenticated historical tree पर बिना बदलाव चलती है; उसके सभी 171 आयतों के live source/runtime/export, semantic cases और पढ़ाई के रिकॉर्ड भी संयुक्त वर्तमान डेटा पर जाँचे जाते हैं।
 
 अरबी के लिए repository का Tanzil text और तुलना के लिए archived Omari Hindi, Saheeh English तथा चुने हुए संदर्भों में Jalandhari Urdu पढ़े गए। कठिन व्याख्याओं के लिए primary sources भी देखे गए, जिनमें [29:58](https://quran.com/al-ankabut/58), [29:66](https://quran.com/al-ankabut/66/translation/en-sahih-international), [30:35](https://quran.com/ar-rum/35/tafsirs/en-tafisr-ibn-kathir), [31:32](https://quran.com/luqman/32/tafsirs/en-tafisr-ibn-kathir), [33:4](https://quran.com/al-ahzab/4) और [33:14](https://quran.com/al-ahzab/14?font=v1&translations=20) शामिल हैं। अलग स्वीकार्य व्याख्याओं वाली जगहों पर चुना गया अर्थ और ज़रूरी qualification notes में रखा गया है। मूल Arabic और reference translations नहीं बदली गई हैं।
 
 ## सत्यापन और merge protection
 
-**671 independently authored semantic cases** हैं: 251 literal selections, 255 reverse targets, 160 word meanings/notes, 2 continuation fragments और 3 neutral fragments। Expectations लिखने के बाद उन्हें अंतिम डेटा पर जाँचा गया है। वे production ownership से अपने-आप बनाए गए semantic answers नहीं हैं।
+**719 independently authored semantic cases** हैं: 269 literal selections, 269 reverse targets, 176 word meanings/notes, 2 continuation fragments और 3 neutral fragments। Expectations लिखने के बाद उन्हें अंतिम डेटा पर जाँचा गया है। वे production ownership से अपने-आप बनाए गए semantic answers नहीं हैं।
 
 `verify_review.py`:
 
@@ -103,6 +103,10 @@ python3 docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09/verify_review.py
 python3 docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09/test_review.py
 ```
 
-पूरे native suite में inherited tests सहित **230 methods** हैं। Pinned Robolectric 4.16.1, Android API 35 और native graphics renderer का उपयोग होता है; `native-reader/run_all.py` हर method की exact coverage, zero skips/failures, अलग bounded JVM batches और before/after input hashes जाँचता है। पूर्ण native और Android packaging CI का सफल होना merge से पहले आवश्यक है। आठ focused native tests सफल हैं: कोई failure, error या skip नहीं। उनका receipt `native-focused-results.json` है; सभी stable execution inputs को preservation gate फिर जाँचता है। 110 मौजूदा Python tests, सभी 16 नए gate tests, पूरे authored-data validation और पारा 24/28/29 के live semantic gates भी सफल हैं। पूरे 230-method suite का अंतिम प्रमाण GitHub के `reader-taps` CI job में रहता है।
+पूरे native suite में inherited tests सहित **235 methods** हैं। Pinned Robolectric 4.16.1, Android API 35 और native graphics renderer का उपयोग होता है; `native-reader/run_all.py` हर method की exact coverage, zero skips/failures, अलग bounded JVM batches और before/after input hashes जाँचता है। पूर्ण native और Android packaging CI का सफल होना merge से पहले आवश्यक है। नौ focused native tests सफल हैं: कोई failure, error या skip नहीं। उनका receipt `native-focused-results.json` है; सभी stable execution inputs को preservation gate फिर जाँचता है। 110 मौजूदा Python tests, सभी 16 नए gate tests, पूरे authored-data validation और पारा 24/28/29 के live semantic gates भी सफल हैं। पूरे 235-method suite का अंतिम प्रमाण GitHub के `reader-taps` CI job में रहता है।
+
+व्यापक native run में पुराने literal expectations की सटीकता सुधारी गई: 31:28 में «जान को» का «को» संज्ञा के साथ रहता है, पैदा करने वाली क्रिया के साथ नहीं; 33:17 में مِن केवल «से» चुनता है और «उस» अल्लाह वाले शब्द से जुड़ता है। स्वतंत्र rereading और पहले से लिखे adjacent-word cases से दोनों की पुष्टि की गई। हर पुराना test और exact-character equality सुरक्षित है; संबंधित पूरा inherited method भी नौ focused tests में शामिल है।
+
+काल की इसी सटीकता को पूरे पारे में दोबारा परखा गया। 32:20 सहित 12 आयतों (29:48, 29:55; 30:9, 30:55, 30:56; 31:15; 32:14, 32:17, 32:19, 32:20, 32:24, 32:25) में अलग كَان/كُنت द्वारा दिए गए लिखित past auxiliary का अतिरिक्त action-word highlight हटाया गया। साझा कर्ता और काम वाले संज्ञा-अर्थ सुरक्षित हैं। 29:48 में दोहराए गए दोनों «थे» उसी كُنتَ से जुड़े हैं। इन late corrections की शुरुआती चूक और अंतिम वास्तविक reread अलग receipt appendices में स्पष्ट दर्ज हैं; कोई पुरानी observation मिटाई नहीं गई। इन 12 सुधारों से पूरे हिंदी अनुच्छेद नहीं बदले।
 
 यह दो स्वतंत्र AI semantic readings तथा वास्तविक native renderer gestures का रिकॉर्ड है। इसमें human scholarly certification या किसी भौतिक फ़ोन पर किए गए परीक्षण का दावा नहीं है।

@@ -36,11 +36,13 @@
     },
     {
       "ref": "29:48",
-      "observation": "Removed false negation ownership from recitation verb; clarified before-it card.",
+      "observation": "Removed false negation ownership from recitation verb; clarified before-it card. Late past-auxiliary consistency reread: the initial reading accepted an over-share of the first थे and gave the repeated second थे to the writing action. Both past auxiliaries now belong solely to كُنتَ w2. Reading w3 and writing w9 retain their actions; all three share the same तुम. Every Arabic word and the final affected cards/owners were read again; the full Hindi paragraph is unchanged.",
       "beforeRowSHA256": "358b9f067b61f9c40e48e2fe6c9bd4c17eec1f6949a63d06e4552079fd067fb9",
-      "afterRowSHA256": "48c7b60eea4f94b5820cf67dd4b1d682fb5a7a6f71b62d2f2b96476c398d65a6",
+      "afterRowSHA256": "e0bf2308a890fdeb83fd36a174926920f35710ac6c14711ff3fb9975c24c9c21",
       "changed": true,
-      "ownCorrectionReread": true
+      "ownCorrectionReread": true,
+      "observationBeforeLatePrecisionCorrection": "Removed false negation ownership from recitation verb; clarified before-it card.",
+      "afterRowSHA256BeforeLatePrecisionCorrection": "48c7b60eea4f94b5820cf67dd4b1d682fb5a7a6f71b62d2f2b96476c398d65a6"
     },
     {
       "ref": "29:49",
@@ -92,11 +94,13 @@
     },
     {
       "ref": "29:55",
-      "observation": "Kuntum includes shared तुम; supplied speaker identity explained in actual card.",
+      "observation": "Kuntum includes shared तुम; supplied speaker identity explained in actual card. Late past-auxiliary consistency reread: the initial reading accepted shared रहे थे on the action. The compound past auxiliary now belongs solely to كُنتُمْ w12, while تَعْمَلُونَ w13 retains तुम and करते. Both contradictory card notes were corrected; every Arabic word and the final affected cards/owners were read again without changing the full Hindi paragraph.",
       "beforeRowSHA256": "e994af398e0c01ec73ab50e4e09633153385fa2c6714e952abb630e8904e2e60",
-      "afterRowSHA256": "a2c86512d0aa72a9666d5b9e8dd39d1aabe959bcc3c92b407d6000d7aca1f048",
+      "afterRowSHA256": "79ea1e2a68f6857898dc3d9ee453d76d7c626ac3796a6087acd205c05c980139",
       "changed": true,
-      "ownCorrectionReread": true
+      "ownCorrectionReread": true,
+      "observationBeforeLatePrecisionCorrection": "Kuntum includes shared तुम; supplied speaker identity explained in actual card.",
+      "afterRowSHA256BeforeLatePrecisionCorrection": "a2c86512d0aa72a9666d5b9e8dd39d1aabe959bcc3c92b407d6000d7aca1f048"
     },
     {
       "ref": "29:56",
@@ -449,6 +453,24 @@
       "afterRowSHA256": "8dd65327d3c5312ee7a4a7976973517d7bb8b2aa4c471cf3e33de0596c7d77ca",
       "changed": true,
       "ownCorrectionReread": true
+    }
+  ],
+  "latePrecisionCorrections": [
+    {
+      "ref": "29:48",
+      "before": "48c7b60eea4f94b5820cf67dd4b1d682fb5a7a6f71b62d2f2b96476c398d65a6",
+      "after": "e0bf2308a890fdeb83fd36a174926920f35710ac6c14711ff3fb9975c24c9c21",
+      "reason": "Late past-auxiliary consistency reread: the initial reading accepted an over-share of the first थे and gave the repeated second थे to the writing action. Both past auxiliaries now belong solely to كُنتَ w2. Reading w3 and writing w9 retain their actions; all three share the same तुम. Every Arabic word and the final affected cards/owners were read again; the full Hindi paragraph is unchanged.",
+      "actualFinalRowReread": true,
+      "fullHindiUnchanged": true
+    },
+    {
+      "ref": "29:55",
+      "before": "a2c86512d0aa72a9666d5b9e8dd39d1aabe959bcc3c92b407d6000d7aca1f048",
+      "after": "79ea1e2a68f6857898dc3d9ee453d76d7c626ac3796a6087acd205c05c980139",
+      "reason": "Late past-auxiliary consistency reread: the initial reading accepted shared रहे थे on the action. The compound past auxiliary now belongs solely to كُنتُمْ w12, while تَعْمَلُونَ w13 retains तुम and करते. Both contradictory card notes were corrected; every Arabic word and the final affected cards/owners were read again without changing the full Hindi paragraph.",
+      "actualFinalRowReread": true,
+      "fullHindiUnchanged": true
     }
   ]
 }

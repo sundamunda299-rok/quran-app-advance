@@ -23,10 +23,10 @@ import unicodedata
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = 'd11874a4b6bab6253733fcbd065a08bb7f6c1a7a'
-BASELINE_TREE = 'b56a42dca93a3f3ac60b7ba1e9b666061503c608'
-EDITION = '1.3.73'
-CONTRACT_SHA256 = 'c06f6a849983960704914069b83fa12b0c10f2c0b805b48ae55330ffe971e82f'
+BASELINE = '7200dccee529bcfaae322b8278fa1da0a2737def'
+BASELINE_TREE = 'b363fe71b304550cf905cbca053dc980295d014c'
+EDITION = '1.3.74'
+CONTRACT_SHA256 = 'a819fa0d063cc20b6c0d53a374daa62e4bba7f494a70a959678a11893f59fb90'
 STATUS = 'JUZ_21_TWO_COMPLETE_AI_WORD_READINGS_WITH_INDEPENDENT_CORRECTION_REVIEW_AND_EXHAUSTIVE_NATIVE_TARGETS_COMPLETED'
 PRIOR = 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
@@ -386,7 +386,7 @@ def metadata_updates(before, audit):
     status = before['reviewStatus'].split('; ')
     require(status[-1] == 'HUMAN_SCHOLAR_REVIEW_NOT_PERFORMED', 'Accepted provenance changed')
     return {'version': EDITION, 'reviewStatus': '; '.join(status[:-1] + [STATUS, status[-1]]),
-            'priorJuzTwentyNineFreshRereadAudit': before['latestAudit'], 'latestAudit': audit}
+            'priorJuzTwentyFreshRereadAudit': before['latestAudit'], 'latestAudit': audit}
 
 
 def verify_metadata(helper, contract, root=ROOT):
@@ -477,10 +477,11 @@ def verify_native_count(layers, coverage, native, root=ROOT):
 def verify_focused_execution(contract, root=ROOT):
     receipt = read_json(safe_bytes(root, DIRECTORY + '/native-focused-results.json'))
     require(receipt['status'] == 'passed' and receipt['nativeSha256'] == contract['nativeSha256']
-            and receipt['counts'] == {'tests': 8, 'passed': 8, 'failures': 0, 'errors': 0, 'skipped': 0},
+            and receipt['counts'] == {'tests': 9, 'passed': 9, 'failures': 0, 'errors': 0, 'skipped': 0},
             'Focused native execution is incomplete or stale')
     expected = NEW_METHODS | {'productionTapsForEveryJuzTwentyOneAndTwentyTwoWord',
-                              'paraTwentyNineContinuationHighlightsBothAyahs'}
+                              'paraTwentyNineContinuationHighlightsBothAyahs',
+                              'juzTwentyToThirtyKeepsCompleteHindiMeanings'}
     methods = receipt['methods']
     require(len(methods) == len(expected) and {m['name'] for m in methods} == expected
             and all(m['outcome'] == 'passed' for m in methods), 'Focused native method coverage differs')
@@ -497,37 +498,16 @@ def verify_focused_execution(contract, root=ROOT):
         if path in ('app/src/main/assets/quran.sqlite', CONTENT_MANIFEST):
             continue
         require(sha(safe_bytes(root, path)) == digest, 'Focused native execution input is stale: ' + path)
-    return {'focusedNativeMethodsPassed': 8}
+    return {'focusedNativeMethodsPassed': 9}
+
+
+def retained_para20(root=ROOT):
+    return module('para21_retained_para20_integration',
+                  Path(root) / DIRECTORY / 'para20_integration.py')
 
 
 def expected_workflow():
-    # Concurrent main d11874a4 already routes exact historical publication gates
-    # to authenticated accepted worktrees. Preserve all that routing unchanged.
-    text = original(WORKFLOW).decode()
-    anchor = "      - '" + PRIOR + "/**'\n"
-    require(text.count(anchor) == 2, 'Accepted workflow filters differ')
-    text = text.replace(anchor, anchor + "      - '" + DIRECTORY + "/**'\n")
-    anchor = '      - name: Rebuild and verify all evidence with networking disabled\n'
-    fetch = f'''      - name: Authenticate the accepted Para 21 baseline
-        run: |
-          set -euo pipefail
-          accepted={BASELINE}
-          git fetch --no-tags --depth=1 origin "$accepted"
-          test "$(git rev-parse "$accepted^{{tree}}")" = {BASELINE_TREE}
-'''
-    require(text.count(anchor) == 1, 'Accepted offline verification step differs')
-    text = text.replace(anchor, fetch + anchor, 1)
-    anchor = '          python3 tools/build_easy_hindi.py\n'
-    require(text.count(anchor) == 1, 'Accepted live build gate differs')
-    addition = (f'          python3 {DIRECTORY}/verify_review.py\n'
-                f'          python3 {DIRECTORY}/test_review.py\n')
-    text = text.replace(anchor, anchor + addition, 1)
-    anchor = '          python3 tools/build_content.py\n'
-    require(text.count(anchor) == 2, 'Accepted production content builds differ')
-    # The first belongs to reader-taps; only the final verify-job rebuild needs
-    # another full preservation check. Native tests still exercise live assets.
-    first, last = text.rsplit(anchor, 1)
-    return (first + anchor + f'          python3 {DIRECTORY}/verify_review.py\n' + last).encode()
+    return retained_para20().expected_workflow()
 
 
 def verify(root=ROOT):
@@ -576,10 +556,13 @@ def verify(root=ROOT):
     readings = verify_readings(contract, layers, root)
     native_count = verify_native_count(layers, coverage, native, root)
     execution = verify_focused_execution(contract, root)
+    previous_para = retained_para20(root).verify_live(root)
     return {'status': 'PASS', 'baselineCommit': BASELINE, 'edition': EDITION, **coverage, **readings,
             **native_count, **execution,
             'changedSourceAyahs': changed, 'changedMainParagraphs': paragraphs,
-            'preservedAcceptedFiles': preserved, 'physicalDeviceTestPerformed': False}
+            'preservedAcceptedFiles': preserved,
+            'preservedAcceptedPara20Ayahs': previous_para['preservedAcceptedPara20Rows']['source'],
+            'physicalDeviceTestPerformed': False}
 
 
 if __name__ == '__main__':

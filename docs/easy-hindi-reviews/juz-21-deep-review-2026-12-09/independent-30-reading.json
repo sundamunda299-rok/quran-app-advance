@@ -8,7 +8,7 @@
   "independentSecondReadingComplete": true,
   "ayahCount": 60,
   "arabicWordCount": 817,
-  "method": "Independent first-to-last reading before viewing author changelog; issues sent directly to source author; all24 affected final rows reread after adoption; final word-note wording in30:28word8,30:38word15 and30:39word21 inspected after author cleanup. No source30 mutation by this reviewer. Generic exact-context word notes were displayed as exact-context-definition, with their complete context text read.",
+  "method": "Independent first-to-last reading before viewing author changelog; issues sent directly to source author; all24 affected final rows reread after adoption; final word-note wording in30:28word8,30:38word15 and30:39word21 inspected after author cleanup. No source30 mutation by this reviewer. Generic exact-context word notes were displayed as exact-context-definition, with their complete context text read. After the later past-auxiliary consistency finding, independently reread complete final30:9,30:55,30:56 rows including all64 Arabic words/cards and source/effective owners; initial missed tense-sharing details are recorded explicitly in those entries.",
   "comparisonSourcesActuallyReadForAllAyahs": [
     "Canonical Tanzil Arabic via canonical_words",
     "source-vault/translations/hindi_omari.json",
@@ -19,7 +19,7 @@
     "https://quran.com/ar-rum/35/tafsirs/en-tafisr-ibn-kathir",
     "https://quran.com/ar-rum/39/tafsirs/en-tafisr-ibn-kathir"
   ],
-  "sourceFileSha256": "0487cf4c99069d950dfcd12a0a0b3eb2835602dcda15323c0e52d12155513942",
+  "sourceFileSha256": "adf180c8504481d377de549683a9d2898618c05fc35e118f28086d42dfd75862",
   "finalAffectedRowsReread": [
     "30:8",
     "30:9",
@@ -44,13 +44,21 @@
     "30:50",
     "30:51",
     "30:52",
+    "30:55",
+    "30:56",
     "30:58"
   ],
   "validation": {
     "sourceRows": 60,
     "effectiveExpandedRows": 60,
     "check_row": "PASS",
-    "tapSemantics": "Manually traced source/effective primary and shared ownership, continuation and neutral spans; native execution owned by parent/tap reviewer."
+    "tapSemantics": "Manually traced source/effective primary and shared ownership, continuation and neutral spans; native execution owned by parent/tap reviewer.",
+    "latePastAuxiliaryConsistency": {
+      "sourceAndEffectiveRows": 3,
+      "allSourceCardsAndOwnersManuallyRead": true,
+      "runtimeExpandedActionCards": 3,
+      "status": "PASS"
+    }
   },
   "unresolvedFindings": [],
   "humanScholarlyCertification": false,
@@ -133,12 +141,27 @@
       "ref": "30:9",
       "arabicWordCount": 32,
       "actualIndependentReading": "Complete canonical Arabic, full Hindi, summary, source and effective clause spans, every base/context/teacher note; source clause notes explicitly read.",
-      "readingObservation": "Prior nations, strength, cultivation, building and self-wronging checked; before-pronoun case and common they/it fields restored.",
+      "readingObservation": "Prior nations, strength, cultivation, building and self-wronging checked; before-pronoun case and common they/it fields restored. Late independent full-row consistency reread corrected the earlier missed past-auxiliary over-share: final थे belongs only to word 30, while action word 32 retains shared वे and its action meaning. Its present-form base, context without थे, and explicit auxiliary explanation were independently read and accepted.",
       "reportedOrConfirmedRepairs": [
-        "Before-pronoun includes shared se; common unhone and attached object use shared with corresponding verbs."
+        "Before-pronoun includes shared se; common unhone and attached object use shared with corresponding verbs.",
+        "Late consistency correction independently confirmed: removed final थे from action word 32, retained shared वे, and corrected its base/context/note without changing the main paragraph."
       ],
       "finalChangedOutputReread": true,
-      "finalSourceRowSha256": "82eda783931044e02a44ade2f6d7d37f32289a33a05ac703b0445dd7e6a2fbac"
+      "finalSourceRowSha256": "53eb15ede7a9ff8ca078f45be6965ebd4f1b561cf007c54af45b215543d74ff6",
+      "latePastAuxiliaryIndependentConfirmation": {
+        "initialIndependentReadingMissedDetail": true,
+        "completeFinalRowActuallyReread": true,
+        "arabicWordsActuallyReread": 32,
+        "everySourceAndExpandedOwnerAndCardRead": true,
+        "previousFinalSourceRowSha256": "82eda783931044e02a44ade2f6d7d37f32289a33a05ac703b0445dd7e6a2fbac",
+        "correctedFinalSourceRowSha256": "53eb15ede7a9ff8ca078f45be6965ebd4f1b561cf007c54af45b215543d74ff6",
+        "explicitAuxiliaryWord": 30,
+        "actionWord": 32,
+        "fullParagraphUnchanged": true,
+        "sourceAndEffectiveValidation": "PASS",
+        "runtimeAndExpandedCardParity": "PASS",
+        "unresolvedFindings": []
+      }
     },
     {
       "ref": "30:10",
@@ -591,19 +614,51 @@
       "ref": "30:55",
       "arabicWordCount": 12,
       "actualIndependentReading": "Complete canonical Arabic, full Hindi, summary, source and effective clause spans, every base/context/teacher note; source clause notes explicitly read.",
-      "readingObservation": "Hour, claimed short stay, restrictive negation and prior delusion checked; a ghari is not asserted as exactly sixty minutes.",
-      "reportedOrConfirmedRepairs": [],
-      "finalChangedOutputReread": false,
-      "finalSourceRowSha256": "88e38ecd8cda3b4fcc8cde9881b7ef1ee56601349286c43d6c7ea9d3785c9765"
+      "readingObservation": "Hour, claimed short stay, restrictive negation and prior delusion checked; a ghari is not asserted as exactly sixty minutes. Late independent full-row consistency reread corrected the earlier missed past-auxiliary over-share: final थे belongs only to word 11, while action word 12 retains shared वे and its action meaning. Its present-form base, context without थे, and explicit auxiliary explanation were independently read and accepted. The preceding ठहरे थे remains correctly attached to the self-contained perfect verb لَبِثُوا7; the corrected auxiliary note shares only वे.",
+      "reportedOrConfirmedRepairs": [
+        "Late consistency correction independently confirmed: removed final थे from action word 12, retained shared वे, and corrected its base/context/note without changing the main paragraph. Corrected auxiliary word11 note so only वे is shared."
+      ],
+      "finalChangedOutputReread": true,
+      "finalSourceRowSha256": "f196ef105408dede3d152d8d4b690edfd410b9c53b656e919b313369448d40f8",
+      "latePastAuxiliaryIndependentConfirmation": {
+        "initialIndependentReadingMissedDetail": true,
+        "completeFinalRowActuallyReread": true,
+        "arabicWordsActuallyReread": 12,
+        "everySourceAndExpandedOwnerAndCardRead": true,
+        "previousFinalSourceRowSha256": "88e38ecd8cda3b4fcc8cde9881b7ef1ee56601349286c43d6c7ea9d3785c9765",
+        "correctedFinalSourceRowSha256": "f196ef105408dede3d152d8d4b690edfd410b9c53b656e919b313369448d40f8",
+        "explicitAuxiliaryWord": 11,
+        "actionWord": 12,
+        "fullParagraphUnchanged": true,
+        "sourceAndEffectiveValidation": "PASS",
+        "runtimeAndExpandedCardParity": "PASS",
+        "unresolvedFindings": []
+      }
     },
     {
       "ref": "30:56",
       "arabicWordCount": 20,
       "actualIndependentReading": "Complete canonical Arabic, full Hindi, summary, source and effective clause spans, every base/context/teacher note; source clause notes explicitly read.",
-      "readingObservation": "Knowledge/faith, decreed duration and resurrection day checked; shared tum/the across related words and book/decree note preserve actual meaning.",
-      "reportedOrConfirmedRepairs": [],
-      "finalChangedOutputReread": false,
-      "finalSourceRowSha256": "5f2eb20b7fdd31e13e92ec67a73267ab8611196167fc4d2345114eef02839e2a"
+      "readingObservation": "Knowledge/faith, decreed duration and resurrection day checked; shared tum/the across related words and book/decree note preserve actual meaning. Late independent full-row consistency reread corrected the earlier missed past-auxiliary over-share: final थे belongs only to word 18, while action word 20 retains shared तुम and its action meaning. Its present-form base, context without थे, and explicit auxiliary explanation were independently read and accepted.",
+      "reportedOrConfirmedRepairs": [
+        "Late consistency correction independently confirmed: removed final थे from action word 20, retained shared तुम, and corrected its base/context/note without changing the main paragraph."
+      ],
+      "finalChangedOutputReread": true,
+      "finalSourceRowSha256": "d91441871d87e4caf770c4f30e5b4aeffaa82e1dd203216d7163016f5d7ba541",
+      "latePastAuxiliaryIndependentConfirmation": {
+        "initialIndependentReadingMissedDetail": true,
+        "completeFinalRowActuallyReread": true,
+        "arabicWordsActuallyReread": 20,
+        "everySourceAndExpandedOwnerAndCardRead": true,
+        "previousFinalSourceRowSha256": "5f2eb20b7fdd31e13e92ec67a73267ab8611196167fc4d2345114eef02839e2a",
+        "correctedFinalSourceRowSha256": "d91441871d87e4caf770c4f30e5b4aeffaa82e1dd203216d7163016f5d7ba541",
+        "explicitAuxiliaryWord": 18,
+        "actionWord": 20,
+        "fullParagraphUnchanged": true,
+        "sourceAndEffectiveValidation": "PASS",
+        "runtimeAndExpandedCardParity": "PASS",
+        "unresolvedFindings": []
+      }
     },
     {
       "ref": "30:57",
@@ -643,5 +698,18 @@
       "finalChangedOutputReread": false,
       "finalSourceRowSha256": "4937c9e2173f6ca99518886ddc7c064c9302533ed31af674c5eb060b632645e6"
     }
-  ]
+  ],
+  "latePastAuxiliaryConsistencyReview": {
+    "refs": [
+      "30:9",
+      "30:55",
+      "30:56"
+    ],
+    "ayahCount": 3,
+    "arabicWordCount": 64,
+    "previousSourceFileSha256": "0487cf4c99069d950dfcd12a0a0b3eb2835602dcda15323c0e52d12155513942",
+    "sourceFileSha256": "adf180c8504481d377de549683a9d2898618c05fc35e118f28086d42dfd75862",
+    "completeActualRowsReread": true,
+    "unresolvedFindings": []
+  }
 }

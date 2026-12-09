@@ -1,7 +1,7 @@
 {
   "scope": "30:1–60 only, within Para21",
   "reviewer": "/root/review_surah30",
-  "readings": "Complete first reading of all60 ayahs including every effective card and Hindi span; own changed-row rereading after initial edits, then a targeted final corrected-result reread of the24 rows affected by independent peer findings. This receipt is the author reading, not the independent second reading.",
+  "readings": "Complete first reading of all60 ayahs including every effective card and Hindi span; own changed-row rereading after initial edits, then a targeted final corrected-result reread of the24 rows affected by independent peer findings. This receipt is the author reading, not the independent second reading. After native-oracle follow-up exposed a missed separate-auxiliary detail, all three final ayahs30:9,30:55,30:56 were read again in full, including every card and Hindi owner. This later correction is recorded separately and does not claim another whole-surah reading.",
   "inputs": [
     "current source-vault/easy-hindi/surah-030.json at base23dc4622",
     "current data/easy-hindi/030.json at base23dc4622",
@@ -23,12 +23,12 @@
       "reason": "Primary Saheeh translation explicitly marks the understood consequence object; final Hindi अंजाम is documented neutral rather than owned by the tasting verb"
     }
   ],
-  "mechanicalValidation": "All 60 source and in-memory enriched/refined/expanded rows pass check_row. No generated assets written and no native test claim by this reviewer. All234 independently authored fixture cases match final effective data, including exact complete literal character sets, reverse primaries/groups,56 cards, continuation targets/notes and3 neutral spans/visible notes.",
+  "mechanicalValidation": "All 60 current source and in-memory production-order refined/enriched/expanded rows pass check_row. All 246 independently authored fixture successors match current effective data:108 literal,73 reverse,60 complete cards,2 continuations and3 neutral spans. The 12 new cases and two replaced literal expectations are staged separately for root integration; no combined case files or generated assets were written by this reviewer. Native execution is owned by root/tap_architecture.",
   "changedAyahs": 53,
   "changedMainParagraphs": 16,
   "canonicalBodyWords": 817,
   "runtimeClauses": 125,
-  "sourceFileSHA256": "0487cf4c99069d950dfcd12a0a0b3eb2835602dcda15323c0e52d12155513942",
+  "sourceFileSHA256": "adf180c8504481d377de549683a9d2898618c05fc35e118f28086d42dfd75862",
   "ayahs": [
     {
       "ref": "30:1",
@@ -105,13 +105,15 @@
     },
     {
       "ref": "30:9",
-      "observation": "Earlier peoples, strength, cultivation/building, messengers and self-wronging all checked; shared past auxiliary/subject retained.",
+      "observation": "Earlier peoples, strength, cultivation/building, messengers and self-wronging all checked; shared past auxiliary/subject retained. A later precise auxiliary reread superseded the initial approval of shared past tense: the explicit كَان/كُنت word alone owns the separately written थे; the action keeps its shared subject and its own action phrase.",
       "findings": [
-        "Independent second reading found unshared Hindi subject उन्होंने of coordinated आबाद किया, repeated land pronoun उसे in comparative आबाद करने, and the case marker of इनसे पहले; precise shared owners added without moving primary targets."
+        "Independent second reading found unshared Hindi subject उन्होंने of coordinated आबाद किया, repeated land pronoun उसे in comparative आबाद करने, and the case marker of इनसे पहले; precise shared owners added without moving primary targets.",
+        "Later native-oracle follow-up found a missed extra past-auxiliary share. Removed only the action word from final थे, corrected its standalone/context card and explained the separate auxiliary; the whole corrected source/effective ayah was reread. Main paragraph unchanged in this follow-up."
       ],
       "beforeRowSHA256": "f7957dae7fe34df5eb355d40c3431e9f9621adde9465c1b122ec4e093f852c13",
-      "afterRowSHA256": "aca6efdc2077d3b835d122abcffef397828204d5714661747f085cf5ee1b2a62",
-      "mainParagraphChanged": false
+      "afterRowSHA256": "ab0f9774d245604efc6b18ffe35977cbf78c853701a1a111e962b0949bfc14d0",
+      "mainParagraphChanged": false,
+      "laterAuxiliaryCorrectionReread": true
     },
     {
       "ref": "30:10",
@@ -583,24 +585,28 @@
     },
     {
       "ref": "30:55",
-      "observation": "Resurrection hour, oath, short stay and previous delusion checked; distinct hour senses, negation/exception, past subject sharing read.",
+      "observation": "Resurrection hour, oath, short stay and previous delusion checked; distinct hour senses, negation/exception, past subject sharing read. A later precise auxiliary reread superseded the initial approval of shared past tense: the explicit كَان/كُنت word alone owns the separately written थे; the action keeps its shared subject and its own action phrase.",
       "findings": [
         "Changed awkward क़ियामत खड़ी होगी to natural क़ियामत आएगी while retaining the verb’s literal base and event sense.",
-        "Exposed the short-period meaning and combined restriction; shared the actual subject वे with both past auxiliary and passive verb."
+        "Exposed the short-period meaning and combined restriction; shared the actual subject वे with both past auxiliary and passive verb.",
+        "Later native-oracle follow-up found a missed extra past-auxiliary share. Removed only the action word from final थे, corrected its standalone/context card and explained the separate auxiliary; the whole corrected source/effective ayah was reread. Main paragraph unchanged in this follow-up."
       ],
       "beforeRowSHA256": "ce691e5e840ae0b8ba59e18662775669e022f6a4a6b04af0bea28975047aa19b",
-      "afterRowSHA256": "aae7684fc0f94c463f48ec7778dbf4aa66541b0359abc72891a77eba2780e069",
-      "mainParagraphChanged": true
+      "afterRowSHA256": "3629523f24778815fa0072e1d95b181a64f4d8f53bfb5865ee47d19da3c8f9f3",
+      "mainParagraphChanged": true,
+      "laterAuxiliaryCorrectionReread": true
     },
     {
       "ref": "30:56",
-      "observation": "Knowledge/faith speech, divine record and resurrection timing checked; relative subject and repeated second-person subject ownership corrected.",
+      "observation": "Knowledge/faith speech, divine record and resurrection timing checked; relative subject and repeated second-person subject ownership corrected. A later precise auxiliary reread superseded the initial approval of shared past tense: the explicit كَان/كُنت word alone owns the separately written थे; the action keeps its shared subject and its own action phrase.",
       "findings": [
-        "Returned resumptive वे to ٱلَّذِينَ; shared the second-person subject with both its auxiliary and knowledge verb; clarified كتاب."
+        "Returned resumptive वे to ٱلَّذِينَ; shared the second-person subject with both its auxiliary and knowledge verb; clarified كتاب.",
+        "Later native-oracle follow-up found a missed extra past-auxiliary share. Removed only the action word from final थे, corrected its standalone/context card and explained the separate auxiliary; the whole corrected source/effective ayah was reread. Main paragraph unchanged in this follow-up."
       ],
       "beforeRowSHA256": "05c57b8b30abd51b8ca13ef8f57b0851932ee026dc64506afcbb5b736b1230b6",
-      "afterRowSHA256": "26a2e515ae4245b9bfcc366aa60e56cd42584dcbeead16894930cfd16f1f4e2b",
-      "mainParagraphChanged": false
+      "afterRowSHA256": "703cfc78b1e7f7b479f08a503b2b52e6f6927e9f87239f3019bb85a1bd89b8f7",
+      "mainParagraphChanged": false,
+      "laterAuxiliaryCorrectionReread": true
     },
     {
       "ref": "30:57",
@@ -643,9 +649,9 @@
     }
   ],
   "fixtures": {
-    "literal": 106,
-    "reverse": 67,
-    "meaning": 56,
+    "literal": 108,
+    "reverse": 73,
+    "meaning": 60,
     "continuation": 2,
     "neutral": 3
   },
@@ -678,9 +684,49 @@
     "30:50",
     "30:51",
     "30:52",
+    "30:55",
+    "30:56",
     "30:58"
   ],
-  "independentSecondReadingReceipt": "/tmp/para21-second-30.json",
-  "fixtureCasesTotal": 234,
-  "currentIntegrationBaseline": "d11874a4; initial23dc source baseline for29–33 was unchanged by concurrent Para29 integration"
+  "independentSecondReadingReceipt": "docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09/independent-30-reading.json",
+  "fixtureCasesTotal": 246,
+  "currentIntegrationBaseline": "7200dccee529bcfaae322b8278fa1da0a2737def; the initial23dc and prior integrationd118 source baseline for Surah30 was unchanged by accepted Para20/29 work.",
+  "lateAuxiliaryCorrections": [
+    {
+      "ref": "30:9",
+      "beforeRowSHA256": "aca6efdc2077d3b835d122abcffef397828204d5714661747f085cf5ee1b2a62",
+      "afterRowSHA256": "ab0f9774d245604efc6b18ffe35977cbf78c853701a1a111e962b0949bfc14d0",
+      "auxiliaryWord": 30,
+      "actionWord": 32,
+      "base": "वे ज़ुल्म करते हैं",
+      "context": "वे ज़ुल्म करते",
+      "note": "يَظْلِمُونَ का अर्थ है वे ज़ुल्म करते हैं। इस वाक्य में बीता हुआ समय كَانُوا से आता है; हिंदी का “थे” केवल उसी से जुड़ा है।",
+      "fullHindiUnchanged": true,
+      "previousObservation": "Earlier peoples, strength, cultivation/building, messengers and self-wronging all checked; shared past auxiliary/subject retained."
+    },
+    {
+      "ref": "30:55",
+      "beforeRowSHA256": "aae7684fc0f94c463f48ec7778dbf4aa66541b0359abc72891a77eba2780e069",
+      "afterRowSHA256": "3629523f24778815fa0072e1d95b181a64f4d8f53bfb5865ee47d19da3c8f9f3",
+      "auxiliaryWord": 11,
+      "actionWord": 12,
+      "base": "वे बहकाए जाते हैं",
+      "context": "वे बहकाए जाते",
+      "note": "يُؤْفَكُونَ का अर्थ है वे बहकाए जाते हैं। इस वाक्य में बीता हुआ समय كَانُوا से आता है; हिंदी का “थे” केवल उसी से जुड़ा है।",
+      "fullHindiUnchanged": true,
+      "previousObservation": "Resurrection hour, oath, short stay and previous delusion checked; distinct hour senses, negation/exception, past subject sharing read."
+    },
+    {
+      "ref": "30:56",
+      "beforeRowSHA256": "26a2e515ae4245b9bfcc366aa60e56cd42584dcbeead16894930cfd16f1f4e2b",
+      "afterRowSHA256": "703cfc78b1e7f7b479f08a503b2b52e6f6927e9f87239f3019bb85a1bd89b8f7",
+      "auxiliaryWord": 18,
+      "actionWord": 20,
+      "base": "तुम जानते हो",
+      "context": "तुम जानते",
+      "note": "تَعْلَمُونَ का अर्थ है तुम जानते हो। इस वाक्य में बीता हुआ समय كُنتُمْ से आता है; हिंदी का “थे” केवल उसी से जुड़ा है।",
+      "fullHindiUnchanged": true,
+      "previousObservation": "Knowledge/faith speech, divine record and resurrection timing checked; relative subject and repeated second-person subject ownership corrected."
+    }
+  ]
 }

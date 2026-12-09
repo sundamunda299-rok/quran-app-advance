@@ -12,11 +12,11 @@
   "files": [
     {
       "path": "source-vault/easy-hindi/surah-031.json",
-      "sha256": "fddf46f2a0cdbe0c10a698438ec63d3e43d82b837605275616b73cec5b3d4e1a"
+      "sha256": "1037a7fc1760c0b6d1e173f359abc6a0359e1701cc6360c6816c55768c898149"
     },
     {
       "path": "source-vault/easy-hindi/surah-032.json",
-      "sha256": "7ef44ab73fc732522942cb8fff51221d6ccbce54a86356b30192726dea541790"
+      "sha256": "c0131079f2f521daae350b8b635ad10d944d9485e740e724d021ed2d90ba2d56"
     }
   ],
   "totalAyahs": 64,
@@ -62,12 +62,54 @@
       "ref": "32:27",
       "finding": "Common हम did not include both coordinated first-person verbs.",
       "resolution": "कि split off; हम primary3 shared4/9. Final full ayah reread."
+    },
+    {
+      "ref": "32:20",
+      "finding": "During later native-oracle review the author found that the past auxiliary थे was additionally shared with imperfect verb21 and its card repeated that standalone past meaning. This initial independent pass had not caught it.",
+      "resolution": "Independently assessed before editing, then fully reread the corrected source/effective ayah: retain shared तुम19/21, assign थे only19, set21 context तुम झुठलाते and base तुम झुठलाते हो, and explain that past tense comes from كُنتُم. Main paragraph unchanged.",
+      "laterNativeOracleFinding": true
+    },
+    {
+      "ref": "31:15",
+      "finding": "Controlled later follow-up found that the separately written past auxiliary was additionally shared with the action. The initial independent reading had not caught this precise ownership detail.",
+      "resolution": "Full final source/effective ayah reread: retain the shared subject and any justified work noun, assign थे only to the explicit auxiliary, and align the action base/context/note. Full paragraph unchanged.",
+      "laterNativeOracleFinding": true
+    },
+    {
+      "ref": "32:14",
+      "finding": "Controlled later follow-up found that the separately written past auxiliary was additionally shared with the action. The initial independent reading had not caught this precise ownership detail.",
+      "resolution": "Full final source/effective ayah reread: retain the shared subject and any justified work noun, assign थे only to the explicit auxiliary, and align the action base/context/note. Full paragraph unchanged.",
+      "laterNativeOracleFinding": true
+    },
+    {
+      "ref": "32:17",
+      "finding": "Controlled later follow-up found that the separately written past auxiliary was additionally shared with the action. The initial independent reading had not caught this precise ownership detail.",
+      "resolution": "Full final source/effective ayah reread: retain the shared subject and any justified work noun, assign थे only to the explicit auxiliary, and align the action base/context/note. Full paragraph unchanged.",
+      "laterNativeOracleFinding": true
+    },
+    {
+      "ref": "32:19",
+      "finding": "Controlled later follow-up found that the separately written past auxiliary was additionally shared with the action. The initial independent reading had not caught this precise ownership detail.",
+      "resolution": "Full final source/effective ayah reread: retain the shared subject and any justified work noun, assign थे only to the explicit auxiliary, and align the action base/context/note. Full paragraph unchanged.",
+      "laterNativeOracleFinding": true
+    },
+    {
+      "ref": "32:24",
+      "finding": "Controlled later follow-up found that the separately written past auxiliary was additionally shared with the action. The initial independent reading had not caught this precise ownership detail.",
+      "resolution": "Full final source/effective ayah reread: retain the shared subject and any justified work noun, assign थे only to the explicit auxiliary, and align the action base/context/note. Full paragraph unchanged.",
+      "laterNativeOracleFinding": true
+    },
+    {
+      "ref": "32:25",
+      "finding": "Controlled later follow-up found that the separately written past auxiliary was additionally shared with the action. The initial independent reading had not caught this precise ownership detail.",
+      "resolution": "Full final source/effective ayah reread: retain the shared subject and any justified work noun, assign थे only to the explicit auxiliary, and align the action base/context/note. Full paragraph unchanged.",
+      "laterNativeOracleFinding": true
     }
   ],
   "unresolvedFindings": [],
   "sourceMutatedByThisReviewer": false,
   "mechanicalValidation": "All64 source, enriched/refined and expanded rows pass check_row. Native runtime tests are owned by root/tap_architecture; this receipt does not claim them.",
-  "readingDisclosure": "Each observation was manually written after actually reading the named ayah. A truncated middle clause of31:15 was explicitly reread. Final eight modified ayahs were reread in their entirety after the author signaled source stability. Three later context-only parity edits reported by root were independently assessed and then confirmed in actual final Arabic/card/link/Hindi output against their unchanged full paragraphs, bases and notes; these were targeted card confirmations, not another full64-ayah reading.",
+  "readingDisclosure": "Each observation was manually written after actually reading the named ayah. A truncated middle clause of31:15 was explicitly reread. Final eight modified ayahs were reread in their entirety after the author signaled source stability. Three later context-only parity edits reported by root were independently assessed and then confirmed in actual final Arabic/card/link/Hindi output against their unchanged full paragraphs, bases and notes; these were targeted card confirmations, not another full64-ayah reading. During a later native-oracle review, the author identified an extra past-auxiliary share in32:20 that my initial pass had missed. I independently assessed the proposed correction and then reread that entire final source/effective ayah, including all21 Arabic cards and all Hindi owners. This later confirmation is recorded separately with the original observation and hashes preserved; it is not another full64-ayah reading. The same controlled follow-up then corrected six more rows31:15,32:14,32:17,32:19,32:24,32:25. I read all six final source/effective ayahs completely, including all89 canonical words/cards and all Hindi owners, and separately recorded their former observations/hashes. These are later row rereadings, not a repeated64-ayah pass.",
   "ayahs": [
     {
       "ref": "31:1",
@@ -212,12 +254,13 @@
     {
       "ref": "31:15",
       "independentlyReadInFull": true,
-      "observation": "Parental pressure does not override worship; noncompliance is bounded by that demand while worldly kindness remains. Reviewed all three clauses, including the middle clause separately after output truncation.",
-      "sourceRowSHA256": "5e771ac1aedd3a788e9abe2682bb5b61ab12e10186bd1be7baca461212f8df25",
-      "effectiveRowSHA256": "26fe1249147eaafdd57b4784103baf86361cfcf49b06dd5b301f413a4544ec5e",
+      "observation": "Parental pressure does not override worship; noncompliance is bounded by that demand while worldly kindness remains. Reviewed all three clauses, including the middle clause separately after output truncation. A later full reread confirmed the separate past auxiliary owns थे alone, while the action retains the shared subject and work noun. The action base, contextual phrase and visible note now distinguish its meaning from the auxiliary; main Hindi is unchanged.",
+      "sourceRowSHA256": "54ea36ae940b92a0297df3662798a1d56c86f34c83a99cd27c0040d1ef7784f3",
+      "effectiveRowSHA256": "d3e0e564364390c38c8e8ccc8896eb22e4c6145bcd684fa57a14c6acdc0a8759",
       "bodyWords": 29,
       "runtimeClauses": 3,
-      "finalChangedResultReread": false
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
     },
     {
       "ref": "31:16",
@@ -544,12 +587,13 @@
     {
       "ref": "32:14",
       "independentlyReadInFull": true,
-      "observation": "Forgetting this day’s encounter, being left in punishment and eternal punishment for deeds are clear. Divine forgetting is explained rather than literal forgetfulness; work noun, subject and past auxiliary are shared precisely.",
-      "sourceRowSHA256": "eb79c101628dbb255edaa87bb5aeb56017bbacd7398936c163cac1369f900973",
-      "effectiveRowSHA256": "3423b0b95d3c54fe6cb92d6516d2aa211f625faf6c21ea10ed0e70f57812d66c",
+      "observation": "Forgetting this day’s encounter, being left in punishment and eternal punishment for deeds are clear. Divine forgetting is explained rather than literal forgetfulness; work noun, subject and past auxiliary are shared precisely. A later full reread confirmed the separate past auxiliary owns थे alone, while the action retains the shared subject and work noun. The action base, contextual phrase and visible note now distinguish its meaning from the auxiliary; main Hindi is unchanged.",
+      "sourceRowSHA256": "c22fe65063d07a5d3c203f314ac455aba0a8522f04cd6c09ed1e7b83ebb0592a",
+      "effectiveRowSHA256": "4c85adf48c6c52adf7b52413b74a6649e0d4f2d45cea49bc1dab1ce555c63a79",
       "bodyWords": 14,
       "runtimeClauses": 3,
-      "finalChangedResultReread": false
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
     },
     {
       "ref": "32:15",
@@ -574,12 +618,13 @@
     {
       "ref": "32:17",
       "independentlyReadInFull": true,
-      "observation": "Hidden comfort for eyes and reward for deeds are complete. Classifying min shares the comfort noun; eyes, reward, relative work noun and past construction remain distinct.",
-      "sourceRowSHA256": "853fc9dde1cb69585d14be41e580faea9724208311a58e6f785344ef8327cd5b",
-      "effectiveRowSHA256": "9b8eb30fb6021130d416c316bd742f2c936eb69db636d7c2f8c9e5fc426b7e3a",
+      "observation": "Hidden comfort for eyes and reward for deeds are complete. Classifying min shares the comfort noun; eyes, reward, relative work noun and past construction remain distinct. A later full reread confirmed the separate past auxiliary owns थे alone, while the action retains the shared subject and work noun. The action base, contextual phrase and visible note now distinguish its meaning from the auxiliary; main Hindi is unchanged.",
+      "sourceRowSHA256": "ccbabb73650766891bc41765a251398bee04e1a6e6ac18f323cf2ef1fcbb9ea2",
+      "effectiveRowSHA256": "1c8aae1b2cc8e084c882d09fcd9e4704d72a17e9194bbf65c8be884b3b7f89f8",
       "bodyWords": 13,
       "runtimeClauses": 1,
-      "finalChangedResultReread": false
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
     },
     {
       "ref": "32:18",
@@ -594,22 +639,24 @@
     {
       "ref": "32:19",
       "independentlyReadInFull": true,
-      "observation": "Faith and righteous deeds lead to gardens as lodging/hospitality. The later deeds clause preserves shared noun, plural subject and past, with no omitted reward relation.",
-      "sourceRowSHA256": "1deaf2a9a15be0da68b08dd482ab3b27686ac65280ad50088c4cd6d7c81e57c6",
-      "effectiveRowSHA256": "b218ccac1d0b67f1a1267010f9782463366769e0b840580a827c9b6967e6fb43",
+      "observation": "Faith and righteous deeds lead to gardens as lodging/hospitality. The later deeds clause preserves shared noun, plural subject and past, with no omitted reward relation. A later full reread confirmed the separate past auxiliary owns थे alone, while the action retains the shared subject and work noun. The action base, contextual phrase and visible note now distinguish its meaning from the auxiliary; main Hindi is unchanged.",
+      "sourceRowSHA256": "09058a8811d4eb4c1b0a557998b2925d8a8e247086d6728e4ebbd830c8e2fb7d",
+      "effectiveRowSHA256": "bd772588b86e842369c07d665a5b4fd7343994ea3ee7a05b3c1378e6d4746480",
       "bodyWords": 12,
       "runtimeClauses": 1,
-      "finalChangedResultReread": false
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
     },
     {
       "ref": "32:20",
       "independentlyReadInFull": true,
-      "observation": "Fire refuge, repeated attempts to leave, being returned and spoken punishment are complete. Singular relative correctly refers to punishment; the returning pronoun and past subject are shared.",
-      "sourceRowSHA256": "e0311966924f2ffc5a405afae2b9cbd1eb649687980d9a9bdc956d05572c2e26",
-      "effectiveRowSHA256": "0714f0fffdedebb9457f9969d6389bee7f7138efb3b00973557161f4b8dab4c8",
+      "observation": "Fire refuge, repeated attempts to leave, being returned and spoken punishment are complete. Singular relative correctly refers to punishment; the returning pronoun and past subject are shared. A later native-oracle review exposed a missed extra share of the past auxiliary: I independently reread the complete corrected source and effective ayah. तुम remains shared by كُنتُم19 and تُكَذِّبُونَ21; थे belongs only to19, and21 selects तुम झुठलाते with a separate present-form base and an explicit note assigning past tense to19. The full Hindi paragraph is unchanged.",
+      "sourceRowSHA256": "ddee0281d56aa506c49a47698e007a87cbab819e2d78a1bc561e31ef6ee6e2f3",
+      "effectiveRowSHA256": "847adb5b502cb2d1fd2bab36c6f52d37511e3306d1538d21989fe15124d412e0",
       "bodyWords": 21,
       "runtimeClauses": 2,
-      "finalChangedResultReread": false
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
     },
     {
       "ref": "32:21",
@@ -645,22 +692,24 @@
     {
       "ref": "32:24",
       "independentlyReadInFull": true,
-      "observation": "Leaders guiding by divine command, patience and certainty about signs are complete. Past and plural-subject sharing in the second clause are correct.",
-      "sourceRowSHA256": "02e04a0a004e4743287d427f91663803e292141ee351ee3602865e6d4be2c15b",
-      "effectiveRowSHA256": "08f8101fc31e2ea978a33e683402addc93c91ab7a336ef6619007da384344c7f",
+      "observation": "Leaders guiding by divine command, patience and certainty about signs are complete. Past and plural-subject sharing in the second clause are correct. A later full reread confirmed the separate past auxiliary owns थे alone, while the action retains the shared subject. The action base, contextual phrase and visible note now distinguish its meaning from the auxiliary; main Hindi is unchanged.",
+      "sourceRowSHA256": "463c0e43b7f89b7c09bdafbd51ee810e09e91261690a8752e79cb476d0b339d7",
+      "effectiveRowSHA256": "ba96f4449f7eeb0127622acb120522056617b752ecc7a3eb638bf308af2bb61c",
       "bodyWords": 10,
       "runtimeClauses": 2,
-      "finalChangedResultReread": false
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
     },
     {
       "ref": "32:25",
       "independentlyReadInFull": true,
-      "observation": "Divine judgment on disputed matters at resurrection is complete. Emphatic pronoun, relative/returning pronoun and past plural subject all preserve their semantic owners.",
-      "sourceRowSHA256": "63ff04562e5adb979a9ba57a26f4175114c213493aca7bda317598f313044911",
-      "effectiveRowSHA256": "f50a20029ce8b9acfee4e3e78815ce5534a0cc2a44f46804b93fc52fec23641b",
+      "observation": "Divine judgment on disputed matters at resurrection is complete. Emphatic pronoun, relative/returning pronoun and past plural subject all preserve their semantic owners. A later full reread confirmed the separate past auxiliary owns थे alone, while the action retains the shared subject. The action base, contextual phrase and visible note now distinguish its meaning from the auxiliary; main Hindi is unchanged.",
+      "sourceRowSHA256": "302e325cc28c866d5bcd4a5e333397c61c283d237cdbe1464c76c808ec1d3415",
+      "effectiveRowSHA256": "be646a9d0f7472060ebc27bb1cf8ac2d90ac3cdfcd04a2f4a5a06bab8435518a",
       "bodyWords": 11,
       "runtimeClauses": 1,
-      "finalChangedResultReread": false
+      "finalChangedResultReread": true,
+      "laterOwnershipCorrectionConfirmed": true
     },
     {
       "ref": "32:26",
@@ -731,6 +780,130 @@
       "word": 10,
       "contextMeaning": "उनसे मिलने",
       "assessment": "Rendered pronominal meeting phrase is preserved; note still identifies the selected Moses-meeting interpretation."
+    }
+  ],
+  "laterOwnershipCorrectionConfirmations": [
+    {
+      "ref": "32:20",
+      "reportedBy": "/root/review_surah31_32",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Fire refuge, repeated attempts to leave, being returned and spoken punishment are complete. Singular relative correctly refers to punishment; the returning pronoun and past subject are shared.",
+      "previousSourceRowSHA256": "e0311966924f2ffc5a405afae2b9cbd1eb649687980d9a9bdc956d05572c2e26",
+      "previousEffectiveRowSHA256": "0714f0fffdedebb9457f9969d6389bee7f7138efb3b00973557161f4b8dab4c8",
+      "previousSourceFileSHA256": "7ef44ab73fc732522942cb8fff51221d6ccbce54a86356b30192726dea541790",
+      "sourceRowSHA256": "ddee0281d56aa506c49a47698e007a87cbab819e2d78a1bc561e31ef6ee6e2f3",
+      "effectiveRowSHA256": "847adb5b502cb2d1fd2bab36c6f52d37511e3306d1538d21989fe15124d412e0",
+      "sourceFileSHA256": "73ca38bc1747c8fa45d529a7fab29aae8400561280232e5b476fd1d07551e3de",
+      "word": 21,
+      "baseMeaning": "तुम झुठलाते हो",
+      "contextMeaning": "तुम झुठलाते",
+      "teacherNote": "تُكَذِّبُونَ झुठलाने का काम और उसका कर्ता तुम बताता है। बीता हुआ समय كُنتُم से आता है; हिंदी का “थे” केवल उसी से जुड़ा है।",
+      "forwardSelection": "तुम झुठलाते",
+      "reversePastAuxiliaryWord": 19,
+      "mainHindiUnchanged": true
+    },
+    {
+      "ref": "31:15",
+      "reportedBy": "controlled follow-up to the 32:20 native-oracle finding",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Parental pressure does not override worship; noncompliance is bounded by that demand while worldly kindness remains. Reviewed all three clauses, including the middle clause separately after output truncation.",
+      "previousSourceRowSHA256": "5e771ac1aedd3a788e9abe2682bb5b61ab12e10186bd1be7baca461212f8df25",
+      "previousEffectiveRowSHA256": "26fe1249147eaafdd57b4784103baf86361cfcf49b06dd5b301f413a4544ec5e",
+      "sourceRowSHA256": "54ea36ae940b92a0297df3662798a1d56c86f34c83a99cd27c0040d1ef7784f3",
+      "effectiveRowSHA256": "d3e0e564364390c38c8e8ccc8896eb22e4c6145bcd684fa57a14c6acdc0a8759",
+      "word": 29,
+      "baseMeaning": "तुम काम करते हो",
+      "contextMeaning": "तुम काम करते",
+      "teacherNote": "यह काम करने की क्रिया है। हिंदी का «काम» इस क्रिया और بِمَا के रिश्ते, दोनों से जुड़ा है। «तुम» दोनों क्रियाओं का साझा कर्ता है। बीता हुआ समय كُنتُمْ से आता है; हिंदी का «थे» केवल उसी से जुड़ता है।",
+      "reversePastAuxiliaryWord": 28,
+      "mainHindiUnchanged": true
+    },
+    {
+      "ref": "32:14",
+      "reportedBy": "controlled follow-up to the 32:20 native-oracle finding",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Forgetting this day’s encounter, being left in punishment and eternal punishment for deeds are clear. Divine forgetting is explained rather than literal forgetfulness; work noun, subject and past auxiliary are shared precisely.",
+      "previousSourceRowSHA256": "eb79c101628dbb255edaa87bb5aeb56017bbacd7398936c163cac1369f900973",
+      "previousEffectiveRowSHA256": "3423b0b95d3c54fe6cb92d6516d2aa211f625faf6c21ea10ed0e70f57812d66c",
+      "sourceRowSHA256": "c22fe65063d07a5d3c203f314ac455aba0a8522f04cd6c09ed1e7b83ebb0592a",
+      "effectiveRowSHA256": "4c85adf48c6c52adf7b52413b74a6649e0d4f2d45cea49bc1dab1ce555c63a79",
+      "word": 14,
+      "baseMeaning": "तुम काम करते हो",
+      "contextMeaning": "तुम काम करते",
+      "teacherNote": "यह काम करने की क्रिया है। हिंदी का «कामों» بِمَا के रिश्ते और इस क्रिया, दोनों से साझा जुड़ता है। «तुम» दोनों क्रियाओं का साझा कर्ता है। बीता हुआ समय كُنتُمْ से आता है; हिंदी का «थे» केवल उसी से जुड़ता है।",
+      "reversePastAuxiliaryWord": 13,
+      "mainHindiUnchanged": true
+    },
+    {
+      "ref": "32:17",
+      "reportedBy": "controlled follow-up to the 32:20 native-oracle finding",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Hidden comfort for eyes and reward for deeds are complete. Classifying min shares the comfort noun; eyes, reward, relative work noun and past construction remain distinct.",
+      "previousSourceRowSHA256": "853fc9dde1cb69585d14be41e580faea9724208311a58e6f785344ef8327cd5b",
+      "previousEffectiveRowSHA256": "9b8eb30fb6021130d416c316bd742f2c936eb69db636d7c2f8c9e5fc426b7e3a",
+      "sourceRowSHA256": "ccbabb73650766891bc41765a251398bee04e1a6e6ac18f323cf2ef1fcbb9ea2",
+      "effectiveRowSHA256": "1c8aae1b2cc8e084c882d09fcd9e4704d72a17e9194bbf65c8be884b3b7f89f8",
+      "word": 13,
+      "baseMeaning": "वे काम करते हैं",
+      "contextMeaning": "वे काम करते",
+      "teacherNote": "यह काम करने की क्रिया है। हिंदी का «कामों» بِمَا के रिश्ते और इस क्रिया, दोनों से साझा जुड़ता है। «वे» दोनों क्रियाओं का साझा कर्ता है। बीता हुआ समय كَانُوا से आता है; हिंदी का «थे» केवल उसी से जुड़ता है।",
+      "reversePastAuxiliaryWord": 12,
+      "mainHindiUnchanged": true
+    },
+    {
+      "ref": "32:19",
+      "reportedBy": "controlled follow-up to the 32:20 native-oracle finding",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Faith and righteous deeds lead to gardens as lodging/hospitality. The later deeds clause preserves shared noun, plural subject and past, with no omitted reward relation.",
+      "previousSourceRowSHA256": "1deaf2a9a15be0da68b08dd482ab3b27686ac65280ad50088c4cd6d7c81e57c6",
+      "previousEffectiveRowSHA256": "b218ccac1d0b67f1a1267010f9782463366769e0b840580a827c9b6967e6fb43",
+      "sourceRowSHA256": "09058a8811d4eb4c1b0a557998b2925d8a8e247086d6728e4ebbd830c8e2fb7d",
+      "effectiveRowSHA256": "bd772588b86e842369c07d665a5b4fd7343994ea3ee7a05b3c1378e6d4746480",
+      "word": 12,
+      "baseMeaning": "वे काम करते हैं",
+      "contextMeaning": "वे काम करते",
+      "teacherNote": "यह काम करने की क्रिया है। हिंदी का «कामों» بِمَا के रिश्ते और इस क्रिया, दोनों से साझा जुड़ता है। «वे» दोनों क्रियाओं का साझा कर्ता है। बीता हुआ समय كَانُوا से आता है; हिंदी का «थे» केवल उसी से जुड़ता है।",
+      "reversePastAuxiliaryWord": 11,
+      "mainHindiUnchanged": true
+    },
+    {
+      "ref": "32:24",
+      "reportedBy": "controlled follow-up to the 32:20 native-oracle finding",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Leaders guiding by divine command, patience and certainty about signs are complete. Past and plural-subject sharing in the second clause are correct.",
+      "previousSourceRowSHA256": "02e04a0a004e4743287d427f91663803e292141ee351ee3602865e6d4be2c15b",
+      "previousEffectiveRowSHA256": "08f8101fc31e2ea978a33e683402addc93c91ab7a336ef6619007da384344c7f",
+      "sourceRowSHA256": "463c0e43b7f89b7c09bdafbd51ee810e09e91261690a8752e79cb476d0b339d7",
+      "effectiveRowSHA256": "ba96f4449f7eeb0127622acb120522056617b752ecc7a3eb638bf308af2bb61c",
+      "word": 10,
+      "baseMeaning": "वे पक्का यक़ीन रखते हैं",
+      "contextMeaning": "वे पक्का यक़ीन रखते",
+      "teacherNote": "पक्का यक़ीन रखना इस क्रिया का अर्थ है। हिंदी का «वे» وَكَانُوا के साथ साझा है। बीता हुआ समय وَكَانُوا से आता है; हिंदी का «थे» केवल उसी से जुड़ता है।",
+      "reversePastAuxiliaryWord": 8,
+      "mainHindiUnchanged": true
+    },
+    {
+      "ref": "32:25",
+      "reportedBy": "controlled follow-up to the 32:20 native-oracle finding",
+      "initialPassMissedThisDetail": true,
+      "completeCorrectedAyahReread": true,
+      "previousObservation": "Divine judgment on disputed matters at resurrection is complete. Emphatic pronoun, relative/returning pronoun and past plural subject all preserve their semantic owners.",
+      "previousSourceRowSHA256": "63ff04562e5adb979a9ba57a26f4175114c213493aca7bda317598f313044911",
+      "previousEffectiveRowSHA256": "f50a20029ce8b9acfee4e3e78815ce5534a0cc2a44f46804b93fc52fec23641b",
+      "sourceRowSHA256": "302e325cc28c866d5bcd4a5e333397c61c283d237cdbe1464c76c808ec1d3415",
+      "effectiveRowSHA256": "be646a9d0f7472060ebc27bb1cf8ac2d90ac3cdfcd04a2f4a5a06bab8435518a",
+      "word": 11,
+      "baseMeaning": "वे अलग-अलग राय रखते हैं",
+      "contextMeaning": "वे अलग-अलग राय रखते",
+      "teacherNote": "यह अलग-अलग राय रखने की क्रिया है। हिंदी का «वे» كَانُوا के साथ साझा है। बीता हुआ समय كَانُوا से आता है; हिंदी का «थे» केवल उसी से जुड़ता है।",
+      "reversePastAuxiliaryWord": 9,
+      "mainHindiUnchanged": true
     }
   ]
 }
