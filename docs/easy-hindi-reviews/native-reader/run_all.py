@@ -81,6 +81,9 @@ def input_hashes(repo, work):
         Path('docs/easy-hindi-reviews/native-reader/run_all.py'),
         Path('source-vault/tanzil/quran-uthmani.txt'),
         Path('source-vault/tanzil/quran-data.js'),
+        # Para 9 also compares the Al-A'raf source and export with Android cards.
+        Path('data/easy-hindi/007.json'),
+        Path('source-vault/easy-hindi/surah-007.json'),
         # Para 10 compares every Android-loaded word card with its reviewed export.
         Path('data/easy-hindi/008.json'),
         Path('data/easy-hindi/009.json'),

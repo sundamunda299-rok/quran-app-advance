@@ -1,0 +1,87 @@
+{
+  "reviewer": "review_7_88_127",
+  "from": "0e6b6c88084d6959e15a15cc624acd9dc6bd3a21",
+  "incomingMain": "590a42962349cf02859fca1803766ddddeaaa18c",
+  "mergedHead": "a6183a17fd09115c2390ca8711f6a246cac12103",
+  "incomingChangesOverlapPara9": false,
+  "para9DataUnchangedBetweenAcceptedMains": [
+    {
+      "path": "source-vault/easy-hindi/surah-007.json",
+      "sha256": "d83b29d665799d6e613ae7d82d75c75379c9207475affc4ae4403dba152ddaa3"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-008.json",
+      "sha256": "0ecdbd197435a7f10ff7c6679f32ca289253d3e89e81b288ab351b62ea1cae78"
+    },
+    {
+      "path": "data/easy-hindi/007.json",
+      "sha256": "445e53202b46fbc825ef2902868ba2bdbab62e2e47c094a4a0dc561b55c396c5"
+    },
+    {
+      "path": "data/easy-hindi/008.json",
+      "sha256": "803de4163c656a3649412f3edce84402447f225fd6d8d030be33f41274ebafd9"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/007.json",
+      "sha256": "0b3930b03f9466c0619e976762eb3cfd6711b67324080f3d080462372bd26be7"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/008.json",
+      "sha256": "29d7c990d7683aba868568e0a9f2b6c1fd2f482449fe0a09021d1e7b49a282b5"
+    }
+  ],
+  "canonicalArabicBytesUnchanged": true,
+  "incomingSourceSurahs": [
+    15,
+    16
+  ],
+  "productionReaderChange": {
+    "file": "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+    "summary": "Only the existing continuation-connection method adds surahs15 and16 to its all-earlier-readers branch. Both predicates are false for every Para9 ayah; the earlier Para11 adjacent-source routing stays intact.",
+    "para9BehaviorInference": "Unchanged by code-path analysis; root is rerunning the existing native Para9 checks against the new reader."
+  },
+  "native": {
+    "oldMethodCount": 291,
+    "incomingMethodCount": 299,
+    "mergedMethodCount": 303,
+    "incomingAddedMethods": [
+      "juzFourteenContinuationScrollKeepsNewSourceSelection",
+      "juzFourteenDisplayedContinuationsKeepMissingSourceFallback",
+      "juzFourteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+      "juzFourteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "juzFourteenReviewedContinuationsAtBothWidthsAndLayouts",
+      "juzFourteenReviewedLiteralTargetsAtBothWidths",
+      "juzFourteenReviewedWordMeaningsAtBothWidths",
+      "productionTapsForEveryJuzFourteenWordAtBothWidthsAndLayouts"
+    ],
+    "incomingChangedExistingMethods": [
+      "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+      "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+      "paraFourteenSeparatesParticlesAndPredicates"
+    ],
+    "incomingEmbeddedSuccessors": 14,
+    "allCoordinateSpecificSuccessorsInPara14": true,
+    "para9MethodBodiesChangedByIncomingMain": [],
+    "incomingHelperChanges": "Para14-scoped fresh-gesture/reverse-seed membership, Para14 continuation identities and target count5679→5683; Para9 membership and target count unchanged in incoming main."
+  },
+  "workflow": {
+    "incomingIntegrationRoutes": 25,
+    "incomingDirectPara14Scripts": [
+      "verify.py",
+      "test_review.py",
+      "test_integration.py"
+    ],
+    "newRequiredHistoricalSnapshot": "accepted-para14-baseline at0e6b6c88 plus new outer accepted-para9-baseline at590a4296"
+  },
+  "deepVerifierBaselineDecision": {
+    "decision": "KEEP_EXISTING_0e6_BASELINE",
+    "reason": "Para9 scope_checks preserves only366 neighboring rows across three layers and122 authored row bytes in chapters7/8 pluscanonical Arabic. Those inputs are unchanged between0e6 and590. The repinned outer wrapper owns whole-repository preservation; original semantic negative controls stay stable.",
+    "peerCorrection": "An initial suggestion to repin the deep verifier was withdrawn after reading its actual scoped preservation code."
+  },
+  "preMergePeerEvidence": {
+    "path": "/tmp/para9-a/integration-peer-review-before-main14.json",
+    "sha256": "1413c04b85a63fc755e1a781b399fcb21575859c0eda1280975f6ab6722b6c5d",
+    "originalAlsoPreserved": true
+  },
+  "status": "INCOMING_MAIN_INSPECTION_PASS_PENDING_INCREMENTAL_WRAPPER_REVIEW"
+}

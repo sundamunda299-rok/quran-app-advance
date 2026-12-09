@@ -1,0 +1,1039 @@
+{
+  "reviewer": "review_7_88_127",
+  "reviewKind": "INDEPENDENT_INCREMENTAL_REVIEW_AFTER_CONCURRENT_MAIN_MERGE",
+  "verdict": "APPROVE_MAIN14_ADAPTATION",
+  "openFindings": [],
+  "previousAcceptedMain": "0e6b6c88084d6959e15a15cc624acd9dc6bd3a21",
+  "newAcceptedMain": "590a42962349cf02859fca1803766ddddeaaa18c",
+  "newAcceptedTree": "dfa200d25633506a1eb2786333e12d5b701848a0",
+  "edition": "1.3.90",
+  "reviewedMergedHead": "a6183a17fd09115c2390ca8711f6a246cac12103",
+  "preservedHistoricalPeerReview": {
+    "file": "integration-peer-review-before-main14.json",
+    "sha256": "1413c04b85a63fc755e1a781b399fcb21575859c0eda1280975f6ab6722b6c5d",
+    "originalReceiptAlsoUnmodified": true,
+    "role": "Approval of the pre-Para-14 integration is retained as historical evidence, not relabeled as approval of the newer tree."
+  },
+  "incomingChangeAssessment": {
+    "meaningOverlapWithPara9": false,
+    "incomingAuthoredSurahs": [
+      15,
+      16
+    ],
+    "para9ThreeLayerFilesEqualBothAcceptedMains": [
+      {
+        "path": "source-vault/easy-hindi/surah-007.json",
+        "sha256": "d83b29d665799d6e613ae7d82d75c75379c9207475affc4ae4403dba152ddaa3"
+      },
+      {
+        "path": "source-vault/easy-hindi/surah-008.json",
+        "sha256": "0ecdbd197435a7f10ff7c6679f32ca289253d3e89e81b288ab351b62ea1cae78"
+      },
+      {
+        "path": "data/easy-hindi/007.json",
+        "sha256": "445e53202b46fbc825ef2902868ba2bdbab62e2e47c094a4a0dc561b55c396c5"
+      },
+      {
+        "path": "data/easy-hindi/008.json",
+        "sha256": "803de4163c656a3649412f3edce84402447f225fd6d8d030be33f41274ebafd9"
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/007.json",
+        "sha256": "0b3930b03f9466c0619e976762eb3cfd6711b67324080f3d080462372bd26be7"
+      },
+      {
+        "path": "app/src/main/assets/easy-hindi/008.json",
+        "sha256": "29d7c990d7683aba868568e0a9f2b6c1fd2f482449fe0a09021d1e7b49a282b5"
+      }
+    ],
+    "mergedPara9ThreeLayerFilesEqualReviewedPreMergeCommit": "All six chapter 7/8 source/runtime/export files are byte-identical to reviewed commit 4ac56d77.",
+    "canonicalArabicPreserved": true,
+    "sharedProductionReader": "The incoming continuation connector adds only surahs 15 and 16 to the all-earlier-readers branch. Both predicates are false in Para 9. The incoming adjacent-source handling for Para 11 remains intact. Current LinkedAyahTranslation.java is byte-identical to accepted 590a4296.",
+    "nativeIncomingHistory": {
+      "previousCount": 291,
+      "incomingCount": 299,
+      "incomingAddedMethods": [
+        "juzFourteenContinuationScrollKeepsNewSourceSelection",
+        "juzFourteenDisplayedContinuationsKeepMissingSourceFallback",
+        "juzFourteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+        "juzFourteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "juzFourteenReviewedContinuationsAtBothWidthsAndLayouts",
+        "juzFourteenReviewedLiteralTargetsAtBothWidths",
+        "juzFourteenReviewedWordMeaningsAtBothWidths",
+        "productionTapsForEveryJuzFourteenWordAtBothWidthsAndLayouts"
+      ],
+      "changedCompositeMethods": [
+        "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+        "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+        "paraFourteenSeparatesParticlesAndPredicates"
+      ],
+      "allCoordinateSpecificSuccessorsStayInPara14": true,
+      "incomingFixtureSuccessorsAndHelperChanges": "All accepted incoming bodies and helpers are preserved relative to 590a4296; no historical assertion is reverted."
+    }
+  },
+  "incrementalWrapperAssessment": {
+    "baselineAndTreePinned": true,
+    "baselineFiles": 3614,
+    "explicitSuccessors": 13,
+    "allOtherAcceptedFilesPreserved": {
+      "status": "PASS",
+      "files": 3601,
+      "successors": 13,
+      "acceptedSQLiteExceptionStillValidated": true
+    },
+    "native": {
+      "acceptedMethods": 299,
+      "currentMethods": 303,
+      "all299AcceptedMethodBodiesExact": true,
+      "onlyAdditionalExistingHelperChange": "Para 9 linked Hindi target count 5,505 → 5,514. Incoming Para 14 target count 5,683 and all its reviewed helper changes remain intact."
+    },
+    "productionReaderAndIncomingReviewContracts": "Protected as unchanged baseline files; none is added to the successor allowlist.",
+    "runnerAndSyntheticSetup": "The same two Surah 7 provenance inputs and exact one-line synthetic setup insertion remain the only allowed changes to those files.",
+    "argumentRouting": "All 25 incoming integration argv vectors are forwarded exactly once to the authenticated Para 14 controller. The new controller consumes only --para9-current-only, --para9-baseline and --para9-accepted-script. Incoming --para11-test, --para14-baseline-snapshot, --current-only and older lineage arguments retain their owning wrappers.",
+    "directHistoricalRoutes": "All three unchanged Para 14 scripts—verify.py, test_review.py and test_integration.py—run in the exact accepted 590a4296 checkout. Its inherited Para 11 routes and earlier historical snapshot preparation remain unchanged.",
+    "liveChecks": "Current Para 9 verification, live Para 11 semantics, new live Para 14 semantics, and the existing live Para 10 and Para 13 gates remain active.",
+    "para11ModuleIdentity": "A separate PARA_ELEVEN constant preserves the correct verifier, fixtures and connected-case module after PREVIOUS changes to Para 14.",
+    "para14AdapterReview": "Compared stage by stage with the original Para 14 verifier: source/runtime/export compilation, canonical IDs/text, every card and nonempty target, reading coverage, neutral text inventory, all independent fixtures, exact continuation fragments and source identities, connected cases, clause cases and the explicit 16:92 restriction-owner negative control remain active. Whole-tree preservation is supplied by the new exact boundary; original global checks remain untouched in accepted replay."
+  },
+  "deepSemanticBaselineDecision": {
+    "kept": "0e6b6c88084d6959e15a15cc624acd9dc6bd3a21",
+    "reason": "The deep Para 9 verifier preserves only 366 neighboring layer rows, 122 authored row bytes in chapters 7/8 and canonical Arabic. These inputs are identical across 0e6 and 590. The outer wrapper owns the updated whole-tree preservation. Original first-reading ledgers retain their recorded 0f71b7f5 baseline.",
+    "actualMergedRun": {
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/verify.py",
+        "--json"
+      ],
+      "exitCode": 0,
+      "result": {
+        "status": "PASS",
+        "errors": [],
+        "scope": "7:88–206;8:1–40",
+        "baseline": "0e6b6c88084d6959e15a15cc624acd9dc6bd3a21",
+        "fixtureInventory": {
+          "literal-cases.json": 78,
+          "reverse-cases.json": 118,
+          "base-cases.json": 65
+        },
+        "counts": {
+          "cardsCompared": 2487,
+          "cardsPassed": 2487,
+          "cardFieldsCompared": 7461,
+          "ayahs": 159,
+          "arabicWords": 2487,
+          "sourceClauses": 352,
+          "runtimeClauses": 411,
+          "hindiSegments": 2994,
+          "phraseGroups": 12,
+          "sharedSegments": 85,
+          "linkedHindiSegments": 2988
+        },
+        "neutralLexicalFragments": 0,
+        "continuationFragments": 0,
+        "independentCases": {
+          "counts": {
+            "literalCompared": 78,
+            "literalPassed": 78,
+            "reverseCompared": 118,
+            "reversePassed": 118,
+            "noteCompared": 65,
+            "notePassed": 65
+          },
+          "failures": []
+        },
+        "preservation": {
+          "outsideParaRowsAcrossThreeLayers": 366,
+          "outsideParaAuthoredRowBytesUnchanged": 122,
+          "originalArabicUnchanged": true
+        },
+        "changes": {
+          "sourceAyahsChanged": 86,
+          "sourceRefs": [
+            "7:89",
+            "7:91",
+            "7:93",
+            "7:95",
+            "7:98",
+            "7:99",
+            "7:102",
+            "7:103",
+            "7:105",
+            "7:107",
+            "7:108",
+            "7:110",
+            "7:113",
+            "7:114",
+            "7:115",
+            "7:117",
+            "7:120",
+            "7:126",
+            "7:127",
+            "7:132",
+            "7:137",
+            "7:139",
+            "7:149",
+            "7:154",
+            "7:155",
+            "7:156",
+            "7:157",
+            "7:159",
+            "7:160",
+            "7:161",
+            "7:163",
+            "7:164",
+            "7:167",
+            "7:168",
+            "7:169",
+            "7:171",
+            "7:172",
+            "7:173",
+            "7:176",
+            "7:177",
+            "7:179",
+            "7:180",
+            "7:181",
+            "7:188",
+            "7:189",
+            "7:190",
+            "7:192",
+            "7:195",
+            "7:197",
+            "7:200",
+            "7:203",
+            "7:206",
+            "8:1",
+            "8:2",
+            "8:3",
+            "8:4",
+            "8:7",
+            "8:9",
+            "8:10",
+            "8:11",
+            "8:12",
+            "8:13",
+            "8:14",
+            "8:15",
+            "8:16",
+            "8:17",
+            "8:18",
+            "8:19",
+            "8:20",
+            "8:23",
+            "8:24",
+            "8:25",
+            "8:26",
+            "8:27",
+            "8:28",
+            "8:29",
+            "8:30",
+            "8:31",
+            "8:32",
+            "8:33",
+            "8:34",
+            "8:35",
+            "8:36",
+            "8:37",
+            "8:38",
+            "8:39"
+          ],
+          "paragraphsChanged": 27,
+          "paragraphRefs": [
+            "7:91",
+            "7:93",
+            "7:98",
+            "7:126",
+            "7:127",
+            "7:149",
+            "7:159",
+            "7:160",
+            "7:161",
+            "7:163",
+            "7:164",
+            "7:167",
+            "7:168",
+            "7:171",
+            "7:181",
+            "7:188",
+            "7:192",
+            "7:197",
+            "8:1",
+            "8:9",
+            "8:11",
+            "8:12",
+            "8:19",
+            "8:26",
+            "8:32",
+            "8:36",
+            "8:38"
+          ],
+          "summariesChanged": 4,
+          "summaryRefs": [
+            "7:91",
+            "7:139",
+            "7:195",
+            "8:13"
+          ],
+          "visibleCardsChanged": 151,
+          "visibleCardRefs": [
+            "7:89:W:16",
+            "7:89:W:42",
+            "7:91:W:2",
+            "7:93:W:12",
+            "7:95:W:10",
+            "7:98:W:7",
+            "7:99:W:2",
+            "7:99:W:6",
+            "7:102:W:5",
+            "7:103:W:10",
+            "7:105:W:2",
+            "7:107:W:5",
+            "7:108:W:5",
+            "7:110:W:7",
+            "7:113:W:5",
+            "7:113:W:7",
+            "7:113:W:8",
+            "7:113:W:10",
+            "7:114:W:4",
+            "7:114:W:5",
+            "7:115:W:9",
+            "7:117:W:8",
+            "7:120:W:1",
+            "7:126:W:12",
+            "7:127:W:12",
+            "7:132:W:10",
+            "7:137:W:4",
+            "7:139:W:9",
+            "7:139:W:10",
+            "7:149:W:16",
+            "7:149:W:18",
+            "7:154:W:8",
+            "7:155:W:19",
+            "7:156:W:7",
+            "7:157:W:1",
+            "7:157:W:36",
+            "7:159:W:1",
+            "7:159:W:4",
+            "7:159:W:5",
+            "7:159:W:8",
+            "7:160:W:5",
+            "7:160:W:21",
+            "7:160:W:22",
+            "7:160:W:24",
+            "7:161:W:1",
+            "7:161:W:17",
+            "7:161:W:18",
+            "7:163:W:8",
+            "7:163:W:9",
+            "7:163:W:10",
+            "7:163:W:11",
+            "7:164:W:3",
+            "7:164:W:15",
+            "7:167:W:15",
+            "7:167:W:16",
+            "7:168:W:4",
+            "7:169:W:34",
+            "7:171:W:2",
+            "7:171:W:3",
+            "7:172:W:22",
+            "7:172:W:23",
+            "7:172:W:26",
+            "7:173:W:13",
+            "7:176:W:4",
+            "7:176:W:9",
+            "7:177:W:8",
+            "7:179:W:24",
+            "7:180:W:5",
+            "7:181:W:1",
+            "7:181:W:3",
+            "7:181:W:4",
+            "7:181:W:7",
+            "7:188:W:3",
+            "7:188:W:4",
+            "7:188:W:5",
+            "7:188:W:7",
+            "7:188:W:16",
+            "7:189:W:14",
+            "7:190:W:7",
+            "7:190:W:9",
+            "7:200:W:2",
+            "7:200:W:5",
+            "7:200:W:10",
+            "7:203:W:10",
+            "7:203:W:11",
+            "7:206:W:2",
+            "8:1:W:5",
+            "8:1:W:13",
+            "8:1:W:16",
+            "8:2:W:10",
+            "8:3:W:5",
+            "8:4:W:1",
+            "8:4:W:2",
+            "8:4:W:9",
+            "8:4:W:10",
+            "8:7:W:1",
+            "8:7:W:6",
+            "8:7:W:11",
+            "8:7:W:13",
+            "8:7:W:22",
+            "8:9:W:2",
+            "8:9:W:3",
+            "8:9:W:6",
+            "8:10:W:1",
+            "8:10:W:9",
+            "8:11:W:1",
+            "8:12:W:1",
+            "8:12:W:6",
+            "8:12:W:23",
+            "8:13:W:13",
+            "8:14:W:1",
+            "8:15:W:10",
+            "8:16:W:2",
+            "8:16:W:6",
+            "8:16:W:9",
+            "8:17:W:13",
+            "8:17:W:16",
+            "8:18:W:1",
+            "8:19:W:5",
+            "8:19:W:9",
+            "8:20:W:9",
+            "8:23:W:9",
+            "8:24:W:8",
+            "8:24:W:14",
+            "8:25:W:2",
+            "8:25:W:13",
+            "8:26:W:6",
+            "8:26:W:13",
+            "8:27:W:10",
+            "8:28:W:2",
+            "8:28:W:5",
+            "8:28:W:8",
+            "8:29:W:10",
+            "8:29:W:16",
+            "8:30:W:16",
+            "8:31:W:2",
+            "8:32:W:1",
+            "8:32:W:5",
+            "8:32:W:7",
+            "8:33:W:2",
+            "8:33:W:5",
+            "8:33:W:8",
+            "8:34:W:12",
+            "8:35:W:5",
+            "8:36:W:12",
+            "8:37:W:8",
+            "8:38:W:7",
+            "8:38:W:8",
+            "8:38:W:14",
+            "8:39:W:5",
+            "8:39:W:7"
+          ],
+          "visibleCardFieldChanges": {
+            "base": 118,
+            "context": 61,
+            "note": 147
+          }
+        },
+        "negativeControl": {
+          "baseline": "0e6b6c88084d6959e15a15cc624acd9dc6bd3a21",
+          "failedCases": 195,
+          "failuresByKind": {
+            "literal": 61,
+            "reverse": 70,
+            "note": 64
+          },
+          "failedRefs": [
+            "7:91",
+            "7:93",
+            "7:98",
+            "7:113",
+            "7:126",
+            "7:127",
+            "7:139",
+            "7:149",
+            "7:161",
+            "7:163",
+            "7:167",
+            "7:168",
+            "7:169",
+            "7:171",
+            "7:172",
+            "7:173",
+            "7:176",
+            "7:177",
+            "7:179",
+            "7:180",
+            "7:181",
+            "7:188",
+            "7:189",
+            "7:190",
+            "7:192",
+            "7:197",
+            "7:200",
+            "7:203",
+            "7:206",
+            "8:1",
+            "8:4",
+            "8:7",
+            "8:9",
+            "8:11",
+            "8:12",
+            "8:13",
+            "8:14",
+            "8:17",
+            "8:19",
+            "8:24",
+            "8:26",
+            "8:28",
+            "8:29",
+            "8:30",
+            "8:31",
+            "8:32",
+            "8:35",
+            "8:36",
+            "8:37",
+            "8:38",
+            "8:39"
+          ],
+          "result": "pre-review defects rejected"
+        },
+        "reviewedFileSha256": {
+          "source-vault/easy-hindi/surah-007.json": "a60a5e3e4a9cc5625aa506fdc90b1a1d0351ee515e154cb3fca92f703cedf452",
+          "data/easy-hindi/007.json": "cb90b1e2bfb1dd2ccfcb12e7f27e011adb6cc3f97d5de05a57af77fb6fd94452",
+          "app/src/main/assets/easy-hindi/007.json": "77f4e569689877421d249e7fb9eba567f06a0fde88a40dc6d5521d97d8f554b5",
+          "source-vault/easy-hindi/surah-008.json": "7e15309fb589c24ae940c10f6819a3f2c91eca3309c8bd9c18b9e82f23a54296",
+          "data/easy-hindi/008.json": "ea63926f42e3edd9fa35e8035282ad96fce7a4fbbaa3d961e4b86c015c870bcb",
+          "app/src/main/assets/easy-hindi/008.json": "48b469413224439fd585318d110f75dd2f6545cf1fcbfbfe7f7e52f6e4e1ab89"
+        }
+      },
+      "stderr": ""
+    },
+    "reviewCorrection": "An initial suggestion to repin the deep verifier was withdrawn after reading its scoped preservation function. The documentation now distinguishes the first-reading baseline from the semantic gate baseline."
+  },
+  "independentExecution": {
+    "componentProbes": {
+      "acceptedFileInventory": {
+        "status": "PASS",
+        "result": 3614
+      },
+      "nativePreservation": {
+        "status": "PASS",
+        "result": [
+          299,
+          303
+        ]
+      },
+      "runnerScope": {
+        "status": "PASS",
+        "result": null
+      },
+      "parallelFixtureScope": {
+        "status": "PASS",
+        "result": null
+      },
+      "threeLayerScope": {
+        "status": "PASS",
+        "result": {
+          "reviewedLayerRows": 477,
+          "preservedNeighbourLayerRows": 366
+        }
+      },
+      "metadata": {
+        "status": "PASS",
+        "result": null
+      },
+      "workflowTransform": {
+        "status": "PASS",
+        "result": null
+      },
+      "acceptedSnapshot": {
+        "status": "PASS",
+        "result": null
+      },
+      "livePara11": {
+        "status": "PASS",
+        "result": {
+          "status": "PASS",
+          "counts": {
+            "ayahs": 151,
+            "arabicWords": 2657,
+            "cardsPassed": 2657
+          },
+          "openings": {
+            "surahs": [
+              10,
+              11
+            ],
+            "wordsPerOpening": 4,
+            "arabicWords": 8,
+            "cardsPassed": 8
+          },
+          "independentCases": {
+            "counts": {
+              "literalCompared": 55,
+              "literalPassed": 55,
+              "reverseCompared": 75,
+              "reversePassed": 75,
+              "noteCompared": 41,
+              "notePassed": 41,
+              "continuationCompared": 3,
+              "continuationPassed": 3,
+              "clause-noteCompared": 1,
+              "clause-notePassed": 1
+            },
+            "failures": []
+          },
+          "connectedCases": {
+            "counts": {
+              "sourcesCompared": 2,
+              "childConnectionsPassed": 2,
+              "sourcesPassed": 2,
+              "fragmentsCovered": 3
+            },
+            "failures": []
+          },
+          "continuationFragments": 3,
+          "negativeControl": {
+            "failedCases": 122,
+            "connectedFailures": 2
+          },
+          "preservationAuthority": "Exact sealed Para9 successor plus unchanged accepted replay"
+        }
+      },
+      "livePara14": {
+        "status": "PASS",
+        "result": {
+          "status": "PASS",
+          "counts": {
+            "ayahs": 227,
+            "arabicWords": 2499,
+            "cardsPassed": 2499
+          },
+          "readingCoverage": {
+            "primaryAyahRecords": 227,
+            "canonicalWordsInRecords": 2499,
+            "automatedSemanticReadingClaimed": false
+          },
+          "independentCases": {
+            "counts": {
+              "literalCompared": 107,
+              "literalPassed": 107,
+              "reverseCompared": 93,
+              "reversePassed": 93,
+              "noteCompared": 68,
+              "notePassed": 68,
+              "negativeCompared": 14,
+              "negativePassed": 14,
+              "continuationCompared": 7,
+              "continuationPassed": 7
+            },
+            "failures": []
+          },
+          "connectedCases": {
+            "counts": {
+              "sourcesCompared": 7,
+              "childConnectionsPassed": 7,
+              "sourcesPassed": 7,
+              "fragmentsCovered": 7
+            },
+            "failures": []
+          },
+          "clauseCases": {
+            "compared": 6,
+            "passed": 6,
+            "failures": []
+          },
+          "continuationFragments": 7,
+          "negativeControl": {
+            "failedCases": 216,
+            "restrictionOwnerCaught": true,
+            "connectedFailures": 5
+          },
+          "preservationAuthority": "Exact sealed Para9 successor plus unchanged accepted replay"
+        }
+      },
+      "allOtherAcceptedFilesPreserved": {
+        "status": "PASS",
+        "files": 3601,
+        "successors": 13,
+        "acceptedSQLiteExceptionStillValidated": true
+      },
+      "inheritedWorkflowRoutes": {
+        "status": "PASS",
+        "count": 25,
+        "mode": "Mocked dispatch; exact argv, cwd, check=True, one dispatch and pre/post authentication checked",
+        "routes": [
+          {
+            "args": [],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--parent-test",
+              "test_integration.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--parent-test",
+              "test_verification.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--parent-review-test"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--accepted-test",
+              "test_integration.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--accepted-test",
+              "test_review.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--previous-script",
+              "verify.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--previous-script",
+              "test_review.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--accepted-check",
+              "test_review.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--main13-script",
+              "test_review.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--main13-lineage",
+              "combined",
+              "--lineage-script",
+              "test_review.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--main13-lineage",
+              "combined",
+              "--accepted-lineage",
+              "para10",
+              "--lineage-current-only"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--main13-lineage",
+              "combined",
+              "--accepted-lineage",
+              "para10",
+              "--lineage-script",
+              "test_integration.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--main13-lineage",
+              "combined",
+              "--main13-lineage-current-only"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--main13-lineage",
+              "combined",
+              "--main13-script",
+              "test_integration.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--accepted-script",
+              "docs/easy-hindi-reviews/juz-10-main13-integration-2026-12-09/test_integration.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--para11-test",
+              "verify.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--para11-test",
+              "test_review.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--para11-test",
+              "test_integration.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--previous-script",
+              "test_integration.py"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--replay-accepted",
+              "$RUNNER_TEMP/accepted-para19-publication",
+              "--prior-accepted-snapshot",
+              "$RUNNER_TEMP/accepted-para23-publication"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--replay-accepted",
+              "$RUNNER_TEMP/accepted-para19-publication",
+              "--prior-accepted-snapshot",
+              "$RUNNER_TEMP/accepted-para23-publication",
+              "--accepted-publication-snapshot",
+              "$RUNNER_TEMP/accepted-para24-main22-publication",
+              "--publication-checks",
+              "--accepted-main-snapshot",
+              "$RUNNER_TEMP/accepted-main22-publication",
+              "--para24-snapshot",
+              "$RUNNER_TEMP/published-para24-main26",
+              "--para26-publication-snapshot",
+              "$RUNNER_TEMP/accepted-para26-main-publication",
+              "--previous-para24-snapshot",
+              "$RUNNER_TEMP/published-para24-main21",
+              "--main-snapshot",
+              "$RUNNER_TEMP/accepted-main-before-para26",
+              "--followup-snapshot",
+              "$RUNNER_TEMP/published-para24-note-followup",
+              "--accepted-snapshot",
+              "$RUNNER_TEMP/accepted-para24-main20-publication"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          },
+          {
+            "args": [
+              "--replay-accepted",
+              "$RUNNER_TEMP/accepted-para19-publication",
+              "--prior-accepted-snapshot",
+              "$RUNNER_TEMP/accepted-para23-publication",
+              "--accepted-publication-snapshot",
+              "$RUNNER_TEMP/accepted-para24-main22-publication",
+              "--accepted-main-snapshot",
+              "$RUNNER_TEMP/accepted-main22-publication",
+              "--para26-publication-snapshot",
+              "$RUNNER_TEMP/accepted-para26-main-publication",
+              "--replay-parent",
+              "${{ matrix.parent }}",
+              "--main-snapshot",
+              "$RUNNER_TEMP/accepted-main-before-para26",
+              "--para26-snapshot",
+              "$RUNNER_TEMP/reviewed-para26-before-main"
+            ],
+            "status": "PRESERVED_EXACTLY_ONCE"
+          }
+        ]
+      },
+      "directAcceptedScripts": {
+        "status": "PASS",
+        "count": 3,
+        "scripts": [
+          "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py",
+          "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_review.py",
+          "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verify.py"
+        ]
+      }
+    },
+    "targetedIntegrationTests": {
+      "testsRun": 18,
+      "status": "PASS",
+      "scope": "Existing route/native/input/setup controls plus current Para 11 and new Para 14 corrupt-card/continuation rejection."
+    },
+    "acceptedSnapshotAuthentication": "Actual /tmp/accepted-para9-baseline checkout authenticated as exact 590a4296, including its tree and every baseline file.",
+    "livePara11": {
+      "status": "PASS",
+      "counts": {
+        "ayahs": 151,
+        "arabicWords": 2657,
+        "cardsPassed": 2657
+      },
+      "openings": {
+        "surahs": [
+          10,
+          11
+        ],
+        "wordsPerOpening": 4,
+        "arabicWords": 8,
+        "cardsPassed": 8
+      },
+      "independentCases": {
+        "counts": {
+          "literalCompared": 55,
+          "literalPassed": 55,
+          "reverseCompared": 75,
+          "reversePassed": 75,
+          "noteCompared": 41,
+          "notePassed": 41,
+          "continuationCompared": 3,
+          "continuationPassed": 3,
+          "clause-noteCompared": 1,
+          "clause-notePassed": 1
+        },
+        "failures": []
+      },
+      "connectedCases": {
+        "counts": {
+          "sourcesCompared": 2,
+          "childConnectionsPassed": 2,
+          "sourcesPassed": 2,
+          "fragmentsCovered": 3
+        },
+        "failures": []
+      },
+      "continuationFragments": 3,
+      "negativeControl": {
+        "failedCases": 122,
+        "connectedFailures": 2
+      },
+      "preservationAuthority": "Exact sealed Para9 successor plus unchanged accepted replay"
+    },
+    "livePara14": {
+      "status": "PASS",
+      "counts": {
+        "ayahs": 227,
+        "arabicWords": 2499,
+        "cardsPassed": 2499
+      },
+      "readingCoverage": {
+        "primaryAyahRecords": 227,
+        "canonicalWordsInRecords": 2499,
+        "automatedSemanticReadingClaimed": false
+      },
+      "independentCases": {
+        "counts": {
+          "literalCompared": 107,
+          "literalPassed": 107,
+          "reverseCompared": 93,
+          "reversePassed": 93,
+          "noteCompared": 68,
+          "notePassed": 68,
+          "negativeCompared": 14,
+          "negativePassed": 14,
+          "continuationCompared": 7,
+          "continuationPassed": 7
+        },
+        "failures": []
+      },
+      "connectedCases": {
+        "counts": {
+          "sourcesCompared": 7,
+          "childConnectionsPassed": 7,
+          "sourcesPassed": 7,
+          "fragmentsCovered": 7
+        },
+        "failures": []
+      },
+      "clauseCases": {
+        "compared": 6,
+        "passed": 6,
+        "failures": []
+      },
+      "continuationFragments": 7,
+      "negativeControl": {
+        "failedCases": 216,
+        "restrictionOwnerCaught": true,
+        "connectedFailures": 5
+      },
+      "preservationAuthority": "Exact sealed Para9 successor plus unchanged accepted replay"
+    }
+  },
+  "parentReportedNativeRetest": {
+    "status": "PASS",
+    "methods": 27,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "composition": "Previous 17 methods plus eight Para 14 methods and two Para 11 continuation methods, executed after the incoming shared reader was merged.",
+    "attribution": "Root session report; peer independently reviewed the code and data gates but did not duplicate the full native run."
+  },
+  "normalizedControllerSha256": "03d56a5caf1e5efb8559674de45dea6fc52531ff7cfd7fd2489c9a82df506370",
+  "reviewedArtifactHashes": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/integration.py",
+      "sha256": "03d56a5caf1e5efb8559674de45dea6fc52531ff7cfd7fd2489c9a82df506370"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/test_integration.py",
+      "sha256": "2e8d8fc85f5d1deba3d10a22ce538086dd5b6d1bb92f3adba1f98d5298215ee8"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/README.md",
+      "sha256": "2668dbf9937ecbe6ef804d73a4ee1019207ae7a6d71da13611614791d84ae36d"
+    },
+    {
+      "path": ".github/workflows/verify-offline-content.yml",
+      "sha256": "e28b07ebb5bfff314c171f8652e37cc3ed934f9e76ea2ef5caa71dbc0152b199"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "sha256": "b591782565e102608650eb8659bb1e270cc9ee47409ddea74ac3e65d17bca593"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/native-reader/run_all.py",
+      "sha256": "ed50f934994248f43a0191882c21382919b4888abb32883ecc7bbde6af43bdb2"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py",
+      "sha256": "29f3a00d43ada22f4ae53c2d84953976631b8d646a43049be415f0970f88b6c5"
+    },
+    {
+      "path": "tools/build_easy_hindi.py",
+      "sha256": "34cb7e68a3651aad5338d70747d0f92bff2cd443fb58234ef8dfde1ceed37ef8"
+    }
+  ],
+  "finalizationStatus": "Publication seal and full sealed replay remain parent finalization steps. No future result is claimed.",
+  "sharedRepositoryEditsByPeer": false
+}

@@ -1,0 +1,440 @@
+{
+  "reviewer": "review_7_88_127",
+  "reviewKind": "INDEPENDENT_READ_ONLY_CODE_AND_REGRESSION_REVIEW",
+  "baseline": "0e6b6c88084d6959e15a15cc624acd9dc6bd3a21",
+  "baselineTree": "744d9abfb0fb7292a91b5abc8d2286b92e3cd2c6",
+  "verdict": "APPROVE_IMPLEMENTATION_AFTER_RESOLVED_FINDINGS",
+  "reviewedFiles": [
+    {
+      "path": "docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/integration.py",
+      "sha256": "8c7d6e5e4be2f05b9bb74a44d08a15926883f9854af071ad905fef3b8073023d"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/test_integration.py",
+      "sha256": "bb910a336d09f5c22f9e66baf1417bd651844a5f18c8b3c9022a27741fd23f1e"
+    },
+    {
+      "path": ".github/workflows/verify-offline-content.yml",
+      "sha256": "ad66b007e6d203c8db0c6e09468c616e7751cc5a120ca33c17087b98646dce53"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "sha256": "cb90585bce569da64f2d25d9831fd888b89f5b9d0ca342916849dd77cdd758a6"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/native-reader/run_all.py",
+      "sha256": "ed50f934994248f43a0191882c21382919b4888abb32883ecc7bbde6af43bdb2"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py",
+      "sha256": "29f3a00d43ada22f4ae53c2d84953976631b8d646a43049be415f0970f88b6c5"
+    },
+    {
+      "path": "tools/build_easy_hindi.py",
+      "sha256": "7aff69876943037dce60af15d437c8e7a614057c38e708a50040676bf1f636d4"
+    }
+  ],
+  "normalizedControllerSha256": "8c7d6e5e4be2f05b9bb74a44d08a15926883f9854af071ad905fef3b8073023d",
+  "scope": "Para 9 integration wrapper, exact workflow successor, preservation of accepted Para 11 and older gates, native method inventory/count adjustment, runner provenance inputs and synthetic setup",
+  "checks": {
+    "baselineInventory": {
+      "status": "PASS",
+      "result": 3553
+    },
+    "nativePreservation": {
+      "status": "PASS",
+      "result": [
+        291,
+        295
+      ]
+    },
+    "runnerScope": {
+      "status": "PASS",
+      "result": null
+    },
+    "threeLayerScope": {
+      "status": "PASS",
+      "result": {
+        "reviewedLayerRows": 477,
+        "preservedNeighbourLayerRows": 366
+      }
+    },
+    "metadata": {
+      "status": "PASS",
+      "result": null
+    },
+    "workflowExactTransform": {
+      "status": "PASS",
+      "result": null
+    },
+    "parallelFixtureExactTransform": {
+      "status": "PASS",
+      "result": null
+    },
+    "forwardEveryExistingWorkflowRoute": {
+      "status": "PASS",
+      "count": 22,
+      "routes": [
+        {
+          "arguments": [],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--parent-test",
+            "test_integration.py"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--parent-test",
+            "test_verification.py"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--parent-review-test"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--accepted-test",
+            "test_integration.py"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--accepted-test",
+            "test_review.py"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--previous-script",
+            "verify.py"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--previous-script",
+            "test_review.py"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--accepted-check",
+            "test_review.py"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--main13-script",
+            "test_review.py"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--main13-lineage",
+            "combined",
+            "--lineage-script",
+            "test_review.py"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--main13-lineage",
+            "combined",
+            "--accepted-lineage",
+            "para10",
+            "--lineage-current-only"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--main13-lineage",
+            "combined",
+            "--accepted-lineage",
+            "para10",
+            "--lineage-script",
+            "test_integration.py"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--main13-lineage",
+            "combined",
+            "--main13-lineage-current-only"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--main13-lineage",
+            "combined",
+            "--main13-script",
+            "test_integration.py"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--accepted-script",
+            "docs/easy-hindi-reviews/juz-10-main13-integration-2026-12-09/test_integration.py"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--previous-script",
+            "test_integration.py"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--replay-accepted",
+            "$RUNNER_TEMP/accepted-para19-publication",
+            "--prior-accepted-snapshot",
+            "$RUNNER_TEMP/accepted-para23-publication"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--replay-accepted",
+            "$RUNNER_TEMP/accepted-para19-publication",
+            "--prior-accepted-snapshot",
+            "$RUNNER_TEMP/accepted-para23-publication",
+            "--accepted-publication-snapshot",
+            "$RUNNER_TEMP/accepted-para24-main22-publication",
+            "--publication-checks",
+            "--accepted-main-snapshot",
+            "$RUNNER_TEMP/accepted-main22-publication",
+            "--para24-snapshot",
+            "$RUNNER_TEMP/published-para24-main26",
+            "--para26-publication-snapshot",
+            "$RUNNER_TEMP/accepted-para26-main-publication",
+            "--previous-para24-snapshot",
+            "$RUNNER_TEMP/published-para24-main21",
+            "--main-snapshot",
+            "$RUNNER_TEMP/accepted-main-before-para26",
+            "--followup-snapshot",
+            "$RUNNER_TEMP/published-para24-note-followup",
+            "--accepted-snapshot",
+            "$RUNNER_TEMP/accepted-para24-main20-publication"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        },
+        {
+          "arguments": [
+            "--replay-accepted",
+            "$RUNNER_TEMP/accepted-para19-publication",
+            "--prior-accepted-snapshot",
+            "$RUNNER_TEMP/accepted-para23-publication",
+            "--accepted-publication-snapshot",
+            "$RUNNER_TEMP/accepted-para24-main22-publication",
+            "--accepted-main-snapshot",
+            "$RUNNER_TEMP/accepted-main22-publication",
+            "--para26-publication-snapshot",
+            "$RUNNER_TEMP/accepted-para26-main-publication",
+            "--replay-parent",
+            "${{ matrix.parent }}",
+            "--main-snapshot",
+            "$RUNNER_TEMP/accepted-main-before-para26",
+            "--para26-snapshot",
+            "$RUNNER_TEMP/reviewed-para26-before-main"
+          ],
+          "status": "PRESERVED_EXACTLY_ONCE"
+        }
+      ]
+    },
+    "acceptedPara11ControllerBytes": {
+      "status": "PASS",
+      "sha256": "6d39ed0b683aa0d6319fd1275fbc54419ffd8cb54e05a30deee7d869c9dc93e7"
+    },
+    "acceptedPara11ProductionReaderAndDataPreserved": {
+      "status": "PASS",
+      "files": 4
+    }
+  },
+  "successorCount": 13,
+  "resolvedFindings": [
+    {
+      "id": "P9-INTEGRATION-1",
+      "severity": "BLOCKING_CI_FAILURE",
+      "status": "RESOLVED_AND_TARGETED_REGRESSIONS_PASSED",
+      "foundBy": "independent peer review",
+      "problem": "The original proposed workflow executed the unchanged full Para 11 verifier/control suite directly on current Para 9 data. Its whole-repository scope preservation pins unrelated surah 007 to 0f71b7f5 and therefore rejects the authorized Para 9 changes.",
+      "reproduction": {
+        "verifierExitCode": 1,
+        "exactError": "Out-of-scope file changed: source-vault/easy-hindi/surah-007.json",
+        "fullControlSuite": {
+          "testsRun": 27,
+          "failureCountIncludingSubtests": 17,
+          "exitCode": 1
+        }
+      },
+      "resolution": "All three unchanged accepted Para 11 scripts (verify.py, test_review.py, test_integration.py) now execute in the authenticated exact 0e6b6c88 snapshot. Every current wrapper verification additionally runs verify_live_para11 after the complete current-file seal and scoped preservation checks. Existing scripts and assertions are not edited.",
+      "currentSemanticCoverage": {
+        "status": "PASS",
+        "counts": {
+          "ayahs": 151,
+          "arabicWords": 2657,
+          "cardsPassed": 2657
+        },
+        "openings": {
+          "surahs": [
+            10,
+            11
+          ],
+          "wordsPerOpening": 4,
+          "arabicWords": 8,
+          "cardsPassed": 8
+        },
+        "independentCases": {
+          "counts": {
+            "literalCompared": 55,
+            "literalPassed": 55,
+            "reverseCompared": 75,
+            "reversePassed": 75,
+            "noteCompared": 41,
+            "notePassed": 41,
+            "continuationCompared": 3,
+            "continuationPassed": 3,
+            "clause-noteCompared": 1,
+            "clause-notePassed": 1
+          },
+          "failures": []
+        },
+        "connectedCases": {
+          "counts": {
+            "sourcesCompared": 2,
+            "childConnectionsPassed": 2,
+            "sourcesPassed": 2,
+            "fragmentsCovered": 3
+          },
+          "failures": []
+        },
+        "continuationFragments": 3,
+        "negativeControl": {
+          "failedCases": 122,
+          "connectedFailures": 2
+        },
+        "preservationAuthority": "Exact sealed Para 9 successor plus unchanged accepted replay"
+      },
+      "reviewAssessment": "Compared the adapter stage by stage with the original verifier. Current per-verse compile parity, canonical IDs/text, all 2,657 cards and nonempty target selections, both openings, neutral lexical rejection, exact continuation inventory, all 175 independent fixtures, connected source identity and historical negative controls remain active. Whole-tree preservation is supplied by the new exact successor boundary; the original whole-tree checks and mutation suites remain intact in the historical replay."
+    },
+    {
+      "id": "P9-INTEGRATION-2",
+      "severity": "BLOCKING_SYNTHETIC_TEST_SETUP",
+      "status": "RESOLVED_EXACT_TRANSFORM_VERIFIED",
+      "foundBy": "root integration testing",
+      "problem": "Adding the Surah7 source/export to native runner input hashing requires those files in the existing parallel-runner synthetic repository fixture.",
+      "reportedInitialFailure": "Root reported 26 missing-file errors before the fixture repair.",
+      "resolution": "One setup list line adds data/easy-hindi/007.json and source-vault/easy-hindi/surah-007.json immediately before the existing 008 line. No accepted test method or assertion is altered.",
+      "reviewAssessment": "Independently compared the complete file to the accepted baseline with only that exact insertion and ran the new negative-control test proving both removal of the added inputs and a changed old assertion are rejected.",
+      "parentReportedExecution": {
+        "testsRun": 32,
+        "status": "PASS"
+      },
+      "publicationScope": "The exact setup-file successor is explicitly the thirteenth allowlisted existing-file change."
+    }
+  ],
+  "testsExecutedByPeer": [
+    {
+      "name": "Targeted integration regression tests",
+      "testsRun": 17,
+      "status": "PASS",
+      "coverage": "Exact parallel setup, corrupt current Para 11 card/continuation rejection, inherited workflow preservation, collision-free argument forwarding, direct accepted script routing, replay failure authentication, current-only safeguards, environment sanitization, immutable accepted native tests/helpers, exact 5,505 → 5,514 count and required runner inputs."
+    },
+    {
+      "name": "Independent route probe",
+      "routes": 22,
+      "status": "PASS",
+      "mode": "Mocked subprocess dispatch assertions; exact argv ordering, one dispatch, cwd, check=True and both pre/post verification were checked for every actual inherited workflow argument vector."
+    },
+    {
+      "name": "verify_live_para11 current adapter",
+      "status": "PASS",
+      "ayahs": 151,
+      "cards": 2657,
+      "openingCards": 8,
+      "independentCases": 175,
+      "continuationFragments": 3,
+      "connectedSources": 2,
+      "rejectedHistoricalCases": 122,
+      "rejectedHistoricalConnections": 2
+    },
+    {
+      "command": "python3 -B docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py",
+      "status": "PASS",
+      "ayahs": 154,
+      "words": 2614,
+      "literalCases": 495,
+      "reverseCases": 401,
+      "wordCardCases": 395
+    },
+    {
+      "command": "python3 -B tools/test_easy_hindi_validation.py JuzTenDeepReviewGate",
+      "status": "PASS",
+      "testsRun": 6
+    }
+  ],
+  "parentReportedFinalLocalChecks": {
+    "para9NativeMethods": 17,
+    "nativeStatus": "PASS",
+    "coreAndOfflineChecks": "PASS",
+    "parallelRunnerTests": 32,
+    "parallelRunnerStatus": "PASS",
+    "attribution": "Root session report; the independent peer did not rerun the full Android native suite."
+  },
+  "nativePreservation": {
+    "acceptedMethods": 291,
+    "currentMethods": 295,
+    "allAcceptedMethodBodiesExact": true,
+    "addedMethods": [
+      "juzNineFreshReviewedHindiOwnersAtBothWidths",
+      "juzNineFreshReviewedSelectionsAtBothWidths",
+      "juzNineFreshReviewedWordCardsAtBothWidths",
+      "juzNinePublishedCardsMatchActualAndroidRuntime"
+    ],
+    "onlyOldHelperChange": "Linked Hindi words in the ninth juz: 5,505 → 5,514",
+    "runnerChange": "Only Surah 7 source/export paths are added to the existing provenance input set; all pre-existing behavior is preserved."
+  },
+  "workflowAssessment": {
+    "acceptedIntegrationRoutesPreserved": 22,
+    "acceptedDirectScriptRoutesPreserved": 3,
+    "onlyConsumedOptions": [
+      "--para9-current-only",
+      "--para9-baseline",
+      "--para9-accepted-script"
+    ],
+    "allOtherFlags": "Forwarded unchanged, preserving names, values and order through the accepted Para 11 controller and its immutable nested wrappers.",
+    "preparation": "Both offline job branches retain existing historical snapshot preparation and add the exact accepted Para 9baseline checkout before network isolation.",
+    "currentChecks": "Current Para 9 and retained Para 11 semantic checks run under the new seal; unchanged live Para 10 and Para 13 gates remain in the workflow."
+  },
+  "preservedAcceptedChanges": "Accepted Para 11 production LinkedAyahTranslation.java, Para 11 source/runtime/export data, controller and all historical semantic fixtures remain authenticated unchanged. No production Java change is introduced by Para 9.",
+  "outstandingCodeFindings": [],
+  "publicationStatus": "Final publication receipt seal and full sealed historical replay are parent finalization steps. This code review does not claim they already passed.",
+  "repositoryEditsMadeByPeer": false
+}
