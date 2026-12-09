@@ -63,7 +63,7 @@
       "command": "python docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py",
       "status": "PASS",
       "acceptedBaselineFiles": 3889,
-      "exactSuccessorFiles": 12,
+      "exactSuccessorFiles": 13,
       "retainedNativeMethods": 317,
       "currentNativeMethods": 323
     },
@@ -72,8 +72,16 @@
       "status": "PASS",
       "tests": 6,
       "failures": 0,
-      "seconds": 3.524,
+      "seconds": 4.912,
       "evidence": "integration-controls.log.gz"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py",
+      "status": "PASS",
+      "tests": 32,
+      "failures": 0,
+      "seconds": 0.965,
+      "evidence": "parallel-runner-controls.log.gz"
     }
   ],
   "notCompletedLocally": [
@@ -92,5 +100,13 @@
       "requiredBeforeMerge": "Standard CI with complete JDK must pass tools/check.py and preserved debug/release APK, release AAB and core/debug/release lint tasks."
     }
   ],
-  "physicalDeviceTestPerformed": false
+  "physicalDeviceTestPerformed": false,
+  "ciFollowup": {
+    "originalRun": 48416977102,
+    "originalHead": "dfe3c17f1d55598fb142f1b44b1608e7ccd8c9c7",
+    "failedJob": 148707679408,
+    "cause": "The parallel-runner synthetic repository lacked the five new mandatory Para 4 input paths; execution stopped in its controls before any Android native tests ran.",
+    "repair": "Add exactly the five required paths to the synthetic fixture. Every original assertion, method and mandatory live input hash remains unchanged. The current integration gate authenticates the full file as accepted baseline bytes plus that exact insertion.",
+    "localResult": "All 32 controls passed; fresh complete CI is required before merge."
+  }
 }

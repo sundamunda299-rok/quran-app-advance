@@ -25,13 +25,14 @@ DIRECTORY = HERE.relative_to(ROOT).as_posix()
 BASELINE = 'c83ce2e6da8cac3f3982211cea2a14fb8cf67980'
 BASELINE_TREE = '0fb78d0fd06786b1e47566348c5d6119a1cf0849'
 BASELINE_FILE_COUNT = 3889
-CONTRACT_SHA256 = '7d85f9c4c1cc1a35a292f0bc09125291849ad1a6c91817140a1545c325e307b1'
+CONTRACT_SHA256 = '1430d9c9a4f86f54649fea87a7215aa7efb157b5318a4666f507dc253286d0ce'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
 WORKFLOW = '.github/workflows/verify-offline-content.yml'
 BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
 RUNNER = 'docs/easy-hindi-reviews/native-reader/run_all.py'
+PARALLEL_CONTROLS = 'docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 MANIFESTS = {'data/easy-hindi/manifest.json', 'app/src/main/assets/easy-hindi/manifest.json'}
@@ -42,7 +43,7 @@ NATIVE_ADDITIONS = {'paraFourFreshLiteralSelectionsAtBothWidths',
                     'paraFourSuppliedExplanationsNeverSelectAnUnrelatedWord'}
 DATA = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in (3, 4)} | {
     f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi') for s in (3, 4)}
-ALLOWED_SUCCESSORS = DATA | MANIFESTS | {BUILDER, NATIVE, RUNNER, WORKFLOW}
+ALLOWED_SUCCESSORS = DATA | MANIFESTS | {BUILDER, NATIVE, RUNNER, WORKFLOW, PARALLEL_CONTROLS}
 PHASES = {'verify': 'Rebuild and verify all evidence with networking disabled',
           'historical': 'Replay the exact historical offline workflow'}
 
@@ -116,7 +117,7 @@ def load_contract(root=ROOT):
     require(set(receipt) == {'schema', 'baseline', 'tree', 'successors', 'addedFiles'} and
             (receipt['schema'], receipt['baseline'], receipt['tree']) == (1, BASELINE, BASELINE_TREE),
             'Publication receipt schema or baseline differs')
-    require(DATA | MANIFESTS | {BUILDER, NATIVE, WORKFLOW} <= set(receipt['successors']) <= ALLOWED_SUCCESSORS,
+    require(DATA | MANIFESTS | {BUILDER, NATIVE, WORKFLOW, PARALLEL_CONTROLS} <= set(receipt['successors']) <= ALLOWED_SUCCESSORS,
             'Unreviewed changed-file scope')
     for path, item in receipt['successors'].items():
         require(set(item) == {'before', 'after', 'reason'} and item['reason'].strip() and
@@ -138,6 +139,20 @@ def content_manifest(raw, root):
     if raw != original(CONTENT_MANIFEST) or database.exists():
         require(database.is_file() and sha(database.read_bytes()) == after['sqlite_sha256'],
                 'Generated corpus does not match its manifest')
+
+
+def expected_parallel_controls():
+    """Add only the five newly mandatory synthetic inputs; retain all 32 controls."""
+    before = original(PARALLEL_CONTROLS)
+    anchor = b"                         'data/easy-hindi/006.json', 'source-vault/easy-hindi/surah-006.json',\n"
+    inserted = b"""                         'data/easy-hindi/003.json',
+                         'source-vault/easy-hindi/surah-003.json',
+                         'data/easy-hindi/004.json',
+                         'source-vault/easy-hindi/surah-004.json',
+                         'docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-fixture-transitions.json',
+"""
+    require(before.count(anchor) == 1, 'Accepted synthetic input insertion point changed')
+    return before.replace(anchor, inserted + anchor, 1)
 
 
 def workflow_script(kind):
@@ -253,6 +268,8 @@ def verify(root=ROOT):
     helper = verify_metadata(root)
     helper.verify_extra_paths(root, set(baseline) | set(receipt['addedFiles']) | {CONTRACT})
     require(safe_bytes(root, WORKFLOW) == expected_workflow(), 'Historical workflow commands or current gates changed')
+    require(safe_bytes(root, PARALLEL_CONTROLS) == expected_parallel_controls(),
+            'Parallel controls changed beyond the five mandatory synthetic input paths')
     before, _ = helper.native_methods(original(NATIVE))
     after, helper_hash = helper.native_methods(safe_bytes(root, NATIVE))
     native = json.loads(safe_bytes(root, DIRECTORY + '/native-contract.json'))
