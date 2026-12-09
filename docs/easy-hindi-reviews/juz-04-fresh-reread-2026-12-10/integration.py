@@ -25,7 +25,7 @@ DIRECTORY = HERE.relative_to(ROOT).as_posix()
 BASELINE = 'c438d263e56978a47503aea43fc31714f90123d1'
 BASELINE_TREE = '1842ca332b85d7075311d18995acb41d953a260e'
 BASELINE_FILE_COUNT = 3919
-CONTRACT_SHA256 = '7cd37027994aaa57f56b9f9f0fbda323b92ab60734f37221a39e8cf098c95640'
+CONTRACT_SHA256 = 'd47b115f559c5246aeedc5259ea730ba2eab299c758e2fde211229d88d400636'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
 WORKFLOW = '.github/workflows/verify-offline-content.yml'
@@ -228,6 +228,15 @@ python3 tools/check_hadith_runtime.py --dependencies "$RUNNER_TEMP/hadith-host-s
 
 def expected_workflow():
     text = original(WORKFLOW).decode()
+    # Advertise the separately fetched parent to clones of a shallow CI checkout.
+    parent_fetch = '          git fetch --no-tags --depth=1 origin c83ce2e6da8cac3f3982211cea2a14fb8cf67980\n'
+    parent_ref = '          git update-ref refs/heads/accepted-para6-parent c83ce2e6da8cac3f3982211cea2a14fb8cf67980\n'
+    require(text.count(parent_fetch) == 2, 'Accepted Para 6 parent preparation differs')
+    text = text.replace(parent_fetch, parent_fetch + parent_ref)
+    parent_prepare = '          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py --para6-prepare-parent "$RUNNER_TEMP/accepted-para6-parent"\n'
+    parent_objects = '          git rev-parse --path-format=absolute --git-path objects > "$RUNNER_TEMP/accepted-para6-parent/.git/objects/info/alternates"\n'
+    require(text.count(parent_prepare) == 2, 'Accepted Para 6 parent helper differs')
+    text = text.replace(parent_prepare, parent_prepare + parent_objects)
     previous = "      - 'docs/easy-hindi-reviews/juz-07-reread-2026-12-09/**'\n"
     require(text.count(previous) == 2, 'Accepted path filters differ')
     text = text.replace(previous, previous + f"      - '{DIRECTORY}/**'\n")

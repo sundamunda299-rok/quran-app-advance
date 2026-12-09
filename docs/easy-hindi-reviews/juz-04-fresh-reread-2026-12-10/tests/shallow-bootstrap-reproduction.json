@@ -1,0 +1,112 @@
+{
+  "gitVersion": "git version 2.56.1",
+  "localOnly": true,
+  "reproductionDirectory": "/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects",
+  "acceptedCommit": "cb5548edb94e4ad50565b6935b4f2421ecaea912",
+  "acceptedTree": "c2e2737ad1c5e8ec394cf078ca6a2747a799fad5",
+  "currentCommit": "93106b98091f35d773c042ad6909ca9d8550d668",
+  "cases": [
+    {
+      "name": "unfixed",
+      "cloneExitCode": 0,
+      "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/unfixed-snapshot'...\n",
+      "checkoutExitCode": 128,
+      "checkoutStderr": "fatal: unable to read tree (cb5548edb94e4ad50565b6935b4f2421ecaea912)\n",
+      "sourceHeadUnchanged": true,
+      "sourceTrackedTreeClean": true
+    },
+    {
+      "name": "custom-ref-control",
+      "cloneExitCode": 0,
+      "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/custom-ref-control-snapshot'...\n",
+      "checkoutExitCode": 128,
+      "checkoutStderr": "fatal: unable to read tree (cb5548edb94e4ad50565b6935b4f2421ecaea912)\n",
+      "sourceHeadUnchanged": true,
+      "sourceTrackedTreeClean": true
+    },
+    {
+      "name": "named-head-fixed",
+      "cloneExitCode": 0,
+      "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/named-head-fixed-snapshot'...\n",
+      "checkoutExitCode": 0,
+      "checkoutStderr": "Warning: you are leaving 1 commit behind, not connected to\nany of your branches:\n\n  93106b9 fixture 6\n\nIf you want to keep it by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> 93106b9\n\nHEAD is now at cb5548e fixture 2\n",
+      "sourceHeadUnchanged": true,
+      "sourceTrackedTreeClean": true,
+      "snapshotStandalone": true,
+      "exactAcceptedHead": true,
+      "exactAcceptedTree": true,
+      "exactAcceptedFileBytes": true,
+      "snapshotTrackedTreeClean": true
+    },
+    {
+      "name": "unshallow-alternative",
+      "cloneExitCode": 0,
+      "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/unshallow-alternative-snapshot'...\ndone.\n",
+      "checkoutExitCode": 0,
+      "checkoutStderr": "Warning: you are leaving 4 commits behind, not connected to\nany of your branches:\n\n  93106b9 fixture 6\n  33a8db8 fixture 5\n  f559bc2 fixture 4\n  3c3d0c1 fixture 3\n\nIf you want to keep them by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> 93106b9\n\nHEAD is now at cb5548e fixture 2\n",
+      "sourceHeadUnchanged": true,
+      "sourceTrackedTreeClean": true,
+      "snapshotStandalone": true,
+      "exactAcceptedHead": true,
+      "exactAcceptedTree": true,
+      "exactAcceptedFileBytes": true,
+      "snapshotTrackedTreeClean": true
+    },
+    {
+      "name": "named-head-with-historical-input",
+      "cloneExitCode": 0,
+      "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/historical-input-job/accepted-para6-parent'...\n",
+      "checkoutExitCode": 0,
+      "checkoutStderr": "Warning: you are leaving 1 commit behind, not connected to\nany of your branches:\n\n  93106b9 fixture 6\n\nIf you want to keep it by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> 93106b9\n\nHEAD is now at cb5548e fixture 2\n",
+      "sourceHeadUnchanged": true,
+      "sourceTrackedTreeClean": true,
+      "snapshotStandalone": true,
+      "exactAcceptedHead": true,
+      "exactAcceptedTree": true,
+      "exactAcceptedFileBytes": true,
+      "snapshotTrackedTreeClean": true
+    }
+  ],
+  "historicalObjectSharing": {
+    "additionalOlderCommitFetchedBeforeAccepted": "6e2d08466e2b3085517a1bc9341a36453cf9da6f",
+    "allSeparatelyFetchedCommits": [
+      "93106b98091f35d773c042ad6909ca9d8550d668",
+      "6e2d08466e2b3085517a1bc9341a36453cf9da6f",
+      "cb5548edb94e4ad50565b6935b4f2421ecaea912"
+    ],
+    "treeAvailabilityWithAcceptedPinOnly": {
+      "93106b98091f35d773c042ad6909ca9d8550d668": true,
+      "6e2d08466e2b3085517a1bc9341a36453cf9da6f": false,
+      "cb5548edb94e4ad50565b6935b4f2421ecaea912": true
+    },
+    "olderLsTreeBeforeAlternates": {
+      "exitCode": 128,
+      "stderr": "fatal: not a tree object\n"
+    },
+    "rootObjectCount": 10,
+    "snapshotObjectCountBeforeAlternates": 7,
+    "missingRootObjectsBeforeAlternates": [
+      "501de5fb0980e0dd0648077aa980c612773fd0b6 tree",
+      "6e2d08466e2b3085517a1bc9341a36453cf9da6f commit",
+      "f10decc91e5e940258610a5bb4e3133230bc1869 blob"
+    ],
+    "exactExecutedBootstrapLine": "git rev-parse --path-format=absolute --git-path objects > \"$RUNNER_TEMP/accepted-para6-parent/.git/objects/info/alternates\"",
+    "bootstrapLineExitCode": 0,
+    "sourceObjectStore": "/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/historical-input-source/.git/objects",
+    "snapshotObjectCountAfterAlternates": 10,
+    "allRootObjectsAvailableAfterAlternates": true,
+    "allHistoricalTreesAndFileBytesMatchSource": true,
+    "treeAvailabilityAfterAlternates": {
+      "93106b98091f35d773c042ad6909ca9d8550d668": true,
+      "6e2d08466e2b3085517a1bc9341a36453cf9da6f": true,
+      "cb5548edb94e4ad50565b6935b4f2421ecaea912": true
+    },
+    "snapshotAcceptedHeadTreeAndTrackedBytesUnchanged": true,
+    "snapshotStandaloneAndTrackedTreeClean": true,
+    "sourceHeadAndTrackedTreeUnchanged": true,
+    "sourceRemainsShallow": true
+  },
+  "recommendedFix": "Pin the accepted commit under refs/heads/accepted-para6-parent before the unchanged helper; afterward explicitly point the snapshot alternates file at the live root object store so every separately fetched historical input remains available.",
+  "result": "Unfixed and non-head-ref controls fail the initial checkout; the branch pin repairs it. The pin alone omits an older fetched baseline. The exact post-helper alternates line restores all root objects while preserving snapshot and source identities.",
+  "commandLog": "/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/commands.json"
+}

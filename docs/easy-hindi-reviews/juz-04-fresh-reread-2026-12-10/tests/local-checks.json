@@ -73,7 +73,7 @@
       "status": "PASS",
       "tests": 6,
       "failures": 0,
-      "seconds": 5.385,
+      "seconds": 3.905,
       "evidence": "integration-controls.log.gz"
     },
     {
@@ -146,5 +146,17 @@
     "independentTechnicalReview": "APPROVED by reference_audit",
     "nativeFocusedTestsPassed": 12,
     "nativeInputHashesUnchanged": true
+  },
+  "shallowBootstrapCorrection": {
+    "failedRun": 48421349002,
+    "failedHead": "4ab81c74049c848b914662ff2e99c3a293d964ee",
+    "failurePhase": "Inherited Para6 parent preparation, before offline validation in the three non-native jobs",
+    "cause": "The shallow source clone needed a named local parent for its initial checkout; that pin alone still omitted an older separately fetched historical baseline because intended shared object access was absent.",
+    "fix": "Insert the exact local parent branch pin before the unchanged helper and the exact source object-store alternates path afterward, in both parent-preparation blocks.",
+    "evidence": "shallow-bootstrap-reproduction.json",
+    "independentReproduction": "Unfixed and non-head-ref controls fail the initial checkout. The named head restores the accepted snapshot, but the additional historical-input control finds missing objects. The exact post-helper alternates line restores all root objects and all fetched historical commit/tree/file bytes while snapshot identity and live HEAD stay unchanged.",
+    "nativeDataAndRunnerInputsChanged": false,
+    "newCompleteCiRequired": true,
+    "allFetchedHistoricalInputsRestored": true
   }
 }

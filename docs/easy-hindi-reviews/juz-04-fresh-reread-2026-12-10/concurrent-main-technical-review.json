@@ -172,7 +172,295 @@
   ],
   "remainingNormalGates": [
     "Finalize and authenticate the publication receipt after collecting final evidence",
-    "Record actual native rerun results on the merged technical union"
+    "Record actual native rerun results on the merged technical union",
+    "Complete the repaired-head full CI run; the failed old-head bootstrap is not a completed offline or packaging check"
   ],
-  "blockers": []
+  "blockers": [],
+  "bootstrapFollowup": {
+    "reviewDate": "2026-12-10",
+    "status": "EXACT_PIN_AND_SHARED_OBJECT_BOOTSTRAP_APPROVED_AFTER_LOCAL_REPRODUCTION",
+    "failedCi": {
+      "runId": 48421349002,
+      "headSha": "4ab81c74049c848b914662ff2e99c3a293d964ee",
+      "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48421349002",
+      "headRunAssociationIndependentlyQueried": true,
+      "failedJobs": [
+        {
+          "name": "verify",
+          "jobId": 148723400291
+        },
+        {
+          "name": "Historical offline (main)",
+          "jobId": 148723400986
+        },
+        {
+          "name": "Historical offline (para26)",
+          "jobId": 148723401107
+        }
+      ],
+      "failedStep": "Prepare exact accepted parent before the Para 6 reread",
+      "verifyJobLogIndependentlyRead": true,
+      "observedLogSequence": [
+        "c83ce2e6da8cac3f3982211cea2a14fb8cf67980 -> FETCH_HEAD",
+        "Cloning into '/home/runner/work/_temp/accepted-para6-parent'...",
+        "fatal: unable to read tree (c83ce2e6da8cac3f3982211cea2a14fb8cf67980)",
+        "git checkout --detach c83ce2e6da8cac3f3982211cea2a14fb8cf67980 returned non-zero exit status 128"
+      ],
+      "gitVersion": "2.56.1"
+    },
+    "cause": "The shallow-source clone initially omits the accepted commit fetched only into FETCH_HEAD. Pinning that commit under refs/heads repairs its checkout, but a separate older fetched baseline still does not enter the clone. Explicitly borrowing the root object store after the unchanged helper restores the shared-object semantics required by nested historical git show/ls-tree lookups.",
+    "portableReproduction": {
+      "scriptFile": "reproduce_shallow_bootstrap.py",
+      "scriptSha256": "5ef01d460497e7136b098ad4e6cce3462a410cd838e82591ce9fd2b27fa62496",
+      "resultFile": "shallow-bootstrap-reproduction.json",
+      "resultSha256": "f51aab1e35ecd532fc936c53c21ddcde91927d763186ce3ff7b297220e0370c4",
+      "command": [
+        "python3",
+        "-B",
+        "/workspace/scratch/81c2bf38ac5e/para4-nisa/reproduce_shallow_bootstrap.py",
+        "--output-dir",
+        "/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects"
+      ],
+      "defaultBehavior": "Without --output-dir, creates a new temporary directory; no workspace path is hardcoded. A supplied output directory must not already exist.",
+      "localOnly": true,
+      "gitVersion": "git version 2.56.1",
+      "acceptedCommit": "cb5548edb94e4ad50565b6935b4f2421ecaea912",
+      "acceptedTree": "c2e2737ad1c5e8ec394cf078ca6a2747a799fad5",
+      "currentCommit": "93106b98091f35d773c042ad6909ca9d8550d668",
+      "cases": [
+        {
+          "name": "unfixed",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/unfixed-snapshot'...\n",
+          "checkoutExitCode": 128,
+          "checkoutStderr": "fatal: unable to read tree (cb5548edb94e4ad50565b6935b4f2421ecaea912)\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true
+        },
+        {
+          "name": "custom-ref-control",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/custom-ref-control-snapshot'...\n",
+          "checkoutExitCode": 128,
+          "checkoutStderr": "fatal: unable to read tree (cb5548edb94e4ad50565b6935b4f2421ecaea912)\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true
+        },
+        {
+          "name": "named-head-fixed",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/named-head-fixed-snapshot'...\n",
+          "checkoutExitCode": 0,
+          "checkoutStderr": "Warning: you are leaving 1 commit behind, not connected to\nany of your branches:\n\n  93106b9 fixture 6\n\nIf you want to keep it by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> 93106b9\n\nHEAD is now at cb5548e fixture 2\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true,
+          "snapshotStandalone": true,
+          "exactAcceptedHead": true,
+          "exactAcceptedTree": true,
+          "exactAcceptedFileBytes": true,
+          "snapshotTrackedTreeClean": true
+        },
+        {
+          "name": "unshallow-alternative",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/unshallow-alternative-snapshot'...\ndone.\n",
+          "checkoutExitCode": 0,
+          "checkoutStderr": "Warning: you are leaving 4 commits behind, not connected to\nany of your branches:\n\n  93106b9 fixture 6\n  33a8db8 fixture 5\n  f559bc2 fixture 4\n  3c3d0c1 fixture 3\n\nIf you want to keep them by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> 93106b9\n\nHEAD is now at cb5548e fixture 2\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true,
+          "snapshotStandalone": true,
+          "exactAcceptedHead": true,
+          "exactAcceptedTree": true,
+          "exactAcceptedFileBytes": true,
+          "snapshotTrackedTreeClean": true
+        },
+        {
+          "name": "named-head-with-historical-input",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/historical-input-job/accepted-para6-parent'...\n",
+          "checkoutExitCode": 0,
+          "checkoutStderr": "Warning: you are leaving 1 commit behind, not connected to\nany of your branches:\n\n  93106b9 fixture 6\n\nIf you want to keep it by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> 93106b9\n\nHEAD is now at cb5548e fixture 2\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true,
+          "snapshotStandalone": true,
+          "exactAcceptedHead": true,
+          "exactAcceptedTree": true,
+          "exactAcceptedFileBytes": true,
+          "snapshotTrackedTreeClean": true
+        }
+      ],
+      "historicalObjectSharing": {
+        "additionalOlderCommitFetchedBeforeAccepted": "6e2d08466e2b3085517a1bc9341a36453cf9da6f",
+        "allSeparatelyFetchedCommits": [
+          "93106b98091f35d773c042ad6909ca9d8550d668",
+          "6e2d08466e2b3085517a1bc9341a36453cf9da6f",
+          "cb5548edb94e4ad50565b6935b4f2421ecaea912"
+        ],
+        "treeAvailabilityWithAcceptedPinOnly": {
+          "93106b98091f35d773c042ad6909ca9d8550d668": true,
+          "6e2d08466e2b3085517a1bc9341a36453cf9da6f": false,
+          "cb5548edb94e4ad50565b6935b4f2421ecaea912": true
+        },
+        "olderLsTreeBeforeAlternates": {
+          "exitCode": 128,
+          "stderr": "fatal: not a tree object\n"
+        },
+        "rootObjectCount": 10,
+        "snapshotObjectCountBeforeAlternates": 7,
+        "missingRootObjectsBeforeAlternates": [
+          "501de5fb0980e0dd0648077aa980c612773fd0b6 tree",
+          "6e2d08466e2b3085517a1bc9341a36453cf9da6f commit",
+          "f10decc91e5e940258610a5bb4e3133230bc1869 blob"
+        ],
+        "exactExecutedBootstrapLine": "git rev-parse --path-format=absolute --git-path objects > \"$RUNNER_TEMP/accepted-para6-parent/.git/objects/info/alternates\"",
+        "bootstrapLineExitCode": 0,
+        "sourceObjectStore": "/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/historical-input-source/.git/objects",
+        "snapshotObjectCountAfterAlternates": 10,
+        "allRootObjectsAvailableAfterAlternates": true,
+        "allHistoricalTreesAndFileBytesMatchSource": true,
+        "treeAvailabilityAfterAlternates": {
+          "93106b98091f35d773c042ad6909ca9d8550d668": true,
+          "6e2d08466e2b3085517a1bc9341a36453cf9da6f": true,
+          "cb5548edb94e4ad50565b6935b4f2421ecaea912": true
+        },
+        "snapshotAcceptedHeadTreeAndTrackedBytesUnchanged": true,
+        "snapshotStandaloneAndTrackedTreeClean": true,
+        "sourceHeadAndTrackedTreeUnchanged": true,
+        "sourceRemainsShallow": true
+      },
+      "noSharedProjectFilesEditedByReproducer": true
+    },
+    "approvedBootstrapInsertion": "git update-ref refs/heads/accepted-para6-parent c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+    "insertionPosition": "Immediately after the existing accepted-parent shallow fetch and before invoking the unchanged Para 6 helper.",
+    "currentDiffReview": {
+      "workflowPinInsertionCount": 2,
+      "workflowAlternatesInsertionCount": 2,
+      "totalWorkflowInsertedLines": 4,
+      "removingOnlyTheFourInsertedLinesReconstructsFailedHeadWorkflowExactly": true,
+      "expectedWorkflowRequiresExactlyTwoFetchAnchorsAndTwoHelperAnchorsAndTheirExactInsertions": true,
+      "currentWorkflowMatchesExpectedWorkflow": true,
+      "readmeDescribesInitialCiFailureAndExtendedTenObjectReproductionAccurately": true,
+      "paraSixFilesAndNativeReaderFilesUnchangedFromFailedHead": true,
+      "immutableParaSixHelperUnchanged": true,
+      "acceptedCommitTreeAndFileAuthenticationRemainEnabled": true,
+      "acceptedOfflineCommandBodiesUnchanged": true,
+      "noRemotePushOrFullUnshallowAdded": true
+    },
+    "choiceRationale": "The job-local branch pin makes the required accepted checkout possible. The exact post-helper alternates path then restores access to every historical object already fetched by the live root, matching the intended shared clone behavior without deepening history. The source remains present for the whole job, and all existing commit/tree/file guards remain unchanged.",
+    "primaryDocumentation": [
+      "https://git-scm.com/docs/git-fetch",
+      "https://git-scm.com/docs/git-clone"
+    ],
+    "limits": [
+      "The local reproduction validates both bootstrap mechanisms, not a completed repaired-head GitHub Actions run.",
+      "The older-baseline omission was caught in the extended local fixture, not asserted as an additional observed CI failure.",
+      "No additional data or Android/native tests were changed or executed during this follow-up.",
+      "The final publication seal and repaired-head full CI result must be collected separately."
+    ],
+    "initialPinOnlyPortableReproduction": {
+      "scriptFile": "reproduce_shallow_bootstrap.py",
+      "scriptSha256": "4f9ff210098c3406e618de7755d884725bbc5fb31a5dd3467550abb9f4db389e",
+      "resultFile": "shallow-bootstrap-reproduction.json",
+      "resultSha256": "31d11e3e3db13725d0dfcde4c49d755c2c835d69e08e2eda6a231fb13210957c",
+      "command": [
+        "python3",
+        "-B",
+        "/workspace/scratch/81c2bf38ac5e/para4-nisa/reproduce_shallow_bootstrap.py",
+        "--output-dir",
+        "/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-portable"
+      ],
+      "defaultBehavior": "Without --output-dir, creates a new temporary directory; no workspace path is hardcoded. A supplied output directory must not already exist.",
+      "localOnly": true,
+      "gitVersion": "git version 2.56.1",
+      "acceptedCommit": "91a0340d6e5732357e60bce95865818dd053076e",
+      "acceptedTree": "c2e2737ad1c5e8ec394cf078ca6a2747a799fad5",
+      "currentCommit": "acbdcb2212e19e66a6cdc7b54bd3360007a3d640",
+      "cases": [
+        {
+          "name": "unfixed",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-portable/unfixed-snapshot'...\n",
+          "checkoutExitCode": 128,
+          "checkoutStderr": "fatal: unable to read tree (91a0340d6e5732357e60bce95865818dd053076e)\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true
+        },
+        {
+          "name": "custom-ref-control",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-portable/custom-ref-control-snapshot'...\n",
+          "checkoutExitCode": 128,
+          "checkoutStderr": "fatal: unable to read tree (91a0340d6e5732357e60bce95865818dd053076e)\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true
+        },
+        {
+          "name": "named-head-fixed",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-portable/named-head-fixed-snapshot'...\n",
+          "checkoutExitCode": 0,
+          "checkoutStderr": "Warning: you are leaving 1 commit behind, not connected to\nany of your branches:\n\n  acbdcb2 fixture 6\n\nIf you want to keep it by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> acbdcb2\n\nHEAD is now at 91a0340 fixture 2\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true,
+          "snapshotStandalone": true,
+          "exactAcceptedHead": true,
+          "exactAcceptedTree": true,
+          "exactAcceptedFileBytes": true,
+          "snapshotTrackedTreeClean": true
+        },
+        {
+          "name": "unshallow-alternative",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-portable/unshallow-alternative-snapshot'...\ndone.\n",
+          "checkoutExitCode": 0,
+          "checkoutStderr": "Warning: you are leaving 4 commits behind, not connected to\nany of your branches:\n\n  acbdcb2 fixture 6\n  4779d57 fixture 5\n  ed22d29 fixture 4\n  60073a4 fixture 3\n\nIf you want to keep them by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> acbdcb2\n\nHEAD is now at 91a0340 fixture 2\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true,
+          "snapshotStandalone": true,
+          "exactAcceptedHead": true,
+          "exactAcceptedTree": true,
+          "exactAcceptedFileBytes": true,
+          "snapshotTrackedTreeClean": true
+        }
+      ],
+      "noRepositoryFilesEditedByReproducer": true
+    },
+    "initialPinOnlyDiffReview": {
+      "workflowPinInsertionCount": 2,
+      "removingOnlyTheTwoInsertedLinesReconstructsFailedHeadWorkflowExactly": true,
+      "expectedWorkflowRequiresExactlyTwoOriginalFetchLinesAndAddsOnlyTheExactPin": true,
+      "currentWorkflowMatchesExpectedWorkflow": true,
+      "readmeDescribesObservedFailureAndLocalReproductionAccurately": true,
+      "paraSixFilesAndNativeReaderFilesUnchangedFromFailedHead": true,
+      "immutableParaSixHelperUnchanged": true,
+      "acceptedCommitTreeAndFileAuthenticationRemainEnabled": true,
+      "acceptedOfflineCommandBodiesUnchanged": true,
+      "noRemotePushOrFullUnshallowAdded": true
+    },
+    "historicalObjectSharingFollowup": {
+      "evidenceType": "Additional local reproduction of the nested-history risk before publication; not an observed additional CI failure.",
+      "additionalOlderCommitFetchedBeforeAccepted": "6e2d08466e2b3085517a1bc9341a36453cf9da6f",
+      "sourceObjectCount": 10,
+      "snapshotObjectsWithAcceptedPinOnly": 7,
+      "missingHistoricalObjects": 3,
+      "snapshotObjectsAfterExplicitAlternates": 10,
+      "allThreeSeparatelyFetchedCommitsTreesLsTreeEntriesAndFileBytesMatched": true,
+      "allRootObjectsAvailableAfterAlternates": true,
+      "snapshotAcceptedHeadTreeAndTrackedBytesUnchanged": true,
+      "sourceHeadAndTrackedTreeUnchanged": true,
+      "sourceRemainsShallow": true,
+      "exactShellLineExecuted": "git rev-parse --path-format=absolute --git-path objects > \"$RUNNER_TEMP/accepted-para6-parent/.git/objects/info/alternates\"",
+      "shellExitCode": 0
+    },
+    "approvedBootstrapInsertions": [
+      {
+        "position": "After existing accepted-parent fetch, before unchanged helper",
+        "command": "git update-ref refs/heads/accepted-para6-parent c83ce2e6da8cac3f3982211cea2a14fb8cf67980"
+      },
+      {
+        "position": "After unchanged helper successfully prepares and authenticates the standalone snapshot",
+        "command": "git rev-parse --path-format=absolute --git-path objects > \"$RUNNER_TEMP/accepted-para6-parent/.git/objects/info/alternates\""
+      }
+    ]
+  }
 }

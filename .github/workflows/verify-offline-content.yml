@@ -651,7 +651,9 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin c83ce2e6da8cac3f3982211cea2a14fb8cf67980
+          git update-ref refs/heads/accepted-para6-parent c83ce2e6da8cac3f3982211cea2a14fb8cf67980
           python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py --para6-prepare-parent "$RUNNER_TEMP/accepted-para6-parent"
+          git rev-parse --path-format=absolute --git-path objects > "$RUNNER_TEMP/accepted-para6-parent/.git/objects/info/alternates"
       - name: Prepare exact accepted main before the Para 4 reread
         run: |
           set -euo pipefail
@@ -1089,7 +1091,9 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin c83ce2e6da8cac3f3982211cea2a14fb8cf67980
+          git update-ref refs/heads/accepted-para6-parent c83ce2e6da8cac3f3982211cea2a14fb8cf67980
           python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py --para6-prepare-parent "$RUNNER_TEMP/accepted-para6-parent"
+          git rev-parse --path-format=absolute --git-path objects > "$RUNNER_TEMP/accepted-para6-parent/.git/objects/info/alternates"
       - name: Prepare exact accepted main before the Para 4 reread
         run: |
           set -euo pipefail
