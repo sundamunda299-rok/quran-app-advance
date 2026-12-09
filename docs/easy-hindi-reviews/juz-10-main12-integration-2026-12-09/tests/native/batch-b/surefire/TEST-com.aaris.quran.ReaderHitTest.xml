@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="37.097" tests="8" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-b/target/test-classes:/workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-b/target/classes:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/junit/junit/4.13.2/junit-4.13.2.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/ow2/asm/asm/9.8/asm-9.8.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/javax/inject/javax.inject/1/javax.inject-1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-b/libs/monitor.jar:/workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-b/libs/idling.jar:"/>
+    <property name="forkCount" value="1"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/workspace/scratch/dd4a6823b53a/para19-jdk/jdk-21.0.2/lib"/>
+    <property name="sun.java.command" value="/workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-b/target/surefire/surefirebooter-20261209175718257_3.jar /workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-b/target/surefire 2026-12-09T17-57-17_985-jvmRun1 surefire-20261209175718257_1tmp surefire_0-20261209175718257_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="ReaderHitTest#juzEightToTenRereadPrimaryOwnersFollowTheirOwnWords+juzFiveToTenRereadIndependentReverseTargetsAtBothWidths+juzEightToTenOpeningWordsKeepTheirOwnIdentities+juzFiveToTenRereadLiteralTargetsAtBothWidths+juzFiveToTenRereadWordMeaningsAtBothWidths+juzEightToTenReviewedWordMeaningsAtBothWidths+juzEightToTenReviewedLiteralTargetsAtBothWidths+juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts"/>
+    <property name="surefire.test.class.path" value="/workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-b/target/test-classes:/workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-b/target/classes:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/junit/junit/4.13.2/junit-4.13.2.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/ow2/asm/asm/9.8/asm-9.8.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/javax/inject/javax.inject/1/javax.inject-1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/workspace/scratch/aaebfbd5bdec/para10-maven-repo/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-b/libs/monitor.jar:/workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-b/libs/idling.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/home/agent"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2024-01-16"/>
+    <property name="java.home" value="/workspace/scratch/dd4a6823b53a/para19-jdk/jdk-21.0.2"/>
+    <property name="reuseForks" value="false"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-b"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="surefire.real.class.path" value="/workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-b/target/surefire/surefirebooter-20261209175718257_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.2+13-58"/>
+    <property name="user.name" value="agent"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.18.64"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="aaris.repo" value="/workspace/scratch/aaebfbd5bdec/quran-app-advance"/>
+    <property name="surefire.failIfNoSpecifiedTests" value="true"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="robolectric.dependency.dir" value="/workspace/scratch/dd4a6823b53a/para19-native-harness/sdk"/>
+    <property name="localRepository" value="/workspace/scratch/aaebfbd5bdec/para10-maven-repo"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="21.0.2"/>
+    <property name="surefire.rerunFailingTestsCount" value="0"/>
+    <property name="user.dir" value="/workspace/scratch/aaebfbd5bdec/para10-main12-native/harness-b"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="robolectric.dependency.repo.url" value="https://repo.maven.apache.org/maven2"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="failIfNoTests" value="true"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="21.0.2+13-58"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="/workspace/scratch/aaebfbd5bdec/para10-maven-repo"/>
+    <property name="java.class.version" value="65.0"/>
+    <property name="argLine" value="-Xmx1536m"/>
+  </properties>
+  <testcase name="juzEightToTenRereadPrimaryOwnersFollowTheirOwnWords" classname="com.aaris.quran.ReaderHitTest" time="9.799"/>
+  <testcase name="juzFiveToTenRereadIndependentReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="8.105">
+    <system-out><![CDATA[Independent Juz5–10 reverse fixtures at 360 px: 218 cases, 1328 fresh tap/hold checks in both layouts
+Independent Juz5–10 reverse fixtures at 510 px: 218 cases, 1328 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightToTenOpeningWordsKeepTheirOwnIdentities" classname="com.aaris.quran.ReaderHitTest" time="0.391">
+    <system-out><![CDATA[Independent Bismillah checks: 2 surah openings, 8 width/layout instances, 32 Arabic taps, 136 fresh Hindi tap/hold checks, 32 shared jo/hai checks; both widths and both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzFiveToTenRereadLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.464">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 145
+Independent literal phrase oracles at 510 px checked: 145
+]]></system-out>
+  </testcase>
+  <testcase name="juzFiveToTenRereadWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.861">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 45
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightToTenReviewedWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="4.369">
+    <system-out><![CDATA[Independent visible base cases at both widths: 323
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightToTenReviewedLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="4.119">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 345
+Independent literal phrase oracles at 510 px checked: 345
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts" classname="com.aaris.quran.ReaderHitTest" time="6.248">
+    <system-out><![CDATA[Independent Juz8–10 reverse fixtures at 360 px: 354 cases, 1500 fresh tap/hold checks in both layouts
+Independent Juz8–10 reverse fixtures at 510 px: 354 cases, 1500 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+</testsuite>

@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "startedUtc": "2026-12-09T12:27:10.128543+00:00",
+  "finishedUtc": "2026-12-09T12:28:08.012408+00:00",
+  "harness": "Robolectric4.16.1 / API35 native graphics",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "selectedCount": 16,
+  "completeNativeInventoryCount": 285,
+  "exactSelectionCoverage": true,
+  "counts": {
+    "tests": 16,
+    "passed": 16,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "inputFilesHashedBeforeAndAfter": 460,
+  "allInputHashesUnchangedDuringExecution": true,
+  "changedInputPaths": [],
+  "additionalProvenancePaths": [
+    "source-vault/easy-hindi/surah-011.json",
+    "source-vault/easy-hindi/surah-012.json",
+    "data/easy-hindi/011.json",
+    "data/easy-hindi/012.json"
+  ],
+  "batches": [
+    {
+      "batch": "a",
+      "expectedMethods": [
+        "productionTapsForEveryJuzTenWord",
+        "juzTenSelectsPreciseHindiPhrases",
+        "juzTenFreshReviewedSelectionsAtBothWidths",
+        "reviewedLiteralPhraseOraclesRetainEveryMeaningWord",
+        "juzTenPublishedCardsMatchActualAndroidRuntime",
+        "juzTenFreshReviewedWordCardsAtBothWidths",
+        "juzTenFreshReviewedHindiOwnersAtBothWidths",
+        "juzTwelveFreshVerbCardKeepsExactIndependentHindiOwners"
+      ],
+      "mavenExitCode": 0,
+      "wallSeconds": 57.698,
+      "methods": [
+        {
+          "name": "productionTapsForEveryJuzTenWord",
+          "outcome": "passed",
+          "seconds": 40.362
+        },
+        {
+          "name": "juzTenSelectsPreciseHindiPhrases",
+          "outcome": "passed",
+          "seconds": 0.425
+        },
+        {
+          "name": "juzTenFreshReviewedSelectionsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.395
+        },
+        {
+          "name": "reviewedLiteralPhraseOraclesRetainEveryMeaningWord",
+          "outcome": "passed",
+          "seconds": 0.711
+        },
+        {
+          "name": "juzTenPublishedCardsMatchActualAndroidRuntime",
+          "outcome": "passed",
+          "seconds": 0.057
+        },
+        {
+          "name": "juzTenFreshReviewedWordCardsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 1.738
+        },
+        {
+          "name": "juzTenFreshReviewedHindiOwnersAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.534
+        },
+        {
+          "name": "juzTwelveFreshVerbCardKeepsExactIndependentHindiOwners",
+          "outcome": "passed",
+          "seconds": 0.064
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "batch": "b",
+      "expectedMethods": [
+        "juzEightToTenRereadPrimaryOwnersFollowTheirOwnWords",
+        "juzFiveToTenRereadIndependentReverseTargetsAtBothWidths",
+        "juzEightToTenOpeningWordsKeepTheirOwnIdentities",
+        "juzFiveToTenRereadLiteralTargetsAtBothWidths",
+        "juzFiveToTenRereadWordMeaningsAtBothWidths",
+        "juzEightToTenReviewedWordMeaningsAtBothWidths",
+        "juzEightToTenReviewedLiteralTargetsAtBothWidths",
+        "juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts"
+      ],
+      "mavenExitCode": 0,
+      "wallSeconds": 45.788,
+      "methods": [
+        {
+          "name": "juzEightToTenRereadPrimaryOwnersFollowTheirOwnWords",
+          "outcome": "passed",
+          "seconds": 9.799
+        },
+        {
+          "name": "juzFiveToTenRereadIndependentReverseTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 8.105
+        },
+        {
+          "name": "juzEightToTenOpeningWordsKeepTheirOwnIdentities",
+          "outcome": "passed",
+          "seconds": 0.391
+        },
+        {
+          "name": "juzFiveToTenRereadLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 2.464
+        },
+        {
+          "name": "juzFiveToTenRereadWordMeaningsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 0.861
+        },
+        {
+          "name": "juzEightToTenReviewedWordMeaningsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 4.369
+        },
+        {
+          "name": "juzEightToTenReviewedLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 4.119
+        },
+        {
+          "name": "juzEightToTenIndependentReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 6.248
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "harnessSha256": "4c8002e370741c1d23e0a0dd890d7b426ae32fc4df08bb49c33f41efc493bc3c",
+  "newEvidenceOnly": true,
+  "physicalDeviceRun": false
+}

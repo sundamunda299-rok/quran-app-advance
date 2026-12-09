@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "acceptedMain": "0f71b7f554913a80c2bad45e7d4c341e3f794fe4",
+  "acceptedTree": "08282cc279c2b8846c0c7e31ac55126fc3061300",
+  "acceptedFiles": 3520,
+  "originalReadingAndNegativeControlBaseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "edition": "1.3.88",
+  "immediateAcceptedReview": "docs/easy-hindi-reviews/juz-10-main13-integration-2026-12-09",
+  "inheritedGateRoutes": 21,
+  "inheritedDirectReviewRoutes": 1,
+  "retainedLiveVerifier": "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py",
+  "preservedIncomingFlags": [
+    "--main13-current-only",
+    "--main13-lineage",
+    "--main13-snapshot",
+    "--main13-script",
+    "--main13-lineage-current-only",
+    "--combined-current-only",
+    "--accepted-lineage",
+    "--lineage-snapshot",
+    "--lineage-script",
+    "--lineage-current-only",
+    "--para10-baseline-snapshot",
+    "--accepted-para15-test",
+    "--accepted-check",
+    "--snapshot",
+    "--previous-script",
+    "--accepted-current-snapshot",
+    "all earlier replay flags"
+  ],
+  "privateOuterFlags": [
+    "--para14-baseline-snapshot",
+    "--para10-test"
+  ],
+  "acceptedNativeMethods": 285,
+  "preIntegrationPara14NativeMethods": 289,
+  "incomingAdditionalNativeMethods": 4,
+  "currentNativeMethods": 293,
+  "preciseRetainedNativeSuccessors": 14,
+  "successorAdaptation": "Only the completeFreshGestures before/after fragment now includes accepted paraTen membership; the other thirteen replacements remain unchanged.",
+  "requiredIntegrationTests": 51,
+  "dataPreservationReceipt": "main10-integration-data.json",
+  "scopeVerificationReceipt": "verification-main10-integration.json",
+  "historicalReviewPreservation": {
+    "preIntegrationCommit": "c86cc46b2693fba5460e84e93f72fd06a29061f6",
+    "remoteCommit": "b412658ffc3a213930b6285a9ce6fa48fede6738",
+    "tree": "bfa02ad4ea2f0f3d1f0e9ebdafbef752833a7aa8",
+    "updatedExistingFiles": [
+      "README.md",
+      "integration.py",
+      "test_integration.py",
+      "verify.py",
+      "fixture-successors.json",
+      "publication.json"
+    ],
+    "earlierSemanticNativeIntegrationAndHostedReceipts": "UNCHANGED"
+  },
+  "preIntegrationHostedCi": {
+    "head": "b412658ffc3a213930b6285a9ce6fa48fede6738",
+    "workflowRun": 48310368393,
+    "statusWhenNewMainArrived": "in_progress",
+    "successfulCompletionClaimed": false
+  },
+  "remainingPublicationRequirement": "All 51 sealed controls and exact accepted replay for both Para13 and combined Para10/main12 lineages must pass, followed by fresh hosted CI on the final combined 293-method tree before merge."
+}

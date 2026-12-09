@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "baseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "preservedAcceptedFiles": 3339,
+  "reviewedSuccessors": 15,
+  "sealedReviewFiles": 48,
+  "changedAyahCounts": {
+    "app/src/main/assets/easy-hindi/008.json": 24,
+    "app/src/main/assets/easy-hindi/009.json": 53,
+    "data/easy-hindi/008.json": 24,
+    "data/easy-hindi/009.json": 53,
+    "source-vault/easy-hindi/surah-008.json": 24,
+    "source-vault/easy-hindi/surah-009.json": 53
+  },
+  "testInventory": {
+    "acceptedNativeMethods": 280,
+    "currentNativeMethods": 284,
+    "acceptedPythonMethods": 88,
+    "currentPythonMethods": 90
+  },
+  "semanticAudit": {
+    "status": "passed",
+    "class": "JuzTenDeepReviewGate",
+    "tests": 6
+  }
+}
+{
+  "status": "PASS",
+  "acceptedMain": "68ccc016017975b207af586010ec9fc87b3f62fd",
+  "acceptedPara10": "6f484c7991933ea3cb5976114646db009c11eb20",
+  "authenticatedUnionFiles": 3416,
+  "exactPara10Imports": 59,
+  "mergedFiles": 5,
+  "sealedIntegrationFiles": 25,
+  "nativeUnion": {
+    "sharedMethods": 280,
+    "para10Additions": 4,
+    "para12Additions": 1,
+    "combinedMethods": 285
+  },
+  "liveSemantics": {
+    "para10": {
+      "status": "PASS",
+      "tests": 6
+    },
+    "para12": {
+      "status": "PASS",
+      "ayahs": 170,
+      "arabicBodyWords": 2693,
+      "openingWords": 4,
+      "runtimeClauses": 425,
+      "hindiTargetsPerWidthAndLayout": 5925,
+      "documentedNeutralFragments": 6,
+      "unexplainedUnlinkedFragments": 0,
+      "changedSourceAyahs": 4,
+      "changedSourceFields": 7,
+      "changedWordCards": 1,
+      "mainParagraphChanges": 0,
+      "ownerChanges": 0,
+      "retainedCases": {
+        "literalCases": 231,
+        "reverseCases": 187,
+        "wordCardCases": 169,
+        "clauseCases": 37,
+        "quotationCases": 29
+      },
+      "automatedSemanticReadingPerformed": false,
+      "physicalDeviceTestPerformed": false
+    }
+  },
+  "acceptedLineageReplay": "para10",
+  "acceptedLineageReplayStatus": "PASS"
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-09",
+  "acceptedMain": "68ccc016017975b207af586010ec9fc87b3f62fd",
+  "reviewedPara10": "6f484c7991933ea3cb5976114646db009c11eb20",
+  "edition": "1.3.86",
+  "checks": [
+    {
+      "log": "build-content.log",
+      "status": "PASS",
+      "tests": null,
+      "sha256": "46a6a12c7864d2831f7e85ac30381f337283d6869ebf5ec47381ba280564084d"
+    },
+    {
+      "log": "validation-tests.log",
+      "status": "PASS",
+      "tests": 117,
+      "sha256": "f85a9891819e095f186d351be69444d7b8b21ff4e8af8fd0fb91f6c3984c76a4"
+    },
+    {
+      "log": "accepted-para10-controls.log",
+      "status": "PASS",
+      "tests": 14,
+      "sha256": "347cbcb989b43237c1c487443f2a67c5ddb2aba6b73754e666c63df5eca3e149"
+    },
+    {
+      "log": "accepted-para12-controls.log",
+      "status": "PASS",
+      "tests": 11,
+      "sha256": "6990c0508a68af62fd26588761e6c8f6fe7de93f5395f022c684be023e5ceb1e"
+    }
+  ],
+  "replayNote": "Original Para10 controls ran in the exact6f48 checkout; original Para12 controls ran in exact68ccc. Live full Python117 and content build used the combined working tree. Historical tests remain unchanged."
+}
