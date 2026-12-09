@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "command": "python -B docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/verify_integration.py --publication-checks --accepted-main-snapshot /tmp/para24-accepted-main22-publication --para24-snapshot /workspace/scratch/c52b56bec121/para24-published-main26-publication --para26-publication-snapshot /tmp/para24-accepted-main26-publication --previous-para24-snapshot /tmp/para24-published-main21-publication --main-snapshot /tmp/para24-accepted-main21-publication --followup-snapshot /tmp/para24-published-note-followup --accepted-snapshot /tmp/para24-accepted-dd3e-publication",
+  "outerPublicationCommands": 10,
+  "authenticatedPublications": [
+    {
+      "commit": "c3d3baeebbf023ca6e46cbbface4cfdd1fd6f07e",
+      "tree": "d921d26b4db2054fe70476e4f8f290fd31e11c5b"
+    },
+    {
+      "commit": "4a6bf6c776c2e9d5536ab5fd9c765523fd14cbb0",
+      "tree": "8213598b1a409ca8b4ab9e0bea6cfb16a92d5cbb"
+    },
+    {
+      "commit": "ff57365da24d0e55777268a089fd5726fb685173",
+      "tree": "940cca31adc4d0746741e3b5038dd8afad8dbdd2"
+    },
+    {
+      "commit": "32f3ff446cf5f4c4e7118303d308146e11a93a7f",
+      "tree": "126099b6acd6bacae270bf1c3f4d17359b02e800"
+    },
+    {
+      "commit": "4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2",
+      "tree": "34f6cc5e516c7e96f832776c758b46836592a483"
+    },
+    {
+      "commit": "f35f120f3577acc59d643630a4669921c804f99c",
+      "tree": "34e0099fe67b867b662dd3f15170ae1b2532db94"
+    },
+    {
+      "commit": "dd3e027c6f2488f11214347a2594b03641857771",
+      "tree": "7d9c8d198397c38a11407c8f7c5bcf070a224b6f"
+    }
+  ],
+  "liveAndPublicationInputsAuthenticatedBeforeAndAfter": true,
+  "existingControlInvocations": [
+    {
+      "tests": 15,
+      "seconds": 1.318
+    },
+    {
+      "tests": 61,
+      "seconds": 2.491
+    },
+    {
+      "tests": 61,
+      "seconds": 2.539
+    },
+    {
+      "tests": 16,
+      "seconds": 6.248
+    },
+    {
+      "tests": 57,
+      "seconds": 8.452
+    }
+  ],
+  "passedUnittestGroups": 5,
+  "executedControlSlotsWithRepeatedFfPublication": 210,
+  "localCompleteHistoricalChainReplayPerformed": false,
+  "fullHistoricalCiOwner": "The unchanged accepted main/para26 matrix legs",
+  "newNativeExecutionPerformed": false,
+  "files": {
+    "docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/verify_integration.py": {
+      "bytes": 22465,
+      "sha256": "e93eeb1d087048dcf9e6c600fbc2e78e1a538f91983aa0e0e6c60dbec870c245"
+    },
+    "docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/reviewed-inputs.json": {
+      "bytes": 3613,
+      "sha256": "2376b2ae608645fc3401b1df6efc773a1ace330dfdfbabf5ef0307eac48a9cf2"
+    },
+    ".github/workflows/verify-offline-content.yml": {
+      "bytes": 48809,
+      "sha256": "d617555de4dcc600836eace8a7f746e15ce586f2ed6ddc729d0388124573ea10"
+    },
+    "docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/tests/live-validation.json": {
+      "bytes": 8552,
+      "sha256": "1243907416985887eb039604d4e9eb2e7c0e07bab468e7503303579b616ac328"
+    },
+    "docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/tests/parent-publication-command.txt": {
+      "bytes": 573,
+      "sha256": "ed8769c416fca0c7ce0dd458ae32e44b503735634eb11e76d546ae820022cf76"
+    },
+    "docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/tests/parent-publication-checks.log": {
+      "bytes": 89269,
+      "sha256": "fbec11836ae4955316bf94d0533a97b27c8550911481785d04c6256120afc2ed"
+    },
+    "docs/easy-hindi-reviews/juz-24-main22-integration-2026-12-09/tests/parent-publication-result.json": {
+      "bytes": 3647,
+      "sha256": "b106df3afb0a14ddcf5a5e6bb50d74d0ef2e40c9ee4fa213890631ccf476209d"
+    }
+  }
+}
