@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "acceptedMain": "0f71b7f554913a80c2bad45e7d4c341e3f794fe4",
+  "acceptedTree": "08282cc279c2b8846c0c7e31ac55126fc3061300",
+  "edition": "1.3.88",
+  "scope": "Current accepted Para10/12/13 plus reviewed Para14 tree. This receipt reports local validation and the focused33 native set; it does not claim completion of the required final hosted293-method run.",
+  "hindiValidator": {
+    "check": "STRUCTURE_ONLY_NOT_SCHOLARLY_APPROVAL",
+    "ayahs": 6229,
+    "expectedAyahs": 6229,
+    "missingAyahs": 0,
+    "clauses": 9556,
+    "groups": 76938,
+    "pendingClauses": 0,
+    "readyForStructuralRelease": true
+  },
+  "hindiValidatorLog": {
+    "path": "/workspace/scratch/aa0fe6207b1e/para14-main10-validate.log",
+    "sha256": "98ecccec7406048a7b9045f9528de00d96fc4f4f8fccfad9c58fc73a36fea2a4"
+  },
+  "hindiValidationTests": {
+    "status": "passed",
+    "tests": 117,
+    "seconds": 19.466,
+    "failures": 0,
+    "errors": 0,
+    "log": "/workspace/scratch/aa0fe6207b1e/para14-main10-validation-tests.log",
+    "logSha256": "6851d3454c3f46c83e1e407c9aee5536fc37abefda8d30cdde7d53d429eef142"
+  },
+  "acceptedNativeRunnerControls": {
+    "status": "passed",
+    "tests": 21,
+    "seconds": 0.068,
+    "failures": 0,
+    "errors": 0,
+    "log": "/workspace/scratch/aa0fe6207b1e/para14-main10-native-runner-controls.log",
+    "logSha256": "df689ee10f0a612bfd810b82fa9bc6d8339ecc456f8ab45795c728a9674cbe9b"
+  },
+  "acceptedParallelRunnerControls": {
+    "status": "passed",
+    "tests": 32,
+    "seconds": 0.408,
+    "failures": 0,
+    "errors": 0,
+    "log": "/workspace/scratch/aa0fe6207b1e/para14-main10-parallel-runner-controls.log",
+    "logSha256": "020c616da4a76aa11023db1781f684247746a8f05967a1d98e00c8686b2deaaa"
+  },
+  "retainedLivePara13Verifier": {
+    "command": "python3 docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py",
+    "result": {
+      "status": "PASS",
+      "ayahs": 154,
+      "arabicBodyWords": 2614,
+      "openingWords": 8,
+      "unlinkedHindiLexicalFragments": 0,
+      "literalCases": 495,
+      "reverseCases": 401,
+      "wordCardCases": 395,
+      "clauseCases": 58,
+      "sharedFragmentCases": 77,
+      "quotationCases": 38,
+      "ellipsisCases": 2,
+      "boundaryCases": 1,
+      "runtimeClauses": 410,
+      "hindiTargetsPerWidthAndLayout": 5855,
+      "freshReadings": 308,
+      "distinctReadersPerAyah": 2,
+      "readingReceipts": 6
+    },
+    "log": "/workspace/scratch/aa0fe6207b1e/para14-main10-live-para13-verifier.log",
+    "logSha256": "9650056d56082f6568c395730a98e07db86f750f78b7a551843f08e5c2af43b6"
+  },
+  "focusedNative": {
+    "receipt": "integration-main10-native-results.json",
+    "receiptSha256": "ef188d52630dfdfcdd6742985ca5daa31bd81437d6d33fa99a4e8a9c2e9c254b",
+    "counts": {
+      "tests": 33,
+      "passed": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "freshJvmBatchSizes": [
+      8,
+      8,
+      8,
+      6,
+      1,
+      2
+    ],
+    "repositoryMethods": 293,
+    "allInputsUnchanged": true,
+    "acceptedRunnerRepositoryFiles": 470,
+    "preparedFiles": 38,
+    "supplementaryDependencyUnchanged": true,
+    "supplementaryDependencySha256": {
+      "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc"
+    },
+    "readerSha256": "61fd530d2060b4ebc5fa0938c14d03b6726903dcc904dfd2c7d4dd4fbf7e7e22",
+    "runnerPath": "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/run_parallel_reader.py",
+    "runnerSha256": "c1377c7b1a8e6f6fca5403f8411f8595e61bebad576913e3fc2fcab1c823204b",
+    "legacyRunnerPath": "docs/easy-hindi-reviews/native-reader/run_all.py",
+    "legacyRunnerSha256": "780b097493d7498953b942ad7f8d62751b2b9477494a0f356e8541b9e4291f00"
+  },
+  "independentCompositionReview": {
+    "receipt": "readings/main10-integration-cross-review.json",
+    "authentication": "The final publication inventory seals this separate receipt."
+  },
+  "historicalEvidenceQualification": "Earlier local288, focused19/23 and complete hosted288/289 receipts remain exact historical evidence. The intervening b412 workflow was still running when current main arrived; no successful result is inferred for it.",
+  "remainingPublicationChecks": [
+    "51 sealed integration controls",
+    "current-publication guard",
+    "full authenticated accepted Para13 and combined Para10/main12 replay branches, with their direct controls",
+    "all four latest combined-tree CI jobs, including all293 native methods before merge"
+  ]
+}

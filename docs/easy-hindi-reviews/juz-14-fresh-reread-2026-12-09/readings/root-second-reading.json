@@ -1,0 +1,48 @@
+{
+  "reviewer": "root integrating AI reader",
+  "scope": ["15:1–99", "16:1–128"],
+  "baseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "coverage": {
+    "ayahs": 227,
+    "canonicalArabicBodyWords": 2499,
+    "openingWordsCoveredSeparatelyByNativeTraversal": 8,
+    "read": [
+      "Every complete baseline Hindi paragraph and teacher summary",
+      "Every canonical Arabic word in order",
+      "Every expanded base and contextual meaning",
+      "Every clause and its primary/shared Hindi ownership",
+      "Every changed paragraph and every changed base/context/teacher-note triplet after the first review",
+      "All cross-review corrections, continuation antecedents and final source-to-export parity"
+    ],
+    "limitation": "The root second reading does not claim a separate rereading of every unchanged generic teaching note. The three primary reviewers read all cards and notes; rotated reviewers independently reread all final paragraphs and all changed rows/cards/notes. Inventory checks and generated diffs are evidence aids, not automated semantic reading."
+  },
+  "method": "Actual sequential reading with small verse ranges, canonical Arabic comparison, archived translation comparison for difficult constructions, independent trace of both tap directions, then rereading the changed words and notes. Truncated output ranges were reread in smaller chunks before proceeding.",
+  "sourceChecks": [
+    "Archived Urdu Jalandhari, Hindi Omari and English Saheeh in source-vault/translations",
+    "https://corpus.quran.com/wordmorphology.jsp?location=(15:9:3)",
+    "https://quran.com/al-hijr/12/tafsirs/en-tafisr-ibn-kathir",
+    "The primary and rotated reading ledgers list their additional targeted morphology/translation references."
+  ],
+  "decisions": [
+    {"refs": ["15:4", "15:18"], "decision": "Remove awkward double-negative prose and simplify the visible-flame adjective while retaining the Arabic quantification and noun/adjective ownership."},
+    {"refs": ["15:9", "15:19", "15:22", "15:23", "15:24", "15:29", "15:53", "15:58", "15:74", "15:95"], "decision": "Restore subjects carried by the Arabic verbs and share the single natural Hindi subject instead of inventing repeated text."},
+    {"refs": ["15:19", "16:11"], "decision": "The partitive/type rendering shares only तरह की/तरह के; हर stays with the universal quantifier."},
+    {"refs": ["15:21"], "decision": "The thing noun no longer owns the possessive के. The treasury word retains its suffix meaning and shares the antecedent चीज़; its card says उसके ख़ज़ाने."},
+    {"refs": ["15:32", "15:36", "15:39", "16:86"], "decision": "Keep each address with the quoted question/request/claim. An exclamation after the vocative must not split off its addressee."},
+    {"refs": ["15:54"], "decision": "The second congratulating verb shares तुम but must not inherit मुझे, which is not its attached Arabic suffix."},
+    {"refs": ["15:93", "15:97", "16:111"], "decision": "Hindi work/speech nouns supplied by nominalization keep their actual action owner. Relative words retain their relationship rather than being taught as an unrelated possessive."},
+    {"refs": ["16:8", "16:13", "16:44"], "decision": "Separate local conjunction/pronoun text from genuine previous-ayah continuations. In16:44, उन्हें points to16:43w6; भेजा था points to16:43w2."},
+    {"refs": ["16:28", "16:87"], "decision": "Simplify surrender wording to झुक जाएँगे. Share झुक with both members of the Arabic submission expression so the action tap is not reduced to an auxiliary."},
+    {"refs": ["16:38"], "decision": "The oath verb must visibly retain the oath meaning; और वे खाते हैं कि was an incomplete and misleading standalone card."},
+    {"refs": ["16:69", "16:91"], "decision": "Use बीमारी से राहत and गवाह in the easy paragraph. Retain the underlying lexical and interpretive explanation; the witness reading of कफ़ील is supported by the archived translations."},
+    {"refs": ["16:92"], "decision": "Make the unspun-thread image natural; keep the repeated Hindi prohibition owned by the initial Arabic negative; assign बस to إنما and इसके ज़रिए to به."},
+    {"refs": ["16:96", "16:97"], "decision": "Reward and life-giving verbs retain their complete meanings and share the separately written Hindi reward/life noun."},
+    {"refs": ["15:12", "15:22", "15:29", "15:41", "15:87", "15:99", "16:47", "16:67", "16:69", "16:83", "16:99", "16:100", "16:106", "16:120", "16:126"], "decision": "Preserve supported contextual interpretations and explain alternatives where relevant. Do not turn a legitimate interpretive difference into a mechanical correction."}
+  ],
+  "changedSourceAyahs": 151,
+  "changedMainParagraphs": 10,
+  "changedEffectiveCards": 256,
+  "humanScholarReviewPerformed": false,
+  "physicalDeviceTestPerformed": false,
+  "remainingSemanticFindingsInReviewedSnapshot": []
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "acceptedMain": "68ccc016017975b207af586010ec9fc87b3f62fd",
+  "acceptedTree": "38813b9ba60e93e1fee6de7eeccc376a1f65ee73",
+  "acceptedFiles": 3367,
+  "originalReadingAndNegativeControlBaseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "edition": "1.3.86",
+  "immediateAcceptedReview": "docs/easy-hindi-reviews/juz-12-fresh-reread-2026-12-09",
+  "inheritedGateRoutes": 14,
+  "inheritedDirectReviewRoutes": 1,
+  "preservedIncomingFlags": [
+    "--previous-script",
+    "--accepted-current-snapshot"
+  ],
+  "privateOuterFlags": [
+    "--para14-baseline-snapshot",
+    "--para12-test"
+  ],
+  "acceptedNativeMethods": 281,
+  "currentNativeMethods": 289,
+  "preciseRetainedNativeSuccessors": 14,
+  "requiredIntegrationTests": 37,
+  "dataPreservationReceipt": "main-integration-data.json",
+  "scopeVerificationReceipt": "verification-main-integration.json",
+  "historicalNativeReceipt": "native-full-results.json",
+  "historicalReceiptQualification": "The original 288-method local run and its input hashes predate this accepted-main integration and remain unchanged. A separate targeted integration receipt and a full 289-method hosted run cover the combined tree.",
+  "preIntegrationHostedCi": {
+    "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48297422865",
+    "head": "20faea06c00f285eaef31e8537691c8a7a90164c",
+    "tree": "7a7285343fb3f389e81c2c93ec8294cd9e5e3701",
+    "jobs": 4,
+    "conclusion": "success",
+    "includes": [
+      "full 288-method native reader suite",
+      "offline/publication replay",
+      "historical replay jobs",
+      "Android debug/release packaging and lint"
+    ],
+    "verifiedBy": "Integrating root agent live GitHub run inventory",
+    "scope": "Pre-integration Para14 publication only; this does not report the later combined 289-method workflow complete."
+  }
+}

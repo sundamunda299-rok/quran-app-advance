@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "acceptedMain": "2982bc64c4e4096e349ae7ce9f8e612af0803485",
+  "acceptedTree": "fed4273c53c50809319f0068f707b3a8bda0b388",
+  "acceptedFiles": 3405,
+  "originalReadingAndNegativeControlBaseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "edition": "1.3.87",
+  "immediateAcceptedReview": "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09",
+  "inheritedGateRoutes": 15,
+  "inheritedDirectReviewRoutes": 2,
+  "preservedIncomingFlags": [
+    "--accepted-check",
+    "--snapshot",
+    "--previous-script",
+    "--accepted-current-snapshot",
+    "all older arguments, including a former --para12-test if supplied"
+  ],
+  "privateOuterFlags": [
+    "--para14-baseline-snapshot",
+    "--para13-test"
+  ],
+  "acceptedNativeMethods": 281,
+  "currentNativeMethods": 289,
+  "preciseRetainedNativeSuccessors": 14,
+  "requiredIntegrationTests": 43,
+  "supplementaryNativeFixture": "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json",
+  "dataPreservationReceipt": "main13-integration-data.json",
+  "scopeVerificationReceipt": "verification-main13-integration.json",
+  "historicalReceiptsPreserved": [
+    "verification.json",
+    "verification-main-integration.json",
+    "main-integration.json",
+    "main-integration-data.json",
+    "main-integration-validation.json",
+    "native-results.json",
+    "native-full-results.json",
+    "integration-native-results.json",
+    "hosted-before-main-integration.json",
+    "readings/integration-cross-review.json",
+    "readings/main-integration-cross-review.json"
+  ],
+  "preIntegrationHostedCi": {
+    "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48302468013",
+    "head": "73702252d15f2bdcfad13ff66d868d00be131c68",
+    "tree": "6a9a816bddb9af1e15b8ebc9f586673954886b1a",
+    "jobs": 4,
+    "conclusion": "success",
+    "nativeMethods": 289,
+    "nativeBatches": 64,
+    "nativeFailures": 0,
+    "nativeSkipped": 0,
+    "inputsUnchanged": true,
+    "verifiedBy": "Integrating root agent live GitHub run inventory",
+    "scope": "Before accepted Para13 main was incorporated; not a completion claim for the new combined-tree workflow."
+  },
+  "remainingPublicationRequirement": "All current sealed controls and exact accepted-chain replay must pass, followed by fresh hosted CI on the final combined 289-method tree before merge."
+}

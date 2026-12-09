@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "review": "Independent Para14 composition review after accepted Para11 main, preserving Para10/12/13",
+  "reviewDate": "2026-12-09",
+  "reviewer": "reference_review",
+  "status": "passed_no_remaining_finding",
+  "acceptedMain": "0e6b6c88084d6959e15a15cc624acd9dc6bd3a21",
+  "acceptedTree": "744d9abfb0fb7292a91b5abc8d2286b92e3cd2c6",
+  "previousAcceptedMain": "0f71b7f554913a80c2bad45e7d4c341e3f794fe4",
+  "preIntegrationPara14Commit": "786cd28ca9c44d39af1ec07232c86d92e863a1d4",
+  "preIntegrationPara14RemoteCommit": "b0d933c32cef0f9d905ab04b8fa99413d95b0689",
+  "preIntegrationPara14Tree": "5c8b7b8de1cae1d6a38a5a000b6515c0a6aa364b",
+  "originalSemanticNegativeControlBaseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "scope": {
+    "acceptedFiles": 3553,
+    "reviewedSuccessorFiles": 12,
+    "preservedAcceptedFilesOutsideSuccessors": 3541,
+    "edition": "1.3.89"
+  },
+  "nativeComposition": {
+    "previousAcceptedMethods": 285,
+    "newAcceptedMethods": 291,
+    "preIntegrationMethods": 293,
+    "combinedMethods": 299,
+    "all293PreIntegrationTestBodiesByteIdentical": true,
+    "preIntegrationMethodBodiesSha256": "2d3ba59eee49c1e5c931f7e3d2ffae64c0b2b64fb3a6ea92022797176744274d",
+    "incomingAddedTestMethods": [
+      "paraElevenFreshContinuationKeepsExactFallbackIdentity",
+      "paraElevenFreshDisplayedContinuationPaintsOnlyExactWordsBothWays",
+      "paraElevenFreshDisplayedContinuationPreservesMissingPredecessorFallback",
+      "paraElevenFreshIndividualMeaningsAndNotesAtBothWidths",
+      "paraElevenFreshLiteralSelectionsAtBothWidths",
+      "paraElevenFreshReverseTargetsAtBothWidthsAndLayouts"
+    ],
+    "allSixIncomingTestBodiesByteIdentical": true,
+    "incomingChangedRetainedTestMethods": [],
+    "incomingChangedHelpers": [
+      "verifyExplicitReverseTouches",
+      "verifyHindiTouches",
+      "verifyReviewedReverseTargets",
+      "reviewedCases",
+      "verifyTraversal"
+    ],
+    "incomingAddedHelpers": [
+      "isReviewedParaElevenContinuation",
+      "paraElevenConnectedContinuationOracles",
+      "applyParaElevenFreshFixtureTransitions"
+    ],
+    "completeNativeFileEqualsReviewedThreeWayComposition": true,
+    "conflictResolution": {
+      "conflicts": 3,
+      "helpers": [
+        "verifyExplicitReverseTouches",
+        "verifyHindiTouches"
+      ],
+      "resolution": "Keep each incoming paraEleven declaration alongside paraFourteen; retain paraTen, paraEleven, paraFourteen and every older range in completeFreshGestures.",
+      "verifiedBy": "Reconstructed git merge-file output over accepted 0f71 from pre-integration 786cd28c and incoming 0e6b6c88, applied only these three resolutions, and compared the entire native file byte-for-byte."
+    },
+    "exactPara14SuccessorFragmentsAgainstNewAcceptedMain": 14,
+    "successorEntriesWithPredecessorContextAdaptation": [
+      2
+    ],
+    "successorAdaptation": "Only the before/after completeFreshGestures fragment gains accepted paraEleven membership after paraTen. Its Para14 addition is unchanged. The other thirteen replacement entries are exact pre-integration bytes.",
+    "assessment": "All 291 accepted test bodies equal their exact accepted bodies plus only registered Para14 successors. All 293 pre-integration test bodies remain exact. Accepted Para11 phrase assertions, fixture transitions, traversal count and fresh gestures are preserved. No accepted assertion was weakened."
+  },
+  "productionComposition": {
+    "file": "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+    "method": "connectDisplayedContinuations",
+    "conflicts": 1,
+    "completeProductionFileEqualsReviewedThreeWayComposition": true,
+    "retainedAllEarlierReaderScope": "Surahs 15 and 16; Surah 17 and Surah 18 through ayah 74.",
+    "retainedLegacyAdjacentScope": "Surahs 67 through 77, plus 30:18.",
+    "acceptedNewAdjacentScope": [
+      "9:118 from 9:117",
+      "10:105 from 10:104"
+    ],
+    "resolution": "Keep the incoming two Para11 adjacent targets and source comment; retain the existing Para14/15 all-earlier-reader branch. Adjust only the comment to say outside Paras 14–15.",
+    "verifiedBy": "Reconstructed the complete production file from the same three-way merge, resolved its single comment/condition conflict as specified, and compared byte-for-byte.",
+    "assessment": "The scopes are disjoint. Para11 still selects only the immediate displayed predecessor and exact canonical word ID. Para14/15 still resolve reviewed sources among all earlier displayed readers. Legacy adjacent routing and missing-source behavior remain intact."
+  },
+  "dataAndMetadata": {
+    "allOutOfScopePackFilesExact": 334,
+    "packInventoryQualification": "The 340 non-manifest packs comprise 113 source files, 114 data files including 001.json, and 113 runtime files. Six belong to Para14.",
+    "acceptedSurahs8Through14SourceExportRuntime": "All 21 files exactly match accepted main.",
+    "reviewedSurahs15And16SourceExportRuntime": "All 6 files exactly match pre-integration 786cd28c and published b0d933c3.",
+    "preservedAcceptedFilesAndModes": 3541,
+    "preservationMismatches": [],
+    "acceptedRunnerFilesExact": [
+      "docs/easy-hindi-reviews/native-reader/run_all.py",
+      "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py"
+    ],
+    "edition": "1.3.89",
+    "manifestMirrorsIdentical": true,
+    "manifestSha256": "5a3726ca8a40ce47cbc6f57ac8b8aca1522710b73cd0fc7e5a31ff5f9600d1f8",
+    "onlyAddedMetadataKey": "paraFourteenFreshReview",
+    "changedExistingMetadataKeys": [
+      "version",
+      "reviewStatus",
+      "surahs"
+    ],
+    "changedSurahManifestEntries": [
+      15,
+      16
+    ],
+    "allAcceptedMetadataExact": true,
+    "builderExecutableAstUnchanged": true,
+    "regenerationEvidence": "Root records all 340 non-manifest packs unchanged in main11-integration-data.json. This reviewer independently checked all 334 accepted out-of-scope packs, six reviewed packs, both manifests and normalized builder AST without rerunning regeneration."
+  },
+  "guardAndWorkflow": {
+    "immediatePredecessor": "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09",
+    "inheritedIntegrationRoutesPreserved": 22,
+    "inheritedCommandOrderAndArgumentsExact": true,
+    "directPredecessorScriptsPreserved": [
+      "verify.py",
+      "test_review.py",
+      "test_integration.py"
+    ],
+    "retainedLiveRoutes": [
+      "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py",
+      "tools/test_easy_hindi_validation.py JuzTenDeepReviewGate"
+    ],
+    "inheritedFlagsForwardedUnchanged": [
+      "--verify-current-only",
+      "--accepted-baseline",
+      "--accepted-script",
+      "--main13-current-only",
+      "--main13-lineage",
+      "--main13-snapshot",
+      "--main13-script",
+      "--main13-lineage-current-only",
+      "--combined-current-only",
+      "--accepted-lineage",
+      "--lineage-snapshot",
+      "--lineage-script",
+      "--lineage-current-only",
+      "--para10-baseline-snapshot",
+      "--accepted-para15-test",
+      "--accepted-check",
+      "--snapshot",
+      "--previous-script",
+      "--accepted-current-snapshot",
+      "all older historical replay arguments"
+    ],
+    "privateOuterFlags": [
+      "--para14-baseline-snapshot",
+      "--para11-test"
+    ],
+    "exactWorkflowTransformation": "passed",
+    "acceptedSnapshotAuthentication": "Prepared replay-snapshots/accepted-para14-baseline authenticated as exact 0e6b6c88; dirty-snapshot mutation rejected.",
+    "failedReplayReauthentication": "Both current and accepted trees are checked even if historical replay fails.",
+    "scopeAndNegativeControl": "Current scope uses 0e6b6c88; original 3494 remains the independent semantic negative control."
+  },
+  "executedIndependentChecks": {
+    "unsealedIntegrationControls": {
+      "run": 42,
+      "failures": 0,
+      "errors": 0,
+      "runnerTemp": "/workspace/scratch/aa0fe6207b1e/replay-snapshots",
+      "firstInvocationPassed": true
+    },
+    "nativePreservationGuard": [
+      291,
+      299
+    ],
+    "exactSuccessorGuard": 14,
+    "metadataGuard": "passed",
+    "workflowGuard": "passed",
+    "extraPathScope": "passed",
+    "acceptedNonSuccessorFileBytesAndModes": "All 3541 passed, including a final recheck before writing this receipt.",
+    "historicalPara14ReviewFilesPreserved": 49,
+    "historicalPreservationQualification": "Every pre-existing review file except the six intentionally updated README/control/publication files was compared with pre-integration 786cd28c and remains exact. All older cross-review, native and hosted receipts remain historical."
+  },
+  "focusedNativeEvidenceReview": {
+    "receipt": "integration-main11-native-results.json",
+    "receiptSha256": "a5f459099043afc4b2cbd39d2cbc97d558bfdeac514e84e173240ca34249a9a9",
+    "executedBy": "nahl_last",
+    "tests": 45,
+    "passed": 45,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "testReruns": 0,
+    "freshJvmBatchSizes": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      1,
+      1,
+      1,
+      2
+    ],
+    "incomingPara11MethodsAndHelperCallersAdded": [
+      "paraElevenFreshLiteralSelectionsAtBothWidths",
+      "paraElevenFreshReverseTargetsAtBothWidthsAndLayouts",
+      "paraElevenFreshIndividualMeaningsAndNotesAtBothWidths",
+      "paraElevenFreshContinuationKeepsExactFallbackIdentity",
+      "paraElevenFreshDisplayedContinuationPaintsOnlyExactWordsBothWays",
+      "paraElevenFreshDisplayedContinuationPreservesMissingPredecessorFallback",
+      "productionTapsForEveryJuzElevenAndTwelveWord",
+      "paraElevenWordReviewLiteralSelectionsAtBothWidths",
+      "paraElevenWordReviewIndependentReverseTargetsAtBothWidths",
+      "paraElevenWordReviewIndividualMeaningsAndNotesAtBothWidths",
+      "juzElevenDistinguishesIndividualWordsInHindiPhrases",
+      "juzElevenAndTwelveSelectPreciseHindiPhrases"
+    ],
+    "coversNewPara11ContinuationAndFallbackWithRetainedPara14Para15AndLegacyRouting": true,
+    "includesFullPara10Para11Para12Para13Para14Traversal": true,
+    "currentRepositoryInputHashesChecked": 478,
+    "currentPreparedInputHashesChecked": 38,
+    "allBeforeAfterInputHashesEqual": true,
+    "bothRunnerPathHashPairsChecked": true,
+    "rawEvidenceFileHashesChecked": 3,
+    "xmlReportsIndependentlyReconciled": 9,
+    "all45XmlMethodNamesExactAndUnique": true,
+    "allXmlBytesMatchAuthenticatedArchive": true,
+    "normallyCapturedTransitionDependencies": {
+      "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-fixture-transitions.json": "c88ce60c032685755632bbaf4a950fdab3653e0234471f38c6758833b2d8b556",
+      "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc"
+    },
+    "separateSupplementalInputs": 0,
+    "qualification": "This reviewer authenticated the focused-run receipt, all current captured input identities and nine raw XML reports. Android tests were executed by nahl_last; physical-device testing is not claimed."
+  },
+  "otherValidationEvidenceReview": {
+    "receipt": "main11-integration-validation.json",
+    "receiptSha256": "41136faa160b92ac33ced86dda81f63410ad03d433668e2bc6d988d8b4bbf5a7",
+    "validationTests": 117,
+    "acceptedNativeRunnerControls": 21,
+    "acceptedParallelRunnerControls": 32,
+    "retainedLivePara10Controls": 6,
+    "allFourTestLogHashesAndSuccessfulCountsChecked": true,
+    "hindiValidatorAndLivePara13VerifierLogHashesAndResultsChecked": true,
+    "qualification": "This reviewer authenticated these recorded results; root ran the validator and retained controls."
+  },
+  "findings": [],
+  "currentExecutionOrder": {
+    "localGatesBeforeMerge": "Complete semantic/native checks, all 59 sealed controls, current-publication verification and authenticated accepted replay with direct controls.",
+    "hostedCheckoutBeforeMerge": "All four hosted jobs must confirm checkout of the exact frozen published tree. The authorized merge remains subject to server branch protection.",
+    "completionRequirement": "Continue until all four hosted jobs, including the complete 299-method native suite, pass on the frozen published/merge tree before task completion.",
+    "gateWeakening": false,
+    "historicalQualification": "Earlier receipts retain their original execution-order wording and certify only their own tested trees."
+  },
+  "sealQualification": "Seventeen receipt-dependent checks remain for the 59-test sealed suite, followed by authenticated accepted replay. This reviewer did not write a publication seal or commit.",
+  "reviewedFileSha256": {
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "66210cfa1906b38c1dba1a291506fa9b130f93fdf09a07a37131d9e91b8d42dd",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "91120060f925bc19cf416435e1a113543b7c61f3103668ce3d11705594b4ec0c",
+    "tools/build_easy_hindi.py": "a9373dfe58799c9fcd86e74fe3aeebd9d02b5b4ec06e289753e07e44a1fc7424",
+    "data/easy-hindi/manifest.json": "5a3726ca8a40ce47cbc6f57ac8b8aca1522710b73cd0fc7e5a31ff5f9600d1f8",
+    "app/src/main/assets/easy-hindi/manifest.json": "5a3726ca8a40ce47cbc6f57ac8b8aca1522710b73cd0fc7e5a31ff5f9600d1f8",
+    ".github/workflows/verify-offline-content.yml": "c98f59be774fdb806738f8ac67c8a024f7aa5b57ad196446dee5067285b92d4a",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py": "0953e07587189420dce4e775363e34f12f413b64384f78310065aa2d40d3a966",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py": "f56948304dba24036ed3239ffba6331183a8a07fec996b99f055d91e502db50f",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/fixture-successors.json": "b76df45bb470938001aac3c99e2e7753b01e73b6c9d3e1c4821c755f40024897",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verify.py": "b35b274f78a875bdae26ec8fe91989f23713ab76cabe4daa7a1df37941569b4a",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/README.md": "e361c7b822d357caf1bfbb0c6c95316030a8057ad004a87b632906417154915f",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/main11-integration.json": "dce4f442647b062e1047ec961632b5793a6ad42b3f0dd6521c3a728bb62d2dfa",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/main11-integration-data.json": "50ca97ed2aabc8a914100b5b279ca56c62d754a79241208d9947ae0d4d82d4f5",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verification-main11-integration.json": "255f006ceb4eb4fa2a5b2ede660effe42405f693b68dab21f1e18c0bcaf47f02",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/main11-integration-validation.json": "41136faa160b92ac33ced86dda81f63410ad03d433668e2bc6d988d8b4bbf5a7",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration-main11-native-results.json": "a5f459099043afc4b2cbd39d2cbc97d558bfdeac514e84e173240ca34249a9a9",
+    "docs/easy-hindi-reviews/native-reader/run_all.py": "cf7181e355d3ca09d7ac76ebf4704024e093126153203cc6be430d6a9a2b1db6",
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/run_parallel_reader.py": "c1377c7b1a8e6f6fca5403f8411f8595e61bebad576913e3fc2fcab1c823204b",
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py": "6ff350979dab2b6f6485d39b1a729258a41565d11cb06c81e3f92291f0f9cd29",
+    "docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/native-fixture-transitions.json": "c88ce60c032685755632bbaf4a950fdab3653e0234471f38c6758833b2d8b556",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc"
+  },
+  "integrationControlSha256Normalized": "0953e07587189420dce4e775363e34f12f413b64384f78310065aa2d40d3a966",
+  "hashQualification": "Reviewed pre-seal hashes. The normalized integration-control hash excludes only its later publication-seal value.",
+  "editsByThisReviewer": "Resolved and staged only the three authorized ReaderHitTest.java conflicts and one LinkedAyahTranslation.java conflict, then created this new receipt. Data, builder, manifests, workflow, guards, fixtures and earlier receipts were reviewed without editing; other agents own their scoped composition changes."
+}

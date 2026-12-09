@@ -1,0 +1,64 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for audit:arabic-hit-test:jar:1
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test:monitor:jar should not point at files within the project directory, ${project.basedir}/libs/monitor.jar will be unresolvable by dependent projects @ line 15, column 138
+[WARNING] 'dependencies.dependency.systemPath' for androidx.test.espresso:espresso-idling-resource:jar should not point at files within the project directory, ${project.basedir}/libs/idling.jar will be unresolvable by dependent projects @ line 16, column 164
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -----------------------< audit:arabic-hit-test >------------------------
+[INFO] Building arabic-hit-test 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /workspace/scratch/aa0fe6207b1e/native-para14-final/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ arabic-hit-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ arabic-hit-test ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /workspace/scratch/aa0fe6207b1e/native-para14-final/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ arabic-hit-test ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ arabic-hit-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aaris.quran.ReaderHitTest
+Independent literal phrase oracles at 360 px checked: 21
+Independent literal phrase oracles at 510 px checked: 21
+Independent literal phrase oracles at 360 px checked: 12
+Independent literal phrase oracles at 510 px checked: 12
+Para 14 production page routing: 56 Arabic and 96 Hindi gestures, exact source/child paint, native bitmap paint and all-child invalidation
+Para 14 production routing missing-source fallback gestures: 96
+Independent visible base/context/note cases at both widths: 68
+Independent Para 14–14 continuation tap/hold checks in both widths/layouts: 96
+Preserved production continuation routing checks: 32
+Para 14 actual ScrollView continuation navigation checks: 4
+Independent literal phrase oracles at 360 px checked: 107
+Independent literal phrase oracles at 510 px checked: 107
+Independent literal phrase oracles at 510 px checked: 44
+Independent Juz14–14 reverse fixtures at 360 px: 93 cases, 436 fresh tap/hold checks in both layouts
+Independent Juz14–14 reverse fixtures at 510 px: 93 cases, 436 fresh tap/hold checks in both layouts
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.12 s -- in com.aaris.quran.ReaderHitTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  20.651 s
+[INFO] Finished at: 2026-12-09T16:49:39+05:30
+[INFO] ------------------------------------------------------------------------

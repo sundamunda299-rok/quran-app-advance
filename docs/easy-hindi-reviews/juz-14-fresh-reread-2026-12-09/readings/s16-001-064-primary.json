@@ -1,0 +1,1004 @@
+{
+  "reviewer": "nahl_first primary AI reader",
+  "scope": [
+    "16:1",
+    "16:64"
+  ],
+  "reviewMethod": "Read each Arabic token, complete Hindi paragraph, source clause/spans and runtime base/context/teaching note; compare with archived Saheeh and Jalandhari; manually trace both tap directions; author precise source proposals. This is semantic AI review, not native touch execution.",
+  "sourceFileSha256": "92e4cfc97106293b29db56ea515fbd4a46d4cea8b7bf650ae65e0b4be7cbc458",
+  "sources": [
+    "source-vault/translations/english_saheeh.json",
+    "source-vault/translations/urdu_jalandhari.json",
+    "source-vault/data-quran/word-text/uthmani-qurancom.json",
+    "https://corpus.quran.com/wordmorphology.jsp?location=(16:9:3)",
+    "https://corpus.quran.com/wordmorphology.jsp?location=(16:47:4)",
+    "https://corpus.quran.com/wordmorphology.jsp?location=(16:51:12)",
+    "https://quran.com/16/62"
+  ],
+  "ayahCount": 64,
+  "wordCount": 832,
+  "changedAyahs": 45,
+  "readings": [
+    {
+      "ref": "16:1",
+      "wordCount": 9,
+      "assessment": "The past form अता expresses certainty of the coming command, already documented editorially. The card repeated the Hindi interpretation as literal base; the second clause repeated an unrelated note. The अम्मा relative/preposition card needed a readable split.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            1,
+            8
+          ],
+          "reason": "Separate the literal past verb from certainty-of-future interpretation; repair disconnected relative/preposition card and clause-specific note."
+        }
+      ],
+      "beforeRowSha256": "166eba87cdbd52a679324c374744e5c0702d9bea61a67968f5084ba2c6fbc328",
+      "proposedRowSha256": "265ca07b0d0a64ea1a7228eacec0c3e0f6f069e6320dd19cd8a58d4cf7a17983"
+    },
+    {
+      "ref": "16:2",
+      "wordCount": 18,
+      "assessment": "Revelation conveyed by angels, chosen servants, warning and exclusive worship all follow the Arabic. रुह is explained as revelation. The supplied Hindi हुक्म यह है कि is a connective explanation of अन्, not another divine command token.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "d9a6150767c4b43ed2ce50aeaf5c27caab52fc281afa5c319aa1e7b77059ded3",
+      "proposedRowSha256": "d9a6150767c4b43ed2ce50aeaf5c27caab52fc281afa5c319aa1e7b77059ded3"
+    },
+    {
+      "ref": "16:3",
+      "wordCount": 7,
+      "assessment": "Creation with truth/purpose and divine transcendence are preserved. The repeated अम्मा card had the same disconnected wording as16:1; the second clause needed its own meaning note.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            6
+          ],
+          "reason": "Replace unreadable relative/preposition card and unrelated repeated creation note."
+        }
+      ],
+      "beforeRowSha256": "7112c17aca778fb7d6c30d0b96c398ea1aebabac92ec69d4e1a4d480cd7acea8",
+      "proposedRowSha256": "be8d4c66e61e52d76be9f061e6f3541acc18a122df761b1573c44f186fd984e4"
+    },
+    {
+      "ref": "16:4",
+      "wordCount": 8,
+      "assessment": "The sperm-drop origin and ensuing open adversary are accurate. Literal cards should distinguish the noun opponent and adjective clear from Hindi contextual बन गया and खुलकर.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            7,
+            8
+          ],
+          "reason": "Do not teach the noun as a completed-change verb or the adjective solely as an adverb."
+        }
+      ],
+      "beforeRowSha256": "812186d7d88d727c41c43701953b85e79525750c0f9a06311ef71363c307d7a3",
+      "proposedRowSha256": "bcd74b2a569bdae6f906e593c9d6c052166d805e0e545f9b76716a9a774f8d3d"
+    },
+    {
+      "ref": "16:5",
+      "wordCount": 8,
+      "assessment": "Warmth, livestock benefits and eating them are accurate. खलकहा includes the object suffix हा, but the original card and forward highlight omitted the cattle object; shared मवेशियों को repairs it.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            1,
+            2
+          ],
+          "reason": "Restore the object suffix of khalaqaha to both the word card and the shared Hindi object."
+        }
+      ],
+      "beforeRowSha256": "5cbb007f999afc32fa11fe1286087c49e6676774e926943d92acdc49f24e5253",
+      "proposedRowSha256": "27218cd2b7b2af6bf256b3680e99e60fe1ca97c6ef2b370d6a24a1390597e618"
+    },
+    {
+      "ref": "16:6",
+      "wordCount": 7,
+      "assessment": "Evening return and morning pasturing are correctly ordered. Both plural verbs encode you; Hindi writes तुम once, so the latter verb must share that subject.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            5,
+            7
+          ],
+          "reason": "Both second-person plural verbs retain the shared Hindi subject."
+        }
+      ],
+      "beforeRowSha256": "70f971597a74fe6677376cd1b5955c15412007d809adf7865673c8ae811ead8c",
+      "proposedRowSha256": "8171eb02c00a0bfd78e7ee62a6850de2bbfea1aa5c0398e33153bd52bc6b1261"
+    },
+    {
+      "ref": "16:7",
+      "wordCount": 14,
+      "assessment": "The difficult journey, physical hardship, and compassionate Lord are preserved. Pronoun in बालिगीहि belongs to the destination; बिना correctly expresses the negative-exception construction. All cards were read.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "ea14cbcafbaa562cfa10f56620e2afbb40ce5792932ff57c71e10b0f711e5cfd",
+      "proposedRowSha256": "ea14cbcafbaa562cfa10f56620e2afbb40ce5792932ff57c71e10b0f711e5cfd"
+    },
+    {
+      "ref": "16:8",
+      "wordCount": 9,
+      "assessment": "Creation continues the prior livestock list. भी belongs to the current additive list; only बनाए continues the earlier creation verb. Literal conjunction in the mule card and purpose in adornment card were incomplete.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            2,
+            3,
+            5
+          ],
+          "reason": "Keep local additive भी with current list, only बनाए with prior creation verb; preserve conjunction and purpose in independent cards."
+        }
+      ],
+      "beforeRowSha256": "3bdc4fe9cc00a89c72bf7dcd6e7ccdb17dab994d53c046cc91e7771e684e39d6",
+      "proposedRowSha256": "683c14f3baffb49954d14535d6fd84ccdca9c23f9c54777037bb1ba6410ed459"
+    },
+    {
+      "ref": "16:9",
+      "wordCount": 10,
+      "assessment": "The selected reading is divine responsibility for showing the straight way, consistent with Saheeh comparison. दिखाना belongs with क़स्द direction, not अला responsibility; सब and recipient को have distinct owners.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            1,
+            3,
+            5,
+            9,
+            10
+          ],
+          "reason": "Move direction/showing away from responsibility preposition to qasdu; split recipient case from all-quantifier; restore min-ha card."
+        }
+      ],
+      "beforeRowSha256": "b4ad8c3a68fdb46d11313fd6597bfcb4b3f0b2298a812375cf90b40cdec8ac0f",
+      "proposedRowSha256": "24d59035da78b41427f72f5985fec54bd0c78a2bd65e3047760875b576500b63"
+    },
+    {
+      "ref": "16:10",
+      "wordCount": 13,
+      "assessment": "Drink, growth and pasturing clauses match the Arabic. शजर is the plant noun; उगते हैं is contextual sentence completion and should not replace its literal base.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            11
+          ],
+          "reason": "Keep the plant noun distinct from the contextual supplied growth predicate."
+        }
+      ],
+      "beforeRowSha256": "f866b7d91550dcaab544113c223d1a88ae0a149ccb60ff70c0cdf29db16ef849",
+      "proposedRowSha256": "4913b89bef5d95eebe906ef71646cc06daa7fd70ff2390f3a3604654e9c88c69"
+    },
+    {
+      "ref": "16:11",
+      "wordCount": 16,
+      "assessment": "Rain, crops, olives, palms, grapes and fruit signs are preserved. The literal cards had dropped coordinated conjunctions and the date-palm/partitive nuances; the natural Hindi list need not repeat हर और.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "reason": "Restore coordinated conjunctions, date-palms noun, and partitive preposition in the literal cards while keeping natural list prose."
+        }
+      ],
+      "beforeRowSha256": "879bcd3e13222353600e38a4f0a08294ed6bdd7e723409563d6b0918ce20c6fb",
+      "proposedRowSha256": "dc127ffe0fc0b5c02cedd04eb0483bf88861bba51b8ade3a8d9fd88652fd403f"
+    },
+    {
+      "ref": "16:12",
+      "wordCount": 15,
+      "assessment": "The subjected night/day/sun/moon and commanded stars are correct. Hindi uses one final को for four objects, so each should highlight that same case marker.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "reason": "One Hindi object marker applies to all four coordinated Arabic nouns, not just the moon."
+        }
+      ],
+      "beforeRowSha256": "8557a49641c8491533fe75c71ce55931af25380d3d864460fcb6c288cf65ce15",
+      "proposedRowSha256": "08154fcf685265042ad0033ece1071253ef78bd091cc3d0466c91db9800368d2"
+    },
+    {
+      "ref": "16:13",
+      "wordCount": 13,
+      "assessment": "The current لكم supplies both Hindi तुम्हारे occurrences. The submission verb continues16:12, but routing तुम्हारे along with that prior verb was incorrect. The varying-colors and reminder clauses remain intact.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            3
+          ],
+          "reason": "Do not route the local recipient pronoun through the previous ayah continuation."
+        }
+      ],
+      "beforeRowSha256": "b335444605f9e5972146c268d6f62be4cf6eff49dc2913f64ed4a7d76078f820",
+      "proposedRowSha256": "20d540c960e7d668b34340c97ff375bb3de1e436b748493cdf00306292e900ee"
+    },
+    {
+      "ref": "16:14",
+      "wordCount": 21,
+      "assessment": "Fresh sea food, ornaments, ships and seeking bounty are retained. Plural subject is shared across eat/extract and across purpose/gratitude; the visible card must preserve the purpose in ولعلكم.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            5,
+            9,
+            20,
+            21
+          ],
+          "reason": "Preserve both plural subjects and explicitly explain the shared purpose of gratitude."
+        }
+      ],
+      "beforeRowSha256": "b23dd4efd47a1dff0ee69531dda4de7f89400123f42269adff0de5d5be5d5fc1",
+      "proposedRowSha256": "f73adbcba4ebd52cbe1f39a88c60d1e6c1a0be1cd756a20f088b95c3ad3d4e20"
+    },
+    {
+      "ref": "16:15",
+      "wordCount": 11,
+      "assessment": "Mountain stability, rivers and routes retain the prevention sense of أن تميد and purpose of guidance. The plural subject in تهتدون must share तुम with لعلكم.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            10,
+            11
+          ],
+          "reason": "Shared subject appears in both purpose particle and finite verb."
+        }
+      ],
+      "beforeRowSha256": "e873849352ae420e8f4574b2ae05e1f231adacf41bff3440a7dc2d99695407da",
+      "proposedRowSha256": "91903c22b01334109d7e9bb4e594cb2d86afb261400ae4824e90b1a8ecdec3ab"
+    },
+    {
+      "ref": "16:16",
+      "wordCount": 4,
+      "assessment": "Landmarks continue the prior making verb; stars provide route-finding. The prior-ayah verb continuation is correct, and يهتدون should keep the same plural subject as هم.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            3,
+            4
+          ],
+          "reason": "Keep finite plural subject available from the guidance verb as well as hum."
+        }
+      ],
+      "beforeRowSha256": "7f36f76a2be476ce8dba682b1041ac741d66da4298427794cac86dc1fed156a2",
+      "proposedRowSha256": "664545f40a15f556107a9b8c93f77a65d5cc451f68ed5bbedf5fef1c70ac7c64"
+    },
+    {
+      "ref": "16:17",
+      "wordCount": 7,
+      "assessment": "Creation comparison is sound. Resumed वह refers to the first relative, and तुम belongs to تذكرون, not the interrogative negative. Taking a lesson renders تذكرون more directly in everyday Hindi.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            1,
+            3,
+            6,
+            7
+          ],
+          "reason": "Correct resumed comparison subject and misplaced तुम; render tadhakkarun directly as taking a lesson."
+        }
+      ],
+      "beforeRowSha256": "12fe98f9c777a6c8dffa9599a0db49358db023b97d6bdebd1e844b7075fc0a28",
+      "proposedRowSha256": "6d0495df3b7615e292c4f11599aa78e384b01c787459a02f6b8d4dd764e642c0"
+    },
+    {
+      "ref": "16:18",
+      "wordCount": 10,
+      "assessment": "Innumerable blessings and forgiveness remain sound. Conditional तो belongs to وإن; the second counting verb contains both you and the blessings object, with the Hindi subject shared.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            1,
+            2,
+            6
+          ],
+          "reason": "Assign conditional तो to the conditional, retain plural subject and object in counting verb."
+        }
+      ],
+      "beforeRowSha256": "69364ddf15f22a75375aa6e2f93c6d23d925c9720ecaa4357bb24dfd8bf46b6e",
+      "proposedRowSha256": "db1af3c031c3389a1230855028c0f89f7715508d441cb6df318590b90841fc94"
+    },
+    {
+      "ref": "16:19",
+      "wordCount": 6,
+      "assessment": "Concealment and disclosure both have the same explicit plural addressee in Arabic. The second verb card/highlight needed the single Hindi तुम shared with it.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            4,
+            6
+          ],
+          "reason": "Restore second coordinated verb subject without repeating it in prose."
+        }
+      ],
+      "beforeRowSha256": "b7bef9f7a812a1e2b5b091b94535bcf1a023bc2f4ae044efe2c9bc54b959bc53",
+      "proposedRowSha256": "e6e19439ddf5e690e3b4a99a3832703acbb1f9b5dbbd90d86569681297610ebe"
+    },
+    {
+      "ref": "16:20",
+      "wordCount": 10,
+      "assessment": "False objects of invocation create nothing and are themselves created. The active/passive distinction is preserved; both plural verbal subjects needed their corresponding Hindi वे retained.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            1,
+            7,
+            9,
+            10
+          ],
+          "reason": "Keep the subjects of active and passive creation verbs and explain the contrast."
+        }
+      ],
+      "beforeRowSha256": "c60cef2dc0ea67d3be190fe8d00ff696bfea75a41d9eac3c5cad30ad6c9112dc",
+      "proposedRowSha256": "c0b24b1e735a0c8d6ba1b5153d0d10ffe559408cbfdc342cf38f418d5e94afb1"
+    },
+    {
+      "ref": "16:21",
+      "wordCount": 7,
+      "assessment": "The dead/not-living description and ignorance of resurrection time are retained. أحيان asks when; कि is natural Hindi complement syntax. The repository avoids resolving an unnecessary referent dispute.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "2b52ac8c1ea127eb3dc59295bb8798596891373f71dce81bea88b7ab1bc1c24e",
+      "proposedRowSha256": "2b52ac8c1ea127eb3dc59295bb8798596891373f71dce81bea88b7ab1bc1c24e"
+    },
+    {
+      "ref": "16:22",
+      "wordCount": 11,
+      "assessment": "Exclusive divinity and denial/arrogance are accurate. Shared इबादत के लायक across both إله words is already explicit; named अल्लाह is explained contextually. No substantive correction needed.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "42f537950de2cadee424d731f3ef117dcd1ede8e7428532fe2d657a73ed54e6f",
+      "proposedRowSha256": "42f537950de2cadee424d731f3ef117dcd1ede8e7428532fe2d657a73ed54e6f"
+    },
+    {
+      "ref": "16:23",
+      "wordCount": 13,
+      "assessment": "لا جرم is correctly treated as a certainty idiom, not an isolated crime noun. Shared वे was missing from the second disclosure verb; arrogance and dislike clauses remain intact.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            7,
+            9
+          ],
+          "reason": "Restore plural subject in coordinated disclosure verb."
+        }
+      ],
+      "beforeRowSha256": "b5a573badb54ef9e26180c39752b8a79f937d8bd2d8f9e07d2f415c352385db3",
+      "proposedRowSha256": "df9b4cda308d0f26f2988a0336858edf50fdbeebe9d1abf107b42222c09c9574"
+    },
+    {
+      "ref": "16:24",
+      "wordCount": 9,
+      "assessment": "The accusatory legends statement is clearly attributed to the deniers. Passive पूछा जाता है is the contextual question form of قيل; no accusation is presented as narrator fact.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "cf089665ad80705d7c6d1641e20afb179bb1d6d89a800fdf358b4129993b8cf1",
+      "proposedRowSha256": "cf089665ad80705d7c6d1641e20afb179bb1d6d89a800fdf358b4129993b8cf1"
+    },
+    {
+      "ref": "16:25",
+      "wordCount": 15,
+      "assessment": "The full burdens and partitive share of misled persons are retained. يضلونهم explicitly carries both they and them, which were lost in the original isolated card/forward selection. Knowledge context now matches जाने-समझे.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            1,
+            8,
+            9,
+            11
+          ],
+          "reason": "Restore both pronouns in yudillunahum and make contextual knowledge card match natural Hindi."
+        }
+      ],
+      "beforeRowSha256": "c11b5b2fa3c5e48742c24b1fa4d98abf9696968810d7089914f644969f37ea0e",
+      "proposedRowSha256": "e9a68bd0e1c27e1904552bdca7a16e9ae0f4025c6987985c1e82efaf82222200"
+    },
+    {
+      "ref": "16:26",
+      "wordCount": 21,
+      "assessment": "The building/uprooting image is deliberately contextual, with literal arrival in the word note. Foundations, roof, above/from, and unexpected punishment remain correctly separated; no prose rewriting needed.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "4b152e3f8dd7b4d333a243c9d0da4b573b2162ecf6e9cbe87262bde6043875d6",
+      "proposedRowSha256": "4b152e3f8dd7b4d333a243c9d0da4b573b2162ecf6e9cbe87262bde6043875d6"
+    },
+    {
+      "ref": "16:27",
+      "wordCount": 21,
+      "assessment": "The future judgment speech and learned responders are accurate. فيهم must share जिनके; the repeated plural addressees and passive recipients need their pronouns. قال should not teach an incorrect singular speaker in this clause.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "reason": "Retain relative/object pronoun in fihim, repeated plural subjects, and plural speakers after singular-form qala."
+        }
+      ],
+      "beforeRowSha256": "4334711707046e757c9c8a7a15a5f50607d29d6aab883c2427eb28d15a58b46b",
+      "proposedRowSha256": "e52de16affe744e31afed466f07575b47ea5675920f99deb5f3eb1b525973209"
+    },
+    {
+      "ref": "16:28",
+      "wordCount": 19,
+      "assessment": "Death while wronging oneself, surrender, denial and rebuttal are kept. झुक जाएँगे replaces stiff दबकर समर्पण करेंगे; speech subjects हम and तुम belong to both auxiliary and action verbs.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            6,
+            7,
+            9,
+            10,
+            18,
+            19
+          ],
+          "reason": "Use everyday झुक जाएँगे for surrender and retain both repeated subjects in the quoted exchange."
+        }
+      ],
+      "beforeRowSha256": "6c0ffe9a6b05885773ea35338e45a0e63c66b0448ecaa0c8da640498d89f94a1",
+      "proposedRowSha256": "2c08a843f3c2326437c2bbe6c0c7b02149b08132ccdc26edef13db06d372278d"
+    },
+    {
+      "ref": "16:29",
+      "wordCount": 8,
+      "assessment": "Hell-gates entry and abiding are correctly linked; the verse continues the answer from16:28 as explained in the word note. Door case, abiding place and bad dwelling remain distinct.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "31e394d3f38ebe76894a24a78980c0b3569dfbb1775ea2b9260c39b0fef395b2",
+      "proposedRowSha256": "31e394d3f38ebe76894a24a78980c0b3569dfbb1775ea2b9260c39b0fef395b2"
+    },
+    {
+      "ref": "16:30",
+      "wordCount": 20,
+      "assessment": "God-fearing people answer good; worldly good and a better afterlife are preserved. The relative-beneficiary card and emphatic house noun were awkward/incomplete and were clarified.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            9,
+            15
+          ],
+          "reason": "Repair unreadable relative/beneficiary card and restore emphasis in the home-of-hereafter noun."
+        }
+      ],
+      "beforeRowSha256": "928a6be6e02d12fa3b9f40f8559336e036cdab0f9096d898ae12ca05e1a891be",
+      "proposedRowSha256": "1b8c7d143bf7380f74498eb3fb00a17cc930bb26d395a7db68aecfba069cddb3"
+    },
+    {
+      "ref": "16:31",
+      "wordCount": 15,
+      "assessment": "Perpetual gardens, flowing rivers, desired gifts and reward are accurately rendered. The visible reward note already disambiguates बदला as reward rather than revenge. No change needed.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "c767d7dedb4563bf0b287aa4b30dae303e9f9e117831548d1666a36c7460dc13",
+      "proposedRowSha256": "c767d7dedb4563bf0b287aa4b30dae303e9f9e117831548d1666a36c7460dc13"
+    },
+    {
+      "ref": "16:32",
+      "wordCount": 12,
+      "assessment": "Pure state at death, angelic salutation and entry for deeds are preserved. Shared subjects now distinguish the angels speaking from the plural recipients commanded to enter and described as acting.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            3,
+            5,
+            8,
+            11,
+            12
+          ],
+          "reason": "Distinguish angels speaking from recipients entering; retain shared plural recipients in the second clause."
+        }
+      ],
+      "beforeRowSha256": "da76aafc58280981d82cd06b71020da58a7595f0792330ab483dc2e0baef9998",
+      "proposedRowSha256": "a01665a6c7a45b35c489e8a591e14361e52d34117693976587c81e951e6e2005"
+    },
+    {
+      "ref": "16:33",
+      "wordCount": 22,
+      "assessment": "The two awaited possibilities and former peoples are correctly rendered. The exception/restriction card did not match बस इसी बात का, and habitual wronging lost its shared वे.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            3,
+            20,
+            22
+          ],
+          "reason": "Align exception card with its restrictive question and preserve shared subject in past-habit construction."
+        }
+      ],
+      "beforeRowSha256": "d51cd66f79fccac4d3e689d8250b2fdd39ecd9ca24295074b8c53ffea616d2be",
+      "proposedRowSha256": "ee3e062c1c7999089d53bdbb366740c22d452e4590ee06c1d03019d3c7b41879"
+    },
+    {
+      "ref": "16:34",
+      "wordCount": 10,
+      "assessment": "Evil consequences and surrounding punishment are accurate. The pronoun in به referred to जिस चीज़ but selected only का. Habitual auxiliary and mockery action also needed their own complete meanings.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "reason": "Restore the pronoun in bihi and separate habitual auxiliary from the mockery verb."
+        }
+      ],
+      "beforeRowSha256": "592cdc71f675013280fd337aac3a6864be12351ee454bc0bc13eefd0bbe55df4",
+      "proposedRowSha256": "c4e16490b26cb27ad32a946c8295931eb062b48b2178e28f5dc39da4b9d30561"
+    },
+    {
+      "ref": "16:35",
+      "wordCount": 32,
+      "assessment": "The quoted divine-will excuse remains explicitly the associators speech. Shared हम belongs to worship verb and independent نحن; the prohibit verb must retain its own first-person plural subject even where Hindi leaves it implicit.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            8,
+            13,
+            17
+          ],
+          "reason": "Restore shared हम with worship verb and independently retain it in prohibition verb card."
+        }
+      ],
+      "beforeRowSha256": "c57c6ae7097202d7caf66eb8ed19d4ee61ba1cb6b39e52ac8e8cde3791869053",
+      "proposedRowSha256": "7a5d74c768a4dbff133b26e44d2437a4c930628749f098d6166ee85389cfd80e"
+    },
+    {
+      "ref": "16:36",
+      "wordCount": 28,
+      "assessment": "Every community, messenger, worship, rejection of taghut, and outcomes match the Arabic. A visible explanation for taghut adds its false-worship/rebellious-power sense without changing the chosen plain-Hindi paragraph.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            11
+          ],
+          "reason": "Give taghut an explanatory visible note rather than leaving its broader sense unexplained."
+        }
+      ],
+      "beforeRowSha256": "2655210e34fab5a523c62e307672f7bfee007766813cfbe61b669a54e76d7466",
+      "proposedRowSha256": "5bcd847e4e9a18fc60ccafebd3a14a19f0bf52252e6acfaa329e6211d218cc4c"
+    },
+    {
+      "ref": "16:37",
+      "wordCount": 14,
+      "assessment": "The selected active guidance reading matches the archived Arabic and reference. Desire to guide, divine guidance/straying and no helpers remain separate; no source-local correction required.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "e4b2b09105a7cdcb437a557d1eabfb33f345c13349fbcbd9361146045e0db4cb",
+      "proposedRowSha256": "e4b2b09105a7cdcb437a557d1eabfb33f345c13349fbcbd9361146045e0db4cb"
+    },
+    {
+      "ref": "16:38",
+      "wordCount": 18,
+      "assessment": "The strong oaths and resurrection denial/rebuttal are clear. أقسموا was incorrectly glossed with bare खाते हैं, suggesting eating; its literal oath meaning and shared oath noun needed repair. بالله gets an oath-specific note.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            1,
+            2,
+            4
+          ],
+          "reason": "Correct oath verb falsely glossed as खाते हैं; restore shared oath noun and oath-specific preposition meaning."
+        }
+      ],
+      "beforeRowSha256": "81791d6ffa4283e2c5211375cc3d0060ff6f62d4629eb2076095e9025afdfefc",
+      "proposedRowSha256": "ecbbcfc65c3baed9d6da2e017eac8fe25f5a0971dd1c1d88dfdf16b958aceb2a"
+    },
+    {
+      "ref": "16:39",
+      "wordCount": 11,
+      "assessment": "The purpose of resurrection and disclosure of false claims remain correct. فيه contains the relative antecedent pronoun, not only में. The plural auxiliary shares वे with أنهم.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            3,
+            5,
+            9,
+            10
+          ],
+          "reason": "Restore relative object of fihi and plural subject in kanu."
+        }
+      ],
+      "beforeRowSha256": "a14f2a27c670259d7f86eada4b1ddd59d3e307591a99da8d140072002d5a129d",
+      "proposedRowSha256": "656232f87f5bf1e78e9e62716f0f920c2c4b9072bb72a44aa7eea45ddbdc9d4e"
+    },
+    {
+      "ref": "16:40",
+      "wordCount": 10,
+      "assessment": "Intending, saying Be, and becoming are accurate. أردناه explicitly includes the intended thing and نقول the plural subject; both had to retain their shared Hindi expressions.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            3,
+            5,
+            7
+          ],
+          "reason": "Restore intended object suffix in aradnahu and the second first-person plural subject."
+        }
+      ],
+      "beforeRowSha256": "3be4171b94b5ede61da0d0dbf3c5d2f956ea803060666842f2c5317bc5c60ab8",
+      "proposedRowSha256": "206ea7ab2c622cbb7bfdf02c590d65e4c97a6078f0ed08c2575574da8ba20870"
+    },
+    {
+      "ref": "16:41",
+      "wordCount": 18,
+      "assessment": "Migration after oppression, settlement and larger afterlife reward are preserved. مِن بعد has contextual के बाद, not isolated से. The final wish has a shared plural subject and an understood auxiliary.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            5,
+            17,
+            18
+          ],
+          "reason": "Make min context match after-event grammar and retain the shared subject in the wish."
+        }
+      ],
+      "beforeRowSha256": "11c2f579559e894dce5c2e914b835161eb174bdc17c8705493a999654f98bbb2",
+      "proposedRowSha256": "65eac721dbf319b552bf71802d5601922065a51c4118c04616b4b9af4421e70f"
+    },
+    {
+      "ref": "16:42",
+      "wordCount": 5,
+      "assessment": "This relative clause correctly identifies the prior migrants through patience and trust. The trust verb should retain the plural subject in its independent card.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            5
+          ],
+          "reason": "Retain the plural subject in the independent trust-verb card."
+        }
+      ],
+      "beforeRowSha256": "685fb51db587bfc145d31c2b0e362520500815f9f6055435e988399ba6462fae",
+      "proposedRowSha256": "3867806b98cdde1bdbce87e5f0cb2cec18a991bb78ef5808c865378339df4fc4"
+    },
+    {
+      "ref": "16:43",
+      "wordCount": 15,
+      "assessment": "Human male messengers and revelation, plus asking previous-scripture knowers, remain correct. The conditional auxiliary is more than bare तुम, and knowing/asking retain the shared plural addressee.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            9,
+            13,
+            15
+          ],
+          "reason": "Keep the plural addressee in knowing and asking while explaining kuntum rather than reducing it to a pronoun."
+        }
+      ],
+      "beforeRowSha256": "d54e8544f9707babaeec3dd2a360ae54f7d8d88cc30b49af55a60f353a4372c7",
+      "proposedRowSha256": "f05fd6e3cb0d305df27e589a9f7a049b7433151934c7b40604f173d75cefc51e"
+    },
+    {
+      "ref": "16:44",
+      "wordCount": 12,
+      "assessment": "Proofs/books continues sending from16:43; the neutral verb has an exact prior reference. Shared के साथ applies to both nouns. The final reflective purpose has a repeated plural subject.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            1,
+            2,
+            11,
+            12
+          ],
+          "reason": "Share the accompaniment case across proofs/books and preserve both plural subjects."
+        }
+      ],
+      "beforeRowSha256": "cfad1d3a252f3b2b083cf36e67d3b622d22965f73a2632ac282337d8bf5db6c7",
+      "proposedRowSha256": "2c47b22e6827809b7087c17155caeb23cba5df145a1115ef5b800d071c261c3c"
+    },
+    {
+      "ref": "16:45",
+      "wordCount": 16,
+      "assessment": "The warning question covers sinking into earth and unforeseen punishment. Hindi final comma intentionally continues the alternatives in16:46–47. All local actor/object and place links were read and retained.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "6ab896426e1f9b8b48d45100a9145f6d2c515bac526c2bffc89b721bd547f47f",
+      "proposedRowSha256": "6ab896426e1f9b8b48d45100a9145f6d2c515bac526c2bffc89b721bd547f47f"
+    },
+    {
+      "ref": "16:46",
+      "wordCount": 7,
+      "assessment": "The warning continues through activity/travel. Incapacitating/escaping is explained as failure to escape divine grasp, not a claim about ordinary helplessness. The dash preserves the parenthetical statement.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "582fabba31b707764daa3d8c543f52339b74b771a8b139e1453fe83d2d9458b6",
+      "proposedRowSha256": "582fabba31b707764daa3d8c543f52339b74b771a8b139e1453fe83d2d9458b6"
+    },
+    {
+      "ref": "16:47",
+      "wordCount": 8,
+      "assessment": "Fear-state is a documented Jalandhari reading; gradual diminution is another accepted interpretation visible in Corpus/Saheeh. Move that existing editorial distinction into the tappable word note instead of silently changing theology.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            4
+          ],
+          "reason": "Expose already documented alternate interpretation in the visible word note without changing the selected reading."
+        }
+      ],
+      "beforeRowSha256": "c4eecee168ae3301a902c958ebfee85081a29e88fe1cf60ee241e3f00c0b77b2",
+      "proposedRowSha256": "aa4d259bf43d54b15855242d89bf19408ef0aa3644bc600d20d1c2cda40ea79b"
+    },
+    {
+      "ref": "16:48",
+      "wordCount": 17,
+      "assessment": "The shadow scene and humility are preserved. شىء must retain the noun चीज़ in its selection even though Hindi places it in an earlier nominalized relative expression. The directional note should fit this verse.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            4,
+            8,
+            11
+          ],
+          "reason": "Do not drop shay noun from its selection; specialize directional preposition note to the shadow clause."
+        }
+      ],
+      "beforeRowSha256": "5bef2935d4ffc637be8f05fdb36def13c9cabf2457d34bb9d1112f2f0f25b191",
+      "proposedRowSha256": "d4aa2c6b3a63439d23f1c0f9a807c60d55f2df73f75f63442d692bfa1aa0962b"
+    },
+    {
+      "ref": "16:49",
+      "wordCount": 14,
+      "assessment": "Creatures and angels prostrating are accurately represented. Existing note acknowledges a shared जो for ما/وما, but the actual shared owners were absent; both जो and वे सब now retain both relatives.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            3,
+            6,
+            12,
+            14
+          ],
+          "reason": "Both relative pronouns share जो/वे सब; retain subject of the arrogance verb."
+        }
+      ],
+      "beforeRowSha256": "fed4150b9add6bd655efa807e43c7b0137a998400d0a5e8a6dc28a0682f4b3a6",
+      "proposedRowSha256": "b0d9d0484dbed3851f85ba8246af4fc263f7bb7479f14a05562143871b245a5c"
+    },
+    {
+      "ref": "16:50",
+      "wordCount": 7,
+      "assessment": "Fear of the Lord above them and obedience to commands remain sound. The two active verbs encode the same plural subject; the second needs the shared Hindi वे.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            1,
+            5
+          ],
+          "reason": "Preserve subject in coordinated obedience verb."
+        }
+      ],
+      "beforeRowSha256": "7f3a2907f93c836bbb07db09fc24970012f8493a7ecf38a2c6890999eea56aeb",
+      "proposedRowSha256": "faa9ffd7ab61cdd4c1b9970ce39226b580ed44fb94e3244b06e191118c525e6f"
+    },
+    {
+      "ref": "16:51",
+      "wordCount": 12,
+      "assessment": "Two deities versus the one God, and exclusive fear, remain accurate. Dual إلهين must share दो with اثنين; فارْهَبون includes an elided Me object, confirmed by Corpus, so it must share मुझ/से.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            5,
+            6,
+            11,
+            12
+          ],
+          "reason": "Retain dual number and the elided first-person object of fa-irhabuni in bidirectional selections."
+        }
+      ],
+      "beforeRowSha256": "0570f9654b39d23b0beef872e391c449bbc844ee4d774391c3347add8d51daf2",
+      "proposedRowSha256": "492ca69498e459c82a9c2e23f98b8ade37a6bb399611bd6e1e670f1441578808"
+    },
+    {
+      "ref": "16:52",
+      "wordCount": 11,
+      "assessment": "Universal ownership and enduring worship are preserved. सब belongs to the all-inclusive relative rather than ownership preposition; the second Hindi में repeats the same Arabic في; the other-than-God question card is clarified.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            1,
+            2,
+            3,
+            5,
+            9
+          ],
+          "reason": "Give all-quantifier to relative, second locative to fi, and remove disconnected base-card sentence."
+        }
+      ],
+      "beforeRowSha256": "4b664a3b550ffc838be9bea755022b8a9424e74d74261856322aba35137f3bb2",
+      "proposedRowSha256": "ca67ab44375fbc5363a3563d74c9c3d770470336ea0ee5fb6b89831b60fbb7e0"
+    },
+    {
+      "ref": "16:53",
+      "wordCount": 12,
+      "assessment": "Every blessing comes from Allah and distress prompts supplication. مِن has explained distributive/type scope; touching distress and crying for help are distinct and correctly linked. No correction required.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "d7525522df3f60a87db02bc293d7b5742d6f8b3a8a0fe24731ce2a23d64209fd",
+      "proposedRowSha256": "d7525522df3f60a87db02bc293d7b5742d6f8b3a8a0fe24731ce2a23d64209fd"
+    },
+    {
+      "ref": "16:54",
+      "wordCount": 10,
+      "assessment": "The two إذا forms differ: ordinary when then sudden-at-once. The existing note correctly explains the surprise, and recipient/subset/Lord relations remain accurate.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "f7b470b31d451a843db27e820bc9c5912cf13633d8cab97b2a12cc4ee4044aef",
+      "proposedRowSha256": "f7b470b31d451a843db27e820bc9c5912cf13633d8cab97b2a12cc4ee4044aef"
+    },
+    {
+      "ref": "16:55",
+      "wordCount": 6,
+      "assessment": "The purpose/result lam is rendered as resultant ingratitude; the enjoyment command is a warning, as the note explains. The known consequences are left contextual rather than invented as another Arabic noun.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "804fbb3d590932170af7e3cfcc4396d37c1ca936a2616df6eb4f4e8329745568",
+      "proposedRowSha256": "804fbb3d590932170af7e3cfcc4396d37c1ca936a2616df6eb4f4e8329745568"
+    },
+    {
+      "ref": "16:56",
+      "wordCount": 12,
+      "assessment": "Allocating provision to uncomprehended deities and questioning about fabrication are preserved. The fabrication verb must share तुम with the past auxiliary; assigned provision and its object are already semantically complete in their card.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            11,
+            12
+          ],
+          "reason": "Retain subject in the fabrication verb independently of the past auxiliary."
+        }
+      ],
+      "beforeRowSha256": "ac6b60e5a1b49be3550bcfc5c7fd8b689928f57d4c30b9cb16d2b27c2c24cd6a",
+      "proposedRowSha256": "a59442430d91bfdc3ac06d79a3c551f8f7ab85651f5e391f74291234f7e93a1b"
+    },
+    {
+      "ref": "16:57",
+      "wordCount": 7,
+      "assessment": "The attribution of daughters is clearly reported as their claim and denied by divine purity. Their preferred offspring is left contextual as in Arabic rather than importing sons into an unrelated word.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "6205f94006465a172c858fe0fe429e712bfc36b00412e66055cd69e56d6f9040",
+      "proposedRowSha256": "6205f94006465a172c858fe0fe429e712bfc36b00412e66055cd69e56d6f9040"
+    },
+    {
+      "ref": "16:58",
+      "wordCount": 9,
+      "assessment": "The birth of a daughter is good news; darkening face is an idiom for grief/anger, explicitly explained. Inner suppressed emotion is accurately taught, with no racial/literal-color inference introduced.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "15c2d8e820f0f5380c245371364b13c7b256590fd1322eb47443928006d99209",
+      "proposedRowSha256": "15c2d8e820f0f5380c245371364b13c7b256590fd1322eb47443928006d99209"
+    },
+    {
+      "ref": "16:59",
+      "wordCount": 19,
+      "assessment": "The mans bad judgment is condemned, not endorsed. Daughter retention/burial is clear. The pronoun of the news in به needs the shared antecedent जिस बात, not only की.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            6,
+            8
+          ],
+          "reason": "Restore the pronoun in bihi instead of selecting only the case marker की."
+        }
+      ],
+      "beforeRowSha256": "c0a500217ce7f829780522870f5dd7b36157599f171c6df0a2ee3aed90e1de15",
+      "proposedRowSha256": "399c59c86b960546042390d3713fab10e412bcd33d66d8477614150df081d0ea"
+    },
+    {
+      "ref": "16:60",
+      "wordCount": 12,
+      "assessment": "The attribute/description reading of مثل is retained and matches the reference sense. Highest divine qualities, might and wisdom are distinct; the might note already explains ग़ालिब in plain language.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "3acfe3c975538c1d663d4bb4220fb90cda1560552aa0a34b2a84872dd5e3ee09",
+      "proposedRowSha256": "3acfe3c975538c1d663d4bb4220fb90cda1560552aa0a34b2a84872dd5e3ee09"
+    },
+    {
+      "ref": "16:61",
+      "wordCount": 23,
+      "assessment": "Reprieve until fixed term and inability to advance/delay it are accurate. लेकिन incorrectly owned वह; it must belong to the deferral verb. The two final verbs already share वे उसे correctly.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            11,
+            12
+          ],
+          "reason": "Move वह off the conjunction to the deferral verb."
+        }
+      ],
+      "beforeRowSha256": "64a8d1d682951bf5d493bfeb8b23f7824a7f3fab90ad76f20a4df388482a0d2c",
+      "proposedRowSha256": "50a537d24557631df25a64b0361aacddae463c7cf67cfc854f8dea41e142ad2b"
+    },
+    {
+      "ref": "16:62",
+      "wordCount": 17,
+      "assessment": "The claimed best outcome and actual fire are clearly contrasted. The chosen sent-ahead reading of مفرطون is documented alongside the abandoned alternative in the visible note, so no arbitrary replacement was made.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "8a3844d56b67c5075f6f289f8e7a30e3508371c1ffae6d3410bf2a958c3db108",
+      "proposedRowSha256": "8a3844d56b67c5075f6f289f8e7a30e3508371c1ffae6d3410bf2a958c3db108"
+    },
+    {
+      "ref": "16:63",
+      "wordCount": 17,
+      "assessment": "Sending messengers, Satan beautifying deeds, patronage and painful punishment remain accurate. Existing contextual today/also is consistent with reference; source prepositions and pronouns remain in range.",
+      "changed": false,
+      "changes": [],
+      "beforeRowSha256": "b5b4485efa32b7a2fc203cfa44319e8d1ac26f9709f2c9ef57113a998f356d21",
+      "proposedRowSha256": "b5b4485efa32b7a2fc203cfa44319e8d1ac26f9709f2c9ef57113a998f356d21"
+    },
+    {
+      "ref": "16:64",
+      "wordCount": 14,
+      "assessment": "The book clarifies disputes and guides believers. Relative الذي and فيه must both cover जिस in जिसमें. Redundant यह, falsely tied to people, can be omitted naturally because किताब remains the understood subject.",
+      "changed": true,
+      "changes": [
+        {
+          "words": [
+            8,
+            10,
+            11,
+            13
+          ],
+          "reason": "Disentangle relative from fihi and remove redundant यह falsely assigned to people; keep natural implicit scripture subject."
+        }
+      ],
+      "beforeRowSha256": "13b4ed2d7e7556b514b422b6af283d1ae12ba2ef9cfd3d28275200fb284b1ee4",
+      "proposedRowSha256": "cedd55bc990714aeb862d6004d053eee3ac7d7611c9764a13fa8cba504d15cf7"
+    }
+  ]
+}

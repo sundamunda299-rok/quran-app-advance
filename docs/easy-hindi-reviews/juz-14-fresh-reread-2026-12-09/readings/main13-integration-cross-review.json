@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "review": "Independent Para14 composition review after accepted Para13 main",
+  "reviewDate": "2026-12-09",
+  "reviewer": "reference_review",
+  "status": "passed_no_remaining_finding",
+  "acceptedMain": "2982bc64c4e4096e349ae7ce9f8e612af0803485",
+  "acceptedTree": "fed4273c53c50809319f0068f707b3a8bda0b388",
+  "previousAcceptedMain": "68ccc016017975b207af586010ec9fc87b3f62fd",
+  "preIntegrationPara14Commit": "62505e06a1cfefa7d7983334059c3f76e656fbbb",
+  "preIntegrationPara14Tree": "6a9a816bddb9af1e15b8ebc9f586673954886b1a",
+  "originalSemanticNegativeControlBaseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "scope": {
+    "acceptedFiles": 3405,
+    "reviewedSuccessorFiles": 12,
+    "preservedAcceptedFilesOutsideSuccessors": 3393,
+    "edition": "1.3.87"
+  },
+  "nativeComposition": {
+    "previousAcceptedMethods": 281,
+    "newAcceptedMethods": 281,
+    "preIntegrationMethods": 289,
+    "combinedMethods": 289,
+    "all289PreIntegrationTestBodiesByteIdentical": true,
+    "preIntegrationMethodBodiesSha256": "252603fcde4e8ce001e95d54fbb624150486e28e9f0c83c41917fe2aefe507cf",
+    "incomingAddedTestMethods": [],
+    "incomingChangedRetainedTestMethods": [],
+    "incomingChangedHelpers": [
+      "reviewedCases",
+      "verifyTraversal (Para13 shared-fixture loader only)"
+    ],
+    "incomingAddedHelpers": [
+      "paraThirteenFreshCases"
+    ],
+    "completeNativeFileEqualsCleanThreeWayComposition": true,
+    "exactPara14SuccessorFragmentsAgainstNewAcceptedMain": 14,
+    "successorEntriesUnchanged": true,
+    "nativeRepairRequired": false,
+    "assessment": "The current complete native file exactly equals the clean three-way composition of the pre-integration file and accepted Para13 file over prior accepted main. The new Para13 branch is restricted to its old master-fixture directory. Every Para14 successor still applies once to its exact accepted predecessor, with full retained test/helper bodies preserved. No accepted Para13 assertion was weakened."
+  },
+  "dataAndMetadata": {
+    "acceptedSurahs11Through14SourceExportRuntime": "All12 files exactly match accepted main.",
+    "reviewedSurahs15And16SourceExportRuntime": "All6 files exactly match the pre-integration Para14 commit.",
+    "preservedAcceptedFilesAndModes": 3393,
+    "preservationMismatches": [],
+    "edition": "1.3.87",
+    "manifestMirrorsIdentical": true,
+    "onlyAddedMetadataKey": "paraFourteenFreshReview",
+    "changedExistingMetadataKeys": [
+      "version",
+      "reviewStatus",
+      "surahs"
+    ],
+    "changedSurahManifestEntries": [
+      15,
+      16
+    ],
+    "acceptedPara12AndPara13MetadataExact": true,
+    "builderExecutableAstUnchanged": true,
+    "regenerationEvidence": "Root records342 protected pack files unchanged in main13-integration-data.json. This reviewer independently checked both data scopes and builder AST without rerunning regeneration."
+  },
+  "guardAndWorkflow": {
+    "immediatePredecessor": "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09",
+    "inheritedIntegrationRoutesPreserved": 15,
+    "directPredecessorScriptsPreserved": [
+      "verify.py",
+      "test_review.py"
+    ],
+    "inheritedFlagsForwardedUnchanged": [
+      "--accepted-check",
+      "--snapshot",
+      "--previous-script",
+      "--accepted-current-snapshot",
+      "--accepted-test",
+      "--baseline-snapshot",
+      "--parent-test",
+      "--parent-review-test",
+      "all historical replay arguments"
+    ],
+    "privateOuterFlags": [
+      "--para14-baseline-snapshot",
+      "--para13-test"
+    ],
+    "exactWorkflowTransformation": "passed",
+    "acceptedSnapshotAuthentication": "Actual accepted main authenticated; dirty-snapshot mutation rejected.",
+    "failedReplayReauthentication": "Both current and accepted trees are checked even if historical replay fails.",
+    "scopeAndNegativeControl": "Current scope uses2982bc64; the original3494 baseline remains the independent semantic negative control."
+  },
+  "executedIndependentChecks": {
+    "unsealedIntegrationControls": {
+      "run": 32,
+      "failures": 0,
+      "errors": 0
+    },
+    "nativePreservationGuard": [
+      281,
+      289
+    ],
+    "exactSuccessorGuard": 14,
+    "metadataGuard": "passed",
+    "workflowGuard": "passed",
+    "acceptedNonSuccessorFileBytesAndModes": "All3393 passed",
+    "historicalPara14ReviewFilesPreserved": 36,
+    "historicalPreservationQualification": "Every pre-existing file in our review directory except the six explicitly updated README/control/publication files was compared with pre-integration62505e06 and remains exact. All earlier cross-review/native receipts stay historical."
+  },
+  "focusedNativeEvidenceReview": {
+    "receipt": "integration-main13-native-results.json",
+    "receiptSha256": "2e3519a2d2e05429bb0da4496bae745f675011e19b6acf2414673d8048a7eb94",
+    "executedBy": "nahl_last",
+    "tests": 23,
+    "passed": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "testReruns": 0,
+    "includesChangedPara13HelperCallers": true,
+    "includesFullPara13AndPara14Traversal": true,
+    "currentSourceRuntimeDependencyHashesChecked": 18,
+    "bothRunnerPathHashPairsChecked": true,
+    "rawEvidenceFileHashesChecked": 3,
+    "supplementalPara13FixtureBeforeAfterHash": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc",
+    "qualification": "This reviewer inspected and authenticated the separate focused-run receipt and current input identities; this reviewer did not execute Android tests."
+  },
+  "findings": [
+    {
+      "id": "focused_runner_identity_label",
+      "status": "resolved_verified",
+      "severity": "evidence_clarity",
+      "assessment": "The focused receipt initially gave the run_parallel_reader helper digest without a path, which could be mistaken for run_all.py. The author added explicit runnerPath/hash and legacyRunnerPath/hash pairs. Both now match their files and raw before/after evidence. Raw evidence and test results were already consistent; no rerun was needed."
+    }
+  ],
+  "remainingGate": "The full289-method hosted workflow must pass on this newly composed Para13+Para14 tree before merge. Prior green289-method hosted evidence belongs to the earlier Para12+Para14 tree.",
+  "sealQualification": "Eleven receipt-dependent controls remain for the43-test sealed integration suite. No publication seal was written by this reviewer.",
+  "reviewedFileSha256": {
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "6f8ffde73e8a6721ed60284aa1df379db2eb29c472f6ab9091378662b9a120ac",
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "51cb766e0f0912bc05be0c4fef5c5527963e6657d1f02484a3da90008d87b5ba",
+    "tools/build_easy_hindi.py": "f83a771c7f70d24c0f77618a6722b9c62be9edd64c7638ec858d73d1f9f99900",
+    "data/easy-hindi/manifest.json": "0e6b001b1cdb1d608c9c5bc0aae7eb98e4c43085b546bc99d05d4fab1cc7d919",
+    "app/src/main/assets/easy-hindi/manifest.json": "0e6b001b1cdb1d608c9c5bc0aae7eb98e4c43085b546bc99d05d4fab1cc7d919",
+    ".github/workflows/verify-offline-content.yml": "ad3eb289c5c341af5cf57438da26415ebed03a47ed03b721974b115c85b33b81",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py": "dd2031382e187debe9a664ea30873db537fc619b3a2cc457c42284db4c4701c8",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py": "8107ad2cffcdd633355cb823e80441551532222511328bfa8fba4b07104864b5",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/fixture-successors.json": "a3f79b3950d40aadd727bd1a733d9393bc8c7b9fcbb2d8580231e19df129e372",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verify.py": "5c6f81847070960f5c91447783382fa228404e3d8a389385f52ee11dc75e24ea",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/main13-integration.json": "8bb57da34fee1c01d11755cbf1f87a70cd9efd712aae26dd5b11dc03c72e1a6f",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/main13-integration-data.json": "a36ef8962c27889b271abad2b435d9a1fc233da87f743f4b6f0ce4736a9342ff",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verification-main13-integration.json": "7e8a0b071bdae08a8c5b5969ec4735f5e1c6b8121e9a7c21195bd34ddda60056",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration-main13-native-results.json": "2e3519a2d2e05429bb0da4496bae745f675011e19b6acf2414673d8048a7eb94",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc"
+  },
+  "integrationControlSha256Normalized": "dd2031382e187debe9a664ea30873db537fc619b3a2cc457c42284db4c4701c8",
+  "hashQualification": "These are reviewed pre-seal hashes. The normalized control hash excludes only its later publication-seal value.",
+  "editsByThisReviewer": "Created only this new receipt; native code, data, fixtures, workflow, earlier receipts and seals were left unchanged."
+}
