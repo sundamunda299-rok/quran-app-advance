@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-09",
+  "scope": "46:1–51:30",
+  "baselineCommit": "78d1f837bf302a1491d2b22427d06a97987ff960",
+  "checks": {
+    "freshHindiBuild": {
+      "status": "PASS",
+      "allAuthoredAyahs": 6229,
+      "existingFatihaAyahs": 7
+    },
+    "newIndependentSemantics": {
+      "status": "PASS",
+      "ayahs": 195,
+      "arabicWords": 2612,
+      "cases": 539,
+      "kinds": {
+        "literal": 173,
+        "reverse": 159,
+        "wordCard": 176,
+        "neutral": 13,
+        "paragraphAndSummary": 17,
+        "clause": 1
+      },
+      "distinctCases": 535,
+      "duplicateReverseEntries": 4
+    },
+    "semanticMutations": {
+      "status": "PASS",
+      "tests": 16
+    },
+    "existingAndUpdatedHindiValidation": {
+      "status": "PASS",
+      "tests": 111
+    },
+    "offlineIntegrityAndCore": {
+      "status": "PASS",
+      "coreChecks": 163,
+      "ayahCoordinates": 6236,
+      "sourceTranslationTexts": 31180
+    },
+    "nativeFocused": {
+      "status": "PASS",
+      "runner": "Robolectric4.16.1",
+      "androidApi": 35,
+      "graphics": "NATIVE",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "widthsPx": [
+        360,
+        510
+      ],
+      "layouts": [
+        "collapsed",
+        "expanded"
+      ],
+      "bodyArabicWords": 2612,
+      "openingArabicWords": 24,
+      "localHindiLexicalTargetsIncludingOpenings": 5807,
+      "localHindiTapAndHoldGestures": 46456,
+      "exactNeutralGestureChecks": 860,
+      "continuedFragments": 3
+    },
+    "nativeInheritedFixtures": {
+      "status": "PASS",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "literalCases": 817,
+      "reverseCases": 276,
+      "baseCases": 310,
+      "noteCases": 196
+    }
+  },
+  "physicalDeviceTestPerformed": false,
+  "humanScholarReviewPerformed": false,
+  "fullNativeCi": {
+    "requiredBeforeMerge": true,
+    "trackedOutsideThisReceipt": "GitHub Actions on the published branch commit"
+  },
+  "finalTestedInputSha256CapturedAfterExecution": {
+    "app/src/main/assets/easy-hindi/046.json": "9d8e95b7fdf0580276a6138bf77e24057027e5cbd402058d29ab7bfd015e24cf",
+    "app/src/main/assets/easy-hindi/047.json": "14383a76b7de0a074956b9075d679946440e48fd3b35a07155554e053c24f827",
+    "app/src/main/assets/easy-hindi/048.json": "637ce1247be5e46a3c58251886296b96ee24ea1a2d0e7a672d136e0bf2464b48",
+    "app/src/main/assets/easy-hindi/049.json": "0801e49c9f390edc401ade8c46e6d8385c3ed24a49231a9fda1abc2cee5a1138",
+    "app/src/main/assets/easy-hindi/050.json": "8302c61747fa6d26445799573ee542d4ef917ccbb1859ac9ea9ecaecdaafd1f6",
+    "app/src/main/assets/easy-hindi/051.json": "929b93fff35eaf955537001120d70fe21644c1b1f4d413f4c1a95c576ff83658",
+    "app/src/main/assets/easy-hindi/manifest.json": "ce46b23052300bed0f8bff63e32e6f965a0d9a71697c6371222350dc97156a8b",
+    "data/easy-hindi/046.json": "b19a37bf93725d15b3214ee4b34c89f96fbd29cd05a69e96230ee496abe020e5",
+    "data/easy-hindi/047.json": "a343d7d19106c296362c7a4e14359be749e0e101f7734132adbcadeb59b0104e",
+    "data/easy-hindi/048.json": "b9a8eda1950cd634e6a5bbc4c9c3a2b8260b07f9af5a403cd5fba59d43d6b485",
+    "data/easy-hindi/049.json": "dc6a14da480ad59a38f0d0b0af17920f2f327c4f2e9d80185f5db634dd8d684b",
+    "data/easy-hindi/050.json": "71ebde36673aecc7600af4150431975eed0279e1bdd945b6c720965a488803f4",
+    "data/easy-hindi/051.json": "0456827678cfcf01b587c1bf2ab411c32370abf2e7d88c96c4a4c03f94b69924",
+    "data/easy-hindi/manifest.json": "ce46b23052300bed0f8bff63e32e6f965a0d9a71697c6371222350dc97156a8b",
+    "docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/clause-cases.json": "a274740771ed1f06764612f290e87700ee7205280f7e5b3453bcbb67a1662b93",
+    "docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/literal-cases.json": "4326584fd5e0c28b8568760b60fa95fe6323772f8a081dc00c91dda3995643f3",
+    "docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/neutral-cases.json": "93368afdb0b2184569d01424a79d84da6672cfcc715bc45b350aca2b236b1f84",
+    "docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/note-cases.json": "78cc3d0ee62fa1927b5ae2d8c23352b0404015e90c02fbb509478f2eeb3c436a",
+    "docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/reverse-cases.json": "31491f5ed916aaa765d141d5c6059cf9c7428e0b9892dce4987154be6e5a62e5",
+    "docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/text-cases.json": "63ed654d92f95460928e2c06fb5826df21e6cc69450e425f6b98f9a1f1bcbac4",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "cf26622467f6d0039341faa4e17610e917f3bb955c1fffe0f0e1ac0b225c40b0",
+    "source-vault/easy-hindi/surah-046.json": "f12b4a4396a61ba15a37bfd1c679d0eb5749c6267d75de3bc1f806826f8638fd",
+    "source-vault/easy-hindi/surah-047.json": "c34b0e1bb3bafab11d579df5745e9ce72ede4cf2e39801f38f8061a170f50d60",
+    "source-vault/easy-hindi/surah-048.json": "6e67876c85755f742ee231abbd5c852ce8fbce7362d8f93e9eaa372299080288",
+    "source-vault/easy-hindi/surah-049.json": "b20a8c54ced0395e08c126b376ec8f1b4d0484888b533c388b8b805716689c0a",
+    "source-vault/easy-hindi/surah-050.json": "74bf8e64ef795f0b6776225d4b8daedac6eac7cc0c07b6861a9825e57f17d644",
+    "source-vault/easy-hindi/surah-051.json": "b36378e592a22aef936867754b14c3e6c88a83945a65da076178119df998ca19",
+    "source-vault/tanzil/quran-data.js": "aaf95d1dee4e7fa66f6d1fc6d08ecabdda334b424772ad128788bb06b6f6d66e",
+    "source-vault/tanzil/quran-uthmani.txt": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f",
+    "tools/build_easy_hindi.py": "e90186b4a1f2988f4c5c0eb1cc5b4c0da297a23576fe29f5cc0dbbfb9a63d64d",
+    "tools/test_easy_hindi_validation.py": "613abdfc627845c1d0ced51be00b05ea5bcba8d1f16230ace59a01670143f0e4"
+  },
+  "localExecutionLogSha256": {
+    "final-build-hindi.log": "02bb376c41fb20c53f99e7e20b8a81ec51b4699569a3dfc16b220e683948bab3",
+    "semantic-mutations.log": "4b04e08bd7c20a56c3f5f27cc2784e093b907e8424b046b2988c3308ae46bdca",
+    "final-alignment-tests.log": "901c603d26e96b52fa31142ebe816c730ad03423de22bc801c5ae454c1d6fed9",
+    "offline-check.log": "0ee0bb2fe54a9829fa1a073743a90c61b3e7890365679a1a5b61dcdb05f33eff",
+    "native-focused.log": "25def8957c56ba9f74affd9b9ceb5627bb3cfb458241262c24685d2315b7101a",
+    "native-inherited-cases.log": "c4007af938a52c37c88ca988ff35a18de49f704e506dee8f5c2c9aa4800f01e6"
+  }
+}

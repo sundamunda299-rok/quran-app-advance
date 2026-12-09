@@ -1,0 +1,79 @@
+{
+  "controlCodeSha256": "c1bf59eadc0a0323615ec1b763cee4f45028893fe705a32134f0f6559467178a",
+  "edition": "1.3.76",
+  "integrationFiles": {
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/README.md": {
+      "mode": "100644",
+      "sha256": "48bbf63912eabfa9ed529c2c0789ebc09f987e0b84d1158fafdcea578bf08ca2"
+    },
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/integration-contract.json": {
+      "mode": "100644",
+      "sha256": null
+    },
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/para25-literal-predecessor.json": {
+      "mode": "100644",
+      "sha256": "34fec54273033dee5225098db4a825c5f64694ece0386adc257c3f906ffbda35"
+    },
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/run_parallel_reader.py": {
+      "mode": "100644",
+      "sha256": "c1377c7b1a8e6f6fca5403f8411f8595e61bebad576913e3fc2fcab1c823204b"
+    },
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/seal_contract.py": {
+      "mode": "100644",
+      "sha256": "ec1921d7846bfc3ae33e62f025defc015d69c905555af182b4d8a70ebd57cf90"
+    },
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_integration.py": {
+      "mode": "100644",
+      "sha256": "aa40081f394d30eef942b58e59a023c5971077a51d5c282f76fb523a34cc56fd"
+    },
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py": {
+      "mode": "100644",
+      "sha256": "94eece8e7c2ddac7cc11126f03c26713a49679b17a04bd6a8658be59937768a1"
+    },
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/verify_integration.py": {
+      "mode": "100644",
+      "sha256": null
+    }
+  },
+  "parentOfflineSha256": {
+    "main": "7e6ea15ec8542fc261330783e0d3dce9aa93ae55f7ada4ec7b62a2f6eed74688",
+    "para26": "77d9b2c3f0854e84d3ed2fde16aac1c9ca82a7800bef71794e43b0fab8351f2e"
+  },
+  "parents": {
+    "main": {
+      "commit": "4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2",
+      "tree": "34f6cc5e516c7e96f832776c758b46836592a483"
+    },
+    "para26": {
+      "commit": "c25ac9e70ad5109fa8dfca226e4559770ed9f370",
+      "tree": "21bb2ebd5d493b3c0de1d45849186a2af26ef2c6"
+    }
+  },
+  "schema": 1,
+  "sharedFiles": {
+    ".github/workflows/verify-offline-content.yml": {
+      "mode": "100644",
+      "sha256": "da2e769ac4562da759f7bdb6844f0205559e21a4d806337820d62ec33b09ac51"
+    },
+    "app/src/main/assets/easy-hindi/manifest.json": {
+      "mode": "100644",
+      "sha256": "dea2d67483b8fb638d154906eebda0a2686ac0026d256e74a72dcd87019fc961"
+    },
+    "data/easy-hindi/manifest.json": {
+      "mode": "100644",
+      "sha256": "dea2d67483b8fb638d154906eebda0a2686ac0026d256e74a72dcd87019fc961"
+    },
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": {
+      "mode": "100644",
+      "sha256": "b4866b4c811c93ebf91671b1f4391973c04e5b14e224c53ae5dbfb1fa388d269"
+    },
+    "tools/build_easy_hindi.py": {
+      "mode": "100644",
+      "sha256": "9db8c80a9080b620c03bc238c60eeb6d1e2ffbb5d795e4ee6e93aa6cf2b1c017"
+    },
+    "tools/test_easy_hindi_validation.py": {
+      "mode": "100644",
+      "sha256": "032c307377f7a892a519578fb28854d2e2e7c957897460063354c2c36b36c2a4"
+    }
+  }
+}
