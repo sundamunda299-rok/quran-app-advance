@@ -1,0 +1,293 @@
+{
+  "reviewer": "independent semantic subagent /root/yusuf_semantic",
+  "reviewedAtUtc": "2026-12-09T11:43:17.161974+00:00",
+  "baselineCommit": "3494c42760bf614c649965ddd54f609eb302202b",
+  "baselineTree": "70483e2ab008bffa55d3a263612f9bbc5e501463",
+  "scope": [
+    "11:6",
+    "11:62",
+    "12:5",
+    "12:34"
+  ],
+  "verdict": "accepted; no blocker or unintended semantic/owner change identified",
+  "method": {
+    "actualReading": "Read actual final full source, compact-runtime and expanded rows for each changed ayah, including all word base/context/teacherNote fields, paragraph, summary, clause notes and exact Hindi-owner segments. Re-read 11:62 and 12:5 completely after an initial large-output truncation. Compared changes with original Arabic and independently reviewed findings; read archived Omari and Jalandhari for the two Hud ayahs and used completed Yusuf reference reading for the two Yusuf ayahs.",
+    "independence": "Reviewer authored neither the final source edits nor native regression. Previously independently reviewed Yusuf 12:1–52 and reported 12:5/12:34 issues.",
+    "mechanicalValidation": "After semantic reading, recursively compared baseline/current complete JSONs for six files and checked final values against authored corrections.json. All differences match the seven authored source leaves and expected generated propagation. Rechecked whole-file hashes when writing this report.",
+    "limitations": [
+      "This cross-review covers the four edited ayahs; earlier independent Yusuf full-scope ledger is /tmp/juz12-yusuf-independent.json.",
+      "No native/emulator test executed by this reviewer. Native method review below is static code analysis.",
+      "This is not human scholarly certification or physical-device testing."
+    ]
+  },
+  "perAyah": {
+    "11:6": {
+      "accepted": "Both teaching-note copies now use जीव को and supply वह as the subject of knowing. Arabic sustenance and divine knowledge remain intact.",
+      "notes": "Read all 16 word cards, all base/context/note fields, paragraph, summary, three source/runtime clauses and every Hindi-owner segment. Double negation وَمَا ... إِلَّا remains properly explained; رزقها owns whose sustenance, مستقرها and مستودعها have distinct locations. The corrected notes use the natural beneficiary case, and वह unambiguously refers to Allah.",
+      "ownership": "The separated चलने वाला / जीव of word 3 retain their positions around कोई of word 2. The first negative and exception remain separately owned. No word-card or owner changed.",
+      "sourceRowSha256": "7ebd86ad38d3635243d9fd738d35511cb13e3182ceec1486b4bc47232f7ad289",
+      "runtimeRowSha256": "bb613dcd9ad92ea80d35b2cf01a3e4b32a45ac2f344fbf39f5357c9704be8296",
+      "expandedRowSha256": "17e8dcf4b08970c240be687888ace2f856c13569ce3e70c872f1dd10758bdfdb",
+      "acceptedSourceFields": [
+        {
+          "path": [
+            "clauses",
+            0,
+            "note"
+          ],
+          "before": "हर जीव का रोज़ी देने वाला अल्लाह है और उसके हर ठिकाने को जानता है।",
+          "after": "हर जीव को रोज़ी देने वाला अल्लाह है और वह उसके हर ठिकाने को जानता है।",
+          "reason": "Use the beneficiary case जीव को and an explicit subject for the second predicate."
+        },
+        {
+          "path": [
+            "clauses",
+            2,
+            "note"
+          ],
+          "before": "हर जीव का रोज़ी देने वाला अल्लाह है और उसके हर ठिकाने को जानता है।",
+          "after": "हर जीव को रोज़ी देने वाला अल्लाह है और वह उसके हर ठिकाने को जानता है।",
+          "reason": "The repeated clause note needs the same grammatical repair."
+        }
+      ],
+      "verdict": "accepted; no additional defect identified"
+    },
+    "11:62": {
+      "accepted": "The summary and clause note now mean worship inherited from ancestors, without suggesting that the ancestors themselves were worshipped.",
+      "notes": "Read all 21 word cards, all base/context/note fields, full paragraph, summary, two source clauses, three runtime clauses and every Hindi-owner segment. مَا يَعْبُدُ ءَابَآؤُنَا means what our forefathers worship. Current wording बाप-दादा से चली आ रही पूजा preserves that relationship. The note is contextual explanation of their objection and doubt, not a replacement literal translation.",
+      "ownership": "Word 12 ما owns जिनकी and उनकी; word 14 آباؤنا owns हमारे बाप-दादा; word 13 يعبد owns पूजा करते आए हैं. Group 10–11 أن نعبد correctly owns पूजा करने से. Subsequent relative reference to the message remains accurately linked.",
+      "sourceRowSha256": "76ce1b3a517d0756109f547e9e0d0fd55da267fd4f92440bff263381e60b2e4f",
+      "runtimeRowSha256": "0668edb88f58b427624b76435a5b2a7492bf602e1d34ba88caee6451607ef245",
+      "expandedRowSha256": "986c7e9de7b140492e4e836ebb33ce1296b2d7a491c73983b83928d369f9b6ba",
+      "acceptedSourceFields": [
+        {
+          "path": [
+            "teacherSummary"
+          ],
+          "before": "उन्होंने बाप-दादा की पूजा छोड़ने से इनकार किया और सालेह के पैगाम पर शक जताया।",
+          "after": "वे बाप-दादा से चली आ रही पूजा पर अड़े रहे और सालेह के पैगाम पर शक जताया।",
+          "reason": "مَا يَعْبُدُ ءَابَآؤُنَا refers to what the ancestors worshipped; remove the possible reading of worship directed at the ancestors."
+        },
+        {
+          "path": [
+            "clauses",
+            1,
+            "note"
+          ],
+          "before": "सालेह की क़ौम ने पुरखों की पूजा के कारण सच्चाई पर शक किया।",
+          "after": "सालेह की क़ौम ने बाप-दादा से चली आ रही पूजा छोड़ने की बात पर शक जताया।",
+          "reason": "Make the inherited worship practice explicit; ancestors themselves are not the object of worship."
+        }
+      ],
+      "verdict": "accepted; no additional defect identified"
+    },
+    "12:5": {
+      "accepted": "Both source override and singleton link gloss are exactly वरना वे चाल चलेंगे. Expanded card and compact runtime now both preserve the verb meaning to plot.",
+      "notes": "Read all 15 word cards, all base/context/note fields, full paragraph, summary, two source/runtime clauses and every Hindi-owner segment. فَيَكِيدُوا۟ is the verb, word 9 لك is against you and word 10 كيدا is a plot. Retained base वे चाल चलेंगे and existing teacher explanation support the repaired standalone context card. The additional चाल in the gloss is necessary to express the verb naturally; it is not an instruction to broaden the paragraph highlight.",
+      "ownership": "Word 8 owns वरना वे and चलेंगे; word 9 owns तुम्हारे ख़िलाफ़; word 10 owns कोई चाल. Exact original forward/reverse owner structure is unchanged. Hindi noun taps must continue to select only word 10.",
+      "sourceRowSha256": "74647ad6193129b9b8173d7df96e4560b438e90ab7ff2eb50f3d33f6a3bfa8da",
+      "runtimeRowSha256": "2de8f5c2da1372f40ef0528bbec698ebd999684809d03edb9eaea0bb5061835e",
+      "expandedRowSha256": "bef6687b0a765b425571f43a93664419695db931d3e5c8b372cdba6948724b82",
+      "acceptedSourceFields": [
+        {
+          "path": [
+            "wordMeanings",
+            "8",
+            "contextMeaning"
+          ],
+          "before": "वरना वे चलेंगे",
+          "after": "वरना वे चाल चलेंगे",
+          "reason": "فَيَكِيدُوا۟ is the verb for plotting; the independently displayed context card must retain that sense. Paragraph ownership remains precise: the separate noun कोई चाल belongs to word 10."
+        },
+        {
+          "path": [
+            "clauses",
+            0,
+            "links",
+            7,
+            2
+          ],
+          "before": "वरना वे चलेंगे",
+          "after": "वरना वे चाल चलेंगे",
+          "reason": "The compact Android runtime reads the singleton link gloss as its contextual meaning. Keep that authored gloss in sync with the expanded word-card override; no Hindi span ownership changes."
+        }
+      ],
+      "verdict": "accepted; no additional defect identified"
+    },
+    "12:34": {
+      "accepted": "The source teaching note and its two runtime copies now explicitly say उन औरतों की चाल, resolving the misleading nearby pronoun after Yusuf.",
+      "notes": "Read all 10 word cards, all base/context/note fields, full paragraph, summary, one source clause, two runtime clauses and every Hindi-owner segment. كَيْدَهُنَّ has the feminine plural suffix and refers to the women; عَنْهُ refers to Yusuf. The main paragraph and word 6 already distinguish these references correctly. Updated note aligns with them.",
+      "ownership": "Word 6 retains उन औरतों की चाल and word 5 retains उनसे. In the final assertion, वही remains primary word 8 هو with shared word 7 إنه; all owner relations and clause cuts are unchanged.",
+      "sourceRowSha256": "f5531d7425fa109835fa6c127288e8a377b771e78388778cbc72db443c73e32a",
+      "runtimeRowSha256": "f9c2177e7ebf6e35316d9d4e7113fa967d5b2efadf43b52d4fb001b56ac2c6e1",
+      "expandedRowSha256": "833904953c6fe8031849a98ee482cf67bee420b705d6dca82457fb97ab84502b",
+      "acceptedSourceFields": [
+        {
+          "path": [
+            "clauses",
+            0,
+            "note"
+          ],
+          "before": "रब ने यूसुफ़ की दुआ सुनी और उनकी चाल उनसे दूर कर दी।",
+          "after": "रब ने यूसुफ़ की दुआ सुनी और उन औरतों की चाल उनसे दूर कर दी।",
+          "reason": "كَيْدَهُنَّ refers explicitly to the women. Resolve the ambiguous pronoun after Yusuf in the teaching note."
+        }
+      ],
+      "verdict": "accepted; no additional defect identified"
+    }
+  },
+  "sourceLeafCount": 7,
+  "userFacingCorrectionCount": 6,
+  "mechanicalDelta": {
+    "source-vault/easy-hindi/surah-011.json": {
+      "sha256": "25970195d4ef28d5b1e4fb87ff02b621587261d09d9d51b59896ab998d1b18ef",
+      "changedLeafCount": 4,
+      "changes": [
+        {
+          "path": "/5/clauses/0/note",
+          "old": "हर जीव का रोज़ी देने वाला अल्लाह है और उसके हर ठिकाने को जानता है।",
+          "new": "हर जीव को रोज़ी देने वाला अल्लाह है और वह उसके हर ठिकाने को जानता है।"
+        },
+        {
+          "path": "/5/clauses/2/note",
+          "old": "हर जीव का रोज़ी देने वाला अल्लाह है और उसके हर ठिकाने को जानता है।",
+          "new": "हर जीव को रोज़ी देने वाला अल्लाह है और वह उसके हर ठिकाने को जानता है।"
+        },
+        {
+          "path": "/61/clauses/1/note",
+          "old": "सालेह की क़ौम ने पुरखों की पूजा के कारण सच्चाई पर शक किया।",
+          "new": "सालेह की क़ौम ने बाप-दादा से चली आ रही पूजा छोड़ने की बात पर शक जताया।"
+        },
+        {
+          "path": "/61/teacherSummary",
+          "old": "उन्होंने बाप-दादा की पूजा छोड़ने से इनकार किया और सालेह के पैगाम पर शक जताया।",
+          "new": "वे बाप-दादा से चली आ रही पूजा पर अड़े रहे और सालेह के पैगाम पर शक जताया।"
+        }
+      ]
+    },
+    "source-vault/easy-hindi/surah-012.json": {
+      "sha256": "71896486a996121f0a4e21b28811ea72d1e3a578575f36db61437746c31ddcbf",
+      "changedLeafCount": 3,
+      "changes": [
+        {
+          "path": "/4/clauses/0/links/7/2",
+          "old": "वरना वे चलेंगे",
+          "new": "वरना वे चाल चलेंगे"
+        },
+        {
+          "path": "/4/wordMeanings/8/contextMeaning",
+          "old": "वरना वे चलेंगे",
+          "new": "वरना वे चाल चलेंगे"
+        },
+        {
+          "path": "/33/clauses/0/note",
+          "old": "रब ने यूसुफ़ की दुआ सुनी और उनकी चाल उनसे दूर कर दी।",
+          "new": "रब ने यूसुफ़ की दुआ सुनी और उन औरतों की चाल उनसे दूर कर दी।"
+        }
+      ]
+    },
+    "app/src/main/assets/easy-hindi/011.json": {
+      "sha256": "2f3bada679e4fbca463924879918f13b7a68f3401d238f7e2fc75edf626ad994",
+      "changedLeafCount": 5,
+      "changes": [
+        {
+          "path": "/verses/6/clauses/0/note",
+          "old": "हर जीव का रोज़ी देने वाला अल्लाह है और उसके हर ठिकाने को जानता है।",
+          "new": "हर जीव को रोज़ी देने वाला अल्लाह है और वह उसके हर ठिकाने को जानता है।"
+        },
+        {
+          "path": "/verses/6/clauses/2/note",
+          "old": "हर जीव का रोज़ी देने वाला अल्लाह है और उसके हर ठिकाने को जानता है।",
+          "new": "हर जीव को रोज़ी देने वाला अल्लाह है और वह उसके हर ठिकाने को जानता है।"
+        },
+        {
+          "path": "/verses/62/clauses/1/note",
+          "old": "सालेह की क़ौम ने पुरखों की पूजा के कारण सच्चाई पर शक किया।",
+          "new": "सालेह की क़ौम ने बाप-दादा से चली आ रही पूजा छोड़ने की बात पर शक जताया।"
+        },
+        {
+          "path": "/verses/62/clauses/2/note",
+          "old": "सालेह की क़ौम ने पुरखों की पूजा के कारण सच्चाई पर शक किया।",
+          "new": "सालेह की क़ौम ने बाप-दादा से चली आ रही पूजा छोड़ने की बात पर शक जताया।"
+        },
+        {
+          "path": "/verses/62/teacherSummary",
+          "old": "उन्होंने बाप-दादा की पूजा छोड़ने से इनकार किया और सालेह के पैगाम पर शक जताया।",
+          "new": "वे बाप-दादा से चली आ रही पूजा पर अड़े रहे और सालेह के पैगाम पर शक जताया।"
+        }
+      ]
+    },
+    "app/src/main/assets/easy-hindi/012.json": {
+      "sha256": "e6e2e817994f4844b92541c146ab6a68465bb8862a1d75c4303be79c8b55ee6e",
+      "changedLeafCount": 3,
+      "changes": [
+        {
+          "path": "/verses/34/clauses/0/note",
+          "old": "रब ने यूसुफ़ की दुआ सुनी और उनकी चाल उनसे दूर कर दी।",
+          "new": "रब ने यूसुफ़ की दुआ सुनी और उन औरतों की चाल उनसे दूर कर दी।"
+        },
+        {
+          "path": "/verses/34/clauses/1/note",
+          "old": "रब ने यूसुफ़ की दुआ सुनी और उनकी चाल उनसे दूर कर दी।",
+          "new": "रब ने यूसुफ़ की दुआ सुनी और उन औरतों की चाल उनसे दूर कर दी।"
+        },
+        {
+          "path": "/verses/5/clauses/0/links/7/2",
+          "old": "वरना वे चलेंगे",
+          "new": "वरना वे चाल चलेंगे"
+        }
+      ]
+    },
+    "data/easy-hindi/011.json": {
+      "sha256": "7d4f2a0bda12681c5861f8af6ab0760f1062a994b6980941e116b9bd0fac23d7",
+      "changedLeafCount": 1,
+      "changes": [
+        {
+          "path": "/61/teacherSummary",
+          "old": "उन्होंने बाप-दादा की पूजा छोड़ने से इनकार किया और सालेह के पैगाम पर शक जताया।",
+          "new": "वे बाप-दादा से चली आ रही पूजा पर अड़े रहे और सालेह के पैगाम पर शक जताया।"
+        }
+      ]
+    },
+    "data/easy-hindi/012.json": {
+      "sha256": "7be0e89e2c6f67ee81be934cf036a409286e70fac3021089ab31a3101e590ba9",
+      "changedLeafCount": 1,
+      "changes": [
+        {
+          "path": "/4/clauses/0/arTokens/7/contextMeaning",
+          "old": "वरना वे चलेंगे",
+          "new": "वरना वे चाल चलेंगे"
+        }
+      ]
+    }
+  },
+  "unchangedMeaningAndOwnership": {
+    "allMainParagraphsUnchanged": true,
+    "allArabicUnchanged": true,
+    "allHindiSegmentTextAndOwnerRelationsUnchanged": true,
+    "allClauseBoundariesUnchanged": true,
+    "allBaseMeaningAndTeacherNoteWordCardsUnchanged": true,
+    "onlyWordCardContextChange": "12:5 word 8; source override, compact singleton gloss and expanded context agree"
+  },
+  "nativeMethodReview": {
+    "path": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+    "sha256": "c6b79c327b3bd657c73d9ac61dae738c1ffaa2746e2222c993d273a46d308d24",
+    "method": "juzTwelveFreshVerbCardKeepsExactIndependentHindiOwners",
+    "verdict": "Sound focused regression for the changed 12:5 contextual gloss and preserved independent noun/verb ownership; no blocker found.",
+    "readCoverage": [
+      "New method in full",
+      "clearSelection/select handling relevant to collapsed/expanded state",
+      "verifyExplicitReverseTouches callback and pin checks",
+      "assertSecondReviewHindiPieces exact independent character-set comparison"
+    ],
+    "reasoning": [
+      "Expected Hindi verb pieces are authored literal fixtures, rather than regenerated from actual link output. They require only वरना वे and चलेंगे, excluding कोई चाल and तुम्हारे ख़िलाफ़.",
+      "MotionEvent Arabic tap chooses word 8 and checks exact selected/underlined words, visible complete contextual gloss and explanatory note.",
+      "Separate Hindi noun fixture कोई चाल tests reverse tap and hold with exact word-10 selection. Fresh callback counts and selected identities prevent the expanded-state seed from hiding a failed gesture.",
+      "Widths 360 and 510, collapsed/expanded layouts and tap/hold gestures are represented. Expected 16 reverse touches accounts for both Hindi noun words across these combinations."
+    ],
+    "executionClaim": "No test execution claimed; parent manages emulator/native evidence.",
+    "optionalCaveat": "This method targets the actual word-card regression. The three explanatory-note edits need final content verification, which this review provides; the method does not claim to test those notes."
+  },
+  "remainingActions": []
+}

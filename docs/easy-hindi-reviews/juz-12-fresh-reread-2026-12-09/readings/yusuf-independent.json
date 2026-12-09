@@ -1,0 +1,727 @@
+{
+  "reviewer": "/root/yusuf_semantic",
+  "baseline_commit": "3494c42760bf614c649965ddd54f609eb302202b",
+  "scope": "12:1-52",
+  "date": "2026-12-09",
+  "status": "independent source review complete; root integration pending",
+  "pass_definition": {
+    "pass1": "Actual sequential detailed word-card and Arabic-to-Hindi reading in 9 batches, with 12:5-6 reread separately because initial large output was truncated.",
+    "pass2": "Actual sequential canonical Arabic/reference paragraph and all reverse-segment/clause-note reading in 5 batches, with 12:21 reread separately after truncation. Not a claim that all word cards were read twice."
+  },
+  "counts": {
+    "ayahs": 52,
+    "arabic_body_words": 847,
+    "source_clauses": 96,
+    "runtime_clauses": 130,
+    "hindi_segments": 1024
+  },
+  "sources": [
+    {
+      "path": "source-vault/easy-hindi/surah-012.json",
+      "sha256": "18c89b2ead7d6dc93608f920159bcc4e90c463e1a331b582c69269c4cc3ab1ee"
+    },
+    {
+      "path": "data/easy-hindi/012.json",
+      "sha256": "ce3fdfbad2a38dc9fcfe1506945292cf6b20909c73a11c5d11110e9e4a97280b"
+    },
+    {
+      "path": "source-vault/tanzil/quran-uthmani.txt",
+      "sha256": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f"
+    },
+    {
+      "path": "source-vault/translations/hindi_omari.json",
+      "sha256": "ce5463c940e83f6a8e3cefa4d49fac2e30f8aecc1e9805ab7d8daebfe25a0a1a"
+    },
+    {
+      "path": "source-vault/translations/urdu_jalandhari.json",
+      "sha256": "48ba38d004f990c27cb15743b87ebdaa775ebd2f1bf5d70ada89d825b4b739e9"
+    },
+    {
+      "path": "source-vault/translations/english_saheeh.json",
+      "sha256": "c12b5bed64837cb744e075fdd3b79f885aee1522d92468f36c38ff565bfdc439"
+    }
+  ],
+  "findings": [
+    {
+      "id": "Y12-5-W8-context",
+      "ref": "12:5",
+      "word": 8,
+      "arabic": "فَيَكِيدُوا۟",
+      "layer": "wordMeanings.8.contextMeaning",
+      "old": "वरना वे चलेंगे",
+      "new": "वरना वे चाल चलेंगे",
+      "severity": "word-card clarity",
+      "reason": "The displayed contextual gloss is used independently in the learning UI. The verb is plotting, not ordinary walking. Existing baseMeaning and note already carry this sense. Complete the context card while retaining the paragraph and the cognate noun w10’s precise existing span.",
+      "fullParagraphChanged": false,
+      "highlightChangeNeeded": false,
+      "sourceUrls": [
+        "https://corpus.quran.com/wordmorphology.jsp?location=(12:5:8)",
+        "https://corpus.quran.com/wordbyword.jsp?chapter=12&verse=5"
+      ]
+    },
+    {
+      "id": "Y12-34-clause-note",
+      "ref": "12:34",
+      "layer": "clauses[0].note",
+      "old": "रब ने यूसुफ़ की दुआ सुनी और उनकी चाल उनसे दूर कर दी।",
+      "new": "रब ने यूसुफ़ की दुआ सुनी और उन औरतों की चाल उनसे दूर कर दी।",
+      "severity": "note referent clarity",
+      "reason": "Nearest explicit human referent is Yusuf, so उनकी चाल can wrongly sound like his plot. Arabic كَيْدَهُنَّ is feminine plural and main paragraph/summary already explicitly identify those women. Match that precise referent in the visible clause note.",
+      "fullParagraphChanged": false,
+      "highlightChangeNeeded": false
+    }
+  ],
+  "retained_interpretations": [
+    "12:15 unawareness referent alternatives",
+    "12:23 human master with divine alternative documented",
+    "12:24 supported counterfactual inclination",
+    "12:37 chosen food-before-arrival information",
+    "12:42 released companion forgetfulness",
+    "12:52 Yusuf speaker, wife continuation documented"
+  ],
+  "separate_requested_check": {
+    "ref": "11:22",
+    "word": 2,
+    "decision": "retain",
+    "reason": "Current grouped لا جرم certainty note is accurate; corpus gives jarama as doubt, so शक की गुंजाइश is defensible idiomatic allocation rather than a proven lexical error. Classical grammatical alternatives do not justify replacing it by force.",
+    "sourceUrls": [
+      "https://corpus.quran.com/wordmorphology.jsp?location=(11:22:2)",
+      "https://www.arabicacademy.gov.eg/ar/محرك-البحث/جَرَمَ?exact_search=true"
+    ]
+  },
+  "ledger": [
+    {
+      "ref": "12:1",
+      "source_row_sha256": "646c46f697efd64f63a7b2c85c60ce2b7439944f5f0fb49ab54d1a462ec8a40f",
+      "source_clauses": 1,
+      "runtime_clauses": 2,
+      "arabic_words": 5,
+      "hindi_segments": 5,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Mysterious letters retained; mubin clear/clarifying reading defensible; opening Bismillah belongs to separate prefatory coordinates.",
+      "findings": []
+    },
+    {
+      "ref": "12:2",
+      "source_row_sha256": "61c2c13721dd49d5f6007312bb1bf732d23ea48ebdc7924258cd8b986de68c58",
+      "source_clauses": 1,
+      "runtime_clauses": 1,
+      "arabic_words": 6,
+      "hindi_segments": 9,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Explicit inna and anzalna subject ownership shared; Arabic language and purpose clause intact.",
+      "findings": []
+    },
+    {
+      "ref": "12:3",
+      "source_row_sha256": "678a2746629c457bc6460c38f833bd5df230cc98735dfe5a9854a9f6f37f5b73",
+      "source_clauses": 2,
+      "runtime_clauses": 2,
+      "arabic_words": 16,
+      "hindi_segments": 19,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Narrating best story; revelation means and earlier unawareness preserved; in softened emphatic, not conditional.",
+      "findings": []
+    },
+    {
+      "ref": "12:4",
+      "source_row_sha256": "aec3e8b9d844c47b14277f7deb7a8378be5e1d7f88455bcb70bab2bffd35113e",
+      "source_clauses": 2,
+      "runtime_clauses": 2,
+      "arabic_words": 15,
+      "hindi_segments": 16,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Eleven forms a genuine ahad-ashar group; dream prostration and separate two seeing verbs retained.",
+      "findings": []
+    },
+    {
+      "ref": "12:5",
+      "source_row_sha256": "be6ba7670df49aaa51b3da2949b37b7dfc8a1f598d74c2d003858c80acdb7591",
+      "source_clauses": 2,
+      "runtime_clauses": 2,
+      "arabic_words": 15,
+      "hindi_segments": 16,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Father warns against recounting dream; w8 contextual card omits plotting noun and should be completed; full paragraph and word ownership correct.",
+      "findings": [
+        "Y12-5-W8-context"
+      ]
+    },
+    {
+      "ref": "12:6",
+      "source_row_sha256": "adc333001c75cd5a41a7bbd30de0a5a8b56e5502132b09cd1ffff1e41474d82b",
+      "source_clauses": 3,
+      "runtime_clauses": 3,
+      "arabic_words": 25,
+      "hindi_segments": 30,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Chosen dream interpretation reading annotated; grace to Jacob family and two forefathers preserved.",
+      "findings": []
+    },
+    {
+      "ref": "12:7",
+      "source_row_sha256": "11af714351f6d159f9b073b336c293c6383e8cab607618dc27b697cb3a761bc4",
+      "source_clauses": 1,
+      "runtime_clauses": 1,
+      "arabic_words": 7,
+      "hindi_segments": 8,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Signs for questioners; supplied story wording shares Yusuf and brothers correctly.",
+      "findings": []
+    },
+    {
+      "ref": "12:8",
+      "source_row_sha256": "715cebc4ea66c3d272f4bbec6f57214f6f68a501ecdf3e96502121d51856e864",
+      "source_clauses": 2,
+      "runtime_clauses": 2,
+      "arabic_words": 15,
+      "hindi_segments": 15,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Brothers quoted complaint and accusation; father preference is not narrator judgment.",
+      "findings": []
+    },
+    {
+      "ref": "12:9",
+      "source_row_sha256": "50a8890904104be8001b022428e4afd8defccc33d8037d1d7c352870bdf8013b",
+      "source_clauses": 2,
+      "runtime_clauses": 3,
+      "arabic_words": 14,
+      "hindi_segments": 15,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Plots and future claim to become righteous; face metaphor rendered attention; valid distinct clauses.",
+      "findings": []
+    },
+    {
+      "ref": "12:10",
+      "source_row_sha256": "c2cf19e446b746c2e778c399f9e73ae4b2a8bdd4c85245ae119d808dcddfdd9a",
+      "source_clauses": 1,
+      "runtime_clauses": 2,
+      "arabic_words": 16,
+      "hindi_segments": 21,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Prohibition, well suggestion and conditional retained in correct order with precise if/then ownership.",
+      "findings": []
+    },
+    {
+      "ref": "12:11",
+      "source_row_sha256": "09300bd7d64f53f604a278960aa5edc326c361bc75839330d85dfea7b657cc90",
+      "source_clauses": 2,
+      "runtime_clauses": 2,
+      "arabic_words": 11,
+      "hindi_segments": 12,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Father address and question stay together; trust negation and professions of goodwill clear.",
+      "findings": []
+    },
+    {
+      "ref": "12:12",
+      "source_row_sha256": "1d193118668fa208c450196ceba4cf6a7c08c1aa4c1c47f038d66df55bbd7241",
+      "source_clauses": 2,
+      "runtime_clauses": 2,
+      "arabic_words": 8,
+      "hindi_segments": 9,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Eat/play purpose and promise of protection; no mistaken grazing interpretation.",
+      "findings": []
+    },
+    {
+      "ref": "12:13",
+      "source_row_sha256": "25b51ff223e99de39a0e65ffa4b56322db4be74b9f3c9ea4a2af873c81468c12",
+      "source_clauses": 2,
+      "runtime_clauses": 2,
+      "arabic_words": 13,
+      "hindi_segments": 16,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Shared me between inni and yahzununi; wolf fear/circumstance, not instruction to be unaware.",
+      "findings": []
+    },
+    {
+      "ref": "12:14",
+      "source_row_sha256": "00f68fce2ee1207ea3c46a67b4f683ee2c791e7e321baab6fc3bb7b3319dbd38",
+      "source_clauses": 1,
+      "runtime_clauses": 1,
+      "arabic_words": 9,
+      "hindi_segments": 10,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Concessive strong group and conditional wolf outcome clear.",
+      "findings": []
+    },
+    {
+      "ref": "12:15",
+      "source_row_sha256": "19cb25561a32c8ffc3b2b3bb8097114fd4dfcd801ed67f9626ca0ac9b46981e9",
+      "source_clauses": 1,
+      "runtime_clauses": 1,
+      "arabic_words": 17,
+      "hindi_segments": 24,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Decision to cast into well and inspiration; acknowledged referent alternatives for unaware retained.",
+      "findings": []
+    },
+    {
+      "ref": "12:16",
+      "source_row_sha256": "1e8ff883a1cfec89fa7ae2a7e023506ffa24f98c72e1f9451199f1c39b2af71c",
+      "source_clauses": 1,
+      "runtime_clauses": 1,
+      "arabic_words": 4,
+      "hindi_segments": 5,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Night arrival while crying; simple accurate source mapping.",
+      "findings": []
+    },
+    {
+      "ref": "12:17",
+      "source_row_sha256": "f06be8ada48a4e8047f2a501af6ce9401be5793a70d4716f71c846c9e1b01c79",
+      "source_clauses": 3,
+      "runtime_clauses": 3,
+      "arabic_words": 18,
+      "hindi_segments": 24,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Racing claim, supplies and wolf lie; concessive even if truthful statement correctly attributed.",
+      "findings": []
+    },
+    {
+      "ref": "12:18",
+      "source_row_sha256": "1e5165d0d7e621276fa2687024291875de271e63d7cf1f9c73954600ff5882f1",
+      "source_clauses": 3,
+      "runtime_clauses": 4,
+      "arabic_words": 18,
+      "hindi_segments": 26,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "False blood as fraudulent evidence; patience and passive mustaan note accurate.",
+      "findings": []
+    },
+    {
+      "ref": "12:19",
+      "source_row_sha256": "77e6a0b4b100708ed498d169d12016dee479197af6d5bdf320a5424af8cc7ae0",
+      "source_clauses": 4,
+      "runtime_clauses": 6,
+      "arabic_words": 16,
+      "hindi_segments": 21,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Caravan, water drawer, bucket, merchandise concealment; no unsupported story embellishments.",
+      "findings": []
+    },
+    {
+      "ref": "12:20",
+      "source_row_sha256": "e2adfa7c848afa241dbf3afddb0c6f4ba34cef17c6b65f576510e2467be172ef",
+      "source_clauses": 1,
+      "runtime_clauses": 2,
+      "arabic_words": 9,
+      "hindi_segments": 11,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Low priced sale and indifference; zahidin not praise for piety; amount and price relation correctly linked.",
+      "findings": []
+    },
+    {
+      "ref": "12:21",
+      "source_row_sha256": "4d5e4c5fb703a0bf0e961c07fb9325b4ae4df5a17667a0b814aeeab8b0e183e9",
+      "source_clauses": 3,
+      "runtime_clauses": 4,
+      "arabic_words": 32,
+      "hindi_segments": 37,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Egyptian purchaser, lodging, adoption hope, establishment and learned interpretation; all clauses clear.",
+      "findings": []
+    },
+    {
+      "ref": "12:22",
+      "source_row_sha256": "121d12b252ed29d4ad0cb22344147d34f6712156d3863cc606a5c040382b3eb3",
+      "source_clauses": 1,
+      "runtime_clauses": 2,
+      "arabic_words": 9,
+      "hindi_segments": 12,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Maturity, judgment wisdom and knowledge distinguished; reward for good retained.",
+      "findings": []
+    },
+    {
+      "ref": "12:23",
+      "source_row_sha256": "23b379924428b7b9576c8384845c7dedc767a26f4e8c51f72cfe3932b40d379c",
+      "source_clauses": 2,
+      "runtime_clauses": 5,
+      "arabic_words": 23,
+      "hindi_segments": 28,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Seduction idiom; heyt invitation; human-master reading explicitly documented and not mixed with divine alternative.",
+      "findings": []
+    },
+    {
+      "ref": "12:24",
+      "source_row_sha256": "038d0405a62273eef86e7a7be93aa172a93ec1da2a99b7c9a2af39cbe91c7f2d",
+      "source_clauses": 2,
+      "runtime_clauses": 4,
+      "arabic_words": 19,
+      "hindi_segments": 27,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Supported counterfactual inclination reading; sign unspecified; chosen servants passive form retained.",
+      "findings": []
+    },
+    {
+      "ref": "12:25",
+      "source_row_sha256": "97d31bee452c0b0d610e3b1885da966b836b4140687b9d0eea5c158f19594e0c",
+      "source_clauses": 2,
+      "runtime_clauses": 4,
+      "arabic_words": 23,
+      "hindi_segments": 27,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Dual race, rear shirt tear, husband encounter and false accusation retained.",
+      "findings": []
+    },
+    {
+      "ref": "12:26",
+      "source_row_sha256": "17c1ee3466157ef57d9ef26831166242d0e1fabde3da7f7b3c876cabb2240240",
+      "source_clauses": 1,
+      "runtime_clauses": 2,
+      "arabic_words": 19,
+      "hindi_segments": 21,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Defense, unnamed witness and forward-tear condition; continuing quotation and primary links accurate.",
+      "findings": []
+    },
+    {
+      "ref": "12:27",
+      "source_row_sha256": "d935dcaf61739c2610b8f2dd56108a64376226b5a315676700688a82c224d4e9",
+      "source_clauses": 1,
+      "runtime_clauses": 1,
+      "arabic_words": 10,
+      "hindi_segments": 11,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Opposite rear-tear condition; wife accusation disproved; continuity correctly marked.",
+      "findings": []
+    },
+    {
+      "ref": "12:28",
+      "source_row_sha256": "d6c8f7c0c9e7aebfaad552b1999a91f37aacd536ab083a235667f37d0c345a49",
+      "source_clauses": 1,
+      "runtime_clauses": 2,
+      "arabic_words": 13,
+      "hindi_segments": 15,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Husband reaction and feminine plural plotting claim remain quoted speech.",
+      "findings": []
+    },
+    {
+      "ref": "12:29",
+      "source_row_sha256": "1eacbfad91453cd1873aed9af9643b876888b203c83d8c4698f0c7869d208815",
+      "source_clauses": 3,
+      "runtime_clauses": 3,
+      "arabic_words": 10,
+      "hindi_segments": 12,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Address switches from Yusuf to wife with gender explained; sin not innocent mistake.",
+      "findings": []
+    },
+    {
+      "ref": "12:30",
+      "source_row_sha256": "6d3b112d8f2d90629d73584ff2205eabcc00557c841efcd13726bbe9a185af5b",
+      "source_clauses": 2,
+      "runtime_clauses": 3,
+      "arabic_words": 18,
+      "hindi_segments": 19,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Aziz treated as title; servant context, love metaphor and women statement retained.",
+      "findings": []
+    },
+    {
+      "ref": "12:31",
+      "source_row_sha256": "0056744e5ecd33045a4ab8e055dd88f23c2caa82326971fdab07cd1adfd3a665",
+      "source_clauses": 3,
+      "runtime_clauses": 5,
+      "arabic_words": 32,
+      "hindi_segments": 41,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Reception, knives, amazement and injured hands; restrictive in/illa shared precise ownership; no amputation or named crop.",
+      "findings": []
+    },
+    {
+      "ref": "12:32",
+      "source_row_sha256": "4b31744187d63d33d58d38db5108ee9cf1bab90403540778d99d1ade2765e4c5",
+      "source_clauses": 2,
+      "runtime_clauses": 3,
+      "arabic_words": 19,
+      "hindi_segments": 24,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Admission and refusal followed by explicit threat; relative pronoun shared ownership correct.",
+      "findings": []
+    },
+    {
+      "ref": "12:33",
+      "source_row_sha256": "71f43e749678409fa348b28c09226b9a6ea925e7dc87cac6d966db897eb7685c",
+      "source_clauses": 2,
+      "runtime_clauses": 2,
+      "arabic_words": 17,
+      "hindi_segments": 25,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Divine Lord and prison preference; conditional help request and inclination correctly traced.",
+      "findings": []
+    },
+    {
+      "ref": "12:34",
+      "source_row_sha256": "50fcab8460f9478e352ee501c9f1bc808711a9c45c1c3390859516924f5aa9b8",
+      "source_clauses": 1,
+      "runtime_clauses": 2,
+      "arabic_words": 10,
+      "hindi_segments": 12,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Main sentence and summary correctly identify women plotting; source clause note leaves ambiguous their after Yusuf and needs explicit women.",
+      "findings": [
+        "Y12-34-clause-note"
+      ]
+    },
+    {
+      "ref": "12:35",
+      "source_row_sha256": "3458e18d3f523eb257acc775f6d674a73e71318d5e46fc71bf061f81110ec68d",
+      "source_clauses": 1,
+      "runtime_clauses": 1,
+      "arabic_words": 11,
+      "hindi_segments": 15,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "After seeing innocence evidence despite imprisonment choice; temporal phrase and passive meaning clear.",
+      "findings": []
+    },
+    {
+      "ref": "12:36",
+      "source_row_sha256": "20ee62ffb05e791711d091cc7e9cb28fe63dc9125132ab504ae6315594fce59a",
+      "source_clauses": 3,
+      "runtime_clauses": 5,
+      "arabic_words": 27,
+      "hindi_segments": 34,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Two dreams, wine/grapes contextual explanation, bread and birds; shared dreamer pronouns correctly owned.",
+      "findings": []
+    },
+    {
+      "ref": "12:37",
+      "source_row_sha256": "e148a73b39e26e74769e89788be430355ede591ab674578af5efe0edf7034980",
+      "source_clauses": 3,
+      "runtime_clauses": 3,
+      "arabic_words": 26,
+      "hindi_segments": 31,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Chosen future food description reading supported by references; dream alternative documented; teaching and rejection of disbelieving religion retained.",
+      "findings": []
+    },
+    {
+      "ref": "12:38",
+      "source_row_sha256": "dec4814d43aa4c7eeb50c0040f412f0f52746a6bbc46f08467ab83cfc1e9903f",
+      "source_clauses": 3,
+      "runtime_clauses": 3,
+      "arabic_words": 26,
+      "hindi_segments": 31,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Forefathers and shared genitive case; ma kana idiom, no-association and gratitude retained.",
+      "findings": []
+    },
+    {
+      "ref": "12:39",
+      "source_row_sha256": "2517e5d95eb9799913c54da0095330d3991b3ad7312c78879c74745d8525ab9f",
+      "source_clauses": 1,
+      "runtime_clauses": 1,
+      "arabic_words": 9,
+      "hindi_segments": 10,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Vocative with question; many lords versus one prevailing Allah; exactly linked.",
+      "findings": []
+    },
+    {
+      "ref": "12:40",
+      "source_row_sha256": "1bcd7da0b75d9f1f02446fb65e1c3f0b89a7b94dcd143e43dfe8ab6bf94f4acb",
+      "source_clauses": 3,
+      "runtime_clauses": 5,
+      "arabic_words": 32,
+      "hindi_segments": 39,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Names, no evidence, exclusive judgment and exclusive worship; all negatives/restrictions mapped distinctly.",
+      "findings": []
+    },
+    {
+      "ref": "12:41",
+      "source_row_sha256": "39387f58d74a9e6b727e19e8d8a870846fc0cf2831dd64beb84569ce3cce2b87",
+      "source_clauses": 2,
+      "runtime_clauses": 2,
+      "arabic_words": 19,
+      "hindi_segments": 22,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Separate futures of two prisoners, human master, crucifixion, birds and decided matter intact.",
+      "findings": []
+    },
+    {
+      "ref": "12:42",
+      "source_row_sha256": "59abb852afd4c0dcf1019872c0ebce52e1e298c3ebe0705d0559b7175ba496e6",
+      "source_clauses": 2,
+      "runtime_clauses": 3,
+      "arabic_words": 18,
+      "hindi_segments": 23,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Released companion forgets to mention Yusuf to human master; several years retained; zann reading documented.",
+      "findings": []
+    },
+    {
+      "ref": "12:43",
+      "source_row_sha256": "57089f23fcd40ce070ed33db6c959c8a5e87fdfc8f114eb0b124f75de9616ed0",
+      "source_clauses": 2,
+      "runtime_clauses": 2,
+      "arabic_words": 24,
+      "hindi_segments": 32,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "King dream repeated seeing, seven quantities, dry ears without added explicit numeral; request with condition intact.",
+      "findings": []
+    },
+    {
+      "ref": "12:44",
+      "source_row_sha256": "8cd76363dbe6e76fd6a03cdd5e1a532339d584d8461d343bddb843b8a555d41e",
+      "source_clauses": 1,
+      "runtime_clauses": 2,
+      "arabic_words": 8,
+      "hindi_segments": 9,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Mixed dream image and courtiers human we explained; ignorance of interpretation retained.",
+      "findings": []
+    },
+    {
+      "ref": "12:45",
+      "source_row_sha256": "e08beb4d7faa4391efb5b494cf00fb8dc023b5d92001a58bd5e20199d5986d11",
+      "source_clauses": 1,
+      "runtime_clauses": 1,
+      "arabic_words": 11,
+      "hindi_segments": 12,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Released prisoner remembers after long interval; ummah temporal not community; journey ellipsis noted.",
+      "findings": []
+    },
+    {
+      "ref": "12:46",
+      "source_row_sha256": "576a8bc1495ccd992075111dba9062c79b23cc812bebc016301526d7c9cd0257",
+      "source_clauses": 1,
+      "runtime_clauses": 1,
+      "arabic_words": 22,
+      "hindi_segments": 25,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Dream request, all quantities and return purpose preserved; somewhat literal but intelligible Hindi not marked error.",
+      "findings": []
+    },
+    {
+      "ref": "12:47",
+      "source_row_sha256": "98b839b658cb433917ab6ce7646d34de72551b160e1fddbb286e1ad3b1741d23",
+      "source_clauses": 1,
+      "runtime_clauses": 2,
+      "arabic_words": 14,
+      "hindi_segments": 17,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Seven years cultivation then grain in ears with food exception; forecast-instruction reading valid.",
+      "findings": []
+    },
+    {
+      "ref": "12:48",
+      "source_row_sha256": "3a64f13d053599740cee7ce043bfa9eba3e1a67eca6fcc14e6fb5520a2c1f441",
+      "source_clauses": 2,
+      "runtime_clauses": 2,
+      "arabic_words": 15,
+      "hindi_segments": 18,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Seven hard years consume stored grain metaphor; small reserve remains exception in same clause.",
+      "findings": []
+    },
+    {
+      "ref": "12:49",
+      "source_row_sha256": "9d28fa7942624ccbcfcdecc5bca11d630d8d92a06d00c8bb14b92948a5a3033e",
+      "source_clauses": 1,
+      "runtime_clauses": 1,
+      "arabic_words": 11,
+      "hindi_segments": 10,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Rain relief and pressing produce; no named particular crop; speech ends correctly.",
+      "findings": []
+    },
+    {
+      "ref": "12:50",
+      "source_row_sha256": "d0e7276da068d2af43582676a234bf402d7e3e29b1129e4751eec84447e329d3",
+      "source_clauses": 2,
+      "runtime_clauses": 3,
+      "arabic_words": 22,
+      "hindi_segments": 24,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "King summons, envoy, inquiry about women and injury; human rabbika distinguished from divine rabbi.",
+      "findings": []
+    },
+    {
+      "ref": "12:51",
+      "source_row_sha256": "26daee8a03c83be8e67e7a03e225afefbfbb4d9c607643f22ae338021d286a72",
+      "source_clauses": 3,
+      "runtime_clauses": 6,
+      "arabic_words": 29,
+      "hindi_segments": 35,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Inquiry, women denial, wife admission and truthful Yusuf; no accidental exoneration of wife.",
+      "findings": []
+    },
+    {
+      "ref": "12:52",
+      "source_row_sha256": "be772cd844a5a52fe9dc2cab60b5d23690e9d281edaaf895b3067d80fbfe83dd",
+      "source_clauses": 1,
+      "runtime_clauses": 1,
+      "arabic_words": 12,
+      "hindi_segments": 14,
+      "pass1": "read current main, summary, every base/context/note, clause note and Arabic-to-Hindi span",
+      "pass2": "reread canonical Arabic, current paragraph, Omari/Jalandhari/Saheeh comparisons, all clause notes and every Hindi reverse fragment",
+      "observation": "Documented Yusuf-speaker reading and wife-continuation alternative; absence/betrayal and negated guidance idiom correct.",
+      "findings": []
+    }
+  ],
+  "limits": [
+    "No source files edited by this reviewer.",
+    "No native tap execution claimed by this semantic review; trace is from the current data and UI consumption code.",
+    "One independent reviewer did both passes; independence is relative to root/author, not between this reviewer’s own passes."
+  ]
+}
