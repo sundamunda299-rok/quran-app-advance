@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "scope": "Focused Para16 regression; extra complete Para15 traversal inherited by original method",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "layouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "execution": "fresh JVM for every bounded Maven batch; no reruns",
+  "startedUtc": "2026-12-09T09:36:55.990735+00:00",
+  "expectedMethods": [
+    "juzSixteenFreshRereadLiteralTargetsAtBothWidths",
+    "juzSixteenFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+    "juzSixteenFreshRereadWordCardsAtBothWidths",
+    "juzSixteenReviewedLiteralTargetsAtBothWidths",
+    "juzSixteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+    "juzSixteenReviewedWordMeaningsAtBothWidths",
+    "juzSixteenOpeningWordsKeepTheirOwnIdentities",
+    "productionTapsForEveryJuzFifteenAndSixteenWord"
+  ],
+  "expectedCount": 8,
+  "totalDiscoveredMethods": 269,
+  "batches": [
+    {
+      "selected": [
+        "juzSixteenFreshRereadLiteralTargetsAtBothWidths",
+        "juzSixteenFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+        "juzSixteenFreshRereadWordCardsAtBothWidths"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 32.681,
+      "methods": [
+        {
+          "name": "juzSixteenFreshRereadWordCardsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 7.567
+        },
+        {
+          "name": "juzSixteenFreshRereadReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 4.741
+        },
+        {
+          "name": "juzSixteenFreshRereadLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 1.066
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "selected": [
+        "juzSixteenReviewedLiteralTargetsAtBothWidths",
+        "juzSixteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+        "juzSixteenReviewedWordMeaningsAtBothWidths",
+        "juzSixteenOpeningWordsKeepTheirOwnIdentities"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 32.737,
+      "methods": [
+        {
+          "name": "juzSixteenOpeningWordsKeepTheirOwnIdentities",
+          "outcome": "passed",
+          "seconds": 7.125
+        },
+        {
+          "name": "juzSixteenReviewedLiteralTargetsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 8.919
+        },
+        {
+          "name": "juzSixteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+          "outcome": "passed",
+          "seconds": 9.591
+        },
+        {
+          "name": "juzSixteenReviewedWordMeaningsAtBothWidths",
+          "outcome": "passed",
+          "seconds": 4.133
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "selected": [
+        "productionTapsForEveryJuzFifteenAndSixteenWord"
+      ],
+      "mavenExit": 0,
+      "wallSeconds": 52.807,
+      "methods": [
+        {
+          "name": "productionTapsForEveryJuzFifteenAndSixteenWord",
+          "outcome": "passed",
+          "seconds": 49.578
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "status": "passed",
+  "finishedUtc": "2026-12-09T09:38:54.324980+00:00",
+  "wallSeconds": 118.332,
+  "testSeconds": 92.72,
+  "exactCoverage": true,
+  "inputsUnchanged": true,
+  "counts": {
+    "passed": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "tests": 8
+  }
+}

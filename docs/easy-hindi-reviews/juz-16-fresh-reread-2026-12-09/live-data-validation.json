@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-09",
+  "edition": "1.3.83",
+  "description": "Observed live final-source structural, semantic and mutation-control results. Native execution and accepted-history replay are separate evidence.",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "tools/validate_easy_hindi.py"
+      ],
+      "returnCode": 0,
+      "wallSeconds": 1.15,
+      "output": "{\n  \"check\": \"STRUCTURE_ONLY_NOT_SCHOLARLY_APPROVAL\",\n  \"ayahs\": 6229,\n  \"expectedAyahs\": 6229,\n  \"missingAyahs\": 0,\n  \"clauses\": 9559,\n  \"groups\": 76932,\n  \"pendingClauses\": 0,\n  \"readyForStructuralRelease\": true\n}\n"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-16-fresh-reread-2026-12-09/verify.py"
+      ],
+      "returnCode": 0,
+      "wallSeconds": 1.068,
+      "output": "{\"arabicBodyWords\": 2747, \"ayahs\": 269, \"changedHindiParagraphs\": 3, \"changedRowsIndependentlyReread\": 34, \"changedSourceRows\": 34, \"continuationLexicalTargets\": 9, \"continuationSegments\": 6, \"explicitFixtureMigrations\": 17, \"freshBaselineReadingRows\": 269, \"hindiBodyTargets\": 5879, \"hindiOpeningTargets\": 24, \"immutableInputs\": 10, \"newLiteralCases\": 68, \"newNoteCases\": 50, \"newReverseCases\": 117, \"openingWords\": 8, \"preservedOutsideScopeRowsAcrossLayers\": 222, \"retainedClauseCases\": 75, \"retainedContinuationCases\": 9, \"retainedLiteralCases\": 424, \"retainedNoteCases\": 351, \"retainedQuotationCases\": 7, \"retainedReverseCases\": 450, \"runtimeClauses\": 484, \"wordCardTripletsCompared\": 2747}\nPASS: all 269 live Para16 ayahs, exact semantic expectations, card parity, continuations and actual reading records\n"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/easy-hindi-reviews/juz-16-fresh-reread-2026-12-09/test_review.py"
+      ],
+      "returnCode": 0,
+      "wallSeconds": 4.08,
+      "output": ".................\n----------------------------------------------------------------------\nRan 17 tests in 3.893s\n\nOK\n"
+    }
+  ]
+}
