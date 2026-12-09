@@ -12,8 +12,11 @@ test_redirected_and_traversal_inputs_are_rejected (__main__.PublicationBoundary.
 test_reviewed_successor_cannot_be_silently_replaced (__main__.PublicationBoundary.test_reviewed_successor_cannot_be_silently_replaced) ... ok
 test_same_live_checkout_cannot_masquerade_as_accepted_history (__main__.PublicationBoundary.test_same_live_checkout_cannot_masquerade_as_accepted_history) ... ok
 test_unrelated_accepted_bytes_cannot_change (__main__.PublicationBoundary.test_unrelated_accepted_bytes_cannot_change) ... ok
+test_detached_fetched_history_survives_shallow_parent_preparation (__main__.ShallowParentSnapshots.test_detached_fetched_history_survives_shallow_parent_preparation) ... ok
+test_snapshot_cannot_replace_existing_files_or_nest_inside_live_tree (__main__.ShallowParentSnapshots.test_snapshot_cannot_replace_existing_files_or_nest_inside_live_tree) ... ok
+test_wrong_parent_tree_is_rejected_before_creating_snapshot (__main__.ShallowParentSnapshots.test_wrong_parent_tree_is_rejected_before_creating_snapshot) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 3.770s
+Ran 17 tests in 3.587s
 
 OK

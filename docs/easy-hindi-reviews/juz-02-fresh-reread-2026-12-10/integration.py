@@ -39,7 +39,7 @@ EXPORT = 'data/easy-hindi/002.json'
 RUNTIME = 'app/src/main/assets/easy-hindi/002.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
-CONTRACT_SHA256 = 'aba6905c3403428715fb04849a2d51ca2920aaef96f6daa3906e336e56fff79b'
+CONTRACT_SHA256 = '7aaec28b6fdb626df7381b4da49c64eb1b021166456b0518dbd918f5a88926ca'
 SUCCESSORS = {SOURCE, EXPORT, RUNTIME, BUILDER, NATIVE, WORKFLOW, MANIFEST, ASSET_MANIFEST}
 CURRENT_SCRIPTS = ('verify.py', 'test_review.py', 'test_integration.py')
 NATIVE_ACCEPTED_COUNT = 321
@@ -273,6 +273,13 @@ def expected_workflow():
     marker = "      - 'docs/easy-hindi-reviews/juz-02-word-review-2026-12-07/**'\n"
     require(text.count(marker) == 2, 'Accepted workflow filter inventory changed')
     text = text.replace(marker, marker + f"      - '{DIRECTORY}/**'\n")
+    parent_preparation = ('          python3 docs/easy-hindi-reviews/'
+                          'juz-06-fresh-reread-2026-12-10/integration.py '
+                          '--para6-prepare-parent "$RUNNER_TEMP/accepted-para6-parent"\n')
+    require(text.count(parent_preparation) == 2, 'Accepted Para 6 parent preparation inventory changed')
+    text = text.replace(parent_preparation,
+                        f'          python3 {DIRECTORY}/prepare_parent_snapshot.py '
+                        '"$RUNNER_TEMP/accepted-para6-parent"\n')
     preparation = f'''      - name: Prepare accepted main before the fresh Para 2 reread
         run: |
           set -euo pipefail
@@ -315,7 +322,7 @@ def verify(root=ROOT):
     verify_metadata(helper, root)
     native = verify_native(helper, root)
     require(safe_bytes(root, WORKFLOW) == expected_workflow(),
-            'Workflow changed beyond exact replay routing and new live Para 2 gates')
+            'Workflow changed beyond exact replay routing, shallow snapshot preparation and live Para 2 gates')
     return {'status': 'PASS', 'baseline': BASELINE, 'preservedAcceptedFiles': BASELINE_FILE_COUNT,
             'reviewedSuccessorFiles': len(SUCCESSORS), 'scope': scope, 'native': native,
             'retainedOfflineCommands': len(replay_commands()), 'historicalReadingCreditForCurrentRows': 0}

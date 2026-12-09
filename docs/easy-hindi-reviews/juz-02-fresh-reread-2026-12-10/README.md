@@ -96,6 +96,12 @@ python docs/easy-hindi-reviews/juz-02-fresh-reread-2026-12-10/test_review.py
 python docs/easy-hindi-reviews/juz-02-fresh-reread-2026-12-10/test_integration.py
 ```
 
-नई अर्थ-जाँच का संरचित परिणाम [tests/semantic-verification.json](tests/semantic-verification.json) में है। अंतिम [publication verification](tests/integration-verification.json), [14 नियंत्रणों का log](tests/integration-controls.log) और [accepted Para 6 verifier replay](tests/accepted-para6-replay.log) भी इसी `tests` directory तथा publication contract के साथ रखे जाते हैं। पारा 6 मर्ज से पहले और बाद के native प्रमाण अलग रखे गए हैं, ताकि पुराने execution को नए संयुक्त tree का execution न बताया जाए।
+नई अर्थ-जाँच का संरचित परिणाम [tests/semantic-verification.json](tests/semantic-verification.json) में है। अंतिम [publication verification](tests/integration-verification.json), [17 नियंत्रणों का log](tests/integration-controls.log) और [accepted Para 6 verifier replay](tests/accepted-para6-replay.log) भी इसी `tests` directory तथा publication contract के साथ रखे जाते हैं। पारा 6 मर्ज से पहले और बाद के native प्रमाण अलग रखे गए हैं, ताकि पुराने execution को नए संयुक्त tree का execution न बताया जाए।
+
+### CI में अधूरे Git इतिहास की तैयारी का सुधार
+
+पहली PR CI में पुराने पारा 6 parent की तैयारी `unable to read tree` पर रुकी। `--depth=1` से केवल SHA द्वारा fetched commit स्थानीय source में मौजूद था, लेकिन shallow source पर `clone --shared` उसकी object sharing कायम नहीं रख पाया। नया [prepare_parent_snapshot.py](prepare_parent_snapshot.py) अलग Git checkout बनाकर पहले से fetched object store और उसकी shallow boundaries स्पष्ट रूप से साझा करता है। उसके बाद पारा 6 का **मूल, अपरिवर्तित authenticator** exact accepted commit, tree और पूरी फ़ाइल-सूची जाँचता है। पुराने 54 offline command/argument जोड़े तथा उनकी जाँचें समान हैं।
+
+तीन अतिरिक्त वास्तविक Git regression tests बिना branch-ref वाले दो पुराने fetched commits की उपलब्धता, shallow history traversal, गलत tree की अस्वीकृति और पहले से मौजूद फ़ाइलों के संरक्षण की जाँच करते हैं। असफल CI तथा स्थानीय reproduction का विवरण [ci-snapshot-followup.json](ci-snapshot-followup.json) में है। यह तैयारी का सुधार है; अर्थ-पाठ, native assertions और पहले के receipts नहीं बदले।
 
 यह स्रोतों से तुलना सहित दो पूर्ण AI पढ़ाइयों और स्वतंत्र अंतिम सुधार-जाँच का रिकॉर्ड है। मानव आलिम की स्वीकृति का दावा नहीं है; manifest में यह सीमा स्पष्ट है। उत्पादन वाले reader code में बदलाव आवश्यक नहीं मिला।

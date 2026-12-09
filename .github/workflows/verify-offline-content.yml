@@ -651,7 +651,7 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin c83ce2e6da8cac3f3982211cea2a14fb8cf67980
-          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py --para6-prepare-parent "$RUNNER_TEMP/accepted-para6-parent"
+          python3 docs/easy-hindi-reviews/juz-02-fresh-reread-2026-12-10/prepare_parent_snapshot.py "$RUNNER_TEMP/accepted-para6-parent"
       - name: Prepare accepted main before the fresh Para 2 reread
         run: |
           set -euo pipefail
@@ -1167,7 +1167,7 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin c83ce2e6da8cac3f3982211cea2a14fb8cf67980
-          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py --para6-prepare-parent "$RUNNER_TEMP/accepted-para6-parent"
+          python3 docs/easy-hindi-reviews/juz-02-fresh-reread-2026-12-10/prepare_parent_snapshot.py "$RUNNER_TEMP/accepted-para6-parent"
       - name: Prepare accepted main before the fresh Para 2 reread
         run: |
           set -euo pipefail
