@@ -33,7 +33,7 @@ class Para11Integration(unittest.TestCase):
         self.assertEqual(result['status'], 'PASS')
         self.assertEqual((result['preservedAcceptedFiles'], result['reviewedSuccessors'],
                           result['preservedNativeMethods'], result['currentNativeMethods']),
-                         (3405, 17, 281, 287))
+                         (3520, 17, 285, 291))
         self.assertEqual(result['scope']['reviewedLayerRows'], 453)
         self.assertEqual(result['semanticAudit']['status'], 'passed')
 
@@ -236,7 +236,7 @@ class Para11Integration(unittest.TestCase):
             verify.assert_not_called()
 
     def test_direct_script_cannot_replace_historical_arguments(self):
-        with patch.object(sys, 'argv', ['integration.py', '--accepted-script', review.PREVIOUS + '/verify.py',
+        with patch.object(sys, 'argv', ['integration.py', '--accepted-script', review.PREVIOUS + '/test_integration.py',
                                        '--parent-review-test']), patch.object(review, 'verify') as verify:
             with self.assertRaisesRegex(ValueError, 'cannot replace a historical replay'):
                 review.main()
@@ -296,7 +296,7 @@ class Para11Integration(unittest.TestCase):
 
     def test_incoming_para_twelve_metadata_is_not_reversioned_or_removed(self):
         original = review.safe_bytes
-        for key, remove in ((key, remove) for key in ('paraTwelveFreshReview', 'paraThirteenFreshReview')
+        for key, remove in ((key, remove) for key in ('paraTenFreshReview', 'paraTwelveFreshReview', 'paraThirteenFreshReview')
                             for remove in (False, True)):
             def read(root, path, mode=None):
                 raw = original(root, path, mode)
@@ -325,8 +325,9 @@ class Para11Integration(unittest.TestCase):
 
     def test_incoming_para_twelve_validator_remains_immutable(self):
         receipt = review.load_contract()
-        for directory in (review.PARA_TWELVE, review.PREVIOUS):
-            with self.subTest(review=directory), self.altered_bytes(directory + '/verify.py', lambda raw: raw + b'\n'):
+        for path in (review.PARA_TWELVE + '/verify.py', review.PARA_THIRTEEN + '/verify.py',
+                     review.PARA_TEN + '/integration.py', review.PREVIOUS + '/integration.py'):
+            with self.subTest(review=path), self.altered_bytes(path, lambda raw: raw + b'\n'):
                 with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
                     review.verify_files(receipt)
 
@@ -336,7 +337,7 @@ class Para11Integration(unittest.TestCase):
         old_command = f'python3 {review.PREVIOUS}/integration.py'
         new_command = f'python3 {review.DIRECTORY}/integration.py'
         inherited = [line for line in before.splitlines() if old_command in line]
-        self.assertEqual(len(inherited), 15)
+        self.assertEqual(len(inherited), 21)
         for line in inherited:
             self.assertIn(line.replace(old_command, new_command), after)
         preparation = '      - name: Prepare accepted main before the fresh Para 12 reread\n'
@@ -345,9 +346,14 @@ class Para11Integration(unittest.TestCase):
         self.assertEqual(after.count('snapshot="$RUNNER_TEMP/accepted-para12-baseline"'), 2)
         self.assertEqual(after.count('snapshot="$RUNNER_TEMP/accepted-para13-baseline"'), 2)
         self.assertEqual(after.count('snapshot="$RUNNER_TEMP/accepted-para11-baseline"'), 2)
-        self.assertIn(f'{new_command} --accepted-script {review.PREVIOUS}/verify.py', after)
-        self.assertIn(f'{new_command} --accepted-script {review.PREVIOUS}/test_review.py', after)
-        self.assertEqual(after.count(f'          python3 {review.PREVIOUS}/verify.py\n'), 1)
+        for snapshot in ('accepted-para10', 'accepted-main12', 'accepted-para10-baseline',
+                         'accepted-para10-main12', 'accepted-main13'):
+            line = f'git worktree add --detach "$RUNNER_TEMP/{snapshot}"'
+            self.assertEqual(before.count(line), 2, snapshot)
+            self.assertEqual(after.count(line), 2, snapshot)
+        self.assertIn(f'{new_command} --accepted-script {review.PREVIOUS}/test_integration.py', after)
+        self.assertEqual(after.count(f'          python3 {review.PARA_THIRTEEN}/verify.py\n'), 1)
+        self.assertEqual(after.count('          python3 tools/test_easy_hindi_validation.py JuzTenDeepReviewGate\n'), 1)
 
     def test_incoming_para_thirteen_options_are_forwarded_unchanged(self):
         for forwarded in (['--accepted-check', 'test_review.py'],
@@ -370,6 +376,26 @@ class Para11Integration(unittest.TestCase):
         with self.altered_bytes(review.PARALLEL_TESTS, lambda raw: raw.replace(marker, extra + marker, 1)):
             with self.assertRaisesRegex(ValueError, 'Parallel reader test changed beyond the two'):
                 review.verify_parallel_reader_scope()
+
+    def test_incoming_para_ten_lineage_options_are_forwarded_unchanged(self):
+        for forwarded in (
+                ['--main13-current-only'],
+                ['--main13-script', 'test_review.py'],
+                ['--main13-lineage', 'combined', '--main13-snapshot', '/tmp/prior10main12',
+                 '--main13-lineage-current-only'],
+                ['--main13-lineage', 'combined', '--main13-script', 'test_integration.py'],
+                ['--main13-lineage', 'combined', '--lineage-script', 'test_review.py'],
+                ['--main13-lineage', 'combined', '--accepted-lineage', 'para10', '--lineage-current-only'],
+                ['--main13-lineage', 'combined', '--accepted-lineage', 'para10',
+                 '--lineage-snapshot', '/tmp/prior10', '--lineage-script', 'test_integration.py'],
+                ['--main13-lineage', 'combined', '--accepted-lineage', 'para10',
+                 '--para10-baseline-snapshot', '/tmp/prior10baseline', '--accepted-para15-test', 'test_review.py']):
+            with self.subTest(arguments=forwarded):
+                verify, authenticate, run = self.run_route(forwarded)
+                self.assertEqual(run.call_count, 1)
+                self.assertEqual(run.call_args.args[0],
+                                 [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / 'integration.py'), *forwarded])
+                self.assertEqual((verify.call_count, authenticate.call_count), (2, 2))
 
 
 if __name__ == '__main__':

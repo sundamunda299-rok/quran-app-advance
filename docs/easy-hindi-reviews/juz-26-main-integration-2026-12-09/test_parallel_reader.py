@@ -55,6 +55,8 @@ class ParallelReaderChecks(unittest.TestCase):
                          'app/src/main/assets/fatiha-hindi.json', 'app/src/main/assets/fonts/AmiriQuran.ttf',
                          'app/src/main/assets/quran.sqlite', 'app/src/main/assets/content-manifest.json',
                          'app/src/main/assets/easy-hindi/046.json',
+                         'data/easy-hindi/008.json', 'source-vault/easy-hindi/surah-008.json',
+                         'data/easy-hindi/009.json', 'source-vault/easy-hindi/surah-009.json',
                          'data/easy-hindi/018.json', 'source-vault/easy-hindi/surah-018.json',
                          'data/easy-hindi/019.json', 'source-vault/easy-hindi/surah-019.json',
                          'data/easy-hindi/020.json', 'source-vault/easy-hindi/surah-020.json',

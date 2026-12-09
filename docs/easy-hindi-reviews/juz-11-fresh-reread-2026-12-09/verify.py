@@ -21,9 +21,9 @@ from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[3]
 REVIEW = Path(__file__).resolve().parent
-# Paras 12 and 13 reached main while this review was running. Preserve both
-# accepted publications; keep original Para 11 defects as negative controls.
-BASELINE = "2982bc64c4e4096e349ae7ce9f8e612af0803485"
+# Paras 12, 13 and 10 reached main while this review was running. Preserve
+# their accepted publications and keep original Para 11 defects as controls.
+BASELINE = "0f71b7f554913a80c2bad45e7d4c341e3f794fe4"
 NEGATIVE_BASELINE = "3494c42760bf614c649965ddd54f609eb302202b"
 RANGES = {9: (93, 129), 10: (1, 109), 11: (1, 5)}
 FIXTURE_COUNTS = {"literal": 55, "reverse": 75, "note": 41,

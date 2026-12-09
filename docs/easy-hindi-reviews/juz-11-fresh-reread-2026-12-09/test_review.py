@@ -289,6 +289,33 @@ class ReviewMutations(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, 'Out-of-scope file changed'):
                             review.scope_checks(review.ROOT, self.baseline, self.layers)
 
+    def test_incoming_para_ten_tawbah_prefix_cannot_roll_back_in_any_layer(self):
+        before_para_ten = review.Baseline(review.ROOT, '2982bc64c4e4096e349ae7ce9f8e612af0803485')
+        for index, relative in enumerate(review.paths(9)):
+            with self.subTest(layer=relative):
+                layers = copy.deepcopy(self.layers)
+                previous = review.read_json(before_para_ten.read(relative))
+                if index == 2:
+                    for ayah in range(1, 93):
+                        layers[9][index]['verses'][str(ayah)] = previous['verses'][str(ayah)]
+                else:
+                    layers[9][index][:92] = previous[:92]
+                self.assertNotEqual(layers[9][index], self.layers[9][index])
+                with self.assertRaisesRegex(ValueError, 'Outside Para 11 rows changed'):
+                    review.scope_checks(review.ROOT, self.baseline, layers)
+
+    def test_incoming_para_ten_anfal_files_cannot_roll_back(self):
+        before_para_ten = review.Baseline(review.ROOT, '2982bc64c4e4096e349ae7ce9f8e612af0803485')
+        original_read = Path.read_bytes
+        for relative in review.paths(8):
+            with self.subTest(file=relative):
+                target = review.ROOT / relative
+                before = before_para_ten.read(relative)
+                self.assertNotEqual(before, original_read(target))
+                with mock.patch.object(Path, 'read_bytes', lambda path: before if path == target else original_read(path)):
+                    with self.assertRaisesRegex(ValueError, 'Out-of-scope file changed'):
+                        review.scope_checks(review.ROOT, self.baseline, self.layers)
+
     def test_missing_outside_surah_cannot_disappear_from_inventory(self):
         with tempfile.TemporaryDirectory(prefix="juz11-outside-inventory-") as folder:
             root = Path(folder)

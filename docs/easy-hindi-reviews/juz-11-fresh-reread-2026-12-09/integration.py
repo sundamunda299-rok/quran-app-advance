@@ -22,12 +22,14 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '2982bc64c4e4096e349ae7ce9f8e612af0803485'
-BASELINE_TREE = 'fed4273c53c50809319f0068f707b3a8bda0b388'
-BASELINE_FILE_COUNT = 3405
-EDITION = '1.3.87'
-PREVIOUS = 'docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09'
+BASELINE = '0f71b7f554913a80c2bad45e7d4c341e3f794fe4'
+BASELINE_TREE = '08282cc279c2b8846c0c7e31ac55126fc3061300'
+BASELINE_FILE_COUNT = 3520
+EDITION = '1.3.88'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-10-main13-integration-2026-12-09'
+PARA_TEN = 'docs/easy-hindi-reviews/juz-10-deep-review-2026-12-09'
 PARA_TWELVE = 'docs/easy-hindi-reviews/juz-12-fresh-reread-2026-12-09'
+PARA_THIRTEEN = 'docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
@@ -41,7 +43,7 @@ CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
 # The integrating reviewer seals this only after reviewing the complete receipt.
-CONTRACT_SHA256 = 'dbcb604116ab250b332b584a406923904cc9a1dc0b1c9682dd42b28031077c15'
+CONTRACT_SHA256 = '34096d3381ea2cf13bcb626d34cafda104c7d4b5829b6c22167dc896ccc2a155'
 SURAHS = (9, 10, 11)
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in SURAHS}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi')
@@ -60,8 +62,7 @@ NATIVE_ADDITIONS = {
     'paraElevenFreshDisplayedContinuationPaintsOnlyExactWordsBothWays',
     'paraElevenFreshDisplayedContinuationPreservesMissingPredecessorFallback',
 }
-ACCEPTED_SCRIPTS = {PREVIOUS + '/' + name
-                    for name in ('verify.py', 'test_review.py')}
+ACCEPTED_SCRIPTS = {PREVIOUS + '/test_integration.py'}
 STATUS = 'JUZ_11_FRESH_COMPLETE_ARABIC_HINDI_REREADING_WITH_PRECISE_WORD_CARDS_AND_SHARED_OWNERS_COMPLETED'
 
 
@@ -278,31 +279,32 @@ def expected_workflow():
         require(text.count(anchor) == 1, 'Accepted offline job differs: ' + name)
         text = text.replace(anchor, preparation + anchor, 1)
     old_gate = f'python3 {PREVIOUS}/integration.py'
-    require(text.count(old_gate) == 15, 'Accepted Para 13 gate routes differ')
+    require(text.count(old_gate) == 21, 'Accepted Para 10 main13 gate routes differ')
     text = text.replace(old_gate, f'python3 {DIRECTORY}/integration.py')
-    for name in ('verify.py', 'test_review.py'):
-        before = f'          python3 {PREVIOUS}/{name}\n'
-        require(text.count(before) == 1, 'Accepted direct Para 13 route differs: ' + name)
-        after = f'          python3 {DIRECTORY}/integration.py --accepted-script {PREVIOUS}/{name}\n'
-        if name == 'test_review.py':
-            # This unchanged verifier selects only Para 13. Its data and
-            # reading receipts remain immutable, so also check it live once.
-            after += f'          python3 {PREVIOUS}/verify.py\n'
-            after += ''.join(f'          python3 {DIRECTORY}/{current}\n'
-                             for current in ('verify.py', 'test_review.py', 'test_integration.py'))
-        text = text.replace(before, after, 1)
+    before = f'          python3 {PREVIOUS}/test_integration.py\n'
+    require(text.count(before) == 1, 'Accepted direct Para 10 main13 controls route differs')
+    after = f'          python3 {DIRECTORY}/integration.py --accepted-script {PREVIOUS}/test_integration.py\n'
+    # The incoming workflow already runs the unchanged Para 13 verifier live.
+    # The Para 10 semantic class also selects exactly its own 127 ayahs, so
+    # retain both live checks alongside the authenticated historical union.
+    require(text.count(f'          python3 {PARA_THIRTEEN}/verify.py\n') == 1,
+            'Accepted live Para 13 semantic route differs')
+    after += '          python3 tools/test_easy_hindi_validation.py JuzTenDeepReviewGate\n'
+    after += ''.join(f'          python3 {DIRECTORY}/{current}\n'
+                     for current in ('verify.py', 'test_review.py', 'test_integration.py'))
+    text = text.replace(before, after, 1)
     return text.encode()
 
 
 def verify_workflow(root=ROOT):
     require(safe_bytes(root, WORKFLOW) == expected_workflow(),
-            'Workflow differs beyond exact Para 13 preservation and Para 11 replay routing')
+            'Workflow differs beyond exact Para 10 main13 preservation and Para 11 replay routing')
 
 
 def verify_native(helper, root=ROOT):
     old, _ = helper.native_methods(original(NATIVE))
     new, _ = helper.native_methods(safe_bytes(root, NATIVE))
-    require(len(old) == 281 and set(new) == set(old) | NATIVE_ADDITIONS,
+    require(len(old) == 285 and set(new) == set(old) | NATIVE_ADDITIONS,
             'Native test inventory changed outside the six Para 11 additions')
     require(all(new[name] == body for name, body in old.items()), 'An accepted native test body changed')
     return len(old), len(new)
@@ -387,9 +389,9 @@ def authenticate_snapshot(snapshot):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    # Distinct wrapper names forward every accepted Para 13 option, including
-    # --current-only, --snapshot and --accepted-check, as well
-    # as all older arguments that its own immutable wrapper forwards further.
+    # Distinct wrapper names forward every accepted --main13-* option, all
+    # Para 10 lineage options, and all older arguments unchanged through
+    # their own immutable wrappers.
     parser.add_argument('--verify-current-only', action='store_true')
     parser.add_argument('--accepted-baseline', type=Path,
                         default=Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para11-baseline')

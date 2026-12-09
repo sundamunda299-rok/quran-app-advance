@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-09",
+  "status": "PASS",
+  "basis": "Read-only GitHub Actions API results plus exact local Git tree equality for the accepted publications. The cancelled Para13 run48302252309 is not used as passing evidence.",
+  "runs": [
+    {
+      "runId": 48303339063,
+      "url": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48303339063",
+      "headSha": "87037541f6fe75d7583743e5d4252addf452d92d",
+      "status": "completed",
+      "conclusion": "success",
+      "runAttempt": 1,
+      "createdAt": "2026-12-09T12:36:29Z",
+      "updatedAt": "2026-12-09T13:03:52Z",
+      "acceptedCommit": "87037541f6fe75d7583743e5d4252addf452d92d",
+      "acceptedTree": "34ded29aa2d3962b7db703dafa3a4e700684937e",
+      "headTreeEqualsAcceptedTree": true,
+      "jobs": [
+        {
+          "id": 148301387105,
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148301387537,
+          "name": "reader-taps",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148301387632,
+          "name": "Historical offline (para26)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148301387808,
+          "name": "Historical offline (main)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "runId": 48302269014,
+      "url": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48302269014",
+      "headSha": "08fac73257b13ae53716291f1894c98c2de2ef4a",
+      "status": "completed",
+      "conclusion": "success",
+      "runAttempt": 1,
+      "createdAt": "2026-12-09T12:30:21Z",
+      "updatedAt": "2026-12-09T13:01:35Z",
+      "acceptedCommit": "2982bc64c4e4096e349ae7ce9f8e612af0803485",
+      "acceptedTree": "fed4273c53c50809319f0068f707b3a8bda0b388",
+      "headTreeEqualsAcceptedTree": true,
+      "jobs": [
+        {
+          "id": 148297528482,
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148297528958,
+          "name": "reader-taps",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148297528989,
+          "name": "Historical offline (para26)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148297529801,
+          "name": "Historical offline (main)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "readerEvidence": {
+    "runId": 48303339063,
+    "jobId": 148301387537,
+    "artifactId": 16286356473,
+    "tests": 285,
+    "passed": 285,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passedBatches": 63,
+    "runnerControls": 21,
+    "parallelControls": 32,
+    "exactCoverage": true,
+    "inputsUnchanged": true,
+    "problems": []
+  },
+  "publishedCombinedJobLogs": [
+    {
+      "path": "tests/predecessor-ci/reader-taps.log.gz",
+      "uncompressedSha256": "bd5cc0e5651e3aaccd10b0a3c97b0336e59d9ea4d8280a492c8c25db8316602e",
+      "compressedSha256": "096c8e6008c3901718d7a4b7540e3722d074ee05c4ec774aa0c2b2696b6004da",
+      "uncompressedBytes": 28944
+    },
+    {
+      "path": "tests/predecessor-ci/verify.log.gz",
+      "uncompressedSha256": "19c90bd3701f7fddcee2497f073734a2801749d7c92ac5aa6b664da8f50980f3",
+      "compressedSha256": "5a07a04a79553627670e711a0e8b808b698461fe6613981cededb9e940300056",
+      "uncompressedBytes": 749065
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "reviewer": "/root/review_tawbah_b",
+  "date": "2026-12-09",
+  "scope": "Para 10 only: At-Tawbah 9:46–92",
+  "baseCommit": "3494c42760bf614c649965ddd54f609eb302202b",
+  "baselineSourceSha256": "b849da180a25bb53d0f50d0f50a0474c85b2d81f573e65d0a715daff12d42a56",
+  "method": "Contiguous complete readings in batches 46–51,52–57,58–63 (60 reread separately after truncation),64–68,69–71,72–76,77–81,82–87,88–92. Every displayed canonical Arabic word, base/context meaning, teaching note and exact segment owner was read. Proposed paragraphs and changed cards were reread after authoring. No prior ledger substituted for these readings.",
+  "referenceUse": {
+    "allAyahs": [
+      "data/easy-hindi/009.json canonical Arabic and effective cards",
+      "source-vault/translations/english_saheeh.json At-Tawbah 9:46–92"
+    ],
+    "targetedComparison": [
+      "source-vault/translations/hindi_omari.json",
+      "source-vault/translations/urdu_jalandhari.json"
+    ],
+    "freshPrimaryWeb": [
+      {
+        "url": "https://corpus.quran.com/wordbyword.jsp?chapter=9&verse=86",
+        "use": "Retain current men/of-wealth decomposition at 9:86; inspect actual grammar, not guesses."
+      },
+      {
+        "url": "https://corpus.quran.com/wordmorphology.jsp?location=%289%3A87%3A5%29",
+        "use": "Avoid claiming an exclusive feminine morphological analysis for khawalif; corpus tags masculine noun."
+      },
+      {
+        "url": "https://quran.com/at-tawbah/87/tafsirs/ar-tafsir-jalalayn",
+        "use": "Verify the women-staying-at-home interpretation for the local 9:87 note."
+      },
+      {
+        "url": "https://quran.com/at-tawbah/90",
+        "use": "Verify Bedouin-Arab scope and the two separately described groups."
+      }
+    ]
+  },
+  "retainedGroupReasons": {
+    "9:48:4-5": "min qabl jointly realizes the time expression पहले भी; no separate literal से is written.",
+    "9:50:12-13": "min qabl jointly realizes पहले ही.",
+    "9:54:3-4": "an plus passive verb is the nominalized acceptance expression; assigning a separate Hindi word arbitrarily would misteach it.",
+    "9:54:21-22": "wahum karihun jointly realizes the circumstantial idiom मन मारकर; मन does not lexically mean wahum.",
+    "9:60:15-16": "ibn al-sabil is the conventional wayfarer idiom; मुसाफ़िर cannot be split into son and road.",
+    "9:67:3-5": "baaduhum min baad jointly realizes reciprocal sameness एक ही तरह के; mechanical one-word splits would be false.",
+    "9:69:2-3,18-19": "Both min qablikum occurrences express the complete prior-time relation.",
+    "9:70:5-6": "min qablihim jointly expresses prior time.",
+    "9:72:21-22": "Fused यही expresses deictic plus emphasis; no meaningful independently printed whole-word Hindi fragments split the realization.",
+    "9:88:12-13": "Replaced by two singleton links sharing वही, because the separable और belongs only to word 12.",
+    "9:92:4-5": "idha ma is a time condition with reinforcing ma; both words realize जब/तो, not negative ma."
+  },
+  "summary": {
+    "ayahs": 47,
+    "canonicalWords": 850,
+    "changedRows": 24,
+    "changedMainParagraphs": 17,
+    "testsClaimed": "All 24 proposals pass the actual check_row(enrich(refine(copy(row)))) pipeline against canonical_words; fixture anchors are unique. Native/device tests belong to the integrating root, not this review."
+  },
+  "ayahs": [
+    {
+      "ref": "9:46",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 15,
+      "runtimeClauses": 3,
+      "findings": "Checked conditional preparation, the cognate preparation noun/verb shared fragment, disliked departure and the final imperative. The two separate preparation words and the three clauses preserve the meaning; no revision needed.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:47",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 17,
+      "runtimeClauses": 3,
+      "findings": "Checked hypothetical participation, exclusive confusion, deliberate seeking of discord, avid listening and Allah’s knowledge. Retained both recorded listener/spy readings of sammaun; corrected natural order and the seeking verb’s base sense.",
+      "changes": [
+        "Move the subject वे before तुम्हारे साथ; give يَبْغُونَكُمُ its seeking/wanting base sense while retaining the purpose construction and both documented readings of سَمَّاعُونَ."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:48",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 16,
+      "runtimeClauses": 2,
+      "findings": "Read the time expression min qabl, turning the affairs, truth arriving, divine command prevailing and their aversion. The time phrase is genuinely shared; made the prevailing word more familiar without changing its sense.",
+      "changes": [
+        "Use the more familiar हावी for ग़ालिब while retaining the meaning that Allah’s command prevailed despite their opposition; preserve the min-qabl time group."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:49",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 15,
+      "runtimeClauses": 4,
+      "findings": "Compared the excuse of fearing fitna with the response that they have already fallen into it. Added a local explanation of that contrast and standardized the spelling. The two occurrences of me and the separate negative remain correctly distinct.",
+      "changes": [
+        "Use consistent आज़माइश spelling and explain the change from the claimed temptation to the actual wrongdoing in the second occurrence of fitna; keep the main interpretation."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:50",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 16,
+      "runtimeClauses": 3,
+      "findings": "Checked good fortune versus calamity, their claimed precautions, and the circumstantial happy departure. Refined the literal matter/taking words while retaining the accepted self-protection reading and exact two conditional then targets.",
+      "changes": [
+        "Distinguish the own-matter noun أَمْرَنَا and taking verb أَخَذْنَا from the retained contextual idiom of taking precautions."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:51",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 14,
+      "runtimeClauses": 3,
+      "findings": "Read the future negation plus exception, written decree, protecting master, and preposed trust phrase. The restriction is shared explicitly, the relative same-thing pronoun is separate, and no semantic or ownership correction was necessary.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:52",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 22,
+      "runtimeClauses": 3,
+      "findings": "Checked both good outcomes, both waiting parties, divine punishment from Himself or human hands, and the final imperative. Moved the question subject forward; retained both alternative means and no extra outcome.",
+      "changes": [
+        "Place तुम before the long object in the question; retain the two good outcomes and the restrictive exception, with every segment still owned."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:53",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 12,
+      "runtimeClauses": 2,
+      "findings": "Checked willing/unwilling expenditure and categorical nonacceptance, followed by the disobedient people. Both alternatives and the future negative are separate; no content or alignment change needed.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:54",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 22,
+      "runtimeClauses": 3,
+      "findings": "Read the restrictive construction and all three reasons for nonacceptance. Repaired the Hindi acceptance/prevention sentence and preserved the shared source/possessor pronoun. The infinitival passive and the circumstantial unwillingness remain justified phrase links; simplified the unwilling word card.",
+      "changes": [
+        "Repair the malformed खर्च कबूल होने से ... रोकती हैं into खर्च के कबूल होने में ... रुकावट हैं, retaining the restrictive मा–इल्ला construction and shared उनके; simplify the individual كَارِهُونَ card."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:55",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 17,
+      "runtimeClauses": 2,
+      "findings": "Checked both wealth/children prohibitions, purpose of punishment, worldly life and death in unbelief. Reordered the first negative before the wealth subject without altering either negative or death-condition ownership.",
+      "changes": [
+        "Move the first न before its wealth subject so the paired prohibition reads naturally; keep the two negatives distinct."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:56",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 10,
+      "runtimeClauses": 2,
+      "findings": "Read the oath claiming membership, the denied membership and fear. The two opposite predications remain clear and separate; no change required.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:57",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 11,
+      "runtimeClauses": 1,
+      "findings": "Checked refuge, caves, hiding entrance and headlong flight. Reordered the experiencer and subject while retaining both or particles, the distinct three locations and the shared subject in the circumstantial clause.",
+      "changes": [
+        "Move the experiencer उन्हें and subject वे before the long complement, while retaining both separate या alternatives and the shared वे owner."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:58",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 16,
+      "runtimeClauses": 3,
+      "findings": "Read the criticism of charity distribution and immediate contrasting reactions to receipt/nonreceipt. The sudden-response idha is already correctly distinguished from conditional when; all meanings and links retained.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:59",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 19,
+      "runtimeClauses": 4,
+      "findings": "Checked the wish, satisfaction, sufficiency, future giving and desire toward Allah. The shared agent marker for Allah/Messenger and the broken-up future/trust construction are accurate; no change required.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:60",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 22,
+      "runtimeClauses": 3,
+      "findings": "Read all eight charity categories, their exact prepositions, the hearts clause, freeing slaves, debtors and wayfarer idiom. Refined the passive participle card to avoid teaching the neighbouring hearts noun as part of its own meaning; kept the other carefully shared case markers.",
+      "changes": [
+        "Remove the neighbouring noun दिलों from the individual الْمُؤَلَّفَةِ card; retain the shared जिनके, all eight charity categories, and the indivisible ابن السبيل traveller idiom."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:61",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 26,
+      "runtimeClauses": 4,
+      "findings": "Checked both ear idioms, belief in Allah versus trusting believers, mercy and painful punishment. Literal ear meanings and contextual listening notes are already visible, and the two uses of believe correctly differ; no change required.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:62",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 12,
+      "runtimeClauses": 2,
+      "findings": "Checked oath recipient, pleasing, relative deservingness, the if-believers condition and singular pronoun suffix. Reassigned the Hindi then from Allah to the conditional particle and made the respectful singular reference explicit.",
+      "changes": [
+        "Separate तो from अल्लाह and link it to conditional إِن; explain the singular suffix in يُرْضُوهُ while retaining the respectful Hindi उन्हें."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:63",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 16,
+      "runtimeClauses": 2,
+      "findings": "Read opposition, conditional result, fire, dwelling therein, and the great disgrace. Shared from for Allah/Messenger and the relative where for the fire are already precise; no change required.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:64",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 17,
+      "runtimeClauses": 3,
+      "findings": "Checked fearing revelation, information about inner hearts, mocking imperative and exposure of what they fear. The Hindi lest-not construction is correctly attached to an rather than making revelation negative; all links retained.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:65",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 13,
+      "runtimeClauses": 2,
+      "findings": "Read both reported speech and the rhetorical reply, including the repeated past auxiliary. Put the second question’s subject earlier, retaining the shared object case for all three named objects and both original auxiliary links.",
+      "changes": [
+        "Move तुम next to the question opening; preserve the single shared का for Allah, signs, and Messenger and both past-tense auxiliaries in the preceding quote."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:66",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 16,
+      "runtimeClauses": 3,
+      "findings": "Checked the prohibition on excuses, completed unbelief after belief, possible pardon and punishment, and the cause of wrongdoing. The two factions, conditional then, and negative scope remain correct; no change required.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:67",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 19,
+      "runtimeClauses": 4,
+      "findings": "Read both hypocrite genders, mutual sameness idiom, wrong/right contrast, closed-hands idiom and divine forgetting. Reordered the human subject. Retained the note explaining divine abandonment rather than impaired memory and the genuine mutual-sameness phrase group.",
+      "changes": [
+        "Use the ordinary subject–object order उन्होंने अल्लाह को; retain the visible explanation that divine forgetting means leaving them to consequences, not loss of memory."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:68",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 16,
+      "runtimeClauses": 3,
+      "findings": "Checked all three classes receiving the promise, abiding in the fire, sufficiency, curse and enduring punishment. Shared description and case fragments preserve distinct men/women/unbeliever words; no change required.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:69",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 32,
+      "runtimeClauses": 7,
+      "findings": "Read the full long parallel between former people and current addressees, both portions, vain talk, failed deeds in both worlds and loss. Both min-qabl groups and the reciprocal/deictic sharing are defensible; no revision needed.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:70",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 26,
+      "runtimeClauses": 3,
+      "findings": "Checked every named people (Noah, Aad, Thamud, Abraham, Madyan, overturned towns), proofs and the contrast between divine and self-inflicted injustice. Names and every list member are present with correct owners; no change required.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:71",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 24,
+      "runtimeClauses": 4,
+      "findings": "Read both believer genders, reciprocal aid, each of the five coordinated actions, mercy and divine attributes. The single subject is already shared with all relevant verbs, the mutual one-another split is supported, and no revision is needed.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:72",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 24,
+      "runtimeClauses": 3,
+      "findings": "Checked gardens, flowing rivers, abiding, pleasant dwellings, Eden/perpetual residence, greater divine approval and success. The repeated promise verb and place clauses are correct; fused यही genuinely realizes the two emphatic pronouns and its group is retained.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:73",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 11,
+      "runtimeClauses": 3,
+      "findings": "Read the vocative, struggle against unbelievers and hypocrites, severity, abode and destination. The retained fully-confront wording of jahid is a legitimate broad rendering, and the shared object case does not bleed into the verb; no change required.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:74",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 46,
+      "runtimeClauses": 6,
+      "findings": "Checked both oath/denial and actual speech, disbelief after Islam, unattained plan, enrichment, repentance, turning away, punishment and lack of helpers. Reordered two Hindi subjects/objects while retaining every condition, cause and repeated punishment contributor.",
+      "changes": [
+        "Place उन्होंने before the utterance and उन्हें before the punishment object; retain the denied speech, unattained plan, repentance condition, and shared punishment cognate."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:75",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 12,
+      "runtimeClauses": 1,
+      "findings": "Read the covenant and both emphatic promises. Reordered He/us before the bounty phrase; kept the shared we across charity and righteous membership and the future emphasis.",
+      "changes": [
+        "Move वह हमें before अपनी मेहरबानी से; retain the two emphatic promises and the shared हम subject."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:76",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 9,
+      "runtimeClauses": 1,
+      "findings": "Checked giving, stinginess, turning away and the circumstantial refusal. Made the single written they available to both coordinated verbs and explicit wahum, while keeping mouth-turning and the circumstantial connector separate.",
+      "changes": [
+        "Share the single written वे with the second plural verb and explicit circumstantial وَهُم; do not attach the neighbouring मुँह फेरते to وَهُم."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:77",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 15,
+      "runtimeClauses": 2,
+      "findings": "Read penalized hypocrisy, hearts, meeting-day endpoint, promise-breaking and habitual lying. Reordered the relative-promise sentence and shared its single explicit subject with the breaking verb; retained the causal reading and both stated reasons.",
+      "changes": [
+        "Put उन्होंने अल्लाह से before the relative जो वादा clause and explicitly share the subject with the promise-breaking verb; keep the two reasons and meeting-day endpoint."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:78",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 11,
+      "runtimeClauses": 1,
+      "findings": "Checked the negative question, both secrets and private speech, and intensive knowledge of unseen things. All objects and both Allah occurrences are distinct; no change required.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:79",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 20,
+      "runtimeClauses": 2,
+      "findings": "Read both willing donors and limited-means donors, the restrictive effort phrase, ridicule and divine requital. Clarified the nested Hindi subset order and min. Retained the note that ridicule returned is requital rather than ordinary mockery.",
+      "changes": [
+        "Clarify the nested phrase by putting सदके के मामले में first and rendering مِن explicitly as में से; retain the shared restriction and the separate pronoun of requital."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:80",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 25,
+      "runtimeClauses": 4,
+      "findings": "Checked the alternative forgiveness petitions, exact seventy count, emphatic refusal, disbelief cause and guidance refusal. Moved the subject before the frequency phrase, preserving both future negative and all four clause scopes.",
+      "changes": [
+        "Place तुम before the frequency phrase; keep the explicit count seventy, the concessive فَلَنْ, and all negative scopes."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:81",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 27,
+      "runtimeClauses": 5,
+      "findings": "Read those left behind, joy in sitting, the departure/defiance phrase, disliked struggle, heat excuse and hotter fire. Corrected the three adjoining owners around resumptive they and causal that. The main interpretation and its contextual note are retained.",
+      "changes": [
+        "Correct three adjacent owners: فَرِحَ gets only ख़ुश थे, المُخَلَّفُونَ owns both the relative people and resumptive वे, and causal بِمَقْعَدِهِمْ owns कि and its sitting clause; preserve the departure/defiance interpretation note."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:82",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 8,
+      "runtimeClauses": 1,
+      "findings": "Checked the contrasting laugh/lament imperatives, little/much quantities and recompense for prior acts. Both future commands share the written they accurately; no change required.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:83",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 25,
+      "runtimeClauses": 3,
+      "findings": "Read return to a faction, permission request, two future prohibitions, prior satisfaction and the final command to stay. Reordered the long condition and direct speech while retaining both repeated with-me targets and their negative scopes.",
+      "changes": [
+        "Move तुम्हें and तुमसे to natural places in the condition, and तुम to the beginning of the quoted prohibition; retain both separate मेरे साथ targets and shared subject."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:84",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 18,
+      "runtimeClauses": 2,
+      "findings": "Read funeral-prayer prohibition, any dead member, ever, grave-standing prohibition and death in disobedience. The within-word उसके split is deliberate and supported; the visible note limits the historical referents correctly; no change required.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:85",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 16,
+      "runtimeClauses": 2,
+      "findings": "Checked wealth/children, divine purpose, punishment here and death in unbelief, distinct from the earlier similar verse 9:55. Its own word positions and circumstantial phrase are correct; no change required.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:86",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 18,
+      "runtimeClauses": 1,
+      "findings": "Read the revealed directive, both imperatives, possessors of wealth, exemption request and sitting group. Corpus supports the existing men/of-wealth decomposition; the one-clause when/then and no invented wealth-card group are retained.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:87",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 11,
+      "runtimeClauses": 2,
+      "findings": "Read satisfied staying, khawalif, passive heart-sealing and lack of understanding. Compared Omari/Jalandhari and Jalalayn’s women-at-home interpretation with broader Saheeh/Corpus wording. Kept the broad main text and added the common interpretation locally without a contested gender claim.",
+      "changes": [
+        "Keep the established broad main wording for الخوالف; add the common women-at-home interpretation in the local note without forcing an exclusive morphological claim or blaming the genuinely unable."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:88",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 14,
+      "runtimeClauses": 2,
+      "findings": "Read Messenger plus believers, both kinds of exertion, all good and emphatic success. Removed the conjunction from the second emphatic pronoun’s selection by using two singleton links with fused वही shared; the distinct subjects and case sharing remain intact.",
+      "changes": [
+        "Replace the 12–13 group with singleton links sharing fused वही. هُم now selects वही without wrongly selecting the conjunction और; the reverse target has primary owner 12."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:89",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 13,
+      "runtimeClauses": 3,
+      "findings": "Checked preparation of gardens, flowing rivers, eternal residence and great success. The place/relative pronouns and repeated verbal fragments are correctly linked; no change required.",
+      "changes": [],
+      "status": "retained_after_reading"
+    },
+    {
+      "ref": "9:90",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 17,
+      "runtimeClauses": 3,
+      "findings": "Read Arab Bedouin excuse-makers, permission, those who lied and stayed, and the restricted punishment. Restored Arab specificity to the main sentence, fixed the resumptive relative subject, and made the final relative/verb cards match their Hindi form. Kept the neutral excuse wording because accepted interpretations differ.",
+      "changes": [
+        "Restore the Arab specificity of الأعراب to the main paragraph and summary; retain the neutral excuse-makers interpretation, move resumptive वे from the singular verb to ٱلَّذِينَ, and align the final relative/verb cards with their Hindi forms."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:91",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 26,
+      "runtimeClauses": 3,
+      "findings": "Read all three genuine impediments, the sincerity condition, no cause against doers of good and forgiveness/mercy. Put the conditional subject first; preserved each exemption, shared beneficiary pronoun, and the reason-for-blame idiom.",
+      "changes": [
+        "Move वे immediately after अगर for natural Hindi; preserve the condition of sincere loyalty, all three exemptions, and the shared के प्रति."
+      ],
+      "status": "revised_and_reread"
+    },
+    {
+      "ref": "9:92",
+      "reading": "complete fresh first AI reading of canonical words, main Hindi, summary, every runtime clause, every base/context/note card, and both segment directions",
+      "canonicalWords": 23,
+      "runtimeClauses": 3,
+      "findings": "Read continuation of the exempt list, conditional arrival for transport, the Prophet’s inability to provide it, retreat, tears and lack of funds. The preceding-ayah contextual completion, when/then group, transport purpose and shared relative-upon pronoun are all explained and retained.",
+      "changes": [],
+      "status": "retained_after_reading"
+    }
+  ],
+  "baselineScopeSha256": "951671a75ba26eaf2a32ce47144d85fcf62aba5a73d4b805df2b92d63474b35e"
+}
