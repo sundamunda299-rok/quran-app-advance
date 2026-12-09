@@ -33,7 +33,7 @@ class Para11Integration(unittest.TestCase):
         self.assertEqual(result['status'], 'PASS')
         self.assertEqual((result['preservedAcceptedFiles'], result['reviewedSuccessors'],
                           result['preservedNativeMethods'], result['currentNativeMethods']),
-                         (3339, 17, 280, 286))
+                         (3367, 17, 281, 287))
         self.assertEqual(result['scope']['reviewedLayerRows'], 453)
         self.assertEqual(result['semanticAudit']['status'], 'passed')
 
@@ -278,6 +278,66 @@ class Para11Integration(unittest.TestCase):
                 with self.altered_bytes(review.PARALLEL_TESTS, lambda raw: raw.replace(before, after, 1)):
                     with self.assertRaisesRegex(ValueError, 'Parallel reader test changed beyond the single'):
                         review.verify_parallel_reader_scope()
+
+    def test_incoming_para_twelve_options_are_forwarded_unchanged(self):
+        for forwarded in (['--previous-script', 'test_review.py'],
+                          ['--accepted-current-snapshot', '/tmp/prior12', '--parent-review-test']):
+            with self.subTest(arguments=forwarded):
+                verify, authenticate, run = self.run_route(forwarded)
+                self.assertEqual(run.call_count, 1)
+                self.assertEqual(run.call_args.args[0],
+                                 [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / 'integration.py'), *forwarded])
+                self.assertEqual((verify.call_count, authenticate.call_count), (2, 2))
+
+    def test_incoming_para_twelve_metadata_is_not_reversioned_or_removed(self):
+        original = review.safe_bytes
+        for remove in (False, True):
+            def read(root, path, mode=None):
+                raw = original(root, path, mode)
+                if path in (review.MANIFEST, review.ASSET_MANIFEST):
+                    data = json.loads(raw)
+                    if remove:
+                        del data['paraTwelveFreshReview']
+                    else:
+                        data['paraTwelveFreshReview']['edition'] = review.EDITION
+                    return json.dumps(data, ensure_ascii=False).encode()
+                return raw
+
+            with self.subTest(remove=remove), patch.object(review, 'safe_bytes', side_effect=read):
+                with self.assertRaisesRegex(ValueError, 'Unrelated (manifest fields|metadata changed)'):
+                    review.verify_metadata(self.helper)
+
+    def test_incoming_para_twelve_native_test_cannot_be_weakened(self):
+        name = 'juzTwelveFreshVerbCardKeepsExactIndependentHindiOwners'
+        methods, _ = self.helper.native_methods(review.original(review.NATIVE))
+        body = methods[name]
+        self.assertIn('वरना वे चाल चलेंगे', body)
+        wrong = body.replace('वरना वे चाल चलेंगे', 'वरना वे चलेंगे')
+        with self.altered_bytes(review.NATIVE, lambda raw: raw.replace(body.encode(), wrong.encode(), 1)):
+            with self.assertRaisesRegex(ValueError, 'accepted native test body changed'):
+                review.verify_native(self.helper)
+
+    def test_incoming_para_twelve_validator_remains_immutable(self):
+        receipt = review.load_contract()
+        with self.altered_bytes(review.PREVIOUS + '/verify.py', lambda raw: raw + b'\n'):
+            with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
+                review.verify_files(receipt)
+
+    def test_incoming_workflow_keeps_every_route_and_both_snapshot_preparations(self):
+        before = review.original(review.WORKFLOW).decode()
+        after = review.expected_workflow().decode()
+        old_command = f'python3 {review.PREVIOUS}/integration.py'
+        new_command = f'python3 {review.DIRECTORY}/integration.py'
+        inherited = [line for line in before.splitlines() if old_command in line]
+        self.assertEqual(len(inherited), 14)
+        for line in inherited:
+            self.assertIn(line.replace(old_command, new_command), after)
+        preparation = '      - name: Prepare accepted main before the fresh Para 12 reread\n'
+        self.assertEqual(before.count(preparation), 2)
+        self.assertEqual(after.count(preparation), 2)
+        self.assertEqual(after.count('snapshot="$RUNNER_TEMP/accepted-para12-baseline"'), 2)
+        self.assertEqual(after.count('snapshot="$RUNNER_TEMP/accepted-para11-baseline"'), 2)
+        self.assertIn(f'{new_command} --accepted-script {review.PREVIOUS}/test_review.py', after)
 
 
 if __name__ == '__main__':

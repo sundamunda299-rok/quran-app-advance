@@ -5280,6 +5280,62 @@ public class ReaderHitTest {
                 "Para 12 explicitly supplied sending clauses");
     }
 
+    @Test public void juzTwelveFreshVerbCardKeepsExactIndependentHindiOwners() throws Exception {
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        assertTrue(store.available());
+        ReadingAlignment.WordMeaning card = store.wordMeaning("Q:12:5:W:8", "Q:12:5", 8);
+        assertNotNull("The plotting verb has its own word card", card);
+        assertEquals("The standalone verb retains the act of plotting", "वे चाल चलेंगे", card.baseMeaning);
+        assertEquals("The conditional verb card must not merely say they will go",
+                "वरना वे चाल चलेंगे", card.contextMeaning);
+        JSONArray verbPieces = new JSONArray()
+                .put(new JSONObject().put("anchor", "वरना वे तुम्हारे ख़िलाफ़").put("text", "वरना वे"))
+                .put(new JSONObject().put("anchor", "कोई चाल चलेंगे").put("text", "चलेंगे"));
+        JSONObject nounReverse = new JSONObject().put("ref", "12:5").put("word", 10)
+                .put("anchor", "कोई चाल चलेंगे").put("text", "कोई चाल");
+        Appearance theme = new Appearance();
+        theme.reducedEffects = true;
+        int reverseChecks = 0;
+        for (int width : new int[] {360, 510}) {
+            Ayah ayah = ayah(12, 5);
+            List<ContentStore.Word> words = words(ayah);
+            ContentStore.Word verb = words.stream().filter(word -> word.position == 8).findFirst().orElseThrow();
+            ContentStore.Word noun = words.stream().filter(word -> word.position == 10).findFirst().orElseThrow();
+            QuranText arabic = reader(ayah, words, (word, owner) -> fail("Unexpected fallback " + word.id), width);
+            HindiSelectionProbe selection = new HindiSelectionProbe();
+            LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words,
+                    store.clauses(12, 5), List.of(), theme, false, selection,
+                    details -> fail("Unexpected details"));
+            assertNotNull(linked);
+            for (boolean expanded : new boolean[] {false, true}) {
+                linked.clearSelection();
+                if (expanded) assertTrue("Another word opens the clauses", linked.select(noun, true, false));
+                Layout layout = arabic.getLayout();
+                int first = start(ayah, verb), line = layout.getLineForOffset(first);
+                int last = Math.min(end(ayah, verb), layout.getLineVisibleEnd(line));
+                RectF bounds = new RectF();
+                assertTrue(new RoundedTextHighlight(context).boundsForLine(layout, first, last, line, bounds));
+                assertTrue("The plotting verb receives a real Arabic tap", tap(arabic, line, bounds.centerX()));
+                assertSame(verb, privateField(linked, "selectedWord"));
+                assertArabicUnderlinedWords(arabic, List.of(verb));
+                assertSecondReviewHindiPieces(linked, verbPieces, "12:5 verb at " + width + " expanded=" + expanded);
+                TextView gloss = (TextView) privateField(linked, "gloss");
+                assertTrue("The visible card keeps the complete verb meaning",
+                        gloss.getText().toString().endsWith("  ·  वरना वे चाल चलेंगे"));
+                TextView note = (TextView) privateField(linked, "note");
+                assertEquals(TextView.VISIBLE, note.getVisibility());
+                assertTrue(note.getText().toString().contains("क्रिया चाल चलने की है"));
+                for (boolean hold : new boolean[] {false, true}) {
+                    reverseChecks += verifyExplicitReverseTouches(linked, words, nounReverse,
+                            width, expanded, hold, selection, true);
+                }
+            }
+            linked.clearSelection();
+        }
+        assertEquals("Both noun words retain word 10 for taps and holds in both layouts and widths", 16, reverseChecks);
+    }
+
     @Test public void juzElevenAndTwelveSelectPreciseHindiPhrases() throws Exception {
         verifyLiteralPhrases(List.of(
                 o(9, 119, 2, p("वालो")), o(9, 119, 3, p("ईमान")),

@@ -1,6 +1,6 @@
 # Para 11: fresh Arabic–Hindi reading and exact word links
 
-Review date: **2026-12-09**. Accepted starting revision: **3494c42760bf614c649965ddd54f609eb302202b**. Easy Hindi edition: **1.3.85**.
+Review date: **2026-12-09**. Original reading baseline: **3494c42760bf614c649965ddd54f609eb302202b**. Final accepted integration baseline: **68ccc016017975b207af586010ec9fc87b3f62fd**, including the concurrently merged Para 12 review. Combined Easy Hindi edition: **1.3.86**.
 
 ## Scope and reading coverage
 
@@ -69,7 +69,7 @@ The fixed expected selections were authored from the reviewed Arabic–Hindi dec
 
 The native reader suite uses production Java classes with **Android API 35, Robolectric native graphics and real MotionEvent dispatch**, at **360 and 510 px**. Six additional methods cover fixed forward/reverse/card expectations, continuation fallback, visible connected selection and missing-predecessor behavior. The continuation checks include taps, long presses, collapsed/expanded starts, pin/clear behavior, neighboring targets, invalidation, bitmap painting and detach cleanup. The existing complete Para 11 traversal also checks its actual targets. This is an Android test harness, not a physical-device test.
 
-All **280 accepted native test methods remain unchanged**, and the suite now contains **286** methods. Nine historical fixture expectations have explicit reviewed successors in [native-fixture-transitions.json](native-fixture-transitions.json). The predecessor files, their hashes, case counts, coordinates and all unaffected expectations remain intact; the loader rejects a changed predecessor or unrelated replacement.
+The original **280 accepted native test methods remain unchanged**. The concurrent Para 12 review added one independently preserved method, and this Para 11 review adds six, so the combined suite contains **287** methods. Nine historical fixture expectations have explicit reviewed successors in [native-fixture-transitions.json](native-fixture-transitions.json). The predecessor files, their hashes, case counts, coordinates and all unaffected expectations remain intact; the loader rejects a changed predecessor or unrelated replacement.
 
 Reproducible local gates:
 
@@ -85,11 +85,19 @@ python3 docs/easy-hindi-reviews/juz-11-fresh-reread-2026-12-09/integration.py --
 
 Local execution passed the full data verifier, all **111** existing structural validation tests, all **22** new semantic mutation tests, and the **11-method** focused native run. After strengthening exact reverse underlines and details, its targeted rerun also passed **912** fresh gestures. [Initial native receipt](native-focused-initial.json) and [final exact-reverse receipt](native-reverse-exact.json) preserve their separate actual input hashes; [data verification](verification.json) records the complete coverage and baseline failures.
 
-The repository workflow additionally runs the complete bounded native suite, offline-content gates, Android packaging/lint and historical-publication replays. Execution results belong to the checks for the published commit. The new integration guard authenticates all 3,339 accepted files, permits only the 17 reviewed successor files and sealed new review evidence, and forwards every previous verification command to its exact accepted checkout. It does not overwrite earlier review records or weaken their assertions to match this edition.
+The repository workflow additionally runs the complete bounded native suite, offline-content gates, Android packaging/lint and historical-publication replays. Execution results belong to the checks for the published commit. The new integration guard authenticates the accepted Para 12 main publication, permits only the 17 reviewed Para 11 successor files and sealed new review evidence, and forwards every previous verification command to its exact accepted checkout. It does not overwrite earlier review records or weaken their assertions to match this edition.
 
 ### CI setup follow-up
 
-The first CI execution stopped before launching the Android suite because the synthetic repository in the parallel-runner controls did not contain the new mandatory Para 11 transition-file input. One entry was added to that existing synthetic-input list. All **32** parallel-runner controls then passed, with every assertion and scenario unchanged. Production input hashing remains mandatory. The publication guard permits only that exact setup-line insertion as its seventeenth successor and now has **32** controls, including three checks for this precise boundary. [The follow-up receipt](ci-reader-setup-followup.json) records the failure, correction and unchanged test bodies.
+The first CI execution stopped before launching the Android suite because the synthetic repository in the parallel-runner controls did not contain the new mandatory Para 11 transition-file input. One entry was added to that existing synthetic-input list. All **32** parallel-runner controls then passed, with every assertion and scenario unchanged. Production input hashing remains mandatory. The publication guard permits only that exact setup-line insertion as its seventeenth successor and that publication used **32** controls, including three checks for this precise boundary. [The follow-up receipt](ci-reader-setup-followup.json) records the failure, correction and unchanged test bodies.
+
+## Concurrent Para 12 integration
+
+The first Para 11 publication, `bc23162ac6954627a13ae898fb695ff7ebd66bf6`, passed every job in [CI run 48298203502](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48298203502). Its native artifact was independently inspected: **286 unique methods executed exactly once, zero failures/errors/skips, all 63 batches completed, and every recorded input hash unchanged**. The artifact ZIP SHA-256 is `87e649dd5195512ed17d4ec0a326e9a1a59eb326e34136468bd99394d79717d0`.
+
+Before the merge, PR #195 advanced main to `68ccc016017975b207af586010ec9fc87b3f62fd`. Both branches changed the Surah 11 file, but their source rows were disjoint: Para 11 changed **11:3 and 11:5**; Para 12 changed **11:6 and 11:62**. The merge retained the exact reviewed row bytes from each side, then rebuilt both generated representations. Surah 12 and all Para 12 reading records, assertions and accepted native method remain unchanged. Its `paraTwelveFreshReview` metadata still records its own edition **1.3.85**; the combined manifest and Para 11 metadata advance to **1.3.86**.
+
+[Concurrent preservation evidence](concurrent-para12-preservation.json) compares all **170 Para 12 ayahs** against accepted main and all **151 Para 11 ayahs** against the already tested Para 11 publication. [Combined native execution](concurrent-native-receipt.json) records the targeted rerun on the combined reader and data. The final integration guard authenticates **3,367 accepted files** and uses accepted main as its immutable baseline, so its outside-Para-11 preservation checks also protect every Para 12 correction. The combined checks include **24 semantic mutation tests** and **37 integration tests**, with explicit controls against rolling back the incoming Hud/Yusuf changes, altering Para 12 metadata or its native method, modifying its frozen validator, or dropping inherited workflow arguments. [The final data verification](verification-after-para12-merge.json) retains the original 3494c427 negative control and its 122 failing expectations. The frozen Para 12 verifier still executes in its authenticated accepted checkout; its whole-surah scope is not weakened to accommodate unrelated Para 11 changes.
 
 ## References and limits
 

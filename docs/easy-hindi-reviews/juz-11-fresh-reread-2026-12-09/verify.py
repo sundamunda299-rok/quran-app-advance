@@ -21,7 +21,10 @@ from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[3]
 REVIEW = Path(__file__).resolve().parent
-BASELINE = "3494c42760bf614c649965ddd54f609eb302202b"
+# Para 12 reached main while this review was running. Preserve its accepted
+# publication, while keeping the original Para 11 defects as negative controls.
+BASELINE = "68ccc016017975b207af586010ec9fc87b3f62fd"
+NEGATIVE_BASELINE = "3494c42760bf614c649965ddd54f609eb302202b"
 RANGES = {9: (93, 129), 10: (1, 109), 11: (1, 5)}
 FIXTURE_COUNTS = {"literal": 55, "reverse": 75, "note": 41,
                   "continuation": 3, "clause-note": 1}
@@ -505,15 +508,16 @@ def verify(root=ROOT, baseline=BASELINE, baseline_snapshot=None,
         report["preservation"] = scope_checks(root, accepted, layers)
         report["changes"] = change_stats(layers, accepted)
         if negative_control:
-            before_views = all_views(load_layers(accepted.read))
+            historical = Baseline(root, NEGATIVE_BASELINE)
+            before_views = all_views(load_layers(historical.read))
             before = fixture_checks(before_views, fixtures)
             failed_kinds = {f["kind"] for f in before["failures"]}
             require({"literal", "reverse", "note", "continuation", "clause-note"} <= failed_kinds,
-                    "Accepted baseline must fail actual forward, reverse, card, continuation and clause-note expectations")
+                    "Original review baseline must fail actual forward, reverse, card, continuation and clause-note expectations")
             connected_before = connected_checks(before_views, connected)
             require(bool(connected_before["failures"]),
-                    "Accepted baseline must fail the independent connected source/child expectations")
-            report["negativeControl"] = {"baseline": BASELINE,
+                    "Original review baseline must fail the independent connected source/child expectations")
+            report["negativeControl"] = {"baseline": NEGATIVE_BASELINE,
                 "failedCases": len(before["failures"]),
                 "failuresByKind": dict(Counter(f["kind"] for f in before["failures"])),
                 "connectedFailures": len(connected_before["failures"]),

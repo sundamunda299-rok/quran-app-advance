@@ -29,6 +29,7 @@ class ReviewMutations(unittest.TestCase):
                         for kind in review.FIXTURE_COUNTS}
         cls.connected = review.read_json((HERE / "connected-continuation-cases.json").read_bytes())
         cls.baseline = review.Baseline(review.ROOT, review.BASELINE)
+        cls.historical = review.Baseline(review.ROOT, review.NEGATIVE_BASELINE)
 
     def failed_cases(self, layers):
         return review.fixture_checks(review.all_views(layers), self.fixtures)["failures"]
@@ -58,7 +59,8 @@ class ReviewMutations(unittest.TestCase):
         self.assertEqual(result["preservation"]["outsideParaRowsAcrossThreeLayers"], 630)
         self.assertEqual(result["preservation"]["outsideParaAuthoredRowBytesUnchanged"], 210)
         self.assertEqual(result["baseline"], review.BASELINE)
-        self.assertEqual(result["negativeControl"]["baseline"], review.BASELINE)
+        self.assertEqual(result["negativeControl"]["baseline"], review.NEGATIVE_BASELINE)
+        self.assertNotEqual(result["baseline"], result["negativeControl"]["baseline"])
         self.assertEqual(set(result["negativeControl"]["failuresByKind"]), set(review.FIXTURE_COUNTS))
         self.assertEqual(result["changes"]["sourceAyahsChanged"], 23)
         self.assertEqual(result["changes"]["paragraphRefs"], ["9:118", "10:10", "10:28", "10:37"])
@@ -133,7 +135,7 @@ class ReviewMutations(unittest.TestCase):
         self.assertEqual([f["kind"] for f in failures], ["clause-note"], failures)
 
     def test_negative_control_exposes_the_actual_pre_review_defects(self):
-        failures = self.failed_cases(review.load_layers(self.baseline.read))
+        failures = self.failed_cases(review.load_layers(self.historical.read))
         self.assert_failure(failures, "literal", "10:90", 11)
         self.assert_failure(failures, "reverse", "10:108", 11)
         self.assert_failure(failures, "note", "10:61", 25)
@@ -236,6 +238,32 @@ class ReviewMutations(unittest.TestCase):
                 changed = b"".join(lines)
                 with mock.patch.object(Path, "read_bytes", lambda path: changed if path == target else original_read(path)):
                     with self.assertRaisesRegex(ValueError, "Outside Para 11 authored row bytes changed"):
+                        review.scope_checks(review.ROOT, self.baseline, self.layers)
+
+    def test_incoming_para_twelve_hud_rows_cannot_roll_back_in_any_layer(self):
+        for index, relative in enumerate(review.paths(11)):
+            with self.subTest(layer=relative):
+                layers = copy.deepcopy(self.layers)
+                previous = review.read_json(self.historical.read(relative))
+                if index == 2:
+                    for ayah in (6, 62):
+                        layers[11][index]["verses"][str(ayah)] = previous["verses"][str(ayah)]
+                else:
+                    for ayah in (6, 62):
+                        layers[11][index][ayah - 1] = previous[ayah - 1]
+                self.assertNotEqual(layers[11][index], self.layers[11][index])
+                with self.assertRaisesRegex(ValueError, "Outside Para 11 rows changed"):
+                    review.scope_checks(review.ROOT, self.baseline, layers)
+
+    def test_incoming_para_twelve_yusuf_files_cannot_roll_back(self):
+        original_read = Path.read_bytes
+        for relative in review.paths(12):
+            with self.subTest(file=relative):
+                target = review.ROOT / relative
+                before_para_twelve = self.historical.read(relative)
+                self.assertNotEqual(before_para_twelve, original_read(target))
+                with mock.patch.object(Path, "read_bytes", lambda path: before_para_twelve if path == target else original_read(path)):
+                    with self.assertRaisesRegex(ValueError, "Out-of-scope file changed"):
                         review.scope_checks(review.ROOT, self.baseline, self.layers)
 
     def test_accepted_other_surah_files_cannot_change(self):

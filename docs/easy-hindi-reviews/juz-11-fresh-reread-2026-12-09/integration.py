@@ -22,11 +22,11 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '3494c42760bf614c649965ddd54f609eb302202b'
-BASELINE_TREE = '70483e2ab008bffa55d3a263612f9bbc5e501463'
-BASELINE_FILE_COUNT = 3339
-EDITION = '1.3.85'
-PREVIOUS = 'docs/easy-hindi-reviews/juz-15-deep-review-2026-12-09'
+BASELINE = '68ccc016017975b207af586010ec9fc87b3f62fd'
+BASELINE_TREE = '38813b9ba60e93e1fee6de7eeccc376a1f65ee73'
+BASELINE_FILE_COUNT = 3367
+EDITION = '1.3.86'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-12-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
@@ -40,7 +40,7 @@ CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
 # The integrating reviewer seals this only after reviewing the complete receipt.
-CONTRACT_SHA256 = 'df4464aeb9a5f927577ffcb8d8cc86860dc1d6ec06f431d0f7b58de8e77dd1f4'
+CONTRACT_SHA256 = '3c473e3f059e3977a6b522ac15760bde11ea2b4ee6f9751f0b4f2be2eed480a4'
 SURAHS = (9, 10, 11)
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in SURAHS}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi')
@@ -56,7 +56,7 @@ NATIVE_ADDITIONS = {
     'paraElevenFreshDisplayedContinuationPreservesMissingPredecessorFallback',
 }
 ACCEPTED_SCRIPTS = {PREVIOUS + '/' + name
-                    for name in ('verify.py', 'test_review.py', 'test_integration.py')}
+                    for name in ('verify.py', 'test_review.py')}
 STATUS = 'JUZ_11_FRESH_COMPLETE_ARABIC_HINDI_REREADING_WITH_PRECISE_WORD_CARDS_AND_SHARED_OWNERS_COMPLETED'
 
 
@@ -273,28 +273,26 @@ def expected_workflow():
         require(text.count(anchor) == 1, 'Accepted offline job differs: ' + name)
         text = text.replace(anchor, preparation + anchor, 1)
     old_gate = f'python3 {PREVIOUS}/integration.py'
-    require(text.count(old_gate) == 11, 'Accepted Para 15 gate routes differ')
+    require(text.count(old_gate) == 14, 'Accepted Para 12 gate routes differ')
     text = text.replace(old_gate, f'python3 {DIRECTORY}/integration.py')
-    for name in ('verify.py', 'test_review.py', 'test_integration.py'):
-        before = f'          python3 {PREVIOUS}/{name}\n'
-        require(text.count(before) == 1, 'Accepted direct script route differs: ' + name)
-        after = f'          python3 {DIRECTORY}/integration.py --accepted-script {PREVIOUS}/{name}\n'
-        if name == 'test_integration.py':
-            after += ''.join(f'          python3 {DIRECTORY}/{current}\n'
-                             for current in ('verify.py', 'test_review.py', 'test_integration.py'))
-        text = text.replace(before, after, 1)
+    before = f'          python3 {PREVIOUS}/test_review.py\n'
+    require(text.count(before) == 1, 'Accepted direct Para 12 test route differs')
+    after = f'          python3 {DIRECTORY}/integration.py --accepted-script {PREVIOUS}/test_review.py\n'
+    after += ''.join(f'          python3 {DIRECTORY}/{current}\n'
+                     for current in ('verify.py', 'test_review.py', 'test_integration.py'))
+    text = text.replace(before, after, 1)
     return text.encode()
 
 
 def verify_workflow(root=ROOT):
     require(safe_bytes(root, WORKFLOW) == expected_workflow(),
-            'Workflow differs beyond exact Para 15 preservation and Para 11 replay routing')
+            'Workflow differs beyond exact Para 12 preservation and Para 11 replay routing')
 
 
 def verify_native(helper, root=ROOT):
     old, _ = helper.native_methods(original(NATIVE))
     new, _ = helper.native_methods(safe_bytes(root, NATIVE))
-    require(len(old) == 280 and set(new) == set(old) | NATIVE_ADDITIONS,
+    require(len(old) == 281 and set(new) == set(old) | NATIVE_ADDITIONS,
             'Native test inventory changed outside the six Para 11 additions')
     require(all(new[name] == body for name, body in old.items()), 'An accepted native test body changed')
     return len(old), len(new)
@@ -378,8 +376,9 @@ def authenticate_snapshot(snapshot):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    # Distinct wrapper names ensure every accepted Para 15 option is forwarded,
-    # including --current-only, --baseline-snapshot and --accepted-test.
+    # Distinct wrapper names forward every accepted Para 12 option, including
+    # --current-only, --accepted-current-snapshot and --previous-script, as well
+    # as all older arguments that its own immutable wrapper forwards further.
     parser.add_argument('--verify-current-only', action='store_true')
     parser.add_argument('--accepted-baseline', type=Path,
                         default=Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para11-baseline')
