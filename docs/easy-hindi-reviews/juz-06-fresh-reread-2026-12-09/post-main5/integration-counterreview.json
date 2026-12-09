@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "reviewer": "maidah_early_audit",
+  "observedAtUTC": "2026-12-09T16:32:26.115636+00:00",
+  "status": "APPROVED_RECONCILIATION_NO_BLOCKERS",
+  "blockers": [],
+  "incomingMain": "1f8e215ace453f1726da3cd7a26d82cb77c87a81",
+  "incomingMainTree": "a3e8b11ae27e7fbc0c8c1612bc3573560e73e93d",
+  "reviewedPara6Parent": "2604741b7145d67af3ce1a667d7f7ac8a923f3b1",
+  "contentCheckpoint": "d8a7de1a801ed62b91bf017c7f9bd28d695a77e4",
+  "contentCheckpointTree": "650639d537bacf3236519fdf98d96b38b1e6c3ee",
+  "edition": "1.3.93",
+  "repositoryWritesByReviewer": false,
+  "testSuitesExecutedByReviewer": false,
+  "reviewScope": "Independent review of integration.py, test_integration.py, the live Para 6 verifier delta, and the complete workflow reconciliation against immutable incoming main and published Para 6 parent.",
+  "normalizedControlSha256": "469f4920fe9b94775102173f83a9dcd2fc514b95fc0faaeed2ddcd3f20dc74d1",
+  "testControlSha256": "6135b447c66728002c462e080a78e2a5383330465cdb957bf91ea8ee260b8a91",
+  "workflowSha256": "4894771983b6f727d58e8eff60eeb0c7a9f65beb0f21a5908a226723099a848f",
+  "livePara6VerifierSha256": "90122a67efddadd57631f6adbb014f423d84aaf33927925b6d8af8b8276232eb",
+  "findings": [
+    {
+      "topic": "Closed preservation scope",
+      "decision": "ACCEPT",
+      "detail": "All 3,730 incoming entries are authenticated; only 13 explicitly sealed successor paths may differ. Added evidence is confined to the new Para 6 review directory. The content-manifest SQLite serialization exception remains tied to actual database bytes. No preservation guard or generic assertion was disabled."
+    },
+    {
+      "topic": "Checkpoint authentication",
+      "decision": "ACCEPT",
+      "detail": "Pins commit/tree and published parent tree; reads ordered parents from raw commit headers, which still work in a depth-one repository. Requires exactly the incoming 3,730-path inventory, exactly six changed content files, unchanged modes, all 888 layer rows from the correct immutable parent, and exact authored row bytes. Current six files must equal the checkpoint blobs."
+    },
+    {
+      "topic": "Unchanged complete Para 5 verifier",
+      "decision": "ACCEPT",
+      "detail": "Only a fresh module BASELINE configuration changes from the common reading base to pinned initial Para 6 publication 6bfc0d57. Its Para 5 rows equal the original base while its Para 6 suffix equals current reviewed data. Full 124-ayah/2,579-card/91-fixture checks, 52 outside rows, and 26/10/2/40 change assertions remain mandatory. No function or assertion is patched."
+    },
+    {
+      "topic": "Unchanged complete Para 8 verifier",
+      "decision": "ACCEPT",
+      "detail": "Runs the original verifier against current actual data with the independently authenticated content checkpoint as preservation baseline. All original 142-ayah, 2,566-word, continuation and outside-scope preservation checks remain. The checkpoint expected rows derive only from immutable approved parents, not from the candidate or tests."
+    },
+    {
+      "topic": "Live Para 6 semantic verifier",
+      "decision": "ACCEPT",
+      "detail": "Byte comparison shows only its outside-scope baseline and expected edition constants changed. Every existing data, fixture, owner, card, and traversal assertion is retained."
+    },
+    {
+      "topic": "Shallow history preparation",
+      "decision": "ACCEPT",
+      "detail": "All five required commit objects are explicitly fetched at depth one and their exact trees pinned before each live native or offline integration phase. Existing incoming history preparations remain present. The retained Para 5 prepare-snapshot branch authenticates its separate original archive and returns before invoking live verification."
+    },
+    {
+      "topic": "Live and historical work separation",
+      "decision": "ACCEPT",
+      "detail": "Each entire inherited offline command body is preserved byte-for-byte and executed from its exact accepted main checkout, authenticated before and after. Separate live steps run the complete 317-method native suite in CI, current Para 5/6/8 semantic gates, generic 117-case validation, rebuild checks, and app checks. All three 60-minute budgets remain unchanged."
+    },
+    {
+      "topic": "Negative controls",
+      "decision": "ACCEPT",
+      "detail": "31 integration tests are present, preserving the prior controls and adding five tests that reject a coherently rebuilt wrong Para 5 word card, an outside-scope Para 5 row change, false checkpoint trees/lineage, a seventh checkpoint file, and checkpoint rows from the wrong parent. These use independent expected failures and retain semantic fixture assertions."
+    },
+    {
+      "topic": "Fixture independence",
+      "decision": "ACCEPT",
+      "detail": "The merge preserves approved literal/owner/card fixture values. Historical native transitions are narrowly listed with before/after hashes and retained history. Neither the checkpoint nor rebuilt source serves as a replacement semantic oracle."
+    }
+  ],
+  "historicalWorkflowBlocks": [
+    {
+      "jobStep": "Rebuild and verify all evidence with networking disabled",
+      "originalBodySha256": "731ca24bdf24c93b3151b05211982a1e65055f46303c3969f79f819ad336c925",
+      "entireOriginalBodyByteExactInMergedWorkflow": true,
+      "executionDirectory": "$RUNNER_TEMP/accepted-para6-main5-baseline"
+    },
+    {
+      "jobStep": "Replay the exact historical offline workflow",
+      "originalBodySha256": "37e6acdedd35ec814fc2cc4d29a6956a5252b212d05beb9613b63c25dbe635e1",
+      "entireOriginalBodyByteExactInMergedWorkflow": true,
+      "executionDirectory": "$RUNNER_TEMP/accepted-para6-main5-baseline"
+    }
+  ],
+  "workflowBudgetsMinutes": [
+    60,
+    60,
+    60
+  ],
+  "fivePinPreparationCopies": 3,
+  "incomingNativeMethods": 313,
+  "unchangedIncomingNativeBodies": 311,
+  "currentNativeMethods": 317,
+  "integrationTestCount": 31,
+  "genericInheritedTestCaseCount": 117,
+  "nativeExecutionReceiptInspection": {
+    "executionPerformedBy": "tap_runtime_audit",
+    "reviewerExecutedNativeSuite": false,
+    "localDistinctMethods": 54,
+    "completeSuite317ExecutedLocally": false,
+    "phases": [
+      {
+        "name": "para5",
+        "xmlSha256": "00d2a3f5363de32b7531428b39a6049f6126624a7c81694ce9787dd57c4a34a7",
+        "logSha256": "30242e46621478ad5e9aecc042749329c07ce993ea6dee1c2e143e0172ca3d58",
+        "testCases": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "methodNamesMatchDeclaredFinalSelection": true,
+        "allMethodsExistInCurrent317Suite": true
+      },
+      {
+        "name": "focused",
+        "xmlSha256": "ed3ed0022885fd60745fe59435ae57cbe2f46ab8201f8324ab3eaf552e8cdf99",
+        "logSha256": "5fdc8c0dd9e1d34f15951cd3bca71155d976f389c49de4bf8af207f79aad6335",
+        "testCases": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "methodNamesMatchDeclaredFinalSelection": true,
+        "allMethodsExistInCurrent317Suite": true
+      },
+      {
+        "name": "final-traversal",
+        "xmlSha256": "779b7772a1dd9d461fe492b162495ce08552678da0995ed9e5a0941cabf3df60",
+        "logSha256": "4be76f590decc860ad480f31353b9fe8a4b4cd04d748440b572a5807103fd5f2",
+        "testCases": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "methodNamesMatchDeclaredFinalSelection": true,
+        "allMethodsExistInCurrent317Suite": true
+      }
+    ],
+    "frozenInputCount": 499,
+    "beforeAfterSnapshotBytesEqual": true,
+    "snapshotSha256": "8858cc2c053e943d7c45d1aca1d59f38b46449272b2f1fd9a85762a3aff9d839",
+    "all499HashesStillMatchCurrentInputs": true,
+    "harnessSha256": "ce1b96d3338cf17a8cdb353fc33f4e30ef143dfc91020e1a3083bf5d89c1a1d6",
+    "productionJavaSha256": "fa5738de3653b54fcf9717e67d1298410b4689dd06cb9143de08976e475a2899",
+    "productionJavaByteExactIncoming": true
+  },
+  "verificationLimits": {
+    "reviewerExecutedTests": false,
+    "peerTargetedControlsReportedPassing": 10,
+    "fullIntegration31Execution": "Parent final execution evidence is separate from this code review.",
+    "fullNative317Execution": "Retained in live CI; local receipt covers 54 distinct risk and traversal methods.",
+    "seal": "Normalize only the single CONTRACT_SHA256 literal for control identity. Regenerating the publication receipt after copying review files must retain the reviewed normalized code and all exact content/runtime/test hashes."
+  },
+  "noProductionFileEditedByThisReview": true
+}

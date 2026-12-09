@@ -1,0 +1,67 @@
+{
+  "reviewer": "maidah_early_audit",
+  "status": "APPROVED_SIX_CONTENT_FILES_FOR_PRESERVATION_REFERENCE",
+  "mainParent": "1f8e215ace453f1726da3cd7a26d82cb77c87a81",
+  "para6Parent": "2604741b7145d67af3ce1a667d7f7ac8a923f3b1",
+  "method": "Constructed expected whole file bytes independently from immutable parent data. Source004 uses exact parent row lines; compact export/runtime004 uses canonical compact JSON of the explicit147/29 row union. All005files compare directly with the entire reviewed parent bytes. Candidate values were not used as expected values.",
+  "files": [
+    {
+      "path": "source-vault/easy-hindi/surah-004.json",
+      "expectedWholeBytesSha256": "874adc37585d72374002cb7ce0a6d5de4f96b88eacf52b875820428fa3f135cc",
+      "actualSha256": "874adc37585d72374002cb7ce0a6d5de4f96b88eacf52b875820428fa3f135cc",
+      "wholeBytesMatchIndependentParentUnion": true,
+      "rows1Through147ExactMain": true,
+      "rows148Through176ExactOurs": true,
+      "all176RowsPresent": true,
+      "sourceLineChecks": {
+        "mainPrefixLines147Exact": true,
+        "oursPara6TailLines29Exact": true,
+        "arrayFramingMainExact": true
+      }
+    },
+    {
+      "path": "data/easy-hindi/004.json",
+      "expectedWholeBytesSha256": "caed91e0243aa9d98e78c6af3a7f9b3918b5fd71fbc74a2b1c9a2d5a9daf5b69",
+      "actualSha256": "caed91e0243aa9d98e78c6af3a7f9b3918b5fd71fbc74a2b1c9a2d5a9daf5b69",
+      "wholeBytesMatchIndependentParentUnion": true,
+      "rows1Through147ExactMain": true,
+      "rows148Through176ExactOurs": true,
+      "all176RowsPresent": true,
+      "sourceLineChecks": null
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/004.json",
+      "expectedWholeBytesSha256": "31c66589f36f5e2b43687bb78e0f5e30532aa93817904fa92dc84657c1af13f4",
+      "actualSha256": "31c66589f36f5e2b43687bb78e0f5e30532aa93817904fa92dc84657c1af13f4",
+      "wholeBytesMatchIndependentParentUnion": true,
+      "rows1Through147ExactMain": true,
+      "rows148Through176ExactOurs": true,
+      "all176RowsPresent": true,
+      "sourceLineChecks": null
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-005.json",
+      "expectedWholeBytesSha256": "e2c101dd734283f5d2eddcc10a6a3356963b98db30881a292e4cb5b5a8cb5a16",
+      "actualSha256": "e2c101dd734283f5d2eddcc10a6a3356963b98db30881a292e4cb5b5a8cb5a16",
+      "wholeBytesMatchIndependentParentUnion": true,
+      "rule": "Entire file byte-identical to reviewed Para6 parent2604741b"
+    },
+    {
+      "path": "data/easy-hindi/005.json",
+      "expectedWholeBytesSha256": "aa18bcd1bdcf613ab7599bc60f899e15597af66103af29d25b27e55d4728c010",
+      "actualSha256": "aa18bcd1bdcf613ab7599bc60f899e15597af66103af29d25b27e55d4728c010",
+      "wholeBytesMatchIndependentParentUnion": true,
+      "rule": "Entire file byte-identical to reviewed Para6 parent2604741b"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/005.json",
+      "expectedWholeBytesSha256": "8376bd9a85b56cd953797817e374747fb9c02f1fe1511f9dbd85ef673fff0c13",
+      "actualSha256": "8376bd9a85b56cd953797817e374747fb9c02f1fe1511f9dbd85ef673fff0c13",
+      "wholeBytesMatchIndependentParentUnion": true,
+      "rule": "Entire file byte-identical to reviewed Para6 parent2604741b"
+    }
+  ],
+  "referenceCommitConstraint": "Approval covers these exact six file blobs only. A subsequently created preservation-input checkpoint must have the same tree inventory as mainM and differ fromM in exactly these six paths; every other mode/blob including metadata,code and fixtures must remainM. The checkpoint is not a publication candidate.",
+  "referenceCommitNotYetCreatedOrApproved": true,
+  "publicationTestsExecutedByReviewer": false
+}

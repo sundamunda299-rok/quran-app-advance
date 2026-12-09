@@ -2355,8 +2355,7 @@ public class ReaderHitTest {
     @Test public void reviewedJuzSixLiteralTargetsKeepCompleteContext() throws Exception {
         // Static expectations authored and cross-reviewed from Arabic and Hindi prose;
         // never derive them from the runtime links under test.
-        JSONArray rows = new JSONArray(Files.readString(REPO.resolve(
-                "docs/easy-hindi-reviews/juz-06-focused-audit-2026-12-05/literal-cases.json")));
+        JSONArray rows = reviewedCases("juz-06-focused-audit-2026-12-05", "literal-cases.json");
         assertEquals("All independent Para 6 literal cases are present", 118, rows.length());
         List<PhraseOracle> cases = new ArrayList<>();
         for (int index = 0; index < rows.length(); index++) {
@@ -2374,8 +2373,7 @@ public class ReaderHitTest {
     }
 
     @Test public void juzSixReviewedBaseMeaningsAndNotesStayVisible() throws Exception {
-        JSONArray cases = new JSONArray(Files.readString(REPO.resolve(
-                "docs/easy-hindi-reviews/juz-06-focused-audit-2026-12-05/note-cases.json")));
+        JSONArray cases = reviewedCases("juz-06-focused-audit-2026-12-05", "note-cases.json");
         assertEquals("All independent Para 6 meaning/note cases are present", 6, cases.length());
         Context context = contextWithAssets();
         EasyHindiStore store = new EasyHindiStore(context);
@@ -2447,6 +2445,84 @@ public class ReaderHitTest {
 
     @Test public void juzSixCompleteReviewBaseMeaningsAtBothWidths() throws Exception {
         verifyReviewedWordMeanings("juz-06-complete-audit-2026-12-07", 6, 6, "base-cases.json");
+    }
+
+    private static final String PARA_6_FRESH_REREAD = "juz-06-fresh-reread-2026-12-09";
+
+    @Test public void juzSixFreshRereadLiteralTargetsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets(PARA_6_FRESH_REREAD, 6, 6);
+    }
+
+    @Test public void juzSixFreshRereadReverseTargetsAtBothWidthsAndLayouts() throws Exception {
+        verifyReviewedReverseTargets(PARA_6_FRESH_REREAD, 6, 6);
+    }
+
+    @Test public void juzSixFreshRereadWordCardsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings(PARA_6_FRESH_REREAD, 6, 6);
+    }
+
+    @Test public void juzSixFreshRereadRuntimeCardParity() throws Exception {
+        EasyHindiStore store = new EasyHindiStore(contextWithAssets());
+        assertTrue(store.available());
+        Set<String> seen = new HashSet<>();
+        int ayahs = 0, explicitSourceFields = 0;
+        for (int surah : new int[] {4, 5}) {
+            JSONArray publishedRows = new JSONArray(Files.readString(REPO.resolve(
+                    String.format(java.util.Locale.ROOT, "data/easy-hindi/%03d.json", surah))));
+            JSONArray authoredRows = new JSONArray(Files.readString(REPO.resolve(
+                    String.format(java.util.Locale.ROOT, "source-vault/easy-hindi/surah-%03d.json", surah))));
+            int expectedLength = surah == 4 ? 176 : 120;
+            assertEquals("Published surah retains every canonical ayah", expectedLength, publishedRows.length());
+            assertEquals("Source surah retains every canonical ayah", expectedLength, authoredRows.length());
+            for (int index = surah == 4 ? 147 : 0; index < (surah == 4 ? 176 : 81); index++) {
+                String ref = surah + ":" + (index + 1);
+                JSONObject published = publishedRows.getJSONObject(index), authored = authoredRows.getJSONObject(index);
+                assertEquals("Published ayahs retain canonical order", ref, published.getString("ref"));
+                assertEquals("Authored ayahs retain canonical order", ref, authored.getString("ref"));
+                assertEquals("Source paragraph reaches the published edition " + ref,
+                        authored.getString("fullAyahEasy"), published.getString("fullAyahEasy"));
+                assertEquals("Source paragraph reaches the Android-loaded edition " + ref,
+                        authored.getString("fullAyahEasy"), store.text("Q:" + ref));
+                JSONObject explicit = authored.optJSONObject("wordMeanings");
+                JSONArray clauses = published.getJSONArray("clauses");
+                int position = 0;
+                for (int c = 0; c < clauses.length(); c++) {
+                    JSONArray tokens = clauses.getJSONObject(c).getJSONArray("arTokens");
+                    for (int t = 0; t < tokens.length(); t++) {
+                        JSONObject token = tokens.getJSONObject(t);
+                        position++;
+                        assertEquals("Each published word keeps its exact canonical position " + ref,
+                                "w" + position, token.getString("id"));
+                        String id = "Q:" + ref + ":W:" + position;
+                        assertTrue("Every published word is checked exactly once", seen.add(id));
+                        ReadingAlignment.WordMeaning actual = store.wordMeaning(id, "Q:" + ref, position);
+                        assertNotNull("Every body word has an individual Android-loaded card " + id, actual);
+                        assertEquals("Exact published base reaches Android " + id,
+                                token.getString("baseMeaning"), actual.baseMeaning);
+                        assertEquals("Exact published context reaches Android " + id,
+                                token.getString("contextMeaning"), actual.contextMeaning);
+                        assertEquals("Exact published teaching note reaches Android " + id,
+                                token.getString("teacherNote"), actual.teacherNote);
+                        JSONObject custom = explicit == null ? null : explicit.optJSONObject(Integer.toString(position));
+                        if (custom != null) for (String field : List.of("baseMeaning", "contextMeaning", "teacherNote")) {
+                            if (!custom.has(field)) continue;
+                            assertEquals("Every explicit authored card field reaches the published edition " + id + " " + field,
+                                    custom.getString(field), token.getString(field));
+                            explicitSourceFields++;
+                        }
+                    }
+                }
+                int canonicalCount = (int) words(ayah(surah, index + 1)).stream()
+                        .filter(word -> word.id.contains(":W:")).count();
+                assertEquals("The publication includes every canonical Arabic body word " + ref, canonicalCount, position);
+                ayahs++;
+            }
+        }
+        assertEquals("The complete reviewed Para 6 range is checked", 110, ayahs);
+        assertEquals("Every Para 6 body card has exact base/context/note parity", 2503, seen.size());
+        assertTrue("The explicit authored card overrides are exercised", explicitSourceFields > 0);
+        System.out.printf("Para 6 Android-loaded card parity: %d ayahs, %d exact export/runtime triplets, %d explicit source fields%n",
+                ayahs, seen.size(), explicitSourceFields);
     }
 
     @Test public void juzSevenSelectsPreciseHindiPhrases() throws Exception {
@@ -5225,6 +5301,8 @@ public class ReaderHitTest {
                 && word.id.contains(":W:")).findFirst().orElseThrow();
         int expectedSurah = Integer.parseInt(expected.id.split(":")[1]);
         int expectedAyah = Integer.parseInt(expected.id.split(":")[2]);
+        boolean paraSix = requireExactArabicWords && (expectedSurah == 4 && expectedAyah >= 148
+                || expectedSurah == 5 && expectedAyah <= 81);
         boolean paraEight = requireExactArabicWords && (expectedSurah == 6 && expectedAyah >= 111
                 || expectedSurah == 7 && expectedAyah <= 87);
         boolean paraEleven = requireExactArabicWords && (expectedSurah == 9 && expectedAyah >= 93
@@ -5245,7 +5323,18 @@ public class ReaderHitTest {
         boolean paraTwenty = expectedSurah == 27 && expectedAyah >= 56 || expectedSurah == 28
                 || expectedSurah == 29 && expectedAyah <= 45;
         List<ContentStore.Word> expectedArabic = List.of(expected);
-        if (paraEight) {
+        if (paraSix && oracle.has("expectedWords")) {
+            JSONArray positions = oracle.getJSONArray("expectedWords");
+            assertTrue("A reviewed Para 6 reverse target contains Arabic words", positions.length() > 0);
+            assertEquals("The explicit Para 6 members retain their primary word", expectedPosition, positions.getInt(0));
+            expectedArabic = new ArrayList<>();
+            for (int i = 0; i < positions.length(); i++) {
+                int position = positions.getInt(i);
+                assertEquals("A genuine Para 6 phrase contains only its exact consecutive members", expectedPosition + i, position);
+                expectedArabic.add(words.stream().filter(word -> word.id.contains(":W:")
+                        && word.position == position).findFirst().orElseThrow());
+            }
+        } else if (paraEight) {
             JSONArray positions = oracle.getJSONArray("expectedWords");
             boolean reviewedPhrase = expectedSurah == 7 && expectedAyah == 4 && expectedPosition == 1
                     || expectedSurah == 7 && expectedAyah == 57 && expectedPosition == 6;
@@ -5326,14 +5415,14 @@ public class ReaderHitTest {
                 if ((paraFourteen || paraFifteen || paraSixteen || paraSeventeen || paraEighteen || paraNineteen || paraTwenty || paraTwentyOne || paraTwentyNine) && words.size() > 1) {
                     assertNotSame("Reviewed independent reverse starts on a different word", expected, seed);
                 }
-                if (paraEight || paraEleven) {
+                if (paraSix || paraEight || paraEleven) {
                     for (ContentStore.Word candidate : words) {
                         if (!expectedArabic.contains(candidate)) {
                             seed = candidate;
                             break;
                         }
                     }
-                    assertFalse("Fresh reverse begins outside the entire expected Arabic target",
+                    assertFalse("Fresh reverse begins outside the entire independently expected Arabic target",
                             expectedArabic.contains(seed));
                 }
                 assertTrue("Open the reading clauses for " + expected.id + " from seed " + seed.id,
@@ -8036,7 +8125,8 @@ public class ReaderHitTest {
                         // fixture, never from span ownership or an Arabic-forward selection.
                         checks += verifyExplicitReverseTouches(linked, words, oracle,
                                 width, expanded, hold, selection,
-                                        firstJuz == 8 && lastJuz == 8 && directory.equals(PARA_8_FRESH_REREAD)
+                                        firstJuz == 6 && lastJuz == 6 && directory.equals(PARA_6_FRESH_REREAD)
+                                        || firstJuz == 8 && lastJuz == 8 && directory.equals(PARA_8_FRESH_REREAD)
                                         || firstJuz == 11 && lastJuz == 11 && directory.equals(PARA_11_FRESH_REREAD)
                                         || firstJuz == 15 && lastJuz == 15
                                         || firstJuz == 16 && lastJuz == 16
@@ -8131,14 +8221,16 @@ public class ReaderHitTest {
                 assertEquals("Reviewed note is visible " + word.id, TextView.VISIBLE, note.getVisibility());
                 String visible = note.getText().toString();
                 if (!expectedNote.isEmpty()) assertTrue("Popup explains the reviewed note " + word.id + "; actual=" + visible, visible.contains(expectedNote));
-                if (firstJuz == 15 && lastJuz == 15 && !expectedNote.isEmpty()) {
+                if ((firstJuz == 15 && lastJuz == 15
+                        || firstJuz == 6 && lastJuz == 6 && directory.equals(PARA_6_FRESH_REREAD))
+                        && !expectedNote.isEmpty()) {
                     // A short hint must belong to this word's own explanation.
                     // A neighboring clause's unrelated substring (for example
                     // नकार inside इनकार) cannot satisfy an individual card case.
                     String actualWordNote = member == null ? link.teacherNote : member.teacherNote;
-                    assertTrue("Para 15 note hint belongs to the exact word " + word.id,
+                    assertTrue("Reviewed note hint belongs to the exact word " + word.id,
                             actualWordNote.contains(expectedNote));
-                    assertTrue("The complete Para 15 word note remains visible " + word.id,
+                    assertTrue("The complete reviewed word note remains visible " + word.id,
                             visible.contains(actualWordNote));
                 }
                 String actualContext = member == null ? link.gloss : member.contextMeaning;
@@ -8433,7 +8525,8 @@ public class ReaderHitTest {
                     sameReviewedJson(before, rows.getJSONObject(index)));
             rows.put(index, after);
         }
-        return applyParaEightFreshFixtureTransitions(relative, bytes,
+        return applyParaSixFreshFixtureTransitions(relative, bytes,
+                applyParaEightFreshFixtureTransitions(relative, bytes,
                 applyParaElevenFreshFixtureTransitions(relative, bytes,
                 applyParaTenFixtureTransitions(relative, bytes,
                 applyParaSixteenFreshFixtureTransitions(relative, bytes,
@@ -8442,7 +8535,90 @@ public class ReaderHitTest {
                 applyPara22FreshFixtureTransitions(directory, file, relative, bytes,
                 applyPara24FreshFixtureTransitions(directory, file, relative, bytes,
                         applyPara25FreshFixtureTransitions(directory, file, relative, bytes,
-                                applyPara27FreshFixtureTransitions(directory, file, relative, bytes, rows))))))))));
+                                applyPara27FreshFixtureTransitions(directory, file, relative, bytes, rows)))))))))));
+    }
+
+    private static String paraSixFixtureRef(JSONObject row) throws JSONException {
+        return row.has("ref") ? row.getString("ref")
+                : row.getInt("surah") + ":" + row.getInt("ayah");
+    }
+
+    private static JSONArray applyParaSixFreshFixtureTransitions(Path relative,
+            byte[] bytes, JSONArray rows) throws Exception {
+        JSONObject overlay = new JSONObject(Files.readString(REPO.resolve(
+                "docs/easy-hindi-reviews/" + PARA_6_FRESH_REREAD + "/native-fixture-transitions.json")));
+        assertEquals("Supported exact Para 6 fixture transition schema", 1, overlay.getInt("schema"));
+        assertEquals("Known fresh Para 6 reading baseline", "5d376b0c7badfb3937517aa85a1144480b0c1f09",
+                overlay.getString("baselineCommit"));
+        assertEquals("The reviewed scope begins at 4:148", "4:148", overlay.getJSONObject("scope").getString("first"));
+        assertEquals("The reviewed scope ends at 5:81", "5:81", overlay.getJSONObject("scope").getString("last"));
+        Set<String> permitted = Set.of(
+                "docs/easy-hindi-reviews/juz-06-focused-audit-2026-12-05/literal-cases.json",
+                "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/base-cases.json",
+                "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/literal-cases.json",
+                "docs/easy-hindi-reviews/juz-06-complete-audit-2026-12-07/reverse-cases.json",
+                "docs/easy-hindi-reviews/juz-06-07-fixes-2026-12-07/literal-cases.json",
+                "docs/easy-hindi-reviews/juz-05-10-rereview-2026-12-07/literal-cases.json");
+        JSONObject files = overlay.getJSONObject("files");
+        Set<String> recordedFiles = new HashSet<>();
+        files.keys().forEachRemaining(recordedFiles::add);
+        assertEquals("Only the six reviewed historical fixture files receive successors", permitted, recordedFiles);
+        String current = relative.toString();
+        int originalCount = rows.length(), transitionCount = 0;
+        for (String path : recordedFiles) {
+            JSONObject recorded = files.getJSONObject(path);
+            assertTrue("Historical fixture identity is a full SHA-256 digest",
+                    recorded.getString("sha256").matches("[0-9a-f]{64}"));
+            int caseCount = recorded.getInt("caseCount");
+            assertTrue("Historical fixture assertions remain present", caseCount > 0);
+            if (path.equals(current)) {
+                assertEquals("Historical fixture bytes remain unchanged: " + current,
+                        recorded.getString("sha256"), java.util.HexFormat.of().formatHex(
+                                java.security.MessageDigest.getInstance("SHA-256").digest(bytes)));
+                assertEquals("Every historical assertion remains present: " + current, caseCount, originalCount);
+            }
+            JSONArray replacements = recorded.getJSONArray("replacements");
+            assertTrue("Every recorded file has exact reviewed successors", replacements.length() > 0);
+            transitionCount += replacements.length();
+            Set<Integer> replaced = new HashSet<>();
+            for (int index = 0; index < replacements.length(); index++) {
+                JSONObject change = replacements.getJSONObject(index);
+                int rowIndex = change.getInt("index");
+                assertTrue("Each inherited assertion receives one successor", replaced.add(rowIndex));
+                assertTrue("Every historical assertion index remains valid", rowIndex >= 0 && rowIndex < caseCount);
+                JSONObject before = change.getJSONObject("before"), after = change.getJSONObject("after");
+                String ref = paraSixFixtureRef(before);
+                assertEquals("A successor retains its reviewed ayah", ref, paraSixFixtureRef(after));
+                String[] coordinate = ref.split(":");
+                assertTrue("Only Para 6 assertions receive successors",
+                        inTanzilJuzRange(6, 6, Integer.parseInt(coordinate[0]), Integer.parseInt(coordinate[1])));
+                if (path.endsWith("/reverse-cases.json")) {
+                    assertEquals("The reviewed reverse successor is the quoted-statement connector", "5:19", ref);
+                    assertEquals("The predecessor selected the purpose particle", 12, before.getInt("word"));
+                    assertEquals("The successor selects the speaking verb", 13, after.getInt("word"));
+                    assertEquals("The literal Hindi anchor remains intact", before.getString("anchor"), after.getString("anchor"));
+                    assertEquals("The exact tapped Hindi text remains intact", before.getString("text"), after.getString("text"));
+                } else {
+                    assertEquals("A forward/card successor retains its Arabic word", before.getInt("word"), after.getInt("word"));
+                }
+                Set<String> beforeKeys = new HashSet<>(), afterKeys = new HashSet<>();
+                before.keys().forEachRemaining(beforeKeys::add);
+                after.keys().forEachRemaining(afterKeys::add);
+                assertEquals("Every inherited assertion type remains active", beforeKeys, afterKeys);
+                if (after.has("pieces")) assertTrue("An exact forward successor retains explicit literal fragments",
+                        after.getJSONArray("pieces").length() > 0);
+                assertFalse("Every successor has a specific semantic review reason", change.getString("reason").isBlank());
+                assertFalse("Every successor makes an actual correction", sameReviewedJson(before, after));
+                if (!path.equals(current)) continue;
+                assertTrue("The preserved assertion must exactly match its recorded predecessor: " + path + " #" + rowIndex,
+                        sameReviewedJson(before, rows.getJSONObject(rowIndex)));
+                rows.put(rowIndex, after);
+            }
+        }
+        assertEquals("Nineteen assertions have independently reviewed successors", 19, transitionCount);
+        assertEquals("The contract declares its exact successor count", transitionCount, overlay.getInt("transitionCount"));
+        assertEquals("No historical assertion is removed or added", originalCount, rows.length());
+        return rows;
     }
 
     private static JSONArray applyParaEightFreshFixtureTransitions(Path relative,
@@ -9996,7 +10172,7 @@ public class ReaderHitTest {
         if (fourthJuzOnly) assertEquals("Linked Hindi words in the fourth juz", 5574, hindiTouches);
         // The two words continued from 4:23 have a separate cross-ayah gesture test.
         if (fifthJuzOnly) assertEquals("Local Hindi word targets in the fifth juz", 5447, hindiTouches);
-        if (sixthJuzOnly) assertEquals("Linked Hindi words in the sixth juz", 5455, hindiTouches);
+        if (sixthJuzOnly) assertEquals("Linked Hindi words in the sixth juz", 5460, hindiTouches);
         // Every lexical span in the seventh juz has an individually selectable owner.
         if (seventhJuzOnly) assertEquals("Linked Hindi words in the seventh juz", 6084, hindiTouches);
         // Includes twelve opening Bismillah runs before 7:1. The nine earlier-ayah

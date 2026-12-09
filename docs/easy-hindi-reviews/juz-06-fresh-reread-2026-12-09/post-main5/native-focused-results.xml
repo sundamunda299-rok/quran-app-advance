@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.aaris.quran.ReaderHitTest" time="37.3" tests="24" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/tmp/para6-native-main5/target/test-classes:/tmp/para6-native-main5/target/classes:/tmp/para6-m2/junit/junit/4.13.2/junit-4.13.2.jar:/tmp/para6-m2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/tmp/para6-m2/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/tmp/para6-m2/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/tmp/para6-m2/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/tmp/para6-m2/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/tmp/para6-m2/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/tmp/para6-m2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/tmp/para6-m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/tmp/para6-m2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/tmp/para6-m2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/tmp/para6-m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/tmp/para6-m2/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/tmp/para6-m2/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/tmp/para6-m2/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/tmp/para6-m2/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/tmp/para6-m2/org/ow2/asm/asm/9.8/asm-9.8.jar:/tmp/para6-m2/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/tmp/para6-m2/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/tmp/para6-m2/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/tmp/para6-m2/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/tmp/para6-m2/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/tmp/para6-m2/javax/inject/javax.inject/1/javax.inject-1.jar:/tmp/para6-m2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/tmp/para6-m2/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/tmp/para6-m2/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/tmp/para6-m2/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/tmp/para6-m2/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/tmp/para6-m2/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/tmp/para6-m2/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/tmp/para6-m2/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/tmp/para6-m2/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/tmp/para6-m2/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/tmp/para6-m2/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/tmp/para6-m2/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/para6-native-main5/libs/monitor.jar:/tmp/para6-native-main5/libs/idling.jar:"/>
+    <property name="java.vm.vendor" value="Debian"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://tracker.debian.org/openjdk-21"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/usr/lib/jvm/java-21-openjdk-amd64/lib"/>
+    <property name="sun.java.command" value="/tmp/para6-native-main5/target/surefire/surefirebooter-20261209215550307_3.jar /tmp/para6-native-main5/target/surefire 2026-12-09T21-55-50_210-jvmRun1 surefire-20261209215550307_1tmp surefire_0-20261209215550307_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="ReaderHitTest#juzSixFreshRereadLiteralTargetsAtBothWidths+juzSixFreshRereadReverseTargetsAtBothWidthsAndLayouts+juzSixFreshRereadWordCardsAtBothWidths+reviewedJuzSixLiteralTargetsKeepCompleteContext+juzSixReviewedBaseMeaningsAndNotesStayVisible+juzSixCompleteReviewLiteralTargetsAtBothWidths+juzSixCompleteReviewReverseTargetsAtBothWidthsAndLayouts+juzSixCompleteReviewWordMeaningsAtBothWidths+juzSixCompleteReviewBaseMeaningsAtBothWidths+juzSixAndSevenFinalLiteralTargetsAtBothWidths+juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts+juzSixAndSevenFinalWordMeaningsAtBothWidths+juzFiveToTenRereadLiteralTargetsAtBothWidths+juzFiveToTenRereadIndependentReverseTargetsAtBothWidths+juzFiveToTenRereadWordMeaningsAtBothWidths+juzFiveToTenRereadSuppliedWordsRemainNeutral+juzSixShortHindiWordTapAndHoldKeepExactTargets+juzEightFreshLiteralSelectionsAtBothWidths+juzEightFreshExactReverseTargetsAtBothWidthsAndLayouts+juzEightFreshIndividualMeaningsAndNotesAtBothWidths+juzEightPublishedCardsMatchActualAndroidRuntime+juzEightDisplayedContinuationsSelectOnlyExactEarlierWords+juzEightDisplayedContinuationsKeepMissingSourceFallback+juzEightConnectorsAndVerbsSelectTheirOwnArabicWords"/>
+    <property name="surefire.test.class.path" value="/tmp/para6-native-main5/target/test-classes:/tmp/para6-native-main5/target/classes:/tmp/para6-m2/junit/junit/4.13.2/junit-4.13.2.jar:/tmp/para6-m2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/tmp/para6-m2/org/robolectric/robolectric/4.16.1/robolectric-4.16.1.jar:/tmp/para6-m2/org/robolectric/annotations/4.16.1/annotations-4.16.1.jar:/tmp/para6-m2/org/robolectric/junit/4.16.1/junit-4.16.1.jar:/tmp/para6-m2/org/robolectric/pluginapi/4.16.1/pluginapi-4.16.1.jar:/tmp/para6-m2/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar:/tmp/para6-m2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/tmp/para6-m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/tmp/para6-m2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/tmp/para6-m2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar:/tmp/para6-m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/tmp/para6-m2/org/robolectric/resources/4.16.1/resources-4.16.1.jar:/tmp/para6-m2/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar:/tmp/para6-m2/org/robolectric/sandbox/4.16.1/sandbox-4.16.1.jar:/tmp/para6-m2/org/robolectric/shadowapi/4.16.1/shadowapi-4.16.1.jar:/tmp/para6-m2/org/ow2/asm/asm/9.8/asm-9.8.jar:/tmp/para6-m2/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/tmp/para6-m2/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/tmp/para6-m2/org/robolectric/utils/4.16.1/utils-4.16.1.jar:/tmp/para6-m2/org/robolectric/utils-reflector/4.16.1/utils-reflector-4.16.1.jar:/tmp/para6-m2/org/robolectric/plugins-maven-dependency-resolver/4.16.1/plugins-maven-dependency-resolver-4.16.1.jar:/tmp/para6-m2/javax/inject/javax.inject/1/javax.inject-1.jar:/tmp/para6-m2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/tmp/para6-m2/org/robolectric/shadows-framework/4.16.1/shadows-framework-4.16.1.jar:/tmp/para6-m2/org/robolectric/nativeruntime/4.16.1/nativeruntime-4.16.1.jar:/tmp/para6-m2/org/robolectric/nativeruntime-dist-compat/1.0.18/nativeruntime-dist-compat-1.0.18.jar:/tmp/para6-m2/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392.jar:/tmp/para6-m2/com/ibm/icu/icu4j/77.1/icu4j-77.1.jar:/tmp/para6-m2/com/google/errorprone/error_prone_annotation/2.41.0/error_prone_annotation-2.41.0.jar:/tmp/para6-m2/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar:/tmp/para6-m2/org/conscrypt/conscrypt-openjdk-uber/2.5.2/conscrypt-openjdk-uber-2.5.2.jar:/tmp/para6-m2/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/tmp/para6-m2/com/google/testparameterinjector/test-parameter-injector/1.18/test-parameter-injector-1.18.jar:/tmp/para6-m2/org/robolectric/android-all/15-robolectric-12650502/android-all-15-robolectric-12650502.jar:/tmp/para6-native-main5/libs/monitor.jar:/tmp/para6-native-main5/libs/idling.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/home/agent"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="/usr/lib/jvm/java-21-openjdk-amd64"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/tmp/para6-native-main5"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="surefire.real.class.path" value="/tmp/para6-native-main5/target/surefire/surefirebooter-20261209215550307_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.13.1+2-1-deb13u1-Debian"/>
+    <property name="user.name" value="agent"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.18.64"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="aaris.repo" value="/tmp/quran-para6-audit"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="robolectric.dependency.dir" value="/tmp/para6-native-sdk"/>
+    <property name="localRepository" value="/tmp/para6-m2"/>
+    <property name="java.vendor.url.bug" value="https://bugs.debian.org/openjdk-21"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="21.0.13.1"/>
+    <property name="user.dir" value="/tmp/para6-native-main5"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="robolectric.dependency.repo.url" value="https://repo.maven.apache.org/maven2"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Debian"/>
+    <property name="java.vm.version" value="21.0.13.1+2-1-deb13u1-Debian"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="/tmp/para6-m2"/>
+    <property name="java.class.version" value="65.0"/>
+    <property name="argLine" value="-Xmx1536m"/>
+  </properties>
+  <testcase name="juzSixFreshRereadReverseTargetsAtBothWidthsAndLayouts" classname="com.aaris.quran.ReaderHitTest" time="11.703">
+    <system-out><![CDATA[Independent Juz6–6 reverse fixtures at 360 px: 73 cases, 344 fresh tap/hold checks in both layouts
+Independent Juz6–6 reverse fixtures at 510 px: 73 cases, 344 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="reviewedJuzSixLiteralTargetsKeepCompleteContext" classname="com.aaris.quran.ReaderHitTest" time="1.675">
+    <system-out><![CDATA[Independent literal phrase oracles at 510 px checked: 118
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixAndSevenFinalLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.761">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 27
+Independent literal phrase oracles at 510 px checked: 27
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightFreshIndividualMeaningsAndNotesAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.702">
+    <system-out><![CDATA[Independent visible base cases at both widths: 32
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightFreshExactReverseTargetsAtBothWidthsAndLayouts" classname="com.aaris.quran.ReaderHitTest" time="2.193">
+    <system-out><![CDATA[Independent Juz8–8 reverse fixtures at 360 px: 65 cases, 268 fresh tap/hold checks in both layouts
+Independent Juz8–8 reverse fixtures at 510 px: 65 cases, 268 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightFreshLiteralSelectionsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.831">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 43
+Independent literal phrase oracles at 510 px checked: 43
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightDisplayedContinuationsSelectOnlyExactEarlierWords" classname="com.aaris.quran.ReaderHitTest" time="2.468">
+    <system-out><![CDATA[Para 8 production page routing: 16 Arabic and 72 Hindi gestures, exact source/child paint, native bitmap paint and all-child invalidation
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixShortHindiWordTapAndHoldKeepExactTargets" classname="com.aaris.quran.ReaderHitTest" time="0.099"/>
+  <testcase name="juzEightPublishedCardsMatchActualAndroidRuntime" classname="com.aaris.quran.ReaderHitTest" time="0.062"/>
+  <testcase name="juzSixCompleteReviewReverseTargetsAtBothWidthsAndLayouts" classname="com.aaris.quran.ReaderHitTest" time="2.332">
+    <system-out><![CDATA[Independent Juz6–6 reverse fixtures at 360 px: 75 cases, 372 fresh tap/hold checks in both layouts
+Independent Juz6–6 reverse fixtures at 510 px: 75 cases, 372 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzFiveToTenRereadSuppliedWordsRemainNeutral" classname="com.aaris.quran.ReaderHitTest" time="0.064">
+    <system-out><![CDATA[Independent para 5–10 fixtures: 0 neutral tap/hold cases at both widths/layouts, 8 reviewed wording replacements
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts" classname="com.aaris.quran.ReaderHitTest" time="0.678">
+    <system-out><![CDATA[Independent Juz6–7 reverse fixtures at 360 px: 21 cases, 124 fresh tap/hold checks in both layouts
+Independent Juz6–7 reverse fixtures at 510 px: 21 cases, 124 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzFiveToTenRereadIndependentReverseTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="5.12">
+    <system-out><![CDATA[Independent Juz5–10 reverse fixtures at 360 px: 218 cases, 1328 fresh tap/hold checks in both layouts
+Independent Juz5–10 reverse fixtures at 510 px: 218 cases, 1328 fresh tap/hold checks in both layouts
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightDisplayedContinuationsKeepMissingSourceFallback" classname="com.aaris.quran.ReaderHitTest" time="0.212">
+    <system-out><![CDATA[Para 8 production routing missing-source fallback gestures: 72
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixReviewedBaseMeaningsAndNotesStayVisible" classname="com.aaris.quran.ReaderHitTest" time="0.161">
+    <system-out><![CDATA[Independent Para 6 base and context examples checked: 6
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixCompleteReviewBaseMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.523">
+    <system-out><![CDATA[Independent visible base cases at both widths: 42
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixFreshRereadLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.88">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 79
+Independent literal phrase oracles at 510 px checked: 79
+]]></system-out>
+  </testcase>
+  <testcase name="juzFiveToTenRereadLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="2.124">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 145
+Independent literal phrase oracles at 510 px checked: 145
+]]></system-out>
+  </testcase>
+  <testcase name="juzFiveToTenRereadWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.749">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 45
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixCompleteReviewWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.191">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 12
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixFreshRereadWordCardsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="0.552">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 32
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixAndSevenFinalWordMeaningsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.105">
+    <system-out><![CDATA[Independent visible base/context/note cases at both widths: 71
+]]></system-out>
+  </testcase>
+  <testcase name="juzSixCompleteReviewLiteralTargetsAtBothWidths" classname="com.aaris.quran.ReaderHitTest" time="1.094">
+    <system-out><![CDATA[Independent literal phrase oracles at 360 px checked: 100
+Independent literal phrase oracles at 510 px checked: 100
+]]></system-out>
+  </testcase>
+  <testcase name="juzEightConnectorsAndVerbsSelectTheirOwnArabicWords" classname="com.aaris.quran.ReaderHitTest" time="0.252"/>
+</testsuite>

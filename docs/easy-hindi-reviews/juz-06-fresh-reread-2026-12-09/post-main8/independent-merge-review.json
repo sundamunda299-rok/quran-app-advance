@@ -1,0 +1,264 @@
+{
+  "reviewer": "maidah_early_audit",
+  "date": "2026-12-09",
+  "status": "ACCEPTED_READ_ONLY_RECONCILIATION_REVIEW_PENDING_FINAL_SEAL_AND_EXECUTION_RECEIPTS",
+  "blockers": [],
+  "parents": {
+    "initialPara6": "6bfc0d570d558955474b2d05e7ef0ba879d7fe34",
+    "initialPara6Tree": "2bcc17869ff35818ae7f57a11075aa0568b1f85f",
+    "incomingMain8": "42623728faa491c0e9920d131172e8d2de71662b",
+    "incomingMain8Tree": "2d217d901c789a0ff831f1dd518fc66f22fbc559",
+    "commonBaseline": "5d376b0c7badfb3937517aa85a1144480b0c1f09"
+  },
+  "hardPreservation": [
+    {
+      "path": "source-vault/easy-hindi/surah-004.json",
+      "parent": "6bfc0d570d558955474b2d05e7ef0ba879d7fe34",
+      "byteExact": true,
+      "sha256": "4497e783eba2f699546bd840bdf06eea4835784701078e85a03e384fcfc9d707"
+    },
+    {
+      "path": "data/easy-hindi/004.json",
+      "parent": "6bfc0d570d558955474b2d05e7ef0ba879d7fe34",
+      "byteExact": true,
+      "sha256": "49f4c94343811bc1d7fe3c25c19a311c88516fa85a1f3928e8b9861f083a3dd5"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/004.json",
+      "parent": "6bfc0d570d558955474b2d05e7ef0ba879d7fe34",
+      "byteExact": true,
+      "sha256": "7f590c9c1f3a426e14bc74f75ffac7d56728a92aab383f0ef2756ff2f44bf84f"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-005.json",
+      "parent": "6bfc0d570d558955474b2d05e7ef0ba879d7fe34",
+      "byteExact": true,
+      "sha256": "e2c101dd734283f5d2eddcc10a6a3356963b98db30881a292e4cb5b5a8cb5a16"
+    },
+    {
+      "path": "data/easy-hindi/005.json",
+      "parent": "6bfc0d570d558955474b2d05e7ef0ba879d7fe34",
+      "byteExact": true,
+      "sha256": "aa18bcd1bdcf613ab7599bc60f899e15597af66103af29d25b27e55d4728c010"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/005.json",
+      "parent": "6bfc0d570d558955474b2d05e7ef0ba879d7fe34",
+      "byteExact": true,
+      "sha256": "8376bd9a85b56cd953797817e374747fb9c02f1fe1511f9dbd85ef673fff0c13"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-006.json",
+      "parent": "42623728faa491c0e9920d131172e8d2de71662b",
+      "byteExact": true,
+      "sha256": "31ecea070d27635eee9ba76089eb351cd9c7e270c99809d3da9d08e71a028958"
+    },
+    {
+      "path": "data/easy-hindi/006.json",
+      "parent": "42623728faa491c0e9920d131172e8d2de71662b",
+      "byteExact": true,
+      "sha256": "91cc580aac6c72e30e8f3b2b0228c7d70637730dc6e1cdf5966266951ece4592"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/006.json",
+      "parent": "42623728faa491c0e9920d131172e8d2de71662b",
+      "byteExact": true,
+      "sha256": "9a696c2c93761b87b9c637d8f9b5058fa1ddaaad6e18dce9dc8303256c99f275"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-007.json",
+      "parent": "42623728faa491c0e9920d131172e8d2de71662b",
+      "byteExact": true,
+      "sha256": "53d7991038174ceb962a5df50fccb99e97f138994b69813ccb69f6daa7474dd7"
+    },
+    {
+      "path": "data/easy-hindi/007.json",
+      "parent": "42623728faa491c0e9920d131172e8d2de71662b",
+      "byteExact": true,
+      "sha256": "4e6a4d815b74288418a244b244f88873032ce631fd99b583e38f1e3332417dcf"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/007.json",
+      "parent": "42623728faa491c0e9920d131172e8d2de71662b",
+      "byteExact": true,
+      "sha256": "c6df9ec090d454f55f723a4b4b3cd7b7b85998c8ae5124cfcb07aad55f2bc825"
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+      "parent": "42623728faa491c0e9920d131172e8d2de71662b",
+      "byteExact": true,
+      "sha256": "c848e816e1d444335b70896401f01d3952191420380e16671b8407e26a288a9b"
+    },
+    {
+      "path": "tools/test_easy_hindi_validation.py",
+      "parent": "42623728faa491c0e9920d131172e8d2de71662b",
+      "byteExact": true,
+      "sha256": "ed7be8280e4ccc13edc935d7fdfa7cc7cde3fe0d9ca24d5c2423243d62928419"
+    }
+  ],
+  "incomingChangedPathPreservation": {
+    "incomingChangedPaths": 55,
+    "byteExactPaths": 48,
+    "reviewedCombinedPaths": [
+      ".github/workflows/verify-offline-content.yml",
+      "app/src/main/assets/easy-hindi/manifest.json",
+      "data/easy-hindi/manifest.json",
+      "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py",
+      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "docs/easy-hindi-reviews/native-reader/run_all.py",
+      "tools/build_easy_hindi.py"
+    ],
+    "allCombinedPathsWithinExplicitSuccessors": true
+  },
+  "wholeIncomingTreePreservation": {
+    "baselineFileCount": 3707,
+    "byteExactFiles": 3694,
+    "changedPaths": [
+      ".github/workflows/verify-offline-content.yml",
+      "app/src/main/assets/easy-hindi/004.json",
+      "app/src/main/assets/easy-hindi/005.json",
+      "app/src/main/assets/easy-hindi/manifest.json",
+      "data/easy-hindi/004.json",
+      "data/easy-hindi/005.json",
+      "data/easy-hindi/manifest.json",
+      "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py",
+      "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+      "docs/easy-hindi-reviews/native-reader/run_all.py",
+      "source-vault/easy-hindi/surah-004.json",
+      "source-vault/easy-hindi/surah-005.json",
+      "tools/build_easy_hindi.py"
+    ],
+    "allChangedPathsAreExactThirteenReviewedSuccessors": true
+  },
+  "priorReviewArtifacts": [
+    {
+      "parent": "6bfc0d570d558955474b2d05e7ef0ba879d7fe34",
+      "prefix": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/",
+      "fileCount": 34,
+      "byteExactCount": 30,
+      "explicitlyUpdatedPaths": [
+        "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/README.md",
+        "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py",
+        "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/test_integration.py",
+        "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/verify.py"
+      ]
+    },
+    {
+      "parent": "42623728faa491c0e9920d131172e8d2de71662b",
+      "prefix": "docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/",
+      "fileCount": 40,
+      "byteExactCount": 40,
+      "explicitlyUpdatedPaths": []
+    }
+  ],
+  "metadataUnion": {
+    "version": "1.3.92",
+    "mirrorByteExact": true,
+    "incomingValuesRetainedExceptVersionStatusSurahs": true,
+    "para6MetadataRetainedWithOnlyEdition92": true,
+    "incomingStatusOrderPreserved": true,
+    "statusAdditions": [
+      "JUZ_06_FRESH_ARABIC_HINDI_REREADING_WITH_PRECISE_WORD_CARDS_AND_SHARED_OWNERS_COMPLETED"
+    ],
+    "allSurahRecordsExactChosenParent": true
+  },
+  "nativePreservation": {
+    "initialPara6Methods": 307,
+    "incomingMethods": 309,
+    "mergedMethods": 313,
+    "missingIncomingMethods": [],
+    "unchangedIncomingMethodBodies": 307,
+    "exactPara6LoaderTransitions": {
+      "reviewedJuzSixLiteralTargetsKeepCompleteContext": true,
+      "juzSixReviewedBaseMeaningsAndNotesStayVisible": true
+    },
+    "ourFourAddedMethodsExact": {
+      "juzSixFreshRereadLiteralTargetsAtBothWidths": true,
+      "juzSixFreshRereadReverseTargetsAtBothWidthsAndLayouts": true,
+      "juzSixFreshRereadRuntimeCardParity": true,
+      "juzSixFreshRereadWordCardsAtBothWidths": true
+    },
+    "runnerAndParallelSetup": "Independent AST comparison: exact incoming code plus five Para6 source/export/migration input paths, each once",
+    "genericValidationStaticMethodInstances": 117,
+    "genericValidationFileExactIncoming": true
+  },
+  "runtimeScopeReview": {
+    "changedProductionFile": "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+    "decision": "accepted; exact incoming bytes retained",
+    "newCoordinates": [
+      "6:157",
+      "7:65",
+      "7:73",
+      "7:80",
+      "7:85"
+    ],
+    "reason": "Only the displayed-continuation dispatch adds five Para8 coordinates. Connection still requires an exact authored continuedFrom word ID and a single-word source. Adjacent-only policy is retained for6:157; the four7-series children may find7:59 among displayed earlier readers. Existing activation, source selection, navigation fallback, reverse highlighting and disconnect cleanup are unchanged. Para6surahs4/5 never enter the new branches and contain zero continuedFrom segments.",
+    "newPara6RuntimeBranch": false
+  },
+  "integrationDeltaReview": {
+    "decision": "accepted",
+    "baseline": "Exact incoming main8 commit/tree and3707files replace the former5d predecessor;13explicit successor paths retain all other incomingbytes.",
+    "livePara8": "Runs the complete unchanged incoming verify_taps.verify(root,baseline=initialPara6). The initialPara6commit/tree is pinned. Its preservation function still checks all outside6/7files and out-of-scope rows; current4/5areexactthatinitialparent, while livePara8structure,cards,literal/reverse/continued fixtures remain checked. No guard replacement or exclusion.",
+    "workflow": "Exact incoming workflow is retained with its60min budget and all inherited command bodies. Historical bodies run in authenticated accepted-para6-main8-baseline; the live suite retains all313native methods,117generic test instances, Para6tests, full Para8verification, rebuild/check and packaging gates. Both parents are fetched and tree-pinned.",
+    "newNegativeControls": "Read three added controls: altered livePara8runtimecard, wrong earlier continuation coherently injected in allthree data layers, and wrong initialPara6tree. Expected fixtures remain fixed.",
+    "testInventory": 26,
+    "sealRequirement": "CONTRACT_SHA256 intentionally zero during this review. Finalpublication.json must pin the current final evidence and successor bytes before finalverification; no finalsealed-pass claim is made."
+  },
+  "reviewedCodeSha256": {
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/integration.py": "48473358ec3968da89450b9edaf9c6434271bc037272d4827af7d9e209ad6bf7",
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/test_integration.py": "dcfc48cda9122b61ec1a63e7d7014d2a5482894690731fdf6164f9cbc411a043",
+    "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-09/verify.py": "bd4088160cf8d391be500f8813a41df679e8d77642d8d02bec0397d5c757a287",
+    ".github/workflows/verify-offline-content.yml": "43afeaebe17952199710b019c898a3be298b6669ca0b393a2984abaa1255896d",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "999d6c1222240592f8ad30dff7c15276304813fe1ea0ee068ba375f2f597ddf2",
+    "docs/easy-hindi-reviews/native-reader/run_all.py": "8802d7cf16e2fea1f8eda11bd9b8d4717d4be2121aa46a943cb2604798d8851f",
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py": "d5a10df974f6453589a7bf8697c1028474d6228bbe0c6ecc4e0b471ff4bdf321",
+    "tools/build_easy_hindi.py": "a43e1a0344a7b37f081b643ff2fc99cbfbc05b5fe4dc0840cdaeb4bcbd0a1a12"
+  },
+  "normalizedIntegrationSha256": "48473358ec3968da89450b9edaf9c6434271bc037272d4827af7d9e209ad6bf7",
+  "executionDisclosure": {
+    "repositoryEditsByReviewer": false,
+    "nativeExecutionByReviewer": false,
+    "pythonTestSuitesExecutedByReviewer": false,
+    "inspectionProbes": "Read-only exact Git/file hashes, native method-body extraction, AST preservation checks, static method count and data ownership inspection."
+  },
+  "limits": "This receipt reviews final reconciliation design and the actual bytes shown here. Native and gate execution receipts belong to root/native agent. Later code or hard-preserved data changes require a delta review. Initialsemantic/native receipts remain historical to their original publication; they are not relabeled as new313-method execution.",
+  "inspectedExternalNativeExecutionEvidence": {
+    "summaryPath": "/tmp/para6-main8-native-final-summary.json",
+    "summarySha256": "2bbcb292dcf35cef857383cf00b3f6902648492a515be18cbeac1b04f991f2cc",
+    "summaryStatus": "passed",
+    "readerHarnessMatchesReviewedCurrent": true,
+    "productionJavaMatchesReviewedIncoming": true,
+    "xmlInspections": [
+      {
+        "phase": "focused",
+        "sha256MatchesSummary": true,
+        "observedMethods": 24,
+        "declaredTests": 24,
+        "declaredFailures": 0,
+        "declaredErrors": 0,
+        "declaredSkipped": 0,
+        "exactMethodSetMatchesSummary": true,
+        "allCasesLackFailureErrorSkipped": true
+      },
+      {
+        "phase": "traversalParityInlineAndLegacyComposition",
+        "sha256MatchesSummary": true,
+        "observedMethods": 7,
+        "declaredTests": 7,
+        "declaredFailures": 0,
+        "declaredErrors": 0,
+        "declaredSkipped": 0,
+        "exactMethodSetMatchesSummary": true,
+        "allCasesLackFailureErrorSkipped": true
+      }
+    ],
+    "distinctMethodsAcrossPhases": 31,
+    "noRepeatedMethodsAcrossPhases": true,
+    "inputSnapshotCount": 498,
+    "beforeAfterInputSnapshotsEqual": true,
+    "full313SuiteExecutedLocally": false,
+    "reviewerExecutedNative": false,
+    "limit": "Independently read and hash-checked the native agent receipts and their XML outcomes. This reviewer did not launch the native suite. These are 31 focused methods, including full Para 6 and Para 8 traversals, not a local execution of all 313 methods."
+  },
+  "pendingCompletion": "Final publication seal, sealed integration tests and required CI execution remain separate from this accepted code review. Local 31-method native receipts were inspected and match the reviewed harness/runtime."
+}
