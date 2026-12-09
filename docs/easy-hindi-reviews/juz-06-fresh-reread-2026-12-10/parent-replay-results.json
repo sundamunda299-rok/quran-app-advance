@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-12-10",
+  "acceptedParentCommit": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "acceptedParentTree": "0fb78d0fd06786b1e47566348c5d6119a1cf0849",
+  "authenticatedParentFileCount": 3889,
+  "parentAuthenticatedBeforeAndAfter": true,
+  "status": "PASS",
+  "unchangedControlTests": 67,
+  "freshParaSixSemanticReadingCredit": 0,
+  "runs": [
+    {
+      "name": "para5-content",
+      "command": [
+        "python",
+        "-B",
+        "docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/verify_content.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.768,
+      "logFile": "parent-replay-para5-content.log.gz",
+      "logSha256": "3c1fd8375d8a850929b758baed247f0a369d8d258f598ea1b2244108a6c796ce"
+    },
+    {
+      "name": "para5-content-controls",
+      "command": [
+        "python",
+        "-B",
+        "docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/test_content.py"
+      ],
+      "exitCode": 0,
+      "seconds": 2.227,
+      "logFile": "parent-replay-para5-content-controls.log.gz",
+      "logSha256": "1a8fb22223f6aacc42d2e74c39898b561009ce8bb9e7c8fc78b393acfe9273ad"
+    },
+    {
+      "name": "para7-content",
+      "command": [
+        "python",
+        "-B",
+        "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/verify.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.515,
+      "logFile": "parent-replay-para7-content.log.gz",
+      "logSha256": "c43b0ae72a0a462c6e0c3d303c8e7b9ffef8bf3ad7f3d3dbed917f1040ced417"
+    },
+    {
+      "name": "para7-content-controls",
+      "command": [
+        "python",
+        "-B",
+        "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_review.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.671,
+      "logFile": "parent-replay-para7-content-controls.log.gz",
+      "logSha256": "413bff1bca4d44ed893105456a6ad66b8072d40bb757a3802809d3bc8db71833"
+    },
+    {
+      "name": "para7-integration-controls",
+      "command": [
+        "python",
+        "-B",
+        "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_integration.py"
+      ],
+      "exitCode": 0,
+      "seconds": 11.875,
+      "logFile": "parent-replay-para7-integration-controls.log.gz",
+      "logSha256": "919ae0ca06d7aa3dba55e616836d906b73c5de1cb6f5c0b9921157a51d7704ee"
+    },
+    {
+      "name": "para7-preservation",
+      "command": [
+        "python",
+        "-B",
+        "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/verify_preservation.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.323,
+      "logFile": "parent-replay-para7-preservation.log.gz",
+      "logSha256": "b711a5ee22e1eda510db6ce85477c36e13b2ed1d3e323a3b34d615d6ca3d2eb5"
+    },
+    {
+      "name": "para7-preservation-controls",
+      "command": [
+        "python",
+        "-B",
+        "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_preservation.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.578,
+      "logFile": "parent-replay-para7-preservation-controls.log.gz",
+      "logSha256": "5ece77db9ead2aa0b083fc617c320b75e6ae64165d5fd38dbc37cabacf385886"
+    },
+    {
+      "name": "parent-publication",
+      "command": [
+        "python",
+        "-B",
+        "docs/easy-hindi-reviews/juz-07-reread-2026-12-09/integration.py",
+        "--para7-current-only"
+      ],
+      "exitCode": 0,
+      "seconds": 2.599,
+      "logFile": "parent-replay-parent-publication.log.gz",
+      "logSha256": "7e6a41106f0501535e057a1d75d0f19ccbb9c3360f9b791181825acfa58541ff"
+    }
+  ]
+}
