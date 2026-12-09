@@ -37,7 +37,7 @@ MANIFEST = 'data/easy-hindi/manifest.json'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
-CONTRACT_SHA256 = 'a50d3d21d4ec343d3545b8d3597565b838bb1c37a141c7b91a235fa9ef6d53af'
+CONTRACT_SHA256 = '17e86c438f1d2aa594710b516618466e402adb1891463745ee98e1b78b2e8d86'
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in (15, 16)}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi')
              for s in (15, 16)}
@@ -53,7 +53,7 @@ NATIVE_ADDITIONS = {
     'juzFourteenDisplayedContinuationsKeepMissingSourceFallback',
     'juzFourteenContinuationScrollKeepsNewSourceSelection',
 }
-NATIVE_REPLACEMENT_COUNT = 13
+NATIVE_REPLACEMENT_COUNT = 14
 
 
 def require(value, message):

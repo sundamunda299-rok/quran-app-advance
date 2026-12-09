@@ -4,7 +4,7 @@
   "reviewer": "reference_review",
   "baselineCommit": "3494c42760bf614c649965ddd54f609eb302202b",
   "baselineTree": "70483e2ab008bffa55d3a263612f9bbc5e501463",
-  "status": "review_complete_one_test_fixture_finding_resolved_no_remaining_known_regression",
+  "status": "review_complete_native_oracle_successors_verified_no_remaining_known_regression",
   "publicationSeal": "Not created or modified by this reviewer. This is pre-seal review evidence.",
   "scope": {
     "authenticatedAcceptedFiles": 3339,
@@ -12,8 +12,8 @@
     "retainedNativeTestMethods": 280,
     "newNativeTestMethods": 8,
     "currentNativeTestMethods": 288,
-    "embeddedNativeSuccessors": 13,
-    "semanticAssertionUpdates": 7,
+    "embeddedNativeSuccessors": 14,
+    "semanticAssertionUpdates": 8,
     "gestureControlStrengthenings": 5,
     "traversalInventoryUpdates": 1
   },
@@ -32,7 +32,7 @@
     },
     {
       "area": "Native fixture succession",
-      "assessment": "All 13 replacements have exact predecessor strings and reasons. Five add Para14 to existing fresh-gesture and alternate-seed checks without removing prior ranges. Seven change only reviewed Para14 semantic assertions. One updates the Para14 local Hindi target count from 5,679 to 5,683 after an independent source/runtime recount. Retained test bodies and every overload of modified helpers, including verifyTraversal, are compared in full after applying these exact successors."
+      "assessment": "All 14 replacements have exact predecessor strings and reasons. Five add Para14 to existing fresh-gesture and alternate-seed checks without removing prior ranges. Eight change only reviewed Para14 semantic assertions, including the complete second-person subject on16:114 word13. One updates the Para14 local Hindi target count from5,679 to5,683 after an independent source/runtime recount. Retained test bodies and every overload of modified helpers, including verifyTraversal, are compared in full after applying these exact successors."
     },
     {
       "area": "Workflow and forwarding",
@@ -56,6 +56,16 @@
       "resolution": "Root changed neighborWord to 1 and added a connected_checks guard rejecting any clear-selection neighbor that is itself a source of a displayed continuation.",
       "independentEvidence": "The corrected seven connected cases pass. Mutating only this neighbor back to 2 is rejected with Clear-selection control cannot itself be another displayed continuation source.",
       "productionImpact": "No production defect; the inconsistency was in the negative-control fixture."
+    },
+    {
+      "id": "legacy_inline_oracle_16_114_w13",
+      "severity": "stale_test_expectation",
+      "status": "resolved_verified",
+      "discovery": "Root reported the CI failure in retained method juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords; this reviewer independently checked the Arabic, source delta, exact successor and surrounding method preservation.",
+      "semanticAssessment": "تَعْبُدُونَ carries a second-person plural subject. Its base card already says तुम इबादत करते हो. The authored shared owner makes its forward target तुम plus इबादत करते हो. उसी की remains exclusively word12 إِيَّاهُ. The Hindi तुम retains primary reverse owner word11 كُنتُمْ and shared forward owner word13.",
+      "resolution": "The retained literal oracle adds only p(\"तुम उसी की\", \"तुम\") to word13. Existing इबादत करते हो and the neighboring word11 oracle are retained exactly.",
+      "preservationEvidence": "verify_native checks the entire retained method against the exact accepted body plus this registered successor; all other assertions stay intact. Restoring the old word13-only predicate expectation is rejected.",
+      "productionImpact": "This followup changes the native expectation and review evidence only. The already reviewed source data and production code are unchanged."
     }
   ],
   "executedValidation": {
@@ -65,7 +75,7 @@
         280,
         288
       ],
-      "verify_fixture_successors": 13,
+      "verify_fixture_successors": 14,
       "verify_metadata": "passed",
       "verify_workflow": "passed"
     },
@@ -121,6 +131,27 @@
       "errors": 0,
       "mutation": "Changing the adjacent retained Para13 count from5,855 to5,854 is rejected by full verifyTraversal helper preservation.",
       "previousTests": "The earlier20 successful mutation/forwarding checks were not repeated because their behavior was unchanged."
+    },
+    "verbSubjectSuccessorFollowup": {
+      "ref": "16:114",
+      "word": 13,
+      "nativePreservation": "passed after the fourteenth successor was added",
+      "nativeMethods": [
+        280,
+        288
+      ],
+      "fixtureSuccessors": 14,
+      "targetedMutationTest": "test_retained_para14_verb_subject_successor_cannot_be_undone",
+      "run": 1,
+      "failures": 0,
+      "errors": 0,
+      "mutation": "Reverting only the newly required तुम piece on the retained word13 oracle is rejected.",
+      "allHardcodedPara14LiteralOracles": {
+        "checked": 64,
+        "mismatches": 0,
+        "method": "Parse every fixed-coordinate o(15/16,ayah,word,p(...)) expression in the complete current ReaderHitTest.java and compare its independently written anchor/text pieces to the exact lexical-character set selected in compact runtime data. This includes legacy methods outside the new Para14 tests."
+      },
+      "unchangedTests": "The previous successful tests were not repeated; only the new mutation and exact native-preservation guard were executed for this followup."
     }
   },
   "validationLimits": [
@@ -129,12 +160,12 @@
     "No code, workflow, fixtures or publication receipt was edited by this reviewer during this task."
   ],
   "reviewedFileSha256": {
-    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py": "a4265ff8bf03017f5c3bb23c216fd3f8899bc0743989a4759e635990eba9a401",
-    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py": "4eb2e9bda931e121684c6926e15a6677aa0be5d9a09246d3d4d3fe509019d8e4",
-    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/fixture-successors.json": "c1d4bf695a60333d9fd1eccfcf9e22136e4fc5150062ad5cc701cec0c99abe2a",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration.py": "9fbb070e5df6791dd8490c3147f3c30fd898b465905d11b54112a45e29cd3322",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py": "e141a928483635a644ccf88c96fb1f41915746eda94396399344d79873f45a78",
+    "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/fixture-successors.json": "b915e6224e9a21f73676a8293605a5de711c7b2ba1956be7299dcb7c5d6e8219",
     ".github/workflows/verify-offline-content.yml": "d93c93f9fbd184e339c4ef79c2a4e4cd09b838f4f6fdf313490d6728d404c15c",
     "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": "51cb766e0f0912bc05be0c4fef5c5527963e6657d1f02484a3da90008d87b5ba",
-    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "5b6e87b296133ff2ecafe6452a149ad4b04c45a029e010e2f9754e6ce753debf",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "636e765d2da193205850e5f17a2912007ea5ebb91006d06ec5da558dfde2897e",
     "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/connected-continuation-cases.json": "af011880d91b71878e7208404f5619eb68097fc089f07f382e82284b5719f46f",
     "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verify.py": "5d93bf510e5b8eacb5ce69e0a2d0f8139eb48b85706517b270a46b1623965e3e",
     "docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/hindi-target-counts.json": "a3ca2ed069b05932b560cf293d917bbf52c52939b8645adcfe823923f4e21403"
@@ -227,5 +258,7 @@
     },
     "receiptMatchesIndependentRecount": true,
     "assessment": "The count update reflects nine previously reviewed wording/ownership changes. It removes no traversal or gesture checks. Two formerly continued lexical targets become correctly owned locally; all12 current continued targets keep separate exact-source gesture coverage."
-  }
+  },
+  "integrationControlSha256Normalized": "3a7741dbf9c024c247464b99721c43f2b5c1729c1e64d0cfb91956916b50a941",
+  "hashQualification": "File digests are the reviewed snapshot before the later integrating-agent seal. The normalized integration-control digest excludes only its publication-seal value."
 }

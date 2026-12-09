@@ -33,7 +33,7 @@ class Para14Integration(unittest.TestCase):
                           result['preservedNativeMethods'], result['currentNativeMethods']),
                          (3339, 12, 280, 288))
         self.assertEqual(result['semanticAudit']['status'], 'passed')
-        self.assertEqual(result['fixturePreservation']['embeddedNativeSuccessors'], 13)
+        self.assertEqual(result['fixturePreservation']['embeddedNativeSuccessors'], 14)
 
     def test_changed_receipt_is_rejected(self):
         with self.altered_bytes(review.CONTRACT, lambda raw: raw + b' '):
@@ -107,6 +107,14 @@ class Para14Integration(unittest.TestCase):
         changed = body.replace('verifyTraversal(', '// dropped traversal\n            skippedTraversal(')
         self.assertNotEqual(body, changed)
         with self.altered_bytes(review.NATIVE, lambda raw: raw.replace(body.encode(), changed.encode(), 1)):
+            with self.assertRaisesRegex(ValueError, 'accepted native test body changed'):
+                review.verify_native(self.helper)
+
+    def test_retained_para14_verb_subject_successor_cannot_be_undone(self):
+        current = 'o(16,114,13,p("तुम उसी की", "तुम"),p("इबादत करते हो"))'.encode()
+        omitted_subject = 'o(16,114,13,p("इबादत करते हो"))'.encode()
+        self.assertIn(current, review.safe_bytes(review.ROOT, review.NATIVE))
+        with self.altered_bytes(review.NATIVE, lambda raw: raw.replace(current, omitted_subject, 1)):
             with self.assertRaisesRegex(ValueError, 'accepted native test body changed'):
                 review.verify_native(self.helper)
 

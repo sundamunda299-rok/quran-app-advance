@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "scope": "Complete current native reader suite, including all Para14 focused cases, complete-word traversals, and retained cross-para expectations.",
+  "counts": {
+    "tests": 288,
+    "passed": 288,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "batchCount": 64,
+  "expectedMethods": 288,
+  "exactCoverage": true,
+  "completeBatchPlan": true,
+  "execution": {
+    "runner": "Robolectric4.16.1",
+    "androidApi": 35,
+    "graphicsMode": "NATIVE",
+    "parallelWorkers": 2,
+    "maximumMethodsPerBatch": 8,
+    "freshJvmPerBatch": true,
+    "rerunFailingTestsCount": 0,
+    "startedUtc": "2026-12-09T11:39:24.809793+00:00",
+    "finishedUtc": "2026-12-09T11:57:56.082531+00:00",
+    "wallSeconds": 1111.272,
+    "testSeconds": 1989.333,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/run_parallel_reader.py",
+      "--repo",
+      "/workspace/scratch/aa0fe6207b1e/quran-app-advance",
+      "--workdir",
+      "/workspace/scratch/aa0fe6207b1e/native-para14-full-288-a",
+      "--worker-b",
+      "/workspace/scratch/aa0fe6207b1e/native-para14-full-288-b",
+      "--results-dir",
+      "/workspace/scratch/aa0fe6207b1e/native-para14-full-288-results",
+      "--maven",
+      "/workspace/scratch/513cbe21a4a2/tooling/apache-maven-3.9.9/bin/mvn",
+      "--maven-arg=-s",
+      "--maven-arg=/workspace/scratch/aa0fe6207b1e/maven-settings.xml",
+      "--maven-arg=-Dmaven.repo.local=/workspace/scratch/aa0fe6207b1e/maven-cache",
+      "--maven-arg=-Drobolectric.dependency.dir=/workspace/scratch/aa0fe6207b1e/native-para14-full-288-a/sdk"
+    ],
+    "javaHome": "/workspace/scratch/aa0fe6207b1e/tooling/para14-temurin17/jdk-17.0.21.1+2",
+    "mavenLauncherSha256": "cefd49221acba7ebbbdc92b6f8af9395f3024019d1431b3ced7c88d222d0dc46",
+    "mavenSettingsSha256": "7f7af91c9db4e85f9b0c08606a21e73c9cf63f53f26b8c7ee59ff1284a2e88cc"
+  },
+  "sourceIdentity": {
+    "gitHeadAtPreparation": "839f69bb4d92eab13cb76583f18b0f18f71e228c",
+    "readerPath": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+    "readerSha256": "636e765d2da193205850e5f17a2912007ea5ebb91006d06ec5da558dfde2897e",
+    "parallelRunnerSha256": "c1377c7b1a8e6f6fca5403f8411f8595e61bebad576913e3fc2fcab1c823204b",
+    "prepareSha256": "8629485b67240aab3c02683fa3b49d8a2204b485c66ed88eba2c057b75a661e0",
+    "scopedRuntimeSha256": {
+      "app/src/main/assets/easy-hindi/015.json": "4b88399f8cede689991982dcda9c36dc712c82acca941176a6a7368fc052a8b3",
+      "app/src/main/assets/easy-hindi/016.json": "9b605751c9d1d1b21a1b8c2cfed37c8326990dd8dc44d3e89a99ddc68369d63d"
+    }
+  },
+  "inputStability": {
+    "repositoryFiles": 459,
+    "allRepositoryInputsUnchanged": true,
+    "preparedFilesPerWorker": {
+      "a": 38,
+      "b": 38
+    },
+    "allPreparedInputsUnchanged": true,
+    "changedPaths": [],
+    "independentlyRecheckedAfterCompletion": true
+  },
+  "evidence": {
+    "rawArchive": "/workspace/scratch/aa0fe6207b1e/para14-native-full-288-evidence.zip",
+    "rawArchiveBytes": 726439,
+    "rawArchiveSha256": "802d3cae2c5f0f67bbda9eaad684e18ec5d69db1f15b3315dcc603d86f16067f",
+    "resultsPath": "/workspace/scratch/aa0fe6207b1e/native-para14-full-288-results/results.json",
+    "resultsSha256": "0ce0c1d71ee8c39b7ac864e3bafca7c25e9a7ea8605c1c428d7826ceade49112",
+    "inputsPath": "/workspace/scratch/aa0fe6207b1e/native-para14-full-288-results/inputs.json",
+    "inputsSha256": "af9d6ba9337c49e1560e2058a98ed115e4968be0cce22d8816960df536486b0f",
+    "runnerLogPath": "/workspace/scratch/aa0fe6207b1e/para14-native-full-runner.log",
+    "runnerLogSha256": "e646ec4a6ae56f2c3a81766369a705aaa31240ea011520fc1868ec10d551a188",
+    "independentlyReconciledXmlReports": 64,
+    "methodsOccurredExactlyOnce": 288
+  },
+  "initialCiAttempt": {
+    "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48291939390",
+    "jobId": 148261405809,
+    "artifactId": 16277022800,
+    "archivePath": "/workspace/scratch/aa0fe6207b1e/para14-ci-native-first.zip",
+    "archiveSha256": "8ea9dea163197630f77f337603a1935568cbb76fcb9117b5c62341807b308217",
+    "counts": {
+      "tests": 104,
+      "passed": 103,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "inputsUnchanged": true,
+    "readerSha256": "5b6e87b296133ff2ecafe6452a149ad4b04c45a029e010e2f9754e6ce753debf",
+    "failingMethod": "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+    "failureMessage": "Exact independently reviewed Hindi characters Q:16:114:W:13; actual=[तुम , इबादत करते हो।] expected:<[128, 116, 117, 118, 119, 120, 122, 123, 124, 125, 127]> but was:<[128, 105, 106, 107, 116, 117, 118, 119, 120, 122, 123, 124, 125, 127]>",
+    "correction": "The retained16:114w13 literal expectation now includes the shared subject तुम together with इबादत करते हो. The two Para14 runtime assets are byte-identical to that first CI attempt; the new full run checks the corrected oracle.",
+    "para14RuntimeAssetsUnchangedSinceInitialAttempt": true
+  },
+  "limits": {
+    "physicalAndroidDeviceTest": false,
+    "emulatorOrApkInstallation": false,
+    "receiptDescribes": "Local host Android/Robolectric native-graphics execution, not physical-device certification."
+  }
+}

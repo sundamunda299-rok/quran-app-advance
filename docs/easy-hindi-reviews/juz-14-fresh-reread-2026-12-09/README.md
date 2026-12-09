@@ -63,6 +63,8 @@ There are twelve continued Hindi lexical targets. No meaningful Hindi text is le
 
 `native-results.json`, `native-focused.log` and `native-traversal.log` record **15 passing native test methods**, with zero failures, errors or skips. They use Robolectric4.16.1, AndroidAPI35, native graphics and actual `MotionEvent` dispatch through production classes. This is not a physical-phone or emulator claim.
 
+`native-full-results.json` records the later complete local run: **288/288 methods in 64/64 batches**, with zero failures, errors, skips or retries and every method occurring exactly once. All 459 repository inputs and 38 prepared files per worker remained unchanged. The initial CI native failure exposed an older retained 16:114 word 13 assertion that omitted the already-reviewed shared तुम subject; that exact expectation was corrected without changing the translation data or production reader. `native-results.json` remains the earlier 15-method receipt: its traversal Reader hash `5b6e87b29613…` predates this isolated oracle correction. The full run used the final Reader hash `636e765d2da1…`; historical hashes remain intact, and the earlier receipt now points to the full-suite follow-up.
+
 At both360px and510px:
 
 - All227 ayahs,2,499 body Arabic targets and eight opening targets were selected from clear state and from a different selected word:10,028 Arabic tap checks.
@@ -78,9 +80,9 @@ For a runtime negative control, the final reviewed data/fixtures were run agains
 
 `offline-results.json` records successful content regeneration, the full Hindi validator,111 existing validation tests, and163 Java core checks, plus corpus/retrieval checks. Regeneration leaves all437 protected source/easy-Hindi files byte-identical. The stripped preinstalled JRE initially lacked the release17 compiler support; the unchanged core gate passed with an official publisher-checksummed Temurin17 JDK installed in scratch tooling. No flag or gate was weakened.
 
-`integration.py` authenticates all3,339 files in accepted main, permits exactly twelve successor files, seals the new evidence, and runs prior publication checks against exact accepted snapshots. It preserves all280 earlier native test methods, with thirteen documented exact changes: seven semantic fixture successors, five stronger gesture controls and one justified count update; eight methods are added for a total of288. It also preserves historical workflow arguments and all prior replay routes. `fixture-successors.json` explains each permitted old/new fragment.
+`integration.py` authenticates all3,339 files in accepted main, permits exactly twelve successor files, seals the new evidence, and runs prior publication checks against exact accepted snapshots. It preserves all280 earlier native test methods, with fourteen documented exact changes: eight semantic fixture successors, five stronger gesture controls and one justified count update; eight methods are added for a total of288. It also preserves historical workflow arguments and all prior replay routes. `fixture-successors.json` explains each permitted old/new fragment.
 
-Publication requires the29 integration mutation/forwarding tests and current/accepted replay guards to pass. The GitHub workflow additionally runs **the entire288-method native suite**, historical replay jobs, offline/core checks, Android debug/release packaging and lint before merge. These remote results belong to the tested commit's workflow record; this local receipt does not claim those jobs ran locally.
+Publication requires all 30 integration mutation/forwarding tests and the current/accepted replay guards to pass. The GitHub workflow reruns **the entire 288-method native suite**, historical replay jobs, offline/core checks, Android debug/release packaging and lint before merge. Remote job outcomes belong to the tested commit's workflow record; the local full-suite receipt records its own execution and does not certify completion of a later remote workflow.
 
 ## Reproduction
 

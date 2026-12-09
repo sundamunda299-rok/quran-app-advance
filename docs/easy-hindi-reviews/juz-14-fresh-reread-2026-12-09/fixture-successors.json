@@ -119,6 +119,15 @@
       "reason": "Only the Para 14 local Hindi target inventory changes from 5,679 to 5,683. Nine independently explained row deltas sum to +4: 16:8 +1 local भी, 16:9 +1 सब/को split, 16:13 +1 local तुम्हारे, 16:17 +1 learning wording, 16:28 −1 surrender wording, 16:69 +2 healing wording, 16:87 −1 surrender wording, 16:92 −1 restriction wording, and 16:111 +1 work noun. The twelve continued lexical targets have separate exact-source gestures. Every earlier para count and all traversal behavior remain exact. See hindi-target-counts.json.",
       "ref": null,
       "word": null
+    },
+    {
+      "kind": "test",
+      "name": "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+      "before": "o(16,114,11,p(\"तुम उसी की\", \"तुम\")), o(16,114,13,p(\"इबादत करते हो\")),",
+      "after": "o(16,114,11,p(\"तुम उसी की\", \"तुम\")), o(16,114,13,p(\"तुम उसी की\", \"तुम\"),p(\"इबादत करते हो\")),",
+      "reason": "The second-person plural verb تَعْبُدُونَ (16:114 word 13) includes the addressed subject तुम as well as इबादत करते हो. In the periphrastic Hindi clause, the same तुम is already the primary target of كُنتُمْ (word 11); sharing it with the worship verb preserves the full verb meaning without changing its primary reverse owner. CI exposed this early composite oracle as an overlooked expected-selection successor. The reviewed data and production reader remain unchanged; only the exact retained assertion gains the already reviewed shared subject.",
+      "ref": "16:114",
+      "word": 13
     }
   ]
 }

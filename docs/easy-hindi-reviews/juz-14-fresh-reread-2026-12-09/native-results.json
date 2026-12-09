@@ -161,5 +161,10 @@
     "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "5b6e87b296133ff2ecafe6452a149ad4b04c45a029e010e2f9754e6ce753debf",
     "source-vault/tanzil/quran-uthmani.txt": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f"
   },
-  "fullRepositoryNativeCiRequiredBeforeMerge": true
+  "fullRepositoryNativeCiRequiredBeforeMerge": true,
+  "laterFullSuiteFollowup": {
+    "receipt": "native-full-results.json",
+    "reason": "This is the earlier 15-method receipt. Its traversal and finalInputSha256 Reader hash 5b6e87b296133ff2ecafe6452a149ad4b04c45a029e010e2f9754e6ce753debf predates the later isolated retained-oracle correction for the shared तुम subject at 16:114 word 13. All existing hashes and run results here remain historical. The linked receipt records the complete 288-method execution against the final Reader source.",
+    "finalReaderSourceSha256": "636e765d2da193205850e5f17a2912007ea5ebb91006d06ec5da558dfde2897e"
+  }
 }
