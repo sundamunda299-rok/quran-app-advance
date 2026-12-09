@@ -1,0 +1,21 @@
+[
+  "/tmp/para16-fresh-native/tools/apache-maven-3.9.11/bin/mvn",
+  "-U",
+  "-B",
+  "--no-transfer-progress",
+  "-s",
+  "/tmp/para16-fresh-native/current-maven-settings.xml",
+  "-f",
+  "/tmp/para16-fresh-native/harness-final2/pom.xml",
+  "-Dmaven.repo.local=/tmp/para16-fresh-native/m2",
+  "-Daaris.repo=/workspace/scratch/5d8781c60f4d/quran-app-advance",
+  "-Drobolectric.dependency.dir=/tmp/para16-fresh-native/sdk",
+  "-DargLine=-Xmx1536m",
+  "-DforkCount=1",
+  "-DreuseForks=false",
+  "-Dsurefire.rerunFailingTestsCount=0",
+  "-DfailIfNoTests=true",
+  "-Dsurefire.failIfNoSpecifiedTests=true",
+  "-Dtest=ReaderHitTest#juzSixteenReviewedLiteralTargetsAtBothWidths+juzSixteenIndependentReverseTargetsAtBothWidthsAndLayouts+juzSixteenReviewedWordMeaningsAtBothWidths+juzSixteenOpeningWordsKeepTheirOwnIdentities",
+  "test"
+]

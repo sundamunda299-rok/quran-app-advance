@@ -1,0 +1,1292 @@
+{
+  "scope": "20:46–135",
+  "base_commit": "82cef20175e6ab9be1cbeeb500fb9602541c9904",
+  "reviewer": "/root/review_taha_tail",
+  "method": "Actual fresh per-ayah linguistic reading; no inherited ledger credit; no builds or UI execution; root independently adjudicates proposed fixes",
+  "source_path": "source-vault/easy-hindi/surah-020.json",
+  "source_row_hash_method": "sha256 of json.dumps(row, ensure_ascii=False, separators=(comma,colon), sort_keys=True) UTF-8",
+  "ayahs": 90,
+  "words": 1024,
+  "clauses": 175,
+  "findings": [
+    {
+      "id": "tail-53-fluency",
+      "ref": "20:53",
+      "words": [
+        2,
+        4
+      ],
+      "priority": "confirmed_fluency",
+      "old": "तुम्हारे लिए ज़मीन बिछौना बनाई",
+      "new": "तुम्हारे लिए ज़मीन को बिछौना बनाया",
+      "rationale": "Natural Hindi double-object making construction; current wording is awkward. Preserve metaphor, add को to w4 and change w2 gender/form to बनाया; update full/clause/Hindi/links/card coherently."
+    },
+    {
+      "id": "tail-63-qualifier-owner",
+      "ref": "20:63",
+      "words": [
+        12,
+        13
+      ],
+      "priority": "confirmed_precision",
+      "old": "w12 owns तुम्हारे + माने जाने वाले तौर-तरीक़े; w13 owns सबसे अच्छे",
+      "new": "w12 owns तुम्हारे + तौर-तरीक़े; w13 owns सबसे अच्छे माने जाने वाले",
+      "rationale": "Interpretive qualification माने जाने वाले modifies the claimed superiority adjective, not noun ways. Paragraph can stay byte-identical. Update link contexts and notes without changing dual subjects.",
+      "source": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=63"
+    },
+    {
+      "id": "tail-66-shared-possessive",
+      "ref": "20:66",
+      "words": [
+        5,
+        6
+      ],
+      "priority": "confirmed_precision",
+      "old": "w6 base/context और लाठियाँ, no link to उनकी",
+      "new": "w6 base और उनकी लाठियाँ; context उनकी … और लाठियाँ; split [5,\"उनकी\",[6]], [5,\" रस्सियाँ \"]",
+      "rationale": "Both hibalu-hum and wa-isiu-hum have plural possessive suffix; Hindi writes उनकी once. Share only pronoun, not ropes or and.",
+      "source": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=66",
+      "web_ref": "turn923442375search1"
+    },
+    {
+      "id": "tail-86-promise-card",
+      "ref": "20:86",
+      "words": [
+        10,
+        12
+      ],
+      "priority": "confirmed_card",
+      "old": "w10 base/context तुमसे किया था",
+      "new": "w10 base तुमसे वादा किया था; context तुमसे … किया था, with explicit promise-verb note",
+      "rationale": "yaidkum means promise you, not generic do. Full paragraph already retains the promise via separate cognate object w12. Lead may narrowly share वादा with verb if desired; no entire adjective sharing.",
+      "source": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=87",
+      "web_ref": "turn923442375search2"
+    },
+    {
+      "id": "tail-127-relative-object",
+      "ref": "20:127",
+      "words": [
+        2,
+        3
+      ],
+      "priority": "confirmed_precision",
+      "old": "w2 Hindi हम उसे; w2 base हम उसे बदला देते हैं; w3 जो",
+      "new": "w2 Hindi हम + बदला देते हैं, base हम बदला देते हैं; w3 Hindi जो + उसे, context जो … उसे",
+      "rationale": "najzi is first-plural recompense with no him suffix. Man is object of verb; Hindi उसे is correlator of जो and should reverse-select man. No paragraph change.",
+      "source": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=127",
+      "web_ref": "turn923442375search3"
+    },
+    {
+      "id": "tail-82-card-fluency",
+      "ref": "20:82",
+      "words": [
+        3
+      ],
+      "priority": "card_readability",
+      "old": "base/context जो उसे",
+      "new": "base उसके लिए जो; context जो … उसे",
+      "rationale": "Prefixed lam plus relative man is a grammatical relation. Disjoint Hindi fragments should not appear glued as जो उसे. Existing owners can remain.",
+      "source": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=82",
+      "web_ref": "turn120524097view2"
+    },
+    {
+      "id": "tail-87-additive-owner",
+      "ref": "20:87",
+      "words": [
+        13,
+        14
+      ],
+      "priority": "confirmed_precision",
+      "old": "w14 अलقى owns भी डाला, base भी डाला",
+      "new": "w14 base/context डाला; w13 context इसी तरह … भी and owns भी",
+      "rationale": "Plain alqa is threw; additive comparison comes from fakadhalika. This is a precise-owner inference, not a main-translation error.",
+      "source": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=87",
+      "adjudication": "Lead independently confirmed same exact comparison/verb distinction."
+    },
+    {
+      "id": "tail-97-card-fluency",
+      "ref": "20:97",
+      "words": [
+        22
+      ],
+      "priority": "card_readability",
+      "old": "w22 base/context पूजा … लगे",
+      "new": "base पूजा में लगा हुआ; context पूजा … लगे",
+      "rationale": "Active participle aakifan means devoted/dedicated; isolated पूजा…लगे is a broken Hindi base gloss. Context stays discontinuous because relation में is separately owned.",
+      "source": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=97",
+      "web_ref": "turn120524097view1"
+    },
+    {
+      "id": "tail-130-card-fluency",
+      "ref": "20:130",
+      "words": [
+        11,
+        13
+      ],
+      "priority": "card_readability",
+      "old": "w11 base/context और से पहले; w13 base/context और में भी",
+      "new": "w11 base और पहले, context और … से पहले; w13 base और … में से, context और … में भी",
+      "rationale": "Standalone meanings should state and before / and from, with display gap for separated Hindi segments. Full sentence and owners already fine.",
+      "source": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=130",
+      "web_ref": "turn120524097view3"
+    },
+    {
+      "id": "tail-46-first-person",
+      "ref": "20:46",
+      "words": [
+        4,
+        6,
+        7
+      ],
+      "priority": "confirmed_precision",
+      "new": "Split यक़ीनन मैं: only मैं primary4 shared6,7; base6 मैं सुनता हूँ, base7 और मैं देखता हूँ.",
+      "rationale": "The explicit first-person prefix on hearing and seeing shares same single written subject; emphasis remains only inna.",
+      "origin": "Lead identified; independently adjudicated against the already freshly read Arabic, cards and Hindi mapping. Not a new complete reading."
+    },
+    {
+      "id": "tail-62-plural-actor",
+      "ref": "20:62",
+      "words": [
+        1,
+        4
+      ],
+      "priority": "confirmed_precision",
+      "new": "Only वे primary1 shared4; retain और and secrecy predicate exclusively4.",
+      "rationale": "Both verbs have explicit plural subject suffix and Hindi writes actor once.",
+      "origin": "Lead identified; independently adjudicated against the already freshly read Arabic, cards and Hindi mapping. Not a new complete reading."
+    },
+    {
+      "id": "tail-63-dual-actor",
+      "ref": "20:63",
+      "words": [
+        5,
+        7,
+        11
+      ],
+      "priority": "confirmed_precision",
+      "new": "Only ये primary5 shared7,11; want/purpose/object/negation not shared.",
+      "rationale": "Dual-alif on expelling and carrying away refers to same two agents as intending; one Hindi ये spans them.",
+      "origin": "Lead identified; independently adjudicated against the already freshly read Arabic, cards and Hindi mapping. Not a new complete reading."
+    },
+    {
+      "id": "tail-70-coordinated-genitive",
+      "ref": "20:70",
+      "words": [
+        7,
+        8
+      ],
+      "priority": "confirmed_precision",
+      "new": "Split और मूसा के; final के primary8 shared7, while और मूसा stays8.",
+      "rationale": "Lord belongs to coordinated Harun and Musa; one Hindi genitive postposition serves both names.",
+      "origin": "Lead identified; independently adjudicated against the already freshly read Arabic, cards and Hindi mapping. Not a new complete reading."
+    },
+    {
+      "id": "tail-71-first-person",
+      "ref": "20:71",
+      "words": [
+        13,
+        18
+      ],
+      "priority": "confirmed_precision",
+      "new": "Only मैं primary13 shared18; base18 और मैं तुम्हें ज़रूर सूली चढ़ाऊँगा; keep first-threat object off18.",
+      "rationale": "Both first-person emphatic verbs name Pharaoh as actor; Hindi subject appears once within one source clause.",
+      "origin": "Lead identified; independently adjudicated against the already freshly read Arabic, cards and Hindi mapping. Not a new complete reading."
+    },
+    {
+      "id": "tail-96-first-person",
+      "ref": "20:96",
+      "words": [
+        7,
+        12
+      ],
+      "priority": "confirmed_precision",
+      "new": "Only second-clause मैंने primary7 shared12; base12 फिर मैंने उसे डाल दिया, contextual मैंने … और उसे डाल दिया.",
+      "rationale": "Both qabadtU and nabadhtUha have explicit -tu first singular subject. The first-clause मैंने is a different written occurrence and must not be used.",
+      "origin": "Lead identified; independently adjudicated against the already freshly read Arabic, cards and Hindi mapping. Not a new complete reading."
+    },
+    {
+      "id": "tail-97-relative-return",
+      "ref": "20:97",
+      "words": [
+        19,
+        21
+      ],
+      "priority": "confirmed_precision",
+      "new": "Only जिस primary19 shared21; की/में remain21, पूजा/लगे remain22.",
+      "rationale": "Attached pronoun in alayhi returns to same deity specified by relative alladhi; Hindi writes that identity once in जिसकी.",
+      "origin": "Lead identified; independently adjudicated against the already freshly read Arabic, cards and Hindi mapping. Not a new complete reading."
+    },
+    {
+      "id": "tail-119-second-person",
+      "ref": "20:119",
+      "words": [
+        1,
+        3,
+        6
+      ],
+      "priority": "confirmed_precision",
+      "new": "Existing तुम primary1 shared3 should additionally share6; base6 तुम धूप में तपोगे.",
+      "rationale": "Both thirst and exposure-to-sun verbs address same second singular; conjunction/negation remain independent.",
+      "origin": "Lead identified; independently adjudicated against the already freshly read Arabic, cards and Hindi mapping. Not a new complete reading."
+    },
+    {
+      "id": "tail-121-dual-actor",
+      "ref": "20:121",
+      "words": [
+        6,
+        7
+      ],
+      "priority": "confirmed_precision",
+      "new": "Split और दोनों: और primary6 only, दोनों primary6 shared7; base7 वे दोनों जोड़कर लगाते हैं.",
+      "rationale": "Both beginning and patching verbs have dual subjects; one Hindi दोनों serves both, while and belongs first verb.",
+      "origin": "Lead identified; independently adjudicated against the already freshly read Arabic, cards and Hindi mapping. Not a new complete reading."
+    },
+    {
+      "id": "tail-130-second-person",
+      "ref": "20:130",
+      "words": [
+        19,
+        20
+      ],
+      "priority": "confirmed_precision",
+      "new": "Split ताकि तुम into ताकि primary19 only and तुम primary19 shared20; base20 तुम खुश हो जाओ.",
+      "rationale": "The -ka pronoun of purpose phrase and second-singular gladness verb have same Hindi subject, not same purpose particle.",
+      "origin": "Lead identified; independently adjudicated against the already freshly read Arabic, cards and Hindi mapping. Not a new complete reading."
+    }
+  ],
+  "ledger": [
+    {
+      "ref": "20:46",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "9d1cca0ab9d4c2f2fb4cca1b3d5fcc4a6bf4c14705e0a17bd31cb23ac8b80996",
+      "expanded_row_sha256_sorted_compact": "271c911c9a61e6431f51e07e9328b94a722cefd47b081f12da587fe22821ba7b",
+      "arabic_words": 7,
+      "runtime_clauses": 2,
+      "observation": "Dual imperative तखाफा gives तुम दोनों; reassurance मैं तुम दोनों के साथ, hearing and seeing remain separate predicate links. Enclosing quote continues. Adjudicated correction: Split यक़ीनन मैं: only मैं primary4 shared6,7; base6 मैं सुनता हूँ, base7 और मैं देखता हूँ.",
+      "findings": [
+        "tail-46-first-person"
+      ]
+    },
+    {
+      "ref": "20:47",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "82333f7cf1b25d9428cef5b36d8fe90ed89b9ee95f781838c45b8618d8536f6a",
+      "expanded_row_sha256_sorted_compact": "ac01a81af6a19a1b11b18ea4980bf8c1c0dea7bf9982dc26ecf61bf93efa551c",
+      "arabic_words": 21,
+      "runtime_clauses": 4,
+      "observation": "Dual addressees and two messengers are distinguished; रब ownership and Bani Israel names separate. Completion qad shares only आए; relative जो…उस remains with man; speech continues to 48.",
+      "findings": []
+    },
+    {
+      "ref": "20:48",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "d7967a6440ae50f8a465f370cf7242ed56ed28ad84373a00d0a01325acaaef09",
+      "expanded_row_sha256_sorted_compact": "55db755d5e456ffe7b4dbbde6119ea725852af9d81abadb66aa8944671ed1e7a",
+      "arabic_words": 10,
+      "runtime_clauses": 1,
+      "observation": "Passive revelation is idiomatically पैगाम आ चुका है; हमारे shared by inna/ilayna, completion चुका qad. Threat limited to rejecting/turning away; two quotation levels close correctly.",
+      "findings": []
+    },
+    {
+      "ref": "20:49",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "aaa603fecd352e363624e6565da5dc49296fb4b5d1ad34493e9e3223597b56e2",
+      "expanded_row_sha256_sorted_compact": "10271c1b10571cbcb7afc5436aba9148617f467160abd56e9b2d5499e3d621f1",
+      "arabic_words": 4,
+      "runtime_clauses": 1,
+      "observation": "Rabbukuma retains dual तुम दोनों का despite singular vocative Moses; Pharaoh supplied by said-verb context.",
+      "findings": []
+    },
+    {
+      "ref": "20:50",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "47ea7f88a968c40b702a0e0d9a942f0fed618b5a4042173f78114e3feade90a0",
+      "expanded_row_sha256_sorted_compact": "fe7a2dcf0935d2e28c20da566b0b29724f477d35ad731ea340118eadb215ef48",
+      "arabic_words": 9,
+      "runtime_clauses": 1,
+      "observation": "Rabbanā is predicate identity हमारा रब, not vocative. Giving creation and guiding are distinct actions, and pronoun उसकी belongs khalqahu.",
+      "findings": []
+    },
+    {
+      "ref": "20:51",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "9ebfead6aedaf33921169dca4db464439686ce4cde3b54e9d0eb42cf639cbb6f",
+      "expanded_row_sha256_sorted_compact": "8e1cfb6adf0370db352374fe586ffd96464519f8bfb4991f7e596683b9090e49",
+      "arabic_words": 5,
+      "runtime_clauses": 1,
+      "observation": "Pharaoh asks about prior generations; hal/question/earlier generations have separate positions; no change needed.",
+      "findings": []
+    },
+    {
+      "ref": "20:52",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "6c62a60d37682c37a964b923b1bd3969a9c89624c942ddc449e1929c386a1df6",
+      "expanded_row_sha256_sorted_compact": "d092356b2708c61a43c00933deb96cc506e74db79e0b2502ce9357354b7d878e",
+      "arabic_words": 11,
+      "runtime_clauses": 2,
+      "observation": "Information about prior generations is with Lord in record. Non-error and non-forgetting each retain their own negation.",
+      "findings": []
+    },
+    {
+      "ref": "20:53",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "a821dd99f4f32fec517634bc4a09d07795935dbc8d3f4c97eb3085437dd9d20e",
+      "expanded_row_sha256_sorted_compact": "19dfdd57607e0519827051f1ce50bb807b3a3772a99b8ead95fa4f860673fa8b",
+      "arabic_words": 19,
+      "runtime_clauses": 3,
+      "observation": "Cradle/bed metaphor and change from third-person description to first-person brought forth preserved. Hindi ज़मीन बिछौना बनाई needs a more natural object/postposition/agreement construction.",
+      "findings": [
+        "tail-53-fluency"
+      ]
+    },
+    {
+      "ref": "20:54",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "cbbf64c2b423053b16cbeb21c2d13e1d2c2f8a57c94443165a05602c1d86d67e",
+      "expanded_row_sha256_sorted_compact": "3d75a834ff67b5b85844b480f71bfa67f0f4273f9ed0d6c18de56d1a68412bda",
+      "arabic_words": 9,
+      "runtime_clauses": 2,
+      "observation": "Eat and graze are separate imperatives linked to vegetation in previous ayah; fused इसमें split correctly, intelligent persons stays possessors plus understanding.",
+      "findings": []
+    },
+    {
+      "ref": "20:55",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "af9db061a7e30b19e53cf2d5710d39250466d5e377bb14227052f2903126a830",
+      "expanded_row_sha256_sorted_compact": "b28ad8659b116d631268532ac1b1e36b8aae3acaab00685e59aa7a14897c3b8e",
+      "arabic_words": 8,
+      "runtime_clauses": 2,
+      "observation": "Three earth references correctly distinguish from/in/from. Return and second emergence are not conflated; दूसरी contextual फिर retained.",
+      "findings": []
+    },
+    {
+      "ref": "20:56",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "3396ac2d2050b8128cbcf7bc65287990c922197a5f96e9c6a25284d6bfa11bb9",
+      "expanded_row_sha256_sorted_compact": "b37b34169d58348cf2c99891cde34f1bd7709d9c62e3b8212dab6c3f34d5d3ea",
+      "arabic_words": 6,
+      "runtime_clauses": 1,
+      "observation": "Pharaoh is explanatory referent of attached him in showing; signs, all, rejection and refusal have precise spans.",
+      "findings": []
+    },
+    {
+      "ref": "20:57",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "1b4eba1475fc8c8b93486d6c9cfbe445bc4f0804ce588a8e108b519ac1d8d638",
+      "expanded_row_sha256_sorted_compact": "b7b960b613167390b8d04996e314405ad0cebf6f4110396640d932cf47a8372a",
+      "arabic_words": 7,
+      "runtime_clauses": 1,
+      "observation": "Question concerns coming to expel people through magic; purpose लिए/कि and own territory keep independent owners; quotation continues to 58.",
+      "findings": []
+    },
+    {
+      "ref": "20:58",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "938fa6d587fe0d2337f474c7f06798615871a15248a925667a6c0234fbfca82c",
+      "expanded_row_sha256_sorted_compact": "21609d6253eb06d9fef7476853ede5c9b2bb74f283c967a5e653a96e60430c94",
+      "arabic_words": 14,
+      "runtime_clauses": 2,
+      "observation": "Pharaoh-side हम, both inter-party relationships and shared बीच correct. समतल is accepted reading of suwan with alternative noted; no speculative change.",
+      "findings": []
+    },
+    {
+      "ref": "20:59",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "160746b833b6987b9ecdd1ef49303c96b66eabce148a54977bc261139811b35b",
+      "expanded_row_sha256_sorted_compact": "5b0e029ce95b9a6ed19fb9b395445d99d0be6d7d4f7c59d15abfbe890569258c",
+      "arabic_words": 8,
+      "runtime_clauses": 1,
+      "observation": "Decoration-day translated festival without inventing festival name; dawn-after-sunrise timing and passive public assembly are correct.",
+      "findings": []
+    },
+    {
+      "ref": "20:60",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "f7b630ac5f18f132e29dffcdf8b3667168a5901187ce16449276a12fe49f4af5",
+      "expanded_row_sha256_sorted_compact": "00d39ca1a325f0e99d64a7032db2dcf4998f8caf9b92b3ab40346c57e1c2dc9d",
+      "arabic_words": 6,
+      "runtime_clauses": 1,
+      "observation": "Collecting scheme rendered gathering its means; note clarifies figurative सामान. Turn back and come afterward distinct.",
+      "findings": []
+    },
+    {
+      "ref": "20:61",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "fb0564fdb13db577e823f5a1a35b98a08a8678ea0cf64a2e1b543933dc36f260",
+      "expanded_row_sha256_sorted_compact": "274c3df2343d6a26414795970546c3659a2002c960befd0f1584bf2583e106da",
+      "arabic_words": 15,
+      "runtime_clauses": 3,
+      "observation": "Fabrication prohibition and destruction consequence preserved; second failure statement has clear relative-subject construction. No definite change proposed.",
+      "findings": []
+    },
+    {
+      "ref": "20:62",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "ff4b20b25e9b5123a56e0da7d20e5f3d6d7c87051423ff918b532f10d5763522",
+      "expanded_row_sha256_sorted_compact": "4ced3a410a72dafce5de71fea2fc4f2f53a3d2ba5bd0df0fbe244e2d1d4f5e06",
+      "arabic_words": 5,
+      "runtime_clauses": 1,
+      "observation": "Mutual dispute and secret conversation separate; najwa not mislabeled public proclamation. Adjudicated correction: Only वे primary1 shared4; retain और and secrecy predicate exclusively4.",
+      "findings": [
+        "tail-62-plural-actor"
+      ]
+    },
+    {
+      "ref": "20:63",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "ce89169cf3280b009fb7153821642a47be746824efbd6415eafebb0d282097c3",
+      "expanded_row_sha256_sorted_compact": "9346822cc3e9f1fafb81ca096ab6b1896f276407af072ee1d0fad2467d9c8f2c",
+      "arabic_words": 13,
+      "runtime_clauses": 2,
+      "observation": "Accusation remains attributed to speakers, dual agents retained. Qualifier माने जाने वाले modifies most-excellent adjective, so its current ownership by ways noun is imprecise. Adjudicated correction: Only ये primary5 shared7,11; want/purpose/object/negation not shared.",
+      "findings": [
+        "tail-63-qualifier-owner",
+        "tail-63-dual-actor"
+      ]
+    },
+    {
+      "ref": "20:64",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "d90c28a1a1b873fc25e20b22f0a3be3975cfd0d8d69d169b600cb66fa832ac08",
+      "expanded_row_sha256_sorted_compact": "a28ec53bf5d7984f320e78762b8b388b0540770c8a221f74d089115be58a00f6",
+      "arabic_words": 10,
+      "runtime_clauses": 2,
+      "observation": "Mustering scheme and arriving in ranks preserved; highest/upper hand is contestants claim, not narrator promise. Relative जो/वही correct.",
+      "findings": []
+    },
+    {
+      "ref": "20:65",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "fce05dfecffc3ad9b7cf36dcfac74b30300977486693757512b2eacbdad2ea95",
+      "expanded_row_sha256_sorted_compact": "ca7296eb4a8cdc605f42ed3376ac5d73707fb4a690bddd651bc6809cfad76c9a",
+      "arabic_words": 11,
+      "runtime_clauses": 1,
+      "observation": "Two alternatives stay distinct; an shares nominal/subjunctive डालो and हों, never an adjacent whole option.",
+      "findings": []
+    },
+    {
+      "ref": "20:66",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "a4f2e517418c5e2233b9a0ae9832e9e2920f1b7c40af4aac4780891e0ebd3d79",
+      "expanded_row_sha256_sorted_compact": "2d36a0a3e14ba278746a0ac6c63f9b42fd4bbfabfe07dbcc7c53ac2984d05c1b",
+      "arabic_words": 12,
+      "runtime_clauses": 2,
+      "observation": "Illusion rather than real moving snakes remains clear. Staff noun has plural possessive hum; current omission of उनकी in its card/selection should be repaired by narrow sharing.",
+      "findings": [
+        "tail-66-shared-possessive"
+      ]
+    },
+    {
+      "ref": "20:67",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "408a0dfd1d03f11ae8ed4e4d339c429ff4eef9e3a575bc5f2b2fda32e02b47a2",
+      "expanded_row_sha256_sorted_compact": "fb1bcf06c93e549ee1f387e09fb6ab8a6e3e03b92850bbf32412b00278528ea6",
+      "arabic_words": 5,
+      "runtime_clauses": 1,
+      "observation": "Fear inside Moses own self is natural अपने दिल में. Fi owns में, nafs owns own-heart idiom; noun fear distinct.",
+      "findings": []
+    },
+    {
+      "ref": "20:68",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "2f44c48a89fc9d8a490800eec5d580d1bb77927a3fe6818bee3a16cd212985f9",
+      "expanded_row_sha256_sorted_compact": "4da2e5395a8d0cb3182dfb6c8d03503693beaff5c2e31bba7efe0f9aaed74be5",
+      "arabic_words": 6,
+      "runtime_clauses": 2,
+      "observation": "Explicit anta emphasis isolated to ही; shared तुम connects innate inna pronoun. Superiority reassurance preserved.",
+      "findings": []
+    },
+    {
+      "ref": "20:69",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "a49e80f7ea777b5f67f79ced1e3dd4dbc26b85b693a36d98d058dfcae08a03ff",
+      "expanded_row_sha256_sorted_compact": "9b41b9cc1f4aec548f226c1dca6e626cc7bd0e7bd630a86a613192e4c5346431",
+      "arabic_words": 16,
+      "runtime_clauses": 4,
+      "observation": "Right-hand thing, swallowing their work, magician deception, and no success are four complete thoughts; relative ma and restrictive phrase remain distinct.",
+      "findings": []
+    },
+    {
+      "ref": "20:70",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "a312a2962d8865ba8970f15d493d46e348c845f7176eaa17aa48c415b1581f2b",
+      "expanded_row_sha256_sorted_compact": "82ecdfee0eea3f873d0bc508a5ca41b34212c2213b5358fa023aa435d3e3dfc7",
+      "arabic_words": 8,
+      "runtime_clauses": 2,
+      "observation": "Passive cast-down rendered spontaneous falling in prostration with explanatory note. Worshipper acceptance names Harun before Musa as Arabic does. Adjudicated correction: Split और मूसा के; final के primary8 shared7, while और मूसा stays8.",
+      "findings": [
+        "tail-70-coordinated-genitive"
+      ]
+    },
+    {
+      "ref": "20:71",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "41683b8f57bbec1917fab30dbaf795dfff2881ebc6184b40b806b45e7104fa1d",
+      "expanded_row_sha256_sorted_compact": "ba40086778212b30656862b1e03b4900598c5b509aa1328429fc9bcd0068ef26",
+      "arabic_words": 26,
+      "runtime_clauses": 4,
+      "observation": "Permission before faith, leading magician allegation and threats distinct. Opposite sides, shared possessive तुम्हारे and first-person punishment challenge are precise. Adjudicated correction: Only मैं primary13 shared18; base18 और मैं तुम्हें ज़रूर सूली चढ़ाऊँगा; keep first-threat object off18.",
+      "findings": [
+        "tail-71-first-person"
+      ]
+    },
+    {
+      "ref": "20:72",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "a3cffccd8abaf2ae45f83b533516991772b165561a6ad7994552d4233221a144",
+      "expanded_row_sha256_sorted_compact": "0dd83b39713cee7378499dd4d8a055e06f30f154399b7ed48c855db6f8c9496d",
+      "arabic_words": 19,
+      "runtime_clauses": 3,
+      "observation": "Preference for signs and Creator valid reading retained; repeated negation/above-predicate share actual originals. Temporal limit of Pharaoh authority clear.",
+      "findings": []
+    },
+    {
+      "ref": "20:73",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "6af53e8535d1cb8e5c8b1ba677f9bab4520a935bc7da2b9e0c41d7d9cb3e9cb5",
+      "expanded_row_sha256_sorted_compact": "cfb3c1b046430417bc1a6c4781d192c9588ae228aff895db96c022ab535b5209",
+      "arabic_words": 14,
+      "runtime_clauses": 2,
+      "observation": "Shared हम and हमारे are correctly narrow; returning magic relation shared on वह/जो, not entire magic clause. Allah being better and lasting answers Pharaoh claim.",
+      "findings": []
+    },
+    {
+      "ref": "20:74",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "7887b5054bd56efb0486853c2e204683da67db3038d956d341ccaf0b1b00318b",
+      "expanded_row_sha256_sorted_compact": "db7039f13d1369d0095c161bf6b525bc40c54b67c144feb14b59f2b8c62fd546",
+      "arabic_words": 13,
+      "runtime_clauses": 2,
+      "observation": "Criminal arrival at Lord and neither death nor life each preserved. Punishment clause does not omit second negation.",
+      "findings": []
+    },
+    {
+      "ref": "20:75",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "77d2e01bdcaa77c6a765e267e1a38992f68d5ef42fbf1b89c44bf62a757a5720",
+      "expanded_row_sha256_sorted_compact": "90dfa1cdee1bbbbee4b6e833ab2c531cd374256aef26e461e1eaf85d6869ef01",
+      "arabic_words": 10,
+      "runtime_clauses": 1,
+      "observation": "Belief plus prior righteous work are simultaneous requirements; completion चुके and next-ayāh degrees context correctly represented.",
+      "findings": []
+    },
+    {
+      "ref": "20:76",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "e043868f92da772795867193e12ae1eb96926bdf9de5198f7bd3756edaa80ec6",
+      "expanded_row_sha256_sorted_compact": "f3ebc848dadfae3a2705df58496396a0fa4701aa1becae1ee1cec56a388d1973",
+      "arabic_words": 12,
+      "runtime_clauses": 3,
+      "observation": "Gardens explain preceding high degrees; abiding and purification reward correct. Whoever clause owns जिसने and उसका.",
+      "findings": []
+    },
+    {
+      "ref": "20:77",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "7007c8a234025761d209a0324c70bf82d7d94e447cf396499cc3378441236006",
+      "expanded_row_sha256_sorted_compact": "3d454d742b1942cbe7a3ea9cd10d3d1f3dff23658a4afa8477297bcd04d87480",
+      "arabic_words": 18,
+      "runtime_clauses": 3,
+      "observation": "Night journey, making dry sea path and immunity from pursuit/fear preserved. Moses singular addressee visible in base cards despite impersonal Hindi fear construction.",
+      "findings": []
+    },
+    {
+      "ref": "20:78",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "2d0e3be62e2e94d3794609007ecd395dcad802fa0a0d04ca7eb210626a959d54",
+      "expanded_row_sha256_sorted_compact": "f37c831ca00724f7775f045af00f8864364bab7e94d1a532a0e81f73eadfebe4",
+      "arabic_words": 8,
+      "runtime_clauses": 2,
+      "observation": "Pharaoh follows with army; repeated engulfing verb has idiomatic ominous rendering rather than invented event. Relative water text remains context.",
+      "findings": []
+    },
+    {
+      "ref": "20:79",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "ecf7aba7dbc7429f7dc4f63c6ee180fba780a462ab365c11ae1dfed182a3484c",
+      "expanded_row_sha256_sorted_compact": "edd32d146eaaab315acc63bab22aaccd2e17fe2899f2d8060e79456d678d788a",
+      "arabic_words": 5,
+      "runtime_clauses": 1,
+      "observation": "Pharaoh misled his own people and failed to guide; negative is independent from guidance verb.",
+      "findings": []
+    },
+    {
+      "ref": "20:80",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "b4709caa1f441a61e17aad7932da4a04714045c39df4589309381e8194e04fb0",
+      "expanded_row_sha256_sorted_compact": "9f2547d79900f9e765297a5aa2a5fddce4c6cac851c22274555de835a24877c7",
+      "arabic_words": 14,
+      "runtime_clauses": 1,
+      "observation": "Three divine benefits share only हमने across rescued/promised/sent. First action तुम्हें not dragged into promise. Opening names and manna/quail cards explanatory.",
+      "findings": []
+    },
+    {
+      "ref": "20:81",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "ab09a7f98e6606319e6833fd6587724b5f802376afe5d66b476d9ac0ad95cdac",
+      "expanded_row_sha256_sorted_compact": "71cf2cc55bb13107ba0cf81add015da3b85f96cfb413b33b9df8700379b2558e",
+      "arabic_words": 17,
+      "runtime_clauses": 3,
+      "observation": "Food-relative जो/उसकी correct; prohibited excess and consequence wrath separate. Shared जिस on relative/prepositional return and fallen→ruined idiom explained.",
+      "findings": []
+    },
+    {
+      "ref": "20:82",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "899687d1efffb0d7388ff323cbfd052c4ac5f710a7b5af75b22679f421d68d23",
+      "expanded_row_sha256_sorted_compact": "c0515effa9c230f038c702b3339676f31af18f8d1bfa04f91d532fdf877d3de4",
+      "arabic_words": 9,
+      "runtime_clauses": 1,
+      "observation": "Repentance, belief, good action and continuing guidance remain combined. Card जो उसे is adjacent disconnected fragments and should have proper base plus dotted contextual rendering.",
+      "findings": [
+        "tail-82-card-fluency"
+      ]
+    },
+    {
+      "ref": "20:83",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "2dd8c698ebf5cbd549ad0ebc84e7386d9a6a43e34c3fadb40a11442649a6fab5",
+      "expanded_row_sha256_sorted_compact": "6ef312e4ecb94f4f2e73736e3f4ceefcfd3871548161379e578a663e8b88609b",
+      "arabic_words": 5,
+      "runtime_clauses": 1,
+      "observation": "Haste question retains causative sense and people-left-behind relation, rather than merely asking arrival time.",
+      "findings": []
+    },
+    {
+      "ref": "20:84",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "c6953465401023357aa20691e5ef3fdf4ff75c92c3bc022249b8f8986bf72e29",
+      "expanded_row_sha256_sorted_compact": "2a97b1ee6a191b537376978f9a9217f0bd92d5ca84782ee99e47fd05b5c19d66",
+      "arabic_words": 9,
+      "runtime_clauses": 2,
+      "observation": "They on my tracks idiom behind retained, own first-person singular haste and Lord vocative correct; no royal/divine plural confusion.",
+      "findings": []
+    },
+    {
+      "ref": "20:85",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "07f31d17ddae9fdfee2558273e65e792463cf6f213143f5f6956cba4f927d3eb",
+      "expanded_row_sha256_sorted_compact": "8a837c58cb57da613d64a2e9a425b53f511e90e923d1e1f56d16257e5810fce9",
+      "arabic_words": 9,
+      "runtime_clauses": 1,
+      "observation": "Test after Moses departure and Samiri misguidance correct. हम shared in confirmation/test, completion है shared with qad only.",
+      "findings": []
+    },
+    {
+      "ref": "20:86",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "40afddab302a4a1cff6e42d76fbe7fecd891a98cfb5ed22fc9e811ecd1de796a",
+      "expanded_row_sha256_sorted_compact": "0a91617b66b6b3d1af38e884fb0903e61082d24898d61693ee52448c3d825449",
+      "arabic_words": 26,
+      "runtime_clauses": 3,
+      "observation": "Return in anger/sorrow and covenant question complete. yaidkum base तुमसे किया था loses promising lexical sense although full paragraph has वादा; enrich base/card.",
+      "findings": [
+        "tail-86-promise-card"
+      ]
+    },
+    {
+      "ref": "20:87",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "0eaf362d52808bcb0904a99da0d5fbd8586aad60e005355081faa5dc2385c608",
+      "expanded_row_sha256_sorted_compact": "df36ad066be4fc9514eb948292c9aa0599459c939b877830d7449a1208fd5afd",
+      "arabic_words": 15,
+      "runtime_clauses": 3,
+      "observation": "Their claim not voluntary and passive being laden are preserved. उनका collective हम correctly shared. Additive भी on plain alqa is better linked to preceding similarity phrase, subject to lead adjudication.",
+      "findings": [
+        "tail-87-additive-owner"
+      ]
+    },
+    {
+      "ref": "20:88",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "88792486af002e0bba4169527cb6230051a61267da6e559ec905eb409117ac05",
+      "expanded_row_sha256_sorted_compact": "0331c6ed2979289c1100a2c0031aeb1fbbbdc87d6321c7125b9b515e05233c24",
+      "arabic_words": 12,
+      "runtime_clauses": 2,
+      "observation": "Calf body and lowing kept without speculative mechanism. Moses-forgot assertion remains quoted people claim; no narrator endorsement.",
+      "findings": []
+    },
+    {
+      "ref": "20:89",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "0688dff3bbe5fede767268680dd352c804346be84cd3f0b8dd0925b62c4f642a",
+      "expanded_row_sha256_sorted_compact": "51865e51e4a5e4444bc1d7ba90ffb520f9324e98dcd9271ddbe4f5c22a048649",
+      "arabic_words": 12,
+      "runtime_clauses": 2,
+      "observation": "No response and no harm/benefit power clear. Shared reaching-power relation and double negative isolated to appropriate narrow spans.",
+      "findings": []
+    },
+    {
+      "ref": "20:90",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "1d6b1e7aa074c68c5f9f9271a299815da93b2b1da0c8b7093e971e03b6bd8e37",
+      "expanded_row_sha256_sorted_compact": "976e7ab108dbb94d3c44e0f4654247da695f5914df00e42f174d5239dcdee54f",
+      "arabic_words": 16,
+      "runtime_clauses": 3,
+      "observation": "Prior warning clause joins word before/from correctly; calf only trial, true Lord Rahman and follow/obey dual commands distinct.",
+      "findings": []
+    },
+    {
+      "ref": "20:91",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "d8c56f131611be2cc0e95016e6cbc23af818978b9bed6cd3102c0ec6293d3f56",
+      "expanded_row_sha256_sorted_compact": "eb0e808817fa9b4a30da561f1e98c0661876d7a99a8ed4b489a53640db8e3e9c",
+      "arabic_words": 9,
+      "runtime_clauses": 1,
+      "observation": "Not cease devotion until Moses returns; Hindi negative in जब तक…न is correctly interval syntax, not denial of return.",
+      "findings": []
+    },
+    {
+      "ref": "20:92",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "a26ca7220a6f4f0ce0316d7ae7ffae3e2fc3a26b50e8d3b0ac9babf7dd73db3f",
+      "expanded_row_sha256_sorted_compact": "1ced3739f0b96d15681b8678719eaf3311266bdcfb9e72a8c84dd0a02f392bd5",
+      "arabic_words": 7,
+      "runtime_clauses": 1,
+      "observation": "Question deliberately continues into 93, with explicit note. Cause queried and prevented-object तुम retain correct identities.",
+      "findings": []
+    },
+    {
+      "ref": "20:93",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "2c8095a1f5dee3ea6063d06646c11606d47530dc8dd65aea9e6afd14a0f6d0ea",
+      "expanded_row_sha256_sorted_compact": "336a41ee81cc632320fbcc067f4e8c295e1dc4726af40f9b744b26660126fab5",
+      "arabic_words": 4,
+      "runtime_clauses": 2,
+      "observation": "Continuation मेरे पीछे आने से resolves previous prevented-question without wrongly reversing negative ala. Disobedience question remains separate.",
+      "findings": []
+    },
+    {
+      "ref": "20:94",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "739d9a24ab77323371bd90821adfb7a419c3af854e1d93ea889120bbd2f8f2c4",
+      "expanded_row_sha256_sorted_compact": "d8a47d38b0c0fc4e62c7a3be0e51a2883ea937f78a9ee789244f20140edec60f",
+      "arabic_words": 18,
+      "runtime_clauses": 2,
+      "observation": "Maternal address is literal affectionate appeal, beard/head separate. Concern fear-mujhe narrow share and nested quotation about division/order clear.",
+      "findings": []
+    },
+    {
+      "ref": "20:95",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "ae63a8447bbf118c04db84fd38288e6db004aea0d125788f1c6dee4cd772d9f6",
+      "expanded_row_sha256_sorted_compact": "5651379f376ca008b2b6c6b472dac8a9241d3850243a3edabc8b01ef306455d8",
+      "arabic_words": 4,
+      "runtime_clauses": 1,
+      "observation": "Samiri is addressed and asked his case. No invented explanatory agency or wrong referent.",
+      "findings": []
+    },
+    {
+      "ref": "20:96",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "45d5b80260013181ee85057531ff724037ca22be64bacc8cf242e878e5d3a5b4",
+      "expanded_row_sha256_sorted_compact": "41599dd58359466dc3aabe92380226730cf43a8f28c7fabf08f8b7accbd14b40",
+      "arabic_words": 16,
+      "runtime_clauses": 3,
+      "observation": "Samiri perception claim and grasp of messenger trace retained; angel reading explicitly attributed, no horse or object invented. Speaker mind made act attractive. Adjudicated correction: Only second-clause मैंने primary7 shared12; base12 फिर मैंने उसे डाल दिया, contextual मैंने … और उसे डाल दिया.",
+      "findings": [
+        "tail-96-first-person"
+      ]
+    },
+    {
+      "ref": "20:97",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "27727e76f656f47b9d04aeba7e446fbf6e44e64a5112f287acbed69d83992043",
+      "expanded_row_sha256_sorted_compact": "64bd3a7d6f45100f5f1bf8e964d4f85d872015dedd99df65de61091d491bd4b9",
+      "arabic_words": 28,
+      "runtime_clauses": 5,
+      "observation": "No-touch punishment, promised unavoidable time, calf devotion and disposal separate; shared हम/उसे only for burn/scatter verbs. Aakifan base पूजा…लगे is unnatural standalone, improve base while keeping separated context. Adjudicated correction: Only जिस primary19 shared21; की/में remain21, पूजा/लगे remain22.",
+      "findings": [
+        "tail-97-card-fluency",
+        "tail-97-relative-return"
+      ]
+    },
+    {
+      "ref": "20:98",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "c5e30c773754ce39248a229ce2c136c8a0244eba508ca5549afd2960ddb18779",
+      "expanded_row_sha256_sorted_compact": "4bd12719c5fdca374d3ff6dee07c8bdf07d3491f2ff168f4e26c4477395e5ac4",
+      "arabic_words": 12,
+      "runtime_clauses": 2,
+      "observation": "Exclusive deity and relative whose-except-he narrow share correct. Knowledge-as-respect idiom his knowledge embraces all matches Arabic meaning.",
+      "findings": []
+    },
+    {
+      "ref": "20:99",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "1c3e24dca6d91bc86c940ddf35c23d8615c61f707e2e64763a8f0ffd09cb88aa",
+      "expanded_row_sha256_sorted_compact": "83eb2feaaa95e1265541e08bedd1810741d5aa8ce32f5c88b49db01ab484bd68",
+      "arabic_words": 13,
+      "runtime_clauses": 2,
+      "observation": "Narrating some prior events and giving reminder are separate. Completion चुका and relative जो/उसकी correctly assigned; reminder identified as Quran in note.",
+      "findings": []
+    },
+    {
+      "ref": "20:100",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "29b78bf738124dcfb2cad444a2a9447826487eeecbadb47ab08e212326b3d147",
+      "expanded_row_sha256_sorted_compact": "37a56b2184b16e7c4f5529e7a718971b61ff041acc343e50ddb5c4eba5751839",
+      "arabic_words": 8,
+      "runtime_clauses": 1,
+      "observation": "Turning from prior reminder incurs burden on resurrection; return pronoun refers to Quran not a new unrelated object.",
+      "findings": []
+    },
+    {
+      "ref": "20:101",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "1fef8c97dde8025681b919cf4f391764f560d11cfe680dc42ca4d8b7d2c98abf",
+      "expanded_row_sha256_sorted_compact": "3d624d7d788fbace1d11fe5578fdb6983e352499a9722b9d0233886db2a0282d",
+      "arabic_words": 7,
+      "runtime_clauses": 2,
+      "observation": "Abiding in punishment of burden explains figurative pronoun; awful burden and day intact, no omitted duration.",
+      "findings": []
+    },
+    {
+      "ref": "20:102",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "dd4fbd631c0b74a72b8679bc8841c5a76d3b229755d41167bf9845d113f7bae9",
+      "expanded_row_sha256_sorted_compact": "520153493c3ccf8d618c9f53897c53034aa960addc923ee3210de654f629b4c3",
+      "arabic_words": 8,
+      "runtime_clauses": 1,
+      "observation": "Trumpet, assembly and blue-eyed condition retained as accepted lexical interpretation; note avoids application to ordinary eye color.",
+      "findings": []
+    },
+    {
+      "ref": "20:103",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "932c8a655a0a0ee8077ffd2c038dc0b71ffb2dff1635b0113f3b2562a6043846",
+      "expanded_row_sha256_sorted_compact": "3c0adcde8842e51f1e366c17c1135a69ff7230b6ae5880d3452d070064aa010e",
+      "arabic_words": 6,
+      "runtime_clauses": 1,
+      "observation": "Restrictive negative-plus-except shares बस only; ten is expanded contextually to days with next-verse support, not alleged extra Arabic noun.",
+      "findings": []
+    },
+    {
+      "ref": "20:104",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "30b68aa94e54ddd4b688f60a8f5f01b6882b699c043295e4bfdcd0729941b0e8",
+      "expanded_row_sha256_sorted_compact": "bbeb0aa95e746e73fe64533a539f47553747d45d682570eb6b0148319e0b71b1",
+      "arabic_words": 12,
+      "runtime_clauses": 1,
+      "observation": "Allah knows speech; people estimate one day. Best-in-manner idiom most sensible distinguished from word literal gloss; restriction shared narrowly.",
+      "findings": []
+    },
+    {
+      "ref": "20:105",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "f4780c5bd8d8e455b6eaa4340e03b4f7834c65b8a076fa28386ed6f4d52c4103",
+      "expanded_row_sha256_sorted_compact": "826f3bb992b5ff0252f77159dbc377ec5bbd23a8a99d00e05cbff00ac5591938",
+      "arabic_words": 7,
+      "runtime_clauses": 2,
+      "observation": "Question about mountains and complete scattering preserve command plus Lord possessive. Quotation intentionally continues to 107.",
+      "findings": []
+    },
+    {
+      "ref": "20:106",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "f7687a88e9150e1170990ecd02357847b7b65a33d449dc59877af4fdfe168bcc",
+      "expanded_row_sha256_sorted_compact": "0c390eed0041569d0916a893c569732820acebd092f7ea348dfa8365e1d6ac80",
+      "arabic_words": 3,
+      "runtime_clauses": 1,
+      "observation": "Pronoun earth after mountains is clarified in note; flat plain correctly allocated across qaan and safsafa.",
+      "findings": []
+    },
+    {
+      "ref": "20:107",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "ba3a5d3c7f4d98d61efdbf9d4561163bfbde4903ccd281c0665347da0a1128b9",
+      "expanded_row_sha256_sorted_compact": "173de9a4ff992a761591d0bd04fedfb61083c809a7e107b46b26cda07e58b534",
+      "arabic_words": 6,
+      "runtime_clauses": 1,
+      "observation": "No depression and no elevation expressed separately; iwajan retains terrain sense rather than ethical crookedness. Continuing quote closes.",
+      "findings": []
+    },
+    {
+      "ref": "20:108",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "7e2641904eff3f931c8971b5f749641a14bb3809cd8070a8d6cbc588cb41c194",
+      "expanded_row_sha256_sorted_compact": "adfd9ce0950ca5745db0a7f26eb2fe8265b1d77c70dbdd40f6bff20e4979cc3f",
+      "arabic_words": 13,
+      "runtime_clauses": 4,
+      "observation": "Follow caller, no deviation, lowered voices and only soft sound complete. Relative/deviation and restrictive negative spans separate.",
+      "findings": []
+    },
+    {
+      "ref": "20:109",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "2220aa8dce4486288b888c944e79c6758e6f8d3f666917ea1b58386269d382c7",
+      "expanded_row_sha256_sorted_compact": "15f6d33cc4c843ab02f5b60bc5cbd6bca8a7c089b0274803753cb3ab2f22001b",
+      "arabic_words": 12,
+      "runtime_clauses": 1,
+      "observation": "Intercession exception stays in same complete clause with permission and approved speech; repeated Hindi intercession/benefit point to original words.",
+      "findings": []
+    },
+    {
+      "ref": "20:110",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "2fe67b834e53b471ae21f2d0be4399e70972c4cc0c9d8f72d5d622374fb8a129",
+      "expanded_row_sha256_sorted_compact": "442ed4042e27304430c340a3c9544c0e8e4d214903c442660ed0e80f61fef17e",
+      "arabic_words": 10,
+      "runtime_clauses": 2,
+      "observation": "Before/behind idiom preserves possessive their and spatial relation. Their knowledge not encompassing Him is valid reading and correct negation.",
+      "findings": []
+    },
+    {
+      "ref": "20:111",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "6e2ee06866d593437f107a412e40ac59bbcf659e125520e0a6e5f268efdd083b",
+      "expanded_row_sha256_sorted_compact": "3d55de7dbcb8d026de617a671e163b294b146729037a8edb291e9603aa9318b9",
+      "arabic_words": 9,
+      "runtime_clauses": 2,
+      "observation": "Living/self-sustaining Lord titles precise; no physical dependence implied. Wrongdoing burden/failure separate and conditional person clear.",
+      "findings": []
+    },
+    {
+      "ref": "20:112",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "1636229f62518041a066a0eaafbe1e6aef7944cdd65fa222b45bce6b97cd9d09",
+      "expanded_row_sha256_sorted_compact": "90f16f35f5d80b6c7a2d06dd79630464c43e168d48a29e4cd535236eaee5c445",
+      "arabic_words": 11,
+      "runtime_clauses": 1,
+      "observation": "Belief condition retained alongside deeds; neither injustice nor diminishment distinguished. Partitive min shared only on deeds.",
+      "findings": []
+    },
+    {
+      "ref": "20:113",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "125575fc8531795f05bbef6a4a231963f9430014e8c7ac2cc4ffdf43f96824c1",
+      "expanded_row_sha256_sorted_compact": "bf2bb4c6732d227068e433235e1bfdcb8c66b6dd0289ba09c69ffa856b206a8c",
+      "arabic_words": 14,
+      "runtime_clauses": 2,
+      "observation": "Revelation as Arabic Quran and varied warnings share only हमने. Takwa explanation safeguards ethical meaning; hoped fear or reminder distinct alternatives.",
+      "findings": []
+    },
+    {
+      "ref": "20:114",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "effd33ffb06fba38d98781266c46fa75efbd1f7e520dc74fae28b5a485d3636b",
+      "expanded_row_sha256_sorted_compact": "7250db49506c58346c8c70fc168a17cf70de121298f21301cff97047e61e27d0",
+      "arabic_words": 17,
+      "runtime_clauses": 3,
+      "observation": "True king title, no haste before complete revelation and increase knowledge request all present. Source verb of increase owns मेरा/बढ़ा; knowledge separate.",
+      "findings": []
+    },
+    {
+      "ref": "20:115",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "668c1d240a0a67e636b32e3f7f3e61ec63f6e64dcd4aa3dcf5510f549d06f4ab",
+      "expanded_row_sha256_sorted_compact": "7ac82a7708867cc659a892ba54333b5567bf19c29a00700515e22a6eadea0a5a",
+      "arabic_words": 11,
+      "runtime_clauses": 2,
+      "observation": "Earlier covenant, Adam forgetfulness and lack of resolve preserved; first-person divine plural independent in each predicate; no theology rewrite.",
+      "findings": []
+    },
+    {
+      "ref": "20:116",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "16a8c044722eda2ab0b4f5118ffde33253e24561620d2ea189a89ec0c6c0e6f7",
+      "expanded_row_sha256_sorted_compact": "641a32d109bf4fd6ac5fcb2fc1b94cf71f23407d27ca50fec4aa01ae3b22118f",
+      "arabic_words": 9,
+      "runtime_clauses": 2,
+      "observation": "Angels obey with Iblis exception and explicit refusal. Negated/exempted status not blurred by plural narrative.",
+      "findings": []
+    },
+    {
+      "ref": "20:117",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "cc1377086261eb56a95579a6d6cc250a2da63b5977f6c894543bf5e53ff41143",
+      "expanded_row_sha256_sorted_compact": "12e8a818da944ca50895441f1e6be633db3c2c7512405733d1a9c99bf8527154",
+      "arabic_words": 12,
+      "runtime_clauses": 2,
+      "observation": "Adversary of Adam and spouse, dual removal and singular hardship carefully retained. Subsequent 118–119 develop comforts.",
+      "findings": []
+    },
+    {
+      "ref": "20:118",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "9f9429fc7c0a3647ee4ee305f529727dd0b16a097fe767e09e6c49c1eefd9798",
+      "expanded_row_sha256_sorted_compact": "defbec56d0f02af5f7dcd7cdfc1e134ca47f4c1b8d28519ddefacf62652b1001",
+      "arabic_words": 7,
+      "runtime_clauses": 1,
+      "observation": "Hunger and nakedness assurances remain distinct. Infinitival negative linked to no hunger, not duplicated in adjoining clause.",
+      "findings": []
+    },
+    {
+      "ref": "20:119",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "8529cfebc70ef83edd8967fa3e43d18406837b23211b12d2670ac14ecb866281",
+      "expanded_row_sha256_sorted_compact": "38f2318d55a3e4b896c13be14b8f3bb5453aceca3f165ca2ab1c096a0deccabb",
+      "arabic_words": 6,
+      "runtime_clauses": 1,
+      "observation": "Thirst and heat assurances continue; shared तुम on confirmation and thirst verb narrow. Previous uninterrupted divine quote closes. Adjudicated correction: Existing तुम primary1 shared3 should additionally share6; base6 तुम धूप में तपोगे.",
+      "findings": [
+        "tail-119-second-person"
+      ]
+    },
+    {
+      "ref": "20:120",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "df2de7b8a86ca7d3a170a58d157245b6285e1299205c3e4829bcdcfa59a92dc4",
+      "expanded_row_sha256_sorted_compact": "69b7c9c5b8817b9fb62d9df4e191bca60cd505ce72046429e4f3b39755abc145",
+      "arabic_words": 13,
+      "runtime_clauses": 2,
+      "observation": "Whispering to Adam and seductive immortality/kingdom promise remain Satan claim. Fruit type not invented; decay negation exact.",
+      "findings": []
+    },
+    {
+      "ref": "20:121",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "948293b7922cf2636c97548db861b6d55653f93481303e1c17f469b37c08e576",
+      "expanded_row_sha256_sorted_compact": "8ed9330a61fc9add50264a4490fe19e90b8aa19c3e204a61411fa6ef6a8c050a",
+      "arabic_words": 15,
+      "runtime_clauses": 3,
+      "observation": "Both eat and both cover nakedness; subsequent disobedience specifically names Adam. Fruit explanatory context not isolated invented noun; next mercy noted. Adjudicated correction: Split और दोनों: और primary6 only, दोनों primary6 shared7; base7 वे दोनों जोड़कर लगाते हैं.",
+      "findings": [
+        "tail-121-dual-actor"
+      ]
+    },
+    {
+      "ref": "20:122",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "fe80576c26dd3ef37402f09a38f2db027d6923b172901203f58190566fb9fe44",
+      "expanded_row_sha256_sorted_compact": "b8d1fb82bfe92a9a5a4ad90eb9b26d4fc56e2663cd8c3b94c1c6dd3b9bc4194c",
+      "arabic_words": 6,
+      "runtime_clauses": 1,
+      "observation": "Chosen, repentance accepted and guidance sequence correct; divine taba explicitly acceptance rather than Allah repenting.",
+      "findings": []
+    },
+    {
+      "ref": "20:123",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "e27768ed9a7d85d4f926b6b38106c598819ae5c1180295c0477fe06e441cbcf5",
+      "expanded_row_sha256_sorted_compact": "8ae29f4c658b94ef2239ba2cbc7ead99ca11a24d46b278e6596a6727de9905c3",
+      "arabic_words": 18,
+      "runtime_clauses": 3,
+      "observation": "Dual descent and plural mutual enmity preserved without forcing disputable referents. Conditional guidance and no straying/misery intact.",
+      "findings": []
+    },
+    {
+      "ref": "20:124",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "8710b9fe5a9c579813a2a914018ee828b64814621f498fe615a289a37b15c813",
+      "expanded_row_sha256_sorted_compact": "97c5f0de062fc42556314f04551deb175a831f4409bae5af4b7ce640dd5fe9f3",
+      "arabic_words": 12,
+      "runtime_clauses": 2,
+      "observation": "Turning from divine reminder contrasted with preceding guidance. Straitened life and blind resurrection both retained with explanatory card.",
+      "findings": []
+    },
+    {
+      "ref": "20:125",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "d9748c48ee2160954931c63fd084370ada1faca70d8359e529596f9bcd2d6deb",
+      "expanded_row_sha256_sorted_compact": "f51a3c6ecd543e196b5c065e42b182d6a02005d73fd7293139cee0de14937ba4",
+      "arabic_words": 8,
+      "runtime_clauses": 1,
+      "observation": "Future reported question uses past Arabic narrative in context. Former sight and present blind summoning contrast clear.",
+      "findings": []
+    },
+    {
+      "ref": "20:126",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "517f33b9131ea853d936f41cdcc02dd4ca6e35f6b92b59e2c04b224007eddc44",
+      "expanded_row_sha256_sorted_compact": "3637d051cb4791019d663abf1c98b78a6a88681a36fbbf73309b0847a4f9fd61",
+      "arabic_words": 8,
+      "runtime_clauses": 3,
+      "observation": "Ignoring signs and consequent abandonment are reciprocal. Card explains forgotten means neglected/left, not divine loss of knowledge.",
+      "findings": []
+    },
+    {
+      "ref": "20:127",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "cad47fd9f336b5c862c224ca2ee3a7a20ac9b907aca887b5f081ea6129225bd5",
+      "expanded_row_sha256_sorted_compact": "f0e746764aadf342396d2924e057121873ebf907ba309defb878ad87016297a2",
+      "arabic_words": 12,
+      "runtime_clauses": 2,
+      "observation": "Relative object man is realized as जो…उसे; current उसे attached to najzi wrongly suggests a suffix absent in Arabic. Move reverse owner and update verb base/context.",
+      "findings": [
+        "tail-127-relative-object"
+      ]
+    },
+    {
+      "ref": "20:128",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "909c409226f86dc2383e2f9e1134cd4c0d5e5c7142faa0e50fb83df1b1e29ef8",
+      "expanded_row_sha256_sorted_compact": "681feb0f223da576b62ad7099b875802cb4b05f2f40ae06b2871aec6e32d6ae9",
+      "arabic_words": 17,
+      "runtime_clauses": 3,
+      "observation": "Ancient ruined generations and current walkers clearly different referents. Fused इसमें split precisely; intelligent people signs intact.",
+      "findings": []
+    },
+    {
+      "ref": "20:129",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "c7dba25449270ef8a28faa9aa4a4a4fc281881001968d57aeb6395ba528f4a40",
+      "expanded_row_sha256_sorted_compact": "35ec40cbdcbded382c1d8e6c3560881eb9459b41392f816f1c74944ebfb2857e",
+      "arabic_words": 9,
+      "runtime_clauses": 1,
+      "observation": "Both prior word and fixed term are the unreal conditional antecedent; punishment is result. No mistaken move of fixed time into consequence.",
+      "findings": []
+    },
+    {
+      "ref": "20:130",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "a002397fb75995d00b764dea27d2009a298f7dc414b2d01d09e257367da24fbb",
+      "expanded_row_sha256_sorted_compact": "b14dd712ca3099e04f85e0bd8e4d693006d37989caf0e984a79d1b29bbdcf19e",
+      "arabic_words": 20,
+      "runtime_clauses": 3,
+      "observation": "Patience and praise at day/night times kept general, without adding named prayers. Standalone cards और से पहले / और में भी need grammatical base meanings and dotted contexts. Adjudicated correction: Split ताकि तुम into ताकि primary19 only and तुम primary19 shared20; base20 तुम खुश हो जाओ.",
+      "findings": [
+        "tail-130-card-fluency",
+        "tail-130-second-person"
+      ]
+    },
+    {
+      "ref": "20:131",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "bb84e5be4df117fbb95fdc022da96998754b340e72f08f68baa83a255cad9b9f",
+      "expanded_row_sha256_sorted_compact": "a7a917b10263870e04aec4716a939841784731583de585a5b817a94d9bbc9e08",
+      "arabic_words": 18,
+      "runtime_clauses": 2,
+      "observation": "Worldly splendor is test, source-order rephrasing keeps prohibition and benefit contrast. Same referent उसकी shared ma/bihi, eye-directed relation separate.",
+      "findings": []
+    },
+    {
+      "ref": "20:132",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "770276b835e85b66e0f159726b54da3c76fdfbc378ab8195a2e0e5c8b0a33bef",
+      "expanded_row_sha256_sorted_compact": "af95ab03ecc91420f191da66bdd93febfc130d65a579a12351294794910df0a0",
+      "arabic_words": 12,
+      "runtime_clauses": 4,
+      "observation": "Family prayer command and persistence, no asking sustenance then providing it preserved. हम shared with narzuquka, good end linked to takwa.",
+      "findings": []
+    },
+    {
+      "ref": "20:133",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "3c719cffb0c6b0b84339474efc0070fa940cd39b5a43d53eced9bbf263e80889",
+      "expanded_row_sha256_sorted_compact": "724c6888b599fde697f3f7dc93812070d54632a3f5c2ebee8e4c3c93d57c28d0",
+      "arabic_words": 13,
+      "runtime_clauses": 2,
+      "observation": "Demand for sign contrasted with earlier scriptures evidence; why-not and rhetorical has-not differ correctly. Relative जो/उसकी precise.",
+      "findings": []
+    },
+    {
+      "ref": "20:134",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "93704a6693162444052c5d63be7bda75c27e13c9bffcfba620518c7adedae484",
+      "expanded_row_sha256_sorted_compact": "08e1a490a849cd0e09e50d5cb44e2c1e48480004e4a81cf206a6dc357f4d17b7",
+      "arabic_words": 19,
+      "runtime_clauses": 1,
+      "observation": "Hypothetical prior destruction then complaint preserved. Divine first हम separated from quoted second हम shared by follow and disgrace/shame; before/infinitive relation exact.",
+      "findings": []
+    },
+    {
+      "ref": "20:135",
+      "reader": "review_taha_tail",
+      "reading": "fresh full ayah Arabic, full Hindi, all effective base/context/note cards, all hiToken primary/shared owners, source clause notes",
+      "source_row_sha256_sorted_compact": "d02d96ebffd044ff3d5bbdd0035d16fcc62fba372a3df840a50bf9f225413337",
+      "expanded_row_sha256_sorted_compact": "0c853ffbf81b5120f883e2acf4300897054227c9e75e8e6d212ccd67474b6601",
+      "arabic_words": 11,
+      "runtime_clauses": 2,
+      "observation": "Waiting command and eventual recognition of straight-path holders close surah. Two interrogative who phrases and attained guidance distinct.",
+      "findings": []
+    }
+  ],
+  "limits": "These are textual/mapping inferences, not a claim of running Android taps. Alternate accepted interpretations in 20:58/96/102/108/109/123 retained.",
+  "adjudicated_retention": [
+    {
+      "ref": "20:123",
+      "candidate": "Share वह primary16 with18 coordinated third-person predicate",
+      "decision": "Retain existing; implicit third-person verbal subject is not an explicit attached-pronoun mismatch. No broad blanket sharing."
+    }
+  ]
+}
