@@ -1,0 +1,85 @@
+{
+  "baselineCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "reviewer": "root",
+  "scope": {
+    "firstRef": "36:28",
+    "lastRef": "39:31"
+  },
+  "coverage": {
+    "all357Ayahs": [
+      "every Arabic word",
+      "complete easy Hindi paragraph",
+      "teacher summary",
+      "every generated clause",
+      "every primary and shared Hindi owner"
+    ],
+    "completeBaseContextAndNoteReading": [
+      "36:28–83",
+      "all 27 changed word cards"
+    ],
+    "primaryReviewerCardCoverage": "All357 ayahs; see the three per-ayah primary reading ledgers",
+    "changedRowsIndependentlyCrossReviewedAndReread": [
+      "36:32",
+      "36:45",
+      "36:47",
+      "36:63",
+      "36:74",
+      "36:76",
+      "36:79",
+      "36:81",
+      "36:83",
+      "37:14",
+      "37:21",
+      "37:37",
+      "37:47",
+      "37:56",
+      "37:69",
+      "37:70",
+      "37:94",
+      "37:95",
+      "37:98",
+      "37:102",
+      "37:112",
+      "37:116",
+      "37:125",
+      "37:137",
+      "37:143",
+      "37:150",
+      "37:151",
+      "37:159",
+      "37:180",
+      "38:29",
+      "38:57",
+      "38:61",
+      "39:3",
+      "39:19",
+      "39:27",
+      "39:28",
+      "39:31"
+    ]
+  },
+  "decisions": [
+    "Full main-text and link reread found no substantiated reversal of meaning. Repair only demonstrated omissions, awkward standalone cards, precise ownership and three sentence fluency issues.",
+    "Shared Hindi pronouns are confined to their own lexical fragment. Adjacent question, negation, emphasis, tense, and predicate fragments retain their specific owners.",
+    "In36:63 split the existing joined तुमसे at तुम/से; retain the full paragraph and reverse primary5. In36:83 and39:19 split joined जिसके at जिस/के, preserving continuous visible Hindi.",
+    "Keep valid documented tafsir choices, including ghasaq in38:57. A stylistic preference alone does not justify a new interpretation.",
+    "In37:112 future prophethood belongs to the good news about Isaac; in37:150 move हमने for normal Hindi order. In38:57 retain third-person plural command and put the offered punishment before the command.",
+    "Every changed37 card base/context/note was read after regeneration; the independent reviewer also accepted all20 changed37 source rows."
+  ],
+  "mechanicalScopeCounts": {
+    "ayahs": 357,
+    "bodyWords": 2628,
+    "openingWords": 12,
+    "authoredClauses": 374,
+    "clauses": 527,
+    "hindiFragments": 3086,
+    "sharedHindiFragments": 123,
+    "localHindiLexicalTargets": 5670,
+    "continuedHindiLexicalTargets": 0,
+    "neutralHindiLexicalTargets": 0
+  },
+  "automatedSemanticReadingUsed": false,
+  "physicalDeviceTestPerformed": false,
+  "humanScholarReviewPerformed": false,
+  "nativeVerification": "Separate API35 Robolectric CI required; this reading receipt does not assert that CI has passed."
+}

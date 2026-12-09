@@ -1,0 +1,39 @@
+{
+  "baselineCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "appliesAfter": "juz-25-fresh-reread-2026-12-09/native-fixture-transitions.json",
+  "files": {
+    "docs/easy-hindi-reviews/juz-23-24-review/literal-cases.json": "bacc560a7d4e5bb40824f4d15aa85cc68edd26c88dda8b1442183f1903e34334"
+  },
+  "transitions": [
+    {
+      "directory": "juz-23-24-review",
+      "file": "literal-cases.json",
+      "index": 26,
+      "identity": {
+        "ref": "37:21",
+        "word": 7
+      },
+      "before": {
+        "ref": "37:21",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "जिसे तुम झुठलाते थे",
+            "text": "झुठलाते"
+          }
+        ]
+      },
+      "after": {
+        "ref": "37:21",
+        "word": 7,
+        "pieces": [
+          {
+            "anchor": "जिसे तुम झुठलाते थे",
+            "text": "तुम झुठलाते"
+          }
+        ]
+      },
+      "reason": "37:21 تُكَذِّبُونَ is a finite second-person plural verb. The existing Hindi तुम expresses its subject as well as that of كُنتُم, so the exact selection includes तुम झुठलाते. It excludes थे, which remains with كُنتُم, and excludes the relative जिसे. The Hindi तुम primary owner remains word 5; this change adds only the missing forward shared subject."
+    }
+  ]
+}

@@ -34,7 +34,8 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
     raw = path.read_bytes() if raw is None else raw
     rows = json.loads(raw)
     if relative not in known_files:
-        return para25_fresh_reviewed_fixture_rows(path, raw, rows)
+        return para23_fresh_reviewed_fixture_rows(path, raw,
+                    para25_fresh_reviewed_fixture_rows(path, raw, rows))
     assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Immutable fixture file hash changed'
     result, seen = copy.deepcopy(rows), set()
     for item in contract['transitions']:
@@ -55,7 +56,9 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
         assert index < len(rows) and rows[index] == before, 'Immutable fixture row no longer matches the reviewed before value'
         result[index] = copy.deepcopy(after)
     assert len(result) == len(rows), 'A fixture transition must not drop a case'
-    return para25_fresh_reviewed_fixture_rows(path, raw, fresh_reviewed_fixture_rows(path, raw, result))
+    return para23_fresh_reviewed_fixture_rows(path, raw,
+                para25_fresh_reviewed_fixture_rows(path, raw,
+                    fresh_reviewed_fixture_rows(path, raw, result)))
 
 
 def para25_fresh_reviewed_fixture_rows(path, raw, rows):
@@ -85,6 +88,36 @@ def para25_fresh_reviewed_fixture_rows(path, raw, rows):
         assert index < len(rows) and rows[index] == before, 'The immutable predecessor no longer matches its exact reviewed row'
         result[index] = copy.deepcopy(after)
     assert seen == set(expected) and len(result) == len(rows), 'All three transitions must preserve every inherited case'
+    return result
+
+
+def para23_fresh_reviewed_fixture_rows(path, raw, rows, *, transitions=None):
+    """Replay the one reviewed shared-subject correction after every older overlay."""
+    audit = ROOT / 'docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09'
+    contract = transitions if transitions is not None else json.loads((audit / 'native-fixture-transitions.json').read_text())
+    assert contract['baselineCommit'] == '23dc4622397386c1f2b3b559bd116190f7648ad6', 'Unknown Para 23 fixture baseline'
+    assert contract['appliesAfter'] == 'juz-25-fresh-reread-2026-12-09/native-fixture-transitions.json', 'All older fixture overlays must remain active'
+    known_file = 'docs/easy-hindi-reviews/juz-23-24-review/literal-cases.json'
+    assert set(contract['files']) == {known_file}, 'Only the reviewed immutable Para 23/24 literal file may transition'
+    assert len(contract['transitions']) == 1, 'Exactly one earlier assertion was independently reconciled'
+    relative = path.relative_to(ROOT).as_posix()
+    if relative != known_file:
+        return rows
+    assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Historical Para 23/24 fixture bytes changed'
+    assert rows == json.loads(raw), 'Unreviewed inherited Para 23/24 cases changed before this overlay'
+    change = contract['transitions'][0]
+    file = f'docs/easy-hindi-reviews/{change["directory"]}/{change["file"]}'
+    assert file == known_file, 'Unreviewed Para 23 fixture path'
+    identity, before, after, index = change['identity'], change['before'], change['after'], change['index']
+    assert type(index) is int and index == 26, 'Only reviewed Para 23 fixture index 26 may transition'
+    assert identity == {'ref': '37:21', 'word': 7} == {'ref': before['ref'], 'word': before['word']}, 'Para 23 predecessor identity changed'
+    assert after['ref'] == identity['ref'] and after['word'] == identity['word'], 'The corrected selection must retain its Arabic identity'
+    expected = dict(before, pieces=[{'anchor': 'जिसे तुम झुठलाते थे', 'text': 'तुम झुठलाते'}])
+    assert after == expected and change['reason'].strip(), 'Only the exact explained shared-subject selection is reviewed'
+    assert index < len(rows) and rows[index] == before, 'The immutable predecessor no longer matches its exact reviewed row'
+    result = copy.deepcopy(rows)
+    result[index] = copy.deepcopy(after)
+    assert len(result) == len(rows), 'Every inherited Para 23/24 case must remain present'
     return result
 
 
@@ -1950,6 +1983,114 @@ class JuzSeventeenReaderDataGate(unittest.TestCase):
             with self.subTest(previous=previous, following=following):
                 self.assertTrue(self.rows[previous]['fullAyahEasy'].endswith(','))
                 self.assertTrue(self.rows[following]['fullAyahEasy'].startswith(start))
+
+
+class JuzTwentyThreeFreshRereadGate(unittest.TestCase):
+    """Exercise the independent new answers and reject unauthorized fixture drift."""
+
+    AUDIT = ROOT / 'docs/easy-hindi-reviews/juz-23-fresh-reread-2026-12-09'
+
+    @staticmethod
+    def coordinate(ref):
+        return tuple(map(int, ref.split(':')))
+
+    @staticmethod
+    def visible(character):
+        return unicodedata.category(character)[0] in 'LMN'
+
+    def expected_letters(self, text, piece):
+        anchor, fragment = piece['anchor'], piece['text']
+        self.assertEqual(text.count(anchor), 1, ('unique independent anchor', piece))
+        self.assertEqual(anchor.count(fragment), 1, ('unique independent fragment', piece))
+        first = text.index(anchor) + anchor.index(fragment)
+        return {i for i in range(first, first + len(fragment)) if self.visible(text[i])}
+
+    def test_fresh_literal_and_reverse_expectations(self):
+        cache = {}
+        for name in ('native-literal-cases.json', 'native-reverse-cases.json'):
+            cases = reviewed_fixture_rows(self.AUDIT / name)
+            self.assertTrue(cases, 'Independent fresh cases are required')
+            for case in cases:
+                surah, ayah = self.coordinate(case['ref'])
+                self.assertTrue((36, 28) <= (surah, ayah) < (39, 32), case)
+                if surah not in cache:
+                    cache[surah] = json.loads((ROOT / f'app/src/main/assets/easy-hindi/{surah:03}.json').read_text())['verses']
+                row = cache[surah][str(ayah)]
+                full = row['fullAyahEasy']
+                spans, offset, reconstructed = [], 0, []
+                for clause in row['clauses']:
+                    if reconstructed:
+                        offset += 1
+                    groups = {link[0]: set(range(link[0], link[1] + 1)) for link in clause['links']}
+                    for part in clause['hindi']:
+                        primary = groups.get(part[0], set())
+                        all_owners = set(primary)
+                        for shared in part[2] if len(part) == 3 and isinstance(part[2], list) else []:
+                            all_owners.update(groups[shared])
+                        spans.append((offset, offset + len(part[1]), primary, all_owners))
+                        offset += len(part[1])
+                    reconstructed.append(''.join(part[1] for part in clause['hindi']))
+                self.assertEqual(' '.join(reconstructed), full, case)
+                with self.subTest(file=name, ref=case['ref'], word=case['word']):
+                    if name == 'native-literal-cases.json':
+                        expected = set().union(*(self.expected_letters(full, piece) for piece in case['pieces']))
+                        actual = {i for first, last, _, owners in spans if case['word'] in owners
+                                  for i in range(first, last) if self.visible(full[i])}
+                        self.assertTrue(expected, case)
+                        self.assertEqual(actual, expected, case)
+                    else:
+                        expected = self.expected_letters(full, case)
+                        self.assertTrue(expected, case)
+                        self.assertEqual(sum(text.count(case['anchor']) for text in reconstructed), 1,
+                                         'Reverse anchors must survive expanded clause separators')
+                        for position in expected:
+                            actual = {word for first, last, primary, _ in spans
+                                      if first <= position < last for word in primary}
+                            self.assertEqual(actual, {case['word']}, (case, position))
+
+    def test_fresh_card_expectations_reach_runtime_and_export(self):
+        JuzTwentyThreeAndFourGate.assert_meaning_cases(self, 'native-card-cases.json')
+
+    def test_overlay_preserves_every_other_inherited_case(self):
+        path = ROOT / 'docs/easy-hindi-reviews/juz-23-24-review/literal-cases.json'
+        raw = path.read_bytes()
+        before = json.loads(raw)
+        after = reviewed_fixture_rows(path)
+        self.assertEqual(len(before), 443)
+        self.assertEqual(len(after), len(before))
+        self.assertEqual([i for i, (old, new) in enumerate(zip(before, after)) if old != new], [26])
+        self.assertEqual(after[26], {'ref': '37:21', 'word': 7,
+                         'pieces': [{'anchor': 'जिसे तुम झुठलाते थे', 'text': 'तुम झुठलाते'}]})
+        self.assertEqual(path.read_bytes(), raw, 'Replaying expectations must not edit historical fixture bytes')
+
+    def test_overlay_rejects_tampered_transition(self):
+        path = ROOT / 'docs/easy-hindi-reviews/juz-23-24-review/literal-cases.json'
+        raw = path.read_bytes()
+        rows = json.loads(raw)
+        contract = json.loads((self.AUDIT / 'native-fixture-transitions.json').read_text())
+        mutations = {
+            'wrong index': lambda c: c['transitions'][0].__setitem__('index', 27),
+            'wrong identity': lambda c: c['transitions'][0]['identity'].__setitem__('word', 6),
+            'wrong predecessor': lambda c: c['transitions'][0]['before']['pieces'][0].__setitem__('text', 'थे'),
+            'unreviewed predicate': lambda c: c['transitions'][0]['after']['pieces'][0].__setitem__('text', 'थे'),
+            'missing explanation': lambda c: c['transitions'][0].__setitem__('reason', ''),
+            'wrong baseline': lambda c: c.__setitem__('baselineCommit', '0' * 40),
+            'skipped predecessor overlay': lambda c: c.__setitem__('appliesAfter', ''),
+            'duplicate transition': lambda c: c['transitions'].append(copy.deepcopy(c['transitions'][0])),
+        }
+        for name, mutate in mutations.items():
+            changed = copy.deepcopy(contract)
+            mutate(changed)
+            with self.subTest(mutation=name), self.assertRaises(AssertionError):
+                para23_fresh_reviewed_fixture_rows(path, raw, rows, transitions=changed)
+        with self.subTest(mutation='altered immutable bytes'), self.assertRaises(AssertionError):
+            para23_fresh_reviewed_fixture_rows(path, raw + b' ', rows, transitions=contract)
+        with self.subTest(mutation='dropped inherited case'), self.assertRaises(AssertionError):
+            para23_fresh_reviewed_fixture_rows(path, raw, rows[:-1], transitions=contract)
+        changed_rows = copy.deepcopy(rows)
+        changed_rows[0]['word'] = 1
+        with self.subTest(mutation='unrelated inherited case changed'), self.assertRaises(AssertionError):
+            para23_fresh_reviewed_fixture_rows(path, raw, changed_rows, transitions=contract)
 
 
 if __name__ == '__main__':
