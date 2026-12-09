@@ -23,10 +23,10 @@ import unicodedata
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '7200dccee529bcfaae322b8278fa1da0a2737def'
-BASELINE_TREE = 'b363fe71b304550cf905cbca053dc980295d014c'
-EDITION = '1.3.74'
-CONTRACT_SHA256 = 'a819fa0d063cc20b6c0d53a374daa62e4bba7f494a70a959678a11893f59fb90'
+BASELINE = 'dd3e027c6f2488f11214347a2594b03641857771'
+BASELINE_TREE = '7d9c8d198397c38a11407c8f7c5bcf070a224b6f'
+EDITION = '1.3.75'
+CONTRACT_SHA256 = 'c2b27370ad4e497b6f2b351524b218782a0d3c10507307cf7a2f6055b8234d4b'
 STATUS = 'JUZ_21_TWO_COMPLETE_AI_WORD_READINGS_WITH_INDEPENDENT_CORRECTION_REVIEW_AND_EXHAUSTIVE_NATIVE_TARGETS_COMPLETED'
 PRIOR = 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
@@ -386,7 +386,7 @@ def metadata_updates(before, audit):
     status = before['reviewStatus'].split('; ')
     require(status[-1] == 'HUMAN_SCHOLAR_REVIEW_NOT_PERFORMED', 'Accepted provenance changed')
     return {'version': EDITION, 'reviewStatus': '; '.join(status[:-1] + [STATUS, status[-1]]),
-            'priorJuzTwentyFreshRereadAudit': before['latestAudit'], 'latestAudit': audit}
+            'priorJuzTwentyFourFinalRereadAudit': before['latestAudit'], 'latestAudit': audit}
 
 
 def verify_metadata(helper, contract, root=ROOT):
@@ -476,21 +476,33 @@ def verify_native_count(layers, coverage, native, root=ROOT):
 
 def verify_focused_execution(contract, root=ROOT):
     receipt = read_json(safe_bytes(root, DIRECTORY + '/native-focused-results.json'))
-    require(receipt['status'] == 'passed' and receipt['nativeSha256'] == contract['nativeSha256']
-            and receipt['counts'] == {'tests': 9, 'passed': 9, 'failures': 0, 'errors': 0, 'skipped': 0},
+    require(receipt['status'] == 'passed' and receipt['inputsUnchanged'] is True
+            and receipt['nativeSha256'] == contract['nativeSha256']
+            and receipt['acceptedConcurrentMain'] == BASELINE
+            and receipt['nativeMethodInventory'] == 239
+            and receipt['counts'] == {'tests': 13, 'passed': 13, 'failures': 0, 'errors': 0, 'skipped': 0},
             'Focused native execution is incomplete or stale')
     expected = NEW_METHODS | {'productionTapsForEveryJuzTwentyOneAndTwentyTwoWord',
                               'paraTwentyNineContinuationHighlightsBothAyahs',
-                              'juzTwentyToThirtyKeepsCompleteHindiMeanings'}
+                              'juzTwentyToThirtyKeepsCompleteHindiMeanings',
+                              'juzTwentyFourFreshRereadLiteralTargetsAtBothWidths',
+                              'juzTwentyFourFreshRereadReverseTargetsAtBothWidths',
+                              'juzTwentyFourFreshRereadWordCardsAtBothWidths',
+                              'juzTwentyFourFinalAddendumTargetsAndCardsAtBothWidths'}
     methods = receipt['methods']
     require(len(methods) == len(expected) and {m['name'] for m in methods} == expected
             and all(m['outcome'] == 'passed' for m in methods), 'Focused native method coverage differs')
     inputs = receipt['inputsAtCompletion']
+    require(receipt['inputFileCount'] == len(inputs), 'Focused native input inventory differs')
     required = {NATIVE, 'app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java',
                 'app/src/main/assets/easy-hindi/manifest.json'} | {
-        'app/src/main/assets/easy-hindi/' + f'{s:03}.json' for s in range(29, 34)} | {
+        'app/src/main/assets/easy-hindi/' + f'{s:03}.json' for s in (*range(29, 34), 39, 40, 41)} | {
         DIRECTORY + '/' + kind + '-cases.json'
         for kind in ('literal', 'reverse', 'meaning', 'continuation', 'neutral')}
+    required |= {'docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/' + name
+                 for name in ('native-literal-cases.json', 'native-reverse-cases.json',
+                              'native-card-cases.json', 'additional-literal-cases.json',
+                              'additional-reverse-cases.json', 'additional-card-cases.json')}
     require(required <= set(inputs), 'Focused native execution omitted required inputs')
     for path, digest in inputs.items():
         # Host SQLite serialization may differ in CI; the live pack/manifest
@@ -498,16 +510,16 @@ def verify_focused_execution(contract, root=ROOT):
         if path in ('app/src/main/assets/quran.sqlite', CONTENT_MANIFEST):
             continue
         require(sha(safe_bytes(root, path)) == digest, 'Focused native execution input is stale: ' + path)
-    return {'focusedNativeMethodsPassed': 9}
+    return {'focusedNativeMethodsPassed': 13}
 
 
-def retained_para20(root=ROOT):
-    return module('para21_retained_para20_integration',
-                  Path(root) / DIRECTORY / 'para20_integration.py')
+def retained_para24(root=ROOT):
+    return module('para21_retained_para24_integration',
+                  Path(root) / DIRECTORY / 'para24_integration.py')
 
 
 def expected_workflow():
-    return retained_para20().expected_workflow()
+    return retained_para24().expected_workflow()
 
 
 def verify(root=ROOT):
@@ -556,12 +568,13 @@ def verify(root=ROOT):
     readings = verify_readings(contract, layers, root)
     native_count = verify_native_count(layers, coverage, native, root)
     execution = verify_focused_execution(contract, root)
-    previous_para = retained_para20(root).verify_live(root)
+    previous_para = retained_para24(root).verify_live(root)
     return {'status': 'PASS', 'baselineCommit': BASELINE, 'edition': EDITION, **coverage, **readings,
             **native_count, **execution,
             'changedSourceAyahs': changed, 'changedMainParagraphs': paragraphs,
             'preservedAcceptedFiles': preserved,
-            'preservedAcceptedPara20Ayahs': previous_para['preservedAcceptedPara20Rows']['source'],
+            'preservedAcceptedPara20Ayahs': previous_para['retainedPara20']['preservedAcceptedPara20Rows']['source'],
+            'preservedAcceptedPara24Ayahs': previous_para['preservedAcceptedPara24Rows']['source'],
             'physicalDeviceTestPerformed': False}
 
 

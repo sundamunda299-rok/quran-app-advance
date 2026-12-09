@@ -1,0 +1,78 @@
+{
+  "commonMain": "d11874a4b6bab6253733fcbd065a08bb7f6c1a7a",
+  "para24Publication": "5c2e1e987112bcfbe9b571cc11b8642d3613969f",
+  "acceptedPara20Main": "7200dccee529bcfaae322b8278fa1da0a2737def",
+  "manualConflictResolution": "Retain both || firstJuz == 20 && lastJuz == 20 and || firstJuz == 24 && lastJuz == 24; no other manual changes.",
+  "files": {
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": {
+      "para24ParentSha256": "ab779772b6279e6f97e48357c9dae02ab98bd048aef7250f91e1b8b8b0c2eefa",
+      "acceptedMainSha256": "e49954b9a1fa89402b19bd0fb000917cd55d12733875049940d6c6274ba886fd",
+      "combinedSha256": "03aacb4522f49cab5e07b2c4273912e9296019c56751b324c9232c2da8fc4486",
+      "acceptedMainMethodCount": 229,
+      "para24ParentMethodCount": 228,
+      "combinedMethodCount": 233,
+      "acceptedMainBodiesExact": true,
+      "para24AddedBodiesExact": true,
+      "fourPara24Methods": [
+        "juzTwentyFourFinalAddendumTargetsAndCardsAtBothWidths",
+        "juzTwentyFourFreshRereadLiteralTargetsAtBothWidths",
+        "juzTwentyFourFreshRereadReverseTargetsAtBothWidths",
+        "juzTwentyFourFreshRereadWordCardsAtBothWidths"
+      ],
+      "acceptedMainChangedExistingMethods": [
+        {
+          "method": "juzSeventeenToTwentyIndependentMeaningsAndHindiHolds",
+          "priorPara24Sha256": "0e8b2dbb487147402b2b16c77c3051c58e90c596ac19a63526af1473f16db0a8",
+          "acceptedMainSha256": "e7dbd27e39ce8bb9ca0ee094ae0048227e452c8d3ace6f34c64f11247840f546"
+        },
+        {
+          "method": "juzTwentyToThirtyKeepsCompleteHindiMeanings",
+          "priorPara24Sha256": "1991bcf15d33fe14b71f9a70cb4b2b00d00c268bba9f36502c1f17e724a176dd",
+          "acceptedMainSha256": "81df89cf8029d7640b247996e16626f212b98425c9a313d3f617f970b2d9c18d"
+        },
+        {
+          "method": "reviewedJuzTenToTwentyPhrasesKeepCompleteMeanings",
+          "priorPara24Sha256": "f59fa671bb4f2c1fc74275b9fc0536591a6ebbd2ec6508e0b0e34a5a807278d2",
+          "acceptedMainSha256": "fc5b1ae60567c34201caf6df788e311ed29370133f5d2a476cb2536f6bf85822"
+        }
+      ],
+      "bothPara20And24RequireExactArabicWord": true,
+      "removingOnlyExactPara24AdditionsRestoresMainBytes": true,
+      "combinedHelpersSha256": "53eac8f8f0c6844b5a5a69017b85f5570f873a6dafdcad907c2fa7deac900441"
+    },
+    "tools/test_easy_hindi_validation.py": {
+      "para24ParentSha256": "efa943118bda6b5abb013beadcc020b28c14ba7db85f19b59e9d97252471f64f",
+      "acceptedMainSha256": "b4e49b53a480fecb2f6a738e8379390a99b886885eab311607456fecd2c226f1",
+      "combinedSha256": "798e098ecc573d46896c734cbdcbb8c041af7aa21b5658011bee765d4bbaac8e",
+      "acceptedMainDeclaredMethodCount": 87,
+      "combinedConcreteCases": 110,
+      "acceptedMainBodiesExact": true,
+      "para24HelperAndDispatcherExact": true,
+      "acceptedMainChangedExistingMethods": [
+        "AlignmentReleaseGate.test_focused_juz_seventeen_to_twenty_link_all_spoken_word_meanings"
+      ],
+      "combinedHelpersSha256": "95f1e252bba41f0b1bf9e62db4dc2f103764d949a6000decc1f4fa16320404e1"
+    }
+  },
+  "productionReaderFiles": {
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": {
+      "exactAcceptedMain": true,
+      "sha256": "5f46abd6c383ee5930f7d05b6f9050046e3dfad6c39951751dcf30f2a7859a99"
+    },
+    "app/src/main/java/com/aaris/quran/MainActivity.java": {
+      "exactAcceptedMain": true,
+      "sha256": "880683eb8f1def40a5fba5d8501ab83d7c45056c043c50faebca6f81f409b430"
+    }
+  },
+  "nativeThreeWayMerge": {
+    "labels": [
+      "PUBLICATION",
+      "BASELINE",
+      "MAIN"
+    ],
+    "conflictCount": 1,
+    "exactBefore": "<<<<<<< PUBLICATION\n                                        || firstJuz == 24 && lastJuz == 24\n=======\n                                        || firstJuz == 20 && lastJuz == 20\n>>>>>>> MAIN\n",
+    "exactAfter": "                                        || firstJuz == 20 && lastJuz == 20\n                                        || firstJuz == 24 && lastJuz == 24\n",
+    "resolvedBytesMatchWorkingTree": true
+  }
+}
