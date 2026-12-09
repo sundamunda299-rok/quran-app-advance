@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "runner": "Robolectric with production Android reader; no physical device",
+  "androidApi": 35,
+  "widthsPx": [
+    360,
+    510
+  ],
+  "hindiLayouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 60.077,
+  "caseResults": [
+    {
+      "name": "paraThirteenSeparatesNeighboursAndCaseMarkers",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "7.64"
+    },
+    {
+      "name": "paraThirteenWordReviewLiteralSelectionsAtBothWidths",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "9.073"
+    },
+    {
+      "name": "paraThirteenWordReviewIndependentReverseTargetsAtBothWidths",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "9.565"
+    },
+    {
+      "name": "productionTapsForEveryJuzThirteenAndFourteenWord",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "29.093"
+    },
+    {
+      "name": "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "0.302"
+    },
+    {
+      "name": "paraThirteenOpeningWordsKeepTheirOwnIdentities",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "0.127"
+    },
+    {
+      "name": "paraThirteenWordReviewIndividualMeaningsAndNotesAtBothWidths",
+      "classname": "com.aaris.quran.ReaderHitTest",
+      "time": "3.571"
+    }
+  ],
+  "pinnedInputs": 276,
+  "changedPinnedInputs": [],
+  "fixtureSha256": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc",
+  "harnessSourceManifest": "native-prepared-sources.json",
+  "inputHashes": "native-inputs.json",
+  "output": "native-run.log"
+}

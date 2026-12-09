@@ -7263,6 +7263,9 @@ public class ReaderHitTest {
         Path relative = Path.of("docs/easy-hindi-reviews", directory, file);
         byte[] bytes = Files.readAllBytes(REPO.resolve(relative));
         JSONArray rows = new JSONArray(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
+        if (directory.equals("juz-13-deep-review-2026-12-08")) {
+            return paraThirteenFreshCases(file, bytes, rows);
+        }
         JSONObject overlay = new JSONObject(Files.readString(REPO.resolve(
                 "docs/easy-hindi-reviews/" + PARA_27_SECOND_REVIEW + "/native-fixture-transition-cases.json")));
         JSONArray transitions = overlay.getJSONArray("transitions");
@@ -7293,6 +7296,48 @@ public class ReaderHitTest {
                 applyPara24FreshFixtureTransitions(directory, file, relative, bytes,
                         applyPara25FreshFixtureTransitions(directory, file, relative, bytes,
                                 applyPara27FreshFixtureTransitions(directory, file, relative, bytes, rows)))))));
+    }
+
+    private static JSONArray paraThirteenFreshCases(String file, byte[] original, JSONArray rows) throws Exception {
+        byte[] raw = Files.readAllBytes(REPO.resolve(
+                "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json"));
+        assertEquals("Independently reviewed Para 13 fixture successors remain immutable",
+                "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc",
+                java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(raw)));
+        JSONObject contract = new JSONObject(new String(raw, java.nio.charset.StandardCharsets.UTF_8));
+        assertEquals("Every inherited Para 13 fixture file is preserved", contract.getJSONObject("files").getString(file),
+                java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(original)));
+        JSONArray replacements = contract.getJSONArray("replacements");
+        for (int i = 0; i < replacements.length(); i++) {
+            JSONObject item = replacements.getJSONObject(i);
+            if (!file.equals(item.getString("file"))) continue;
+            assertFalse("Exact replacement needs its reading reason", item.getString("reason").isBlank());
+            JSONObject before = item.getJSONObject("before");
+            int found = -1;
+            for (int j = 0; j < rows.length(); j++) {
+                if (sameReviewedJson(before, rows.getJSONObject(j))) {
+                    assertEquals("Exactly one inherited case is replaced", -1, found);
+                    found = j;
+                }
+            }
+            assertTrue("Exact inherited expectation still exists", found >= 0);
+            if (item.isNull("after")) {
+                assertEquals("Only an explicitly disproved shared allowance may be removed", "shared-cases.json", file);
+                rows.remove(found);
+            } else {
+                JSONObject after = item.getJSONObject("after");
+                assertEquals("A corrected fixture retains its ayah", before.getString("ref"), after.getString("ref"));
+                rows.put(found, after);
+            }
+        }
+        JSONArray added = contract.getJSONArray("added");
+        for (int i = 0; i < added.length(); i++) {
+            JSONObject item = added.getJSONObject(i);
+            if (!file.equals(item.getString("file"))) continue;
+            assertFalse("New expectation needs its reading reason", item.getString("reason").isBlank());
+            rows.put(item.getJSONObject("case"));
+        }
+        return rows;
     }
 
     private static JSONArray applyParaSixteenFreshFixtureTransitions(Path relative,
@@ -8452,8 +8497,8 @@ public class ReaderHitTest {
         boolean eleventhJuzOnly = firstSurah == 9 && firstAyah == 93 && lastSurah == 11 && lastAyah == 5;
         boolean twelfthJuzOnly = firstSurah == 11 && firstAyah == 6 && lastSurah == 12 && lastAyah == 52;
         boolean thirteenthJuzOnly = firstSurah == 12 && firstAyah == 53 && lastSurah == 14 && lastAyah == 52;
-        JSONArray paraThirteenShared = thirteenthJuzOnly ? new JSONArray(Files.readString(REPO.resolve(
-                "docs/easy-hindi-reviews/juz-13-deep-review-2026-12-08/shared-cases.json"))) : null;
+        JSONArray paraThirteenShared = thirteenthJuzOnly ? reviewedCases(
+                "juz-13-deep-review-2026-12-08", "shared-cases.json") : null;
         boolean fourteenthJuzOnly = firstSurah == 15 && firstAyah == 1 && lastSurah == 16 && lastAyah == 128;
         boolean fifteenthJuzOnly = firstSurah == 17 && firstAyah == 1 && lastSurah == 18 && lastAyah == 74;
         boolean sixteenthJuzOnly = firstSurah == 18 && firstAyah == 75 && lastSurah == 20 && lastAyah == 135;

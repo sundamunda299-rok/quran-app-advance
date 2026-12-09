@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "date": "2026-12-09",
+  "baseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "checks": [
+    {
+      "command": "python3 tools/build_easy_hindi.py",
+      "exitCode": 0,
+      "scope": "Deterministically rebuilt final source data; verify.py independently reconstructs all three affected surahs in memory."
+    },
+    {
+      "command": "python3 tools/validate_easy_hindi.py",
+      "exitCode": 0,
+      "evidence": "hindi-structure.json"
+    },
+    {
+      "command": "python3 tools/test_easy_hindi_validation.py",
+      "exitCode": 0,
+      "tests": 111,
+      "evidence": "hindi-validation-tests.log"
+    },
+    {
+      "command": "python3 tools/check.py",
+      "exitCode": 0,
+      "jdk": "Temurin 17.0.17+10",
+      "coreChecks": 163,
+      "evidence": "core-check.log"
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py",
+      "exitCode": 0,
+      "evidence": "semantic-verification.json"
+    },
+    {
+      "command": "Maven offline: seven named ReaderHitTest methods in native-verification.json",
+      "exitCode": 0,
+      "tests": 7,
+      "evidence": "native-verification.json"
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/integration.py --current-only",
+      "exitCode": 0,
+      "acceptedFilesAuthenticated": 3339,
+      "reviewedSuccessors": 14,
+      "nativeMethodsRetained": 280,
+      "evidence": "publication-verification.json"
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/test_review.py",
+      "exitCode": 0,
+      "tests": 18,
+      "evidence": "review-regression-tests.log"
+    },
+    {
+      "command": "python3 -B docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/integration.py",
+      "exitCode": 0,
+      "scope": "Unchanged accepted-publication chain on four separately authenticated exact snapshots; no historical flags dropped. Full historical workflow matrix remains in CI.",
+      "evidence": "accepted-publication-replay.log"
+    }
+  ],
+  "limits": [
+    "AI semantic review, not human scholarly certification.",
+    "Android Robolectric tests, not a physical-device run.",
+    "Full existing 280-method native suite and historical workflow jobs remain required in GitHub CI."
+  ]
+}
