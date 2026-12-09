@@ -187,3 +187,23 @@ new scoped edition without rewriting another para's accepted review evidence.
 
 These are AI readings and automated native-layout checks. No human scholar
 review or physical-device test is claimed.
+
+## CI follow-up: synthetic parallel-runner inputs
+
+The initial PR #198 CI run `48299918410` stopped in the parallel-runner controls
+before Maven execution. Their temporary repository lacked
+`data/easy-hindi/008.json`, which the new Para 10 input hashing now requires;
+the later missing `results.json` errors were consequences of that early failure.
+The synthetic setup now supplies the four Surah 8/9 source and expanded-export
+files. **All 32 parallel-runner controls pass**, with every existing assertion
+unchanged. The publication boundary permits only those two added fixture lines
+as its fifteenth exact successor. The diagnosis and passing log are retained in
+[parallel-runner-ci-followup.json](tests/parallel-runner-ci-followup.json) and
+[parallel-runner-controls-ci-followup.log](tests/parallel-runner-controls-ci-followup.log).
+
+The earlier focused native execution remains its original 15-method run and
+456-input receipt. All 456 recorded inputs still match; that receipt used
+`run_all.input_hashes` and does not contain the parallel fixture file. The full
+parallel CI runner separately includes that file through `CONTROL_INPUTS`, so
+its next receipt records the updated fixture hash. This setup correction does
+not relabel the earlier native run or claim a new native execution.

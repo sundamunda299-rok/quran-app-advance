@@ -31,7 +31,7 @@ class Para10Integration(unittest.TestCase):
     def test_complete_current_publication(self):
         result = review.verify()
         self.assertEqual((result['status'], result['preservedAcceptedFiles'], result['reviewedSuccessors']),
-                         ('PASS', 3339, 14))
+                         ('PASS', 3339, 15))
         self.assertEqual(result['testInventory'], {'acceptedNativeMethods':280, 'currentNativeMethods':284,
                                                 'acceptedPythonMethods':88, 'currentPythonMethods':90})
         self.assertEqual(result['semanticAudit']['status'], 'passed')
@@ -97,6 +97,14 @@ class Para10Integration(unittest.TestCase):
         with self.altered_bytes(review.NATIVE_RUNNER, lambda raw: raw.replace(marker, b'', 1)):
             with self.assertRaisesRegex(ValueError, 'Native runner changed beyond'):
                 review.verify_runner()
+        fixture = b"                         'data/easy-hindi/008.json', 'source-vault/easy-hindi/surah-008.json',\n"
+        with self.altered_bytes(review.PARALLEL_TESTS, lambda raw: raw.replace(fixture, b'', 1)):
+            with self.assertRaisesRegex(ValueError, 'Parallel controls changed beyond'):
+                review.verify_parallel_fixture()
+        with self.altered_bytes(review.PARALLEL_TESTS, lambda raw: raw.replace(b"self.assertEqual(code, 0, result)",
+                                                                             b"self.assertEqual(code, 1, result)", 1)):
+            with self.assertRaisesRegex(ValueError, 'Parallel controls changed beyond'):
+                review.verify_parallel_fixture()
 
     def test_historical_workflow_argument_cannot_be_dropped(self):
         marker = b' --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication"'

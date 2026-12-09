@@ -32,17 +32,18 @@ BUILDER = 'tools/build_easy_hindi.py'
 PYTHON_TESTS = 'tools/test_easy_hindi_validation.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
 NATIVE_RUNNER = 'docs/easy-hindi-reviews/native-reader/run_all.py'
+PARALLEL_TESTS = 'docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py'
 DOCUMENTATION = 'docs/easy-hindi.md'
 WORKFLOW = '.github/workflows/verify-offline-content.yml'
 MANIFEST = 'data/easy-hindi/manifest.json'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
-CONTRACT_SHA256 = 'd0b9ded3a67534218b071d443803016281119f56a353432cab94070266195fe4'
+CONTRACT_SHA256 = 'eb11e552d8ec1e2cb47ddb38efed0188bd07e199c1b83ce41040ee2655588a0e'
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in (8, 9)}
 GENERATED = {f'{directory}/{s:03}.json'
              for directory in ('data/easy-hindi', 'app/src/main/assets/easy-hindi') for s in (8, 9)}
-SUCCESSORS = SOURCES | GENERATED | {BUILDER, PYTHON_TESTS, NATIVE, NATIVE_RUNNER, DOCUMENTATION, WORKFLOW,
+SUCCESSORS = SOURCES | GENERATED | {BUILDER, PYTHON_TESTS, NATIVE, NATIVE_RUNNER, PARALLEL_TESTS, DOCUMENTATION, WORKFLOW,
                                     MANIFEST, 'app/src/main/assets/easy-hindi/manifest.json'}
 NATIVE_ADDITIONS = {
     'juzTenFreshReviewedSelectionsAtBothWidths',
@@ -298,6 +299,17 @@ def verify_documentation(root=ROOT):
             'Accepted documentation changed beyond the appended Para 10 edition summary')
 
 
+def verify_parallel_fixture(root=ROOT):
+    """Supply the four newly hashed files without changing any historical assertion."""
+    before = original(PARALLEL_TESTS)
+    anchor = b"                         'app/src/main/assets/easy-hindi/046.json',\n"
+    addition = (b"                         'data/easy-hindi/008.json', 'source-vault/easy-hindi/surah-008.json',\n"
+                b"                         'data/easy-hindi/009.json', 'source-vault/easy-hindi/surah-009.json',\n")
+    require(before.count(anchor) == 1, 'Accepted parallel fixture anchor changed')
+    require(safe_bytes(root, PARALLEL_TESTS) == before.replace(anchor, anchor + addition, 1),
+            'Parallel controls changed beyond the four synthetic Para 10 inputs')
+
+
 def expected_workflow():
     text = original(WORKFLOW).decode()
     anchor = f"      - '{PREVIOUS}/**'\n"
@@ -359,6 +371,7 @@ def verify(root=ROOT):
     verify_metadata(helper, root)
     inventory = verify_test_inventory(helper, root)
     verify_runner(root)
+    verify_parallel_fixture(root)
     verify_documentation(root)
     verify_workflow(root)
     semantics = verify_semantics(root)
