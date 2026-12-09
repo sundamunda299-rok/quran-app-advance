@@ -1296,7 +1296,12 @@ public class ReaderHitTest {
     }
 
     private static void touchHindiFragment(TextView view, String anchor, String fragment, boolean hold, int readerWidth) {
-        int start = hindiFragmentStart(view, anchor, fragment), end = start + fragment.length();
+        touchHindiFragmentAt(view, anchor, fragment, anchor.indexOf(fragment), hold, readerWidth);
+    }
+
+    private static void touchHindiFragmentAt(TextView view, String anchor, String fragment,
+            int within, boolean hold, int readerWidth) {
+        int start = hindiFragmentStart(view, anchor, fragment, within), end = start + fragment.length();
         int width = MeasureSpec.makeMeasureSpec(readerWidth, MeasureSpec.EXACTLY);
         view.measure(width, MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
         view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
@@ -3769,12 +3774,14 @@ public class ReaderHitTest {
                 || verseSurah >= 30 && verseSurah <= 32 || verseSurah == 33 && verseNumber <= 30;
         boolean paraTwentyFour = verseSurah == 39 && verseNumber >= 32
                 || verseSurah == 40 || verseSurah == 41 && verseNumber <= 46;
+        boolean paraTwentySix = verseSurah >= 46 && verseSurah <= 50
+                || verseSurah == 51 && verseNumber <= 30;
         boolean paraTwentySeven = verseSurah == 51 && verseNumber >= 31 || verseSurah >= 52 && verseSurah <= 57;
         boolean paraTwentyEight = verseSurah >= 58 && verseSurah <= 66;
         boolean paraTwentyNine = verseSurah >= 67 && verseSurah <= 77;
         boolean paraTwenty = verseSurah == 27 && verseNumber >= 56 || verseSurah == 28
                 || verseSurah == 29 && verseNumber <= 45;
-        boolean completeFreshGestures = paraTwenty || paraTwentyOne || paraTwentyFour || paraTwentySeven || paraTwentyEight || paraTwentyNine;
+        boolean completeFreshGestures = paraTwenty || paraTwentyOne || paraTwentyFour || paraTwentySix || paraTwentySeven || paraTwentyEight || paraTwentyNine;
         for (int index = 0; index < clauses.size(); index++) {
             boolean afterOpening = !opening.isEmpty() && index == opening.size();
             if (index > 0) offset += expanded || afterOpening ? 2 : 1;
@@ -3790,6 +3797,7 @@ public class ReaderHitTest {
                                 || isReviewedParaTwentyImpliedVerb(words, clauses.get(index), segment)
                                 || isReviewedParaTwentyOneImpliedText(words, clauses.get(index), segment)
                                 || isReviewedParaTwentyTwoImpliedText(words, clauses.get(index), segment)
+                                || isReviewedParaTwentySixImpliedText(words, clauses.get(index), segment)
                                 || isReviewedParaTwentySevenImpliedText(words, clauses.get(index), segment)
                                 || isReviewedParaTwentyEightSuppliedConsequent(words, clauses.get(index), segment)
                                 || isReviewedParaTwentyNineSuppliedPredicate(words, clauses.get(index), segment));
@@ -4729,6 +4737,55 @@ public class ReaderHitTest {
         verifyTanzilJuz(26, 195, 2612, 24);
     }
 
+    private static final String PARA_26_REVIEW = "juz-26-deep-review-2026-12-09";
+
+    @Test public void paraTwentySixFreshLiteralTargetsAtBothWidths() throws Exception {
+        verifyReviewedLiteralTargets(PARA_26_REVIEW, 26, 26);
+    }
+
+    @Test public void paraTwentySixFreshReverseTargetsAtBothWidths() throws Exception {
+        verifyReviewedReverseTargets(PARA_26_REVIEW, 26, 26);
+    }
+
+    @Test public void paraTwentySixFreshWordCardsAtBothWidths() throws Exception {
+        verifyReviewedWordMeanings(PARA_26_REVIEW, 26, 26);
+    }
+
+    private static boolean isReviewedParaTwentySixImpliedText(List<ContentStore.Word> words,
+            ReadingAlignment.Clause clause, ReadingAlignment.Segment segment) throws Exception {
+        if (segment.link != null || !segment.owners.isEmpty() || segment.continuedFrom != null) return false;
+        String[] id = words.get(0).id.split(":");
+        String ref = id[1] + ":" + id[2];
+        JSONArray cases = reviewedCases(PARA_26_REVIEW, "neutral-cases.json");
+        for (int i = 0; i < cases.length(); i++) {
+            JSONObject expected = cases.getJSONObject(i);
+            if (ref.equals(expected.getString("ref"))
+                    && segment.text.strip().equals(expected.getString("sourceFragment"))) {
+                return clause.links.get(0).firstWord == expected.getInt("start")
+                        && clause.links.get(clause.links.size() - 1).lastWord == expected.getInt("end")
+                        && clause.note.contains(expected.getString("noteContains"));
+            }
+        }
+        return false;
+    }
+
+    @Test public void paraTwentySixSuppliedEllipsesNeverSelectNeighbors() throws Exception {
+        JSONArray cases = reviewedCases(PARA_26_REVIEW, "neutral-cases.json");
+        assertEquals("Thirteen exact independently reviewed supplied predicates", 13, cases.length());
+        Context context = contextWithAssets();
+        EasyHindiStore store = new EasyHindiStore(context);
+        int checks = 0;
+        for (int width : new int[]{360, 510}) for (int i = 0; i < cases.length(); i++) {
+            JSONObject expected = cases.getJSONObject(i);
+            String[] ref = expected.getString("ref").split(":");
+            assertTrue("Every new ellipsis belongs to Para 26", inTanzilJuzRange(26, 26,
+                    Integer.parseInt(ref[0]), Integer.parseInt(ref[1])));
+            checks += verifySecondReviewNeutral(expected, width, context, store);
+        }
+        assertEquals("43 lexical targets, two widths, five selection states and two gestures", 860, checks);
+        System.out.println("Para 26 exact neutral fragments preserve selection and highlight: " + checks);
+    }
+
     @Test public void juzTwentySixContinuedHindiOpensTheExactEarlierWord() throws Exception {
         verifyContinuedHindiOpensArabic(46, 25, "Q:46:24:W:15", "वह आँधी अपने", "वह", "आँधी");
         verifyContinuedHindiOpensArabic(48, 19, "Q:48:18:W:17", "भी इनाम में दिया", "भी", "इनाम", "में", "दिया");
@@ -5420,6 +5477,7 @@ public class ReaderHitTest {
                                         || firstJuz == 21 && lastJuz == 21
                                         || firstJuz == 24 && lastJuz == 24
                                         || firstJuz == 25 && lastJuz == 25
+                                        || firstJuz == 26 && lastJuz == 26
                                         || (surah > 51 || surah == 51 && number >= 31) && surah < 58
                                         || surah >= 67 && surah <= 77);
                     }
@@ -5692,6 +5750,8 @@ public class ReaderHitTest {
                 Set.of("docs/easy-hindi-reviews/juz-25-26-review/literal-cases.json"), files);
         JSONArray transitions = overlay.getJSONArray("transitions");
         assertEquals("Three exact earlier assertions were independently reconciled", 3, transitions.length());
+        if (directory.equals("juz-25-26-review") && file.equals("literal-cases.json"))
+            bytes = paraTwentySixLiteralPredecessor(bytes);
         Set<Integer> replaced = new HashSet<>();
         for (int i = 0; i < transitions.length(); i++) {
             JSONObject change = transitions.getJSONObject(i);
@@ -5720,6 +5780,63 @@ public class ReaderHitTest {
             rows.put(index, after);
         }
         return rows;
+    }
+
+    private static byte[] paraTwentySixLiteralPredecessor(byte[] current) throws Exception {
+        byte[] predecessor = Files.readAllBytes(REPO.resolve(
+                "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/para25-literal-predecessor.json"));
+        byte[] migrations = Files.readAllBytes(REPO.resolve(
+                "docs/easy-hindi-reviews/" + PARA_26_REVIEW + "/fixture-migrations.json"));
+        return paraTwentySixLiteralPredecessor(current, predecessor, migrations);
+    }
+
+    private static byte[] paraTwentySixLiteralPredecessor(byte[] current, byte[] predecessor,
+            byte[] migrations) throws Exception {
+        // Restore only the bytes used by Para 25's historical digest. Live rows
+        // keep the exact Para 26 corrections and the independent Para 25 overlay.
+        java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
+        java.util.HexFormat hex = java.util.HexFormat.of();
+        assertEquals("Exact reviewed Para 26 literal bytes remain unchanged",
+                "92eaae844ff6b88a71c8ff4cf04652f948b0e54cb8884f4e6e3b2a0d4d2c7c40",
+                hex.formatHex(digest.digest(current)));
+        assertEquals("Authenticated Para 25 literal predecessor remains unchanged",
+                "34fec54273033dee5225098db4a825c5f64694ece0386adc257c3f906ffbda35",
+                hex.formatHex(digest.digest(predecessor)));
+        assertEquals("The sealed Para 26 migration receipt remains unchanged",
+                "72de4292f0686ee76e26a8f1d919ce20055bcad83e8dbc8d630e1d28bb5dcfd5",
+                hex.formatHex(digest.digest(migrations)));
+        JSONArray expected = new JSONArray(new String(predecessor, java.nio.charset.StandardCharsets.UTF_8));
+        JSONArray actual = new JSONArray(new String(current, java.nio.charset.StandardCharsets.UTF_8));
+        JSONArray changes = new JSONArray(new String(migrations, java.nio.charset.StandardCharsets.UTF_8));
+        assertEquals("All independently reviewed migrations remain", 85, changes.length());
+        assertEquals("No literal fixture may be added or removed", expected.length(), actual.length());
+        Set<Integer> replaced = new HashSet<>();
+        for (int i = 0; i < changes.length(); i++) {
+            JSONObject change = changes.getJSONObject(i);
+            if (!change.getString("file").equals("literal-cases.json")) continue;
+            assertEquals("Only the exact reviewed literal file may migrate",
+                    "juz-25-26-review", change.getString("directory"));
+            int index = change.getInt("index");
+            assertTrue("Each migration replaces one in-range fixture",
+                    index >= 0 && index < expected.length() && replaced.add(index));
+            JSONObject before = change.getJSONObject("before"), after = change.getJSONObject("after");
+            JSONObject identity = change.getJSONObject("identity");
+            assertEquals(identity.getString("ref"), before.getString("ref"));
+            assertEquals(identity.getInt("word"), before.getInt("word"));
+            assertEquals("A migration retains its exact ayah", before.getString("ref"), after.getString("ref"));
+            assertEquals("A migration retains its exact Arabic word", before.getInt("word"), after.getInt("word"));
+            String[] coordinate = identity.getString("ref").split(":");
+            int surah = Integer.parseInt(coordinate[0]), ayah = Integer.parseInt(coordinate[1]);
+            assertTrue("Every literal migration belongs to Para 26",
+                    surah >= 46 && surah <= 50 && ayah > 0 || surah == 51 && ayah > 0 && ayah <= 30);
+            assertFalse("Every migration records its independent reason", change.getString("reason").isBlank());
+            assertFalse("Every migration contains an actual reviewed change", sameReviewedJson(before, after));
+            assertTrue("Each predecessor is the exact reviewed row", sameReviewedJson(before, expected.getJSONObject(index)));
+            expected.put(index, after);
+        }
+        assertEquals("Exactly 46 literal migrations are reviewed", 46, replaced.size());
+        assertTrue("The entire current fixture equals the reviewed successor", sameReviewedJson(expected, actual));
+        return predecessor;
     }
 
     private static JSONArray applyPara27FreshFixtureTransitions(String directory, String file,
@@ -5885,13 +6002,17 @@ public class ReaderHitTest {
             EasyHindiStore store) throws Exception {
         String[] ref = oracle.getString("ref").split(":");
         int surah = Integer.parseInt(ref[0]), number = Integer.parseInt(ref[1]);
-        assertTrue("Exact supplied ellipsis belongs to Para 27", inTanzilJuzRange(27, 27, surah, number));
+        boolean paraTwentySix = inTanzilJuzRange(26, 26, surah, number);
+        assertTrue("Exact supplied ellipsis belongs to Para 26 or 27",
+                paraTwentySix || inTanzilJuzRange(27, 27, surah, number));
         Ayah ayah = ayah(surah, number); List<ContentStore.Word> words = words(ayah);
         List<ReadingAlignment.Clause> clauses = store.clauses(surah, number);
         int exact = 0;
         for (ReadingAlignment.Clause clause : clauses) for (ReadingAlignment.Segment segment : clause.hindi)
             if (segment.text.strip().equals(oracle.getString("sourceFragment"))) {
-                assertTrue("Only an exact reviewed ellipsis is neutral", isReviewedParaTwentySevenImpliedText(words, clause, segment));
+                assertTrue("Only an exact reviewed ellipsis is neutral", paraTwentySix
+                        ? isReviewedParaTwentySixImpliedText(words, clause, segment)
+                        : isReviewedParaTwentySevenImpliedText(words, clause, segment));
                 assertTrue("The sentence explains the understood predicate", clause.note.contains(oracle.getString("noteContains")));
                 exact++;
             }
@@ -5921,7 +6042,16 @@ public class ReaderHitTest {
                 Set<Integer> previousHindi = selectedHindiCharacters(linked);
                 Object previousStart = privateField(arabic, "linkedStart"), previousEnd = privateField(arabic, "linkedEnd");
                 int callbacks = selection.totalCallbacks;
-                touchHindiFragment(hindi, oracle.getString("anchor"), tokens.group(), hold, width);
+                // A neutral token such as न can also occur earlier inside नहीं.
+                // Use the reviewed phrase and regex offset, never the first
+                // substring occurrence in a broader contextual anchor.
+                String neutralAnchor = oracle.getString("anchor");
+                String neutralText = oracle.getString("text");
+                assertTrue("The neutral phrase occurs inside its anchor", neutralAnchor.contains(neutralText));
+                assertEquals("Neutral target phrase is unique inside its anchor", neutralAnchor.indexOf(neutralText),
+                        neutralAnchor.lastIndexOf(neutralText));
+                touchHindiFragmentAt(hindi, neutralAnchor, tokens.group(),
+                        neutralAnchor.indexOf(neutralText) + tokens.start(), hold, width);
                 String label = oracle.getString("ref") + " neutral " + tokens.group()
                         + " at " + width + " state=" + state + " hold=" + hold;
                 assertEquals(label + " emits no selection callback", callbacks, selection.totalCallbacks);
@@ -6568,10 +6698,10 @@ public class ReaderHitTest {
                         String sharedNote = expectedLink.teacherNote.isEmpty() ? expected.note : expectedLink.teacherNote;
                         if (exhaustiveHindi || secondJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly) assertFalse("Every Arabic word has a learning note " + word.id, sharedNote.isBlank());
                         assertTrue("Local phrase or word lesson " + word.id, note.getText().toString().contains(sharedNote));
-                        if (twentySeventhJuzOnly) {
-                            assertFalse("Every Para 27 reading clause has a sentence explanation " + word.id,
+                        if (twentySixthJuzOnly || twentySeventhJuzOnly) {
+                            assertFalse("Every reviewed reading clause has a sentence explanation " + word.id,
                                     expected.note.isBlank());
-                            assertTrue("Every Para 27 word keeps its complete clause explanation visible " + word.id,
+                            assertTrue("Every reviewed word keeps its complete clause explanation visible " + word.id,
                                     note.getText().toString().contains(expected.note.trim()));
                         }
                         if (specific != null) {
@@ -6648,6 +6778,10 @@ public class ReaderHitTest {
         // The fresh 41:49 wording adds one local Hindi run (20 -> 21).
         if (twentyFifthJuzOnly) assertEquals("5,685 local body runs and four openings in Para 25",
                 5733, hindiTouches);
+        // Para 26 has 5,735 locally owned body runs and six twelve-run openings.
+        // Eight continued and 43 supplied runs have exact independent gestures.
+        if (twentySixthJuzOnly) assertEquals("5,735 local body targets and six openings in Para 26",
+                5807, hindiTouches);
         // Fresh Para 27 reread: 5,672 local body runs plus six twelve-run
         // openings. Fifteen continued and six neutral lexical runs have their
         // own independent exact callback/no-op gesture checks above.
@@ -6670,6 +6804,7 @@ public class ReaderHitTest {
         if (secondJuzOnly || thirdJuzOnly || fourthJuzOnly || fifthJuzOnly || sixthJuzOnly || juzEightToTen || eleventhJuzOnly || twelfthJuzOnly || thirteenthJuzOnly || fourteenthJuzOnly || sixteenthJuzOnly || eighteenthJuzOnly || twentiethJuzOnly || twentyFirstJuzOnly || twentyFourthJuzOnly || twentyEighthJuzOnly) System.out.printf("All %,d Arabic targets also passed taps from a different selected word at %d px%n", bodyCount + openingCount, width);
         if (twentyFirstJuzOnly) System.out.printf("All %,d Para 21 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px%n", hindiTouches, width);
         if (twentyFourthJuzOnly) System.out.printf("All %,d Para 24 Hindi targets also passed fresh long presses in collapsed and expanded layouts at %d px%n", hindiTouches, width);
+        if (twentySixthJuzOnly) System.out.printf("All %,d Para 26 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px; exact continued and supplied fragments have independent gestures%n", hindiTouches, width);
         if (twentySeventhJuzOnly) System.out.printf("All %,d Para 27 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px; nine continued and three neutral fragments have independent gestures%n", hindiTouches, width);
         if (twentyEighthJuzOnly) System.out.printf("All %,d Para 28 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px; five continued fragments and the supplied consequence have separate independent gestures%n", hindiTouches, width);
         if (twentyNinthJuzOnly) System.out.printf("All %,d Para 29 local Hindi targets also passed fresh taps and long presses in collapsed and expanded layouts at %d px; continued fragments and the supplied predicate have separate independent gestures%n", hindiTouches, width);

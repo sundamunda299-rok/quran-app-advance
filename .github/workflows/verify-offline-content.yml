@@ -38,14 +38,18 @@ on:
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main20-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
+      - 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-note-followup-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main21-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main26-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/**'
-      - 'docs/easy-hindi-reviews/juz-24-main20-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09/**'
-      - 'docs/easy-hindi-reviews/juz-24-note-followup-2026-12-09/**'
-      - 'docs/easy-hindi-reviews/juz-24-main21-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main20-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/**'
@@ -103,14 +107,18 @@ on:
       - 'docs/easy-hindi-reviews/juz-23-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main20-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-25-26-review/**'
+      - 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-note-followup-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main21-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main26-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-25-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09/**'
-      - 'docs/easy-hindi-reviews/juz-24-main20-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-21-deep-review-2026-12-09/**'
-      - 'docs/easy-hindi-reviews/juz-24-note-followup-2026-12-09/**'
-      - 'docs/easy-hindi-reviews/juz-24-main21-integration-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-24-main20-integration-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-29-30-review/**'
       - 'docs/easy-hindi-reviews/juz-29-deep-review-2026-12-08/**'
       - 'docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/**'
@@ -164,6 +172,7 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/native-reader"
           python3 docs/easy-hindi-reviews/native-reader/test_run_all.py
+          python3 docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py
           python3 tools/build_content.py
           python3 docs/easy-hindi-reviews/native-reader/prepare.py --repo "$PWD" --workdir "$work"
           # Resolve the API 35 runtime once. A 429 from Maven Central during
@@ -178,8 +187,11 @@ jobs:
             fi
           done
           echo "5fc64ffccf4788154162686b3966ddd63abea8326542c465e2a7f0129fc92770d0e1e8ddcfabd7f1500e491ec02e3b4104b9e51b61fccd9cf08006c9dc02987c  $work/sdk/$jar" | sha512sum -c -
-          python3 docs/easy-hindi-reviews/native-reader/run_all.py \
-            --repo "$PWD" --workdir "$work" --results-dir "$work/results" \
+          # Keep the exact original batch plan in two isolated Maven workspaces.
+          # Every test still runs once, in a fresh bounded JVM, with complete receipts.
+          python3 docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/run_parallel_reader.py \
+            --repo "$PWD" --workdir "$work" --worker-b "$RUNNER_TEMP/native-reader-worker-b" \
+            --results-dir "$work/results" \
             --maven-arg="-s" \
             --maven-arg="$PWD/docs/easy-hindi-reviews/native-reader/ci-settings.xml" \
             --maven-arg="-Drobolectric.dependency.dir=$work/sdk"
@@ -365,13 +377,53 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para24-main20-publication"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
-      - name: Prepare exact Para21 and Para24 follow-up publications
+      - name: Prepare the accepted Para 27 publication for Para 26 integration
+        run: |
+          set -euo pipefail
+          accepted=78d1f837bf302a1491d2b22427d06a97987ff960
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = a3dc9ef6eb18cdee903fbfb5e034f5054d83d911
+          snapshot="$RUNNER_TEMP/accepted-para27-before-para26"
+          git clone --no-checkout --shared . "$snapshot"
+          # A shallow clone may not retain shared alternates or unreferenced history.
+          git -C "$snapshot" fetch --no-tags --depth=1 origin "$accepted" 0e39094e8b8f3c1006e3576400538d4b74d915b2 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a
+          git -C "$snapshot" checkout --detach "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare accepted main before Para 26
         run: |
           set -euo pipefail
           accepted=4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2
-          git fetch --no-tags --depth=1 origin "$accepted"
+          git fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a 7200dccee529bcfaae322b8278fa1da0a2737def 8578ddd508b53b78df2295a4a92f5f7c2d316787 5c2e1e987112bcfbe9b571cc11b8642d3613969f dd3e027c6f2488f11214347a2594b03641857771 4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2 c25ac9e70ad5109fa8dfca226e4559770ed9f370
           test "$(git rev-parse "$accepted^{tree}")" = 34f6cc5e516c7e96f832776c758b46836592a483
-          snapshot="$RUNNER_TEMP/accepted-para21-publication"
+          snapshot="$RUNNER_TEMP/accepted-main-before-para26"
+          git clone --no-checkout --shared . "$snapshot"
+          git -C "$snapshot" fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a 7200dccee529bcfaae322b8278fa1da0a2737def 8578ddd508b53b78df2295a4a92f5f7c2d316787 5c2e1e987112bcfbe9b571cc11b8642d3613969f dd3e027c6f2488f11214347a2594b03641857771 4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2 c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          git -C "$snapshot" checkout --detach "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare reviewed Para 26 before main integration
+        run: |
+          set -euo pipefail
+          accepted=c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          git fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a 7200dccee529bcfaae322b8278fa1da0a2737def 8578ddd508b53b78df2295a4a92f5f7c2d316787 5c2e1e987112bcfbe9b571cc11b8642d3613969f dd3e027c6f2488f11214347a2594b03641857771 4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2 c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          test "$(git rev-parse "$accepted^{tree}")" = 21bb2ebd5d493b3c0de1d45849186a2af26ef2c6
+          snapshot="$RUNNER_TEMP/reviewed-para26-before-main"
+          git clone --no-checkout --shared . "$snapshot"
+          git -C "$snapshot" fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a 7200dccee529bcfaae322b8278fa1da0a2737def 8578ddd508b53b78df2295a4a92f5f7c2d316787 5c2e1e987112bcfbe9b571cc11b8642d3613969f dd3e027c6f2488f11214347a2594b03641857771 4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2 c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          git -C "$snapshot" checkout --detach "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted main26 and published Para24 inputs
+        run: |
+          set -euo pipefail
+          accepted=ff57365da24d0e55777268a089fd5726fb685173
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 940cca31adc4d0746741e3b5038dd8afad8dbdd2
+          snapshot="$RUNNER_TEMP/accepted-main26-publication"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+          accepted=32f3ff446cf5f4c4e7118303d308146e11a93a7f
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 126099b6acd6bacae270bf1c3f4d17359b02e800
+          snapshot="$RUNNER_TEMP/published-para24-main21"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
           accepted=f35f120f3577acc59d643630a4669921c804f99c
@@ -393,30 +445,14 @@ jobs:
             bash -euo pipefail <<'OFFLINE'
           # Current data and semantic regressions always exercise the live checkout.
           python3 tools/build_easy_hindi.py
-          python3 docs/easy-hindi-reviews/juz-24-main21-integration-2026-12-09/verify_integration.py
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py LiveReviewControls
-          python3 docs/easy-hindi-reviews/juz-24-main21-integration-2026-12-09/verify_integration.py \
-            --accepted-main-snapshot "$RUNNER_TEMP/accepted-para21-publication" \
-            --followup-snapshot "$RUNNER_TEMP/published-para24-note-followup" \
-            --accepted-para24-main20-snapshot "$RUNNER_TEMP/accepted-para24-main20-publication" \
-            --para24-snapshot "$RUNNER_TEMP/accepted-para24-integrated-publication" \
-            --para20-snapshot "$RUNNER_TEMP/accepted-para20-publication" \
-            --published-snapshot "$RUNNER_TEMP/accepted-para24-publication" \
-            --accepted-snapshot "$RUNNER_TEMP/accepted-para25-fresh-publication" \
-            --para25-snapshot "$RUNNER_TEMP/accepted-para25-fresh-baseline" \
-            --para27-fresh-snapshot "$RUNNER_TEMP/accepted-para27-fresh-baseline" \
-            --para27-second-snapshot "$RUNNER_TEMP/accepted-para27-second-baseline"
-          # The Para 25 integration checks attest the exact accepted publication.
-          (
-            cd "$RUNNER_TEMP/accepted-para25-fresh-publication"
-            python3 -B tools/build_content.py
-            python3 -B docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/test_integration.py
-            python3 -B docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09/verify_integration.py \
-              --accepted-snapshot "$RUNNER_TEMP/accepted-para25-fresh-baseline" \
-              --para27-fresh-snapshot "$RUNNER_TEMP/accepted-para27-fresh-baseline" \
-              --para27-second-snapshot "$RUNNER_TEMP/accepted-para27-second-baseline"
-          )
+          # The live integration guard also checks the accepted Para 20, 21 and 24 semantics.
+          # The unchanged full parent workflows run in the two isolated historical jobs.
+          python3 docs/easy-hindi-reviews/juz-24-main26-integration-2026-12-09/verify_integration.py
+          python3 docs/easy-hindi-reviews/juz-24-main26-integration-2026-12-09/verify_integration.py --publication-checks --accepted-main-snapshot "$RUNNER_TEMP/accepted-main26-publication" --para24-snapshot "$RUNNER_TEMP/published-para24-main21" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --followup-snapshot "$RUNNER_TEMP/published-para24-note-followup" --accepted-snapshot "$RUNNER_TEMP/accepted-para24-main20-publication"
+          python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/verify_semantics.py
+          python3 docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/test_semantics.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_review_gate.py
           python3 docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_preserve_main.py
@@ -446,7 +482,7 @@ jobs:
           # SQLite serialization varies by host; core checks authenticate the
           # current generated pack and manifest together after this rebuild.
           python3 tools/build_content.py
-          python3 docs/easy-hindi-reviews/juz-24-main21-integration-2026-12-09/verify_integration.py
+          python3 docs/easy-hindi-reviews/juz-24-main26-integration-2026-12-09/verify_integration.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
@@ -476,3 +512,224 @@ jobs:
             :core:lint :app:lintDebug :app:lintRelease
           ./gradlew --no-daemon --no-parallel --max-workers=1 --stacktrace \
             :app:bundleRelease
+
+  historical-replays:
+    name: Historical offline (${{ matrix.parent }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        parent: [main, para26]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Bootstrap pinned host search test dependencies
+        run: |
+          set -euo pipefail
+          # These are test tools, never content or APK inputs. Fetch and verify them before
+          # entering the network namespace so production HadithStore can be tested offline.
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from urllib.request import urlopen
+
+          target = Path(os.environ['RUNNER_TEMP']) / 'hadith-host-search'
+          target.mkdir(parents=True, exist_ok=True)
+          lock = json.loads(Path('tools/host-search/dependencies.json').read_text())
+          import time
+          for artifact in lock['artifacts']:
+              # Reuse the reader job's Maven mirror when Central throttles a
+              # hosted-runner address. The pinned SHA-256 still authenticates
+              # the exact bytes before they enter the offline test namespace.
+              central = 'https://repo.maven.apache.org/maven2/'
+              urls = [artifact['url']]
+              if artifact['url'].startswith(central):
+                  urls.insert(0, 'https://maven-central.storage-download.googleapis.com/maven2/'
+                              + artifact['url'][len(central):])
+              last = None
+              data = None
+              for attempt in range(4):
+                  for url in urls:
+                      try:
+                          with urlopen(url, timeout=60) as response:
+                              data = response.read()
+                          break
+                      except Exception as exc:
+                          last = exc
+                  if data is not None:
+                      break
+                  if attempt == 3:
+                      raise last
+                  time.sleep(2 ** attempt)
+              if hashlib.sha256(data).hexdigest() != artifact['sha256']:
+                  raise SystemExit('Host dependency checksum mismatch: ' + artifact['file'])
+              (target / artifact['file']).write_bytes(data)
+          print('Verified all pinned host search test dependencies')
+          PY
+      - name: Prepare the accepted Para 27 snapshot
+        run: |
+          set -euo pipefail
+          accepted=b15599933db3cbecf4119ad4fbb7fb2b535c7391
+          git fetch --no-tags --depth=2 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 79ab0aea5a385ac7df37f42150f282e5b95e488c
+          snapshot="$RUNNER_TEMP/accepted-para27"
+          mkdir -p "$snapshot"
+          git archive "$accepted" | tar -x -C "$snapshot"
+      - name: Fetch the accepted Para 29 review base
+        run: |
+          set -euo pipefail
+          accepted=a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = c0ae4f6645de433da1baa0b2beeade9f15a5f0e9
+      - name: Prepare the accepted Para 29 snapshot and Para 28 publication
+        run: |
+          set -euo pipefail
+          accepted_para29=2b1a19b373ae9ee49368608422a9e580db32d74c
+          reviewed_para28=4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a
+          git fetch --no-tags --depth=1 origin "$accepted_para29"
+          test "$(git rev-parse "$accepted_para29^{tree}")" = 5fe989b97328eb7f00a254573fd13afe75259316
+          git fetch --no-tags --depth=1 origin "$reviewed_para28"
+          test "$(git rev-parse "$reviewed_para28^{tree}")" = 231fbb299dd88977307323cb0e4fb332cdf7aaee
+          snapshot="$RUNNER_TEMP/accepted-para29"
+          git worktree add --detach "$snapshot" "$accepted_para29"
+          git -C "$snapshot" diff --exit-code "$accepted_para29" --
+      - name: Prepare the accepted baseline for the second Para 27 review
+        run: |
+          set -euo pipefail
+          accepted=0e39094e8b8f3c1006e3576400538d4b74d915b2
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 45e1149da22c172c2cb18152144a42c2a1c4cb4e
+          snapshot="$RUNNER_TEMP/accepted-para27-second-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare the accepted baseline for the fresh Para 27 reread
+        run: |
+          set -euo pipefail
+          accepted=78d1f837bf302a1491d2b22427d06a97987ff960
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = a3dc9ef6eb18cdee903fbfb5e034f5054d83d911
+          snapshot="$RUNNER_TEMP/accepted-para27-fresh-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare accepted main for the fresh Para 25 reread
+        run: |
+          set -euo pipefail
+          accepted=ae01510318a6ddf82c4bb7d3606fd6d9842864d8
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 1908ce14b7bf2987a21ec963edc336b5b7f86433
+          snapshot="$RUNNER_TEMP/accepted-para25-fresh-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare the accepted Para 25 reread publication
+        run: |
+          set -euo pipefail
+          accepted=23dc4622397386c1f2b3b559bd116190f7648ad6
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = ea05a41690cf500a7b866c89b3c25eba6eb60b8c
+          snapshot="$RUNNER_TEMP/accepted-para25-fresh-publication"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare the accepted Para 29 main and Para 24 publication
+        run: |
+          set -euo pipefail
+          accepted_main=d11874a4b6bab6253733fcbd065a08bb7f6c1a7a
+          published_para24=8578ddd508b53b78df2295a4a92f5f7c2d316787
+          git fetch --no-tags --depth=1 origin "$accepted_main" "$published_para24"
+          test "$(git rev-parse "$accepted_main^{tree}")" = b56a42dca93a3f3ac60b7ba1e9b666061503c608
+          test "$(git rev-parse "$published_para24^{tree}")" = 2fabbab134d11c11b663b5eae4f02b75cbb00acc
+          snapshot="$RUNNER_TEMP/accepted-para24-publication"
+          git worktree add --detach "$snapshot" "$published_para24"
+          git -C "$snapshot" diff --exit-code "$published_para24" --
+      - name: Fetch accepted main for the fresh Para 20 reread
+        run: |
+          set -euo pipefail
+          accepted=d11874a4b6bab6253733fcbd065a08bb7f6c1a7a
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = b56a42dca93a3f3ac60b7ba1e9b666061503c608
+      - name: Prepare exact Para 20 and Para 24 publication worktrees
+        run: |
+          set -euo pipefail
+          para20=7200dccee529bcfaae322b8278fa1da0a2737def
+          para24=5c2e1e987112bcfbe9b571cc11b8642d3613969f
+          git fetch --no-tags --depth=1 origin "$para20" "$para24"
+          test "$(git rev-parse "$para20^{tree}")" = b363fe71b304550cf905cbca053dc980295d014c
+          test "$(git rev-parse "$para24^{tree}")" = 255379f6a78c0f3e091a799976315369a28dda6b
+          git worktree add --detach "$RUNNER_TEMP/accepted-para20-publication" "$para20"
+          git worktree add --detach "$RUNNER_TEMP/accepted-para24-integrated-publication" "$para24"
+          git -C "$RUNNER_TEMP/accepted-para20-publication" diff --exit-code "$para20" --
+          git -C "$RUNNER_TEMP/accepted-para24-integrated-publication" diff --exit-code "$para24" --
+      - name: Prepare the accepted Para 24 integration and Para 21 baseline
+        run: |
+          set -euo pipefail
+          accepted=dd3e027c6f2488f11214347a2594b03641857771
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 7d9c8d198397c38a11407c8f7c5bcf070a224b6f
+          snapshot="$RUNNER_TEMP/accepted-para24-main20-publication"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare the accepted Para 27 publication for Para 26 integration
+        run: |
+          set -euo pipefail
+          accepted=78d1f837bf302a1491d2b22427d06a97987ff960
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = a3dc9ef6eb18cdee903fbfb5e034f5054d83d911
+          snapshot="$RUNNER_TEMP/accepted-para27-before-para26"
+          git clone --no-checkout --shared . "$snapshot"
+          # A shallow clone may not retain shared alternates or unreferenced history.
+          git -C "$snapshot" fetch --no-tags --depth=1 origin "$accepted" 0e39094e8b8f3c1006e3576400538d4b74d915b2 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a
+          git -C "$snapshot" checkout --detach "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare accepted main before Para 26
+        run: |
+          set -euo pipefail
+          accepted=4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2
+          git fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a 7200dccee529bcfaae322b8278fa1da0a2737def 8578ddd508b53b78df2295a4a92f5f7c2d316787 5c2e1e987112bcfbe9b571cc11b8642d3613969f dd3e027c6f2488f11214347a2594b03641857771 4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2 c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          test "$(git rev-parse "$accepted^{tree}")" = 34f6cc5e516c7e96f832776c758b46836592a483
+          snapshot="$RUNNER_TEMP/accepted-main-before-para26"
+          git clone --no-checkout --shared . "$snapshot"
+          git -C "$snapshot" fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a 7200dccee529bcfaae322b8278fa1da0a2737def 8578ddd508b53b78df2295a4a92f5f7c2d316787 5c2e1e987112bcfbe9b571cc11b8642d3613969f dd3e027c6f2488f11214347a2594b03641857771 4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2 c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          git -C "$snapshot" checkout --detach "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare reviewed Para 26 before main integration
+        run: |
+          set -euo pipefail
+          accepted=c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          git fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a 7200dccee529bcfaae322b8278fa1da0a2737def 8578ddd508b53b78df2295a4a92f5f7c2d316787 5c2e1e987112bcfbe9b571cc11b8642d3613969f dd3e027c6f2488f11214347a2594b03641857771 4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2 c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          test "$(git rev-parse "$accepted^{tree}")" = 21bb2ebd5d493b3c0de1d45849186a2af26ef2c6
+          snapshot="$RUNNER_TEMP/reviewed-para26-before-main"
+          git clone --no-checkout --shared . "$snapshot"
+          git -C "$snapshot" fetch --no-tags --depth=2 origin b15599933db3cbecf4119ad4fbb7fb2b535c7391 a7ec4bc443e1df9240c4fb827bf58cdd1d5bbc7e 2b1a19b373ae9ee49368608422a9e580db32d74c 4a18c3fa57c26af364aeb6b8ea1116a10c4adb7a 0e39094e8b8f3c1006e3576400538d4b74d915b2 78d1f837bf302a1491d2b22427d06a97987ff960 ae01510318a6ddf82c4bb7d3606fd6d9842864d8 23dc4622397386c1f2b3b559bd116190f7648ad6 d11874a4b6bab6253733fcbd065a08bb7f6c1a7a 7200dccee529bcfaae322b8278fa1da0a2737def 8578ddd508b53b78df2295a4a92f5f7c2d316787 5c2e1e987112bcfbe9b571cc11b8642d3613969f dd3e027c6f2488f11214347a2594b03641857771 4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2 c25ac9e70ad5109fa8dfca226e4559770ed9f370
+          git -C "$snapshot" checkout --detach "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted main26 and published Para24 inputs
+        run: |
+          set -euo pipefail
+          accepted=ff57365da24d0e55777268a089fd5726fb685173
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 940cca31adc4d0746741e3b5038dd8afad8dbdd2
+          snapshot="$RUNNER_TEMP/accepted-main26-publication"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
+          accepted=32f3ff446cf5f4c4e7118303d308146e11a93a7f
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 126099b6acd6bacae270bf1c3f4d17359b02e800
+      - name: Replay the exact historical offline workflow
+        run: |
+          set -euo pipefail
+          # A fresh network namespace has no external interfaces or routes. Drop back to the
+          # runner UID before writing outputs so subsequent Android tasks retain ownership.
+          # Gradle/Android tool dependencies bootstrap separately in the packaging step below.
+          sudo unshare --net -- setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --init-groups -- \
+            env PATH="$PATH" JAVA_HOME="$JAVA_HOME" HOME="$HOME" \
+            ANDROID_HOME="${ANDROID_HOME:-}" RUNNER_TEMP="$RUNNER_TEMP" \
+            bash -euo pipefail <<'OFFLINE'
+          python3 docs/easy-hindi-reviews/juz-24-main26-integration-2026-12-09/verify_integration.py --replay-parent "${{ matrix.parent }}" --accepted-main-snapshot "$RUNNER_TEMP/accepted-main26-publication" --main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" --para26-snapshot "$RUNNER_TEMP/reviewed-para26-before-main"
+          OFFLINE

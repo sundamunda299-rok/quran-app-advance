@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "snapshot": "/tmp/para24-accepted-main26-publication",
+      "arguments": [
+        "tools/build_easy_hindi.py"
+      ]
+    },
+    {
+      "snapshot": "/tmp/para24-accepted-main26-publication",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/verify_integration.py"
+      ]
+    },
+    {
+      "snapshot": "/tmp/para24-accepted-main26-publication",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_integration.py"
+      ]
+    },
+    {
+      "snapshot": "/tmp/para24-published-main21-publication",
+      "arguments": [
+        "tools/build_easy_hindi.py"
+      ]
+    },
+    {
+      "snapshot": "/tmp/para24-published-main21-publication",
+      "arguments": [
+        "docs/easy-hindi-reviews/juz-24-main21-integration-2026-12-09/verify_integration.py",
+        "--parent-publications-only",
+        "--accepted-main-snapshot",
+        "/tmp/para24-accepted-main21-publication",
+        "--followup-snapshot",
+        "/tmp/para24-published-note-followup",
+        "--accepted-para24-main20-snapshot",
+        "/tmp/para24-accepted-dd3e-publication"
+      ]
+    }
+  ],
+  "publicationIdentities": [
+    {
+      "commit": "ff57365da24d0e55777268a089fd5726fb685173",
+      "tree": "940cca31adc4d0746741e3b5038dd8afad8dbdd2"
+    },
+    {
+      "commit": "32f3ff446cf5f4c4e7118303d308146e11a93a7f",
+      "tree": "126099b6acd6bacae270bf1c3f4d17359b02e800"
+    },
+    {
+      "commit": "4174b8ac7fcd8f52b3c716dc8505deca5cfe57d2",
+      "tree": "34f6cc5e516c7e96f832776c758b46836592a483"
+    },
+    {
+      "commit": "f35f120f3577acc59d643630a4669921c804f99c",
+      "tree": "34e0099fe67b867b662dd3f15170ae1b2532db94"
+    },
+    {
+      "commit": "dd3e027c6f2488f11214347a2594b03641857771",
+      "tree": "7d9c8d198397c38a11407c8f7c5bcf070a224b6f"
+    }
+  ],
+  "liveAndPublicationInputsAuthenticatedBeforeAndAfter": true,
+  "replayScope": "STRICT_PUBLICATIONS_AND_BOUNDED_PARA24_PARENTS",
+  "nestedHistoricalChainExecutedHere": false,
+  "completeNestedHistoricalChainOwner": "Historical offline (main)"
+}
