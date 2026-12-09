@@ -97,3 +97,11 @@ PR #200 बनते समय पारा 9 का PR #199 `5d376b0` में
 [post-main9-independent-review.json](post-main9-independent-review.json) स्रोत और तैयार डेटा की सीमा-सुरक्षा का अलग प्रमाण है। इसी संयुक्त डेटा पर पूरे 117 validation tests दोबारा पास हुए (25.379 सेकंड)। पारा 8 का मूल पाठ, कार्ड, क्लॉज़ और लिंक इस merge में बदले नहीं।
 
 अंतिम संयुक्त publication के **41/41 integration controls** और **15/15 semantic controls** पास हैं। तीन पुराने accepted snapshots से होकर वास्तविक nested replay भी **30.365 सेकंड में पास** हुआ। [post-main9-integration-results.json](post-main9-integration-results.json) परिणाम और logs के hashes दर्ज करता है। अंतिम gate 3,667 स्वीकार किए हुए फ़ाइलों, 15 तय successor फ़ाइलों, 303 पुराने + 6 नए native methods और सभी 117 validation instances की सीमा जाँचता है।
+
+## पूरी hosted CI और समय-सीमा का सुधार
+
+[PR रन 48321326815](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48321326815) में पूरा Android reader सूट **309/309 tests**, **67 batches**, शून्य failure/error/skip, exact coverage और अपरिवर्तित inputs के साथ पास हुआ। 21 native-runner और 32 parallel-runner controls भी पास हुए। दोनों historical offline jobs सफल हैं। [203 प्रमाण फ़ाइलों का artifact](https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48321326815/artifacts/16297561003) aggregate receipt, input hashes, batch logs और JUnit XML रखता है।
+
+उसी रन का मुख्य `verify` जॉब पहले runner event के **35 मिनट 12.051 सेकंड** बाद कैंसिल हुआ। पुराने `main` का वही जॉब **35 मिनट 11.891 सेकंड** पर रुका था। दोनों logs का आखिरी दर्ज सत्यापन सफल है और अकेला error “The operation was canceled.” है। समय निर्धारित 35-मिनट बजट से मेल खाता है; generic cancellation संदेश अपने आप कारण का नाम नहीं बताता।
+
+इसलिए केवल `verify` का बजट **35 से 60 मिनट** किया गया। सभी commands, arguments, snapshots और पुराने परीक्षण बने रहे। पूरे workflow का अक्षरशः मिलान करने वाला guard इसी एक सटीक successor को स्वीकार करता है। स्वतंत्र समीक्षा के बाद **42/42 integration controls** पास हुए; नया control गलत budget, दूसरे jobs के budget बदलाव और बदले हुए स्वीकार किए गए predecessor को पकड़ता है। सभी **490 native inputs** पहले के सत्यापित inputs जैसे ही हैं। [ci-budget-review.json](ci-budget-review.json) और [ci-budget-integration-tests.log](ci-budget-integration-tests.log) इस सुधार का रिकॉर्ड हैं। अपडेट किए गए PR head की पूरी hosted जाँच अलग चलती है।

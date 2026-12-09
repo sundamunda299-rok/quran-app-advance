@@ -273,6 +273,38 @@ class Para8Integration(unittest.TestCase):
         self.assertEqual(after.count('name: Prepare accepted main before the Para 9 reread'), 2)
         review.verify_workflow()
 
+    def test_only_verify_job_has_the_exact_extended_budget(self):
+        before = review.original(review.WORKFLOW).decode()
+        after = review.expected_workflow().decode()
+        def budgets(text):
+            result = {}; job = None
+            for line in text.splitlines():
+                if line.startswith('  ') and not line.startswith('   ') and line.endswith(':'):
+                    job = line.strip()[:-1]
+                elif line.startswith('    timeout-minutes:'):
+                    result[job] = int(line.split(':', 1)[1])
+            return result
+        self.assertEqual(budgets(before), {'reader-taps': 60, 'verify': 35, 'historical-replays': 60})
+        self.assertEqual(budgets(after), {'reader-taps': 60, 'verify': 60, 'historical-replays': 60})
+        review.verify_workflow()
+        for job, minutes in [('verify', 35), ('verify', 61), ('reader-taps', 59),
+                             ('historical-replays', 61)]:
+            def change_budget(raw):
+                marker = f'  {job}:\n'.encode()
+                self.assertEqual(raw.count(marker), 1)
+                prefix, suffix = raw.split(marker, 1)
+                old = b'    timeout-minutes: 60\n'
+                self.assertIn(old, suffix)
+                return prefix + marker + suffix.replace(old, f'    timeout-minutes: {minutes}\n'.encode(), 1)
+            with self.subTest(job=job, minutes=minutes), self.altered_bytes(review.WORKFLOW, change_budget):
+                with self.assertRaisesRegex(ValueError, 'Workflow differs beyond exact'):
+                    review.verify_workflow()
+        original = review.original
+        wrong_budget = before.replace('    timeout-minutes: 35\n', '    timeout-minutes: 36\n', 1).encode()
+        with patch.object(review, 'original', side_effect=lambda path: wrong_budget if path == review.WORKFLOW else original(path)):
+            with self.assertRaisesRegex(ValueError, 'Accepted verify job budget differs'):
+                review.expected_workflow()
+
     def test_historical_workflow_argument_cannot_disappear(self):
         marker = b' --prior-accepted-snapshot "$RUNNER_TEMP/accepted-para23-publication"'
         self.assertIn(marker, review.safe_bytes(review.ROOT, review.WORKFLOW))

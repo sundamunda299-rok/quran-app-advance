@@ -45,7 +45,7 @@ CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
 # The integrating reviewer seals this only after reviewing the complete receipt.
-CONTRACT_SHA256 = 'e425890bcccee64d50a0a593a5cb9b31e9a286d12b7fd6aa5bac010512845a0c'
+CONTRACT_SHA256 = '4cf89e9e79df1dd1a35709702a5e379e495ebdf883497ecf9e7e62d73c45595a'
 SURAHS = (6, 7)
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in SURAHS}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi')
@@ -279,6 +279,10 @@ def verify_metadata(helper, root=ROOT):
 def expected_workflow():
     """Preserve all 28 accepted routes and every argument in their original order."""
     text = original(WORKFLOW).decode()
+    budget_before = '  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 35\n'
+    budget_after = '  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 60\n'
+    require(text.count(budget_before) == 1, 'Accepted verify job budget differs')
+    text = text.replace(budget_before, budget_after, 1)
     anchor = f"      - '{PREVIOUS}/**'\n"
     require(text.count(anchor) == 2, 'Accepted workflow path filters differ')
     text = text.replace(anchor, anchor + f"      - '{DIRECTORY}/**'\n")
