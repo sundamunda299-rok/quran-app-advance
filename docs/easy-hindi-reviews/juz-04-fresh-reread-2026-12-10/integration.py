@@ -25,7 +25,7 @@ DIRECTORY = HERE.relative_to(ROOT).as_posix()
 BASELINE = 'c438d263e56978a47503aea43fc31714f90123d1'
 BASELINE_TREE = '1842ca332b85d7075311d18995acb41d953a260e'
 BASELINE_FILE_COUNT = 3919
-CONTRACT_SHA256 = 'd47b115f559c5246aeedc5259ea730ba2eab299c758e2fde211229d88d400636'
+CONTRACT_SHA256 = '21219d5b5d1250d88c465ea113ec984b11a1444f001e12a124838608ba335d92'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
 WORKFLOW = '.github/workflows/verify-offline-content.yml'
@@ -228,6 +228,9 @@ python3 tools/check_hadith_runtime.py --dependencies "$RUNNER_TEMP/hadith-host-s
 
 def expected_workflow():
     text = original(WORKFLOW).decode()
+    verify_header = '  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 60\n'
+    require(text.count(verify_header) == 1, 'Accepted verify job budget differs')
+    text = text.replace(verify_header, verify_header.replace('timeout-minutes: 60', 'timeout-minutes: 120'), 1)
     # Advertise the separately fetched parent to clones of a shallow CI checkout.
     parent_fetch = '          git fetch --no-tags --depth=1 origin c83ce2e6da8cac3f3982211cea2a14fb8cf67980\n'
     parent_ref = '          git update-ref refs/heads/accepted-para6-parent c83ce2e6da8cac3f3982211cea2a14fb8cf67980\n'

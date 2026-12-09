@@ -462,5 +462,167 @@
         "command": "git rev-parse --path-format=absolute --git-path objects > \"$RUNNER_TEMP/accepted-para6-parent/.git/objects/info/alternates\""
       }
     ]
+  },
+  "budgetFollowup": {
+    "reviewDate": "2026-12-10",
+    "status": "EXACT_VERIFY_JOB_BUDGET_INCREASE_APPROVED_AFTER_OBSERVED_CANCELLATION",
+    "reviewedHead": "e5e3fda1c467a41d65c2cac98f779e7747530c35",
+    "runId": 48423814015,
+    "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48423814015",
+    "rawRunConclusion": "cancelled",
+    "evidenceIndependentlyRead": {
+      "runAndRawJobApi": true,
+      "completeVerifyLogFetched": true,
+      "verifyLogCharacterCount": 5665211,
+      "verifyJob": {
+        "id": 148732055118,
+        "conclusion": "cancelled",
+        "startedAt": "2026-12-09T22:47:05Z",
+        "completedAt": "2026-12-09T23:47:25Z",
+        "relevantSteps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-09T22:47:06Z",
+            "completed_at": "2026-12-09T22:47:07Z"
+          },
+          {
+            "name": "Rebuild and verify all evidence with networking disabled",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "number": 39,
+            "started_at": "2026-12-09T22:50:41Z",
+            "completed_at": "2026-12-09T23:47:18Z"
+          },
+          {
+            "name": "Verify Android debug and release packaging and lint",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 40,
+            "started_at": "2026-12-09T23:47:18Z",
+            "completed_at": "2026-12-09T23:47:18Z"
+          }
+        ]
+      },
+      "cancellationLine": "2026-12-09T23:47:18.2809841Z ##[error]The operation was canceled.",
+      "elapsedJobStartToCancellationAtWholeSecondPrecision": 3613,
+      "elapsedJobStartToApiCompletedAtSeconds": 3620,
+      "lastCompletedBatch": [
+        "2026-12-09T23:47:13.1042605Z Ran 14 tests in 7.243s",
+        "2026-12-09T23:47:13.1042983Z OK"
+      ],
+      "nextInterruptedCommand": "2026-12-09T23:47:13.1237265Z Accepted c0197189: tools/build_content.py",
+      "otherJobs": [
+        {
+          "id": 148732055721,
+          "name": "Historical offline (main)",
+          "conclusion": "success",
+          "startedAt": "2026-12-09T22:47:06Z",
+          "completedAt": "2026-12-09T23:06:03Z"
+        },
+        {
+          "id": 148732055794,
+          "name": "reader-taps",
+          "conclusion": "success",
+          "startedAt": "2026-12-09T22:47:06Z",
+          "completedAt": "2026-12-09T23:20:30Z"
+        },
+        {
+          "id": 148732056103,
+          "name": "Historical offline (para26)",
+          "conclusion": "success",
+          "startedAt": "2026-12-09T22:47:05Z",
+          "completedAt": "2026-12-09T23:07:29Z"
+        }
+      ],
+      "nativeSummaryLine": "2026-12-09T23:20:25.6689280Z Full reader suite: passed; {'tests': 327, 'passed': 327, 'failures': 0, 'errors': 0, 'skipped': 0}; exact coverage=True; inputs unchanged=True; problems=[]",
+      "nativeArtifactApi": {
+        "id": 16345622590,
+        "digest": "sha256:77b0879028e1dac18a1fa6142aa445d92998f4a5eee6b4e62de387528ed82f6a",
+        "workflowRun": {
+          "id": 48423814015,
+          "repository_id": 1389106650,
+          "head_repository_id": 1389106650,
+          "head_branch": "fix/para4-fresh-review-2026-12-10",
+          "head_sha": "e5e3fda1c467a41d65c2cac98f779e7747530c35"
+        }
+      },
+      "artifactDownloadAndZipAuthentication": "Performed by root; this follow-up independently read the matching API digest and the complete native summary line, without downloading the artifact again."
+    },
+    "diagnosis": {
+      "configuredWholeJobBudgetMinutes": 60,
+      "observation": "The job was still passing retained checks immediately before cancellation at about its configured 60-minute limit. GitHub reports cancelled, not timed_out. Root reports no manual cancellation or replacement head.",
+      "causalAssessment": "The elapsed time, configured job limit and continuing successful output support a budget exhaustion diagnosis. This review does not claim that the cancelled offline replay or skipped packaging/lint completed.",
+      "scope": "Increase only the verify job allowance to 120 minutes; keep every verification command and assertion."
+    },
+    "diffReview": {
+      "workflowSingleBudgetSubstitutionOnly": true,
+      "integrationExactThreeInsertedGuardLinesOnly": true,
+      "replayAndCurrentCommandsAndOtherFunctionsUnchanged": true,
+      "allNativeProductionSourceDataAndOtherTrackedFilesUnchanged": true,
+      "trackedChangedFiles": [
+        ".github/workflows/verify-offline-content.yml",
+        "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/README.md",
+        "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py"
+      ],
+      "oldWorkflowSha256": "858a6f9037b6498029aa014c4ee9354422d4b8f25f2f393e562a76719ad6f4b8",
+      "newWorkflowSha256": "92e89b73026f36ce5769ca543116db72044c2393ce80a5c4f3d1e7eceea5637e",
+      "evidenceFileSha256": "1452c9d03f8703c27c8c610d744b111a1b034719803494f045a924f3f58d26f8",
+      "readmeSha256": "62af7a5c730d868b6c7d30e72820298dca3730908c03372b24e7c888e49d2aca",
+      "evidenceTopFields": {
+        "schemaVersion": 1,
+        "runId": 48423814015,
+        "head": "e5e3fda1c467a41d65c2cac98f779e7747530c35",
+        "tree": "ea59116ae31ecc15af507bd828ba4f9f8e0e0681",
+        "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48423814015",
+        "configuredVerifyJobMinutes": 60,
+        "proposedVerifyJobMinutes": 120,
+        "logCharacterCount": 5665211,
+        "cancellationLine": "2026-12-09T23:47:18.2809841Z ##[error]The operation was canceled.",
+        "nativeEvidence": {
+          "artifactId": 16345622590,
+          "sha256": "77b0879028e1dac18a1fa6142aa445d92998f4a5eee6b4e62de387528ed82f6a",
+          "methods": 327,
+          "batches": 69,
+          "passed": 327,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "inputs": 527,
+          "inputsUnchanged": true
+        },
+        "diagnosis": "The verify job was cancelled at its configured 60-minute whole-job budget while inherited checks were still progressing. The API conclusion is cancelled; no timed_out conclusion is asserted. Android packaging and lint were skipped, so this run does not establish those gates.",
+        "allowedCorrection": "Change only the unique verify job budget from 60 to 120; preserve all commands/assertions/replay bodies/native methods and both other job budgets."
+      },
+      "evidenceJobCounts": 4,
+      "guardRequiresExactlyOneOriginalVerifyHeader": true,
+      "readerAndBothHistoricalJobBudgetsRemain60": true,
+      "allHistoricalReplayBodiesAndCurrentCommandsByteUnchanged": true,
+      "nativeMethodsAndFixturesAndAllParaSixFilesUnchanged": true,
+      "allBootstrapPinsAlternatesAndSnapshotAuthenticationsRetained": true,
+      "noContinueOnErrorSkippingOrFailureSuppressionAdded": true,
+      "readmeAccuratelySeparatesSuccessfulNativeHistoricalJobsFromCancelledVerifyAndSkippedPackaging": true,
+      "noTestsExecutedDuringThisFollowup": true,
+      "noSharedRepositoryFilesEditedByReviewer": true
+    },
+    "approvedBudgetChange": {
+      "path": ".github/workflows/verify-offline-content.yml",
+      "key": "jobs.verify.timeout-minutes",
+      "before": 60,
+      "after": 120
+    },
+    "documentation": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idtimeout-minutes",
+    "remainingGates": [
+      "Root must update the exact workflow successor reason and refresh the publication seal including normalized integration and new evidence.",
+      "Existing six integration controls must validate the refreshed seal; this follow-up did not execute them.",
+      "A fresh complete CI result for the new committed head, including offline verification and Android packaging/lint, is required before merge."
+    ],
+    "limits": [
+      "The approval covers the inspected one-value workflow change and exact three-line guard only.",
+      "A larger timeout grants execution time; it does not establish that the next CI run will pass.",
+      "All earlier native/data/semantic review facts in this receipt remain historical and unchanged."
+    ]
   }
 }

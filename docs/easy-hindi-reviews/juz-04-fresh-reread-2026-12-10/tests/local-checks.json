@@ -73,7 +73,7 @@
       "status": "PASS",
       "tests": 6,
       "failures": 0,
-      "seconds": 3.905,
+      "seconds": 4.95,
       "evidence": "integration-controls.log.gz"
     },
     {
@@ -158,5 +158,31 @@
     "nativeDataAndRunnerInputsChanged": false,
     "newCompleteCiRequired": true,
     "allFetchedHistoricalInputsRestored": true
+  },
+  "verifyBudgetCorrection": {
+    "previousRun": 48423814015,
+    "previousHead": "e5e3fda1c467a41d65c2cac98f779e7747530c35",
+    "cancelledJob": 148732055118,
+    "apiConclusion": "cancelled",
+    "previousVerifyJobMinutes": 60,
+    "newVerifyJobMinutes": 120,
+    "evidence": "ci-verify-budget.json",
+    "cause": "The complete verify job reached its configured 60-minute budget while inherited offline checks were still progressing; Android packaging and lint were skipped.",
+    "fix": "Change only the unique verify job timeout from 60 to 120 minutes, with an exact accepted-header guard. All commands, assertions, historical replay bodies and other job budgets are retained.",
+    "nativeGateOnPreviousHead": {
+      "status": "PASS",
+      "methods": 327,
+      "batches": 69,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "artifactId": 16345622590,
+      "artifactSha256": "77b0879028e1dac18a1fa6142aa445d92998f4a5eee6b4e62de387528ed82f6a",
+      "inputFiles": 527,
+      "inputsUnchanged": true
+    },
+    "nativeDataAndRunnerInputsChanged": false,
+    "packagingAndLintEstablishedByPreviousRun": false,
+    "newCompleteCiRequired": true
   }
 }
