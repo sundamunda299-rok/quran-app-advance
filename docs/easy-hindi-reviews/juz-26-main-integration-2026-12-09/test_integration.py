@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('para26_main_integration_controls', HERE / 'verify_integration.py')
@@ -21,6 +22,7 @@ class IntegrationControls(unittest.TestCase):
         cls.native = gate.safe_bytes(gate.ROOT, gate.NATIVE)
         cls.python = gate.safe_bytes(gate.ROOT, gate.PYTHON_TESTS)
         cls.manifest = gate.safe_bytes(gate.ROOT, gate.MANIFEST)
+        cls.workflow = gate.safe_bytes(gate.ROOT, gate.WORKFLOW)
         sys.path.insert(0, str(gate.ROOT / 'tools'))
         cls.validation = gate.module('para26_integration_fixture_controls', gate.ROOT / gate.PYTHON_TESTS)
         cls.literal = gate.safe_bytes(gate.ROOT, gate.LITERAL)
@@ -43,7 +45,7 @@ class IntegrationControls(unittest.TestCase):
             self.validation.para26_literal_predecessor(self.literal, migrations_raw=self.migrations + b' ')
 
     def test_real_sealed_contract_and_predecessor_pass(self):
-        self.assertEqual(gate.load_contract()['edition'], '1.3.74')
+        self.assertEqual(gate.load_contract()['edition'], '1.3.75')
         self.assertEqual(gate.safe_bytes(gate.ROOT, gate.PREDECESSOR), gate.original(gate.MAIN, gate.LITERAL))
 
     def test_forged_parent_and_contract_cannot_bless_other_content(self):
@@ -89,6 +91,34 @@ class IntegrationControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'reviewed parent'):
             gate.check_parent_file(path, gate.original(gate.MAIN, path) + b'\n# changed\n', self.expected)
 
+    def test_newly_accepted_para24_source_cannot_be_reverted(self):
+        path = 'source-vault/easy-hindi/surah-040.json'
+        with self.assertRaisesRegex(ValueError, 'reviewed parent'):
+            gate.check_parent_file(path, gate.original(gate.REVIEWED, path), self.expected)
+
+    def test_newly_accepted_para24_sealed_review_cannot_be_edited(self):
+        path = gate.PARA24 + '/verify_integration.py'
+        with self.assertRaisesRegex(ValueError, 'reviewed parent'):
+            gate.check_parent_file(path, gate.original(gate.MAIN, path) + b'\n# changed\n', self.expected)
+
+    def test_surah41_boundary_is_authenticated_on_both_sides(self):
+        para25 = gate.module('para26_boundary_control', gate.ROOT / gate.PARA25 / 'verify_integration.py')
+        source = 'source-vault/easy-hindi/surah-041.json'
+        with tempfile.TemporaryDirectory(prefix='para26-surah41-control-') as name:
+            root = Path(name)
+            ledger = root / gate.PARA25 / 'changes.json'
+            ledger.parent.mkdir(parents=True)
+            ledger.write_bytes(gate.safe_bytes(gate.ROOT, gate.PARA25 + '/changes.json'))
+            target = root / source
+            target.parent.mkdir(parents=True)
+            for ref in ('41:46', '41:47'):
+                with self.subTest(ref=ref):
+                    rows = gate.read_json(gate.original(gate.MAIN, source))
+                    next(row for row in rows if row['ref'] == ref)['teacherSummary'] += ' unreviewed'
+                    target.write_text(json.dumps(rows, ensure_ascii=False))
+                    with self.assertRaisesRegex(ValueError, 'Complete accepted main source changed'):
+                        gate.live_para25_changes(para25, root)
+
     def test_newly_accepted_continuation_renderer_cannot_be_reverted(self):
         path = 'app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java'
         with self.assertRaisesRegex(ValueError, 'reviewed parent'):
@@ -125,13 +155,20 @@ class IntegrationControls(unittest.TestCase):
             gate.check_parent_file(gate.LITERAL, gate.original(gate.MAIN, gate.LITERAL), self.expected)
 
     def test_complete_native_union_passes(self):
-        self.assertEqual(gate.verify_native_inventory(self.native), 233)
+        self.assertEqual(gate.verify_native_inventory(self.native), 237)
 
     def test_newly_accepted_para20_opening_test_cannot_be_dropped(self):
         methods, _ = gate.retained_helper().native_methods(self.native)
         opening = methods['juzTwentyFreshRereadOpeningWordsAtBothWidths'].encode()
         changed = self.native.replace(opening, b'', 1)
         self.assertNotEqual(changed, self.native)
+        with self.assertRaisesRegex(ValueError, 'complete reviewed parent union'):
+            gate.verify_native_inventory(changed)
+
+    def test_newly_accepted_para24_addendum_test_cannot_be_dropped(self):
+        methods, _ = gate.retained_helper().native_methods(self.native)
+        addition = methods['juzTwentyFourFinalAddendumTargetsAndCardsAtBothWidths'].encode()
+        changed = self.native.replace(addition, b'', 1)
         with self.assertRaisesRegex(ValueError, 'complete reviewed parent union'):
             gate.verify_native_inventory(changed)
 
@@ -169,7 +206,7 @@ class IntegrationControls(unittest.TestCase):
 
     def test_manifest_cannot_relabel_the_old_review_edition(self):
         changed = gate.read_json(self.manifest)
-        changed['paraTwentySixDeepReview20261209']['edition'] = '1.3.74'
+        changed['paraTwentySixDeepReview20261209']['edition'] = '1.3.75'
         with self.assertRaisesRegex(ValueError, 'accepted review history'):
             gate.verify_manifest(json.dumps(changed).encode())
 
@@ -190,6 +227,105 @@ class IntegrationControls(unittest.TestCase):
         del changed['priorJuzTwentyFreshRereadAudit']
         with self.assertRaisesRegex(ValueError, 'accepted review history'):
             gate.verify_manifest(json.dumps(changed).encode())
+
+    def test_manifest_preserves_both_para24_reading_generations(self):
+        for key in ('priorJuzTwentyFourFreshRereadAudit', 'priorJuzTwentyFourIntegratedRereadAudit'):
+            with self.subTest(key=key):
+                changed = gate.read_json(self.manifest)
+                del changed[key]
+                with self.assertRaisesRegex(ValueError, 'accepted review history'):
+                    gate.verify_manifest(json.dumps(changed).encode())
+
+    def test_historical_matrix_cannot_drop_either_parent(self):
+        for matrix in (b'parent: [main]', b'parent: [para26]'):
+            with self.assertRaisesRegex(ValueError, 'Both historical parents'):
+                gate.verify_replay_workflow(self.workflow.replace(b'parent: [main, para26]', matrix))
+
+    def test_historical_matrix_and_steps_cannot_be_optional(self):
+        historical = gate.workflow_jobs(self.workflow)['historical-replays']
+        variants = [historical.replace('    runs-on:', '    if: false\n    runs-on:', 1),
+                    historical.replace('    runs-on:', '    continue-on-error: true\n    runs-on:', 1),
+                    historical.replace('      - name: Replay the exact historical offline workflow\n',
+                                       '      - name: Replay the exact historical offline workflow\n        if: false\n', 1)]
+        for changed in variants:
+            with self.assertRaises(ValueError):
+                gate.verify_replay_workflow(self.workflow.replace(historical.encode(), changed.encode(), 1))
+
+    def test_historical_matrix_cannot_ignore_its_parent_selection(self):
+        changed = self.workflow.replace(b'--replay-parent "${{ matrix.parent }}"', b'--replay-parent main')
+        with self.assertRaisesRegex(ValueError, 'selected exact parent once'):
+            gate.verify_replay_workflow(changed)
+
+    def test_historical_runner_cannot_omit_its_snapshot_preparation(self):
+        historical = gate.workflow_jobs(self.workflow)['historical-replays']
+        preparation = gate.workflow_preparation(historical, 'Replay the exact historical offline workflow')
+        changed = historical.replace(preparation, '', 1)
+        with self.assertRaisesRegex(ValueError, 'prepare every exact parent'):
+            gate.verify_replay_workflow(self.workflow.replace(historical.encode(), changed.encode(), 1))
+
+    def test_replay_selection_cannot_be_empty_unknown_duplicated_or_reordered(self):
+        for selection in ((), ('unknown',), ('main', 'main'), ('para26', 'main')):
+            with self.assertRaisesRegex(ValueError, 'known historical parent'):
+                gate.validate_replay_selection(selection)
+
+    def capture_replay(self, selected, *, fail=False):
+        scripts = {name: gate.parent_offline_script(name).encode() for name in gate.PARENTS}
+        events = []
+        with tempfile.TemporaryDirectory(prefix='para26-replay-control-') as directory:
+            temporary = Path(directory).resolve()
+            locations = {'main': temporary / 'main-parent', 'para26': temporary / 'para26-parent'}
+            expected_inputs = {(str(locations[name]), *pin, True) for name, pin in gate.PARENTS.items()}
+            expected_inputs |= {(str(temporary / name), *pin) for name, pin in gate.SNAPSHOTS.items()}
+
+            def authenticate(path, commit, tree, require_git=True):
+                events.append(('authenticate', (str(path), commit, tree, require_git)))
+
+            def execute(argv, *, input, cwd, env, check):
+                events.append(('execute', input))
+                parent = selected[sum(event[0] == 'execute' for event in events) - 1]
+                self.assertEqual(argv, ['bash', '-euo', 'pipefail'])
+                self.assertEqual(input, scripts[parent])
+                self.assertEqual(cwd, str(locations[parent]))
+                self.assertEqual(env['RUNNER_TEMP'], str(temporary))
+                self.assertTrue(check)
+                if fail:
+                    raise gate.subprocess.CalledProcessError(1, argv)
+
+            def invoke():
+                return (gate.replay_both(locations['main'], locations['para26']) if len(selected) == 2 else
+                        gate.replay_parent(selected[0], locations['main'], locations['para26']))
+
+            with patch.dict(gate.os.environ, {'RUNNER_TEMP': str(temporary)}), \
+                    patch.object(gate, 'authenticate_snapshot', side_effect=authenticate), \
+                    patch.object(gate, 'verify', side_effect=lambda: events.append(('live',))), \
+                    patch.object(gate.subprocess, 'run', side_effect=execute):
+                if fail:
+                    with self.assertRaises(gate.subprocess.CalledProcessError):
+                        invoke()
+                    result = None
+                else:
+                    result = invoke()
+            boundaries = [-1] + [i for i, event in enumerate(events) if event[0] == 'execute'] + [len(events)]
+            for left, right in zip(boundaries, boundaries[1:]):
+                phase = events[left + 1:right]
+                self.assertEqual({event[1] for event in phase if event[0] == 'authenticate'}, expected_inputs)
+                self.assertIn(('live',), phase)
+        return events, result
+
+    def test_each_single_parent_replay_authenticates_all_inputs_before_and_after(self):
+        for parent in gate.PARENTS:
+            events, result = self.capture_replay((parent,))
+            self.assertEqual(sum(event[0] == 'execute' for event in events), 1)
+            self.assertEqual([item['parent'] for item in result['parentWorkflows']], [parent])
+            self.assertTrue(result['bothParentsAndLiveInputsAuthenticatedBeforeAndAfter'])
+
+    def test_replay_both_retains_each_exact_parent_in_original_order(self):
+        events, result = self.capture_replay(('main', 'para26'))
+        self.assertEqual(sum(event[0] == 'execute' for event in events), 2)
+        self.assertEqual([item['parent'] for item in result['parentWorkflows']], ['main', 'para26'])
+
+    def test_failed_parent_replay_still_authenticates_all_inputs(self):
+        self.capture_replay(('main',), fail=True)
 
     def test_parent_offline_bodies_retain_builders_and_all_later_commands(self):
         for parent in gate.PARENTS:

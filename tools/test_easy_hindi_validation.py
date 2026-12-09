@@ -34,7 +34,7 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
     raw = path.read_bytes() if raw is None else raw
     rows = json.loads(raw)
     if relative not in known_files:
-        return para25_fresh_reviewed_fixture_rows(path, raw, rows)
+        return para24_fresh_reviewed_fixture_rows(path, raw, para25_fresh_reviewed_fixture_rows(path, raw, rows))
     assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Immutable fixture file hash changed'
     result, seen = copy.deepcopy(rows), set()
     for item in contract['transitions']:
@@ -55,7 +55,47 @@ def reviewed_fixture_rows(path, *, transitions=None, raw=None):
         assert index < len(rows) and rows[index] == before, 'Immutable fixture row no longer matches the reviewed before value'
         result[index] = copy.deepcopy(after)
     assert len(result) == len(rows), 'A fixture transition must not drop a case'
-    return para25_fresh_reviewed_fixture_rows(path, raw, fresh_reviewed_fixture_rows(path, raw, result))
+    return para24_fresh_reviewed_fixture_rows(path, raw, para25_fresh_reviewed_fixture_rows(path, raw, fresh_reviewed_fixture_rows(path, raw, result)))
+
+
+def para24_fresh_reviewed_fixture_rows(path, raw, rows):
+    """Replay 18 reviewed Para 24 answers without rewriting any historical fixture."""
+    audit = ROOT / 'docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09'
+    contract_raw = (audit / 'native-fixture-transitions.json').read_bytes()
+    assert hashlib.sha256(contract_raw).hexdigest() == '155ad3d4a500847c1b9889c54c0d85a06dbacd3845984916d1892b8ece62dc39', 'Para 24 exact transition contract changed'
+    contract = json.loads(contract_raw)
+    assert contract['baselineCommit'] == '23dc4622397386c1f2b3b559bd116190f7648ad6', 'Unknown Para 24 fixture baseline'
+    assert contract['appliesAfter'] == 'juz-25-fresh-reread-2026-12-09/native-fixture-transitions.json', 'Every older overlay must remain active'
+    known_files = {
+        'docs/easy-hindi-reviews/juz-23-24-review/literal-cases.json',
+        'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/literal-cases.json',
+        'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/reverse-cases.json',
+        'docs/easy-hindi-reviews/juz-24-deep-review-2026-12-08/note-cases.json',
+    }
+    assert set(contract['files']) == known_files, 'Only four immutable Para 24 fixture files may transition'
+    assert len(contract['transitions']) == 18, 'Exactly 18 inherited assertions were independently reconciled'
+    relative = path.relative_to(ROOT).as_posix()
+    if relative not in known_files:
+        return rows
+    assert hashlib.sha256(raw).hexdigest() == contract['files'][relative], 'Historical Para 24 fixture bytes changed'
+    result, seen = copy.deepcopy(rows), set()
+    for item in contract['transitions']:
+        file = f'docs/easy-hindi-reviews/{item["directory"]}/{item["file"]}'
+        assert file in known_files, 'Unreviewed Para 24 fixture path'
+        identity, before, after, index = item['identity'], item['before'], item['after'], item['index']
+        assert identity == {'ref': before['ref'], 'word': before.get('word')}, 'Inherited fixture identity changed'
+        assert (39, 32) <= tuple(map(int, identity['ref'].split(':'))) < (41, 47), 'Transition outside Para 24'
+        assert after['ref'] == identity['ref'] and item['reason'].strip(), 'Missing transition identity or reason'
+        if after.get('word') != identity['word']:
+            assert item['file'] == 'reverse-cases.json' and identity == {'ref': '39:61', 'word': 1} and after['word'] == 3, 'Only the reviewed correlative reverse owner may migrate'
+        assert type(index) is int and index >= 0 and (file, index) not in seen, 'Duplicate or invalid transition index'
+        seen.add((file, index))
+        if file != relative:
+            continue
+        assert index < len(rows) and rows[index] == before, 'Exact historical Para 24 predecessor differs'
+        result[index] = copy.deepcopy(after)
+    assert len(result) == len(rows), 'A transition must not remove an inherited assertion'
+    return result
 
 
 def para25_fresh_reviewed_fixture_rows(path, raw, rows):

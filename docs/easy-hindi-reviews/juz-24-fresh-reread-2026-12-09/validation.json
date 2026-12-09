@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-09",
+  "baselineCommit": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "scope": "39:32–41:46",
+  "productionJavaChanged": false,
+  "canonicalArabicChanged": false,
+  "checks": [
+    {
+      "name": "Easy Hindi compiler",
+      "result": "passed",
+      "authoredAyahs": 6229,
+      "retainedFatihaAyahs": 7
+    },
+    {
+      "name": "Canonical Quran offline pack build",
+      "result": "passed",
+      "surahs": 114,
+      "ayahs": 6236
+    },
+    {
+      "name": "Existing Python validation suite",
+      "result": "passed",
+      "tests": 110,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "Fresh review negative controls",
+      "result": "passed",
+      "tests": 25,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "Authenticated historical publication replay",
+      "result": "passed",
+      "topLevelImmutableCommands": 8,
+      "acceptedCommits": [
+        "23dc4622397386c1f2b3b559bd116190f7648ad6",
+        "ae01510318a6ddf82c4bb7d3606fd6d9842864d8",
+        "78d1f837bf302a1491d2b22427d06a97987ff960",
+        "0e39094e8b8f3c1006e3576400538d4b74d915b2"
+      ],
+      "nestedEarlierGatesPreserved": true
+    },
+    {
+      "name": "Retained Para24 native reader tests",
+      "result": "passed",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "bodyAyahs": 175,
+      "arabicBodyWords": 2520,
+      "arabicOpeningWords": 8,
+      "hindiTouchTargetsIncludingOpeningsPerWidth": 5335
+    },
+    {
+      "name": "Fresh Para24 native semantic tests",
+      "result": "passed",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "literalCases": 179,
+      "reverseCases": 256,
+      "cardCases": 134
+    }
+  ],
+  "nativeEnvironment": {
+    "runner": "Robolectric4.16.1",
+    "api": 35,
+    "graphics": "NATIVE",
+    "widthsPx": [
+      360,
+      510
+    ],
+    "hindiLayouts": [
+      "collapsed",
+      "expanded"
+    ],
+    "physicalDeviceTest": false
+  },
+  "fullNativeGate": {
+    "requiredBeforeMerge": true,
+    "expectedMethods": 226,
+    "inheritedMethodsRetained": 223,
+    "freshMethods": 3,
+    "evidence": "Full native CI artifacts and PR checks authenticate the tested commit; local full-suite results are recorded when execution completes."
+  },
+  "logSha256": {
+    "python-validation.txt": "5bac6a3d7a11df3d1b02bb32bcf83d8e6fe5e684bdd2ddecc9b722fad2119e7c",
+    "native-retained-focused.txt": "5893b504dfcb902bc156ff4ef35a31844890c2ec8f94b0e18024e2fc24835fda",
+    "native-fresh-focused.txt": "9c99ce5b192f8dc2febe24c6a01c201212fc9f3ed274e377f33054ccf54b43c0",
+    "negative-controls.txt": "bf882995cb1faa1cf2fcfaef8a504471f9747944aa36b1291075fcde514391f8",
+    "live-verification.json": "fb09d9c1171927418f45cc4c9acd3b719a3b3b8f0ed3bdf8187248a4ee588066",
+    "historical-verification.txt": "2d11e6fc744d48f7facb83cf7d7a40326148b761a5cab627d614d740a715ead8"
+  },
+  "rawLogSha256": {
+    "python-validation.txt": "5bac6a3d7a11df3d1b02bb32bcf83d8e6fe5e684bdd2ddecc9b722fad2119e7c",
+    "native-retained-focused.txt": "c0fa5aa389ddebe351edfed664187fbe3d468a02db47d380a30d4668a4dc4f19",
+    "native-fresh-focused.txt": "f536b4f6ae1ff5c9324c134a35fc79d4870d52407ac3df9e8e51993627911438",
+    "negative-controls.txt": "bf882995cb1faa1cf2fcfaef8a504471f9747944aa36b1291075fcde514391f8",
+    "live-verification.json": "fb09d9c1171927418f45cc4c9acd3b719a3b3b8f0ed3bdf8187248a4ee588066",
+    "historical-verification.txt": "2d11e6fc744d48f7facb83cf7d7a40326148b761a5cab627d614d740a715ead8"
+  },
+  "transcriptFormatting": "Only trailing whitespace was removed from text transcript lines; raw transcript hashes are also recorded."
+}

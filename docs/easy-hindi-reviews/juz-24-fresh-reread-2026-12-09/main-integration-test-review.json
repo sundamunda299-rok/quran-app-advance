@@ -1,0 +1,55 @@
+{
+  "baseline": "23dc4622397386c1f2b3b559bd116190f7648ad6",
+  "publishedPara24": "8578ddd508b53b78df2295a4a92f5f7c2d316787",
+  "acceptedConcurrentMain": "d11874a4b6bab6253733fcbd065a08bb7f6c1a7a",
+  "manualEditsNeeded": false,
+  "files": {
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": {
+      "baselineSha256": "2fba357a060b8e7a9515df5bd4bede885917756313196c673c9a7014475ce146",
+      "publishedPara24Sha256": "ad3109d0bcdcfaefe6381e53069c4ba68fc046187783944bb2218f379e9dadb6",
+      "acceptedMainSha256": "f052e7d5e51e9c17bed5ba53e9c3109049d737e2e66525a6ba14353362e5cb0c",
+      "combinedSha256": "be26ac756f6f5521eddf2b428cb7b179a227cdf41d425c2827b7b57e5c14be89",
+      "exactConflictFreeThreeWayMerge": true,
+      "mainMethodCount": 224,
+      "para24MethodCount": 226,
+      "combinedMethodCount": 227,
+      "methodsAddedToMain": [
+        "juzTwentyFourFreshRereadLiteralTargetsAtBothWidths",
+        "juzTwentyFourFreshRereadReverseTargetsAtBothWidths",
+        "juzTwentyFourFreshRereadWordCardsAtBothWidths"
+      ],
+      "methodsAddedToPara24": [
+        "paraTwentyNineContinuationHighlightsBothAyahs"
+      ],
+      "allMainMethodBodiesUnchanged": true,
+      "allPara24MethodBodiesUnchanged": true,
+      "combinedHelpersSha256": "6d4ccc68af1e971b6aa7b4764a2a4f7cf7e5f712ae12e3253dc4ad6c51f694aa",
+      "helpersExactlyPublishedPara24": true
+    },
+    "tools/test_easy_hindi_validation.py": {
+      "baselineSha256": "7b51c8278f4a037c1101906ca270ecac84dd3420b0c47c80eb5ca63eef940db5",
+      "publishedPara24Sha256": "4eea076eeaae2ad8adb7dd1bc9087b0fc8717dacf9b4bd37ca8682ccae42e299",
+      "acceptedMainSha256": "e1cdf64da4bec8814d790ca8a97c8e7358a889f2346973e0e32cfb69e95387f4",
+      "combinedSha256": "efa943118bda6b5abb013beadcc020b28c14ba7db85f19b59e9d97252471f64f",
+      "exactConflictFreeThreeWayMerge": true,
+      "declaredMethodCount": 87,
+      "concreteTestCaseCount": 110,
+      "allMainMethodBodiesUnchanged": true,
+      "mainChangesPreservedFromPara24": [
+        "AlignmentReleaseGate.test_juz20_30_phrase_meanings_do_not_masquerade_as_one_word"
+      ],
+      "para24HelperAndDispatcherExactlyPreserved": true,
+      "combinedHelpersSha256": "95f1e252bba41f0b1bf9e62db4dc2f103764d949a6000decc1f4fa16320404e1"
+    }
+  },
+  "productionReaderSources": {
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": {
+      "exactAcceptedMain": true,
+      "sha256": "5f46abd6c383ee5930f7d05b6f9050046e3dfad6c39951751dcf30f2a7859a99"
+    },
+    "app/src/main/java/com/aaris/quran/MainActivity.java": {
+      "exactAcceptedMain": true,
+      "sha256": "880683eb8f1def40a5fba5d8501ab83d7c45056c043c50faebca6f81f409b430"
+    }
+  }
+}

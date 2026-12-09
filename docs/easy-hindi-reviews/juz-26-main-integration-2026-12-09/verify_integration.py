@@ -5,7 +5,7 @@ The two parent Git trees remain the authority for every inherited byte. This
 integration never changes an old publication seal to make it accept a new tree.
 Only six shared integration files have new, separately sealed successors. The
 unchanged historical gates run in their exact parent checkouts; the current
-Para 20, 25, 26, 27 and 29 semantic cases run against the live combined data.
+Para 20, 24, 25, 26, 27 and 29 semantic cases run against the live combined data.
 """
 from __future__ import annotations
 
@@ -25,18 +25,19 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-MAIN = '7200dccee529bcfaae322b8278fa1da0a2737def'
-MAIN_TREE = 'b363fe71b304550cf905cbca053dc980295d014c'
+MAIN = 'dd3e027c6f2488f11214347a2594b03641857771'
+MAIN_TREE = '7d9c8d198397c38a11407c8f7c5bcf070a224b6f'
 REVIEWED = 'c25ac9e70ad5109fa8dfca226e4559770ed9f370'
 REVIEWED_TREE = '21bb2ebd5d493b3c0de1d45849186a2af26ef2c6'
 COMMON = '78d1f837bf302a1491d2b22427d06a97987ff960'
 COMMON_TREE = 'a3dc9ef6eb18cdee903fbfb5e034f5054d83d911'
-EDITION = '1.3.74'
-CONTRACT_SHA256 = 'fc7486781381db1b0a23ca2352f6d2463cb11dc76deeb5a9472c9ce2c20ee260'
+EDITION = '1.3.75'
+CONTRACT_SHA256 = 'ebe7f1de46757912b7148bfee64d3963daf7d2dec51af3e953c943b8c336d897'
 CONTRACT = DIRECTORY + '/integration-contract.json'
 SELF = DIRECTORY + '/verify_integration.py'
 PARA26 = 'docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09'
 PARA20 = 'docs/easy-hindi-reviews/juz-20-fresh-reread-2026-12-09'
+PARA24 = 'docs/easy-hindi-reviews/juz-24-fresh-reread-2026-12-09'
 PARA25 = 'docs/easy-hindi-reviews/juz-25-fresh-reread-2026-12-09'
 PARA27_SECOND = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08'
 PARA27_FRESH = 'docs/easy-hindi-reviews/juz-27-fresh-reread-2026-12-09'
@@ -84,11 +85,18 @@ SNAPSHOTS = {
                                      '1908ce14b7bf2987a21ec963edc336b5b7f86433', True),
     'accepted-para25-fresh-publication': ('23dc4622397386c1f2b3b559bd116190f7648ad6',
                                         'ea05a41690cf500a7b866c89b3c25eba6eb60b8c', True),
+    'accepted-para24-publication': ('8578ddd508b53b78df2295a4a92f5f7c2d316787',
+                                    '2fabbab134d11c11b663b5eae4f02b75cbb00acc', True),
+    'accepted-para20-publication': ('7200dccee529bcfaae322b8278fa1da0a2737def',
+                                    'b363fe71b304550cf905cbca053dc980295d014c', True),
+    'accepted-para24-integrated-publication': ('5c2e1e987112bcfbe9b571cc11b8642d3613969f',
+                                               '255379f6a78c0f3e091a799976315369a28dda6b', True),
 }
 PARENT_SNAPSHOTS = {
     'main': ('accepted-para27', 'accepted-para29', 'accepted-para27-second-baseline',
              'accepted-para27-fresh-baseline', 'accepted-para25-fresh-baseline',
-             'accepted-para25-fresh-publication'),
+             'accepted-para25-fresh-publication', 'accepted-para24-publication',
+             'accepted-para20-publication', 'accepted-para24-integrated-publication'),
     'para26': ('accepted-para27', 'accepted-para29', 'accepted-para27-second-baseline',
                'accepted-para27-before-para26'),
 }
@@ -285,7 +293,7 @@ def metadata_updates():
             'reviewStatus': '; '.join(statuses[:-1] + [STATUS_ADDITION, statuses[-1]]),
             'latestAudit': reviewed['latestAudit'],
             'paraTwentySixDeepReview20261209': reviewed['paraTwentySixDeepReview20261209'],
-            'priorJuzTwentyFreshRereadAudit': before['latestAudit']}
+            'priorJuzTwentyFourIntegratedRereadAudit': before['latestAudit']}
 
 
 def expected_manifest(root=ROOT):
@@ -347,10 +355,10 @@ def verify_native_inventory(raw, root=ROOT):
     before, accepted, reviewed = (helper.native_methods(original(commit, NATIVE))[0]
                                  for commit in (COMMON, MAIN, REVIEWED))
     actual, _ = helper.native_methods(raw)
-    require((len(before), len(accepted), len(reviewed)) == (217, 229, 221),
+    require((len(before), len(accepted), len(reviewed)) == (217, 233, 221),
             'The authenticated parent native inventories differ')
     expected = merged_methods(before, accepted, reviewed)
-    require(len(expected) == 233 and actual == expected,
+    require(len(expected) == 237 and actual == expected,
             'Native test methods differ from the complete reviewed parent union')
     return len(actual)
 
@@ -389,10 +397,59 @@ def live_para20(root=ROOT):
             'individuallyDocumentedAyahReadings': readings, 'finalCrossReviewedAyahs': reread}
 
 
+def live_para24(root=ROOT):
+    """Run the accepted Para 24 cases without its earlier whole-publication assumptions."""
+    gate = module('para26_integration_live_para24', Path(root) / PARA24 / 'verify_integration.py')
+    previous = gate.load_previous(root)
+    published_seals = previous.load_seals(root)
+    integration_seals = gate.load_seals(root)
+    additional = gate.verify_additional_changes(integration_seals, root)
+    changed = set(published_seals['sourceRows'])
+    require(not (changed & additional), 'Accepted Para 24 original and additional changes overlap')
+    paragraphs = set(published_seals['mainHindiRefs'])
+    old, layers, counts = previous.verify_compilation(root)
+    overlays, transitions = previous.transitioned_fixtures(published_seals, root)
+    fixtures = gate.verify_para24_cases(previous, old, layers, overlays, root)
+    require(counts == integration_seals['coverageCounts']
+            and (len(changed | additional), len(paragraphs), fixtures['changedWordCards'],
+                 fixtures['additionalChangedWordCards']) == (91, 16, 148, 14),
+            'Accepted Para 24 content or structural coverage changed')
+    return {**counts, **fixtures, 'publishedChangedAyahs': len(changed),
+            'additionalChangedAyahs': len(additional), 'changedAyahs': len(changed | additional),
+            'changedMainHindi': len(paragraphs), 'exactHistoricalTransitions': transitions}
+
+
+def live_para25_changes(gate, root=ROOT):
+    """Authenticate complete main files, then retain the exact in-scope Para 25 transitions."""
+    ledger = read_json(safe_bytes(root, PARA25 + '/changes.json'))
+    require((ledger['baselineCommit'], ledger['baselineTree']) == (gate.BASELINE, gate.BASELINE_TREE)
+            and ledger['scope'] == {'firstRef': '41:47', 'lastRef': '45:37'},
+            'Para 25 change receipt has the wrong baseline/scope')
+    changes = {item['ref']: item for item in ledger['changes']}
+    require(len(changes) == len(ledger['changes']) == len(gate.REVIEWED_ROWS) == 22
+            and set(changes) == set(gate.REVIEWED_ROWS),
+            'Exact independently reviewed Para 25 source changes are required')
+    changed, paragraphs = set(), set()
+    for path in sorted(gate.SOURCE_PATHS):
+        raw = safe_bytes(root, path)
+        require(raw == original(MAIN, path), 'Complete accepted main source changed: ' + path)
+        before = [row for row in read_json(gate.original(path)) if row['ref'] in gate.REFS]
+        after = [row for row in read_json(raw) if row['ref'] in gate.REFS]
+        changed |= gate.check_source_transition(before, after, changes)
+        paragraphs.update(old['ref'] for old, new in zip(before, after)
+                          if old['fullAyahEasy'] != new['fullAyahEasy'])
+    require(changed == set(gate.REVIEWED_ROWS) and paragraphs == gate.MAIN_HINDI_REFS,
+            'Exact accepted Para 25 source transitions changed')
+    for path in sorted(gate.GENERATED_PATHS):
+        require(safe_bytes(root, path) == original(MAIN, path),
+                'Complete accepted main generated content changed: ' + path)
+    return changed, paragraphs
+
+
 def live_para25(root=ROOT):
     """Retain exact old/current Para 25 cases without mutating its sealed gate."""
     gate = module('para26_integration_live_para25', Path(root) / PARA25 / 'verify_integration.py')
-    changed, paragraphs = gate.verify_changes(root)
+    changed, paragraphs = live_para25_changes(gate, root)
     layers, counts = gate.verify_compilation(root)
     readings = gate.verify_reading_receipts(layers, root)
     transition = read_json(safe_bytes(root, PARA25 + '/native-fixture-transitions.json'))
@@ -420,6 +477,7 @@ def live_para25(root=ROOT):
 def verify_live_invariants(root=ROOT):
     verify_files(root)
     verify_metadata(root)
+    historical_parents = verify_replay_workflow(safe_bytes(root, WORKFLOW))
     native = verify_native_inventory(safe_bytes(root, NATIVE), root)
     python = verify_python_inventory(safe_bytes(root, PYTHON_TESTS), root)
     semantics = module('para26_integration_live_para26', Path(root) / PARA26 / 'verify_semantics.py')
@@ -428,12 +486,14 @@ def verify_live_invariants(root=ROOT):
     require(len(publication.verify_source_scope(root)) == 100 and publication.verify_prior_fixtures(root) == 85,
             'Exact Para 26 source/fixture migrations changed')
     para20 = live_para20(root)
+    para24 = live_para24(root)
     para25 = live_para25(root)
     para29_gate = module('para26_integration_live_para29', Path(root) / PARA29 / 'verify_review.py')
     para29_layers = para29_gate.read_layers()
     para29, para29_cards = para29_gate.verify_layers(para29_layers, para29_gate.canonical_words(Path(root)))
     para29['independentCases'] = para29_gate.verify_oracles(para29_layers, para29_cards, Path(root) / PARA29)
-    return {'nativeMethods': native, 'pythonTests': python, 'para26': para26, 'para20': para20,
+    return {'nativeMethods': native, 'pythonTests': python, 'historicalReplayParents': historical_parents,
+            'para26': para26, 'para20': para20, 'para24': para24,
             'para25And27': para25, 'para29': para29}
 
 
@@ -452,6 +512,53 @@ def extract_offline_script(raw):
 def parent_offline_script(parent):
     require(parent in PARENTS, 'Unknown historical workflow parent')
     return extract_offline_script(original(PARENTS[parent][0], WORKFLOW))
+
+
+def workflow_jobs(raw):
+    text = raw.decode()
+    require(text.count('\njobs:\n') == 1, 'Workflow job boundary differs')
+    text = text.split('\njobs:\n', 1)[1]
+    headers = list(re.finditer(r'^  ([A-Za-z_][\w-]*):[ \t]*\n', text, re.M))
+    require(headers and not text[:headers[0].start()].strip(), 'Workflow job declarations differ')
+    names = [match[1] for match in headers]
+    require(len(names) == len(set(names)), 'Duplicate workflow job')
+    return {match[1]: text[match.start():headers[index + 1].start() if index + 1 < len(headers) else len(text)]
+            for index, match in enumerate(headers)}
+
+
+def workflow_preparation(job, step_name):
+    marker = '      - name: ' + step_name + '\n'
+    require(job.count('    steps:\n') == 1 and job.count(marker) == 1,
+            'Historical replay preparation boundary differs')
+    return job.split('    steps:\n', 1)[1].split(marker, 1)[0]
+
+
+def verify_replay_workflow(raw):
+    """Require both unconditional, isolated historical jobs before accepting a new seal."""
+    jobs = workflow_jobs(raw)
+    require(set(jobs) == {'verify', 'reader-taps', 'historical-replays'},
+            'Complete current and historical job inventory differs')
+    historical = jobs['historical-replays']
+    prefix = historical.split('    steps:\n', 1)[0]
+    lines = [line for line in prefix.splitlines() if line.strip()
+             and not line.lstrip().startswith('#') and not re.match(r'^    name: ', line)]
+    require(lines == ['  historical-replays:', '    runs-on: ubuntu-latest',
+                      '    timeout-minutes: 60', '    strategy:', '      fail-fast: false',
+                      '      matrix:', '        parent: [main, para26]'],
+            'Both historical parents must have unconditional isolated runner jobs')
+    require(not re.search(r'^\s*(?:-\s*)?(?:if|continue-on-error):', historical, re.M),
+            'Historical replay jobs and steps must not be optional')
+    prepare = workflow_preparation(historical, 'Replay the exact historical offline workflow')
+    require(prepare.strip() and prepare == workflow_preparation(
+        jobs['verify'], 'Rebuild and verify all evidence with networking disabled'),
+        'Each historical runner must prepare every exact parent and nested snapshot')
+    expected = ('python3 ' + SELF + ' --replay-parent "${{ matrix.parent }}" '
+                '--main-snapshot "$RUNNER_TEMP/accepted-main-before-para26" '
+                '--para26-snapshot "$RUNNER_TEMP/reviewed-para26-before-main"\n')
+    require(extract_offline_script(historical.encode()) == expected
+            and raw.decode().count('--replay-parent') == 1 and '--replay-both' not in raw.decode(),
+            'Historical matrix must execute its selected exact parent once')
+    return list(PARENTS)
 
 
 def replay_plan(parent, snapshot):
@@ -500,7 +607,14 @@ def verify(root=ROOT):
             'mainOutsidePara26Preserved': True, 'reviewedPara26Preserved': True, **result}
 
 
-def replay_both(main_snapshot, para26_snapshot):
+def validate_replay_selection(parents):
+    require(tuple(parents) in (('main',), ('para26',), ('main', 'para26')),
+            'Select one known historical parent or both in their original order')
+    return tuple(parents)
+
+
+def replay_parents(parents, main_snapshot, para26_snapshot):
+    selected = validate_replay_selection(parents)
     run_temp = Path(os.environ.get('RUNNER_TEMP', ''))
     require(run_temp.is_absolute() and run_temp == run_temp.resolve(), 'RUNNER_TEMP must be an absolute unredirected directory')
     locations = {'main': Path(main_snapshot), 'para26': Path(para26_snapshot)}
@@ -526,7 +640,7 @@ def replay_both(main_snapshot, para26_snapshot):
     environment['RUNNER_TEMP'] = str(run_temp)
     completed = []
     try:
-        for name in ('main', 'para26'):
+        for name in selected:
             plan = replay_plan(name, locations[name])
             validate_replay_plan(plan, name, locations[name])
             print('Replaying unchanged complete offline workflow for ' + name + ' ' + plan['commit'], flush=True)
@@ -547,13 +661,26 @@ def replay_both(main_snapshot, para26_snapshot):
             'nestedHistoricalSnapshotsAuthenticated': list(SNAPSHOTS)}
 
 
+def replay_both(main_snapshot, para26_snapshot):
+    return replay_parents(('main', 'para26'), main_snapshot, para26_snapshot)
+
+
+def replay_parent(parent, main_snapshot, para26_snapshot):
+    return replay_parents((parent,), main_snapshot, para26_snapshot)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--replay-both', action='store_true')
+    replay_options = parser.add_mutually_exclusive_group()
+    replay_options.add_argument('--replay-both', action='store_true')
+    replay_options.add_argument('--replay-parent', choices=tuple(PARENTS))
     parser.add_argument('--main-snapshot', type=Path)
     parser.add_argument('--para26-snapshot', type=Path)
     args = parser.parse_args()
-    require(args.replay_both == bool(args.main_snapshot) == bool(args.para26_snapshot),
-            'Supply --replay-both and both exact parent snapshot paths together')
-    print(json.dumps(replay_both(args.main_snapshot, args.para26_snapshot) if args.replay_both else verify(),
-                     ensure_ascii=False, indent=2))
+    replay = args.replay_both or bool(args.replay_parent)
+    require(replay == bool(args.main_snapshot) == bool(args.para26_snapshot),
+            'Supply a replay selection and both exact parent snapshot paths together')
+    result = (replay_both(args.main_snapshot, args.para26_snapshot) if args.replay_both else
+              replay_parent(args.replay_parent, args.main_snapshot, args.para26_snapshot)
+              if args.replay_parent else verify())
+    print(json.dumps(result, ensure_ascii=False, indent=2))
