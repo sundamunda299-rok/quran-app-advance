@@ -22,11 +22,11 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = '68ccc016017975b207af586010ec9fc87b3f62fd'
-BASELINE_TREE = '38813b9ba60e93e1fee6de7eeccc376a1f65ee73'
-BASELINE_FILE_COUNT = 3367
-EDITION = '1.3.86'
-PREVIOUS = 'docs/easy-hindi-reviews/juz-12-fresh-reread-2026-12-09'
+BASELINE = '2982bc64c4e4096e349ae7ce9f8e612af0803485'
+BASELINE_TREE = 'fed4273c53c50809319f0068f707b3a8bda0b388'
+BASELINE_FILE_COUNT = 3405
+EDITION = '1.3.87'
+PREVIOUS = 'docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
 BUILDER = 'tools/build_easy_hindi.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
@@ -37,7 +37,7 @@ MANIFEST = 'data/easy-hindi/manifest.json'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
-CONTRACT_SHA256 = '2a8532398f6c07cc90a49fff70c2724fa6c41899486474c11e591f6b97f04734'
+CONTRACT_SHA256 = '563b8869c6e29d36c05dcea804de89da677f7446bcbe4d7bd4c6f30c4c3d676c'
 SOURCES = {f'source-vault/easy-hindi/surah-{s:03}.json' for s in (15, 16)}
 GENERATED = {f'{d}/{s:03}.json' for d in ('data/easy-hindi', 'app/src/main/assets/easy-hindi')
              for s in (15, 16)}
@@ -240,14 +240,17 @@ def expected_workflow():
         require(text.count(anchor) == 1, 'Accepted offline job differs: ' + name)
         text = text.replace(anchor, preparation + anchor, 1)
     old_gate = f'python3 {PREVIOUS}/integration.py'
-    require(text.count(old_gate) == 14, 'Accepted Para 12 gate routes differ')
+    require(text.count(old_gate) == 15, 'Accepted Para 13 gate routes differ')
     text = text.replace(old_gate, f'python3 {DIRECTORY}/integration.py')
-    # The accepted Para 12 workflow has one direct new-review test. Its three
-    # --previous-script routes are inherited flags and must keep their arguments.
-    old_test = f'          python3 {PREVIOUS}/test_review.py\n'
-    require(text.count(old_test) == 1, 'Accepted Para 12 direct test route differs')
-    anchor = f'          python3 {DIRECTORY}/integration.py --para12-test test_review.py\n'
-    text = text.replace(old_test, anchor, 1)
+    # Keep inherited --accepted-check, --previous-script and every older flag.
+    # The two direct Para 13 scripts run inside the exact accepted publication.
+    for name in ('verify.py', 'test_review.py'):
+        old_test = f'          python3 {PREVIOUS}/{name}\n'
+        require(text.count(old_test) == 1, 'Accepted Para 13 direct route differs: ' + name)
+        text = text.replace(old_test,
+                            f'          python3 {DIRECTORY}/integration.py --para13-test {name}\n', 1)
+    anchor = f'          python3 {DIRECTORY}/integration.py --para13-test test_review.py\n'
+    require(text.count(anchor) == 1, 'Accepted Para 13 review replay route differs')
     text = text.replace(anchor, anchor
                         + f'          python3 {DIRECTORY}/verify.py\n'
                         + f'          python3 {DIRECTORY}/test_review.py\n'
@@ -347,7 +350,7 @@ def verify_native(helper, root=ROOT):
 
 def verify_workflow(root=ROOT):
     require(safe_bytes(root, WORKFLOW) == expected_workflow(),
-            'Workflow differs beyond exact Para 12 preservation and Para 14 replay routing')
+            'Workflow differs beyond exact Para 13 preservation and Para 14 replay routing')
 
 
 def verify(root=ROOT):
@@ -391,16 +394,16 @@ def main():
     parser.add_argument('--current-only', action='store_true')
     parser.add_argument('--para14-baseline-snapshot', type=Path,
                         default=Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-para14-baseline')
-    parser.add_argument('--para12-test', choices=('verify.py', 'test_review.py'))
+    parser.add_argument('--para13-test', choices=('verify.py', 'test_review.py'))
     args, forwarded = parser.parse_known_args()
-    require(not args.current_only or not (forwarded or args.para12_test),
+    require(not args.current_only or not (forwarded or args.para13_test),
             'Current-only cannot skip a requested replay')
-    require(not args.para12_test or not forwarded, 'Accepted test cannot replace a historical replay')
+    require(not args.para13_test or not forwarded, 'Accepted test cannot replace a historical replay')
     result = verify()
     if not args.current_only:
         authenticate_snapshot(args.para14_baseline_snapshot)
         command = [sys.executable, '-B', str(args.para14_baseline_snapshot / PREVIOUS /
-                                            (args.para12_test or 'integration.py')), *forwarded]
+                                            (args.para13_test or 'integration.py')), *forwarded]
         environment = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}
         for name in ('PYTHONPATH', 'PYTHONHOME', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE'):
             environment.pop(name, None)

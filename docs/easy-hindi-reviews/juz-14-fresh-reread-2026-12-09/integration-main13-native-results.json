@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "scope": "Focused native verification after integrating accepted Para 13 main into the Para 12 plus Para 14 tree; 23 selected methods out of 289 discovered methods.",
+  "incomingMain": "2982bc64c4e4096e349ae7ce9f8e612af0803485",
+  "gitHeadAtRun": "62505e06a1cfefa7d7983334059c3f76e656fbbb",
+  "counts": {
+    "tests": 23,
+    "passed": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "selectedMethods": [
+    "continuationPageRoutingPreservesLegacyAdjacentPolicy",
+    "juzFifteenContinuationGraphDetachesWithoutStaleSelection",
+    "juzFifteenContinuationScrollKeepsNewSourceSelection",
+    "juzFifteenDisplayedContinuationsKeepMissingSourceFallback",
+    "juzFifteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+    "juzFifteenExactSuppliedTextKeepsSelectionAndPinState",
+    "juzFourteenContinuationScrollKeepsNewSourceSelection",
+    "juzFourteenDisplayedContinuationsKeepMissingSourceFallback",
+    "juzFourteenDisplayedContinuationsShareExactSourcesAcrossAyahs",
+    "juzFourteenIndependentReverseTargetsAtBothWidthsAndLayouts",
+    "juzFourteenReviewedContinuationsAtBothWidthsAndLayouts",
+    "juzFourteenReviewedLiteralTargetsAtBothWidths",
+    "juzFourteenReviewedWordMeaningsAtBothWidths",
+    "juzTenToTwentyFollowupKeepsCompletePredicatesAndSharedWords",
+    "juzThirteenAndFourteenSelectPreciseHindiPhrases",
+    "juzTwelveFreshVerbCardKeepsExactIndependentHindiOwners",
+    "paraFourteenSeparatesParticlesAndPredicates",
+    "paraThirteenSeparatesNeighboursAndCaseMarkers",
+    "paraThirteenWordReviewIndependentReverseTargetsAtBothWidths",
+    "paraThirteenWordReviewIndividualMeaningsAndNotesAtBothWidths",
+    "paraThirteenWordReviewLiteralSelectionsAtBothWidths",
+    "productionTapsForEveryJuzFourteenWordAtBothWidthsAndLayouts",
+    "productionTapsForEveryJuzThirteenAndFourteenWord"
+  ],
+  "addedForIncomingPara13": [
+    "paraThirteenWordReviewLiteralSelectionsAtBothWidths",
+    "paraThirteenWordReviewIndependentReverseTargetsAtBothWidths",
+    "paraThirteenWordReviewIndividualMeaningsAndNotesAtBothWidths",
+    "paraThirteenSeparatesNeighboursAndCaseMarkers"
+  ],
+  "repositoryMethodCount": 289,
+  "exactFocusedCoverage": true,
+  "freshJvmBatchSizes": [
+    8,
+    8,
+    6,
+    1
+  ],
+  "testReruns": 0,
+  "execution": {
+    "runner": "Focused sequential calls to the unchanged run_batch helper in run_parallel_reader.py, using the unchanged batches_for and report-reading helpers imported from native-reader/run_all.py.",
+    "androidApi": 35,
+    "graphicsMode": "NATIVE",
+    "startedUtc": "2026-12-09T13:07:32.191022+00:00",
+    "finishedUtc": "2026-12-09T13:09:51.008671+00:00",
+    "wallSeconds": 138.817,
+    "jdkHome": "/workspace/scratch/aa0fe6207b1e/tooling/para14-temurin17/jdk-17.0.21.1+2",
+    "maven": "/workspace/scratch/aa0fe6207b1e/tooling/apache-maven-3.9.9/bin/mvn",
+    "mavenArgs": [
+      "-s",
+      "/workspace/scratch/aa0fe6207b1e/maven-settings.xml",
+      "-Dmaven.repo.local=/workspace/scratch/aa0fe6207b1e/maven-cache",
+      "-Drobolectric.dependency.dir=/workspace/scratch/aa0fe6207b1e/native-para14-main13-23-run2-work/sdk"
+    ]
+  },
+  "sourceIdentity": {
+    "readerPath": "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+    "readerSha256": "6f8ffde73e8a6721ed60284aa1df379db2eb29c472f6ab9091378662b9a120ac",
+    "runnerSha256": "c1377c7b1a8e6f6fca5403f8411f8595e61bebad576913e3fc2fcab1c823204b",
+    "linkedAyahTranslationSha256": "51cb766e0f0912bc05be0c4fef5c5527963e6657d1f02484a3da90008d87b5ba",
+    "runtimeSha256": {
+      "app/src/main/assets/easy-hindi/011.json": "2f3bada679e4fbca463924879918f13b7a68f3401d238f7e2fc75edf626ad994",
+      "app/src/main/assets/easy-hindi/012.json": "9ccf90f45f628dd5b6739c6423f553ac7d4e39e6bf8160958020cde63ef1aec1",
+      "app/src/main/assets/easy-hindi/013.json": "1217e0acd8bc51eb30764e829d8f8679a87f4ae98038c0294953e678fd88fe60",
+      "app/src/main/assets/easy-hindi/014.json": "3e7681fdc0a2a67918e6cc90d04482d790b43373c807532905fcaa9a2198ad9b",
+      "app/src/main/assets/easy-hindi/015.json": "4b88399f8cede689991982dcda9c36dc712c82acca941176a6a7368fc052a8b3",
+      "app/src/main/assets/easy-hindi/016.json": "9b605751c9d1d1b21a1b8c2cfed37c8326990dd8dc44d3e89a99ddc68369d63d",
+      "app/src/main/assets/easy-hindi/manifest.json": "0e6b001b1cdb1d608c9c5bc0aae7eb98e4c43085b546bc99d05d4fab1cc7d919"
+    },
+    "acceptedIncomingSourceExportRuntimeSha256": {
+      "source-vault/easy-hindi/surah-011.json": "25970195d4ef28d5b1e4fb87ff02b621587261d09d9d51b59896ab998d1b18ef",
+      "data/easy-hindi/011.json": "7d4f2a0bda12681c5861f8af6ab0760f1062a994b6980941e116b9bd0fac23d7",
+      "app/src/main/assets/easy-hindi/011.json": "2f3bada679e4fbca463924879918f13b7a68f3401d238f7e2fc75edf626ad994",
+      "source-vault/easy-hindi/surah-012.json": "dbf0ee9e903a7c085d4f3489825d16a2b99a23b386af4e0dd8325bc92e78f878",
+      "data/easy-hindi/012.json": "66fa271aef0880d1c19fb00ecedff9606a9522ff148b8b987534af7707731f29",
+      "app/src/main/assets/easy-hindi/012.json": "9ccf90f45f628dd5b6739c6423f553ac7d4e39e6bf8160958020cde63ef1aec1",
+      "source-vault/easy-hindi/surah-013.json": "3158de0c2b75eb17d554ad7bf943bbe7c1be986c9aae5340374c844e06b70ac5",
+      "data/easy-hindi/013.json": "78ac46c634d7d75bb9aca3b5a0665dddc997fa761554d7009ab22d3b2e556ee1",
+      "app/src/main/assets/easy-hindi/013.json": "1217e0acd8bc51eb30764e829d8f8679a87f4ae98038c0294953e678fd88fe60",
+      "source-vault/easy-hindi/surah-014.json": "2ed75446d4063ff9fb86d86330f1738ceb255f9cc44cfc312b959f682350e97a",
+      "data/easy-hindi/014.json": "a3be27ec399717ffe651181c3ce80674341e4f2d5a71106155f89ac21817f966",
+      "app/src/main/assets/easy-hindi/014.json": "3e7681fdc0a2a67918e6cc90d04482d790b43373c807532905fcaa9a2198ad9b"
+    },
+    "runnerPath": "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/run_parallel_reader.py",
+    "legacyRunnerPath": "docs/easy-hindi-reviews/native-reader/run_all.py",
+    "legacyRunnerSha256": "7fbc893b1a32be45e9966c2f7bdcdbe8c473e117dfd4c0a53743f40d12610a56"
+  },
+  "inputStability": {
+    "legacyRunnerRepositoryFiles": 459,
+    "preparedFiles": 38,
+    "allInputsUnchanged": true,
+    "changedPaths": [],
+    "independentlyRecheckedAfterCompletion": true
+  },
+  "supplementalDependency": {
+    "qualification": "Authenticated separately because the accepted runner input list does not yet enumerate this new Para 13 helper dependency. The runner was left unchanged.",
+    "beforeSha256": {
+      "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc"
+    },
+    "afterSha256": {
+      "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc"
+    },
+    "unchanged": true
+  },
+  "historicalNativeEvidence": {
+    "filesSha256": {
+      "/workspace/scratch/aa0fe6207b1e/quran-app-advance/docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/native-full-results.json": "2e465e8e68bb4a3575cab9148042824e06669b4ceaaf4f068e65923615792f5a",
+      "/workspace/scratch/aa0fe6207b1e/quran-app-advance/docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/integration-native-results.json": "546fa96b4aae7d4714a71d073a4ad16384e05b2a9bdc6297ca69ead7aacb5586",
+      "/workspace/scratch/aa0fe6207b1e/para14-native-full-288-evidence.zip": "802d3cae2c5f0f67bbda9eaad684e18ec5d69db1f15b3315dcc603d86f16067f",
+      "/workspace/scratch/aa0fe6207b1e/para14-integration-native-19-evidence.zip": "7c14d37292a3ee85c29a00e9cc744eef112e4389fac71ea0d22bdf9d7d0c36e9"
+    },
+    "allFilesUnchanged": true,
+    "para14RuntimeAssetsUnchanged": true
+  },
+  "evidence": {
+    "rawArchivePath": "/workspace/scratch/aa0fe6207b1e/para14-main13-integration-native-23-evidence.zip",
+    "rawArchiveBytes": 263053,
+    "rawArchiveSha256": "829aed91cc4b8523ad194cb1a5a2be5256c0d244f1b63afb49d754807cbe29f8",
+    "resultsPath": "/workspace/scratch/aa0fe6207b1e/native-para14-main13-23-run2-results/results.json",
+    "resultsSha256": "3a463d483d7b8fd73fab6d619b0d09d1b7b76d38cb3f0d9aa59f6144050543e9",
+    "inputsPath": "/workspace/scratch/aa0fe6207b1e/native-para14-main13-23-run2-results/inputs.json",
+    "inputsSha256": "853915831e6a25285504263954386f7abe809a5e5ee22f95f17938d11b8a3c5f",
+    "independentlyReconciledXmlReports": 4
+  },
+  "initialEnvironmentAttempt": {
+    "resultsPath": "/workspace/scratch/aa0fe6207b1e/native-para14-main13-23-results/results.json",
+    "testsExecuted": 0,
+    "mavenExit": null,
+    "problem": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/513cbe21a4a2/tooling/apache-maven-3.9.9/bin/mvn'",
+    "allSourceInputsIdenticalToSuccessfulAttempt": true,
+    "recovery": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.tar.gz",
+      "checksumUrl": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.tar.gz.sha512",
+      "archiveBytes": 9102945,
+      "archiveSha512": "a555254d6b53d267965a3404ecb14e53c3827c09c3b94b5678835887ab404556bfaf78dcfe03ba76fa2508649dca8531c74bca4d5846513522404d48e8c4ac8b",
+      "maven": "/workspace/scratch/aa0fe6207b1e/tooling/apache-maven-3.9.9/bin/mvn",
+      "launcherSha256": "cefd49221acba7ebbbdc92b6f8af9395f3024019d1431b3ced7c88d222d0dc46",
+      "launcherMatchesEarlierFullSuite": true
+    }
+  },
+  "remainingGate": "Hosted CI must execute all 289 methods on this combined tree before merge; this receipt covers the focused local 23-method set.",
+  "limits": {
+    "physicalAndroidDeviceTest": false,
+    "emulatorOrApkInstallation": false
+  }
+}

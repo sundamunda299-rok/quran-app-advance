@@ -1,0 +1,81 @@
+{
+  "status": "passed",
+  "errors": [],
+  "scope": "15:1–99;16:1–128",
+  "baseline": "2982bc64c4e4096e349ae7ce9f8e612af0803485",
+  "readingCoverage": {
+    "primaryAyahRecords": 227,
+    "canonicalWordsInRecords": 2499,
+    "automatedSemanticReadingClaimed": false
+  },
+  "counts": {
+    "cardsCompared": 2499,
+    "cardsPassed": 2499,
+    "ayahs": 227,
+    "arabicWords": 2499,
+    "sourceClauses": 317,
+    "runtimeClauses": 394,
+    "hindiSegments": 3257,
+    "phraseGroups": 0,
+    "sharedSegments": 165,
+    "linkedHindiSegments": 3137
+  },
+  "neutralLexicalFragments": 0,
+  "continuationFragments": 7,
+  "independentCases": {
+    "counts": {
+      "literalCompared": 107,
+      "literalPassed": 107,
+      "reverseCompared": 93,
+      "reversePassed": 93,
+      "noteCompared": 68,
+      "notePassed": 68,
+      "negativeCompared": 14,
+      "negativePassed": 14,
+      "continuationCompared": 7,
+      "continuationPassed": 7
+    },
+    "failures": []
+  },
+  "connectedCases": {
+    "counts": {
+      "sourcesCompared": 7,
+      "childConnectionsPassed": 7,
+      "sourcesPassed": 7,
+      "fragmentsCovered": 7
+    },
+    "failures": []
+  },
+  "clauseCases": {
+    "compared": 6,
+    "passed": 6,
+    "failures": []
+  },
+  "preservation": {
+    "outsideSurahFilesUnchanged": 334,
+    "originalArabicUnchanged": true,
+    "fatihaRuntimeUnchanged": true
+  },
+  "negativeControl": {
+    "baseline": "3494c42760bf614c649965ddd54f609eb302202b",
+    "failedCases": 216,
+    "failuresByKind": {
+      "literal": 104,
+      "reverse": 36,
+      "note": 68,
+      "negative": 7,
+      "continuation": 1
+    },
+    "restrictionOwnerCaught": true,
+    "result": "historical defects rejected",
+    "connectedFailures": 5
+  },
+  "reviewedFileSha256": {
+    "source-vault/easy-hindi/surah-015.json": "f940708267b4daff56e14c8ba2b00f90c646f483f2f5a061ed2fd77b548caf99",
+    "data/easy-hindi/015.json": "a9d71053cab6087d71e2d3790d3a27615bf93ed7606e7c27392831321e0c4361",
+    "app/src/main/assets/easy-hindi/015.json": "4b88399f8cede689991982dcda9c36dc712c82acca941176a6a7368fc052a8b3",
+    "source-vault/easy-hindi/surah-016.json": "8d986625f1dc85da83fa8b89812a4f53b21660be3bd6da0888dcc698403a82e7",
+    "data/easy-hindi/016.json": "685ae0da807ec5a149d99a1e0d72a1dd6b690c3a75ede0b3f295dfa1950789a5",
+    "app/src/main/assets/easy-hindi/016.json": "9b605751c9d1d1b21a1b8c2cfed37c8326990dd8dc44d3e89a99ddc68369d63d"
+  }
+}

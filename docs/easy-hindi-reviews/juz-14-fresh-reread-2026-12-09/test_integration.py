@@ -31,7 +31,7 @@ class Para14Integration(unittest.TestCase):
         self.assertEqual(result['status'], 'PASS')
         self.assertEqual((result['preservedAcceptedFiles'], result['reviewedSuccessors'],
                           result['preservedNativeMethods'], result['currentNativeMethods']),
-                         (3367, 12, 281, 289))
+                         (3405, 12, 281, 289))
         self.assertEqual(result['semanticAudit']['status'], 'passed')
         self.assertEqual(result['fixturePreservation']['embeddedNativeSuccessors'], 14)
 
@@ -64,13 +64,31 @@ class Para14Integration(unittest.TestCase):
 
     def test_accepted_para12_evidence_remains_exact(self):
         receipt = review.load_contract()
-        with self.altered_bytes(review.PREVIOUS + '/corrections.json', lambda raw: raw + b'\n'):
+        with self.altered_bytes('docs/easy-hindi-reviews/juz-12-fresh-reread-2026-12-09/corrections.json', lambda raw: raw + b'\n'):
             with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
                 review.verify_files(receipt)
 
-    def test_accepted_para12_runtime_remains_exact(self):
+    def test_accepted_surah12_runtime_remains_exact(self):
         receipt = review.load_contract()
         with self.altered_bytes('app/src/main/assets/easy-hindi/012.json', lambda raw: raw + b'\n'):
+            with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
+                review.verify_files(receipt)
+
+    def test_accepted_para13_native_fixture_dependency_remains_exact(self):
+        receipt = review.load_contract()
+        with self.altered_bytes(review.PREVIOUS + '/fixture-successors.json', lambda raw: raw + b'\n'):
+            with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
+                review.verify_files(receipt)
+
+    def test_accepted_para13_runtime_remains_exact(self):
+        receipt = review.load_contract()
+        with self.altered_bytes('app/src/main/assets/easy-hindi/013.json', lambda raw: raw + b'\n'):
+            with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
+                review.verify_files(receipt)
+
+    def test_accepted_para13_workflow_transition_remains_exact(self):
+        receipt = review.load_contract()
+        with self.altered_bytes(review.PREVIOUS + '/workflow_transition.py', lambda raw: raw + b'\npass\n'):
             with self.assertRaisesRegex(ValueError, 'Unrelated accepted file changed'):
                 review.verify_files(receipt)
 
@@ -110,6 +128,19 @@ class Para14Integration(unittest.TestCase):
             return raw
         with patch.object(review, 'safe_bytes', side_effect=read):
             with self.assertRaisesRegex(ValueError, 'Unrelated metadata changed: paraTwelveFreshReview'):
+                review.verify_metadata(self.helper)
+
+    def test_accepted_para13_metadata_cannot_change(self):
+        original = review.safe_bytes
+        def read(root, path, mode=None):
+            raw = original(root, path, mode)
+            if path in (review.MANIFEST, 'app/src/main/assets/easy-hindi/manifest.json'):
+                data = json.loads(raw)
+                data['paraThirteenFreshReview']['completeIndependentReadingsPerAyah'] += 1
+                return json.dumps(data, ensure_ascii=False).encode()
+            return raw
+        with patch.object(review, 'safe_bytes', side_effect=read):
+            with self.assertRaisesRegex(ValueError, 'Unrelated metadata changed: paraThirteenFreshReview'):
                 review.verify_metadata(self.helper)
 
     def test_builder_logic_cannot_change_with_metadata(self):
@@ -212,12 +243,21 @@ class Para14Integration(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Workflow differs beyond exact'):
                 review.verify_workflow()
 
-    def test_accepted_para12_direct_review_route_cannot_be_dropped(self):
-        marker = f'          python3 {review.DIRECTORY}/integration.py --para12-test test_review.py\n'.encode()
+    def test_inherited_para12_direct_review_route_cannot_be_dropped(self):
+        marker = f'          python3 {review.DIRECTORY}/integration.py --accepted-check test_review.py\n'.encode()
         self.assertIn(marker, review.safe_bytes(review.ROOT, review.WORKFLOW))
         with self.altered_bytes(review.WORKFLOW, lambda raw: raw.replace(marker, b'', 1)):
             with self.assertRaisesRegex(ValueError, 'Workflow differs beyond exact'):
                 review.verify_workflow()
+
+    def test_accepted_para13_direct_routes_cannot_be_dropped(self):
+        for name in ('verify.py', 'test_review.py'):
+            with self.subTest(name=name):
+                marker = f'          python3 {review.DIRECTORY}/integration.py --para13-test {name}\n'.encode()
+                self.assertIn(marker, review.safe_bytes(review.ROOT, review.WORKFLOW))
+                with self.altered_bytes(review.WORKFLOW, lambda raw: raw.replace(marker, b'', 1)):
+                    with self.assertRaisesRegex(ValueError, 'Workflow differs beyond exact'):
+                        review.verify_workflow()
 
     def test_accepted_snapshot_is_authenticated(self):
         review.authenticate_snapshot(self.snapshot)
@@ -268,20 +308,28 @@ class Para14Integration(unittest.TestCase):
                 self.assertEqual(self.invoke_stubbed(forwarded),
                                  [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / 'integration.py'), *forwarded])
 
+    def test_incoming_para13_flags_are_forwarded_without_reinterpretation(self):
+        for forwarded in (['--accepted-check', 'test_review.py'],
+                          ['--snapshot', '/tmp/accepted-para13-custom'],
+                          ['--para12-test', 'verify.py']):
+            with self.subTest(forwarded=forwarded):
+                self.assertEqual(self.invoke_stubbed(forwarded),
+                                 [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / 'integration.py'), *forwarded])
+
     def test_earlier_parent_flags_stay_with_accepted_parent(self):
         for forwarded in (['--parent-test', 'test_integration.py'], ['--parent-review-test']):
             with self.subTest(forwarded=forwarded):
                 self.assertEqual(self.invoke_stubbed(forwarded),
                                  [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / 'integration.py'), *forwarded])
 
-    def test_direct_para12_tests_use_exact_baseline_snapshot(self):
+    def test_direct_para13_tests_use_exact_baseline_snapshot(self):
         for name in ('verify.py', 'test_review.py'):
             with self.subTest(name=name):
-                self.assertEqual(self.invoke_stubbed(['--para12-test', name]),
+                self.assertEqual(self.invoke_stubbed(['--para13-test', name]),
                                  [sys.executable, '-B', str(self.snapshot / review.PREVIOUS / name)])
 
     def test_failed_replay_reauthenticates_both_trees(self):
-        args = ['integration.py', '--para14-baseline-snapshot', str(self.snapshot), '--para12-test', 'test_review.py']
+        args = ['integration.py', '--para14-baseline-snapshot', str(self.snapshot), '--para13-test', 'test_review.py']
         with patch.object(sys, 'argv', args), patch.object(review, 'verify', return_value={'status': 'PASS'}) as verify, \
                 patch.object(review, 'authenticate_snapshot') as authenticate, \
                 patch.object(subprocess, 'run', side_effect=subprocess.CalledProcessError(1, 'parent')):
@@ -298,7 +346,7 @@ class Para14Integration(unittest.TestCase):
         verify.assert_not_called()
 
     def test_direct_parent_test_cannot_replace_historical_flags(self):
-        args = ['integration.py', '--para12-test', 'test_review.py', '--replay-parent', 'para26']
+        args = ['integration.py', '--para13-test', 'test_review.py', '--replay-parent', 'para26']
         with patch.object(sys, 'argv', args), patch.object(review, 'verify') as verify:
             with self.assertRaisesRegex(ValueError, 'cannot replace a historical replay'):
                 review.main()

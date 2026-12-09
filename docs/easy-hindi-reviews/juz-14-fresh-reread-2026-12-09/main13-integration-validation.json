@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "acceptedMain": "2982bc64c4e4096e349ae7ce9f8e612af0803485",
+  "acceptedTree": "fed4273c53c50809319f0068f707b3a8bda0b388",
+  "edition": "1.3.87",
+  "scope": "Validation of the combined accepted Para12 and Para13 plus reviewed Para14 tree. The earlier complete hosted 289-method run belongs to the Para12-composed tree; this current tree requires its own complete hosted 289-method run before merge.",
+  "hindiValidator": {
+    "check": "STRUCTURE_ONLY_NOT_SCHOLARLY_APPROVAL",
+    "ayahs": 6229,
+    "expectedAyahs": 6229,
+    "missingAyahs": 0,
+    "clauses": 9557,
+    "groups": 76935,
+    "pendingClauses": 0,
+    "readyForStructuralRelease": true
+  },
+  "hindiValidationTests": {
+    "status": "passed",
+    "tests": 111,
+    "seconds": 17.103,
+    "failures": 0,
+    "errors": 0
+  },
+  "validationLogs": {
+    "/workspace/scratch/aa0fe6207b1e/para14-main13-validate.log": "1530b8544faedf33cf149fcf746313650458ffa1ebd7618483a783310a37407d",
+    "/workspace/scratch/aa0fe6207b1e/para14-main13-validation-tests.log": "14a94ac6bdab428972952c0abb121196d8bc550d010c32542b1378099c5014c5"
+  },
+  "focusedNative": {
+    "receipt": "integration-main13-native-results.json",
+    "receiptSha256": "2e3519a2d2e05429bb0da4496bae745f675011e19b6acf2414673d8048a7eb94",
+    "counts": {
+      "tests": 23,
+      "passed": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "freshJvmBatchSizes": [
+      8,
+      8,
+      6,
+      1
+    ],
+    "repositoryMethods": 289,
+    "allInputsUnchanged": true,
+    "legacyRunnerRepositoryFiles": 459,
+    "preparedFiles": 38,
+    "supplementaryDependencyUnchanged": true,
+    "supplementaryDependencySha256": {
+      "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc"
+    },
+    "readerSha256": "6f8ffde73e8a6721ed60284aa1df379db2eb29c472f6ab9091378662b9a120ac",
+    "runnerPath": "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/run_parallel_reader.py",
+    "runnerSha256": "c1377c7b1a8e6f6fca5403f8411f8595e61bebad576913e3fc2fcab1c823204b",
+    "legacyRunnerPath": "docs/easy-hindi-reviews/native-reader/run_all.py",
+    "legacyRunnerSha256": "7fbc893b1a32be45e9966c2f7bdcdbe8c473e117dfd4c0a53743f40d12610a56"
+  },
+  "independentCompositionReview": {
+    "receipt": "readings/main13-integration-cross-review.json",
+    "authentication": "The final publication inventory seals this separate receipt."
+  },
+  "historicalHostedEvidence": {
+    "receipt": "hosted-before-main13-integration.json",
+    "receiptSha256": "f6f875d5144ef14d69c791118826079294dd8e4f34375e280835f289aa2cafdf",
+    "head": "73702252d15f2bdcfad13ff66d868d00be131c68",
+    "workflowRun": 48302468013,
+    "jobConclusions": {
+      "verify": "success",
+      "reader-taps": "success",
+      "Historical offline (main)": "success",
+      "Historical offline (para26)": "success"
+    },
+    "nativeCounts": {
+      "tests": 289,
+      "passed": 289,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "nativeBatches": 64,
+    "trackedInputsMatchingPublishedCommit": 457,
+    "generatedInputQualification": "CI rebuilds SQLite and content-manifest.json; their hosted hashes are recorded separately. All other457 captured tracked inputs match the published commit. The full offline/publication gate passed."
+  },
+  "remainingPublicationChecks": [
+    "43 sealed integration controls",
+    "current-publication guard",
+    "full authenticated accepted Para13, Para12 and ancestor replay",
+    "all four latest combined-tree CI jobs, including all 289 native methods before merge"
+  ]
+}

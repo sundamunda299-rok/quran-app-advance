@@ -1,0 +1,317 @@
+{
+  "reviewer": "review_yusuf",
+  "role": "independent static publication/fixture/native-helper review",
+  "status": "PASS_STATIC_CODE_AND_FINAL_REVIEW_DATA",
+  "baseline": "3494c42760bf614c649965ddd54f609eb302202b",
+  "readFilesSha256": {
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py": "8102a0ecf18bb3a2794e00a8ead4afcde82ea8aaf42574c4a75281640ac1a53b",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/integration.py": "1518845b2d2601484a6c94fef161b7e0cbd19758fe11201a4cbaf52643e1fef0",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/workflow_transition.py": "aa838497368b4e9b9ae199bf9456c3ed5a67b14f001676ef7e452745e810a6d4",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/test_review.py": "f4e58019e32594f4a64a60132b3ca5d33ac4aefd73f3424e9d1304289a109300",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "c04713037425f9b4edd361388a7d1a4b263f0b871c173420d6bb5844554124ce"
+  },
+  "integrationNormalizedSealSha256": "1518845b2d2601484a6c94fef161b7e0cbd19758fe11201a4cbaf52643e1fef0",
+  "findings": [
+    {
+      "id": "P13-R1",
+      "kind": "independent regression evidence omission",
+      "status": "RESOLVED",
+      "description": "Nine independently authored reverse neighbor/second-occurrence assertions were absent from the initially assembled fixture contract although actual runtime owners were correct.",
+      "initialCases": [
+        {
+          "ref": "12:59",
+          "word": 14,
+          "anchor": "मैं नाप पूरा",
+          "text": "नाप"
+        },
+        {
+          "ref": "12:62",
+          "word": 9,
+          "anchor": "वे जब अपने घरवालों",
+          "text": "जब"
+        },
+        {
+          "ref": "12:62",
+          "word": 9,
+          "anchor": "लौटें, तो उसे",
+          "text": "तो"
+        },
+        {
+          "ref": "12:94",
+          "word": 8,
+          "anchor": "यूसुफ़ की महक",
+          "text": "महक"
+        },
+        {
+          "ref": "12:94",
+          "word": 12,
+          "anchor": "तुम मुझे बहका हुआ",
+          "text": "मुझे"
+        },
+        {
+          "ref": "12:97",
+          "word": 8,
+          "anchor": "हम दोषी थे",
+          "text": "दोषी"
+        },
+        {
+          "ref": "12:108",
+          "word": 15,
+          "anchor": "और मैं शिर्क",
+          "text": "मैं"
+        },
+        {
+          "ref": "12:108",
+          "word": 10,
+          "anchor": "मैं और जो मेरे रास्ते",
+          "text": "और जो"
+        },
+        {
+          "ref": "12:110",
+          "word": 7,
+          "anchor": "उनसे पहले ही झूठ",
+          "text": "पहले ही"
+        }
+      ],
+      "resolution": "The complete independent Yusuf proposal was copied into sealed-evidence scope; all nine exact reverse cases and all fourteen independent note substring guards are now retained in resolved fixtures.",
+      "finalFixtureSha256": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc"
+    }
+  ],
+  "confirmed": [
+    "All 280 accepted native @Test method bodies remain exactly equal to accepted baseline; none added, removed or changed.",
+    "Native diff is limited to the Para13 exact sealed fixture successor helper, its reviewedCases route, and loading Para13 shared cases through that same route.",
+    "No older native fixture overlay targets the original Para13 directory; the new early return therefore discards no prior Para13 fixture transition.",
+    "Native shared owner verification compares the full exact set and permits more than two only when the independently authored fixture explicitly names them, covering the new three-owner subjects.",
+    "All 11 prior workflow integration invocations retain the identical argument sequence through the new wrapper. The three former direct prior verify/test checks are routed to an authenticated unchanged accepted snapshot.",
+    "Historical snapshot identity requires exact baseline commit/tree and all tracked bytes/modes, with the existing narrowly bounded SQLite manifest exception; authentication is repeated after replay, including failure paths.",
+    "Live publication checks pin complete baseline file inventory, exact allowed successor files, added evidence, source row scope and full unchanged paragraph/summary fields; source12:1–52 byte boundary is retained.",
+    "Latest integration code validates the exact recorded source before/after objects and canonical hashes against live differences, plus the new metadata edition/scope/count tuple.",
+    "Semantic gates reuse complete exact selection, reverse-primary, shared-owner, card/export parity, quotations, ellipses and boundary checks through explicit fixture transitions; no inherited assertion is bypassed wholesale.",
+    "Reading gate binds both distinct reviewer receipts for each of154 ayahs to the final canonical source row hash and a nonempty actual reading observation.",
+    "All eight original Para13 fixture files remain byte-identical to accepted baseline. Each replacement retains an exact unique predecessor and a stated reason; removals are limited to disproved shared allowances and still require complete literal checks for each old owner.",
+    "Final in-memory regeneration gate additionally checks every affected compact and expanded asset byte-for-byte against production refine/enrich/build, including unchanged12:1–52.",
+    "Actual final shipped25 Yusuf cards and their primary/shared highlighted fragments were reread;12:108 uses natural predicate context बुलाते हैं with singular base and correct shared first मैं.",
+    "All32 source change objects and hashes match actual accepted/live rows. Independently recalculated all70 expanded before/after card records match the change ledger exactly.",
+    "All final independent Yusuf expectations agree with resolved character sets, reverse-primary guards, individual notes and shared sets after P13-R1 correction."
+  ],
+  "currentSourceFreeze": {
+    "12": "63a72f34ccdf7944c407fdd774754fdb448bf93a0f554f68c74a29dcb54f2fe0",
+    "13": "3158de0c2b75eb17d554ad7bf943bbe7c1be986c9aae5340374c844e06b70ac5",
+    "14": "2ed75446d4063ff9fb86d86330f1738ceb255f9cc44cfc312b959f682350e97a"
+  },
+  "limitations": [
+    "This receipt records independent static code and final review-data inspection, plus explicit read-only artifact checks. It does not claim native widget execution or accepted historical replay; integrator performs those.",
+    "Publication seal has not been generated at this review boundary. Parent explicitly owns final publication seal inspection; source, fixture, reading and generated asset hashes below identify the bytes actually reviewed."
+  ],
+  "finalDataSha256": {
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/changes.json": "fcc98df89a5d43d621173dec6cf13fae4b748f6e4687a453abce20dbc429b2cb",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/fixture-successors.json": "900a6d1348f9e4b9e4ca0fc60dd1dec1632018fc474d4dd35ecd17ff209a14cc",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/ibrahim-independent.json": "1f6c9a906a93e94863b625f3064870ffceb6a2c40e6d211dd5bbdd032b5f3e49",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/ibrahim.json": "153f4493b04ce1ee362ec87e37b6d5ab9af85f064a7b34b8516d94b388a01bc7",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/rad.json": "3102ae1ae967b23aee4dc40e262cbfd683da282bfadf49a98572b49186dd03aa",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/yusuf-independent.json": "8672d5ff71c0f3203f9fea8a33ae2db13398ec4680fe37c2e7508c2c76190422",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/proposals/yusuf.json": "4a40401fee7456551b9afafc4b395b01c68885744d88a360ef721c19666decd8",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/reading-ledger.json": "a88b15a4b59478e282ea97e6f07b4019832c1d0d97f1b42575ef555f7efc21ee",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/bounded-rad-ibrahim.json": "395060d444301c9aba8e970e7d06a136039fa1f942ecf2e512573713c90653d8",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/ibrahim-independent.json": "a25a1f239e8bfa804cc7fbfad4df10e88e1f98fd7c81f100c7cb7e6e5cd90d7a",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/ibrahim-primary.json": "8b36394e8461393031f372b76f85d179527fd88c13414bf7a6821811f59c2229",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/rad-independent.json": "5fa04732795475ede5af60ad302eff67514f525367d6bc1735af9aa4e3055d1f",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/rad-primary.json": "ff5201f44b5d5b886b0de0daeeb0266a64c1604455f67992ea33e5960c5ed85d",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/yusuf-independent.json": "6bd8f3575abde60003d3705c0a5eb2d366d128e1cbba1d969f017ea5ac63ccf1",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/readings/yusuf-primary.json": "55f61e17575226fc4ad1bbed150cd55cf9c489f8b2a9833545cf417701fe60d5",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/semantic-verification.json": "9650056d56082f6568c395730a98e07db86f750f78b7a551843f08e5c2af43b6",
+    "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/sources.json": "bdc9c7bd59824e62a8aff584eadbe30f73d8b08de8143d0550bd66a32c162d8d"
+  },
+  "runtimeSha256": {
+    "12": "0473948b56d6638480e2d7e4fff6747e06e2ce741cd5a7c2c5e51cb7c6d88d1b",
+    "13": "1217e0acd8bc51eb30764e829d8f8679a87f4ae98038c0294953e678fd88fe60",
+    "14": "3e7681fdc0a2a67918e6cc90d04482d790b43373c807532905fcaa9a2198ad9b"
+  },
+  "fixtureRetention": {
+    "literal": {
+      "baseline": 444,
+      "preservedExactly": 433,
+      "replaced": 11,
+      "removed": 0,
+      "added": 51,
+      "resolved": 495
+    },
+    "reverse": {
+      "baseline": 316,
+      "preservedExactly": 316,
+      "replaced": 0,
+      "removed": 0,
+      "added": 85,
+      "resolved": 401
+    },
+    "note": {
+      "baseline": 317,
+      "preservedExactly": 312,
+      "replaced": 5,
+      "removed": 0,
+      "added": 78,
+      "resolved": 395
+    },
+    "shared": {
+      "baseline": 56,
+      "preservedExactly": 51,
+      "replaced": 0,
+      "removed": 5,
+      "added": 26,
+      "resolved": 77
+    },
+    "clause": {
+      "baseline": 58,
+      "preservedExactly": 57,
+      "replaced": 1,
+      "removed": 0,
+      "added": 0,
+      "resolved": 58
+    },
+    "quotation": {
+      "baseline": 38,
+      "preservedExactly": 38,
+      "replaced": 0,
+      "removed": 0,
+      "added": 0,
+      "resolved": 38
+    },
+    "ellipsis": {
+      "baseline": 2,
+      "preservedExactly": 2,
+      "replaced": 0,
+      "removed": 0,
+      "added": 0,
+      "resolved": 2
+    },
+    "boundary": {
+      "baseline": 1,
+      "preservedExactly": 1,
+      "replaced": 0,
+      "removed": 0,
+      "added": 0,
+      "resolved": 1
+    }
+  },
+  "migrationCount": 22,
+  "addedFixtureCount": 240,
+  "independentYusufCoverage": {
+    "literal": 15,
+    "reverse": 36,
+    "note": 14,
+    "shared": 11
+  },
+  "readingBinding": {
+    "freshReadings": 308,
+    "distinctReadersPerAyah": 2,
+    "readingReceipts": 6
+  },
+  "exactChangedRows": {
+    "source": [
+      "12:59",
+      "12:62",
+      "12:78",
+      "12:88",
+      "12:94",
+      "12:96",
+      "12:97",
+      "12:100",
+      "12:102",
+      "12:107",
+      "12:108",
+      "12:110",
+      "13:2",
+      "13:10",
+      "13:13",
+      "13:30",
+      "13:33",
+      "13:41",
+      "13:43",
+      "14:4",
+      "14:8",
+      "14:9",
+      "14:14",
+      "14:16",
+      "14:17",
+      "14:21",
+      "14:22",
+      "14:25",
+      "14:36",
+      "14:37",
+      "14:38",
+      "14:43"
+    ],
+    "runtime": [
+      "12:59",
+      "12:62",
+      "12:78",
+      "12:88",
+      "12:94",
+      "12:96",
+      "12:97",
+      "12:100",
+      "12:102",
+      "12:107",
+      "12:108",
+      "12:110",
+      "13:2",
+      "13:10",
+      "13:13",
+      "13:30",
+      "13:33",
+      "13:41",
+      "13:43",
+      "14:8",
+      "14:9",
+      "14:14",
+      "14:16",
+      "14:17",
+      "14:21",
+      "14:22",
+      "14:25",
+      "14:36",
+      "14:37",
+      "14:38"
+    ],
+    "expanded": [
+      "12:59",
+      "12:62",
+      "12:78",
+      "12:88",
+      "12:94",
+      "12:96",
+      "12:97",
+      "12:100",
+      "12:102",
+      "12:107",
+      "12:108",
+      "12:110",
+      "13:2",
+      "13:10",
+      "13:13",
+      "13:30",
+      "13:33",
+      "13:41",
+      "13:43",
+      "14:8",
+      "14:9",
+      "14:14",
+      "14:16",
+      "14:17",
+      "14:21",
+      "14:22",
+      "14:25",
+      "14:36",
+      "14:37",
+      "14:38"
+    ]
+  },
+  "exactWordCardChanges": 70,
+  "wordCardChangesPerSurah": {
+    "12": 25,
+    "13": 19,
+    "14": 26
+  },
+  "manuallyRereadFinalYusufRuntimeCards": 25,
+  "publicationSealReviewOwner": "root, per final delegated task scope"
+}
