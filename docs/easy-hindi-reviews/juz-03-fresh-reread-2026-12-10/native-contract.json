@@ -1,0 +1,44 @@
+{
+  "baselineMethodCount": 331,
+  "methodCount": 336,
+  "additions": {
+    "paraThreeFreshClausesKeepCompleteSentences": "6da931556cd0d5b6d3147bff4250c5c4249534eea228584f992a2280dde2641f",
+    "paraThreeFreshLiteralSelectionsAtBothWidths": "6fe3d17574a24ccbc62012147768ba38f2b37bbe90aeb56e5aa7f554c6dd7b14",
+    "paraThreeFreshReverseTargetsAtBothWidthsAndLayouts": "74e6f7f60fc0c71d4e53f9cb8ce5a9451843760c8181a77b290336329ace67b3",
+    "paraThreeFreshWordCardsAtBothWidths": "b7d387d7187358f4f3c192e5c518dfab95ae8a2969fba8f02ea69768832fff6f",
+    "paraThreePublishedCardsMatchActualAndroidRuntime": "066d7d1edca293e391e1f8d6ad27c6efc403bc96cf05b73079da9e7adc5e224d"
+  },
+  "replacements": [
+    {
+      "method": "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+      "before": "o(2,266,14,p(\"उसमें उसके लिए हर फल में से कुछ हो\",\"उसके लिए\"),p(\"उसमें उसके लिए हर फल में से कुछ हो\",\"हो\")),",
+      "after": "o(2,266,14,p(\"उसमें उसके लिए हर तरह के फलों में से कुछ हो\",\"उसके लिए\"),p(\"उसमें उसके लिए हर तरह के फलों में से कुछ हो\",\"हो\")),",
+      "reason": "Retain the same independent word/partitive selection; the exact anchor follows the freshly reviewed natural Hindi हर तरह के फलों में से कुछ."
+    },
+    {
+      "method": "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+      "before": "o(2,266,16,p(\"हर फल में से कुछ हो\",\"में से\"),p(\"हर फल में से कुछ हो\",\"कुछ\")),",
+      "after": "o(2,266,16,p(\"हर तरह के फलों में से कुछ हो\",\"में से\"),p(\"हर तरह के फलों में से कुछ हो\",\"कुछ\")),",
+      "reason": "Retain the same independent word/partitive selection; the exact anchor follows the freshly reviewed natural Hindi हर तरह के फलों में से कुछ."
+    },
+    {
+      "method": "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+      "before": "o(3,24,13,p(\"और जो झूठ वे गढ़ते रहे\",\"जो झूठ\"),p(\"उनके दीन के बारे में उसी ने उन्हें धोखे में डाल दिया\",\"उसी ने\")),",
+      "after": "o(3,24,13,p(\"और जो झूठ वे गढ़ते रहे\",\"जो\"),p(\"उनके दीन के बारे में उसी ने उन्हें धोखे में डाल दिया\",\"उसी ने\")),",
+      "reason": "مَا retains जो and उसी ने; झूठ belongs to the fabrication verb and must no longer leak into the relative-word selection."
+    },
+    {
+      "method": "reviewedJuzThreeLiteralTargetsKeepCompleteContext",
+      "before": "o(3,24,14,p(\"जो झूठ वे गढ़ते रहे\",\"रहे\")),",
+      "after": "o(3,24,14,p(\"जो झूठ वे गढ़ते रहे\",\"वे\"),p(\"जो झूठ वे गढ़ते रहे\",\"रहे\")),",
+      "reason": "كَانُوا includes its plural subject: shared वे joins रहे while the fabrication verb retains its own literal target."
+    },
+    {
+      "method": "revisedParaThreeAndFourPhrases",
+      "before": "o(2,280,8,p(\"और उसका क़र्ज़ माफ़ कर देना\", \"और\"))",
+      "after": "o(2,280,8,p(\"और उसका क़र्ज़ माफ़ कर देना\", \"और\"),p(\"और उसका क़र्ज़ माफ़ कर देना\", \"देना\"))",
+      "reason": "Keep the independent nominalizing وأن assertion consistent with the freshly reviewed shared देना; the existing conjunction target and separate verb assertion remain."
+    }
+  ],
+  "helpersSha256": "e3280d4376f68e0cd28f119bb908788e7f46ded8a7a5bcc3f73fe9375ef85f62"
+}

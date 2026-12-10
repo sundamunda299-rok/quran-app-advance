@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "baseline": "6e57ebdb05fff2bc59a812d89bf5717125f20447",
+  "appliesAfter": "juz-04-fresh-reread-2026-12-10/native-fixture-transitions.json",
+  "files": {
+    "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/note-cases.json": {
+      "sha256": "9cdb71d70e770c2f5d458e2ef5c00b49120122e3dc4186765c9aaf0d64c28093",
+      "caseCount": 146,
+      "replacements": [
+        {
+          "index": 25,
+          "before": {
+            "ref": "2:260",
+            "word": 22,
+            "base": "फिर उन्हें मोड़ो / परिचित करो",
+            "context": "और उन्हें कर लो",
+            "noteContains": "अपने पास अगले"
+          },
+          "after": {
+            "ref": "2:260",
+            "word": 22,
+            "base": "फिर उन्हें मोड़ो / परिचित करो",
+            "context": "और उन्हें अपने पास कर लो",
+            "noteContains": "अपने पास अगले"
+          },
+          "reason": "The contextual card now states the complete bring-close phrase while the base and note still distinguish the attached verb from the following preposition."
+        },
+        {
+          "index": 94,
+          "before": {
+            "ref": "3:19",
+            "word": 14,
+            "base": "जब / होना",
+            "context": "आ जाने का भाव जोड़ता है",
+            "noteContains": "पूरी घटना"
+          },
+          "after": {
+            "ref": "3:19",
+            "word": 14,
+            "base": "किसी बात के होने का भाव",
+            "context": "आ जाने का भाव",
+            "noteContains": "क्रिया को एक घटना"
+          },
+          "reason": "The event construction shares only आ जाने; उनके पास belongs to جاءهم. The note does not claim a disputed formal grammatical analysis. The functional base avoids teaching होना as a standalone Arabic verb; the documented nominalizing analysis is retained."
+        },
+        {
+          "index": 95,
+          "before": {
+            "ref": "3:19",
+            "word": 15,
+            "base": "उनके पास आया",
+            "context": "उनके पास आना",
+            "noteContains": "ज्ञान"
+          },
+          "after": {
+            "ref": "3:19",
+            "word": 15,
+            "base": "उनके पास आया",
+            "context": "उनके पास आ जाने",
+            "noteContains": "ज्ञान"
+          },
+          "reason": "Keep the arrival and attached recipient pronoun on جاءهم while expressing the shared nominalized event naturally."
+        },
+        {
+          "index": 117,
+          "before": {
+            "ref": "3:61",
+            "word": 6,
+            "base": "जब / होना",
+            "context": "आ जाने का भाव जोड़ता है",
+            "noteContains": "घटना"
+          },
+          "after": {
+            "ref": "3:61",
+            "word": 6,
+            "base": "किसी बात के होने का भाव",
+            "context": "आ जाने का भाव",
+            "noteContains": "घटना"
+          },
+          "reason": "The nominalizing event construction is explained functionally; it does not teach होना as a standalone verb, and shares only arrival with جاءك."
+        },
+        {
+          "index": 118,
+          "before": {
+            "ref": "3:61",
+            "word": 7,
+            "base": "तुम्हारे पास आया",
+            "context": "तुम्हारे पास आना",
+            "noteContains": "ईसा"
+          },
+          "after": {
+            "ref": "3:61",
+            "word": 7,
+            "base": "तुम्हारे पास आया",
+            "context": "तुम्हारे पास आ जाने",
+            "noteContains": "तुम्हारे पास इसी शब्द"
+          },
+          "reason": "The contextual card explicitly retains the arrival and the attached recipient pronoun of جاءك, with a precise individual-word note."
+        },
+        {
+          "index": 125,
+          "before": {
+            "ref": "3:65",
+            "word": 12,
+            "base": "से",
+            "context": "बाद होने का संबंध",
+            "noteContains": "समय"
+          },
+          "after": {
+            "ref": "3:65",
+            "word": 12,
+            "base": "से",
+            "context": "बाद का संबंध",
+            "noteContains": "समय"
+          },
+          "reason": "The final compositional temporal split limits مِن to shared बाद and leaves the attached pronoun on بَعْدِهِ. Its independently reread contextual label is बाद का संबंध; the same base, temporal-note assertion, ayah and word stay intact."
+        },
+        {
+          "index": 139,
+          "before": {
+            "ref": "3:81",
+            "word": 8,
+            "base": "में से",
+            "context": "में से",
+            "noteContains": "अपना अलग"
+          },
+          "after": {
+            "ref": "3:81",
+            "word": 8,
+            "base": "में से / के रूप में",
+            "context": "के रूप में",
+            "noteContains": "दोनों इनामों के नाम"
+          },
+          "reason": "The source-based explanatory reading of مِن clarifies the kind of gift; scripture and wisdom retain their separate Arabic identities."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/literal-cases.json": {
+      "sha256": "b741ed1770ed876c879c060199fcb83ec5a74bde680b9a6999f835e759009c8f",
+      "caseCount": 134,
+      "replacements": [
+        {
+          "index": 40,
+          "before": {
+            "ref": "2:280",
+            "word": 8,
+            "pieces": [
+              {
+                "anchor": "और उसका क़र्ज़ माफ़ कर देना",
+                "text": "और"
+              }
+            ]
+          },
+          "after": {
+            "ref": "2:280",
+            "word": 8,
+            "pieces": [
+              {
+                "anchor": "और उसका क़र्ज़ माफ़ कर देना",
+                "text": "और"
+              },
+              {
+                "anchor": "और उसका क़र्ज़ माफ़ कर देना",
+                "text": "देना"
+              }
+            ]
+          },
+          "reason": "أن nominalizes the act: देना is shared forward with وأن while reverse देना remains the act word. The conjunction remains separate."
+        },
+        {
+          "index": 122,
+          "before": {
+            "ref": "3:81",
+            "word": 8,
+            "pieces": [
+              {
+                "anchor": "किताब और समझ-बूझ में से",
+                "text": "में से"
+              }
+            ]
+          },
+          "after": {
+            "ref": "3:81",
+            "word": 8,
+            "pieces": [
+              {
+                "anchor": "किताब और समझ-बूझ के रूप में",
+                "text": "के रूप में"
+              }
+            ]
+          },
+          "reason": "Explanatory مِن identifies the kind of gift as scripture and wisdom; its reviewed contextual Hindi is के रूप में. The exact primary word remains8."
+        },
+        {
+          "index": 123,
+          "before": {
+            "ref": "3:81",
+            "word": 9,
+            "pieces": [
+              {
+                "anchor": "किताब और समझ-बूझ में से",
+                "text": "किताब"
+              }
+            ]
+          },
+          "after": {
+            "ref": "3:81",
+            "word": 9,
+            "pieces": [
+              {
+                "anchor": "किताब और समझ-बूझ के रूप में",
+                "text": "किताब"
+              }
+            ]
+          },
+          "reason": "Only the prose anchor changes to the reviewed explanatory مِن sentence; किताब stays exclusively on word9."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/base-cases.json": {
+      "sha256": "6ab1b7aa0fb2c08a95793f2d97b3dab04acd585b6008a3c0d2a6083b1d901be4",
+      "caseCount": 15,
+      "replacements": [
+        {
+          "index": 8,
+          "before": {
+            "ref": "3:49",
+            "word": 1,
+            "base": "और उसे रसूल बनाकर भेजेगा",
+            "noteContains": "3:50–51"
+          },
+          "after": {
+            "ref": "3:49",
+            "word": 1,
+            "base": "और रसूल",
+            "noteContains": "3:50–51"
+          },
+          "reason": "ورسولا literally names a messenger; the complete sending construction is retained in the contextual card and explained as supplied from the continuing sentence."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/reverse-cases.json": {
+      "sha256": "915278714724ccc340e694a94ac3063660c7e0162cb5412b17976eadf5b32627",
+      "caseCount": 147,
+      "replacements": [
+        {
+          "index": 134,
+          "before": {
+            "ref": "3:81",
+            "word": 8,
+            "anchor": "किताब और समझ-बूझ में से",
+            "text": "में से"
+          },
+          "after": {
+            "ref": "3:81",
+            "word": 8,
+            "anchor": "किताब और समझ-बूझ के रूप में",
+            "text": "के रूप में"
+          },
+          "reason": "The corrected kind-of-gift expression reverses to the same explicit مِن at word8."
+        },
+        {
+          "index": 135,
+          "before": {
+            "ref": "3:81",
+            "word": 9,
+            "anchor": "किताब और समझ-बूझ में से",
+            "text": "किताब"
+          },
+          "after": {
+            "ref": "3:81",
+            "word": 9,
+            "anchor": "किताब और समझ-बूझ के रूप में",
+            "text": "किताब"
+          },
+          "reason": "The same independent किताब reverse target remains word9; only its prose anchor follows the reviewed sentence."
+        }
+      ]
+    }
+  }
+}
