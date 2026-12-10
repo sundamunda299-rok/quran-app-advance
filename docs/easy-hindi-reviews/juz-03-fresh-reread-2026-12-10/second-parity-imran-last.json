@@ -1,0 +1,38 @@
+{
+  "reviewer": "review_imran_first",
+  "scope": "3:47–92",
+  "ayahs": 46,
+  "bodyWords": 782,
+  "runtimeClauses": 105,
+  "sourceRowsExactlyMatchCompleteReads": true,
+  "finalCanonicalSourceExportRuntimeParity": true,
+  "effectiveCardTripletsChecked": 782,
+  "cardMismatches": [],
+  "manualIndependentReading": "All 46 complete ayahs read in order against canonical Arabic, archived Jalandhari Urdu and Sahih International English; no sampling. All 14 earlier amended complete rows reread, including final clause-boundary additions. Final 3:65 independently reread in full after narrowing its temporal-pronoun group and clarifying both cards; only its ledger entry was rebound. All 45 other ledger entries are byte-value unchanged and their source/export/runtime hashes still match the current files.",
+  "hashEncoding": "SHA-256 of UTF-8 json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(comma, colon))",
+  "externalReferences": [
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(3:61:6)",
+      "purpose": "Relative ma; compare its functional event rendering without borrowing the following verb recipient."
+    },
+    {
+      "url": "https://corpus.quran.com/treebank.jsp?chapter=3&token=8&verse=61",
+      "purpose": "Attached singular recipient on jaaka and separate knowledge phrase."
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(3:81:8)",
+      "purpose": "Preposition min and scripture/wisdom gift phrase; the Hindi gift-kind choice is an editorial inference."
+    },
+    {
+      "url": "https://quranpedia.net/tafsir/aal-imran/19/book-64",
+      "purpose": "Directly read primary Darwish grammar text supporting the retained event-form ma analysis used in the parallel3:19 case."
+    }
+  ],
+  "finalTemporalPronounReview": {
+    "ref": "3:65",
+    "sourceSha256": "e6042e801319cda9e685825a8fa68ac15817b268307dc0a18235fa95492c4549",
+    "completeFinalAyahReread": true,
+    "otherLedgerEntriesUnchanged": 45,
+    "fullSourceExportRuntimeParityRecheckedAyahs": 46
+  }
+}

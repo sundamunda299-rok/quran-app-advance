@@ -1,0 +1,43 @@
+{
+  "reviewer": "review_imran_last",
+  "result": "NO_BLOCKING_FINDING",
+  "scope": "Historical replay and exact scoped successor control against the accepted Para4/main baseline",
+  "baseline": "6e57ebdb05fff2bc59a812d89bf5717125f20447",
+  "baselineTree": "959f7bae5cef5055074578ab3a767fa167753840",
+  "baselineFileCount": 4030,
+  "normalizedIntegrationSha256": "9582474e30efcfd14188daf094ff628509067c2e603a29f5e0a13b5c9de5b95e",
+  "reviewedSourceFiles": [
+    "docs/easy-hindi-reviews/juz-03-fresh-reread-2026-12-10/integration.py",
+    "docs/easy-hindi-reviews/juz-03-fresh-reread-2026-12-10/test_integration.py",
+    "docs/easy-hindi-reviews/juz-03-fresh-reread-2026-12-10/verify.py",
+    "docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py",
+    ".github/workflows/verify-offline-content.yml",
+    "docs/easy-hindi-reviews/native-reader/run_all.py",
+    "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py"
+  ],
+  "checks": {
+    "exactAcceptedWorkflowVerifyBody": "Read: original Para4 replay and all its unchanged follow-up gates",
+    "exactAcceptedWorkflowHistoricalBody": "Read: original Para4 matrix replay with parent limited to main or para26",
+    "workflowTransformationMatchesWorkingFile": true,
+    "runnerInventory": "AST equality after removing exactly three new required input paths",
+    "parallelControls": "Exact byte insertion of the same three paths; accepted controls otherwise retained",
+    "builderAndManifest": "Metadata-only AST change, strictly advancing edition, preserved prior review statuses and unrelated surah manifests",
+    "historicalSnapshotAuthentication": "Separate checkout; exact commit/tree; every tracked blob/mode; safe paths; controlled generated corpus manifest exception; extras screened before and after replay",
+    "shellExecution": "Accepted original script, no caller-provided shell body, closed parent replacement, checked subprocess, finally reauthentication",
+    "nativeWorkflow": "Existing independent reader-taps job retained and executes current methods",
+    "nativeMethodCounts": {
+      "accepted": 331,
+      "current": 336
+    }
+  },
+  "focusedTests": {
+    "historicalMatrixParentClosed": "PASS",
+    "replayPropagatesFailureAndAuthenticatesAfterward": "PASS"
+  },
+  "originalOfflineBodiesSha256": {
+    "verify": "12ea4c884c0a1c523d497b51b482e19c57e1f9854468d83f378551f4b32e8a68",
+    "historical": "70edd9a2beb896ce13b8add1e3b2b21eef643f1e011d95a4648f0972f018f83a"
+  },
+  "publicationStateAtReview": "Contract SHA was still the zero placeholder and native-contract.json was not yet sealed; full final publication validation belongs after sealing, not claimed here.",
+  "editsByReviewer": []
+}

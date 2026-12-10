@@ -81,7 +81,10 @@ def input_hashes(repo, work):
         Path('docs/easy-hindi-reviews/native-reader/run_all.py'),
         Path('source-vault/tanzil/quran-uthmani.txt'),
         Path('source-vault/tanzil/quran-data.js'),
-        # Para 4 authenticates Aal Imran and its fixture transitions; An-Nisa is shared below.
+        # Paras 3 and 4 authenticate Baqarah/Aal Imran and exact fixture transitions.
+        Path('source-vault/easy-hindi/surah-002.json'),
+        Path('data/easy-hindi/002.json'),
+        Path('docs/easy-hindi-reviews/juz-03-fresh-reread-2026-12-10/native-fixture-transitions.json'),
         Path('source-vault/easy-hindi/surah-003.json'),
         Path('data/easy-hindi/003.json'),
         Path('docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-fixture-transitions.json'),

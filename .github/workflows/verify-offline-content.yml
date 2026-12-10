@@ -58,6 +58,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-07-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-03-fresh-reread-2026-12-10/**'
       - 'docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/**'
       - 'docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
@@ -150,6 +151,7 @@ on:
       - 'docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/**'
       - 'docs/easy-hindi-reviews/juz-07-reread-2026-12-09/**'
+      - 'docs/easy-hindi-reviews/juz-03-fresh-reread-2026-12-10/**'
       - 'docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/**'
       - 'docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/**'
       - 'docs/easy-hindi-reviews/juz-23-24-review/**'
@@ -672,6 +674,15 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para4-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted main before the Para 3 reread
+        run: |
+          set -euo pipefail
+          accepted=6e57ebdb05fff2bc59a812d89bf5717125f20447
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 959f7bae5cef5055074578ab3a767fa167753840
+          snapshot="$RUNNER_TEMP/accepted-para3-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Rebuild and verify all evidence with networking disabled
         run: |
           set -euo pipefail
@@ -683,14 +694,14 @@ jobs:
             env PATH="$PATH" JAVA_HOME="$JAVA_HOME" HOME="$HOME" \
             ANDROID_HOME="${ANDROID_HOME:-}" RUNNER_TEMP="$RUNNER_TEMP" \
             bash -euo pipefail <<'OFFLINE'
-          python3 docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py --replay verify
-          python3 docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py
+          python3 docs/easy-hindi-reviews/juz-03-fresh-reread-2026-12-10/integration.py --replay verify
+          python3 docs/easy-hindi-reviews/juz-03-fresh-reread-2026-12-10/integration.py
           python3 tools/build_easy_hindi.py
-          python3 docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/verify.py
-          python3 docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_review.py
-          python3 docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_integration.py
+          python3 docs/easy-hindi-reviews/juz-03-fresh-reread-2026-12-10/verify.py
+          python3 docs/easy-hindi-reviews/juz-03-fresh-reread-2026-12-10/test_review.py
+          python3 docs/easy-hindi-reviews/juz-03-fresh-reread-2026-12-10/test_integration.py
           python3 tools/build_content.py
-          python3 docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py
+          python3 docs/easy-hindi-reviews/juz-03-fresh-reread-2026-12-10/integration.py
           git diff --exit-code HEAD -- source-vault/easy-hindi data/easy-hindi app/src/main/assets/easy-hindi app/src/main/assets/fatiha-hindi.json
           python3 tools/validate_easy_hindi.py
           python3 tools/test_easy_hindi_validation.py
@@ -1119,6 +1130,15 @@ jobs:
           snapshot="$RUNNER_TEMP/accepted-para4-baseline"
           git worktree add --detach "$snapshot" "$accepted"
           git -C "$snapshot" diff --exit-code "$accepted" --
+      - name: Prepare exact accepted main before the Para 3 reread
+        run: |
+          set -euo pipefail
+          accepted=6e57ebdb05fff2bc59a812d89bf5717125f20447
+          git fetch --no-tags --depth=1 origin "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = 959f7bae5cef5055074578ab3a767fa167753840
+          snapshot="$RUNNER_TEMP/accepted-para3-baseline"
+          git worktree add --detach "$snapshot" "$accepted"
+          git -C "$snapshot" diff --exit-code "$accepted" --
       - name: Replay the exact historical offline workflow
         run: |
           set -euo pipefail
@@ -1130,5 +1150,5 @@ jobs:
             env PATH="$PATH" JAVA_HOME="$JAVA_HOME" HOME="$HOME" \
             ANDROID_HOME="${ANDROID_HOME:-}" RUNNER_TEMP="$RUNNER_TEMP" \
             bash -euo pipefail <<'OFFLINE'
-          python3 docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py --replay historical --parent "${{ matrix.parent }}"
+          python3 docs/easy-hindi-reviews/juz-03-fresh-reread-2026-12-10/integration.py --replay historical --parent "${{ matrix.parent }}"
           OFFLINE

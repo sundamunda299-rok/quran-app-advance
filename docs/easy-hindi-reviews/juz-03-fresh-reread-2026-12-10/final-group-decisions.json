@@ -1,0 +1,190 @@
+{
+  "reviewer": "review_imran_last",
+  "review": "Independent fresh inspection of all12 current two-word groups, every member’s Arabic/base/context/note and every corresponding Hindi fragment",
+  "groupsBefore": 12,
+  "memberCardsRead": 24,
+  "groupsToSplit": 3,
+  "groupsToRetain": 9,
+  "mainHindiChanges": 0,
+  "entries": [
+    {
+      "ref": "2:253",
+      "first": 28,
+      "last": 29,
+      "sourceSha256Before": "53be47c607d97fa314997cd8885c0d401c7627b40271f68130a4b3f364ec87cb",
+      "selectedHindiBefore": "उनके बाद आए",
+      "status": "SPLIT_SHARED_TEMPORAL_MARKER",
+      "decision": "This regular temporal relation is compositional. The written उनके belongs to the suffix of بَعْدِهِم, while बाद expresses the relation supported by both مِنْ and بَعْدِهِم. Give केवल बाद to مِنْ as a shared fragment with primary29; keep inferred आए only on29. No paragraph rewrite."
+    },
+    {
+      "ref": "2:253",
+      "first": 32,
+      "last": 33,
+      "sourceSha256Before": "53be47c607d97fa314997cd8885c0d401c7627b40271f68130a4b3f364ec87cb",
+      "selectedHindiBefore": "उनके पास आने",
+      "status": "SPLIT_SHARED_NOMINALIZATION",
+      "decision": "مَا nominalizes the coming event. The recipient उनके पास comes solely from جَاءَتْهُمُ and must not be selected by مَا. Keep उनके पास exclusively33 and share only आने, primary33/additional32, matching the already-reviewed3:19/61 grammar."
+    },
+    {
+      "ref": "2:255",
+      "first": 29,
+      "last": 30,
+      "sourceSha256Before": "c1e3a28b67e00d6f1dcdf2fd15ac23d6e62f23b43a21ddc3c1dfab1f5541ef98",
+      "selectedHindiBefore": "उनके आगे है",
+      "status": "RETAIN_IDIOM",
+      "decision": "بَيْنَ أَيْدِيهِم is a genuine nonliteral spatial idiom, literally between their hands and contextually before them. The full phrase produces आगे; the separate individual cards correctly distinguish बीच and उनके हाथ. Retain the minimal idiom without inventing a separate Hindi lexical counterpart for hands."
+    },
+    {
+      "ref": "2:285",
+      "first": 18,
+      "last": 19,
+      "sourceSha256Before": "0d84e4a791531050eedf019b361be0ba7f1208fd04f671c2245ff43b645d4906",
+      "selectedHindiBefore": "कोई",
+      "status": "RETAIN_QUANTIFIER_RELATION",
+      "decision": "أَحَدٍ مِنْ gives the any-of relation within the no-distinction statement. Hindi has one quantifier कोई; the independent cards correctly teach one and of without calling مِنْ itself कोई. No separate recipient or distinct Hindi fragment exists inside this one written quantifier."
+    },
+    {
+      "ref": "3:3",
+      "first": 7,
+      "last": 8,
+      "sourceSha256Before": "665fd57588837eef08923972258840be2400ea5bee2151103b7d3dc643e448f4",
+      "selectedHindiBefore": "अपने से पहले आई",
+      "status": "RETAIN_IDIOM",
+      "decision": "بَيْنَ يَدَيْهِ is the established prior-scripture idiom. The Hindi own/before/coming phrase expresses that compound idiom, and individual cards distinguish between/front from his two hands. Retain without falsely teaching hands as the word before."
+    },
+    {
+      "ref": "3:13",
+      "first": 17,
+      "last": 18,
+      "sourceSha256Before": "b708bfbc097b5b21da3ba959b0df5a1e573a4e84c3ae70a243b978644bb62ca2",
+      "selectedHindiBefore": "अपनी आँखों से",
+      "status": "RETAIN_IDIOM",
+      "decision": "رَأْيَ الْعَيْنِ means seeing with one’s own eyes. The one Hindi manner phrase is the combined idiom; individual cards already distinguish seeing from the eye. Retain the compound rather than assigning the eye’s lexical meaning to رَأْيَ."
+    },
+    {
+      "ref": "3:28",
+      "first": 15,
+      "last": 16,
+      "sourceSha256Before": "2cba5117fd318bb096822bc20a9436dc217257ffacbc35bc75ee7e13decd99fc",
+      "selectedHindiBefore": "कोई नाता",
+      "status": "RETAIN_CONTEXTUAL_RELATION",
+      "decision": "فِي شَيْءٍ is recast in this negative sentence as कोई नाता. The individual cards correctly identify the relation/domain particle and the contextual thing/connection. The short Hindi phrase has no separate recipient fragment to detach; retain the explained relation."
+    },
+    {
+      "ref": "3:30",
+      "first": 7,
+      "last": 8,
+      "sourceSha256Before": "6f8178b13aa94386247f1812975898350fd7b979b494afd0a4c2cce8d76ac734",
+      "selectedHindiBefore": "भलाई",
+      "status": "RETAIN_EXPLANATORY_PARTICLE",
+      "decision": "مِنْ خَيْرٍ identifies the kind of deed, rendered by the single Hindi noun भलाई. The particle card explicitly describes this function and the noun card gives भलाई. Splitting a single word would not supply an independent Hindi fragment; retain."
+    },
+    {
+      "ref": "3:30",
+      "first": 12,
+      "last": 13,
+      "sourceSha256Before": "6f8178b13aa94386247f1812975898350fd7b979b494afd0a4c2cce8d76ac734",
+      "selectedHindiBefore": "बुराई",
+      "status": "RETAIN_EXPLANATORY_PARTICLE",
+      "decision": "مِنْ سُوءٍ similarly identifies the evil kind of deed, represented by one Hindi noun बुराई. The cards separate the particle function from the noun’s lexical meaning. Retain without adding Hindi solely to force word count."
+    },
+    {
+      "ref": "3:50",
+      "first": 3,
+      "last": 4,
+      "sourceSha256Before": "f886816c2e97823a24ca6ceecaa90861e3373edf18ba0c44537ceb48465840e4",
+      "selectedHindiBefore": "अपने से पहले आई",
+      "status": "RETAIN_IDIOM",
+      "decision": "بَيْنَ يَدَيَّ expresses scripture preceding Jesus through the established hands/front idiom. Individual bases correctly distinguish بين and my two hands and identify the first-person reference. Retain the minimum two-word idiom."
+    },
+    {
+      "ref": "3:61",
+      "first": 8,
+      "last": 9,
+      "sourceSha256Before": "7714fb0b1b903eff772481cd70e46676476abba2e41dc7f7ee7774fb4d76c584",
+      "selectedHindiBefore": "सच की जानकारी",
+      "status": "RETAIN_EXPLANATORY_PARTICLE",
+      "decision": "مِنَ الْعِلْمِ identifies the arriving content as knowledge. सच की जानकारी is the combined explanatory relation, with independently correct particle/function and knowledge cards. The separate arrival/recipient group has already been split correctly; this content-kind group has no unrelated recipient."
+    },
+    {
+      "ref": "3:65",
+      "first": 12,
+      "last": 13,
+      "sourceSha256Before": "2c6d29dedb95057e38507eea130347ed8ba150d497f63c8216f800a1fbec4d34",
+      "selectedHindiBefore": "उनके बाद",
+      "status": "SPLIT_SHARED_TEMPORAL_MARKER",
+      "decision": "As in2:253, this regular temporal relation can narrow without new Hindi. Their-reference belongs only to بَعْدِهِ; share only बाद between primary13 and additional12. This keeps the explicit Abraham pronoun off the مِن tap while preserving the after-time relation."
+    }
+  ],
+  "repositoryEditsByReviewer": [],
+  "finalVerification": {
+    "status": "PASS",
+    "remainingGroups": 9,
+    "remainingMemberCards": 18,
+    "exactRetainedGroupSet": [
+      [
+        "2:255",
+        29,
+        30
+      ],
+      [
+        "2:285",
+        18,
+        19
+      ],
+      [
+        "3:13",
+        17,
+        18
+      ],
+      [
+        "3:28",
+        15,
+        16
+      ],
+      [
+        "3:3",
+        7,
+        8
+      ],
+      [
+        "3:30",
+        7,
+        8
+      ],
+      [
+        "3:30",
+        12,
+        13
+      ],
+      [
+        "3:50",
+        3,
+        4
+      ],
+      [
+        "3:61",
+        8,
+        9
+      ]
+    ],
+    "allRetainedGroupSourceRowsUnchanged": true,
+    "removedGroups": [
+      [
+        "2:253",
+        28,
+        29
+      ],
+      [
+        "2:253",
+        32,
+        33
+      ],
+      [
+        "3:65",
+        12,
+        13
+      ]
+    ]
+  }
+}
