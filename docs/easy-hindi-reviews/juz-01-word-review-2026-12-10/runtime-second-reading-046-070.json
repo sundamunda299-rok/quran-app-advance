@@ -1,0 +1,430 @@
+{
+  "reviewer": "/root/runtime_audit",
+  "date": "2026-12-10",
+  "scope": "2:46–70",
+  "reviewType": "Actual independent sequential second reading of every displayed field, followed by actual final-delta rereading; no generated semantic verdict",
+  "sourceDigestEncoding": "SHA-256 of UTF-8 json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(comma,colon)) without newline",
+  "candidateConstruction": "First reading froze unchanged baseline source rows overlaid by reviewer-b-proposals.json after rows. Final row digests now bind the frozen final proposals; firstReading retains the original candidate provenance.",
+  "sources": [
+    "source-vault/tanzil/quran-uthmani.txt",
+    "source-vault/translations/hindi_omari.json",
+    "source-vault/translations/english_saheeh.json"
+  ],
+  "fieldsRead": [
+    "canonical Arabic word sequence",
+    "complete Hindi paragraph",
+    "teacher summary",
+    "every generated individual base/context/teacher note",
+    "every source and refined runtime clause",
+    "primary/shared Hindi owners",
+    "genuine group labels/member cards",
+    "runtime/source clause notes"
+  ],
+  "readingSequence": [
+    "2:46–50",
+    "2:51–55",
+    "2:56–60",
+    "2:61–63",
+    "2:61 words45–59 reread to recover truncated display",
+    "2:64–67",
+    "2:68–70"
+  ],
+  "ayahCount": 25,
+  "bodyWordCount": 434,
+  "findings": [
+    {
+      "ref": "2:48",
+      "word": 6,
+      "severity": "context_note",
+      "finding": "The generic distance/topic explanation of عَن misses the on-behalf-of sense in this ayah.",
+      "suggestedBase": "की ओर से / के लिए",
+      "suggestedContext": "के",
+      "suggestedNote": "यहाँ किसी व्यक्ति की ओर से दूसरे के काम आने की बात है; आसान हिंदी में किसी के काम आना कहा गया है।",
+      "status": "resolved",
+      "resolution": "Final base and local on-behalf-of note accepted."
+    },
+    {
+      "ref": "2:61",
+      "word": 49,
+      "severity": "card_alignment_consistency",
+      "finding": "The card की आयतों का includes initial की, which the precise Hindi owners correctly assign to the following Allah word50.",
+      "suggestedBase": "आयतों का",
+      "suggestedContext": "आयतों का",
+      "suggestedNote": "यहाँ अल्लाह की आयतों का इनकार करने की बात है। अल्लाह की में की नाम से जुड़ा संबंध बताता है; इस शब्द का अपना हिंदी हिस्सा आयतों का है।",
+      "status": "resolved",
+      "resolution": "Final base/context exclude की owned by the following Allah name."
+    },
+    {
+      "ref": "2:61",
+      "word": 54,
+      "severity": "card_alignment_consistency",
+      "finding": "The card हक़ के includes final के, whereas the selected हक़ correctly excludes the postposition owned by word53 بِغَيْرِ.",
+      "suggestedBase": "हक़",
+      "suggestedContext": "हक़",
+      "suggestedNote": "यहाँ कोई जायज़ हक़ या कारण न होने की बात है। बिना … के पिछला بِغَيْرِ बताता है; इस शब्द का अर्थ हक़ है।",
+      "status": "resolved",
+      "resolution": "Final context is हक़; note assigns the surrounding बिना किसी … के to بِغَيْرِ."
+    },
+    {
+      "ref": "2:70",
+      "word": 13,
+      "severity": "typo",
+      "finding": "The note contains mixed-script लَمُهْتَدُونَ starting with Devanagari U+0932.",
+      "suggestedCorrection": "Replace only that occurrence with Arabic لَمُهْتَدُونَ or an equivalent plain Hindi phrase.",
+      "status": "resolved",
+      "resolution": "Final quote begins with Arabic lam; exact note reread."
+    }
+  ],
+  "rows": [
+    {
+      "ref": "2:46",
+      "bodyWords": 8,
+      "candidateSourceSha256": "1cc3684999aa1f4b7b4c54af3689da56d155dc48d816a4aede87a815168d3adb",
+      "decision": "accepted",
+      "observations": "Read all eight Arabic words and both runtime clauses. يظنون is certainty in this context, not mere guessing; وأنهم retains the second proposition and plural return to their Lord. Accepted candidate meanings, notes and primary ownership. Final source hash is identical to the fully read candidate; no later field changed.",
+      "firstReading": {
+        "candidateSourceSha256": "1cc3684999aa1f4b7b4c54af3689da56d155dc48d816a4aede87a815168d3adb",
+        "decision": "accepted",
+        "observations": "Read all eight Arabic words and both runtime clauses. يظنون is certainty in this context, not mere guessing; وأنهم retains the second proposition and plural return to their Lord. Accepted candidate meanings, notes and primary ownership."
+      },
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "2:47",
+      "bodyWords": 11,
+      "candidateSourceSha256": "925d11c0ab88ac1a990584a2daaa6726453e4d95bcdc4f0393d34e42b2da5fef",
+      "decision": "accepted",
+      "observations": "Read the address, favor reminder and preference clause. The shared मैंने correctly covers both وأني and فضلتكم, while तुम्हें stays with the inflected verb. The name, plural favor wording and दुनिया वालों retain the archived reference meaning. Final source hash is identical to the fully read candidate; no later field changed.",
+      "firstReading": {
+        "candidateSourceSha256": "925d11c0ab88ac1a990584a2daaa6726453e4d95bcdc4f0393d34e42b2da5fef",
+        "decision": "accepted",
+        "observations": "Read the address, favor reminder and preference clause. The shared मैंने correctly covers both وأني and فضلتكم, while तुम्हें stays with the inflected verb. The name, plural favor wording and दुनिया वालों retain the archived reference meaning."
+      },
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "2:48",
+      "bodyWords": 19,
+      "candidateSourceSha256": "d0a07749991a5533f621b59a4ac958d04b0b9b43b69e905850d1a361e7514af1",
+      "decision": "accepted",
+      "observations": "Reread the complete Arabic/Hindi paragraph and final changed cards. عَن now states the on-behalf-of sense and explains the local किसी के काम आना construction. The two quoted Arabic words now use Arabic initial letters. Primary/shared spans are unchanged. Accepted.",
+      "firstReading": {
+        "candidateSourceSha256": "98a0e222a2aaae00431a3dcbf4df003c6bb8b6bc35063bcf09c86413ebec2692",
+        "decision": "follow_up_refinement",
+        "observations": "Read all four negative/eschatological clauses and all 19 cards. Accepted separate persons, intercession, ransom and shared उनकी with the passive मदद verb. Flagged عَن word 6's generic note because this occurrence means on another person's behalf, not distance or topic."
+      },
+      "finalDeltaReread": true
+    },
+    {
+      "ref": "2:49",
+      "bodyWords": 18,
+      "candidateSourceSha256": "f8661ac6fddcebf876ee4f7f4b6163b12e674dee53cfd63f9b12238729a2f96b",
+      "decision": "accepted",
+      "observations": "Read all 18 words. Accepted ज़बह for يذبحون, common plural वे shared by all three torment/slaughter/spare verbs, precise Pharaoh genitive, and separate आज़माइश/बड़ी. No missing qualification found against Arabic and both archived translations. Final source hash is identical to the fully read candidate; no later field changed.",
+      "firstReading": {
+        "candidateSourceSha256": "f8661ac6fddcebf876ee4f7f4b6163b12e674dee53cfd63f9b12238729a2f96b",
+        "decision": "accepted",
+        "observations": "Read all 18 words. Accepted ज़बह for يذبحون, common plural वे shared by all three torment/slaughter/spare verbs, precise Pharaoh genitive, and separate आज़माइश/बड़ी. No missing qualification found against Arabic and both archived translations."
+      },
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "2:50",
+      "bodyWords": 10,
+      "candidateSourceSha256": "8e1111211868c133e6fa7ff99974e2506dc6ecc1ddfec3bd829276f6f2e3f7df",
+      "decision": "accepted",
+      "observations": "Reread the circumstantial watching clause. The added shared तुम correctly belongs to inflected تَنظُرُونَ as well as explicit وَأَنتُمْ. The card retains present-form base and past-event context, with that distinction explained. The Hindi reverse primary remains وَأَنتُمْ. Accepted.",
+      "firstReading": {
+        "candidateSourceSha256": "5bf57fb64ab5044886e9ad808ceb483e2641081a953bff1ca95f7f632798e44f",
+        "decision": "accepted",
+        "observations": "Read sea splitting, rescue, drowning and witnessing. Shared हमने belongs to both splitting/rescue verbs; the second drowning clause has its own हमने. Pharaoh's possessive and people remain separate; the circumstantial watching note is appropriate."
+      },
+      "finalDeltaReread": true
+    },
+    {
+      "ref": "2:51",
+      "bodyWords": 12,
+      "candidateSourceSha256": "61c5cb87143af0b6a55e6d4f2abb0746b066f5dcfbd39ceed78b2b9be39df752",
+      "decision": "accepted",
+      "observations": "Read appointment and calf worship. واعَدْنا explicitly has appointment/promise meaning; اتخذتم explains taking the calf for worship. The genuine مِن بعده temporal group retains separate member cards; no change required. Final source hash is identical to the fully read candidate; no later field changed.",
+      "firstReading": {
+        "candidateSourceSha256": "61c5cb87143af0b6a55e6d4f2abb0746b066f5dcfbd39ceed78b2b9be39df752",
+        "decision": "accepted",
+        "observations": "Read appointment and calf worship. واعَدْنا explicitly has appointment/promise meaning; اتخذتم explains taking the calf for worship. The genuine مِن بعده temporal group retains separate member cards; no change required."
+      },
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "2:52",
+      "bodyWords": 8,
+      "candidateSourceSha256": "5fe87051c77d09a21919bd4ba75ceba9c49f3f781e5822d606909c084806e6a6",
+      "decision": "accepted",
+      "observations": "Reread the gratitude purpose clause. Only तुम is shared from لَعَلَّكُمْ to تَشْكُرُونَ; ताकि remains with the purpose particle. The individual card now includes its plural addressee. Accepted.",
+      "firstReading": {
+        "candidateSourceSha256": "dc97bf0ef94fadd4c8e28fc1b9e09855975c4fab6ed67418ded9d6ddd2a7e5b6",
+        "decision": "accepted",
+        "observations": "Read pardon after the event and gratitude. The مِن بعد group corresponds to the temporal बाद, while इसके belongs to ذلك. Forgiving, addressee and purpose remain separate and complete."
+      },
+      "finalDeltaReread": true
+    },
+    {
+      "ref": "2:53",
+      "bodyWords": 7,
+      "candidateSourceSha256": "434e784c226ab80b195b53acb6dead6fea008f53ebb6df2ecaa2ea7db57cb12e",
+      "decision": "accepted",
+      "observations": "Reread the guidance purpose clause. Shared तुम्हें captures the inflected addressees of تَهْتَدُونَ, while ताकि stays with لَعَلَّكُمْ. The base तुम सही राह पाओ and contextual तुम्हें सही राह मिले describe the same action naturally. Accepted.",
+      "firstReading": {
+        "candidateSourceSha256": "f57ba1ab3ba1fac82553da3b5cf4fe5b621ef9a901e38e21ff589db5cd003b01",
+        "decision": "accepted",
+        "observations": "Read all seven words, both clauses and their notes. The scripture/criterion wording preserves guidance and distinguishing right from wrong; the Hindi कसौटी phrase is a contextual explanation of فرقان and remains within its own owner."
+      },
+      "finalDeltaReread": true
+    },
+    {
+      "ref": "2:54",
+      "bodyWords": 26,
+      "candidateSourceSha256": "e62bcae8f2c125a11bb2dc5bd5217e05e7452cff008cb8b9fd36cfac69c21dac",
+      "decision": "accepted",
+      "observations": "Read all 26 cards and six displayed clauses. Accepted shared तुमने for pronoun/verb/nominalized taking, separate repentance and historic reciprocal killing, then acceptance of repentance. The special historical command is explicitly explained; divine names/attributes retain complete scope. Final source hash is identical to the fully read candidate; no later field changed.",
+      "firstReading": {
+        "candidateSourceSha256": "e62bcae8f2c125a11bb2dc5bd5217e05e7452cff008cb8b9fd36cfac69c21dac",
+        "decision": "accepted",
+        "observations": "Read all 26 cards and six displayed clauses. Accepted shared तुमने for pronoun/verb/nominalized taking, separate repentance and historic reciprocal killing, then acceptance of repentance. The special historical command is explicitly explained; divine names/attributes retain complete scope."
+      },
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "2:55",
+      "bodyWords": 14,
+      "candidateSourceSha256": "57416f45ae395415e6dd9a9574a22ef140faa2098b1f20fa374e5d41c2d50a5d",
+      "decision": "accepted",
+      "observations": "Reread the final witnessing clause after the thunderbolt. Shared तुम and the explicit وَأَنتُمْ reverse primary remain distinct. The तَنظُرُونَ card correctly explains present-form wording in a past event. The earlier जब तक … न construction is unchanged. Accepted.",
+      "firstReading": {
+        "candidateSourceSha256": "6e95e9a0ecbd6d6b3fbef801770ba78148686fcdf8ecc329ac305b41054534c8",
+        "decision": "accepted",
+        "observations": "Read denial, demand for direct sight and thunderbolt. Accepted لك as believing Moses's word, جهرة as clear/open seeing, and the Hindi न inside जब तक … न assigned to the construction rather than making نرى negative. Shared हम and later viewing pronoun remain correct."
+      },
+      "finalDeltaReread": true
+    },
+    {
+      "ref": "2:56",
+      "bodyWords": 7,
+      "candidateSourceSha256": "cd18203a83ccc031ea3122c8e133a48f48fda88b1210f7803d41b71b07bd3687",
+      "decision": "accepted",
+      "observations": "Reread the resurrection and gratitude paragraph. The final shared तुम belongs to the gratitude verb as well as the purpose phrase, without sharing ताकि. The individual card and note now retain the addressee. Accepted.",
+      "firstReading": {
+        "candidateSourceSha256": "a63b66375007d98fda87a012b1da74e0254e8f3ef8bb5b721ae7c00ca71df1d3",
+        "decision": "accepted",
+        "observations": "Read all seven words. Reviving after their death and the purpose of gratitude are complete; the temporal مِن بعد group retains each member's own base/context/note."
+      },
+      "finalDeltaReread": true
+    },
+    {
+      "ref": "2:57",
+      "bodyWords": 18,
+      "candidateSourceSha256": "4c573517943e66502481d8f42a220c21e371f45708f36b185284096a1fe3796a",
+      "decision": "accepted",
+      "observations": "Reread the final contrast and harm clause. The isolated يَظْلِمُونَ card/selection now keeps नुक़सान करते; the separate كَانُوا alone supplies थे. The revised note explicitly explains that tense boundary. This supersedes the first-reading acceptance of a shared auxiliary. Accepted.",
+      "firstReading": {
+        "candidateSourceSha256": "ab897a3cdda4915b7ab1cdd607994c0428619790419411d6d1c7098b139d840d",
+        "decision": "accepted",
+        "observations": "Read all 18 cards and four clauses. Accepted manna/quail explanation, source food/provision ownership and affirmative ظلمونا isolated from preceding negation. The final subject shift and harm-to-themselves meaning remain explicit; shared auxiliary थे covers the continuing verb."
+      },
+      "finalDeltaReread": true
+    },
+    {
+      "ref": "2:58",
+      "bodyWords": 20,
+      "candidateSourceSha256": "64d428a4c16d21d5b715d2655cde540c8bef4ec229467176053d4d0005784cdc",
+      "decision": "accepted",
+      "observations": "Reread the forgiveness clause and changed word17 note. The initial letter of لَكُمْ is now Arabic; the existing beneficiary/possessive explanation and shared तुम्हारी are unchanged. Accepted.",
+      "firstReading": {
+        "candidateSourceSha256": "ef841b75881f3095f0c564b1bbe4847afc0474baf116c06d5afc745c3ecc0df4",
+        "decision": "accepted",
+        "observations": "Read all 20 cards, three clauses and both quotation levels. Accepted explicit वहाँ की चीज़ों में से for منها, entering/bowing and burden-removal/forgiveness meaning of حطة. Shared तुम्हारी belongs to both beneficiary and sins possessive; increasing the doers of good remains complete."
+      },
+      "finalDeltaReread": true
+    },
+    {
+      "ref": "2:59",
+      "bodyWords": 18,
+      "candidateSourceSha256": "33d6dda88bae2bf6d62245bd6ddc13d4e9a715c59d184ae71fd185721c5b8fde",
+      "decision": "accepted",
+      "observations": "Read all 18 words. Relative الذي explains the prior prescribed statement rather than teaching a noun meaning. Replacement wording, renewed wrongdoing, sky punishment and habitual disobedience remain represented with correct primary/shared subject and tense owners. Final source hash is identical to the fully read candidate; no later field changed.",
+      "firstReading": {
+        "candidateSourceSha256": "33d6dda88bae2bf6d62245bd6ddc13d4e9a715c59d184ae71fd185721c5b8fde",
+        "decision": "accepted",
+        "observations": "Read all 18 words. Relative الذي explains the prior prescribed statement rather than teaching a noun meaning. Replacement wording, renewed wrongdoing, sky punishment and habitual disobedience remain represented with correct primary/shared subject and tense owners."
+      },
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "2:60",
+      "bodyWords": 28,
+      "candidateSourceSha256": "b577577cb9ecc5f7047d6a742ce7ed28827e0e61dc51afc2e5d6fc22291492e8",
+      "decision": "accepted",
+      "observations": "Read all 28 cards and five clauses. The staff's instrumental بِ is explained despite natural Hindi word order; twelve remains a genuine two-word number with separate two/ten cards. قَد علم carries completion, رزق is provision, and corruption meaning is correctly shared by تعثوا and مفسدين with separate prohibition. Final source hash is identical to the fully read candidate; no later field changed.",
+      "firstReading": {
+        "candidateSourceSha256": "b577577cb9ecc5f7047d6a742ce7ed28827e0e61dc51afc2e5d6fc22291492e8",
+        "decision": "accepted",
+        "observations": "Read all 28 cards and five clauses. The staff's instrumental بِ is explained despite natural Hindi word order; twelve remains a genuine two-word number with separate two/ten cards. قَد علم carries completion, رزق is provision, and corruption meaning is correctly shared by تعثوا and مفسدين with separate prohibition."
+      },
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "2:61",
+      "bodyWords": 59,
+      "candidateSourceSha256": "2c81195a5622d1717049c4f28d130538ffd84ba09746fbb6bcfb480d3c02cca0",
+      "decision": "accepted",
+      "observations": "Reread the full long Arabic/Hindi paragraph and every final delta in its card/owner context. The shared subject वे remains available to both plural actions, but थे now belongs only to كَانُوا. Word49 is आयतों का, excluding the following Allah-name genitive की; word54 is हक़, excluding the के owned by بِغَيْرِ. The erroneous mixed-script نَصْبِرَ quote is repaired. Reread the final word51 note again after its Hindi polish: it clearly names the two past actions and assigns थे to كَانُوا. Accepted.",
+      "firstReading": {
+        "candidateSourceSha256": "1e333abb1910205a889baa53c595bf13bd8aadeb4948a9b5ae08e4e0c5606d71",
+        "decision": "follow_up_refinement",
+        "observations": "Read all 59 cards and eight clauses, including a focused reread of words 45–59 after display truncation. Accepted possessives across the produce list, source-supported wheat/garlic variation note, replacement verb, settlement wording, imposed humiliation and wrath idioms, and shared pronoun/tense owners. Flagged two remaining card/span mismatches: word49's initial की and word54's final के belong to neighboring owners in the current precise mapping."
+      },
+      "finalDeltaReread": true
+    },
+    {
+      "ref": "2:62",
+      "bodyWords": 24,
+      "candidateSourceSha256": "bc9bc633713f2e9d5ad89a4e751e11ea20c2b13007161d8c15b07c7f43fc8070",
+      "decision": "accepted",
+      "observations": "Reread the complete Arabic/Hindi paragraph and final grief clause. يَحْزَنُونَ now shares the explicit वे with هُمْ and includes its plural subject in the card. The negation remains with وَلَا, and the promise is unchanged. Accepted.",
+      "firstReading": {
+        "candidateSourceSha256": "b1aed1fe39f3ccab556e95fc037f44c9886e4afd35fb88f4cf1c39d794ca8351",
+        "decision": "accepted",
+        "observations": "Read all 24 cards, community list, conditional faith/good-deeds clause, reward and fear/grief negations. Accepted conjunction/list explanation, shared पर and उनका, and contextual reward wording. No additional sectarian interpretation was inserted into the direct Arabic meaning."
+      },
+      "finalDeltaReread": true
+    },
+    {
+      "ref": "2:63",
+      "bodyWords": 15,
+      "candidateSourceSha256": "116be8ab8c677bb29e621d206c8faaa1e96bc29609bc6f2e2a79c3fcc4de0d2a",
+      "decision": "accepted",
+      "observations": "Read all 15 cards and three clauses. Accepted neutral तो कहा because the Arabic speech verb is elided; خذوا must mean पकड़ो rather than own a supplied saying verb. The visible clause and word notes explain the neutrality; shared हमने still covers taking covenant and raising the mount. Final source hash is identical to the fully read candidate; no later field changed.",
+      "firstReading": {
+        "candidateSourceSha256": "116be8ab8c677bb29e621d206c8faaa1e96bc29609bc6f2e2a79c3fcc4de0d2a",
+        "decision": "accepted",
+        "observations": "Read all 15 cards and three clauses. Accepted neutral तो कहा because the Arabic speech verb is elided; خذوا must mean पकड़ो rather than own a supplied saying verb. The visible clause and word notes explain the neutrality; shared हमने still covers taking covenant and raising the mount."
+      },
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "2:64",
+      "bodyWords": 13,
+      "candidateSourceSha256": "f3915b292f77d5bd6487dfc1d3eb1991f726cb5cdc2cb4f17c1d4a74c412e789",
+      "decision": "accepted",
+      "observations": "Read all 13 words. Conditional अगर … न होती and counterfactual हो जाते remain complete. The single Hindi अल्लाह की correctly represents the named possessor and the possessive suffix in ورحمته, while favor and mercy remain distinct. Final source hash is identical to the fully read candidate; no later field changed.",
+      "firstReading": {
+        "candidateSourceSha256": "f3915b292f77d5bd6487dfc1d3eb1991f726cb5cdc2cb4f17c1d4a74c412e789",
+        "decision": "accepted",
+        "observations": "Read all 13 words. Conditional अगर … न होती and counterfactual हो जाते remain complete. The single Hindi अल्लाह की correctly represents the named possessor and the possessive suffix in ورحمته, while favor and mercy remain distinct."
+      },
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "2:65",
+      "bodyWords": 12,
+      "candidateSourceSha256": "2eed32a26fbbbfc58178bee2401bcab48df59ea5c85adfb07d81dda29eb62000",
+      "decision": "accepted",
+      "observations": "Read all 12 words and both clauses. مِنكم is the addressee-group relation expressed naturally as अपने; Sabbath restriction is explained as a prescribed limit, and the humiliating transformation command remains complete with separate adjective/noun/verb targets. Final source hash is identical to the fully read candidate; no later field changed.",
+      "firstReading": {
+        "candidateSourceSha256": "2eed32a26fbbbfc58178bee2401bcab48df59ea5c85adfb07d81dda29eb62000",
+        "decision": "accepted",
+        "observations": "Read all 12 words and both clauses. مِنكم is the addressee-group relation expressed naturally as अपने; Sabbath restriction is explained as a prescribed limit, and the humiliating transformation command remains complete with separate adjective/noun/verb targets."
+      },
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "2:66",
+      "bodyWords": 9,
+      "candidateSourceSha256": "09d6d5e4a3576c2907fe719b7ac18ef3ff9b753975929b70e05bd486c3858732",
+      "decision": "accepted",
+      "observations": "Reread the complete example/admonition clause and word3 note. The first letter of the quoted بَيْنَ is now Arabic. The preserved three-word expression and individual member meanings are unchanged. Accepted.",
+      "firstReading": {
+        "candidateSourceSha256": "a08692499ac072aad173fc37aba0c6a2cd25863b66c8c8288965d3f3c4136590",
+        "decision": "accepted",
+        "observations": "Read all nine words and both clauses. The deterrent-punishment note now explains نكال. The two idiomatic temporal groups preserve individual literal member meanings and a shared के लिए, while the added lesson for the God-fearing stays separate."
+      },
+      "finalDeltaReread": true
+    },
+    {
+      "ref": "2:67",
+      "bodyWords": 20,
+      "candidateSourceSha256": "c002b81b6f6a13b11157386b52ceab2829467e87c007972d2bbb2afc4bc11bec",
+      "decision": "accepted",
+      "observations": "Read all 20 cards and three clauses. Accepted आदेश/ज़बह, taking the people as ridicule, and the refuge construction. The note correctly states أن itself is not a negator; Hindi कि … न belongs to the complete protective-refuge construction. Final source hash is identical to the fully read candidate; no later field changed.",
+      "firstReading": {
+        "candidateSourceSha256": "c002b81b6f6a13b11157386b52ceab2829467e87c007972d2bbb2afc4bc11bec",
+        "decision": "accepted",
+        "observations": "Read all 20 cards and three clauses. Accepted आदेश/ज़बह, taking the people as ridicule, and the refuge construction. The note correctly states أن itself is not a negator; Hindi कि … न belongs to the complete protective-refuge construction."
+      },
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "2:68",
+      "bodyWords": 23,
+      "candidateSourceSha256": "47269974312e5fb15070f1e3080d3e5213c2667e3c9ba096d2189bf45a3d4719",
+      "decision": "accepted",
+      "observations": "Read all 23 words. The prayer/request meaning of ادع is explicit; two embedded questions and God's answer retain reference. Neither old nor young and intermediate age are correctly expressed, with बीच की genuinely shared by عوان and بين, followed by the obedience command. Final source hash is identical to the fully read candidate; no later field changed.",
+      "firstReading": {
+        "candidateSourceSha256": "47269974312e5fb15070f1e3080d3e5213c2667e3c9ba096d2189bf45a3d4719",
+        "decision": "accepted",
+        "observations": "Read all 23 words. The prayer/request meaning of ادع is explicit; two embedded questions and God's answer retain reference. Neither old nor young and intermediate age are correctly expressed, with बीच की genuinely shared by عوان and بين, followed by the obedience command."
+      },
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "2:69",
+      "bodyWords": 18,
+      "candidateSourceSha256": "7d34b979844a4e119c39cd1667c5d67e49223b19be4ff2a89fb37cec28dd3c47",
+      "decision": "accepted",
+      "observations": "Read all 18 words. Request for color, the yellow/bright color and pleasing observers retain the original sense. The repeated pronoun ها belongs to the same cow; no adjacent color/possessor target is shifted. Final source hash is identical to the fully read candidate; no later field changed.",
+      "firstReading": {
+        "candidateSourceSha256": "7d34b979844a4e119c39cd1667c5d67e49223b19be4ff2a89fb37cec28dd3c47",
+        "decision": "accepted",
+        "observations": "Read all 18 words. Request for color, the yellow/bright color and pleasing observers retain the original sense. The repeated pronoun ها belongs to the same cow; no adjacent color/possessor target is shifted."
+      },
+      "finalDeltaReread": false
+    },
+    {
+      "ref": "2:70",
+      "bodyWords": 17,
+      "candidateSourceSha256": "9bcc77f0abb010e3d1cd9e266bbeff1a964f56160f2c3fd7f36a3015ee232d32",
+      "decision": "accepted",
+      "observations": "Reread the complete cow-identification exchange and final emphatic-promise note. The quote لَمُهْتَدُونَ now begins with Arabic lam, resolving the mixed-script typo while preserving the subject/emphasis and conditional wording. Accepted.",
+      "firstReading": {
+        "candidateSourceSha256": "a2e3d8025be3aab1c95ca736cb14bc16fa382157391072dae85efaa5d40176e1",
+        "decision": "follow_up_refinement",
+        "observations": "Read all 17 words and three clauses. Accepted the resemblance of cows, conditional إن شاء الله, and guidance expressed as identifying the specified cow. Shared ज़रूर covers both emphases. Flagged the new word13 note's mixed Devanagari/Arabic spelling of لَمُهْتَدُونَ, confirmed by U+0932 at its beginning."
+      },
+      "finalDeltaReread": true
+    }
+  ],
+  "finalAcceptance": "All 25 final candidate rows are accepted. Twelve changed rows were actually reread in their complete Arabic/Hindi context; all four findings are resolved. The final 2:61 word51 note was reread after its last grammar refinement.",
+  "finalDeltaReading": {
+    "changedAyahs": [
+      "2:48",
+      "2:50",
+      "2:52",
+      "2:53",
+      "2:55",
+      "2:56",
+      "2:57",
+      "2:58",
+      "2:61",
+      "2:62",
+      "2:66",
+      "2:70"
+    ],
+    "changedAyahCount": 12,
+    "unchangedAyahCount": 13,
+    "sequence": [
+      "2:48,50,52,53,55,56,57,58,61,62,66,70 in order, with complete Arabic/Hindi paragraphs and all changed cards/spans",
+      "2:61 word51 final note reread after the Hindi grammar refinement"
+    ],
+    "final2_61SourceSha256": "2c81195a5622d1717049c4f28d130538ffd84ba09746fbb6bcfb480d3c02cca0",
+    "status": "All 25 final rows accepted after resolving the four recorded findings. Unchanged rows retain their fully read original candidate hashes."
+  }
+}

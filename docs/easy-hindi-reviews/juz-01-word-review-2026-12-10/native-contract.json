@@ -1,0 +1,14 @@
+{
+  "baselineMethodCount": 336,
+  "methodCount": 336,
+  "additions": {},
+  "replacements": [
+    {
+      "method": "groupDetailsKeepFullHindiSelectionAndExactArabicMembers",
+      "before": "        assertEquals(\"All retained Para 1/2 tappable multiword groups are covered\",142,groups);\n        assertEquals(\"Every member of the retained Para 1/2 groups is covered\",290,members);",
+      "after": "        // The complete Para 1 reread also separates individually expressible\n        // words. Keep traversing every remaining group and every member.\n        assertEquals(\"All retained Para 1/2 tappable multiword groups are covered\",118,groups);\n        assertEquals(\"Every member of the retained Para 1/2 groups is covered\",241,members);",
+      "reason": "The fresh Para 1 reading separates genuinely independent Arabic meanings while retaining actual phrase groups; enumerate and exercise all current Para 1/2 groups and every member, with the unchanged original count assertions preserved in accepted-parent replay."
+    }
+  ],
+  "helpersSha256": "cb23cbbe2d2a860ee0e4679d5fe04b2b2684f49dd8b81fabcbcec7345a232aca"
+}

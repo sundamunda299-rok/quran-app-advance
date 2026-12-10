@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "status": "PASS_FINAL_COMBINED_LOCAL",
+  "scope": {
+    "firstRef": "1:1",
+    "lastRef": "2:141",
+    "ayahs": 148,
+    "bodyWords": 2522,
+    "openingWords": 4
+  },
+  "acceptedConcurrentMain": "328f1e3883fef6e6835d7a1538f648356152c84e",
+  "runtime": {
+    "androidApi": 35,
+    "engine": "Robolectric 4.16.1 native graphics",
+    "readerWidthsPx": [
+      360,
+      510
+    ],
+    "physicalDeviceTest": false,
+    "humanScholarReview": false,
+    "sdkSha512": "5fc64ffccf4788154162686b3966ddd63abea8326542c465e2a7f0129fc92770d0e1e8ddcfabd7f1500e491ec02e3b4104b9e51b61fccd9cf08006c9dc02987c"
+  },
+  "completeParaOneSuite": {
+    "passed": true,
+    "methods": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "unchangedInputHashes": 52,
+    "beganAtUtc": "2026-12-10T05:42:59.729575+00:00",
+    "endedAtUtc": "2026-12-10T05:45:51.384933+00:00",
+    "results": "tests/final-combined-native/results.json",
+    "inputs": "tests/final-combined-native/inputs.json",
+    "xmlReceipts": 10
+  },
+  "affectedRetainedSuite": {
+    "passed": true,
+    "methods": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "unchangedInputHashes": 548,
+    "fullRetainedSuite": false,
+    "coverage": "Nine retained Para 1/2 methods plus all five accepted Para 3 fresh methods, the complete Para 3 traversal at both widths, and the inherited Para 3 inline literal cases.",
+    "beganAtUtc": "2026-12-10T05:42:59.924644+00:00",
+    "endedAtUtc": "2026-12-10T05:47:05.566214+00:00",
+    "results": "tests/final-combined-retained/results.json",
+    "inputs": "tests/final-combined-retained/inputs.json",
+    "xmlReceipts": 16
+  },
+  "allRecordedFinalMethods": 26,
+  "paraOneTraversal": {
+    "arabicTargetsPerWidth": 2526,
+    "arabicGesturesPerWidth": 10104,
+    "hindiLinkedTargetsPerWidth": 5458,
+    "hindiGesturesPerWidth": 21832,
+    "neutralLexicalTargets": 10,
+    "neutralGesturesAcrossBothWidths": 120,
+    "independentReverseCases": 195,
+    "independentReverseLexicalTargets": 207,
+    "independentReverseGestures": 1656,
+    "independentClauseCases": 16,
+    "independentClauseBoundaryGestures": 128,
+    "actualContentStoreCardTriplets": 2526,
+    "fixtures": {
+      "literal-cases.json": 201,
+      "reverse-cases.json": 195,
+      "note-cases.json": 99,
+      "neutral-cases.json": 5,
+      "clause-cases.json": 16
+    }
+  },
+  "receiptAuthentication": {
+    "independentPostRunCheck": "All 26 XML receipts have exactly their declared methods, zero failed/error/skipped outcomes and no rerun substitution. Every recorded input was independently rehashed against the final combined checkout before preserving the receipts.",
+    "xmlSanitization": "Only JVM properties were removed from the repository copies; all suite/testcase outcomes and output are retained. Per-file original and preserved SHA-256 values are recorded in each xml-provenance.json. Original raw XML is also retained in the scratch execution folders and will be retained by the CI runner.",
+    "scopedParserControlsPassed": 8
+  },
+  "historicalRuns": {
+    "scope": "tests/pre-para3-native-complete/results.json",
+    "retainedSubset": "tests/pre-para3-retained/results.json",
+    "claim": "Earlier actual execution receipts retained for provenance; the final combined results above are new executions, including all seven resumed corrections."
+  },
+  "fullRetainedCiClaim": "The 336-method retained suite and hosted build/offline jobs are separate required CI gates; this local report does not claim their completion."
+}

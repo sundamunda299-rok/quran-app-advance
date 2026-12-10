@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "baseline": "6e57ebdb05fff2bc59a812d89bf5717125f20447",
+  "description": "Exact semantic successors for retained Para 1 inline regression expectations. Original tests and their complete before expectations remain present. No coordinate-only replacement is permitted.",
+  "transitions": [
+    {
+      "method": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "before": {
+        "ref": "2:49",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "वे तुम्हें",
+            "text": "वे"
+          },
+          {
+            "anchor": "क़त्ल करते थे",
+            "text": "क़त्ल करते थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "2:49",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "वे तुम्हें",
+            "text": "वे"
+          },
+          {
+            "anchor": "ज़बह करते थे",
+            "text": "ज़बह करते थे"
+          }
+        ]
+      },
+      "reason": "يُذَبِّحُونَ specifically describes slaughtering; preserve its repeated subject and use the reviewed explicit ज़बह wording."
+    },
+    {
+      "method": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "before": {
+        "ref": "2:57",
+        "word": 18,
+        "pieces": [
+          {
+            "anchor": "नुक़सान करते थे",
+            "text": "नुक़सान करते थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "2:57",
+        "word": 18,
+        "pieces": [
+          {
+            "anchor": "नुक़सान करते थे",
+            "text": "नुक़सान करते"
+          }
+        ]
+      },
+      "reason": "يَظْلِمُونَ contributes the harming action. The separate كَانُوا owns the past auxiliary थे; the verb card and its highlight must keep that distinction."
+    },
+    {
+      "method": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "before": {
+        "ref": "2:61",
+        "word": 48,
+        "pieces": [
+          {
+            "anchor": "इनकार करते",
+            "text": "इनकार करते"
+          },
+          {
+            "anchor": "मार डालते थे",
+            "text": "थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "2:61",
+        "word": 48,
+        "pieces": [
+          {
+            "anchor": "वे अल्लाह की आयतों",
+            "text": "वे"
+          },
+          {
+            "anchor": "इनकार करते",
+            "text": "इनकार करते"
+          }
+        ]
+      },
+      "reason": "يَكْفُرُونَ contains the plural subject and rejecting action. The single Hindi वे is shared with the coordinated verbs, while the past auxiliary थे belongs only to the preceding كَانُوا."
+    },
+    {
+      "method": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "before": {
+        "ref": "2:61",
+        "word": 51,
+        "pieces": [
+          {
+            "anchor": "और नबियों को",
+            "text": "और"
+          },
+          {
+            "anchor": "मार डालते थे",
+            "text": "मार डालते थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "2:61",
+        "word": 51,
+        "pieces": [
+          {
+            "anchor": "वे अल्लाह की आयतों",
+            "text": "वे"
+          },
+          {
+            "anchor": "और नबियों को",
+            "text": "और"
+          },
+          {
+            "anchor": "मार डालते थे",
+            "text": "मार डालते"
+          }
+        ]
+      },
+      "reason": "وَيَقْتُلُونَ contributes the conjunction, plural subject and killing action. It shares the single Hindi वे, while the separate كَانُوا owns the past auxiliary थे for both coordinated actions."
+    },
+    {
+      "method": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "before": {
+        "ref": "2:72",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "तुम छिपा रहे थे",
+            "text": "तुम छिपा रहे थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "2:72",
+        "word": 10,
+        "pieces": [
+          {
+            "anchor": "तुम छिपा रहे थे",
+            "text": "तुम छिपा रहे"
+          }
+        ]
+      },
+      "reason": "تَكْتُمُونَ contributes the addressee and concealing action. The preceding كُنتُمْ owns the past auxiliary थे, while तुम is shared by the two inflected words."
+    },
+    {
+      "method": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "before": {
+        "ref": "2:75",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "सुनता था",
+            "text": "सुनता था"
+          }
+        ]
+      },
+      "after": {
+        "ref": "2:75",
+        "word": 9,
+        "pieces": [
+          {
+            "anchor": "सुनता था",
+            "text": "सुनता"
+          }
+        ]
+      },
+      "reason": "يَسْمَعُونَ is the hearing action; its plural people are expressed naturally by the singular Hindi collective गिरोह. The separate كَانَ owns था and the individual verb keeps only सुनता."
+    },
+    {
+      "method": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "before": {
+        "ref": "2:89",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "जीत की दुआ माँगते थे",
+            "text": "जीत की दुआ माँगते थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "2:89",
+        "word": 13,
+        "pieces": [
+          {
+            "anchor": "जबकि वे पहले",
+            "text": "वे"
+          },
+          {
+            "anchor": "जीत की दुआ माँगते थे",
+            "text": "जीत की दुआ माँगते"
+          }
+        ]
+      },
+      "reason": "يَسْتَفْتِحُونَ contributes the plural subject and praying for victory. It shares the single Hindi वे, while the preceding وَكَانُوا owns the past auxiliary थे."
+    },
+    {
+      "method": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "before": {
+        "ref": "2:113",
+        "word": 31,
+        "pieces": [
+          {
+            "anchor": "झगड़ते थे",
+            "text": "झगड़ते थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "2:113",
+        "word": 31,
+        "pieces": [
+          {
+            "anchor": "जिन पर वे झगड़ते थे",
+            "text": "वे"
+          },
+          {
+            "anchor": "झगड़ते थे",
+            "text": "झगड़ते"
+          }
+        ]
+      },
+      "reason": "يَخْتَلِفُونَ contributes the plural subject and disagreeing action. The separate كَانُوا owns the past auxiliary थे; it must not be assigned as an isolated meaning of the following verb."
+    },
+    {
+      "method": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "before": {
+        "ref": "2:134",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "वे जो करते थे",
+            "text": "वे"
+          },
+          {
+            "anchor": "करते थे",
+            "text": "करते थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "2:134",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "वे जो करते थे",
+            "text": "वे"
+          },
+          {
+            "anchor": "करते थे",
+            "text": "करते"
+          }
+        ]
+      },
+      "reason": "يَعْمَلُونَ contributes वे and करते. The immediately preceding كَانُوا owns थे, so the isolated action keeps its actual Arabic contribution."
+    },
+    {
+      "method": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "before": {
+        "ref": "2:139",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "सिर्फ़ उसी के लिए अपना दीन रखते हैं",
+            "text": "सिर्फ़ उसी के लिए अपना दीन रखते हैं"
+          }
+        ]
+      },
+      "after": {
+        "ref": "2:139",
+        "word": 14,
+        "pieces": [
+          {
+            "anchor": "हम सिर्फ़",
+            "text": "सिर्फ़"
+          },
+          {
+            "anchor": "सच्चे दिल से इबादत करते हैं",
+            "text": "सच्चे दिल से इबादत करते हैं"
+          }
+        ]
+      },
+      "reason": "مُخْلِصُونَ expresses sincere or exclusive devotion. The revised simple Hindi states that meaning; उसी की belongs to the separate لَهُ rather than being swallowed by the predicate."
+    },
+    {
+      "method": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "before": {
+        "ref": "2:141",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "वे जो करते थे",
+            "text": "वे"
+          },
+          {
+            "anchor": "करते थे",
+            "text": "करते थे"
+          }
+        ]
+      },
+      "after": {
+        "ref": "2:141",
+        "word": 15,
+        "pieces": [
+          {
+            "anchor": "वे जो करते थे",
+            "text": "वे"
+          },
+          {
+            "anchor": "करते थे",
+            "text": "करते"
+          }
+        ]
+      },
+      "reason": "This repeats 2:134: يَعْمَلُونَ contributes वे and करते, while the preceding كَانُوا owns the past auxiliary थे."
+    },
+    {
+      "method": "reviewedParaOneAndTwoWordBoundariesAtBothWidths",
+      "before": {
+        "ref": "1:4",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "वह",
+            "text": "वह"
+          },
+          {
+            "anchor": "का मालिक है",
+            "text": "का मालिक है"
+          }
+        ]
+      },
+      "after": {
+        "ref": "1:4",
+        "word": 1,
+        "pieces": [
+          {
+            "anchor": "वह",
+            "text": "वह"
+          },
+          {
+            "anchor": "मालिक है",
+            "text": "मालिक है"
+          }
+        ]
+      },
+      "reason": "مَٰلِكِ keeps the owner predicate वह … मालिक है. The Hindi genitive का accompanies दिन and its separate Arabic owner يَوْمِ."
+    }
+  ]
+}

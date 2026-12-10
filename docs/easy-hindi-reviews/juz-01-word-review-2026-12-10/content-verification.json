@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-10",
+  "acceptedParent": "328f1e3883fef6e6835d7a1538f648356152c84e",
+  "status": "PASS_ON_FINAL_COMBINED_DATA",
+  "checks": [
+    {
+      "command": "python3 tools/build_easy_hindi.py",
+      "exitCode": 0,
+      "authoredAyahs": 6229,
+      "existingFatihaAyahs": 7
+    },
+    {
+      "command": "python3 tools/build_content.py",
+      "exitCode": 0,
+      "quranAyahs": 6236,
+      "attributedTranslations": 5,
+      "translationCoordinates": 31180,
+      "packSha256": "539bd53ba229e4798968dbb5be79ab591379adadbe3b42b07f1a515a5a243a57"
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-01-word-review-2026-12-10/verify.py",
+      "exitCode": 0,
+      "resultFile": "verification.json",
+      "ayahs": 148,
+      "arabicBodyWords": 2522,
+      "protectedFiles": 403,
+      "outsideBaqarahRange": "2:142–286",
+      "approvedResumedSuccessors": 7
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-01-word-review-2026-12-10/test_review.py",
+      "exitCode": 0,
+      "tests": 29
+    },
+    {
+      "command": "python3 docs/easy-hindi-reviews/juz-01-word-review-2026-12-10/test_native_runner.py",
+      "exitCode": 0,
+      "tests": 8
+    },
+    {
+      "command": "python3 tools/test_easy_hindi_validation.py",
+      "exitCode": 0,
+      "tests": 118
+    },
+    {
+      "operation": "Independent exact-byte/row digest checks of the actual resumed reader receipts",
+      "exitCode": 0,
+      "freshAyahReadingRecords": 148,
+      "changedClauseSuccessorReadingRecords": 7
+    }
+  ],
+  "nativeEvidence": "native-verification.json",
+  "limits": "Semantic readings and independent authored expectations remain distinct from structural checks and native execution. Hosted complete-suite/build results must be recorded separately after they actually complete."
+}

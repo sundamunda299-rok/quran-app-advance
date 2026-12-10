@@ -1,0 +1,151 @@
+{
+  "scope": "Retained tests directly covering Para 1, including shared Para 2 group/details regressions",
+  "api": 35,
+  "engine": "Robolectric 4.16.1 native Android text/graphics",
+  "physicalDeviceTest": false,
+  "fullRetainedSuite": false,
+  "selectedMethods": [
+    "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+    "reviewedParaOneAndTwoWordBoundariesAtBothWidths",
+    "productionTapAndLinkedSpansForEveryJuzOneWord",
+    "productionTapAndLinkedSpansForEveryJuzOneWordAtNarrowWidth",
+    "paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords",
+    "groupDetailsKeepFullHindiSelectionAndExactArabicMembers",
+    "reviewedHindiDetailsAndRecallShareAuthoredMeaningsAndScopedSources",
+    "finalGlyphOfFirstFatihaWordSelectsTheWordAndWhitespaceDoesNot",
+    "openingBismillahAndAyahBodyKeepTheirExactIdentities"
+  ],
+  "executions": [
+    {
+      "method": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+      "exitCode": 0,
+      "seconds": 13.33,
+      "passed": true,
+      "inputHashesStable": true,
+      "tests": [
+        {
+          "name": "reviewedJuzOneLiteralTargetsKeepCompleteContext",
+          "outcome": "passed",
+          "seconds": 6.756
+        }
+      ]
+    },
+    {
+      "method": "reviewedParaOneAndTwoWordBoundariesAtBothWidths",
+      "exitCode": 0,
+      "seconds": 9.016,
+      "passed": true,
+      "inputHashesStable": true,
+      "tests": [
+        {
+          "name": "reviewedParaOneAndTwoWordBoundariesAtBothWidths",
+          "outcome": "passed",
+          "seconds": 6.522
+        }
+      ]
+    },
+    {
+      "method": "productionTapAndLinkedSpansForEveryJuzOneWord",
+      "exitCode": 0,
+      "seconds": 22.47,
+      "passed": true,
+      "inputHashesStable": true,
+      "tests": [
+        {
+          "name": "productionTapAndLinkedSpansForEveryJuzOneWord",
+          "outcome": "passed",
+          "seconds": 19.608
+        }
+      ]
+    },
+    {
+      "method": "productionTapAndLinkedSpansForEveryJuzOneWordAtNarrowWidth",
+      "exitCode": 0,
+      "seconds": 19.875,
+      "passed": true,
+      "inputHashesStable": true,
+      "tests": [
+        {
+          "name": "productionTapAndLinkedSpansForEveryJuzOneWordAtNarrowWidth",
+          "outcome": "passed",
+          "seconds": 16.966
+        }
+      ]
+    },
+    {
+      "method": "paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords",
+      "exitCode": 0,
+      "seconds": 10.491,
+      "passed": true,
+      "inputHashesStable": true,
+      "tests": [
+        {
+          "name": "paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords",
+          "outcome": "passed",
+          "seconds": 7.426
+        }
+      ]
+    },
+    {
+      "method": "groupDetailsKeepFullHindiSelectionAndExactArabicMembers",
+      "exitCode": 0,
+      "seconds": 9.597,
+      "passed": true,
+      "inputHashesStable": true,
+      "tests": [
+        {
+          "name": "groupDetailsKeepFullHindiSelectionAndExactArabicMembers",
+          "outcome": "passed",
+          "seconds": 6.977
+        }
+      ]
+    },
+    {
+      "method": "reviewedHindiDetailsAndRecallShareAuthoredMeaningsAndScopedSources",
+      "exitCode": 0,
+      "seconds": 9.672,
+      "passed": true,
+      "inputHashesStable": true,
+      "tests": [
+        {
+          "name": "reviewedHindiDetailsAndRecallShareAuthoredMeaningsAndScopedSources",
+          "outcome": "passed",
+          "seconds": 6.993
+        }
+      ]
+    },
+    {
+      "method": "finalGlyphOfFirstFatihaWordSelectsTheWordAndWhitespaceDoesNot",
+      "exitCode": 0,
+      "seconds": 7.063,
+      "passed": true,
+      "inputHashesStable": true,
+      "tests": [
+        {
+          "name": "finalGlyphOfFirstFatihaWordSelectsTheWordAndWhitespaceDoesNot",
+          "outcome": "passed",
+          "seconds": 4.442
+        }
+      ]
+    },
+    {
+      "method": "openingBismillahAndAyahBodyKeepTheirExactIdentities",
+      "exitCode": 0,
+      "seconds": 6.724,
+      "passed": true,
+      "inputHashesStable": true,
+      "tests": [
+        {
+          "name": "openingBismillahAndAyahBodyKeepTheirExactIdentities",
+          "outcome": "passed",
+          "seconds": 4.046
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "inputHashesStable": true,
+  "inputCount": 540,
+  "beganAtUtc": "2026-12-10T03:08:45.225415+00:00",
+  "endedAtUtc": "2026-12-10T03:10:33.553149+00:00"
+}
