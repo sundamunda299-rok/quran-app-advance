@@ -1,0 +1,33 @@
+{
+  "baselineMethodCount": 325,
+  "methodCount": 331,
+  "additions": {
+    "paraFourFreshClausesKeepCompleteSentences": "06015efcae24172489bc9d2e2fa6168721fa8110a32d8d2df31c3f47e49d00b0",
+    "paraFourFreshLiteralSelectionsAtBothWidths": "9d3f29428068b653c3a2583a953346d7c333f13dfeef1f884d09ce53280b087f",
+    "paraFourFreshReverseTargetsAtBothWidthsAndLayouts": "347bff2c102689f2e89fbf2f91e4e86b99b57340ce6f3515d6aeb198d0fc31b0",
+    "paraFourFreshWordCardsAtBothWidths": "22afc48bfaaa99ef9ff25de65cda961ae49d9c1f7494b2dedbcf36fae127cd63",
+    "paraFourPublishedCardsMatchActualAndroidRuntime": "a905a30eb344c98176b55ec95dd10f1afe13fd9640c8dca2071fc3f39c471cd3",
+    "paraFourSuppliedExplanationsNeverSelectAnUnrelatedWord": "27888887b8c2d748b6905d082d1eeb8118b37be7e81567e34cfc60d27d0dcfc3"
+  },
+  "replacements": [
+    {
+      "method": "reviewedJuzFourLiteralTargetsKeepCompleteContext",
+      "before": "var authored = new org.json.JSONArray(Files.readString(REPO.resolve(\n                \"docs/easy-hindi-reviews/juz-04-focused-audit-2026-12-05/literal-cases.json\")));",
+      "after": "var authored = reviewedCases(\"juz-04-focused-audit-2026-12-05\", \"literal-cases.json\");",
+      "reason": "Retain all 85 immutable focused literal cases and their assertions, composing only the three exact, independently approved before/after transitions through the pinned loader."
+    },
+    {
+      "method": "productionTapsForEveryJuzFourWord",
+      "before": "verifyTraversal(3, 93, 4, 23, 131, 2506, 4, 510);",
+      "after": "verifyTraversal(3, 93, 4, 23, 131, 2506, 4, 510, true);",
+      "reason": "Require every lexical Hindi target to be linked or one of the five exact reviewed supplied explanations; preserve every Arabic and Hindi traversal assertion, now with fresh taps and long presses in both layouts."
+    },
+    {
+      "method": "productionTapsForEveryJuzFourWord",
+      "before": "verifyTraversal(3, 93, 4, 23, 131, 2506, 4, 360);",
+      "after": "verifyTraversal(3, 93, 4, 23, 131, 2506, 4, 360, true);",
+      "reason": "Require every lexical Hindi target to be linked or one of the five exact reviewed supplied explanations; preserve every Arabic and Hindi traversal assertion, now with fresh taps and long presses in both layouts."
+    }
+  ],
+  "helpersSha256": "e6fb88978f56e37da6f53d2dc3c96e6053c8e9b3d6e4d19d5436636dae61db9d"
+}

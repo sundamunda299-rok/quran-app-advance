@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "acceptedConcurrentMain": "c438d263e56978a47503aea43fc31714f90123d1",
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "physicalDevice": false,
+  "freshParaSixReadingCredit": 0,
+  "widthsPx": [
+    360,
+    510
+  ],
+  "layouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "counts": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suiteSeconds": 139.424,
+  "methods": [
+    {
+      "method": "productionTapsForEveryJuzSixWord",
+      "seconds": 127.103,
+      "status": "passed"
+    },
+    {
+      "method": "juzSixFreshPublishedCardsMatchActualAndroidRuntime",
+      "seconds": 0.123,
+      "status": "passed"
+    },
+    {
+      "method": "juzSixFreshIndividualWordCardsAtBothWidths",
+      "seconds": 1.972,
+      "status": "passed"
+    },
+    {
+      "method": "juzSixFreshReverseTargetsAtBothWidthsAndLayouts",
+      "seconds": 4.05,
+      "status": "passed"
+    },
+    {
+      "method": "juzSixFreshLiteralTargetsAtBothWidths",
+      "seconds": 4.345,
+      "status": "passed"
+    }
+  ],
+  "scope": {
+    "ayahs": 110,
+    "bodyArabicWords": 2503,
+    "openingArabicWords": 4,
+    "arabicStarts": [
+      "clear",
+      "different word already selected"
+    ],
+    "linkedHindiLexicalTargetsPerWidth": 5471,
+    "hindiGestures": [
+      "fresh tap",
+      "fresh long press"
+    ],
+    "literalCases": 188,
+    "literalArabicGestures": 1504,
+    "reverseCases": 141,
+    "reverseFixtureGesturesPerWidth": 588,
+    "noteCases": 30,
+    "baseCases": 48,
+    "allPublishedAndroidCardsCompared": 2503
+  },
+  "inputHashesUnchanged": true,
+  "inputEvidence": "union-native-inputs.json.gz",
+  "logs": [
+    "native-para6-union.log.gz",
+    "native-para6-union-surefire.xml.gz"
+  ]
+}

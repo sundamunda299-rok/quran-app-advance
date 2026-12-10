@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-10",
+  "status": "COMPLETED_LOCAL_CHECKS_PASSED",
+  "completed": [
+    {
+      "command": "verify.py",
+      "status": "PASS",
+      "ayahs": 131,
+      "cardTriplets": 2506,
+      "independentLiteralCases": 40,
+      "independentReverseCases": 43,
+      "independentCardCases": 30,
+      "completeClauseCases": 9,
+      "suppliedExplanationCases": 5,
+      "exactInheritedBeforeAfterCases": 14,
+      "preservedAdjacentLayerRows": 735,
+      "evidence": "verification-results.json"
+    },
+    {
+      "command": "focused native ReaderHitTest selection",
+      "status": "PASS",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 89.07,
+      "evidence": "native-focused-result.json",
+      "context": "Merged Para4/Para6 harness"
+    },
+    {
+      "command": "python tools/test_easy_hindi_validation.py",
+      "status": "PASS",
+      "tests": 117,
+      "failures": 0,
+      "seconds": 36.455,
+      "evidence": "current-validation-tests.log.gz"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/native-reader/test_run_all.py",
+      "status": "PASS",
+      "tests": 21,
+      "failures": 0,
+      "evidence": "native-runner-controls.log.gz"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_review.py",
+      "status": "PASS",
+      "tests": 6,
+      "failures": 0,
+      "seconds": 5.168,
+      "evidence": "review-controls.log.gz"
+    },
+    {
+      "command": "python tools/validate_easy_hindi.py",
+      "status": "PASS",
+      "evidence": "current-validation.log.gz"
+    },
+    {
+      "command": "python tools/build_content.py",
+      "status": "PASS",
+      "evidence": "build-content.log.gz"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py",
+      "status": "PASS",
+      "acceptedBaselineFiles": 3919,
+      "exactSuccessorFiles": 13,
+      "retainedNativeMethods": 321,
+      "currentNativeMethods": 327
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_integration.py",
+      "status": "PASS",
+      "tests": 6,
+      "failures": 0,
+      "seconds": 4.95,
+      "evidence": "integration-controls.log.gz"
+    },
+    {
+      "command": "python docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py",
+      "status": "PASS",
+      "tests": 32,
+      "failures": 0,
+      "seconds": 0.793,
+      "evidence": "parallel-runner-controls.log.gz"
+    },
+    {
+      "command": "retained Para6 native union selection",
+      "status": "PASS",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 139.4,
+      "evidence": "native-para6-union-result.json"
+    },
+    {
+      "command": "unchanged Para6 content/fixture/reading/negative-control functions on current data",
+      "status": "PASS",
+      "ayahs": 110,
+      "cardTriplets": 2503,
+      "evidence": "retained-para6-verification.json"
+    }
+  ],
+  "notCompletedLocally": [
+    {
+      "command": "all 331 current native reader tests",
+      "status": "REQUIRED_IN_CI",
+      "reason": "The final Para2/4/6 union preserves all 325 incoming native methods and six Para4 additions. Earlier full/focused runs retain their original head identities.",
+      "requiredBeforeMerge": "All 331 current native methods must pass on the final merged commit in preserved CI."
+    },
+    {
+      "command": "tools/check.py, Android packaging and lint",
+      "status": "ENVIRONMENT_BLOCKED",
+      "reason": "Host Java 21 installation has no lib/ct.sym; javac --release 17 reports release version 17 not supported. No repository bypass was added.",
+      "requiredBeforeMerge": "Standard CI with complete JDK must pass tools/check.py and preserved debug/release APK, release AAB and core/debug/release lint tasks."
+    }
+  ],
+  "physicalDeviceTestPerformed": false,
+  "ciFollowup": {
+    "originalRun": 48416977102,
+    "originalHead": "dfe3c17f1d55598fb142f1b44b1608e7ccd8c9c7",
+    "failedJob": 148707679408,
+    "cause": "The parallel-runner synthetic repository lacked the five new mandatory Para 4 input paths; execution stopped in its controls before any Android native tests ran.",
+    "repair": "Add exactly the five required paths to the synthetic fixture. Every original assertion, method and mandatory live input hash remains unchanged. The current integration gate authenticates the full file as accepted baseline bytes plus that exact insertion.",
+    "localResult": "All 32 controls passed; fresh complete CI is required before merge."
+  },
+  "readingBaseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "acceptedConcurrentMain": "98e6cf06ce63ec8a159b5c8fe101aa52b9c3d915",
+  "concurrentMainReconciliation": {
+    "acceptedMain": "c438d263e56978a47503aea43fc31714f90123d1",
+    "acceptedTree": "1842ca332b85d7075311d18995acb41d953a260e",
+    "acceptedFiles": 3919,
+    "incomingNativeMethodsRetained": 321,
+    "currentNativeMethods": 327,
+    "incomingParaSixReviewFilesUnchanged": 30,
+    "incomingParaSixHelpersByteIdentical": [
+      "applyParaSixFreshFixtureTransitions",
+      "attachJuzSixArabic"
+    ],
+    "newMandatoryInputPathsRelativeIncoming": 3,
+    "sharedSurah004PathsRetainedOnce": true,
+    "fixtureBaselineRetained": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+    "historicalVerifyBodyLinesRetained": 96,
+    "historicalMatrixBodyLinesRetained": 1,
+    "independentTechnicalReview": "APPROVED by reference_audit",
+    "nativeFocusedTestsPassed": 12,
+    "nativeInputHashesUnchanged": true
+  },
+  "shallowBootstrapCorrection": {
+    "failedRun": 48421349002,
+    "failedHead": "4ab81c74049c848b914662ff2e99c3a293d964ee",
+    "failurePhase": "Inherited Para6 parent preparation, before offline validation in the three non-native jobs",
+    "cause": "The shallow source clone needed a named local parent for its initial checkout; that pin alone still omitted an older separately fetched historical baseline because intended shared object access was absent.",
+    "fix": "Insert the exact local parent branch pin before the unchanged helper and the exact source object-store alternates path afterward, in both parent-preparation blocks.",
+    "evidence": "shallow-bootstrap-reproduction.json",
+    "independentReproduction": "Unfixed and non-head-ref controls fail the initial checkout. The named head restores the accepted snapshot, but the additional historical-input control finds missing objects. The exact post-helper alternates line restores all root objects and all fetched historical commit/tree/file bytes while snapshot identity and live HEAD stay unchanged.",
+    "nativeDataAndRunnerInputsChanged": false,
+    "newCompleteCiRequired": true,
+    "allFetchedHistoricalInputsRestored": true
+  },
+  "verifyBudgetCorrection": {
+    "previousRun": 48423814015,
+    "previousHead": "e5e3fda1c467a41d65c2cac98f779e7747530c35",
+    "cancelledJob": 148732055118,
+    "apiConclusion": "cancelled",
+    "previousVerifyJobMinutes": 60,
+    "newVerifyJobMinutes": 120,
+    "evidence": "ci-verify-budget.json",
+    "cause": "The complete verify job reached its configured 60-minute budget while inherited offline checks were still progressing; Android packaging and lint were skipped.",
+    "fix": "Change only the unique verify job timeout from 60 to 120 minutes, with an exact accepted-header guard. All commands, assertions, historical replay bodies and other job budgets are retained.",
+    "nativeGateOnPreviousHead": {
+      "status": "PASS",
+      "methods": 327,
+      "batches": 69,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "artifactId": 16345622590,
+      "artifactSha256": "77b0879028e1dac18a1fa6142aa445d92998f4a5eee6b4e62de387528ed82f6a",
+      "inputFiles": 527,
+      "inputsUnchanged": true
+    },
+    "nativeDataAndRunnerInputsChanged": false,
+    "packagingAndLintEstablishedByPreviousRun": false,
+    "newCompleteCiRequired": true
+  },
+  "historicalCompletedChecksContext": "The original completed records below refer to the Para4/Para6 union at c438 accepted baseline; later exact-head evidence is recorded separately. They are not relabeled as current Para2/4/6 union runs.",
+  "concurrentParaTwoReconciliation": {
+    "acceptedMain": "98e6cf06ce63ec8a159b5c8fe101aa52b9c3d915",
+    "acceptedTree": "63f6c91ad563326af5a0b7c71777b57577ae3e87",
+    "acceptedFiles": 3969,
+    "incomingNativeMethods": 325,
+    "currentNativeMethods": 331,
+    "incomingParaTwoReviewFiles": 50,
+    "currentEdition": "1.3.96",
+    "incomingParaTwoEditionPreserved": "1.3.95",
+    "incomingWorkflowBudgetMinutes": 120,
+    "oldBranchBootstrapSupersededBy": "Unchanged incoming Para2 standalone snapshot helper",
+    "currentHeadCiRequired": true,
+    "completedChecks": [
+      {
+        "command": "build_easy_hindi.py",
+        "status": "PASS",
+        "authoredAyahs": 6229,
+        "existingFatihaAyahs": 7
+      },
+      {
+        "command": "verify.py",
+        "status": "PASS",
+        "evidence": "main2-semantic-verification.json"
+      },
+      {
+        "command": "test_review.py",
+        "status": "PASS",
+        "tests": 6,
+        "seconds": 2.158
+      },
+      {
+        "command": "test_easy_hindi_validation.py",
+        "status": "PASS",
+        "tests": 117,
+        "seconds": 47.233,
+        "evidence": "main2-global-validation.log.gz"
+      },
+      {
+        "command": "integration.py",
+        "status": "PASS",
+        "retainedNativeMethods": 325,
+        "currentNativeMethods": 331,
+        "acceptedFiles": 3969,
+        "evidence": "main2-integration-verification.json"
+      },
+      {
+        "command": "test_integration.py",
+        "status": "PASS",
+        "tests": 6,
+        "evidence": "main2-integration-controls.log.gz"
+      },
+      {
+        "command": "eight native methods covering both reverse/card branches and exact inherited fixture overlays",
+        "status": "PASS",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suiteSeconds": 42.52,
+        "wallSeconds": 54.819,
+        "inputs": 532,
+        "preparedInputs": 38,
+        "inputsUnchanged": true,
+        "preparedInputsUnchanged": true,
+        "fullSuiteExecuted": false,
+        "evidence": "native-para2-para4-union/focused-result.json",
+        "testCaseSeconds": 40.713
+      }
+    ]
+  }
+}

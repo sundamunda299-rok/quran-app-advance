@@ -1,0 +1,628 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-12-10",
+  "reviewer": "/root/reference_audit",
+  "status": "APPROVED",
+  "scope": "Independent read-only review of the Para 4 technical union with incoming Para 6 main; no shared repository files or Git state modified by this reviewer.",
+  "acceptedMain": {
+    "commit": "c438d263e56978a47503aea43fc31714f90123d1",
+    "tree": "1842ca332b85d7075311d18995acb41d953a260e",
+    "trackedFileCount": 3919,
+    "identityIndependentlyVerified": true
+  },
+  "historicalLineage": {
+    "originalReadingBaseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+    "paraFourFixtureTransitionBaseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+    "paraFourFixtureTransitionCount": 14,
+    "paraFourFixtureTransitionSha256": "c1677768c9a745c865ceb413ccbb6087e76f30359804cbfab0c0a146cf28bcc0",
+    "readingAndTransitionHistoryRetained": true,
+    "machineScopeAndPublicationBaseline": "c438d263e56978a47503aea43fc31714f90123d1"
+  },
+  "incomingParaSixPreservation": {
+    "directory": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10",
+    "allThirtyTrackedFilesByteIdenticalToAcceptedMain": true,
+    "trackedEvidenceFilesCompared": 30,
+    "includes": [
+      "semantic fixtures",
+      "manual reading ledger",
+      "verification scripts",
+      "publication receipt",
+      "native evidence",
+      "parent replay receipts and logs"
+    ],
+    "helperBodiesByteIdentical": [
+      "applyParaSixFreshFixtureTransitions",
+      "attachJuzSixArabic"
+    ],
+    "allIncomingParaSixTestMethodBodiesByteIdentical": true,
+    "completeParaSixMetadataBlockRetained": true,
+    "acceptedEdition": "1.3.94",
+    "mergedEdition": "1.3.95",
+    "freshSemanticReadingCreditClaimedByThisTechnicalReview": 0
+  },
+  "nativeInventory": {
+    "acceptedMethodCount": 321,
+    "mergedMethodCount": 327,
+    "allAcceptedMethodNamesRetained": true,
+    "changedAcceptedMethods": [
+      "reviewedJuzFourLiteralTargetsKeepCompleteContext",
+      "productionTapsForEveryJuzFourWord"
+    ],
+    "changedAcceptedMethodsLimitedToPreviouslyApprovedParaFourEdits": true,
+    "addedMethods": [
+      "paraFourFreshClausesKeepCompleteSentences",
+      "paraFourFreshLiteralSelectionsAtBothWidths",
+      "paraFourFreshReverseTargetsAtBothWidthsAndLayouts",
+      "paraFourFreshWordCardsAtBothWidths",
+      "paraFourPublishedCardsMatchActualAndroidRuntime",
+      "paraFourSuppliedExplanationsNeverSelectAnUnrelatedWord"
+    ],
+    "nativeContractInventoryAndExactBodiesVerified": true,
+    "fixtureLoaderComposition": "Para4(Para6(Para7(existing overlays)))",
+    "bothPinnedFixtureTransitionReceiptsRetained": true,
+    "sharedHelperManualReview": [
+      "The Para 4 exact reverse-target branch precedes the unchanged Para 6 target branch; Para 6 target identity, uniqueness and adjacency assertions remain.",
+      "Para 6 reverse gestures still seed outside the complete expected Arabic target and remain included in completeFreshGestures.",
+      "Para 4 neutral exceptions are restricted to the five exact reviewed fragments and their verse/clause/note identities; no Para 6 exception was introduced.",
+      "The dedicated Para 6 individual-note assertions remain intact; Para 4 note coverage is added separately.",
+      "Relative to incoming main, traversal changes only the Para 4 lexical-touch expectation from 5574 to 5576; Para 6 attached-view tap/hold behavior and count remain."
+    ]
+  },
+  "runnerAndSyntheticControls": {
+    "runnerPath": "docs/easy-hindi-reviews/native-reader/run_all.py",
+    "syntheticControlPath": "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py",
+    "exactNewMandatoryInputs": [
+      "source-vault/easy-hindi/surah-003.json",
+      "data/easy-hindi/003.json",
+      "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-fixture-transitions.json"
+    ],
+    "newInputCount": 3,
+    "runnerAstOtherwiseIdenticalToAcceptedMain": true,
+    "syntheticFixtureIsExactAcceptedFilePlusThreeStrings": true,
+    "shared004AndIncoming005AndParaSixTransitionInputsRetainedWithoutDuplication": true,
+    "allThirtyTwoExistingControlTestsRetained": true
+  },
+  "workflowAndReplay": {
+    "workflowPath": ".github/workflows/verify-offline-content.yml",
+    "currentWorkflowEqualsAuthenticatedTransformationOfAcceptedMain": true,
+    "nativeReaderJobBodyByteIdenticalToAcceptedMain": true,
+    "acceptedOfflineBodiesExtractedVerbatim": [
+      "verify",
+      "historical"
+    ],
+    "acceptedOfflineBodySourceCommit": "c438d263e56978a47503aea43fc31714f90123d1",
+    "snapshotCommitTreeAndInputAuthenticationBeforeAndAfterReplayPreserved": true,
+    "replayCommandFailuresPropagate": true,
+    "fullLiveHindiValidationInvocationRetained": true,
+    "historicalReplayExecutionClaimedByThisReview": false,
+    "clarification": "The two accepted shell bodies are retained for exact snapshot replay. The new current workflow wraps those bodies and separately runs the current gates; this review checked the source transformation and authentication, not a full historical workflow execution."
+  },
+  "executedChecks": {
+    "parallelRunnerControls": {
+      "command": [
+        "python3",
+        "-B",
+        "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py"
+      ],
+      "testsRun": 32,
+      "secondsReportedByUnittest": 0.893,
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    "retainedParaSixLiveSemanticFunctions": {
+      "entryPoint": "juz-04-fresh-reread-2026-12-10/integration.py::verify_retained_para_six(root)",
+      "implementation": "Calls unchanged incoming Para 6 content_checks, fixture_checks, reading_checks and baseline_controls on current merged data.",
+      "status": "PASS",
+      "coverage": {
+        "ayahs": 110,
+        "bodyWords": 2503,
+        "openingWords": 4,
+        "runtimeClauses": 366,
+        "lexicalHindiSegments": 2968,
+        "sharedHindiSegments": 124,
+        "retainedPhraseGroups": 19,
+        "groupedArabicWords": 45,
+        "cardTripletsCompared": 2503
+      },
+      "independentFixtures": {
+        "literalCompared": 188,
+        "literalPassed": 188,
+        "reverseCompared": 141,
+        "reversePassed": 141,
+        "noteCompared": 30,
+        "notePassed": 30,
+        "baseCompared": 48,
+        "basePassed": 48,
+        "fullAyahCasesPassed": 4
+      },
+      "recordedReadings": {
+        "primaryAyahRecords": 110,
+        "primaryArabicWords": 2503,
+        "currentSourceIdentitiesChecked": 110,
+        "independentlyCrossReadSupplementalRows": 18
+      },
+      "negativeControls": {
+        "baselineLiteralCasesRejected": 167,
+        "baselineLiteralCasesRetained": 21,
+        "recomputedChanges": {
+          "sourceRows": 88,
+          "fullParagraphs": 17,
+          "summaries": 2,
+          "runtimeCardTriplets": 211,
+          "expandedExportCardTriplets": 210
+        }
+      },
+      "freshReadingCredit": 0
+    },
+    "readOnlyStructuralAssertions": [
+      "Accepted commit/tree and full tracked-file inventory",
+      "All 30 incoming Para 6 file bytes against Git blob identities",
+      "Native method inventory, replacements, additions and helper contract",
+      "Exact incoming Para 6 dedicated helper bodies and composed fixture loader",
+      "Exact three-input runner AST change and three-string synthetic fixture change",
+      "Exact workflow transformation, unchanged native job and both accepted offline shell bodies",
+      "Manifest metadata preservation and edition advancement",
+      "Separate current machine baseline and historical reading/fixture baseline"
+    ]
+  },
+  "limitations": [
+    "No Android/native test execution is claimed by this independent audit; the technical agent runs the native suites separately.",
+    "No final publication-seal PASS is claimed. Publication was intentionally unsealed pending final evidence when reviewed.",
+    "This is a technical preservation review, not a fresh Arabic/Hindi reading of Para 6."
+  ],
+  "remainingNormalGates": [
+    "Finalize and authenticate the publication receipt after collecting final evidence",
+    "Record actual native rerun results on the merged technical union",
+    "Complete the repaired-head full CI run; the failed old-head bootstrap is not a completed offline or packaging check"
+  ],
+  "blockers": [],
+  "bootstrapFollowup": {
+    "reviewDate": "2026-12-10",
+    "status": "EXACT_PIN_AND_SHARED_OBJECT_BOOTSTRAP_APPROVED_AFTER_LOCAL_REPRODUCTION",
+    "failedCi": {
+      "runId": 48421349002,
+      "headSha": "4ab81c74049c848b914662ff2e99c3a293d964ee",
+      "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48421349002",
+      "headRunAssociationIndependentlyQueried": true,
+      "failedJobs": [
+        {
+          "name": "verify",
+          "jobId": 148723400291
+        },
+        {
+          "name": "Historical offline (main)",
+          "jobId": 148723400986
+        },
+        {
+          "name": "Historical offline (para26)",
+          "jobId": 148723401107
+        }
+      ],
+      "failedStep": "Prepare exact accepted parent before the Para 6 reread",
+      "verifyJobLogIndependentlyRead": true,
+      "observedLogSequence": [
+        "c83ce2e6da8cac3f3982211cea2a14fb8cf67980 -> FETCH_HEAD",
+        "Cloning into '/home/runner/work/_temp/accepted-para6-parent'...",
+        "fatal: unable to read tree (c83ce2e6da8cac3f3982211cea2a14fb8cf67980)",
+        "git checkout --detach c83ce2e6da8cac3f3982211cea2a14fb8cf67980 returned non-zero exit status 128"
+      ],
+      "gitVersion": "2.56.1"
+    },
+    "cause": "The shallow-source clone initially omits the accepted commit fetched only into FETCH_HEAD. Pinning that commit under refs/heads repairs its checkout, but a separate older fetched baseline still does not enter the clone. Explicitly borrowing the root object store after the unchanged helper restores the shared-object semantics required by nested historical git show/ls-tree lookups.",
+    "portableReproduction": {
+      "scriptFile": "reproduce_shallow_bootstrap.py",
+      "scriptSha256": "5ef01d460497e7136b098ad4e6cce3462a410cd838e82591ce9fd2b27fa62496",
+      "resultFile": "shallow-bootstrap-reproduction.json",
+      "resultSha256": "f51aab1e35ecd532fc936c53c21ddcde91927d763186ce3ff7b297220e0370c4",
+      "command": [
+        "python3",
+        "-B",
+        "/workspace/scratch/81c2bf38ac5e/para4-nisa/reproduce_shallow_bootstrap.py",
+        "--output-dir",
+        "/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects"
+      ],
+      "defaultBehavior": "Without --output-dir, creates a new temporary directory; no workspace path is hardcoded. A supplied output directory must not already exist.",
+      "localOnly": true,
+      "gitVersion": "git version 2.56.1",
+      "acceptedCommit": "cb5548edb94e4ad50565b6935b4f2421ecaea912",
+      "acceptedTree": "c2e2737ad1c5e8ec394cf078ca6a2747a799fad5",
+      "currentCommit": "93106b98091f35d773c042ad6909ca9d8550d668",
+      "cases": [
+        {
+          "name": "unfixed",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/unfixed-snapshot'...\n",
+          "checkoutExitCode": 128,
+          "checkoutStderr": "fatal: unable to read tree (cb5548edb94e4ad50565b6935b4f2421ecaea912)\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true
+        },
+        {
+          "name": "custom-ref-control",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/custom-ref-control-snapshot'...\n",
+          "checkoutExitCode": 128,
+          "checkoutStderr": "fatal: unable to read tree (cb5548edb94e4ad50565b6935b4f2421ecaea912)\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true
+        },
+        {
+          "name": "named-head-fixed",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/named-head-fixed-snapshot'...\n",
+          "checkoutExitCode": 0,
+          "checkoutStderr": "Warning: you are leaving 1 commit behind, not connected to\nany of your branches:\n\n  93106b9 fixture 6\n\nIf you want to keep it by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> 93106b9\n\nHEAD is now at cb5548e fixture 2\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true,
+          "snapshotStandalone": true,
+          "exactAcceptedHead": true,
+          "exactAcceptedTree": true,
+          "exactAcceptedFileBytes": true,
+          "snapshotTrackedTreeClean": true
+        },
+        {
+          "name": "unshallow-alternative",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/unshallow-alternative-snapshot'...\ndone.\n",
+          "checkoutExitCode": 0,
+          "checkoutStderr": "Warning: you are leaving 4 commits behind, not connected to\nany of your branches:\n\n  93106b9 fixture 6\n  33a8db8 fixture 5\n  f559bc2 fixture 4\n  3c3d0c1 fixture 3\n\nIf you want to keep them by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> 93106b9\n\nHEAD is now at cb5548e fixture 2\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true,
+          "snapshotStandalone": true,
+          "exactAcceptedHead": true,
+          "exactAcceptedTree": true,
+          "exactAcceptedFileBytes": true,
+          "snapshotTrackedTreeClean": true
+        },
+        {
+          "name": "named-head-with-historical-input",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/historical-input-job/accepted-para6-parent'...\n",
+          "checkoutExitCode": 0,
+          "checkoutStderr": "Warning: you are leaving 1 commit behind, not connected to\nany of your branches:\n\n  93106b9 fixture 6\n\nIf you want to keep it by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> 93106b9\n\nHEAD is now at cb5548e fixture 2\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true,
+          "snapshotStandalone": true,
+          "exactAcceptedHead": true,
+          "exactAcceptedTree": true,
+          "exactAcceptedFileBytes": true,
+          "snapshotTrackedTreeClean": true
+        }
+      ],
+      "historicalObjectSharing": {
+        "additionalOlderCommitFetchedBeforeAccepted": "6e2d08466e2b3085517a1bc9341a36453cf9da6f",
+        "allSeparatelyFetchedCommits": [
+          "93106b98091f35d773c042ad6909ca9d8550d668",
+          "6e2d08466e2b3085517a1bc9341a36453cf9da6f",
+          "cb5548edb94e4ad50565b6935b4f2421ecaea912"
+        ],
+        "treeAvailabilityWithAcceptedPinOnly": {
+          "93106b98091f35d773c042ad6909ca9d8550d668": true,
+          "6e2d08466e2b3085517a1bc9341a36453cf9da6f": false,
+          "cb5548edb94e4ad50565b6935b4f2421ecaea912": true
+        },
+        "olderLsTreeBeforeAlternates": {
+          "exitCode": 128,
+          "stderr": "fatal: not a tree object\n"
+        },
+        "rootObjectCount": 10,
+        "snapshotObjectCountBeforeAlternates": 7,
+        "missingRootObjectsBeforeAlternates": [
+          "501de5fb0980e0dd0648077aa980c612773fd0b6 tree",
+          "6e2d08466e2b3085517a1bc9341a36453cf9da6f commit",
+          "f10decc91e5e940258610a5bb4e3133230bc1869 blob"
+        ],
+        "exactExecutedBootstrapLine": "git rev-parse --path-format=absolute --git-path objects > \"$RUNNER_TEMP/accepted-para6-parent/.git/objects/info/alternates\"",
+        "bootstrapLineExitCode": 0,
+        "sourceObjectStore": "/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-all-objects/historical-input-source/.git/objects",
+        "snapshotObjectCountAfterAlternates": 10,
+        "allRootObjectsAvailableAfterAlternates": true,
+        "allHistoricalTreesAndFileBytesMatchSource": true,
+        "treeAvailabilityAfterAlternates": {
+          "93106b98091f35d773c042ad6909ca9d8550d668": true,
+          "6e2d08466e2b3085517a1bc9341a36453cf9da6f": true,
+          "cb5548edb94e4ad50565b6935b4f2421ecaea912": true
+        },
+        "snapshotAcceptedHeadTreeAndTrackedBytesUnchanged": true,
+        "snapshotStandaloneAndTrackedTreeClean": true,
+        "sourceHeadAndTrackedTreeUnchanged": true,
+        "sourceRemainsShallow": true
+      },
+      "noSharedProjectFilesEditedByReproducer": true
+    },
+    "approvedBootstrapInsertion": "git update-ref refs/heads/accepted-para6-parent c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+    "insertionPosition": "Immediately after the existing accepted-parent shallow fetch and before invoking the unchanged Para 6 helper.",
+    "currentDiffReview": {
+      "workflowPinInsertionCount": 2,
+      "workflowAlternatesInsertionCount": 2,
+      "totalWorkflowInsertedLines": 4,
+      "removingOnlyTheFourInsertedLinesReconstructsFailedHeadWorkflowExactly": true,
+      "expectedWorkflowRequiresExactlyTwoFetchAnchorsAndTwoHelperAnchorsAndTheirExactInsertions": true,
+      "currentWorkflowMatchesExpectedWorkflow": true,
+      "readmeDescribesInitialCiFailureAndExtendedTenObjectReproductionAccurately": true,
+      "paraSixFilesAndNativeReaderFilesUnchangedFromFailedHead": true,
+      "immutableParaSixHelperUnchanged": true,
+      "acceptedCommitTreeAndFileAuthenticationRemainEnabled": true,
+      "acceptedOfflineCommandBodiesUnchanged": true,
+      "noRemotePushOrFullUnshallowAdded": true
+    },
+    "choiceRationale": "The job-local branch pin makes the required accepted checkout possible. The exact post-helper alternates path then restores access to every historical object already fetched by the live root, matching the intended shared clone behavior without deepening history. The source remains present for the whole job, and all existing commit/tree/file guards remain unchanged.",
+    "primaryDocumentation": [
+      "https://git-scm.com/docs/git-fetch",
+      "https://git-scm.com/docs/git-clone"
+    ],
+    "limits": [
+      "The local reproduction validates both bootstrap mechanisms, not a completed repaired-head GitHub Actions run.",
+      "The older-baseline omission was caught in the extended local fixture, not asserted as an additional observed CI failure.",
+      "No additional data or Android/native tests were changed or executed during this follow-up.",
+      "The final publication seal and repaired-head full CI result must be collected separately."
+    ],
+    "initialPinOnlyPortableReproduction": {
+      "scriptFile": "reproduce_shallow_bootstrap.py",
+      "scriptSha256": "4f9ff210098c3406e618de7755d884725bbc5fb31a5dd3467550abb9f4db389e",
+      "resultFile": "shallow-bootstrap-reproduction.json",
+      "resultSha256": "31d11e3e3db13725d0dfcde4c49d755c2c835d69e08e2eda6a231fb13210957c",
+      "command": [
+        "python3",
+        "-B",
+        "/workspace/scratch/81c2bf38ac5e/para4-nisa/reproduce_shallow_bootstrap.py",
+        "--output-dir",
+        "/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-portable"
+      ],
+      "defaultBehavior": "Without --output-dir, creates a new temporary directory; no workspace path is hardcoded. A supplied output directory must not already exist.",
+      "localOnly": true,
+      "gitVersion": "git version 2.56.1",
+      "acceptedCommit": "91a0340d6e5732357e60bce95865818dd053076e",
+      "acceptedTree": "c2e2737ad1c5e8ec394cf078ca6a2747a799fad5",
+      "currentCommit": "acbdcb2212e19e66a6cdc7b54bd3360007a3d640",
+      "cases": [
+        {
+          "name": "unfixed",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-portable/unfixed-snapshot'...\n",
+          "checkoutExitCode": 128,
+          "checkoutStderr": "fatal: unable to read tree (91a0340d6e5732357e60bce95865818dd053076e)\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true
+        },
+        {
+          "name": "custom-ref-control",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-portable/custom-ref-control-snapshot'...\n",
+          "checkoutExitCode": 128,
+          "checkoutStderr": "fatal: unable to read tree (91a0340d6e5732357e60bce95865818dd053076e)\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true
+        },
+        {
+          "name": "named-head-fixed",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-portable/named-head-fixed-snapshot'...\n",
+          "checkoutExitCode": 0,
+          "checkoutStderr": "Warning: you are leaving 1 commit behind, not connected to\nany of your branches:\n\n  acbdcb2 fixture 6\n\nIf you want to keep it by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> acbdcb2\n\nHEAD is now at 91a0340 fixture 2\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true,
+          "snapshotStandalone": true,
+          "exactAcceptedHead": true,
+          "exactAcceptedTree": true,
+          "exactAcceptedFileBytes": true,
+          "snapshotTrackedTreeClean": true
+        },
+        {
+          "name": "unshallow-alternative",
+          "cloneExitCode": 0,
+          "cloneStderr": "Cloning into '/workspace/scratch/81c2bf38ac5e/para4-nisa/shallow-bootstrap-portable/unshallow-alternative-snapshot'...\ndone.\n",
+          "checkoutExitCode": 0,
+          "checkoutStderr": "Warning: you are leaving 4 commits behind, not connected to\nany of your branches:\n\n  acbdcb2 fixture 6\n  4779d57 fixture 5\n  ed22d29 fixture 4\n  60073a4 fixture 3\n\nIf you want to keep them by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> acbdcb2\n\nHEAD is now at 91a0340 fixture 2\n",
+          "sourceHeadUnchanged": true,
+          "sourceTrackedTreeClean": true,
+          "snapshotStandalone": true,
+          "exactAcceptedHead": true,
+          "exactAcceptedTree": true,
+          "exactAcceptedFileBytes": true,
+          "snapshotTrackedTreeClean": true
+        }
+      ],
+      "noRepositoryFilesEditedByReproducer": true
+    },
+    "initialPinOnlyDiffReview": {
+      "workflowPinInsertionCount": 2,
+      "removingOnlyTheTwoInsertedLinesReconstructsFailedHeadWorkflowExactly": true,
+      "expectedWorkflowRequiresExactlyTwoOriginalFetchLinesAndAddsOnlyTheExactPin": true,
+      "currentWorkflowMatchesExpectedWorkflow": true,
+      "readmeDescribesObservedFailureAndLocalReproductionAccurately": true,
+      "paraSixFilesAndNativeReaderFilesUnchangedFromFailedHead": true,
+      "immutableParaSixHelperUnchanged": true,
+      "acceptedCommitTreeAndFileAuthenticationRemainEnabled": true,
+      "acceptedOfflineCommandBodiesUnchanged": true,
+      "noRemotePushOrFullUnshallowAdded": true
+    },
+    "historicalObjectSharingFollowup": {
+      "evidenceType": "Additional local reproduction of the nested-history risk before publication; not an observed additional CI failure.",
+      "additionalOlderCommitFetchedBeforeAccepted": "6e2d08466e2b3085517a1bc9341a36453cf9da6f",
+      "sourceObjectCount": 10,
+      "snapshotObjectsWithAcceptedPinOnly": 7,
+      "missingHistoricalObjects": 3,
+      "snapshotObjectsAfterExplicitAlternates": 10,
+      "allThreeSeparatelyFetchedCommitsTreesLsTreeEntriesAndFileBytesMatched": true,
+      "allRootObjectsAvailableAfterAlternates": true,
+      "snapshotAcceptedHeadTreeAndTrackedBytesUnchanged": true,
+      "sourceHeadAndTrackedTreeUnchanged": true,
+      "sourceRemainsShallow": true,
+      "exactShellLineExecuted": "git rev-parse --path-format=absolute --git-path objects > \"$RUNNER_TEMP/accepted-para6-parent/.git/objects/info/alternates\"",
+      "shellExitCode": 0
+    },
+    "approvedBootstrapInsertions": [
+      {
+        "position": "After existing accepted-parent fetch, before unchanged helper",
+        "command": "git update-ref refs/heads/accepted-para6-parent c83ce2e6da8cac3f3982211cea2a14fb8cf67980"
+      },
+      {
+        "position": "After unchanged helper successfully prepares and authenticates the standalone snapshot",
+        "command": "git rev-parse --path-format=absolute --git-path objects > \"$RUNNER_TEMP/accepted-para6-parent/.git/objects/info/alternates\""
+      }
+    ]
+  },
+  "budgetFollowup": {
+    "reviewDate": "2026-12-10",
+    "status": "EXACT_VERIFY_JOB_BUDGET_INCREASE_APPROVED_AFTER_OBSERVED_CANCELLATION",
+    "reviewedHead": "e5e3fda1c467a41d65c2cac98f779e7747530c35",
+    "runId": 48423814015,
+    "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48423814015",
+    "rawRunConclusion": "cancelled",
+    "evidenceIndependentlyRead": {
+      "runAndRawJobApi": true,
+      "completeVerifyLogFetched": true,
+      "verifyLogCharacterCount": 5665211,
+      "verifyJob": {
+        "id": 148732055118,
+        "conclusion": "cancelled",
+        "startedAt": "2026-12-09T22:47:05Z",
+        "completedAt": "2026-12-09T23:47:25Z",
+        "relevantSteps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-09T22:47:06Z",
+            "completed_at": "2026-12-09T22:47:07Z"
+          },
+          {
+            "name": "Rebuild and verify all evidence with networking disabled",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "number": 39,
+            "started_at": "2026-12-09T22:50:41Z",
+            "completed_at": "2026-12-09T23:47:18Z"
+          },
+          {
+            "name": "Verify Android debug and release packaging and lint",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 40,
+            "started_at": "2026-12-09T23:47:18Z",
+            "completed_at": "2026-12-09T23:47:18Z"
+          }
+        ]
+      },
+      "cancellationLine": "2026-12-09T23:47:18.2809841Z ##[error]The operation was canceled.",
+      "elapsedJobStartToCancellationAtWholeSecondPrecision": 3613,
+      "elapsedJobStartToApiCompletedAtSeconds": 3620,
+      "lastCompletedBatch": [
+        "2026-12-09T23:47:13.1042605Z Ran 14 tests in 7.243s",
+        "2026-12-09T23:47:13.1042983Z OK"
+      ],
+      "nextInterruptedCommand": "2026-12-09T23:47:13.1237265Z Accepted c0197189: tools/build_content.py",
+      "otherJobs": [
+        {
+          "id": 148732055721,
+          "name": "Historical offline (main)",
+          "conclusion": "success",
+          "startedAt": "2026-12-09T22:47:06Z",
+          "completedAt": "2026-12-09T23:06:03Z"
+        },
+        {
+          "id": 148732055794,
+          "name": "reader-taps",
+          "conclusion": "success",
+          "startedAt": "2026-12-09T22:47:06Z",
+          "completedAt": "2026-12-09T23:20:30Z"
+        },
+        {
+          "id": 148732056103,
+          "name": "Historical offline (para26)",
+          "conclusion": "success",
+          "startedAt": "2026-12-09T22:47:05Z",
+          "completedAt": "2026-12-09T23:07:29Z"
+        }
+      ],
+      "nativeSummaryLine": "2026-12-09T23:20:25.6689280Z Full reader suite: passed; {'tests': 327, 'passed': 327, 'failures': 0, 'errors': 0, 'skipped': 0}; exact coverage=True; inputs unchanged=True; problems=[]",
+      "nativeArtifactApi": {
+        "id": 16345622590,
+        "digest": "sha256:77b0879028e1dac18a1fa6142aa445d92998f4a5eee6b4e62de387528ed82f6a",
+        "workflowRun": {
+          "id": 48423814015,
+          "repository_id": 1389106650,
+          "head_repository_id": 1389106650,
+          "head_branch": "fix/para4-fresh-review-2026-12-10",
+          "head_sha": "e5e3fda1c467a41d65c2cac98f779e7747530c35"
+        }
+      },
+      "artifactDownloadAndZipAuthentication": "Performed by root; this follow-up independently read the matching API digest and the complete native summary line, without downloading the artifact again."
+    },
+    "diagnosis": {
+      "configuredWholeJobBudgetMinutes": 60,
+      "observation": "The job was still passing retained checks immediately before cancellation at about its configured 60-minute limit. GitHub reports cancelled, not timed_out. Root reports no manual cancellation or replacement head.",
+      "causalAssessment": "The elapsed time, configured job limit and continuing successful output support a budget exhaustion diagnosis. This review does not claim that the cancelled offline replay or skipped packaging/lint completed.",
+      "scope": "Increase only the verify job allowance to 120 minutes; keep every verification command and assertion."
+    },
+    "diffReview": {
+      "workflowSingleBudgetSubstitutionOnly": true,
+      "integrationExactThreeInsertedGuardLinesOnly": true,
+      "replayAndCurrentCommandsAndOtherFunctionsUnchanged": true,
+      "allNativeProductionSourceDataAndOtherTrackedFilesUnchanged": true,
+      "trackedChangedFiles": [
+        ".github/workflows/verify-offline-content.yml",
+        "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/README.md",
+        "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py"
+      ],
+      "oldWorkflowSha256": "858a6f9037b6498029aa014c4ee9354422d4b8f25f2f393e562a76719ad6f4b8",
+      "newWorkflowSha256": "92e89b73026f36ce5769ca543116db72044c2393ce80a5c4f3d1e7eceea5637e",
+      "evidenceFileSha256": "1452c9d03f8703c27c8c610d744b111a1b034719803494f045a924f3f58d26f8",
+      "readmeSha256": "62af7a5c730d868b6c7d30e72820298dca3730908c03372b24e7c888e49d2aca",
+      "evidenceTopFields": {
+        "schemaVersion": 1,
+        "runId": 48423814015,
+        "head": "e5e3fda1c467a41d65c2cac98f779e7747530c35",
+        "tree": "ea59116ae31ecc15af507bd828ba4f9f8e0e0681",
+        "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48423814015",
+        "configuredVerifyJobMinutes": 60,
+        "proposedVerifyJobMinutes": 120,
+        "logCharacterCount": 5665211,
+        "cancellationLine": "2026-12-09T23:47:18.2809841Z ##[error]The operation was canceled.",
+        "nativeEvidence": {
+          "artifactId": 16345622590,
+          "sha256": "77b0879028e1dac18a1fa6142aa445d92998f4a5eee6b4e62de387528ed82f6a",
+          "methods": 327,
+          "batches": 69,
+          "passed": 327,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "inputs": 527,
+          "inputsUnchanged": true
+        },
+        "diagnosis": "The verify job was cancelled at its configured 60-minute whole-job budget while inherited checks were still progressing. The API conclusion is cancelled; no timed_out conclusion is asserted. Android packaging and lint were skipped, so this run does not establish those gates.",
+        "allowedCorrection": "Change only the unique verify job budget from 60 to 120; preserve all commands/assertions/replay bodies/native methods and both other job budgets."
+      },
+      "evidenceJobCounts": 4,
+      "guardRequiresExactlyOneOriginalVerifyHeader": true,
+      "readerAndBothHistoricalJobBudgetsRemain60": true,
+      "allHistoricalReplayBodiesAndCurrentCommandsByteUnchanged": true,
+      "nativeMethodsAndFixturesAndAllParaSixFilesUnchanged": true,
+      "allBootstrapPinsAlternatesAndSnapshotAuthenticationsRetained": true,
+      "noContinueOnErrorSkippingOrFailureSuppressionAdded": true,
+      "readmeAccuratelySeparatesSuccessfulNativeHistoricalJobsFromCancelledVerifyAndSkippedPackaging": true,
+      "noTestsExecutedDuringThisFollowup": true,
+      "noSharedRepositoryFilesEditedByReviewer": true
+    },
+    "approvedBudgetChange": {
+      "path": ".github/workflows/verify-offline-content.yml",
+      "key": "jobs.verify.timeout-minutes",
+      "before": 60,
+      "after": 120
+    },
+    "documentation": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idtimeout-minutes",
+    "remainingGates": [
+      "Root must update the exact workflow successor reason and refresh the publication seal including normalized integration and new evidence.",
+      "Existing six integration controls must validate the refreshed seal; this follow-up did not execute them.",
+      "A fresh complete CI result for the new committed head, including offline verification and Android packaging/lint, is required before merge."
+    ],
+    "limits": [
+      "The approval covers the inspected one-value workflow change and exact three-line guard only.",
+      "A larger timeout grants execution time; it does not establish that the next CI run will pass.",
+      "All earlier native/data/semantic review facts in this receipt remain historical and unchanged."
+    ]
+  }
+}

@@ -1,0 +1,1156 @@
+{
+  "schemaVersion": 1,
+  "runId": 48423814015,
+  "head": "e5e3fda1c467a41d65c2cac98f779e7747530c35",
+  "tree": "ea59116ae31ecc15af507bd828ba4f9f8e0e0681",
+  "runUrl": "https://github.com/sundamunda299-rok/quran-app-advance/actions/runs/48423814015",
+  "configuredVerifyJobMinutes": 60,
+  "proposedVerifyJobMinutes": 120,
+  "rawJobs": [
+    {
+      "id": 148732055118,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-09T22:47:05Z",
+      "completed_at": "2026-12-09T23:47:25Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T22:47:06Z",
+          "completed_at": "2026-12-09T22:47:07Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T22:47:07Z",
+          "completed_at": "2026-12-09T22:47:16Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T22:47:16Z",
+          "completed_at": "2026-12-09T22:47:20Z"
+        },
+        {
+          "name": "Bootstrap pinned host search test dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T22:47:20Z",
+          "completed_at": "2026-12-09T22:47:28Z"
+        },
+        {
+          "name": "Prepare the accepted Para 27 snapshot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T22:47:28Z",
+          "completed_at": "2026-12-09T22:47:35Z"
+        },
+        {
+          "name": "Fetch the accepted Para 29 review base",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T22:47:35Z",
+          "completed_at": "2026-12-09T22:47:40Z"
+        },
+        {
+          "name": "Prepare the accepted Para 29 snapshot and Para 28 publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T22:47:40Z",
+          "completed_at": "2026-12-09T22:47:50Z"
+        },
+        {
+          "name": "Prepare the accepted baseline for the second Para 27 review",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-09T22:47:50Z",
+          "completed_at": "2026-12-09T22:47:56Z"
+        },
+        {
+          "name": "Prepare the accepted baseline for the fresh Para 27 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-09T22:47:56Z",
+          "completed_at": "2026-12-09T22:48:02Z"
+        },
+        {
+          "name": "Prepare accepted main for the fresh Para 25 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-09T22:48:02Z",
+          "completed_at": "2026-12-09T22:48:09Z"
+        },
+        {
+          "name": "Prepare the accepted Para 25 reread publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-09T22:48:09Z",
+          "completed_at": "2026-12-09T22:48:14Z"
+        },
+        {
+          "name": "Prepare the accepted Para 29 main and Para 24 publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-09T22:48:14Z",
+          "completed_at": "2026-12-09T22:48:20Z"
+        },
+        {
+          "name": "Fetch accepted main for the fresh Para 20 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-09T22:48:20Z",
+          "completed_at": "2026-12-09T22:48:23Z"
+        },
+        {
+          "name": "Prepare exact Para 20 and Para 24 publication worktrees",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-09T22:48:23Z",
+          "completed_at": "2026-12-09T22:48:31Z"
+        },
+        {
+          "name": "Prepare the accepted Para 24 integration and Para 21 baseline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T22:48:31Z",
+          "completed_at": "2026-12-09T22:48:36Z"
+        },
+        {
+          "name": "Prepare the accepted Para 27 publication for Para 26 integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-09T22:48:36Z",
+          "completed_at": "2026-12-09T22:48:47Z"
+        },
+        {
+          "name": "Prepare accepted main before Para 26",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-09T22:48:47Z",
+          "completed_at": "2026-12-09T22:48:55Z"
+        },
+        {
+          "name": "Prepare reviewed Para 26 before main integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-09T22:48:55Z",
+          "completed_at": "2026-12-09T22:49:08Z"
+        },
+        {
+          "name": "Prepare accepted Para 26 integration publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-09T22:49:08Z",
+          "completed_at": "2026-12-09T22:49:12Z"
+        },
+        {
+          "name": "Prepare exact accepted Para22 and published Para24 inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-09T22:49:12Z",
+          "completed_at": "2026-12-09T22:49:31Z"
+        },
+        {
+          "name": "Prepare accepted Para24 and Para22 union publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-09T22:49:31Z",
+          "completed_at": "2026-12-09T22:49:36Z"
+        },
+        {
+          "name": "Prepare accepted Para 23 main publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-09T22:49:36Z",
+          "completed_at": "2026-12-09T22:49:40Z"
+        },
+        {
+          "name": "Prepare accepted Para 19 main publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-09T22:49:40Z",
+          "completed_at": "2026-12-09T22:49:44Z"
+        },
+        {
+          "name": "Prepare accepted main before Para 17",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-09T22:49:44Z",
+          "completed_at": "2026-12-09T22:49:48Z"
+        },
+        {
+          "name": "Prepare accepted main before fresh Para 16",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-09T22:49:48Z",
+          "completed_at": "2026-12-09T22:49:51Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 15 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-09T22:49:51Z",
+          "completed_at": "2026-12-09T22:49:54Z"
+        },
+        {
+          "name": "Prepare accepted main before the fresh Para 12 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-09T22:49:54Z",
+          "completed_at": "2026-12-09T22:49:57Z"
+        },
+        {
+          "name": "Prepare accepted main before the fresh Para 13 review",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-09T22:49:57Z",
+          "completed_at": "2026-12-09T22:50:00Z"
+        },
+        {
+          "name": "Prepare exact Para 10 and Para 12 accepted publications",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-09T22:50:00Z",
+          "completed_at": "2026-12-09T22:50:08Z"
+        },
+        {
+          "name": "Prepare exact Para 10 main12 and Para 13 accepted publications",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-09T22:50:08Z",
+          "completed_at": "2026-12-09T22:50:13Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 11 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-09T22:50:13Z",
+          "completed_at": "2026-12-09T22:50:16Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 14 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-09T22:50:16Z",
+          "completed_at": "2026-12-09T22:50:19Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 9 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-09T22:50:19Z",
+          "completed_at": "2026-12-09T22:50:22Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 8 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-09T22:50:22Z",
+          "completed_at": "2026-12-09T22:50:25Z"
+        },
+        {
+          "name": "Prepare exact accepted main before Para 5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-09T22:50:25Z",
+          "completed_at": "2026-12-09T22:50:30Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 7 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-09T22:50:30Z",
+          "completed_at": "2026-12-09T22:50:33Z"
+        },
+        {
+          "name": "Prepare exact accepted parent before the Para 6 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-09T22:50:33Z",
+          "completed_at": "2026-12-09T22:50:39Z"
+        },
+        {
+          "name": "Prepare exact accepted main before the Para 4 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-09T22:50:39Z",
+          "completed_at": "2026-12-09T22:50:41Z"
+        },
+        {
+          "name": "Rebuild and verify all evidence with networking disabled",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "number": 39,
+          "started_at": "2026-12-09T22:50:41Z",
+          "completed_at": "2026-12-09T23:47:18Z"
+        },
+        {
+          "name": "Verify Android debug and release packaging and lint",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 40,
+          "started_at": "2026-12-09T23:47:18Z",
+          "completed_at": "2026-12-09T23:47:18Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 79,
+          "started_at": "2026-12-09T23:47:18Z",
+          "completed_at": "2026-12-09T23:47:18Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 80,
+          "started_at": "2026-12-09T23:47:18Z",
+          "completed_at": "2026-12-09T23:47:18Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 81,
+          "started_at": "2026-12-09T23:47:18Z",
+          "completed_at": "2026-12-09T23:47:18Z"
+        }
+      ]
+    },
+    {
+      "id": 148732055721,
+      "name": "Historical offline (main)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T22:47:06Z",
+      "completed_at": "2026-12-09T23:06:03Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T22:47:07Z",
+          "completed_at": "2026-12-09T22:47:10Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T22:47:10Z",
+          "completed_at": "2026-12-09T22:47:23Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T22:47:23Z",
+          "completed_at": "2026-12-09T22:47:32Z"
+        },
+        {
+          "name": "Bootstrap pinned host search test dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T22:47:32Z",
+          "completed_at": "2026-12-09T22:47:33Z"
+        },
+        {
+          "name": "Prepare the accepted Para 27 snapshot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T22:47:33Z",
+          "completed_at": "2026-12-09T22:47:38Z"
+        },
+        {
+          "name": "Fetch the accepted Para 29 review base",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T22:47:38Z",
+          "completed_at": "2026-12-09T22:47:43Z"
+        },
+        {
+          "name": "Prepare the accepted Para 29 snapshot and Para 28 publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T22:47:43Z",
+          "completed_at": "2026-12-09T22:47:52Z"
+        },
+        {
+          "name": "Prepare the accepted baseline for the second Para 27 review",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-09T22:47:52Z",
+          "completed_at": "2026-12-09T22:47:58Z"
+        },
+        {
+          "name": "Prepare the accepted baseline for the fresh Para 27 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-09T22:47:58Z",
+          "completed_at": "2026-12-09T22:48:03Z"
+        },
+        {
+          "name": "Prepare accepted main for the fresh Para 25 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-09T22:48:03Z",
+          "completed_at": "2026-12-09T22:48:08Z"
+        },
+        {
+          "name": "Prepare the accepted Para 25 reread publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-09T22:48:08Z",
+          "completed_at": "2026-12-09T22:48:12Z"
+        },
+        {
+          "name": "Prepare the accepted Para 29 main and Para 24 publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-09T22:48:12Z",
+          "completed_at": "2026-12-09T22:48:17Z"
+        },
+        {
+          "name": "Fetch accepted main for the fresh Para 20 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-09T22:48:17Z",
+          "completed_at": "2026-12-09T22:48:20Z"
+        },
+        {
+          "name": "Prepare exact Para 20 and Para 24 publication worktrees",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-09T22:48:20Z",
+          "completed_at": "2026-12-09T22:48:26Z"
+        },
+        {
+          "name": "Prepare the accepted Para 24 integration and Para 21 baseline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T22:48:26Z",
+          "completed_at": "2026-12-09T22:48:31Z"
+        },
+        {
+          "name": "Prepare the accepted Para 27 publication for Para 26 integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-09T22:48:31Z",
+          "completed_at": "2026-12-09T22:48:41Z"
+        },
+        {
+          "name": "Prepare accepted main before Para 26",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-09T22:48:41Z",
+          "completed_at": "2026-12-09T22:48:49Z"
+        },
+        {
+          "name": "Prepare reviewed Para 26 before main integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-09T22:48:49Z",
+          "completed_at": "2026-12-09T22:49:00Z"
+        },
+        {
+          "name": "Prepare accepted Para 26 integration publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-09T22:49:00Z",
+          "completed_at": "2026-12-09T22:49:04Z"
+        },
+        {
+          "name": "Prepare exact accepted Para22 and published Para24 inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-09T22:49:04Z",
+          "completed_at": "2026-12-09T22:49:15Z"
+        },
+        {
+          "name": "Prepare accepted Para24 and Para22 union publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-09T22:49:15Z",
+          "completed_at": "2026-12-09T22:49:19Z"
+        },
+        {
+          "name": "Prepare accepted Para 23 main publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-09T22:49:19Z",
+          "completed_at": "2026-12-09T22:49:23Z"
+        },
+        {
+          "name": "Prepare accepted Para 19 main publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-09T22:49:23Z",
+          "completed_at": "2026-12-09T22:49:27Z"
+        },
+        {
+          "name": "Prepare accepted main before Para 17",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-09T22:49:27Z",
+          "completed_at": "2026-12-09T22:49:31Z"
+        },
+        {
+          "name": "Prepare accepted main before fresh Para 16",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-09T22:49:31Z",
+          "completed_at": "2026-12-09T22:49:35Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 15 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-09T22:49:35Z",
+          "completed_at": "2026-12-09T22:49:38Z"
+        },
+        {
+          "name": "Prepare accepted main before the fresh Para 12 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-09T22:49:38Z",
+          "completed_at": "2026-12-09T22:49:42Z"
+        },
+        {
+          "name": "Prepare accepted main before the fresh Para 13 review",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-09T22:49:42Z",
+          "completed_at": "2026-12-09T22:49:45Z"
+        },
+        {
+          "name": "Prepare exact Para 10 and Para 12 accepted publications",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-09T22:49:45Z",
+          "completed_at": "2026-12-09T22:49:52Z"
+        },
+        {
+          "name": "Prepare exact Para 10 main12 and Para 13 accepted publications",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-09T22:49:52Z",
+          "completed_at": "2026-12-09T22:49:56Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 11 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-09T22:49:56Z",
+          "completed_at": "2026-12-09T22:49:59Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 14 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-09T22:49:59Z",
+          "completed_at": "2026-12-09T22:50:02Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 9 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-09T22:50:02Z",
+          "completed_at": "2026-12-09T22:50:06Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 8 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-09T22:50:06Z",
+          "completed_at": "2026-12-09T22:50:09Z"
+        },
+        {
+          "name": "Prepare exact accepted main before Para 5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-09T22:50:09Z",
+          "completed_at": "2026-12-09T22:50:12Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 7 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-09T22:50:12Z",
+          "completed_at": "2026-12-09T22:50:15Z"
+        },
+        {
+          "name": "Prepare exact accepted parent before the Para 6 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-09T22:50:15Z",
+          "completed_at": "2026-12-09T22:50:20Z"
+        },
+        {
+          "name": "Prepare exact accepted main before the Para 4 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-09T22:50:20Z",
+          "completed_at": "2026-12-09T22:50:22Z"
+        },
+        {
+          "name": "Replay the exact historical offline workflow",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-09T22:50:22Z",
+          "completed_at": "2026-12-09T23:05:58Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 77,
+          "started_at": "2026-12-09T23:05:58Z",
+          "completed_at": "2026-12-09T23:05:58Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 78,
+          "started_at": "2026-12-09T23:05:58Z",
+          "completed_at": "2026-12-09T23:05:58Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 79,
+          "started_at": "2026-12-09T23:05:58Z",
+          "completed_at": "2026-12-09T23:05:58Z"
+        }
+      ]
+    },
+    {
+      "id": 148732055794,
+      "name": "reader-taps",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T22:47:06Z",
+      "completed_at": "2026-12-09T23:20:30Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T22:47:08Z",
+          "completed_at": "2026-12-09T22:47:09Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T22:47:09Z",
+          "completed_at": "2026-12-09T22:47:20Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T22:47:20Z",
+          "completed_at": "2026-12-09T22:47:21Z"
+        },
+        {
+          "name": "Run the API 35 reader test suite",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T22:47:21Z",
+          "completed_at": "2026-12-09T23:20:25Z"
+        },
+        {
+          "name": "Show the failed native reader batch",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-09T23:20:25Z",
+          "completed_at": "2026-12-09T23:20:25Z"
+        },
+        {
+          "name": "Preserve native reader verification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T23:20:25Z",
+          "completed_at": "2026-12-09T23:20:27Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-09T23:20:27Z",
+          "completed_at": "2026-12-09T23:20:27Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-09T23:20:27Z",
+          "completed_at": "2026-12-09T23:20:28Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-09T23:20:28Z",
+          "completed_at": "2026-12-09T23:20:28Z"
+        }
+      ]
+    },
+    {
+      "id": 148732056103,
+      "name": "Historical offline (para26)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T22:47:05Z",
+      "completed_at": "2026-12-09T23:07:29Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T22:47:06Z",
+          "completed_at": "2026-12-09T22:47:07Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T22:47:07Z",
+          "completed_at": "2026-12-09T22:47:16Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T22:47:16Z",
+          "completed_at": "2026-12-09T22:47:20Z"
+        },
+        {
+          "name": "Bootstrap pinned host search test dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T22:47:20Z",
+          "completed_at": "2026-12-09T22:47:31Z"
+        },
+        {
+          "name": "Prepare the accepted Para 27 snapshot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T22:47:31Z",
+          "completed_at": "2026-12-09T22:47:37Z"
+        },
+        {
+          "name": "Fetch the accepted Para 29 review base",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T22:47:37Z",
+          "completed_at": "2026-12-09T22:47:42Z"
+        },
+        {
+          "name": "Prepare the accepted Para 29 snapshot and Para 28 publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T22:47:42Z",
+          "completed_at": "2026-12-09T22:47:54Z"
+        },
+        {
+          "name": "Prepare the accepted baseline for the second Para 27 review",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-09T22:47:54Z",
+          "completed_at": "2026-12-09T22:48:00Z"
+        },
+        {
+          "name": "Prepare the accepted baseline for the fresh Para 27 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-09T22:48:00Z",
+          "completed_at": "2026-12-09T22:48:06Z"
+        },
+        {
+          "name": "Prepare accepted main for the fresh Para 25 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-09T22:48:06Z",
+          "completed_at": "2026-12-09T22:48:12Z"
+        },
+        {
+          "name": "Prepare the accepted Para 25 reread publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-09T22:48:12Z",
+          "completed_at": "2026-12-09T22:48:18Z"
+        },
+        {
+          "name": "Prepare the accepted Para 29 main and Para 24 publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-09T22:48:18Z",
+          "completed_at": "2026-12-09T22:48:25Z"
+        },
+        {
+          "name": "Fetch accepted main for the fresh Para 20 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-09T22:48:25Z",
+          "completed_at": "2026-12-09T22:48:29Z"
+        },
+        {
+          "name": "Prepare exact Para 20 and Para 24 publication worktrees",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-09T22:48:29Z",
+          "completed_at": "2026-12-09T22:48:37Z"
+        },
+        {
+          "name": "Prepare the accepted Para 24 integration and Para 21 baseline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T22:48:37Z",
+          "completed_at": "2026-12-09T22:48:42Z"
+        },
+        {
+          "name": "Prepare the accepted Para 27 publication for Para 26 integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-09T22:48:42Z",
+          "completed_at": "2026-12-09T22:48:53Z"
+        },
+        {
+          "name": "Prepare accepted main before Para 26",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-09T22:48:53Z",
+          "completed_at": "2026-12-09T22:49:02Z"
+        },
+        {
+          "name": "Prepare reviewed Para 26 before main integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-09T22:49:02Z",
+          "completed_at": "2026-12-09T22:49:15Z"
+        },
+        {
+          "name": "Prepare accepted Para 26 integration publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-09T22:49:15Z",
+          "completed_at": "2026-12-09T22:49:19Z"
+        },
+        {
+          "name": "Prepare exact accepted Para22 and published Para24 inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-09T22:49:19Z",
+          "completed_at": "2026-12-09T22:49:30Z"
+        },
+        {
+          "name": "Prepare accepted Para24 and Para22 union publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-09T22:49:30Z",
+          "completed_at": "2026-12-09T22:49:35Z"
+        },
+        {
+          "name": "Prepare accepted Para 23 main publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-09T22:49:35Z",
+          "completed_at": "2026-12-09T22:49:39Z"
+        },
+        {
+          "name": "Prepare accepted Para 19 main publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-09T22:49:39Z",
+          "completed_at": "2026-12-09T22:49:45Z"
+        },
+        {
+          "name": "Prepare accepted main before Para 17",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-09T22:49:45Z",
+          "completed_at": "2026-12-09T22:49:49Z"
+        },
+        {
+          "name": "Prepare accepted main before fresh Para 16",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-09T22:49:49Z",
+          "completed_at": "2026-12-09T22:49:53Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 15 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-09T22:49:53Z",
+          "completed_at": "2026-12-09T22:49:57Z"
+        },
+        {
+          "name": "Prepare accepted main before the fresh Para 12 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-09T22:49:57Z",
+          "completed_at": "2026-12-09T22:50:01Z"
+        },
+        {
+          "name": "Prepare accepted main before the fresh Para 13 review",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-09T22:50:01Z",
+          "completed_at": "2026-12-09T22:50:04Z"
+        },
+        {
+          "name": "Prepare exact Para 10 and Para 12 accepted publications",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-09T22:50:04Z",
+          "completed_at": "2026-12-09T22:50:10Z"
+        },
+        {
+          "name": "Prepare exact Para 10 main12 and Para 13 accepted publications",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-09T22:50:10Z",
+          "completed_at": "2026-12-09T22:50:15Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 11 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-09T22:50:15Z",
+          "completed_at": "2026-12-09T22:50:18Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 14 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-09T22:50:18Z",
+          "completed_at": "2026-12-09T22:50:21Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 9 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-09T22:50:21Z",
+          "completed_at": "2026-12-09T22:50:24Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 8 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-09T22:50:24Z",
+          "completed_at": "2026-12-09T22:50:27Z"
+        },
+        {
+          "name": "Prepare exact accepted main before Para 5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-09T22:50:27Z",
+          "completed_at": "2026-12-09T22:50:31Z"
+        },
+        {
+          "name": "Prepare accepted main before the Para 7 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-09T22:50:31Z",
+          "completed_at": "2026-12-09T22:50:34Z"
+        },
+        {
+          "name": "Prepare exact accepted parent before the Para 6 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-09T22:50:34Z",
+          "completed_at": "2026-12-09T22:50:40Z"
+        },
+        {
+          "name": "Prepare exact accepted main before the Para 4 reread",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-09T22:50:40Z",
+          "completed_at": "2026-12-09T22:50:42Z"
+        },
+        {
+          "name": "Replay the exact historical offline workflow",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-09T22:50:42Z",
+          "completed_at": "2026-12-09T23:07:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 77,
+          "started_at": "2026-12-09T23:07:23Z",
+          "completed_at": "2026-12-09T23:07:23Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 78,
+          "started_at": "2026-12-09T23:07:23Z",
+          "completed_at": "2026-12-09T23:07:24Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 79,
+          "started_at": "2026-12-09T23:07:24Z",
+          "completed_at": "2026-12-09T23:07:24Z"
+        }
+      ]
+    }
+  ],
+  "logCharacterCount": 5665211,
+  "cancellationLine": "2026-12-09T23:47:18.2809841Z ##[error]The operation was canceled.",
+  "lastCompletedBatchAndCancellation": "... ok\n2026-12-09T23:47:08.1166354Z test_generated_sqlite_is_bound_without_allowing_other_metadata_drift (__main__.RetainedPara25Controls.test_generated_sqlite_is_bound_without_allowing_other_metadata_drift) ... ok\n2026-12-09T23:47:08.1249040Z test_identity_and_archive_corruption_are_rejected (__main__.RetainedPara25Controls.test_identity_and_archive_corruption_are_rejected) ... ok\n2026-12-09T23:47:08.1257757Z test_live_authentication_runs_again_after_historical_failure (__main__.RetainedPara25Controls.test_live_authentication_runs_again_after_historical_failure) ... ok\n2026-12-09T23:47:08.1609973Z test_live_data_renderer_and_original_receipts_cannot_drift (__main__.RetainedPara25Controls.test_live_data_renderer_and_original_receipts_cannot_drift) ... ok\n2026-12-09T23:47:08.3915793Z test_missing_or_redirected_published_input_is_rejected (__main__.RetainedPara25Controls.test_missing_or_redirected_published_input_is_rejected) ... ok\n2026-12-09T23:47:12.5176228Z test_old_and_new_native_bodies_must_match_their_published_parent (__main__.RetainedPara25Controls.test_old_and_new_native_bodies_must_match_their_published_parent) ... ok\n2026-12-09T23:47:12.5806485Z test_original_command_cannot_be_dropped_or_reordered (__main__.RetainedPara25Controls.test_original_command_cannot_be_dropped_or_reordered) ... ok\n2026-12-09T23:47:12.6940360Z test_published_file_mode_cannot_change (__main__.RetainedPara25Controls.test_published_file_mode_cannot_change) ... ok\n2026-12-09T23:47:12.7097485Z test_replay_inventory_cannot_expand (__main__.RetainedPara25Controls.test_replay_inventory_cannot_expand) ... ok\n2026-12-09T23:47:13.0856916Z test_unknown_or_mixed_parent_pairs_never_advance (__main__.RetainedPara25Controls.test_unknown_or_mixed_parent_pairs_never_advance) ... ok\n2026-12-09T23:47:13.1040672Z test_wrong_blob_cannot_be_rehashed_into_a_published_tree (__main__.RetainedPara25Controls.test_wrong_blob_cannot_be_rehashed_into_a_published_tree) ... ok\n2026-12-09T23:47:13.1041710Z \n2026-12-09T23:47:13.1042024Z ----------------------------------------------------------------------\n2026-12-09T23:47:13.1042605Z Ran 14 tests in 7.243s\n2026-12-09T23:47:13.1042840Z \n2026-12-09T23:47:13.1042983Z OK\n2026-12-09T23:47:13.1237265Z Accepted c0197189: tools/build_content.py\n2026-12-09T23:47:18.2809841Z ##[error]The operation was canceled.\n2026-12-09T23:47:18.2965747Z Post job cleanup.\n2026-12-09T23:47:18.4564279Z Post job cleanup.\n2026-12-09T23:47:18.5791201Z [command]/usr/bin/git version\n2026-12-09T23:47:18.5859014Z git version 2.56.1\n2026-12-09T23:47:18.5925316Z Temporarily overriding HOME='/home/runner/work/_temp/7eb27d13-2baa-4f1b-bff1-93a052535344' before making global git config changes\n2026-12-09T23:47:18.5933858Z Adding repository directory to the temporary git global config as a safe directory\n2026-12-09T23:47:18.5937308Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/quran-app-advance/quran-app-advance\n2026-12-09T23:47:18.6024373Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-09T23:47:18.6230325Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-09T23:47:18.6728340Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-09T23:47:18.6768096Z http.https://github.com/.extraheader\n2026-12-09T23:47:18.6808016Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader\n2026-12-09T23:47:18.6880905Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-09T23:47:18.7571818Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-09T23:47:18.7584652Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n2026-12-09T23:47:18.7992408Z Cleaning up orphan processes\n2026-12-09T23:47:18.8557077Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/\n",
+  "nativeEvidence": {
+    "artifactId": 16345622590,
+    "sha256": "77b0879028e1dac18a1fa6142aa445d92998f4a5eee6b4e62de387528ed82f6a",
+    "methods": 327,
+    "batches": 69,
+    "passed": 327,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "inputs": 527,
+    "inputsUnchanged": true
+  },
+  "diagnosis": "The verify job was cancelled at its configured 60-minute whole-job budget while inherited checks were still progressing. The API conclusion is cancelled; no timed_out conclusion is asserted. Android packaging and lint were skipped, so this run does not establish those gates.",
+  "allowedCorrection": "Change only the unique verify job budget from 60 to 120; preserve all commands/assertions/replay bodies/native methods and both other job budgets."
+}

@@ -1,0 +1,28 @@
+{
+  "reviewer": "read_ali_imran_late",
+  "scope": "Independent static review of scoped Para4 publication wrapper, current-data verifier, workflow transform, native harness changes and fixture successors. No shared edits.",
+  "status": "Static review clear; final publication seal not yet present at review time.",
+  "reviewedBytes": {
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/integration.py": "dc81c80aaefa5d8837395cc3c2a9a3fbdde5e2c5c5e3642268a5027b039c9c4d",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/verify.py": "9e2094dc3dc9b76a30bcfd279e184949038c8f4e2c38530cacd3be553c3f580c",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/test_integration.py": "3afb7e56f66d28c6383f8fd462a96f5424aed76cf67cf165b5d78ca791695f2e",
+    "docs/easy-hindi-reviews/juz-04-fresh-reread-2026-12-10/native-fixture-transitions.json": "c1677768c9a745c865ceb413ccbb6087e76f30359804cbfab0c0a146cf28bcc0",
+    ".github/workflows/verify-offline-content.yml": "c25bb625b00e63836f143b77c435ad203e2bcc52d21c8b1cf3a5b71f6abbf754",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": "370b1d41c393775a06e21b47988137b8287500c640710f3098c49bbf39ead430",
+    "docs/easy-hindi-reviews/native-reader/run_all.py": "f49637933f6e978eadc1466a5da138223c6fde0074bdefe2c0c52b2c6c415206"
+  },
+  "findings": [],
+  "observations": [
+    "expected_workflow() was executed read-only and exactly equals the working YAML. It retains all baseline bootstrap, native and packaging steps, and inserts exact accepted c83ce snapshot preparation in both jobs.",
+    "workflow_script returns all94 original verify-heredoc lines and the complete one-line historical matrix command. Historical parent is restricted to main/para26; matrix replacement changes only that explicit expression. subprocess check=True plus authentication in finally propagates failures and checks snapshot afterward.",
+    "Current sealed file gate requires exact reviewed SHA256 successors for source/export/runtime, manifests, metadata-only builder, native tests/runner and workflow; all other accepted files retain bytes/mode. Added files are confined to the fresh review directory. Current card verifier reproduces all131 Para4 rows, compares2506 card triplets, verifies Arabic identity and preserves735 adjacent-layer rows.",
+    "Static native inventory comparison found317 baseline methods and323 current methods, no removed methods. Two changed historical methods only: strict traversal enabled and focused-audit fixture loader routed through exact successor handling. Six genuinely added native tests preserve the existing suite.",
+    "All native helper changes were read. Para4 fresh reverse gesture coverage includes tap/hold and collapsed/expanded starts at both widths. Five exact neutral supplied fragments are restricted by source verse, clause range, literal text and explanation. Independent literal/reverse/word-card/clause tests coexist with systematic traversal and all-card Android runtime parity.",
+    "All14 historical fixture transitions were individually read. Exact old bytes and before objects, source ref/word identity, fields, permitted indices and total case counts remain guarded. Revised3:149 and3:185 anchors track reordered Hindi;3:188 shared nominalizer and3:142 emphatic-negative ownership are asserted;3:122 replacement matches the peer-reviewed construction. New transition file is included in runner input hashes.",
+    "Concurrent main changes outside the fixed accepted c83ce snapshot cannot silently pass. The root must reconcile/review and advance the accepted lineage deliberately before merge if main changes; no skip or bypass was added."
+  ],
+  "notClaimed": [
+    "Publication receipt verification while receipt/seal is absent",
+    "Execution of the full native or historical offline suite by this reviewer"
+  ]
+}

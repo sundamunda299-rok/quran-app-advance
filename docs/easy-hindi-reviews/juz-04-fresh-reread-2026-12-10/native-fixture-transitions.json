@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "baseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "files": {
+    "docs/easy-hindi-reviews/juz-04-focused-audit-2026-12-05/literal-cases.json": {
+      "sha256": "89a117d1d4d026c17c4f74eed4c2d4207e5788efe4ebbcfa5202de17f1fe1ef2",
+      "caseCount": 85,
+      "replacements": [
+        {
+          "index": 22,
+          "before": {
+            "surah": 3,
+            "ayah": 142,
+            "word": 7,
+            "pieces": [
+              {
+                "anchor": "परखा ही नहीं",
+                "text": "परखा ही"
+              }
+            ]
+          },
+          "after": {
+            "surah": 3,
+            "ayah": 142,
+            "word": 7,
+            "pieces": [
+              {
+                "anchor": "परखा ही नहीं",
+                "text": "परखा"
+              }
+            ]
+          },
+          "reason": "يَعْلَمِ supplies परखा; restrictive emphasis ही with अभी तक नहीं belongs to preceding لَمَّا (word6), not the knowing/testing verb. The old verb must no longer select that negative emphasis."
+        },
+        {
+          "index": 43,
+          "before": {
+            "surah": 3,
+            "ayah": 185,
+            "word": 6,
+            "pieces": [
+              {
+                "anchor": "तुम्हें पूरा बदला दिया जाएगा",
+                "text": "तुम्हें पूरा बदला दिया जाएगा"
+              }
+            ]
+          },
+          "after": {
+            "surah": 3,
+            "ayah": 185,
+            "word": 6,
+            "pieces": [
+              {
+                "anchor": "तुम्हें तुम्हारे कामों का पूरा बदला दिया जाएगा",
+                "text": "तुम्हें"
+              },
+              {
+                "anchor": "तुम्हें तुम्हारे कामों का पूरा बदला दिया जाएगा",
+                "text": "पूरा बदला दिया जाएगा"
+              }
+            ]
+          },
+          "reason": "The reviewed Hindi reorders तुम्हें before तुम्हारे कामों का. Both original word identities and the shared lexical बदला remain asserted with their complete discontiguous selection."
+        },
+        {
+          "index": 44,
+          "before": {
+            "surah": 3,
+            "ayah": 185,
+            "word": 7,
+            "pieces": [
+              {
+                "anchor": "तुम्हारे कामों का तुम्हें पूरा बदला दिया जाएगा",
+                "text": "तुम्हारे कामों का"
+              },
+              {
+                "anchor": "तुम्हारे कामों का तुम्हें पूरा बदला दिया जाएगा",
+                "text": "बदला"
+              }
+            ]
+          },
+          "after": {
+            "surah": 3,
+            "ayah": 185,
+            "word": 7,
+            "pieces": [
+              {
+                "anchor": "तुम्हें तुम्हारे कामों का पूरा बदला दिया जाएगा",
+                "text": "तुम्हारे कामों का"
+              },
+              {
+                "anchor": "तुम्हें तुम्हारे कामों का पूरा बदला दिया जाएगा",
+                "text": "बदला"
+              }
+            ]
+          },
+          "reason": "The reviewed Hindi reorders तुम्हें before तुम्हारे कामों का. Both original word identities and the shared lexical बदला remain asserted with their complete discontiguous selection."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/literal-cases.json": {
+      "sha256": "9be6485b8ce15dd8944cd13e54676f574553939f62be11d0c7ea51b3ea441efa",
+      "caseCount": 193,
+      "replacements": [
+        {
+          "index": 109,
+          "before": {
+            "ref": "3:188",
+            "word": 5,
+            "pieces": [
+              {
+                "anchor": "अपने किए पर ख़ुश होते हैं",
+                "text": "पर"
+              }
+            ]
+          },
+          "after": {
+            "ref": "3:188",
+            "word": 5,
+            "pieces": [
+              {
+                "anchor": "अपने किए पर ख़ुश होते हैं",
+                "text": "किए"
+              },
+              {
+                "anchor": "अपने किए पर ख़ुश होते हैं",
+                "text": "पर"
+              }
+            ]
+          },
+          "reason": "بِمَا contains both the preposition and the relative object. Hindi किए supplies the relative object together with the adjacent performed-action word; its explicit shared ownership was missing."
+        },
+        {
+          "index": 143,
+          "before": {
+            "ref": "3:149",
+            "word": 6,
+            "pieces": [
+              {
+                "anchor": "इनकार करने वालों की तुम",
+                "text": "वालों की"
+              }
+            ]
+          },
+          "after": {
+            "ref": "3:149",
+            "word": 6,
+            "pieces": [
+              {
+                "anchor": "इनकार करने वालों की बात मानोगे",
+                "text": "वालों की"
+              }
+            ]
+          },
+          "reason": "Only the prose anchor changes after moving तुम next to अगर for natural Hindi. The independently expected Arabic word and selected Hindi fragment are retained exactly."
+        },
+        {
+          "index": 144,
+          "before": {
+            "ref": "3:149",
+            "word": 7,
+            "pieces": [
+              {
+                "anchor": "इनकार करने वालों की तुम",
+                "text": "इनकार करने"
+              }
+            ]
+          },
+          "after": {
+            "ref": "3:149",
+            "word": 7,
+            "pieces": [
+              {
+                "anchor": "इनकार करने वालों की बात मानोगे",
+                "text": "इनकार करने"
+              }
+            ]
+          },
+          "reason": "Only the prose anchor changes after moving तुम next to अगर for natural Hindi. The independently expected Arabic word and selected Hindi fragment are retained exactly."
+        },
+        {
+          "index": 168,
+          "before": {
+            "ref": "3:122",
+            "word": 5,
+            "pieces": [
+              {
+                "anchor": "हिम्मत छोड़ने की सोची",
+                "text": "की"
+              }
+            ]
+          },
+          "after": {
+            "ref": "3:122",
+            "word": 5,
+            "pieces": [
+              {
+                "anchor": "हिम्मत हारने के क़रीब",
+                "text": "के"
+              }
+            ]
+          },
+          "reason": "The reviewed hammat construction now says the two groups were close to losing heart. The same infinitive connector word5 owns के and the same verb word6 owns हिम्मत हारने in the revised Hindi."
+        },
+        {
+          "index": 169,
+          "before": {
+            "ref": "3:122",
+            "word": 6,
+            "pieces": [
+              {
+                "anchor": "हिम्मत छोड़ने की सोची",
+                "text": "हिम्मत छोड़ने"
+              }
+            ]
+          },
+          "after": {
+            "ref": "3:122",
+            "word": 6,
+            "pieces": [
+              {
+                "anchor": "हिम्मत हारने के क़रीब",
+                "text": "हिम्मत हारने"
+              }
+            ]
+          },
+          "reason": "The reviewed hammat construction now says the two groups were close to losing heart. The same infinitive connector word5 owns के and the same verb word6 owns हिम्मत हारने in the revised Hindi."
+        },
+        {
+          "index": 184,
+          "before": {
+            "ref": "3:149",
+            "word": 4,
+            "pieces": [
+              {
+                "anchor": "अगर इनकार करने वालों की",
+                "text": "अगर"
+              },
+              {
+                "anchor": "तो वे तुम्हें उलटे पाँव",
+                "text": "तो"
+              }
+            ]
+          },
+          "after": {
+            "ref": "3:149",
+            "word": 4,
+            "pieces": [
+              {
+                "anchor": "अगर तुम इनकार करने वालों की",
+                "text": "अगर"
+              },
+              {
+                "anchor": "तो वे तुम्हें उलटे पाँव",
+                "text": "तो"
+              }
+            ]
+          },
+          "reason": "Only the prose anchor changes after moving तुम next to अगर for natural Hindi. The independently expected Arabic word and selected Hindi fragment are retained exactly."
+        }
+      ]
+    },
+    "docs/easy-hindi-reviews/juz-04-word-review-2026-12-07/reverse-cases.json": {
+      "sha256": "f21f3ec13e4a3c570eecda242e962479d83ce39ae0c54b0341baa2fa36ae4c2e",
+      "caseCount": 228,
+      "replacements": [
+        {
+          "index": 160,
+          "before": {
+            "ref": "3:149",
+            "word": 6,
+            "anchor": "इनकार करने वालों की तुम",
+            "text": "वालों की"
+          },
+          "after": {
+            "ref": "3:149",
+            "word": 6,
+            "anchor": "इनकार करने वालों की बात मानोगे",
+            "text": "वालों की"
+          },
+          "reason": "Only the prose anchor changes after moving तुम next to अगर for natural Hindi. The independently expected Arabic word and selected Hindi fragment are retained exactly."
+        },
+        {
+          "index": 161,
+          "before": {
+            "ref": "3:149",
+            "word": 7,
+            "anchor": "इनकार करने वालों की तुम",
+            "text": "इनकार करने"
+          },
+          "after": {
+            "ref": "3:149",
+            "word": 7,
+            "anchor": "इनकार करने वालों की बात मानोगे",
+            "text": "इनकार करने"
+          },
+          "reason": "Only the prose anchor changes after moving तुम next to अगर for natural Hindi. The independently expected Arabic word and selected Hindi fragment are retained exactly."
+        },
+        {
+          "index": 192,
+          "before": {
+            "ref": "3:122",
+            "word": 5,
+            "anchor": "हिम्मत छोड़ने की सोची",
+            "text": "की"
+          },
+          "after": {
+            "ref": "3:122",
+            "word": 5,
+            "anchor": "हिम्मत हारने के क़रीब",
+            "text": "के"
+          },
+          "reason": "The reviewed hammat construction now says the two groups were close to losing heart. The same infinitive connector word5 owns के and the same verb word6 owns हिम्मत हारने in the revised Hindi."
+        },
+        {
+          "index": 193,
+          "before": {
+            "ref": "3:122",
+            "word": 6,
+            "anchor": "हिम्मत छोड़ने की सोची",
+            "text": "हिम्मत छोड़ने"
+          },
+          "after": {
+            "ref": "3:122",
+            "word": 6,
+            "anchor": "हिम्मत हारने के क़रीब",
+            "text": "हिम्मत हारने"
+          },
+          "reason": "The reviewed hammat construction now says the two groups were close to losing heart. The same infinitive connector word5 owns के and the same verb word6 owns हिम्मत हारने in the revised Hindi."
+        },
+        {
+          "index": 212,
+          "before": {
+            "ref": "3:149",
+            "word": 4,
+            "anchor": "अगर इनकार करने वालों की",
+            "text": "अगर"
+          },
+          "after": {
+            "ref": "3:149",
+            "word": 4,
+            "anchor": "अगर तुम इनकार करने वालों की",
+            "text": "अगर"
+          },
+          "reason": "Only the prose anchor changes after moving तुम next to अगर for natural Hindi. The independently expected Arabic word and selected Hindi fragment are retained exactly."
+        }
+      ]
+    }
+  }
+}

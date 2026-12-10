@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "acceptedMain": "98e6cf06ce63ec8a159b5c8fe101aa52b9c3d915",
+  "mergedNativeMethods": 331,
+  "selectedMethods": [
+    "paraFourFreshReverseTargetsAtBothWidthsAndLayouts",
+    "paraFourFreshWordCardsAtBothWidths",
+    "paraTwoFreshReverseTargetsAtBothWidthsAndLayouts",
+    "paraTwoFreshWordCardsAtBothWidths",
+    "reviewedJuzFourLiteralTargetsKeepCompleteContext",
+    "paraFourWordReviewLiteralSelectionsStayExactAtBothWidths",
+    "paraFourWordReviewIndependentReverseTargetsAtBothWidths",
+    "paraTwoWordReviewIndependentReverseTargetsAtBothWidths"
+  ],
+  "counts": {
+    "tests": 8,
+    "passed": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "methods": [
+    {
+      "name": "paraTwoFreshReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 22.696
+    },
+    {
+      "name": "reviewedJuzFourLiteralTargetsKeepCompleteContext",
+      "outcome": "passed",
+      "seconds": 2.655
+    },
+    {
+      "name": "paraFourWordReviewIndependentReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 8.455
+    },
+    {
+      "name": "paraTwoWordReviewIndependentReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 2.335
+    },
+    {
+      "name": "paraFourFreshReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 1.082
+    },
+    {
+      "name": "paraTwoFreshWordCardsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.512
+    },
+    {
+      "name": "paraFourWordReviewLiteralSelectionsStayExactAtBothWidths",
+      "outcome": "passed",
+      "seconds": 2.512
+    },
+    {
+      "name": "paraFourFreshWordCardsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.466
+    }
+  ],
+  "wallSeconds": 54.819,
+  "suiteSeconds": 42.52,
+  "runner": "Robolectric 4.16.1",
+  "androidApi": 35,
+  "graphicsMode": "NATIVE",
+  "widthsPx": [
+    360,
+    510
+  ],
+  "layouts": [
+    "collapsed",
+    "expanded"
+  ],
+  "fullSuiteExecuted": false,
+  "physicalDeviceTest": false,
+  "inputs": 532,
+  "inputsUnchanged": true,
+  "preparedInputs": 38,
+  "preparedInputsUnchanged": true,
+  "purpose": "Exercise both independently authored reverse/card branches and every exact 14 Para4 plus one Para2 inherited fixture transition after the shared-helper merge.",
+  "testCaseSeconds": 40.713
+}
