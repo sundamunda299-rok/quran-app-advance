@@ -1,0 +1,22 @@
+{
+  "baselineMethodCount": 90,
+  "methodCount": 91,
+  "additions": {
+    "AlignmentReleaseGate.test_para_one_result_particle_and_straying_verb_have_precise_individual_links": "e4d2356d21c44d039813799f37592b9b444fc6513bad32f1daa96a88ef511f5d"
+  },
+  "replacements": [
+    {
+      "method": "AlignmentReleaseGate.test_compact_group_preserves_reviewed_member_note_and_shared_gloss",
+      "before": "    def test_compact_group_preserves_reviewed_member_note_and_shared_gloss(self):\n        assets = ROOT / 'app/src/main/assets/easy-hindi'\n        row = json.loads((assets / '002.json').read_text())['verses']['108']\n        clause = next(clause for clause in row['clauses'] if '15' in clause.get('wordMeanings', {}))\n        target = next(link for link in clause['links'] if link[:2] == [15, 16])\n        self.assertEqual(target[2], 'वह भटक गया')\n        self.assertIn('भटकने का अर्थ अगली क्रिया में है', target[3])\n        self.assertEqual(clause['wordMeanings']['15']['baseMeaning'], 'तो बेशक')\n        self.assertIn('वह वाला सर्वनाम', clause['wordMeanings']['15']['teacherNote'])\n        self.assertEqual(clause['wordMeanings']['16']['contextMeaning'], 'भटक गया')\n        self.assertIn('भटक गया', clause['wordMeanings']['16']['teacherNote'])\n",
+      "after": "    def test_compact_group_preserves_reviewed_member_note_and_shared_gloss(self):\n        assets = ROOT / 'app/src/main/assets/easy-hindi'\n        # Para 1's fresh reading separates fa-qad / dalla in 2:108. Keep the\n        # group-serialization regression on the genuine bayna-yadayhi idiom;\n        # the old publication's exact 2:108 assertions still run in its\n        # accepted-parent replay, and the new split has its own test below.\n        row = json.loads((assets / '002.json').read_text())['verses']['97']\n        clause = next(clause for clause in row['clauses'] if '14' in clause.get('wordMeanings', {}))\n        target = next(link for link in clause['links'] if link[:2] == [14, 15])\n        self.assertEqual(target[2], 'इससे पहले मौजूद')\n        self.assertIn('दो शब्दों की अभिव्यक्ति', target[3])\n        self.assertEqual(clause['wordMeanings']['14']['baseMeaning'], 'बीच')\n        self.assertEqual(clause['wordMeanings']['15']['baseMeaning'], 'उसके दोनों हाथ')\n        for member in ('14', '15'):\n            self.assertEqual(clause['wordMeanings'][member]['contextMeaning'], 'इससे पहले मौजूद')\n            self.assertIn('दोनों हाथों के बीच', clause['wordMeanings'][member]['teacherNote'])\n        self.assertEqual(next(part for part in clause['hindi'] if part[1] == 'पहले की')[0], 14)\n",
+      "reason": "Preserve the compact-group serialization regression on genuine 2:97 bayna-yadayhi. Fresh 2:108 fa-qad and dalla now have separate precise links; the newly added regression tests that split. The original 2:108 group assertions run unchanged in historical replay."
+    },
+    {
+      "method": "LearningMeaningRegression.test_particles_do_not_claim_hindi_pronouns_or_whole_verbs",
+      "before": "    def test_particles_do_not_claim_hindi_pronouns_or_whole_verbs(self):\n        cases = (\n            ('2:90', 5, 'कि', 6),\n            ('2:108', 15, 'तो|बेशक', 16),\n            ('2:137', 6, 'पर|में', 5),\n            ('2:235', 6, 'बात|बारे|उस', 5),\n            ('4:25', 10, 'तो|में से', 11),\n            ('6:157', 6, 'हम पर', 5),\n        )\n        for ref, position, sense, partner in cases:\n            with self.subTest(ref=ref, word=position):\n                self.assert_word_or_phrase(ref, position, sense, partner)\n",
+      "after": "    def test_particles_do_not_claim_hindi_pronouns_or_whole_verbs(self):\n        cases = (\n            ('2:90', 5, 'कि', 6),\n            ('2:108', 15, 'तो|बेशक|यक़ीनन', 16),\n            ('2:137', 6, 'पर|में', 5),\n            ('2:235', 6, 'बात|बारे|उस', 5),\n            ('4:25', 10, 'तो|में से', 11),\n            ('6:157', 6, 'हम पर', 5),\n        )\n        for ref, position, sense, partner in cases:\n            with self.subTest(ref=ref, word=position):\n                self.assert_word_or_phrase(ref, position, sense, partner)\n",
+      "reason": "Retain every particle/neighbor case and assertion; accept the reviewed emphasis wording यक़ीनन for fa-qad in 2:108, whose pronoun and straying verb belong only to the following verb."
+    }
+  ],
+  "helpersSha256": "0a121556a3d80f64fa8cbe93064852b57c84ccd446454ee2494a690e612136dc"
+}

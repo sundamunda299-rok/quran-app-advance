@@ -1,0 +1,651 @@
+{
+  "reviewer": "review_046_095",
+  "reviewedAuthor": "review_001_045",
+  "baseline": "6e57ebdb05fff2bc59a812d89bf5717125f20447",
+  "scope": [
+    "1:1-1:7",
+    "2:1-2:45"
+  ],
+  "sha256Serialization": "UTF-8 JSON ensure_ascii=False sort_keys=True separators=(comma,colon), no newline",
+  "method": "Independent sequential full reading of each candidate or unchanged ayah; all Arabic tokens, Hindi paragraph, teacher summary, every base/context/note, clause notes, group member cards and primary/shared tap owners were displayed and read. Compared both archived translations for each ayah. Then read every changed original field against its candidate; reread all final amended fields after the author incorporated the cross-review findings. Semantic acceptance is reviewer judgment, separate from automated coverage checks.",
+  "fieldsRead": [
+    "canonical Arabic",
+    "fullAyahEasy",
+    "teacherSummary",
+    "baseMeaning",
+    "contextMeaning",
+    "teacherNote",
+    "source clause notes",
+    "effective runtime clause notes",
+    "groups and each individual member",
+    "all Hindi primary and shared owners",
+    "Omari Hindi reference",
+    "Saheeh English reference"
+  ],
+  "references": [
+    "source-vault/tanzil/quran-uthmani.txt",
+    "source-vault/translations/hindi_omari.json",
+    "source-vault/translations/english_saheeh.json"
+  ],
+  "primaryInterpretationCheck": {
+    "ref": "2:26",
+    "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura2-aya26.html",
+    "finding": "The original Ibn Kathir commentary explicitly records both smaller/less significant and larger readings of فما فوقها; the candidate records both without forcing one."
+  },
+  "coverage": {
+    "ayahs": 52,
+    "arabicWords": 680,
+    "changedCandidates": 43,
+    "ayahsWithCrossReviewFollowups": 14,
+    "unresolvedFindings": 0
+  },
+  "entries": [
+    {
+      "ref": "1:1",
+      "wordCount": 4,
+      "reviewedOriginalSha256": "f552514b42a498adeee3479ba8e093b5fe9581e428e762cb59330db09612d419",
+      "reviewedCandidateSha256": "f552514b42a498adeee3479ba8e093b5fe9581e428e762cb59330db09612d419",
+      "sourceRepresentation": "fatiha clause array",
+      "candidateChanged": false,
+      "verdict": "accepted",
+      "observation": "Read the invocation and both mercy attributes. The repeated relative/copular Hindi is legitimately shared between the two attributes; the name/preposition and individual cards retain their separate meanings.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "1:2",
+      "wordCount": 4,
+      "reviewedOriginalSha256": "66ed6695e55d346d6e606a15516e201c733cf0485b99f2e5ef8ea235ab959de1",
+      "reviewedCandidateSha256": "c5abd4e85c50715bce8a71075c2052e89ead7e744bd244350023e076325977e2",
+      "sourceRepresentation": "fatiha clause array",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Accepted the plain-language explanation of all created things and living beings in place of the difficult creature noun. The base सारे जहान remains distinct from contextual सारे जहानों का, and praise, dedication and lordship owners are exact.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "1:3",
+      "wordCount": 2,
+      "reviewedOriginalSha256": "2c93c4fe82fe09c2655d324281070fce156414d824360d58eba70b67362bed4c",
+      "reviewedCandidateSha256": "2c93c4fe82fe09c2655d324281070fce156414d824360d58eba70b67362bed4c",
+      "sourceRepresentation": "fatiha clause array",
+      "candidateChanged": false,
+      "verdict": "accepted",
+      "observation": "Read both attributes independently and together. Shared वह/है expresses the common nominal sentence without exchanging the two mercy meanings; no edit needed.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "1:4",
+      "wordCount": 3,
+      "reviewedOriginalSha256": "65e8038d2b21107bb1cb7dd740bec7b92df68e1d604604a571e5d5207b510f2f",
+      "reviewedCandidateSha256": "a2ce9b28fe3e0a980f5e9f7c66e69cf361186d6a06bc07ed006d7634ce40ce56",
+      "sourceRepresentation": "fatiha clause array",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Checked the nested genitives: हिसाब के belongs to الدين, दिन का to يوم, and मालिक to مالك. The contextual account/recompense note preserves the intended day; the revised reverse tap avoids giving the possessor suffix to मालिक.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "1:5",
+      "wordCount": 4,
+      "reviewedOriginalSha256": "717d8643990b3b6e4d11e6322f17bb568ee7119c007e0a5adf90eb27fda96820",
+      "reviewedCandidateSha256": "717d8643990b3b6e4d11e6322f17bb568ee7119c007e0a5adf90eb27fda96820",
+      "sourceRepresentation": "fatiha clause array",
+      "candidateChanged": false,
+      "verdict": "accepted",
+      "observation": "Both exclusive second-person objects and the two first-person plural verbs were traced separately. Worship and asking help remain distinct in Hindi and Arabic, with correct shared grammatical context.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "1:6",
+      "wordCount": 3,
+      "reviewedOriginalSha256": "9e634b4aa8be06d5eff5c824760979623b4de556d8f6e68111fadbe8b220f9d6",
+      "reviewedCandidateSha256": "9e634b4aa8be06d5eff5c824760979623b4de556d8f6e68111fadbe8b220f9d6",
+      "sourceRepresentation": "fatiha clause array",
+      "candidateChanged": false,
+      "verdict": "accepted",
+      "observation": "The request, embedded हमें, path and straight adjective remain independently owned. The prayer language is natural and no future assertion has replaced the request.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "1:7",
+      "wordCount": 9,
+      "reviewedOriginalSha256": "d5e7c334533f60864f7d4d7824fc90948c76eb1bddd0bb764554d2c04fb3a060",
+      "reviewedCandidateSha256": "c3539b92040970bb7f3e7a0bf5ebc9d2a84f03e24ac51f4fbbf94f4f1adc273b",
+      "sourceRepresentation": "fatiha clause array",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read all three clauses and the connection to the previous request. Approved literal उन पर versus contextual जिन्हें, अलग/नहीं for غير, and ownership of each उनका by the actual described people rather than by negation. The note makes the anger-related passive description clear without adding named groups.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:1",
+      "wordCount": 1,
+      "reviewedOriginalSha256": "f1a2a46048a49c503966887b30eab4049304af89d4716854b1af088e0eda731d",
+      "reviewedCandidateSha256": "f1a2a46048a49c503966887b30eab4049304af89d4716854b1af088e0eda731d",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": false,
+      "verdict": "accepted",
+      "observation": "The three letter names remain names; the summary and card refrain from assigning invented meanings. One canonical written token is correctly kept intact.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:2",
+      "wordCount": 7,
+      "reviewedOriginalSha256": "37b3d91f038c17526bb38f08bca99f1a6ccbc72dbe51e1244726b00f5055a3cb",
+      "reviewedCandidateSha256": "5736f71146ee647a396f0ccf59a256a493052e1f8040a9877275d847f84d4045",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Approved therein as the lexical meaning of فيه, with जिसमें explained as Hindi relative syntax. Guidance remains a noun in the base card and a fluent finite predicate in the paragraph; the book and conscious-fear explanation retain the reference meaning.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:3",
+      "wordCount": 8,
+      "reviewedOriginalSha256": "38e466929533ee4eaa9181c717481d8a892a0e37ea03f39e49374fefe6a209a5",
+      "reviewedCandidateSha256": "8c6cf865f1f71ccd8aeece64d77db6c27217acc9f62672cf0b6f36f6585e427b",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read unseen belief, establishment of prayer and spending in sequence. The changed cards restore the provision sense of رزقناهم and the maintained-prayer sense of يقيمون while all embedded subjects/objects and the partitive phrase retain accurate owners.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:4",
+      "wordCount": 12,
+      "reviewedOriginalSha256": "a070d4af9ca063b9c35e198ccc5bf57699d86c2c35aa3bf71cf5f70bca7bf3dd",
+      "reviewedCandidateSha256": "3f0fb4332e8e356f1af5c3d6c0383f4717168bfa336536e01e3e724732a89685",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "The two revelations and certainty about the Hereafter were compared with both archived translations. Checked the new split तुम / से / पहले: مِن owns से and قبلك owns the person and before relation. Other revelation and certainty cards remain accurate.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:5",
+      "wordCount": 8,
+      "reviewedOriginalSha256": "989e4bcbcbfce3975113274cee5f656091998492e5f49745740fec31fba35841",
+      "reviewedCandidateSha256": "989e4bcbcbfce3975113274cee5f656091998492e5f49745740fec31fba35841",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": false,
+      "verdict": "accepted",
+      "observation": "No change needed. The from-the-Lord guidance relation is explained as की बताई in natural Hindi; the emphatic demonstrative/pronoun group still has separate individual cards, and success is not confused with guidance.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:6",
+      "wordCount": 11,
+      "reviewedOriginalSha256": "b5cba8d3c8eb3ec2ca2a8fb13cc4490eaba41fb4d24bd316c1d1e95bcc10d6fa",
+      "reviewedCandidateSha256": "b5cba8d3c8eb3ec2ca2a8fb13cc4490eaba41fb4d24bd316c1d1e95bcc10d6fa",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": false,
+      "verdict": "accepted",
+      "observation": "Read both warning alternatives and the final future denial. The common तुम उन्हें correctly serves both warning verbs while each negation and alternative has its own owner. The note does not turn the specific unresponsive people into a universal claim about everyone.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:7",
+      "wordCount": 12,
+      "reviewedOriginalSha256": "f13a73cc0f00d644aed585b3cda14c9062ac5b8d4e8e54609341844559c4a2c1",
+      "reviewedCandidateSha256": "f13a73cc0f00d644aed585b3cda14c9062ac5b8d4e8e54609341844559c4a2c1",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": false,
+      "verdict": "accepted",
+      "observation": "Checked each repeated possessive and preposition across hearts/hearing and vision. The shared उनके and पर are justified, seal versus veil remains distinct, and the final painful consequence is not attributed to the adjective alone.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:8",
+      "wordCount": 11,
+      "reviewedOriginalSha256": "6379ddc7d187290d1120a1c5f306e21d21a3f2c8c1a418a9bedd20b24187c12f",
+      "reviewedCandidateSha256": "f2f8457783d718bae0ef0067648e32f897e59ff018dbd8b100f82f522fa7aa41",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Approved removal of neighboring लोगों from the وَمِن base card. Partitive कुछ is shared with the correct relative owner, singular Arabic saying is explained against natural Hindi plural agreement, and both explicitly prepositioned belief objects share पर legitimately.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:9",
+      "wordCount": 10,
+      "reviewedOriginalSha256": "e78cc9ea18dcf28b169a577529d7adf4ef17eb730db0f073828db9a57e0baff3",
+      "reviewedCandidateSha256": "3aa2603567e34df3ce318f571e5bcb9decf52611cfab11e184e694203d4afdbc",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Checked the object marker after Allah and believers: only को is shared, never वालों. Restrictive negation-plus-exception is explained on ही, and the final perceiving verb remains affirmative in its isolated card while the separate negation controls the clause.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:10",
+      "wordCount": 12,
+      "reviewedOriginalSha256": "d62a6c1fa905d87def14141b43791999b268215872c87c786d943c3d604689e9",
+      "reviewedCandidateSha256": "e4b339d7fa6c0fcf5c2433fb43651f90545acabd2ffb8469f048b896aac27faf",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Approved explicit habitual past वे झूठ बोलते थे, with individual ownership of the subject, lying and past auxiliary. The increase verb card states the embedded object and its disease complement, avoiding a false lexical ownership of the disease noun.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:11",
+      "wordCount": 11,
+      "reviewedOriginalSha256": "7f002be640b6ac39031d99f8f4606e51f53821b7bc55be6c4ca4d031e83b7aee",
+      "reviewedCandidateSha256": "93d965df510b6d2e9cbb2765f7bf6c7869b64004d055f3d5322ec0ce83625b16",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Verified prohibition versus positive imperative in each card. The speaker of हम is correctly the people claiming to reform; the irrelevant divine-we explanation has been removed.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:12",
+      "wordCount": 7,
+      "reviewedOriginalSha256": "2dbd3d4a2d74a3d3e53725008a1ed5632c1d40a8576a846f71c1b7153e3807cf",
+      "reviewedCandidateSha256": "2dbd3d4a2d74a3d3e53725008a1ed5632c1d40a8576a846f71c1b7153e3807cf",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": false,
+      "verdict": "accepted",
+      "observation": "No change needed. The attention marker, emphatic pronoun group and corruption predicate remain distinct; separate member cards justify the concise वही group. Perceiving and its negation are also separate.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:13",
+      "wordCount": 19,
+      "reviewedOriginalSha256": "c2c0fdf3902e0a6bbcd000b5271587c222273256200a02e2c4227e625021c100",
+      "reviewedCandidateSha256": "d9c95cd7f0851d9ad9dcccacc5629bf730feb812e4a982b1a564cd88e9cae95b",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Approved separation of emphatic ख़ुद from तो वे. The analogy between present proposed belief and previous believers is a legitimate shared Hindi verb phrase, with the earlier past belief identified in its own note.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:14",
+      "wordCount": 16,
+      "reviewedOriginalSha256": "dda86c987b1dde37a36763ec8b5f2cd946f82cb7fe71fe61b86435ca6a18a42c",
+      "reviewedCandidateSha256": "c8e8d23f188104ab4a1a9809f1357b7c23b1dee288c10289087e5f26d420fcc3",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read public profession, private meeting and mocking claim. Notes now identify the actual human speakers and their evil leaders/companions rather than a generic divine speaker; the individual mocking participle is clear.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:15",
+      "wordCount": 7,
+      "reviewedOriginalSha256": "5df7d07bc3ad146f23b10a33c9ae0857d4f7e361fba76465c56f63aa63d585f9",
+      "reviewedCandidateSha256": "14beb09e5fda14503df34091cf36449ace7fd11a919a7240f4427867f874172b",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Accepted बेलगाम नाफ़रमानी as natural Hindi preserving transgression beyond limits. The literal base and local note retain that limit-crossing sense; the paragraph does not acquire a new doctrinal explanation of mocking or respite.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:16",
+      "wordCount": 11,
+      "reviewedOriginalSha256": "4d05933cfc1a71e4dcc811e920489002f544a0ebba1b1cf15c67b791cdd846ad",
+      "reviewedCandidateSha256": "0397752feaa84c3bc8e172846832df5b3f6fa76f59c23e528b072b4ee043434e",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Confirmed the exchange metaphor, unprofitable transaction and un-guided past state. Requested and rechecked replacement of the stale copied clause note after the sentence changed to न वे सही राह पर थे. Separate كانُوا and مهتدين owners now agree with the paragraph.",
+      "crossReviewFollowupsCompleted": [
+        "Updated stale clause note after paragraph edit."
+      ]
+    },
+    {
+      "ref": "2:17",
+      "wordCount": 17,
+      "reviewedOriginalSha256": "846bd8f513d0f8650ba53c27414edbbd26cae4f4f7b4ac5e8f66d7362591a03a",
+      "reviewedCandidateSha256": "b68ccd45db97da85e2ad5e3ea4e0400c1e188a3befbc0a8b92bb0edaa95bdae2",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Approved explicit उसके आस-पास की चीज़ों, restoring the relative object and possessive rather than hiding both words in आस-पास. Checked singular fire/example referents against the subsequent plural people and darkness; the note explains that transition.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:18",
+      "wordCount": 6,
+      "reviewedOriginalSha256": "665285e0ae5b9b5e12c8457c287ff775cbc8b2448b1e93e3f1fc3a52701679b5",
+      "reviewedCandidateSha256": "4d3baa3f126741c98e6f54af1f14dc86797256f7fc7fb4c5ab973946e11b5c37",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read each disability metaphor card and the separate no-return clause. Local notes now clarify figurative rejection of truth, while the base adjectives avoid importing the final copula. Final focused reread also verified वे shared with the inflected return verb, with इसलिए staying on its own owner.",
+      "crossReviewFollowupsCompleted": [
+        "Shared explicit वे with the return verb."
+      ]
+    },
+    {
+      "ref": "2:19",
+      "wordCount": 19,
+      "reviewedOriginalSha256": "68f036b9424f1e14a87a1dcc6123c5fc535351b2736ea478492105ca6a3aacfc",
+      "reviewedCandidateSha256": "1ef3dd609ba37ef1b46306cebfb765b5116553dc91c191c59a7998ba00334020",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Checked rain, darkness, thunder, lightning, fingers and ears, fear and encirclement separately. Requested and rechecked the fear-card context डर के मारे after assigning the preceding genitive के to मौत; possessive notes retain the people’s own fingers/ears.",
+      "crossReviewFollowupsCompleted": [
+        "Removed preceding genitive marker from fear-card context."
+      ]
+    },
+    {
+      "ref": "2:20",
+      "wordCount": 25,
+      "reviewedOriginalSha256": "b3f7b4a7b420933e8c852781524d950c0b383e81cde7d7a1454ac8e71b5d3b3d",
+      "reviewedCandidateSha256": "e702fb5ddada8e4c054a7c08bb2c953c5f690fc1e122a0340e52807a66ae6499",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Approved लगभग for the near occurrence in يكاد rather than the former merely comparative जैसे. Standing still versus contextual stopping is explained in the card. Shared sensory possessive/power, conditional will, and capability expression retain justified owners. Final focused reread verified the literal near-event base होने के क़रीब है and the common वे shared by walking and stopping, leaving each conditional तो with its own action.",
+      "crossReviewFollowupsCompleted": [
+        "Shared walking/stopping subject.",
+        "Rechecked explicit near-event base and contextual लगभग."
+      ]
+    },
+    {
+      "ref": "2:21",
+      "wordCount": 11,
+      "reviewedOriginalSha256": "dcaab6d1d2e4b50e09f9d69b88a2ef265b027fdf4f18f8212db233738636fe5f",
+      "reviewedCandidateSha256": "5a4177420d28947fa23a81eb0e77e2e28004311c20199521abf3ece272f9cdf1",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the vocative together with its worship command. Requested and rechecked the mixed-script مِن typo and the shared second-person subject in ताकि तुम / تتقون. The तुमसे पहले split preserves both suffix and preposition.",
+      "crossReviewFollowupsCompleted": [
+        "Corrected mixed-script Arabic min.",
+        "Shared तुम with second-person predicate."
+      ]
+    },
+    {
+      "ref": "2:22",
+      "wordCount": 23,
+      "reviewedOriginalSha256": "3259c9e694d62263418b0436bde9075bda8c74ab7592a503372b904c2627f303",
+      "reviewedCandidateSha256": "59bdf8fbd5f6fc522a58fcb6b8e94ebce723a7e58b996d5dfaef07817b2c1f7b",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Checked earth/sky metaphors, rainfall, fruit provision and the knowing prohibition. The concrete building sense is retained under contextual छत. Knowing verb owns जानते-बूझते primarily and the circumstantial pronoun shares it; fruit partitive remains a justified group with separate member cards.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:23",
+      "wordCount": 20,
+      "reviewedOriginalSha256": "90b586e143684f38a8d7106678b1e2a09ff1893556abcc6738849417591de098",
+      "reviewedCandidateSha256": "d922b72d37e9111e0eae2d18ff9979d85703d00f696f96e39ebd0e589a788025",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Approved natural Hindi doubt word order and lexical witnesses beneath contextual supporters. Cross-review found the first है wrongly inside the doubt group; it now belongs to كُنْتُمْ, matching the second हो. Rechecked the corrected generic clause note and the reduced doubt group.",
+      "crossReviewFollowupsCompleted": [
+        "Moved first-clause है from doubt group to كُنْتُمْ.",
+        "Updated stale copied clause note."
+      ]
+    },
+    {
+      "ref": "2:24",
+      "wordCount": 13,
+      "reviewedOriginalSha256": "108f2a7ddfbc03237f986a5ce672dd2fd6cd354910f7b22faa15033a0fa7d0a0",
+      "reviewedCandidateSha256": "eaf1413ff23163a0cc665b679453bafab24b97a20e656b28f05194c165aafbfa",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Checked both inability statements and their separate negations. Cards distinguish doing from contextual ability in the challenge. The fire-relative possessive, fuel and prepared-for-disbelievers clause retain correct pronoun and passive owners.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:25",
+      "wordCount": 34,
+      "reviewedOriginalSha256": "7732f6fcfa4b2afa3ecf8a0ef99dba94b80a06114f54ef6df49a386621e69608",
+      "reviewedCandidateSha256": "f0fe01b6d00bea9a5b75281c806ca731997530463cb38181b822a5139436a962",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Approved a separate से for مِن before beneath-the-gardens, preserving the relative possessive on تحتها. Requested and rechecked the copied clause note after that addition. Read fruit, previous provision, likeness, purified spouses and permanence, including every group member card and conjunction note.",
+      "crossReviewFollowupsCompleted": [
+        "Updated copied clause note to include separate से."
+      ]
+    },
+    {
+      "ref": "2:26",
+      "wordCount": 39,
+      "reviewedOriginalSha256": "d5264a1979c1e5fd1c22b1387031ce61c785be32c8a3bd87182b009df560760d",
+      "reviewedCandidateSha256": "d474426dc6f2d6719a5d53521d6dec90457b24e5acc0b603a48e1e5119f79481",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Independently consulted the original Ibn Kathir Arabic at KSU: it explicitly records smaller-in-insignificance and larger readings of فوقها. Accepted the neutral existing paragraph with both readings disclosed, not a unilateral size rewrite. Checked saying-intent versus أراد, all example referents and restrictive negation shared on सिर्फ़.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:27",
+      "wordCount": 20,
+      "reviewedOriginalSha256": "4c93c6b435e1a3ed3d3b18bca90d5b3113d25319ae83b16a4b23fa51aafbef4d",
+      "reviewedCandidateSha256": "dbee1bde18b64a0e622f4f16629768978f3a10a1dba156950930bcb3663b2248",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Approved the covenant pronoun in ميثاقه and distinction between generic ما and contextually supplied relationships. Each breaking/cutting/corruption predicate, nominalized joining group and final emphatic losers group was read with separate member meanings.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:28",
+      "wordCount": 13,
+      "reviewedOriginalSha256": "ef8fe8b48e90f3314892bc160f5fbac723de4e2153fd9b52764bc4cded4f2156",
+      "reviewedCandidateSha256": "5d9df57457c9a6b060863479ec21e8f7cb85bbbace93db53abe4974f48948c37",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Checked lifelessness, initial life, death, restoration and passive return in order. Explicit base conjunctions coexist with separate fluent Hindi sentences; the shared वह तुम्हें on causing death and restoring life is correctly traced.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:29",
+      "wordCount": 19,
+      "reviewedOriginalSha256": "b343e14270f191bf6abadc58457b1f833fc6dde68eff8439166c095f2c8ed7bf",
+      "reviewedCandidateSha256": "15edf3ce23fbf92fb555a0dd32599c3e29e64821977c5347f32b951ea8464e3e",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read all created things, subsequent sky ordering, seven heavens and knowledge without inserting further cosmological claims. The بِكُل card now explains the prepositional relation even where fluent Hindi needs no separate के बारे में.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:30",
+      "wordCount": 28,
+      "reviewedOriginalSha256": "daedcd60d678e8720a34af64ffe46bb06b614ba89d73cca3d378653b5d58cbf1",
+      "reviewedCandidateSha256": "755f7dce7bf94c5d0ae52c0197095507f2d22469b09c9f423aad5446dc33ff1c",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the angels’ question and both divine statements. The responsibility/succession note for خليفة, making participle, praise/purification, speaker-specific हम and तेरे लिए preposition are coherent. Contextually named agents are not mistaken for written standalone Arabic names. Final focused reread verified explicit हम shared by both first-person plural verbs and मैं shared by the knowing verb, without including the emphasis particles in those subject selections.",
+      "crossReviewFollowupsCompleted": [
+        "Shared हम with both first-person plural verbs.",
+        "Shared मैं with the inflected knowing verb."
+      ]
+    },
+    {
+      "ref": "2:31",
+      "wordCount": 15,
+      "reviewedOriginalSha256": "49c80b1db644ee63abdef972f4b3b6a29823c2f0f78ee30a61237389e86cf5bd",
+      "reviewedCandidateSha256": "0e2e12383315d428111ac898c52b76c447bfe988023af1306acba11fff120767",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Approved the isolated verb meaning and note distinguishing the contextual Allah subject from an explicitly written name. Names, presented objects, report sequence and the truthfulness condition each retain separate precise owners.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:32",
+      "wordCount": 12,
+      "reviewedOriginalSha256": "ac1fe234be88c134ac387c57b0db7e23ce115b979cce6dc184ce4dbb2a1b2c71",
+      "reviewedCandidateSha256": "d636b89de0c67891f9b00b7f343fb77a0ee11650b6f96de097e2d898744fcbc2",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Checked the exception after admitted ignorance and the repeated emphatic तू. The resumed उसके correctly belongs to ما rather than إلا; علم has a noun base and the learning and wisdom clauses preserve their speakers and meanings.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:33",
+      "wordCount": 22,
+      "reviewedOriginalSha256": "bc121f7e1c85a0050dee9a2b694d8d1507b5b1b0cb78d2f770d38e286c6744d2",
+      "reviewedCandidateSha256": "918519151c8e59737bab783551e96edfbb5a14e53296ef9256c2ea507543efd6",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the command, Adam’s response and divine knowledge speech. Referents of इन्हें versus इनके are now explicit. Cross-review requested/rechecked shared resumed वह for both relative objects and context तुम … रहे हो for كُنْتُمْ, while literal past remains in its base. Final focused reread also verified explicit मैं shared with the knowing verb, while कि बेशक remains on the reporting particle.",
+      "crossReviewFollowupsCompleted": [
+        "Shared resumed वह with both relative objects.",
+        "Aligned temporal auxiliary context and note with रहे हो.",
+        "Shared मैं with the knowing verb."
+      ]
+    },
+    {
+      "ref": "2:34",
+      "wordCount": 13,
+      "reviewedOriginalSha256": "01103bf44a1392ed2468c7ab9ad379cc9e264dc10afec0968f7d35b090cee2fa",
+      "reviewedCandidateSha256": "7809ef23cfd3f2734a3095b1becf88ff4f8177d6347a21739570e6705ee47e6e",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Checked prostration command, named exception, refusal, arrogance and the final state. Restored conjunction/past base meanings are distinguished from accepted Hindi narrative rendering; the text does not conflate Iblis with a named angel.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:35",
+      "wordCount": 18,
+      "reviewedOriginalSha256": "a54bd97dec6e23d8b9c3c4ad3d438342cf22f3078ec684838cfb704029730c34",
+      "reviewedCandidateSha256": "6063c779b9c8bc4b38c8a498e719eb503cd42dbe3dedbbca150b21d5ab5b4e71",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the vocative with dwelling, the eating permission and the tree prohibition/consequence. Cards explicitly preserve the dual address to Adam and his wife. The garden-source note and fluent spatial eating phrase are coherent; no unsupported tree identity is supplied.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:36",
+      "wordCount": 19,
+      "reviewedOriginalSha256": "dedaef53aba4d0930d4c422a049c8db5d4ec900693ccf641824197bba8e20b8a",
+      "reviewedCandidateSha256": "39cba6c53ef22b74a7e4d84e8bd59d44281d33470e859da89e9d54d5bb6ba68b",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Checked dual pronouns, tree/slip context, causal expulsion, descent and temporary earthly provision. Approved the precise reciprocal split: तुम belongs to بعضكم, एक-दूसरे is shared, and के belongs to لبعض. Group removal retains distinct individual meanings.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:37",
+      "wordCount": 11,
+      "reviewedOriginalSha256": "e7540275a9c7ec4147d966101198403c5f3df5d57d31f46260ac9736c5486e13",
+      "reviewedCandidateSha256": "935a02dd8912a8657d34e254e4fd7d0afb495d692937c16cc38a9d1d161c6f7e",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read receiving words, acceptance of repentance and both attributes. Singular Arabic possessive/preposition are preserved in base cards while respectful Hindi उनकी is explicitly explained. No extra unquoted prayer words are inserted.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:38",
+      "wordCount": 17,
+      "reviewedOriginalSha256": "0794faae4241b5578e0473db2ed18392c0031ddebb3b884071c617f4d7970cdb",
+      "reviewedCandidateSha256": "cda8a6e737ba18da359928568dea41cc4ed91bb5d163fb39e4854154ef6c8d8a",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the entire guidance condition and its consequence together. The no-fear/no-grief promise remains conditional, not a detached blanket statement. Rechecked corrected Arabic تَبِعَ in the note, nominal guidance/fear bases and consequence particle. Final focused reread verified वे shared with the inflected grieving verb and the complete individual verb card.",
+      "crossReviewFollowupsCompleted": [
+        "Corrected mixed-script Arabic تَبِعَ.",
+        "Shared वे with the grieving verb."
+      ]
+    },
+    {
+      "ref": "2:39",
+      "wordCount": 10,
+      "reviewedOriginalSha256": "fd0928d2fb259a3b7cbf3b7ee52416938738662a43b482d598a583223daa0422",
+      "reviewedCandidateSha256": "37c71ad670803061cf72c6a051baeefb8e4982a71eba34dae961fa2e482a7cfa",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Checked continuity with coming guidance, contextual future denials and indefinite permanence. Base verbs preserve the Arabic past forms while notes explain the future Hindi context; companions-of-fire is explained as residents.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:40",
+      "wordCount": 13,
+      "reviewedOriginalSha256": "d377e41d5ef3f63efd8e79f2b64ef969d7a7542c7f5c588ee93df3a93261ab76",
+      "reviewedCandidateSha256": "782a533e153d287d838e0cbd436d8b66569d5df3b8fdba7abd0cc673b8fae8dd",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Checked the named vocative, favor, reciprocal covenant and exclusive fear. Cross-review requested/rechecked context-card synchronization after की was assigned to इसराईल: the vocative no longer falsely claims that suffix. Singular collective favor and respectful contextual forms are explained.",
+      "crossReviewFollowupsCompleted": [
+        "Synchronized genitive contexts with exact owners."
+      ]
+    },
+    {
+      "ref": "2:41",
+      "wordCount": 18,
+      "reviewedOriginalSha256": "c033284a71a2eb423eb606074c421980d462667b23141be53e43390d811fd75a",
+      "reviewedCandidateSha256": "11759898124e25b6ee39190185824aae35f7f4bd05e4c9704533ac2973850f10",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read belief in the revelation, confirmation, first denial, exchange prohibition and exclusive fear. Requested/rechecked removal of the misleading claim that only उस पर जो is the correct Hindi order; the note now explains actual जो … उस पर. Participle and contextual scripture identity are distinct.",
+      "crossReviewFollowupsCompleted": [
+        "Removed false exclusive word-order statement."
+      ]
+    },
+    {
+      "ref": "2:42",
+      "wordCount": 8,
+      "reviewedOriginalSha256": "380857947f5254785f7547ff07c3f33e77e7d031c2d83a6ee1b73e71fe6d1cc4",
+      "reviewedCandidateSha256": "ffd8420f4c4cb82b68256233ecf42f508d6a7bf4e55c4d259ca19e9f551d8d36",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Checked both prohibitions and repeated मत against the single shared Arabic negation. The knowing verb is primary on जानते-बूझते and the explicit circumstantial pronoun shares it; the card clearly warns against reading a negative command as positive.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:43",
+      "wordCount": 7,
+      "reviewedOriginalSha256": "3e573013a064722d11c9d103607b10bbfada177f484405e6247fa48a16feeb95",
+      "reviewedCandidateSha256": "1bf809ad849c9262c7299dcf477413cce20e4707735bcc364984db3c15151d79",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read prayer, zakat and bowing separately. Prayer-specific bowing is explained in both relevant individual cards, not merely the summary; companion preposition and the action retain exact owners.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:44",
+      "wordCount": 10,
+      "reviewedOriginalSha256": "99d0fde8e2b4dfcdb24059ded788ad4ec69ba2350aec6f7d32b2d0b67fc34029",
+      "reviewedCandidateSha256": "ec8d4ff9fc48e658dbd0b19a52ce5df1566104d8b79a7f54a38b29e26bdc30f6",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the rhetorical command/self-neglect/recitation question and final reasoning question. Cross-review added and rechecked both shared subjects: first तुम also serves forgetting, and जबकि तुम also serves reciting. Complete cards and the self-neglect idiom now agree with these taps.",
+      "crossReviewFollowupsCompleted": [
+        "Shared common subjects with each finite predicate and completed cards."
+      ]
+    },
+    {
+      "ref": "2:45",
+      "wordCount": 8,
+      "reviewedOriginalSha256": "9f3f5b1fded888e10753f7dec95a9d66402a78c9e8b28bd76b62e4ca3f143561",
+      "reviewedCandidateSha256": "f4a8aa352fdc2b772cafbc1190ca0e16b56f344e8ebbd57ab55f03106b14d015",
+      "sourceRepresentation": "authored full row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Checked patience/prayer means, burden, exception and continuity to 2:46. Cross-review corrected primary से to بِالصبر with shared الصلاة, preserving both forward selections and exact reverse ownership. Shared emphatic बेशक and the namaz pronoun explanation are accurate.",
+      "crossReviewFollowupsCompleted": [
+        "Made the explicit ب preposition owner primary on से."
+      ]
+    }
+  ]
+}

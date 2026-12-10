@@ -507,15 +507,34 @@ class AlignmentReleaseGate(unittest.TestCase):
 
     def test_compact_group_preserves_reviewed_member_note_and_shared_gloss(self):
         assets = ROOT / 'app/src/main/assets/easy-hindi'
-        row = json.loads((assets / '002.json').read_text())['verses']['108']
-        clause = next(clause for clause in row['clauses'] if '15' in clause.get('wordMeanings', {}))
-        target = next(link for link in clause['links'] if link[:2] == [15, 16])
-        self.assertEqual(target[2], 'वह भटक गया')
-        self.assertIn('भटकने का अर्थ अगली क्रिया में है', target[3])
-        self.assertEqual(clause['wordMeanings']['15']['baseMeaning'], 'तो बेशक')
-        self.assertIn('वह वाला सर्वनाम', clause['wordMeanings']['15']['teacherNote'])
-        self.assertEqual(clause['wordMeanings']['16']['contextMeaning'], 'भटक गया')
-        self.assertIn('भटक गया', clause['wordMeanings']['16']['teacherNote'])
+        # Para 1's fresh reading separates fa-qad / dalla in 2:108. Keep the
+        # group-serialization regression on the genuine bayna-yadayhi idiom;
+        # the old publication's exact 2:108 assertions still run in its
+        # accepted-parent replay, and the new split has its own test below.
+        row = json.loads((assets / '002.json').read_text())['verses']['97']
+        clause = next(clause for clause in row['clauses'] if '14' in clause.get('wordMeanings', {}))
+        target = next(link for link in clause['links'] if link[:2] == [14, 15])
+        self.assertEqual(target[2], 'इससे पहले मौजूद')
+        self.assertIn('दो शब्दों की अभिव्यक्ति', target[3])
+        self.assertEqual(clause['wordMeanings']['14']['baseMeaning'], 'बीच')
+        self.assertEqual(clause['wordMeanings']['15']['baseMeaning'], 'उसके दोनों हाथ')
+        for member in ('14', '15'):
+            self.assertEqual(clause['wordMeanings'][member]['contextMeaning'], 'इससे पहले मौजूद')
+            self.assertIn('दोनों हाथों के बीच', clause['wordMeanings'][member]['teacherNote'])
+        self.assertEqual(next(part for part in clause['hindi'] if part[1] == 'पहले की')[0], 14)
+
+    def test_para_one_result_particle_and_straying_verb_have_precise_individual_links(self):
+        row = json.loads((ROOT / 'app/src/main/assets/easy-hindi/002.json').read_text())['verses']['108']
+        clause = next(clause for clause in row['clauses'] if any(link[:2] == [15, 15] for link in clause['links']))
+        particle = next(link for link in clause['links'] if link[:2] == [15, 15])
+        verb = next(link for link in clause['links'] if link[:2] == [16, 16])
+        self.assertEqual(particle[2], 'यक़ीनन')
+        self.assertEqual(particle[4], 'तो बेशक')
+        self.assertIn('यह वह सर्वनाम या भटकने की क्रिया नहीं है', particle[3])
+        self.assertEqual(verb[2], 'वह भटक गया')
+        self.assertIn('ज़ोर पिछले فَقَدْ से आता है', verb[3])
+        self.assertEqual([part[1].strip().rstrip('।') for part in clause['hindi'] if part[0] == 15], ['यक़ीनन'])
+        self.assertEqual([part[1].strip().rstrip('।') for part in clause['hindi'] if part[0] == 16], ['वह', 'भटक गया'])
 
     def test_first_two_paras_clause_notes_follow_the_displayed_range(self):
         pack = json.loads((ROOT / 'app/src/main/assets/easy-hindi/002.json').read_text())
@@ -1335,7 +1354,7 @@ class LearningMeaningRegression(unittest.TestCase):
     def test_particles_do_not_claim_hindi_pronouns_or_whole_verbs(self):
         cases = (
             ('2:90', 5, 'कि', 6),
-            ('2:108', 15, 'तो|बेशक', 16),
+            ('2:108', 15, 'तो|बेशक|यक़ीनन', 16),
             ('2:137', 6, 'पर|में', 5),
             ('2:235', 6, 'बात|बारे|उस', 5),
             ('4:25', 10, 'तो|में से', 11),

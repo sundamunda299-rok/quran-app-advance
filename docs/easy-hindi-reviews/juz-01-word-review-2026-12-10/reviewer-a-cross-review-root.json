@@ -1,0 +1,651 @@
+{
+  "reviewer": "review_001_045",
+  "reviewedAuthor": "root",
+  "baseline": "6e57ebdb05fff2bc59a812d89bf5717125f20447",
+  "date": "2026-12-10",
+  "scope": [
+    "2:96-2:141"
+  ],
+  "sha256Serialization": "UTF-8 JSON ensure_ascii=False sort_keys=True separators=(comma,colon), no newline",
+  "method": "Independent actual sequential reading of all 46 complete candidate or unchanged verses, including Arabic, Hindi paragraph, summary, every base/context/teacher note, clause note, all primary/shared Hindi spans and group-member cards. Baseline 2:96-117 was also read in full before the root proposals; all changed original fields across 2:96-141 were subsequently displayed beside the final candidates and read. Archived Omari and Saheeh translations were compared per ayah. All amended fields were separately reread after author follow-ups. Programs displayed fields, compared structure and computed identities; they are not substitutes for this semantic reading. This receipt makes no claim of physical-device testing.",
+  "fieldsRead": [
+    "canonical Arabic",
+    "fullAyahEasy",
+    "teacherSummary",
+    "every word baseMeaning",
+    "every word contextMeaning",
+    "every word teacherNote",
+    "source and generated clause notes",
+    "source link bounds and group meaning",
+    "each Hindi primary link",
+    "each Hindi shared owner",
+    "original-to-final changed fields",
+    "archived Omari text",
+    "archived Saheeh text"
+  ],
+  "references": [
+    "source-vault/tanzil/quran-uthmani.txt",
+    "source-vault/translations/hindi_omari.json",
+    "source-vault/translations/english_saheeh.json"
+  ],
+  "tapModel": "Arabic selection paints all Hindi spans that list the Arabic word’s link as primary or shared. Hindi activation chooses its primary link or primary group for the selected Arabic word-card; shared aliases are not extra reverse targets. Semantic review distinguishes these two directions.",
+  "coverage": {
+    "ayahs": 46,
+    "arabicWords": 903,
+    "changedCandidates": 43,
+    "ayahsWithCrossReviewFollowups": 25,
+    "unresolvedFindings": 0
+  },
+  "entries": [
+    {
+      "ref": "2:96",
+      "wordCount": 25,
+      "reviewedOriginalSha256": "0f2eb1af9d2cb1b66c36eb92d12c9d452bc3a909b3d1c80ba9b893e97d9636b4",
+      "reviewedCandidateSha256": "950fe13e06bf619bc88d29f8fca6098bbf8c33b598af835b81a216de9b6e083c",
+      "reviewedExpandedSha256": "39f1a6fe9fb9b912333949bfe1d45246898f5cc5e99f9dafde74fd4d956f0190",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read life-greed comparison, the thousand-year wish, non-deliverance and divine sight. Emphasis, passive longevity and nominalized longevity remain distinct; the lifetime pronoun and emphatic predicate now share the concessive Hindi correctly.",
+      "crossReviewFollowupsCompleted": [
+        "Refresh copied note after restoring emphasis.",
+        "Assign bhi to emphatic predicate with the longevity pronoun shared; restore bima relation in base."
+      ]
+    },
+    {
+      "ref": "2:97",
+      "wordCount": 18,
+      "reviewedOriginalSha256": "3dfaceef04ddd7d117888ad9b92f35772cc1d4d11647a399bcba4022bd80fbce",
+      "reviewedCandidateSha256": "87563f16d67b882d300b2d02121b9a52feae6c4f23d9dab6f7077a73e844d5c3",
+      "reviewedExpandedSha256": "9bda6718e62930e6d457de28f283c1dd1c97aa8f6f59066120cef96f7ede3be9",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the Gabriel condition and revelation description. The supplied knowing introduction is neutral with an explicit explanation, permission genitive follows Allah, and the before-it idiom retains only its genuinely combined two-word group.",
+      "crossReviewFollowupsCompleted": [
+        "Replace the Devanagari initial in quoted Arabic bayna with Arabic beh."
+      ]
+    },
+    {
+      "ref": "2:98",
+      "wordCount": 12,
+      "reviewedOriginalSha256": "9b73df638be25cf0a3b3191e6d56ac2ca6682ab84dd67f7d1e55b5f896e0a92f",
+      "reviewedCandidateSha256": "96d07bf67ab4d850fe316e2e8b5f117c7ed9fbd805450c05be167bca96b78702",
+      "reviewedExpandedSha256": "c2f337311c86d7c827040f3890fc094906d4bff07f012832f652b6c9a757ff41",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read each named member of the enemy list and its consequence. Arabic conjunctions remain in individual base cards despite Hindi commas; the final possessive is shared across the coordinated names.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:99",
+      "wordCount": 10,
+      "reviewedOriginalSha256": "481696178d8ed4e78e3b7b2da0870dc0cc46d3175b262abd85f15500b3a0f8da",
+      "reviewedCandidateSha256": "d4522e303499dccb0f4cab4ad350a885bf1acb5ec0dfab16dd90091f2ecef3a2",
+      "reviewedExpandedSha256": "710ab59f19a11ceb784788b0b036d6e2be27016bae9bd58d8f886752e6554433",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Accepted the only-construction as equivalent to negation plus exception. It removes the falsely exception-owned generic subject, retains both logical owners of exclusivity, and keeps denial as its own verb.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:100",
+      "wordCount": 10,
+      "reviewedOriginalSha256": "6f5d1595e3fe7432e257e7f8685c49d977a36d20e4c21024451accb6308c4df8",
+      "reviewedCandidateSha256": "2e38ba28dc314fa9d79cc2515aaa6ff7fa8dc0c7d23edf98efce2d88b73aeb07",
+      "reviewedExpandedSha256": "f57fb8fd56fc8d9dc5e56efa505d507ce18efd497ceb2c1f218cbb1ad24b0fd1",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read repeated covenant making and rejection. Adding the omitted Hindi partitive se makes the subgroup relation natural; the repeated covenant noun and verb remain legitimately shared.",
+      "crossReviewFollowupsCompleted": [
+        "Add partitive se in the paragraph, map and word card."
+      ]
+    },
+    {
+      "ref": "2:101",
+      "wordCount": 22,
+      "reviewedOriginalSha256": "4ceb0d0e7511769fd207018d1f301d180e2298e83177e93e761d1f8c831003cb",
+      "reviewedCandidateSha256": "45ddf55ccc4abe3b0525fe7b6c7aa9d6d49f97682c950dbfda77d42f485ce814",
+      "reviewedExpandedSha256": "346d91298f3d8edd282c2839c9976c33fcb1fe46150a28a3c8e53e0ff2d0616f",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read messenger, source of revelation, confirming scripture, rejected book and pretended ignorance. Source-direction pieces and genitives separate cleanly; the behind-back rejection metaphor is explained and the common pronoun is shared with knowing.",
+      "crossReviewFollowupsCompleted": [
+        "Share the explicit plural pronoun with the knowing verb."
+      ]
+    },
+    {
+      "ref": "2:102",
+      "wordCount": 74,
+      "reviewedOriginalSha256": "7688f50bd5c2936b1ea26aee2850ac59bc0d75b590dcdff96e3636ddfebbe7d6",
+      "reviewedCandidateSha256": "fbfbd6bdd879a40ed0d57856fb94048fbc839882ac79b64454f9b234bae7d775",
+      "reviewedExpandedSha256": "1923895991a7e673f08665dad0d8f43075d676ad162b2f4280f12b97dc8525b2",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read all 74 words, two relative objects of following, Solomon/devils contrast, two angels and their warning, marital separation, permission restriction and final loss. Accepted actual separation in place of mere capacity, the two-angel speaker note, explicit prefixes and corrected possession. No change to the accepted two-angel interpretation.",
+      "crossReviewFollowupsCompleted": [
+        "Repair awkward Hindi wording in the two relative-pronoun notes."
+      ]
+    },
+    {
+      "ref": "2:103",
+      "wordCount": 12,
+      "reviewedOriginalSha256": "0c3027ef68da25463064000741e48acc617d34c4fa40eeb73fefa2f27d2fcba6",
+      "reviewedCandidateSha256": "117101255311873745f9296986efc655ad8f7b3b1e2bef1b808bccffeae752d0",
+      "reviewedExpandedSha256": "5f5242db5e575a5ec30d867b9f1365c71d35d4612c773057282cbcaccfcf370d",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the unreal condition, source of the better reward and final wish. The source relation separates into min/inda; the repeated plural subject remains associated with both conditional actions and with knowing.",
+      "crossReviewFollowupsCompleted": [
+        "Share ve with both conditional verbs and the final knowing verb."
+      ]
+    },
+    {
+      "ref": "2:104",
+      "wordCount": 12,
+      "reviewedOriginalSha256": "315f1cbb1c5b2efc2d28c85dd1932ad76dd78624c3cd108374bb8fe942338c07",
+      "reviewedCandidateSha256": "d449f1721b389bb192cb488746613dd528bf8b09d31d8839618198031bacf414",
+      "reviewedExpandedSha256": "0b0f22fced4efebd16638e99e93537cd51483c75fc529d3572ffed3ec2a43bdd",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the addressed believers, both quoted expressions, listening command and punishment. Literal meanings of the quoted words are distinguished from their displayed names. Address and command remain one unit.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:105",
+      "wordCount": 25,
+      "reviewedOriginalSha256": "1c07c02f9ad88a9369a16e547911960681e8bdaa520618561060eba2df5c2552",
+      "reviewedCandidateSha256": "891e6c34be33765d87cf704523d7406617d7ba4576e1fed95731222b0b4044bd",
+      "reviewedExpandedSha256": "e23e00e555567c09f1f58b7be524a53ebc0d29bece22254efdf755de5c149f3a",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read both opposed groups, descent of good and selection for mercy. The book-people subgroup now uses natural Hindi partitive wording; Lord/source possession and passive descent remain distinct.",
+      "crossReviewFollowupsCompleted": [
+        "Add partitive se for the book-people subgroup."
+      ]
+    },
+    {
+      "ref": "2:106",
+      "wordCount": 19,
+      "reviewedOriginalSha256": "e2e35a6bfad93df8339ac5e3c00cd7fe28667d0aa120d4bb24ea3fd46a13a110",
+      "reviewedCandidateSha256": "37fa1bf0c706652cbcb688d45e07986ff822e08c3ef9d8e68181c238e6a2a5c2",
+      "reviewedExpandedSha256": "a441a416bed6c213e707f55269d84cab900a5d38688bbda46818d45afe4eeaee",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read abrogation/forgetting, the better-or-similar replacement and power question. The explanatory min/ayah group is retained, and the power predicate remains shared with its governing relation without inventing a separate Hindi equivalent.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:107",
+      "wordCount": 17,
+      "reviewedOriginalSha256": "9c80dfcd34e27fb2a35eedbdd341d48c64ae9af05381009741eaf3996894db57",
+      "reviewedCandidateSha256": "9c80dfcd34e27fb2a35eedbdd341d48c64ae9af05381009741eaf3996894db57",
+      "reviewedExpandedSha256": "536626e36c440e8422a97acd8dfc4a1c537dae1a429ab9ec6624b8a7dbccc7e6",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": false,
+      "verdict": "accepted",
+      "observation": "Read both unchanged clauses, dominion and lack of protecting help. Coordinated sky/earth possession, pronoun possession and min-dun exception grouping are justified; no revision required.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:108",
+      "wordCount": 18,
+      "reviewedOriginalSha256": "041fb36f463bfe88579ab9f8176e01833c8ef3b10691349bb6cf98f2405e5698",
+      "reviewedCandidateSha256": "3acc278e54f73d83b2e40f02bd9667ad14873be5c2e3257363eba2e65f7e5240",
+      "reviewedExpandedSha256": "7e002d4d5a095afc87bde3d569726692fdc369815a7945a52f2fbbe517864e9f",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the request-for-questions comparison with Moses and the faith-for-disbelief result. The emphatic result particle is now separate from the straying verb, and the common second-person subject is retained with the asking verb.",
+      "crossReviewFollowupsCompleted": [
+        "Share tum with the co-referent asking verb."
+      ]
+    },
+    {
+      "ref": "2:109",
+      "wordCount": 33,
+      "reviewedOriginalSha256": "b21166bd7ce908c396b91abe827443656eb0ec232d02751bf49ad103a7fa5165",
+      "reviewedCandidateSha256": "3560df5d1f9a54d67f76cfc9b3949083acb90d214be5c719e35a582dce7ec3cd",
+      "reviewedExpandedSha256": "bd228c34822863ac1fa6f113a6fe9f97e8e874f7013de16730ee70273e2949e9",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the wish to turn believers back, inward envy after clarity, forgiveness until command and divine power. Causal and nominalized event groups are genuine phrases; partitive wording and common subject are corrected without changing the accepted meaning.",
+      "crossReviewFollowupsCompleted": [
+        "Add partitive se and share the common imperative subject.",
+        "Repair mixed-script quoted ma."
+      ]
+    },
+    {
+      "ref": "2:110",
+      "wordCount": 17,
+      "reviewedOriginalSha256": "4e524a919cbcff3a9cc4c1be122f0d35ab2a66d276d5b6efccc4004c833db140",
+      "reviewedCandidateSha256": "1d49f3d6fee10f89f22aa216b98b7e92ea918ec5d6851164e9f8e8778e7edada",
+      "reviewedExpandedSha256": "daf8ec07f7d047374084a80ac3b4c33fe5e4188d13aa1e8866ffdf5044f33b88",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read prayer/almsgiving, good sent ahead and the divine seeing statement. Implicit second-person subjects and the object of finding are complete in the cards; the bima relation is preserved in the lexical explanation.",
+      "crossReviewFollowupsCompleted": [
+        "Restore the bima relational prefix in the lexical base."
+      ]
+    },
+    {
+      "ref": "2:111",
+      "wordCount": 18,
+      "reviewedOriginalSha256": "2a43753b179d3fbacf8752c8a33c6b83bd6d7647711ffc389171b8db15c0132a",
+      "reviewedCandidateSha256": "2a43753b179d3fbacf8752c8a33c6b83bd6d7647711ffc389171b8db15c0132a",
+      "reviewedExpandedSha256": "b3d3f4143024a376faf9c7bcb093b14a3d53786bde7ee5901951524375b107e4",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": false,
+      "verdict": "accepted",
+      "observation": "Read the unchanged quoted exclusive paradise claim, wishful assertions and proof challenge. Restriction, subjects and copulas have justified owners; the claim remains explicitly attributed to its speakers.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:112",
+      "wordCount": 17,
+      "reviewedOriginalSha256": "0e132d01d4e78e168933f620ba830db0eaf98fdf4e21d66b7ffb57f381bc9fa2",
+      "reviewedCandidateSha256": "34a6d256371d0d449733f83afb86f385ff2e4fa410e2d539ec99a1b31e98461e",
+      "reviewedExpandedSha256": "30d950d0b2fc4ed1136b9272474126edd19bbb5b1e47798f37807b9290567d74",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read submission of oneself, good conduct, reward and freedom from fear/grief. The face/self idiom is explained without literal body-only meaning; nominal good-doer and fear bases remain distinct from contextual sentences.",
+      "crossReviewFollowupsCompleted": [
+        "Share ve with the inflected grieving verb."
+      ]
+    },
+    {
+      "ref": "2:113",
+      "wordCount": 31,
+      "reviewedOriginalSha256": "f2f5ac96e93f5e03374c0d86640520ba84f9a84b089f8b49a59ab58a6fecedc2",
+      "reviewedCandidateSha256": "b98010a6d41188e6856ba3fe91b4685bc103645701f893ab86e59453002e29b2",
+      "reviewedExpandedSha256": "5a2b28aaadd3b4e2f00726a1606f9dd5efe2c5218042aa42595c4cb5a3846bf1",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read both opposing quoted claims, scripture reading, comparable claims by the uninformed and final judgment. The reordered final Hindi is natural, the resurrection genitive is correct, disputes are clarified as differing religious claims, and the past auxiliary belongs to kanu.",
+      "crossReviewFollowupsCompleted": [
+        "Share both common subjects with their inflected verbs.",
+        "Keep the past auxiliary exclusively on kanu; refresh copied note."
+      ]
+    },
+    {
+      "ref": "2:114",
+      "wordCount": 30,
+      "reviewedOriginalSha256": "706b78ed00abdd10f55d7a59cccfc4ad47236193bccb3a07699683cfccb63c0f",
+      "reviewedCandidateSha256": "7b8e64c0ef243a49ac2b15b39bd41e463690ca0b5d1fd01e3afeadc6076cde17",
+      "reviewedExpandedSha256": "e93984ef1d8606b5d63837d2005942f272857ac5c6c9ad2ed427346c7d9c4923",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the rhetorical injustice question, mosque destruction, restricted entry and both consequences. Mosque pronoun ownership and nominalized entering are preserved; exception inversion is semantically explained and quoted Arabic in the note is corrected.",
+      "crossReviewFollowupsCompleted": [
+        "Repair mixed-script quoted ma in the entitlement-construction note."
+      ]
+    },
+    {
+      "ref": "2:115",
+      "wordCount": 12,
+      "reviewedOriginalSha256": "9610fa0755190d69fc8225fa065fab7e2d53ad96dff955ae486465ef3ed54316",
+      "reviewedCandidateSha256": "04e02bae0f2d366f5f14cae524ae2b021f5d0ccd89dff3d9d0879aacad079764",
+      "reviewedExpandedSha256": "d488156cb4bdd2624c7098e43aeb4b2cfbf25810b3996cbb5a2f4a4a0c563e09",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read direction, turning, divine face, encompassing and knowing. Preserved the supplied literal face translation without adding a doctrinal reinterpretation. Prefix bases are complete; plural possession and the location card match the actual Hindi after the final correction.",
+      "crossReviewFollowupsCompleted": [
+        "Restore wa and fa in the lexical bases.",
+        "Repair newly introduced singular/locative context drift to match actual plural Hindi and vahaan."
+      ]
+    },
+    {
+      "ref": "2:116",
+      "wordCount": 14,
+      "reviewedOriginalSha256": "f0df082123647dbb1b524d04ed938a8d282ede4ed1124f81b0de52139f3e65d4",
+      "reviewedCandidateSha256": "9257cccf6385aed8d7cf7131dc84eb18ff3df9a9d9be89506a3b7fc5271482d2",
+      "reviewedExpandedSha256": "eeb7d56f0248c72ac33777440deaf8feab541c9cf69957d57f98b8941524622e",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the attributed offspring claim, transcendence, universal possession and obedience. The plural obedients have a lexical base distinct from the Hindi predication; all possession and relative resumption owners remain justified.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:117",
+      "wordCount": 11,
+      "reviewedOriginalSha256": "8cf821d514fc4616446228ba55a3687250579d6cfaff73bd89fb693dd12a439a",
+      "reviewedCandidateSha256": "8cf821d514fc4616446228ba55a3687250579d6cfaff73bd89fb693dd12a439a",
+      "reviewedExpandedSha256": "7b2d6f2107e3afc28a7b23afdc9ed42af81742ab382fefe4ecc7ce00940fe058",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": false,
+      "verdict": "accepted",
+      "observation": "Read unchanged originator/no-prior-model wording and command-to-being sequence. Coordinated objects and command/consequence spans are semantically sound; no revision required.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:118",
+      "wordCount": 24,
+      "reviewedOriginalSha256": "e97c9a48368fb8b8878de0323ec3279046e36c0e3cc95a61457c38d33b580c28",
+      "reviewedCandidateSha256": "d15979e9aa56e1745da79cbbf20ae948cf44255773bd908abc4970148b9600b9",
+      "reviewedExpandedSha256": "3e38c75986cc366e67447bdfbe857347266cecde6657f99ac30d76d8a2d95b15",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read demands for direct speech/signs, earlier equivalent demands, like hearts and clarified signs. The comparison now refers to their words clearly; min/qablihim separates into pronoun, se and before, matching other para occurrences.",
+      "crossReviewFollowupsCompleted": [
+        "Split min/qablihim into independent links and Hindi pieces.",
+        "Restore wa in the saying-verb base."
+      ]
+    },
+    {
+      "ref": "2:119",
+      "wordCount": 10,
+      "reviewedOriginalSha256": "c04c2450f50fd8e7badc7353a5206e757cd4fea48ac7fe49c720665fc7f93fdd",
+      "reviewedCandidateSha256": "de97f21f190d3c5506b323cd9080428323b00afc60b99cce6fa70756c4c83e42",
+      "reviewedExpandedSha256": "32b0cde7fe870bc53cf61654bc212c1b83c015e6eec2bd6a8fb2e83de2b41d93",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read sending with truth, the two messenger roles and non-accountability for the fire-companions. The first-person plural is shared by inna and the sending verb; purpose wording is explained as contextual Hindi.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:120",
+      "wordCount": 31,
+      "reviewedOriginalSha256": "6ec4fb9a1ad48f3914cca6618599378e84d8cd02ba014633113946c55acbc8ca",
+      "reviewedCandidateSha256": "4f936ce0b2f9bdc4ce2c221c096b685f3952e49d9d120ddb321917dbe6769431",
+      "reviewedExpandedSha256": "ef94291342691b785c059f127bd809292b8d39c1af5e6f0474dd8d33f41a74d2",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read approval until following, the guidance identity and conditional warning about desires. The identity pronoun is emphatic, following cards match the displayed tense/idiom, and protecting/saving belongs with the protector/helper roles rather than min alone.",
+      "crossReviewFollowupsCompleted": [
+        "Align following-verb contextual cards and notes with the actual Hindi idiom and conditional future."
+      ]
+    },
+    {
+      "ref": "2:121",
+      "wordCount": 15,
+      "reviewedOriginalSha256": "849da35a51ffa05e938c6690c49fa88dbd9d0fd0a6c6a67cf622258e006d306b",
+      "reviewedCandidateSha256": "c84be02c4871a629e728d1223ff84a2cef629e1108e969a2909ff3193a14bb43",
+      "reviewedExpandedSha256": "b29f9730b7df078a6b003fd479577d289c5e61d0345c4e91f6b35be1af371174",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read true recitation, belief and the losing consequence. The recitation noun and its quality separate cleanly; object pronoun is shared, and demonstrative/emphatic pronouns retain their distinct cards.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:122",
+      "wordCount": 11,
+      "reviewedOriginalSha256": "ddaedc8c946ab8253a1483f9184a31dba0ac6e38bc4ccdefef8a32622bb6e50a",
+      "reviewedCandidateSha256": "78a3efb58ee339a61de223e5e6da12a7e17267035dd8ff49de6b61770079aa06",
+      "reviewedExpandedSha256": "80f2a435267404aae8b0247f81036558f533d2c87781c8e0a9fa0b31797891e6",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the Israelite address, collective favor, bestowed favor and preference. Address remains with its command, the lexical singular favor is explained beside contextual plural, and the repeated first-person subject is shared with the preferring verb.",
+      "crossReviewFollowupsCompleted": [
+        "Join vocative and remember-command.",
+        "Distinguish lexical singular favor and literal upon-you from contextual Hindi."
+      ]
+    },
+    {
+      "ref": "2:123",
+      "wordCount": 18,
+      "reviewedOriginalSha256": "90509b6c356d5fc27f06f724587d26b775a6ac53ad927542061fe72bec5855f6",
+      "reviewedCandidateSha256": "d18abc3035033dd3521b89e7efc2556b4613990c81c349b5de2d5050450d36dc",
+      "reviewedExpandedSha256": "c94556c6f1b80d62694365994043daf054b93a92dbe41caa4d9995701bbf1246",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the day warning, inability of one person to suffice for another, compensation, intercession and lack of aid. The two nafs words remain distinct people and the final pronoun is shared with the passive aid verb.",
+      "crossReviewFollowupsCompleted": [
+        "Share the explicit pronoun with the passive aid verb."
+      ]
+    },
+    {
+      "ref": "2:124",
+      "wordCount": 19,
+      "reviewedOriginalSha256": "0dc7e7d4d3cb577d4b7c51d857662b262dd1bf0bbc6e001474fabf68f93ffb81",
+      "reviewedCandidateSha256": "354a1cb38045e0b9ac6be8f1535db512e91bfc1c0ef3697e22224bd5a40faf54",
+      "reviewedExpandedSha256": "080c5df2f63019a10dff510c9d4c567fdc7af18ff0ee70cd05e01460c13f4136",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read Abraham being tested, fulfilling the matters, promised leadership, descendants question and exclusion of wrongdoers. Roles and object pronouns are unambiguous; the making participle is lexicalized separately from the future promise.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:125",
+      "wordCount": 22,
+      "reviewedOriginalSha256": "04a6f82ceeb579c3a2670d49bca76726f765f855ea0872b17a75935e63bc2e85",
+      "reviewedCandidateSha256": "566bbd9e25596bfeb860b18822bf1c77b6f4f6867f777378b649460b184a77fe",
+      "reviewedExpandedSha256": "a5b8b501cea8e81acda45ddc405e8346af732d6bc3d68cf1f9280edfdebef346",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the house as return/security, Abraham’s standing place, and purification for all worshipper groups. Place genitive and coordinated purpose owners are exact; the two addressees of purification remain explicit in the card.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:126",
+      "wordCount": 30,
+      "reviewedOriginalSha256": "2b21146e96a3b430e183bbbc0ecef0751c13520dd8459e74a1b9d7fea438f8d7",
+      "reviewedCandidateSha256": "abdc46d854e74b3d7beb4947e4e27781239b70f36ee003849fae3eefcf6287bc",
+      "reviewedExpandedSha256": "2578b51d0dd50c24de72ed4869c18302f3d95097af60439755a27f18b24c7810",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the entire city/security/provision prayer, believers-within-the-city relation, disbeliever enjoyment and forced destination. Address and petition stay together; the shared people referent and faith preposition are justified, and both first-person verbs retain their objects.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:127",
+      "wordCount": 14,
+      "reviewedOriginalSha256": "9656cc000c920bbdccaac3e5e2c1662929225560b84814c10a5d0cfa2451d42b",
+      "reviewedCandidateSha256": "da1e47b0506587e1ed0eea5a503ebd79d23b65c6bd04edfcfe555551d00741e9",
+      "reviewedExpandedSha256": "06838133dc729fb34215162c4f6eefb3793966fc13f6a876af4a77f593bbebff",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read raising the house foundations and the acceptance prayer. Supplied saying is neutral with an explicit elision note; invocation and request are joined. Emphatic second-person pronouns and divine hearing/knowing remain distinct.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:128",
+      "wordCount": 17,
+      "reviewedOriginalSha256": "f6b03c5619dab93cc77d7eb8d8fbe778e57cf7ec68befad7ba933bc407a223c8",
+      "reviewedCandidateSha256": "a0cfb62826b34221e5a3cca4574ccd7f0bdd9c470b1eee9dfb2afb0b7e0ddf86",
+      "reviewedExpandedSha256": "3b44d3302433e2fef094ed6028293e9afc599c4ba9e14d3d3046de5ff0a69210",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the dual submission request, descendants community, rites and repentance. The dual meaning and reused make-verb are preserved, the possessive suffix on rites is restored, and literal upon-us is distinguished from the repentance idiom.",
+      "crossReviewFollowupsCompleted": [
+        "Repair mixed-script quoted naa in the possessive-suffix note."
+      ]
+    },
+    {
+      "ref": "2:129",
+      "wordCount": 16,
+      "reviewedOriginalSha256": "11265b00a50583d2e3912e6c4ed21439bbf1bf5931953edc3f9268f3d5442aeb",
+      "reviewedCandidateSha256": "b91ee0dbac8a86bc9f69145bb48f7e90add64525956f1612fd6a3d14667432a3",
+      "reviewedExpandedSha256": "4092c8307d2f254f59e2f52bc95aeb79ebbab4115d3a9aeb82e6fd2b8a586ad9",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the request for a messenger from their own people and all three roles, followed by might/wisdom. Invocation and request stay together; the teaching conjunction is preserved in the base despite Hindi punctuation.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:130",
+      "wordCount": 18,
+      "reviewedOriginalSha256": "2c4ba9ada93d045aca96e908afbb8c69e4d00aaa707764fb844801a5f6b1961a",
+      "reviewedCandidateSha256": "d3806268cfe86c1110fd38eaa035bea77fe34062b5b1656d80a310aa37502927",
+      "reviewedExpandedSha256": "0715e5089b894b5ca527788f88c6a8b3f5d00bf945b0642c1b7de7db1d4ac663",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read aversion from Abraham’s faith, foolishness, selection and righteousness. The verb-plus-an relation and name genitive are exact; conjunction and emphatic lam/min remain visible in bases and shared emphasis.",
+      "crossReviewFollowupsCompleted": [
+        "Restore wa in the wa-laqad lexical base."
+      ]
+    },
+    {
+      "ref": "2:131",
+      "wordCount": 9,
+      "reviewedOriginalSha256": "3dc456998e18114f8cc9348a4dce30f525c340622664992c15309dcc411bf823",
+      "reviewedCandidateSha256": "c08d1ae43ff2969fdbe516ac965f0c6e7f2c04adc1aa42da3f5aeffead493fb3",
+      "reviewedExpandedSha256": "5efe0b7ccd2268a7119f72f8c57507ef3adb2ae09da10c88abd7703b8f4d0aac",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the command to submit and Abraham’s answer. Submission denotes obedience rather than bodily direction alone; worlds genitive and Lord/preposition are correctly divided.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:132",
+      "wordCount": 16,
+      "reviewedOriginalSha256": "79e010e37ca5eb0c9d8c899d524258bfb44ea83f57597bb566afba77ae2dd7f2",
+      "reviewedCandidateSha256": "a6f6037d0c3403f34bcd64eeed7bfa86a1b9adfea0604c70331ff3d5fcc921d1",
+      "reviewedExpandedSha256": "d63d222c090735eca242be3fe29cdba9fe041036037f428a0c19170bbfad6cf8",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read Abraham/Jacob’s instruction and the emphatic death-except-submission command. The until-death Hindi is a valid rendering of the entire negative-exception construction, retained as a genuine group with individual member cards and a circumstantial-pronoun note.",
+      "crossReviewFollowupsCompleted": [
+        "Retain circumstantial wa in the pronoun base and explanation."
+      ]
+    },
+    {
+      "ref": "2:133",
+      "wordCount": 27,
+      "reviewedOriginalSha256": "af96285858431ba79fe623ce91a701046d9eb0700775440489c0d90dcde13ae2",
+      "reviewedCandidateSha256": "0687972bf4d689f27a23d3fe6534bb74f17866aefbf42004db55c7efae361ac4",
+      "reviewedExpandedSha256": "f91137c0ee3268b0e7a9d4e1cda9eb2966dae267fa3847299fc199595e3de305",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the witness question at Jacob’s death, sons’ answer naming the ancestors and exclusive submission. The ancestor-name genitives and shared God possession are correct; contextual respect in Hindi does not change the referents.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:134",
+      "wordCount": 15,
+      "reviewedOriginalSha256": "55f2bd9eccb034638480dd889609073cf8e588cd65496acee0997455edc323cb",
+      "reviewedCandidateSha256": "40d66883d12ff3610490a946e7a106185577b3f2f370cadfe774fc542fc3a73c",
+      "reviewedExpandedSha256": "d8ba917620e6d9e10f44d7db21079c6dcbc770bed729eb8bdf0d110861d99b12",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the passed community, each group’s earned consequence and non-accountability for earlier deeds. Hindi now states both parallel consequences naturally and includes a complete perfect predicate; qad, khalat, kanu and the action verb remain distinct.",
+      "crossReviewFollowupsCompleted": [
+        "Use the past auxiliary’s own target and shared subject consistently.",
+        "Complete the everyday Hindi perfect sentence with hain."
+      ]
+    },
+    {
+      "ref": "2:135",
+      "wordCount": 15,
+      "reviewedOriginalSha256": "9a3fa11992ed191f5756943b2cd2043860fe0c95fad59e5fb1c236bc6ffdf84f",
+      "reviewedCandidateSha256": "e89a37d0cf9814b2c4b9cee3fbc57a5f54f3dbfd46ca2c368909cce74800b940",
+      "reviewedExpandedSha256": "41bb5b443808b6bf8589177ac4cb40a48fef75d13bacc6e2cc52cf3125f89766",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the quoted communal identity claim and Abraham’s faith response. Supplied we is neutral and explicitly explained, the name owns its genitive, and hanif is rendered as single-God devotion with a non-spatial note.",
+      "crossReviewFollowupsCompleted": [
+        "Repair mixed-script quoted millata."
+      ]
+    },
+    {
+      "ref": "2:136",
+      "wordCount": 31,
+      "reviewedOriginalSha256": "363a3db1c872ee086a34d3f179143fa6fb4655ff46804d46529a0dfa5e09091e",
+      "reviewedCandidateSha256": "1d5cb77e0e33c14e55ba9635208e6629ba530e01691d1db69c947dfa1ab05e68",
+      "reviewedExpandedSha256": "c71b8ba24407ab65bc0558c65c5240a41987a39161da68f3ab3f969ab418faaa",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read each named revelation recipient, the descendants, prophets’ source and no distinction in accepting them. Base conjunctions, recipient direction and Lord/source genitive are preserved; submission is explained in its obedience sense.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:137",
+      "wordCount": 19,
+      "reviewedOriginalSha256": "b20c16d0cb9977a45dd91811576ea749854fdd2613a67d667835c90c2604d611",
+      "reviewedCandidateSha256": "92c342aa259afd7c345b35efb6958867881219ec9119dacbffba4073b8024762",
+      "reviewedExpandedSha256": "aed75f9936b3944e95b1045199136fe204843fc2aa1514798becbf98d16ab06f",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read matching belief, turning away, divine sufficiency and hearing/knowing. The revised Hindi concerns the same beliefs rather than merely the same manner; comparison/preposition, future marker and both pronoun objects are explained accurately.",
+      "crossReviewFollowupsCompleted": [
+        "Explain bi/mithl components and restore fa/future/object-pronoun details in the sufficiency verb."
+      ]
+    },
+    {
+      "ref": "2:138",
+      "wordCount": 10,
+      "reviewedOriginalSha256": "54ff8a8073cb9ce4a9b0456378634e0aa4de74a6335105f71f569eacc517d9e6",
+      "reviewedCandidateSha256": "11f0a9f6f7633e91643d8a7247fc256a29c38c94ace5536cb281aa9be5eec565",
+      "reviewedExpandedSha256": "aee90b9cea2c576e8787964ce901df79a8acdf8ae310c95e86cde7a3fcfd7ddb",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the color/religion metaphor, comparative question and worshipper statement. The divine genitive is corrected, the contextual adopted-color imperative is explained, and the worshipper base remains nominal.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:139",
+      "wordCount": 14,
+      "reviewedOriginalSha256": "56ec1c10a59711da0f4cd0382c698e20237b5d43abbd6a2559671054c539ba49",
+      "reviewedCandidateSha256": "595b9326d21058273e10b57822bdff79125e96f06a338b472a7ac7e5b327ab51",
+      "reviewedExpandedSha256": "6b61d814550545a661551cea33d0932ca3233a02ae2b82f0acd77b44b47a5bf8",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the dispute about the common Lord, each group’s deeds and sincere exclusive devotion. The revised Hindi preserves both exclusivity and sincere intention; repeated Lord/copula and exclusive-only owners are justified.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:140",
+      "wordCount": 30,
+      "reviewedOriginalSha256": "998183203dd4e00414c7c96ccd7e53dad6042ee29e7b48a2d00522c77def8556",
+      "reviewedCandidateSha256": "7476316861a1e255c0da6b31a64fb967650983c35663679aba37c4125a5afd1d",
+      "reviewedExpandedSha256": "bb3908488788a98b65d2d6296207bcee0a7acaf45663c1caaf90740d96ccc948",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the ancestry identity question, knowledge comparison, concealed divine testimony and divine awareness. List conjunctions and source genitive are correct; nominalized your-deeds wording shares only the appropriate relative/action span.",
+      "crossReviewFollowupsCompleted": []
+    },
+    {
+      "ref": "2:141",
+      "wordCount": 15,
+      "reviewedOriginalSha256": "46f8e3666f82402d27395c593bf805b91f6238727b7a53f51f986a1e3a216ec0",
+      "reviewedCandidateSha256": "00ace2001ff923d4f70429c5dbeed19ed162a78fa3f86cf4ab1269d45a1c1ce8",
+      "reviewedExpandedSha256": "749106ab49e9d5115ca1d90301286e0a6973746bff32586216b72fea4c7c8a0d",
+      "sourceRepresentation": "authored Baqarah row",
+      "candidateChanged": true,
+      "verdict": "accepted",
+      "observation": "Read the repeated community/accountability statement independently as its own verse. It matches 2:134 semantically while preserving its own summary, exact word positions, complete perfect Hindi, parallel earned consequences and past auxiliary ownership.",
+      "crossReviewFollowupsCompleted": [
+        "Use the past auxiliary’s own target and shared subject consistently.",
+        "Complete the everyday Hindi perfect sentence with hain."
+      ]
+    }
+  ]
+}

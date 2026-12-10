@@ -1,0 +1,34 @@
+{
+  "status": "RECOVERED_REPORT_SUPERSEDED_BY_FINAL_COMBINED_VERIFICATION",
+  "originalBytesSha256": "189c87b8dfb0e563af28841d58a719ebc892346a337710f2891340e7d510fe56",
+  "qualification": "Preserved prior-chat report. On resume, the current strict closure exposed one omitted protected translation README and a canonical reviewer-ID mismatch. Both were repaired before final validation. The old 402-file summary is not used as evidence for the 403-file final scope or the seven new corrections.",
+  "recoveredRecord": {
+    "date": "2026-12-10",
+    "acceptedParent": "6e57ebdb05fff2bc59a812d89bf5717125f20447",
+    "checks": [
+      {
+        "command": "python3 tools/build_content.py",
+        "exitCode": 0,
+        "result": "6236 ayahs and 5 complete attributed reference translations rebuilt; complete offline Hindi layer compiled."
+      },
+      {
+        "command": "python3 tools/validate_easy_hindi.py",
+        "exitCode": 0,
+        "result": "6229 authored rows structurally valid, zero missing ayahs and zero pending clauses; Fatiha separately included by the content builder."
+      },
+      {
+        "command": "python3 tools/test_easy_hindi_validation.py",
+        "exitCode": 0,
+        "tests": 118,
+        "result": "All passed. Preserved genuine group serialization coverage in2:97 and added precise2:108 particle/verb regression after the intentional group split."
+      },
+      {
+        "command": "python3 docs/easy-hindi-reviews/juz-01-word-review-2026-12-10/verify.py",
+        "exitCode": 0,
+        "result": "All148 source/export/runtime rows and independent authored fixtures passed; final148second-reader hashes and402outside-scope files plusBaqarah142–286 verified."
+      }
+    ],
+    "nativeEvidence": "native-verification.json",
+    "note": "Each result records an executed check. Structural success is not presented as a substitute for the two actual semantic readings."
+  }
+}
