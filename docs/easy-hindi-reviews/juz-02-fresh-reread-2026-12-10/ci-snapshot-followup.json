@@ -1,0 +1,121 @@
+{
+  "reviewer": "read_142_180",
+  "date": "2026-12-10",
+  "status": "LOCAL_REGRESSION_AND_ORIGINAL_AUTHENTICATOR_PASS",
+  "observedCiFailure": {
+    "runId": "48422273626",
+    "jobId": "148726469454",
+    "source": "Root-provided observed PR206 job failure",
+    "operation": "immutable Para6 prepare_parent: git clone --shared --no-checkout, then git checkout --detach BASELINE",
+    "fatal": "fatal: unable to read tree (c83ce2e6da8cac3f3982211cea2a14fb8cf67980)"
+  },
+  "diagnosis": "The source checkout is shallow. A bare-SHA fetch makes historical objects available in that checkout without creating an advertised branch. In the reproduced shallow clone, --shared did not produce objects/info/alternates; the clone omitted the fetched-only accepted commit. Pinning only one branch would not establish availability of every other fetched-only historical commit.",
+  "fix": {
+    "helper": "docs/easy-hindi-reviews/juz-02-fresh-reread-2026-12-10/prepare_parent_snapshot.py",
+    "helperSha256": "ef628d86af6d404011c528dacd229881506b5a39262d3e23039cf1a8fea30980",
+    "steps": [
+      "Remove all seven inherited Git repository/index/object/shallow redirection variables both from Git subprocess environments and from the helper process before invoking the unchanged parent authenticator.",
+      "Initialize a standalone destination Git repository outside the source checkout.",
+      "Resolve the source common object directory with git rev-parse --path-format=absolute --git-path objects and write its absolute path to destination .git/objects/info/alternates.",
+      "Copy the source shallow-boundary file, located through git --git-path shallow, when present.",
+      "Checkout the exact accepted commit and verify exact commit/tree identities.",
+      "Load the byte-authenticated unchanged Para6 control and call its original authenticate_snapshot on the resulting standalone checkout."
+    ],
+    "networkRequired": false,
+    "immutablePara6ControlModified": false,
+    "immutablePara6ControlSha256": "0cbddce9914bbb90cee323fdf84619aa76c2c034a6fd2c8e9cce9797237f9ff4",
+    "gitRedirectVariablesSanitized": [
+      "GIT_DIR",
+      "GIT_WORK_TREE",
+      "GIT_INDEX_FILE",
+      "GIT_COMMON_DIR",
+      "GIT_OBJECT_DIRECTORY",
+      "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+      "GIT_SHALLOW_FILE"
+    ]
+  },
+  "syntheticRegression": {
+    "gitVersion": "git version 2.56.1",
+    "acceptedCommit": "61d9e222db71fa69b387c5e6f9d593c61fc442a3",
+    "secondFetchedOnlyHistoricalCommit": "ae6023e0747b3378f9022b3920593a6cd6df8481",
+    "oldCloneError": "fatal: unable to read tree (61d9e222db71fa69b387c5e6f9d593c61fc442a3)",
+    "oldCloneExitCode": 128,
+    "oldCloneAlternatesPresent": false,
+    "actualNewHelperImported": true,
+    "actualHelperSha256": "ef628d86af6d404011c528dacd229881506b5a39262d3e23039cf1a8fea30980",
+    "acceptedAndSecondHistoricalCommitAccessible": true,
+    "acceptedCommitAndTreeVerified": true,
+    "bothHistoricalRevListTraversalsPass": true,
+    "copiedShallowFileMatchesSource": true,
+    "linkedWorktreeCommonObjectDiscoveryPass": true,
+    "controlWithoutShallowCopy": {
+      "exitCode": 128,
+      "stderr": "error: Could not read 8a95a4fedbdf534347ceb9a7b0ffaaed9911aa83\nfatal: Failed to traverse parents of commit 61d9e222db71fa69b387c5e6f9d593c61fc442a3",
+      "meaning": "Alternates alone permits checkout, but history traversal tries to follow missing parents; copying the shallow boundaries retains the correct stopping points."
+    },
+    "allSevenInheritedGitRedirectsTested": [
+      "GIT_DIR",
+      "GIT_WORK_TREE",
+      "GIT_INDEX_FILE",
+      "GIT_COMMON_DIR",
+      "GIT_OBJECT_DIRECTORY",
+      "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+      "GIT_SHALLOW_FILE"
+    ],
+    "sourceHeadAndMarkerUnchanged": true
+  },
+  "actualRepositoryAuthentication": {
+    "exitCode": 0,
+    "stderr": "",
+    "status": "PASS",
+    "baseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+    "tree": "0fb78d0fd06786b1e47566348c5d6119a1cf0849",
+    "originalAuthenticatorSha256": "0cbddce9914bbb90cee323fdf84619aa76c2c034a6fd2c8e9cce9797237f9ff4",
+    "objectSharing": "explicit-alternate",
+    "networkRequired": false,
+    "checkPerformed": "Final actual helper CLI was run with all seven inherited Git redirections set. It created the separate standalone c83 checkout, preserved source HEAD, and the unchanged Para6 authenticator accepted its exact commit, tree and all accepted-file guards.",
+    "helperSha256": "ef628d86af6d404011c528dacd229881506b5a39262d3e23039cf1a8fea30980",
+    "allSevenInheritedGitRedirectsSupplied": [
+      "GIT_DIR",
+      "GIT_WORK_TREE",
+      "GIT_INDEX_FILE",
+      "GIT_COMMON_DIR",
+      "GIT_OBJECT_DIRECTORY",
+      "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+      "GIT_SHALLOW_FILE"
+    ],
+    "sourceHeadUnchanged": true
+  },
+  "workflowPreservation": {
+    "incomingBaseline": "c438d263e56978a47503aea43fc31714f90123d1",
+    "prepareInvocationSubstitutions": 2,
+    "retainedOfflineCommandCount": 54,
+    "independentInverseReconstructionEqualsIncomingWorkflow": true,
+    "all54CommandsAndArgumentsPreserved": true,
+    "sourceAndRuntimeContentEditsRequired": false,
+    "preFollowupCommit": "7af59ed4cad96ae5fbb6fe87441348bcc189fee3",
+    "workflowBeforeSha256": "f259f6a43caa833b26cc594311c5fc5ca6828c226c1372916144a64bc367ba2f",
+    "workflowAfterSha256": "91af9b913964281b4ea22468b76e324946af77eec1625d3065badce3b5ef02c9",
+    "onlyTwoPreparationInvocationsDifferFromPreFollowup": true,
+    "priorReceiptRelationship": "combined-main6-preservation.json records the pre-CI-fix workflow composition. This followup authenticates its two preparation-only successors; the earlier receipt is unchanged."
+  },
+  "scopeLimits": {
+    "newFullCiPassClaimed": false,
+    "nativeTestsRerunByThisReviewer": false,
+    "semanticAyahRereadingClaimed": false,
+    "fullHistoricalOfflineReplayPerformedByThisReviewer": false,
+    "repositoryEditsByThisReviewer": [
+      "docs/easy-hindi-reviews/juz-02-fresh-reread-2026-12-10/ci-snapshot-followup.json"
+    ]
+  },
+  "primaryGitDocumentation": [
+    "https://git-scm.com/docs/git-fetch",
+    "https://git-scm.com/docs/git-clone"
+  ],
+  "environmentBoundaryFollowup": {
+    "observedGap": "Intermediate helper sanitized its own subprocesses but called the unchanged parent authenticator with inherited GIT_COMMON_DIR still present. A real CLI probe failed in parent.entries().",
+    "resolution": "Final helper sanitizes its process environment before parent import, entries and authentication, preserving the immutable control bytes.",
+    "finalCliRetest": "PASS with all seven redirects simultaneously supplied",
+    "newFullCiPassClaimed": false
+  }
+}

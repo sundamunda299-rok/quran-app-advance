@@ -1,0 +1,109 @@
+{
+  "command": [
+    "/workspace/scratch/e9e6f73ffeef/tooling/apache-maven-3.9.9/bin/mvn",
+    "-o",
+    "-B",
+    "--no-transfer-progress",
+    "-f",
+    "/workspace/scratch/e9e6f73ffeef/native-para2-final/pom.xml",
+    "-Dmaven.repo.local=/workspace/scratch/e9e6f73ffeef/tooling/maven-cache",
+    "-Drobolectric.dependency.dir=/workspace/scratch/e9e6f73ffeef/native-para2-final/sdk",
+    "-Daaris.repo=/workspace/scratch/e9e6f73ffeef/quran-app-advance",
+    "-DargLine=-Xmx1536m",
+    "-DforkCount=1",
+    "-DreuseForks=false",
+    "-Dsurefire.rerunFailingTestsCount=0",
+    "-Dtest=ReaderHitTest#productionTapsForEveryJuzTwoWord+paraTwoWordReviewLiteralSelectionsStayExactAtBothWidths+paraTwoWordReviewIndependentReverseTargetsAtBothWidths+paraTwoWordReviewContextNotesStayVisibleAtBothWidths+reviewedJuzTwoPhrasesSelectTheirHindiWords+reviewedParaOneAndTwoWordBoundariesAtBothWidths+paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords+groupDetailsKeepFullHindiSelectionAndExactArabicMembers+paraTwoFreshLiteralTargetsAtBothWidths+paraTwoFreshReverseTargetsAtBothWidthsAndLayouts+paraTwoFreshWordCardsAtBothWidths+paraTwoFreshClausesKeepCompleteSentences",
+    "test"
+  ],
+  "methods": [
+    "productionTapsForEveryJuzTwoWord",
+    "paraTwoWordReviewLiteralSelectionsStayExactAtBothWidths",
+    "paraTwoWordReviewIndependentReverseTargetsAtBothWidths",
+    "paraTwoWordReviewContextNotesStayVisibleAtBothWidths",
+    "reviewedJuzTwoPhrasesSelectTheirHindiWords",
+    "reviewedParaOneAndTwoWordBoundariesAtBothWidths",
+    "paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords",
+    "groupDetailsKeepFullHindiSelectionAndExactArabicMembers",
+    "paraTwoFreshLiteralTargetsAtBothWidths",
+    "paraTwoFreshReverseTargetsAtBothWidthsAndLayouts",
+    "paraTwoFreshWordCardsAtBothWidths",
+    "paraTwoFreshClausesKeepCompleteSentences"
+  ],
+  "scope": "focused Para 2, 12 methods; not the entire 321-method suite",
+  "started": 1796853977.599196,
+  "inputFileCount": 497,
+  "exitCode": 0,
+  "finished": 1796854016.9645967,
+  "inputsUnchanged": true,
+  "outcomes": [
+    {
+      "name": "paraOneAndTwoReportedReverseTargetsKeepPrimaryAndSharedWords",
+      "outcome": "passed",
+      "seconds": 7.441
+    },
+    {
+      "name": "reviewedParaOneAndTwoWordBoundariesAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.872
+    },
+    {
+      "name": "paraTwoFreshReverseTargetsAtBothWidthsAndLayouts",
+      "outcome": "passed",
+      "seconds": 2.167
+    },
+    {
+      "name": "productionTapsForEveryJuzTwoWord",
+      "outcome": "passed",
+      "seconds": 21.2
+    },
+    {
+      "name": "reviewedJuzTwoPhrasesSelectTheirHindiWords",
+      "outcome": "passed",
+      "seconds": 0.119
+    },
+    {
+      "name": "paraTwoWordReviewIndependentReverseTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 1.493
+    },
+    {
+      "name": "paraTwoWordReviewContextNotesStayVisibleAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.491
+    },
+    {
+      "name": "paraTwoFreshLiteralTargetsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.804
+    },
+    {
+      "name": "paraTwoFreshWordCardsAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.315
+    },
+    {
+      "name": "paraTwoWordReviewLiteralSelectionsStayExactAtBothWidths",
+      "outcome": "passed",
+      "seconds": 0.911
+    },
+    {
+      "name": "paraTwoFreshClausesKeepCompleteSentences",
+      "outcome": "passed",
+      "seconds": 0.143
+    },
+    {
+      "name": "groupDetailsKeepFullHindiSelectionAndExactArabicMembers",
+      "outcome": "passed",
+      "seconds": 0.379
+    }
+  ],
+  "exactRequestedMethods": true,
+  "counts": {
+    "passed": 12,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

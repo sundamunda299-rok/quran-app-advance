@@ -1,0 +1,19 @@
+{
+  "baselineMethodCount": 321,
+  "methodCount": 325,
+  "additions": {
+    "paraTwoFreshClausesKeepCompleteSentences": "5e0433afe9b9d9e5d31734ff4651982af9ff30cc594976886fbe0169c99dde5a",
+    "paraTwoFreshLiteralTargetsAtBothWidths": "7d4265bb94f1e188331ba63f60b525b2b198489d6867ab286b4219481fb586ca",
+    "paraTwoFreshReverseTargetsAtBothWidthsAndLayouts": "93311da35aee049993ce56c24e2c251c15a1cb01b0d378e73d18d724dac0b288",
+    "paraTwoFreshWordCardsAtBothWidths": "1db5fbd926b8a3202fde47d4a0bfface0ace63e867416f886d56a5221530c7ad"
+  },
+  "replacements": [
+    {
+      "method": "groupDetailsKeepFullHindiSelectionAndExactArabicMembers",
+      "before": "        assertEquals(\"All retained Para 1/2 tappable multiword groups are covered\",143,groups);\n        assertEquals(\"Every member of the retained Para 1/2 groups is covered\",292,members);",
+      "after": "        // The fresh Para 2 review gives وَأَن and تَعْفُوا their own exact\n        // links. Only the nominalized forgiving action shares the conjunction.\n        ReadingAlignment.Clause forgiving = expectedClause(store.clauses(2,237),23);\n        ReadingAlignment.Link andThat = forgiving.links.stream().filter(link -> link.firstWord == 23).findFirst().orElseThrow();\n        ReadingAlignment.Link forgive = forgiving.links.stream().filter(link -> link.firstWord == 24).findFirst().orElseThrow();\n        assertEquals(\"2:237 conjunction has its own exact Arabic identity\",23,andThat.lastWord);\n        assertEquals(\"2:237 forgiving verb has its own exact Arabic identity\",24,forgive.lastWord);\n        assertEquals(\"All retained Para 1/2 tappable multiword groups are covered\",142,groups);\n        assertEquals(\"Every member of the retained Para 1/2 groups is covered\",290,members);",
+      "reason": "The independent Para 2 reading splits 2:237 وَأَنْ and تَعْفُوا into exact individual links with explicit nominalizer sharing. The exhaustive group traversal remains and now also checks both individual source identities. Its retained group totals therefore become 142 groups / 290 members, two members fewer than the 143 / 292 accepted inventory. No method or assertion is removed."
+    }
+  ],
+  "helpersSha256": "8d9e99c4d4ced6ac877cfdb5410b2580479c84133a946b34005e54b643894f6a"
+}

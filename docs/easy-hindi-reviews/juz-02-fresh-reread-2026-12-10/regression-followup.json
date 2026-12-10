@@ -1,0 +1,13 @@
+{
+  "ref": "2:237",
+  "trigger": "Unchanged LearningMeaningRegression.test_verb_meaning_stays_on_the_verb_in_both_tap_directions detected a verb gloss on the neighboring nominalizer card.",
+  "globalTestFile": "tools/test_easy_hindi_validation.py",
+  "previousReviewedSourceSha256": "4c712e8c08b480d80fac05ae0784cf864191a8497cc317c808c409c7cc10f3b5",
+  "finalSourceSha256": "0e2a3410765c3949993415de2ba5b5a382267375ff116a2e0cfe277955ad8487",
+  "finalExpandedSha256": "4e982b7b41232a65e42e2d503d35c2a4e782d1333ecbaccf59ce1fa8743a72c4",
+  "word": 23,
+  "base": "और यह कि",
+  "contextBefore": "और … छोड़ देना",
+  "contextAfter": "और …ना",
+  "decision": "Keep وَأَنْ as conjunction plus nominalizer; the lexical act of giving up the right stays on تَعْفُوا (word24). The explanatory note and exact shared Hindi infinitive target remain unchanged. The pre-existing regression assertion remains unchanged."
+}
