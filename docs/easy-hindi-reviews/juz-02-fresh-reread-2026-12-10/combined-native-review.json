@@ -1,0 +1,86 @@
+{
+  "baseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "incomingMain": "c438d263e56978a47503aea43fc31714f90123d1",
+  "counts": {
+    "base": 317,
+    "ours": 321,
+    "theirs": 321,
+    "combined": 325
+  },
+  "oursAdditionsPreserved": [
+    "paraTwoFreshClausesKeepCompleteSentences",
+    "paraTwoFreshLiteralTargetsAtBothWidths",
+    "paraTwoFreshReverseTargetsAtBothWidthsAndLayouts",
+    "paraTwoFreshWordCardsAtBothWidths"
+  ],
+  "incomingAdditionsPreserved": [
+    "juzSixFreshIndividualWordCardsAtBothWidths",
+    "juzSixFreshLiteralTargetsAtBothWidths",
+    "juzSixFreshPublishedCardsMatchActualAndroidRuntime",
+    "juzSixFreshReverseTargetsAtBothWidthsAndLayouts"
+  ],
+  "incomingMethodBodyTransitions": [
+    "groupDetailsKeepFullHindiSelectionAndExactArabicMembers"
+  ],
+  "oursMethodBodyTransitions": [
+    "reviewedJuzSixLiteralTargetsKeepCompleteContext"
+  ],
+  "helperPreservation": {
+    "applyParaTwoFreshFixtureTransitions": "byte-identical to ours",
+    "applyParaSixFreshFixtureTransitions": "byte-identical to theirs",
+    "attachJuzSixArabic": "byte-identical to theirs"
+  },
+  "sha256": {
+    "base": "b18677e9afe1a963903896ddcc86d153f34afc5674bbf568fefa3d23f647ef8c",
+    "ours": "829da9701ede44393b49e90f14095ade48b481b0b8c45f9abbc42c2b43623e26",
+    "theirs": "d637e1b547d37d80e0707712eba9d81d6b6a26114176f75f640014736d5c8ba4",
+    "combined": "9694d824298bc1acf8769f83be1cc9f8401d2b7a605dbb0a720ea0bfd024009f"
+  },
+  "repositoryJavaUntouched": true,
+  "conflictsResolved": 5,
+  "javaSyntax": {
+    "status": "PASS",
+    "languageLevel": 17,
+    "jdk": "Temurin17",
+    "scope": "JavacTask.parse only; full native execution is the separate post-merge gate"
+  },
+  "combinedHelpersSha256": "8d9e99c4d4ced6ac877cfdb5410b2580479c84133a946b34005e54b643894f6a",
+  "semanticConflictResolutions": [
+    "Both paraTwo and paraSix exact-range flags remain; their canonical ranges cannot overlap.",
+    "Para2 keeps its two explicitly allowed two-word idioms and singleton checks; Para6 keeps its independently authored arbitrary adjacent-member array checks in a separate branch.",
+    "Expanded reverse gestures seed outside the entire expected target for both Para2 and Para6.",
+    "Exact reverse target validation is enabled for both fresh fixture directories, retaining every other existing para condition.",
+    "Fixture transitions execute existing/Para7, then Para6, then Para2. The Para2 single-path overlay and Para6 seven-path overlay are disjoint; both method bodies and SHA contracts are byte-identical to their own branch."
+  ],
+  "additionalPreservation": [
+    "Incoming Para6 attached-view Arabic tap/hold traversal and localGroupNotes first-tap count guard remain.",
+    "Both exact individual-note checks remain, including incoming Para6 and existing Para2/15.",
+    "Incoming Para6 5471 Hindi target total and reviewed Para2 5562 total both remain.",
+    "Incoming run_all.py and test_parallel_reader.py were not edited by this task; they should be adopted byte-for-byte from incoming main."
+  ],
+  "recommendedPostMergeFocus": {
+    "incomingPara6Receipt": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/native-verification.json",
+    "incomingPara6Methods": [
+      "juzSixFreshLiteralTargetsAtBothWidths",
+      "juzSixFreshReverseTargetsAtBothWidthsAndLayouts",
+      "juzSixFreshIndividualWordCardsAtBothWidths",
+      "juzSixFreshPublishedCardsMatchActualAndroidRuntime",
+      "juzSixShortHindiWordTapAndHoldKeepExactTargets",
+      "reviewedJuzSixLiteralTargetsKeepCompleteContext",
+      "juzSixReviewedBaseMeaningsAndNotesStayVisible",
+      "juzSixCompleteReviewLiteralTargetsAtBothWidths",
+      "juzSixCompleteReviewReverseTargetsAtBothWidthsAndLayouts",
+      "juzSixCompleteReviewWordMeaningsAtBothWidths",
+      "juzSixCompleteReviewBaseMeaningsAtBothWidths",
+      "juzSixAndSevenFinalLiteralTargetsAtBothWidths",
+      "juzSixAndSevenIndependentReverseTargetsAtBothWidthsAndLayouts",
+      "juzSixAndSevenFinalWordMeaningsAtBothWidths",
+      "juzFiveToTenRereadLiteralTargetsAtBothWidths",
+      "juzFiveToTenRereadIndependentReverseTargetsAtBothWidths",
+      "juzFiveToTenRereadWordMeaningsAtBothWidths",
+      "juzFiveToTenRereadSuppliedWordsRemainNeutral",
+      "productionTapsForEveryJuzSixWord"
+    ],
+    "combineWith": "The native agent's current twelve affected Para2 methods; deduplicate by method name."
+  }
+}

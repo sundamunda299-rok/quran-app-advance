@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "status": "STATIC_REVIEW_PASS_PRESEAL",
+  "reviewer": "read_ali_imran_late",
+  "identities": {
+    "previousPara4Head": "759f41ca051b999e2b42735bfe150d4e5975e709",
+    "incomingMain": "98e6cf06ce63ec8a159b5c8fe101aa52b9c3d915",
+    "incomingMainTree": "63f6c91ad563326af5a0b7c71777b57577ae3e87",
+    "incomingMainFiles": 3969,
+    "incomingPara2Baseline": "c438d263e56978a47503aea43fc31714f90123d1"
+  },
+  "scope": "Independent read-only review of incoming Para2 snapshot helper and replay routing, followed by independent inverse reconstruction of the actual merged workflow and comparison of current/replay function ASTs. Only this scratch receipt was written.",
+  "reviewedHashes": {
+    "currentWorkflowSha256": "7b98efc5c2fdeb2fc97e536605909d276328a5b48e3ddc1d794596bffa5b8b31",
+    "currentPara4IntegrationNormalizedSealSha256": "d774f12ea4835507d17624634a7c17f750693f43ec894615e7eacf62ba43cbb0",
+    "currentPara4IntegrationControlsSha256": "42bd03fc5f5e050621732a298feea2c802dfc38a66316d73771d7c1686141544",
+    "immutableIncomingSnapshotHelperSha256": "ef628d86af6d404011c528dacd229881506b5a39262d3e23039cf1a8fea30980",
+    "immutablePara6AuthenticatorSha256": "0cbddce9914bbb90cee323fdf84619aa76c2c034a6fd2c8e9cce9797237f9ff4"
+  },
+  "checks": {
+    "actualWorkflowEqualsCurrentGuard": true,
+    "independentInverseReconstructsIncomingWorkflowByteForByte": true,
+    "bothCompleteIncomingOfflineBodiesReplayedUnchanged": true,
+    "all54HistoricalScriptArgumentPairsPreservedWithOrderAndDuplicates": true,
+    "bothIncomingHelperInvocationsRetained": true,
+    "incoming120MinuteVerifyBudgetUnchanged": true,
+    "oldLocalParentRefWorkaroundNotReinserted": true,
+    "oldPostCloneAlternateWorkaroundNotReinserted": true,
+    "helperBytesExactlyEqualIncoming": true,
+    "originalPara6AuthenticatorBytesMatchHelperPin": true,
+    "currentCommandsAndWorkflowExtractionAndReplayAndAuthenticationAndMainFunctionAstsUnchangedFrom759": true,
+    "incomingPara2SemanticVerifyRunsOnLiveMergedData": true,
+    "freshReadingCreditForRetainedPara2AndPara6IsZero": true
+  },
+  "offlineBodies": [
+    {
+      "phase": "verify",
+      "lines": 100,
+      "indentedBodySha256": "b682b8c6ce476f15ba65707c0c82689409f48b65d50e3a08df0c75e9b60f30f9"
+    },
+    {
+      "phase": "historical",
+      "lines": 1,
+      "indentedBodySha256": "3daf551909052f22d6001eb155171cea27043580fb4b3ca78198ec8875ca7bd9"
+    }
+  ],
+  "snapshotLifecycle": [
+    "Keep the inherited root fetches of all accepted history and the explicit c83 fetch before each Para6 parent preparation.",
+    "Use the incoming immutable Para2 prepare_parent_snapshot.py in both preparation blocks. It clears seven Git repository/index/object/shallow redirect variables in its subprocess environment and its process before the original authenticator is imported.",
+    "The helper requires an exact commit/tree identity and an absent or empty destination outside the live checkout. It initializes a standalone destination Git repository, discovers the live checkout’s common object directory, and writes that absolute directory as its object alternate.",
+    "The helper copies the source shallow-boundary file when present before checking out c83, then verifies exact HEAD/tree and calls the byte-authenticated original Para6 complete-file authenticator.",
+    "Keep the inherited accepted-para2-baseline worktree at c438 and add accepted-para4-baseline at98e6 in separate paths. The shared source object store remains available throughout the CI job.",
+    "Our replay executes the complete immutable98e6 offline heredoc. Its Para2 wrapper forwards each exact historical command to c438; the existing Para6 route uses the authenticated standalone c83 parent. The original check=True failure propagation and before/finally snapshot authentication remain unchanged."
+  ],
+  "bootstrapDecision": {
+    "retain": [
+      "Both incoming standalone-helper invocations",
+      "Both inherited c83 root fetches",
+      "All inherited earlier snapshot preparation",
+      "Both accepted-para2-baseline c438 worktree preparations",
+      "Incoming verify timeout120"
+    ],
+    "add": [
+      "Two Para4 path-filter entries",
+      "Two accepted-para4-baseline98e6 worktree preparations",
+      "Our authenticated replay wrappers and existing current checks"
+    ],
+    "dropFromOld759Transform": [
+      "The60-to120 timeout substitution; incoming YAML already pins120 and guard now requires it",
+      "Both git update-ref accepted-para6-parent additions; no shallow clone now needs an advertised local parent ref",
+      "Both post-clone alternates writes; the new helper sets the validated alternate before checkout and also preserves shallow boundaries"
+    ]
+  },
+  "preservedHistoricalCommandPairs": [
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --parent-test test_integration.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --parent-test test_verification.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --parent-review-test"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --accepted-test test_integration.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --accepted-test test_review.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --previous-script verify.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --previous-script test_review.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --accepted-check test_review.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-13-fresh-reread-2026-12-09/verify.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --main13-script test_review.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --main13-lineage combined --lineage-script test_review.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --main13-lineage combined --accepted-lineage para10 --lineage-current-only"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --main13-lineage combined --accepted-lineage para10 --lineage-script test_integration.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --main13-lineage combined --main13-lineage-current-only"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --main13-lineage combined --main13-script test_integration.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --accepted-script docs/easy-hindi-reviews/juz-10-main13-integration-2026-12-09/test_integration.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para11-test verify.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para11-test test_review.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para11-test test_integration.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para9-accepted-script docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/verify.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para9-accepted-script docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_review.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para9-accepted-script docs/easy-hindi-reviews/juz-14-fresh-reread-2026-12-09/test_integration.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para8-accepted-script docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/verify.py --json"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para8-accepted-script docs/easy-hindi-reviews/juz-09-deep-review-2026-12-09/test_review.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para8-accepted-script docs/easy-hindi-reviews/juz-09-main-integration-2026-12-09/test_integration.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para5-accepted-script docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/verify_taps.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para5-accepted-script docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_review.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para5-accepted-script docs/easy-hindi-reviews/juz-08-fresh-reread-2026-12-09/test_integration.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para6-parent-script docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/verify_content.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para6-parent-script docs/easy-hindi-reviews/juz-05-deep-review-2026-12-09/test_content.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para5-test test_integration.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para6-parent-script docs/easy-hindi-reviews/juz-07-reread-2026-12-09/verify.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para6-parent-script docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_review.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para6-parent-script docs/easy-hindi-reviews/juz-07-reread-2026-12-09/verify_preservation.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para6-parent-script docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_preservation.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --para6-parent-script docs/easy-hindi-reviews/juz-07-reread-2026-12-09/test_integration.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/verify.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/test_integration.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --previous-script test_integration.py"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --replay-accepted \"$RUNNER_TEMP/accepted-para19-publication\" --prior-accepted-snapshot \"$RUNNER_TEMP/accepted-para23-publication\""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/verify_review.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-29-line-review-2026-12-08/test_review_gate.py",
+      "exactArgumentsSuffix": " LiveReviewControls"
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --replay-accepted \"$RUNNER_TEMP/accepted-para19-publication\" --prior-accepted-snapshot \"$RUNNER_TEMP/accepted-para23-publication\" --accepted-publication-snapshot \"$RUNNER_TEMP/accepted-para24-main22-publication\" --publication-checks --accepted-main-snapshot \"$RUNNER_TEMP/accepted-main22-publication\" --para24-snapshot \"$RUNNER_TEMP/published-para24-main26\" --para26-publication-snapshot \"$RUNNER_TEMP/accepted-para26-main-publication\" --previous-para24-snapshot \"$RUNNER_TEMP/published-para24-main21\" --main-snapshot \"$RUNNER_TEMP/accepted-main-before-para26\" --followup-snapshot \"$RUNNER_TEMP/published-para24-note-followup\" --accepted-snapshot \"$RUNNER_TEMP/accepted-para24-main20-publication\""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/verify_semantics.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-26-deep-review-2026-12-09/test_semantics.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/verify_review.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_review_gate.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-28-deep-review-2026-12-08/test_preserve_main.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-28-followup-2026-12-08/verify_review.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-28-followup-2026-12-08/test_review_gate.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": ""
+    },
+    {
+      "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "exactArgumentsSuffix": " --replay-accepted \"$RUNNER_TEMP/accepted-para19-publication\" --prior-accepted-snapshot \"$RUNNER_TEMP/accepted-para23-publication\" --accepted-publication-snapshot \"$RUNNER_TEMP/accepted-para24-main22-publication\" --accepted-main-snapshot \"$RUNNER_TEMP/accepted-main22-publication\" --para26-publication-snapshot \"$RUNNER_TEMP/accepted-para26-main-publication\" --replay-parent \"${{ matrix.parent }}\" --main-snapshot \"$RUNNER_TEMP/accepted-main-before-para26\" --para26-snapshot \"$RUNNER_TEMP/reviewed-para26-before-main\""
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "No sealed-publication verification claimed before root reseals the merged receipt.",
+    "No full CI replay, Git snapshot creation, native test execution or dataset rereading was performed as part of this static technical review.",
+    "Source and metadata union are reviewed by root and the data reviewer separately."
+  ]
+}

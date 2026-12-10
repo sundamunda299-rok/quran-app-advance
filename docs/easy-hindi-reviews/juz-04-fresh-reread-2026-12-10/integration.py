@@ -22,10 +22,10 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
-BASELINE = 'c438d263e56978a47503aea43fc31714f90123d1'
-BASELINE_TREE = '1842ca332b85d7075311d18995acb41d953a260e'
-BASELINE_FILE_COUNT = 3919
-CONTRACT_SHA256 = '21219d5b5d1250d88c465ea113ec984b11a1444f001e12a124838608ba335d92'
+BASELINE = '98e6cf06ce63ec8a159b5c8fe101aa52b9c3d915'
+BASELINE_TREE = '63f6c91ad563326af5a0b7c71777b57577ae3e87'
+BASELINE_FILE_COUNT = 3969
+CONTRACT_SHA256 = '559c2a505ada772a9fec5c58844aa94dbbd1757458bfdf6a1b1d9d736411bbc9'
 SELF = DIRECTORY + '/integration.py'
 CONTRACT = DIRECTORY + '/publication.json'
 WORKFLOW = '.github/workflows/verify-offline-content.yml'
@@ -179,12 +179,19 @@ def verify_retained_para_six(root):
     layers, helper = audit.load(root), audit.helpers(root)
     views, coverage, canonical = audit.content_checks(root, layers, helper)
     cases, fixtures = audit.fixture_checks(root, layers, views, helper)
-    # The exact version-pinned full gate is replayed on c438. Our metadata guard
+    # The exact version-pinned full gate is retained in the accepted main replay. Our metadata guard
     # preserves its entire review block and validates the successor edition.
     return {'coverage': coverage, 'independentFixtures': fixtures,
             'recordedReadings': audit.reading_checks(root, layers, canonical),
             'negativeControls': audit.baseline_controls(root, layers, cases, helper),
             'freshReadingCredit': 0}
+
+
+def verify_retained_para_two(root):
+    """Exercise the immutable incoming Para 2 review on the merged live data."""
+    directory = 'docs/easy-hindi-reviews/juz-02-fresh-reread-2026-12-10'
+    audit = module('para4_retained_para2_semantics', Path(root) / directory / 'verify.py')
+    return {'verification': audit.verify(root), 'freshReadingCredit': 0}
 
 
 def workflow_script(kind):
@@ -228,18 +235,8 @@ python3 tools/check_hadith_runtime.py --dependencies "$RUNNER_TEMP/hadith-host-s
 
 def expected_workflow():
     text = original(WORKFLOW).decode()
-    verify_header = '  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 60\n'
+    verify_header = '  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 120\n'
     require(text.count(verify_header) == 1, 'Accepted verify job budget differs')
-    text = text.replace(verify_header, verify_header.replace('timeout-minutes: 60', 'timeout-minutes: 120'), 1)
-    # Advertise the separately fetched parent to clones of a shallow CI checkout.
-    parent_fetch = '          git fetch --no-tags --depth=1 origin c83ce2e6da8cac3f3982211cea2a14fb8cf67980\n'
-    parent_ref = '          git update-ref refs/heads/accepted-para6-parent c83ce2e6da8cac3f3982211cea2a14fb8cf67980\n'
-    require(text.count(parent_fetch) == 2, 'Accepted Para 6 parent preparation differs')
-    text = text.replace(parent_fetch, parent_fetch + parent_ref)
-    parent_prepare = '          python3 docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py --para6-prepare-parent "$RUNNER_TEMP/accepted-para6-parent"\n'
-    parent_objects = '          git rev-parse --path-format=absolute --git-path objects > "$RUNNER_TEMP/accepted-para6-parent/.git/objects/info/alternates"\n'
-    require(text.count(parent_prepare) == 2, 'Accepted Para 6 parent helper differs')
-    text = text.replace(parent_prepare, parent_prepare + parent_objects)
     previous = "      - 'docs/easy-hindi-reviews/juz-07-reread-2026-12-09/**'\n"
     require(text.count(previous) == 2, 'Accepted path filters differ')
     text = text.replace(previous, previous + f"      - '{DIRECTORY}/**'\n")
@@ -319,12 +316,13 @@ def verify(root=ROOT):
     after, helper_hash = helper.native_methods(safe_bytes(root, NATIVE))
     native = json.loads(safe_bytes(root, DIRECTORY + '/native-contract.json'))
     require(set(native['additions']) == NATIVE_ADDITIONS, 'Unexpected added native tests')
-    helper.verify_test_inventory(before, after, helper_hash, native, 321, 'native')
+    helper.verify_test_inventory(before, after, helper_hash, native, 325, 'native')
     audit = module('para4_current_audit', root / DIRECTORY / 'verify.py').verify(root)
     return {'status': 'PASS', 'baseline': BASELINE, 'baselineFilesPreservedOrExplicitlySucceeded': len(baseline),
             'exactSuccessorFiles': len(receipt['successors']), 'sealedNewFiles': len(receipt['addedFiles']),
             'retainedNativeMethods': len(before), 'currentNativeMethods': len(after), 'audit': audit,
-            'retainedParaSix': verify_retained_para_six(root)}
+            'retainedParaSix': verify_retained_para_six(root),
+            'retainedParaTwo': verify_retained_para_two(root)}
 
 
 def authenticate_snapshot(snapshot):

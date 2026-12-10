@@ -1,0 +1,32 @@
+{
+  "command": [
+    "/workspace/scratch/81c2bf38ac5e/para4-native-bootstrap/apache-maven-3.9.9/bin/mvn",
+    "-B",
+    "--no-transfer-progress",
+    "-f",
+    "/workspace/scratch/81c2bf38ac5e/para2-para4-native-work/pom.xml",
+    "-s",
+    "/workspace/scratch/81c2bf38ac5e/para4-native-bootstrap/settings.xml",
+    "-Daaris.repo=/workspace/scratch/81c2bf38ac5e/quran-app-advance",
+    "-Drobolectric.dependency.dir=/workspace/scratch/81c2bf38ac5e/para2-para4-native-work/sdk",
+    "-DargLine=-Xmx1536m",
+    "-DforkCount=1",
+    "-DreuseForks=false",
+    "-Dsurefire.rerunFailingTestsCount=0",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-Dtest=ReaderHitTest#paraFourFreshReverseTargetsAtBothWidthsAndLayouts+paraFourFreshWordCardsAtBothWidths+paraTwoFreshReverseTargetsAtBothWidthsAndLayouts+paraTwoFreshWordCardsAtBothWidths+reviewedJuzFourLiteralTargetsKeepCompleteContext+paraFourWordReviewLiteralSelectionsStayExactAtBothWidths+paraFourWordReviewIndependentReverseTargetsAtBothWidths+paraTwoWordReviewIndependentReverseTargetsAtBothWidths",
+    "test"
+  ],
+  "selected": [
+    "paraFourFreshReverseTargetsAtBothWidthsAndLayouts",
+    "paraFourFreshWordCardsAtBothWidths",
+    "paraTwoFreshReverseTargetsAtBothWidthsAndLayouts",
+    "paraTwoFreshWordCardsAtBothWidths",
+    "reviewedJuzFourLiteralTargetsKeepCompleteContext",
+    "paraFourWordReviewLiteralSelectionsStayExactAtBothWidths",
+    "paraFourWordReviewIndependentReverseTargetsAtBothWidths",
+    "paraTwoWordReviewIndependentReverseTargetsAtBothWidths"
+  ],
+  "fullSuiteExecuted": false
+}

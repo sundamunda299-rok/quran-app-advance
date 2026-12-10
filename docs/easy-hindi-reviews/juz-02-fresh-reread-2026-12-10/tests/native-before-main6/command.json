@@ -1,0 +1,17 @@
+[
+  "python3",
+  "/workspace/scratch/e9e6f73ffeef/quran-app-advance/docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/run_parallel_reader.py",
+  "--repo",
+  "/workspace/scratch/e9e6f73ffeef/quran-app-advance",
+  "--workdir",
+  "/workspace/scratch/e9e6f73ffeef/native-para2-parallel-a",
+  "--worker-b",
+  "/workspace/scratch/e9e6f73ffeef/native-para2-parallel-b",
+  "--results-dir",
+  "/workspace/scratch/e9e6f73ffeef/para2-native-parallel-final",
+  "--maven",
+  "/workspace/scratch/e9e6f73ffeef/tooling/apache-maven-3.9.9/bin/mvn",
+  "--maven-arg=-o",
+  "--maven-arg=-Dmaven.repo.local=/workspace/scratch/e9e6f73ffeef/tooling/maven-cache",
+  "--maven-arg=-Drobolectric.dependency.dir=/workspace/scratch/e9e6f73ffeef/native-para2-parallel-a/sdk"
+]

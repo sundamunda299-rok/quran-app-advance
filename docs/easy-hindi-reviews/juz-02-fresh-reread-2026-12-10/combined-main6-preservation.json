@@ -1,0 +1,475 @@
+{
+  "reviewer": "read_142_180",
+  "status": "PASS",
+  "mode": "independent_read_only_postintegration_preservation_check",
+  "incomingMainSHA": "c438d263e56978a47503aea43fc31714f90123d1",
+  "incomingMainTree": "1842ca332b85d7075311d18995acb41d953a260e",
+  "checkedHead": "c438d263e56978a47503aea43fc31714f90123d1",
+  "incomingTrackedFileCount": 3919,
+  "unchangedIncomingTrackedFiles": 3911,
+  "authorizedExistingFileChanges": [
+    ".github/workflows/verify-offline-content.yml",
+    "app/src/main/assets/easy-hindi/002.json",
+    "app/src/main/assets/easy-hindi/manifest.json",
+    "data/easy-hindi/002.json",
+    "data/easy-hindi/manifest.json",
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java",
+    "source-vault/easy-hindi/surah-002.json",
+    "tools/build_easy_hindi.py"
+  ],
+  "incoming38ExactFiles": [
+    {
+      "path": "app/src/main/assets/easy-hindi/004.json",
+      "sha256": "58e0cab36b3804dd571bb45eb5c1569cb0bb6ee44d879a3231f696cc7c50c656",
+      "gitBlob": "423ab26d86f449b2c6e023a633001f56ae7069ae",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/005.json",
+      "sha256": "b19e871ea17445fae1c7ff6b1daa8c8ab338787db8442fb0eafceb0852677bc6",
+      "gitBlob": "56e8894525ef22f2399dedd28f57e1ccdd69bf2e",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "data/easy-hindi/004.json",
+      "sha256": "331ccc5396ed0eb453f0084d2016cd468d29196cd1531aff4f9ad74058e23e61",
+      "gitBlob": "888493f85be76bd48a4602def8a9f35e95f945dd",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "data/easy-hindi/005.json",
+      "sha256": "937a382fe04d073abe2dabab9a205a528887cd3b7444d760b606c453f9216a8b",
+      "gitBlob": "8402ea338011f9a6d732cf1f50745cb861a3d853",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/README.md",
+      "sha256": "f7167981fcfea6758ca06bbb3a1dddbe20637c0d28f24c0d60d5faade10a53e8",
+      "gitBlob": "2b6870a0635ad6d5589abea736abfd58aca7681c",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/base-cases.json",
+      "sha256": "787534db36b916a2f0fe5083342dc3439e9b5a219e6cc689beeb4f1f8f0031ad",
+      "gitBlob": "680fd3609280b63117f9498ca84711f0423fae49",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/content-verification.json",
+      "sha256": "bf7fc335648d15a2f8f538f5c45892bc80141379c55ce12f55ace8af9108c855",
+      "gitBlob": "ae0eb3ca8d1c577075f0981688dc8e1c61fd3e8e",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/freeze_publication.py",
+      "sha256": "20d31a9f8b46f1ea0515bc5c42ab83d615ab4e2b56904e22f72c456a995c4b6d",
+      "gitBlob": "9ed20224a7ea9be25f6c2ff04957e4c4fe47a5f1",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/full-ayah-cases.json",
+      "sha256": "59caadc56f3ed9135677da36507f7db1296428f205bde2d9f91355f76456f25f",
+      "gitBlob": "7a3e3bd800dcd59c6c61c0dfaf2ea5eecf2046da",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/integration.py",
+      "sha256": "0cbddce9914bbb90cee323fdf84619aa76c2c034a6fd2c8e9cce9797237f9ff4",
+      "gitBlob": "b0689be6118e1a8260dea43ffa49c6bd2cf162cf",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/literal-cases.json",
+      "sha256": "2fb736be10f7f2f382b1f7de4ef7620f7930faa67b04a390e5062703f06a2ecc",
+      "gitBlob": "7ad884dac40544a6f2b28b3c03f79915491fd194",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/manual-review-ledger.json",
+      "sha256": "712bd8847efff13f71689a1243f4da8f1e41d2efef0c6e5ff978703350e3b0c6",
+      "gitBlob": "e3327138019d0da2af622fda159c298e7098c789",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/native-batch-01.log.gz",
+      "sha256": "3b3bb7e14f1b2718e54f8b03c164a9f763178f05dbbe47e123f6e434b9833092",
+      "gitBlob": "5bed8a2104f3c26c79346871f805da3fb227c02f",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/native-batch-02.log.gz",
+      "sha256": "28111fad5dcc382a798949a05c84b9c3fe223aa26f328651bf572758adf561d5",
+      "gitBlob": "df91d8f74f569de7bfb514b8ef4ff256815824cd",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/native-batch-03.log.gz",
+      "sha256": "c6d30a90cdb3f6f9bf481622433bc4daa63409fef54fee9913b387108851662b",
+      "gitBlob": "557d65027ff3d669e74ea83990be1751496fa8cf",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/native-batch-04.log.gz",
+      "sha256": "4cbaf63380720ccd847f3f142725e4f5794de6f08f357964f5313bae375d3698",
+      "gitBlob": "1869d8d1a87ac7b4d302fd3971528f6e2121d5db",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/native-code-successors.json",
+      "sha256": "5802c027bf4a4aaac545848f2b5af9e464a6f9e071755362bd780bf258bb8b9c",
+      "gitBlob": "7ee73ada957e6673c946ffde0095f7b459cbe060",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/native-fixture-transitions.json",
+      "sha256": "d809a8e1b196dc5622d049bbbf62f999a04d95ff4358956c8bc5f93d8655e09d",
+      "gitBlob": "7abb3aa2a5faab5b463985839e7c09205e38c4d5",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/native-inputs.json.gz",
+      "sha256": "8b002d204ee2fe8eeca898f404eddacc815dcf5ad2e345e94b75e0f793c07a79",
+      "gitBlob": "a8003ddb72f9443bf6a88cb32ca457f31dab9895",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/native-verification.json",
+      "sha256": "255d677b384bfab2eb68aeca52c26a1b749422d88fe08a9fba36c52df900dc31",
+      "gitBlob": "8b285cfdadd2a84205b8cf4151262a20a193bc4f",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/note-cases.json",
+      "sha256": "876efccbc9b59854898106b82c39f4681d24645fa1ba8f2ed8b79cb15fa0da2d",
+      "gitBlob": "40ea91728a16177c9f89ca044a75403fcc0fc4d8",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/parent-replay-para5-content-controls.log.gz",
+      "sha256": "1a8fb22223f6aacc42d2e74c39898b561009ce8bb9e7c8fc78b393acfe9273ad",
+      "gitBlob": "5b53337955ea9abac7db728f4b1d236e1994a2eb",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/parent-replay-para5-content.log.gz",
+      "sha256": "3c1fd8375d8a850929b758baed247f0a369d8d258f598ea1b2244108a6c796ce",
+      "gitBlob": "22e151f52ebf72b6770741d4f2861bd4c0f6706d",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/parent-replay-para7-content-controls.log.gz",
+      "sha256": "413bff1bca4d44ed893105456a6ad66b8072d40bb757a3802809d3bc8db71833",
+      "gitBlob": "fecca19e47ecfe8e3fb604e51c09cda610e1a84b",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/parent-replay-para7-content.log.gz",
+      "sha256": "c43b0ae72a0a462c6e0c3d303c8e7b9ffef8bf3ad7f3d3dbed917f1040ced417",
+      "gitBlob": "cfcde822082509478e910e4cc61084e2b0114f56",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/parent-replay-para7-integration-controls.log.gz",
+      "sha256": "919ae0ca06d7aa3dba55e616836d906b73c5de1cb6f5c0b9921157a51d7704ee",
+      "gitBlob": "e9d2c1983bcbf92f53e6bc4789de66a90dba87d9",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/parent-replay-para7-preservation-controls.log.gz",
+      "sha256": "5ece77db9ead2aa0b083fc617c320b75e6ae64165d5fd38dbc37cabacf385886",
+      "gitBlob": "191c09dc28b74a980b175eca13feea9061713e2e",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/parent-replay-para7-preservation.log.gz",
+      "sha256": "b711a5ee22e1eda510db6ce85477c36e13b2ed1d3e323a3b34d615d6ca3d2eb5",
+      "gitBlob": "fb8f8f09af0b60b9ad1cf0d7aa71b86e7212405f",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/parent-replay-parent-publication.log.gz",
+      "sha256": "7e6a41106f0501535e057a1d75d0f19ccbb9c3360f9b791181825acfa58541ff",
+      "gitBlob": "b6f044f18d84da363cf6d58f6376699cf31eadd0",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/parent-replay-results.json",
+      "sha256": "016af53a70133c83ac01317dff2e6a9def2f7b0e28ab3ee912c5d9f28064f180",
+      "gitBlob": "d266420daeb91c8a3604c70cdc088da837d18d84",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/publication.json",
+      "sha256": "063233cf022239674ba1556a087ee3fe9b29b2134790be06b8de1355767d4181",
+      "gitBlob": "88a398926b5b8eef9763f0aea0cb6fefa058e2b4",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/reverse-cases.json",
+      "sha256": "91c63628acc98db80c75c06e607faa2681e068d84cc2edcd8ec2c7524bcaba95",
+      "gitBlob": "9fc9e7cb6cfcd1fad397edfa417f36ffff9c3bdb",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/test_integration.py",
+      "sha256": "1194131449cbdc11017cfe491d77fb41a8579349684081100ea84b37b17bef76",
+      "gitBlob": "124c9909517be304e1b94ce0038a210797ec2c74",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/verify.py",
+      "sha256": "8619fec7918ef92359a6cb3dea3ad258e7395e21c0a5cc086b91300597c80b19",
+      "gitBlob": "8a441f702664f510aa0e68f46f2943449d5b3952",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/juz-26-main-integration-2026-12-09/test_parallel_reader.py",
+      "sha256": "8af66dd1c10f0fb1307b13574b26039a47fd04a24fb7426467db6b51b125a333",
+      "gitBlob": "e7faff35207e12137094cb0eca2f58d194a5073a",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "docs/easy-hindi-reviews/native-reader/run_all.py",
+      "sha256": "a85ac02d6caf43c9c1c2267dcfaadd4abc4e6d54b9099ffd0a3149744924ac46",
+      "gitBlob": "bbbcf076ebb8f1a82b274c213a5c59429ca2e6e8",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-004.json",
+      "sha256": "6bbe058412845778087fef3cef22dd934c52570ffba0d7f64d8a07e516801de1",
+      "gitBlob": "c7d47f45bfe6eeeb8030d5e1d486e8a23a5688d3",
+      "status": "exact_incoming"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-005.json",
+      "sha256": "7138cac5551e48ad817ccc268f2b86272f25ca4c7ecdef20be546e3b05565048",
+      "gitBlob": "98716815b7169d37d9f0153165707789f0bd6155",
+      "status": "exact_incoming"
+    }
+  ],
+  "reviewedPara2Files": [
+    {
+      "path": "source-vault/easy-hindi/surah-002.json",
+      "sha256": "29027fbc795b04f5c22ab25bab2cc9c664e0d85de893acfdea2fa12807963ece",
+      "bytes": 1590544,
+      "status": "exact_preintegration_reviewed_para2"
+    },
+    {
+      "path": "data/easy-hindi/002.json",
+      "sha256": "7c79ee1326cd316496efb0385a5041a54a1ce62f97dc5938c09af9ae41b84106",
+      "bytes": 3141471,
+      "status": "exact_preintegration_reviewed_para2"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/002.json",
+      "sha256": "fea59aee48cde282199132eadc405e0ef88de8dfa2aa8abf3dd82ab3ef5e3623",
+      "bytes": 1940881,
+      "status": "exact_preintegration_reviewed_para2"
+    }
+  ],
+  "protectedInputs": [
+    {
+      "path": "source-vault/easy-hindi/surah-002.json",
+      "sha256": "29027fbc795b04f5c22ab25bab2cc9c664e0d85de893acfdea2fa12807963ece",
+      "policy": "reviewed_para2_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "data/easy-hindi/002.json",
+      "sha256": "7c79ee1326cd316496efb0385a5041a54a1ce62f97dc5938c09af9ae41b84106",
+      "policy": "reviewed_para2_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "app/src/main/assets/easy-hindi/002.json",
+      "sha256": "fea59aee48cde282199132eadc405e0ef88de8dfa2aa8abf3dd82ab3ef5e3623",
+      "policy": "reviewed_para2_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "source-vault/tanzil/LICENSE_SOURCE.html",
+      "sha256": "1ef7fbb0454f64ed4cceb838337808969711155f36147d1b357fc083336f4c68",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "source-vault/tanzil/provenance.json",
+      "sha256": "3b314dae8f814320d2c4a7c949c194649268d7d92c261ced338cbdbcb3e7643d",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "source-vault/tanzil/quran-data.js",
+      "sha256": "aaf95d1dee4e7fa66f6d1fc6d08ecabdda334b424772ad128788bb06b6f6d66e",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "source-vault/tanzil/quran-uthmani.txt",
+      "sha256": "4b91f9e6e8ac645d039e4ed85b3be492e795232a31cd22d668ac58238722e26f",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "source-vault/translations/README.md",
+      "sha256": "833ccdd3d4cd8ce1b7fe9af70b15bcedd97918c99761f6273282ca44b62ac462",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "source-vault/translations/catalogue.json",
+      "sha256": "37a001d4be7612999f2cba5d6c5bab43fa0fdb1e0591acab26f10309e901e342",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "source-vault/translations/english_rwwad.json",
+      "sha256": "d5b599f24bc48b9759e9737afb1cb84aebc68070aa618e3afdf553857b1c7763",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "source-vault/translations/english_saheeh.json",
+      "sha256": "c12b5bed64837cb744e075fdd3b79f885aee1522d92468f36c38ff565bfdc439",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "source-vault/translations/hindi_omari.json",
+      "sha256": "ce5463c940e83f6a8e3cefa4d49fac2e30f8aecc1e9805ab7d8daebfe25a0a1a",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "source-vault/translations/manifest.json",
+      "sha256": "01b43bc1879f49e25170c0932422b6d9b47b7065a5408ba1e7f499974ad739a6",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "source-vault/translations/urdu_jalandhari.json",
+      "sha256": "48ba38d004f990c27cb15743b87ebdaa775ebd2f1bf5d70ada89d825b4b739e9",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "source-vault/translations/urdu_junagarhi.json",
+      "sha256": "2741c0001abbe8a588bb70698383a7d7599af105f4e85a6013265978a2ee307d",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/ContentStore.java",
+      "sha256": "f39e7820cdd20c281638e571017308fd426d1c0bd8c0c8b13616f46ad22fb88f",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/EasyHindiStore.java",
+      "sha256": "f48e3943ad3d14463aa533c093f5d64115079de264d6c4646c6d8331c70d8e8c",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java",
+      "sha256": "fa5738de3653b54fcf9717e67d1298410b4689dd06cb9143de08976e475a2899",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/QuranText.java",
+      "sha256": "5d0ea6b8cc091636d61a18c5c9450ee8c9a1cf304a18cc00865da961f2df78fb",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "app/src/main/java/com/aaris/quran/ReadingAlignment.java",
+      "sha256": "018e05a5fca8157f0c0018a83057127c93e6c4721d822c4d5ed7a950829fda59",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/easy_hindi_clauses.py",
+      "sha256": "1bf9afaf2049fea28b81fdee6bb38f79b4157483cf664fa5e1576e4fa7ff80a5",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/easy_hindi_notes.py",
+      "sha256": "6d73d6378be46a9b44a2505884dabc04827a073dc78f0afa7a1d085e894e13bf",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "tools/validate_easy_hindi.py",
+      "sha256": "0f5bc2e1503d9a57d781aabe5446b9675aa3cd73c551e5368b59558d2b7e931e",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    },
+    {
+      "path": "app/src/main/assets/content-manifest.json",
+      "sha256": "cbf3abbfc641293af2ab9e9063dc42463b8ff1c53c2972622573313157f1f3df",
+      "policy": "unchanged_incoming_identity",
+      "status": "PASS"
+    }
+  ],
+  "protectedInputSummary": {
+    "totalAccountedFor": 24,
+    "unchangedCanonicalReferenceReaderAndFormatInputs": 21,
+    "reviewedPara2FilesRetainingTheirPreintegrationIdentity": 3
+  },
+  "readingLedger": {
+    "sourceExportRowIdentitiesChecked": 222,
+    "ayahs": 111,
+    "allMatch": true,
+    "newSemanticReadingClaim": false
+  },
+  "manifestComposition": {
+    "version": "1.3.95",
+    "bothManifestsIdentical": true,
+    "incomingParaSixFreshReviewExact": true,
+    "incomingParaSixEdition": "1.3.94",
+    "paraTwoFreshReviewEdition": "1.3.95",
+    "allIncomingFieldsRetained": true,
+    "incomingReviewStatusSequenceRetained": true,
+    "onlyChangedExistingSurahEntry": 2,
+    "surah4And5EntriesExactIncoming": true,
+    "surah2SourceAndRuntimeHashesVerified": true
+  },
+  "builderComposition": {
+    "executableASTOutsideManifestLiteralExactIncoming": true,
+    "sha256": "ebd69812db208eaf4a1105addae51737a5adfdfa2b6b99f8a04e124c26e6d6de"
+  },
+  "nativeComposition": {
+    "allIncomingTestNamesRetained": true,
+    "incomingTestCount": 321,
+    "combinedTestCount": 325,
+    "addedTests": [
+      "paraTwoFreshClausesKeepCompleteSentences",
+      "paraTwoFreshLiteralTargetsAtBothWidths",
+      "paraTwoFreshReverseTargetsAtBothWidthsAndLayouts",
+      "paraTwoFreshWordCardsAtBothWidths"
+    ],
+    "incomingParaSixMethodsByteIdentical": [
+      "juzSixFreshLiteralTargetsAtBothWidths",
+      "juzSixFreshReverseTargetsAtBothWidthsAndLayouts",
+      "juzSixFreshIndividualWordCardsAtBothWidths",
+      "juzSixFreshPublishedCardsMatchActualAndroidRuntime",
+      "applyParaSixFreshFixtureTransitions"
+    ],
+    "incomingFixtureTransitionRunsBeforeNewParaTwoTransition": true,
+    "sha256": "9694d824298bc1acf8769f83be1cc9f8401d2b7a605dbb0a720ea0bfd024009f",
+    "executionClaim": "No native tests were rerun by this reviewer; parent reports focused combined execution separately."
+  },
+  "workflowComposition": {
+    "independentInverseReconstructionEqualsIncomingExactly": true,
+    "retainedWrappedOfflineCommands": 54,
+    "addedBaselinePreparationBlocks": 2,
+    "addedCurrentParaTwoGates": 4,
+    "addedPathFilters": 2,
+    "sha256": "f259f6a43caa833b26cc594311c5fc5ca6828c226c1372916144a64bc367ba2f"
+  },
+  "para6SemanticRereviewPerformed": false,
+  "repositoryWritesPerformed": false,
+  "note": "The original 24-input plan includes the three Para 2 layers. On the combined tree, those three correctly match the captured reviewed Para 2 identities; the other 21 remain exact incoming identities. This avoids calling the intentionally edited Para 2 layers unchanged incoming files."
+}

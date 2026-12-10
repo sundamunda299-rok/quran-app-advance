@@ -16,10 +16,11 @@ spec.loader.exec_module(I)
 class ParaFourPublicationControls(unittest.TestCase):
     def test_current_review_and_all_unrelated_files_pass(self):
         result = I.verify()
-        self.assertEqual(result['retainedNativeMethods'], 321)
-        self.assertEqual(result['currentNativeMethods'], 327)
+        self.assertEqual(result['retainedNativeMethods'], 325)
+        self.assertEqual(result['currentNativeMethods'], 331)
         self.assertEqual(result['retainedParaSix']['coverage']['cardTripletsCompared'], 2503)
         self.assertEqual(result['audit']['content']['cardTripletsCompared'], 2506)
+        self.assertEqual(result['retainedParaTwo']['verification']['coverage']['cardTripletsCompared'], 2579)
 
     def test_changed_arabic_is_rejected(self):
         real = I.safe_bytes

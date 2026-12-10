@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "baseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "edition": "1.3.94",
+  "coverage": {
+    "ayahs": 110,
+    "bodyWords": 2503,
+    "openingWords": 4,
+    "runtimeClauses": 366,
+    "lexicalHindiSegments": 2968,
+    "sharedHindiSegments": 124,
+    "retainedPhraseGroups": 19,
+    "groupedArabicWords": 45,
+    "cardTripletsCompared": 2503
+  },
+  "independentFixtures": {
+    "literalCompared": 188,
+    "literalPassed": 188,
+    "reverseCompared": 141,
+    "reversePassed": 141,
+    "noteCompared": 30,
+    "notePassed": 30,
+    "baseCompared": 48,
+    "basePassed": 48,
+    "fullAyahCasesPassed": 4
+  },
+  "recordedReadings": {
+    "primaryAyahRecords": 110,
+    "primaryArabicWords": 2503,
+    "currentSourceIdentitiesChecked": 110,
+    "independentlyCrossReadSupplementalRows": 18
+  },
+  "negativeControls": {
+    "baselineLiteralCasesRejected": 167,
+    "baselineLiteralCasesRetained": 21,
+    "recomputedChanges": {
+      "sourceRows": 88,
+      "fullParagraphs": 17,
+      "summaries": 2,
+      "runtimeCardTriplets": 211,
+      "expandedExportCardTriplets": 210
+    }
+  }
+}
+{
+  "status": "PASS",
+  "baseline": "c438d263e56978a47503aea43fc31714f90123d1",
+  "preservedAcceptedFiles": 3919,
+  "reviewedSuccessorFiles": 8,
+  "scope": {
+    "reviewedAyahsPerLayer": 111,
+    "layers": 3,
+    "preservedOtherRows": 525,
+    "changedRows": {
+      "source-vault/easy-hindi/surah-002.json": [
+        "2:143",
+        "2:146",
+        "2:150",
+        "2:153",
+        "2:154",
+        "2:157",
+        "2:160",
+        "2:165",
+        "2:169",
+        "2:177",
+        "2:184",
+        "2:185",
+        "2:197",
+        "2:201",
+        "2:206",
+        "2:213",
+        "2:234",
+        "2:237",
+        "2:247",
+        "2:248"
+      ],
+      "data/easy-hindi/002.json": [
+        "2:143",
+        "2:146",
+        "2:150",
+        "2:153",
+        "2:154",
+        "2:157",
+        "2:160",
+        "2:165",
+        "2:169",
+        "2:177",
+        "2:184",
+        "2:185",
+        "2:197",
+        "2:201",
+        "2:206",
+        "2:213",
+        "2:234",
+        "2:237",
+        "2:247",
+        "2:248"
+      ],
+      "app/src/main/assets/easy-hindi/002.json": [
+        "2:143",
+        "2:146",
+        "2:150",
+        "2:153",
+        "2:154",
+        "2:157",
+        "2:160",
+        "2:165",
+        "2:169",
+        "2:177",
+        "2:184",
+        "2:185",
+        "2:197",
+        "2:201",
+        "2:206",
+        "2:213",
+        "2:234",
+        "2:237",
+        "2:247",
+        "2:248"
+      ]
+    }
+  },
+  "native": {
+    "preservedMethods": 321,
+    "currentMethods": 325,
+    "addedMethods": [
+      "paraTwoFreshClausesKeepCompleteSentences",
+      "paraTwoFreshLiteralTargetsAtBothWidths",
+      "paraTwoFreshReverseTargetsAtBothWidthsAndLayouts",
+      "paraTwoFreshWordCardsAtBothWidths"
+    ]
+  },
+  "retainedOfflineCommands": 54,
+  "historicalReadingCreditForCurrentRows": 0,
+  "acceptedReplay": {
+    "script": "docs/easy-hindi-reviews/juz-06-fresh-reread-2026-12-10/verify.py",
+    "arguments": [],
+    "status": "PASS"
+  }
+}

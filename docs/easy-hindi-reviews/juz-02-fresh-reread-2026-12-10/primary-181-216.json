@@ -1,0 +1,1184 @@
+{
+  "reviewer": "read_181_216",
+  "reviewDate": "2026-12-10",
+  "baseCommit": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "scope": {
+    "first": "2:181",
+    "last": "2:216",
+    "ayahs": 36,
+    "arabicWords": 816
+  },
+  "method": "Fresh direct reading of every source clause, full Hindi paragraph, summary, every effective expanded Arabic word base/context/note and every Hindi primary/shared owner. Compared every verse with archived Saheeh English; selected difficult verses additionally with Jalandhari and Omari. Mechanical hashes only identify read rows; they are not semantic evidence. No source/runtime file was edited.",
+  "hashSerialization": "UTF-8 JSON ensure_ascii=False, sort_keys=True, separators=(comma,colon)",
+  "sources": [
+    {
+      "path": "data/easy-hindi/002.json",
+      "scope": "all 36 verses, all Arabic words and effective cards"
+    },
+    {
+      "path": "source-vault/easy-hindi/surah-002.json",
+      "scope": "all 36 verses and authored clauses/links/notes"
+    },
+    {
+      "path": "source-vault/translations/english_saheeh.json",
+      "scope": "2:181–216, including footnotes"
+    },
+    {
+      "path": "source-vault/translations/urdu_jalandhari.json",
+      "scope": "2:184,185,197,201,204,206,208,213"
+    },
+    {
+      "path": "source-vault/translations/hindi_omari.json",
+      "scope": "2:184,185,197,201,204,206,208,213"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(2:184:26)",
+      "scope": "nominalizing أَنْ"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(2:185:38)",
+      "scope": "purpose lām and plural subject"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(2:185:43)",
+      "scope": "لَعَلَّ and its pronoun"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(2:197:9)",
+      "scope": "رَفَثَ is a noun"
+    },
+    {
+      "url": "https://quran.com/al-baqarah/184/tafsirs/en-tafsir-maarif-ul-quran",
+      "scope": "historical strength-to-fast interpretation retained"
+    }
+  ],
+  "readings": [
+    {
+      "ref": "2:181",
+      "sourceRowSha256": "26787a60e67fa6187fff0bcbfe0b1bc4bf987ebf2b67e0c7fa59cc8a570557a6",
+      "expandedRowSha256": "cd658d237409f3225cc8cb40dca284888dc77ffb5bacafdf96a02501fb1c6833",
+      "arabicWords": 14,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "वसीयत बदलने का गुनाह बदलने वालों पर है; مَا سَمِعَهُ में सुनने की क्रिया और उसे नाम की तरह जोड़ने वाला मَا अलग कार्डों में सही समझाए गए हैं।",
+      "tapReading": "वसीयत सुनने का g4_5 वास्तविक संयुक्त रूप है; बदलने w10 और वालों w9 अलग रहते हैं; عَلَى w8 ही पर चुनता है।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:182",
+      "sourceRowSha256": "1b6eacc72587b552f8b6f775ae74840df749c06c8f8708b86c62f2be2fd8bd42",
+      "expandedRowSha256": "cc9cbc25ff56d003b0cff70f0dcce65cf7be16268d7287c8fbff20c1f8569c97",
+      "arabicWords": 16,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "جَنَفًا का अनजाने पक्षपात तक फैला अर्थ नोट में सुरक्षित है; إِثْمًا जानबूझकर गुनाह वाला अलग पद है। सुलह करने वाले पर गुनाह नहीं का नकार सही है।",
+      "tapReading": "का w7 का प्राथमिक और w5 का साझा संबंध है; مِن w3 से तथा بَيْنَهُمْ w9 लोगों के बीच का सही हिस्सा चुनते हैं।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:183",
+      "sourceRowSha256": "1992bd15ac7f4026e938a164dd8fc2199cbf8a1d99e1b84a0aa41f8aef7bda13",
+      "expandedRowSha256": "a6a33fbdceb14f517328c66a030b2fc8be35f7de82c78205b38d2abe95cb9895",
+      "arabicWords": 14,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "रोज़ों का फ़र्ज़ होना, पहले लोगों से तुलना और तक़वा का उद्देश्य तीनों सही हैं। अगली आयत के गिने हुए दिन इन्हीं रोज़ों को आगे बढ़ाते हैं।",
+      "tapReading": "दो كُتِبَ पदों के लिए फ़र्ज़ साझा है; दूसरी किए गए थे क्रिया w8 की है। ऐ / ईमान / वालो के तीन मालिक सही हैं।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:184",
+      "sourceRowSha256": "00985f450bf76b9ddd6eea4dce8f89e098d9825d616e1c70a9e21af2ba1428e6",
+      "expandedRowSha256": "4de340f07430c8a2e2ab30d24e93f6146bf2b39c06f3e5c93d8d81b462c04d45",
+      "arabicWords": 32,
+      "authoredClauses": 5,
+      "runtimeClauses": 5,
+      "meaningReading": "يُطِيقُونَهُ का ताक़त रखने वाला अनुवाद Jalandhari और Omari से समर्थित है; मौजूद नोट पहले की छूट और 2:185 के बाद का हुक्म समझाता है। इसे कठिनाई वाले दूसरे मान्य अर्थ में बदलना आवश्यक नहीं।",
+      "tapReading": "वَأَن w26 के नोट में नामरूप बनाने का काम सही है, लेकिन वर्तमान चयन केवल और दिखाता है। रोज़ा रखना w27 को w26 का साझा संबंध देना चाहिए। अन्य गिनती, बीमारी, सफ़र और फ़िदया के लक्ष्य सही हैं।",
+      "proposedChange": true
+    },
+    {
+      "ref": "2:185",
+      "sourceRowSha256": "5ce79f29773f32a717f38659f71bba0dc25a18059152046204f861682b30aaae",
+      "expandedRowSha256": "52f9174ed376f5050f9296b292e428945f21bc5df3e2267e3bf660543611f903",
+      "arabicWords": 44,
+      "authoredClauses": 5,
+      "runtimeClauses": 5,
+      "meaningReading": "रमज़ान, क़ुरआन, महीने में उपस्थित होना, बीमारी-सफ़र की गिनती और आसानी चाहने का अर्थ सही है। अंतिम तीन उद्देश्यों के लिए हिंदी का एक ताकि साझा है।",
+      "tapReading": "w38 وَلِتُكَبِّرُوا और w43 وَلَعَلَّكُمْ के लिए ताकि गायब है। पहले ताकि को दोनों का साझा लक्ष्य और पहले तुम को केवल w38 का साझा लक्ष्य बनाने का प्रस्ताव है; w43 का अपना तुम बाद में मौजूद है।",
+      "proposedChange": true
+    },
+    {
+      "ref": "2:186",
+      "sourceRowSha256": "5f0806128bf4f1edcb13b24e9e40131ea741c3897f6d5d6e1021b1477579f597",
+      "expandedRowSha256": "f2d8cd02cdd7159a9c98d40d82797cd5bd8b6d64d9cd42bcda665932eef95d16",
+      "arabicWords": 17,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "दुआ के जवाब, बंदों के आज्ञापालन और ईमान का अर्थ सही है। लِي के लिए मेरी बात पूरे हिंदी पद का समझाया हुआ रूप है।",
+      "tapReading": "पुकारने वाला और उसकी दोनों w9 के हैं; दुआ w8 की और जवाब देने वाला मैं w7 का है। कोई व्यक्ति या कर्ता गलत नहीं जुड़ा।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:187",
+      "sourceRowSha256": "273b975426b126a3a7530a38409573b972e6f55809fd5abf98dd9955cae006f5",
+      "expandedRowSha256": "306c0d10143d4307297a72f2e29a30070de452035a103b5c0e6ef2bb4718c653",
+      "arabicWords": 65,
+      "authoredClauses": 9,
+      "runtimeClauses": 9,
+      "meaningReading": "रात की इजाज़त, पति-पत्नी के लिबास की मिसाल, सुबह की रोशनी, सूर्यास्त और एतिकाफ़ के नियम स्पष्ट हैं। काली धारी के रात वाले संदर्भ और लिबास के अर्थ के नोट मौजूद हैं।",
+      "tapReading": "सुबह/की/सफ़ेद/धारी अलग 42/41/37/36 के हैं; जब तक तथा न w33 के हैं। एतिकाफ़ में जब तुम…तो w50, और…मत w48 तथा संबंध बनाओ w49 से सही जुड़ते हैं।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:188",
+      "sourceRowSha256": "a8276264cbb78d61bbb39710f9eacd65875e834f95583a1edf7b26d9db26276c",
+      "expandedRowSha256": "385a1043349fc80f4a6be43c1bfcfc8588366fd238a0e3f505d147155b0fd266",
+      "arabicWords": 17,
+      "authoredClauses": 1,
+      "runtimeClauses": 1,
+      "meaningReading": "गलत तरीके से माल लेने और हाकिमों तक पहुँचाकर माल लेने, दोनों पर शुरुआती निषेध लागू है। रिश्वत के संदर्भ वाला नोट अर्थ को स्पष्ट करता है।",
+      "tapReading": "दोनों मत w1 के हैं। इस इरादे से…कि…खा जाओ w10 के अलग हिंदी हिस्से हैं; उन्हें दूसरे पहुँचाने वाले w6 से नहीं जोड़ा गया।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:189",
+      "sourceRowSha256": "9a5dee3f744d7169e8fe662a6a5652160ef3829ee8f6c6047394caaebf53fadf",
+      "expandedRowSha256": "7c2b54dd81640ef6a2b98497127c5c9df6b4e070f7cc40e79a9e57071a6c2037",
+      "arabicWords": 27,
+      "authoredClauses": 5,
+      "runtimeClauses": 5,
+      "meaningReading": "नए चाँद समय और हज की पहचान हैं; घरों के पीछे से आने की प्रथा को नेकी न मानना और दरवाज़ों से आने का हुक्म सुरक्षित है।",
+      "tapReading": "पीछे w15, से w14 और घरों में w13 अलग हैं; अगले दरवाज़ों के सर्वनाम उन्हीं घरों को लौटते हैं। भलाई/उस इंसान/बचने की क्रिया का क्रम सही है।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:190",
+      "sourceRowSha256": "ca7f9a9547507e65811f98f5734231bbca25d787b9bec2813e31bb08dc9ae8f7",
+      "expandedRowSha256": "e021946de0eb55d7291555a6a2330daa4c59692e581bcef0190b24804c5c31ac",
+      "arabicWords": 13,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "لَا تَعْتَدُوا का निषेध और उनसे लड़ो जो तुमसे लड़ते हैं की सीमा दोनों साफ़ हैं।",
+      "tapReading": "हद से…बढ़ो w8 और मत w7 अलग हैं; अंतिम पसंद…करता w12 का चयन नहीं w11 को नहीं निगलता।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:191",
+      "sourceRowSha256": "04948ddcb8856aeb11a56846c57aa6cd9cf8f403cde21a209e3727eae9c93511",
+      "expandedRowSha256": "6b2ca433bb68c76c8b8bbb89211c29db9bd50c6d8678c6efafb61f1ea5e37181",
+      "arabicWords": 25,
+      "authoredClauses": 5,
+      "runtimeClauses": 5,
+      "meaningReading": "लड़ने वाले पिछले 2:190 के संदर्भ से जुड़े हैं; नोट इस संबंध और मस्जिदे-हराम के पास पहले न लड़ने की शर्त को स्पष्ट करता है। फ़ितना का चुना हुआ ज़ुल्म वाला अर्थ संदर्भ के अनुकूल है।",
+      "tapReading": "قَاتِل और قَتَل का लड़ना बनाम मार डालना अलग है। मस्जिदे/-हराम 15/16, जब तक…न 17 और वे तुमसे…लड़ें 18 अपने-अपने पद चुनते हैं।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:192",
+      "sourceRowSha256": "8ffa3324f2f79f816c0c166b36bc5926cbd1dab6d019899c8523354ef4c4f808",
+      "expandedRowSha256": "dbb030051c2a9e182bb0840a54ec0b0952f964ccbe295ccdd6d61a8205fe15bd",
+      "arabicWords": 6,
+      "authoredClauses": 1,
+      "runtimeClauses": 1,
+      "meaningReading": "बाज़ आने के बाद माफ़ी और रहमत वाला सशर्त वाक्य सही है; अतिरिक्त शर्त नहीं जोड़ी गई।",
+      "tapReading": "लेकिन अगर w1, वे बाज़ आ जाएँ w2 और तो बेशक w3 अलग और सही हैं।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:193",
+      "sourceRowSha256": "35473ae9ba102d7e375df5670a3e0c1b82a3a4073a096e7028a9267f06d7900b",
+      "expandedRowSha256": "63238504333331ecb1eb8e22b293114adfa9f648eb44985e20177cbf57a18de7",
+      "arabicWords": 15,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "दीन से रोकने का ज़ुल्म खत्म होने और बाज़ आने वालों पर हाथ न उठाने का अर्थ बना रहता है। عُدْوَان का हमला/ज़्यादती वाला आधार नोट में साफ़ है।",
+      "tapReading": "पहले न w3 है और दूसरे वाक्य का न w11; अपवाद के सिवा w13 और पर w14 अलग हैं।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:194",
+      "sourceRowSha256": "6f3b276a5dc9667a49ab68acd0f597ca142f9d90c2c354cd32a6c67450f1785a",
+      "expandedRowSha256": "235d3a9f0b2b743960cfe8ad0cc352752540c10d757f1736e69ff034f36a462b",
+      "arabicWords": 22,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "पवित्र हदें तोड़ने के जवाब में बराबरी की सीमा स्पष्ट है। बदले की क्रिया को उतनी ही की सीमा के साथ पढ़ने वाला नोट सुरक्षित है।",
+      "tapReading": "दो पवित्र महीने हिंदी में उलटे क्रम में आते हैं पर सही 4/3 फिर 2/1 से जुड़े हैं। शुरुआती ज़्यादती में अंतिम w14 का साझा मालिक सही है।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:195",
+      "sourceRowSha256": "f6c75b4a83dd9e0f4d955b5c87316b045a08cc512df2cbc20dd254543c7a84e2",
+      "expandedRowSha256": "7abd6aa567b15993485707ea4151b6829d5a7bc2de6c1635486e423e5587ebb9",
+      "arabicWords": 14,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "अपने हाथों तबाही में डालना अपने कामों से नुकसान की मिसाल है; खर्च करने के संदर्भ को नोट में रखा गया है।",
+      "tapReading": "ख़ुद को…डालो w6 और अपने हाथों w7 अलग हैं। मनाही w5 की है; तबाही और उसमें जाने वाला संबंध 9/8 सही हैं।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:196",
+      "sourceRowSha256": "73335fc013a0252b40c8840441b240d3393fd1bdac31e0b2d2267f8e8f566371",
+      "expandedRowSha256": "c1916dcbcdec6f0d790e2787ad1d9aee8420cfa4d8c4096a33199d8dda425ff6",
+      "arabicWords": 73,
+      "authoredClauses": 9,
+      "runtimeClauses": 9,
+      "meaningReading": "रुकावट, सिर की बीमारी, हज-तमत्तुअ, तीन और सात के रोज़े तथा घर वालों का मस्जिदे-हराम के पास रहना अलग शर्तें हैं। रोज़ों के सात दिनों का छूटा हुआ संज्ञा-भाग नोट में स्पष्ट है।",
+      "tapReading": "जिसके में 60 तथा 63 का साझा अधिकार; रहते में 64 तथा 62 का साझा संबंध सही है। पेश करो/पेश करे का भाव पूरे जवाब से समझाया गया है; इन्हें किसी नए अरबी क्रिया का शाब्दिक अर्थ नहीं बताया गया।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:197",
+      "sourceRowSha256": "145874b1361a8bcc6d3a83522ba2262102afb41df2eab2f1ac17fca620bf82db",
+      "expandedRowSha256": "0ac5639d77558b868a46e9582ab46de34a5d6db48b68d2cc3d3855f5a071ee6d",
+      "arabicWords": 29,
+      "authoredClauses": 6,
+      "runtimeClauses": 6,
+      "meaningReading": "रَفَثَ का अर्थ और मनाही सही हैं, लेकिन शारीरिक संबंध या बेशर्म बात करे में एक करे दो असंगत हिंदी क्रियाओं पर लागू है। संबंध बनाए और बात करे करके वाक्य को सहज करना चाहिए।",
+      "tapReading": "रَفَثَ के दोनों हिंदी रूप w9 में रहेंगे और दोनों न w8 में। نाफ़रमानी के साथ करे जोड़ने पर इसका स्वाभाविक क्रिया-रूप w11 का होगा; झगड़ा w13 अलग रहेगा।",
+      "proposedChange": true
+    },
+    {
+      "ref": "2:198",
+      "sourceRowSha256": "b3e2c934f25a9a59930644f5fd69d5319a493065865e63022e60d1ced95d0ba8",
+      "expandedRowSha256": "b637d6da570a92d773939467d6b6552b272f9ab7c4532428384f7d23b71eaee2",
+      "arabicWords": 26,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "हज के दौरान रोज़ी कमाने की अनुमति, अरफ़ात से प्रस्थान और मशअरे-हराम पर याद करना सही है। كَمَا के जैसे वाले मान्य अर्थ को रखा गया है।",
+      "tapReading": "أَن تَبْتَغُوا g4_5 का संयुक्त नामरूप सही है; मशअरे और पवित्र अलग 16/17 हैं। مَا नहीं, وَإِن w21 जबकि है और नकार नहीं बनता।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:199",
+      "sourceRowSha256": "cd98120472fb78409019b6de6df9dea305d4f15cf24213562f3c1f3dd9e0d2dc",
+      "expandedRowSha256": "be59f90edcf78af12258cfa0e866ecb3b418c38760e2ccf66bd107a23047a37c",
+      "arabicWords": 12,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "लोगों के लौटने की जगह से लौटना और अल्लाह से माफ़ी माँगना सही है।",
+      "tapReading": "वहीं…जहाँ w4 और दोनों से w3 एक ही जगह का संबंध रखते हैं; लौटो और लौटते हैं अलग 2/5 हैं।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:200",
+      "sourceRowSha256": "70b75027b3ec3d886d5b83939b48dd86531ba492a0ef9c1ac21e711549d6ed7a",
+      "expandedRowSha256": "f7b4af883d84e9fc78b94dbe3f09263be782422f10e7bb50c9e7cd5bd7364866",
+      "arabicWords": 24,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "हज के काम पूरे होने के बाद याद और केवल दुनिया माँगने वाले की बात पूरी है। आख़िरत में हिस्सा न मिलने का نकार محفوظ है।",
+      "tapReading": "हमारे रब और दुनिया की दुआ keepTogether वाले एक सतत खंड में हैं; مِنْ w23 कोई भी के जोर को अलग चुनता है और हिस्सा w24 का है।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:201",
+      "sourceRowSha256": "e519ee4a520eee07692ce9cf202e4ba83fb45ddeb66918a027c6301e26329448",
+      "expandedRowSha256": "675b137c6636462de0f8be4b8f265a23b36a82a445f9b7e653cf0e14a67cd13b",
+      "arabicWords": 14,
+      "authoredClauses": 1,
+      "runtimeClauses": 1,
+      "meaningReading": "दुनिया और आख़िरत की भलाई तथा आग से बचने की दुआ सही है। दुनिया में भलाई हमें दे के बजाय दुनिया में हमें भलाई दे रोज़मर्रा का सहज क्रम है।",
+      "tapReading": "हमें और दोनों दे w5 से जुड़े रहेंगे; दुनिया और आख़िरत की भलाई क्रमशः w8 और w11 की अलग पहचान रखते हैं।",
+      "proposedChange": true
+    },
+    {
+      "ref": "2:202",
+      "sourceRowSha256": "9a881ec5d770b3b5797de798d779bfe0db84eaa0cfb0a8118b7d462082d6208f",
+      "expandedRowSha256": "fab1a18d9a4862bbd6eb8a884e76ca97809fb5eea371cb2727190103bd3d3614",
+      "arabicWords": 8,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "किए कामों का फल और जल्दी हिसाब लेने का अर्थ सही है; कमाने की मिसाल को स्थानीय नोट खोलता है।",
+      "tapReading": "मिम्मा w4 के बदले का संबंध और कसबू w5 किए हुए काम अलग हैं; हिसाब noun w8 के लिए सरल क्रिया-आधारित हिंदी को नोट समझाता है।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:203",
+      "sourceRowSha256": "597f1d0c8657ab95e4d96ed93f53ffe63f179a9e21d8a5fab131acd63b51ce9f",
+      "expandedRowSha256": "070300c7b853f81410750a81067441cfa35d97210bb82728943c09a4551de5f7",
+      "arabicWords": 25,
+      "authoredClauses": 4,
+      "runtimeClauses": 4,
+      "meaningReading": "मिना के गिने दिनों में जल्दी लौटने या ठहरने की दोनों छूट सुरक्षित हैं; तक़वा और अंतिम एकत्र होने का संदेश सही है।",
+      "tapReading": "दोहराए गए गुनाह, नहीं और उस पर अपनी अलग 10–12 तथा 15–17 की जगहों से जुड़े हैं; पहला नहीं दूसरे को नहीं चुनता।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:204",
+      "sourceRowSha256": "abfc163c8aff28633b5cfa2d22be3d139b5cc2b5166ea8ffad0c7e75976ec9d1",
+      "expandedRowSha256": "0e010042e539c34b4ef191e5a6a99eda6a536a2d8348dec8c3a0d91ea7857a38",
+      "arabicWords": 17,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "दुनिया की ज़िंदगी के बारे में वाली व्याख्या Omari में भी है; in worldly life दूसरा अनुवाद है पर वर्तमान अर्थ को गलती कहना उचित नहीं। झगड़ालूपन और दिल की गवाही सही हैं।",
+      "tapReading": "जिसकी में مَنْ w3 और قَوْلُهُ w5 दोनों का योगदान दर्ज है। उसके दिल, जो है, उस पर और गवाह बनाना अलग लक्ष्य हैं।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:205",
+      "sourceRowSha256": "0ab8c5db5c27ae7ee9bba71e02127206404caeb97eeec69a24855d2bce43efcd",
+      "expandedRowSha256": "d685eb278f7bf517f640fc5bb36a012596c533eff748cccf0ef75b367aa267b3",
+      "arabicWords": 14,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "खेती और जीवों की नस्ल को बर्बाद करने का अर्थ सही है; नस्ल का नोट संतान और आगे चलने की बात स्पष्ट करता है।",
+      "tapReading": "एक साझा को दोनों खेती w9 और नस्ल w10 को उपलब्ध है; प्राथमिक हिंदी लक्ष्य w10 है। मفسद करने का मक़सद और बर्बाद करने की क्रिया अलग रहते हैं।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:206",
+      "sourceRowSha256": "d44106789665d57027e3ea3582daf2e76f01d6d1acfd8ca4e7b60e2ed955b8e8",
+      "expandedRowSha256": "84dc3743c3ba41a7f994d68a0c7f843cacd84dd8bf459c4a6e04d8a9c576d005",
+      "arabicWords": 12,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "घमंड से गुनाह पर बढ़ने की मिसाल नोट में सही है। घमंड गुनाह में उसे धकेल देता है के बजाय घमंड उसे गुनाह में धकेल देता है अधिक सहज क्रम है।",
+      "tapReading": "उसे और धकेल देता है दोनों w6 के रहेंगे, गुनाह में w8 का रहेगा; बुरा ठिकाना और كाफ़ी का अलग संबंध सही है।",
+      "proposedChange": true
+    },
+    {
+      "ref": "2:207",
+      "sourceRowSha256": "25a81ad3355acee5a6b98004766ad90df987e8f8485e636b654497c697441772",
+      "expandedRowSha256": "a1a167bf0b32d24c861b36cae7c7776c6476a20f147d1fb92801fd4585601c72",
+      "arabicWords": 11,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "अपनी जान बेचने की मिसाल को इच्छा और जीवन अल्लाह की खुशी के लिए लगाने के रूप में समझाया गया है।",
+      "tapReading": "पाने के लिए w6, ख़ुशी w7 और अल्लाह की w8 अलग हैं; नफ़्सहू का अपनी जान सही है।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:208",
+      "sourceRowSha256": "1ccaa3bea6f64ea78d927b7ff179022f8cfc1553d47439084fe72d18912d082a",
+      "expandedRowSha256": "f35428602aeafb72665f80d87f0c633cbca55bbb1252c3da1a7186c596388aae",
+      "arabicWords": 15,
+      "authoredClauses": 4,
+      "runtimeClauses": 4,
+      "meaningReading": "पूरी तरह इस्लाम में दाख़िल होना मान्य स्रोत-समर्थित अर्थ है। शैतान के कदमों का अर्थ उसके तरीके अपनाना नोट में स्पष्ट है।",
+      "tapReading": "शैतान के w11, कदमों पर w10, चलो w9 और मत w8 सही अलग हैं; यहां दूसरे पद का सर्वनाम नहीं लिया गया।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:209",
+      "sourceRowSha256": "4b1a33b581a8fd4f50e904787d2af72d3e4567939b15e6f6b2e79a9189d535e1",
+      "expandedRowSha256": "a6bd6e52df84649ff61cdc69a1148fb2079fd6dfa8a56910f1b82ce2d45ba58a",
+      "arabicWords": 12,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "साफ़ प्रमाण आने के बाद फिसलना रास्ते से हटने की मिसाल है और उसके लिए स्पष्ट नोट है।",
+      "tapReading": "मِنْ بَعْدِ और मَا جَاءَتْكُم अलग वास्तविक समूह हैं; मَا को नकार के रूप में नहीं दिखाया गया।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:210",
+      "sourceRowSha256": "bc065515c0f2e914c6f02a6727f18074fb717d74ee3355fa24ab3126221c0d91",
+      "expandedRowSha256": "8e5667edfdd9f362cbc643323e329c2ad20a08393229706676b7d3b1b22dece1",
+      "arabicWords": 17,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "बादलों की छाँव, फ़रिश्तों का आना और फ़ैसला होना मूल वाक्य के अनुसार हैं। सभी मामलों के लौटाए जाने का passive अर्थ रखा गया है।",
+      "tapReading": "फ़ैसला करने का शब्द w12, मामला w13 और अंत में लौटाए जाते हैं w16 सही हैं; ही का जोर وَإِلَى के अग्रस्थ संबंध से समझाया गया है।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:211",
+      "sourceRowSha256": "69f089d593465af042a36ca7484211d9504bd2e23217b4f0c1fa54e6987bd4bc",
+      "expandedRowSha256": "b455a8f81f0fbd3771225f09e04fed0ca03b550c730ddd18b6ce9e26ac760771",
+      "arabicWords": 20,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "इज़राईल की औलाद को निशानियों और मिली नेमत बदलने का अर्थ सही है। बाद में आने वाली कठोर सज़ा शर्त का सही जवाब है।",
+      "tapReading": "कितनी w4, साफ़ w8 और निशानियाँ g6_7 अलग हैं; मिली नेमत के आने वाला मَا का समूह 15/16 है।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:212",
+      "sourceRowSha256": "9a57444f1ceccb3218c13f85e4e06fc10c008936bf08c3bcd1ef576d72379a3f",
+      "expandedRowSha256": "f4eef99cd39f1143eb3e6e769adaf636b95e30e734e948bbb2d523b26eab458f",
+      "arabicWords": 20,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "दुनिया की सजावट, ईमान वालों का मज़ाक़ और क़यामत की ऊँचाई का विरोध साफ़ है; रोज़ी का अंतिम कथन सही है।",
+      "tapReading": "बे और हिसाब अलग 19/20 हैं; इनकार करने/वालों के लिए 3/2 और ईमान लाने/वालों 9/8 का क्रम सही है।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:213",
+      "sourceRowSha256": "045c9ad841d33be2a1780a66fbf9cc9e50a5c6cc1d16bbb13e39ca4dd38be683",
+      "expandedRowSha256": "3b841c2f45c0fe0684c6a820eee3ca95fe718533a1776e683d468d47094a0b11",
+      "arabicWords": 49,
+      "authoredClauses": 6,
+      "runtimeClauses": 6,
+      "meaningReading": "एक उम्मत, नबियों की खबर, किताब से फ़ैसला और ज़िद से मतभेद का अर्थ ठीक है। उम्मत के कार्ड में केवल वही उधार शब्द दोहराया गया है; समुदाय / लोगों का दल से अर्थ समझाना उपयोगी है।",
+      "tapReading": "नकार وَمَا और إِلَّا का ही साझा है। तीन अलग اختلاف पद अपने-अपने संदर्भों से जुड़े हैं; जिन बातों/पर/अलग राय और सच/के बारे में का संबंध सही है।",
+      "proposedChange": true
+    },
+    {
+      "ref": "2:214",
+      "sourceRowSha256": "28c4548bf1fe97906511bdc305509d306ae5c26ea115d1ae6ed28827eba59d17",
+      "expandedRowSha256": "45be8066d4569b2d6703dc539d5cbf6aa2bc09a3f9d6a4036317ef492db6f661",
+      "arabicWords": 30,
+      "authoredClauses": 4,
+      "runtimeClauses": 4,
+      "meaningReading": "पहले लोगों की कठिनाई, झकझोरे जाने की मिसाल और मदद का इंतज़ार सही है। अभी तक न आने को لَمَّا का सही अर्थ दिया है।",
+      "tapReading": "अभी…ही नहीं w6; उन पर…आई w13; साथी w22 और कब आएगी w23 का स्थानीय संदर्भ नोट सही है।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:215",
+      "sourceRowSha256": "0b82add229f47689e2954c3a209abc7b8e3e2c067b8ce27bc7a67b3b63d209f0",
+      "expandedRowSha256": "d06a9136122fc0e1b5dc399a8dba19b66269a5b345cc49dffd615ba955e8ba97",
+      "arabicWords": 22,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "खर्च किए माल के प्राप्तकर्ता तथा हर भलाई का ज्ञान सही हैं; पहले خير का माल और दूसरे خير का भलाई संदर्भानुसार अलग है।",
+      "tapReading": "के लिए हो का स्पष्ट primary w9 और सभी अन्य पात्रों के साझा मालिक सही हैं। मुसाफ़िर g13_14 में दोनों असली अरबी शब्द मौजूद हैं।",
+      "proposedChange": false
+    },
+    {
+      "ref": "2:216",
+      "sourceRowSha256": "c857ffc5cd7a83d983c4770dd2204cdf51723d9a732a5c58a019d68bdaa27aad",
+      "expandedRowSha256": "faed7ae0508f38f40bbf76e5c064a2669778ef7e042cac92f08b53401e9ebdd1",
+      "arabicWords": 25,
+      "authoredClauses": 4,
+      "runtimeClauses": 4,
+      "meaningReading": "नापसंद लड़ाई और अपने हित के बारे में सीमित जानकारी का अर्थ सही है; संभाव्यता کو قطعی वचन नहीं बनाया गया।",
+      "tapReading": "दो संभावना खंडों के अَن और عَسَى अलग हैं; पहली बुरी लगने वाली 9 और दूसरी अच्छी लगने वाली 16 सही हैं। अंतिम नकार केवल 24 है।",
+      "proposedChange": false
+    }
+  ],
+  "proposals": [
+    {
+      "ref": "2:184",
+      "priority": "recommended",
+      "rationale": "وَأَن includes أَنْ, which forms the nominalized fasting expression. Keeping w27 primary while adding w26 as a shared owner covers that grammatical contribution without making the Arabic verb select the independent conjunction और.",
+      "operations": [
+        {
+          "path": [
+            "clauses",
+            4,
+            "hindi",
+            1
+          ],
+          "old": [
+            27,
+            " रोज़ा रखना"
+          ],
+          "new": [
+            27,
+            " रोज़ा रखना",
+            [
+              26
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "2:185",
+      "priority": "recommended",
+      "rationale": "The displayed single ताकि governs completing the count, magnifying Allah and giving thanks. w38 contains a purpose lām and plural subject; w43 expresses so that you but already has its own later तुम. Share only the semantically appropriate fragments.",
+      "operations": [
+        {
+          "path": [
+            "clauses",
+            4,
+            "hindi"
+          ],
+          "old": [
+            [
+              36,
+              "ताकि तुम"
+            ],
+            [
+              37,
+              " गिनती"
+            ],
+            [
+              36,
+              " पूरी करो,"
+            ],
+            [
+              41,
+              " तुम्हें सही राह दिखाने"
+            ],
+            [
+              40,
+              " पर"
+            ],
+            [
+              39,
+              " अल्लाह की"
+            ],
+            [
+              38,
+              " बड़ाई करो"
+            ],
+            [
+              43,
+              " और तुम"
+            ],
+            [
+              44,
+              " शुक्र करो।"
+            ]
+          ],
+          "new": [
+            [
+              36,
+              "ताकि",
+              [
+                38,
+                43
+              ]
+            ],
+            [
+              36,
+              " तुम",
+              [
+                38
+              ]
+            ],
+            [
+              37,
+              " गिनती"
+            ],
+            [
+              36,
+              " पूरी करो,"
+            ],
+            [
+              41,
+              " तुम्हें सही राह दिखाने"
+            ],
+            [
+              40,
+              " पर"
+            ],
+            [
+              39,
+              " अल्लाह की"
+            ],
+            [
+              38,
+              " बड़ाई करो"
+            ],
+            [
+              43,
+              " और तुम"
+            ],
+            [
+              44,
+              " शुक्र करो।"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "2:197",
+      "priority": "recommended",
+      "rationale": "शारीरिक संबंध करे is an awkward Hindi collocation when करे is shared with बेशर्म बात. Give the two meanings their natural verbs and repeat the same original prohibition owner, preserving the interpretation.",
+      "operations": [
+        {
+          "path": [
+            "fullAyahEasy"
+          ],
+          "old": "हज के महीने जाने-पहचाने हैं। तो जो इन महीनों में हज अपने ऊपर ज़रूरी कर ले, वह हज में न पत्नी से शारीरिक संबंध या बेशर्म बात करे, न नाफ़रमानी और न झगड़ा करे। और जो भी भलाई तुम करोगे, अल्लाह उसे जानता है। और सफ़र का सामान साथ लो; बेशक सबसे अच्छा सामान अल्लाह से डरकर बुराई से बचना है। ऐ समझ रखने वालो! मुझसे डरो।",
+          "new": "हज के महीने जाने-पहचाने हैं। तो जो इन महीनों में हज अपने ऊपर ज़रूरी कर ले, वह हज में न पत्नी से शारीरिक संबंध बनाए, न बेशर्म बात करे, न नाफ़रमानी करे और न झगड़ा करे। और जो भी भलाई तुम करोगे, अल्लाह उसे जानता है। और सफ़र का सामान साथ लो; बेशक सबसे अच्छा सामान अल्लाह से डरकर बुराई से बचना है। ऐ समझ रखने वालो! मुझसे डरो।"
+        },
+        {
+          "path": [
+            "clauses",
+            1,
+            "clauseHindi"
+          ],
+          "old": "तो जो इन महीनों में हज अपने ऊपर ज़रूरी कर ले, वह हज में न पत्नी से शारीरिक संबंध या बेशर्म बात करे, न नाफ़रमानी और न झगड़ा करे।",
+          "new": "तो जो इन महीनों में हज अपने ऊपर ज़रूरी कर ले, वह हज में न पत्नी से शारीरिक संबंध बनाए, न बेशर्म बात करे, न नाफ़रमानी करे और न झगड़ा करे।"
+        },
+        {
+          "path": [
+            "clauses",
+            1,
+            "note"
+          ],
+          "old": "इस हिस्से को साथ पढ़ो: तो जो इन महीनों में हज अपने ऊपर ज़रूरी कर ले, वह हज में न पत्नी से शारीरिक संबंध या बेशर्म बात करे, न नाफ़रमानी और न झगड़ा करे।",
+          "new": "रَفَثَ में शारीरिक संबंध और उससे जुड़ी बेशर्म बात, दोनों आते हैं। दोनों की मनाही एक ही فَلَا से है; आगे नाफ़रमानी और झगड़े से भी रोका गया है।"
+        },
+        {
+          "path": [
+            "clauses",
+            1,
+            "links",
+            4
+          ],
+          "old": [
+            8,
+            8,
+            "न"
+          ],
+          "new": [
+            8,
+            8,
+            "न",
+            "यहाँ فَلَا की मनाही رَفَثَ में आने वाले संबंध बनाने और बेशर्म बात करने, दोनों पर लागू है। इसलिए हिंदी के दोनों न इसी शब्द से जुड़े हैं।"
+          ]
+        },
+        {
+          "path": [
+            "clauses",
+            1,
+            "links",
+            5,
+            2
+          ],
+          "old": "पत्नी से शारीरिक संबंध या बेशर्म बात करे",
+          "new": "पत्नी से शारीरिक संबंध बनाए या बेशर्म बात करे"
+        },
+        {
+          "path": [
+            "clauses",
+            1,
+            "links",
+            5,
+            3
+          ],
+          "old": "رَفَثَ शारीरिक संबंध और उससे जुड़ी बेशर्म बातों के लिए आता है। यहाँ हज के एहराम में इसकी मनाही है; क्रिया का हिंदी रूप पूरे निषेध-वाक्य से बनता है।",
+          "new": "رَفَثَ शारीरिक संबंध और उससे जुड़ी बेशर्म बातों के लिए आता है। हज के एहराम में दोनों की मनाही है। हिंदी में संबंध बनाए और बात करे एक ही अरबी शब्द के दो पहलू बताते हैं।"
+        },
+        {
+          "path": [
+            "clauses",
+            1,
+            "links",
+            7
+          ],
+          "old": [
+            11,
+            11,
+            "नाफ़रमानी"
+          ],
+          "new": [
+            11,
+            11,
+            "नाफ़रमानी करे",
+            "فُسُوقَ हुक्म न मानने और गलत काम करने का नाम है। पिछले وَلَا के साथ पूरे वाक्य में इसकी मनाही है।"
+          ]
+        },
+        {
+          "path": [
+            "clauses",
+            1,
+            "hindi"
+          ],
+          "old": [
+            [
+              4,
+              "तो जो"
+            ],
+            [
+              6,
+              " इन महीनों में"
+            ],
+            [
+              7,
+              " हज"
+            ],
+            [
+              5,
+              " अपने ऊपर ज़रूरी कर ले,"
+            ],
+            [
+              4,
+              " वह"
+            ],
+            [
+              15,
+              " हज"
+            ],
+            [
+              14,
+              " में"
+            ],
+            [
+              8,
+              " न"
+            ],
+            [
+              9,
+              " पत्नी से शारीरिक संबंध या बेशर्म बात करे,"
+            ],
+            [
+              10,
+              " न"
+            ],
+            [
+              11,
+              " नाफ़रमानी"
+            ],
+            [
+              12,
+              " और न"
+            ],
+            [
+              13,
+              " झगड़ा करे।"
+            ]
+          ],
+          "new": [
+            [
+              4,
+              "तो जो"
+            ],
+            [
+              6,
+              " इन महीनों में"
+            ],
+            [
+              7,
+              " हज"
+            ],
+            [
+              5,
+              " अपने ऊपर ज़रूरी कर ले,"
+            ],
+            [
+              4,
+              " वह"
+            ],
+            [
+              15,
+              " हज"
+            ],
+            [
+              14,
+              " में"
+            ],
+            [
+              8,
+              " न"
+            ],
+            [
+              9,
+              " पत्नी से शारीरिक संबंध बनाए,"
+            ],
+            [
+              8,
+              " न"
+            ],
+            [
+              9,
+              " बेशर्म बात करे,"
+            ],
+            [
+              10,
+              " न"
+            ],
+            [
+              11,
+              " नाफ़रमानी करे"
+            ],
+            [
+              12,
+              " और न"
+            ],
+            [
+              13,
+              " झगड़ा करे।"
+            ]
+          ]
+        },
+        {
+          "path": [
+            "wordMeanings",
+            "9",
+            "teacherNote"
+          ],
+          "old": "رَفَثَ शारीरिक संबंध और उससे जुड़ी बेशर्म बातों के लिए आता है। यहाँ हज के एहराम में इसकी मनाही है; क्रिया का हिंदी रूप पूरे निषेध-वाक्य से बनता है।",
+          "new": "رَفَثَ शारीरिक संबंध और उससे जुड़ी बेशर्म बातों के लिए आता है। हज के एहराम में दोनों की मनाही है। हिंदी में संबंध बनाए और बात करे एक ही अरबी शब्द के दो पहलू बताते हैं।"
+        },
+        {
+          "path": [
+            "wordMeanings",
+            "9",
+            "contextMeaning"
+          ],
+          "oldPresent": false,
+          "new": "पत्नी से शारीरिक संबंध बनाए या बेशर्म बात करे"
+        },
+        {
+          "path": [
+            "wordMeanings",
+            "8"
+          ],
+          "oldPresent": false,
+          "new": {
+            "baseMeaning": "तो नहीं / न",
+            "contextMeaning": "न",
+            "teacherNote": "यहाँ فَلَا की मनाही رَفَثَ में आने वाले संबंध बनाने और बेशर्म बात करने, दोनों पर लागू है। इसलिए हिंदी के दोनों न इसी शब्द से जुड़े हैं।"
+          }
+        },
+        {
+          "path": [
+            "wordMeanings",
+            "11"
+          ],
+          "oldPresent": false,
+          "new": {
+            "baseMeaning": "नाफ़रमानी",
+            "contextMeaning": "नाफ़रमानी करे",
+            "teacherNote": "فُسُوقَ हुक्म न मानने और गलत काम करने का नाम है। पिछले وَلَا के साथ पूरे वाक्य में इसकी मनाही है।"
+          }
+        }
+      ]
+    },
+    {
+      "ref": "2:201",
+      "priority": "optional_readability",
+      "rationale": "Put the Hindi recipient before the object for everyday phrasing: दुनिया में हमें भलाई दे. Meaning and every owner are unchanged.",
+      "operations": [
+        {
+          "path": [
+            "fullAyahEasy"
+          ],
+          "old": "और उनमें कुछ ऐसे हैं जो कहते हैं, “हमारे रब! दुनिया में भलाई हमें दे, आख़िरत में भी भलाई दे और हमें आग की सज़ा से बचा।”",
+          "new": "और उनमें कुछ ऐसे हैं जो कहते हैं, “हमारे रब! दुनिया में हमें भलाई दे, आख़िरत में भी भलाई दे और हमें आग की सज़ा से बचा।”"
+        },
+        {
+          "path": [
+            "clauses",
+            0,
+            "clauseHindi"
+          ],
+          "old": "और उनमें कुछ ऐसे हैं जो कहते हैं, “हमारे रब! दुनिया में भलाई हमें दे, आख़िरत में भी भलाई दे और हमें आग की सज़ा से बचा।”",
+          "new": "और उनमें कुछ ऐसे हैं जो कहते हैं, “हमारे रब! दुनिया में हमें भलाई दे, आख़िरत में भी भलाई दे और हमें आग की सज़ा से बचा।”"
+        },
+        {
+          "path": [
+            "clauses",
+            0,
+            "hindi"
+          ],
+          "old": [
+            [
+              1,
+              "और उनमें"
+            ],
+            [
+              2,
+              " कुछ ऐसे हैं जो"
+            ],
+            [
+              3,
+              " कहते हैं, “"
+            ],
+            [
+              4,
+              "हमारे रब!"
+            ],
+            [
+              7,
+              " दुनिया"
+            ],
+            [
+              6,
+              " में"
+            ],
+            [
+              8,
+              " भलाई"
+            ],
+            [
+              5,
+              " हमें दे,"
+            ],
+            [
+              10,
+              " आख़िरत"
+            ],
+            [
+              9,
+              " में भी"
+            ],
+            [
+              11,
+              " भलाई"
+            ],
+            [
+              5,
+              " दे"
+            ],
+            [
+              12,
+              " और हमें"
+            ],
+            [
+              14,
+              " आग की"
+            ],
+            [
+              13,
+              " सज़ा से"
+            ],
+            [
+              12,
+              " बचा।”"
+            ]
+          ],
+          "new": [
+            [
+              1,
+              "और उनमें"
+            ],
+            [
+              2,
+              " कुछ ऐसे हैं जो"
+            ],
+            [
+              3,
+              " कहते हैं, “"
+            ],
+            [
+              4,
+              "हमारे रब!"
+            ],
+            [
+              7,
+              " दुनिया"
+            ],
+            [
+              6,
+              " में"
+            ],
+            [
+              5,
+              " हमें"
+            ],
+            [
+              8,
+              " भलाई"
+            ],
+            [
+              5,
+              " दे,"
+            ],
+            [
+              10,
+              " आख़िरत"
+            ],
+            [
+              9,
+              " में भी"
+            ],
+            [
+              11,
+              " भलाई"
+            ],
+            [
+              5,
+              " दे"
+            ],
+            [
+              12,
+              " और हमें"
+            ],
+            [
+              14,
+              " आग की"
+            ],
+            [
+              13,
+              " सज़ा से"
+            ],
+            [
+              12,
+              " बचा।”"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "2:206",
+      "priority": "optional_readability",
+      "rationale": "Keep the pronoun next to the subject and before गुनाह में for more natural everyday Hindi, retaining the exact same word meanings.",
+      "operations": [
+        {
+          "path": [
+            "fullAyahEasy"
+          ],
+          "old": "और जब उससे कहा जाता है, “अल्लाह से डरो,” तो घमंड गुनाह में उसे धकेल देता है। उसके लिए जहन्नम काफ़ी है, और वह बहुत बुरा ठिकाना है।",
+          "new": "और जब उससे कहा जाता है, “अल्लाह से डरो,” तो घमंड उसे गुनाह में धकेल देता है। उसके लिए जहन्नम काफ़ी है, और वह बहुत बुरा ठिकाना है।"
+        },
+        {
+          "path": [
+            "clauses",
+            0,
+            "clauseHindi"
+          ],
+          "old": "और जब उससे कहा जाता है, “अल्लाह से डरो,” तो घमंड गुनाह में उसे धकेल देता है।",
+          "new": "और जब उससे कहा जाता है, “अल्लाह से डरो,” तो घमंड उसे गुनाह में धकेल देता है।"
+        },
+        {
+          "path": [
+            "clauses",
+            0,
+            "note"
+          ],
+          "old": "इस हिस्से को साथ पढ़ो: और जब उससे कहा जाता है, “अल्लाह से डरो,” तो घमंड गुनाह में उसे धकेल देता है।",
+          "new": "इस हिस्से को साथ पढ़ो: और जब उससे कहा जाता है, “अल्लाह से डरो,” तो घमंड उसे गुनाह में धकेल देता है।"
+        },
+        {
+          "path": [
+            "clauses",
+            0,
+            "hindi"
+          ],
+          "old": [
+            [
+              1,
+              "और जब"
+            ],
+            [
+              3,
+              " उससे"
+            ],
+            [
+              2,
+              " कहा जाता है, “"
+            ],
+            [
+              5,
+              "अल्लाह से"
+            ],
+            [
+              4,
+              " डरो,”"
+            ],
+            [
+              6,
+              " तो"
+            ],
+            [
+              7,
+              " घमंड"
+            ],
+            [
+              8,
+              " गुनाह में"
+            ],
+            [
+              6,
+              " उसे धकेल देता है।"
+            ]
+          ],
+          "new": [
+            [
+              1,
+              "और जब"
+            ],
+            [
+              3,
+              " उससे"
+            ],
+            [
+              2,
+              " कहा जाता है, “"
+            ],
+            [
+              5,
+              "अल्लाह से"
+            ],
+            [
+              4,
+              " डरो,”"
+            ],
+            [
+              6,
+              " तो"
+            ],
+            [
+              7,
+              " घमंड"
+            ],
+            [
+              6,
+              " उसे"
+            ],
+            [
+              8,
+              " गुनाह में"
+            ],
+            [
+              6,
+              " धकेल देता है।"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "2:213",
+      "priority": "recommended",
+      "rationale": "The standalone meaning currently repeats उम्मत without explaining it. A simple community/group base meaning and note explain the word while preserving the main paragraph and all taps.",
+      "operations": [
+        {
+          "path": [
+            "clauses",
+            0,
+            "links",
+            2
+          ],
+          "old": [
+            3,
+            3,
+            "उम्मत"
+          ],
+          "new": [
+            3,
+            3,
+            "उम्मत",
+            "उम्मत लोगों के एक समुदाय या दल को कहते हैं। यहाँ लोगों के एक समुदाय होने की बात है; आगे अलग-अलग राय रखने और नबियों के भेजे जाने का ज़िक्र आता है।"
+          ]
+        },
+        {
+          "path": [
+            "wordMeanings",
+            "3"
+          ],
+          "oldPresent": false,
+          "new": {
+            "baseMeaning": "समुदाय / लोगों का दल",
+            "contextMeaning": "उम्मत",
+            "teacherNote": "उम्मत लोगों के एक समुदाय या दल को कहते हैं। यहाँ लोगों के एक समुदाय होने की बात है; आगे अलग-अलग राय रखने और नबियों के भेजे जाने का ज़िक्र आता है।"
+          }
+        }
+      ]
+    }
+  ],
+  "retainedInterpretations": [
+    {
+      "ref": "2:184",
+      "reason": "Existing literal capacity-to-fast rendering is supported by Jalandhari, Omari and Ma’arif historical explanation; the visible note already supplies the distinction."
+    },
+    {
+      "ref": "2:191,193",
+      "reason": "Fitna persecution/oppression paraphrase fits the connected battle context; no change of interpretation is needed."
+    },
+    {
+      "ref": "2:204",
+      "reason": "About worldly life is supported by Omari; do not replace merely because Saheeh and Jalandhari choose in worldly life."
+    },
+    {
+      "ref": "2:208",
+      "reason": "Islam completely is a supported reading of السلم كافة; alternatives do not make the current rendering wrong."
+    }
+  ],
+  "limitations": [
+    "This is an AI semantic reading, not scholarly certification.",
+    "The tap examination here is authored/generated ownership simulation, not physical-device interaction; native execution is handled by the parent."
+  ]
+}

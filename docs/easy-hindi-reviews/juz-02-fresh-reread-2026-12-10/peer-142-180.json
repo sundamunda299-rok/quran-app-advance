@@ -1,0 +1,622 @@
+{
+  "reviewer": "/root/read_181_216",
+  "reviewDate": "2026-12-10",
+  "baseCommit": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
+  "scope": "Independent second reading of every Arabic token, effective card, Hindi paragraph, clause, note, link and owner in 2:142–180; review of the first reader's proposed changes.",
+  "method": "Read baseline source and expanded rows in bounded printed batches; re-read truncated sections explicitly. Then read archived Saheeh English for all39 ayahs, selected Omari/Jalandhari rows, and primary morphology for three independent findings. No automated translation rewriting or shared source modifications performed.",
+  "hashSerialization": "sha256 of UTF8 JSON ensure_ascii=False, sort_keys=True, separators=(comma,colon), no newline",
+  "counts": {
+    "ayahs": 39,
+    "arabicWords": 764,
+    "firstReaderProposalsReviewed": 8,
+    "additionalFindings": 3
+  },
+  "references": [
+    {
+      "path": "source-vault/translations/english_saheeh.json",
+      "readRange": "2:142–180",
+      "includingFootnotes": true
+    },
+    {
+      "path": "source-vault/translations/hindi_omari.json",
+      "readAyahs": [
+        143,
+        146,
+        150,
+        157,
+        160,
+        165,
+        169,
+        173,
+        175,
+        177,
+        178,
+        179,
+        180
+      ]
+    },
+    {
+      "path": "source-vault/translations/urdu_jalandhari.json",
+      "readAyahs": [
+        143,
+        146,
+        150,
+        157,
+        160,
+        165,
+        169,
+        173,
+        175,
+        177,
+        178,
+        179,
+        180
+      ]
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(2:143:3)",
+      "finding": "ummatan is a community noun"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(2:150:30)",
+      "finding": "wa-laalla-kum carries its own purpose and plural pronoun"
+    },
+    {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(2:165:28)",
+      "finding": "wa-anna contains conjunction and complement-introducing particle"
+    }
+  ],
+  "readings": [
+    {
+      "ref": "2:142",
+      "sourceRowSha256": "5231b38efe9d9361123ee7ce0ad3981ceacb99c27ddc508c4bec2313dbeb202d",
+      "expandedRowSha256": "0e69fcc9a625d06c50283ef219c595488877cb3e1b4bb1f32d83db4974e815fe",
+      "arabicWords": 21,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "क़िबले की पुरानी दिशा, लोगों का सवाल, पूरब-पश्चिम का अल्लाह के लिए होना और सही राह दिखाना सब सुरक्षित हैं।",
+      "tapReading": "عَلَيْهَا का रुख़ और كَانُوا का पहले होना अलग हैं; किसकी दिशा बदली और कौन मार्गदर्शन करता है, सर्वनाम सही लोगों से जुड़े हैं।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:143",
+      "sourceRowSha256": "2a4fbb1d19d738a6e4a41b57aa8612d53e5097faae8e5ef569186b399ac6edcb",
+      "expandedRowSha256": "b15fc17cae2e82bcf548e969cd16cc82f8a9908a9a34b9de998ddc305a64875e",
+      "arabicWords": 45,
+      "authoredClauses": 5,
+      "runtimeClauses": 5,
+      "meaningReading": "वसत का इंसाफ़ पर चलने वाला अर्थ, रसूल का गवाह होना, क़िबले से पैरवी पहचानना और पिछली नमाज़ों के ईमान को न खोना सही हैं। उम्मत कार्ड में सरल समुदाय का अर्थ जोड़ना उपयोगी है।",
+      "tapReading": "مِمَّنْ की तुलना और कौन से खुलती है। एड़ियों पर लौटने का g26_27 मुहावरा व्यक्तिगत एड़ी/पर कार्डों की जगह नहीं लेता; وَمَا كَانَ समूह का नकार सुरक्षित है।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": true
+    },
+    {
+      "ref": "2:144",
+      "sourceRowSha256": "08bc1966d42a08af6659052c706837081e433719dc4ef3589da86a959a472f17",
+      "expandedRowSha256": "b9324762c76160826bc2db51cd303fb35f1a04788d0a8a6b06c8ed95757ad009",
+      "arabicWords": 34,
+      "authoredClauses": 6,
+      "runtimeClauses": 6,
+      "meaningReading": "चेहरा आसमान की ओर फिरना, पसंद के क़िबले का वादा, मस्जिदे हराम का रुख़ और किताब वालों का ज्ञान पूरा है।",
+      "tapReading": "एक व्यक्ति को فَوَلِّ और कई लोगों को فَوَلُّوا के कार्ड अलग संख्या समझाते हैं। حيث और ما में जहाँ/भी अलग हैं; आख़िरी يَعْمَلُونَ का वे सुरक्षित है।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:145",
+      "sourceRowSha256": "bb168d9debf2a65361ab72d2b5e36bf319f7827533d4dea68179e7f47e6bc407",
+      "expandedRowSha256": "5bad78d051eb8de081138b9a1e2a3e76b7f1f25f7d58ece159dee4765e0a2288",
+      "arabicWords": 32,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "हर निशानी के बावजूद क़िबला न मानना, पारस्परिक अलग क़िबले और ज्ञान के बाद इच्छाओं का अनुसरण करने की शर्त पूरी पढ़ी।",
+      "tapReading": "तीनों नकार अलग हैं। आख़िरी مِنْ، بَعْدِ، مَا، جَاءَكَ، مِنَ الْعِلْمِ और إِنَّكَ إِذًا لَمِنَ الظَّالِمِينَ तक हर कार्ड पुनः पढ़ा; शर्त का हिंदी क्रियारूप अर्थ नहीं बदलता।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:146",
+      "sourceRowSha256": "43488be143fc471864d70a00f103ae67be50fed53a810da511bfa90701869d05",
+      "expandedRowSha256": "3fb11bc53c8f67ad79cebd48aea94930306bc035c24136f1559f4d703578a5f4",
+      "arabicWords": 14,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "पहचानने वाले किताब पाने वाले लोग और जानकर सच छिपाने वाला गिरोह सही हैं। ليكتمون का अरबी बहुवचन और ज़ोर आधार कार्ड में साफ़ होना चाहिए।",
+      "tapReading": "एक गिरोह के साथ छिपाता है हिंदी में सही है; मूल क्रिया के कार्ड में वे ज़रूर छिपाते हैं और समूह-संबंध की टिप्पणी स्वीकार की।",
+      "peerProposalDecision": "accepted",
+      "newFinding": false
+    },
+    {
+      "ref": "2:147",
+      "sourceRowSha256": "7bfd2f1f68d2181d004f6c865be7c98d49320760e1ddfad86cf3ce9752e80831",
+      "expandedRowSha256": "21b0845764db47dd7f2d6fbd56b9f1d9e4009a642ca67c744450ba5d1fbd3205",
+      "arabicWords": 7,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "रब की ओर से सत्य और शंका में पड़ने की कड़ी मनाही स्पष्ट हैं।",
+      "tapReading": "فَلَا का मत और تَكُونَنَّ का हरगिज़/होना अलग-अलग सही योगदान रखते हैं।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:148",
+      "sourceRowSha256": "c6fe20b545889475b56a7b2018cf3d93eda85d85a3f79b2c344aacb3c6cbf502",
+      "expandedRowSha256": "fd42d88dde719b92526a7f5214d99a25103c64f14500c802935d0a65a508ade5",
+      "arabicWords": 19,
+      "authoredClauses": 4,
+      "runtimeClauses": 4,
+      "meaningReading": "हर समुदाय की दिशा, भलाई में आगे बढ़ना, सबका इकट्ठा होना और अल्लाह की सामर्थ्य सही हैं।",
+      "tapReading": "तुम और को एक ही verb-pronoun स्रोत से अलग हिंदी जगहों पर आते हैं; सब बीच में स्वतंत्र है। शक्ति वाले पद का साझा पर संबंध बना रहता है।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:149",
+      "sourceRowSha256": "55d14d8888577dff338d585e1edb83db2d426a41af28e1f30d8535c9c91fde0e",
+      "expandedRowSha256": "8e7d8a5e4107d7c5969671632f1b29bf87a44177ee1df781bd640439f95e7a91",
+      "arabicWords": 17,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "जहाँ से निकलो वहाँ से मस्जिदे हराम की ओर मुँह करना, उसके सत्य होने और कर्मों से अल्लाह के बेख़बर न होने का अर्थ सही है।",
+      "tapReading": "और/से और जहाँ/भी अलग अर्थ-स्वामी रखते हैं। तुम क्या करते हो और पिछले पद की बात में कोई pronoun shift नहीं।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:150",
+      "sourceRowSha256": "de6f3c2eb9f4ff094f17d5ce9b41e1176852ff6fe79ecf92c9979e78b6147f51",
+      "expandedRowSha256": "c2ff71a11c7438a22f1fd5a41dc190adc1be7286882ef7184eaa8672f81dae4d",
+      "arabicWords": 31,
+      "authoredClauses": 5,
+      "runtimeClauses": 5,
+      "meaningReading": "वही दिशा दोहराने, लोगों की आपत्ति, ज़ालिमों के अपवाद, उनसे न डरकर अल्लाह से डरने और नेमत/मार्गदर्शन के उद्देश्य सही हैं।",
+      "tapReading": "अंत में وَلَعَلَّكُمْ के अपने उद्देश्य का ताकि पहले हिंदी ताकि पर भी साझा होना चाहिए। मैं केवल وَلِأُتِمَّ w27 का है, इसलिए ताकि मैं टोकन को विभाजित करने का नया प्रस्ताव दिया।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": true
+    },
+    {
+      "ref": "2:151",
+      "sourceRowSha256": "cb4b23d228405d8d0fbfc5b735b76e4b331f0281aa6e2b5aa131f0f65c3a4e9b",
+      "expandedRowSha256": "8f867d683986e54428e1ba7d0e3fc6d4b999d6ad9867e4f69660019a206751c4",
+      "arabicWords": 17,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "अपने बीच रसूल भेजना, आयतें सुनाना, पाक करना, किताब/हिकमत और अज्ञात बातों की शिक्षा पूरी है।",
+      "tapReading": "कमा का पिछली नेमत से संबंध टिप्पणी में सुरक्षित है। न जानते थे में नकार और काल अलग स्रोतों से जुड़ते हैं।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:152",
+      "sourceRowSha256": "ac197fb8362593c59bdc538a0543f65d486b29641a7675d1b486e452263876dd",
+      "expandedRowSha256": "fdb15691abdfc67ac4975af0c4f7e4b48a5e46014c4cd6706ddc2ea1371d5f01",
+      "arabicWords": 6,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "तुम याद करो, मैं याद करूँगा, शुक्र करो और नाशुक्री मत करो अलग क्रियाएँ हैं।",
+      "tapReading": "मेरी/मेरा का हिंदी रूप لِي और attached pronouns की भूमिका के अनुसार है; निषेध केवल لا का और क्रिया تكفرون की है।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:153",
+      "sourceRowSha256": "269de93902aee8110d7ee3d344bc8e4440ca2c5a99228c91484dd8dd3d54c684",
+      "expandedRowSha256": "83d0e9de11c2f98e89dc6488115858b58712f0f9499f45e7ab2a36fe1a01c631",
+      "arabicWords": 10,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "सब्र और नमाज़ से मदद माँगना तथा सब्र वालों के साथ अल्लाह होने का अर्थ सही है।",
+      "tapReading": "हिंदी साझा से का प्राथमिक स्वामी explicit بِ वाला w5 हो और नमाज़ w6 shared रहे; प्रस्ताव स्वीकार।",
+      "peerProposalDecision": "accepted",
+      "newFinding": false
+    },
+    {
+      "ref": "2:154",
+      "sourceRowSha256": "805fb89a4a953a8436bfd5144169c0f3bb442b64dff620a7dee9c5ec089d38d0",
+      "expandedRowSha256": "9d337cfae4064099b2001e617cde1704ba07e8afbe1c58922a35bd50605e5084",
+      "arabicWords": 13,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "अल्लाह की राह में मारे गए लोगों को मरा न कहना और उनके जीवित होने की न समझी जाने वाली अवस्था सही है।",
+      "tapReading": "की राह को एक स्रोत बनाना अधूरा था: अल्लाह की w7 और राह w6 करने वाला प्रस्ताव स्वीकार; passive मारना और जीवित/समझना सही अलग हैं।",
+      "peerProposalDecision": "accepted",
+      "newFinding": false
+    },
+    {
+      "ref": "2:155",
+      "sourceRowSha256": "eae849017594284c01461e896fb71d21eb10aa4bd3ca0934f751d9a3e3ad73c5",
+      "expandedRowSha256": "c9dbee0dd49ba4d1aa4015366ed215763b5d4485fe91a55584d11437986ae447",
+      "arabicWords": 12,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "डर, भूख, माल, जानों और पैदावार की कमी तथा सब्र वालों की खुशखबरी पूरी है।",
+      "tapReading": "थोड़ा-सा वाला bishay-in min समूह समझाया गया है; जानों का conjunction हिंदी सूची के विरामचिह्न में आता है और अगली156 की पहचान से संबंध स्पष्ट है।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:156",
+      "sourceRowSha256": "fd6d2c61db84155d4112c6981a66bd2ac98e76fc6bfb437965be2d4b5ad58c63",
+      "expandedRowSha256": "acff87af0cbeafba52af0d8d407419929e468b907e7c70283e30d0d702ffa2b5",
+      "arabicWords": 10,
+      "authoredClauses": 1,
+      "runtimeClauses": 1,
+      "meaningReading": "मुसीबत पर अल्लाह का होना और उसी की ओर लौटना दोनों कथन सही हैं।",
+      "tapReading": "जिन पर में relative तथा أصابتهم के object suffix का साझा संबंध सही है। لله और إليه को एक-दूसरे पर नहीं खिसकाया गया।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:157",
+      "sourceRowSha256": "4bcb32aef6960322a654f0eab02059af5867d4af870dcba058acbf21884744e9",
+      "expandedRowSha256": "14f1d17ed41d880be2dea2b54ff8636247d49eb6cfa1407249b1502995d2b355",
+      "arabicWords": 9,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "रब की मेहरबानियाँ और रहमत तथा सही राह पाना सही अर्थ हैं; मिश्रित बहुवचन पर है के बदले हैं स्वाभाविक व्याकरण है।",
+      "tapReading": "और रहमत हैं का नया कार्ड compound subject को समझाता है; آخر और यही लोग समूह के दोनों individual cards मौजूद हैं।",
+      "peerProposalDecision": "accepted",
+      "newFinding": false
+    },
+    {
+      "ref": "2:158",
+      "sourceRowSha256": "b73340f49aaf73fb1c73f4d8863f98ccb916b9f30b3d10a12b5223ae195d1264",
+      "expandedRowSha256": "3b246c2abfbdb2f2c70a692891030f036de9a536f83dc61a9b30ff8faaae4676",
+      "arabicWords": 24,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "सफ़ा-मरवा अल्लाह की निशानियाँ, हज/उमरा में उनके बीच चलना और स्वेच्छा की भलाई का बदला जानना सही है।",
+      "tapReading": "सई की व्याख्या तवाफ़ शब्द के संदर्भ को स्पष्ट करती है। करे हज और उमरा दोनों से साझा है; appreciative का मानवीय शुक्र जैसा भ्रम नोट से हटता है।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:159",
+      "sourceRowSha256": "373d3eb924d23d5aa3ccb8f409b196c74e0d051cb246c27d24de8dfde0c463c9",
+      "expandedRowSha256": "16339fd875bf40c69f9554d008d41900306570a28620a76d6c49e5af217a6389",
+      "arabicWords": 20,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "उतरे हुए साफ़ प्रमाण और मार्गदर्शन को किताब में स्पष्ट करने के बाद छिपाना तथा लानत देने वाले सभी पक्ष पूरे हैं।",
+      "tapReading": "مَا/أَنْزَلْنَا और مِنْ بَعْدِ مَا بَيَّنَّاهُ के समूहों में प्रत्येक कार्ड की भूमिका पढ़ी। उन पर साझा object सभी curse verbs से सही जुड़ता है।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:160",
+      "sourceRowSha256": "afc1946057fb05aeaf5f66f1ab496e4eb22d35124e72675aa0163d05d75d07be",
+      "expandedRowSha256": "714042f523df0978a166e478329bd045e1224e6247c66572c99a976b13cfe74b",
+      "arabicWords": 11,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "तौबा, अपने बिगड़े काम सुधारना और छिपा सत्य स्पष्ट करना अलग शर्तें हैं; अपनी ग़लतियाँ सुधारें आसान और अर्थ-संगत है।",
+      "tapReading": "सुधार w4 पर ही रहता है; स्पष्ट बताना w5 से नहीं मिलता। तौबा करने वाले और उसे क़बूल करने वाले के subjects अलग सही हैं।",
+      "peerProposalDecision": "accepted",
+      "newFinding": false
+    },
+    {
+      "ref": "2:161",
+      "sourceRowSha256": "d922f13344158efce380265d9a8063b0ba2f69400e9153601cf728ef368eb935",
+      "expandedRowSha256": "cbf3e76351cc8ee0efcafbce99c36aa79b8992d848b571056d2c6727f9f1c996",
+      "arabicWords": 13,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "इनकार करते हुए मरना, अल्लाह/फ़रिश्तों/सब लोगों की लानत का अर्थ पूरा है।",
+      "tapReading": "उन/पर के साझा suffix और विषय का संबंध सही है; लोगों के सब होने को उससे पहले के सभी वस्तुओं में अनावश्यक नहीं फैलाया गया।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:162",
+      "sourceRowSha256": "e481c4c4337b2b0e76cb9bdaadadd85fb660464f0a153f8238c089af336b4d5b",
+      "expandedRowSha256": "88cc7a0242dc80a77d0d6e5f2f1585b8b0000243e2b3e0ec9642677a6989c9d5",
+      "arabicWords": 9,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "पिछली लानत में बने रहना और सज़ा हल्की न होना तथा मोहलत न मिलना सही है।",
+      "tapReading": "फीहा का feminine संदर्भ पिछली लानत बताया गया है; आग का अलग शब्द जोड़कर card नहीं बनाया गया। दो नकार अपने-अपने predicates से जुड़े हैं।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:163",
+      "sourceRowSha256": "b615748f23ff546fbef95140943523c66d6ac627ac2d3af58d95ee8c0000fa42",
+      "expandedRowSha256": "27650a23a093781a6a3d44829e83fd4b5243c7f670fe88da7b85f978fcad315d",
+      "arabicWords": 9,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "एक उपास्य और उसके सिवा कोई उपास्य न होना, रहमान और रहीम का अर्थ साफ़ है।",
+      "tapReading": "नकार/अपवाद अलग हैं; रहम के दोनों वर्णन अपने स्रोतों से जुड़ते हैं और ईश्वर शब्द का काल्पनिक अलग अरबी token नहीं बनाया गया।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:164",
+      "sourceRowSha256": "0c6a473063cb87f7db2bf5257858d2d35d339db94ceb24273db7172b352e5d85",
+      "expandedRowSha256": "7d0c992320324f9cbe95b2fd15f8816561105b1a3d050d15322b97ee558ed698",
+      "arabicWords": 43,
+      "authoredClauses": 4,
+      "runtimeClauses": 4,
+      "meaningReading": "आसमान-पृथ्वी, रात-दिन, जहाज़, बारिश, धरती का जीना, जीव, हवाएँ और बादल की पूरी निशानी-सूची पढ़ी; कोई सूची-सदस्य गायब नहीं।",
+      "tapReading": "की तथा के वाले साझा संबंध सूची के सही nouns से जुड़े हैं। पानी min ma-in समूह और अंतिम signs शब्द तक लंबा हिंदी वाक्य अपने clause links से सही लौटता है।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:165",
+      "sourceRowSha256": "b4bb51af964b128d5583fb0ce83b4413fd9223c32ae58e4c4cc1e1cb08682c45",
+      "expandedRowSha256": "a6880456e3e05b2874c7728071758c504477d1228cdffd1f11a24f3f35fa275a",
+      "arabicWords": 31,
+      "authoredClauses": 4,
+      "runtimeClauses": 4,
+      "meaningReading": "अल्लाह के साझी बनाना, उनसे प्रेम, ईमान वालों का बढ़ा प्रेम तथा सारी ताक़त/कड़ी सज़ा वाले निष्कर्ष सही हैं।",
+      "tapReading": "अल्लाह की/सज़ा का possessive सुधार स्वीकार। अतिरिक्त وَأَنَّ w28 में और+कि दोनों हैं; प्रारंभिक कि w24 पर w28 का shared owner और अपना स्पष्ट कार्ड जोड़ना जरूरी है।",
+      "peerProposalDecision": "accepted_with_additional_shared_ki_fix",
+      "newFinding": true
+    },
+    {
+      "ref": "2:166",
+      "sourceRowSha256": "e5b80569a6398a38fd47ffbc5f0aa76becf0d1d76d3203f522fe318ffa0777a9",
+      "expandedRowSha256": "58d682e1780bdaac57a02cf39c1dfe605c27a009b84063511fac97d51c76d891",
+      "arabicWords": 12,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "जिनका अनुसरण हुआ और जिन्होंने अनुसरण किया दोनों अलग पक्ष हैं; सज़ा देखकर संबंध टूटना सही है।",
+      "tapReading": "اتُّبِعُوا passive w4 और اتَّبَعُوا active w7 की teacher notes अंतर बनाए रखती हैं; أسباب को यहाँ संबंध/सहारे के अर्थ में पढ़ना उचित है।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:167",
+      "sourceRowSha256": "83eac07e990481c5155b2d26bfd6528a9ef0beb0d2a86db889628c2c06d3c387",
+      "expandedRowSha256": "28b0bf99d5981063706c75a0982157e47d6269c9223747c6002738c63b982e51",
+      "arabicWords": 23,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "अनुयायी फिर लौटने की इच्छा करके उनसे अलग होना चाहेंगे; कर्मों का पछतावा और आग से न निकलना पूर्ण हैं।",
+      "tapReading": "लौटने की इच्छा law/anna समूह, अलग होने वाले subjects और object pronouns, तथा बाहर निकलने का نकार अपने सही शब्दों से जुड़े हैं।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:168",
+      "sourceRowSha256": "8b0704f169cba32311eb8744550e15eac8915d41575cb38ffb9b7042a096f21f",
+      "expandedRowSha256": "69b1f6ee87cb21e161c99c1536d54cee63eb345c274103b37d43b28de2557f2f",
+      "arabicWords": 16,
+      "authoredClauses": 4,
+      "runtimeClauses": 4,
+      "meaningReading": "धरती से हलाल और अच्छी चीज़ें खाना तथा खुले दुश्मन शैतान के पदचिह्नों पर न चलना सही है।",
+      "tapReading": "दो गुण हलाल/अच्छा अलग रहते हैं। शैतान का genitive और पदचिह्न के मुहावरे की टिप्पणी नकार से नहीं मिलती।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:169",
+      "sourceRowSha256": "fb76a74c3f99fc7e32f68b7c0f229a9ec748e4e180b3c0a4a2b28ff40a19952f",
+      "expandedRowSha256": "7a50feaadb9d43b5a2aefd2cd8cac754cfcbbfeee090ab9e30490bb717e250e4",
+      "arabicWords": 11,
+      "authoredClauses": 1,
+      "runtimeClauses": 1,
+      "meaningReading": "शैतान का बुराई, बेशर्मी और अल्लाह के बारे में अनजानी बात कहने का आदेश सही है।",
+      "tapReading": "बुराई में मौजूद explicit بِ का हिंदी साझा का प्राथमिक स्वामी w3 होना चाहिए; बेशर्मी w4 shared रहे। प्रस्ताव और नया नोट स्वीकार।",
+      "peerProposalDecision": "accepted",
+      "newFinding": false
+    },
+    {
+      "ref": "2:170",
+      "sourceRowSha256": "58a2dd39a63ef191307137e2883ff91f597bee495dbf50b0f3481f0ba0e92d1f",
+      "expandedRowSha256": "37dd9402d70c13ae02de0688510bed11779ca3e1d81ad92c7db2cfcbf741cd30",
+      "arabicWords": 22,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "उतरे हुए पर चलने के बदले बाप-दादा का अंधा अनुसरण और उनके न समझने/न सही राह पर होने का सवाल सुरक्षित है।",
+      "tapReading": "مَا के उसी/जिस तथा عَلَيْهِ के पर को अलग रखते हुए दोनों referents जुड़े हैं। पहले कथन और जवाब के follow verbs अलग हैं; दोनों अंतिम नकार अलग।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:171",
+      "sourceRowSha256": "1854542d14b48273075dffad2509317de875df0579eb171e13436ed5361452bd",
+      "expandedRowSha256": "97822fec1f6a784db39389d5f0b4717918dcd13c3a419f0849654f2d64ebedba",
+      "arabicWords": 18,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "सिर्फ़ आवाज़ सुनकर बात न समझने की पशु/चरवाहे की मिसाल और बहरे-गूँगे-अंधे होने का आलंकारिक अर्थ सही है।",
+      "tapReading": "पुकारने वाला, पुकारा जाने वाला, सुनने का नकार और सिवा स्वतंत्र हैं; teacher notes को शारीरिक अक्षमता का शाब्दिक आरोप बनने से रोकती हैं।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:172",
+      "sourceRowSha256": "00fd6364c6d5fb3734c42ea8251c19003501a24d9a79fcfa56c1314f4b1445af",
+      "expandedRowSha256": "4e6454a331c6edf99b71485571bf6808698a25df24996c05ee013a4d3b361ec0",
+      "arabicWords": 14,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "दिए गए अच्छे भोजन में से खाना, शुक्र और केवल उसी की इबादत की शर्त पूरा अर्थ रखते हैं।",
+      "tapReading": "रज़क्नाकुम का हमने तुम्हें/खाने को दी हैं अलग हिंदी टुकड़ों में उसी word से जुड़ता है। तुम हो का विभाजन और उसी की emphatic object सही हैं।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:173",
+      "sourceRowSha256": "ff068db7906ec7332ea7a8739605fc0a73fbdf21123e11f4cf0bb041b7c0f7d8",
+      "expandedRowSha256": "f1f2a5b40b7e8afa4235d43d4b772dfc7e786d8f6e0d6a0bdd897795f9480295",
+      "arabicWords": 25,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "मरा जानवर, ख़ून, सूअर का मांस, दूसरे का नाम लिया जानवर, मजबूरी और हद से न बढ़ने की पूरी छूट सही है।",
+      "tapReading": "जिस/पर के relative और bih suffix साझे हैं। बाग़िन और आदिन की चाह/हद की notes पिछले नकारों से सही जुड़ती हैं; अल्लाह के नाम को अन्य नाम से नहीं मिलाया गया।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:174",
+      "sourceRowSha256": "e80c667ae32d8153cd1f99f92a48f5982c5626f2215d0a0ec3d74c1e3cf26df5",
+      "expandedRowSha256": "cc4769ad9f0cee9450eadda789678add995f34adf5601d3a709d99194a90ce3f",
+      "arabicWords": 29,
+      "authoredClauses": 3,
+      "runtimeClauses": 3,
+      "meaningReading": "किताब का सत्य छिपाकर कम दाम लेना, आग खाने का अंजाम, बात न होना और पाक न किया जाना पूरा है।",
+      "tapReading": "आग के literal noun व उसके परिणाम की व्याख्या अलग स्तरों पर साफ़ हैं। मَا/إِلَّا के कुछ नहीं/सिवा अलग हैं और दो divine actions का नकार सही रहता है।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:175",
+      "sourceRowSha256": "df632153ae96f7bfbbe0e915d2c1c1da2867c9dd77bc7f7e4414f33df6558344",
+      "expandedRowSha256": "32aeebeb38d9850dfdb4d67d00e9d9996dd359f0a0338646c99c460871472c1a",
+      "arabicWords": 11,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "सही राह और माफ़ी को छोड़ भटकाव/सज़ा लेना तथा आग सहने की कैसी हिम्मत वाला ताना अर्थ-संगत है।",
+      "tapReading": "فَمَا أَصْبَرَهُمْ को तारीफ़ न समझने वाला स्पष्ट नोट सही है; अलग कैसी और सहने की हिम्मत के टुकड़े अलग कार्डों तक लौटते हैं।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:176",
+      "sourceRowSha256": "01d86747835be3e0f1ff3a8973b9ce901743bd32707c25983e9e0c739f99cde8",
+      "expandedRowSha256": "dce07a9d2817a93e13f8adadd1c6d298ee8a9d85a9a410d981304cc9af26fe27",
+      "arabicWords": 14,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "किताब का सच के साथ उतरना और उसके बारे में विरोध करने वालों का दूर विरोध में पड़ना सही है।",
+      "tapReading": "لَفِي को हिंदी में में जा चुके हैं कहना अवस्था का रूप है, यात्रा का दावा नहीं; यह बात note में साफ़ है। जो लोग/वे एक relative subject है।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:177",
+      "sourceRowSha256": "851a3838d51e267171dbef3612d064abbbca26c8f90cb5103104d396e6f82f3b",
+      "expandedRowSha256": "cfc5d126ace2215b1e652095d441b2084415ec051a8480f04319d55b3f8c4744",
+      "arabicWords": 51,
+      "authoredClauses": 7,
+      "runtimeClauses": 7,
+      "meaningReading": "ईमान की सूची और उपासना/वादा/सब्र सभी सही हैं। माल की सूची के बाद मुक्त कराने को सब recipients से लगने का भ्रम था; नया recipients को दे और गुलामों को आज़ाद कराने में खर्च करे सही भेद करता है।",
+      "tapReading": "पूरे दिए जाने के दो हिंदी verb-spans w19 से जुड़े रहें; माल w20 स्वतंत्र है। प्रस्ताव स्वीकार, पर w19 base और माल दे के बदले और उसने दिया हो। नया shared को दोनों idiom groups के प्रतिनिधियों से भी जुड़ा है।",
+      "peerProposalDecision": "accepted_with_literal_base_card_refinement",
+      "newFinding": false
+    },
+    {
+      "ref": "2:178",
+      "sourceRowSha256": "050f47801e6c85ed57190e1800e49bd873f2320e1350821823c21d5b9a58f662",
+      "expandedRowSha256": "893798330b1ccd260db66faaf121f7e8abad5f22c62103ec3915cacc9619282d",
+      "arabicWords": 37,
+      "authoredClauses": 5,
+      "runtimeClauses": 5,
+      "meaningReading": "क़िसास की बराबरी, माफ़ी, उचित भरपाई माँगना/देना और फिर हद पार करने की सज़ा पूरा अर्थ रखते हैं।",
+      "tapReading": "قَتْلَى murdered plural और قصاص न्यायिक बदला notes स्पष्ट हैं। माफ़ी पाने वाला क़ातिल, माफ़ करने वाला वारिस और भुगतान का recipient teacher notes में अलग हैं; active/recipient उलटा नहीं हुआ।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:179",
+      "sourceRowSha256": "e6b9bc6e91c76a79b2e8c145cbb547299708c92af42721d82b059644fbf0c566",
+      "expandedRowSha256": "f995894d0488e766fe7b481066e7f965f270224638016ca312b025bea9c98df3",
+      "arabicWords": 8,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "क़िसास में ज़िंदगी की हिफ़ाज़त और बुराई से बचने का मक़सद अगले कथन का अर्थ है।",
+      "tapReading": "ذوي/أولي में ऐ तथा रखने वालो एक संबोधन-source से लौटते हैं; समझ दूसरा शब्द है। तुम्हारी में وَلَكُمْ का संदर्भ स्पष्ट और ज़िंदगी का अर्थ note में समझाया है।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    },
+    {
+      "ref": "2:180",
+      "sourceRowSha256": "6dc97433e437c08f929be5a419ab0b0c4fdce34132aa5230e828f13baa95412f",
+      "expandedRowSha256": "0b2fecb4e34730dd5fd4e4ccbb8b53d8ea7720353074e0e422e85244153e7f38",
+      "arabicWords": 16,
+      "authoredClauses": 2,
+      "runtimeClauses": 2,
+      "meaningReading": "मौत आने की दशा, छोड़े जाने वाले माल, माँ-बाप व रिश्तेदारों की वसीयत और भले ढंग/फ़र्ज़ पूरा अर्थ है।",
+      "tapReading": "के लिए का explicit لِ माता-पिता से primary तथा रिश्तेदारों से shared सही है। खैरन का यहाँ माल अर्थ है; यदि/तो उसी शर्त से जुड़ते हैं। यह translation audit है, नई inheritance ruling नहीं जोड़ी।",
+      "peerProposalDecision": "no_first_reader_proposal",
+      "newFinding": false
+    }
+  ],
+  "proposalReviews": [
+    {
+      "ref": "2:146",
+      "beforeSha256": "43488be143fc471864d70a00f103ae67be50fed53a810da511bfa90701869d05",
+      "proposedAfterSha256": "b9dc88a1ecd887b946d6cfb8b49b0dc5799ab2fea3302c8639c5ab83a0209c8d",
+      "decision": "accepted",
+      "rationale": "एक गिरोह के साथ छिपाता है हिंदी में सही है; मूल क्रिया के कार्ड में वे ज़रूर छिपाते हैं और समूह-संबंध की टिप्पणी स्वीकार की।",
+      "requiredRefinement": null
+    },
+    {
+      "ref": "2:153",
+      "beforeSha256": "269de93902aee8110d7ee3d344bc8e4440ca2c5a99228c91484dd8dd3d54c684",
+      "proposedAfterSha256": "700f16c2931ed27ee97612c6b878ab5c3532a9832e5d0a76f0435931ef4d2662",
+      "decision": "accepted",
+      "rationale": "हिंदी साझा से का प्राथमिक स्वामी explicit بِ वाला w5 हो और नमाज़ w6 shared रहे; प्रस्ताव स्वीकार।",
+      "requiredRefinement": null
+    },
+    {
+      "ref": "2:154",
+      "beforeSha256": "805fb89a4a953a8436bfd5144169c0f3bb442b64dff620a7dee9c5ec089d38d0",
+      "proposedAfterSha256": "2ff18594721edd747fce3e20a8d3e9046581a60a35bc961ef708956e491879d3",
+      "decision": "accepted",
+      "rationale": "की राह को एक स्रोत बनाना अधूरा था: अल्लाह की w7 और राह w6 करने वाला प्रस्ताव स्वीकार; passive मारना और जीवित/समझना सही अलग हैं।",
+      "requiredRefinement": null
+    },
+    {
+      "ref": "2:157",
+      "beforeSha256": "4bcb32aef6960322a654f0eab02059af5867d4af870dcba058acbf21884744e9",
+      "proposedAfterSha256": "c775f4a82094f58525f0c6a91e6f2c4d964ea1d1f8abede49c82bc4d37536d83",
+      "decision": "accepted",
+      "rationale": "और रहमत हैं का नया कार्ड compound subject को समझाता है; آخر और यही लोग समूह के दोनों individual cards मौजूद हैं।",
+      "requiredRefinement": null
+    },
+    {
+      "ref": "2:160",
+      "beforeSha256": "afc1946057fb05aeaf5f66f1ab496e4eb22d35124e72675aa0163d05d75d07be",
+      "proposedAfterSha256": "ce655055f99106cb48ffbee94f56efdd3a12942a477a7d0a9ab33508985ff12d",
+      "decision": "accepted",
+      "rationale": "सुधार w4 पर ही रहता है; स्पष्ट बताना w5 से नहीं मिलता। तौबा करने वाले और उसे क़बूल करने वाले के subjects अलग सही हैं।",
+      "requiredRefinement": null
+    },
+    {
+      "ref": "2:165",
+      "beforeSha256": "b4bb51af964b128d5583fb0ce83b4413fd9223c32ae58e4c4cc1e1cb08682c45",
+      "proposedAfterSha256": "73ff7f890bcf36eba98c92cd3e3ce269a5339c9ae37a461b75f6b103d7564f56",
+      "decision": "accepted_with_additional_shared_ki_fix",
+      "rationale": "अल्लाह की/सज़ा का possessive सुधार स्वीकार। अतिरिक्त وَأَنَّ w28 में और+कि दोनों हैं; प्रारंभिक कि w24 पर w28 का shared owner और अपना स्पष्ट कार्ड जोड़ना जरूरी है।",
+      "requiredRefinement": null
+    },
+    {
+      "ref": "2:169",
+      "beforeSha256": "fb76a74c3f99fc7e32f68b7c0f229a9ec748e4e180b3c0a4a2b28ff40a19952f",
+      "proposedAfterSha256": "46bb3f418a3dc039912eb3cd740babbe23efc49b52255a0fa8c4fb59df94754d",
+      "decision": "accepted",
+      "rationale": "बुराई में मौजूद explicit بِ का हिंदी साझा का प्राथमिक स्वामी w3 होना चाहिए; बेशर्मी w4 shared रहे। प्रस्ताव और नया नोट स्वीकार।",
+      "requiredRefinement": null
+    },
+    {
+      "ref": "2:177",
+      "beforeSha256": "851a3838d51e267171dbef3612d064abbbca26c8f90cb5103104d396e6f82f3b",
+      "proposedAfterSha256": "42b35f224071732d3b4d0bd60b026a35cc6a79571ab3c662f6822e21e2f17369",
+      "decision": "accepted_with_literal_base_card_refinement",
+      "rationale": "पूरे दिए जाने के दो हिंदी verb-spans w19 से जुड़े रहें; माल w20 स्वतंत्र है। प्रस्ताव स्वीकार, पर w19 base और माल दे के बदले और उसने दिया हो। नया shared को दोनों idiom groups के प्रतिनिधियों से भी जुड़ा है।",
+      "requiredRefinement": {
+        "path": [
+          "wordMeanings",
+          "19",
+          "baseMeaning"
+        ],
+        "old": "और माल दे",
+        "new": "और उसने दिया"
+      }
+    }
+  ],
+  "retainedInterpretations": [
+    "2:143 wasat as a just community is supported; do not replace it solely because another translation says median or best.",
+    "2:146 pronoun recognition as the Prophet and collective singular Hindi are supported by archived translations; only literal plural-emphatic card needs clarification.",
+    "2:173 necessity wording is a defensible translation reading; no modern legal/medical advice or new ruling added.",
+    "2:175 exclamation is a rebuke, not praise; existing notes make that clear.",
+    "2:178 brother/forgiveness parties follow the available Hindi/Urdu interpretation with explicit role notes.",
+    "2:180 preserve the verse translation; abrogation/inheritance commentary would exceed this local wording/tap repair."
+  ],
+  "limitations": "This is a source and data reading/tap-ownership review, not a claim of physical mobile taps; the runtime agent performs exhaustive tap/selection checks separately."
+}

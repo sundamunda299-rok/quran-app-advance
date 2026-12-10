@@ -104,10 +104,10 @@
   ],
   "notCompletedLocally": [
     {
-      "command": "all 327 current native reader tests",
+      "command": "all 331 current native reader tests",
       "status": "REQUIRED_IN_CI",
-      "reason": "The merged current suite has 327 methods. Two focused union batches passed 12 methods; complete execution remains required on the final merged commit. The earlier pre-merge323-method local run was intentionally interrupted and is not current union evidence.",
-      "requiredBeforeMerge": "All 327 current native methods must pass in preserved CI."
+      "reason": "The final Para2/4/6 union preserves all 325 incoming native methods and six Para4 additions. Earlier full/focused runs retain their original head identities.",
+      "requiredBeforeMerge": "All 331 current native methods must pass on the final merged commit in preserved CI."
     },
     {
       "command": "tools/check.py, Android packaging and lint",
@@ -126,7 +126,7 @@
     "localResult": "All 32 controls passed; fresh complete CI is required before merge."
   },
   "readingBaseline": "c83ce2e6da8cac3f3982211cea2a14fb8cf67980",
-  "acceptedConcurrentMain": "c438d263e56978a47503aea43fc31714f90123d1",
+  "acceptedConcurrentMain": "98e6cf06ce63ec8a159b5c8fe101aa52b9c3d915",
   "concurrentMainReconciliation": {
     "acceptedMain": "c438d263e56978a47503aea43fc31714f90123d1",
     "acceptedTree": "1842ca332b85d7075311d18995acb41d953a260e",
@@ -184,5 +184,76 @@
     "nativeDataAndRunnerInputsChanged": false,
     "packagingAndLintEstablishedByPreviousRun": false,
     "newCompleteCiRequired": true
+  },
+  "historicalCompletedChecksContext": "The original completed records below refer to the Para4/Para6 union at c438 accepted baseline; later exact-head evidence is recorded separately. They are not relabeled as current Para2/4/6 union runs.",
+  "concurrentParaTwoReconciliation": {
+    "acceptedMain": "98e6cf06ce63ec8a159b5c8fe101aa52b9c3d915",
+    "acceptedTree": "63f6c91ad563326af5a0b7c71777b57577ae3e87",
+    "acceptedFiles": 3969,
+    "incomingNativeMethods": 325,
+    "currentNativeMethods": 331,
+    "incomingParaTwoReviewFiles": 50,
+    "currentEdition": "1.3.96",
+    "incomingParaTwoEditionPreserved": "1.3.95",
+    "incomingWorkflowBudgetMinutes": 120,
+    "oldBranchBootstrapSupersededBy": "Unchanged incoming Para2 standalone snapshot helper",
+    "currentHeadCiRequired": true,
+    "completedChecks": [
+      {
+        "command": "build_easy_hindi.py",
+        "status": "PASS",
+        "authoredAyahs": 6229,
+        "existingFatihaAyahs": 7
+      },
+      {
+        "command": "verify.py",
+        "status": "PASS",
+        "evidence": "main2-semantic-verification.json"
+      },
+      {
+        "command": "test_review.py",
+        "status": "PASS",
+        "tests": 6,
+        "seconds": 2.158
+      },
+      {
+        "command": "test_easy_hindi_validation.py",
+        "status": "PASS",
+        "tests": 117,
+        "seconds": 47.233,
+        "evidence": "main2-global-validation.log.gz"
+      },
+      {
+        "command": "integration.py",
+        "status": "PASS",
+        "retainedNativeMethods": 325,
+        "currentNativeMethods": 331,
+        "acceptedFiles": 3969,
+        "evidence": "main2-integration-verification.json"
+      },
+      {
+        "command": "test_integration.py",
+        "status": "PASS",
+        "tests": 6,
+        "evidence": "main2-integration-controls.log.gz"
+      },
+      {
+        "command": "eight native methods covering both reverse/card branches and exact inherited fixture overlays",
+        "status": "PASS",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suiteSeconds": 42.52,
+        "wallSeconds": 54.819,
+        "inputs": 532,
+        "preparedInputs": 38,
+        "inputsUnchanged": true,
+        "preparedInputsUnchanged": true,
+        "fullSuiteExecuted": false,
+        "evidence": "native-para2-para4-union/focused-result.json",
+        "testCaseSeconds": 40.713
+      }
+    ]
   }
 }

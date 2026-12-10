@@ -18,7 +18,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BASELINE = 'c438d263e56978a47503aea43fc31714f90123d1'
+BASELINE = '98e6cf06ce63ec8a159b5c8fe101aa52b9c3d915'
 FIXTURE_BASELINE = 'c83ce2e6da8cac3f3982211cea2a14fb8cf67980'
 DIRECTORY = HERE.relative_to(ROOT).as_posix()
 REFS = [f'3:{a}' for a in range(93, 201)] + [f'4:{a}' for a in range(1, 24)]
