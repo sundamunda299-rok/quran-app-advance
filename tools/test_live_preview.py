@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Focused real-child-process checks for failed edits, recovery and cleanup ownership."""
 import importlib.util
+import contextlib
+import io
 import os
 from pathlib import Path
 import subprocess
@@ -17,6 +19,38 @@ spec.loader.exec_module(preview)
 
 
 class WatcherChecks(unittest.TestCase):
+    def test_long_run_streams_current_heartbeat_and_keeps_complete_log(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            log = root / 'soak.log'
+            log.write_text('previous invocation\n')
+            pool = preview.OwnedProcesses()
+            visible = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(visible):
+                    pool.run([sys.executable, '-c',
+                              'import time; print("SOAK heartbeat", flush=True); time.sleep(.05); print("SOAK PASS")'],
+                             cwd=root, log=log, stream=True)
+                self.assertEqual('SOAK heartbeat\nSOAK PASS\n', visible.getvalue())
+                self.assertEqual('previous invocation\n' + visible.getvalue(), log.read_text())
+                self.assertFalse(pool.children)
+            finally:
+                pool.close()
+
+    def test_streamed_failure_remains_a_failed_command(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            pool = preview.OwnedProcesses()
+            visible = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(visible), self.assertRaisesRegex(preview.PreviewError, 'exited 7'):
+                    pool.run([sys.executable, '-c', 'print("SOAK failed source identity", flush=True); raise SystemExit(7)'],
+                             cwd=root, log=root / 'failed.log', stream=True)
+                self.assertIn('failed source identity', visible.getvalue())
+                self.assertFalse(pool.children)
+            finally:
+                pool.close()
+
     def test_owned_xvfb_keeps_settings_before_persistent_clients_start(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

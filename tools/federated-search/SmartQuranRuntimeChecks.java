@@ -1,0 +1,139 @@
+package com.aaris.quran;
+
+import android.content.Context;
+import com.aaris.quran.core.*;
+import java.io.File;
+import java.util.*;
+
+/** Actual bundled-corpus search checks and diagnostic host timings, never a phone benchmark. */
+public final class SmartQuranRuntimeChecks {
+    private static int checks;
+    private static void check(boolean value,String message){checks++;if(!value)throw new AssertionError(message);}
+    private static Set<String> ids(SearchEngine.Response response){
+        Set<String> ids=new HashSet<>();for(SearchEngine.Result result:response.results)ids.add(result.ayah.id);return ids;
+    }
+    private static int rank(SearchEngine.Response response,String id){
+        for(int i=0;i<response.results.size();i++)if(response.results.get(i).ayah.id.equals(id))return i+1;
+        return -1;
+    }
+    public static int run(Context context)throws Exception{
+        checks=0;long started=System.nanoTime();
+        try(ContentStore content=new ContentStore(context);TranslationStore translations=new TranslationStore(context)){
+            boolean cancelled=false;Thread.currentThread().interrupt();
+            try{translations.searchFields();}catch(java.util.concurrent.CancellationException expected){cancelled=true;}
+            finally{Thread.interrupted();}
+            check(cancelled,"A cancelled cold search must stop before normalizing the complete translation corpus");
+            SearchEngine engine=content.buildSearch(translations);
+            System.out.printf(Locale.ROOT,"Smart Quran actual-factory cold build: %.1f ms%n",(System.nanoTime()-started)/1e6);
+            String[][] examples={
+                {"मुझे नमाज और सब्र वाली आयत दिखाओ","Q:2:45"},
+                {"सब्र नमाज के बारे में आयत दिखाओ","Q:2:45"},
+                {"सब्र के बारे में आयत दिखाओ","Q:2:153"},
+                {"find verses about parents kindness","Q:17:23"},
+                {"माता पिता अच्छा व्यवहार","Q:17:23"},
+                {"आयत जिसमें अल्लाह की रहमत से निराश मत हो","Q:39:53"},
+                {"अल्लाह पक्षी आकाश","Q:16:79"},
+                {"आकाश पक्षी अल्लाह","Q:16:79"},
+                {"आसानी कठिनाई","Q:94:6"},
+                {"mushkil asani","Q:94:6"}
+            };
+            for(String[] example:examples){
+                SearchEngine.Response response=engine.search(example[0],10);int position=rank(response,example[1]);
+                check(position>0,"A supported remembered request lost its source: "+example[0]+" -> "+ids(response));
+                check(response.query.equals(example[0]),"Actual corpus retrieval replaced the query text");
+                if(response.trace.containsKey("search_request"))
+                    check(response.results.stream().allMatch(result->result.meaning&&!result.match.phrase),
+                        "A cleaned search request was presented as an original exact quotation");
+                System.out.printf(Locale.ROOT,"Smart Quran recall: %s -> %s rank %d; %.1f ms; %d candidates%n",
+                    example[0],example[1],position,response.elapsedNanos/1e6,response.candidates);
+            }
+            for(String[] reordered:new String[][]{
+                    {"सब्र नमाज","नमाज सब्र"},{"अल्लाह पक्षी आकाश","आकाश पक्षी अल्लाह"},
+                    {"patience prayer","prayer patience"}}){
+                check(ids(engine.search(reordered[0],6236)).equals(ids(engine.search(reordered[1],6236))),
+                    "Reordering the same remembered words changed full-corpus recall: "+Arrays.toString(reordered));
+            }
+            Ayah longAyah=content.ayah("Q:2:282");List<String> words=Arabic.tokens(Arabic.tolerant(longAyah.arabic));
+            check(words.indexOf("عليم")-words.indexOf("تداينتم")>80,"Distant-word fixture no longer spans the long source");
+            for(String query:Arrays.asList("تداينتم عليم","عليم تداينتم")){
+                SearchEngine.Response response=engine.search(query,10);int position=rank(response,longAyah.id);
+                check(position>0,"Source words separated by over80 positions were truncated: "+query);
+                SearchEngine.Result result=response.results.get(position-1);
+                check(result.ayah.arabic.equals(longAyah.arabic)&&result.match.matched==2,
+                    "Distant retrieval must return the one unchanged canonical source");
+            }
+            for(String absent:Arrays.asList("हदीस खोजो जिसमें क्वांटम कंप्यूटर है",
+                    "मुझे स्मार्टफोन ब्लूटूथ वाली आयत दिखाओ","find verses about quantum flux capacitor"))
+                check(engine.search(absent,10).results.isEmpty(),"Scaffold-only overlap fabricated a result: "+absent);
+            for(String query:Arrays.asList("ولا تقتلوا أنفسكم","أنفسكم ولا تقتلوا","ولاتقتلواانفسكم")){
+                Set<String> hits=ids(engine.search(query,6236));
+                check(hits.contains("Q:4:29")&&!hits.contains("Q:2:54")&&!hits.contains("Q:4:66"),
+                    "New recall lanes weakened existing negative-source protection");
+            }
+            check(ids(engine.search("kill yourselves",6236)).contains("Q:2:54"),
+                "Positive wording is retained as a control for the negative-source exclusion");
+            for(String query:Arrays.asList("don't kill yourselves","yourselves don’t kill",
+                    "न अपने आपको क़त्ल करो","ना अपने आपको क़त्ल करो")){
+                SearchEngine.Response response=engine.search(query,6236);Set<String> hits=ids(response);
+                check(hits.contains("Q:4:29")&&!hits.contains("Q:2:54"),
+                    "An explicit contraction/Hindi negative was discarded or matched positive source wording: "+query);
+                check(response.results.get(0).ayah.id.equals("Q:4:29"),"A supported negative request lost its best original source");
+            }
+            for(String[] sourceWords:new String[][]{
+                    {"show mercy","Q:23:118"},{"tell them that the water","Q:54:28"},
+                    {"أرني كيف تحيي الموتى","Q:2:260"},{"أعرض عن الجاهلين","Q:7:199"}}){
+                SearchEngine.Response response=engine.search(sourceWords[0],10);
+                check(!response.results.isEmpty()&&response.results.get(0).ayah.id.equals(sourceWords[1]),
+                    "A boundary verb was mistaken for a request: "+sourceWords[0]);
+                SearchEngine.Result first=response.results.get(0);
+                check(!first.meaning&&first.match.total==TextMatch.tokens(sourceWords[0]).size(),
+                    "Original source words were discarded as request metadata: "+sourceWords[0]);
+                if(!Arabic.hasArabic(sourceWords[0]))check(first.match.phrase,
+                    "An attested exact translation phrase lost its evidence label: "+sourceWords[0]);
+            }
+            for(String word:Arrays.asList("show","find","tell","أرني","أعرض"))
+                check(!engine.search(word,10).results.isEmpty(),"A real source word was erased as an empty request: "+word);
+            check(ids(engine.search("أعرض عن الجاهلين",6236)).equals(ids(engine.search("الجاهلين أعرض عن",6236))),
+                "Moving a real Arabic source verb changed it into search metadata");
+            Ayah target=content.ayah("Q:25:32");
+            for(String query:Arrays.asList("25, 32","२५, ३२","سورة ٢٥ آية ٣٢")){
+                SearchEngine.Response response=engine.search(query,10);
+                check(response.results.size()==1&&response.results.get(0).ayah.id.equals(target.id),
+                    "The indexed parser disagrees with a direct Quran reference");
+                SearchEngine.Response direct=SearchEngine.reference(query,target);
+                check(direct.results.size()==1&&direct.results.get(0).ayah.arabic.equals(target.arabic),
+                    "Index-free routing altered its canonical source");
+            }
+            int named=0;
+            for(int surah=1;surah<=114;surah++){
+                ContentStore.Surah meta=content.surah(surah);String id="Q:"+surah+":"+meta.count;
+                check(QuranReference.ayahCount(surah)==meta.count,"Named parser disagrees with bundled Surah bounds");
+                for(String name:Arrays.asList(meta.name,meta.arabic)){
+                    for(String query:Arrays.asList("surah "+name+" ayah "+meta.count,"ayah "+meta.count+" surah "+name)){
+                        QuranReference reference=QuranReference.parse(query);
+                        check(reference.isValid()&&reference.ayahId().equals(id),"Bundled source name did not resolve: "+query);
+                        SearchEngine.Response response=engine.search(query,10);
+                        check(response.results.size()==1&&response.results.get(0).ayah.id.equals(id)&&response.results.get(0).reference,
+                            "A source-named reference entered text retrieval instead of the exact source: "+query);
+                        named++;
+                    }
+                    QuranReference invalid=QuranReference.parse("surah "+name+" ayah "+(meta.count+1));
+                    check(invalid.state==QuranReference.State.INVALID,"Named reference silently accepted an out-of-range ayah");
+                }
+            }
+            System.out.println("Bundled named Quran references: "+named+" Arabic/roman normal/reversed forms, all114 boundaries passed");
+            List<Long> timings=new ArrayList<>();
+            for(int round=0;round<3;round++)for(String[] example:examples)
+                timings.add(engine.search(example[0],50).elapsedNanos);
+            Collections.sort(timings);
+            System.out.printf(Locale.ROOT,"Smart Quran warm host diagnostics: %d samples; median %.1f ms; p95 %.1f ms; max %.1f ms%n",
+                timings.size(),timings.get(timings.size()/2)/1e6,timings.get((int)Math.ceil(timings.size()*.95)-1)/1e6,
+                timings.get(timings.size()-1)/1e6);
+        }
+        return checks;
+    }
+    public static void main(String[] args)throws Exception{
+        Context context=new Context(new File(args[0]),new File(args[1]));
+        System.out.println("Smart Quran real-corpus checks: "+run(context)+" passed");
+    }
+}

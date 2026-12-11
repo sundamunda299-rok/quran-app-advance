@@ -2,6 +2,7 @@ package com.aaris.quran;
 
 import android.content.Context;
 import com.aaris.quran.core.MeaningSearch;
+import com.aaris.quran.core.SearchEngine;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import org.json.JSONObject;
@@ -29,6 +30,8 @@ final class TranslationStore implements AutoCloseable {
     }
     final List<Edition> editions=new ArrayList<>();final String packHash,notice;
     private static final int ENTRY_CACHE_LIMIT=512;
+    // Reserve an edition bind as well; older SQLite connections may allow only 999 total.
+    private static final int READ_BATCH_IDS=400;
     private final Map<String,Entry> entryCache=Collections.synchronizedMap(new LinkedHashMap<String,Entry>(ENTRY_CACHE_LIMIT,.75f,true){
         @Override protected boolean removeEldestEntry(Map.Entry<String,TranslationStore.Entry> eldest){return size()>ENTRY_CACHE_LIMIT;}
     });
@@ -114,34 +117,41 @@ final class TranslationStore implements AutoCloseable {
         List<String> missing=new ArrayList<>();
         for(String id:unique){Entry cached=entryCache.get(cacheKey(edition.id,id));if(cached!=null)out.put(id,cached);else missing.add(id);}
         if(missing.isEmpty())return out;
-        List<String> args=new ArrayList<>();args.add(edition.id);args.addAll(missing);
-        String marks=String.join(",",Collections.nCopies(missing.size(),"?"));
-        try(Cursor c=db.rawQuery("SELECT ayah_id,text,footnotes FROM translation WHERE edition_id=? AND ayah_id IN ("+marks+")",args.toArray(new String[0]))){
-            while(c.moveToNext()){
-                String id=c.getString(0);Entry value=new Entry(edition,c.getString(1),c.getString(2));entryCache.put(cacheKey(edition.id,id),value);out.put(id,value);
+        for(int start=0;start<missing.size();start+=READ_BATCH_IDS){
+            List<String> part=missing.subList(start,Math.min(start+READ_BATCH_IDS,missing.size()));
+            List<String> args=new ArrayList<>(part.size()+1);args.add(edition.id);args.addAll(part);
+            String marks=String.join(",",Collections.nCopies(part.size(),"?"));
+            try(Cursor c=db.rawQuery("SELECT ayah_id,text,footnotes FROM translation WHERE edition_id=? AND ayah_id IN ("+marks+")",args.toArray(new String[0]))){
+                while(c.moveToNext()){
+                    String id=c.getString(0);Entry value=new Entry(edition,c.getString(1),c.getString(2));entryCache.put(cacheKey(edition.id,id),value);out.put(id,value);
+                }
             }
         }
         return out;
     }
-    Map<String,String> searchText(){
-        Map<String,StringBuilder> builders=new HashMap<>();
+    Map<String,List<SearchEngine.HintField>> searchFields(){
+        Map<String,List<SearchEngine.HintField>> result=new HashMap<>();
         try(Cursor c=db.rawQuery(
             "SELECT t.ayah_id,t.text,e.language FROM translation t JOIN edition e ON e.id=t.edition_id ORDER BY t.edition_id,t.ayah_id",null)){
             while(c.moveToNext()){
+                if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();
                 String ayahId=c.getString(0),text=c.getString(1),language=c.getString(2);
-                StringBuilder out=builders.computeIfAbsent(ayahId,k->new StringBuilder());
-                out.append(text).append(' ');
+                List<SearchEngine.HintField> out=result.computeIfAbsent(ayahId,k->new ArrayList<>());
+                out.add(SearchEngine.HintField.source(text));
                 // Search-only Hinglish shadow. The displayed translation remains the exact archived source.
                 if("hi".equals(language)){
                     String roman=MeaningSearch.romanizeHindi(text);
-                    if(!roman.isEmpty())out.append(roman).append(' ');
+                    if(!roman.isEmpty())out.add(SearchEngine.HintField.generated(roman));
                 }
             }
         }
-        Map<String,String> result=new HashMap<>();
-        for(Map.Entry<String,StringBuilder> e:builders.entrySet())result.put(e.getKey(),e.getValue().toString());
+        if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();
         for(Map.Entry<String,String> e:easyHindi.searchText().entrySet()){
-            result.put(e.getKey(),result.getOrDefault(e.getKey(),"")+" "+e.getValue()+" "+MeaningSearch.romanizeHindi(e.getValue()));
+            if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();
+            List<SearchEngine.HintField> out=result.computeIfAbsent(e.getKey(),k->new ArrayList<>());
+            out.add(SearchEngine.HintField.source(e.getValue()));
+            String roman=MeaningSearch.romanizeHindi(e.getValue());
+            if(!roman.isEmpty())out.add(SearchEngine.HintField.generated(roman));
         }
         return result;
     }

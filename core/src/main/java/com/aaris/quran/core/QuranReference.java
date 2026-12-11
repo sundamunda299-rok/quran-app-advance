@@ -1,0 +1,544 @@
+package com.aaris.quran.core;
+
+import java.text.Normalizer;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * Bounded, whole-input Quran coordinates. Never extracts two numbers from remembered prose.
+ * Parsing is independent of Android and does not navigate: a valid intermediate keyboard or
+ * voice hypothesis must remain a preview until its caller owns a deliberate navigation event.
+ */
+public final class QuranReference {
+    public enum State { NOT_REFERENCE, INCOMPLETE, INVALID, VALID }
+
+    public static final int MAX_CHARS = 256;
+    // The immutable bundled Tanzil numbering; checked against the corpus and recitation addresses.
+    private static final int[] COUNTS = {
+        7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,
+        112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,
+        89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,
+        12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,
+        30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6
+    };
+    // Exact Arabic and roman names from the bundled quran.sqlite surah table, in ID order.
+    // Only explicit Surah/Ayah syntax may resolve a name; English meanings and guessed
+    // transliterations are deliberately absent. Actual-database regressions check every row.
+    private static final String[] SURAH_NAMES = {
+        "الفاتحة|Al-Faatiha",
+        "البقرة|Al-Baqara",
+        "آل عمران|Aal-i-Imraan",
+        "النساء|An-Nisaa",
+        "المائدة|Al-Maaida",
+        "الأنعام|Al-An'aam",
+        "الأعراف|Al-A'raaf",
+        "الأنفال|Al-Anfaal",
+        "التوبة|At-Tawba",
+        "يونس|Yunus",
+        "هود|Hud",
+        "يوسف|Yusuf",
+        "الرعد|Ar-Ra'd",
+        "ابراهيم|Ibrahim",
+        "الحجر|Al-Hijr",
+        "النحل|An-Nahl",
+        "الإسراء|Al-Israa",
+        "الكهف|Al-Kahf",
+        "مريم|Maryam",
+        "طه|Taa-Haa",
+        "الأنبياء|Al-Anbiyaa",
+        "الحج|Al-Hajj",
+        "المؤمنون|Al-Muminoon",
+        "النور|An-Noor",
+        "الفرقان|Al-Furqaan",
+        "الشعراء|Ash-Shu'araa",
+        "النمل|An-Naml",
+        "القصص|Al-Qasas",
+        "العنكبوت|Al-Ankaboot",
+        "الروم|Ar-Room",
+        "لقمان|Luqman",
+        "السجدة|As-Sajda",
+        "الأحزاب|Al-Ahzaab",
+        "سبإ|Saba",
+        "فاطر|Faatir",
+        "يس|Yaseen",
+        "الصافات|As-Saaffaat",
+        "ص|Saad",
+        "الزمر|Az-Zumar",
+        "غافر|Al-Ghaafir",
+        "فصلت|Fussilat",
+        "الشورى|Ash-Shura",
+        "الزخرف|Az-Zukhruf",
+        "الدخان|Ad-Dukhaan",
+        "الجاثية|Al-Jaathiya",
+        "الأحقاف|Al-Ahqaf",
+        "محمد|Muhammad",
+        "الفتح|Al-Fath",
+        "الحجرات|Al-Hujuraat",
+        "ق|Qaaf",
+        "الذاريات|Adh-Dhaariyat",
+        "الطور|At-Tur",
+        "النجم|An-Najm",
+        "القمر|Al-Qamar",
+        "الرحمن|Ar-Rahmaan",
+        "الواقعة|Al-Waaqia",
+        "الحديد|Al-Hadid",
+        "المجادلة|Al-Mujaadila",
+        "الحشر|Al-Hashr",
+        "الممتحنة|Al-Mumtahana",
+        "الصف|As-Saff",
+        "الجمعة|Al-Jumu'a",
+        "المنافقون|Al-Munaafiqoon",
+        "التغابن|At-Taghaabun",
+        "الطلاق|At-Talaaq",
+        "التحريم|At-Tahrim",
+        "الملك|Al-Mulk",
+        "القلم|Al-Qalam",
+        "الحاقة|Al-Haaqqa",
+        "المعارج|Al-Ma'aarij",
+        "نوح|Nooh",
+        "الجن|Al-Jinn",
+        "المزمل|Al-Muzzammil",
+        "المدثر|Al-Muddaththir",
+        "القيامة|Al-Qiyaama",
+        "الانسان|Al-Insaan",
+        "المرسلات|Al-Mursalaat",
+        "النبإ|An-Naba",
+        "النازعات|An-Naazi'aat",
+        "عبس|Abasa",
+        "التكوير|At-Takwir",
+        "الإنفطار|Al-Infitaar",
+        "المطففين|Al-Mutaffifin",
+        "الإنشقاق|Al-Inshiqaaq",
+        "البروج|Al-Burooj",
+        "الطارق|At-Taariq",
+        "الأعلى|Al-A'laa",
+        "الغاشية|Al-Ghaashiya",
+        "الفجر|Al-Fajr",
+        "البلد|Al-Balad",
+        "الشمس|Ash-Shams",
+        "الليل|Al-Lail",
+        "الضحى|Ad-Dhuhaa",
+        "الشرح|Ash-Sharh",
+        "التين|At-Tin",
+        "العلق|Al-Alaq",
+        "القدر|Al-Qadr",
+        "البينة|Al-Bayyina",
+        "الزلزلة|Az-Zalzala",
+        "العاديات|Al-Aadiyaat",
+        "القارعة|Al-Qaari'a",
+        "التكاثر|At-Takaathur",
+        "العصر|Al-Asr",
+        "الهمزة|Al-Humaza",
+        "الفيل|Al-Fil",
+        "قريش|Quraish",
+        "الماعون|Al-Maa'un",
+        "الكوثر|Al-Kawthar",
+        "الكافرون|Al-Kaafiroon",
+        "النصر|An-Nasr",
+        "المسد|Al-Masad",
+        "الإخلاص|Al-Ikhlaas",
+        "الفلق|Al-Falaq",
+        "الناس|An-Naas"
+    };
+    private static final Map<String, Integer> NAMED_SURAHS = namedSurahs();
+    /*
+     * Hindi cardinal data: Unicode CLDR common/rbnf/hi.xml, blob
+     * 91c242574514b6cdbd3534c6d14863282bfa89b6, spellout-cardinal, 0..99 and hundreds.
+     * https://github.com/unicode-org/cldr/blob/main/common/rbnf/hi.xml
+     * The small explicit spelling aliases below are application additions, not fuzzy matching.
+     *
+     * Copyright © 1991–2026 Unicode, Inc. Distributed under the Unicode data license:
+     * Permission is hereby granted, free of charge, to any person obtaining a copy of data
+     * files and any associated documentation (the "Data Files") or software and any associated
+     * documentation (the "Software") to deal in the Data Files or Software without restriction,
+     * including without limitation the rights to use, copy, modify, merge, publish, distribute,
+     * and/or sell copies of the Data Files or Software, and to permit persons to whom the Data
+     * Files or Software are furnished to do so, provided that either (a) this copyright and
+     * permission notice appear with all copies of the Data Files or Software, or (b) this
+     * copyright and permission notice appear in associated Documentation.
+     * THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+     * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR
+     * A PARTICULAR PURPOSE AND NONINFRINGEMENT OF THIRD PARTY RIGHTS. IN NO EVENT SHALL THE
+     * COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE BE LIABLE FOR ANY CLAIM, OR ANY
+     * SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES, OR ANY DAMAGES WHATSOEVER RESULTING FROM
+     * LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+     * TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+     * FILES OR SOFTWARE. Except as contained in this notice, the name of a copyright holder
+     * shall not be used in advertising or otherwise to promote the sale, use or other dealings
+     * in these Data Files or Software without prior written authorization of the copyright holder.
+     */
+    private static final String[] HINDI_CARDINALS = (
+        "शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पन्द्रह सोलह सत्रह अठारह उन्नीस "
+        + "बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस "
+        + "चालीस इकतालीस बयालीस तैंतालीस चौवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरेपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ "
+        + "साठ इकसठ बासठ तिरेसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उनासी "
+        + "अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानबे बानबे तिरानबे चौरानबे पंचानबे छियानबे सत्तानबे अट्ठानबे निन्यानबे"
+    ).split(" ");
+    private static final Map<String, Integer> HINDI_NUMBERS = hindiNumbers();
+    private static final String HINDI_ATOM = hindiNumberPattern();
+    private static final String LABELED_VALUE = "(?:[0-9]+|(?:(?:[0-9]+|" + HINDI_ATOM
+        + ")\\s+)?सौ(?:\\s+(?:[0-9]+|" + HINDI_ATOM + "))?|" + HINDI_ATOM + ")";
+    private static final String SURAH = "(?:surah|sura|surat|chapter|सूरह|सूरा|सूरत|सुरह|सुरा|सुरत|سورة|سوره|سورۃ|سورت|سورہ|السورة)";
+    private static final String AYAH = "(?:ayah|aya|ayat|aayah|aayat|verse|आयत|आयात|اية|ايات|ايت|الاية)";
+    private static final String NUMBER_WORD = "(?:number|no|num|नंबर|नम्बर|संख्या|नं|رقم|نمبر)";
+    private static final String CONNECTOR = "(?:of|in|and|ki|ka|ke|mein|की|का|के|में|और|كي|كا|كے|من|في|و)";
+    private static final String LABEL_GAP = "\\s*[:#.]?\\s*";
+    private static final String VALUE_GAP = LABEL_GAP + "(?:" + NUMBER_WORD + LABEL_GAP + ")?";
+    private static final String BETWEEN = "\\s*(?:[,;/.-]\\s*)?(?:" + CONNECTOR + "\\s*)?";
+    // A hyphen immediately before a numeric value is a sign, never a removable separator.
+    private static final String BEFORE_VALUE = "\\s*(?:[,;/.]\\s*)?(?:" + CONNECTOR + "\\s*)?";
+    private static final String SURAH_PART = SURAH + VALUE_GAP + "(" + LABELED_VALUE + ")";
+    private static final String AYAH_PART = AYAH + VALUE_GAP + "(" + LABELED_VALUE + ")";
+    private static final String NUMERIC_SURAH_PART = SURAH + VALUE_GAP + "([0-9]+)";
+    private static final String NUMERIC_AYAH_PART = AYAH + VALUE_GAP + "([0-9]+)";
+    private static final String NAME_VALUE = "([\\p{L}\\p{M}][\\p{L}\\p{M}\\s'’‘ʼ\\p{Pd}]{0,80}?)";
+    // Optional "no/number" belongs to numeric values; it must not consume "No" from Nooh.
+    private static final String NAMED_SURAH_PART = SURAH + LABEL_GAP + NAME_VALUE;
+    // Connectors following a name need a word boundary: the final "من" in الرحمن
+    // and "in" in Al-Mutaffifin are part of the name, not removable prose.
+    private static final String NAME_BETWEEN = "(?:\\s*(?:[,;/.-]\\s*)?|(?:\\s+|\\s*[,;/.-]\\s*)"
+        + CONNECTOR + "\\s+)";
+    private static final String PAIR_GAP = "\\s*(?:[,/:.]|\\s+)\\s*";
+    private static final Pattern PREFIX = Pattern.compile(
+        "^(?:quran|qur['’]?an|कुरान|क़ुरआन|कुरआन|क़ुरान|قران|القران|q)(?=$|[\\s:#0-9])\\s*[:#]?\\s*");
+    private static final Pattern PAIR = Pattern.compile("^([0-9]+)" + PAIR_GAP + "([0-9]+)$");
+    private static final Pattern FORWARD = Pattern.compile("^" + SURAH_PART + BETWEEN + AYAH_PART + "$" );
+    private static final Pattern REVERSE = Pattern.compile("^" + AYAH_PART + BETWEEN + SURAH_PART + "$" );
+    private static final Pattern NUMBER_FIRST = Pattern.compile(
+        "^(" + LABELED_VALUE + ")\\s*" + SURAH + BEFORE_VALUE + "(" + LABELED_VALUE + ")\\s*" + AYAH + "$" );
+    private static final Pattern NUMBER_FIRST_REVERSE = Pattern.compile(
+        "^(" + LABELED_VALUE + ")\\s*" + AYAH + BEFORE_VALUE + "(" + LABELED_VALUE + ")\\s*" + SURAH + "$" );
+    private static final Pattern SURAH_PAIR = Pattern.compile("^" + NUMERIC_SURAH_PART + PAIR_GAP + "([0-9]+)$");
+    private static final Pattern IMPLICIT_SURAH = Pattern.compile("^([0-9]+)" + BETWEEN + NUMERIC_AYAH_PART + "$" );
+    private static final Pattern NAMED_FORWARD = Pattern.compile("^" + NAMED_SURAH_PART + NAME_BETWEEN + AYAH_PART + "$" );
+    private static final Pattern NAMED_REVERSE = Pattern.compile("^" + AYAH_PART + BETWEEN + NAMED_SURAH_PART + "$" );
+    private static final Pattern NAME_FIRST = Pattern.compile(
+        "^" + NAME_VALUE + "\\s*" + SURAH + BEFORE_VALUE + "(" + LABELED_VALUE + ")\\s*" + AYAH + "$" );
+    private static final Pattern NAME_FIRST_REVERSE = Pattern.compile(
+        "^(" + LABELED_VALUE + ")\\s*" + AYAH + BETWEEN + NAME_VALUE + "\\s*" + SURAH + "$" );
+    private static final Pattern PARTIAL_NAMED_SURAH = Pattern.compile(
+        "^" + NAMED_SURAH_PART + "(?:" + NAME_BETWEEN + AYAH + VALUE_GAP + ")?$" );
+    // These do not infer a number. They only classify closed malformed values after
+    // a known exact name, so a sign, decimal or repeated coordinate gets useful help.
+    private static final Pattern NAMED_VALUE_SHAPE = Pattern.compile(
+        "^" + NAMED_SURAH_PART + NAME_BETWEEN + AYAH + VALUE_GAP + "(.+)$" );
+    private static final Pattern REVERSE_NAMED_VALUE_SHAPE = Pattern.compile(
+        "^" + AYAH + VALUE_GAP + "(.+?)" + BETWEEN + NAMED_SURAH_PART + "$" );
+    private static final Pattern NAME_FIRST_VALUE_SHAPE = Pattern.compile(
+        "^" + NAME_VALUE + "\\s*" + SURAH + BEFORE_VALUE + "(.+?)\\s*" + AYAH + "$" );
+    private static final Pattern REVERSE_NAME_FIRST_VALUE_SHAPE = Pattern.compile(
+        "^(.+?)\\s*" + AYAH + BETWEEN + NAME_VALUE + "\\s*" + SURAH + "$" );
+    private static final Pattern PARTIAL_SURAH = Pattern.compile(
+        "^" + SURAH_PART + "(?:" + BETWEEN + AYAH + VALUE_GAP + ")?$" );
+    private static final Pattern PARTIAL_AYAH = Pattern.compile(
+        "^" + AYAH_PART + "(?:" + BETWEEN + SURAH + VALUE_GAP + ")?$" );
+    private static final Pattern MISSING_AYAH = Pattern.compile("^([0-9]+)\\s*[,/:.]\\s*$");
+    private static final Pattern MISSING_SURAH = Pattern.compile("^[,/:.]\\s*([0-9]+)$");
+    private static final Pattern SINGLE_NUMBER = Pattern.compile("^[0-9]+$");
+    private static final Pattern NUMERIC_SHAPE = Pattern.compile("^[0-9\\s,:/.+\\-]+$");
+    private static final Pattern REFERENCE_WORD = Pattern.compile(
+        "^(?:" + SURAH + "|" + AYAH + "|" + NUMBER_WORD + "|" + CONNECTOR + ")$");
+    private static final Pattern SURAH_WORD = Pattern.compile("^" + SURAH + "$" );
+    private static final Pattern AYAH_WORD = Pattern.compile("^" + AYAH + "$" );
+    private static final Pattern COMMAND_PREFIX = Pattern.compile(
+        "^(?:(?:please\\s+)?(?:show(?:\\s+me)?|open|go\\s+to)|कृपया(?:\\s+मुझे)?|मुझे)\\s+");
+    private static final Pattern COMMAND_SUFFIX = Pattern.compile(
+        "\\s+(?:please|दिखाओ|दिखाएं|दिखाएँ|दिखाइए|दिखा दो|खोलो|खोलें|खोलिए|खोल दो)$");
+    private static final QuranReference NONE = new QuranReference(State.NOT_REFERENCE, 0, 0);
+
+    public final State state;
+    /** Coordinates are meaningful only for VALID; a known incomplete component may also be kept. */
+    public final int surah, ayah;
+    /** Empty for incomplete, invalid and ordinary text input. */
+    public final String canonical;
+
+    private QuranReference(State state, int surah, int ayah) {
+        this.state = state;
+        this.surah = surah;
+        this.ayah = ayah;
+        canonical = state == State.VALID ? surah + ":" + ayah : "";
+    }
+
+    public boolean isValid() { return state == State.VALID; }
+    public boolean isReference() { return state != State.NOT_REFERENCE; }
+    public String ayahId() { return isValid() ? "Q:" + canonical : ""; }
+    public static int ayahCount(int surah) { return surah < 1 || surah > COUNTS.length ? 0 : COUNTS[surah - 1]; }
+
+    public static QuranReference parse(String raw) {
+        // A long remembered passage belongs to text retrieval, never reference regexes or integers.
+        if (raw == null || raw.isEmpty() || raw.length() > MAX_CHARS) return NONE;
+        String text = normalize(raw);
+        if (text.isEmpty()) return NONE;
+        QuranReference direct = parseReference(text);
+        if (direct.isReference()) return direct;
+        // A closed request wrapper is removable only at the edges of an otherwise whole
+        // reference. No embedded-number extraction, negation deletion or prose rewriting.
+        Matcher leading = COMMAND_PREFIX.matcher(text);
+        String command = leading.find() ? text.substring(leading.end()) : text;
+        Matcher trailing = COMMAND_SUFFIX.matcher(command);
+        if (trailing.find()) command = command.substring(0, trailing.start());
+        return command.equals(text) ? NONE : parseReference(command.trim());
+    }
+
+    private static QuranReference parseReference(String text) {
+        Matcher prefix = PREFIX.matcher(text);
+        boolean explicitQuran = prefix.find();
+        if (explicitQuran) text = text.substring(prefix.end()).trim();
+        if (text.isEmpty()) return explicitQuran ? incomplete(0, 0) : NONE;
+
+        Matcher match = PAIR.matcher(text);
+        if (match.matches()) return coordinate(match.group(1), match.group(2));
+        match = FORWARD.matcher(text);
+        if (match.matches()) return coordinate(match.group(1), match.group(2));
+        match = REVERSE.matcher(text);
+        if (match.matches()) return coordinate(match.group(2), match.group(1));
+        match = NUMBER_FIRST.matcher(text);
+        if (match.matches()) return coordinate(match.group(1), match.group(2));
+        match = NUMBER_FIRST_REVERSE.matcher(text);
+        if (match.matches()) return coordinate(match.group(2), match.group(1));
+        match = SURAH_PAIR.matcher(text);
+        if (match.matches()) return coordinate(match.group(1), match.group(2));
+        match = IMPLICIT_SURAH.matcher(text);
+        if (match.matches()) return coordinate(match.group(1), match.group(2));
+        match = NAMED_FORWARD.matcher(text);
+        if (match.matches()) {
+            QuranReference named = namedCoordinate(match.group(1), match.group(2));
+            if (named.isReference()) return named;
+        }
+        match = NAMED_REVERSE.matcher(text);
+        if (match.matches()) {
+            QuranReference named = namedCoordinate(match.group(2), match.group(1));
+            if (named.isReference()) return named;
+        }
+        match = NAME_FIRST.matcher(text);
+        if (match.matches()) {
+            QuranReference named = namedCoordinate(match.group(1), match.group(2));
+            if (named.isReference()) return named;
+        }
+        match = NAME_FIRST_REVERSE.matcher(text);
+        if (match.matches()) {
+            QuranReference named = namedCoordinate(match.group(2), match.group(1));
+            if (named.isReference()) return named;
+        }
+
+        match = PARTIAL_SURAH.matcher(text);
+        if (match.matches()) return partialSurah(match.group(1));
+        match = PARTIAL_AYAH.matcher(text);
+        if (match.matches()) return partialAyah(match.group(1));
+        match = PARTIAL_NAMED_SURAH.matcher(text);
+        if (match.matches()) {
+            int surah = namedSurah(match.group(1));
+            if (surah != 0) return incomplete(surah, 0);
+        }
+        match = MISSING_AYAH.matcher(text);
+        if (match.matches()) return partialSurah(match.group(1));
+        match = MISSING_SURAH.matcher(text);
+        if (match.matches()) return partialAyah(match.group(1));
+        if (SINGLE_NUMBER.matcher(text).matches()) {
+            // A lone number belongs to existing Hadith number routing unless explicitly Quran.
+            return explicitQuran ? partialSurah(text) : NONE;
+        }
+        if (NUMERIC_SHAPE.matcher(text).matches()) {
+            // Three spaced single digits are an existing spoken Hadith-number grammar. Only
+            // explicit Quran or coordinate punctuation makes malformed numeric input our own.
+            if (explicitQuran || hasCoordinatePunctuation(text)) return invalid(0, 0);
+            return NONE;
+        }
+        match = NAMED_VALUE_SHAPE.matcher(text);
+        if (match.matches()) {
+            QuranReference malformed = malformedNamedValue(match.group(1), match.group(2));
+            if (malformed.isReference()) return malformed;
+        }
+        match = REVERSE_NAMED_VALUE_SHAPE.matcher(text);
+        if (match.matches()) {
+            QuranReference malformed = malformedNamedValue(match.group(2), match.group(1));
+            if (malformed.isReference()) return malformed;
+        }
+        match = NAME_FIRST_VALUE_SHAPE.matcher(text);
+        if (match.matches()) {
+            QuranReference malformed = malformedNamedValue(match.group(1), match.group(2));
+            if (malformed.isReference()) return malformed;
+        }
+        match = REVERSE_NAME_FIRST_VALUE_SHAPE.matcher(text);
+        if (match.matches()) {
+            QuranReference malformed = malformedNamedValue(match.group(2), match.group(1));
+            if (malformed.isReference()) return malformed;
+        }
+        return labeledShape(text);
+    }
+
+    private static QuranReference coordinate(String chapter, String verse) {
+        return coordinate(number(chapter), number(verse));
+    }
+    private static QuranReference coordinate(int surah, int ayah) {
+        if (ayahCount(surah) == 0 || ayah < 1 || ayah > ayahCount(surah)) return invalid(surah, ayah);
+        return new QuranReference(State.VALID, surah, ayah);
+    }
+    private static QuranReference namedCoordinate(String name, String verse) {
+        int surah = namedSurah(name);
+        return surah == 0 ? NONE : coordinate(surah, number(verse));
+    }
+    private static QuranReference malformedNamedValue(String name, String value) {
+        int surah = namedSurah(name);
+        if (surah == 0) return NONE;
+        boolean numberSeen = false;
+        for (String token : value.split("[\\s,:/.#;\\-+]+")) {
+            if (token.isEmpty()) continue;
+            if (!SINGLE_NUMBER.matcher(token).matches() && !HINDI_NUMBERS.containsKey(token)
+                    && !token.equals("सौ")) return NONE;
+            numberSeen = true;
+        }
+        // Unknown words (including negation) remain a text query. Never pick one number
+        // from malformed input or reinterpret this shape as a valid reference.
+        return numberSeen ? invalid(surah, 0) : NONE;
+    }
+    private static QuranReference partialSurah(String value) {
+        int surah = number(value);
+        return ayahCount(surah) == 0 ? invalid(surah, 0) : incomplete(surah, 0);
+    }
+    private static QuranReference partialAyah(String value) {
+        int ayah = number(value);
+        return ayah < 1 || ayah > 286 ? invalid(0, ayah) : incomplete(0, ayah);
+    }
+    private static QuranReference incomplete(int surah, int ayah) { return new QuranReference(State.INCOMPLETE, surah, ayah); }
+    private static QuranReference invalid(int surah, int ayah) { return new QuranReference(State.INVALID, surah, ayah); }
+
+    private static int number(String value) {
+        Integer cardinal = HINDI_NUMBERS.get(value);
+        if (cardinal != null) return cardinal;
+        if (value.indexOf('स') >= 0) {
+            String[] parts = value.split(" ");
+            int hundredAt = parts[0].equals("सौ") ? 0 : parts.length > 1 && parts[1].equals("सौ") ? 1 : -1;
+            if (hundredAt < 0 || parts.length > hundredAt + 2) return 1000;
+            int factor = hundredAt == 0 ? 1 : smallNumber(parts[0]);
+            int remainder = parts.length == hundredAt + 2 ? smallNumber(parts[hundredAt + 1]) : 0;
+            if (factor < 1 || factor > 9 || remainder < 0 || remainder > 99) return 1000;
+            return factor * 100 + remainder;
+        }
+        return digits(value);
+    }
+
+    private static int smallNumber(String value) {
+        Integer cardinal = HINDI_NUMBERS.get(value);
+        return cardinal != null ? cardinal : digits(value);
+    }
+
+    private static int digits(String value) {
+        int result = 0;
+        if (value.isEmpty()) return 1000;
+        for (int i = 0; i < value.length(); i++) {
+            char digit = value.charAt(i);
+            if (digit < '0' || digit > '9') return 1000;
+            result = result * 10 + digit - '0';
+            // Every valid component is <=286. Sentinel 1000 also keeps large pasted integers
+            // bounded without Integer.parseInt overflow or manufacturing a clamped coordinate.
+            if (result > 999) return 1000;
+        }
+        return result;
+    }
+
+    private static Map<String, Integer> hindiNumbers() {
+        LinkedHashMap<String, Integer> values = new LinkedHashMap<>();
+        for (int number = 0; number < HINDI_CARDINALS.length; number++)
+            values.put(Normalizer.normalize(HINDI_CARDINALS[number], Normalizer.Form.NFKC), number);
+        aliases(values, 5, "पांच"); aliases(values, 6, "छः"); aliases(values, 15, "पंद्रह");
+        aliases(values, 27, "सत्ताइस"); aliases(values, 28, "अट्ठाइस"); aliases(values, 31, "इकत्तीस");
+        aliases(values, 44, "चवालीस"); aliases(values, 53, "तिरपन"); aliases(values, 63, "तिरसठ");
+        aliases(values, 64, "चौसठ"); aliases(values, 79, "उन्नासी");
+        aliases(values, 91, "इक्यानवे"); aliases(values, 92, "बानवे", "बयानवे", "बयानबे");
+        aliases(values, 93, "तिरानवे"); aliases(values, 94, "चौरानवे");
+        aliases(values, 95, "पंचानवे", "पचानवे", "पचानबे"); aliases(values, 96, "छियानवे");
+        aliases(values, 97, "सत्तानवे"); aliases(values, 98, "अट्ठानवे"); aliases(values, 99, "निन्यानवे");
+        return Collections.unmodifiableMap(values);
+    }
+
+    private static void aliases(Map<String, Integer> values, int number, String... words) {
+        for (String word : words) values.put(Normalizer.normalize(word, Normalizer.Form.NFKC), number);
+    }
+
+    private static String hindiNumberPattern() {
+        StringBuilder pattern = new StringBuilder("(?:");
+        for (String word : HINDI_NUMBERS.keySet()) {
+            if (pattern.length() > 3) pattern.append('|');
+            pattern.append(Pattern.quote(word));
+        }
+        return pattern.append(')').toString();
+    }
+
+    private static Map<String, Integer> namedSurahs() {
+        LinkedHashMap<String, Integer> names = new LinkedHashMap<>();
+        for (int at = 0; at < SURAH_NAMES.length; at++) {
+            for (String name : SURAH_NAMES[at].split("\\|")) {
+                String key = nameKey(name);
+                Integer previous = names.get(key);
+                // A future metadata collision must abstain instead of choosing the first ID.
+                names.put(key, previous == null || previous == at + 1 ? at + 1 : 0);
+            }
+        }
+        return Collections.unmodifiableMap(names);
+    }
+
+    private static int namedSurah(String name) {
+        Integer surah = NAMED_SURAHS.get(nameKey(name));
+        return surah == null ? 0 : surah;
+    }
+
+    private static String nameKey(String name) {
+        String source = normalize(name);
+        StringBuilder key = new StringBuilder(source.length());
+        for (int at = 0; at < source.length();) {
+            int cp = source.codePointAt(at); at += Character.charCount(cp);
+            if (Character.isWhitespace(cp) || Character.getType(cp) == Character.DASH_PUNCTUATION
+                    || cp == '\'' || cp == 0x2018 || cp == 0x2019 || cp == 0x2BC) continue;
+            key.appendCodePoint(cp);
+        }
+        return key.toString();
+    }
+
+    private static boolean hasCoordinatePunctuation(String text) {
+        for (int i = 0; i < text.length(); i++) if (",:/.–—-+".indexOf(text.charAt(i)) >= 0) return true;
+        return false;
+    }
+
+    private static QuranReference labeledShape(String text) {
+        // Recognize a partial reference vocabulary, but never delete arbitrary prose around it.
+        String separated = text.replaceAll("(?<=[\\p{L}\\p{M}])(?=[0-9])|(?<=[0-9])(?=[\\p{L}\\p{M}])", " ");
+        String[] tokens = separated.split("[\\s,:/.#;\\-+]+");
+        int surahs = 0, ayahs = 0, numbers = 0;
+        for (String token : tokens) {
+            if (token.isEmpty()) continue;
+            if (SINGLE_NUMBER.matcher(token).matches()) { numbers++; continue; }
+            if (HINDI_NUMBERS.containsKey(token) || token.equals("सौ")) { numbers++; continue; }
+            if (!REFERENCE_WORD.matcher(token).matches()) return NONE;
+            if (SURAH_WORD.matcher(token).matches()) surahs++;
+            if (AYAH_WORD.matcher(token).matches()) ayahs++;
+        }
+        if (surahs == 0 && ayahs == 0) return NONE;
+        if (surahs > 1 || ayahs > 1 || numbers >= 2) return invalid(0, 0);
+        return incomplete(0, 0);
+    }
+
+    private static String normalize(String raw) {
+        String source = Normalizer.normalize(raw, Normalizer.Form.NFKC);
+        StringBuilder out = new StringBuilder(source.length());
+        for (int at = 0; at < source.length();) {
+            int cp = source.codePointAt(at); at += Character.charCount(cp);
+            if (Arabic.searchMark(cp) || Character.getType(cp) == Character.FORMAT) continue;
+            int digit = Character.digit(cp, 10);
+            if (digit >= 0) { out.append((char) ('0' + digit)); continue; }
+            if (Character.isWhitespace(cp) || Character.isSpaceChar(cp)) { out.append(' '); continue; }
+            if (cp == 0x623 || cp == 0x625 || cp == 0x622 || cp == 0x671) cp = 0x627;
+            if (cp == 0x6CC) cp = 0x64A;
+            if (cp == 0x6A9) cp = 0x643;
+            if (cp == 0x60C || cp == 0x3001 || cp == 0xFF64) cp = ',';
+            if (cp == 0x2236) cp = ':';
+            if (cp == 0x6D4) cp = '.';
+            out.appendCodePoint(cp);
+        }
+        return out.toString().toLowerCase(Locale.ROOT).trim().replaceAll(" +", " ");
+    }
+}

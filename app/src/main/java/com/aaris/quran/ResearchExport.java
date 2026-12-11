@@ -62,9 +62,10 @@ final class ResearchExport {
     }
     static String hadithRetrievalLabel(HadithStore.Hit hit){
         if(hit==null)return "SELECTED SOURCE · retrieval details unavailable.";
-        if(hit.selectionOnly)return "SELECTED SOURCE · restored selection; search-match details are unavailable after screen recreation.";
+        if(hit.selectionOnly)return "SELECTED SOURCE · restored selection; search-match details are unavailable.";
         if(hit.reference)return "REFERENCE MATCH";
         if(hit.match==null)return "SELECTED SOURCE · retrieval details unavailable.";
+        if(hit.topic)return "RELATED TOPIC · Curated search terms occur in this original Arabic source. This is a search aid, not a translation, exact wording match, or authenticity assessment.";
         return hit.match.band+" TEXT MATCH · "+hit.match.explanation();
     }
     private static void requireRecordCount(int count){

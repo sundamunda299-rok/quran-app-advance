@@ -4,6 +4,7 @@ import android.os.CancellationSignal;
 import com.aaris.quran.core.*;
 import java.util.*;
 import java.util.concurrent.CancellationException;
+import java.util.function.Supplier;
 
 /** Fuses independent corpus results and speech hypotheses without inventing source text. */
 final class FederatedSearch {
@@ -27,9 +28,24 @@ final class FederatedSearch {
         TextMatch match() { return quran!=null?quran.match:hadith.match; }
         boolean reference() { return quran!=null?quran.reference:hadith.reference; }
     }
-    static final Comparator<Entry> ORDER = (a,b) -> FederatedRank.compare(
+    static final Comparator<Entry> ORDER = (a,b) -> {
+        int tier=Integer.compare(evidenceTier(a),evidenceTier(b));
+        if(tier!=0)return tier;
+        return FederatedRank.compare(
         a.reference(),a.match(),a.quran!=null,a.hypothesis,a.id,a.quran==null||a.match().total<2?0:a.quran.sourceWordCount,
         b.reference(),b.match(),b.quran!=null,b.hypothesis,b.id,b.quran==null||b.match().total<2?0:b.quran.sourceWordCount);
+    };
+    /** A global key keeps cross-corpus ordering transitive; topic labels do not imply weak evidence. */
+    private static int evidenceTier(Entry entry){
+        if(entry.reference())return 0;
+        TextMatch match=entry.match();
+        boolean semantic=entry.hadith!=null&&entry.hadith.topic||entry.quran!=null&&entry.quran.meaning;
+        boolean complete=match.total>0&&match.matched==match.total&&match.exact==match.total;
+        if(!semantic&&!match.pronunciation&&(complete||match.verifiedSpacing))return 1;
+        // Source-grounded Hadith topics compete with Quran meaning/partial/pronunciation
+        // evidence, while a complete original quotation retains priority in either corpus.
+        return 2;
+    }
 
     static final class QuranLane {
         final LinkedHashMap<String,Entry> entries=new LinkedHashMap<>();
@@ -71,12 +87,20 @@ final class FederatedSearch {
     }
     static QuranLane quran(SearchEngine engine,List<String> queries,int scope,
                            boolean liveVoice,CancellationSignal signal) {
+        return quran(null,()->engine,queries,scope,liveVoice,signal);
+    }
+    /** Exact coordinates use the source store without waiting for a full-text index build. */
+    static QuranLane quran(ContentStore content,Supplier<SearchEngine> engine,List<String> queries,int scope,
+                           boolean liveVoice,CancellationSignal signal) {
         QuranLane lane=new QuranLane();
         List<String> inputs=queries(null,queries);
         for(int i=0;i<inputs.size();i++) {
             cancelled(signal); UnifiedQuery intent=UnifiedQuery.parse(inputs.get(i),scope);
             if(!intent.quran)continue;
-            SearchEngine.Response response=engine.search(intent.quranText,liveVoice?201:6236);
+            QuranReference reference=intent.quranReference;
+            SearchEngine.Response response=content!=null&&reference.isReference()
+                ?SearchEngine.reference(inputs.get(i),reference.isValid()?content.ayah(reference.ayahId()):null)
+                :engine.get().search(reference.isReference()?inputs.get(i):intent.quranText,liveVoice?201:6236);
             cancelled(signal);lane.responses.add(response);
             int count=liveVoice?Math.min(200,response.results.size()):response.results.size();
             lane.limited|=count<response.results.size();
@@ -87,6 +111,18 @@ final class FederatedSearch {
         }
         cancelled(signal);
         return lane;
+    }
+    static boolean needsQuran(List<String> queries,int scope){
+        for(String query:queries)if(UnifiedQuery.parse(query,scope).quran)return true;
+        return false;
+    }
+    static boolean needsHadith(List<String> queries,int scope){
+        for(String query:queries)if(UnifiedQuery.parse(query,scope).hadith)return true;
+        return false;
+    }
+    static boolean referencesOnly(List<String> queries,int scope){
+        for(String query:queries){UnifiedQuery intent=UnifiedQuery.parse(query,scope);if(intent.quran&&!intent.quranReference.isReference())return false;}
+        return true;
     }
     static HadithLane hadith(HadithStore store,List<String> queries,int scope,CancellationSignal signal) {
         if(signal==null)signal=new CancellationSignal();

@@ -11,6 +11,7 @@ import android.text.*;
 import android.text.InputFilter;
 import android.view.*;
 import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.EditorInfo;
 import android.widget.*;
 import com.aaris.quran.Glass.Surface;
 import com.aaris.quran.core.*;
@@ -94,7 +95,7 @@ public final class MainActivity extends Activity {
     private final AtomicInteger searchGeneration=new AtomicInteger();
     private final AtomicInteger readerPrefetchGeneration=new AtomicInteger();
     private final AtomicInteger hadithBrowseGeneration=new AtomicInteger();
-    private Future<?> searchTask,quranSearchTask,readerPrefetchTask,hadithBrowseTask;
+    private Future<?> searchTask,quranSearchTask,searchRenderTask,readerPrefetchTask,hadithBrowseTask;
     private CancellationSignal searchCancellation;
     private Runnable searchTimeout;
     private int pendingCorpora,pendingSearchJobs;
@@ -127,7 +128,7 @@ public final class MainActivity extends Activity {
     private final Map<String,JSONObject> selectionTrace=new LinkedHashMap<>();
     private final Map<String,List<TextView>> evidenceControls=new HashMap<>();
     private static final int EXPORT=700,IMPORT=701,OVERLAY_PERMISSION=702,NOTIFICATIONS=703,VOICE_PERMISSION=705;
-    private static final int SEARCH_RENDER_BATCH=8;
+    private static final int SEARCH_RENDER_BATCH=8,SEARCH_PAGE_SIZE=50;
     private static final class HadithCardMeta {
         final List<String> grades;
         HadithCardMeta(List<String> grades){this.grades=grades==null?Collections.emptyList():grades;}
@@ -398,7 +399,8 @@ public final class MainActivity extends Activity {
         refreshVoiceUi();scheduleVoiceDockPosition();
     }
     private void nav(String icon,String title,int index){
-        LinearLayout v=column(this);v.setGravity(Gravity.CENTER);pad(v,4,7);
+        boolean largeText=getResources().getConfiguration().fontScale>=1.5f;
+        LinearLayout v=column(this);v.setGravity(Gravity.CENTER);pad(v,largeText?0:4,7);
         int ink=tab==index?appearance.buttonInk():MUTED;
         if(appearance.isIvoryPaper()){
             int fill=tab==index?Appearance.mix(appearance.surface,appearance.accent,.11f):Color.TRANSPARENT;
@@ -421,7 +423,8 @@ public final class MainActivity extends Activity {
             }
             x.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);tab=index;quietReader=false;if(index==1)reading=true;show();
         });Glass.motion(v);
-        LinearLayout.LayoutParams item=new LinearLayout.LayoutParams(0,-2,1);item.setMargins(dp(this,3),0,dp(this,3),0);bottom.addView(v,item);
+        int navMargin=dp(this,largeText?1:3);
+        LinearLayout.LayoutParams item=new LinearLayout.LayoutParams(0,-2,1);item.setMargins(navMargin,0,navMargin,0);bottom.addView(v,item);
     }
     private View iconButton(String icon,String description,Runnable action){
         return iconButton(icon,description,action,false);
@@ -694,6 +697,7 @@ public final class MainActivity extends Activity {
         if(searchCancellation!=null)searchCancellation.cancel();searchCancellation=null;
         if(searchTask!=null)searchTask.cancel(true);
         if(quranSearchTask!=null)quranSearchTask.cancel(true);
+        if(searchRenderTask!=null)searchRenderTask.cancel(true);
         long ticket=voiceSearchTicket;voiceSearchTicket=0;completeVoiceDispatch(ticket,false);
     }
     private CancellationSignal beginSearch(int generation,TextView status){
@@ -759,9 +763,9 @@ public final class MainActivity extends Activity {
         int end=Math.min(cursor+SEARCH_RENDER_BATCH,response.hits.size());
         for(HadithStore.Hit hit:response.hits.subList(cursor,end)){
             LinearLayout wrapper=column(this);list.addView(wrapper);
-            wrapper.addView(label(browse?"COLLECTION RECORD":hit.reference?"REFERENCE MATCH":hit.match.band+(hit.match.spacingRepaired?" SPACING MATCH":" TEXT MATCH")));
-            hadithResultCard(wrapper,hit.record,metadata.get(hit.record.id),hit.reference||browse?"":hit.evidenceQuery.isEmpty()?q:hit.evidenceQuery,!hit.evidenceQuery.isEmpty());
-            if(!hit.reference&&!browse)searchMatchDetails(wrapper,hit.match.explanation()+" · Match level is text similarity, not authenticity");
+            wrapper.addView(label(browse?"COLLECTION RECORD":hit.reference?"REFERENCE MATCH":hit.topic?"RELATED TOPIC":hit.match.band+(hit.match.spacingRepaired?" SPACING MATCH":" TEXT MATCH")));
+            hadithResultCard(wrapper,hit.record,metadata.get(hit.record.id),hit.reference||browse?"":hit.evidenceQuery.isEmpty()?q:hit.evidenceQuery,!hit.topic&&!hit.evidenceQuery.isEmpty());
+            if(!hit.reference&&!browse)searchMatchDetails(wrapper,hadithMatchDetails(hit));
             wrapper.addView(button("Remember this match",()->rememberSearch(true,q,hit.record.id)));
             CheckBox select=new CheckBox(this);select.setText("Select for PDF");select.setTextColor(INK);select.setMinHeight(dp(this,48));select.setChecked(selectedHadith.contains(hit.record.id));wrapper.addView(select);
             select.setOnCheckedChangeListener((v,checked)->{
@@ -1282,7 +1286,14 @@ public final class MainActivity extends Activity {
             openOtherAppsAfterAmbientStart=false;AmbientSettings.status(this,false,"Start failed");toast("Timer could not start. Try again.");
         }
     }
-    @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){super.onRequestPermissionsResult(request,permissions,results);if(request==NOTIFICATIONS)beginAmbient();if(request==VOICE_PERMISSION){boolean granted=results.length>0&&results[0]==PackageManager.PERMISSION_GRANTED;if(granted&&pendingVoiceStart)startVoiceSession();else{pendingVoiceStart=false;toast("Microphone permission was not granted. Typed search is available.");}}}
+    @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){
+        super.onRequestPermissionsResult(request,permissions,results);
+        if(request==NOTIFICATIONS)beginAmbient();
+        if(request!=VOICE_PERMISSION||!pendingVoiceStart||isDestroyed())return;
+        boolean granted=results.length>0&&results[0]==PackageManager.PERMISSION_GRANTED;
+        if(granted)startVoiceSession();
+        else{pendingVoiceStart=false;toast("Microphone permission was not granted. Typed search is available.");}
+    }
     private void library(){
         mainTabHeading("Quran");LinearLayout page=scrollBody();pad(page,16,4);
         LinearLayout filterBox=row(this);pad(filterBox,12,0);filterBox.setGravity(Gravity.CENTER_VERTICAL);filterBox.setBackground(new Surface(this,Surface.Kind.PANEL,highContrast));
@@ -2905,7 +2916,7 @@ public final class MainActivity extends Activity {
                         for(SearchEngine.Result result:quran.results)addVoiceCandidate(candidates,result.ayah.id,result.ayah.ordinal,result.ayah.arabic,phrases);
                         if(app.hadith!=null){
                             HadithStore.SearchPage hadith=app.hadith.searchPage(phrase,16,0,voiceSignal);
-                            for(HadithStore.Hit hit:hadith.hits){records.put(hit.record.id,hit.record);addVoiceCandidate(candidates,hit.record.id,-1,hit.record.arabic,phrases);}
+                            for(HadithStore.Hit hit:hadith.hits)if(!hit.topic){records.put(hit.record.id,hit.record);addVoiceCandidate(candidates,hit.record.id,-1,hit.record.arabic,phrases);}
                         }
                     }
                 }
@@ -3042,6 +3053,10 @@ public final class MainActivity extends Activity {
     }
     private static String quranMatchDescription(SearchEngine.Result result){
         return result.reference?"AYAH REFERENCE":result.match.band+(result.pronunciation?" PRONUNCIATION MATCH":result.meaning?" MEANING MATCH":result.match.spacingRepaired?" SPACING MATCH":" TEXT MATCH")+" · "+result.match.explanation();
+    }
+    private static String hadithMatchDetails(HadithStore.Hit hit){
+        return hit.topic?"Related topic words occur in this original Arabic source. This is a search aid, not a translation or an authenticity assessment."
+            :hit.match.explanation()+" · Match level is text similarity, not authenticity";
     }
     private void searchMatchDetails(LinearLayout parent,String details){
         if(details==null||details.isEmpty())return;
@@ -3322,34 +3337,45 @@ public final class MainActivity extends Activity {
         cancelVoiceFollow(dispatchingVoiceTicket==0);voiceFollowMode=false;disposeReaderGlide();searchField=null;searchStatus=null;renderedSearchQuery=null;
         captureReaderPosition();readerScroll=null;restoringReader=null;readerListenButton=null;readerVerses.clear();readerPlayButtons.clear();readerBookmarkButtons.clear();evidenceControls.clear();hidePeek();searching=true;layout.removeAllViews();operationBanner=null;wordAudioReaderButton=null;
         header=row(this);pad(header,16,10);layout.addView(header);header.addView(iconButton("back","Back",this::show));
-        TextView title=text(this,"Search Quran & Hadith",20,INK);header.addView(title,new LinearLayout.LayoutParams(0,-2,1));
+        TextView title=text(this,"Search",20,INK);title.setContentDescription("Search Quran and Hadith");header.addView(title,new LinearLayout.LayoutParams(0,-2,1));
         header.addView(iconButton("share","Share search results as PDF",()->{
-            if(quranHits.isEmpty()&&hadithHits.isEmpty()){toast("Search first, then share results");return;}
+            boolean hasQuran=!quranHits.isEmpty()||!selectedEvidence.isEmpty();
+            boolean hasHadith=!hadithHits.isEmpty()||!selectedHadith.isEmpty();
+            if(!hasQuran&&!hasHadith){toast("Search first, then share results");return;}
             if(!currentSearchResults()){toast("Wait for the current search results before sharing");return;}
-            if(quranHits.isEmpty())shareResearch(true);else if(hadithHits.isEmpty())shareResearch(false);
+            if(!hasQuran)shareResearch(true);else if(!hasHadith)shareResearch(false);
             else new AlertDialog.Builder(this).setTitle("Share results").setItems(new String[]{"Quran results","Hadith results"},(dialog,index)->shareResearch(index==1)).show();
         }));
         operationBanner=button("",this::openOperationStatus);operationBanner.setVisibility(View.GONE);layout.addView(operationBanner);refreshOperationUi();
         LinearLayout fieldContainer=column(this);pad(fieldContainer,20,0);layout.addView(fieldContainer);
-        EditText query=new EditText(this);query.setTextColor(INK);query.setHintTextColor(MUTED);query.setTextSize(17);
-        query.setHint(searchScope==UnifiedQuery.HADITH?(app.hadith==null?"Arabic Hadith text or collection/reference":app.hadith.searchHint()):"Paste any remembered text · Arabic, Hindi, Hinglish, English or reference");query.setMinLines(1);query.setMaxLines(4);
+        EditText query=new SearchInput(this);query.setTextColor(INK);query.setHintTextColor(MUTED);query.setTextSize(17);
+        query.setHint(searchScope==UnifiedQuery.HADITH?(app.hadith==null?"Hadith words, a topic or reference":app.hadith.searchHint()):"Words, a topic, or 25, 32");query.setMinLines(1);query.setMaxLines(4);
         query.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_MULTI_LINE);query.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        query.setImeOptions(EditorInfo.IME_ACTION_SEARCH|EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        query.setContentDescription("Search Quran and Hadith");query.setMinimumHeight(dp(this,56));
         // Do not truncate pasted remembered text. LongQuery keeps retrieval work bounded instead.
-        pad(query,16,8);query.setBackground(new Surface(this,Surface.Kind.PANEL,highContrast));fieldContainer.addView(query,new LinearLayout.LayoutParams(-1,-2));
+        LinearLayout searchBox=column(this);searchBox.setBackground(new Surface(this,Surface.Kind.PANEL,highContrast));
+        fieldContainer.addView(searchBox,new LinearLayout.LayoutParams(-1,-2));
+        pad(query,16,8);query.setBackgroundColor(Color.TRANSPARENT);searchBox.addView(query,new LinearLayout.LayoutParams(-1,-2));
+        LinearLayout searchActions=row(this);pad(searchActions,10,0);searchBox.addView(searchActions);
+        TextView searchHelp=text(this,searchScope==UnifiedQuery.HADITH?"Any word order · e.g. Bukhari 1":"Any word order · 25, 32 opens an ayah",12,MUTED);searchActions.addView(searchHelp,new LinearLayout.LayoutParams(0,-2,1));
+        final Runnable[] submitSearch={null};
+        View clearSearch=iconButton("close","Clear search",()->{query.setText("");query.requestFocus();});searchActions.addView(clearSearch);
+        searchActions.addView(iconButton("search","Search now",()->{if(submitSearch[0]!=null)submitSearch[0].run();}));
         gap(fieldContainer,8);LinearLayout chips=row(this);String[] scopes={"All","Quran","Hadith"};
         final TextView[] scopeChips=new TextView[scopes.length];final Runnable[] rerunSearch={null};
         for(int i=0;i<scopes.length;i++){
-            final int scope=i;TextView chip=button((searchScope==i?"✓ ":"")+scopes[i],()->{
+            final int scope=i;TextView chip=button(scopes[i],()->{
                 if(searchScope==scope)return;
                 searchScope=scope;
-                query.setHint(searchScope==UnifiedQuery.HADITH?(app.hadith==null?"Arabic Hadith text or collection/reference":app.hadith.searchHint()):"Paste any remembered text · Arabic, Hindi, Hinglish, English or reference");
+                query.setHint(searchScope==UnifiedQuery.HADITH?(app.hadith==null?"Hadith words, a topic or reference":app.hadith.searchHint()):"Words, a topic, or 25, 32");
+                searchHelp.setText(searchScope==UnifiedQuery.HADITH?"Any word order · e.g. Bukhari 1":"Any word order · 25, 32 opens an ayah");
                 for(int j=0;j<scopeChips.length;j++)if(scopeChips[j]!=null){
-                    boolean selected=searchScope==j;scopeChips[j].setText((selected?"✓ ":"")+scopes[j]);
-                    scopeChips[j].setSelected(selected);scopeChips[j].setContentDescription(scopes[j]+(selected?", selected":""));
+                    styleSearchScope(scopeChips[j],scopes[j],searchScope==j);
                 }
                 Runnable rerun=rerunSearch[0];if(rerun!=null)rerun.run();
             });
-            boolean selected=searchScope==i;chip.setSelected(selected);chip.setContentDescription(scopes[i]+(selected?", selected":""));
+            styleSearchScope(chip,scopes[i],searchScope==i);
             scopeChips[i]=chip;chips.addView(chip,new LinearLayout.LayoutParams(0,-2,1));
         }
         fieldContainer.addView(chips);gap(fieldContainer,8);
@@ -3362,6 +3388,7 @@ public final class MainActivity extends Activity {
         activeScroll.setPadding(0,0,0,dp(this,96));
         searchField=query;
         Runnable run=()->{
+            if(!searching||searchField!=query||isDestroyed())return;
             String nextQuery=query.getText().toString();boolean sameHadithQuery=nextQuery.equals(hadithQuery);
             if(!sameHadithQuery)selectedHadith.clear();
             searchQuery=nextQuery;hadithQuery=nextQuery;
@@ -3370,9 +3397,15 @@ public final class MainActivity extends Activity {
             int generation=searchGeneration.incrementAndGet();cancelSearchWork();if(debounce!=null)ui.removeCallbacks(debounce);
             final long voiceTicket=dispatchingVoiceTicket;voiceSearchTicket=voiceTicket;
             String q=searchQuery.trim();status.setOnClickListener(null);status.setClickable(false);status.setFocusable(false);status.setContentDescription(null);
+            clearSearch.setVisibility(q.isEmpty()?View.INVISIBLE:View.VISIBLE);
             if(q.isEmpty()){
                 quranHits.clear();hadithHits.clear();hadithTotal=0;evidenceControls.clear();list.removeAllViews();
                 setSearchBusy(false);status.setText("Search offline, with or without Arabic vowel marks.");voiceSearchTicket=0;completeVoiceDispatch(voiceTicket);return;
+            }
+            UnifiedQuery intent=UnifiedQuery.parse(q,searchScope);
+            if(intent.quran&&intent.quranReference.isReference()&&!intent.quranReference.isValid()){
+                evidenceControls.clear();list.removeAllViews();setSearchBusy(false);
+                status.setText(referenceHelp(intent.quranReference));voiceSearchTicket=0;completeVoiceDispatch(voiceTicket);return;
             }
             setSearchBusy(true);status.setText(list.getChildCount()>0?"Updating matches…":"Searching offline…");
             List<String> alternatives=!voiceHypotheses.isEmpty()&&q.equals(voiceHypotheses.get(0))?voiceHypotheses:Collections.emptyList();
@@ -3380,12 +3413,34 @@ public final class MainActivity extends Activity {
             final int selectedScope=searchScope;final boolean liveVoice=voiceEnabled();
             debounce=()->{
                 if(searchGeneration.get()!=generation||isDestroyed()||!searching){completeVoiceDispatch(voiceTicket,false);return;}
-                beginUnifiedSearch(new SearchRound(generation,q,phrases,selectedScope,liveVoice,list,status,query,beginSearch(generation,status)));
+                debounce=null;
+                beginUnifiedSearch(new SearchRound(generation,q,phrases,selectedScope,liveVoice,list,status,query,beginSearch(generation,status),scope->scopeChips[scope].performClick()));
             };
             // VoiceDispatchQueue has already settled/coalesced speech; do not debounce it twice.
             ui.postDelayed(debounce,voiceTicket!=0?0:120);
         };
         rerunSearch[0]=run;activeSearchRefresh=run;
+        submitSearch[0]=()->{
+            if(!searching||searchField!=query||isDestroyed())return;
+            String text=query.getText().toString();UnifiedQuery intent=UnifiedQuery.parse(text,searchScope);
+            QuranReference reference=intent.quranReference;
+            if(intent.quran&&reference.isValid()){
+                // A submit owns navigation. Intermediate digits and partial voice text only preview.
+                searchQuery=hadithQuery=text;open(reference.surah,reference.ayah);return;
+            }
+            hideKeyboard();
+            if(intent.quran&&reference.isReference()){run.run();return;}
+            if(status.isClickable()){status.performClick();return;}
+            if(debounce!=null){Runnable pending=debounce;ui.removeCallbacks(pending);debounce=null;pending.run();}
+            else if(!currentSearchResults()&&searchCancellation==null)run.run();
+        };
+        query.setOnEditorActionListener((field,action,event)->{
+            boolean enter=event!=null&&event.getKeyCode()==KeyEvent.KEYCODE_ENTER&&!event.isShiftPressed();
+            if(action==EditorInfo.IME_ACTION_SEARCH||action==EditorInfo.IME_ACTION_GO||action==EditorInfo.IME_ACTION_DONE||enter){
+                if(event==null||event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0)submitSearch[0].run();return true;
+            }
+            return false;
+        });
         query.addTextChangedListener(watcher(()->{
             if(voicePreviewOnly)return;
             if(!voiceTextChange){voiceHypotheses=Collections.emptyList();if(voiceEnabled())stopVoice(false);}
@@ -3394,6 +3449,17 @@ public final class MainActivity extends Activity {
         boolean before=voiceTextChange;voiceTextChange=true;
         try{query.setText(searchQuery);query.setSelection(query.length());}finally{voiceTextChange=before;}
         refreshVoiceUi();scheduleVoiceDockPosition();
+    }
+    private String referenceHelp(QuranReference reference){
+        if(reference.state==QuranReference.State.INCOMPLETE)return "Add the Surah and ayah, for example 25, 32. Then tap Search to open it.";
+        if(reference.surah>=1&&reference.surah<=114)return "Surah "+reference.surah+" has "+QuranReference.ayahCount(reference.surah)+" ayahs. Check the ayah number.";
+        return "Check the reference: Surah 1–114, followed by a valid ayah. For example 25, 32.";
+    }
+    private void styleSearchScope(TextView chip,String name,boolean selected){
+        chip.setText(name);chip.setSelected(selected);chip.setContentDescription(name+(selected?", selected":""));
+        chip.setTypeface(Typeface.create("sans-serif-medium",selected?Typeface.BOLD:Typeface.NORMAL));
+        pad(chip,getResources().getConfiguration().fontScale>=1.5f?4:16,13);
+        chip.setBackground(Glass.touch(this,selected?Surface.Kind.PRIMARY:Surface.Kind.BUTTON,highContrast));
     }
     /** One rendered result set; provisional heard text never becomes its source identity. */
     private boolean currentSearchResults(){
@@ -3419,82 +3485,134 @@ public final class MainActivity extends Activity {
     private static final class SearchRound {
         final int generation,scope;final String query;final List<String> phrases;
         final boolean liveVoice;final LinearLayout list;final TextView status;final EditText field;final CancellationSignal signal;
+        final java.util.function.IntConsumer selectScope;
         FederatedSearch.QuranLane quran;FederatedSearch.HadithLane hadith;
         List<FederatedSearch.Entry> ranked=Collections.emptyList();
-        int waiting=2,shown,renderVersion;boolean rendering;String quranError="",hadithError="";
-        SearchRound(int generation,String query,List<String> phrases,int scope,boolean liveVoice,LinearLayout list,TextView status,EditText field,CancellationSignal signal){
+        int waiting,visibleStart,shown,renderVersion;boolean rendering,renderAgain,hasRendered,quranPending,hadithPending;String quranError="",hadithError="",detailsError="";
+        SearchRound(int generation,String query,List<String> phrases,int scope,boolean liveVoice,LinearLayout list,TextView status,EditText field,CancellationSignal signal,java.util.function.IntConsumer selectScope){
             this.generation=generation;this.query=query;this.phrases=phrases;this.scope=scope;this.liveVoice=liveVoice;this.list=list;this.status=status;this.field=field;this.signal=signal;
+            this.selectScope=selectScope;
         }
     }
     private boolean liveSearchRound(SearchRound round){
         return !isDestroyed()&&!isFinishing()&&searching&&searchGeneration.get()==round.generation&&!round.signal.isCanceled();
     }
     private void beginUnifiedSearch(SearchRound round){
-        pendingCorpora=pendingSearchJobs=2;
-        quranSearchTask=app.quranSearchWorker.submit(()->{
+        round.quranPending=FederatedSearch.needsQuran(round.phrases,round.scope);
+        round.hadithPending=FederatedSearch.needsHadith(round.phrases,round.scope);
+        round.waiting=(round.quranPending?1:0)+(round.hadithPending?1:0);
+        pendingCorpora=pendingSearchJobs=round.waiting;
+        if(round.quranPending){
+        ExecutorService worker=FederatedSearch.referencesOnly(round.phrases,round.scope)?app.searchDetailsWorker:app.quranSearchWorker;
+        quranSearchTask=worker.submit(()->{
             try{
-                FederatedSearch.QuranLane lane=FederatedSearch.quran(app.searchIndex(),round.phrases,round.scope,round.liveVoice,round.signal);
-                ui.post(()->{if(liveSearchRound(round)){round.quran=lane;unifiedLaneFinished(round);}});
+                FederatedSearch.QuranLane lane=FederatedSearch.quran(content,app::searchIndex,round.phrases,round.scope,round.liveVoice,round.signal);
+                ui.post(()->{if(liveSearchRound(round)){round.quran=lane;round.quranPending=false;unifiedLaneFinished(round);}});
             }catch(CancellationException|OperationCanceledException ignored){}
             catch(Exception error){android.util.Log.w("AarisSearch","Quran search failed",error);ui.post(()->{
-                if(liveSearchRound(round)){round.quranError="Quran search could not finish. Try again.";unifiedLaneFinished(round);}
+                if(liveSearchRound(round)){round.quranPending=false;round.quranError="Quran search could not finish. Try again.";unifiedLaneFinished(round);}
             });}
         });
+        }
+        if(round.hadithPending){
         searchTask=app.searchWorker.submit(()->{
             try{
                 FederatedSearch.HadithLane lane=FederatedSearch.hadith(app.hadith,round.phrases,round.scope,round.signal);
-                ui.post(()->{if(liveSearchRound(round)){round.hadith=lane;
+                ui.post(()->{if(liveSearchRound(round)){round.hadith=lane;round.hadithPending=false;
                     if(app.hadith==null&&round.scope!=UnifiedQuery.QURAN)round.hadithError=app.hadithLoading?"Hadith library is opening. Results will refresh automatically.":"The local Hadith pack is unavailable.";
                     unifiedLaneFinished(round);}});
             }catch(CancellationException|OperationCanceledException ignored){}
             catch(Exception error){android.util.Log.w("AarisSearch","Hadith search failed",error);ui.post(()->{
-                if(liveSearchRound(round)){round.hadithError="Hadith search could not finish. Try again.";unifiedLaneFinished(round);}
+                if(liveSearchRound(round)){round.hadithPending=false;round.hadithError="Hadith search could not finish. Try again.";unifiedLaneFinished(round);}
             });}
         });
+        }
+        if(round.waiting==0)renderUnifiedSearch(round,0);
     }
     private void unifiedLaneFinished(SearchRound round){
         pendingCorpora=Math.max(0,pendingCorpora-1);pendingSearchJobs=Math.max(0,pendingSearchJobs-1);
-        if(--round.waiting>0)return;
+        round.waiting=Math.max(0,round.waiting-1);
+        // Source completion may race a posted batch. Coalesce the newer snapshot instead of
+        // dropping it or allowing an older empty result to overwrite ready source matches.
+        if(round.rendering){round.renderAgain=true;return;}
         round.ranked=FederatedSearch.merge(round.quran,round.hadith);
-        renderUnifiedSearch(round,Math.min(50,round.ranked.size()));
+        renderUnifiedSearch(round,Math.max(SEARCH_PAGE_SIZE,round.shown));
     }
     private void renderUnifiedSearch(SearchRound round,int wanted){
         if(!liveSearchRound(round)||round.rendering)return;round.rendering=true;
         armUnifiedTimeout(round);
-        final int version=++round.renderVersion,end=Math.min(wanted,round.ranked.size());
-        final List<FederatedSearch.Entry> visible=new ArrayList<>(round.ranked.subList(0,end));
+        // Keep only one page of Android views. Rebuilding every earlier match made later
+        // pages progressively slower and retained hundreds of full text layouts.
+        final int requestedStart=wanted<=0?0:(wanted-1)/SEARCH_PAGE_SIZE*SEARCH_PAGE_SIZE;
+        final int lastStart=round.ranked.isEmpty()?0:(round.ranked.size()-1)/SEARCH_PAGE_SIZE*SEARCH_PAGE_SIZE;
+        final int pageStart=Math.min(requestedStart,lastStart),pageEnd=Math.min(pageStart+SEARCH_PAGE_SIZE,round.ranked.size());
+        final int version=++round.renderVersion;
+        final List<FederatedSearch.Entry> visible=new ArrayList<>(round.ranked.subList(pageStart,pageEnd));
         final String edition=translationId;
         setSearchBusy(true);
-        quranSearchTask=app.quranSearchWorker.submit(()->{
+        searchRenderTask=app.searchDetailsWorker.submit(()->{
             try{
                 Map<String,HadithCardMeta> hadithMetadata=new LinkedHashMap<>();List<String> ids=new ArrayList<>();
+                String detailsError="";boolean gradesAvailable=true;
                 for(FederatedSearch.Entry entry:visible){
                     round.signal.throwIfCanceled();if(Thread.currentThread().isInterrupted())throw new CancellationException();
                     if(entry.quran!=null)ids.add(entry.id);
-                    else if(app.hadith!=null)hadithMetadata.put(entry.id,new HadithCardMeta(app.hadith.grades(entry.id)));
+                    else if(app.hadith!=null&&gradesAvailable){
+                        try{hadithMetadata.put(entry.id,new HadithCardMeta(app.hadith.grades(entry.id)));}
+                        catch(CancellationException|OperationCanceledException cancelled){throw cancelled;}
+                        catch(Exception error){
+                            gradesAvailable=false;detailsError="Hadith grading details could not load. Original source text remains available.";
+                            android.util.Log.w("AarisSearch","Hadith result metadata unavailable",error);
+                        }
+                    }
                 }
-                Map<String,TranslationStore.Entry> translations=app.translations==null?Collections.emptyMap():app.translations.get(edition,ids);
+                Map<String,TranslationStore.Entry> preparedTranslations=Collections.emptyMap();
+                if(app.translations!=null&&!ids.isEmpty()){
+                    try{preparedTranslations=app.translations.get(edition,ids);}
+                    catch(CancellationException|OperationCanceledException cancelled){throw cancelled;}
+                    catch(Exception error){
+                        detailsError+=(detailsError.isEmpty()?"":" ")+"Translations could not load. Original Quran text remains available.";
+                        android.util.Log.w("AarisSearch","Quran result translations unavailable",error);
+                    }
+                }
+                final Map<String,TranslationStore.Entry> translations=preparedTranslations;
+                final String metadataError=detailsError;
                 ui.post(()->{
                     if(!liveSearchRound(round)||round.renderVersion!=version)return;
+                    round.detailsError=metadataError;
                     evidenceControls.clear();LinearLayout replacement=column(this);
                     if(!round.quranError.isEmpty())caption(replacement,round.quranError);
                     if(!round.hadithError.isEmpty())caption(replacement,round.hadithError);
+                    if(!round.detailsError.isEmpty())caption(replacement,round.detailsError);
+                    showOtherSearchSource(round,replacement,visible);
                     if(round.scope!=UnifiedQuery.HADITH)showSearchShortcut(replacement,false,round.query);
                     if(round.scope!=UnifiedQuery.QURAN&&app.hadith!=null)showSearchShortcut(replacement,true,round.query);
                     if(round.quran!=null&&!round.quran.responses.isEmpty()){
                         SearchEngine.Response primary=round.quran.responses.get(0);
                         if(primary.fragments!=null)showFragments(replacement,primary,round.field);
                     }
-                    if(visible.isEmpty())caption(replacement,"No supported source match found. Try an Arabic phrase, a reference, or different words. Quran translations and the installed Arabic Hadith edition have different language coverage.");
-                    renderUnifiedBatch(round,version,replacement,visible,translations,hadithMetadata,0);
+                    if(visible.isEmpty())caption(replacement,round.waiting>0?"Searching the remaining source… You can keep typing.":!round.quranError.isEmpty()||!round.hadithError.isEmpty()?"Some sources could not finish. Retry the search to load their matches.":"No supported source match found. Try a few distinctive words, a reference, or a different topic. Quran translations and the installed Arabic Hadith edition have different language coverage.");
+                    renderUnifiedBatch(round,version,pageStart,replacement,visible,translations,hadithMetadata,0);
                 });
             }catch(CancellationException|OperationCanceledException ignored){}
             catch(Exception error){android.util.Log.w("AarisSearch","Result details failed",error);ui.post(()->{
-                if(liveSearchRound(round)&&round.renderVersion==version){round.rendering=false;finishSearch(round.signal,false);offerSearchRetry(round.status,round.generation,"Could not load result details.");}
+                if(liveSearchRound(round)&&round.renderVersion==version){round.rendering=false;round.renderAgain=false;cancelSearchWork();offerSearchRetry(round.status,round.generation,"Could not load result details.");}
             });}
         });
     }
-    private void renderUnifiedBatch(SearchRound round,int version,LinearLayout replacement,List<FederatedSearch.Entry> entries,
+    private void showOtherSearchSource(SearchRound round,LinearLayout parent,List<FederatedSearch.Entry> visible){
+        if(round.scope!=UnifiedQuery.ALL||round.waiting!=0||visible.isEmpty())return;
+        boolean hasQuran=false,hasHadith=false;
+        for(FederatedSearch.Entry entry:visible)if(entry.quran!=null)hasQuran=true;else hasHadith=true;
+        // A broad single word can fill a page with complete matches from one source. Keep
+        // that evidence order and give the other available corpus a direct, visible filter.
+        if(!hasHadith&&round.hadith!=null&&!round.hadith.entries.isEmpty()){
+            parent.addView(button("Show Hadith matches",()->{if(liveSearchRound(round))round.selectScope.accept(UnifiedQuery.HADITH);}));
+        }else if(!hasQuran&&round.quran!=null&&!round.quran.entries.isEmpty()){
+            parent.addView(button("Show Quran matches",()->{if(liveSearchRound(round))round.selectScope.accept(UnifiedQuery.QURAN);}));
+        }
+    }
+    private void renderUnifiedBatch(SearchRound round,int version,int pageStart,LinearLayout replacement,List<FederatedSearch.Entry> entries,
                                     Map<String,TranslationStore.Entry> translations,Map<String,HadithCardMeta> metadata,int cursor){
         if(!liveSearchRound(round)||round.renderVersion!=version)return;
         int end=Math.min(entries.size(),cursor+SEARCH_RENDER_BATCH);
@@ -3503,7 +3621,8 @@ public final class MainActivity extends Activity {
                 SearchEngine.Result result=entry.quran;Ayah ayah=result.ayah;
                 LinearLayout card=card(replacement,Surface.Kind.PANEL);card.addView(label("QURAN · "+quranMatchLabel(result)));gap(card,8);
                 card.addView(text(this,content.surah(ayah.surah).name+" · "+ayah.surah+":"+ayah.number,18,INK));gap(card,10);
-                ArabicText original=arabic(ayah.arabic,25);original.setText(SearchHighlights.marked(ayah.arabic,result.evidenceQuery.isEmpty()?entry.query:result.evidenceQuery,voiceHighlightColor(),!result.evidenceQuery.isEmpty()));original.setWordHighlighted(true);card.addView(original);gap(card,12);
+                String highlight=result.reference?"":result.evidenceQuery.isEmpty()?entry.query:result.evidenceQuery;
+                ArabicText original=arabic(ayah.arabic,25);original.setText(SearchHighlights.marked(ayah.arabic,highlight,voiceHighlightColor(),!result.evidenceQuery.isEmpty()));original.setWordHighlighted(true);card.addView(original);gap(card,12);
                 renderTranslation(card,translations.get(ayah.id));searchMatchDetails(card,String.join(" · ",result.reasons));
                 if(entry.hypothesis>0)caption(card,"Alternative recognition wording from recent speech: "+entry.query);
                 card.addView(evidenceActions(ayah,retrievalTrace(entry.response,result)));
@@ -3511,10 +3630,10 @@ public final class MainActivity extends Activity {
                 openableAyahSearchCard(card,ayah);
             }else{
                 HadithStore.Record record=entry.hadith.record;LinearLayout wrapper=column(this);replacement.addView(wrapper);
-                wrapper.addView(label("HADITH · "+(entry.reference()?"REFERENCE MATCH":entry.match().band+(entry.match().spacingRepaired?" SPACING MATCH":" TEXT MATCH"))));
+                wrapper.addView(label("HADITH · "+(entry.reference()?"REFERENCE MATCH":entry.hadith.topic?"RELATED TOPIC":entry.match().band+(entry.match().spacingRepaired?" SPACING MATCH":" TEXT MATCH"))));
                 if(entry.hypothesis>0)caption(wrapper,"Alternative recognition wording from recent speech: "+entry.query);
-                hadithResultCard(wrapper,record,metadata.get(record.id),entry.reference()?"":entry.hadith.evidenceQuery.isEmpty()?entry.query:entry.hadith.evidenceQuery,!entry.hadith.evidenceQuery.isEmpty());
-                if(!entry.reference())searchMatchDetails(wrapper,entry.match().explanation()+" · Match level is text similarity, not authenticity");
+                hadithResultCard(wrapper,record,metadata.get(record.id),entry.reference()?"":entry.hadith.evidenceQuery.isEmpty()?entry.query:entry.hadith.evidenceQuery,!entry.hadith.topic&&!entry.hadith.evidenceQuery.isEmpty());
+                if(!entry.reference())searchMatchDetails(wrapper,hadithMatchDetails(entry.hadith));
                 wrapper.addView(button("Remember this match",()->rememberSearch(true,round.query,record.id)));
                 CheckBox select=new CheckBox(this);select.setText("Select for PDF");select.setTextColor(INK);select.setMinHeight(dp(this,48));select.setChecked(selectedHadith.contains(record.id));wrapper.addView(select);
                 select.setOnCheckedChangeListener((v,checked)->{
@@ -3529,24 +3648,46 @@ public final class MainActivity extends Activity {
                 });gap(wrapper,16);
             }
         }
-        if(end<entries.size()){root.postOnAnimation(()->renderUnifiedBatch(round,version,replacement,entries,translations,metadata,end));return;}
-        round.shown=entries.size();round.rendering=false;
-        if(round.shown<round.ranked.size())replacement.addView(button("Show more ranked matches",()->renderUnifiedSearch(round,round.shown+50)));
-        if(round.hadith!=null&&round.hadith.hasMore())replacement.addView(button("Load remaining Hadith matches",()->loadUnifiedHadithPage(round)));
+        if(end<entries.size()){root.postOnAnimation(()->renderUnifiedBatch(round,version,pageStart,replacement,entries,translations,metadata,end));return;}
+        boolean pageChanged=!round.hasRendered||round.visibleStart!=pageStart;
+        round.visibleStart=pageStart;round.shown=pageStart+entries.size();round.rendering=false;
+        if(round.waiting==0){
+            if(pageStart>0)replacement.addView(button("Previous 50",()->navigateUnifiedPage(round,version,pageStart)));
+            if(round.shown<round.ranked.size())replacement.addView(button("Next 50",()->navigateUnifiedPage(round,version,pageStart+2*SEARCH_PAGE_SIZE)));
+            if(round.hadith!=null&&round.hadith.hasMore())replacement.addView(button("Load remaining Hadith matches",()->{
+                if(round.renderVersion==version)loadUnifiedHadithPage(round);
+            }));
+        }
         quranHits.clear();hadithHits.clear();
         for(FederatedSearch.Entry entry:entries)if(entry.quran!=null)quranHits.add(entry.quran);else hadithHits.add(entry.hadith);
         hadithTotal=round.hadith==null?0:round.hadith.totalForSingleQuery();
-        int scrollY=activeScroll==null?0:activeScroll.getScrollY();
+        int scrollY=pageChanged||activeScroll==null?0:activeScroll.getScrollY();round.hasRendered=true;
         round.list.removeAllViews();round.list.addView(replacement);
-        if(activeScroll!=null&&scrollY>0)activeScroll.post(()->{if(liveSearchRound(round)&&activeScroll!=null)activeScroll.scrollTo(0,scrollY);});
+        if(activeScroll!=null)activeScroll.post(()->{if(liveSearchRound(round)&&round.renderVersion==version&&activeScroll!=null)activeScroll.scrollTo(0,scrollY);});
         int quranCount=round.quran==null?0:round.quran.entries.size();
         boolean partial=round.quran!=null&&round.quran.limited||round.hadith!=null&&(round.hadith.limited||round.hadith.pages.size()>1);
-        String count="Showing "+round.shown+" · Quran "+quranCount+" · Hadith "+hadithTotal;
+        String range=entries.isEmpty()?"0":(pageStart+1)+"–"+round.shown;
+        String count="Showing "+range+" · Quran "+(round.quranPending?"searching…":quranCount)+" · Hadith "+(round.hadithPending?"searching…":hadithTotal);
         renderedSearchQuery=round.query;renderedSearchGeneration=round.generation;renderedSearchScope=round.scope;
-        renderedSearchSummary=count+(partial?" candidates":" matches")+" · Loaded matches ranked by evidence"+(round.hadith!=null&&round.hadith.hasMore()?" · More available":"");
+        renderedSearchSummary=count+(partial?" available":" matches")+(round.hadith!=null&&round.hadith.hasMore()?" · More available":"");
+        if(round.waiting==0&&entries.size()==1&&entries.get(0).quran!=null&&entries.get(0).reference()){
+            Ayah target=entries.get(0).quran.ayah;renderedSearchSummary="Quran · "+target.surah+":"+target.number;
+        }
+        round.status.setOnClickListener(null);round.status.setClickable(false);round.status.setFocusable(false);round.status.setContentDescription(null);
         round.status.setText(renderedSearchSummary);
         refreshSearchSnapshotStatus();
-        finishSearch(round.signal,round.quranError.isEmpty()&&round.hadithError.isEmpty());
+        if(round.renderAgain){round.renderAgain=false;round.ranked=FederatedSearch.merge(round.quran,round.hadith);renderUnifiedSearch(round,Math.max(SEARCH_PAGE_SIZE,round.shown));}
+        else if(round.waiting==0){
+            boolean successful=round.quranError.isEmpty()&&round.hadithError.isEmpty()&&round.detailsError.isEmpty();
+            finishSearch(round.signal,successful);
+            if(!successful)offerSearchRetry(round.status,round.generation,"Showing "+range+" available matches. "+(!round.detailsError.isEmpty()?"Some details could not load.":"Some sources could not finish."));
+        }
+        else setSearchBusy(true);
+    }
+    private void navigateUnifiedPage(SearchRound round,int version,int wanted){
+        // Detached page controls cannot skip newer pages or interrupt a load in flight.
+        if(!liveSearchRound(round)||round.renderVersion!=version||round.rendering||searchCancellation!=null)return;
+        renderUnifiedSearch(round,wanted);
     }
     private void offerSearchRetry(TextView status,int generation,String message){
         status.setText(message+" Tap here to retry.");status.setFocusable(true);status.setClickable(true);
@@ -3568,7 +3709,7 @@ public final class MainActivity extends Activity {
         searchTask=app.searchWorker.submit(()->{
             try{
                 FederatedSearch.HadithLane lane=FederatedSearch.more(app.hadith,round.hadith,round.signal);
-                ui.post(()->{if(liveSearchRound(round)){round.hadith=lane;round.ranked=FederatedSearch.merge(round.quran,lane);renderUnifiedSearch(round,Math.max(50,round.shown));}});
+                ui.post(()->{if(liveSearchRound(round)){round.hadith=lane;round.ranked=FederatedSearch.merge(round.quran,lane);renderUnifiedSearch(round,Math.max(SEARCH_PAGE_SIZE,round.shown));}});
             }catch(CancellationException|OperationCanceledException ignored){}
             catch(Exception error){ui.post(()->{if(liveSearchRound(round)){finishSearch(round.signal);offerSearchRetry(round.status,round.generation,"More matches could not load.");}});}
         });

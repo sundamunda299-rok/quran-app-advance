@@ -1,0 +1,232 @@
+package com.aaris.quran;
+
+import static org.junit.Assert.*;
+import android.os.Looper;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.widget.EditText;
+import android.widget.TextView;
+import com.aaris.quran.core.SearchEngine;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.time.Duration;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.junit.Before;
+import org.junit.After;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
+import org.robolectric.android.controller.ActivityController;
+import org.robolectric.annotation.Config;
+import org.robolectric.annotation.GraphicsMode;
+import org.robolectric.annotation.LooperMode;
+
+/** Real source stores and Activity workers, with latches controlling only completion order. */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk=35,application=QuranApp.class,qualifiers="w412dp-h892dp-mdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@LooperMode(LooperMode.Mode.PAUSED)
+public final class SmartSearchUiTest {
+    private QuranApp app;
+    @Before public void ready() throws Exception {
+        app=(QuranApp)RuntimeEnvironment.getApplication();AtomicBoolean ready=new AtomicBoolean();app.ready(()->ready.set(true));
+        await(()->ready.get()&&!app.hadithLoading,90);
+        assertNull(app.loadError);assertNotNull(app.hadithLoadError,app.hadith);
+    }
+    @After public void closeTestApplication() throws Exception {
+        if(app==null)return;
+        app.main.removeCallbacksAndMessages(null);
+        for(Field f:QuranApp.class.getDeclaredFields())if(ExecutorService.class.isAssignableFrom(f.getType())){
+            f.setAccessible(true);((ExecutorService)f.get(app)).shutdownNow();
+        }
+        for(Field f:QuranApp.class.getDeclaredFields())if(ExecutorService.class.isAssignableFrom(f.getType())){
+            f.setAccessible(true);assertTrue("Test-owned worker stopped: "+f.getName(),((ExecutorService)f.get(app)).awaitTermination(10,TimeUnit.SECONDS));
+        }
+        if(app.hadith!=null)app.hadith.close();
+        if(app.translations!=null)app.translations.close();
+        if(app.content!=null)app.content.close();
+        if(app.learning!=null)app.learning.close();
+        app.search=null;
+        // Each test owns a 300+ MiB copy. Release it before the next isolated Application.
+        try(java.util.stream.Stream<java.nio.file.Path> paths=java.nio.file.Files.walk(app.getFilesDir().toPath())){
+            for(java.nio.file.Path path:(Iterable<java.nio.file.Path>)paths.sorted(java.util.Comparator.reverseOrder())::iterator)java.nio.file.Files.deleteIfExists(path);
+        }
+    }
+
+    @Test public void coordinatePreviewAndSubmitBypassABusyFullTextWorker() throws Exception {
+        try(ActivityController<MainActivity> host=activity();WorkerBlock blocked=new WorkerBlock(app.quranSearchWorker)){
+            MainActivity activity=host.get();EditText query=search(activity);
+            query.setText("25, 3");pump(180);
+            assertTrue("A partially typed coordinate must leave the editor available",(Boolean)field(activity,"searching"));
+            query.append("2");pump(180);
+            await(()->hasAyah(activity,"Q:25:32"),10);
+            assertEquals("The query is displayed exactly as typed","25, 32",query.getText().toString());
+            assertTrue("Live preview does not steal focus while the user is typing",(Boolean)field(activity,"searching"));
+            query.onEditorAction(EditorInfo.IME_ACTION_SEARCH);pump(40);
+            assertFalse("Committing the numeric reference opens the reader directly",(Boolean)field(activity,"searching"));
+            assertEquals(25,field(activity,"readerSurah"));
+            assertEquals("Q:25:32",((com.aaris.quran.core.ReadingPosition)field(activity,"readingPosition")).anchorId);
+        }
+    }
+
+    @Test public void invalidAndIncompleteReferencesNeverClampToAnotherAyah() throws Exception {
+        try(ActivityController<MainActivity> host=activity()){
+            MainActivity activity=host.get();EditText query=search(activity);
+            for(String value:new String[]{"25,","25, 999","0:1","115:1","1:0"}){
+                query.setText(value);pump(180);query.onEditorAction(EditorInfo.IME_ACTION_SEARCH);pump(40);
+                assertTrue("Invalid coordinate remains in search: "+value,(Boolean)field(activity,"searching"));
+                assertTrue(((List<?>)field(activity,"quranHits")).isEmpty());
+                assertEquals(value,query.getText().toString());
+                assertFalse("Invalid coordinate is explained rather than searched forever",((View)field(activity,"searchProgress")).getVisibility()==View.VISIBLE);
+            }
+            query.setText("सूरह २५ आयत ३२");query.onEditorAction(EditorInfo.IME_ACTION_SEARCH);pump(40);
+            assertFalse((Boolean)field(activity,"searching"));assertEquals(25,field(activity,"readerSurah"));
+        }
+    }
+
+    @Test public void readyQuranResultsRenderWhileHadithIsStillSearching() throws Exception {
+        app.quranSearchWorker.submit(()->app.searchIndex()).get(60,TimeUnit.SECONDS);
+        try(ActivityController<MainActivity> host=activity();WorkerBlock blocked=new WorkerBlock(app.searchWorker)){
+            MainActivity activity=host.get();search(activity).setText("قل هو الله احد");pump(180);
+            await(()->hasAyah(activity,"Q:112:1"),10);
+            assertEquals("The remaining source stays visibly busy",View.VISIBLE,((View)field(activity,"searchProgress")).getVisibility());
+            assertTrue(((TextView)field(activity,"searchStatus")).getText().toString().contains("Hadith"));
+            blocked.release();
+            await(()->((View)field(activity,"searchProgress")).getVisibility()!=View.VISIBLE,30);
+            assertTrue(hasAyah(activity,"Q:112:1"));
+        }
+    }
+
+    @Test public void readyHadithResultsDoNotWaitForQuranIndexOrDetailsQueue() throws Exception {
+        try(ActivityController<MainActivity> host=activity();WorkerBlock blocked=new WorkerBlock(app.quranSearchWorker)){
+            MainActivity activity=host.get();search(activity).setText("إنما الأعمال بالنيات");pump(180);
+            await(()->!((List<?>)field(activity,"hadithHits")).isEmpty(),10);
+            assertEquals(View.VISIBLE,((View)field(activity,"searchProgress")).getVisibility());
+            assertTrue(((TextView)field(activity,"searchStatus")).getText().toString().contains("Quran"));
+        }
+    }
+
+    @Test public void changingQueryAfterAPartialResultRejectsTheLateOtherCorpus() throws Exception {
+        app.quranSearchWorker.submit(()->app.searchIndex()).get(60,TimeUnit.SECONDS);
+        try(ActivityController<MainActivity> host=activity();WorkerBlock blocked=new WorkerBlock(app.searchWorker)){
+            MainActivity activity=host.get();EditText query=search(activity);query.setText("قل هو الله احد");pump(180);
+            await(()->hasAyah(activity,"Q:112:1"),10);
+            query.setText("25, 32");pump(180);await(()->hasAyah(activity,"Q:25:32"),10);
+            blocked.release();pump(200);
+            assertEquals("25, 32",field(activity,"renderedSearchQuery"));
+            assertEquals(1,((List<?>)field(activity,"quranHits")).size());
+            assertTrue(((List<?>)field(activity,"hadithHits")).isEmpty());
+            assertFalse(hasAyah(activity,"Q:112:1"));
+        }
+    }
+
+    @Test public void clearControlCancelsPendingResultsAndKeepsTheSearchEditor() throws Exception {
+        try(ActivityController<MainActivity> host=activity();WorkerBlock blocked=new WorkerBlock(app.quranSearchWorker)){
+            MainActivity activity=host.get();EditText query=search(activity);query.setText("الصبر");pump(180);
+            View clear=findDescription((View)field(activity,"root"),"Clear search");assertNotNull(clear);assertTrue(clear.performClick());pump(30);
+            assertEquals("",query.getText().toString());assertTrue((Boolean)field(activity,"searching"));
+            blocked.release();pump(300);
+            assertTrue(((List<?>)field(activity,"quranHits")).isEmpty());assertTrue(((List<?>)field(activity,"hadithHits")).isEmpty());
+            assertEquals(View.GONE,((View)field(activity,"searchProgress")).getVisibility());
+        }
+    }
+
+    @Test public void failedOtherCorpusRetainsReadyMatchesAndOffersAWorkingRetry() throws Exception {
+        app.quranSearchWorker.submit(()->app.searchIndex()).get(60,TimeUnit.SECONDS);
+        try(ActivityController<MainActivity> host=activity()){
+            MainActivity activity=host.get();((android.database.sqlite.SQLiteDatabase)field(app.hadith,"db")).close();
+            search(activity).setText("قل هو الله احد");pump(180);
+            await(()->hasAyah(activity,"Q:112:1")&&((TextView)field(activity,"searchStatus")).isClickable(),15);
+            TextView status=(TextView)field(activity,"searchStatus");
+            assertTrue(status.getText().toString().contains("Retry")||status.getText().toString().contains("retry"));
+            assertEquals(View.GONE,((View)field(activity,"searchProgress")).getVisibility());
+            app.hadith=HadithStore.openIfBundled(app);assertNotNull(app.hadith);
+            assertTrue(status.performClick());pump(180);
+            await(()->!status.isClickable()&&((View)field(activity,"searchProgress")).getVisibility()!=View.VISIBLE,30);
+            assertTrue(hasAyah(activity,"Q:112:1"));
+        }
+    }
+
+    @Test public void wrappedSearchInputStillExposesSearchAndOldSubmitCannotNavigate() throws Exception {
+        try(ActivityController<MainActivity> host=activity()){
+            MainActivity activity=host.get();EditText old=search(activity);old.requestFocus();
+            EditorInfo info=new EditorInfo();assertNotNull(old.onCreateInputConnection(info));
+            assertEquals(EditorInfo.IME_ACTION_SEARCH,info.imeOptions&EditorInfo.IME_MASK_ACTION);
+            assertEquals(0,info.imeOptions&EditorInfo.IME_FLAG_NO_ENTER_ACTION);
+            old.setText("25, 32");EditText current=search(activity);current.setText("112:1");
+            old.onEditorAction(EditorInfo.IME_ACTION_SEARCH);pump(30);
+            assertTrue("A detached field cannot navigate over the current editor",(Boolean)field(activity,"searching"));
+            current.onEditorAction(EditorInfo.IME_ACTION_SEARCH);pump(30);
+            assertEquals(112,field(activity,"readerSurah"));
+        }
+    }
+
+    @Test public void unavailableTranslationKeepsTheOriginalReferenceAndRetryRecovers() throws Exception {
+        try(ActivityController<MainActivity> host=activity()){
+            MainActivity activity=host.get();Field edition=MainActivity.class.getDeclaredField("translationId");edition.setAccessible(true);edition.set(activity,"hindi_omari");app.translations.close();
+            search(activity).setText("25, 32");pump(180);
+            await(()->hasAyah(activity,"Q:25:32")&&((TextView)field(activity,"searchStatus")).isClickable(),15);
+            TextView status=(TextView)field(activity,"searchStatus");
+            assertEquals(View.GONE,((View)field(activity,"searchProgress")).getVisibility());
+            assertTrue(status.getText().toString().contains("details"));
+            app.translations=new TranslationStore(app);assertTrue(status.performClick());pump(180);
+            await(()->hasAyah(activity,"Q:25:32")&&!status.isClickable()&&((View)field(activity,"searchProgress")).getVisibility()!=View.VISIBLE,15);
+            assertNull("A successful refresh must clear the previous retry accessibility action",status.getContentDescription());
+        }
+    }
+
+    @Test public void namedReferenceDoesNotPaintTheSurahNameAsQuotationEvidence() throws Exception {
+        try(ActivityController<MainActivity> host=activity()){
+            MainActivity activity=host.get();search(activity).setText("سورة الرحمن آية 1");pump(180);
+            await(()->hasAyah(activity,"Q:55:1"),15);
+            String original=app.content.ayah("Q:55:1").arabic;
+            TextView source=findText((View)field(activity,"root"),original);assertNotNull(source);
+            CharSequence displayed=source.getText();
+            assertEquals(original,displayed.toString());
+            if(displayed instanceof android.text.Spanned)assertEquals("A reference selects an ayah without claiming a text quotation match",0,((android.text.Spanned)displayed).getSpans(0,displayed.length(),android.text.style.BackgroundColorSpan.class).length);
+        }
+    }
+
+    @Test public void broadLiteralPageExposesTheOtherCorpusWithoutWeakeningEvidenceOrder() throws Exception {
+        app.quranSearchWorker.submit(()->app.searchIndex()).get(60,TimeUnit.SECONDS);
+        try(ActivityController<MainActivity> host=activity()){
+            MainActivity activity=host.get();EditText query=search(activity);query.setText("नमाज़");pump(180);
+            await(()->"नमाज़".equals(field(activity,"renderedSearchQuery"))&&((View)field(activity,"searchProgress")).getVisibility()!=View.VISIBLE,30);
+            assertTrue("The first page preserves complete Quran word matches",((List<?>)field(activity,"hadithHits")).isEmpty());
+            TextView jump=findText((View)field(activity,"root"),"Show Hadith matches");assertNotNull(jump);
+            assertTrue(jump.performClick());pump(180);
+            await(()->!((List<?>)field(activity,"hadithHits")).isEmpty()&&((View)field(activity,"searchProgress")).getVisibility()!=View.VISIBLE,30);
+            assertEquals(com.aaris.quran.core.UnifiedQuery.HADITH,field(activity,"searchScope"));
+            assertEquals("नमाज़",query.getText().toString());assertTrue(((List<?>)field(activity,"quranHits")).isEmpty());
+            View quranScope=findDescription((View)field(activity,"root"),"Quran");assertNotNull(quranScope);assertTrue(quranScope.performClick());
+            query.setText("Bukhari 1");int current=(Integer)field(activity,"searchScope");
+            assertTrue(jump.performClick());assertEquals("An old result's filter cannot change a newer query",current,field(activity,"searchScope"));
+        }
+    }
+
+    private ActivityController<MainActivity> activity(){ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class);host.create().start().resume().visible();pump(30);return host;}
+    private static EditText search(MainActivity activity)throws Exception{invoke(activity,"searchScreen");pump(30);return (EditText)field(activity,"searchField");}
+    private static boolean hasAyah(MainActivity activity,String id)throws Exception{for(Object result:(List<?>)field(activity,"quranHits"))if(((SearchEngine.Result)result).ayah.id.equals(id))return true;return false;}
+    private static final class WorkerBlock implements AutoCloseable {
+        final CountDownLatch exit=new CountDownLatch(1);final Future<?> future;
+        WorkerBlock(ExecutorService worker)throws Exception{CountDownLatch entered=new CountDownLatch(1);future=worker.submit(()->{entered.countDown();try{exit.await(45,TimeUnit.SECONDS);}catch(InterruptedException e){Thread.currentThread().interrupt();}});assertTrue(entered.await(30,TimeUnit.SECONDS));}
+        void release(){exit.countDown();}
+        public void close()throws Exception{release();future.get(10,TimeUnit.SECONDS);}
+    }
+    private interface Condition {boolean ready()throws Exception;}
+    private static void await(Condition condition,int seconds)throws Exception{long until=System.nanoTime()+TimeUnit.SECONDS.toNanos(seconds);while(!condition.ready()&&System.nanoTime()<until){pump(10);Thread.sleep(10);}assertTrue("Asynchronous search completed before deadline",condition.ready());}
+    private static void pump(long millis){Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(millis));}
+    private static View findDescription(View view,String description){if(description.contentEquals(view.getContentDescription()==null?"":view.getContentDescription()))return view;if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++){View found=findDescription(((ViewGroup)view).getChildAt(i),description);if(found!=null)return found;}return null;}
+    private static TextView findText(View view,String text){if(view instanceof TextView&&text.contentEquals(((TextView)view).getText()))return (TextView)view;if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++){TextView found=findText(((ViewGroup)view).getChildAt(i),text);if(found!=null)return found;}return null;}
+    private static Object field(Object owner,String name)throws Exception{Field f=owner.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(owner);}
+    private static void invoke(Object owner,String name)throws Exception{Method m=owner.getClass().getDeclaredMethod(name);m.setAccessible(true);m.invoke(owner);}
+}

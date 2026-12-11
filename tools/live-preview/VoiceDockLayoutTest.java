@@ -6,6 +6,9 @@ import android.graphics.Canvas;
 import android.os.Looper;
 import android.view.Choreographer;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.io.FileOutputStream;
 import java.lang.reflect.Field;
@@ -74,6 +77,7 @@ public final class VoiceDockLayoutTest {
         try(ActivityController<MainActivity> controller=Robolectric.buildActivity(MainActivity.class)){
             controller.create();pump(0);controller.start().resume().visible();pump(600);
             MainActivity activity=controller.get();
+            assertNavigationLabels(activity);
             VoiceDock dock=(VoiceDock)view(activity,"voiceDock");
             String detail="Listening for Arabic, Hindi and English search. Tap Stop when finished.";
             // Feed the real view a state to test geometry. No fake microphone or recognition result.
@@ -90,6 +94,55 @@ public final class VoiceDockLayoutTest {
             assertEquals("Stop is exposed as a button","android.widget.Button",button.getAccessibilityClassName().toString());
             snapshot(activity,"font2-rtl-voice-status-test-state.png");
         }
+    }
+
+    @Test @Config(qualifiers="ldrtl-w320dp-h800dp-mdpi")
+    public void largeTextRtlSearchControlsAndSourceResultsRemainReachable() throws Exception {
+        RuntimeEnvironment.setFontScale(2f);readyApplication();
+        try(ActivityController<MainActivity> controller=Robolectric.buildActivity(MainActivity.class)){
+            controller.create();pump(0);controller.start().resume().visible();pump(600);
+            MainActivity activity=controller.get();invoke(activity,"searchScreen");pump(450);
+            EditText query=(EditText)view(activity,"searchField");
+            String original="सूरह पच्चीस आयत बत्तीस";query.setText(original);pump(180);
+            awaitReferencePreview(activity,"25:32");
+            assertEquals("Layout never changes the remembered wording",original,query.getText().toString());
+
+            View root=view(activity,"root");assertWithin(root,query,"Search input");
+            assertTrue("The search input retains its full touch height",query.getHeight()>=dp(query,56));
+            View clear=findDescription(root,"Clear search"),submit=findDescription(root,"Search now");
+            assertNotNull(clear);assertNotNull(submit);
+            assertTouchTarget(root,clear,"Clear search");assertTouchTarget(root,submit,"Search now");
+            assertSeparate(clear,submit,"Clear and Search actions");
+            assertTrue("Search actions cannot cover the editor",rect(query)[3]<=Math.min(rect(clear)[1],rect(submit)[1]));
+            View[] scopes={findDescription(root,"All, selected"),findDescription(root,"Quran"),findDescription(root,"Hadith")};
+            for(View scope:scopes)assertNotNull("Every corpus control is present",scope);
+            for(int selected=0;selected<scopes.length;selected++){
+                assertTrue("Every corpus control can be selected",scopes[selected].performClick());pump(180);
+                for(int at=0;at<scopes.length;at++){
+                    TextView label=(TextView)scopes[at];String name="Corpus control "+at;
+                    assertEquals("The selected corpus stays exposed to accessibility",at==selected,label.isSelected());
+                    assertTouchTarget(root,label,name);assertCompleteText(label,name);
+                    assertEquals("A corpus name never splits even when selected",1,label.getLayout().getLineCount());
+                    float scaled=android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,14,label.getResources().getDisplayMetrics());
+                    assertEquals("Corpus labels preserve the selected accessibility text scale",scaled,label.getTextSize(),.5f);
+                    for(int other=0;other<at;other++)assertSeparate(scopes[other],label,"Corpus controls");
+                }
+            }
+            assertTrue("Return to the combined search for the final preview",scopes[0].performClick());pump(180);
+            awaitReferencePreview(activity,"25:32");assertEquals(original,query.getText().toString());
+            assertTrue("A usable scrollable result viewport remains",view(activity,"body").getHeight()>=dp(query,48));
+            assertRightCorner(activity);snapshot(activity,"font2-rtl-search-controls.png");
+        }
+    }
+
+    private static void awaitReferencePreview(MainActivity activity,String coordinate)throws Exception{
+        long deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(20);
+        while(view(activity,"searchProgress").getVisibility()==View.VISIBLE&&System.nanoTime()<deadline){pump(30);Thread.sleep(10);}
+        assertEquals("The exact source preview finishes at large font size",View.GONE,view(activity,"searchProgress").getVisibility());
+        TextView status=(TextView)view(activity,"searchStatus");
+        assertFalse("The preview has no hidden load failure",status.isClickable());
+        assertTrue("The ready reference remains visible",status.getText().toString().contains(coordinate));
+        pump(45);
     }
 
     private static void readyApplication()throws Exception{
@@ -114,6 +167,48 @@ public final class VoiceDockLayoutTest {
         int[] d=rect(view(activity,"voiceDock")),r=rect(view(activity,"root"));
         assertTrue("Dock keeps a right gutter",d[2]<=r[2]-12&&d[2]>=r[2]-24);
         assertTrue("Dock remains inside viewport",d[0]>=r[0]&&d[1]>=r[1]&&d[3]<=r[3]);
+    }
+    private static void assertNavigationLabels(MainActivity activity)throws Exception{
+        LinearLayout navigation=(LinearLayout)view(activity,"bottom");
+        String[] titles={"Today","Quran","Hadith","Recall"};assertEquals(titles.length,navigation.getChildCount());
+        for(int at=0;at<titles.length;at++){
+            LinearLayout item=(LinearLayout)navigation.getChildAt(at);TextView label=(TextView)item.getChildAt(1);
+            assertEquals(titles[at],label.getText().toString());assertTouchTarget(view(activity,"root"),item,titles[at]);
+            assertCompleteText(label,titles[at]);assertEquals("A navigation word never splits across lines: "+titles[at],1,label.getLayout().getLineCount());
+            float scaled=android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,11,label.getResources().getDisplayMetrics());
+            assertEquals("Navigation preserves the selected accessibility text scale",scaled,label.getTextSize(),.5f);
+        }
+    }
+    private static void assertCompleteText(TextView text,String name){
+        assertNotNull(name+" has laid-out text",text.getLayout());
+        int available=text.getWidth()-text.getCompoundPaddingLeft()-text.getCompoundPaddingRight();
+        for(int line=0;line<text.getLayout().getLineCount();line++){
+            assertEquals(name+" is never ellipsized",0,text.getLayout().getEllipsisCount(line));
+            assertTrue(name+" stays within its text width",text.getLayout().getLineWidth(line)<=available+1);
+        }
+        assertEquals(name+" includes the complete label",text.length(),text.getLayout().getLineEnd(text.getLayout().getLineCount()-1));
+        assertTrue(name+" has room for every line",text.getHeight()-text.getCompoundPaddingTop()-text.getCompoundPaddingBottom()>=text.getLayout().getHeight());
+    }
+    private static void assertTouchTarget(View root,View control,String name){
+        assertWithin(root,control,name);
+        assertTrue(name+" remains at least48dp wide",control.getWidth()>=dp(control,48));
+        assertTrue(name+" remains at least48dp high",control.getHeight()>=dp(control,48));
+    }
+    private static void assertWithin(View root,View control,String name){
+        assertTrue(name+" is shown",control.isShown());int[] r=rect(root),c=rect(control);
+        assertTrue(name+" remains fully within the viewport",c[0]>=r[0]&&c[1]>=r[1]&&c[2]<=r[2]&&c[3]<=r[3]);
+    }
+    private static void assertSeparate(View first,View second,String name){
+        int[] a=rect(first),b=rect(second);
+        assertFalse(name+" have separate touch regions",a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3]);
+    }
+    private static int dp(View view,int value){return Math.round(value*view.getResources().getDisplayMetrics().density);}
+    private static View findDescription(View view,String description){
+        if(description.contentEquals(view.getContentDescription()==null?"":view.getContentDescription()))return view;
+        if(view instanceof ViewGroup)for(int at=0;at<((ViewGroup)view).getChildCount();at++){
+            View found=findDescription(((ViewGroup)view).getChildAt(at),description);if(found!=null)return found;
+        }
+        return null;
     }
     private static int[] rect(View view){int[] at=new int[2];view.getLocationInWindow(at);return new int[]{at[0],at[1],at[0]+view.getWidth(),at[1]+view.getHeight()};}
     private static View view(MainActivity activity,String name)throws Exception{Field f=MainActivity.class.getDeclaredField(name);f.setAccessible(true);return (View)f.get(activity);}

@@ -185,8 +185,17 @@ public final class PersistentVoiceController implements AutoCloseable {
                 return;
             }
             if (recognizer == null) {
-                if (onDevice && Build.VERSION.SDK_INT >= 31) recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(context);
-                else recognizer = SpeechRecognizer.createSpeechRecognizer(context);
+                try {
+                    if (onDevice && Build.VERSION.SDK_INT >= 31) recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(context);
+                    else recognizer = SpeechRecognizer.createSpeechRecognizer(context);
+                } catch (SecurityException exception) {
+                    throw exception; // Permission failures remain fatal, never a provider fallback.
+                } catch (RuntimeException exception) {
+                    // Installed/available can race a provider update. A failed factory has no
+                    // listener or startup watchdog to report the service failure later.
+                    serviceFailed(epoch, request, "Speech service could not start. Reconnecting…");
+                    return;
+                }
             }
             // Normal terminal callbacks permit sequential reuse. The new listener
             // fences old listener/timer work; fault and lifecycle paths still destroy.
@@ -284,7 +293,7 @@ public final class PersistentVoiceController implements AutoCloseable {
         } catch (SecurityException exception) {
             unavailable(epoch, request, "Microphone access was denied. Check the app permission.");
         } catch (RuntimeException exception) {
-            finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT, "Speech service is reconnecting…");
+            serviceFailed(epoch, request, "Speech service could not start. Reconnecting…");
         }
     }
 
@@ -318,7 +327,7 @@ public final class PersistentVoiceController implements AutoCloseable {
         finish(epoch, request, VoiceSessionPolicy.End.FATAL, message);
     }
 
-    /** Only a disconnected service or missing readiness can exhaust preferred-service retries. */
+    /** Service startup failures, disconnects and missing readiness can exhaust preferred retries. */
     private void serviceFailed(long epoch, long request, String message) {
         if (!accepts(epoch, request)) return;
         if (onDevice && allowSystemProvider && !forceSystemProvider) {
