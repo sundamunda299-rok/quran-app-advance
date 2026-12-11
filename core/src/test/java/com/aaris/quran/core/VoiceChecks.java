@@ -21,7 +21,10 @@ public final class VoiceChecks {
         retryAndLifecycle();
         transcriptRevisions();
         transcriptBoundaries();
+        emptyCallbacksDoNotCaptureContext();
+        retrievalChangesAndNegationWindows();
         boundedHypotheses();
+        checks+=VoiceDispatchChecks.run();
         return checks;
     }
 
@@ -140,10 +143,49 @@ public final class VoiceChecks {
         require(count(repeated.displayText,"تُكَذِّبَانِ")==2,"A genuinely repeated Quran refrain is not erased");
         t.reset();t.accept(1,Collections.singletonList("one two three four"),true,1);
         VoiceTranscript.Update overlap=t.accept(2,Collections.singletonList("three four five six"),true,500);
-        require(overlap.displayText.equals("one two three four five six"),"Multi-word streaming boundary overlap is joined once");
+        require(overlap.displayText.equals("one two three four three four five six"),"Independent final utterances retain apparent overlap without guessing which words were repeated");
         t.reset();t.accept(1,Collections.singletonList("الله"),true,1);
         VoiceTranscript.Update repeatedWord=t.accept(2,Collections.singletonList("الله أكبر"),true,300);
         require(repeatedWord.displayText.equals("الله الله أكبر"),"Single repeated words are not guessed away");
+    }
+
+    private static void emptyCallbacksDoNotCaptureContext() {
+        VoiceTranscript t=new VoiceTranscript();
+        VoiceTranscript.Update previous=t.accept(1,Collections.singletonList("previous unrelated question"),true,100);
+        require(t.accept(2,Arrays.asList("",null," \t"),false,400)==null,"Empty partial publishes no text");
+        require(t.accept(1,Collections.singletonList("late old final"),true,500)==null,"An observed newer id still fences stale finals");
+        VoiceTranscript.Update fresh=t.accept(2,Collections.singletonList("إنما الأعمال بالنيات"),false,10100);
+        require(fresh.displayText.equals("إنما الأعمال بالنيات"),"First meaningful speech after a ten-second pause cannot inherit an empty callback's old context");
+        t.discardPartial(3);
+        require(t.accept(3,Collections.singletonList("late discarded partial"),false,10200)==null,"A discarded request is fenced even if it never produced text");
+        t.reset();
+        VoiceTranscript.Update restart=t.accept(1,Collections.singletonList("new session"),true,11000);
+        require(restart.revision>fresh.revision&&fresh.revision>previous.revision,"Revision identity stays monotonic across transcript reset");
+        require(restart.retrievalChanged,"Reset starts a fresh retrieval identity");
+    }
+
+    private static void retrievalChangesAndNegationWindows() {
+        VoiceTranscript t=new VoiceTranscript();
+        VoiceTranscript.Update partial=t.accept(1,Collections.singletonList("لا تغضب"),false,1);
+        VoiceTranscript.Update done=t.accept(1,Collections.singletonList("لا تغضب"),true,2);
+        require(partial.retrievalChanged&&done!=null&&done.isFinal&&!done.retrievalChanged,
+            "Final state remains published without pretending unchanged text needs new retrieval");
+        t.reset();
+        t.accept(1,Arrays.asList("first meaning","second meaning"),false,3);
+        VoiceTranscript.Update reordered=t.accept(1,Arrays.asList("second meaning","first meaning"),false,4);
+        require(reordered.retrievalChanged&&reordered.hypotheses.get(0).equals("second meaning"),"Provider N-best order is preserved as meaningful evidence");
+        for(String negative:Arrays.asList("لَا","وَلَا","نہیں","नहीं","not","wala")){
+            String utterance=negative+" "+"كلمة ".repeat(24).trim();
+            t.reset();VoiceTranscript.Update update=t.accept(1,Collections.singletonList(utterance),true,0);
+            require(update.hypotheses.get(0).equals(utterance),"A search window must retain its adjacent source negation: "+negative);
+            require(words(update.hypotheses.get(0))<=VoiceTranscript.SEARCH_TOKENS+1,"Negation adds only one bounded context token");
+            String follow=negative+" "+"word ".repeat(10).trim();
+            require(VoiceTranscript.trailingQuery(follow,10).equals(follow),"Reader-tail truncation retains adjacent negation: "+negative);
+        }
+        String expanded=VoiceTranscript.trailingQuery("not "+"x".repeat(2000),24);
+        require(expanded.startsWith("not "),"The character limit must not silently remove an adjacent negative");
+        require(expanded.length()<=VoiceTranscript.SEARCH_CHARS+VoiceTranscript.NEGATION_CONTEXT_CHARS+1,"Character-budget negation exception is bounded");
+        require(VoiceTranscript.trailingQuery("one two three four",2).equals("three four"),"Ordinary rolling tails keep their nominal bound");
     }
 
     private static void boundedHypotheses() {

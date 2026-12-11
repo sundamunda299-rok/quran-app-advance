@@ -178,6 +178,7 @@ public final class CoreChecks {
         checks+=PronunciationChecks.run();
         checks+=AdvancedSearchChecks.run();
         checks+=VoiceChecks.run();
+        checks+=VoiceBiasChecks.run();
         checks+=VoiceFollowChecks.run();
         checks+=FederatedSearchChecks.run();
         checks+=ExportChecks.run();

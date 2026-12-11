@@ -146,8 +146,13 @@ speech hypothesis.
 the user's enabled switch from a provider request. Results, silence and no-match endpoints rearm
 after 300 ms. Transient errors use bounded backoff; rate limits use a longer bounded backoff.
 Epoch/request identities reject duplicate terminal events and callbacks arriving after Stop,
-background suspension, reconfiguration or destruction. Provider startup/result/idle watchdogs
-recover an unresponsive request without treating ordinary silence as a request to switch off.
+background suspension, reconfiguration or destruction. Healthy recognizers are reused after normal
+terminal callbacks; fault, backend and lifecycle changes release them. Startup has a 12-second
+deadline and an ended phrase has a fixed 15-second final-result deadline. Duplicate endpoints
+cannot extend it. Quiet readiness has no timeout. After speech actually starts, ten minutes
+without changed recognized text deliberately requests a final result, with a 15-second grace;
+this recovery cap can cause a capture gap and is not a claim that missing optional callbacks
+prove a failed provider. A valid continuing segment clears its obsolete endpoint deadline.
 
 The language picker offers Arabic, Hindi, Urdu and English, plus automatic language handling when
 supported with Hindi fallback. The implementation prefers the Android on-device recognizer on
@@ -165,11 +170,28 @@ constraints.
 
 [VoiceTranscript](../core/src/main/java/com/aaris/quran/core/VoiceTranscript.java) replaces partial
 utterance text and commits a final once. It retains up to five distinct provider alternatives,
-48 display tokens/2,048 UTF-16 units, and 24 search tokens/1,024 units. A gap over five seconds starts
-a fresh phrase context; it does **not** disable listening. Duplicate/stale callbacks do not grow
-the transcript. Single-word and whole-phrase repetitions are preserved; only an overlapping
-multi-word provider tail with additional new text is collapsed. MainActivity coalesces retrieval
-updates instead of launching a new full search for every level or partial callback.
+48 display tokens/2,048 UTF-16 units, and 24 search tokens/1,024 units, with at most one adjacent
+negative token and 33 extra UTF-16 units retained at a rolling boundary. A gap over five seconds
+before meaningful new speech starts fresh phrase context; empty callbacks cannot capture stale
+context during that gap. Listening remains enabled. Duplicate/stale callbacks do not grow the
+transcript. Independent finalized utterances preserve repeated words; overlap is not guessed.
+Finality is published even when text is unchanged, without redundant source retrieval.
+
+[VoiceDispatchQueue](../core/src/main/java/com/aaris/quran/core/VoiceDispatchQueue.java) keeps one
+active source lookup and only the newest pending update. Partial text settles for 120 ms, with
+a 350 ms maximum pending wait while no job is active; finals are eligible immediately after the
+current job finishes. Recognized words appear in the search field immediately even if retrieval
+is busy. Later words do not cancel every in-progress search. Stop, background and manual navigation
+clear pending work; stale completions cannot release a newer ticket. Failed lookup completion
+allows the user to repeat the same words without requiring a different query first.
+
+API 33+ requests include optional bounded vocabulary hints from cached collection names and the
+explicitly open Arabic reader passage. [VoiceBiasHints](../core/src/main/java/com/aaris/quran/core/VoiceBiasHints.java)
+caps hints at 24 entries, 80 code points each and 2,048 UTF-8 bytes total. Adjacent negative words
+stay with their predicates; oversized qualified phrases are omitted whole. Hints update on the
+next normal request, never by interrupting capture or feeding the previous search winner back
+into recognition. Providers may ignore them. This is terminology assistance, not an audio gain
+or noise-removal implementation. See the [reliability follow-up](VOICE_RELIABILITY_2026_12.md).
 
 ## Reader following
 

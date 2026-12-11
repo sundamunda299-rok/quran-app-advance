@@ -5,6 +5,12 @@ upgrade and uses the real Android/Java application in its Codespace.
 
 ## Working live development loop
 
+The later [voice reliability follow-up](VOICE_RELIABILITY_2026_12.md) adds warm recognizer reuse,
+fixed recovery deadlines, source vocabulary hints and bounded source-worker dispatch. Its
+18 voice/lifecycle and six related native methods, plus 3,215 core assertions, are recorded
+separately below that implementation report; the original UI measurements in this file remain
+historical observations of the earlier preview review.
+
 The Codespace has the actual app in a private noVNC preview beside its Java editor.
 The preview runs `QuranApp`, `MainActivity`, production search/store code, compiled
 Android resources and installed source assets under Robolectric API 35 native

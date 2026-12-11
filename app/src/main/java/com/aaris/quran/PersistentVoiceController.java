@@ -13,6 +13,7 @@ import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
 
+import com.aaris.quran.core.VoiceBiasHints;
 import com.aaris.quran.core.VoiceSessionPolicy;
 import com.aaris.quran.core.VoiceTranscript;
 
@@ -43,7 +44,12 @@ public final class PersistentVoiceController implements AutoCloseable {
     private static final long SUPPORT_WAIT_MS = 2500;
     private static final long STARTUP_WAIT_MS = 12000;
     private static final long RESULT_WAIT_MS = 15000;
-    private static final long PROVIDER_IDLE_MS = 45000;
+    // Optional partial/level callbacks cannot prove whether a provider is alive.
+    // After speech actually starts, deliberately finish an unchanging utterance
+    // after this lease, allowing its captured audio a normal final-result grace.
+    // A long provider that emits no partials can therefore have a capture gap.
+    // Ready silence has no lease and never turns the user's switch off.
+    private static final long SPEECH_PROGRESS_WAIT_MS = 10 * 60 * 1000L;
 
     private final Context context;
     private final Listener listener;
@@ -51,19 +57,28 @@ public final class PersistentVoiceController implements AutoCloseable {
     private final VoiceSessionPolicy policy = new VoiceSessionPolicy();
     private final VoiceTranscript transcript = new VoiceTranscript();
     private SpeechRecognizer recognizer;
-    private Runnable retry, startupWatchdog, resultWatchdog, supportFallback, idleWatchdog;
+    private Runnable retry, startupWatchdog, resultWatchdog, supportFallback, progressWatchdog;
     private State state = State.OFF;
     private String detail = "Microphone off", languageTag = "hi-IN", detectedLanguage = "";
     private boolean allowSystemProvider, requestedAutoSwitch, automaticDisabled;
     private boolean forceSystemProvider, onDevice, capabilityChecked, listeningStarted;
+    private boolean speechObserved, stopRequested;
     private List<String> installedLanguages = Collections.emptyList();
-    private long utteranceSequence, currentUtterance, lastLevelAt, lastIdleArmAt;
+    private List<String> biasingPhrases = Collections.emptyList();
+    private long utteranceSequence, currentUtterance, lastLevelAt, lastSpeechProgressAt;
 
     public PersistentVoiceController(Context context, Listener listener) {
         requireMainThread();
         if (context == null || listener == null) throw new IllegalArgumentException("Context and listener are required");
         this.context = context.getApplicationContext();
         this.listener = listener;
+    }
+
+    /** Optional source-derived hints, applied only to the next request; never interrupt capture. */
+    public void setBiasingPhrases(List<String> phrases) {
+        requireMainThread();
+        if (policy.isClosed()) return;
+        biasingPhrases = Collections.unmodifiableList(new ArrayList<>(VoiceBiasHints.sanitize(phrases)));
     }
 
     /**
@@ -144,13 +159,20 @@ public final class PersistentVoiceController implements AutoCloseable {
         long epoch = policy.epoch();
         currentUtterance = ++utteranceSequence;
         listeningStarted = false;
+        speechObserved = stopRequested = false;
         if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             unavailable(epoch, request, "Microphone permission is required. Tap the microphone to allow it.");
             return;
         }
         try {
-            onDevice = !forceSystemProvider && Build.VERSION.SDK_INT >= 31
+            boolean nextOnDevice = !forceSystemProvider && Build.VERSION.SDK_INT >= 31
                     && SpeechRecognizer.isOnDeviceRecognitionAvailable(context);
+            if (recognizer != null && onDevice != nextOnDevice) {
+                releaseRecognizer();
+                capabilityChecked = false;
+                installedLanguages = Collections.emptyList();
+            }
+            onDevice = nextOnDevice;
             if (!onDevice && !allowSystemProvider) {
                 unavailable(epoch, request, "An on-device speech service is unavailable. Choose a speech provider to continue.");
                 return;
@@ -159,8 +181,12 @@ public final class PersistentVoiceController implements AutoCloseable {
                 unavailable(epoch, request, "No speech service is installed. Typed search is still available.");
                 return;
             }
-            if (onDevice && Build.VERSION.SDK_INT >= 31) recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(context);
-            else recognizer = SpeechRecognizer.createSpeechRecognizer(context);
+            if (recognizer == null) {
+                if (onDevice && Build.VERSION.SDK_INT >= 31) recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(context);
+                else recognizer = SpeechRecognizer.createSpeechRecognizer(context);
+            }
+            // Normal terminal callbacks permit sequential reuse. The new listener
+            // fences old listener/timer work; fault and lifecycle paths still destroy.
             recognizer.setRecognitionListener(new SessionListener(epoch, request));
             changeState(State.STARTING, "Preparing microphone · " + providerLabel());
             if (!accepts(epoch, request)) return;
@@ -181,6 +207,10 @@ public final class PersistentVoiceController implements AutoCloseable {
                 .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, VoiceTranscript.MAX_ALTERNATIVES);
         // Do not use enormous silence durations: providers may ignore them or delay finals.
         if (onDevice) intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+        if (Build.VERSION.SDK_INT >= 33 && !biasingPhrases.isEmpty()) {
+            // This is only a provider hint, never an instruction to replace its transcript.
+            intent.putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, new ArrayList<>(biasingPhrases));
+        }
         if (Build.VERSION.SDK_INT >= 34 && requestedAutoSwitch && !automaticDisabled) {
             intent.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, true);
             ArrayList<String> allowed = new ArrayList<>();
@@ -289,7 +319,13 @@ public final class PersistentVoiceController implements AutoCloseable {
         if (!policy.finish(epoch, request, reason, now())) return;
         transcript.discardPartial(currentUtterance);
         removeScheduledWork();
-        releaseRecognizer();
+        if (reason == VoiceSessionPolicy.End.RESULT || reason == VoiceSessionPolicy.End.SILENCE
+                || reason == VoiceSessionPolicy.End.NO_MATCH) {
+            // The provider has finished this request. Avoid rebinding a healthy
+            // service for every phrase; never overlap a new start with a result wait.
+            listeningStarted = false;
+            speechObserved = stopRequested = false;
+        } else releaseRecognizer();
         listener.onLevel(0f);
         if (reason == VoiceSessionPolicy.End.FATAL) changeState(State.UNAVAILABLE, message);
         else {
@@ -309,28 +345,70 @@ public final class PersistentVoiceController implements AutoCloseable {
         main.postDelayed(retry, Math.max(0, policy.nextStartAt() - now()));
     }
 
-    private void providerActivity(long epoch, long request) {
+    private void providerReady(long epoch, long request) {
         if (!accepts(epoch, request)) return;
-        // Some providers emit speech/level callbacks before onReadyForSpeech.
+        // Level changes alone are not readiness. Providers may report actual
+        // speech/text before onReadyForSpeech, which is sufficient to clear this.
         if (startupWatchdog != null) main.removeCallbacks(startupWatchdog);
         startupWatchdog = null;
-        long time = now();
-        if (idleWatchdog != null && time - lastIdleArmAt < 1000) return;
-        if (idleWatchdog != null) main.removeCallbacks(idleWatchdog);
-        lastIdleArmAt = time;
-        idleWatchdog = () -> finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT,
-                "Speech service stopped responding. Reconnecting…");
-        main.postDelayed(idleWatchdog, PROVIDER_IDLE_MS);
     }
 
-    private void publish(long epoch, long request, Bundle result, boolean isFinal) {
-        if (!accepts(epoch, request) || result == null) return;
+    private void observeSpeech(long epoch, long request, boolean changedText) {
+        if (!accepts(epoch, request)) return;
+        providerReady(epoch, request);
+        if (!speechObserved || changedText) lastSpeechProgressAt = now();
+        speechObserved = true;
+        if (stopRequested || resultWatchdog != null || progressWatchdog != null) return;
+        progressWatchdog = () -> checkSpeechProgress(epoch, request);
+        main.postDelayed(progressWatchdog, SPEECH_PROGRESS_WAIT_MS);
+    }
+
+    private void checkSpeechProgress(long epoch, long request) {
+        if (!accepts(epoch, request)) return;
+        progressWatchdog = null;
+        if (!speechObserved || stopRequested || resultWatchdog != null) return;
+        long remaining = SPEECH_PROGRESS_WAIT_MS - (now() - lastSpeechProgressAt);
+        if (remaining > 0) {
+            progressWatchdog = () -> checkSpeechProgress(epoch, request);
+            main.postDelayed(progressWatchdog, remaining);
+            return;
+        }
+        // This is a bounded utterance lease, not a claim that optional callbacks
+        // prove failure. Ask for captured speech before canceling a stuck request.
+        stopRequested = true;
+        awaitFinalResult(epoch, request, "Refreshing speech capture… Microphone stays on");
+        if (!accepts(epoch, request) || recognizer == null) return;
+        try {
+            recognizer.stopListening();
+        } catch (SecurityException exception) {
+            unavailable(epoch, request, "Microphone access was denied. Check the app permission.");
+        } catch (RuntimeException exception) {
+            finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT, "Speech service is reconnecting…");
+        }
+    }
+
+    private void awaitFinalResult(long epoch, long request, String message) {
+        if (!accepts(epoch, request) || resultWatchdog != null) return;
+        providerReady(epoch, request);
+        removeProgressWatchdog();
+        // Duplicate endpoints and late partials must never extend this deadline.
+        resultWatchdog = () -> finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT,
+                "Speech results were delayed. Reconnecting…");
+        main.postDelayed(resultWatchdog, RESULT_WAIT_MS);
+        changeState(State.PROCESSING, message);
+    }
+
+    private boolean publish(long epoch, long request, Bundle result, boolean isFinal) {
+        if (!accepts(epoch, request) || result == null) return false;
         ArrayList<String> candidates = result.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-        if (candidates == null || candidates.isEmpty()) return;
+        if (candidates == null || candidates.isEmpty()) return false;
         // Provider order is retained; optional/missing/-1 confidence values never
         // manufacture an accuracy percentage or discard a useful alternative.
         VoiceTranscript.Update update = transcript.accept(currentUtterance, candidates, isFinal, now());
-        if (update != null) listener.onTranscript(update);
+        if (update == null) return false;
+        observeSpeech(epoch, request, true);
+        listener.onTranscript(update);
+        return true;
     }
 
     private final class SessionListener implements RecognitionListener {
@@ -339,19 +417,16 @@ public final class PersistentVoiceController implements AutoCloseable {
 
         @Override public void onReadyForSpeech(Bundle params) {
             if (!accepts(epoch, request)) return;
-            if (startupWatchdog != null) main.removeCallbacks(startupWatchdog);
-            startupWatchdog = null;
-            providerActivity(epoch, request);
-            changeState(State.LISTENING, "Listening · " + providerLabel());
+            providerReady(epoch, request);
+            if (!speechObserved && resultWatchdog == null) changeState(State.LISTENING, "Listening · " + providerLabel());
         }
         @Override public void onBeginningOfSpeech() {
             if (!accepts(epoch, request)) return;
-            providerActivity(epoch, request);
-            changeState(State.HEARING, "Hearing you · " + providerLabel());
+            observeSpeech(epoch, request, false);
+            if (resultWatchdog == null) changeState(State.HEARING, "Hearing you · " + providerLabel());
         }
         @Override public void onRmsChanged(float rmsdB) {
             if (!accepts(epoch, request)) return;
-            providerActivity(epoch, request);
             long time = now();
             if (time - lastLevelAt < 80) return;
             lastLevelAt = time;
@@ -360,12 +435,7 @@ public final class PersistentVoiceController implements AutoCloseable {
         @Override public void onBufferReceived(byte[] buffer) { /* Audio is neither stored nor exposed. */ }
         @Override public void onEndOfSpeech() {
             if (!accepts(epoch, request)) return;
-            providerActivity(epoch, request);
-            changeState(State.PROCESSING, "Finishing this phrase… Microphone stays on");
-            if (resultWatchdog != null) main.removeCallbacks(resultWatchdog);
-            resultWatchdog = () -> finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT,
-                    "Speech results were delayed. Reconnecting…");
-            main.postDelayed(resultWatchdog, RESULT_WAIT_MS);
+            awaitFinalResult(epoch, request, "Finishing this phrase… Microphone stays on");
         }
         @Override public void onError(int error) {
             if (!accepts(epoch, request)) return;
@@ -392,15 +462,22 @@ public final class PersistentVoiceController implements AutoCloseable {
         }
         @Override public void onPartialResults(Bundle partialResults) {
             if (!accepts(epoch, request)) return;
-            providerActivity(epoch, request);
-            publish(epoch, request, partialResults, false);
+            if (publish(epoch, request, partialResults, false) && accepts(epoch, request)
+                    && resultWatchdog == null) changeState(State.HEARING, "Hearing you · " + providerLabel());
         }
         @Override public void onEvent(int eventType, Bundle params) { }
         @Override public void onSegmentResults(Bundle segmentResults) {
             if (!accepts(epoch, request)) return;
-            providerActivity(epoch, request);
-            publish(epoch, request, segmentResults, true);
-            if (accepts(epoch, request)) currentUtterance = ++utteranceSequence;
+            if (!publish(epoch, request, segmentResults, true) || !accepts(epoch, request)) return;
+            currentUtterance = ++utteranceSequence;
+            if (!stopRequested) {
+                // A valid continuing segment completes its preceding endpoint.
+                // When we requested stop, only the terminal callback ends the grace.
+                removeResultWatchdog();
+                removeProgressWatchdog();
+                speechObserved = false;
+                changeState(State.LISTENING, "Listening · " + providerLabel());
+            }
         }
         @Override public void onEndOfSegmentedSession() {
             finish(epoch, request, VoiceSessionPolicy.End.RESULT, "Still on · Ready for your next phrase");
@@ -430,16 +507,27 @@ public final class PersistentVoiceController implements AutoCloseable {
     private void removeScheduledWork() {
         if (retry != null) main.removeCallbacks(retry);
         if (startupWatchdog != null) main.removeCallbacks(startupWatchdog);
-        if (resultWatchdog != null) main.removeCallbacks(resultWatchdog);
-        if (idleWatchdog != null) main.removeCallbacks(idleWatchdog);
+        removeResultWatchdog();
+        removeProgressWatchdog();
         removeSupportFallback();
-        retry = startupWatchdog = resultWatchdog = idleWatchdog = null;
+        retry = startupWatchdog = null;
+    }
+
+    private void removeResultWatchdog() {
+        if (resultWatchdog != null) main.removeCallbacks(resultWatchdog);
+        resultWatchdog = null;
+    }
+
+    private void removeProgressWatchdog() {
+        if (progressWatchdog != null) main.removeCallbacks(progressWatchdog);
+        progressWatchdog = null;
     }
 
     private void releaseRecognizer() {
         SpeechRecognizer previous = recognizer;
         recognizer = null;
         listeningStarted = false;
+        speechObserved = stopRequested = false;
         if (previous == null) return;
         try { previous.cancel(); } catch (RuntimeException ignored) { }
         try { previous.destroy(); } catch (RuntimeException ignored) { }

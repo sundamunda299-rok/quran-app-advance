@@ -525,6 +525,7 @@ def main():
     parser.add_argument('--check-layout', action='store_true', help='Compile and run native layout regressions, without opening a desktop.')
     parser.add_argument('--check-input', action='store_true', help='Compile and run host keyboard/input regressions, without opening a desktop.')
     parser.add_argument('--check-lifecycle', action='store_true', help='Compile and run microphone lifecycle regressions, without opening a desktop.')
+    parser.add_argument('--check-voice-recovery', action='store_true', help='Run microphone recovery and voice dispatch regressions, without opening a desktop.')
     parser.add_argument('--check-snippets', action='store_true', help='Compile and run Hadith snippet/source regressions, without opening a desktop.')
     args = parser.parse_args()
     if not re.fullmatch(r'\d{2,4}x\d{2,4}', args.geometry):
@@ -547,7 +548,7 @@ def main():
             if version >= 24:
                 JAVA_ARGS.append('--enable-native-access=ALL-UNNAMED')
             say(f'Interactive runtime: JDK {version}; Java source compilation: release 17.')
-            if not (args.check_layout or args.check_input or args.check_lifecycle or args.check_snippets):
+            if not (args.check_layout or args.check_input or args.check_lifecycle or args.check_voice_recovery or args.check_snippets):
                 ensure_desktop(state, processes, args.display, args.port, args.geometry)
             libs = ensure_libraries(state, repo)
             ensure_content(repo, state, processes, env)
@@ -556,7 +557,7 @@ def main():
                 extra += ['-s', str(args.maven_settings.resolve())]
             if args.maven_repo:
                 extra += ['-Dmaven.repo.local=' + str(args.maven_repo.resolve())]
-            if args.check_layout or args.check_input or args.check_lifecycle or args.check_snippets:
+            if args.check_layout or args.check_input or args.check_lifecycle or args.check_voice_recovery or args.check_snippets:
                 launch = prepare_generation(repo, state, libs, processes, env,
                                             args.maven, extra, home / 'bin/java')
                 checks = []
@@ -566,6 +567,9 @@ def main():
                     checks.append('com.aaris.quran.PreviewKeyboardTest')
                 if args.check_lifecycle:
                     checks.append('com.aaris.quran.VoiceLifecycleTest')
+                if args.check_voice_recovery:
+                    checks.append('com.aaris.quran.VoiceRecoveryTest')
+                    checks.append('com.aaris.quran.VoiceDispatchTest')
                 if args.check_snippets:
                     checks.append('com.aaris.quran.HadithSnippetTest')
                 command = launch.command[:-1] + ['org.junit.runner.JUnitCore', *checks]

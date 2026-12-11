@@ -109,11 +109,11 @@ provider or validate microphone hardware.
 Keyboard and microphone lifecycle checks can run separately or together:
 
 ```sh
-python3 tools/live_preview.py --check-layout --check-input --check-lifecycle --check-snippets
+python3 tools/live_preview.py --check-layout --check-input --check-lifecycle --check-voice-recovery --check-snippets
 ```
 
-The combined command runs ten methods: two layout, one input, four lifecycle and
-three Hadith snippet methods. Individual flags run just the selected checks.
+The combined command runs two layout, one input, four lifecycle, ten voice recovery,
+four dispatch and three Hadith snippet methods. Individual flags run just the selected checks.
 The input check sends AWT keyboard/IME events through the preview adapter to the
 actual focused search field and verifies the normal app text listener. Its
 clipboard fixture is an isolated Java clipboard; real noVNC/browser clipboard
@@ -121,6 +121,9 @@ transfer needs the live check. Lifecycle checks use Robolectric's official speec
 recognizer shadow to check configuration recreation, old-session cleanup,
 explicit stop, permission/provider rechecks and search/follow transitions. They
 do not claim physical microphone or recognition accuracy validation.
+`--check-voice-recovery` runs both the controller recovery suite and actual Activity/source-worker
+dispatch suite: long silence/speech, fixed deadlines, warm reuse, hints, rapid partials,
+immediate heard text, manual navigation, Stop and retrying the same words after lookup timeout.
 Snippet checks exercise source-preserving excerpts, combining/surrogate-safe
 highlight spans, adjacent negation, and an actual archived Hadith card at normal
 and large text sizes. The complete source remains available when opened.

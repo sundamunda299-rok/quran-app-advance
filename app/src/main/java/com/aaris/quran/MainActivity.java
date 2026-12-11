@@ -37,7 +37,7 @@ public final class MainActivity extends Activity {
     private VoiceDock voiceDock,hadithVoiceDock;
     private PersistentVoiceController.State voiceState=PersistentVoiceController.State.OFF;
     private String voiceDetail="Microphone off",voiceLanguage="ar",voiceAnchorId="",voiceCheckpointId="";
-    private boolean voiceFollowMode,voiceTextChange,pendingVoiceStart;
+    private boolean voiceFollowMode,voiceTextChange,voicePreviewOnly,pendingVoiceStart;
     private VoiceResumeIntent voiceResumeIntent;
     private boolean voiceUiReady;
     /** Only a live configuration change retains this intent; no Activity or capture object is retained. */
@@ -50,12 +50,13 @@ public final class MainActivity extends Activity {
     private final Runnable voiceDockPosition=this::positionVoiceDock;
     private EditText searchField;
     private List<String> voiceHypotheses=Collections.emptyList();
-    private VoiceTranscript.Update pendingVoiceUpdate,queuedFollowUpdate;
+    private VoiceTranscript.Update queuedFollowUpdate;
     private boolean voiceLookupRunning,automaticVoiceNavigation;
     private long manualVoiceYieldUntilMs;
     private Runnable voiceTargetRetry;
     private Runnable voiceDispatch;
-    private long lastVoiceDispatchMs;
+    private final VoiceDispatchQueue voiceDispatchQueue=new VoiceDispatchQueue(3);
+    private long dispatchingVoiceTicket,voiceSearchTicket;
     private final ExecutorService voiceWorker=Executors.newSingleThreadExecutor();
     private final AtomicInteger voiceGeneration=new AtomicInteger();
     private Future<?> voiceFollowTask;
@@ -653,6 +654,7 @@ public final class MainActivity extends Activity {
         if(searchCancellation!=null)searchCancellation.cancel();searchCancellation=null;
         if(searchTask!=null)searchTask.cancel(true);
         if(quranSearchTask!=null)quranSearchTask.cancel(true);
+        long ticket=voiceSearchTicket;voiceSearchTicket=0;completeVoiceDispatch(ticket,false);
     }
     private CancellationSignal beginSearch(int generation,TextView status){
         CancellationSignal signal=new CancellationSignal();searchCancellation=signal;
@@ -664,8 +666,12 @@ public final class MainActivity extends Activity {
         ui.postDelayed(searchTimeout,20000);return signal;
     }
     private void finishSearch(CancellationSignal signal){
+        finishSearch(signal,true);
+    }
+    private void finishSearch(CancellationSignal signal,boolean successful){
         if(searchCancellation!=signal)return;
         if(searchTimeout!=null)ui.removeCallbacks(searchTimeout);searchTimeout=null;searchCancellation=null;setSearchBusy(false);
+        long ticket=voiceSearchTicket;voiceSearchTicket=0;completeVoiceDispatch(ticket,successful);
     }
     private Map<String,HadithCardMeta> prepareHadithCards(HadithStore.SearchPage response,CancellationSignal signal){
         LinkedHashMap<String,HadithCardMeta> out=new LinkedHashMap<>();HadithStore store=app.hadith;
@@ -2526,17 +2532,17 @@ public final class MainActivity extends Activity {
             }
             public void onTranscript(VoiceTranscript.Update update){
                 if(!voiceEnabled()||!resumed)return;
-                pendingVoiceUpdate=update;
-                if(voiceDispatch!=null)ui.removeCallbacks(voiceDispatch);
-                voiceDispatch=()->{
-                    voiceDispatch=null;VoiceTranscript.Update latest=pendingVoiceUpdate;pendingVoiceUpdate=null;
-                    if(latest==null||!voiceEnabled()||!resumed)return;
-                    lastVoiceDispatchMs=SystemClock.uptimeMillis();
-                    voiceHypotheses=latest.hypotheses;
-                    if(voiceFollowMode)followRecognizedSpeech(latest);
-                    else applyVoiceSearch(latest);
-                };
-                ui.postDelayed(voiceDispatch,Math.max(0,400-(SystemClock.uptimeMillis()-lastVoiceDispatchMs)));
+                if(!voiceFollowMode&&searching&&searchField!=null&&!update.hypotheses.isEmpty()){
+                    // Text remains live even when a slower corpus worker is finishing an earlier phrase.
+                    String heard=update.hypotheses.get(0);
+                    if(!searchField.getText().toString().equals(heard)){
+                        voicePreviewOnly=true;
+                        try{searchField.setText(heard);searchField.setSelection(searchField.length());}
+                        finally{voicePreviewOnly=false;}
+                        quranHits.clear();hadithHits.clear();hadithTotal=0;
+                    }
+                }
+                voiceDispatchQueue.offer(update,SystemClock.uptimeMillis());scheduleVoiceDispatch();
             }
             public void onLevel(float level){if(voiceDock!=null)voiceDock.level(level);if(hadithVoiceDock!=null)hadithVoiceDock.level(level);}
         });
@@ -2548,6 +2554,34 @@ public final class MainActivity extends Activity {
         voiceLayer.addView(voiceDock,new FrameLayout.LayoutParams(-2,-2,Gravity.END|Gravity.BOTTOM));
         voiceDock.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->scheduleVoiceDockPosition());
         root.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->scheduleVoiceDockPosition());
+    }
+    private void scheduleVoiceDispatch(){
+        if(voiceDispatch!=null)ui.removeCallbacks(voiceDispatch);voiceDispatch=null;
+        if(!voiceEnabled()||!resumed||isDestroyed())return;
+        long delay=voiceDispatchQueue.nextDelayMs(SystemClock.uptimeMillis());
+        if(delay==Long.MAX_VALUE)return;
+        voiceDispatch=()->{
+            voiceDispatch=null;if(!voiceEnabled()||!resumed||isDestroyed())return;
+            VoiceDispatchQueue.Ticket ticket=voiceDispatchQueue.poll(SystemClock.uptimeMillis());
+            if(ticket==null){scheduleVoiceDispatch();return;}
+            voiceHypotheses=ticket.update.hypotheses;
+            if(voiceFollowMode)followRecognizedSpeech(ticket.update,ticket.id);
+            else{
+                dispatchingVoiceTicket=ticket.id;
+                try{applyVoiceSearch(ticket.update);}finally{
+                    dispatchingVoiceTicket=0;
+                    // An unchanged field or a navigation guard may not have scheduled a search.
+                    if(voiceSearchTicket!=ticket.id)completeVoiceDispatch(ticket.id,false);
+                }
+            }
+        };
+        ui.postDelayed(voiceDispatch,delay);
+    }
+    private void completeVoiceDispatch(long ticket){
+        completeVoiceDispatch(ticket,true);
+    }
+    private void completeVoiceDispatch(long ticket,boolean successful){
+        if(ticket!=0&&voiceDispatchQueue.complete(ticket,successful))scheduleVoiceDispatch();
     }
     private boolean voiceEnabled(){return voiceController!=null&&voiceController.isEnabled();}
     private boolean voiceReaderVisible(){return voiceHadithRecord!=null||(!searching&&tab==1&&reading&&readerScroll!=null);}
@@ -2591,6 +2625,32 @@ public final class MainActivity extends Activity {
         if(root!=null)root.setKeepScreenOn(enabled&&resumed);
         if(readerGlide!=null){readerGlide.setEnabled(followingNow&&voiceHadithRecord==null);updateVoiceTail(readerVoiceTail,readerGlide);}
         if(hadithGlide!=null){hadithGlide.setEnabled(followingNow);updateVoiceTail(hadithVoiceTail,hadithGlide);}
+        refreshVoiceBiasHints();
+    }
+    private void refreshVoiceBiasHints(){
+        if(voiceController==null||content==null)return;
+        ArrayList<String> hints=new ArrayList<>();
+        boolean arabic=voiceLanguage.startsWith("ar")||getSharedPreferences("voice_session",0).getBoolean("auto_language",false);
+        if(voiceFollowMode&&voiceReaderVisible()){
+            if(voiceHadithRecord!=null){
+                if(arabic)hints.addAll(VoiceBiasHints.passagePhrases(voiceHadithRecord.arabic,12));
+            }else{
+                ContentStore.Surah current=content.surah(readerSurah);hints.add(current.name);if(arabic)hints.add(current.arabic);
+                if(arabic){
+                    // Existing displayed source text only; no database read or previous search winner.
+                    Rect visible=new Rect();
+                    for(QuranText verse:readerVerses.values())if(verse.getGlobalVisibleRect(visible)){
+                        hints.addAll(VoiceBiasHints.passagePhrases(verse.getText().toString(),2));
+                        if(hints.size()>=16)break;
+                    }
+                }
+            }
+        }
+        if(app.hadith!=null)for(HadithStore.CollectionInfo book:app.hadith.collections()){
+            hints.add(book.nameEn);if(arabic)hints.add(book.nameAr);
+            if(hints.size()>=VoiceBiasHints.MAX_HINTS)break;
+        }
+        voiceController.setBiasingPhrases(hints);
     }
     private void voiceSearch(){
         if(voiceController==null)return;
@@ -2703,9 +2763,16 @@ public final class MainActivity extends Activity {
         refreshVoiceUi();if(refreshSearch&&searching&&activeSearchRefresh!=null)activeSearchRefresh.run();
     }
     private void cancelVoiceFollow(){
+        cancelVoiceFollow(true);
+    }
+    private void cancelVoiceFollow(boolean resetDispatch){
         voiceGeneration.incrementAndGet();if(voiceFollowCancellation!=null)voiceFollowCancellation.cancel();voiceFollowCancellation=null;if(voiceFollowTask!=null)voiceFollowTask.cancel(true);voiceFollowTask=null;voiceLookupRunning=false;queuedFollowUpdate=null;
         if(voiceTargetRetry!=null)ui.removeCallbacks(voiceTargetRetry);voiceTargetRetry=null;
-        if(voiceDispatch!=null)ui.removeCallbacks(voiceDispatch);voiceDispatch=null;pendingVoiceUpdate=null;pendingVoiceTarget=null;
+        pendingVoiceTarget=null;
+        if(resetDispatch){
+            if(voiceDispatch!=null)ui.removeCallbacks(voiceDispatch);voiceDispatch=null;
+            voiceDispatchQueue.reset();voiceSearchTicket=0;
+        }
     }
     private void applyVoiceSearch(VoiceTranscript.Update update){
         if(update.hypotheses.isEmpty())return;
@@ -2722,22 +2789,25 @@ public final class MainActivity extends Activity {
     private static List<String> followPhrases(VoiceTranscript.Update update){
         LinkedHashSet<String> result=new LinkedHashSet<>();
         for(String hypothesis:update.hypotheses){
-            String[] words=hypothesis.trim().split("\\s+");
-            result.add(String.join(" ",Arrays.copyOfRange(words,Math.max(0,words.length-10),words.length)));
+            result.add(VoiceTranscript.trailingQuery(hypothesis,10));
             if(result.size()==3)break;
         }
         return new ArrayList<>(result);
     }
     private void followRecognizedSpeech(VoiceTranscript.Update update){
-        if(!voiceReaderVisible()||!voiceEnabled()||!voiceFollowMode||!resumed)return;
-        if(activeDialog!=null&&voiceHadithRecord==null)return;
-        if(voiceLookupRunning){queuedFollowUpdate=update;return;}
-        List<String> phrases=followPhrases(update);if(phrases.isEmpty())return;
+        followRecognizedSpeech(update,0);
+    }
+    private void followRecognizedSpeech(VoiceTranscript.Update update,long ticket){
+        if(!voiceReaderVisible()||!voiceEnabled()||!voiceFollowMode||!resumed){completeVoiceDispatch(ticket,false);return;}
+        if(activeDialog!=null&&voiceHadithRecord==null){completeVoiceDispatch(ticket,false);return;}
+        if(voiceLookupRunning){queuedFollowUpdate=update;completeVoiceDispatch(ticket);return;}
+        List<String> phrases=followPhrases(update);if(phrases.isEmpty()){completeVoiceDispatch(ticket,false);return;}
         int generation=voiceGeneration.get();voiceLookupRunning=true;
         final CancellationSignal voiceSignal=new CancellationSignal();voiceFollowCancellation=voiceSignal;
         String currentId=voiceHadithRecord!=null?voiceHadithRecord.id:!voiceAnchorId.isEmpty()?voiceAnchorId:readingPosition!=null?readingPosition.anchorId:"Q:"+readerSurah+":"+readerStart;
         HadithStore.Record currentHadith=voiceHadithRecord;final int surah=readerSurah,start=readerStart;
         voiceFollowTask=voiceWorker.submit(()->{
+            boolean successful=false;
             try{
                 Ayah currentAyah=currentId.startsWith("Q:")?content.ayah(currentId):null;
                 int ordinal=currentAyah==null?-1:currentAyah.ordinal;
@@ -2768,9 +2838,11 @@ public final class MainActivity extends Activity {
                 if(target!=null){HadithStore.Record record=records.get(target.id);ui.post(()->{
                     if(generation==voiceGeneration.get()&&voiceEnabled()&&voiceFollowMode&&resumed)applyVoiceTarget(target,record);
                 });}
+                successful=true;
             }catch(CancellationException|OperationCanceledException ignored){}
             catch(Exception error){android.util.Log.w("AarisVoice","Voice passage lookup could not finish",error);}
-            finally{ui.post(()->{
+            finally{final boolean completed=successful;ui.post(()->{
+                completeVoiceDispatch(ticket,completed);
                 if(generation!=voiceGeneration.get())return;
                 voiceLookupRunning=false;voiceFollowTask=null;voiceFollowCancellation=null;
                 VoiceTranscript.Update newest=queuedFollowUpdate;queuedFollowUpdate=null;
@@ -2795,8 +2867,10 @@ public final class MainActivity extends Activity {
         return a.score>b.score;
     }
     private void markManualVoiceNavigation(){
-        if(automaticVoiceNavigation||!voiceEnabled()||!voiceFollowMode)return;
-        cancelVoiceFollow();voiceAnchorId="";manualVoiceYieldUntilMs=SystemClock.uptimeMillis()+4000;
+        if(automaticVoiceNavigation||!voiceEnabled())return;
+        cancelVoiceFollow();
+        if(!voiceFollowMode)return;
+        voiceAnchorId="";manualVoiceYieldUntilMs=SystemClock.uptimeMillis()+4000;
         voiceWorker.execute(voiceTracker::reset);
     }
     private void applyVoiceTarget(VoiceFollowTracker.Candidate target,HadithStore.Record record){
@@ -2836,6 +2910,7 @@ public final class MainActivity extends Activity {
             if(!voiceCheckpointId.equals(target.id)){voiceCheckpointId=target.id;app.io.execute(()->learning.set("voice_hadith_position",target.id));}
         }
         voiceAnchorId=target.id;
+        refreshVoiceBiasHints();
     }
     private int voiceHighlightColor(){return Appearance.mix(appearance.effectiveSurface(),appearance.accent,.24f);}
     private void attachReaderGlide(LinearLayout page){
@@ -3156,7 +3231,8 @@ public final class MainActivity extends Activity {
 
     private TextWatcher watcher(Runnable action){return new TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){action.run();}public void afterTextChanged(Editable e){}};}
     private void searchScreen(){
-        cancelVoiceFollow();voiceFollowMode=false;disposeReaderGlide();searchField=null;
+        // Opening search for this same speech ticket must keep its backpressure owner alive.
+        cancelVoiceFollow(dispatchingVoiceTicket==0);voiceFollowMode=false;disposeReaderGlide();searchField=null;
         captureReaderPosition();readerScroll=null;restoringReader=null;readerListenButton=null;readerVerses.clear();readerPlayButtons.clear();readerBookmarkButtons.clear();evidenceControls.clear();hidePeek();searching=true;layout.removeAllViews();operationBanner=null;wordAudioReaderButton=null;
         header=row(this);pad(header,16,10);layout.addView(header);header.addView(iconButton("back","Back",this::show));
         TextView title=text(this,"Search Quran & Hadith",20,INK);header.addView(title,new LinearLayout.LayoutParams(0,-2,1));
@@ -3204,23 +3280,26 @@ public final class MainActivity extends Activity {
             // Keep the old visual snapshot while loading, but never export it under the new query.
             quranHits.clear();hadithHits.clear();hadithTotal=0;
             int generation=searchGeneration.incrementAndGet();cancelSearchWork();if(debounce!=null)ui.removeCallbacks(debounce);
+            final long voiceTicket=dispatchingVoiceTicket;voiceSearchTicket=voiceTicket;
             String q=searchQuery.trim();status.setOnClickListener(null);status.setClickable(false);status.setFocusable(false);status.setContentDescription(null);
             if(q.isEmpty()){
                 quranHits.clear();hadithHits.clear();hadithTotal=0;evidenceControls.clear();list.removeAllViews();
-                setSearchBusy(false);status.setText("Search offline, with or without Arabic vowel marks.");return;
+                setSearchBusy(false);status.setText("Search offline, with or without Arabic vowel marks.");voiceSearchTicket=0;completeVoiceDispatch(voiceTicket);return;
             }
             setSearchBusy(true);status.setText(list.getChildCount()>0?"Updating matches…":"Searching offline…");
             List<String> alternatives=!voiceHypotheses.isEmpty()&&q.equals(voiceHypotheses.get(0))?voiceHypotheses:Collections.emptyList();
             List<String> phrases=FederatedSearch.queries(q,alternatives);
             final int selectedScope=searchScope;final boolean liveVoice=voiceEnabled();
             debounce=()->{
-                if(searchGeneration.get()!=generation||isDestroyed()||!searching)return;
+                if(searchGeneration.get()!=generation||isDestroyed()||!searching){completeVoiceDispatch(voiceTicket,false);return;}
                 beginUnifiedSearch(new SearchRound(generation,q,phrases,selectedScope,liveVoice,list,status,query,beginSearch(generation,status)));
             };
-            ui.postDelayed(debounce,liveVoice?100:120);
+            // VoiceDispatchQueue has already settled/coalesced speech; do not debounce it twice.
+            ui.postDelayed(debounce,voiceTicket!=0?0:120);
         };
         rerunSearch[0]=run;activeSearchRefresh=run;
         query.addTextChangedListener(watcher(()->{
+            if(voicePreviewOnly)return;
             if(!voiceTextChange){voiceHypotheses=Collections.emptyList();if(voiceEnabled())stopVoice(false);}
             run.run();
         }));
@@ -3302,7 +3381,7 @@ public final class MainActivity extends Activity {
                 });
             }catch(CancellationException|OperationCanceledException ignored){}
             catch(Exception error){android.util.Log.w("AarisSearch","Result details failed",error);ui.post(()->{
-                if(liveSearchRound(round)&&round.renderVersion==version){round.rendering=false;finishSearch(round.signal);offerSearchRetry(round.status,round.generation,"Could not load result details.");}
+                if(liveSearchRound(round)&&round.renderVersion==version){round.rendering=false;finishSearch(round.signal,false);offerSearchRetry(round.status,round.generation,"Could not load result details.");}
             });}
         });
     }
@@ -3349,8 +3428,10 @@ public final class MainActivity extends Activity {
         int quranCount=round.quran==null?0:round.quran.entries.size();
         boolean partial=round.quran!=null&&round.quran.limited||round.hadith!=null&&(round.hadith.limited||round.hadith.pages.size()>1);
         String count="Showing "+round.shown+" · Quran "+quranCount+" · Hadith "+hadithTotal;
-        round.status.setText(count+(partial?" candidates":" matches")+" · Loaded matches ranked by evidence"+(round.hadith!=null&&round.hadith.hasMore()?" · More available":""));
-        finishSearch(round.signal);
+        boolean newerVoice=round.liveVoice&&voiceEnabled()&&!round.field.getText().toString().trim().equals(round.query);
+        round.status.setText(count+(partial?" candidates":" matches")+" · Loaded matches ranked by evidence"+(round.hadith!=null&&round.hadith.hasMore()?" · More available":"")
+            +(newerVoice?" · Updating to the latest heard words…":""));
+        finishSearch(round.signal,round.quranError.isEmpty()&&round.hadithError.isEmpty());
     }
     private void offerSearchRetry(TextView status,int generation,String message){
         status.setText(message+" Tap here to retry.");status.setFocusable(true);status.setClickable(true);
