@@ -58,13 +58,13 @@ import org.robolectric.annotation.LooperMode;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @LooperMode(LooperMode.Mode.PAUSED)
 public final class SearchSoakTest {
-    private static final int MATRIX_SIZE=26;
+    private static final int MATRIX_SIZE=30;
     private static final long MAX_SECONDS=4*60*60;
     private static final long MIB=1024L*1024L;
     private QuranApp app;
     private ActivityController<MainActivity> host;
     private MainActivity activity;
-    private String intentionsId,intentionsArabic;
+    private String intentionsId,intentionsArabic,brotherId,brotherArabic;
     private final List<Long> recentLatencies=new ArrayList<>();
     private final Map<String,String> hadithSources=new LinkedHashMap<>();
     private Set<String> distantIds,intentionIds;
@@ -79,6 +79,11 @@ public final class SearchSoakTest {
         app.quranSearchWorker.submit(()->app.searchIndex()).get(90,TimeUnit.SECONDS);
         HadithStore.Record intentions=app.searchWorker.submit(()->app.hadith.searchPage("Bukhari 1",1,0).hits.get(0).record).get(30,TimeUnit.SECONDS);
         intentionsId=intentions.id;intentionsArabic=intentions.arabic;
+        // This installed edition numbers the brother/self/love narration 12; do not
+        // substitute a familiar coordinate from another edition's numbering scheme.
+        HadithStore.Record brother=app.searchWorker.submit(()->app.hadith.searchPage("Bukhari 12",1,0).hits.get(0).record).get(30,TimeUnit.SECONDS);
+        assertEquals("bukhari",brother.collectionId);assertEquals("12",brother.number);
+        brotherId=brother.id;brotherArabic=brother.arabic;
         host=Robolectric.buildActivity(MainActivity.class);host.create().start().resume().visible();
         advance(30);activity=host.get();openSearch();
     }
@@ -158,6 +163,10 @@ public final class SearchSoakTest {
             case 23: search(UnifiedQuery.QURAN,"don't kill yourselves","Q:4:29",false);assertFalse(quranIds().contains("Q:2:54"));break;
             case 24: search(UnifiedQuery.QURAN,"ना अपने आपको क़त्ल करो","Q:4:29",false);assertFalse(quranIds().contains("Q:2:54"));break;
             case 25: search(UnifiedQuery.ALL,"surah Al-Baqara ayah 255","Q:2:255",false);exactQuran("Q:2:255");break;
+            case 26: rememberedHadith(UnifiedQuery.ALL,"मुझे वह हदीस दिखाओ जिसमें अमल नीयत पर निर्भर है",intentionsId);break;
+            case 27: rememberedHadith(UnifiedQuery.HADITH,"amal niyat ke hisab se hota hai",intentionsId);break;
+            case 28: rememberedHadith(UnifiedQuery.HADITH,"अपने भाई के लिए वही चाहो जो अपने लिए चाहते हो",brotherId);break;
+            case 29: rememberedHadith(UnifiedQuery.HADITH,"भाई खुद चाहो अपने लिए",brotherId);break;
             default:throw new AssertionError("Unknown scenario");
         }
     }
@@ -279,6 +288,18 @@ public final class SearchSoakTest {
         assertTrue(hadithHits().isEmpty());assertTrue(quranHits().get(0).reference);assertEquals(id,quranHits().get(0).ayah.id);
     }
 
+    private void rememberedHadith(int scope,String query,String id)throws Exception {
+        search(scope,query,id,false);
+        for(HadithStore.Hit hit:hadithHits())if(hit.record.id.equals(id)){
+            assertTrue("Remembered Hindi/Hinglish wording remains a related topic",hit.topic);
+            assertFalse("A topic cannot claim an exact reference",hit.reference);
+            assertFalse("A remembered topic cannot claim an original source quotation",hit.match.phrase);
+            assertFalse("Topic retrieval is not a verified source spacing repair",hit.match.verifiedSpacing);
+            return;
+        }
+        fail("Expected installed Hadith source: "+id);
+    }
+
     private void invariantSources()throws Exception {
         Set<String> ids=new HashSet<>();
         for(SearchEngine.Result hit:quranHits()){
@@ -293,6 +314,7 @@ public final class SearchSoakTest {
                 if(prior!=null)assertEquals("Repeated retrieval preserves original Hadith text",prior,hit.record.arabic);
             }
             if(hit.record.id.equals(intentionsId))assertEquals(intentionsArabic,hit.record.arabic);
+            if(hit.record.id.equals(brotherId))assertEquals("The installed brother/self/love source remains verbatim",brotherArabic,hit.record.arabic);
             if(hit.topic){
                 assertFalse(hit.reference);assertFalse(hit.match.phrase);assertFalse(hit.match.verifiedSpacing);
                 assertFalse(hit.evidenceQuery.isEmpty());

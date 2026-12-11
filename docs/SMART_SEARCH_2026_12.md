@@ -107,6 +107,13 @@ query and highlights only witnessed Arabic words. It is not presented as a
 Hindi Hadith translation, a literal quotation or an authenticity judgment.
 Generic standalone person labels are not treated as useful topic queries.
 
+The Hadith topic lane also recognizes a small set of Hindi/Hinglish remembered
+sentence frames. Deeds-and-intentions requests can include connectors such as
+`के हिसाब से` and `ke hisab se`. Brother/self/love wording requires all three
+concepts to be present in the query and witnessed in the same Arabic record.
+These reductions keep unknown content words, negatives and quantities blocking;
+they do not alter Quran matching or turn remembered wording into a quotation.
+
 The ordinary fuzzy-search cache now records its candidate budget. A smaller
 400-candidate internal recall probe cannot silently satisfy a subsequent
 1,200-candidate typed search. Once the sufficient cache is built, its subsequent

@@ -234,6 +234,7 @@ public final class HadithRuntimeChecks {
             HadithAdvancedRuntimeChecks.verifyTopics(store);
             HadithAdvancedRuntimeChecks.verifyTopicIds(store,corpus);
             HadithAdvancedRuntimeChecks.verifyCandidateCache(store);
+            HadithNaturalTopicRuntimeChecks.verify(store,corpus);
 
             SQLiteDatabase.fullRecordsRead.set(0);long start=System.nanoTime();
             HadithStore.SearchPage fuzzy=store.searchPage("Tirmidhi حدثنا قتيبه بن سعيد حدثنا",50,0);
