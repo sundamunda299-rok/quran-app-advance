@@ -2,11 +2,17 @@ package com.aaris.quran;
 
 import static org.junit.Assert.*;
 import android.Manifest;
+import android.app.Dialog;
 import android.os.Bundle;
 import android.os.Looper;
 import android.speech.RecognitionSupport;
 import android.speech.SpeechRecognizer;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.TextView;
+import com.aaris.quran.core.Ayah;
+import com.aaris.quran.core.SearchEngine;
 import com.aaris.quran.core.VoiceDispatchQueue;
 import com.aaris.quran.core.VoiceTranscript;
 import java.lang.reflect.Field;
@@ -14,6 +20,8 @@ import java.lang.reflect.Method;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
@@ -145,6 +153,86 @@ public final class VoiceDispatchTest {
         }
     }
 
+    @Test public void correctedPartialRestoresCompletedResultsAndShareWithoutAnotherLookup() throws Exception {
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
+            invoke(activity,"searchScreen");invoke(activity,"voiceSearch");readyProvider();
+            PersistentVoiceController.Listener listener=(PersistentVoiceController.Listener)field(field(activity,"voiceController"),"listener");
+            VoiceDispatchQueue queue=(VoiceDispatchQueue)field(activity,"voiceDispatchQueue");
+            VoiceTranscript words=new VoiceTranscript();
+            listener.onTranscript(words.accept(1,Collections.singletonList("2:255"),true,0));pump(0);
+            await(()->!queue.isBusy()&&!queue.hasPending()&&!((List<?>)field(activity,"quranHits")).isEmpty(),60);
+            int generation=((AtomicInteger)field(activity,"searchGeneration")).get();
+            View screen=activity.getWindow().getDecorView();
+            TextView status=findText(screen,"Showing ");assertNotNull(status);String completedStatus=status.getText().toString();
+            View share=findDescription(screen,"Share search results as PDF");assertNotNull(share);
+            assertNull(field(activity,"activeDialog"));
+
+            // A new utterance after a long pause first mishears B, then corrects back to A
+            // before its settle timer. The queue correctly skips a second retrieval of A.
+            listener.onTranscript(words.accept(2,Collections.singletonList("2:256"),false,6001));pump(0);
+            assertTrue(queue.hasPending());
+            assertEquals("2:256",((EditText)field(activity,"searchField")).getText().toString());
+            boolean markedProvisional=status.getText().toString().contains("Updating");
+            share.performClick();
+            boolean blockedStaleShare=field(activity,"activeDialog")==null;
+            listener.onTranscript(words.accept(2,Collections.singletonList("2:255"),true,6050));pump(250);
+
+            assertFalse(queue.isBusy());assertFalse(queue.hasPending());
+            assertEquals("Correction to completed words needs no redundant corpus lookup",generation,((AtomicInteger)field(activity,"searchGeneration")).get());
+            List<?> hits=(List<?>)field(activity,"quranHits");
+            assertEquals("The displayed completed snapshot must remain actionable after B→A deduplication",1,hits.size());
+            assertEquals("Q:2:255",((SearchEngine.Result)hits.get(0)).ayah.id);
+            assertTrue("Retained cards disclose their provisional query mismatch",markedProvisional);
+            assertTrue("Old A records cannot be shared under provisional B",blockedStaleShare);
+            assertEquals("Corrected words restore the completed status",completedStatus,status.getText().toString());
+            share.performClick();Dialog dialog=(Dialog)field(activity,"activeDialog");
+            assertNotNull("The real Share button opens the retained source records",dialog);assertTrue(dialog.isShowing());
+            assertNotNull(findText(dialog.getWindow().getDecorView(),"Share PDF · 1 records"));
+            dialog.dismiss();pump(0);
+
+            // A later page can fail within the same result generation. Its real retry UI
+            // must retain ownership of the status through another provisional correction.
+            invoke(activity,"offerSearchRetry",new Class<?>[]{TextView.class,int.class,String.class},status,generation,"Search took too long.");
+            String retryStatus=status.getText().toString();assertTrue(status.isClickable());
+            listener.onTranscript(words.accept(3,Collections.singletonList("2:256"),false,12051));pump(0);
+            listener.onTranscript(words.accept(3,Collections.singletonList("2:255"),true,12100));pump(250);
+            assertEquals("Voice correction cannot hide an existing retry/error message",retryStatus,status.getText().toString());
+            assertTrue(status.performClick());
+            assertEquals("The retained retry action still starts retrieval",generation+1,((AtomicInteger)field(activity,"searchGeneration")).get());
+            await(()->!((List<?>)field(activity,"quranHits")).isEmpty()&&!status.isClickable(),60);
+        }
+    }
+
+    @Test public void completedNegativeAyahAdvancesToItsConfirmedNextSource() throws Exception {
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
+            invoke(activity,"open",new Class<?>[]{int.class,int.class},92,15);pump(30);
+            invoke(activity,"voiceSearch");readyProvider();assertTrue((Boolean)field(activity,"voiceFollowMode"));
+            PersistentVoiceController.Listener listener=(PersistentVoiceController.Listener)field(field(activity,"voiceController"),"listener");
+            VoiceDispatchQueue queue=(VoiceDispatchQueue)field(activity,"voiceDispatchQueue");
+            Ayah preceding=app.content.ayah("Q:92:15"),following=app.content.ayah("Q:92:16");
+            assertNotNull(preceding);assertNotNull(following);
+            VoiceTranscript words=new VoiceTranscript();
+            listener.onTranscript(words.accept(1,Collections.singletonList(preceding.arabic),true,1000));pump(0);
+            await(()->preceding.id.equals(field(activity,"voiceAnchorId"))&&!queue.isBusy(),30);
+            listener.onTranscript(words.accept(2,Collections.singletonList(following.arabic),true,2000));pump(0);
+            await(()->following.id.equals(field(activity,"voiceAnchorId"))&&!queue.isBusy(),30);
+
+            assertEquals("The silent checkpoint follows the accepted canonical next ayah",following.id,field(activity,"voiceCheckpointId"));
+            Map<?,?> verses=(Map<?,?>)field(activity,"readerVerses");
+            QuranText active=(QuranText)verses.get(following.id),previous=(QuranText)verses.get(preceding.id);
+            assertNotNull(active);assertNotNull(previous);
+            assertEquals("Source text remains verbatim",following.arabic,active.getText().toString());
+            int start=(Integer)field(active,"voiceStart"),end=(Integer)field(active,"voiceEnd");
+            assertTrue("The accepted word is highlighted on the new source",start>=0&&end>start);
+            List<ContentStore.Word> sourceWords=app.content.words(following.id);
+            assertEquals(sourceWords.get(sourceWords.size()-1).arabic,following.arabic.substring(start,end));
+            assertEquals("Previous ayah no longer appears active",-1,field(previous,"voiceStart"));
+            assertFalse((Boolean)field(activity,"searching"));
+        }
+    }
+
     private static void readyProvider(){
         pump(0);SpeechRecognizer recognizer=ShadowSpeechRecognizer.getLatestSpeechRecognizer();assertNotNull(recognizer);
         Shadows.shadowOf(recognizer).triggerSupportResult(new RecognitionSupport.Builder().setInstalledOnDeviceLanguages(Collections.singletonList("ar")).build());pump(0);
@@ -157,6 +245,16 @@ public final class VoiceDispatchTest {
         assertTrue("Asynchronous work finished within the test deadline",condition.ready());
     }
     private static void pump(long millis){Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(millis));}
+    private static TextView findText(View view,String prefix){
+        if(view instanceof TextView&&((TextView)view).getText().toString().startsWith(prefix))return (TextView)view;
+        if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++){TextView found=findText(((ViewGroup)view).getChildAt(i),prefix);if(found!=null)return found;}
+        return null;
+    }
+    private static View findDescription(View view,String description){
+        if(description.contentEquals(view.getContentDescription()==null?"":view.getContentDescription()))return view;
+        if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++){View found=findDescription(((ViewGroup)view).getChildAt(i),description);if(found!=null)return found;}
+        return null;
+    }
     private static Object field(Object owner,String name)throws Exception{Field f=owner.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(owner);}
     private static void set(Object owner,String name,Object value)throws Exception{Field f=owner.getClass().getDeclaredField(name);f.setAccessible(true);f.set(owner,value);}
     private static void invoke(Object owner,String name)throws Exception{invoke(owner,name,new Class<?>[0]);}

@@ -2,6 +2,7 @@ package com.aaris.quran.core;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -26,6 +27,7 @@ public final class VoiceFollowTracker {
         public final double score, coverage, density;
         public final boolean tailMatched;
         public final String sourceFingerprint;
+        private final List<String> wholeSourceKeys;
 
         private Match(SourceText source, int first, int last, int matched, int exact,
                       int queryTokens, int tailTokens, boolean tailMatched) {
@@ -39,6 +41,11 @@ public final class VoiceFollowTracker {
             density = (double) matched / (last - first + 1);
             score = .70 * coverage + .20 * ((double) exact / Math.max(1, matched)) + .10 * density;
             sourceFingerprint = Arabic.tolerant(source.range(first, last + 1).text);
+            if (first == 0 && last == sourceTokens - 1 && matched == sourceTokens && exact == sourceTokens) {
+                List<String> keys = new ArrayList<>(sourceTokens);
+                for (SourceText.Token token : source.tokens) keys.add(TextMatch.normalize(token.key));
+                wholeSourceKeys = Collections.unmodifiableList(keys);
+            } else wholeSourceKeys = Collections.emptyList();
         }
 
         public String activeText(String original) {
@@ -62,12 +69,29 @@ public final class VoiceFollowTracker {
     private int lastAcceptedEnd = -1;
     private long contenderSinceMs;
     private int confirmations, contenderMatched, contenderActiveEnd;
+    private CompletedContext completedContext;
+    private long lastTranscriptRevision = -1;
+
+    /** Only source-confirmed words in the existing bounded rolling window are retained. */
+    private static final class CompletedContext {
+        final String sourceId, rollingText, utteranceText;
+        final int ordinal;
+        final long utteranceId, revision;
+        CompletedContext(Candidate accepted, VoiceTranscript.Update update) {
+            sourceId = accepted.id; ordinal = accepted.ordinal;
+            rollingText = update.hypotheses.get(0);
+            utteranceText = update.utteranceHypotheses.get(0);
+            utteranceId = update.utteranceId; revision = update.revision;
+        }
+    }
 
     public void reset() {
         lastEvidence = contenderId = "";
         lastAcceptedId = ""; lastAcceptedEnd = -1;
         contenderSinceMs = 0;
         confirmations = contenderMatched = contenderActiveEnd = 0;
+        completedContext = null;
+        lastTranscriptRevision = -1;
     }
 
     /** Identical partial/final callbacks or reordered N-best alternatives do not add evidence. */
@@ -152,6 +176,82 @@ public final class VoiceFollowTracker {
         if (++confirmations < 2) return null;
         resetContender();
         return accepted(best);
+    }
+
+    /**
+     * Metadata-aware entry point. An accepted partial can seed a completed-source proof;
+     * the next utterance must later show that exact text was committed unchanged. This
+     * does not depend on a duplicate same-text final being dispatched as another search.
+     */
+    public Candidate update(List<Candidate> supplied, VoiceTranscript.Update transcript,
+                            String distinctEvidenceKey, String currentId, int currentOrdinal, long nowMs) {
+        if (transcript != null) {
+            if (transcript.revision <= lastTranscriptRevision) return null;
+            lastTranscriptRevision = transcript.revision;
+        }
+        Candidate accepted = update(supplied, distinctEvidenceKey, currentId, currentOrdinal, nowMs);
+        if (accepted != null && transcript != null && !transcript.hypotheses.isEmpty()
+                && !transcript.utteranceHypotheses.isEmpty() && accepted.id.startsWith("Q:") && accepted.ordinal >= 0) {
+            String primary = transcript.utteranceHypotheses.get(0);
+            if (wholeUtterance(accepted.match, primary)
+                    && primary.equals(VoiceTranscript.trailingQuery(primary, VoiceTranscript.SEARCH_TOKENS))) {
+                boolean fresh = transcript.hypotheses.get(0).equals(VoiceTranscript.trailingQuery(primary, VoiceTranscript.SEARCH_TOKENS));
+                boolean continued = nextSource(accepted.id, accepted.ordinal, currentId, currentOrdinal)
+                        && committedPrefixMatches(transcript, primary);
+                if (fresh || continued) completedContext = new CompletedContext(accepted, transcript);
+            }
+        }
+        return accepted;
+    }
+
+    /**
+     * Strict local exception for a completed ayah followed by the complete canonical-next
+     * ayah. Never use this for global recall or Hadith numbering. Both source boundaries
+     * need exact normalized words; uncertain/chunked speech keeps the ordinary matcher.
+     * No negative or unmatched tail is removed from an unconfirmed utterance.
+     */
+    public Match continuationMatch(Ayah ayah, VoiceTranscript.Update transcript, String currentId, int currentOrdinal) {
+        if (ayah == null || transcript == null || !nextSource(ayah.id, ayah.ordinal, currentId, currentOrdinal)) return null;
+        Match best = null;
+        for (int index = 0; index < Math.min(3, transcript.utteranceHypotheses.size()); index++) {
+            String utterance = transcript.utteranceHypotheses.get(index);
+            if (!committedPrefixMatches(transcript, utterance)) continue;
+            Match match = sourceMatch(ayah.arabic, utterance, preferredCodePointFor(ayah.id));
+            if (wholeUtterance(match, utterance) && (best == null || compareEvidence(match, best) < 0)) best = match;
+        }
+        return best;
+    }
+
+    private boolean nextSource(String candidateId, int candidateOrdinal, String currentId, int currentOrdinal) {
+        if (completedContext == null || !candidateId.startsWith("Q:")
+                || candidateOrdinal != completedContext.ordinal + 1) return false;
+        // An N-best alternative may already have displayed this next ayah. Revised text
+        // in the same utterance can still confirm it, but cannot jump farther ahead.
+        return completedContext.sourceId.equals(currentId) && completedContext.ordinal == currentOrdinal
+                || candidateId.equals(currentId) && candidateOrdinal == currentOrdinal;
+    }
+
+    private boolean committedPrefixMatches(VoiceTranscript.Update transcript, String utterance) {
+        if (completedContext == null || completedContext.utteranceId == Long.MAX_VALUE
+                || transcript.utteranceId != completedContext.utteranceId + 1
+                || transcript.revision <= completedContext.revision) return false;
+        String witnessedBoundary = completedContext.utteranceText + " " + utterance;
+        // Tail equality cannot prove a boundary after truncation hides a changed prefix
+        // or all of the predecessor. Keep the entire last confirmed utterance as witness.
+        if (!witnessedBoundary.equals(VoiceTranscript.trailingQuery(witnessedBoundary,
+                VoiceTranscript.SEARCH_TOKENS))) return false;
+        String expected = VoiceTranscript.trailingQuery(completedContext.rollingText + " " + utterance,
+                VoiceTranscript.SEARCH_TOKENS);
+        // Match the same alternative to its real rolling query. Never pair an accepted
+        // secondary hypothesis with a different primary that the transcript committed.
+        for (int index = 0; index < Math.min(3, transcript.hypotheses.size()); index++)
+            if (expected.equals(transcript.hypotheses.get(index))) return true;
+        return false;
+    }
+
+    private static boolean wholeUtterance(Match match, String utterance) {
+        return match != null && !match.wholeSourceKeys.isEmpty()
+                && match.wholeSourceKeys.equals(TextMatch.tokens(utterance));
     }
 
     private Candidate accepted(Candidate candidate) {
