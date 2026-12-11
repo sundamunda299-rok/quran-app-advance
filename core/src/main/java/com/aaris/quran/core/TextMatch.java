@@ -41,20 +41,28 @@ public final class TextMatch {
     }
     private TextMatch(int matched,int total,int exact,int meaningfulMatched,int meaningfulTotal,
                       double weighted,double continuity,double proximity,boolean allowed,boolean phrase,boolean rareAnchorPair,boolean pronunciation,boolean spacingRepaired,boolean verifiedSpacing,boolean derived){
+        this(matched,total,exact,meaningfulMatched,meaningfulTotal,weighted,continuity,proximity,allowed,
+            phrase,rareAnchorPair,pronunciation,spacingRepaired,verifiedSpacing,derived,true);
+    }
+    private TextMatch(int matched,int total,int exact,int meaningfulMatched,int meaningfulTotal,
+                      double weighted,double continuity,double proximity,boolean allowed,boolean phrase,boolean rareAnchorPair,boolean pronunciation,boolean spacingRepaired,boolean verifiedSpacing,boolean derived,boolean sourceSequence){
         this.matched=matched;this.total=total;this.exact=exact;
         this.pronunciation=pronunciation;this.spacingRepaired=spacingRepaired;this.verifiedSpacing=verifiedSpacing;
         this.derived=derived;
         this.meaningfulMatched=meaningfulMatched;this.meaningfulTotal=meaningfulTotal;
         coverage=total==0?0:(double)matched/total;
         meaningfulCoverage=meaningfulTotal==0?coverage:(double)meaningfulMatched/meaningfulTotal;
-        weightedCoverage=weighted;this.continuity=continuity;this.proximity=proximity;this.phrase=phrase;
-        score=coverage*.65+weighted*.25+continuity*.06+(phrase?.04:0);
+        weightedCoverage=weighted;this.continuity=sourceSequence?continuity:0;this.proximity=sourceSequence?proximity:0;
+        this.phrase=sourceSequence&&phrase;
+        score=coverage*.65+weighted*.25+this.continuity*.06+(this.phrase?.04:0);
         // Pronunciation needs stronger vowel-preserving agreement to enter the HIGH band,
         // and still carries no exact tokens/phrase. A band is retrieval similarity only.
         band=coverage>=.85&&weighted>=(pronunciation?.9:.78)?Band.HIGH:coverage>=.5&&weighted>=.4?Band.MEDIUM:Band.LOW;
         // A remembered narration often contains extra/wrong words. Keep the normal coverage gate,
         // but allow a sparse LOW-confidence result when multiple meaningful, rarity-weighted terms
         // land close together in the source. Negation and repeated-token safeguards still apply.
+        // Pooling original words across fields remains eligible as weak remembered-text
+        // recall. Only a single source field may contribute positional ranking or claims.
         boolean sparseRecall=total>=6&&(
             meaningfulMatched>=3&&weighted>=.14&&proximity>=.35 ||
             meaningfulMatched>=2&&weighted>=.20&&proximity>=.60 ||
@@ -73,6 +81,7 @@ public final class TextMatch {
     }
     /** Repaired query text can locate evidence, but cannot prove an exact original quotation. */
     public TextMatch withoutPhrase(){
+        if(!phrase)return this;
         return new TextMatch(matched,total,exact,meaningfulMatched,meaningfulTotal,weightedCoverage,
             continuity,proximity,accepted,false,false,pronunciation,spacingRepaired,verifiedSpacing,derived);
     }
@@ -145,7 +154,8 @@ public final class TextMatch {
     /** Index-only metadata preserves source boundaries without a second vocabulary/token index. */
     static TextMatch compare(List<String> query,List<String> words,Map<String,List<String>> alternatives,Map<String,Double> weights,
                              BitSet fieldStarts,BitSet generated){
-        int[] window=exactWindow(query,words);
+        int[] window=fieldStarts==null?null:originalFieldWindow(query,words,fieldStarts,generated);
+        if(window==null)window=exactWindow(query,words);
         Map<String,ArrayDeque<Integer>> positions=new HashMap<>();
         // Add the compact window first, then outward by distance. This keeps the matching
         // linear and avoids sorting/copying every source-word occurrence for each candidate.
@@ -200,12 +210,16 @@ public final class TextMatch {
             .thenComparing(q->query.get(q)).thenComparingInt(q->q));
         int[] owners=new int[words.size()];Arrays.fill(owners,-1);
         for(int q:repairOrder)assignRepair(q,choices,owners,match,new boolean[words.size()]);
-        int ordered=0,previous=-1,first=Integer.MAX_VALUE,last=-1;boolean derived=false;
+        int ordered=0,previous=-1,first=Integer.MAX_VALUE,last=-1,firstField=-2;boolean derived=false,sourceSequence=true;
         Set<String> rareExact=new HashSet<>(),rareMatched=new HashSet<>();
         for(int q=0;q<query.size();q++){
             String term=query.get(q);
             if(match[q]>=0){count++;if(!COMMON.contains(term))foundUseful++;
                 if(generated!=null&&generated.get(match[q]))derived=true;
+                if(fieldStarts!=null){
+                    int field=fieldStarts.previousSetBit(match[q]);
+                    if(firstField==-2)firstField=field;else if(firstField!=field)sourceSequence=false;
+                }
                 hit+=weight(term,weights)*(original[q]?1:.75);
                 if(!COMMON.contains(term)&&weights.getOrDefault(term,0.)>=1.5){
                     rareMatched.add(term);if(original[q])rareExact.add(term);
@@ -218,7 +232,7 @@ public final class TextMatch {
         boolean phrase=sourcePhrase(query,words,fieldStarts,generated);
         return new TextMatch(count,query.size(),exact,foundUseful,useful,all==0?0:hit/all,
             phrase?1:count==0?0:(double)ordered/count,phrase?1:count==0?0:(double)count/(last-first+1),
-            allowed,phrase,rareMatched.size()>=2&&!rareExact.isEmpty(),false,false,false,derived);
+            allowed,phrase,rareMatched.size()>=2&&!rareExact.isEmpty(),false,false,false,derived,phrase||sourceSequence);
     }
     /** Prefer an attested original spelling over an identical generated shadow occurrence. */
     private static int takeLiteralPosition(ArrayDeque<Integer> positions,BitSet generated){
@@ -284,6 +298,26 @@ public final class TextMatch {
     private static void addPosition(Map<String,ArrayDeque<Integer>> positions,List<String> words,int at){
         if((at&127)==0)cancelled();
         positions.computeIfAbsent(words.get(at),k->new ArrayDeque<>()).add(at);
+    }
+    /** Prefer a complete literal allocation from one original field over an artificial seam. */
+    private static int[] originalFieldWindow(List<String> query,List<String> words,BitSet fieldStarts,BitSet generated){
+        if(query.size()<2)return null;
+        Map<String,Integer> required=new HashMap<>(),inside=new HashMap<>();
+        for(String term:query)required.merge(term,1,Integer::sum);
+        int matched=0,left=0,bestStart=-1,bestEnd=words.size();
+        for(int right=0;right<words.size();right++){
+            if((right&127)==0)cancelled();
+            if(fieldStarts.get(right)){inside.clear();matched=0;left=right;}
+            if(generated!=null&&generated.get(right)){inside.clear();matched=0;left=right+1;continue;}
+            String word=words.get(right);int needed=required.getOrDefault(word,0);
+            if(needed>0){int count=inside.merge(word,1,Integer::sum);if(count<=needed)matched++;}
+            while(matched==query.size()&&left<=right){
+                if(bestStart<0||right-left<bestEnd-bestStart){bestStart=left;bestEnd=right;}
+                String removed=words.get(left++);int requiredCount=required.getOrDefault(removed,0);
+                if(requiredCount>0){int before=inside.get(removed);inside.put(removed,before-1);if(before<=requiredCount)matched--;}
+            }
+        }
+        return bestStart<0?null:new int[]{bestStart,bestEnd};
     }
     /** Linear minimum-window search, with duplicate query occurrences retained. */
     private static int[] exactWindow(List<String> query,List<String> words){

@@ -4,7 +4,7 @@ import java.util.*;
 
 /** Rebuildable deterministic indexes. Matching text is not a religious conclusion. */
 public final class SearchEngine {
-    public static final String VERSION = "ranked-18-source-fields";
+    public static final String VERSION = "ranked-19-source-positions";
     public enum Strength { STRONG_TEXT, RELATED }
     public enum Origin { USER, AI }
     public static final class Query {

@@ -44,6 +44,22 @@ public final class FieldBoundaryRuntimeChecks {
     private static Set<String> sourceWords(List<String> fields){
         Set<String> words=new HashSet<>();for(String field:fields)words.addAll(TextMatch.tokens(field));return words;
     }
+    private static boolean literalField(List<String> fields,String query){
+        Map<String,Integer> wanted=new HashMap<>();for(String word:TextMatch.tokens(query))wanted.merge(word,1,Integer::sum);
+        for(String field:fields){
+            Map<String,Integer> available=new HashMap<>();for(String word:TextMatch.tokens(field))available.merge(word,1,Integer::sum);
+            boolean complete=true;for(Map.Entry<String,Integer> word:wanted.entrySet())if(available.getOrDefault(word.getKey(),0)<word.getValue()){complete=false;break;}
+            if(complete)return true;
+        }
+        return false;
+    }
+    private static boolean orderedInField(List<String> fields,String query){
+        List<String> wanted=TextMatch.tokens(query);if(wanted.isEmpty())return false;
+        for(String field:fields){
+            int next=0;for(String word:TextMatch.tokens(field))if(word.equals(wanted.get(next))&&++next==wanted.size())return true;
+        }
+        return false;
+    }
     private static void originalSource(ContentStore content,SearchEngine.Result hit,String query){
         Ayah original=content.ayah(hit.ayah.id);
         check(original!=null&&original.arabic.equals(hit.ayah.arabic)&&original.sha256.equals(hit.ayah.sha256)
@@ -78,6 +94,10 @@ public final class FieldBoundaryRuntimeChecks {
                     "Real cross-field words were incorrectly downgraded to semantic/phonetic evidence: "+query);
                 check(!hit.match.phrase&&!hit.match.explanation().contains("Exact phrase"),
                     "Independent source fields invented an exact phrase: "+query);
+                if(!literalField(original,query))check(hit.match.continuity==0&&hit.match.proximity==0,
+                    "Unrelated source fields invented sequence/proximity evidence: "+query);
+                if(!orderedInField(original,query))check(hit.match.continuity<1&&!hit.match.explanation().contains("Query order preserved"),
+                    "A field seam claimed a source word order that no original field contains: "+query);
                 originalSource(content,hit,query);
                 if(id.equals("Q:1:3"))seamEvidence.add(new FederatedSearch.Entry(response,hit,0));
                 List<String> reverse=new ArrayList<>(TextMatch.tokens(query));Collections.reverse(reverse);
@@ -104,6 +124,30 @@ public final class FieldBoundaryRuntimeChecks {
             if(literalEvidence!=null)for(FederatedSearch.Entry seam:seamEvidence){
                 check(FederatedSearch.ORDER.compare(literalEvidence,seam)<0&&FederatedSearch.ORDER.compare(seam,literalEvidence)>0,
                     "A field seam competes as an equally proven phrase: "+seam.query);
+            }
+
+            for(String[] pair:new String[][]{
+                    {"compassionate merciful","merciful compassionate"},
+                    {"दयावान् वाला","वाला दयावान्"},
+                    {"بڑا والا","والا بڑا"}}){
+                String ordered=pair[0],reversed=pair[1];List<String> original=fields.get("Q:1:3");
+                check(literalField(original,ordered)&&orderedInField(original,ordered)&&!phraseInField(original,ordered),
+                    "Ordered-with-gaps control requires a real single-field sequence: "+ordered);
+                check(literalField(original,reversed)&&!orderedInField(original,reversed),
+                    "Reversed control unexpectedly has a real ordered source witness: "+reversed);
+                SearchEngine.Response forward=engine.search(ordered,6236),backward=engine.search(reversed,6236);
+                SearchEngine.Result forwardHit=result(forward,"Q:1:3"),backwardHit=result(backward,"Q:1:3");
+                check(forwardHit!=null&&backwardHit!=null,"Source-field allocation lost one order of real words: "+ordered);
+                if(forwardHit==null||backwardHit==null)continue;
+                check(forwardHit.match.exact==forwardHit.match.total&&backwardHit.match.exact==backwardHit.match.total
+                    &&forwardHit.match.band==TextMatch.Band.HIGH&&backwardHit.match.band==TextMatch.Band.HIGH,
+                    "A real reordered same-field memory lost its full lexical band: "+ordered);
+                check(!forwardHit.match.phrase&&forwardHit.match.continuity==1&&forwardHit.match.proximity>0&&forwardHit.match.proximity<1,
+                    "A true ordered source span lost its supported gap/sequence evidence: "+ordered);
+                check(!backwardHit.match.phrase&&backwardHit.match.continuity<1&&backwardHit.match.proximity>0,
+                    "A reversed source span acquired a fabricated word order or lost real proximity: "+reversed);
+                check(ids(forward).equals(ids(backward)),"Source-field preference changed shuffled source reachability: "+ordered);
+                originalSource(content,forwardHit,ordered);originalSource(content,backwardHit,reversed);
             }
 
             String shadowQuery="atyant dayavan asim";

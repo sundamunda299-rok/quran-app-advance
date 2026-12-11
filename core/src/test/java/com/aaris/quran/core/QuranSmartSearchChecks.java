@@ -125,6 +125,8 @@ public final class QuranSmartSearchChecks {
             check(result.match.matched==result.match.total&&result.match.exact==result.match.total
                     &&result.match.band==TextMatch.Band.HIGH&&!result.meaning&&!result.match.phrase,
                 "Independent source fields preserve full word evidence without inventing adjacency: "+query);
+            check(result.match.continuity==0&&result.match.proximity==0&&!result.match.explanation().contains("Query order preserved"),
+                "Independent fields cannot supply sequence or proximity proof: "+query);
         }
         for(String query:Arrays.asList("the most gracious","बहुत कृपालु")){
             SearchEngine.Result result=fields.search(query,10).results.get(0);
@@ -142,6 +144,27 @@ public final class QuranSmartSearchChecks {
         SearchEngine.Result originalPreferred=originalBeforeShadow.search("alpha beta",10).results.get(0);
         check(originalPreferred.match.phrase&&originalPreferred.match.exact==2&&!originalPreferred.meaning,
             "An original phrase owns its evidence even when a generated duplicate was indexed first");
+        SearchEngine realGap=new SearchEngine(Collections.singletonList(SearchEngine.Document.withHintFields(fieldSource,Arrays.asList(
+            SearchEngine.HintField.source("alpha"),SearchEngine.HintField.source("beta"),
+            SearchEngine.HintField.source("alpha intervening original beta")),"")));
+        SearchEngine.Result orderedGap=realGap.search("alpha beta",10).results.get(0);
+        SearchEngine.Result reversedGap=realGap.search("beta alpha",10).results.get(0);
+        check(!orderedGap.match.phrase&&orderedGap.match.continuity==1&&orderedGap.match.proximity==.5,
+            "A real ordered span with gaps owns its positions instead of the shorter artificial seam");
+        check(!reversedGap.match.phrase&&reversedGap.match.continuity<1&&reversedGap.match.proximity==.5
+                &&reversedGap.match.matched==2&&reversedGap.match.exact==2,
+            "Reversing a real field retains its complete words and gap distance without claiming source order");
+        List<SearchEngine.Document> sparseDocuments=new ArrayList<>();
+        sparseDocuments.add(SearchEngine.Document.withHintFields(fieldSource,Arrays.asList(
+            SearchEngine.HintField.source("anchoralpha"),SearchEngine.HintField.source("anchorbeta")),""));
+        for(int number=2;number<=10;number++)sparseDocuments.add(fixture(number,"unrelatedword"+number));
+        StringBuilder sparseQuery=new StringBuilder("anchoralpha anchorbeta");
+        for(int number=0;number<20;number++)sparseQuery.append(" zqxv").append(number);
+        SearchEngine.Response sparseFieldRecall=new SearchEngine(sparseDocuments).search(sparseQuery.toString(),10);
+        check(!sparseFieldRecall.results.isEmpty()&&sparseFieldRecall.results.get(0).ayah.number==1
+                &&sparseFieldRecall.results.get(0).match.matched==2&&sparseFieldRecall.results.get(0).match.coverage<.18
+                &&sparseFieldRecall.results.get(0).match.continuity==0&&sparseFieldRecall.results.get(0).match.proximity==0,
+            "Removing artificial positional claims must retain weak pooled-word recall without inventing a source sequence");
         SearchEngine generatedRequest=new SearchEngine(Collections.singletonList(SearchEngine.Document.withHintFields(fieldSource,
             Collections.singletonList(SearchEngine.HintField.generated("find verses about parents kindness")),"")));
         SearchEngine.Result requestShadow=generatedRequest.search("find verses about parents kindness",10).results.get(0);

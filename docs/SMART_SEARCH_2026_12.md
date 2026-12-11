@@ -80,6 +80,12 @@ as literal source words. Compact field/generated-token bitsets preserve that
 distinction without duplicating the full index. Cold index preparation also
 checks interruption while reading and romanizing translation fields.
 
+Word order and proximity also require positions in one source field. When the
+same remembered words occur together in a real translation, that allocation
+takes priority over a shorter artificial boundary between fields. Otherwise,
+complete and sparse word recall remain available without a fabricated order or
+distance claim. Reversing the words does not remove their lexical coverage.
+
 ## Hadith retrieval
 
 The installed Hadith corpus contains original Arabic records. Literal queries
