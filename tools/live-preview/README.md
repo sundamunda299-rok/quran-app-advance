@@ -19,7 +19,7 @@ New desktops default to **520 × 1000** so the native phone fits beside the edit
 Prerequisites on Ubuntu (install explicitly once):
 
 ```sh
-sudo apt-get install openjdk-21-jdk maven xvfb x11vnc novnc websockify openbox
+sudo apt-get install openjdk-21-jdk maven xvfb x11vnc novnc websockify openbox x11-xserver-utils
 ```
 
 JDK **21 or newer with GUI libraries** is required for the observed Robolectric 4.18
@@ -54,8 +54,22 @@ the focused Android editor's normal `InputConnection`; the application's input
 filters and text listeners still run. Ctrl+A selects all. Ctrl+C/X copy or cut to
 the host clipboard, and Ctrl+V pastes from it. Clipboard access happens only for
 these explicit shortcuts. In noVNC, transfer browser clipboard text using its
-Clipboard panel before pasting into the native editor. This adapter replaces
+Clipboard panel before pasting into the native editor; that panel sends on a
+change/blur event, and successful browser-to-X11 transfer must be checked rather
+than inferred from its textarea contents. Unicode clipboard requires negotiated
+Extended Clipboard support. This adapter replaces
 Robolectric 4.18's preview keyboard listener; it is never included in an APK.
+
+On a newly created, PID-verified owned Xvfb, the runner frees rows used only by
+XF86 media keys so x11vnc has room to map multilingual characters. It preserves
+text, navigation and modifier mappings, records the original/preview maps, and
+prints the available slot counts. It never changes an existing/shared display.
+This addresses observed missing Arabic characters after Hindi input exhausted
+the default Xvfb's small set of empty keycodes. The X keyboard map remains finite;
+these slots are not a claim of unlimited distinct Unicode keyboard characters.
+Restart the owned display with the current runner to apply this setup. x11vnc's
+periodic recycling is not immediate, and its `clear_all` command only releases
+pressed keys. Hidden noVNC keyboard textarea contents alone do not prove delivery.
 
 Java-only edits reuse the immutable compiled resource package and generated R
 source. Resource, manifest, configuration or packaged-asset changes invalidate
@@ -95,11 +109,11 @@ provider or validate microphone hardware.
 Keyboard and microphone lifecycle checks can run separately or together:
 
 ```sh
-python3 tools/live_preview.py --check-layout --check-input --check-lifecycle
+python3 tools/live_preview.py --check-layout --check-input --check-lifecycle --check-snippets
 ```
 
-The combined command runs two layout methods, one input method and four lifecycle
-methods. Individual flags run just the selected checks.
+The combined command runs ten methods: two layout, one input, four lifecycle and
+three Hadith snippet methods. Individual flags run just the selected checks.
 The input check sends AWT keyboard/IME events through the preview adapter to the
 actual focused search field and verifies the normal app text listener. Its
 clipboard fixture is an isolated Java clipboard; real noVNC/browser clipboard
@@ -107,6 +121,9 @@ transfer needs the live check. Lifecycle checks use Robolectric's official speec
 recognizer shadow to check configuration recreation, old-session cleanup,
 explicit stop, permission/provider rechecks and search/follow transitions. They
 do not claim physical microphone or recognition accuracy validation.
+Snippet checks exercise source-preserving excerpts, combining/surrogate-safe
+highlight spans, adjacent negation, and an actual archived Hadith card at normal
+and large text sizes. The complete source remains available when opened.
 
 Primary documentation: [Robolectric Simulator](https://robolectric.org/simulator/),
 [Robolectric 4.18 source archive](https://repo.maven.apache.org/maven2/org/robolectric/simulator/4.18/simulator-4.18-sources.jar),
@@ -114,3 +131,6 @@ Primary documentation: [Robolectric Simulator](https://robolectric.org/simulator
 [standalone AAPT2](https://developer.android.com/tools/aapt2),
 [Codespaces port forwarding](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace),
 [noVNC reconnect options](https://github.com/novnc/noVNC/blob/master/docs/EMBEDDING.md).
+The [x11vnc key allocation implementation](https://github.com/LibVNC/x11vnc/blob/master/src/keyboard.c)
+and [noVNC input/clipboard handlers](https://github.com/novnc/noVNC/blob/v1.4.0/app/ui.js)
+document the separate transport behavior described above.

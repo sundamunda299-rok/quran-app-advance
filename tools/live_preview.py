@@ -273,6 +273,56 @@ def wait_ready(test, child, log):
     raise PreviewError(f'Display startup timed out: {log}\n{tail(log)}')
 
 
+def unicode_slot_plan(keymap, modifiers):
+    """Free only media-only rows; preserve every text/navigation/modifier mapping."""
+    modifier_codes = {int(value, 16) for value in re.findall(r'\(0x([0-9a-fA-F]+)\)', modifiers)}
+    commands, empty = [], 0
+    for line in keymap.splitlines():
+        found = re.fullmatch(r'keycode\s+(\d+)\s*=\s*(.*)', line.strip())
+        if not found:
+            continue
+        code = int(found[1])
+        symbols = [value for value in found[2].split() if value != 'NoSymbol']
+        if not symbols:
+            empty += 1
+        elif code not in modifier_codes and all(
+                value.startswith('XF86') or re.fullmatch(r'0x1008[0-9a-fA-F]{4}', value)
+                for value in symbols):
+            commands.append(f'keycode {code} = NoSymbol')
+    return commands, empty
+
+
+def reserve_unicode_slots(state, processes, env, display_number, xvfb):
+    # An existing desktop may belong to someone else. Only alter the server just
+    # created here, and verify its X lock PID before writing any keyboard map.
+    lock = Path('/tmp') / ('.X' + display_number + '-lock')
+    if xvfb.poll() is not None or not lock.is_file() or lock.read_text().strip() != str(xvfb.pid):
+        raise PreviewError('Cannot confirm ownership of the new Xvfb; its keyboard map was left untouched.')
+    command = shutil.which('xmodmap')
+    if not command:
+        say('For longer multilingual keyboard input, install x11-xserver-utils once (xmodmap).')
+        return
+    def read_map(flag):
+        result = subprocess.run([command, flag], env=env, capture_output=True, text=True, timeout=5)
+        if result.returncode:
+            raise PreviewError('Cannot inspect the owned Xvfb keyboard map: ' + result.stderr.strip())
+        return result.stdout
+    before = read_map('-pke')
+    modifiers = read_map('-pm')
+    plan, free_before = unicode_slot_plan(before, modifiers)
+    logs = state / 'desktop'
+    (logs / 'keyboard-original.xmodmap').write_text(before)
+    if plan:
+        mapping = logs / 'unicode-keycodes.xmodmap'
+        mapping.write_text('\n'.join(plan) + '\n')
+        processes.run([command, mapping], cwd=state, env=env, log=logs / 'keyboard.log')
+    after = read_map('-pke')
+    (logs / 'keyboard-preview.xmodmap').write_text(after)
+    _, free_after = unicode_slot_plan(after, modifiers)
+    say(f'Owned desktop Unicode key slots: {free_before} → {free_after}; '
+        'text, navigation and modifier keys preserved.')
+
+
 def ensure_desktop(state, processes, display, port, geometry):
     match = re.fullmatch(r':(\d+)(?:\.0)?', display)
     if not match:
@@ -288,6 +338,7 @@ def ensure_desktop(state, processes, display, port, geometry):
         child = processes.spawn(['Xvfb', display, '-screen', '0', geometry + 'x24', '-nolisten', 'tcp'],
                                 cwd=state, log=logs / 'xvfb.log')
         wait_ready(x_socket.exists, child, logs / 'xvfb.log')
+        reserve_unicode_slots(state, processes, env, match[1], child)
         if shutil.which('openbox'):
             processes.spawn(['openbox'], cwd=state, env=env, log=logs / 'openbox.log')
     if port_open(port):
@@ -469,6 +520,7 @@ def main():
     parser.add_argument('--check-layout', action='store_true', help='Compile and run native layout regressions, without opening a desktop.')
     parser.add_argument('--check-input', action='store_true', help='Compile and run host keyboard/input regressions, without opening a desktop.')
     parser.add_argument('--check-lifecycle', action='store_true', help='Compile and run microphone lifecycle regressions, without opening a desktop.')
+    parser.add_argument('--check-snippets', action='store_true', help='Compile and run Hadith snippet/source regressions, without opening a desktop.')
     args = parser.parse_args()
     if not re.fullmatch(r'\d{2,4}x\d{2,4}', args.geometry):
         parser.error('--geometry must be WIDTHxHEIGHT, such as 520x1000')
@@ -490,7 +542,7 @@ def main():
             if version >= 24:
                 JAVA_ARGS.append('--enable-native-access=ALL-UNNAMED')
             say(f'Interactive runtime: JDK {version}; Java source compilation: release 17.')
-            if not (args.check_layout or args.check_input or args.check_lifecycle):
+            if not (args.check_layout or args.check_input or args.check_lifecycle or args.check_snippets):
                 ensure_desktop(state, processes, args.display, args.port, args.geometry)
             libs = ensure_libraries(state, repo)
             ensure_content(repo, state, processes, env)
@@ -499,7 +551,7 @@ def main():
                 extra += ['-s', str(args.maven_settings.resolve())]
             if args.maven_repo:
                 extra += ['-Dmaven.repo.local=' + str(args.maven_repo.resolve())]
-            if args.check_layout or args.check_input or args.check_lifecycle:
+            if args.check_layout or args.check_input or args.check_lifecycle or args.check_snippets:
                 launch = prepare_generation(repo, state, libs, processes, env,
                                             args.maven, extra, home / 'bin/java')
                 checks = []
@@ -509,6 +561,8 @@ def main():
                     checks.append('com.aaris.quran.PreviewKeyboardTest')
                 if args.check_lifecycle:
                     checks.append('com.aaris.quran.VoiceLifecycleTest')
+                if args.check_snippets:
+                    checks.append('com.aaris.quran.HadithSnippetTest')
                 command = launch.command[:-1] + ['org.junit.runner.JUnitCore', *checks]
                 log = launch.cwd / 'native-check.log'
                 processes.run(command, cwd=launch.cwd, env=launch.env, log=log)

@@ -714,7 +714,7 @@ public final class MainActivity extends Activity {
         for(HadithStore.Hit hit:response.hits.subList(cursor,end)){
             LinearLayout wrapper=column(this);list.addView(wrapper);
             wrapper.addView(label(browse?"COLLECTION RECORD":hit.reference?"REFERENCE MATCH":hit.match.band+" TEXT MATCH"));
-            hadithResultCard(wrapper,hit.record,metadata.get(hit.record.id));
+            hadithResultCard(wrapper,hit.record,metadata.get(hit.record.id),hit.reference||browse?"":q);
             if(!hit.reference&&!browse)searchMatchDetails(wrapper,hit.match.explanation()+" · Match level is text similarity, not authenticity");
             wrapper.addView(button("Remember this match",()->rememberSearch(true,q,hit.record.id)));
             CheckBox select=new CheckBox(this);select.setText("Select for PDF");select.setTextColor(INK);select.setMinHeight(dp(this,48));select.setChecked(selectedHadith.contains(hit.record.id));wrapper.addView(select);
@@ -742,7 +742,13 @@ public final class MainActivity extends Activity {
         LinearLayout c=card(parent,Surface.Kind.PANEL);
         c.addView(label((info==null?record.collectionId:info.nameEn)+" · "+record.number));gap(c,10);
         String excerpt=matchedQuery.isEmpty()?record.arabic:SearchHighlights.snippet(record.arabic,matchedQuery);
-        ArabicText ar=hadithArabic(excerpt,Math.min(appearance.arabicSize,28));if(!matchedQuery.isEmpty()){ar.setText(SearchHighlights.marked(excerpt,matchedQuery,voiceHighlightColor()));ar.setWordHighlighted(true);}ar.setMaxLines(5);ar.setEllipsize(TextUtils.TruncateAt.END);c.addView(ar);gap(c,8);
+        ArabicText ar=hadithArabic(excerpt,Math.min(appearance.arabicSize,28));
+        if(!matchedQuery.isEmpty()){
+            ar.setText(SearchHighlights.marked(excerpt,matchedQuery,voiceHighlightColor()));ar.setWordHighlighted(true);
+            // The excerpt already has source-aware bounds. A second five-line truncation
+            // can hide the very matn words that selected it, especially with large fonts.
+        }else{ar.setMaxLines(5);ar.setEllipsize(TextUtils.TruncateAt.END);}
+        c.addView(ar);gap(c,8);
         List<String> grades=metadata==null?Collections.emptyList():metadata.grades;if(!grades.isEmpty())caption(c,String.join(" · ",grades));
         c.setFocusable(true);c.setContentDescription((info==null?"Hadith":info.nameEn)+" "+record.number);
         c.setOnClickListener(v->{v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);pendingHadithHighlight=matchedQuery;hadithRecord(record.id);});Glass.cardMotion(c);
@@ -3319,7 +3325,7 @@ public final class MainActivity extends Activity {
                 HadithStore.Record record=entry.hadith.record;LinearLayout wrapper=column(this);replacement.addView(wrapper);
                 wrapper.addView(label("HADITH · "+(entry.reference()?"REFERENCE MATCH":entry.match().band+" TEXT MATCH")));
                 if(entry.hypothesis>0)caption(wrapper,"Also matched an alternative heard phrase: "+entry.query);
-                hadithResultCard(wrapper,record,metadata.get(record.id),entry.query);
+                hadithResultCard(wrapper,record,metadata.get(record.id),entry.reference()?"":entry.query);
                 if(!entry.reference())searchMatchDetails(wrapper,entry.match().explanation()+" · Match level is text similarity, not authenticity");
                 wrapper.addView(button("Remember this match",()->rememberSearch(true,round.query,record.id)));
                 CheckBox select=new CheckBox(this);select.setText("Select for PDF");select.setTextColor(INK);select.setMinHeight(dp(this,48));select.setChecked(selectedHadith.contains(record.id));wrapper.addView(select);

@@ -107,6 +107,26 @@ public final class PreviewKeyboardTest {
             bridge.keyPressed(key(host,KeyEvent.KEY_PRESSED,KeyEvent.VK_BACK_SPACE,0,'\b'));
             bridge.keyReleased(key(host,KeyEvent.KEY_RELEASED,KeyEvent.VK_BACK_SPACE,0,'\b'));idle(0);
             assertEquals("A",field.getText().toString());
+            // Exact text observed in the live noVNC transport report, without normalization.
+            String longArabic="الأعمال نوى إنما بالنيات لكل امرئ ما وإنما كانت فمن";
+            shortcut(bridge,host,KeyEvent.VK_A);idle(0);
+            type(bridge,host,longArabic);idle(30);
+            assertEquals("Every Arabic character survives a queued burst",longArabic,field.getText().toString());
+            assertSearchWatcher(activity,longArabic);
+            String paragraph=(longArabic+" · إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ · हिन्दी रहमान रहीम 😀 ").repeat(12);
+            shortcut(bridge,host,KeyEvent.VK_A);idle(0);
+            type(bridge,host,paragraph);idle(30);
+            assertEquals("Long mixed Unicode burst preserves every UTF-16 unit",paragraph,field.getText().toString());
+            assertSearchWatcher(activity,paragraph);
+            shortcut(bridge,host,KeyEvent.VK_A);idle(0);
+            int typed=0;
+            for(char character:longArabic.toCharArray()){
+                bridge.keyTyped(key(host,KeyEvent.KEY_TYPED,KeyEvent.VK_UNDEFINED,0,character));
+                if(++typed%4==0)idle(30);
+            }
+            idle(30);
+            assertEquals("Paced events preserve Arabic while native callbacks run",longArabic,field.getText().toString());
+            assertSearchWatcher(activity,longArabic);
         }
     }
 

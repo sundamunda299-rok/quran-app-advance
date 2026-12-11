@@ -8,6 +8,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import Mock, patch
 
 spec = importlib.util.spec_from_file_location('live_preview', Path(__file__).with_name('live_preview.py'))
 preview = importlib.util.module_from_spec(spec)
@@ -16,6 +17,35 @@ spec.loader.exec_module(preview)
 
 
 class WatcherChecks(unittest.TestCase):
+    def test_unicode_map_refuses_a_display_owned_by_another_pid(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / '.X99-lock').write_text('222\n')
+            child = Mock(pid=111)
+            child.poll.return_value = None
+            processes = Mock()
+            with patch.object(preview, 'Path', return_value=root):
+                with self.assertRaisesRegex(preview.PreviewError, 'ownership'):
+                    preview.reserve_unicode_slots(root, processes, {'DISPLAY': ':99'}, '99', child)
+            processes.run.assert_not_called()
+
+    def test_unicode_slots_keep_text_navigation_and_modifiers(self):
+        keymap = '''keycode  9 = Escape NoSymbol Escape
+keycode 24 = q Q q Q at Greek_OMEGA
+keycode 67 = F1 F1 F1 F1 XF86Switch_VT_1
+keycode 105 = Control_R NoSymbol Control_R
+keycode 119 = Delete NoSymbol Delete
+keycode 133 = Super_L NoSymbol Super_L
+keycode 150 = XF86Sleep NoSymbol XF86Sleep
+keycode 151 = 0x1008ff12 NoSymbol 0x1008ff12
+keycode 200 = XF86CustomModifier NoSymbol
+keycode 248 = NoSymbol NoSymbol
+'''
+        modifiers = 'control Control_R (0x69)\nmod4 Super_L (0x85), XF86CustomModifier (0xc8)\n'
+        commands, free = preview.unicode_slot_plan(keymap, modifiers)
+        self.assertEqual(['keycode 150 = NoSymbol', 'keycode 151 = NoSymbol'], commands)
+        self.assertEqual(1, free)
+
     def test_compile_failure_recovery_and_process_ownership(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

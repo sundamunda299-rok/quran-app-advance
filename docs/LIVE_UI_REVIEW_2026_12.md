@@ -31,11 +31,13 @@ Keep the forwarded viewer port private. See the
 | The cold reader displayed an empty operation strip and the microphone could overlap bottom navigation | Initialize the strip before attachment; schedule microphone positioning after layout and navigation changes |
 | Search explanations occupied several lines before the reading actions | Keep the source text visible and open the complete explanation through **Why this match?** |
 | A long ayah placed its Open button far below the first screen | The Quran result card itself opens the passage, consistent with the Hadith card |
+| A Hadith result showed the narrator chain while the matched matn stayed below a second five-line clip | Select a compact original-text excerpt around literal query evidence, retain adjacent negation at the boundary, and display the complete bounded excerpt; tapping still opens the unchanged full source |
 | `rahman rahim` ranked prefixed basmalah passages before the direct short passage; reversing the words promoted 12:64 | Verify consonant-key candidates against vowel-preserving pronunciation forms; preserve one-to-one token matching; use source specificity and numeric Quran coordinates only after stronger evidence ties |
 | Lossy pronunciation equality was described as exact tokens/an exact phrase | Explicit pronunciation provenance, zero literal-token credit and no exact-phrase claim; the UI and exported retrieval trace preserve this distinction |
 | Rotating a foreground Activity silently disabled an enabled microphone | Retain only a small immutable nonconfiguration intent, close the old controller, and resume after current foreground/permission/preferences checks |
 | Entering Follow after navigating in Search mode could retain the old passage | Cancel stale work and reset source alignment to the visible passage while leaving the enabled recognizer session running |
 | The host preview turned `:` into `;`, lost Ctrl+A, and could not correctly deliver Unicode typing | A preview-only AWT/Android input adapter preserves typed text, IME input, modifiers and explicit clipboard editing through the normal Android editor |
+| After Hindi then Arabic typing, the remote desktop ran out of empty keycode rows and dropped newly encountered letters | On a newly created, ownership-verified Xvfb only, free media-only key rows for Unicode while preserving text, navigation and modifier mappings; existing displays remain untouched |
 
 Pronunciation normalization also preserves lexical `wa` prefixes and explicit
 Roman negative particles. A remembered negative phrase needs a corresponding
@@ -49,7 +51,19 @@ The browser review exercised the real query field, source filters, Quran and Had
 result opening, long Hadith scrolling, the microphone options, and the matching
 details dialog. Unsupported text (`zzqxvv plmkz`) returned zero results rather than
 an invented source match. `bukhari 1` opened Sahih al-Bukhari 1; `2 255` resolved to
-Al-Baqara 2:255.
+Al-Baqara 2:255. On the rebuilt preview, typing the literal `2:255` also resolved
+the reference, and tapping the long result card opened that passage directly.
+
+The rebuilt app was then exercised through the browser's actual remote keyboard,
+not by assigning its search query in code. `rahman rahim`, the reversed
+`rahim rahman`, `rahmaan raheem`, and Hindi `रहमान रहीम` all placed 1:3 first,
+with the counts below. Ctrl+A replaced the existing query; the **Why this match?**
+dialog identified pronunciation evidence without claiming an exact phrase.
+Arabic `الأعمال بالنيات` and reversed `بالنيات الأعمال` each returned five
+Hadith matches and zero Quran matches; both placed Sunan Abi Dawud 1882 first.
+This live check also exposed a presentation defect: the five-line Hadith card
+could show only the opening narrator chain even when the matched matn was later
+in the record. The excerpt follow-up is recorded with its focused tests below.
 
 The production index was also built through `ContentStore.buildSearch`, including
 its Easy Hindi/Hinglish shadows. This matters because a smaller base-corpus
@@ -72,8 +86,10 @@ sets; no universal equality or exhaustive fuzzy-recall claim is made.
 | Native reader/dock layout | 2 test methods passed |
 | Actual search-field keyboard/clipboard/IME adapter | 1 test method passed |
 | Actual Activity voice lifecycle and mode changes | 4 test methods passed |
-| Combined native suite | 7 passed, zero failures/errors |
-| Watcher failure, recovery and ownership behavior | 3 tests passed |
+| Final combined native suite | 10 passed in 39.719 s, zero failures/errors |
+| Actual Hadith snippet visibility, source preservation and full-record opening | 3 test methods passed, including 100%/200% font scales and adjacent negation |
+| Expanded long Arabic/mixed Unicode input | Exact queued and paced text preserved through the actual Android search field |
+| Watcher failure, recovery, ownership and keyboard-map preservation | 5 tests passed |
 | Core regression assertions | 3,037 passed |
 | Full Quran retrieval fixture | 26/26 cases and 20 unsupported-query abstentions passed |
 | Full Quran identity/literal coverage | 6,236 coordinates, 6,122 transitions and all 64 known literal-pair occurrences passed |
@@ -93,8 +109,21 @@ microphone off. They do not supply physical microphone audio.
 
 ```sh
 python3 tools/test_live_preview.py
-python3 tools/live_preview.py --check-layout --check-input --check-lifecycle
+python3 tools/live_preview.py --check-layout --check-input --check-lifecycle --check-snippets
 ```
+
+The excerpt follow-up compiled the actual app/core sources with Java release 17
+and passed its three focused API 35 native tests in 7.970 s. They use the archived
+Sunan Abi Dawud 1882 record, check that the selected matn and literal highlights
+are actually visible, and verify that opening the card preserves the complete
+source text byte for byte. The long-input follow-up passed in 9.141 s; it verifies
+the Android input path, independently of the browser-to-X11 transport.
+
+The desktop keyboard map is finite. Its original and revised maps are saved by
+the preview runner, and startup reports the available Unicode slots. The server
+advertised Extended Clipboard during this review, but direct remote clipboard
+paste was not established by the browser check; a clipboard panel's contents do
+not prove delivery to the Android field.
 
 The native preview and deterministic clock checks do not establish real-device
 transcription accuracy or uninterrupted capture across a provider restart.
