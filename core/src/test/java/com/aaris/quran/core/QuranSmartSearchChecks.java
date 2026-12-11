@@ -115,6 +115,39 @@ public final class QuranSmartSearchChecks {
                 &&witnessed.results.get(0).match.phrase&&!witnessed.results.get(0).meaning,
             "Explicit Arabic request syntax still retains its complete original source quotation");
 
+        Ayah fieldSource=new Ayah(2,1,"مصدر حقول الاختبار","test-field-source",0);
+        SearchEngine fields=new SearchEngine(Collections.singletonList(SearchEngine.Document.withHintFields(fieldSource,Arrays.asList(
+            SearchEngine.HintField.source("the most gracious"),SearchEngine.HintField.source("बहुत कृपालु"),
+            SearchEngine.HintField.generated("atyant dayavan asim"),SearchEngine.HintField.source("not"),
+            SearchEngine.HintField.source("और")),"")));
+        for(String query:Arrays.asList("gracious बहुत","बहुत gracious","not और")){
+            SearchEngine.Result result=fields.search(query,10).results.get(0);
+            check(result.match.matched==result.match.total&&result.match.exact==result.match.total
+                    &&result.match.band==TextMatch.Band.HIGH&&!result.meaning&&!result.match.phrase,
+                "Independent source fields preserve full word evidence without inventing adjacency: "+query);
+        }
+        for(String query:Arrays.asList("the most gracious","बहुत कृपालु")){
+            SearchEngine.Result result=fields.search(query,10).results.get(0);
+            check(result.match.phrase&&!result.meaning&&result.match.exact==result.match.total,
+                "An original single-field phrase retains its literal source evidence: "+query);
+        }
+        SearchEngine.Result generated=fields.search("atyant dayavan asim",10).results.get(0);
+        check(generated.meaning&&!generated.match.phrase&&generated.match.exact==0&&generated.match.matched==3,
+            "Generated Hindi spellings aid recall but cannot be literal original source words");
+        SearchEngine.Result mixedGenerated=fields.search("gracious dayavan",10).results.get(0);
+        check(mixedGenerated.meaning&&!mixedGenerated.match.phrase&&mixedGenerated.match.exact==1,
+            "Original and generated tokens retain their separate evidence counts");
+        SearchEngine originalBeforeShadow=new SearchEngine(Collections.singletonList(SearchEngine.Document.withHintFields(fieldSource,Arrays.asList(
+            SearchEngine.HintField.generated("alpha beta"),SearchEngine.HintField.source("alpha beta")),"")));
+        SearchEngine.Result originalPreferred=originalBeforeShadow.search("alpha beta",10).results.get(0);
+        check(originalPreferred.match.phrase&&originalPreferred.match.exact==2&&!originalPreferred.meaning,
+            "An original phrase owns its evidence even when a generated duplicate was indexed first");
+        SearchEngine generatedRequest=new SearchEngine(Collections.singletonList(SearchEngine.Document.withHintFields(fieldSource,
+            Collections.singletonList(SearchEngine.HintField.generated("find verses about parents kindness")),"")));
+        SearchEngine.Result requestShadow=generatedRequest.search("find verses about parents kindness",10).results.get(0);
+        check(requestShadow.meaning&&!requestShadow.match.phrase&&requestShadow.match.exact==0,
+            "The request-literal lane cannot relabel a generated-only request as original words");
+
         String distant="alpha "+"filler ".repeat(120)+"omega";
         SearchEngine gaps=new SearchEngine(Arrays.asList(fixture(1,distant),fixture(2,"alpha beta"),fixture(3,"omega gamma")));
         for(String query:Arrays.asList("alpha omega","omega alpha","please find alpha omega")){

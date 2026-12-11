@@ -55,6 +55,10 @@ def main():
             "java", "-Xmx256m", "-cp", str(classes) + ":" + dependencies,
             "com.aaris.quran.TranslationBatchRuntimeChecks", str(ROOT / "app/src/main/assets"), str(files)
         ], check=True, timeout=90)
+        subprocess.run([
+            "java", "-Xmx256m", "-cp", str(classes) + ":" + dependencies,
+            "com.aaris.quran.FieldBoundaryRuntimeChecks", str(ROOT / "app/src/main/assets"), str(files)
+        ], check=True, timeout=90)
 
 
 if __name__ == "__main__":

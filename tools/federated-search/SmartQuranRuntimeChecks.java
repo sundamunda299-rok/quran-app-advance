@@ -19,6 +19,10 @@ public final class SmartQuranRuntimeChecks {
     public static int run(Context context)throws Exception{
         checks=0;long started=System.nanoTime();
         try(ContentStore content=new ContentStore(context);TranslationStore translations=new TranslationStore(context)){
+            boolean cancelled=false;Thread.currentThread().interrupt();
+            try{translations.searchFields();}catch(java.util.concurrent.CancellationException expected){cancelled=true;}
+            finally{Thread.interrupted();}
+            check(cancelled,"A cancelled cold search must stop before normalizing the complete translation corpus");
             SearchEngine engine=content.buildSearch(translations);
             System.out.printf(Locale.ROOT,"Smart Quran actual-factory cold build: %.1f ms%n",(System.nanoTime()-started)/1e6);
             String[][] examples={

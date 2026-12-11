@@ -237,7 +237,7 @@ final class ContentStore implements AutoCloseable {
         return result;
     }
     SearchEngine buildSearch(TranslationStore translations) {
-        Map<String,String> meanings=translations==null?Collections.emptyMap():translations.searchText();
+        Map<String,List<SearchEngine.HintField>> meanings=translations==null?Collections.emptyMap():translations.searchFields();
         List<SearchEngine.Document> rows=new ArrayList<>();
         // Keep source word order explicit. SQLite does not guarantee the input order of
         // group_concat(), and continuity/phonetic ranking must never depend on query-plan luck.
@@ -246,28 +246,31 @@ final class ContentStore implements AutoCloseable {
                 "FROM ayah a LEFT JOIN word w ON w.ayah_id=a.id "+
                 "ORDER BY a.ordinal,w.position,w.start_cp",null)) {
             String currentId=null;Ayah current=null;
-            StringBuilder hints=new StringBuilder(),sounds=new StringBuilder();
+            List<SearchEngine.HintField> hints=new ArrayList<>();StringBuilder sounds=new StringBuilder();
             while(c.moveToNext()){
                 if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();
                 String id=c.getString(0);
                 if(currentId!=null&&!currentId.equals(id)){
-                    appendSearchText(hints,meanings.get(currentId));
-                    rows.add(new SearchEngine.Document(current,hints.toString(),sounds.toString()));
-                    hints.setLength(0);sounds.setLength(0);
+                    hints.addAll(meanings.getOrDefault(currentId,Collections.emptyList()));
+                    rows.add(SearchEngine.Document.withHintFields(current,hints,sounds.toString()));
+                    hints.clear();sounds.setLength(0);
                 }
                 if(!id.equals(currentId)){currentId=id;current=ayah(c);}
-                appendSearchText(hints,c.getString(6));
-                appendSearchText(hints,c.getString(7));
-                appendSearchText(hints,c.getString(8));
-                appendSearchText(hints,c.getString(9));
+                appendHintField(hints,c.getString(6));
+                appendHintField(hints,c.getString(7));
+                appendHintField(hints,c.getString(8));
+                appendHintField(hints,c.getString(9));
                 appendSearchText(sounds,c.getString(9));
             }
             if(currentId!=null){
-                appendSearchText(hints,meanings.get(currentId));
-                rows.add(new SearchEngine.Document(current,hints.toString(),sounds.toString()));
+                hints.addAll(meanings.getOrDefault(currentId,Collections.emptyList()));
+                rows.add(SearchEngine.Document.withHintFields(current,hints,sounds.toString()));
             }
         }
         return new SearchEngine(rows);
+    }
+    private static void appendHintField(List<SearchEngine.HintField> fields,String value){
+        if(value!=null&&!value.trim().isEmpty())fields.add(SearchEngine.HintField.source(value));
     }
     private static void appendSearchText(StringBuilder out,String value){
         if(value==null||value.trim().isEmpty())return;

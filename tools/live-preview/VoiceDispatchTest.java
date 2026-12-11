@@ -19,16 +19,19 @@ import com.aaris.quran.core.VoiceTranscript;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -56,6 +59,27 @@ public final class VoiceDispatchTest {
         ShadowSpeechRecognizer.setIsOnDeviceRecognitionAvailable(true);
         app.getSharedPreferences("voice_session",0).edit().clear().putString("language","ar")
             .putInt("provider_policy",1).putBoolean("auto_language",false).commit();
+    }
+
+    @After public void closeTestApplication() throws Exception {
+        if(app==null)return;
+        app.main.removeCallbacksAndMessages(null);
+        List<ExecutorService> workers=new ArrayList<>();
+        for(Field f:QuranApp.class.getDeclaredFields())if(ExecutorService.class.isAssignableFrom(f.getType())){
+            f.setAccessible(true);ExecutorService worker=(ExecutorService)f.get(app);
+            if(worker!=null){workers.add(worker);worker.shutdownNow();}
+        }
+        for(ExecutorService worker:workers)assertTrue("Test-owned worker stopped",worker.awaitTermination(15,TimeUnit.SECONDS));
+        if(app.audio!=null)app.audio.close();
+        if(app.hadith!=null)app.hadith.close();
+        if(app.translations!=null)app.translations.close();
+        if(app.content!=null)app.content.close();
+        if(app.learning!=null)app.learning.close();
+        app.search=null;
+        // Every test owns a complete Application, including its copied source packs.
+        try(java.util.stream.Stream<java.nio.file.Path> paths=java.nio.file.Files.walk(app.getFilesDir().toPath())){
+            for(java.nio.file.Path path:(Iterable<java.nio.file.Path>)paths.sorted(java.util.Comparator.reverseOrder())::iterator)java.nio.file.Files.deleteIfExists(path);
+        }
     }
 
     @Test public void speechBurstKeepsOneSearchAndDeliversNewestFinalWithoutCancelChurn() throws Exception {
@@ -92,7 +116,8 @@ public final class VoiceDispatchTest {
     }
 
     @Test public void searchOpenedByVoiceKeepsItsTicketAndStopDiscardsPendingWork() throws Exception {
-        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class);
+            WorkerBlock blocked=new WorkerBlock(app.searchDetailsWorker)){
             host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
             invoke(activity,"voiceSearch");readyProvider();
             // The user can open a passage while the persistent microphone remains in search mode.
@@ -104,11 +129,17 @@ public final class VoiceDispatchTest {
             assertTrue((Boolean)field(activity,"searching"));
             assertTrue("Search-screen construction must not reset its own active speech ticket",queue.isBusy());
             long oldTicket=(Long)field(activity,"voiceSearchTicket");assertTrue(oldTicket>0);
+            int activeGeneration=((AtomicInteger)field(activity,"searchGeneration")).get();
+            Future<?> reference=(Future<?>)field(activity,"quranSearchTask");assertNotNull(reference);assertFalse(reference.isDone());
             listener.onTranscript(words.accept(2,Arrays.asList("2:256","2:255"),false,100));pump(50);
-            assertTrue(queue.hasPending());
+            assertTrue("New speech waits behind the deliberately held real reference worker",queue.hasPending());
+            assertTrue(queue.isActive(oldTicket));assertFalse(reference.isDone());
+            assertEquals("Pending speech does not replace the active generation",activeGeneration,((AtomicInteger)field(activity,"searchGeneration")).get());
             String heardBeforeStop=((EditText)field(activity,"searchField")).getText().toString();
             invoke(activity,"stopVoice");pump(0);
             assertFalse(queue.isBusy());assertFalse(queue.hasPending());
+            assertTrue("Stop cancels the earlier reference request",reference.isCancelled());
+            blocked.release();
             invoke(activity,"completeVoiceDispatch",new Class<?>[]{long.class},oldTicket);pump(500);
             assertFalse("An obsolete result cannot resurrect a stopped microphone",((PersistentVoiceController)field(activity,"voiceController")).isEnabled());
             listener.onTranscript(words.accept(2,Collections.singletonList("2:257"),true,1000));pump(0);
@@ -134,24 +165,27 @@ public final class VoiceDispatchTest {
     }
 
     @Test public void repeatingTheSameWordsCanRetryAnActualSearchTimeout() throws Exception {
-        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class);
+            WorkerBlock blocked=new WorkerBlock(app.searchDetailsWorker)){
             host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
             invoke(activity,"searchScreen");invoke(activity,"voiceSearch");readyProvider();
             PersistentVoiceController.Listener listener=(PersistentVoiceController.Listener)field(field(activity,"voiceController"),"listener");
             VoiceDispatchQueue queue=(VoiceDispatchQueue)field(activity,"voiceDispatchQueue");
-            CountDownLatch entered=new CountDownLatch(2),release=new CountDownLatch(1);
-            Runnable blocked=()->{entered.countDown();try{release.await(30,TimeUnit.SECONDS);}catch(InterruptedException e){Thread.currentThread().interrupt();}};
-            app.searchWorker.submit(blocked);app.quranSearchWorker.submit(blocked);
             try{
-                assertTrue(entered.await(20,TimeUnit.SECONDS));VoiceTranscript words=new VoiceTranscript();
+                VoiceTranscript words=new VoiceTranscript();
                 listener.onTranscript(words.accept(1,Collections.singletonList("2:255"),true,0));pump(0);
                 int before=((AtomicInteger)field(activity,"searchGeneration")).get();
+                Future<?> reference=(Future<?>)field(activity,"quranSearchTask");assertNotNull(reference);assertFalse(reference.isDone());
                 Runnable timeout=(Runnable)field(activity,"searchTimeout");assertNotNull(timeout);timeout.run();pump(0);
                 assertFalse(queue.isBusy());assertFalse(queue.hasPending());
+                assertTrue("The actual timed-out request was canceled",reference.isCancelled());
                 listener.onTranscript(words.accept(2,Collections.singletonList("2:255"),true,6001));pump(0);
                 assertTrue("Repeated speech is eligible after a failed retrieval",queue.isBusy());
                 assertEquals(before+1,((AtomicInteger)field(activity,"searchGeneration")).get());
-            }finally{release.countDown();invoke(activity,"stopVoice");}
+                blocked.release();
+                await(()->!queue.isBusy()&&!queue.hasPending()&&!((List<?>)field(activity,"quranHits")).isEmpty(),30);
+                assertEquals("The repeated reference actually completes after recovery","Q:2:255",((SearchEngine.Result)((List<?>)field(activity,"quranHits")).get(0)).ayah.id);
+            }finally{blocked.release();invoke(activity,"stopVoice");}
         }
     }
 
@@ -423,6 +457,16 @@ public final class VoiceDispatchTest {
         pump(0);SpeechRecognizer recognizer=ShadowSpeechRecognizer.getLatestSpeechRecognizer();assertNotNull(recognizer);
         Shadows.shadowOf(recognizer).triggerSupportResult(new RecognitionSupport.Builder().setInstalledOnDeviceLanguages(Collections.singletonList("ar")).build());pump(0);
         Shadows.shadowOf(recognizer).triggerOnReadyForSpeech(new Bundle());pump(0);
+    }
+    private static final class WorkerBlock implements AutoCloseable {
+        final CountDownLatch exit=new CountDownLatch(1);final Future<?> future;
+        WorkerBlock(ExecutorService worker)throws Exception{
+            CountDownLatch entered=new CountDownLatch(1);
+            future=worker.submit(()->{entered.countDown();try{exit.await(45,TimeUnit.SECONDS);}catch(InterruptedException e){Thread.currentThread().interrupt();}});
+            assertTrue("Real worker accepted the backpressure fixture",entered.await(30,TimeUnit.SECONDS));
+        }
+        void release(){exit.countDown();}
+        public void close()throws Exception{release();future.get(10,TimeUnit.SECONDS);}
     }
     private interface Condition { boolean ready() throws Exception; }
     private static void await(Condition condition,int seconds)throws Exception{

@@ -70,6 +70,16 @@ A negative may bridge only to another supported negative, and a repeated
 negative requires distinct source occurrences. These are conservative token
 guards, not a claim of complete sentence-level logical interpretation.
 
+Each original word-gloss field and full translation edition now keeps its own
+search boundary. Previously, joining them could invent an apparent phrase
+between an English gloss and the following Hindi gloss. Complete word recall
+across those fields still works, but **Exact phrase** requires a contiguous
+span inside one original field. Generated Hindi-to-Hinglish spellings retain
+retrieval value and are labeled as derived meaning evidence; they do not count
+as literal source words. Compact field/generated-token bitsets preserve that
+distinction without duplicating the full index. Cold index preparation also
+checks interruption while reading and romanizing translation fields.
+
 ## Hadith retrieval
 
 The installed Hadith corpus contains original Arabic records. Literal queries
@@ -163,6 +173,9 @@ the 32 MiB temporary-file write budget.
 
 `tools/check_federated_search.py` runs the original federation suite, the
 additional actual-corpus Quran checks and the bounded translation-read checks.
+An independent source-field suite checks artificial language/edition seams,
+genuine phrases in four languages, generated spellings, and untouched source
+identities against original SQL fields rather than the search index itself.
 The new native UI checks run through the
 actual app with API 35 native graphics:
 

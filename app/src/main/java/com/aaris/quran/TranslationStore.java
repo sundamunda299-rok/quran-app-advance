@@ -2,6 +2,7 @@ package com.aaris.quran;
 
 import android.content.Context;
 import com.aaris.quran.core.MeaningSearch;
+import com.aaris.quran.core.SearchEngine;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import org.json.JSONObject;
@@ -128,25 +129,29 @@ final class TranslationStore implements AutoCloseable {
         }
         return out;
     }
-    Map<String,String> searchText(){
-        Map<String,StringBuilder> builders=new HashMap<>();
+    Map<String,List<SearchEngine.HintField>> searchFields(){
+        Map<String,List<SearchEngine.HintField>> result=new HashMap<>();
         try(Cursor c=db.rawQuery(
             "SELECT t.ayah_id,t.text,e.language FROM translation t JOIN edition e ON e.id=t.edition_id ORDER BY t.edition_id,t.ayah_id",null)){
             while(c.moveToNext()){
+                if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();
                 String ayahId=c.getString(0),text=c.getString(1),language=c.getString(2);
-                StringBuilder out=builders.computeIfAbsent(ayahId,k->new StringBuilder());
-                out.append(text).append(' ');
+                List<SearchEngine.HintField> out=result.computeIfAbsent(ayahId,k->new ArrayList<>());
+                out.add(SearchEngine.HintField.source(text));
                 // Search-only Hinglish shadow. The displayed translation remains the exact archived source.
                 if("hi".equals(language)){
                     String roman=MeaningSearch.romanizeHindi(text);
-                    if(!roman.isEmpty())out.append(roman).append(' ');
+                    if(!roman.isEmpty())out.add(SearchEngine.HintField.generated(roman));
                 }
             }
         }
-        Map<String,String> result=new HashMap<>();
-        for(Map.Entry<String,StringBuilder> e:builders.entrySet())result.put(e.getKey(),e.getValue().toString());
+        if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();
         for(Map.Entry<String,String> e:easyHindi.searchText().entrySet()){
-            result.put(e.getKey(),result.getOrDefault(e.getKey(),"")+" "+e.getValue()+" "+MeaningSearch.romanizeHindi(e.getValue()));
+            if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();
+            List<SearchEngine.HintField> out=result.computeIfAbsent(e.getKey(),k->new ArrayList<>());
+            out.add(SearchEngine.HintField.source(e.getValue()));
+            String roman=MeaningSearch.romanizeHindi(e.getValue());
+            if(!roman.isEmpty())out.add(SearchEngine.HintField.generated(roman));
         }
         return result;
     }
