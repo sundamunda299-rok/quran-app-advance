@@ -10,6 +10,7 @@ import android.speech.SpeechRecognizer;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.CheckBox;
 import android.widget.TextView;
 import com.aaris.quran.core.Ayah;
 import com.aaris.quran.core.SearchEngine;
@@ -22,6 +23,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
@@ -49,7 +51,7 @@ public final class VoiceDispatchTest {
     private QuranApp app;
     @Before public void ready() throws Exception {
         app=(QuranApp)RuntimeEnvironment.getApplication();AtomicBoolean ready=new AtomicBoolean();app.ready(()->ready.set(true));
-        await(ready::get,90);assertNull(app.loadError);
+        await(()->ready.get()&&!app.hadithLoading,90);assertNull(app.loadError);assertNotNull(app.hadithLoadError,app.hadith);
         Shadows.shadowOf(app).grantPermissions(Manifest.permission.RECORD_AUDIO);
         ShadowSpeechRecognizer.setIsOnDeviceRecognitionAvailable(true);
         app.getSharedPreferences("voice_session",0).edit().clear().putString("language","ar")
@@ -201,6 +203,82 @@ public final class VoiceDispatchTest {
             assertTrue(status.performClick());
             assertEquals("The retained retry action still starts retrieval",generation+1,((AtomicInteger)field(activity,"searchGeneration")).get());
             await(()->!((List<?>)field(activity,"quranHits")).isEmpty()&&!status.isClickable(),60);
+        }
+    }
+
+    @Test public void rotationKeepsTheNewestHeardQueryBeforeItsDispatchTimer() throws Exception {
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
+            invoke(activity,"searchScreen");invoke(activity,"voiceSearch");readyProvider();
+            PersistentVoiceController.Listener listener=(PersistentVoiceController.Listener)field(field(activity,"voiceController"),"listener");
+            VoiceDispatchQueue queue=(VoiceDispatchQueue)field(activity,"voiceDispatchQueue");
+            VoiceTranscript words=new VoiceTranscript();
+            listener.onTranscript(words.accept(1,Collections.singletonList("2:255"),true,0));pump(0);
+            await(()->!queue.isBusy()&&!queue.hasPending()&&!((List<?>)field(activity,"quranHits")).isEmpty(),60);
+            listener.onTranscript(words.accept(2,Collections.singletonList("2:256"),false,6001));pump(0);
+            assertTrue(queue.hasPending());assertEquals("2:255",field(activity,"searchQuery"));
+            assertEquals("2:256",((EditText)field(activity,"searchField")).getText().toString());
+
+            host.recreate();pump(30);MainActivity restored=host.get();
+            assertEquals("Rotation preserves the text the user actually saw", "2:256",((EditText)field(restored,"searchField")).getText().toString());
+            assertTrue("Only the retained live intent resumes the microphone",((PersistentVoiceController)field(restored,"voiceController")).isEnabled());
+            await(()->!((List<?>)field(restored,"quranHits")).isEmpty(),60);
+            assertEquals("Q:2:256",((SearchEngine.Result)((List<?>)field(restored,"quranHits")).get(0)).ayah.id);
+        }
+    }
+
+    @Test public void foregroundReturnRetrievesTheNewestHeardQueryWithoutNewSpeech() throws Exception {
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
+            invoke(activity,"searchScreen");invoke(activity,"voiceSearch");readyProvider();
+            PersistentVoiceController.Listener listener=(PersistentVoiceController.Listener)field(field(activity,"voiceController"),"listener");
+            VoiceDispatchQueue queue=(VoiceDispatchQueue)field(activity,"voiceDispatchQueue");
+            VoiceTranscript words=new VoiceTranscript();
+            listener.onTranscript(words.accept(1,Collections.singletonList("2:255"),true,0));pump(0);
+            await(()->!queue.isBusy()&&!queue.hasPending()&&!((List<?>)field(activity,"quranHits")).isEmpty(),60);
+            int generation=((AtomicInteger)field(activity,"searchGeneration")).get();
+            listener.onTranscript(words.accept(2,Collections.singletonList("2:256"),false,6001));pump(0);
+            assertTrue(queue.hasPending());
+            host.pause();pump(0);
+            assertFalse("The obsolete dispatch ticket is cancelled while backgrounded",queue.hasPending());
+            assertEquals("Backgrounding does not launch retrieval",generation,((AtomicInteger)field(activity,"searchGeneration")).get());
+            host.resume();pump(0);
+            assertEquals("Foreground return submits the already-heard visible query once",generation+1,((AtomicInteger)field(activity,"searchGeneration")).get());
+            await(()->!((List<?>)field(activity,"quranHits")).isEmpty(),60);
+            assertEquals("2:256",((EditText)field(activity,"searchField")).getText().toString());
+            assertEquals("Q:2:256",((SearchEngine.Result)((List<?>)field(activity,"quranHits")).get(0)).ayah.id);
+            assertFalse(((TextView)field(activity,"searchStatus")).getText().toString().contains("Updating"));
+            int completed=((AtomicInteger)field(activity,"searchGeneration")).get();
+            host.pause().resume();pump(0);
+            assertEquals("A settled query is not searched again on every resume",completed,((AtomicInteger)field(activity,"searchGeneration")).get());
+        }
+    }
+
+    @Test public void rotationKeepsSelectedHadithOnlyForItsOwningQuery() throws Exception {
+        await(()->!app.hadithLoading,90);assertNotNull(app.hadith);
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
+            invoke(activity,"searchScreen");
+            ((EditText)field(activity,"searchField")).setText("Bukhari 1");pump(150);
+            await(()->!((List<?>)field(activity,"hadithHits")).isEmpty(),60);
+            CheckBox selection=(CheckBox)findText(activity.getWindow().getDecorView(),"Select for PDF");
+            assertNotNull(selection);selection.performClick();assertTrue(selection.isChecked());
+            Set<?> selected=(Set<?>)field(activity,"selectedHadith");assertEquals(1,selected.size());
+            String recordId=(String)selected.iterator().next();
+            host.recreate();pump(30);MainActivity restored=host.get();
+            assertTrue("Rotation retains selections belonging to the restored query",((Set<?>)field(restored,"selectedHadith")).contains(recordId));
+            await(()->!((List<?>)field(restored,"hadithHits")).isEmpty(),60);
+            CheckBox restoredSelection=(CheckBox)findText(restored.getWindow().getDecorView(),"Select for PDF");
+            assertNotNull(restoredSelection);assertTrue(restoredSelection.isChecked());
+            invoke(restored,"voiceSearch");readyProvider();
+            PersistentVoiceController.Listener listener=(PersistentVoiceController.Listener)field(field(restored,"voiceController"),"listener");
+            listener.onTranscript(new VoiceTranscript().accept(1,Collections.singletonList("Bukhari 2"),false,0));pump(0);
+            assertEquals("The spoken correction is still waiting for dispatch","Bukhari 1",field(restored,"hadithQuery"));
+            host.recreate();pump(30);MainActivity corrected=host.get();
+            assertEquals("Bukhari 2",((EditText)field(corrected,"searchField")).getText().toString());
+            assertTrue("A restored new query cannot inherit the previous source selection",((Set<?>)field(corrected,"selectedHadith")).isEmpty());
+            await(()->!((List<?>)field(corrected,"hadithHits")).isEmpty(),60);
+            assertFalse(((CheckBox)findText(corrected.getWindow().getDecorView(),"Select for PDF")).isChecked());
         }
     }
 

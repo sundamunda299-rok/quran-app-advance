@@ -5,10 +5,13 @@ import static org.junit.Assert.*;
 import android.Manifest;
 import android.app.Application;
 import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
 import android.os.Bundle;
 import android.os.Looper;
 import android.speech.RecognitionListener;
 import android.speech.RecognitionSupport;
+import android.speech.RecognitionService;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
 import com.aaris.quran.core.VoiceTranscript;
@@ -302,8 +305,121 @@ public final class VoiceRecoveryTest {
         assertTrue("Warm reuse rechecks microphone permission", Shadows.shadowOf(second).isDestroyed());
     }
 
+    @Test public void repeatedDisconnectedOfflineServiceUsesAlreadyConsentedPhoneFallback() throws Exception {
+        installPhoneService();
+        voice.start("ar", true, false);pump(0);
+        SpeechRecognizer offline=ShadowSpeechRecognizer.getLatestSpeechRecognizer();
+        Shadows.shadowOf(offline).triggerSupportResult(new RecognitionSupport.Builder()
+            .setInstalledOnDeviceLanguages(Collections.singletonList("ar")).build());pump(0);
+        RecognitionListener obsolete=null;
+        for(int failure=0;failure<3;failure++){
+            SpeechRecognizer current=ShadowSpeechRecognizer.getLatestSpeechRecognizer();
+            assertTrue("The preferred service gets a bounded chance to recover",voice.isOnDevice());
+            RecognitionListener callbacks=listener(current);callbacks.onReadyForSpeech(new Bundle());
+            callbacks.onError(SpeechRecognizer.ERROR_SERVER_DISCONNECTED);obsolete=callbacks;
+            assertTrue(Shadows.shadowOf(current).isDestroyed());
+            pump(failure==0?500:failure==1?1000:2000);
+        }
+        assertTrue("Fallback preserves the user's on switch",voice.isEnabled());
+        assertFalse("Repeated service disconnects must try the phone provider already allowed by the user",voice.isOnDevice());
+        SpeechRecognizer fallback=ShadowSpeechRecognizer.getLatestSpeechRecognizer();
+        assertNotSame(offline,fallback);
+        Shadows.shadowOf(fallback).triggerSupportResult(new RecognitionSupport.Builder().build());pump(0);
+        RecognitionListener fallbackCallbacks=listener(fallback);fallbackCallbacks.onReadyForSpeech(new Bundle());
+        obsolete.onResults(words("obsolete offline words"));
+        obsolete.onError(SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS);
+        assertTrue(voice.isEnabled());assertTrue(updates.isEmpty());
+        fallbackCallbacks.onResults(words("recognized by the chosen phone provider"));pump(300);
+        assertEquals(1,updates.size());
+        assertEquals("recognized by the chosen phone provider",updates.get(0).displayText);
+        assertSame("A recovered phone provider is reused without oscillating back",fallback,ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+        assertFalse(voice.isOnDevice());
+    }
+
+    @Test public void missingReadinessCanFallbackButNeverStartsTheReplacementInBackground() throws Exception {
+        installPhoneService();start(false,true);
+        SpeechRecognizer lastOffline=null;RecognitionListener oldCallbacks=null;
+        for(int failure=0;failure<3;failure++){
+            lastOffline=ShadowSpeechRecognizer.getLatestSpeechRecognizer();oldCallbacks=listener(lastOffline);
+            oldCallbacks.onRmsChanged(6f);oldCallbacks.onPartialResults(new Bundle());
+            pump(12_000);
+            assertTrue("Readiness timeout releases the unresponsive capture",Shadows.shadowOf(lastOffline).isDestroyed());
+            if(failure<2)pump(failure==0?500:1000);
+        }
+        voice.setForeground(false);pump(30_000);
+        assertTrue(voice.isEnabled());assertEquals(PersistentVoiceController.State.SUSPENDED,voice.state());
+        assertSame("A queued fallback cannot create capture in the background",lastOffline,ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+        oldCallbacks.onReadyForSpeech(new Bundle());oldCallbacks.onResults(words("stale readiness result"));
+        assertTrue(updates.isEmpty());
+        voice.setForeground(true);pump(0);
+        assertFalse("Foreground return resumes the consented replacement",voice.isOnDevice());
+        SpeechRecognizer replacement=ShadowSpeechRecognizer.getLatestSpeechRecognizer();assertNotSame(lastOffline,replacement);
+        Shadows.shadowOf(replacement).triggerSupportResult(new RecognitionSupport.Builder().build());pump(0);
+        listener(replacement).onReadyForSpeech(new Bundle());
+        assertEquals(PersistentVoiceController.State.LISTENING,voice.state());
+    }
+
+    @Test public void unavailablePhoneProviderAndOfflineOnlyConsentKeepExistingBoundedRetries() throws Exception {
+        assertFalse(SpeechRecognizer.isRecognitionAvailable(app));
+        start(true,true);
+        for(int failure=0;failure<3;failure++){
+            listener(ShadowSpeechRecognizer.getLatestSpeechRecognizer()).onError(SpeechRecognizer.ERROR_SERVER_DISCONNECTED);
+            pump(500L<<failure);
+        }
+        assertTrue("No fallback target leaves the preferred service eligible to recover",voice.isOnDevice());
+        assertTrue(voice.isEnabled());
+        voice.stop();installPhoneService();start(true,false);
+        for(int failure=0;failure<4;failure++){
+            listener(ShadowSpeechRecognizer.getLatestSpeechRecognizer()).onError(SpeechRecognizer.ERROR_SERVER_DISCONNECTED);
+            pump(500L<<failure);
+            assertTrue("Service faults cannot expand offline-only consent",voice.isOnDevice());
+        }
+        assertTrue(voice.isEnabled());
+    }
+
+    @Test public void completedResultsAndNormalQuietEndpointsBreakTheServiceFaultStreak() throws Exception {
+        installPhoneService();
+        for(int terminal:new int[]{0,SpeechRecognizer.ERROR_SPEECH_TIMEOUT,SpeechRecognizer.ERROR_NO_MATCH}){
+            voice.stop();start(true,true);
+            for(int failure=0;failure<2;failure++){
+                listener(ShadowSpeechRecognizer.getLatestSpeechRecognizer()).onError(SpeechRecognizer.ERROR_SERVER_DISCONNECTED);
+                pump(failure==0?500:1000);
+            }
+            RecognitionListener healthy=listener(ShadowSpeechRecognizer.getLatestSpeechRecognizer());healthy.onReadyForSpeech(new Bundle());
+            if(terminal==0)healthy.onResults(words("successfully recognized words"));else healthy.onError(terminal);
+            pump(300);
+            listener(ShadowSpeechRecognizer.getLatestSpeechRecognizer()).onError(SpeechRecognizer.ERROR_SERVER_DISCONNECTED);pump(500);
+            assertTrue("A working completed request breaks consecutive service failures",voice.isOnDevice());
+            assertTrue(voice.isEnabled());
+        }
+    }
+
+    @Test public void audioContentionAndBusyErrorsDoNotTriggerTheServiceFallback() throws Exception {
+        installPhoneService();start(true,true);
+        for(int failure=0;failure<4;failure++){
+            RecognitionListener callbacks=listener(ShadowSpeechRecognizer.getLatestSpeechRecognizer());callbacks.onReadyForSpeech(new Bundle());
+            callbacks.onError(failure%2==0?SpeechRecognizer.ERROR_AUDIO:SpeechRecognizer.ERROR_RECOGNIZER_BUSY);
+            pump(500L<<failure);
+            assertTrue("Audio ownership and contention need their existing retry, not a provider change",voice.isOnDevice());
+            assertTrue(voice.isEnabled());
+        }
+        listener(ShadowSpeechRecognizer.getLatestSpeechRecognizer()).onError(SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS);
+        assertFalse(voice.isEnabled());assertEquals(PersistentVoiceController.State.UNAVAILABLE,voice.state());
+    }
+
+    private void installPhoneService(){
+        ResolveInfo resolved=new ResolveInfo();resolved.serviceInfo=new ServiceInfo();
+        resolved.serviceInfo.packageName="com.aaris.test.speech";resolved.serviceInfo.name="PhoneSpeechService";
+        Shadows.shadowOf(app.getPackageManager()).addResolveInfoForIntent(new Intent(RecognitionService.SERVICE_INTERFACE),resolved);
+        assertTrue("A separate system provider is available in this fixture",SpeechRecognizer.isRecognitionAvailable(app));
+    }
+
     private SpeechRecognizer start(boolean ready) {
-        voice.start("ar", false, false);
+        return start(ready,false);
+    }
+
+    private SpeechRecognizer start(boolean ready,boolean allowPhoneProvider) {
+        voice.start("ar", allowPhoneProvider, false);
         pump(0);
         SpeechRecognizer recognizer = ShadowSpeechRecognizer.getLatestSpeechRecognizer();
         assertNotNull(recognizer);

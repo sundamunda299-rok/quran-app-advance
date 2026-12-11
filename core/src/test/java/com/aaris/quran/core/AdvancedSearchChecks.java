@@ -12,6 +12,7 @@ final class AdvancedSearchChecks {
     }
     static int run(){
         checks=0;
+        attachedNegatives();
         SearchEngine mixed=new SearchEngine(Arrays.asList(
             doc(1,"الصبر","patience सब्र"),doc(2,"النور","light प्रकाश")));
         for(String query:Arrays.asList("الصبر सब्र","الصبر patience","patience الصبر")){
@@ -77,5 +78,44 @@ final class AdvancedSearchChecks {
         check(pair.where.contains("HAVING count(DISTINCT st.token)=2")&&pair.args.containsAll(Arrays.asList("الاعمال","بالنيات","bukhari")),
             "Short Hadith intersection lost literal terms or collection scope");
         return checks;
+    }
+
+    private static void attachedNegatives(){
+        // These are search-input adversaries, never additions to the source corpus. The two
+        // predicates below are present in Q4:29 and Q2:54 respectively; a missing negative must
+        // not be excused by the ordinary partial-word recall gate.
+        List<String> predicate=TextMatch.tokens("تقتلوا أنفسكم");
+        for(String particle:Arrays.asList("لا","لم","لن","ليس","ليست","غير","دون")){
+            for(String prefix:Arrays.asList("و","ف")){
+                String joined=prefix+particle;
+                check(TextMatch.negative(joined),"Joined Arabic negative is unprotected: "+joined);
+                List<String> query=TextMatch.tokens(joined+" تقتلوا أنفسكم");
+                check(!TextMatch.compare(query,predicate,Collections.emptyMap(),Collections.emptyMap()).accepted,
+                    "An unmatched joined negative disappeared: "+joined);
+                check(TextMatch.compare(query,query,Collections.emptyMap(),Collections.emptyMap()).phrase,
+                    "Protecting joined negation changed literal source evidence: "+joined);
+            }
+        }
+        for(String lexical:Arrays.asList("ولد","ولاة","ولادة","ولكن","فلاح","فراش","وما","فما"))
+            check(!TextMatch.negative(lexical),"A lexical prefix or ambiguous ما was blanket-classified as negation: "+lexical);
+        Map<String,List<String>> unsafe=Collections.singletonMap("ولا",Collections.singletonList("ولو"));
+        check(!TextMatch.compare(TextMatch.tokens("ولا تقتلوا أنفسكم"),TextMatch.tokens("ولو تقتلوا أنفسكم"),unsafe,Collections.emptyMap()).accepted,
+            "An explicit negative was repaired into a nonnegative word");
+        check(TextMatch.distance("ولا","ولو",1)>1&&TextMatch.distance("فلا","فلو",1)>1,
+            "Ordinary spelling repair changed a protected joined negative");
+        for(String queryParticle:Arrays.asList("لا","ولا","فلا"))for(String sourceParticle:Arrays.asList("لا","ولا","فلا")){
+            TextMatch match=TextMatch.compare(TextMatch.tokens(queryParticle+" تقربوا الزنا"),
+                TextMatch.tokens(sourceParticle+" تقربوا الزنا"),Collections.emptyMap(),Collections.emptyMap());
+            check(match.accepted&&match.matched==3,"The same witnessed negative particle lost conjunction-form recall");
+            check(queryParticle.equals(sourceParticle)?match.exact==3&&match.phrase:match.exact==2&&!match.phrase,
+                "A joined-negative retrieval variant became an exact original quotation");
+        }
+        check(!TextMatch.compare(TextMatch.tokens("ولم تقربوا الزنا"),TextMatch.tokens("ولا تقربوا الزنا"),
+            Collections.emptyMap(),Collections.emptyMap()).accepted,"Distinct negative particles were conflated");
+        check(!TextMatch.compare(TextMatch.tokens("ولا تقربوا الزنا"),TextMatch.tokens("لم تقربوا الزنا"),
+            Collections.singletonMap("ولا",Collections.singletonList("لم")),Collections.emptyMap()).accepted,
+            "An explicit alternative bypassed Arabic negative-particle identity");
+        check(!TextMatch.compare(TextMatch.tokens("ولا ولا تقربوا"),TextMatch.tokens("ولا تقربوا"),
+            Collections.emptyMap(),Collections.emptyMap()).accepted,"One source negative satisfied two query positions");
     }
 }

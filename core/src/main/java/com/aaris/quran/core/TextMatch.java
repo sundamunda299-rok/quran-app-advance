@@ -11,6 +11,7 @@ public final class TextMatch {
     public final Band band;
     public final boolean accepted,phrase,pronunciation;
     private static final Set<String> NEGATION=new HashSet<>(Arrays.asList("لا","لم","لن","ليس","ليست","غير","دون","نہیں","نهيں","نہ","مت","नहीं","नही","मत","बिना","nahi","nahin","no","not","never","without","la","lam","lan","laysa","laysat"));
+    private static final Set<String> ARABIC_NEGATION=new HashSet<>(Arrays.asList("لا","لم","لن","ليس","ليست","غير","دون"));
     private static final Set<String> COMMON=new HashSet<>(Arrays.asList("wa","fi","min","the","a","of","to","and","in","is","من","في","على","قال","و","عن","ان","هو","كي","में","के","है","का","और","से"));
     private TextMatch(int matched,int total,int exact,int meaningfulMatched,int meaningfulTotal,
                       double weighted,double continuity,double proximity,boolean allowed,boolean phrase){
@@ -56,7 +57,16 @@ public final class TextMatch {
         return new TextMatch(matched,total,exact,meaningfulMatched,meaningfulTotal,weightedCoverage,
             continuity,proximity,accepted,false,false,pronunciation);
     }
-    public static boolean negative(String term){return NEGATION.contains(term);}
+    public static boolean negative(String term){return NEGATION.contains(term)||arabicNegativeBase(term)!=null;}
+    /** Only an explicit conjunction plus an already protected Arabic particle, never a stem. */
+    private static String arabicNegativeBase(String term){
+        if(term==null||term.isEmpty())return null;
+        if(ARABIC_NEGATION.contains(term))return term;
+        if(term.length()>1&&(term.charAt(0)=='و'||term.charAt(0)=='ف')){
+            String base=term.substring(1);if(ARABIC_NEGATION.contains(base))return base;
+        }
+        return null;
+    }
     public static String normalize(String value){return Arabic.glossSearch(value==null?"":value.replace("’", "").replace("'", "").replaceAll("\\[\\d+\\]", " "));}
     public static List<String> tokens(String value){return Arabic.tokens(normalize(value));}
 
@@ -122,9 +132,20 @@ public final class TextMatch {
             LinkedHashSet<Integer> available=new LinkedHashSet<>();
             if(match[q]<0){
                 String term=query.get(q);boolean negative=negative(term);
+                // A remembered conjunction may differ, but its negative particle needs an
+                // explicit source witness. This tiny closed family is repaired evidence;
+                // لا never bridges to لم/لن, and ولا never repairs to ولو or ولادة.
+                String negativeBase=arabicNegativeBase(term);
+                if(negativeBase!=null)for(String prefix:Arrays.asList("","و","ف")){
+                    String candidate=prefix+negativeBase;
+                    if(candidate.equals(term))continue;
+                    ArrayDeque<Integer> queue=positions.get(candidate);if(queue!=null)available.addAll(queue);
+                }
                 for(String candidate:alternatives.getOrDefault(term,Collections.emptyList())){
                     // An explicit negative can bridge only to another negative token.
                     if(negative&&!negative(candidate))continue;
+                    String candidateNegativeBase=arabicNegativeBase(candidate);
+                    if(negativeBase!=null&&candidateNegativeBase!=null&&!negativeBase.equals(candidateNegativeBase))continue;
                     ArrayDeque<Integer> queue=positions.get(candidate);if(queue!=null)available.addAll(queue);
                 }
                 if(!available.isEmpty())repairOrder.add(q);

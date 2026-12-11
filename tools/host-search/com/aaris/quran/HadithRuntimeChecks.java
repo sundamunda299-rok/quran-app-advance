@@ -101,6 +101,19 @@ public final class HadithRuntimeChecks {
             check(store.searchPage("sahih 556",50,0).total==2,"Ambiguous Sahih number should search both books");
             check(store.searchPage("sahih",50,0).total==12370,"Sahih title browsing");
 
+            // Bukhari 1 supplies the positive source words but no لا/ولا/فلا token. The
+            // prefixed-negative inputs below are deliberately contradictory search tests,
+            // not claimed quotations from the archived narration.
+            HadithStore.Record intentions=store.searchPage("Bukhari 1",1,0).hits.get(0).record;
+            List<String> intentionWords=TextMatch.tokens(intentions.arabic);
+            check(intentionWords.containsAll(Arrays.asList("الاعمال","بالنيات"))
+                &&intentionWords.stream().noneMatch(TextMatch::negative),"The polarity fixture changed");
+            for(String query:new String[]{"Bukhari ولا الاعمال بالنيات","Bukhari بالنيات فلا الاعمال"}){
+                HadithStore.SearchPage negative=store.searchPage(query,200,0);
+                check(negative.hits.stream().noneMatch(hit->hit.record.id.equals(intentions.id)),
+                    "An unmatched joined negative became a positive Hadith match: "+query);
+            }
+
             String marked="حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ حَدَّثَنَا";
             String plain="حدثنا قتيبة بن سعيد حدثنا";
             int expectedPhrase=phraseCount(corpus,plain);

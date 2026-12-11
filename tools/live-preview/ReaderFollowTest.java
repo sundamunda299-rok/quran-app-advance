@@ -1,0 +1,190 @@
+package com.aaris.quran;
+
+import static org.junit.Assert.*;
+import android.Manifest;
+import android.os.Bundle;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.speech.RecognitionSupport;
+import android.speech.SpeechRecognizer;
+import android.text.Layout;
+import android.view.Choreographer;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ScrollView;
+import com.aaris.quran.core.Ayah;
+import com.aaris.quran.core.ReadingPosition;
+import com.aaris.quran.core.VoiceTranscript;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.time.Duration;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
+import org.robolectric.android.controller.ActivityController;
+import org.robolectric.annotation.Config;
+import org.robolectric.annotation.GraphicsMode;
+import org.robolectric.annotation.LooperMode;
+import org.robolectric.shadows.ShadowChoreographer;
+import org.robolectric.shadows.ShadowSpeechRecognizer;
+import org.robolectric.shadows.ShadowView;
+
+/** Native reader geometry and actual lifecycle; provider callbacks supply text, never fake source data. */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk=35,application=QuranApp.class,qualifiers="w412dp-h892dp-mdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@LooperMode(LooperMode.Mode.PAUSED)
+public final class ReaderFollowTest {
+    private QuranApp app;
+    private final Choreographer.FrameCallback pulse=new Choreographer.FrameCallback(){
+        public void doFrame(long nanos){Choreographer.getInstance().postFrameCallback(this);}
+    };
+
+    @Before public void ready() throws Exception {
+        ShadowView.setUseRealViewAnimations(true);ShadowView.setUseRealDrawTraversals(true);
+        ShadowChoreographer.setPaused(true);ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
+        Choreographer.getInstance().postFrameCallback(pulse);
+        app=(QuranApp)RuntimeEnvironment.getApplication();AtomicBoolean loaded=new AtomicBoolean();app.ready(()->loaded.set(true));
+        long deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(90);
+        while(!loaded.get()&&System.nanoTime()<deadline){pump(30);Thread.sleep(10);}
+        assertTrue("Actual source stores loaded",loaded.get());assertNull(app.loadError);
+        Shadows.shadowOf(app).grantPermissions(Manifest.permission.RECORD_AUDIO);
+        ShadowSpeechRecognizer.setIsOnDeviceRecognitionAvailable(true);
+        app.getSharedPreferences("voice_session",0).edit().clear().putString("language","ar").putInt("provider_policy",1).commit();
+        Appearance style=Appearance.load(app);style.arabicSize=24;style.save(app);
+    }
+
+    @After public void stopFrames(){Choreographer.getInstance().removeFrameCallback(pulse);}
+
+    @Test public void rotationKeepsConfirmedOpticalSourceForTheNextAyah() throws Exception {
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            MainActivity before=openFocusReader(host,55,13);startMicrophone(before);
+            Ayah active=app.content.ayah("Q:55:13"),next=app.content.ayah("Q:55:14");
+            hear(before,new VoiceTranscript().accept(1,Collections.singletonList(active.arabic),true,1000));pump(5000);
+            assertEquals(active.id,field(before,"voiceAnchorId"));assertSettled(glide(before));
+            invoke(before,"captureReaderPosition");
+            ReadingPosition visual=(ReadingPosition)field(before,"readingPosition");
+            assertEquals("The actual24sp focus layout shows the previous source above the optical anchor","Q:55:12",visual.anchorId);
+            PersistentVoiceController oldVoice=voice(before);
+
+            try(ActivityController<MainActivity> replacement=recreateWithNativeFrames(host)){
+                MainActivity after=replacement.get();readyProvider();
+                assertNotSame(oldVoice,voice(after));assertTrue("The existing foreground microphone choice resumes",voice(after).isEnabled());
+                assertEquals("Visual restoration remains independent of live recognition",visual.anchorId,((ReadingPosition)field(after,"readingPosition")).anchorId);
+                hear(after,new VoiceTranscript().accept(1,Collections.singletonList(next.arabic),true,1000));pump(300);
+                assertEquals("First exact next-ayah speech must not be treated as an unconfirmed distant jump",next.id,field(after,"voiceAnchorId"));
+                assertEquals(next.id,field(after,"voiceCheckpointId"));
+                assertEquals("Original source remains unchanged",next.arabic,verse(after,next.id).getText().toString());
+            }
+        }
+    }
+
+    @Test public void manualReadingPositionDoesNotRestoreAnObsoleteVoiceAnchor() throws Exception {
+        for(long pausedDelay:new long[]{0,4200}){
+            try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+                MainActivity before=openFocusReader(host,55,13);startMicrophone(before);
+                Ayah active=app.content.ayah("Q:55:13");
+                hear(before,new VoiceTranscript().accept(1,Collections.singletonList(active.arabic),true,1000));pump(5000);
+                ScrollView scroll=(ScrollView)field(before,"readerScroll");
+                touch(scroll,MotionEvent.ACTION_DOWN);scroll.scrollBy(0,-650);touch(scroll,MotionEvent.ACTION_UP);pump(30);
+                assertEquals("The old recognition identity alone is insufficient",active.id,field(before,"voiceAnchorId"));
+                assertTrue(glide(before).isYieldingToUser());
+                assertTrue("Manual movement places the old word outside the reader",wordWindowY(verse(before,active.id),0)>windowY(scroll)+scroll.getHeight());
+                try(ActivityController<MainActivity> replacement=recreateWithNativeFrames(host,pausedDelay)){
+                    MainActivity after=replacement.get();
+                    assertTrue(voice(after).isEnabled());
+                    assertEquals("Recent touch or an offscreen old source must not re-arm its obsolete position","",field(after,"voiceAnchorId"));
+                }
+            }
+        }
+    }
+
+    @Test public void longAyahTracksItsOriginalLineAndYieldsThroughTheLastManualMovement() throws Exception {
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            MainActivity activity=openFocusReader(host,2,282);startMicrophone(activity);
+            Ayah source=app.content.ayah("Q:2:282");QuranText text=verse(activity,source.id);
+            List<ContentStore.Word> words=app.content.words(source.id);assertTrue(words.size()>60);
+            Layout layout=text.getLayout();assertNotNull(layout);assertTrue(layout.getLineCount()>10);
+            int[] lines=lineStarts(layout);String original=text.getText().toString();
+            VoiceFollowGlide glide=glide(activity);ScrollView scroll=(ScrollView)field(activity,"readerScroll");
+            ContentStore.Word active=words.get(40);
+            text.setVoiceRangeCodePoints(active.start,active.end,0x40338866);
+            glide.follow((View)text.getParent(),text,text.utf16OffsetForCodePoint(active.start));pump(12000);assertSettled(glide);
+            assertTrue("The active original word is visibly above the microphone",wordWindowY(text,active.start)>windowY(scroll)
+                &&wordWindowY(text,active.start)<windowY((View)field(activity,"voiceDock")));
+            assertEquals(original,text.getText().toString());assertArrayEquals("Voice paint does not rewrap the source",lines,lineStarts(text.getLayout()));
+
+            touch(scroll,MotionEvent.ACTION_DOWN);scroll.scrollBy(0,-140);touch(scroll,MotionEvent.ACTION_UP);pump(30);
+            ContentStore.Word next=words.get(43);text.setVoiceRangeCodePoints(next.start,next.end,0x40338866);
+            glide.follow((View)text.getParent(),text,text.utf16OffsetForCodePoint(next.start));
+            int manual=scroll.getScrollY();pump(3500);assertEquals("A pending word never fights the user's gesture",manual,scroll.getScrollY());
+            scroll.scrollBy(0,-20);pump(30);manual=scroll.getScrollY();pump(3500);
+            assertEquals("Later fling movement restarts the quiet interval",manual,scroll.getScrollY());
+            pump(800);assertNotEquals("The pending word resumes without requiring another recognition callback",manual,scroll.getScrollY());
+            pump(4000);assertSettled(glide);
+            assertArrayEquals(lines,lineStarts(text.getLayout()));assertEquals(source.arabic,text.getText().toString());
+            invoke(activity,"stopVoice");pump(100);int stopped=scroll.getScrollY();
+            glide.follow((View)text.getParent(),text,text.utf16OffsetForCodePoint(words.get(55).start));pump(700);
+            assertEquals("Mic off leaves manual position alone",stopped,scroll.getScrollY());
+            assertFalse("Mic off unregisters the glide loop",(Boolean)field(glide,"posted"));
+        }
+    }
+
+    private MainActivity openFocusReader(ActivityController<MainActivity> host,int surah,int number) throws Exception {
+        host.create().start().resume().visible();pump(450);MainActivity activity=host.get();
+        invoke(activity,"open",new Class<?>[]{int.class,int.class},surah,number);pump(450);
+        View focus=description((View)field(activity,"root"),"Focus reading");assertNotNull(focus);assertTrue(focus.performClick());pump(450);
+        return activity;
+    }
+    private static ActivityController<MainActivity> recreateWithNativeFrames(ActivityController<MainActivity> old) throws Exception {
+        return recreateWithNativeFrames(old,0);
+    }
+    private static ActivityController<MainActivity> recreateWithNativeFrames(ActivityController<MainActivity> old,long pausedDelay) throws Exception {
+        // Robolectric4.18's recreate() focuses a native window before its first vsync.
+        // Use the same actual Android state/nonconfiguration handoff, then give the new window a traversal.
+        Bundle saved=new Bundle();old.pause().saveInstanceState(saved).stop();
+        if(pausedDelay>0){pump(pausedDelay);assertFalse("Delayed recreation can outlive the touch timer",glide(old.get()).isYieldingToUser());}
+        Object retained=old.get().onRetainNonConfigurationInstance();assertNotNull(retained);old.destroy();
+        ActivityController<MainActivity> next=Robolectric.buildActivity(MainActivity.class);
+        Shadows.shadowOf(next.get()).setLastNonConfigurationInstance(retained);
+        next.create(saved).start().resume().visible();pump(500);return next;
+    }
+    private static void startMicrophone(MainActivity activity) throws Exception {invoke(activity,"voiceSearch");readyProvider();worker(activity);assertTrue(voice(activity).isEnabled());}
+    private static void readyProvider(){pump(0);SpeechRecognizer recognizer=ShadowSpeechRecognizer.getLatestSpeechRecognizer();assertNotNull(recognizer);
+        Shadows.shadowOf(recognizer).triggerSupportResult(new RecognitionSupport.Builder().setInstalledOnDeviceLanguages(Collections.singletonList("ar")).build());pump(0);
+        Shadows.shadowOf(recognizer).triggerOnReadyForSpeech(new Bundle());pump(0);}
+    private static void hear(MainActivity activity,VoiceTranscript.Update update) throws Exception {
+        ((PersistentVoiceController.Listener)field(voice(activity),"listener")).onTranscript(update);pump(1);worker(activity);pump(30);
+    }
+    private static void worker(MainActivity activity) throws Exception {((ExecutorService)field(activity,"voiceWorker")).submit(()->{}).get(30,TimeUnit.SECONDS);pump(0);}
+    private static PersistentVoiceController voice(MainActivity activity) throws Exception {return (PersistentVoiceController)field(activity,"voiceController");}
+    private static VoiceFollowGlide glide(MainActivity activity) throws Exception {return (VoiceFollowGlide)field(activity,"readerGlide");}
+    private static QuranText verse(MainActivity activity,String id) throws Exception {return (QuranText)((Map<?,?>)field(activity,"readerVerses")).get(id);}
+    private static void assertSettled(VoiceFollowGlide glide) throws Exception {assertTrue("Active line/card reaches its optical anchor",Math.abs((Double)result(glide,"distanceToAnchor"))<=3);}
+    private static int windowY(View view){int[] at=new int[2];view.getLocationInWindow(at);return at[1];}
+    private static float wordWindowY(QuranText view,int sourceOffset){Layout layout=view.getLayout();int line=layout.getLineForOffset(view.utf16OffsetForCodePoint(sourceOffset));
+        return windowY(view)+view.getTotalPaddingTop()-view.getScrollY()+(layout.getLineTop(line)+layout.getLineBottom(line))/2f;}
+    private static int[] lineStarts(Layout layout){int[] starts=new int[layout.getLineCount()];for(int i=0;i<starts.length;i++)starts[i]=layout.getLineStart(i);return starts;}
+    private static void touch(ScrollView scroll,int action){long now=SystemClock.uptimeMillis();MotionEvent event=MotionEvent.obtain(now,now,action,2,scroll.getHeight()/2f,0);
+        try{scroll.dispatchTouchEvent(event);}finally{event.recycle();}}
+    private static View description(View view,String label){if(label.contentEquals(view.getContentDescription()==null?"":view.getContentDescription()))return view;
+        if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++){View found=description(group.getChildAt(i),label);if(found!=null)return found;}}return null;}
+    private static void pump(long millis){if(millis==0){Shadows.shadowOf(Looper.getMainLooper()).idle();return;}
+        for(long elapsed=0;elapsed<millis;elapsed+=15)Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(Math.min(15,millis-elapsed)));}
+    private static Object field(Object owner,String name) throws Exception {Field f=owner.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(owner);}
+    private static Object result(Object owner,String name) throws Exception {Method m=owner.getClass().getDeclaredMethod(name);m.setAccessible(true);return m.invoke(owner);}
+    private static void invoke(Object owner,String name) throws Exception {invoke(owner,name,new Class<?>[0]);}
+    private static void invoke(Object owner,String name,Class<?>[] types,Object...args) throws Exception {Method m=owner.getClass().getDeclaredMethod(name,types);m.setAccessible(true);m.invoke(owner,args);}
+}

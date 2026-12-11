@@ -39,12 +39,15 @@ public final class MainActivity extends Activity {
     private String voiceDetail="Microphone off",voiceLanguage="ar",voiceAnchorId="",voiceCheckpointId="";
     private boolean voiceFollowMode,voiceTextChange,voicePreviewOnly,pendingVoiceStart;
     private VoiceResumeIntent voiceResumeIntent;
+    private String pausedVoiceAnchorId="";
     private boolean voiceUiReady;
     /** Only a live configuration change retains this intent; no Activity or capture object is retained. */
     private static final class VoiceResumeIntent {
         final boolean followMode;
-        final String hadithId;
-        VoiceResumeIntent(boolean followMode,String hadithId){this.followMode=followMode;this.hadithId=hadithId;}
+        final String hadithId,quranAnchorId;
+        VoiceResumeIntent(boolean followMode,String hadithId,String quranAnchorId){
+            this.followMode=followMode;this.hadithId=hadithId;this.quranAnchorId=quranAnchorId;
+        }
     }
     private int voiceInsetRight,voiceInsetBottom;
     private final Runnable voiceDockPosition=this::positionVoiceDock;
@@ -291,13 +294,23 @@ public final class MainActivity extends Activity {
     }
     private static float clamp(float x,float min,float max){return Math.max(min,Math.min(max,x));}
     private static float parseFloat(String value,float fallback){try{return Float.parseFloat(value);}catch(Exception e){return fallback;}}
-    @Override protected void onSaveInstanceState(Bundle state){captureReaderPosition();super.onSaveInstanceState(state);state.putBoolean("pending_ambient",pendingAmbient);state.putBoolean("ambient_resume_pending",ambientResumePending);state.putBoolean("preview_ambient",previewAmbient);state.putBoolean("ambient_open_other_apps",openOtherAppsAfterAmbientStart);state.putString("pending_export",pendingExport);state.putInt("tab",tab);state.putBoolean("reading",reading);state.putBoolean("quiet_reader",quietReader);state.putInt("surah",readerSurah);state.putInt("start",readerStart);if(readingPosition!=null)state.putString("reader_anchor",readingPosition.encode());state.putString("query",searchQuery);state.putBoolean("search_open",searching);state.putInt("search_scope",searchScope);state.putString("hadith_query",hadithQuery);state.putStringArrayList("hadith_evidence",new ArrayList<>(selectedHadith));state.putStringArrayList("evidence",new ArrayList<>(selectedEvidence));String trace=new JSONObject(selectionTrace).toString();if(trace.length()<=64000)state.putString("selection_trace",trace);}
+    @Override protected void onSaveInstanceState(Bundle state){captureReaderPosition();super.onSaveInstanceState(state);state.putBoolean("pending_ambient",pendingAmbient);state.putBoolean("ambient_resume_pending",ambientResumePending);state.putBoolean("preview_ambient",previewAmbient);state.putBoolean("ambient_open_other_apps",openOtherAppsAfterAmbientStart);state.putString("pending_export",pendingExport);state.putInt("tab",tab);state.putBoolean("reading",reading);state.putBoolean("quiet_reader",quietReader);state.putInt("surah",readerSurah);state.putInt("start",readerStart);if(readingPosition!=null)state.putString("reader_anchor",readingPosition.encode());state.putString("query",displayedSearchQuery());state.putBoolean("search_open",searching);state.putInt("search_scope",searchScope);state.putString("hadith_query",hadithQuery);state.putStringArrayList("hadith_evidence",new ArrayList<>(selectedHadith));state.putStringArrayList("evidence",new ArrayList<>(selectedEvidence));String trace=new JSONObject(selectionTrace).toString();if(trace.length()<=64000)state.putString("selection_trace",trace);}
     @Override public Object onRetainNonConfigurationInstance(){
-        if(voiceEnabled())return new VoiceResumeIntent(voiceFollowMode,voiceHadithRecord==null?"":voiceHadithRecord.id);
+        if(voiceEnabled())return new VoiceResumeIntent(voiceFollowMode,voiceHadithRecord==null?"":voiceHadithRecord.id,
+            resumed?visibleVoiceResumeAnchor():pausedVoiceAnchorId);
         return voiceResumeIntent;
     }
-    @Override protected void onPostResume(){super.onPostResume();resumed=true;deliverResearchPdfResult();deliverPreparedExportResult();deliverRestoreImportResult();if(voiceController!=null)voiceController.setForeground(true);resumeVoiceAfterConfiguration();refreshVoiceUi();if(ambientResumePending){ambientResumePending=false;beginAmbient();}}
-    @Override protected void onPause(){resumed=false;if(voiceController!=null)voiceController.setForeground(false);cancelVoiceFollow();refreshVoiceUi();captureReaderPosition();super.onPause();}
+    @Override protected void onPostResume(){super.onPostResume();resumed=true;deliverResearchPdfResult();deliverPreparedExportResult();deliverRestoreImportResult();if(voiceController!=null)voiceController.setForeground(true);resumeVoiceAfterConfiguration();resumePendingSearch();refreshVoiceUi();if(ambientResumePending){ambientResumePending=false;beginAmbient();}}
+    private String displayedSearchQuery(){
+        return searching&&searchField!=null?searchField.getText().toString():searchQuery;
+    }
+    private void resumePendingSearch(){
+        // Pause cancels obsolete speech tickets, but text already shown is still the user's
+        // query. Retrieve it once on return instead of leaving an old snapshot "Updating".
+        if(searching&&searchField!=null&&activeSearchRefresh!=null
+                &&!searchQuery.equals(displayedSearchQuery()))activeSearchRefresh.run();
+    }
+    @Override protected void onPause(){pausedVoiceAnchorId=visibleVoiceResumeAnchor();resumed=false;if(voiceController!=null)voiceController.setForeground(false);cancelVoiceFollow();refreshVoiceUi();captureReaderPosition();super.onPause();}
     @Override protected void onStop(){if(learning!=null&&readingPosition!=null)learning.setReadingPosition(readingPosition.anchorId,readingPosition.encode());super.onStop();}
     @Override protected void onDestroy(){if(voiceController!=null)voiceController.close();cancelVoiceFollow();voiceWorker.shutdownNow();disposeReaderGlide();disposeHadithVoice();wordAudioPromptGeneration++;wordAudioPlayGeneration++;if(root!=null)root.removeCallbacks(voiceDockPosition);ui.removeCallbacksAndMessages(null);searchGeneration.incrementAndGet();cancelSearchWork();cancelReaderPrefetch();hadithBrowseGeneration.incrementAndGet();if(hadithBrowseTask!=null)hadithBrowseTask.cancel(true);hadithBrowseTask=null;Dialog dialog=activeDialog;activeDialog=null;if(dialog!=null)dialog.dismiss();Dialog restore=restorePrompt;restorePrompt=null;if(restore!=null)restore.dismiss();if(app!=null&&app.recitationChanged==recitationListener)app.recitationChanged=null;if(app!=null&&app.hadithChanged==hadithListener)app.hadithChanged=null;if(app!=null&&app.operationChanged==operationListener)app.operationChanged=null;if(app!=null&&app.researchPdfChanged==researchPdfListener)app.researchPdfChanged=null;if(app!=null&&app.preparedExportChanged==preparedExportListener)app.preparedExportChanged=null;if(app!=null&&app.restoreImportChanged==restoreImportListener)app.restoreImportChanged=null;if(translationSpeech!=null)translationSpeech.close();super.onDestroy();}
     private boolean openRecitationIntent(Intent intent){
@@ -2736,6 +2749,30 @@ public final class MainActivity extends Activity {
             try{hadithRecord(retained.hadithId);}finally{automaticVoiceNavigation=false;}
         }
         startVoiceSession(false);
+        if(voiceEnabled()&&voiceFollowMode&&!searching&&tab==1&&reading&&voiceHadithRecord==null){
+            Ayah anchor=content.ayah(retained.quranAnchorId);
+            if(anchor!=null&&anchor.surah==readerSurah&&readerPageStart(anchor.number)==readerStart
+                    &&readerVerses.containsKey(anchor.id))voiceAnchorId=anchor.id;
+        }
+    }
+    /** Retain accepted speech continuity separately from the top-visible visual bookmark. */
+    private String visibleVoiceResumeAnchor(){
+        if(!voiceEnabled()||!voiceFollowMode||searching||tab!=1||!reading||voiceHadithRecord!=null
+                ||activeDialog!=null||readerScroll==null||readerGlide==null||content==null
+                ||readerGlide.isYieldingToUser()||SystemClock.uptimeMillis()<manualVoiceYieldUntilMs
+                ||voiceTargetRetry!=null||pendingVoiceTarget!=null)return "";
+        Ayah anchor=content.ayah(voiceAnchorId);QuranText verse=readerVerses.get(voiceAnchorId);
+        if(anchor==null||verse==null||anchor.surah!=readerSurah
+                ||readerPageStart(anchor.number)!=readerStart)return "";
+        float line=verse.voiceLineCenterY();if(Float.isNaN(line)||Float.isInfinite(line))return "";
+        int[] scrollAt=new int[2],verseAt=new int[2];readerScroll.getLocationInWindow(scrollAt);verse.getLocationInWindow(verseAt);
+        float top=scrollAt[1]+readerScroll.getPaddingTop();
+        float bottomEdge=scrollAt[1]+readerScroll.getHeight()-readerScroll.getPaddingBottom();
+        if(voiceDock!=null&&voiceDock.getVisibility()==View.VISIBLE&&voiceDock.getHeight()>0){
+            int[] dockAt=new int[2];voiceDock.getLocationInWindow(dockAt);bottomEdge=Math.min(bottomEdge,dockAt[1]);
+        }
+        float wordY=verseAt[1]+line;
+        return wordY>=top&&wordY<=bottomEdge?anchor.id:"";
     }
     private void resetVoiceFollowPosition(){
         cancelVoiceFollow();voiceHypotheses=Collections.emptyList();voiceAnchorId="";voiceCheckpointId="";manualVoiceYieldUntilMs=0;

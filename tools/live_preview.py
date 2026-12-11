@@ -524,7 +524,7 @@ def main():
     parser.add_argument('--no-watch', dest='watch', action='store_false')
     parser.add_argument('--check-layout', action='store_true', help='Compile and run native layout regressions, without opening a desktop.')
     parser.add_argument('--check-input', action='store_true', help='Compile and run host keyboard/input regressions, without opening a desktop.')
-    parser.add_argument('--check-lifecycle', action='store_true', help='Compile and run microphone lifecycle regressions, without opening a desktop.')
+    parser.add_argument('--check-lifecycle', action='store_true', help='Compile and run microphone lifecycle and native reader-follow regressions, without opening a desktop.')
     parser.add_argument('--check-voice-recovery', action='store_true', help='Run microphone recovery and voice dispatch regressions, without opening a desktop.')
     parser.add_argument('--check-snippets', action='store_true', help='Compile and run Hadith snippet/source regressions, without opening a desktop.')
     args = parser.parse_args()
@@ -567,6 +567,7 @@ def main():
                     checks.append('com.aaris.quran.PreviewKeyboardTest')
                 if args.check_lifecycle:
                     checks.append('com.aaris.quran.VoiceLifecycleTest')
+                    checks.append('com.aaris.quran.ReaderFollowTest')
                 if args.check_voice_recovery:
                     checks.append('com.aaris.quran.VoiceRecoveryTest')
                     checks.append('com.aaris.quran.VoiceDispatchTest')
