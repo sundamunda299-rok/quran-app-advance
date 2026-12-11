@@ -51,6 +51,16 @@ public final class FederatedRuntimeChecks {
                 List<FederatedSearch.Entry> hits=FederatedSearch.merge(FederatedSearch.quran(search,Collections.singletonList(expected[0]),UnifiedQuery.ALL,false,null),null);
                 check(!hits.isEmpty()&&hits.get(0).id.equals(expected[1]),"Existing source/meaning or explicit-negative pronunciation regressed: "+expected[0]+" -> "+hits.stream().limit(3).map(hit->hit.id+" "+hit.quran.reasons).collect(java.util.stream.Collectors.toList()));
             }
+            // Actual archived Q4:29 wording must not admit Q2:54/Q4:66 by silently dropping
+            // ولا or by repairing it to ولو. These are lexical polarity safeguards, not an
+            // interpretation of every sentence in those ayahs.
+            for(String query:Arrays.asList("ولا تقتلوا أنفسكم","أنفسكم ولا تقتلوا")){
+                List<SearchEngine.Result> hits=search.search(query,6236).results;
+                check(hits.stream().anyMatch(hit->hit.ayah.id.equals("Q:4:29")),
+                    "The witnessed negative source disappeared: "+query);
+                check(hits.stream().noneMatch(hit->hit.ayah.id.equals("Q:2:54")||hit.ayah.id.equals("Q:4:66")),
+                    "Joined Arabic negation was ignored or repaired into a nonnegative source: "+query);
+            }
         }
     }
     public static void main(String[] args)throws Exception {

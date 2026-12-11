@@ -1,7 +1,7 @@
 # Search, persistent voice and reader following
 
 Implementation report: 11 December 2026. Baseline: `4a058cdf45e78a18c38c97396eeb0439a52830b3`.
-Quran retrieval version: `ranked-13-pronunciation-evidence`.
+Quran retrieval version: `ranked-14-protected-negation`.
 
 This update connects typed and spoken search to one Quran/Hadith result list, keeps a foreground
 voice session enabled across speech-provider endpoints and silence, and adds source-word following
@@ -70,6 +70,17 @@ For example, `صبر صلاة` now retrieves the source containing `بِٱلصّ
 Contextual three-character typo recovery also handles a pair such as `قل احذ`.
 Single-letter clitic stripping is restricted on short lexical words. Negation is not repaired
 into a positive word, and the source is never rewritten to fit a query.
+
+The subsequent installed-corpus audit reproduced a joined-negation defect: the Q4:29 query
+`ولا تقتلوا أنفسكم` admitted Q2:54 after omitting `ولا`, and Q4:66 after repairing `ولا` to `ولو`.
+The shared matcher now protects exactly one `و`/`ف` conjunction followed by an already protected
+Arabic negative particle. The same particle's `لا`/`ولا`/`فلا` forms may supply approximate source
+evidence, but do not become literal-token or exact-quotation evidence. Different particles such
+as `لا` and `لم` are not conflated. Lexical words such as `ولادة`, `ولكن` and `فلاح`, and the
+context-dependent `ما`, are not broadly classified by their prefix. Core and actual Quran/Hadith
+regressions cover missing negatives, unsafe repairs, preserved source hits and repeated-token
+allocation. This is a lexical source-witness safeguard, not a semantic interpretation of a
+negative particle's scope across an entire passage.
 
 A query such as `الصبر नमाज़` can now use an Arabic match and a Hindi match in the same ayah's
 bundled fields. Previously, each separate field could have only one matching token and fail the

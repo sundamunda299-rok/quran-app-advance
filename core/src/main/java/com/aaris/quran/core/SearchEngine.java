@@ -5,7 +5,7 @@ import java.util.regex.*;
 
 /** Rebuildable deterministic indexes. Matching text is not a religious conclusion. */
 public final class SearchEngine {
-    public static final String VERSION = "ranked-13-pronunciation-evidence";
+    public static final String VERSION = "ranked-14-protected-negation";
     public enum Strength { STRONG_TEXT, RELATED }
     public enum Origin { USER, AI }
     public static final class Query {
@@ -119,9 +119,6 @@ public final class SearchEngine {
     private final Map<String,List<String>> formRepairCache=repairCache(),wordFormCache=repairCache();
     private final FragmentSearch fragments;
     private static final Pattern COORDINATE=Pattern.compile("^(?:Q:)?([0-9]{1,3})\\s*[:：]\\s*([0-9]{1,3})$",Pattern.CASE_INSENSITIVE);
-    private static final Set<String> NEGATION=new HashSet<>(Arrays.asList(
-        "لا","لم","لن","ليس","ليست","غير","دون","نہیں","نهيں","نہ","مت","नहीं","नही","मत","बिना","nahi","nahin","no","not","never","without"));
-
     public SearchEngine(List<Document> documents) {
         List<Document> sorted=new ArrayList<>(documents);
         sorted.sort(Comparator.comparingInt((Document d)->d.ayah.surah).thenComparingInt(d->d.ayah.number));
@@ -436,11 +433,11 @@ public final class SearchEngine {
     private Result result(int d,Strength strength,List<String> reasons,double score,double cost){return new Result(docs.get(d).ayah,strength,reasons,score,Collections.emptyList(),cost);}
     private static boolean phrase(String text,String phrase){return (" "+text+" ").contains(" "+phrase+" ");}
     private List<String> repairs(String term,boolean hasContext) {
-        if(term.length()<(hasContext?3:4)||NEGATION.contains(term))return Collections.emptyList();
+        if(term.length()<(hasContext?3:4)||TextMatch.negative(term))return Collections.emptyList();
         List<String> cached=arabicRepairCache.get(term);if(cached!=null)return cached;
         int max=term.length()>=8?2:1;Map<String,Integer> overlap=new HashMap<>();
         for(String gram:Arabic.trigrams(term))for(String w:trigramVocabulary.getOrDefault(gram,Collections.emptyList()))
-            if(!w.equals(term)&&Math.abs(w.length()-term.length())<=max&&!NEGATION.contains(w))overlap.merge(w,1,Integer::sum);
+            if(!w.equals(term)&&Math.abs(w.length()-term.length())<=max&&!TextMatch.negative(w))overlap.merge(w,1,Integer::sum);
         Map<String,Integer> distances=new HashMap<>();
         for(String w:overlap.keySet()){cancelled();int distance=TextMatch.distance(term,w,max);if(distance<=max)distances.put(w,distance);}
         addShortRepairs(term,max,arabicByLength,overlap,distances);

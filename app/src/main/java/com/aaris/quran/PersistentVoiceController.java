@@ -44,6 +44,7 @@ public final class PersistentVoiceController implements AutoCloseable {
     private static final long SUPPORT_WAIT_MS = 2500;
     private static final long STARTUP_WAIT_MS = 12000;
     private static final long RESULT_WAIT_MS = 15000;
+    private static final int SERVICE_FAILURES_BEFORE_FALLBACK = 3;
     // Optional partial/level callbacks cannot prove whether a provider is alive.
     // After speech actually starts, deliberately finish an unchanging utterance
     // after this lease, allowing its captured audio a normal final-result grace.
@@ -63,6 +64,7 @@ public final class PersistentVoiceController implements AutoCloseable {
     private boolean allowSystemProvider, requestedAutoSwitch, automaticDisabled;
     private boolean forceSystemProvider, onDevice, capabilityChecked, listeningStarted;
     private boolean speechObserved, stopRequested;
+    private int onDeviceServiceFailures;
     private List<String> installedLanguages = Collections.emptyList();
     private List<String> biasingPhrases = Collections.emptyList();
     private long utteranceSequence, currentUtterance, lastLevelAt, lastSpeechProgressAt;
@@ -102,6 +104,7 @@ public final class PersistentVoiceController implements AutoCloseable {
         this.allowSystemProvider = allowSystemProvider;
         requestedAutoSwitch = autoLanguageSwitch;
         automaticDisabled = forceSystemProvider = capabilityChecked = false;
+        onDeviceServiceFailures = 0;
         installedLanguages = Collections.emptyList();
         detectedLanguage = "";
         policy.start(now());
@@ -273,7 +276,7 @@ public final class PersistentVoiceController implements AutoCloseable {
     private void listen(long epoch, long request) {
         if (!accepts(epoch, request) || listeningStarted || recognizer == null) return;
         listeningStarted = true;
-        startupWatchdog = () -> finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT,
+        startupWatchdog = () -> serviceFailed(epoch, request,
                 "Speech service did not become ready. Reconnecting…");
         main.postDelayed(startupWatchdog, STARTUP_WAIT_MS);
         try {
@@ -315,12 +318,37 @@ public final class PersistentVoiceController implements AutoCloseable {
         finish(epoch, request, VoiceSessionPolicy.End.FATAL, message);
     }
 
+    /** Only a disconnected service or missing readiness can exhaust preferred-service retries. */
+    private void serviceFailed(long epoch, long request, String message) {
+        if (!accepts(epoch, request)) return;
+        if (onDevice && allowSystemProvider && !forceSystemProvider) {
+            onDeviceServiceFailures = Math.min(SERVICE_FAILURES_BEFORE_FALLBACK, onDeviceServiceFailures + 1);
+            boolean phoneServiceAvailable = false;
+            if (onDeviceServiceFailures >= SERVICE_FAILURES_BEFORE_FALLBACK) {
+                try { phoneServiceAvailable = SpeechRecognizer.isRecognitionAvailable(context); }
+                catch (RuntimeException ignored) { /* Keep the existing bounded retry if discovery fails. */ }
+            }
+            if (phoneServiceAvailable) {
+                forceSystemProvider = true;
+                capabilityChecked = false;
+                installedLanguages = Collections.emptyList();
+                switchBackend(epoch, request,
+                        "On-device speech is not responding. Connecting to your allowed phone provider…");
+                return;
+            }
+        }
+        finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT, message);
+    }
+
     private void finish(long epoch, long request, VoiceSessionPolicy.End reason, String message) {
         if (!policy.finish(epoch, request, reason, now())) return;
         transcript.discardPartial(currentUtterance);
         removeScheduledWork();
         if (reason == VoiceSessionPolicy.End.RESULT || reason == VoiceSessionPolicy.End.SILENCE
                 || reason == VoiceSessionPolicy.End.NO_MATCH) {
+            // Completed quiet/no-match requests demonstrate a working endpoint too.
+            // They break a service-fault streak and never trigger provider fallback.
+            onDeviceServiceFailures = 0;
             // The provider has finished this request. Avoid rebinding a healthy
             // service for every phrase; never overlap a new start with a result wait.
             listeningStarted = false;
@@ -450,6 +478,8 @@ public final class PersistentVoiceController implements AutoCloseable {
                 finish(epoch, request, VoiceSessionPolicy.End.NO_MATCH, "Still on · Please say the phrase again");
             } else if (error == SpeechRecognizer.ERROR_TOO_MANY_REQUESTS) {
                 finish(epoch, request, VoiceSessionPolicy.End.RATE_LIMIT, "Speech provider is busy. Microphone will retry shortly…");
+            } else if (error == SpeechRecognizer.ERROR_SERVER_DISCONNECTED) {
+                serviceFailed(epoch, request, "Speech service disconnected. Reconnecting…");
             } else {
                 finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT, "Speech service is reconnecting… Tap the microphone to stop");
             }
