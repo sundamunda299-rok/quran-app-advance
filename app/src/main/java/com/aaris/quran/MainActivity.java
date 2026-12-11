@@ -323,7 +323,7 @@ public final class MainActivity extends Activity {
                 ScrollView target=activeScroll;
                 if(target!=null){
                     x.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
-                    if(index==1&&reading)hidePeek();
+                    if(index==1&&reading)hideFloatingPeek();
                     if(appearance.reducedEffects||!android.animation.ValueAnimator.areAnimatorsEnabled())target.scrollTo(0,0);else target.smoothScrollTo(0,0);
                 }
                 return;
@@ -1345,7 +1345,8 @@ public final class MainActivity extends Activity {
             readerControls(linkedFatiha);
         }
         LinearLayout page=scrollBody();pad(page,16,8);readerScroll=(ScrollView)page.getParent();renderedPage="Q:"+readerSurah+":"+readerStart;
-        readerScroll.setOnScrollChangeListener((View v,int x,int y,int oldX,int oldY)->{if(y!=oldY)hidePeek();});
+        // Keep the inline Arabic/Hindi selection while scrolling to its meaning.
+        readerScroll.setOnScrollChangeListener((View v,int x,int y,int oldX,int oldY)->{if(y!=oldY)hideFloatingPeek();});
         enableReaderSwipe();
         if(!linkedFatiha||quietReader){
             LinearLayout surahHeading=row(this);surahHeading.setGravity(Gravity.CENTER_VERTICAL);pad(surahHeading,3,0);
@@ -2100,6 +2101,9 @@ public final class MainActivity extends Activity {
     }
     private void hidePeek(){
         if(activeLinkedTranslation!=null){activeLinkedTranslation.clearSelection();activeLinkedTranslation=null;}
+        hideFloatingPeek();
+    }
+    private void hideFloatingPeek(){
         if(selectedWordId.isEmpty()&&selectedVerse==null&&(overlay==null||overlay.getChildCount()==0))return;
         selectedWordId="";
         if(selectedVerse!=null){selectedVerse.select(null);selectedVerse=null;}

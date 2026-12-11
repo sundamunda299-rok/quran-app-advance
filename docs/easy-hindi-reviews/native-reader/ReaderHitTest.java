@@ -2356,11 +2356,8 @@ public class ReaderHitTest {
                 scroll.addView(panel);
                 AtomicInteger scrollChanges = new AtomicInteger();
                 scroll.setOnScrollChangeListener((android.view.View view, int x, int y, int oldX, int oldY) -> {
-                    if (y != oldY) {
-                        scrollChanges.incrementAndGet();
-                        LinkedAyahTranslation previous = active.getAndSet(null);
-                        if (previous != null) previous.clearSelection();
-                    }
+                    // Vertical reading and continuation navigation keep the active word.
+                    if (y != oldY) scrollChanges.incrementAndGet();
                 });
                 controller.get().setContentView(scroll);
                 int exactWidth = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY);
@@ -2384,8 +2381,12 @@ public class ReaderHitTest {
                 assertEquals("Navigation preserves the requested hold state", hold, privateField(source.linked, "pinned"));
                 assertFalse("The continued predicate is visibly selected", selectedHindiCharacters(child.linked).isEmpty());
                 scroll.scrollBy(0, 25);
-                assertNull("A later user-style scroll still clears the selection", privateField(source.linked, "selectedWord"));
-                assertTrue(selectedHindiCharacters(child.linked).isEmpty());
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(10));
+                assertSame("A later user-style scroll keeps the selected source", expected, privateField(source.linked, "selectedWord"));
+                assertArabicUnderlinedWords(source.arabic, List.of(expected));
+                assertFalse("Continued Hindi remains highlighted while reading", selectedHindiCharacters(child.linked).isEmpty());
+                source.linked.clearSelection();
+                assertTrue("Explicit dismissal still clears continued Hindi", selectedHindiCharacters(child.linked).isEmpty());
                 checks++;
             }
         }
@@ -3850,11 +3851,8 @@ public class ReaderHitTest {
                 scroll.addView(panel);
                 AtomicInteger scrollChanges = new AtomicInteger();
                 scroll.setOnScrollChangeListener((android.view.View view, int x, int y, int oldX, int oldY) -> {
-                    if (y != oldY) {
-                        scrollChanges.incrementAndGet();
-                        LinkedAyahTranslation previous = active.getAndSet(null);
-                        if (previous != null) previous.clearSelection();
-                    }
+                    // Vertical reading and continuation navigation keep the active word.
+                    if (y != oldY) scrollChanges.incrementAndGet();
                 });
                 controller.get().setContentView(scroll);
                 int exactWidth = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY);
@@ -3880,9 +3878,13 @@ public class ReaderHitTest {
                 assertTrue("Unrelated intervening ayah stays clear", selectedHindiCharacters(page.get("16:6").linked).isEmpty());
                 assertFalse(selectedHindiCharacters(child.linked).isEmpty());
                 scroll.scrollBy(0, 25);
-                assertNull("Ordinary later user-style scrolling still clears the source", privateField(source.linked, "selectedWord"));
-                assertTrue(selectedHindiCharacters(page.get("16:6").linked).isEmpty());
-                assertTrue(selectedHindiCharacters(child.linked).isEmpty());
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(10));
+                assertSame("Ordinary later scrolling keeps the selected source", expected, privateField(source.linked, "selectedWord"));
+                assertArabicUnderlinedWords(source.arabic, List.of(expected));
+                assertTrue("Unrelated intervening Hindi stays clear", selectedHindiCharacters(page.get("16:6").linked).isEmpty());
+                assertFalse("The continued Hindi remains selected", selectedHindiCharacters(child.linked).isEmpty());
+                source.linked.clearSelection();
+                assertTrue("Explicit dismissal still clears the continuation", selectedHindiCharacters(child.linked).isEmpty());
                 checks++;
             }
         }
@@ -4306,11 +4308,8 @@ public class ReaderHitTest {
                 scroll.addView(panel);
                 AtomicInteger scrollChanges = new AtomicInteger();
                 scroll.setOnScrollChangeListener((android.view.View view, int x, int y, int oldX, int oldY) -> {
-                    if (y != oldY) {
-                        scrollChanges.incrementAndGet();
-                        LinkedAyahTranslation previous = active.getAndSet(null);
-                        if (previous != null) previous.clearSelection();
-                    }
+                    // Vertical reading and continuation navigation keep the active word.
+                    if (y != oldY) scrollChanges.incrementAndGet();
                 });
                 controller.get().setContentView(scroll);
                 int exactWidth = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY);
@@ -4336,9 +4335,14 @@ public class ReaderHitTest {
                 assertFalse("Both continued verses retain visible selection state", selectedHindiCharacters(page.get("18:2").linked).isEmpty());
                 assertFalse(selectedHindiCharacters(child.linked).isEmpty());
                 scroll.scrollBy(0, 25);
-                assertNull("Ordinary later user-style scrolling still clears the source", privateField(source.linked, "selectedWord"));
-                assertTrue(selectedHindiCharacters(page.get("18:2").linked).isEmpty());
-                assertTrue(selectedHindiCharacters(child.linked).isEmpty());
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(10));
+                assertSame("Ordinary later scrolling keeps the selected source", expected, privateField(source.linked, "selectedWord"));
+                assertArabicUnderlinedWords(source.arabic, List.of(expected));
+                assertFalse("The first continued ayah stays selected", selectedHindiCharacters(page.get("18:2").linked).isEmpty());
+                assertFalse("The later continued ayah stays selected", selectedHindiCharacters(child.linked).isEmpty());
+                source.linked.clearSelection();
+                assertTrue("Explicit dismissal clears the first continuation", selectedHindiCharacters(page.get("18:2").linked).isEmpty());
+                assertTrue("Explicit dismissal clears the later continuation", selectedHindiCharacters(child.linked).isEmpty());
                 checks++;
             }
         }
@@ -11470,6 +11474,161 @@ public class ReaderHitTest {
             o(3,3,9,p("और उसी ने"),p("उतारी थीं")),
             o(3,140,20,p("गवाह चुने","गवाह"))
         ));
+    }
+
+    private static void layoutSelectionViewport(android.widget.ScrollView scroll, int width) {
+        scroll.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
+                MeasureSpec.makeMeasureSpec(320, MeasureSpec.EXACTLY));
+        scroll.layout(0, 0, width, 320);
+    }
+
+    private static void assertPersistentWord(ContinuedReader reader, ContentStore.Word expected,
+            Set<Integer> expectedHindi) throws Exception {
+        assertFalse("The persisted selection has a readable Hindi target", expectedHindi.isEmpty());
+        assertSame("The exact selected word survives reading", expected, privateField(reader.linked, "selectedWord"));
+        assertTrue(reader.linked.hasSelection());
+        assertArabicUnderlinedWords(reader.arabic, List.of(expected));
+        assertEquals("The linked Hindi paint survives reading", expectedHindi, selectedHindiCharacters(reader.linked));
+        assertEquals("The meaning remains available", android.view.View.VISIBLE,
+                ((android.view.View) privateField(reader.linked, "explanation")).getVisibility());
+    }
+
+    private static void assertClearedWord(ContinuedReader reader) throws Exception {
+        assertFalse(reader.linked.hasSelection());
+        assertNull(privateField(reader.linked, "selectedWord"));
+        assertNull(reader.linked.detailsSelection());
+        assertTrue(selectedHindiCharacters(reader.linked).isEmpty());
+        assertEquals(-1, privateField(reader.arabic, "linkedStart"));
+        assertEquals(-1, privateField(reader.arabic, "clauseStart"));
+        assertFalse(reader.arabic.isMeaningFlipped());
+        assertEquals(android.view.View.GONE,
+                ((android.view.View) privateField(reader.linked, "explanation")).getVisibility());
+    }
+
+    @Test public void longAyahWordSelectionSurvivesTimeoutAndScrollingUntilChangedOrClosed() throws Exception {
+        Context context = contextWithAssets(); EasyHindiStore store = new EasyHindiStore(context);
+        try (var controller = org.robolectric.Robolectric.buildActivity(android.app.Activity.class).setup().visible()) {
+            for (int width : new int[] {360, 510}) {
+                AtomicReference<LinkedAyahTranslation> active = new AtomicReference<>();
+                android.widget.LinearLayout panel = new android.widget.LinearLayout(controller.get());
+                panel.setOrientation(android.widget.LinearLayout.VERTICAL);
+                Map<String, ContinuedReader> page = displayedContinuationPage(context, store,
+                        new JSONArray().put("2:282").put("2:283"), width,
+                        pageContinuationSelection(active, new HindiSelectionProbe()),
+                        target -> fail("An ordinary word must remain in its ayah"), panel, "", "");
+                android.widget.ScrollView scroll = new android.widget.ScrollView(controller.get());
+                scroll.addView(panel); controller.get().setContentView(scroll);
+                layoutSelectionViewport(scroll, width);
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+                layoutSelectionViewport(scroll, width);
+                ContinuedReader longAyah = page.get("2:282"), nextAyah = page.get("2:283");
+                assertTrue("The timer test uses an attached production reader", longAyah.linked.isAttachedToWindow());
+                assertTrue("The long ayah translation begins below the viewport", longAyah.linked.getTop() > scroll.getHeight());
+                ContentStore.Word first = continuedWord(longAyah, 3), next = continuedWord(longAyah, 4);
+                tapArabicNoteFixture(longAyah.ayah, first, longAyah.arabic);
+                Set<Integer> firstHindi = selectedHindiCharacters(longAyah.linked);
+                assertFalse("The selected word has linked Hindi text", firstHindi.isEmpty());
+                assertEquals("A normal tap does not open held-word details", false, privateField(longAyah.linked, "pinned"));
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMinutes(1));
+                assertPersistentWord(longAyah, first, firstHindi);
+
+                layoutSelectionViewport(scroll, width);
+                scroll.scrollTo(0, longAyah.linked.getTop());
+                assertTrue("The user actually scrolls down to the Hindi", scroll.getScrollY() > 0);
+                android.graphics.Rect visible = new android.graphics.Rect();
+                assertTrue("The Hindi can now be read", continuedHindi(longAyah).getGlobalVisibleRect(visible));
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(10));
+                assertPersistentWord(longAyah, first, firstHindi);
+                layoutSelectionViewport(scroll, width);
+                scroll.scrollTo(0, longAyah.linked.getBottom() - scroll.getHeight());
+                assertTrue("The meaning pill can be reached after reading the long translation",
+                        ((android.view.View) privateField(longAyah.linked, "explanation")).getGlobalVisibleRect(visible));
+                assertPersistentWord(longAyah, first, firstHindi);
+                scroll.scrollTo(0, 0);
+                assertEquals("The reader returns to the original Arabic", 0, scroll.getScrollY());
+                assertPersistentWord(longAyah, first, firstHindi);
+
+                tapArabicNoteFixture(longAyah.ayah, next, longAyah.arabic);
+                Set<Integer> nextHindi = selectedHindiCharacters(longAyah.linked);
+                assertFalse("A different word updates the linked Hindi", nextHindi.equals(firstHindi));
+                assertPersistentWord(longAyah, next, nextHindi);
+                layoutSelectionViewport(scroll, width);
+                scroll.scrollTo(0, nextAyah.arabic.getTop());
+                ContentStore.Word otherAyahWord = continuedWord(nextAyah, 4);
+                tapArabicNoteFixture(nextAyah.ayah, otherAyahWord, nextAyah.arabic);
+                assertSame("The page has one active owner", nextAyah.linked, active.get());
+                assertClearedWord(longAyah);
+                Set<Integer> otherHindi = selectedHindiCharacters(nextAyah.linked);
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(10));
+                assertPersistentWord(nextAyah, otherAyahWord, otherHindi);
+                ArrayList<android.view.View> buttons = new ArrayList<>();
+                nextAyah.linked.findViewsWithText(buttons, "Clear word highlight",
+                        android.view.View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
+                assertEquals("The persistent pill keeps its explicit close control", 1, buttons.size());
+                assertTrue(buttons.get(0).performClick());
+                assertClearedWord(nextAyah);
+                tapArabicNoteFixture(nextAyah.ayah, otherAyahWord, nextAyah.arabic);
+                assertPersistentWord(nextAyah, otherAyahWord, selectedHindiCharacters(nextAyah.linked));
+            }
+        }
+    }
+
+    @Test public void persistentSelectionKeepsArabicFlipHindiToggleAndHoldDetails() throws Exception {
+        Context context = contextWithAssets(); EasyHindiStore store = new EasyHindiStore(context);
+        try (var controller = org.robolectric.Robolectric.buildActivity(android.app.Activity.class).setup().visible()) {
+            for (int width : new int[] {360, 510}) {
+                Ayah ayah = ayah(105, 1); List<ContentStore.Word> words = words(ayah);
+                QuranText arabic = reader(ayah, words, (word, owner) -> fail("Unexpected word fallback"), width);
+                Appearance appearance = new Appearance(); appearance.reducedEffects = true;
+                List<LinkedAyahTranslation.DetailsSelection> opened = new ArrayList<>();
+                LinkedAyahTranslation linked = LinkedAyahTranslation.create(context, arabic, words,
+                        store.clauses(105, 1), store.clauses(1, 1), appearance, false,
+                        (owner, word, fromArabic, hold) -> owner.select(word, fromArabic, hold), opened::add);
+                assertNotNull(linked);
+                ContinuedReader reader = new ContinuedReader(ayah, words, arabic, linked);
+                ContentStore.Word word = continuedWord(reader, 3);
+                android.widget.LinearLayout panel = new android.widget.LinearLayout(controller.get());
+                panel.setOrientation(android.widget.LinearLayout.VERTICAL);
+                panel.addView(arabic); panel.addView(linked);
+                android.widget.ScrollView scroll = new android.widget.ScrollView(controller.get());
+                scroll.addView(panel); controller.get().setContentView(scroll);
+                layoutSelectionViewport(scroll, width);
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+                layoutSelectionViewport(scroll, width);
+
+                tapArabicNoteFixture(ayah, word, arabic);
+                Set<Integer> selectedHindi = selectedHindiCharacters(linked);
+                tapArabicNoteFixture(ayah, word, arabic);
+                assertTrue("The existing second Arabic tap still shows its inline meaning", arabic.isMeaningFlipped());
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(10));
+                assertFalse("The temporary meaning flip returns to readable Arabic", arabic.isMeaningFlipped());
+                assertPersistentWord(reader, word, selectedHindi);
+                tapArabicNoteFixture(ayah, word, arabic);
+                assertTrue(arabic.isMeaningFlipped());
+                tapArabicNoteFixture(ayah, word, arabic);
+                assertClearedWord(reader);
+
+                TextView hindi = continuedHindi(reader);
+                touchHindiFragment(hindi, "देखा कि", "कि", false, width);
+                assertSame(word, privateField(linked, "selectedWord"));
+                Set<Integer> hindiSelection = selectedHindiCharacters(linked);
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMinutes(1));
+                assertPersistentWord(reader, word, hindiSelection);
+                assertEquals("Persistence alone does not expose held-word details", TextView.GONE,
+                        ((TextView) privateField(linked, "details")).getVisibility());
+                touchHindiFragment(hindi, "देखा कि", "कि", false, width);
+                assertClearedWord(reader);
+
+                touchJuzTwentyOneSourceWord(ayah, word, arabic, true);
+                assertEquals("Long press retains its separate detail state", true, privateField(linked, "pinned"));
+                TextView details = (TextView) privateField(linked, "details");
+                assertEquals(TextView.VISIBLE, details.getVisibility());
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMinutes(1));
+                assertPersistentWord(reader, word, selectedHindi);
+                assertTrue(details.performClick());
+                assertEquals("Details still open exactly the held word", List.of(word), opened.get(0).words);
+            }
+        }
     }
 
     @Test public void paraThreeAndFourCloseClearsBothScriptsAndAllowsReselection() throws Exception {
