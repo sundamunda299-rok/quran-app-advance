@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "baseline": "4a058cdf45e78a18c38c97396eeb0439a52830b3",
+  "tree": "689807d5d305a0eff98f1f4dd622217ccb97e86c",
+  "successors": {
+    ".github/workflows/verify-offline-content.yml": {
+      "before": "d8ab043506dc940ac816c3eca4d9581cb604b2e61ad478da9ffdbfff54396669",
+      "after": "02fcf26e21d14a70577483a7533d55f71e218d091a40e0ffa690f35e40ed4627",
+      "reason": "Authenticate the exact UI successor and route the unchanged historical publication checks to their accepted checkout; retain every live content, native and Android gate."
+    },
+    "app/build.gradle": {
+      "before": "5fd7859ea4ac6c3c60bd71bbc387115af86947344becd665427cdf21233c850c",
+      "after": "09112ceb8ee341ef6ae41af7f8cf68bf06ec9640a914573a8a97c2cf5c5e8c82",
+      "reason": "Advance only versionCode from 6 to 7 and versionName from 0.5.0 to 0.5.1 for the signed highlight-fix update."
+    },
+    "app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java": {
+      "before": "fa5738de3653b54fcf9717e67d1298410b4689dd06cb9143de08976e475a2899",
+      "after": "e818570417781b10208153051fc3374a9e4a750eb77d22d9959aca704871f197",
+      "reason": "Remove automatic linked-selection expiry while preserving explicit dismissal, repeated-tap gestures and hold-only details."
+    },
+    "app/src/main/java/com/aaris/quran/MainActivity.java": {
+      "before": "c25f2308059640a5e8d3e2bec7f3f2c74078f2e9e26e59d111e1de7bba6bf5d0",
+      "after": "4012237632be0230486304dd236a5b62ba7334ad9053dbff6cbf4399cfd31a98",
+      "reason": "Separate floating-popup dismissal from linked-selection cleanup so vertical reading and scroll-to-top preserve the selected word."
+    },
+    "docs/easy-hindi-reviews/native-reader/ReaderHitTest.java": {
+      "before": "3cf24da6f83e21aaa7d3ef9072959564411997d4f4cbe52b6a539566ceee37b7",
+      "after": "1878e6a85ed6e71350c4bd44648a77d6493f9a354191ebd312c7b5e92a8a3708",
+      "reason": "Retain all 336 native methods, update three scroll expectations for persistent selection, and add two attached-reader timeout, scroll and gesture regressions."
+    }
+  },
+  "addedFiles": {
+    "tools/test_reader_ui_successor.py": "32527a8ee6bf58a42632185d0c754569dd6b5b586b881a440963a8fb6540b172",
+    "tools/verify_reader_ui_successor.py": "8e38965e4306c1f967a7557d38c5a0d42bcf6918e53c18a0ea48cbd79559c3a7"
+  }
+}
