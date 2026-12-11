@@ -113,7 +113,7 @@ python3 tools/live_preview.py --check-layout --check-input --check-lifecycle --c
 ```
 
 The combined command runs two layout, one input, four lifecycle, six reader-follow,
-fifteen voice recovery, eleven dispatch and three Hadith snippet methods. Individual
+fifteen voice recovery, eleven dispatch and six source/snippet methods. Individual
 flags run just the selected checks.
 The input check sends AWT keyboard/IME events through the preview adapter to the
 actual focused search field and verifies the normal app text listener, including
@@ -137,6 +137,11 @@ and the original one-word ayah body after its stored Bismillah, including a clea
 Snippet checks exercise source-preserving excerpts, combining/surrogate-safe
 highlight spans, adjacent negation, and an actual archived Hadith card at normal
 and large text sizes. The complete source remains available when opened.
+They also run joined-word Quran/Hadith queries through the actual Activity and
+search workers, verify unchanged input and source highlights, and reject the
+observed positive-only results for a joined negative query.
+An earlier reordered word group cannot replace the attested phrase in a repaired
+match's excerpt, highlights or initial full-source scroll position.
 
 Primary documentation: [Robolectric Simulator](https://robolectric.org/simulator/),
 [Robolectric 4.18 source archive](https://repo.maven.apache.org/maven2/org/robolectric/simulator/4.18/simulator-4.18-sources.jar),

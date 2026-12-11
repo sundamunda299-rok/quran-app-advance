@@ -9,13 +9,16 @@ import android.text.style.MetricAffectingSpan;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.EditText;
 import android.widget.TextView;
+import com.aaris.quran.core.SearchEngine;
 import com.aaris.quran.core.SourceText;
 import com.aaris.quran.core.TextMatch;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.time.Duration;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -122,6 +125,92 @@ public final class HadithSnippetTest {
             assertEquals("Opening a result shows the complete archived source",untouched,((TextView)field(activity,"hadithVoiceText")).getText().toString());
             assertEquals("Preview and paint never modify the database record",untouched,app.hadith.record(record.id).arabic);
         }
+    }
+
+    @Test public void joinedHadithQueryRetainsInputAndHighlightsOnlyAttestedSourceWords() throws Exception {
+        QuranApp app=readyApp();String joined="انماالاعمالبالنيات";
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
+            openSearch(activity);EditText query=(EditText)field(activity,"searchField");
+            query.setText(joined);pump(150);await(()->rendered(activity,joined),60);
+            assertEquals("Spacing recovery does not rewrite what the user typed",joined,query.getText().toString());
+            HadithStore.Hit found=null;
+            for(Object item:(List<?>)field(activity,"hadithHits")){
+                HadithStore.Hit hit=(HadithStore.Hit)item;
+                if(hit.record.collectionId.equals("bukhari")&&hit.record.number.equals("1")){found=hit;break;}
+            }
+            assertNotNull("The actual archived Bukhari 1 is retrieved from the joined query",found);
+            assertTrue(found.match.spacingRepaired);assertTrue(found.match.verifiedSpacing);assertFalse(found.match.phrase);assertEquals(0,found.match.exact);
+            assertEquals("انما الاعمال بالنيات",found.evidenceQuery);
+            HadithStore.Record record=found.record;String untouched=record.arabic;
+            String description=app.hadith.collection(record.collectionId).nameEn+" "+record.number;
+            View card=findDescription(activity.getWindow().getDecorView(),description);assertNotNull(card);
+            ArabicText source=findArabic(card);assertNotNull(source);assertTrue(source.getText() instanceof Spanned);
+            assertSourceHighlights(source.getText(),found.evidenceQuery,3);
+            assertTrue("The compact excerpt comes from the full original source",untouched.contains(core(source.getText().toString())));
+            assertTrue(card.performClick());await(()->{
+                try{HadithStore.Record shown=(HadithStore.Record)field(activity,"voiceHadithRecord");return shown!=null&&shown.id.equals(record.id);}
+                catch(Exception e){throw new AssertionError(e);}
+            },30);pump(30);
+            assertEquals("Opening the repaired match retains the complete unmodified source",untouched,((TextView)field(activity,"hadithVoiceText")).getText().toString());
+            assertEquals(untouched,app.hadith.record(record.id).arabic);
+        }
+    }
+
+    @Test public void repairedSpacingExcerptCannotMoveToAnEarlierReorderedWordBag(){
+        String evidence="انما الاعمال بالنيات";
+        String reordered="بِالنِّيَّاتِ الْأَعْمَالُ إِنَّمَا";
+        String exact="إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ";
+        String original="😀 "+reordered+" "+"رَاوٍ ".repeat(30)+exact+" خَاتِمَةٌ";
+        String excerpt=SearchHighlights.snippet(original,evidence,true);
+        assertTrue(excerpt.startsWith("… "));assertTrue(excerpt.contains(exact));assertFalse(excerpt.contains(reordered));
+        assertTrue(original.contains(core(excerpt)));
+        CharSequence text=SearchHighlights.marked(original,evidence,0xffdaf0dc,true);
+        assertEquals(original,text.toString());assertSourceHighlights(text,evidence,3);
+        Spanned spans=(Spanned)text;BackgroundColorSpan[] highlights=spans.getSpans(0,spans.length(),BackgroundColorSpan.class);
+        assertEquals("Only the witnessed ordered source span is painted",3,highlights.length);
+        for(BackgroundColorSpan span:highlights)assertTrue(spans.getSpanStart(span)>=original.indexOf(exact));
+        assertFalse("An orderless bag cannot be painted as the contiguous repair witness",
+            SearchHighlights.marked(reordered,evidence,0xffdaf0dc,true) instanceof Spanned);
+    }
+
+    @Test public void joinedQuranQueryShowsOriginalHighlightsAndDoesNotLoseNegation() throws Exception {
+        readyApp();
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            host.create().start().resume().visible();pump(30);MainActivity activity=host.get();openSearch(activity);
+            EditText query=(EditText)field(activity,"searchField");
+            for(String joined:new String[]{"قلهواللهاحد","ولاتقتلواانفسكم","ولاتقتلوا انفسكم"}){
+                query.setText(joined);pump(150);await(()->rendered(activity,joined),60);
+                assertEquals(joined,query.getText().toString());List<?> hits=(List<?>)field(activity,"quranHits");
+                assertFalse("Actual Quran source has a visible supported joined-word match for "+joined+"; "+((TextView)field(activity,"searchStatus")).getText()+"; Hadith visible="+((List<?>)field(activity,"hadithHits")).size(),hits.isEmpty());
+                SearchEngine.Result top=(SearchEngine.Result)hits.get(0);
+                assertEquals(joined.startsWith("قل")?"Q:112:1":"Q:4:29",top.ayah.id);
+                assertTrue(top.match.spacingRepaired);assertTrue(top.match.verifiedSpacing);assertFalse(top.match.phrase);assertEquals(0,top.match.exact);
+                if(!joined.startsWith("قل"))for(Object item:hits){
+                    String id=((SearchEngine.Result)item).ayah.id;
+                    assertFalse("A joined negative cannot support positive-only wording: "+id,id.equals("Q:2:54")||id.equals("Q:4:66"));
+                }
+                ArabicText source=findArabic(activity.getWindow().getDecorView());assertNotNull(source);
+                assertEquals("Highlights paint the full canonical ayah without rewriting it",top.ayah.arabic,source.getText().toString());
+                assertSourceHighlights(source.getText(),top.evidenceQuery,joined.startsWith("قل")?4:3);
+            }
+        }
+    }
+
+    private static QuranApp readyApp()throws Exception{
+        QuranApp app=(QuranApp)RuntimeEnvironment.getApplication();AtomicBoolean ready=new AtomicBoolean();app.ready(()->ready.set(true));
+        await(()->ready.get()&&!app.hadithLoading,90);assertNull(app.loadError);assertNotNull(app.hadith);return app;
+    }
+    private static void openSearch(MainActivity activity)throws Exception{Method method=MainActivity.class.getDeclaredMethod("searchScreen");method.setAccessible(true);method.invoke(activity);}
+    private static boolean rendered(MainActivity activity,String query){try{return query.equals(field(activity,"renderedSearchQuery"))&&field(activity,"searchCancellation")==null;}catch(Exception e){throw new AssertionError(e);}}
+    private static View findDescription(View view,String description){if(description.contentEquals(view.getContentDescription()==null?"":view.getContentDescription()))return view;if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++){View found=findDescription(((ViewGroup)view).getChildAt(i),description);if(found!=null)return found;}return null;}
+    private static void assertSourceHighlights(CharSequence text,String evidence,int minimum){
+        assertTrue("Attested spacing evidence is highlighted",text instanceof Spanned);Spanned marked=(Spanned)text;
+        BackgroundColorSpan[] spans=marked.getSpans(0,marked.length(),BackgroundColorSpan.class);assertTrue(spans.length>=minimum);
+        Set<String> witnessed=new HashSet<>();
+        for(BackgroundColorSpan span:spans){String token=TextMatch.normalize(marked.subSequence(marked.getSpanStart(span),marked.getSpanEnd(span)).toString());assertTrue(TextMatch.tokens(evidence).contains(token));witnessed.add(token);}
+        assertTrue(witnessed.containsAll(TextMatch.tokens(evidence)));
+        assertEquals("Only paint changes; Arabic metrics never reflow",0,marked.getSpans(0,marked.length(),MetricAffectingSpan.class).length);
     }
 
     private static String core(String excerpt){int start=excerpt.startsWith("… ")?2:0,end=excerpt.endsWith(" …")?excerpt.length()-2:excerpt.length();return excerpt.substring(start,end);}

@@ -5,7 +5,7 @@ import java.util.regex.*;
 
 /** Rebuildable deterministic indexes. Matching text is not a religious conclusion. */
 public final class SearchEngine {
-    public static final String VERSION = "ranked-15-context-windows";
+    public static final String VERSION = "ranked-16-attested-spacing";
     public enum Strength { STRONG_TEXT, RELATED }
     public enum Origin { USER, AI }
     public static final class Query {
@@ -46,6 +46,8 @@ public final class SearchEngine {
         public final double transformationCost;
         public final TextMatch match;
         public final boolean reference,meaning,pronunciation;
+        /** Verified source-word spacing for highlights only; the user's query remains unchanged. */
+        public final String evidenceQuery;
         public final int sourceWordCount;
         Result(Ayah ayah,Strength strength,List<String> reasons,double score,List<Integer> variants,double cost) {
             this(ayah,strength,reasons,score,variants,cost,TextMatch.exactReference(),true,false);
@@ -54,7 +56,11 @@ public final class SearchEngine {
             this(ayah,strength,reasons,score,variants,cost,match,false,false);
         }
         private Result(Ayah ayah,Strength strength,List<String> reasons,double score,List<Integer> variants,double cost,TextMatch match,boolean reference,boolean meaning) {
+            this(ayah,strength,reasons,score,variants,cost,match,reference,meaning,"");
+        }
+        private Result(Ayah ayah,Strength strength,List<String> reasons,double score,List<Integer> variants,double cost,TextMatch match,boolean reference,boolean meaning,String evidenceQuery) {
             this.match=match;this.reference=reference;this.meaning=meaning;
+            this.evidenceQuery=evidenceQuery==null?"":evidenceQuery;
             pronunciation=match.pronunciation;sourceWordCount=Arabic.tokens(ayah.arabic).size();
             this.ayah=ayah;this.strength=strength;this.reasons=Collections.unmodifiableList(new ArrayList<>(reasons));
             this.score=score;this.matchedVariants=Collections.unmodifiableList(new ArrayList<>(variants));transformationCost=cost;
@@ -206,7 +212,7 @@ public final class SearchEngine {
             if(distinct.size()>=24)break;
         }
         variants.addAll(distinct.values());
-        // At most two corpus-attested spacing repairs per original formulation. Keep the
+        // Bounded corpus-attested spacing repairs per original formulation. Keep the
         // original wording and distinguish repairs from exact quotations in every result.
         List<Variant> originals=new ArrayList<>(variants);
         for(Variant source:originals){
@@ -242,7 +248,7 @@ public final class SearchEngine {
             if(!userMatch)reasons.add("Matched an AI search formulation, not the original wording");
             if(longUser)reasons.add(votes.get(e.getKey()).size()+"/"+variants.size()+" remembered-text windows matched");
             else if(variants.size()>1)reasons.add(votes.get(e.getKey()).size()+"/"+variants.size()+" retrieval formulations matched; not independent evidence");
-            results.add(new Result(r.ayah,r.strength,reasons,r.score+fused.get(e.getKey())*.0001,votes.get(e.getKey()),r.transformationCost,r.match,r.reference,r.meaning));
+            results.add(new Result(r.ayah,r.strength,reasons,r.score+fused.get(e.getKey())*.0001,votes.get(e.getKey()),r.transformationCost,r.match,r.reference,r.meaning,r.evidenceQuery));
         }
         results.sort(RESULT_ORDER);
         trace.put("variants",variants.size());trace.put("candidates",candidates.size());trace.put("accepted",results.size());
@@ -256,7 +262,11 @@ public final class SearchEngine {
         return new Response(raw,intent,new ArrayList<>(results.subList(0,count)),variants,trace,started,partial);
     }
     private List<Result> retrieve(Variant variant,Set<Integer> allCandidates,Map<String,Integer> trace) {
+        if(variant.spacingRepaired&&arabicOnly(variant.original))return retrieveArabicSpacing(variant,allCandidates,trace);
         List<String> terms=Arabic.tokens(variant.tolerant),hints=TextMatch.tokens(variant.retrievalText),focusedHints=MeaningSearch.focusTokens(hints);
+        List<String> protectedJoined=new ArrayList<>();
+        for(String term:new LinkedHashSet<>(TextMatch.tokens(variant.original)))
+            if(WordSpacing.hasJoinedNegative(term,arabic.terms::containsKey,SearchEngine::cancelled))protectedJoined.add(term);
         Pronunciation.Matcher pronunciation=new Pronunciation.Matcher(variant.retrievalText);
         List<String> sounds=Pronunciation.keys(pronunciation.query);
         boolean pronunciationEligible=!hints.stream().anyMatch(term->TextMatch.negative(term)&&!Pronunciation.isNegation(term))&&!sounds.isEmpty()
@@ -286,6 +296,14 @@ public final class SearchEngine {
         }
         List<Result> out=new ArrayList<>();
         for(int d:pool){cancelled();
+            if(!protectedJoined.isEmpty()&&!arabic.tokens.get(d).containsAll(protectedJoined)){
+                // A joined negative is not an ordinary misspelling of a positive verb. Its
+                // ORIGINAL formulation must have a complete contiguous source witness before
+                // any Arabic, translation or pronunciation fallback may accept this candidate.
+                WordSpacing.Evidence evidence=WordSpacing.find(variant.original,arabic.tokens.get(d),arabic.terms::containsKey,SearchEngine::cancelled);
+                if(evidence!=null)out.add(spacingResult(d,evidence));
+                continue;
+            }
             TextMatch ar=TextMatch.compare(terms,arabic.tokens.get(d),arRepairs,weights);
             TextMatch hint=TextMatch.compare(hints,gloss.tokens.get(d),glossRepairs,hintWeights);
             TextMatch focused=focusedHints.equals(hints)?hint:TextMatch.compare(focusedHints,gloss.tokens.get(d),glossRepairs,hintWeights);
@@ -312,11 +330,40 @@ public final class SearchEngine {
             // Splitting a compound must not turn an unrelated two-word query into a partial
             // result (for example "blockchain spaceship" -> "block chain spaceship").
             if(variant.spacingRepaired&&chosen.coverage<1)continue;
-            if(variant.spacingRepaired){chosen=chosen.withoutPhrase();reason+=" · Word spacing repaired; check the original wording";penalty+=.05;}
+            if(variant.spacingRepaired){chosen=chosen.withSpacingRepair();reason+=" · Word spacing repaired; check the original wording";penalty+=.05;}
             List<String> reasons=Arrays.asList(reason,chosen.explanation(), "Match level is text similarity, not authenticity");
             out.add(new Result(docs.get(d).ayah,exact?Strength.STRONG_TEXT:Strength.RELATED,reasons,chosen.score-penalty,Collections.emptyList(),penalty,chosen,false,meaning));
         }
         out.sort(RESULT_ORDER);return out;
+    }
+
+    /** Recall may use a segmented vocabulary path; acceptance requires the untouched compact input. */
+    private List<Result> retrieveArabicSpacing(Variant variant,Set<Integer> allCandidates,Map<String,Integer> trace){
+        List<String> terms=TextMatch.tokens(variant.retrievalText);
+        Set<Integer> pool=new TreeSet<>(arabic.rank(terms).keySet());allCandidates.addAll(pool);
+        trace.merge("spacing_candidates",pool.size(),Integer::sum);
+        List<Result> out=new ArrayList<>();
+        for(int d:pool){cancelled();
+            WordSpacing.Evidence evidence=WordSpacing.find(variant.original,arabic.tokens.get(d),arabic.terms::containsKey,SearchEngine::cancelled);
+            if(evidence!=null)out.add(spacingResult(d,evidence));
+        }
+        trace.merge("spacing_verified",out.size(),Integer::sum);out.sort(RESULT_ORDER);return out;
+    }
+
+    private Result spacingResult(int document,WordSpacing.Evidence evidence){
+        List<String> source=arabic.tokens.get(document).subList(evidence.start,evidence.end);
+        TextMatch match=TextMatch.compare(evidence.tokens,source,Collections.emptyMap(),weights(evidence.tokens,arabic)).withVerifiedSpacingRepair();
+        List<String> reasons=Arrays.asList("Arabic source span · Word spacing repaired; characters match one contiguous passage",
+            match.explanation(),"Match level is text similarity, not authenticity");
+        return new Result(docs.get(document).ayah,Strength.RELATED,reasons,match.score-.05,
+            Collections.emptyList(),.05,match,false,false,evidence.query);
+    }
+
+    private static boolean arabicOnly(String input){
+        String normalized=TextMatch.normalize(input);
+        return Arabic.hasArabic(normalized)&&normalized.codePoints().allMatch(cp->cp==' '
+            ||Character.UnicodeScript.of(cp)==Character.UnicodeScript.ARABIC
+            ||Character.getType(cp)==Character.NON_SPACING_MARK);
     }
     private Map<String,Double> weights(List<String> query,Index index){Map<String,Double> weights=new HashMap<>();for(String term:query){List<Posting> posting=index.terms.get(term);weights.put(term,Math.max(.25,Math.log(1.+docs.size()/(1.+(posting==null?0:posting.size())))));}return weights;}
     private static boolean mixedScripts(List<String> terms){
@@ -347,9 +394,13 @@ public final class SearchEngine {
         if(input.length()>512||COORDINATE.matcher(Arabic.asciiDigits(input)).matches())return Collections.emptyList();
         List<String> terms=TextMatch.tokens(input);
         if(terms.isEmpty()||terms.size()>16)return Collections.emptyList();
-        LinkedHashSet<String> forms=new LinkedHashSet<>();
+        LinkedHashSet<String> forms=new LinkedHashSet<>(WordSpacing.forms(input,arabic.terms::containsKey,SearchEngine::cancelled));
+        // Preserve existing non-Arabic compound/split recovery. Arabic forms require the
+        // shared character-conserving planner and its explicit negative-boundary guards.
+        if(arabicOnly(input))return new ArrayList<>(forms);
         for(int i=0;i<terms.size()&&forms.size()<2;i++){
             cancelled();String term=terms.get(i);
+            if(Arabic.hasArabic(term))continue;
             if(TextMatch.negative(term)||term.codePoints().anyMatch(Character::isDigit))continue;
             if(i+1<terms.size()){
                 String next=terms.get(i+1),joined=term+next;

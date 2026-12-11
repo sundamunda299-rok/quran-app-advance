@@ -9,7 +9,7 @@ public final class TextMatch {
     public final int matched,total,exact,meaningfulMatched,meaningfulTotal;
     public final double coverage,meaningfulCoverage,weightedCoverage,continuity,proximity,score;
     public final Band band;
-    public final boolean accepted,phrase,pronunciation;
+    public final boolean accepted,phrase,pronunciation,spacingRepaired,verifiedSpacing;
     private static final Set<String> NEGATION=new HashSet<>(Arrays.asList("لا","لم","لن","ليس","ليست","غير","دون","نہیں","نهيں","نہ","مت","नहीं","नही","मत","बिना","nahi","nahin","no","not","never","without","la","lam","lan","laysa","laysat"));
     private static final Set<String> ARABIC_NEGATION=new HashSet<>(Arrays.asList("لا","لم","لن","ليس","ليست","غير","دون"));
     private static final Set<String> COMMON=new HashSet<>(Arrays.asList("wa","fi","min","the","a","of","to","and","in","is","من","في","على","قال","و","عن","ان","هو","كي","में","के","है","का","और","से"));
@@ -23,8 +23,16 @@ public final class TextMatch {
     }
     private TextMatch(int matched,int total,int exact,int meaningfulMatched,int meaningfulTotal,
                       double weighted,double continuity,double proximity,boolean allowed,boolean phrase,boolean rareAnchorPair,boolean pronunciation){
+        this(matched,total,exact,meaningfulMatched,meaningfulTotal,weighted,continuity,proximity,allowed,phrase,rareAnchorPair,pronunciation,false);
+    }
+    private TextMatch(int matched,int total,int exact,int meaningfulMatched,int meaningfulTotal,
+                      double weighted,double continuity,double proximity,boolean allowed,boolean phrase,boolean rareAnchorPair,boolean pronunciation,boolean spacingRepaired){
+        this(matched,total,exact,meaningfulMatched,meaningfulTotal,weighted,continuity,proximity,allowed,phrase,rareAnchorPair,pronunciation,spacingRepaired,false);
+    }
+    private TextMatch(int matched,int total,int exact,int meaningfulMatched,int meaningfulTotal,
+                      double weighted,double continuity,double proximity,boolean allowed,boolean phrase,boolean rareAnchorPair,boolean pronunciation,boolean spacingRepaired,boolean verifiedSpacing){
         this.matched=matched;this.total=total;this.exact=exact;
-        this.pronunciation=pronunciation;
+        this.pronunciation=pronunciation;this.spacingRepaired=spacingRepaired;this.verifiedSpacing=verifiedSpacing;
         this.meaningfulMatched=meaningfulMatched;this.meaningfulTotal=meaningfulTotal;
         coverage=total==0?0:(double)matched/total;
         meaningfulCoverage=meaningfulTotal==0?coverage:(double)meaningfulMatched/meaningfulTotal;
@@ -55,7 +63,20 @@ public final class TextMatch {
     /** Repaired query text can locate evidence, but cannot prove an exact original quotation. */
     public TextMatch withoutPhrase(){
         return new TextMatch(matched,total,exact,meaningfulMatched,meaningfulTotal,weightedCoverage,
-            continuity,proximity,accepted,false,false,pronunciation);
+            continuity,proximity,accepted,false,false,pronunciation,spacingRepaired,verifiedSpacing);
+    }
+    /** Changed query boundaries cannot prove literal tokens or a phrase in the original input. */
+    public TextMatch withSpacingRepair(){
+        return new TextMatch(matched,total,0,meaningfulMatched,meaningfulTotal,weightedCoverage,
+            continuity,proximity,accepted,false,false,pronunciation,true);
+    }
+    /** Use only after WordSpacing.find proves the original characters against the source span. */
+    public TextMatch withVerifiedSpacingRepair(){
+        if(verifiedSpacing)return this;
+        if(!accepted||!phrase||pronunciation||total==0||matched!=total||exact!=total)
+            throw new IllegalStateException("Verified spacing requires complete exact source-phrase evidence");
+        return new TextMatch(matched,total,0,meaningfulMatched,meaningfulTotal,weightedCoverage,
+            continuity,proximity,true,false,false,false,true,true);
     }
     public static boolean negative(String term){return NEGATION.contains(term)||arabicNegativeBase(term)!=null;}
     /** Only an explicit conjunction plus an already protected Arabic particle, never a stem. */
@@ -79,6 +100,7 @@ public final class TextMatch {
         // At equal coverage/quality, genuine literal evidence still wins the tie.
         c=Boolean.compare(b.exact>0,a.exact>0);if(c!=0)return c;
         c=Boolean.compare(b.phrase,a.phrase);if(c!=0)return c;
+        c=Boolean.compare(b.verifiedSpacing,a.verifiedSpacing);if(c!=0)return c;
         c=Double.compare(b.proximity,a.proximity);if(c!=0)return c;
         c=Double.compare(b.continuity,a.continuity);if(c!=0)return c;
         c=Double.compare(b.score,a.score);if(c!=0)return c;
@@ -98,6 +120,9 @@ public final class TextMatch {
     private static int relevanceBucket(TextMatch match){return (int)Math.floor(match.score*40+1e-9);}
     private static int sourcePriority(String source){return "bukhari".equals(source)?0:"muslim".equals(source)?1:2;}
     public String explanation(){
+        if(verifiedSpacing)return matched+" / "+total+" source words · Word spacing repaired · Contiguous source characters verified; check the original wording";
+        if(spacingRepaired)return matched+" / "+total+(pronunciation?" pronunciation tokens":" retrieval words")+
+            " · Word spacing repaired · "+(pronunciation?"Approximate pronunciation; verify the Arabic source":"Check the original wording");
         if(pronunciation)return matched+" / "+total+" pronunciation tokens · Vowel-aware transliteration comparison · Approximate wording; verify the Arabic source";
         int useful=meaningfulTotal==0?total:meaningfulTotal,found=meaningfulTotal==0?matched:meaningfulMatched;
         return found+" / "+useful+" meaningful words · "+exact+" exact · "+(matched-exact)+" spelling repairs / retrieval variants"+

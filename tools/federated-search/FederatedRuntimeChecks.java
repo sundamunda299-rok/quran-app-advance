@@ -30,7 +30,7 @@ public final class FederatedRuntimeChecks {
         }
         check(true,"Loaded source entries are unique and ordered");
     }
-    private static void actualQuranFactory(Context context)throws Exception {
+    private static void actualQuranFactory(Context context,HadithStore hadith)throws Exception {
         // Exercise the same factory as MainActivity, including authored Hindi and its Hinglish
         // shadows. A raw translations-only TSV misses those candidates and cannot guard the UI.
         try(ContentStore content=new ContentStore(context);TranslationStore translations=new TranslationStore(context)){
@@ -70,6 +70,26 @@ public final class FederatedRuntimeChecks {
             String independent="ولا تقتلوا أنفسكم "+"زززز ".repeat(150)+"اهدنا الصراط المستقيم";
             check(search.search(independent,6236).results.stream().anyMatch(hit->hit.ayah.id.equals("Q:1:6")),
                 "An unrelated negative contaminated a separate positive Quran quotation");
+            for(String[] expected:new String[][]{{"قلهواللهاحد","Q:112:1"},
+                    {"ولاتقتلواانفسكم","Q:4:29"},{"ولاتقتلوا انفسكم","Q:4:29"}}){
+                List<String> inputs=Collections.singletonList(expected[0]);
+                FederatedSearch.QuranLane quran=FederatedSearch.quran(search,inputs,UnifiedQuery.ALL,false,null);
+                FederatedSearch.HadithLane quotations=FederatedSearch.hadith(hadith,inputs,UnifiedQuery.ALL,null);
+                List<FederatedSearch.Entry> hits=FederatedSearch.merge(quran,quotations);ordered(hits);
+                check(!hits.isEmpty()&&hits.get(0).id.equals(expected[1]),
+                    "Hadith quotations buried an equally attested compact Quran source outside the visible first page: "+expected[0]);
+                TextMatch match=hits.get(0).match();
+                check(match.verifiedSpacing&&match.spacingRepaired&&match.exact==0&&!match.phrase,
+                    "Verified spacing priority fabricated literal original-query evidence");
+                check(hits.get(0).query.equals(expected[0])&&!hits.get(0).quran.evidenceQuery.isEmpty(),
+                    "Federated source proof lost original query identity or highlight provenance");
+                if(expected[1].equals("Q:112:1"))
+                    check(quotations.entries.size()>50,"The actual quoted-source fixture no longer exercises the first-page cutoff");
+                else check(hits.stream().noneMatch(hit->hit.id.equals("Q:2:54")||hit.id.equals("Q:4:66")),
+                    "An unsupported negative Quran match escaped into federation");
+                System.out.println("Actual joined Quran federation: "+expected[0]+" -> "+hits.get(0).id+
+                    "; "+quotations.entries.size()+" Hadith quotations remain accessible");
+            }
         }
     }
     public static void main(String[] args)throws Exception {
@@ -118,9 +138,9 @@ public final class FederatedRuntimeChecks {
         check(stopped,"Worker interruption cancels a request before retrieval");
 
         Context context=new Context(new File(args[0]),new File(args[1]));
-        actualQuranFactory(context);
         try(HadithStore store=HadithStore.openIfBundled(context)) {
             check(store!=null,"The pinned Arabic Hadith corpus must be present for this test");
+            actualQuranFactory(context,store);
             String phrase="حدثنا قتيبة بن سعيد حدثنا";
             List<String> one=Collections.singletonList(phrase);
             FederatedSearch.HadithLane first=FederatedSearch.hadith(store,one,UnifiedQuery.ALL,null);
