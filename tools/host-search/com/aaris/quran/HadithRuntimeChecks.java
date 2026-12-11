@@ -113,6 +113,24 @@ public final class HadithRuntimeChecks {
                 check(negative.hits.stream().noneMatch(hit->hit.record.id.equals(intentions.id)),
                     "An unmatched joined negative became a positive Hadith match: "+query);
             }
+            String clippedNegative="Bukhari زززز زززز ولا الاعمال بالنيات "+"زززز ".repeat(8);
+            check(store.searchPage(clippedNegative,200,0).hits.stream().noneMatch(hit->hit.record.id.equals(intentions.id)),
+                "A remembered-text window clipped an adjacent negative before a real Hadith anchor");
+            List<String> rareAnchors=TextMatch.tokens("بالنيات دنيا فهجرته ينكحها هجرته نوى يصيبها هاجر الحميدي الاعمال الليثي وقاص لكل");
+            check(intentionWords.containsAll(rareAnchors),"The scattered-anchor source fixture changed");
+            StringBuilder scatteredNegative=new StringBuilder("Bukhari ");
+            for(String anchor:rareAnchors){
+                scatteredNegative.append("زززز ".repeat(11));
+                if(anchor.equals("ينكحها"))scatteredNegative.append("ولا ");
+                scatteredNegative.append(anchor).append(' ');
+            }
+            check(store.searchPage(scatteredNegative.toString(),200,0).hits.stream().noneMatch(hit->hit.record.id.equals(intentions.id)),
+                "The global rarity probe dropped a selected anchor's adjacent negative");
+            check(store.searchPage(scatteredNegative.toString().replace("ولا ",""),200,0).hits.stream().anyMatch(hit->hit.record.id.equals(intentions.id)),
+                "Protecting negative context disabled legitimate global-anchor recovery");
+            String separate="Bukhari ولا الاعمال بالنيات "+"زززز ".repeat(25)+"انما الاعمال بالنيات";
+            check(store.searchPage(separate,200,0).hits.stream().anyMatch(hit->hit.record.id.equals(intentions.id)),
+                "An unrelated negative suppressed an independently supported positive quotation");
 
             String marked="حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ حَدَّثَنَا";
             String plain="حدثنا قتيبة بن سعيد حدثنا";

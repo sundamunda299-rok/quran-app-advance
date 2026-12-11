@@ -112,11 +112,12 @@ Keyboard and microphone lifecycle checks can run separately or together:
 python3 tools/live_preview.py --check-layout --check-input --check-lifecycle --check-voice-recovery --check-snippets
 ```
 
-The combined command runs two layout, one input, four lifecycle, four reader-follow,
-fifteen voice recovery, ten dispatch and three Hadith snippet methods. Individual
+The combined command runs two layout, one input, four lifecycle, six reader-follow,
+fifteen voice recovery, eleven dispatch and three Hadith snippet methods. Individual
 flags run just the selected checks.
 The input check sends AWT keyboard/IME events through the preview adapter to the
-actual focused search field and verifies the normal app text listener. Its
+actual focused search field and verifies the normal app text listener, including
+selection replacement after an IME composing span and unchanged ordinary IME revisions. Its
 clipboard fixture is an isolated Java clipboard; real noVNC/browser clipboard
 transfer needs the live check. Lifecycle checks use Robolectric's official speech
 recognizer shadow to check configuration recreation, old-session cleanup,
@@ -130,7 +131,9 @@ immediate heard text, manual navigation, Stop and retrying the same words after 
 They also cover service-health fallback within the existing provider choice,
 latest-query restoration, completed-result provenance, query-bound source selections,
 and retrieval through a previous provider alternative without rewriting the displayed primary.
-Reader checks include successful accessibility and keyboard scrolling while follow is armed.
+Retained Hadith cards cannot change a newer query's PDF selection or undo a newer generation's selection.
+Reader checks include successful accessibility, keyboard and mouse-wheel scrolling while follow is armed,
+and the original one-word ayah body after its stored Bismillah, including a clean recognition alternative.
 Snippet checks exercise source-preserving excerpts, combining/surrogate-safe
 highlight spans, adjacent negation, and an actual archived Hadith card at normal
 and large text sizes. The complete source remains available when opened.

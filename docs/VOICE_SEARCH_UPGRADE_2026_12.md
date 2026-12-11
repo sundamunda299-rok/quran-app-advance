@@ -1,7 +1,7 @@
 # Search, persistent voice and reader following
 
 Implementation report: 11 December 2026. Baseline: `4a058cdf45e78a18c38c97396eeb0439a52830b3`.
-Quran retrieval version: `ranked-14-protected-negation`.
+Quran retrieval version: `ranked-15-context-windows`.
 
 This update connects typed and spoken search to one Quran/Hadith result list, keeps a foreground
 voice session enabled across speech-provider endpoints and silence, and adds source-word following
@@ -125,6 +125,21 @@ overlapping, compacted windows for large pastes; it now also observes cancellati
 The planner keeps at most eight windows, with at most 28 selected terms per window. The engine
 keeps at most 24 retrieval variants. These are finite recall strategies, not exhaustive recovery
 of every possible interpretation of an arbitrarily long input.
+
+Long-query regressions also exposed two ways a protected negative could disappear before matching:
+a window could begin immediately after it, or a rarity probe could select its following word
+without the negative context. [QueryContext](../core/src/main/java/com/aaris/quran/core/QueryContext.java)
+now keeps a selected token and its immediately preceding negative run together using positions in
+the original token list. Different occurrences of the same negative remain different witnesses;
+compacting or ranking the words does not create a new adjacency. A complete group must fit the
+budget, and context-only probes are omitted. Hadith windows normally use ten tokens and may use
+up to twelve for this context; the global rarity probe also stays within twelve. Negative context
+is retained even when it is absent from the installed Arabic vocabulary. Quran character windows
+keep complete original words before selecting their bounded terms; an unsafe oversized word can
+cause a segmented window to be omitted, rather than produce invented partial words. Independent
+positive quotation windows remain available, and neither original query text nor source text is
+rewritten. This protects adjacent lexical context; it does not infer the grammatical scope of
+every negative in a long paragraph.
 
 HIGH/MEDIUM/LOW, coverage, rarity weights and ranking scores describe text evidence. They are not
 probabilities of transcription correctness, source authenticity or religious correctness. The

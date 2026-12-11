@@ -13,6 +13,7 @@ final class AdvancedSearchChecks {
     static int run(){
         checks=0;
         attachedNegatives();
+        longNegativeContexts();
         SearchEngine mixed=new SearchEngine(Arrays.asList(
             doc(1,"الصبر","patience सब्र"),doc(2,"النور","light प्रकाश")));
         for(String query:Arrays.asList("الصبر सब्र","الصبر patience","patience الصبر")){
@@ -117,5 +118,52 @@ final class AdvancedSearchChecks {
             "An explicit alternative bypassed Arabic negative-particle identity");
         check(!TextMatch.compare(TextMatch.tokens("ولا ولا تقربوا"),TextMatch.tokens("ولا تقربوا"),
             Collections.emptyMap(),Collections.emptyMap()).accepted,"One source negative satisfied two query positions");
+    }
+
+    private static void longNegativeContexts(){
+        String remembered="زززز زززز ولا الاعمال بالنيات "+"زززز ".repeat(8);
+        for(String probe:HadithRecallQuery.plan(remembered).probes){
+            List<String> words=TextMatch.tokens(probe);
+            check(!words.contains("الاعمال")||words.contains("ولا"),
+                "A Hadith window clipped the immediately preceding negative");
+            check(words.size()<=HadithRecallQuery.DIRECT_TOKENS,"Protected Hadith context exceeded its direct-query budget");
+        }
+        for(int predicateAt:new int[]{558,560,562}){
+            String raw="زززز ".repeat(110)+" ".repeat(predicateAt-554)+"ولا تقتلوا أنفسكم "+"زززز ".repeat(35);
+            Set<String> original=new HashSet<>(TextMatch.tokens(raw));
+            for(String probe:LongQuery.plan(raw).windows){
+                List<String> words=TextMatch.tokens(probe);
+                check(original.containsAll(words),"A character-window boundary invented partial original tokens");
+                check(!words.contains("تقتلوا")||words.contains("ولا"),
+                    "A Quran character window clipped its predicate's adjacent negative");
+            }
+        }
+        String repeated="لا alpha لا beta "+"filler ".repeat(70);
+        for(String probe:LongQuery.plan(repeated).windows){
+            List<String> words=TextMatch.tokens(probe);
+            if(words.containsAll(Arrays.asList("alpha","beta")))
+                check(Collections.frequency(words,"لا")==2,"Compaction collapsed two distinct negative source occurrences");
+        }
+        check(LongQuery.plan("a".repeat(5000)).windows.isEmpty(),
+            "An unsupported giant token was split into invented query words");
+        Map<String,Double> rarity=new HashMap<>();rarity.put("alpha",5.);rarity.put("beta",4.);rarity.put("gamma",3.);
+        for(String negative:Arrays.asList("لا","नहीं")){
+            List<String> original=TextMatch.tokens(negative+" alpha filler "+negative+" beta gamma");
+            List<String> probe=TextMatch.tokens(HadithRecallQuery.globalProbe(original,rarity));
+            check(Collections.frequency(probe,negative)==2&&probe.size()<=HadithRecallQuery.DIRECT_TOKENS,
+                "Global compaction lost distinct negative positions or an out-of-vocabulary context");
+            check(!TextMatch.compare(probe,TextMatch.tokens(negative+" alpha beta gamma"),Collections.emptyMap(),Collections.emptyMap()).accepted,
+                "One source negative satisfied two independently retained query occurrences");
+        }
+        List<String> separate=TextMatch.tokens(HadithRecallQuery.globalProbe(TextMatch.tokens("لا filler alpha beta gamma"),rarity));
+        check(!separate.contains("لا")&&separate.containsAll(Arrays.asList("alpha","beta","gamma")),
+            "Compacted adjacency attached an unrelated earlier negative to independent anchors");
+        rarity.put("anchor",9.);
+        List<String> overflow=TextMatch.tokens(HadithRecallQuery.globalProbe(TextMatch.tokens("لا ".repeat(12)+"anchor alpha beta gamma"),rarity));
+        check(!overflow.contains("anchor")&&overflow.containsAll(Arrays.asList("alpha","beta","gamma")),
+            "An over-budget protected group fell back to its bare positive anchor");
+        check(HadithRecallQuery.plan("لا ".repeat(22)+"predicate").probes.isEmpty(),
+            "A context-only negative run consumed a probe when its predicate could not fit");
+        check(LongQuery.plan("لا ".repeat(70)).windows.isEmpty(),"Long compaction emitted context-only negative probes");
     }
 }

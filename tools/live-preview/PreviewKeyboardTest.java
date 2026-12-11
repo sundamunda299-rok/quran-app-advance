@@ -127,6 +127,60 @@ public final class PreviewKeyboardTest {
             idle(30);
             assertEquals("Paced events preserve Arabic while native callbacks run",longArabic,field.getText().toString());
             assertSearchWatcher(activity,longArabic);
+            compositionAndExplicitSelection(bridge,host,field,activity,clipboard);
+        }
+    }
+
+    private static void compositionAndExplicitSelection(PreviewKeyboardBridge bridge,Panel host,
+            EditText field,MainActivity activity,Clipboard clipboard)throws Exception{
+        shortcut(bridge,host,KeyEvent.VK_A);idle(30);type(bridge,host,"old stable ");idle(30);
+        compose(bridge,host,"draft",0);compose(bridge,host,"corrected draft",0);
+        assertEquals("Normal IME revisions replace their composing span","old stable corrected draft",field.getText().toString());
+        compose(bridge,host,"done नई",5);compose(bridge,host,"नई","नई".length());
+        assertEquals("Partial commitment and final IME text are not duplicated","old stable done नई",field.getText().toString());
+
+        shortcut(bridge,host,KeyEvent.VK_A);idle(30);type(bridge,host,"old stable ");idle(30);
+        compose(bridge,host,"draft",0);
+        shortcut(bridge,host,KeyEvent.VK_A);idle(900);
+        assertEquals(0,Math.min(field.getSelectionStart(),field.getSelectionEnd()));
+        assertEquals(field.length(),Math.max(field.getSelectionStart(),field.getSelectionEnd()));
+        physicalText(bridge,host,"new");idle(30);
+        assertEquals("Ctrl+A replaces all selected text, not an older IME composing span","new",field.getText().toString());
+        assertSearchWatcher(activity,"new");
+
+        shortcut(bridge,host,KeyEvent.VK_A);idle(30);type(bridge,host,"old stable ");idle(30);
+        compose(bridge,host,"draft",0);
+        bridge.keyPressed(key(host,KeyEvent.KEY_PRESSED,KeyEvent.VK_HOME,0,KeyEvent.CHAR_UNDEFINED));
+        bridge.keyReleased(key(host,KeyEvent.KEY_RELEASED,KeyEvent.VK_HOME,0,KeyEvent.CHAR_UNDEFINED));idle(30);
+        assertEquals(0,field.getSelectionStart());
+        bridge.keyPressed(key(host,KeyEvent.KEY_PRESSED,KeyEvent.VK_SHIFT,InputEvent.SHIFT_DOWN_MASK,KeyEvent.CHAR_UNDEFINED));
+        bridge.keyPressed(key(host,KeyEvent.KEY_PRESSED,KeyEvent.VK_END,InputEvent.SHIFT_DOWN_MASK,KeyEvent.CHAR_UNDEFINED));
+        bridge.keyReleased(key(host,KeyEvent.KEY_RELEASED,KeyEvent.VK_END,InputEvent.SHIFT_DOWN_MASK,KeyEvent.CHAR_UNDEFINED));
+        bridge.keyReleased(key(host,KeyEvent.KEY_RELEASED,KeyEvent.VK_SHIFT,0,KeyEvent.CHAR_UNDEFINED));idle(30);
+        assertEquals(0,Math.min(field.getSelectionStart(),field.getSelectionEnd()));
+        assertEquals(field.length(),Math.max(field.getSelectionStart(),field.getSelectionEnd()));
+        physicalText(bridge,host,"whole");idle(30);
+        assertEquals("Explicit navigation selection wins over an old composing region","whole",field.getText().toString());
+
+        shortcut(bridge,host,KeyEvent.VK_A);idle(30);type(bridge,host,"prefix ");idle(30);
+        compose(bridge,host,"draft",0);compose(bridge,host,"",0);
+        assertEquals("IME cancellation still removes only its own provisional text","prefix ",field.getText().toString());
+        compose(bridge,host,"draft",0);clipboard.setContents(new StringSelection("PASTE"),null);
+        shortcut(bridge,host,KeyEvent.VK_V);idle(30);
+        assertEquals("Explicit paste finishes composition and inserts at the current cursor","prefix draftPASTE",field.getText().toString());
+        assertSearchWatcher(activity,"prefix draftPASTE");
+    }
+
+    private static void compose(PreviewKeyboardBridge bridge,Panel host,String text,int committed){
+        bridge.inputMethodTextChanged(new InputMethodEvent(host,InputMethodEvent.INPUT_METHOD_TEXT_CHANGED,
+            new AttributedString(text).getIterator(),committed,null,null));idle(30);
+    }
+    private static void physicalText(PreviewKeyboardBridge bridge,Panel host,String text){
+        for(char value:text.toCharArray()){
+            int code=KeyEvent.getExtendedKeyCodeForChar(value);
+            bridge.keyPressed(key(host,KeyEvent.KEY_PRESSED,code,0,value));
+            bridge.keyTyped(key(host,KeyEvent.KEY_TYPED,KeyEvent.VK_UNDEFINED,0,value));
+            bridge.keyReleased(key(host,KeyEvent.KEY_RELEASED,code,0,value));idle(15);
         }
     }
 

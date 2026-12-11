@@ -61,6 +61,15 @@ public final class FederatedRuntimeChecks {
                 check(hits.stream().noneMatch(hit->hit.ayah.id.equals("Q:2:54")||hit.ayah.id.equals("Q:4:66")),
                     "Joined Arabic negation was ignored or repaired into a nonnegative source: "+query);
             }
+            String longNegative="زززز ".repeat(111)+" ولا تقتلوا أنفسكم "+"زززز ".repeat(35);
+            List<SearchEngine.Result> longHits=search.search(longNegative,6236).results;
+            check(longHits.stream().anyMatch(hit->hit.ayah.id.equals("Q:4:29")),
+                "Protected long-query context lost its actual Quran source");
+            check(longHits.stream().noneMatch(hit->hit.ayah.id.equals("Q:2:54")||hit.ayah.id.equals("Q:4:66")),
+                "A character-window boundary bypassed the original Quran query's negative witness");
+            String independent="ولا تقتلوا أنفسكم "+"زززز ".repeat(150)+"اهدنا الصراط المستقيم";
+            check(search.search(independent,6236).results.stream().anyMatch(hit->hit.ayah.id.equals("Q:1:6")),
+                "An unrelated negative contaminated a separate positive Quran quotation");
         }
     }
     public static void main(String[] args)throws Exception {

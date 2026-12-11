@@ -44,10 +44,28 @@ public final class HadithRecallQuery {
         List<String> probes=new ArrayList<>();
         for(int start:starts){
             int end=Math.min(tokens.size(),start+WINDOW_TOKENS);
+            int protectedStart=QueryContext.start(tokens,start,DIRECT_TOKENS);
+            if(protectedStart<0)continue;
+            start=protectedStart;end=Math.min(end,start+DIRECT_TOKENS);
             if(end-start<3)continue;
+            if(tokens.subList(start,end).stream().allMatch(TextMatch::negative))continue;
             String probe=String.join(" ",tokens.subList(start,end));
             if(!probe.isEmpty()&&!probes.contains(probe))probes.add(probe);
         }
         return new Plan(probes,true,tokens.size(),sourceWindows);
+    }
+
+    /** Corpus-attested rarity anchors retain their adjacent context at the original positions. */
+    public static String globalProbe(List<String> tokens,Map<String,Double> rarity){
+        LinkedHashMap<String,Integer> first=new LinkedHashMap<>();
+        for(int i=0;i<tokens.size();i++)if(rarity.containsKey(tokens.get(i)))first.putIfAbsent(tokens.get(i),i);
+        if(first.size()<3)return "";
+        List<Integer> ranked=new ArrayList<>(first.values());
+        ranked.sort(Comparator.comparingDouble((Integer at)->rarity.get(tokens.get(at))).reversed()
+            .thenComparingInt(at->at));
+        List<Integer> selected=QueryContext.select(tokens,ranked,DIRECT_TOKENS);
+        if(selected.size()<3||selected.stream().allMatch(at->TextMatch.negative(tokens.get(at))))return "";
+        List<String> out=new ArrayList<>();for(int at:selected)out.add(tokens.get(at));
+        return String.join(" ",out);
     }
 }

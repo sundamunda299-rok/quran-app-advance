@@ -40,7 +40,37 @@ public final class VoiceBiasChecks {
         require(VoiceBiasHints.sanitize(Arrays.asList(unicode, "𐐀".repeat(81))).equals(Collections.singletonList(unicode)),
             "Supplementary code points are accepted whole or rejected whole");
         require(VoiceBiasHints.passagePhrases("", 20).isEmpty(), "Empty source creates no invented vocabulary");
+        canonicalCliticBoundaries();
         return checks;
+    }
+
+    private static void canonicalCliticBoundaries() {
+        // Verbatim locked Tanzil source, including vowel marks and pause signs.
+        String baqarah189 = "۞ يَسْـَٔلُونَكَ عَنِ ٱلْأَهِلَّةِ ۖ قُلْ هِىَ مَوَٰقِيتُ لِلنَّاسِ وَٱلْحَجِّ ۗ وَلَيْسَ ٱلْبِرُّ بِأَن تَأْتُوا۟ ٱلْبُيُوتَ مِن ظُهُورِهَا وَلَٰكِنَّ ٱلْبِرَّ مَنِ ٱتَّقَىٰ ۗ وَأْتُوا۟ ٱلْبُيُوتَ مِنْ أَبْوَٰبِهَا ۚ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُفْلِحُونَ";
+        String ahqaf32 = "وَمَن لَّا يُجِبْ دَاعِىَ ٱللَّهِ فَلَيْسَ بِمُعْجِزٍ فِى ٱلْأَرْضِ وَلَيْسَ لَهُۥ مِن دُونِهِۦٓ أَوْلِيَآءُ ۚ أُو۟لَٰٓئِكَ فِى ضَلَٰلٍ مُّبِينٍ";
+        assertProtectedSource(baqarah189, "وَلَيْسَ ٱلْبِرُّ", "Q2:189");
+        assertProtectedSource(ahqaf32, "فَلَيْسَ بِمُعْجِزٍ", "Q46:32");
+        for (String negative : Arrays.asList("وَلَيْسَتْ", "فَلَيْسَتْ", "وَمَا", "فَمَا")) {
+            String source = "one two three four five " + negative + " predicate tail";
+            List<String> hints = VoiceBiasHints.passagePhrases(source, 4);
+            require(hints.stream().anyMatch(hint -> hint.startsWith(negative + " predicate")),
+                "An explicit one-prefix particle retains its original predicate: " + negative);
+            require(String.join(" ", hints).equals(source), "Protected clitic grouping never rewrites supplied words");
+        }
+        require(VoiceBiasHints.passagePhrases("فَلَيْسَ " + "a".repeat(80), 4).isEmpty(),
+            "An over-budget prefixed negative/predicate group is omitted whole");
+        require(VoiceBiasHints.passagePhrases("one two three four five ولاية predicate tail", 4).get(0).endsWith("ولاية"),
+            "An ordinary lexical word is not reinterpreted by generic prefix stripping");
+    }
+
+    private static void assertProtectedSource(String source, String joinedClause, String id) {
+        List<String> hints = VoiceBiasHints.passagePhrases(source, VoiceBiasHints.MAX_HINTS);
+        require(hints.stream().anyMatch(hint -> hint.contains(joinedClause)),
+            id + " keeps its original prefixed negative beside its predicate within one provider hint");
+        require(String.join(" ", hints).equals(source), id + " hints preserve every source character and its order");
+        require(hints.size() <= VoiceBiasHints.MAX_HINTS && hints.stream()
+                .allMatch(hint -> hint.codePointCount(0, hint.length()) <= VoiceBiasHints.MAX_CODE_POINTS),
+            id + " retains existing phrase and count bounds");
     }
     private static void require(boolean value, String message) { checks++; if (!value) throw new AssertionError(message); }
 }

@@ -17,6 +17,7 @@ public final class VoiceBiasHints {
         "لا", "لم", "لن", "ليس", "ليست", "ما", "ولا", "ولم", "ولن",
         "نہیں", "نہ", "नहीं", "मत", "ना", "न", "not", "no", "never", "without",
         "don't", "doesn't", "isn't", "aren't", "cannot", "can't", "فلا", "فلم", "فلن");
+    private static final Set<String> ARABIC_PREFIX_BASES = normalizedNegatives("لا", "لم", "لن", "ليس", "ليست", "ما");
 
     private VoiceBiasHints() {}
 
@@ -70,7 +71,12 @@ public final class VoiceBiasHints {
     }
 
     private static boolean negative(String token) {
-        return NEGATIVES.contains(TextMatch.normalize(token));
+        String key = TextMatch.normalize(token);
+        if (NEGATIVES.contains(key)) return true;
+        // Keep one explicit conjunction on these already protected particles. This
+        // is only a phrase boundary rule; no generic stemming or word rewrite occurs.
+        return key.length() > 1 && (key.charAt(0) == 'و' || key.charAt(0) == 'ف')
+            && ARABIC_PREFIX_BASES.contains(key.substring(1));
     }
 
     private static Set<String> normalizedNegatives(String... words) {

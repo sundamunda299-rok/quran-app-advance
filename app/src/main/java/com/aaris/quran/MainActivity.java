@@ -193,6 +193,12 @@ public final class MainActivity extends Activity {
                     ||key==KeyEvent.KEYCODE_MOVE_HOME||key==KeyEvent.KEYCODE_MOVE_END))voiceFollow.onUserScrollCommand();
             return handled;
         }
+        @Override public boolean onGenericMotionEvent(MotionEvent event){
+            boolean handled=super.onGenericMotionEvent(event);
+            if(handled&&voiceFollow!=null&&event.getActionMasked()==MotionEvent.ACTION_SCROLL)
+                voiceFollow.onUserScrollCommand();
+            return handled;
+        }
     }
     private ProgressBar premiumSpinner(){
         ProgressBar spinner=new ProgressBar(this);
@@ -758,6 +764,11 @@ public final class MainActivity extends Activity {
             wrapper.addView(button("Remember this match",()->rememberSearch(true,q,hit.record.id)));
             CheckBox select=new CheckBox(this);select.setText("Select for PDF");select.setTextColor(INK);select.setMinHeight(dp(this,48));select.setChecked(selectedHadith.contains(hit.record.id));wrapper.addView(select);
             select.setOnCheckedChangeListener((v,checked)->{
+                if(!ownsSearchSelection(generation,q)){
+                    boolean selected=selectedHadith.contains(hit.record.id);
+                    if(checked!=selected){v.setChecked(selected);toast("Wait for the current search results before selecting");}
+                    return;
+                }
                 if(!checked){selectedHadith.remove(hit.record.id);return;}
                 if(selectedHadith.contains(hit.record.id))return;
                 if(selectedHadith.size()>=ResearchExport.MAX_RECORDS){v.setChecked(false);toast("Select up to "+ResearchExport.MAX_RECORDS+" Hadith records per PDF");return;}
@@ -2917,6 +2928,8 @@ public final class MainActivity extends Activity {
         VoiceFollowTracker.Candidate previous=candidates.get(ayah.id);
         if(continuation!=null&&(previous==null||betterVoiceMatch(continuation,previous.match)))
             candidates.put(ayah.id,new VoiceFollowTracker.Candidate(ayah,continuation));
+        VoiceFollowTracker.Candidate local=candidates.get(ayah.id);
+        if(local!=null)candidates.put(ayah.id,voiceTracker.quranCandidate(ayah,local.match,phrases));
     }
     private void addVoiceCandidate(Map<String,VoiceFollowTracker.Candidate> candidates,String id,int ordinal,String original,List<String> phrases){
         if(Thread.currentThread().isInterrupted()||candidates.size()>=64&&!candidates.containsKey(id))return;
@@ -3382,6 +3395,11 @@ public final class MainActivity extends Activity {
             &&renderedSearchGeneration==searchGeneration.get()&&renderedSearchScope==searchScope
             &&renderedSearchQuery.equals(searchField.getText().toString().trim());
     }
+    /** Retained cards may remain visible during an update, but cannot edit a newer result selection. */
+    private boolean ownsSearchSelection(int generation,String query){
+        return currentSearchResults()&&generation==renderedSearchGeneration
+            &&query.trim().equals(renderedSearchQuery);
+    }
     private void refreshSearchSnapshotStatus(){
         if(!searching||searchStatus==null||renderedSearchQuery==null
                 ||renderedSearchGeneration!=searchGeneration.get()||renderedSearchScope!=searchScope)return;
@@ -3494,6 +3512,11 @@ public final class MainActivity extends Activity {
                 wrapper.addView(button("Remember this match",()->rememberSearch(true,round.query,record.id)));
                 CheckBox select=new CheckBox(this);select.setText("Select for PDF");select.setTextColor(INK);select.setMinHeight(dp(this,48));select.setChecked(selectedHadith.contains(record.id));wrapper.addView(select);
                 select.setOnCheckedChangeListener((v,checked)->{
+                    if(!ownsSearchSelection(round.generation,round.query)){
+                        boolean selected=selectedHadith.contains(record.id);
+                        if(checked!=selected){v.setChecked(selected);toast("Wait for the current search results before selecting");}
+                        return;
+                    }
                     if(!checked){selectedHadith.remove(record.id);return;}
                     if(selectedHadith.size()>=ResearchExport.MAX_RECORDS&&!selectedHadith.contains(record.id)){v.setChecked(false);toast("Select up to "+ResearchExport.MAX_RECORDS+" Hadith records per PDF");return;}
                     selectedHadith.add(record.id);
