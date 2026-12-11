@@ -1,0 +1,492 @@
+package com.aaris.quran;
+
+import android.Manifest;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+
+import com.aaris.quran.core.VoiceSessionPolicy;
+import com.aaris.quran.core.VoiceTranscript;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Owns one foreground listening session until the user stops it. A speech provider
+ * may end an individual utterance at any time; those endpoints do not turn the
+ * user's microphone switch off. Provider restarts can have short capture gaps.
+ * No audio is saved, uploaded by this app, or recorded while the app is suspended.
+ * The selected system provider may use its own network service when permitted.
+ *
+ * All methods and callbacks run on the main thread. Call close() on destruction.
+ */
+public final class PersistentVoiceController implements AutoCloseable {
+    public enum State { OFF, STARTING, LISTENING, HEARING, PROCESSING, RETRYING, SUSPENDED, UNAVAILABLE }
+
+    public interface Listener {
+        void onStateChanged(State state, String detail);
+        void onTranscript(VoiceTranscript.Update update);
+        /** A bounded visual input level, 0..1; no audio samples are exposed. */
+        default void onLevel(float level) { }
+    }
+
+    private static final long SUPPORT_WAIT_MS = 2500;
+    private static final long STARTUP_WAIT_MS = 12000;
+    private static final long RESULT_WAIT_MS = 15000;
+    private static final long PROVIDER_IDLE_MS = 45000;
+
+    private final Context context;
+    private final Listener listener;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final VoiceSessionPolicy policy = new VoiceSessionPolicy();
+    private final VoiceTranscript transcript = new VoiceTranscript();
+    private SpeechRecognizer recognizer;
+    private Runnable retry, startupWatchdog, resultWatchdog, supportFallback, idleWatchdog;
+    private State state = State.OFF;
+    private String detail = "Microphone off", languageTag = "hi-IN", detectedLanguage = "";
+    private boolean allowSystemProvider, requestedAutoSwitch, automaticDisabled;
+    private boolean forceSystemProvider, onDevice, capabilityChecked, listeningStarted;
+    private List<String> installedLanguages = Collections.emptyList();
+    private long utteranceSequence, currentUtterance, lastLevelAt, lastIdleArmAt;
+
+    public PersistentVoiceController(Context context, Listener listener) {
+        requireMainThread();
+        if (context == null || listener == null) throw new IllegalArgumentException("Context and listener are required");
+        this.context = context.getApplicationContext();
+        this.listener = listener;
+    }
+
+    /**
+     * allowSystemProvider must reflect the caller's existing speech-provider consent.
+     * false strictly requires a supported on-device service; PREFER_OFFLINE alone
+     * is not an enforceable privacy boundary on arbitrary speech providers.
+     */
+    public void start(String languageTag, boolean allowSystemProvider, boolean autoLanguageSwitch) {
+        requireMainThread();
+        if (policy.isClosed()) return;
+        String chosen = canonicalLanguage(languageTag);
+        if (policy.isEnabled() && this.languageTag.equals(chosen)
+                && this.allowSystemProvider == allowSystemProvider
+                && requestedAutoSwitch == autoLanguageSwitch) return;
+        // Invalidate callbacks before cancellation can emit any provider callbacks.
+        policy.stop();
+        removeScheduledWork();
+        releaseRecognizer();
+        transcript.reset();
+        this.languageTag = chosen;
+        this.allowSystemProvider = allowSystemProvider;
+        requestedAutoSwitch = autoLanguageSwitch;
+        automaticDisabled = forceSystemProvider = capabilityChecked = false;
+        installedLanguages = Collections.emptyList();
+        detectedLanguage = "";
+        policy.start(now());
+        if (!policy.isForeground()) changeState(State.SUSPENDED, "Microphone paused while the app is in the background");
+        else beginRequest();
+    }
+
+    public void stop() {
+        requireMainThread();
+        policy.stop();
+        removeScheduledWork();
+        releaseRecognizer();
+        transcript.reset();
+        listener.onLevel(0f);
+        changeState(State.OFF, "Microphone off");
+    }
+
+    /** Preserves the user's switch but releases capture immediately when backgrounded. */
+    public void setForeground(boolean foreground) {
+        requireMainThread();
+        if (policy.isClosed() || policy.isForeground() == foreground) return;
+        policy.setForeground(foreground, now());
+        removeScheduledWork();
+        releaseRecognizer();
+        transcript.discardPartial(currentUtterance);
+        listener.onLevel(0f);
+        if (!policy.isEnabled()) return;
+        if (foreground) beginRequest();
+        else changeState(State.SUSPENDED, "Microphone paused while the app is in the background");
+    }
+
+    public boolean isEnabled() { return policy.isEnabled(); }
+    public State state() { return state; }
+    public boolean isOnDevice() { return recognizer != null && onDevice; }
+    public boolean usingOnDevice() { return isOnDevice(); }
+    public String languageTag() { return languageTag; }
+    public String detectedLanguage() { return detectedLanguage; }
+
+    @Override public void close() {
+        requireMainThread();
+        if (policy.isClosed()) return;
+        policy.close();
+        removeScheduledWork();
+        releaseRecognizer();
+        transcript.reset();
+        listener.onLevel(0f);
+        changeState(State.OFF, "Microphone off");
+    }
+
+    private void beginRequest() {
+        requireMainThread();
+        retry = null;
+        long request = policy.begin(now());
+        if (request == 0) return;
+        long epoch = policy.epoch();
+        currentUtterance = ++utteranceSequence;
+        listeningStarted = false;
+        if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            unavailable(epoch, request, "Microphone permission is required. Tap the microphone to allow it.");
+            return;
+        }
+        try {
+            onDevice = !forceSystemProvider && Build.VERSION.SDK_INT >= 31
+                    && SpeechRecognizer.isOnDeviceRecognitionAvailable(context);
+            if (!onDevice && !allowSystemProvider) {
+                unavailable(epoch, request, "An on-device speech service is unavailable. Choose a speech provider to continue.");
+                return;
+            }
+            if (!onDevice && !SpeechRecognizer.isRecognitionAvailable(context)) {
+                unavailable(epoch, request, "No speech service is installed. Typed search is still available.");
+                return;
+            }
+            if (onDevice && Build.VERSION.SDK_INT >= 31) recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(context);
+            else recognizer = SpeechRecognizer.createSpeechRecognizer(context);
+            recognizer.setRecognitionListener(new SessionListener(epoch, request));
+            changeState(State.STARTING, "Preparing microphone · " + providerLabel());
+            if (!accepts(epoch, request)) return;
+            if (Build.VERSION.SDK_INT >= 33 && !capabilityChecked) checkSupport(epoch, request);
+            else listen(epoch, request);
+        } catch (SecurityException exception) {
+            unavailable(epoch, request, "Microphone access was denied. Check the app permission.");
+        } catch (RuntimeException exception) {
+            finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT, "Speech service is reconnecting…");
+        }
+    }
+
+    private Intent recognitionIntent() {
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
+                .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+                .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, VoiceTranscript.MAX_ALTERNATIVES);
+        // Do not use enormous silence durations: providers may ignore them or delay finals.
+        if (onDevice) intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+        if (Build.VERSION.SDK_INT >= 34 && requestedAutoSwitch && !automaticDisabled) {
+            intent.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, true);
+            ArrayList<String> allowed = new ArrayList<>();
+            Collections.addAll(allowed, "ar", "hi-IN", "ur", "en-IN", "en-US");
+            if (!allowed.contains(languageTag)) allowed.add(languageTag);
+            intent.putStringArrayListExtra(RecognizerIntent.EXTRA_LANGUAGE_DETECTION_ALLOWED_LANGUAGES, allowed);
+            ArrayList<String> switchable = new ArrayList<>();
+            for (String installed : installedLanguages) {
+                if (isRelevantLanguage(installed) && !switchable.contains(installed)) switchable.add(installed);
+            }
+            // Language switching needs downloaded models. Detection alone is safe when
+            // the provider cannot tell us which switching models are present.
+            if (switchable.size() >= 2) {
+                intent.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_SWITCH, RecognizerIntent.LANGUAGE_SWITCH_BALANCED);
+                intent.putStringArrayListExtra(RecognizerIntent.EXTRA_LANGUAGE_SWITCH_ALLOWED_LANGUAGES, switchable);
+            }
+        }
+        return intent;
+    }
+
+    @android.annotation.TargetApi(33)
+    private void checkSupport(long epoch, long request) {
+        if (!accepts(epoch, request) || recognizer == null) return;
+        Intent intent = recognitionIntent();
+        supportFallback = () -> {
+            supportFallback = null;
+            if (!accepts(epoch, request) || listeningStarted) return;
+            // Capability introspection is optional; do not strand a usable service.
+            capabilityChecked = true;
+            listen(epoch, request);
+        };
+        main.postDelayed(supportFallback, SUPPORT_WAIT_MS);
+        try {
+            Api33.check(recognizer, intent, main, new SupportCallback() {
+                @Override public void supported(List<String> installed) {
+                    if (!accepts(epoch, request) || listeningStarted) return;
+                    removeSupportFallback();
+                    capabilityChecked = true;
+                    installedLanguages = new ArrayList<>(installed);
+                    if (onDevice && !installed.isEmpty() && !containsLanguage(installed, languageTag)) {
+                        unsupportedLanguage(epoch, request);
+                    } else listen(epoch, request);
+                }
+                @Override public void unsupported(int error) {
+                    if (!accepts(epoch, request) || listeningStarted) return;
+                    removeSupportFallback();
+                    capabilityChecked = true;
+                    if (error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED
+                            || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE) unsupportedLanguage(epoch, request);
+                    else listen(epoch, request);
+                }
+            });
+        } catch (RuntimeException ignored) {
+            removeSupportFallback();
+            capabilityChecked = true;
+            listen(epoch, request);
+        }
+    }
+
+    private void listen(long epoch, long request) {
+        if (!accepts(epoch, request) || listeningStarted || recognizer == null) return;
+        listeningStarted = true;
+        startupWatchdog = () -> finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT,
+                "Speech service did not become ready. Reconnecting…");
+        main.postDelayed(startupWatchdog, STARTUP_WAIT_MS);
+        try {
+            recognizer.startListening(recognitionIntent());
+        } catch (SecurityException exception) {
+            unavailable(epoch, request, "Microphone access was denied. Check the app permission.");
+        } catch (RuntimeException exception) {
+            finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT, "Speech service is reconnecting…");
+        }
+    }
+
+    private void unsupportedLanguage(long epoch, long request) {
+        if (!accepts(epoch, request)) return;
+        if (requestedAutoSwitch && !automaticDisabled && Build.VERSION.SDK_INT >= 34) {
+            automaticDisabled = true;
+            capabilityChecked = false;
+            switchBackend(epoch, request, "Automatic language detection is unavailable. Using " + languageName() + "…");
+        } else if (onDevice && allowSystemProvider && !forceSystemProvider) {
+            forceSystemProvider = true;
+            capabilityChecked = false;
+            installedLanguages = Collections.emptyList();
+            switchBackend(epoch, request, "Offline speech is unavailable for this language. Connecting to your selected phone service…");
+        } else {
+            unavailable(epoch, request, "Speech is unavailable for " + languageName() + ". Choose another language or install its speech model.");
+        }
+    }
+
+    private void switchBackend(long epoch, long request, String message) {
+        if (!policy.retryWithNewBackend(epoch, request, now())) return;
+        transcript.discardPartial(currentUtterance);
+        removeScheduledWork();
+        releaseRecognizer();
+        listener.onLevel(0f);
+        changeState(State.RETRYING, message);
+        scheduleNext();
+    }
+
+    private void unavailable(long epoch, long request, String message) {
+        finish(epoch, request, VoiceSessionPolicy.End.FATAL, message);
+    }
+
+    private void finish(long epoch, long request, VoiceSessionPolicy.End reason, String message) {
+        if (!policy.finish(epoch, request, reason, now())) return;
+        transcript.discardPartial(currentUtterance);
+        removeScheduledWork();
+        releaseRecognizer();
+        listener.onLevel(0f);
+        if (reason == VoiceSessionPolicy.End.FATAL) changeState(State.UNAVAILABLE, message);
+        else {
+            changeState(State.RETRYING, message);
+            scheduleNext();
+        }
+    }
+
+    private void scheduleNext() {
+        if (!policy.isEnabled() || !policy.isForeground() || policy.isClosed()) return;
+        if (retry != null) main.removeCallbacks(retry);
+        long epoch = policy.epoch();
+        retry = () -> {
+            retry = null;
+            if (policy.epoch() == epoch && policy.isEnabled() && policy.isForeground()) beginRequest();
+        };
+        main.postDelayed(retry, Math.max(0, policy.nextStartAt() - now()));
+    }
+
+    private void providerActivity(long epoch, long request) {
+        if (!accepts(epoch, request)) return;
+        // Some providers emit speech/level callbacks before onReadyForSpeech.
+        if (startupWatchdog != null) main.removeCallbacks(startupWatchdog);
+        startupWatchdog = null;
+        long time = now();
+        if (idleWatchdog != null && time - lastIdleArmAt < 1000) return;
+        if (idleWatchdog != null) main.removeCallbacks(idleWatchdog);
+        lastIdleArmAt = time;
+        idleWatchdog = () -> finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT,
+                "Speech service stopped responding. Reconnecting…");
+        main.postDelayed(idleWatchdog, PROVIDER_IDLE_MS);
+    }
+
+    private void publish(long epoch, long request, Bundle result, boolean isFinal) {
+        if (!accepts(epoch, request) || result == null) return;
+        ArrayList<String> candidates = result.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+        if (candidates == null || candidates.isEmpty()) return;
+        // Provider order is retained; optional/missing/-1 confidence values never
+        // manufacture an accuracy percentage or discard a useful alternative.
+        VoiceTranscript.Update update = transcript.accept(currentUtterance, candidates, isFinal, now());
+        if (update != null) listener.onTranscript(update);
+    }
+
+    private final class SessionListener implements RecognitionListener {
+        private final long epoch, request;
+        SessionListener(long epoch, long request) { this.epoch = epoch; this.request = request; }
+
+        @Override public void onReadyForSpeech(Bundle params) {
+            if (!accepts(epoch, request)) return;
+            if (startupWatchdog != null) main.removeCallbacks(startupWatchdog);
+            startupWatchdog = null;
+            providerActivity(epoch, request);
+            changeState(State.LISTENING, "Listening · " + providerLabel());
+        }
+        @Override public void onBeginningOfSpeech() {
+            if (!accepts(epoch, request)) return;
+            providerActivity(epoch, request);
+            changeState(State.HEARING, "Hearing you · " + providerLabel());
+        }
+        @Override public void onRmsChanged(float rmsdB) {
+            if (!accepts(epoch, request)) return;
+            providerActivity(epoch, request);
+            long time = now();
+            if (time - lastLevelAt < 80) return;
+            lastLevelAt = time;
+            listener.onLevel(Float.isNaN(rmsdB) ? 0f : Math.max(0f, Math.min(1f, (rmsdB + 2f) / 12f)));
+        }
+        @Override public void onBufferReceived(byte[] buffer) { /* Audio is neither stored nor exposed. */ }
+        @Override public void onEndOfSpeech() {
+            if (!accepts(epoch, request)) return;
+            providerActivity(epoch, request);
+            changeState(State.PROCESSING, "Finishing this phrase… Microphone stays on");
+            if (resultWatchdog != null) main.removeCallbacks(resultWatchdog);
+            resultWatchdog = () -> finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT,
+                    "Speech results were delayed. Reconnecting…");
+            main.postDelayed(resultWatchdog, RESULT_WAIT_MS);
+        }
+        @Override public void onError(int error) {
+            if (!accepts(epoch, request)) return;
+            if (error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) {
+                unavailable(epoch, request, "Microphone access was denied. Check the app permission.");
+            } else if (error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED
+                    || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE) {
+                unsupportedLanguage(epoch, request);
+            } else if (error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) {
+                finish(epoch, request, VoiceSessionPolicy.End.SILENCE, "Still on · Ready for your next phrase");
+            } else if (error == SpeechRecognizer.ERROR_NO_MATCH) {
+                finish(epoch, request, VoiceSessionPolicy.End.NO_MATCH, "Still on · Please say the phrase again");
+            } else if (error == SpeechRecognizer.ERROR_TOO_MANY_REQUESTS) {
+                finish(epoch, request, VoiceSessionPolicy.End.RATE_LIMIT, "Speech provider is busy. Microphone will retry shortly…");
+            } else {
+                finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT, "Speech service is reconnecting… Tap the microphone to stop");
+            }
+        }
+        @Override public void onResults(Bundle results) {
+            if (!accepts(epoch, request)) return;
+            publish(epoch, request, results, true);
+            // Listener code may stop/reconfigure the controller; finish rechecks the token.
+            finish(epoch, request, VoiceSessionPolicy.End.RESULT, "Still on · Ready for your next phrase");
+        }
+        @Override public void onPartialResults(Bundle partialResults) {
+            if (!accepts(epoch, request)) return;
+            providerActivity(epoch, request);
+            publish(epoch, request, partialResults, false);
+        }
+        @Override public void onEvent(int eventType, Bundle params) { }
+        @Override public void onSegmentResults(Bundle segmentResults) {
+            if (!accepts(epoch, request)) return;
+            providerActivity(epoch, request);
+            publish(epoch, request, segmentResults, true);
+            if (accepts(epoch, request)) currentUtterance = ++utteranceSequence;
+        }
+        @Override public void onEndOfSegmentedSession() {
+            finish(epoch, request, VoiceSessionPolicy.End.RESULT, "Still on · Ready for your next phrase");
+        }
+        @Override public void onLanguageDetection(Bundle results) {
+            if (!accepts(epoch, request) || results == null || Build.VERSION.SDK_INT < 34) return;
+            String detected = results.getString(SpeechRecognizer.DETECTED_LANGUAGE);
+            if (detected != null && !detected.isEmpty()) detectedLanguage = detected;
+        }
+    }
+
+    private boolean accepts(long epoch, long request) { return policy.accepts(epoch, request); }
+    private String languageName() { return Locale.forLanguageTag(languageTag).getDisplayLanguage(Locale.getDefault()); }
+    private String providerLabel() { return languageName() + (onDevice ? " · on device" : " · phone speech service"); }
+
+    private void changeState(State next, String message) {
+        if (state == next && detail.equals(message)) return;
+        state = next; detail = message;
+        listener.onStateChanged(next, message);
+    }
+
+    private void removeSupportFallback() {
+        if (supportFallback != null) main.removeCallbacks(supportFallback);
+        supportFallback = null;
+    }
+
+    private void removeScheduledWork() {
+        if (retry != null) main.removeCallbacks(retry);
+        if (startupWatchdog != null) main.removeCallbacks(startupWatchdog);
+        if (resultWatchdog != null) main.removeCallbacks(resultWatchdog);
+        if (idleWatchdog != null) main.removeCallbacks(idleWatchdog);
+        removeSupportFallback();
+        retry = startupWatchdog = resultWatchdog = idleWatchdog = null;
+    }
+
+    private void releaseRecognizer() {
+        SpeechRecognizer previous = recognizer;
+        recognizer = null;
+        listeningStarted = false;
+        if (previous == null) return;
+        try { previous.cancel(); } catch (RuntimeException ignored) { }
+        try { previous.destroy(); } catch (RuntimeException ignored) { }
+    }
+
+    private static String canonicalLanguage(String tag) {
+        if (tag == null || tag.trim().isEmpty()) return "hi-IN";
+        String canonical = Locale.forLanguageTag(tag.replace('_', '-')).toLanguageTag();
+        return canonical.equals("und") ? "hi-IN" : canonical;
+    }
+
+    private static boolean containsLanguage(List<String> languages, String wanted) {
+        String base = Locale.forLanguageTag(wanted).getLanguage();
+        for (String value : languages) {
+            if (canonicalLanguage(value).equalsIgnoreCase(wanted)
+                    || Locale.forLanguageTag(value).getLanguage().equals(base)) return true;
+        }
+        return false;
+    }
+
+    private boolean isRelevantLanguage(String value) {
+        String base = Locale.forLanguageTag(value).getLanguage();
+        return base.equals("ar") || base.equals("hi") || base.equals("ur") || base.equals("en")
+                || base.equals(Locale.forLanguageTag(languageTag).getLanguage());
+    }
+
+    private static long now() { return SystemClock.uptimeMillis(); }
+    private static void requireMainThread() {
+        if (Looper.myLooper() != Looper.getMainLooper()) throw new IllegalStateException("Voice controller requires the main thread");
+    }
+
+    private interface SupportCallback {
+        void supported(List<String> installed);
+        void unsupported(int error);
+    }
+
+    /** Keep API-33 types isolated from class loading on the supported API-26 path. */
+    @android.annotation.TargetApi(33)
+    private static final class Api33 {
+        static void check(SpeechRecognizer recognizer, Intent intent, Handler handler, SupportCallback callback) {
+            recognizer.checkRecognitionSupport(intent, command -> handler.post(command),
+                    new android.speech.RecognitionSupportCallback() {
+                        @Override public void onSupportResult(android.speech.RecognitionSupport support) {
+                            callback.supported(support.getInstalledOnDeviceLanguages());
+                        }
+                        @Override public void onError(int error) { callback.unsupported(error); }
+                    });
+        }
+    }
+}

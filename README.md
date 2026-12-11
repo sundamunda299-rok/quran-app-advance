@@ -22,6 +22,8 @@ The original Aaris easy Hindi edition covers all 6,236 ayahs in all 114 surahs,
 with authored Arabic–Hindi word/phrase links and separate learning notes:
 [edition, sources and review records](docs/easy-hindi.md).
 Architecture coverage and remaining work: [docs/ARCHITECTURE_STATUS.md](docs/ARCHITECTURE_STATUS.md).
+Persistent microphone, unified search, Arabic reader following and current verification limits:
+[December 2026 voice/search upgrade](docs/VOICE_SEARCH_UPGRADE_2026_12.md).
 The generated SQLite pack is not checked in; its archived sources and deterministic builder are.
 
 Offline verification (without CI or an APK build):
@@ -46,21 +48,20 @@ permission is required. The Hadith tab is local-only: it never opens Sunnah.com.
 explicit Hadith pack under `source-vault/hadith/active` has priority; otherwise the build derives
 one immutable local evidence pack from checked-in sources. The Open-Hadith-Data core-nine contributes
 62,169 **vocalized Arabic** records whose numbering and wording are checked against its pinned plain
-edition. A separate HadeethEnc collection contributes 3,582 official Arabic records. Its hash-locked
-official workbooks contain 2,328 English, 2,220 Urdu and 2,314 Hindi translation rows; after
-cross-checking each translated row's embedded Arabic against the current official Arabic workbook,
-the installed pack safely includes 2,327 English, 2,098 Urdu and 2,252 Hindi translations.
-Rows with source-identity drift remain archived but are quarantined rather than guessed onto an
-Arabic record. HadeethEnc stays separate instead of guessing one-to-one mappings onto
-Bukhari/Muslim/etc. Normal builds use only
-these archived files: no Hadith website or API is contacted. Local phrase/token search indexes
-Arabic, Hindi, Urdu and English layers where present. This is not a claim that every collection in
+edition. A separate HadeethEnc collection contributes 3,582 official Arabic records from its
+hash-locked Arabic v1.7.0 workbook. The current schema-3 pack contains 65,751 Arabic records in ten
+collections, with `language_coverage: ["ar"]` and no bundled Hadith translations. The current
+HadeethEnc archive is Arabic-only; older translation reports do not describe the installed pack.
+HadeethEnc stays separate instead of guessing one-to-one mappings onto Bukhari/Muslim/etc.
+Normal builds use only these archived files: no Hadith website or API is contacted. Local Hadith
+phrase/token search indexes Arabic; multilingual collection-name and number parsing does not
+imply Hindi, Urdu or English narration text is installed. This is not a claim that every collection in
 the wider Sunnah.com catalog is vendored.
 
 Today now opens the shared Appearance Studio: preset looks, independent card/button/highlight colors,
 live preview, Quran/Naskh/Bold fonts, size/spacing, text depth/shadows/glass sheen, saved styles and undo/redo.
 Complete archived Quran translations appear below ayahs with edition attribution: Hindi
-Azizul Haq Al-Omari, Urdu Muhammad Ibrahim Junagarhi, English Rowwad Translation Center and
+Azizul Haq Al-Omari, Urdu Muhammad Ibrahim Junagarhi and Fateh Muhammad Jalandhry, English Rowwad Translation Center and
 English Noor International/Saheeh. Arabic word taps stay available. Search accepts paragraphs and ranks textual
 overlap, typo and supported pronunciation matches. One shared search box covers Quran and all installed Hadith books, accepts multilingual
 collection + number references and vocalized/plain Arabic, and preserves separate narration IDs.
@@ -70,10 +71,9 @@ and independent Quran/Hadith workers. See [the runtime fix and checks](docs/SEAR
 Search results can be selected and shared as a local, attributed PDF through Android's share sheet. Whole-ayah recitation adds an optional
 Mishary/Al-Husary/Minshawi catalog, continuous playback and selected-reciter downloads.
 It is separate from the isolated-word pronunciation system below. Core builds never fetch it.
-Native resource/Java compilation and offline regressions pass; physical-device QA remains pending.
-No APK was produced. See [the fix report](docs/SEARCH_READING_FIXES_2026_09.md) and the
+Earlier native/offline verification is recorded in [the fix report](docs/SEARCH_READING_FIXES_2026_09.md) and the
 [vocalized source report](docs/HADITH_VOCALIZATION_2026_09.md). The wider Sunnah catalog remains
-separate unfinished content work; translated HadeethEnc evidence is a distinct source collection
+separate unfinished content work; Arabic HadeethEnc evidence is a distinct source collection
 and never silently replaces or annotates the Open-Hadith-Data core-nine records.
 
 Quran word pronunciation uses on-demand **isolated word recordings** so the base APK stays small
@@ -142,16 +142,20 @@ Word glosses: Data Quran / Hablullah team, collected from Quran.com, pinned mirr
 Those glosses are CC BY-NC-ND 4.0 and keep their original values. This bundled preview is
 non-commercial: no paid sales, subscriptions or ads. They are imported source glosses,
 not newly authored tafsir or independently reviewed Aaris meanings. Consult original sources.
-Quran translations: QuranEnc snapshots archived unchanged with source/version metadata. Installed
-editions are Hindi Omari, Urdu Junagarhi, English Rowwad and English Noor International/Saheeh.
+Quran translations: QuranEnc snapshots are archived unchanged with source/version metadata for
+Hindi Omari, Urdu Junagarhi, English Rowwad and English Noor International/Saheeh. Fateh Muhammad
+Jalandhry Urdu is archived verbatim from Tanzil translation `ur.jalandhry` through a pinned
+`fawazahmed0/quran-api` mirror revision; Tanzil translations are for non-commercial use unless
+separate permission is obtained. All five editions are installed and retain their own attribution.
 Font: Amiri Project, SIL OFL 1.1. All notices are available offline inside the app.
 Hadith: Open-Hadith-Data at `1515f6cba21efed20d8916bf55acef1dffa0d2d5`,
 https://github.com/mhashim6/Open-Hadith-Data — ODbL 1.0 / Database Contents License.
 Original vocalized CSVs and commentary are archived losslessly. The reader imports only the
 narration column, removing redundant whitespace and U+200F layout markers while retaining every
-Arabic letter and vowel mark. HadeethEnc official snapshots are separately archived at Arabic
-v1.7.0, English v1.25.0, Urdu v1.36.0 and Hindi v1.59.0; their text is kept source-attributed and
-indexed locally. No machine-generated Hadith translation or guessed cross-edition mapping is used.
+Arabic letter and vowel mark. The current HadeethEnc archive contains the official Arabic v1.7.0
+workbook, kept source-attributed and indexed locally as a separate Arabic collection. No translated
+HadeethEnc payload is stored in the current archive/pack, and no machine-generated Hadith translation
+or guessed cross-edition mapping is used.
 
 ## Recovery
 

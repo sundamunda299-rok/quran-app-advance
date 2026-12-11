@@ -341,6 +341,10 @@ final class HadithStore implements AutoCloseable {
             return referencePage(intent,cap,start,signal);
         List<String> terms=TextMatch.tokens(intent.text);
         if(terms.isEmpty())return new SearchPage(raw,Collections.emptyList(),0,start);
+        if(terms.size()==2&&!terms.get(0).equals(terms.get(1))){
+            SearchPage pair=exactPairPage(raw,intent,terms,cap,start,signal);
+            if(pair!=null)return pair;
+        }
         HadithRecallQuery.Plan recallPlan=HadithRecallQuery.plan(intent.text);
         if(recallPlan.segmented)return recallSearchPage(raw,intent,recallPlan,cap,start,signal);
         // A phrase lookup can return the first page immediately, even for very common words.
@@ -385,6 +389,33 @@ final class HadithStore implements AutoCloseable {
         cancelSearch(signal);matches.sort(ORDER);
         SearchPage complete=new SearchPage(raw,Collections.unmodifiableList(matches),matches.size(),0,scanned>candidateLimit);
         cachedText=complete;return slice(complete,cap,start);
+    }
+    private SearchPage exactPairPage(String raw,HadithQuery intent,List<String> terms,int cap,int offset,CancellationSignal signal){
+        HadithSearchPlan pair=HadithSearchPlan.exactTerms(intent);
+        int total;
+        try(Cursor c=db.rawQuery("SELECT count(*) FROM hadith h WHERE "+pair.where,pair.args.toArray(new String[0]),signal)){
+            c.moveToFirst();total=c.getInt(0);
+        }
+        if(total==0)return null;
+        List<String> args=new ArrayList<>(pair.args);
+        args.add(" "+terms.get(0)+" "+terms.get(1)+" ");args.add(" "+terms.get(1)+" "+terms.get(0)+" ");
+        args.add(" "+terms.get(0)+" ");args.add(" "+terms.get(1)+" ");args.add(""+cap);args.add(""+offset);
+        // Adjacent words in either order lead. Remaining pages use first whole-word occurrence
+        // distance as a bounded SQL ordering hint, not a claim of global minimum span across
+        // repeated occurrences. Loaded hits receive the full TextMatch window comparison.
+        String padded="(' '||h.search_ar||' ')";
+        String order=" ORDER BY CASE WHEN instr("+padded+",?)>0 THEN 0 WHEN instr("+padded+",?)>0 THEN 1 ELSE 2 END,"+
+            "abs(instr("+padded+",?)-instr("+padded+",?)),"+
+            HadithSearchPlan.ORDER.substring(" ORDER BY ".length());
+        List<Hit> hits=new ArrayList<>();
+        try(Cursor c=db.rawQuery("SELECT "+RECORD_COLUMNS+" FROM hadith h WHERE "+pair.where+order+" LIMIT ? OFFSET ?",args.toArray(new String[0]),signal)){
+            while(c.moveToNext()){
+                cancelSearch(signal);Record record=new Record(c);
+                TextMatch match=bestMatch(record,terms,Collections.emptyMap(),Collections.emptyMap(),signal);
+                if(match.accepted)hits.add(new Hit(record,match,false));
+            }
+        }
+        return new SearchPage(raw,hits,total,offset,false,offset+Math.min(cap,Math.max(0,total-offset)));
     }
     private static SearchPage slice(SearchPage page,int cap,int offset){
         int from=Math.min(offset,page.hits.size()),to=Math.min(from+cap,page.hits.size());

@@ -1,0 +1,144 @@
+package com.aaris.quran;
+
+import android.os.CancellationSignal;
+import com.aaris.quran.core.*;
+import java.util.*;
+import java.util.concurrent.CancellationException;
+
+/** Fuses independent corpus results and speech hypotheses without inventing source text. */
+final class FederatedSearch {
+    static final int MAX_HYPOTHESES = 3;
+    static final int HADITH_PAGE_SIZE = 100;
+
+    static final class Entry {
+        final SearchEngine.Result quran;
+        final SearchEngine.Response response;
+        final HadithStore.Hit hadith;
+        final String query, id;
+        final int hypothesis;
+        Entry(SearchEngine.Response response, SearchEngine.Result result, int hypothesis) {
+            this.response=response; quran=result; hadith=null;
+            query=response.query; id=result.ayah.id; this.hypothesis=hypothesis;
+        }
+        Entry(String query, HadithStore.Hit hit, int hypothesis) {
+            response=null; quran=null; hadith=hit; this.query=query;
+            id=hit.record.id; this.hypothesis=hypothesis;
+        }
+        TextMatch match() { return quran!=null?quran.match:hadith.match; }
+        boolean reference() { return quran!=null?quran.reference:hadith.reference; }
+    }
+    static final Comparator<Entry> ORDER = (a,b) -> FederatedRank.compare(
+        a.reference(),a.match(),a.quran!=null,a.hypothesis,a.id,
+        b.reference(),b.match(),b.quran!=null,b.hypothesis,b.id);
+
+    static final class QuranLane {
+        final LinkedHashMap<String,Entry> entries=new LinkedHashMap<>();
+        final List<SearchEngine.Response> responses=new ArrayList<>();
+        /** Live voice is intentionally bounded; ordinary typed search has no voice cap. */
+        boolean limited;
+    }
+    static final class HadithLane {
+        final LinkedHashMap<String,Entry> entries=new LinkedHashMap<>();
+        final LinkedHashMap<String,HadithStore.SearchPage> pages=new LinkedHashMap<>();
+        final LinkedHashMap<String,Integer> hypotheses=new LinkedHashMap<>();
+        boolean limited;
+        boolean hasMore() {
+            for(HadithStore.SearchPage p:pages.values())if(canAdvance(p))return true;
+            return false;
+        }
+        int totalForSingleQuery() {
+            return pages.size()==1?pages.values().iterator().next().total:entries.size();
+        }
+    }
+    static List<String> queries(String text,List<String> voiceHypotheses) {
+        LinkedHashMap<String,String> distinct=new LinkedHashMap<>();
+        addQuery(distinct,text);
+        if(voiceHypotheses!=null)for(String value:voiceHypotheses) {
+            addQuery(distinct,value);
+            if(distinct.size()>=MAX_HYPOTHESES)break;
+        }
+        return new ArrayList<>(distinct.values());
+    }
+    private static void addQuery(Map<String,String> distinct,String value) {
+        if(value==null)return;
+        String original=value.trim();
+        // This helper also runs on the UI thread. Large pasted memories go unchanged to
+        // background LongQuery planning; voice alternatives already have bounded lengths.
+        String key=original.length()>LongQuery.SHORT_CHARS?original:
+            original.replaceAll("[\\s\\p{Z}]+"," ").trim();
+        // Only spacing is deduplicated. Keep script, polarity, spelling and original input.
+        if(!key.isEmpty())distinct.putIfAbsent(key,original);
+    }
+    static QuranLane quran(SearchEngine engine,List<String> queries,int scope,
+                           boolean liveVoice,CancellationSignal signal) {
+        QuranLane lane=new QuranLane();
+        List<String> inputs=queries(null,queries);
+        for(int i=0;i<inputs.size();i++) {
+            cancelled(signal); UnifiedQuery intent=UnifiedQuery.parse(inputs.get(i),scope);
+            if(!intent.quran)continue;
+            SearchEngine.Response response=engine.search(intent.quranText,liveVoice?201:6236);
+            cancelled(signal);lane.responses.add(response);
+            int count=liveVoice?Math.min(200,response.results.size()):response.results.size();
+            lane.limited|=count<response.results.size();
+            for(int r=0;r<count;r++) {
+                if((r&31)==0)cancelled(signal);
+                putBest(lane.entries,new Entry(response,response.results.get(r),i));
+            }
+        }
+        cancelled(signal);
+        return lane;
+    }
+    static HadithLane hadith(HadithStore store,List<String> queries,int scope,CancellationSignal signal) {
+        if(signal==null)signal=new CancellationSignal();
+        cancelled(signal);HadithLane lane=new HadithLane();if(store==null)return lane;
+        List<String> inputs=queries(null,queries);
+        for(int i=0;i<inputs.size();i++) {
+            cancelled(signal);String q=inputs.get(i);
+            if(!UnifiedQuery.parse(q,scope).hadith)continue;
+            HadithStore.SearchPage page=store.searchPage(q,HADITH_PAGE_SIZE,0,signal);
+            cancelled(signal);addPage(lane,page,i);
+        }
+        cancelled(signal);
+        return lane;
+    }
+    static HadithLane more(HadithStore store,HadithLane previous,CancellationSignal signal) {
+        if(signal==null)signal=new CancellationSignal();
+        cancelled(signal);
+        HadithLane lane=new HadithLane();lane.entries.putAll(previous.entries);
+        lane.pages.putAll(previous.pages);lane.hypotheses.putAll(previous.hypotheses);lane.limited=previous.limited;
+        for(Map.Entry<String,HadithStore.SearchPage> e:previous.pages.entrySet()) {
+            cancelled(signal);HadithStore.SearchPage p=e.getValue();
+            if(canAdvance(p)) {
+                HadithStore.SearchPage page=store.searchPage(e.getKey(),HADITH_PAGE_SIZE,p.nextOffset,signal);
+                cancelled(signal);addPage(lane,page,previous.hypotheses.get(e.getKey()));
+            }
+        }
+        cancelled(signal);
+        return lane;
+    }
+    /** Loaded entries are re-ranked. Unloaded SQL pages are not a global relevance proof. */
+    static List<Entry> merge(QuranLane quran,HadithLane hadith) {
+        List<Entry> result=new ArrayList<>();
+        if(quran!=null)result.addAll(quran.entries.values());
+        if(hadith!=null)result.addAll(hadith.entries.values());
+        result.sort(ORDER);return result;
+    }
+    private static void addPage(HadithLane lane,HadithStore.SearchPage page,int hypothesis) {
+        lane.pages.put(page.query,page);lane.hypotheses.put(page.query,hypothesis);lane.limited|=page.limited;
+        // Retain an incomplete source total but stop a failed cursor from offering endless more.
+        lane.limited|=page.nextOffset<=page.offset&&page.nextOffset<page.total;
+        for(HadithStore.Hit hit:page.hits)putBest(lane.entries,new Entry(page.query,hit,hypothesis));
+    }
+    private static boolean canAdvance(HadithStore.SearchPage page) {
+        return page.nextOffset>page.offset&&page.nextOffset<page.total;
+    }
+    private static void putBest(Map<String,Entry> entries,Entry candidate) {
+        Entry existing=entries.get(candidate.id);
+        // Repeated/duplicate hypotheses cannot multiply a result's evidence or score.
+        if(existing==null||ORDER.compare(candidate,existing)<0)entries.put(candidate.id,candidate);
+    }
+    private static void cancelled(CancellationSignal signal) {
+        if(Thread.currentThread().isInterrupted())throw new CancellationException();
+        if(signal!=null)signal.throwIfCanceled();
+    }
+}

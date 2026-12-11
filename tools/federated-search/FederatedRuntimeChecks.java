@@ -1,0 +1,129 @@
+package com.aaris.quran;
+
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.OperationCanceledException;
+import com.aaris.quran.core.*;
+import java.io.File;
+import java.util.*;
+import java.util.concurrent.CancellationException;
+
+/** Executes the actual federator and HadithStore on the pinned host SQLite adapter. */
+public final class FederatedRuntimeChecks {
+    private static int checks;
+    private static void check(boolean value,String message) {
+        checks++;
+        if(!value)throw new AssertionError(message);
+    }
+    private static SearchEngine engine(int documents,String wording) {
+        List<SearchEngine.Document> docs=new ArrayList<>();
+        for(int i=1;i<=documents;i++)docs.add(new SearchEngine.Document(
+            new Ayah(2,i,wording,References.sha256(wording),i),""));
+        return new SearchEngine(docs);
+    }
+    private static void ordered(List<FederatedSearch.Entry> entries) {
+        Set<String> ids=new HashSet<>();
+        for(int i=0;i<entries.size();i++) {
+            if(!ids.add(entries.get(i).id))throw new AssertionError("Repeated source identity in unified list");
+            if(i>0&&FederatedSearch.ORDER.compare(entries.get(i-1),entries.get(i))>0)
+                throw new AssertionError("Loaded results are not ordered by descending evidence");
+        }
+        check(true,"Loaded source entries are unique and ordered");
+    }
+    public static void main(String[] args)throws Exception {
+        List<String> queries=FederatedSearch.queries("  alpha  beta  ",
+            Arrays.asList("alpha beta","alpha\tbeta","alpha\u00a0beta",null,"gamma","delta","ignored"));
+        check(queries.size()==3&&queries.get(0).equals("alpha  beta")&&queries.get(1).equals("gamma"),
+            "Duplicate spacing variants must not consume the N-best budget or alter the displayed wording");
+        check(FederatedSearch.queries("not alpha",Arrays.asList("alpha","नहीं alpha")).size()==3,
+            "Distinct polarity and scripts are not collapsed as duplicate alternatives");
+        check(FederatedSearch.queries(null,Arrays.asList(null,"\u00a0\t")).isEmpty(),
+            "Whitespace-only alternatives do not trigger retrieval");
+        String pasted="remembered passage ".repeat(1000);
+        check(FederatedSearch.queries(pasted,null).get(0).equals(pasted.trim()),
+            "Long pasted input is preserved for bounded retrieval planning");
+
+        SearchEngine many=engine(205,"كلمة مميزة");
+        FederatedSearch.QuranLane typed=FederatedSearch.quran(many,
+            Collections.singletonList("كلمة مميزة"),UnifiedQuery.ALL,false,null);
+        FederatedSearch.QuranLane voice=FederatedSearch.quran(many,
+            Collections.singletonList("كلمة مميزة"),UnifiedQuery.ALL,true,null);
+        check(typed.entries.size()==205&&!typed.limited,"Typed search exposes all fixture occurrences");
+        check(voice.entries.size()==200&&voice.limited,"Voice search has an explicit, accurately marked cap");
+        FederatedSearch.QuranLane exactCap=FederatedSearch.quran(engine(200,"كلمة مميزة"),
+            Collections.singletonList("كلمة مميزة"),UnifiedQuery.ALL,true,null);
+        check(exactCap.entries.size()==200&&!exactCap.limited,"Exactly 200 results must not claim nonexistent additional hits");
+        check(FederatedSearch.quran(many,Collections.singletonList("Bukhari 556"),UnifiedQuery.ALL,false,null).entries.isEmpty(),
+            "Explicit Hadith references cannot retrieve Quran pronunciation guesses");
+        FederatedSearch.QuranLane repeated=FederatedSearch.quran(many,
+            Arrays.asList("كلمة مميزة","كلمة   مميزة","كلمة مميزة"),UnifiedQuery.ALL,false,null);
+        check(repeated.responses.size()==1&&repeated.entries.size()==typed.entries.size(),
+            "Direct callers also receive bounded, duplicate-free query processing");
+
+        CancellationSignal canceled=new CancellationSignal();canceled.cancel();
+        boolean stopped=false;
+        try { FederatedSearch.quran(many,Collections.emptyList(),UnifiedQuery.ALL,false,canceled); }
+        catch(OperationCanceledException expected){stopped=true;}
+        check(stopped,"Cancellation is checked even for an empty Quran request");
+        stopped=false;
+        try { FederatedSearch.hadith(null,Collections.emptyList(),UnifiedQuery.ALL,canceled); }
+        catch(OperationCanceledException expected){stopped=true;}
+        check(stopped,"Cancellation is checked before an absent corpus returns");
+        stopped=false;Thread.currentThread().interrupt();
+        try { FederatedSearch.quran(many,Collections.singletonList("كلمة"),UnifiedQuery.ALL,false,null); }
+        catch(CancellationException expected){stopped=true;}
+        finally { Thread.interrupted(); }
+        check(stopped,"Worker interruption cancels a request before retrieval");
+
+        Context context=new Context(new File(args[0]),new File(args[1]));
+        try(HadithStore store=HadithStore.openIfBundled(context)) {
+            check(store!=null,"The pinned Arabic Hadith corpus must be present for this test");
+            String phrase="حدثنا قتيبة بن سعيد حدثنا";
+            List<String> one=Collections.singletonList(phrase);
+            FederatedSearch.HadithLane first=FederatedSearch.hadith(store,one,UnifiedQuery.ALL,null);
+            int total=first.totalForSingleQuery();
+            check(total>200&&first.entries.size()==100&&first.hasMore(),
+                "Common Hadith phrases return a first page and the total source occurrence count");
+            FederatedSearch.HadithLane duplicates=FederatedSearch.hadith(store,
+                Arrays.asList(phrase,phrase.replace(" ","   "),phrase),UnifiedQuery.ALL,null);
+            check(duplicates.pages.size()==1&&duplicates.entries.keySet().equals(first.entries.keySet()),
+                "Repeated N-best alternatives cannot duplicate pages or inflate evidence");
+            for(String id:first.entries.keySet())
+                if(first.entries.get(id).match().score!=duplicates.entries.get(id).match().score)
+                    throw new AssertionError("Duplicate alternatives inflated a match score");
+            check(true,"Duplicate alternatives leave match evidence unchanged");
+
+            FederatedSearch.QuranLane sameWording=FederatedSearch.quran(engine(1,phrase),one,
+                UnifiedQuery.ALL,false,null);
+            List<FederatedSearch.Entry> mixed=FederatedSearch.merge(sameWording,first);
+            ordered(mixed);
+            check(mixed.get(0).quran!=null,"Equivalent exact wording in both corpora keeps the Quran coordinate first");
+            check(FederatedSearch.hadith(store,Collections.singletonList("2:255"),UnifiedQuery.ALL,null).pages.isEmpty(),
+                "Quran coordinates skip Hadith entirely");
+
+            FederatedSearch.HadithLane next=FederatedSearch.more(store,first,null);
+            check(first.entries.size()==100&&first.pages.get(phrase).offset==0,
+                "Loading another page must not mutate the snapshot still on screen");
+            check(next.entries.size()>first.entries.size()&&next.entries.keySet().containsAll(first.entries.keySet()),
+                "Pagination retains previous hits and adds the next source page");
+            int pages=1;
+            while(next.hasMore()) {
+                int previous=next.entries.size();next=FederatedSearch.more(store,next,null);pages++;
+                check(next.entries.size()>previous,"Each available page must advance its source cursor");
+                if(pages>100)throw new AssertionError("Pagination did not terminate");
+            }
+            check(next.entries.size()==total&&next.totalForSingleQuery()==total,
+                "Every exact phrase occurrence remains reachable without duplicate IDs");
+            ordered(FederatedSearch.merge(sameWording,next));
+            stopped=false;
+            try { FederatedSearch.more(store,first,canceled); }
+            catch(OperationCanceledException expected){stopped=true;}
+            check(stopped&&first.entries.size()==100,"Canceled pagination cannot change the displayed snapshot");
+
+            FederatedSearch.HadithLane stalled=new FederatedSearch.HadithLane();
+            stalled.pages.put("fixture",new HadithStore.SearchPage("fixture",Collections.emptyList(),50,10,false,10));
+            check(!stalled.hasMore(),"A non-progressing source cursor cannot create an endless load-more action");
+        }
+        System.out.println("Federated runtime checks passed: "+checks+" (host adapter; not a phone benchmark)");
+    }
+}

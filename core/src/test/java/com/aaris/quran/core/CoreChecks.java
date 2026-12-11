@@ -175,6 +175,10 @@ public final class CoreChecks {
         check(!References.verify("[Q:1:1] plus \"unsourced quote\"",snapshot).passed(),"Unsupported quote cannot receive a verified badge");
         checks+=FragmentChecks.run();
         checks+=RankingChecks.run();
+        checks+=AdvancedSearchChecks.run();
+        checks+=VoiceChecks.run();
+        checks+=VoiceFollowChecks.run();
+        checks+=FederatedSearchChecks.run();
         checks+=ExportChecks.run();
         checks+=AmbientChecks.run();
         System.out.println("Core checks: "+checks+" passed");

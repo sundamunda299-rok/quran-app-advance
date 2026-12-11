@@ -1,0 +1,280 @@
+package com.aaris.quran.core;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+
+/**
+ * Conservative live-reading alignment, separate from broad search discovery. A search result
+ * may be useful with weak evidence; moving somebody's reading position needs stronger evidence.
+ * Run sourceMatch/observe on the search worker, not the Android drawing thread.
+ */
+public final class VoiceFollowTracker {
+    private static final int MAX_QUERY_TOKENS = 24, MAX_SOURCE_TOKENS = 4096, MAX_CANDIDATES = 64;
+    private static final long CONTENDER_WINDOW_MS = 5000L;
+
+    public static final class Match {
+        /** Half-open Unicode code-point offsets in the untouched original source. */
+        public final int start, end, activeStart, activeEnd;
+        public final int matched, exact, queryTokens, tailTokens, sourceTokens;
+        /** Retrieval evidence only; never a probability of correctness or authenticity. */
+        public final double score, coverage, density;
+        public final boolean tailMatched;
+        public final String sourceFingerprint;
+
+        private Match(SourceText source, int first, int last, int matched, int exact,
+                      int queryTokens, int tailTokens, boolean tailMatched) {
+            SourceText.Token beginning = source.tokens.get(first), active = source.tokens.get(last);
+            start = beginning.start; end = active.end;
+            activeStart = active.start; activeEnd = active.end;
+            this.matched = matched; this.exact = exact; this.queryTokens = queryTokens;
+            sourceTokens = source.tokens.size();
+            this.tailTokens = tailTokens; this.tailMatched = tailMatched;
+            coverage = queryTokens == 0 ? 0 : (double) matched / queryTokens;
+            density = (double) matched / (last - first + 1);
+            score = .70 * coverage + .20 * ((double) exact / Math.max(1, matched)) + .10 * density;
+            sourceFingerprint = Arabic.tolerant(source.range(first, last + 1).text);
+        }
+
+        public String activeText(String original) {
+            return original.substring(original.offsetByCodePoints(0, activeStart), original.offsetByCodePoints(0, activeEnd));
+        }
+    }
+
+    public static final class Candidate {
+        public final String id;
+        public final int ordinal;
+        public final Match match;
+        public Candidate(String id, int ordinal, Match match) {
+            if (id == null || id.isEmpty() || match == null) throw new IllegalArgumentException("Voice evidence");
+            this.id = id; this.ordinal = ordinal; this.match = match;
+        }
+        public Candidate(Ayah ayah, Match match) { this(ayah.id, ayah.ordinal, match); }
+    }
+
+    private String lastEvidence = "", contenderId = "";
+    private String lastAcceptedId = "";
+    private int lastAcceptedEnd = -1;
+    private long contenderSinceMs;
+    private int confirmations, contenderMatched, contenderActiveEnd;
+
+    public void reset() {
+        lastEvidence = contenderId = "";
+        lastAcceptedId = ""; lastAcceptedEnd = -1;
+        contenderSinceMs = 0;
+        confirmations = contenderMatched = contenderActiveEnd = 0;
+    }
+
+    /** Identical partial/final callbacks or reordered N-best alternatives do not add evidence. */
+    public static String evidenceKey(List<String> hypotheses) {
+        Set<String> distinct = new TreeSet<>();
+        if (hypotheses != null) for (String hypothesis : hypotheses) {
+            if (distinct.size() >= 3) break;
+            String key = TextMatch.normalize(hypothesis);
+            if (!key.isEmpty()) distinct.add(key);
+        }
+        return String.join("\n", distinct);
+    }
+
+    public int preferredCodePointFor(String sourceId) {
+        return lastAcceptedId.equals(sourceId) ? lastAcceptedEnd : -1;
+    }
+
+    /** Bounded candidates come from the current page, its successor, and indexed search. */
+    public Candidate observe(List<Ayah> ayahs, List<String> hypotheses, String currentId,
+                             int currentOrdinal, long nowMs) {
+        if (ayahs == null || hypotheses == null) return null;
+        Map<String, Candidate> candidates = new LinkedHashMap<>();
+        for (Ayah ayah : ayahs) {
+            if (candidates.size() >= MAX_CANDIDATES) break;
+            if (ayah == null || candidates.containsKey(ayah.id)) continue;
+            Match best = null;
+            for (int index = 0; index < Math.min(3, hypotheses.size()); index++) {
+                Match match = sourceMatch(ayah.arabic, hypotheses.get(index), preferredCodePointFor(ayah.id));
+                if (match != null && (best == null || compareEvidence(match, best) < 0)) best = match;
+            }
+            if (best != null) candidates.put(ayah.id, new Candidate(ayah, best));
+        }
+        return update(new ArrayList<>(candidates.values()), evidenceKey(hypotheses), currentId, currentOrdinal, nowMs);
+    }
+
+    /**
+     * Generic entry point for Quran or Hadith identities. Only exact repeated-text ties receive
+     * a continuity preference. Distant/cross-source changes require two changed utterance updates.
+     */
+    public Candidate update(List<Candidate> supplied, String distinctEvidenceKey,
+                            String currentId, int currentOrdinal, long nowMs) {
+        if (distinctEvidenceKey == null || distinctEvidenceKey.isEmpty() || distinctEvidenceKey.equals(lastEvidence)) return null;
+        lastEvidence = distinctEvidenceKey;
+        List<Candidate> candidates = new ArrayList<>();
+        if (supplied != null) for (Candidate candidate : supplied) {
+            if (candidates.size() >= MAX_CANDIDATES) break;
+            if (candidate != null && eligible(candidate, currentId, currentOrdinal)) candidates.add(candidate);
+        }
+        candidates.sort((a, b) -> {
+            int evidence = compareEvidence(a.match, b.match);
+            if (samePassageEvidence(a.match, b.match)) {
+                int nearby = Integer.compare(continuity(a, currentId, currentOrdinal), continuity(b, currentId, currentOrdinal));
+                if (nearby != 0) return nearby;
+            }
+            if (evidence != 0) return evidence;
+            return a.id.compareTo(b.id);
+        });
+        if (candidates.isEmpty()) { resetContender(); return null; }
+        Candidate best = candidates.get(0);
+        if (candidates.size() > 1) {
+            Candidate second = candidates.get(1);
+            boolean continuityResolves = samePassageEvidence(best.match, second.match)
+                    && continuity(best, currentId, currentOrdinal) < continuity(second, currentId, currentOrdinal)
+                    && continuity(best, currentId, currentOrdinal) <= 1;
+            boolean clearEvidence = best.match.tailTokens > second.match.tailTokens
+                    || best.match.matched >= second.match.matched + 2
+                    || best.match.matched >= second.match.matched && best.match.score - second.match.score >= .12;
+            if (!continuityResolves && !clearEvidence) { resetContender(); return null; }
+        }
+        int nearby = continuity(best, currentId, currentOrdinal);
+        if (nearby <= 1) { resetContender(); return accepted(best); }
+        if (!best.id.equals(contenderId) || nowMs < contenderSinceMs || nowMs - contenderSinceMs > CONTENDER_WINDOW_MS) {
+            contenderId = best.id;
+            contenderSinceMs = nowMs;
+            confirmations = 1;
+            contenderMatched = best.match.matched;
+            contenderActiveEnd = best.match.activeEnd;
+            return null;
+        }
+        // A changed ASR string containing only new unmatched noise is not new support.
+        if (best.match.matched <= contenderMatched && best.match.activeEnd <= contenderActiveEnd) return null;
+        if (++confirmations < 2) return null;
+        resetContender();
+        return accepted(best);
+    }
+
+    private Candidate accepted(Candidate candidate) {
+        lastAcceptedId = candidate.id;
+        lastAcceptedEnd = candidate.match.activeEnd;
+        return candidate;
+    }
+
+    private void resetContender() { contenderId = ""; contenderSinceMs = 0; confirmations = contenderMatched = contenderActiveEnd = 0; }
+
+    private static boolean eligible(Candidate candidate, String currentId, int currentOrdinal) {
+        Match match = candidate.match;
+        boolean shortContinuation = match.sourceTokens == 1 && match.matched == 1 && match.exact == 1 && match.queryTokens == 1
+                && continuity(candidate, currentId, currentOrdinal) <= 1;
+        return match.tailMatched && match.coverage >= .55 && match.density >= .30 && match.score >= .66
+                && (shortContinuation || match.matched >= 2 && match.exact >= 2 && match.tailTokens >= 2);
+    }
+
+    private static int continuity(Candidate candidate, String currentId, int currentOrdinal) {
+        if (candidate.id.equals(currentId)) return 0;
+        // Quran ordinals are canonical across surahs. Hadith numbering is source-specific and
+        // must never be treated as a canonical next-narration sequence.
+        if (currentId != null && currentId.startsWith("Q:") && candidate.id.startsWith("Q:")
+                && currentOrdinal >= 0 && candidate.ordinal == currentOrdinal + 1) return 1;
+        return 2;
+    }
+
+    private static boolean samePassageEvidence(Match a, Match b) {
+        return compareEvidence(a, b) == 0 && a.sourceFingerprint.equals(b.sourceFingerprint);
+    }
+
+    private static int compareEvidence(Match a, Match b) {
+        int result = Boolean.compare(b.tailMatched, a.tailMatched);
+        if (result == 0) result = Integer.compare(b.tailTokens, a.tailTokens);
+        if (result == 0) result = Integer.compare(b.matched, a.matched);
+        if (result == 0) result = Integer.compare(b.exact, a.exact);
+        if (result == 0) result = Double.compare(b.score, a.score);
+        return result;
+    }
+
+    /**
+     * Bounded local token alignment. Original source spans are retained, including vowel marks
+     * and supplementary characters. Meaning-only/cross-script hits deliberately have no guessed
+     * Arabic word offsets. One-edit repairs require long same-script words and exact anchors.
+     */
+    public static Match sourceMatch(String original, String spoken) {
+        return sourceMatch(original, spoken, -1);
+    }
+
+    /** Prefer a known current occurrence only when two source alignments have equal evidence. */
+    public static Match sourceMatch(String original, String spoken, int preferredCodePoint) {
+        if (original == null || spoken == null || original.isEmpty() || spoken.trim().isEmpty()) return null;
+        SourceText source = new SourceText(original);
+        List<String> query = new ArrayList<>(TextMatch.tokens(spoken));
+        if (query.size() > MAX_QUERY_TOKENS) query = new ArrayList<>(query.subList(query.size() - MAX_QUERY_TOKENS, query.size()));
+        int m = query.size(), n = source.tokens.size();
+        if (m == 0 || n == 0 || n > MAX_SOURCE_TOKENS) return null;
+        String[] keys = new String[n];
+        for (int index = 0; index < n; index++) keys[index] = TextMatch.normalize(source.tokens.get(index).key);
+        int width = n + 1;
+        float[] scores = new float[(m + 1) * width];
+        byte[] path = new byte[scores.length];
+        byte[] kinds = new byte[scores.length];
+        for (int q = 1; q <= m; q++) {
+            if (Thread.currentThread().isInterrupted()) return null;
+            for (int s = 1; s <= n; s++) {
+                int at = q * width + s;
+                int kind = kind(query.get(q - 1), keys[s - 1]);
+                kinds[at] = (byte) kind;
+                float diagonal = scores[at - width - 1] + (kind == 2 ? 4f : kind == 1 ? 2.5f : -3f);
+                float skipSource = scores[at - 1] - (isInterruption(keys[s - 1]) ? .55f : 1.2f);
+                float skipQuery = scores[at - width] - 1.8f;
+                if (diagonal > 0 && diagonal >= skipSource && diagonal >= skipQuery) {
+                    scores[at] = diagonal; path[at] = 1;
+                } else if (skipSource > 0 && skipSource >= skipQuery) {
+                    scores[at] = skipSource; path[at] = 2;
+                } else if (skipQuery > 0) {
+                    scores[at] = skipQuery; path[at] = 3;
+                }
+            }
+        }
+        Match best = null;
+        for (int endpoint = 1; endpoint <= n; endpoint++) {
+            if (kinds[m * width + endpoint] == 0 || path[m * width + endpoint] != 1) continue;
+            int q = m, s = endpoint, first = n, last = -1, firstQuery = m, count = 0, exact = 0, tail = 0;
+            boolean[] matchedQuery = new boolean[m];
+            while (q > 0 && s > 0) {
+                int at = q * width + s;
+                if (path[at] == 0) break;
+                if (path[at] == 1) {
+                    if (kinds[at] > 0) {
+                        count++; if (kinds[at] == 2) exact++;
+                        matchedQuery[q - 1] = true;
+                        if (q > Math.max(0, m - 6)) tail++;
+                        first = Math.min(first, s - 1); last = Math.max(last, s - 1);
+                        firstQuery = Math.min(firstQuery, q - 1);
+                    }
+                    q--; s--;
+                } else if (path[at] == 2) s--;
+                else q--;
+            }
+            if (count == 0) continue;
+            boolean polarity = true;
+            for (int index = 0; index < m; index++) if (TextMatch.negative(query.get(index)) && !matchedQuery[index]) { polarity = false; break; }
+            if (!polarity) continue;
+            Match match = new Match(source, first, last, count, exact, m - firstQuery, tail, matchedQuery[m - 1]);
+            int comparison = best == null ? -1 : compareEvidence(match, best);
+            if (comparison < 0 || comparison == 0 && preferredCodePoint >= 0
+                    && Math.abs((long) match.activeEnd - preferredCodePoint) < Math.abs((long) best.activeEnd - preferredCodePoint)) best = match;
+        }
+        return best;
+    }
+
+    private static final Set<String> INTERRUPTIONS = new HashSet<>(Arrays.asList("قال", "فقال", "يعني", "حدثنا", "اخبرنا"));
+    private static boolean isInterruption(String key) { return INTERRUPTIONS.contains(key); }
+
+    private static int kind(String query, String source) {
+        if (query.equals(source)) return 2;
+        if (TextMatch.negative(query) || TextMatch.negative(source)) return 0;
+        if (query.length() < 5 || source.length() < 5 || Math.abs(query.length() - source.length()) > 1) return 0;
+        if (Character.UnicodeScript.of(query.codePointAt(0)) != Character.UnicodeScript.of(source.codePointAt(0))) return 0;
+        // A long word must also retain a boundary anchor; avoid all-pairs phonetic collapse.
+        if (query.charAt(0) != source.charAt(0) && query.charAt(query.length() - 1) != source.charAt(source.length() - 1)) return 0;
+        return TextMatch.distance(query, source, 1) <= 1 ? 1 : 0;
+    }
+}

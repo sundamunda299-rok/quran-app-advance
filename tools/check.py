@@ -92,7 +92,8 @@ def main():
     assets = ROOT / 'app/src/main/assets'
     easy_hindi = check_runtime_pack(ROOT)
     print(f"PASS: easy Hindi shipped hashes, canonical links and exports ({easy_hindi['ayahs']} ayahs)")
-    subprocess.run([sys.executable, str(ROOT / 'docs/easy-hindi-reviews/juz-01-word-review-2026-12-10/verify.py')], check=True, cwd=ROOT)
+    # Replay the sealed review with its historical runtime; keep all CURRENT content gates.
+    subprocess.run([sys.executable, str(ROOT / 'tools/check_para1_preservation.py')], check=True, cwd=ROOT)
     subprocess.run([sys.executable, str(ROOT / 'tools/test_quran_gloss_mapping.py')], check=True, cwd=ROOT)
     manifest = json.loads((assets / 'content-manifest.json').read_text())
     assert manifest.get('schema_version') == 2, 'Quran phrase gloss schema is missing'
@@ -379,7 +380,10 @@ def main():
     assert 'icon.setType(saved?"bookmark-filled":"bookmark")' in main_activity_text and 'case "bookmark-filled":' in glass_text, 'Saved ayahs need an unmistakable filled bookmark state without adding text clutter'
     assert 'f.setOnClickListener(v->{v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);action.run();});' in main_activity_text, 'Icon controls should provide subtle system-respecting tactile confirmation'
     assert 'chip.setOnClickListener(v->{v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);click.run();});' in main_activity_text, 'Compact action chips should provide subtle system-respecting tactile confirmation'
-    assert 'View voice=actionChip("mic","Voice search",this::voiceSearch);fieldContainer.addView(voice,new LinearLayout.LayoutParams(-1,-2));' in main_activity_text, 'Voice search should expose the existing microphone symbol instead of a text-only secondary action'
+    voice_dock_text = (ROOT / 'app/src/main/java/com/aaris/quran/VoiceDock.java').read_text(encoding='utf-8')
+    assert 'voiceDock=new VoiceDock(this,this::voiceSearch,this::voiceOptions)' in main_activity_text and 'new Glass.Icon(context,"mic")' in voice_dock_text, 'Voice search must expose the accessible embedded microphone symbol'
+    assert 'voiceLayer.setLayoutDirection(View.LAYOUT_DIRECTION_LTR)' in main_activity_text and 'Gravity.END|Gravity.BOTTOM' in main_activity_text, 'The microphone must stay in the requested right corner without changing the reader text direction'
+    assert 'Stop microphone' in voice_dock_text and 'button.setContentDescription' in voice_dock_text and 'button.setOnLongClickListener' in voice_dock_text, 'The dock must expose Stop and discoverable voice/language options'
     assert 'b.setOnClickListener(v->{v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);click.run();});' in main_activity_text and 'v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);boolean saved=learning.toggleBookmark' in main_activity_text, 'Text CTAs and bookmark actions should keep restrained tactile confirmation'
     assert 'box.setOnClickListener(v->{v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);click.run();});' in main_activity_text, 'Dashboard quick actions should use the same restrained tactile confirmation as the rest of the app'
     assert 'hadithCatalogRow(info.nameEn,info.nameAr,info.count,()->hadithCollection(info.id))' in main_activity_text and 'Glass.cardMotion(entry);' in main_activity_text and 'hadithRecord(record.id);});Glass.cardMotion(c);' in main_activity_text, 'Hadith collection and record rows must use restrained press motion'
@@ -663,7 +667,7 @@ def main():
     assert 'metadata==null?store.grades' not in main_activity_text, 'Search cards must not query Hadith grades on the UI thread'
     assert 'hadith&&app.hadith.record(id)==null' not in main_activity_text, 'Saved Hadith shortcut validation must not query SQLite on the UI thread'
     assert 'Loading Arabic source evidence and grades' in main_activity_text and 'hadithBrowseWorker.submit' in research_pdf_share, 'Hadith comparison preview must load grades off the UI thread'
-    assert permissions == {'android.permission.INTERNET', 'android.permission.SYSTEM_ALERT_WINDOW',
+    assert permissions == {'android.permission.INTERNET', 'android.permission.RECORD_AUDIO', 'android.permission.SYSTEM_ALERT_WINDOW',
                            'android.permission.FOREGROUND_SERVICE',
                            'android.permission.FOREGROUND_SERVICE_SPECIAL_USE',
                            'android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK',
