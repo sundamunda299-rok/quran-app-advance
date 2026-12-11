@@ -108,6 +108,48 @@ public final class HadithRuntimeChecks {
             List<String> intentionWords=TextMatch.tokens(intentions.arabic);
             check(intentionWords.containsAll(Arrays.asList("الاعمال","بالنيات"))
                 &&intentionWords.stream().noneMatch(TextMatch::negative),"The polarity fixture changed");
+            for(String query:new String[]{"انماالاعمالبالنيات","انماالاعمال بالنيات","انما الاعمالبالنيات",
+                    "انما الاع مال بالنيات","إِنَّمَاالأَعْمَالُبِالنِّيَّاتِ","Bukhari انماالاعمالبالنيات"}){
+                SQLiteDatabase.fullRecordsRead.set(0);
+                HadithStore.SearchPage joined=store.searchPage(query,200,0);
+                HadithStore.Hit intended=joined.hits.stream().filter(hit->hit.record.id.equals(intentions.id)).findFirst().orElse(null);
+                check(intended!=null,"Joined/split source spacing lost Bukhari 1: "+query);
+                check(intended.record.arabic.equals(intentions.arabic)&&joined.query.equals(query),
+                    "Spacing retrieval changed original source/query text");
+                check(intended.evidenceQuery.equals("انما الاعمال بالنيات")&&intended.match.spacingRepaired&&intended.match.verifiedSpacing
+                    &&intended.match.exact==0&&!intended.match.phrase,
+                    "Spacing evidence was missing or presented as an exact original quotation");
+                check(SQLiteDatabase.fullRecordsRead.get()<=HadithSearchPlan.CANDIDATE_LIMIT+1&&joined.limited,
+                    "Spacing recall exceeded its payload budget or claimed an exhaustive total");
+            }
+            for(String query:new String[]{"لاانماالاعمالبالنيات","ولاالاعمالبالنيات","Bukhari ولاالاعمال بالنيات",
+                    "ولاالاعمالبالنيات "+"زز".repeat(48)+" الاعمال بالنيات"})
+                check(store.searchPage(query,200,0).hits.stream().noneMatch(hit->hit.record.id.equals(intentions.id)),
+                    "A joined negative was omitted by a spacing/fuzzy lane: "+query);
+            for(String query:new String[]{"زز","ضظضظ","زززززز"})
+                check(store.searchPage(query,200,0).hits.isEmpty(),"Short nonsense acquired a spacing match: "+query);
+            HadithStore.SearchPage ordinaryPair=store.searchPage("الاعمال بالنيات",200,0);
+            HadithStore.SearchPage reversedPair=store.searchPage("بالنيات الاعمال",200,0);
+            check(ordinaryPair.total==reversedPair.total&&!ordinaryPair.limited&&!reversedPair.limited
+                &&ordinaryPair.hits.stream().anyMatch(hit->hit.record.id.equals(intentions.id)&&!hit.match.spacingRepaired),
+                "The spacing lane changed exhaustive literal-pair behavior");
+            CancellationSignal spacingCancelled=new CancellationSignal();boolean[] observedSpacing={false};
+            SQLiteDatabase.fullRecordsRead.set(0);
+            SQLiteDatabase.queryObserver=(sql,signal)->{
+                if(sql.startsWith("SELECT token,df FROM search_vocabulary")){
+                    check(signal==spacingCancelled,"Vocabulary lookup lost its cancellation signal");
+                    observedSpacing[0]=true;spacingCancelled.cancel();
+                }
+            };
+            boolean cancelledSpacing=false;
+            try{store.searchPage("انماالاعمال بالنيات",50,0,spacingCancelled);}
+            catch(OperationCanceledException expected){cancelledSpacing=true;}
+            finally{SQLiteDatabase.queryObserver=null;}
+            check(cancelledSpacing&&observedSpacing[0]&&SQLiteDatabase.fullRecordsRead.get()==0,
+                "Cancelled spacing recall continued into source payloads");
+            check(store.searchPage("Bukhari 1",1,0).hits.get(0).record.arabic.equals(intentions.arabic),
+                "A cancelled spacing query damaged later source reads");
+            System.out.println("Arabic spacing: joined/split/vocalized source cases, negative controls, bounded payloads and cancellation passed");
             for(String query:new String[]{"Bukhari ولا الاعمال بالنيات","Bukhari بالنيات فلا الاعمال"}){
                 HadithStore.SearchPage negative=store.searchPage(query,200,0);
                 check(negative.hits.stream().noneMatch(hit->hit.record.id.equals(intentions.id)),

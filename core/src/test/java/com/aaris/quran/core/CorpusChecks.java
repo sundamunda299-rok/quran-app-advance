@@ -30,6 +30,9 @@ public final class CorpusChecks {
             {"صبر صلاة","Q:2:45"},{"الصلاة صبر","Q:2:45"},
             {"المستقيم اهدنا","Q:1:6"},{"قل احذ","Q:112:1"},
             {"قل هوالله احد","Q:112:1"},
+            {"قلهواللهاحد","Q:112:1"},
+            {"ولاتقتلواانفسكم","Q:4:29"},{"ولاتقتلوا انفسكم","Q:4:29"},{"ولا تقتلواانفسكم","Q:4:29"},
+            {"ولات حين مناص","Q:38:3"},
             {"الصبر नमाज़","Q:2:45"},
             {"rahman rahim","Q:1:3"},{"rahim rahman","Q:1:3"},{"rahmaan raheem","Q:1:3"},
             {"रहमान रहीम","Q:1:3"},
@@ -68,6 +71,18 @@ public final class CorpusChecks {
         if(repairedSpace.variants.stream().noneMatch(v->v.spacingRepaired)||
             repairedSpace.variants.stream().anyMatch(v->!v.original.equals("قل هوالله احد")))
             throw new AssertionError("Real-corpus spacing repair lost original query provenance");
+        for(String query:Arrays.asList("قلهواللهاحد","ولاتقتلواانفسكم","ولاتقتلوا انفسكم","ولا تقتلواانفسكم")){
+            SearchEngine.Response response=engine.search(query,6236);
+            String expected=query.startsWith("قل")?"Q:112:1":"Q:4:29";
+            if(response.results.isEmpty()||!response.results.get(0).ayah.id.equals(expected))
+                throw new AssertionError("Full-corpus joined Arabic ranking failed: "+query);
+            SearchEngine.Result first=response.results.get(0);
+            if(!first.match.spacingRepaired||!first.match.verifiedSpacing||first.match.exact!=0||first.match.phrase||first.evidenceQuery.isEmpty()
+                    ||!response.query.equals(query))throw new AssertionError("Spacing evidence lost original query provenance");
+            if(!query.startsWith("قل")&&response.results.stream().anyMatch(result->result.ayah.id.equals("Q:2:54")||result.ayah.id.equals("Q:4:66")))
+                throw new AssertionError("Joined negative escaped through an original morphology or derived variant lane");
+        }
+        System.out.println("Joined Arabic source spans + protected negative boundaries: PASS");
         Map<String,Ayah> byId=new HashMap<>();for(SearchEngine.Document document:documents)byId.put(document.ayah.id,document.ayah);
         String mixed=byId.get("Q:94:6").arabic+" "+byId.get("Q:1:6").arabic;
         SearchEngine.Response split=engine.search(mixed,10);

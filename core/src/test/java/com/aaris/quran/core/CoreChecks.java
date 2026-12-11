@@ -177,6 +177,8 @@ public final class CoreChecks {
         checks+=RankingChecks.run();
         checks+=PronunciationChecks.run();
         checks+=AdvancedSearchChecks.run();
+        checks+=WordSpacingChecks.run();
+        checks+=QuranSpacingChecks.run();
         checks+=VoiceChecks.run();
         checks+=VoiceBiasChecks.run();
         checks+=VoiceFollowChecks.run();

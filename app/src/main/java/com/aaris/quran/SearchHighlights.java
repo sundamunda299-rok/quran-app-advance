@@ -9,6 +9,7 @@ import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.List;
 import java.util.Set;
 
 /** Highlights only attested original characters, never guessed translation/root offsets. */
@@ -17,26 +18,36 @@ final class SearchHighlights {
     private static final int CONTEXT_BEFORE=2,CONTEXT_AFTER=6;
     private SearchHighlights() { }
     static CharSequence marked(String original,String query,int color) {
+        return marked(original,query,color,false);
+    }
+    static CharSequence marked(String original,String query,int color,boolean contiguous) {
         if(original==null||original.isEmpty())return "";
         Set<String> keys=new HashSet<>(TextMatch.tokens(query));
         if(keys.isEmpty())return original;
+        SourceText source=new SourceText(original);
+        int[] span=contiguous?contiguousSpan(source,TextMatch.tokens(query)):null;
+        if(contiguous&&span==null)return original;
         SpannableString marked=null;
-        int previousCodePoint=0,previousUtf16=0;
-        for(SourceText.Token token:new SourceText(original).tokens) {
+        int previousCodePoint=0,previousUtf16=0,index=0;
+        for(SourceText.Token token:source.tokens) {
             // Advance from the previous source token, not from offset zero for every word.
             // The latter is quadratic on long vocalized Hadith and splits surrogate offsets
             // if somebody replaces code-point arithmetic with a raw char-index shortcut.
             int start=original.offsetByCodePoints(previousUtf16,token.start-previousCodePoint);
             int end=original.offsetByCodePoints(start,token.end-token.start);
             previousCodePoint=token.end;previousUtf16=end;
-            if(keys.contains(TextMatch.normalize(token.key))){
+            if((span==null||index>=span[0]&&index<=span[1])&&keys.contains(TextMatch.normalize(token.key))){
                 if(marked==null)marked=new SpannableString(original);
                 marked.setSpan(new BackgroundColorSpan(color),start,end,Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
+            index++;
         }
         return marked==null?original:marked;
     }
     static String snippet(String original,String query) {
+        return snippet(original,query,false);
+    }
+    static String snippet(String original,String query,boolean contiguous) {
         if(original==null||original.isEmpty())return "";
         SourceText source=new SourceText(original);
         if(source.tokens.isEmpty())return original;
@@ -51,7 +62,11 @@ final class SearchHighlights {
         Map<String,Integer> counts=new HashMap<>();
         ArrayDeque<Integer> positions=new ArrayDeque<>();
         int first=0,last=0,best=0,bestSpan=Integer.MAX_VALUE,bestCharacters=Integer.MAX_VALUE;
-        for(int i=0;i<source.tokens.size();i++) {
+        int[] witnessed=contiguous?contiguousSpan(source,TextMatch.tokens(query)):null;
+        if(witnessed!=null&&fits(source,witnessed[0],witnessed[1])){
+            first=witnessed[0];last=witnessed[1];best=keys.size();
+        }
+        for(int i=0;!contiguous&&i<source.tokens.size();i++) {
             if(hits[i]==null)continue;
             counts.put(hits[i],counts.getOrDefault(hits[i],0)+1);positions.addLast(i);
             while(positions.size()>1&&!fits(source,positions.peekFirst(),i))removeFirst(positions,counts,hits);
@@ -88,6 +103,18 @@ final class SearchHighlights {
         int start=first==0?0:original.offsetByCodePoints(0,source.tokens.get(first).start);
         int end=last==source.tokens.size()-1?original.length():original.offsetByCodePoints(0,source.tokens.get(last).end);
         return (start>0?"… ":"")+original.substring(start,end)+(end<original.length()?" …":"");
+    }
+    /** Repaired spacing evidence must point to the same ordered source phrase, not a nearby bag of words. */
+    private static int[] contiguousSpan(SourceText source,List<String> query){
+        if(query.isEmpty())return null;
+        String[] words=new String[source.tokens.size()];
+        for(int i=0;i<words.length;i++)words[i]=TextMatch.normalize(source.tokens.get(i).key);
+        for(int start=0;start+query.size()<=words.length;start++){
+            boolean matched=true;
+            for(int j=0;j<query.size();j++)if(!query.get(j).equals(words[start+j])){matched=false;break;}
+            if(matched)return new int[]{start,start+query.size()-1};
+        }
+        return null;
     }
     private static boolean fits(SourceText source,int first,int last){
         return last-first+1<=SNIPPET_WORDS&&source.tokens.get(last).end-source.tokens.get(first).start<=SNIPPET_CODE_POINTS;

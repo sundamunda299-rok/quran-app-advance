@@ -42,6 +42,8 @@ public final class FederatedSearchChecks {
         repairs.put("wirds",Collections.singletonList("words"));
         TextMatch repaired=TextMatch.compare(Arrays.asList("ancher","wirds"),
             Arrays.asList("anchor","words"),repairs,Collections.emptyMap());
+        TextMatch verifiedSpacing=phrase.withVerifiedSpacingRepair();
+        TextMatch genericSpacing=phrase.withSpacingRepair();
 
         Hit exactQ=new Hit(false,phrase,true,0,"Q:1:1");
         Hit exactH=new Hit(false,phrase,false,0,"H:fixture:1");
@@ -63,12 +65,25 @@ public final class FederatedSearchChecks {
         check(compare(exactH,new Hit(false,reordered,false,0,"H:fixture:5"))<0,
             "The exact phrase precedes reordered wording with otherwise complete coverage");
         check(compare(exactH,exactH)==0,"Identical result keys compare equal");
+        Hit compactQ=new Hit(false,verifiedSpacing,true,0,"Q:112:1");
+        Hit compactH=new Hit(false,verifiedSpacing,false,0,"H:quoted:1");
+        check(compare(compactQ,compactH)<0,
+            "An equally verified compact source quotation keeps its Quran coordinate before Hadith quotations");
+        check(verifiedSpacing.exact==0&&!verifiedSpacing.phrase&&verifiedSpacing.spacingRepaired,
+            "Compact source priority must not relabel restored spacing as literal input");
+        check(compare(new Hit(false,genericSpacing,true,0,"Q:112:1"),
+                new Hit(false,genericSpacing,false,0,"H:generic:1"))>0,
+            "Generic spacing repairs do not receive an unproved source-quotation bonus");
+        check(compare(new Hit(false,verifiedSpacing,true,2,"Q:112:1"),compactH)>0,
+            "Verified spacing does not override the primary speech hypothesis with a later Quran alternative");
+        check(compare(compactQ,exactH)>0,
+            "A repaired source passage cannot outrank stronger literal Hadith evidence by corpus preference");
 
         // A lexicographic order must be valid for TimSort under every source/hypothesis mix.
         // Pairwise near-equal score bonuses can create cycles; this checks that none exist.
         List<Hit> samples=new ArrayList<>();
         int id=0;
-        for(TextMatch evidence:Arrays.asList(phrase,reordered,gapped,partial,repaired))
+        for(TextMatch evidence:Arrays.asList(phrase,reordered,gapped,partial,repaired,verifiedSpacing,genericSpacing))
             for(boolean quran:new boolean[]{false,true})
                 for(int hypothesis=0;hypothesis<3;hypothesis++)
                     samples.add(new Hit(false,evidence,quran,hypothesis,"fixture:"+(id++)));

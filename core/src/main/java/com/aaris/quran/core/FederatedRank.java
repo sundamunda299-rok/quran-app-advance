@@ -23,11 +23,14 @@ public final class FederatedRank {
         // wording actually shown in the query box from hypothesis #1.
         c = Integer.compare(hypothesisA, hypothesisB);
         if (c != 0) return c;
-        // When the same query's exact wording occurs in both sources, keep the Quran
-        // coordinate first. This never promotes weaker Quran evidence over a stronger Hadith.
+        // When the same query has literal or verified compact-character passage evidence
+        // in both sources, keep the Quran coordinate first. Restored spacing remains
+        // nonliteral evidence: it has no exact tokens and never sets the phrase flag.
+        // This never promotes weaker Quran evidence over a stronger Hadith.
         // Explicit corpus tie keys keep the comparator transitive when the Quran-only
-        // specificity tie below is applied. Non-phrase corpus ties retain H before Q.
-        c = a.phrase ? Boolean.compare(quranB,quranA) : Boolean.compare(quranA,quranB);
+        // specificity tie below is applied. TextMatch.compareRank already compared both
+        // proof bits, so equal evidence agrees on this bucket; generic spacing is excluded.
+        c = a.phrase || a.verifiedSpacing ? Boolean.compare(quranB,quranA) : Boolean.compare(quranA,quranB);
         if(c!=0)return c;
         if(quranA){
             // A single topic word is not a uniquely remembered passage. Keep its existing
