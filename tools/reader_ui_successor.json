@@ -5,8 +5,8 @@
   "successors": {
     ".github/workflows/verify-offline-content.yml": {
       "before": "d8ab043506dc940ac816c3eca4d9581cb604b2e61ad478da9ffdbfff54396669",
-      "after": "02fcf26e21d14a70577483a7533d55f71e218d091a40e0ffa690f35e40ed4627",
-      "reason": "Authenticate the exact UI successor and route the unchanged historical publication checks to their accepted checkout; retain every live content, native and Android gate."
+      "after": "e8dfc286e785f1b621c5bbb08f06ab67cf27c10819a214727d81702952513f95",
+      "reason": "Authenticate the exact UI successor and route unchanged frozen publication/semantic checks and their mutation suites to the accepted checkout with identical content; retain global live content, native and Android gates."
     },
     "app/build.gradle": {
       "before": "5fd7859ea4ac6c3c60bd71bbc387115af86947344becd665427cdf21233c850c",
@@ -27,10 +27,15 @@
       "before": "3cf24da6f83e21aaa7d3ef9072959564411997d4f4cbe52b6a539566ceee37b7",
       "after": "1878e6a85ed6e71350c4bd44648a77d6493f9a354191ebd312c7b5e92a8a3708",
       "reason": "Retain all 336 native methods, update three scroll expectations for persistent selection, and add two attached-reader timeout, scroll and gesture regressions."
+    },
+    "tools/check.py": {
+      "before": "293051c423440d421e72bd70ffccce4977629d4b4a7966d41365030c3db48ff4",
+      "after": "42842c1c2d6d5f55a9d0d62058a6582a9e1d2b995f75fe51c161a51d1ccb1053",
+      "reason": "Route only the frozen Para 1 semantic invocation through the exact authenticated successor, retaining full published parity/scope/reading checks on identical content and every other live global/content/Android check; manual runs use an owned temporary worktree."
     }
   },
   "addedFiles": {
-    "tools/test_reader_ui_successor.py": "32527a8ee6bf58a42632185d0c754569dd6b5b586b881a440963a8fb6540b172",
-    "tools/verify_reader_ui_successor.py": "8e38965e4306c1f967a7557d38c5a0d42bcf6918e53c18a0ea48cbd79559c3a7"
+    "tools/test_reader_ui_successor.py": "882f365d446ee7bf67c0a2fc90db7164931b542cb9f532c14b1fa9aeb0b09dd2",
+    "tools/verify_reader_ui_successor.py": "a947fd4bbca14ec7f82650c7ed5243bda6015f735d8f07e5f6e2089443315c9c"
   }
 }

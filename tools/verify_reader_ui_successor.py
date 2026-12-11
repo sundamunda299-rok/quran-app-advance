@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Verify the exact reader UI successor while retaining historical content gates.
 
-The accepted publication freezes its whole source tree. Its original verifier
-and mutation tests run unchanged in an authenticated checkout of that tree.
-Every content file stays identical here; the current semantic, native reader,
-Android build and lint checks continue to run on the live checkout.
+The accepted publication freezes its whole source tree. Its original publication
+and full semantic checks, including mutation tests, run unchanged in an
+authenticated checkout. Exact live content equality makes those semantic results
+applicable here. Global content checks, the native reader, Android build and lint
+continue to run on the live checkout. Manual checks use an owned temporary
+worktree from accepted Git objects when CI has not supplied its prepared snapshot.
 """
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 from functools import lru_cache
 import hashlib
 import importlib.util
@@ -18,23 +21,27 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = '4a058cdf45e78a18c38c97396eeb0439a52830b3'
 BASELINE_TREE = '689807d5d305a0eff98f1f4dd622217ccb97e86c'
 BASELINE_FILE_COUNT = 4273
-CONTRACT_SHA256 = 'e19f5888d8a7f4148bf7a5de8fd4b5a6d2ff2e418de693c67522891071fd8516'
+CONTRACT_SHA256 = '4af713d5b61fffcd927bd01d425287540340546143f2b08e39f2ec5bbe84c95d'
 SELF = 'tools/verify_reader_ui_successor.py'
 CONTRACT = 'tools/reader_ui_successor.json'
 CONTROLS = 'tools/test_reader_ui_successor.py'
 WORKFLOW = '.github/workflows/verify-offline-content.yml'
 BUILD = 'app/build.gradle'
+CHECKER = 'tools/check.py'
 NATIVE = 'docs/easy-hindi-reviews/native-reader/ReaderHitTest.java'
 CONTENT_MANIFEST = 'app/src/main/assets/content-manifest.json'
 HISTORICAL = 'docs/easy-hindi-reviews/juz-01-word-review-2026-12-10/integration.py'
 HISTORICAL_TESTS = 'docs/easy-hindi-reviews/juz-01-word-review-2026-12-10/test_integration.py'
+SEMANTIC = 'docs/easy-hindi-reviews/juz-01-word-review-2026-12-10/verify.py'
+SEMANTIC_TESTS = 'docs/easy-hindi-reviews/juz-01-word-review-2026-12-10/test_review.py'
 HELPER = 'docs/easy-hindi-reviews/juz-27-second-review-2026-12-08/publication.py'
-SUCCESSORS = {WORKFLOW, BUILD, NATIVE,
+SUCCESSORS = {WORKFLOW, BUILD, NATIVE, CHECKER,
               'app/src/main/java/com/aaris/quran/LinkedAyahTranslation.java',
               'app/src/main/java/com/aaris/quran/MainActivity.java'}
 ADDITIONS = {SELF, CONTROLS}
@@ -163,9 +170,23 @@ def expected_workflow():
     text = text.replace(integration, 'python3 ' + SELF)
     text = text.replace('python3 ' + HISTORICAL_TESTS,
                         'python3 ' + SELF + ' --historical-tests')
+    for path, option in ((SEMANTIC, '--semantic'), (SEMANTIC_TESTS, '--semantic-tests')):
+        command = 'python3 ' + path
+        require(text.count(command) == 1, 'Accepted semantic command inventory differs')
+        text = text.replace(command, 'python3 ' + SELF + ' ' + option, 1)
     anchor = '          python3 ' + SELF + ' --replay verify\n'
     require(text.count(anchor) == 1, 'Current successor verification boundary differs')
     return text.replace(anchor, '          python3 ' + CONTROLS + '\n' + anchor, 1).encode()
+
+
+def expected_checker():
+    before = original(CHECKER)
+    original_call = ("    subprocess.run([sys.executable, str(ROOT / '" + SEMANTIC +
+                     "')], check=True, cwd=ROOT)\n").encode()
+    successor_call = ("    subprocess.run([sys.executable, str(ROOT / '" + SELF +
+                      "'), '--semantic'], check=True, cwd=ROOT)\n").encode()
+    require(before.count(original_call) == 1, 'Accepted global semantic invocation differs')
+    return before.replace(original_call, successor_call, 1)
 
 
 def verify_native_inventory(root):
@@ -199,13 +220,16 @@ def verify_current(root=ROOT):
     historical_helper().verify_extra_paths(root, set(entries()) | ADDITIONS | {CONTRACT})
     require(safe_bytes(root, WORKFLOW) == expected_workflow(),
             'Current gates or historical routing changed beyond the exact successor')
+    require(safe_bytes(root, CHECKER) == expected_checker(),
+            'Global checker changed beyond the exact semantic routing')
     verify_native_inventory(root)
     verify_build(root)
     return {'status': 'PASS', 'baseline': BASELINE, 'baselineTree': BASELINE_TREE,
             'acceptedFiles': len(entries()), 'exactSuccessorFiles': len(SUCCESSORS),
             'retainedNativeMethods': 336, 'currentNativeMethods': 338,
             'contentChanges': 0, 'historicalGates': 'unchanged authenticated checkout',
-            'currentGates': 'live semantic checks, native reader, Android build and lint'}
+            'semanticGates': 'full published checks on authenticated identical content',
+            'currentGates': 'live content equality, global content checks, native reader, Android build and lint'}
 
 
 def authenticate_snapshot(snapshot):
@@ -224,13 +248,36 @@ def authenticate_snapshot(snapshot):
     historical_helper().verify_extra_paths(snapshot, set(entries()))
 
 
-def run_historical(snapshot, replay=None, parent=None, tests=False):
+@contextmanager
+def snapshot_checkout(requested=None):
+    if requested is not None:
+        yield Path(requested).resolve()
+        return
+    runtime = os.environ.get('RUNNER_TEMP')
+    if runtime:
+        yield Path(runtime).resolve() / 'accepted-reader-ui-baseline'
+        return
+    # Only this newly created private worktree is removed. A caller's explicit
+    # checkout or CI's prepared snapshot is always retained and authenticated.
+    with tempfile.TemporaryDirectory(prefix='aaris-reader-gate-') as directory:
+        snapshot = Path(directory).resolve() / 'accepted'
+        git('worktree', 'add', '--detach', str(snapshot), BASELINE)
+        try:
+            yield snapshot
+        finally:
+            git('worktree', 'remove', '--force', str(snapshot))
+
+
+def run_historical(snapshot, replay=None, parent=None, tests=False, semantic=False, semantic_tests=False):
     require(replay in (None, 'verify', 'historical') and
             ((replay == 'historical' and parent in ('main', 'para26')) or
-             (replay != 'historical' and parent is None)) and not (tests and replay),
+             (replay != 'historical' and parent is None)) and
+            sum(bool(value) for value in (replay, tests, semantic, semantic_tests)) <= 1,
             'Historical reader phase or parent differs')
     snapshot = Path(snapshot).resolve()
-    command = [sys.executable, str(snapshot / (HISTORICAL_TESTS if tests else HISTORICAL))]
+    script = (SEMANTIC if semantic else SEMANTIC_TESTS if semantic_tests else
+              HISTORICAL_TESTS if tests else HISTORICAL)
+    command = [sys.executable, str(snapshot / script)]
     if replay:
         command += ['--replay', replay]
     if parent:
@@ -250,19 +297,26 @@ def main():
     action = parser.add_mutually_exclusive_group()
     action.add_argument('--replay', choices=('verify', 'historical'))
     action.add_argument('--historical-tests', action='store_true')
+    action.add_argument('--semantic', action='store_true')
+    action.add_argument('--semantic-tests', action='store_true')
     action.add_argument('--check-current', action='store_true')
     parser.add_argument('--parent', choices=('main', 'para26'))
     parser.add_argument('--snapshot', type=Path,
-                        default=Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'accepted-reader-ui-baseline')
+                        help='Reuse an explicit accepted checkout; otherwise reuse CI or create a private worktree')
     args = parser.parse_args()
     require(args.replay == 'historical' or args.parent is None, 'A parent requires historical replay')
     result = verify_current()
     if not args.check_current:
-        try:
-            run_historical(args.snapshot, args.replay, args.parent, args.historical_tests)
-        finally:
-            verify_current()
-        result['executedHistoricalGate'] = ('mutation tests' if args.historical_tests else args.replay or 'publication')
+        with snapshot_checkout(args.snapshot) as snapshot:
+            try:
+                run_historical(snapshot, args.replay, args.parent, args.historical_tests,
+                               args.semantic, args.semantic_tests)
+            finally:
+                verify_current()
+        result['executedHistoricalGate'] = ('full published semantics' if args.semantic else
+                                           'semantic mutation tests' if args.semantic_tests else
+                                           'publication mutation tests' if args.historical_tests else
+                                           args.replay or 'publication')
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

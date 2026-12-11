@@ -748,8 +748,8 @@ jobs:
           python3 tools/verify_reader_ui_successor.py --replay verify
           python3 tools/verify_reader_ui_successor.py
           python3 tools/build_easy_hindi.py
-          python3 docs/easy-hindi-reviews/juz-01-word-review-2026-12-10/verify.py
-          python3 docs/easy-hindi-reviews/juz-01-word-review-2026-12-10/test_review.py
+          python3 tools/verify_reader_ui_successor.py --semantic
+          python3 tools/verify_reader_ui_successor.py --semantic-tests
           python3 tools/verify_reader_ui_successor.py --historical-tests
           python3 docs/easy-hindi-reviews/juz-01-word-review-2026-12-10/test_native_runner.py
           python3 tools/build_content.py
