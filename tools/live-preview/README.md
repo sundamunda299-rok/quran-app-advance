@@ -112,8 +112,8 @@ Keyboard and microphone lifecycle checks can run separately or together:
 python3 tools/live_preview.py --check-layout --check-input --check-lifecycle --check-voice-recovery --check-snippets
 ```
 
-The combined command runs two layout, one input, four lifecycle, three reader-follow,
-fifteen voice recovery, nine dispatch and three Hadith snippet methods. Individual
+The combined command runs two layout, one input, four lifecycle, four reader-follow,
+fifteen voice recovery, ten dispatch and three Hadith snippet methods. Individual
 flags run just the selected checks.
 The input check sends AWT keyboard/IME events through the preview adapter to the
 actual focused search field and verifies the normal app text listener. Its
@@ -128,7 +128,9 @@ and native line geometry for a long ayah without changing its text or line wrapp
 dispatch suite: long silence/speech, fixed deadlines, warm reuse, hints, rapid partials,
 immediate heard text, manual navigation, Stop and retrying the same words after lookup timeout.
 They also cover service-health fallback within the existing provider choice,
-latest-query restoration, completed-result provenance and query-bound source selections.
+latest-query restoration, completed-result provenance, query-bound source selections,
+and retrieval through a previous provider alternative without rewriting the displayed primary.
+Reader checks include successful accessibility and keyboard scrolling while follow is armed.
 Snippet checks exercise source-preserving excerpts, combining/surrogate-safe
 highlight spans, adjacent negation, and an actual archived Hadith card at normal
 and large text sizes. The complete source remains available when opened.

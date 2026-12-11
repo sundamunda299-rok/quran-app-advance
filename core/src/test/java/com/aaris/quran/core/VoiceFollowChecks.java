@@ -44,6 +44,14 @@ public final class VoiceFollowChecks {
         check(user.externalScroll(611000), "Post-UP fling postpones the pending automatic target");
         check(user.isBlocked(614999) && !user.isBlocked(615000), "Four seconds are counted from the last fling movement");
         check(!user.externalScroll(620000), "Unrelated programmatic scrolling does not start a user lock");
+        user.scrollCommand(620000);
+        check(user.isBlocked(623999) && !user.isBlocked(624000), "An accepted non-touch scroll gets the same four-second priority");
+        user.scrollCommand(625000);
+        check(user.externalScroll(627000) && user.isBlocked(630999) && !user.isBlocked(631000),
+                "Accessibility/keyboard animation extends priority from its last movement");
+        user.touchDown(640000);user.scrollCommand(640100);
+        check(user.isTouching() && user.isBlocked(1240100), "A non-touch command cannot release a finger still held on the reader");
+        user.touchUp(1240200);
 
         String original = "🔊 قَالَ إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ";
         VoiceFollowTracker.Match match = VoiceFollowTracker.sourceMatch(original, "انما الاعمال بالنيات");
@@ -172,6 +180,21 @@ public final class VoiceFollowChecks {
         }
 
         transcript = new VoiceTranscript(); tracker = new VoiceFollowTracker();
+        first = transcript.accept(1, Collections.singletonList(preceding.arabic), false, 1000);
+        followUpdate(tracker, Collections.singletonList(preceding), first, preceding.id, preceding.ordinal, 1000);
+        transcript.accept(1, Arrays.asList(preceding.arabic + " لا", preceding.arabic), true, 1100);
+        second = transcript.accept(2, Collections.singletonList(following.arabic), true, 2000);
+        String historicalSecondary = preceding.arabic + " " + following.arabic;
+        check(second.hypotheses.contains(historicalSecondary), "Search can still retrieve a real earlier provider alternative");
+        check(!second.primaryContextHypotheses.contains(historicalSecondary),
+                "Historical secondary context is separate from the primary actually committed with a trailing negative");
+        check(tracker.continuationMatch(following, second, preceding.id, preceding.ordinal) == null,
+                "An earlier source-confirmed partial cannot consume a finalized primary negative through a historical secondary");
+        check(followUpdate(tracker, Collections.singletonList(following), second,
+                preceding.id, preceding.ordinal, 2000) == null,
+                "Ordinary follow also retains the actual primary's unconsumed negative despite the wider search beam");
+
+        transcript = new VoiceTranscript(); tracker = new VoiceFollowTracker();
         transcript.accept(1, Collections.singletonList("لا"), true, 1000);
         VoiceTranscript.Update split = transcript.accept(2, Collections.singletonList("تغضب كثيرا"), true, 2000);
         Ayah positiveFixture = new Ayah(2, 3, "تغضب كثيرا", "non-scripture polarity fixture", 9);
@@ -244,7 +267,7 @@ public final class VoiceFollowChecks {
     private static VoiceFollowTracker.Candidate followUpdate(VoiceFollowTracker tracker, List<Ayah> ayahs,
             VoiceTranscript.Update update, String currentId, int currentOrdinal, long now) {
         List<String> phrases = new ArrayList<>();
-        for (String hypothesis : update.hypotheses) {
+        for (String hypothesis : update.primaryContextHypotheses) {
             phrases.add(VoiceTranscript.trailingQuery(hypothesis, 10));
             if (phrases.size() == 3) break;
         }

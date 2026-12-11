@@ -23,8 +23,10 @@ public final class VoiceTranscript {
     public static final class Update {
         /** Bounded rolling text, with one small adjacent-negation allowance. A long gap starts a fresh phrase. */
         public final String displayText;
-        /** Up to five distinct, bounded rolling hypotheses for retrieval. */
+        /** Up to five bounded combinations of provider-supplied recent alternatives, for search only. */
         public final List<String> hypotheses;
+        /** Previous primary context plus current alternatives; use this list for reader alignment and continuity proof. */
+        public final List<String> primaryContextHypotheses;
         /** Current utterance alternatives, useful when context has changed. */
         public final List<String> utteranceHypotheses;
         public final boolean isFinal;
@@ -34,10 +36,11 @@ public final class VoiceTranscript {
         /** Final state may change without new ordered retrieval text. The final still reaches the UI. */
         public final boolean retrievalChanged;
 
-        private Update(String displayText, List<String> hypotheses, List<String> utteranceHypotheses,
+        private Update(String displayText, List<String> hypotheses, List<String> primaryContextHypotheses, List<String> utteranceHypotheses,
                 boolean isFinal, long utteranceId, long revision, boolean retrievalChanged) {
             this.displayText = displayText;
             this.hypotheses = Collections.unmodifiableList(hypotheses);
+            this.primaryContextHypotheses = Collections.unmodifiableList(primaryContextHypotheses);
             this.utteranceHypotheses = Collections.unmodifiableList(utteranceHypotheses);
             this.isFinal = isFinal;
             this.utteranceId = utteranceId;
@@ -47,6 +50,7 @@ public final class VoiceTranscript {
     }
 
     private List<String> committed = new ArrayList<>(), prefix = new ArrayList<>();
+    private List<List<String>> committedAlternatives = new ArrayList<>(), prefixAlternatives = new ArrayList<>();
     private long currentId = -1, lastFinalAt = Long.MIN_VALUE;
     private long observedId = -1, discardedThroughId = -1, revision;
     private boolean finalized;
@@ -54,7 +58,7 @@ public final class VoiceTranscript {
     private List<String> lastQueries = Collections.emptyList();
 
     public void reset() {
-        committed.clear(); prefix.clear(); currentId = -1;
+        committed.clear(); prefix.clear(); committedAlternatives.clear(); prefixAlternatives.clear(); currentId = -1;
         observedId = discardedThroughId = -1; lastQueries = Collections.emptyList();
         lastFinalAt = Long.MIN_VALUE; finalized = false; lastSignature = "";
     }
@@ -76,8 +80,11 @@ public final class VoiceTranscript {
         // Empty provider callbacks fence stale ids, but never capture a context prefix.
         // Only actual speech determines whether a long pause starts a fresh query.
         if (utteranceId != currentId) {
-            if (lastFinalAt != Long.MIN_VALUE && (now < lastFinalAt || now - lastFinalAt > CONTEXT_GAP_MS)) committed.clear();
+            if (lastFinalAt != Long.MIN_VALUE && (now < lastFinalAt || now - lastFinalAt > CONTEXT_GAP_MS)) {
+                committed.clear(); committedAlternatives.clear();
+            }
             prefix = new ArrayList<>(committed);
+            prefixAlternatives = new ArrayList<>(committedAlternatives);
             currentId = utteranceId;
             finalized = false;
             lastSignature = "";
@@ -86,24 +93,27 @@ public final class VoiceTranscript {
         if (signature.equals(lastSignature)) return null;
         lastSignature = signature;
         ArrayList<String> utterances = new ArrayList<>(clean);
-        LinkedHashSet<String> queries = new LinkedHashSet<>();
+        LinkedHashSet<String> primaryQueries = new LinkedHashSet<>();
         List<String> best = null;
         for (String text : utterances) {
             List<String> combined = stitch(prefix, tokens(text));
             if (best == null) best = combined;
-            queries.add(join(boundedTail(combined, SEARCH_TOKENS, SEARCH_CHARS)));
+            primaryQueries.add(join(boundedTail(combined, SEARCH_TOKENS, SEARCH_CHARS)));
         }
         if (best == null) return null;
         String display = join(boundedTail(best, DISPLAY_TOKENS, DISPLAY_CHARS));
+        List<List<String>> beam = extendBeam(prefixAlternatives, utterances);
+        ArrayList<String> retrieval = new ArrayList<>();
+        for (List<String> context : beam) retrieval.add(join(boundedTail(context, SEARCH_TOKENS, SEARCH_CHARS)));
         if (isFinal) {
             committed = boundedTail(best, DISPLAY_TOKENS, DISPLAY_CHARS);
+            committedAlternatives = beam;
             lastFinalAt = now;
             finalized = true;
         }
-        List<String> retrieval = new ArrayList<>(queries);
         boolean changed = !retrieval.equals(lastQueries);
         lastQueries = new ArrayList<>(retrieval);
-        return new Update(display, retrieval, utterances, isFinal, utteranceId, ++revision, changed);
+        return new Update(display, retrieval, new ArrayList<>(primaryQueries), utterances, isFinal, utteranceId, ++revision, changed);
     }
 
     /** No final result means provisional words must not leak into the next utterance. */
@@ -120,6 +130,32 @@ public final class VoiceTranscript {
     public static String trailingQuery(String text, int maxWords) {
         int limit = Math.max(1, Math.min(SEARCH_TOKENS, maxWords));
         return join(boundedTail(tokens(text), limit, SEARCH_CHARS));
+    }
+
+    /**
+     * Stable rank-sum interleaving: primary+primary stays first, then current and
+     * historical alternatives both receive a place in the three-query consumer budget.
+     * At most 25 provider-origin pairs are considered; only five distinct rolling
+     * contexts survive. No source correction or confidence probability is inferred.
+     */
+    private static List<List<String>> extendBeam(List<List<String>> history, List<String> current) {
+        List<List<String>> prefixes = history.isEmpty() ? Collections.singletonList(Collections.emptyList()) : history;
+        ArrayList<List<String>> utterances = new ArrayList<>();
+        for (String value : current) utterances.add(tokens(value));
+        ArrayList<List<String>> contexts = new ArrayList<>();
+        LinkedHashSet<String> seen = new LinkedHashSet<>();
+        for (int rank = 0; rank < prefixes.size() + utterances.size() - 1; rank++) {
+            for (int previous = 0; previous < prefixes.size(); previous++) {
+                int next = rank - previous;
+                if (next < 0 || next >= utterances.size()) continue;
+                List<String> combined = stitch(prefixes.get(previous), utterances.get(next));
+                String query = join(boundedTail(combined, SEARCH_TOKENS, SEARCH_CHARS));
+                if (!seen.add(query)) continue;
+                contexts.add(combined);
+                if (contexts.size() == MAX_ALTERNATIVES) return contexts;
+            }
+        }
+        return contexts;
     }
 
     private static List<String> stitch(List<String> before, List<String> current) {

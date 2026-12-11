@@ -9,10 +9,12 @@ import android.speech.RecognitionSupport;
 import android.speech.SpeechRecognizer;
 import android.text.Layout;
 import android.view.Choreographer;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ScrollView;
+import android.view.accessibility.AccessibilityNodeInfo;
 import com.aaris.quran.core.Ayah;
 import com.aaris.quran.core.ReadingPosition;
 import com.aaris.quran.core.VoiceTranscript;
@@ -139,6 +141,28 @@ public final class ReaderFollowTest {
             glide.follow((View)text.getParent(),text,text.utf16OffsetForCodePoint(words.get(55).start));pump(700);
             assertEquals("Mic off leaves manual position alone",stopped,scroll.getScrollY());
             assertFalse("Mic off unregisters the glide loop",(Boolean)field(glide,"posted"));
+        }
+    }
+
+    @Test public void accessibilityAndKeyboardScrollingKeepTheSameUserPriority() throws Exception {
+        for(int key:new int[]{-1,KeyEvent.KEYCODE_PAGE_DOWN,KeyEvent.KEYCODE_SPACE}){
+            try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+                MainActivity activity=openFocusReader(host,55,13);startMicrophone(activity);
+                Ayah source=app.content.ayah("Q:55:13");
+                hear(activity,new VoiceTranscript().accept(1,Collections.singletonList(source.arabic),true,1000));pump(5000);
+                ScrollView scroll=(ScrollView)field(activity,"readerScroll");VoiceFollowGlide glide=glide(activity);
+                int before=scroll.getScrollY();
+                boolean handled=key>=0
+                    ?scroll.executeKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN,key))
+                    :scroll.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD,null);
+                assertTrue("The native reader accepts the user's scroll command",handled);
+                assertTrue("Non-touch scrolling immediately yields to the user",glide.isYieldingToUser());
+                pump(600);int manual=scroll.getScrollY();assertTrue("The native scroll command actually moves the reader",manual>before);
+                pump(1200);assertEquals("Old voice alignment cannot undo accessibility/keyboard scrolling",manual,scroll.getScrollY());
+                pump(3200);assertTrue("The retained word resumes after the last native movement and four-second pause",scroll.getScrollY()<manual);
+                assertFalse(glide.isYieldingToUser());
+                assertEquals(source.arabic,verse(activity,source.id).getText().toString());
+            }
         }
     }
 

@@ -9,6 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +39,23 @@ def main():
         subprocess.run(['java', '-Xmx256m', '-cp', str(classes) + ':' + deps,
                         'com.aaris.quran.HadithRuntimeChecks', str(ROOT / 'app/src/main/assets'),
                         str(files)], check=True, timeout=90)
+        if sys.platform.startswith('linux'):
+            import resource
+            import signal
+
+            def limit_temporary_writes():
+                # The preceding run installed/verified the immutable source database. Only
+                # the isolated child's temporary writes are constrained; no mount, global
+                # setting, source file or other process is changed.
+                budget = 32 * 1024 * 1024
+                resource.setrlimit(resource.RLIMIT_FSIZE, (budget, budget))
+                signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+
+            subprocess.run(['java', '-Xmx256m', '-cp', str(classes) + ':' + deps,
+                            'com.aaris.quran.HadithPairRuntimeChecks', str(ROOT / 'app/src/main/assets'),
+                            str(files)], check=True, timeout=90, preexec_fn=limit_temporary_writes)
+        else:
+            print('Pair-page file-write budget: Linux-only check skipped on this host')
 
 
 if __name__ == '__main__':

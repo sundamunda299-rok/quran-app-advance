@@ -274,19 +274,21 @@ final class HadithStore implements AutoCloseable {
             new String[]{id})){return c.moveToFirst()?new Record(c):null;}
     }
     /** Resolve a bounded saved selection without depending on which search page is currently loaded. */
-    List<Record> records(Collection<String> ids){
+    List<Record> records(Collection<String> ids){return records(ids,null);}
+    private List<Record> records(Collection<String> ids,CancellationSignal signal){
+        cancelSearch(signal);
         if(db==null||ids==null||ids.isEmpty())return Collections.emptyList();
         LinkedHashSet<String> wanted=new LinkedHashSet<>();
         for(String id:ids)if(id!=null&&!id.isEmpty())wanted.add(id);
         if(wanted.isEmpty())return Collections.emptyList();
         LinkedHashMap<String,Record> found=new LinkedHashMap<>();List<String> all=new ArrayList<>(wanted);
         for(int start=0;start<all.size();start+=400){
-            if(Thread.currentThread().isInterrupted())throw new CancellationException();
+            cancelSearch(signal);
             List<String> part=all.subList(start,Math.min(all.size(),start+400));
             String marks=String.join(",",Collections.nCopies(part.size(),"?"));
             try(Cursor c=db.rawQuery("SELECT "+RECORD_COLUMNS+" FROM hadith h WHERE h.id IN ("+marks+")",
-                part.toArray(new String[0]))){
-                while(c.moveToNext()){Record record=new Record(c);found.put(record.id,record);}
+                part.toArray(new String[0]),signal)){
+                while(c.moveToNext()){cancelSearch(signal);Record record=new Record(c);found.put(record.id,record);}
             }
         }
         List<Record> ordered=new ArrayList<>();for(String id:wanted){Record record=found.get(id);if(record!=null)ordered.add(record);}
@@ -397,6 +399,7 @@ final class HadithStore implements AutoCloseable {
             c.moveToFirst();total=c.getInt(0);
         }
         if(total==0)return null;
+        if(offset>=total){cancelSearch(signal);return new SearchPage(raw,Collections.emptyList(),total,offset,false,offset);}
         List<String> args=new ArrayList<>(pair.args);
         args.add(" "+terms.get(0)+" "+terms.get(1)+" ");args.add(" "+terms.get(1)+" "+terms.get(0)+" ");
         args.add(" "+terms.get(0)+" ");args.add(" "+terms.get(1)+" ");args.add(""+cap);args.add(""+offset);
@@ -407,14 +410,18 @@ final class HadithStore implements AutoCloseable {
         String order=" ORDER BY CASE WHEN instr("+padded+",?)>0 THEN 0 WHEN instr("+padded+",?)>0 THEN 1 ELSE 2 END,"+
             "abs(instr("+padded+",?)-instr("+padded+",?)),"+
             HadithSearchPlan.ORDER.substring(" ORDER BY ".length());
-        List<Hit> hits=new ArrayList<>();
-        try(Cursor c=db.rawQuery("SELECT "+RECORD_COLUMNS+" FROM hadith h WHERE "+pair.where+order+" LIMIT ? OFFSET ?",args.toArray(new String[0]),signal)){
-            while(c.moveToNext()){
-                cancelSearch(signal);Record record=new Record(c);
-                TextMatch match=bestMatch(record,terms,Collections.emptyMap(),Collections.emptyMap(),signal);
-                if(match.accepted)hits.add(new Hit(record,match,false));
-            }
+        // Sort compact identities before loading source bodies. A late page of a common pair
+        // must not spool tens of thousands of complete narrations just to return <=200 records.
+        List<String> ids=new ArrayList<>();
+        try(Cursor c=db.rawQuery("SELECT h.id FROM hadith h WHERE "+pair.where+order+" LIMIT ? OFFSET ?",args.toArray(new String[0]),signal)){
+            while(c.moveToNext()){cancelSearch(signal);ids.add(c.getString(0));}
         }
+        List<Hit> hits=new ArrayList<>();
+        for(Record record:records(ids,signal)){
+            TextMatch match=bestMatch(record,terms,Collections.emptyMap(),Collections.emptyMap(),signal);
+            if(match.accepted)hits.add(new Hit(record,match,false));
+        }
+        cancelSearch(signal);
         return new SearchPage(raw,hits,total,offset,false,offset+Math.min(cap,Math.max(0,total-offset)));
     }
     private static SearchPage slice(SearchPage page,int cap,int offset){
@@ -555,7 +562,7 @@ final class HadithStore implements AutoCloseable {
         }
         return new ArrayList<>(seeds);
     }
-    private static void cancelSearch(CancellationSignal signal){if(Thread.currentThread().isInterrupted())throw new CancellationException();signal.throwIfCanceled();}
+    private static void cancelSearch(CancellationSignal signal){if(Thread.currentThread().isInterrupted())throw new CancellationException();if(signal!=null)signal.throwIfCanceled();}
 
     List<String> grades(String id){
         List<String> out=new ArrayList<>();if(db==null)return out;

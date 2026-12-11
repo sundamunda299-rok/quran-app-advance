@@ -24,6 +24,7 @@ public final class VoiceChecks {
         emptyCallbacksDoNotCaptureContext();
         retrievalChangesAndNegationWindows();
         boundedHypotheses();
+        checks+=VoiceBeamChecks.run();
         checks+=VoiceDispatchChecks.run();
         return checks;
     }

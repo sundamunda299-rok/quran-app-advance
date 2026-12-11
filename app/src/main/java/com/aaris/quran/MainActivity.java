@@ -176,6 +176,23 @@ public final class MainActivity extends Activity {
             if(observer!=null)observer.onTouchEvent(event);
             return super.dispatchTouchEvent(event);
         }
+        @Override public boolean performAccessibilityAction(int action,Bundle arguments){
+            boolean handled=super.performAccessibilityAction(action,arguments);
+            if(handled&&voiceFollow!=null&&(action==android.view.accessibility.AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+                    ||action==android.view.accessibility.AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
+                    ||action==android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_UP.getId()
+                    ||action==android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN.getId()))
+                voiceFollow.onUserScrollCommand();
+            return handled;
+        }
+        @Override public boolean executeKeyEvent(KeyEvent event){
+            boolean handled=super.executeKeyEvent(event);int key=event.getKeyCode();
+            if(handled&&voiceFollow!=null&&event.getAction()==KeyEvent.ACTION_DOWN
+                    &&(key==KeyEvent.KEYCODE_PAGE_UP||key==KeyEvent.KEYCODE_PAGE_DOWN||key==KeyEvent.KEYCODE_SPACE
+                    ||key==KeyEvent.KEYCODE_DPAD_UP||key==KeyEvent.KEYCODE_DPAD_DOWN
+                    ||key==KeyEvent.KEYCODE_MOVE_HOME||key==KeyEvent.KEYCODE_MOVE_END))voiceFollow.onUserScrollCommand();
+            return handled;
+        }
     }
     private ProgressBar premiumSpinner(){
         ProgressBar spinner=new ProgressBar(this);
@@ -2560,7 +2577,7 @@ public final class MainActivity extends Activity {
                         refreshSearchSnapshotStatus();
                     }
                 }
-                voiceDispatchQueue.offer(update,SystemClock.uptimeMillis());scheduleVoiceDispatch();
+                voiceDispatchQueue.offer(update,SystemClock.uptimeMillis(),voiceFollowMode);scheduleVoiceDispatch();
             }
             public void onLevel(float level){if(voiceDock!=null)voiceDock.level(level);if(hadithVoiceDock!=null)hadithVoiceDock.level(level);}
         });
@@ -2830,7 +2847,7 @@ public final class MainActivity extends Activity {
     }
     private static List<String> followPhrases(VoiceTranscript.Update update){
         LinkedHashSet<String> result=new LinkedHashSet<>();
-        for(String hypothesis:update.hypotheses){
+        for(String hypothesis:update.primaryContextHypotheses){
             result.add(VoiceTranscript.trailingQuery(hypothesis,10));
             if(result.size()==3)break;
         }
@@ -3464,14 +3481,14 @@ public final class MainActivity extends Activity {
                 card.addView(text(this,content.surah(ayah.surah).name+" · "+ayah.surah+":"+ayah.number,18,INK));gap(card,10);
                 ArabicText original=arabic(ayah.arabic,25);original.setText(SearchHighlights.marked(ayah.arabic,entry.query,voiceHighlightColor()));original.setWordHighlighted(true);card.addView(original);gap(card,12);
                 renderTranslation(card,translations.get(ayah.id));searchMatchDetails(card,String.join(" · ",result.reasons));
-                if(entry.hypothesis>0)caption(card,"Also matched an alternative heard phrase: "+entry.query);
+                if(entry.hypothesis>0)caption(card,"Alternative recognition wording from recent speech: "+entry.query);
                 card.addView(evidenceActions(ayah,retrievalTrace(entry.response,result)));
                 card.addView(button("Remember this match",()->rememberSearch(false,round.query,ayah.id)));
                 openableAyahSearchCard(card,ayah);
             }else{
                 HadithStore.Record record=entry.hadith.record;LinearLayout wrapper=column(this);replacement.addView(wrapper);
                 wrapper.addView(label("HADITH · "+(entry.reference()?"REFERENCE MATCH":entry.match().band+" TEXT MATCH")));
-                if(entry.hypothesis>0)caption(wrapper,"Also matched an alternative heard phrase: "+entry.query);
+                if(entry.hypothesis>0)caption(wrapper,"Alternative recognition wording from recent speech: "+entry.query);
                 hadithResultCard(wrapper,record,metadata.get(record.id),entry.reference()?"":entry.query);
                 if(!entry.reference())searchMatchDetails(wrapper,entry.match().explanation()+" · Match level is text similarity, not authenticity");
                 wrapper.addView(button("Remember this match",()->rememberSearch(true,round.query,record.id)));
