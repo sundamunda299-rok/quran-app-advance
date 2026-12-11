@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Native app: live preview",
+      "type": "process",
+      "command": "python3",
+      "args": ["${workspaceFolder}/tools/live_preview.py", "--watch", "--display", ":99", "--port", "6080"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "presentation": {"reveal": "always", "panel": "dedicated", "clear": false},
+      "problemMatcher": [],
+      "runOptions": {"instanceLimit": 1}
+    }
+  ]
+}

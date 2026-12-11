@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Focused real-child-process checks for failed edits, recovery and cleanup ownership."""
+import importlib.util
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+spec = importlib.util.spec_from_file_location('live_preview', Path(__file__).with_name('live_preview.py'))
+preview = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = preview
+spec.loader.exec_module(preview)
+
+
+class WatcherChecks(unittest.TestCase):
+    def test_compile_failure_recovery_and_process_ownership(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            pool = preview.OwnedProcesses()
+            session = preview.LiveSession(pool)
+            source = root / 'edit.py'
+            outsider = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])
+            count = 0
+            def build():
+                nonlocal count
+                count += 1
+                target = root / f'snapshot-{count}.py'
+                target.write_text(source.read_text())
+                subprocess.run([sys.executable, '-m', 'py_compile', target], check=True,
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                return preview.Launch([sys.executable, str(target)], root, dict(os.environ), root / f'{count}.log')
+            try:
+                source.write_text('import time\ntime.sleep(60)\n')
+                self.assertTrue(session.rebuild(build, lambda: True))
+                first = session.child
+                source.write_text('broken =\n')
+                self.assertFalse(session.rebuild(build, lambda: True))
+                self.assertIs(session.child, first)
+                self.assertIsNone(first.poll(), 'Failed compilation must leave the real previous child running')
+                def malformed_manifest():
+                    raise preview.ET.ParseError('Incomplete manifest while editing')
+                self.assertFalse(session.rebuild(malformed_manifest, lambda: True))
+                self.assertIsNone(first.poll(), 'Invalid manifest XML must also preserve the previous preview')
+                source.write_text('import time\nfixed = True\ntime.sleep(60)\n')
+                self.assertFalse(session.rebuild(build, lambda: False))
+                self.assertIsNone(first.poll(), 'A superseded compilation must not replace the current child')
+                self.assertTrue(session.rebuild(build, lambda: True))
+                self.assertIsNot(session.child, first)
+                self.assertIsNotNone(first.poll())
+                self.assertIsNone(session.child.poll())
+                pool.close()
+                self.assertIsNotNone(session.child.poll())
+                self.assertIsNone(outsider.poll(), 'Cleanup must not kill another Python/JVM-like process')
+            finally:
+                pool.close()
+                outsider.terminate()
+                outsider.wait(timeout=5)
+
+    def test_debounce_coalesces_edits_and_failed_signature_does_not_spin(self):
+        debounce = preview.Debouncer(.6)
+        debounce.observe('first', 0)
+        debounce.observe('newer', .4)
+        self.assertIsNone(debounce.take(.9))
+        self.assertEqual('newer', debounce.take(1.01))
+        self.assertIsNone(debounce.take(10), 'An unchanged failed save must wait for another edit')
+        debounce.observe('fixed', 11)
+        self.assertEqual('fixed', debounce.take(11.61))
+
+    def test_file_creation_deletion_and_resources_have_distinct_signatures(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            java, assets = root / 'java', root / 'assets'
+            java.mkdir(); assets.mkdir()
+            source = java / 'Main.java'
+            source.write_text('first')
+            (assets / 'corpus.sqlite').write_bytes(b'unchanged fixture')
+            original = preview.fingerprint([java, assets])
+            resource = preview.fingerprint([assets])
+            source.write_text('second source version')
+            self.assertNotEqual(original, preview.fingerprint([java, assets]))
+            self.assertEqual(resource, preview.fingerprint([assets]), 'Java edits must reuse the resource cache')
+            created = java / 'New.java'
+            before = preview.fingerprint([java])
+            created.write_text('new')
+            self.assertNotEqual(before, preview.fingerprint([java]))
+            created.unlink()
+            self.assertEqual(before, preview.fingerprint([java]))
+
+
+if __name__ == '__main__':
+    unittest.main()

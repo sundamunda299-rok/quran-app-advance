@@ -16,6 +16,11 @@ python3 tools/build_hadith.py --source build/generated/hadith-source
 ./gradlew :core:coreCheck :app:assembleDebug
 ```
 
+For the actual native app in a private browser viewer, with automatic restart after Java/resource edits:
+`python3 tools/live_preview.py --watch` (full JDK 21 and desktop prerequisites).
+The [live preview guide](tools/live-preview/README.md) also describes the VS Code task,
+resource caching, compile failure recovery, and the host simulator's device-testing limits.
+
 Progress and known limitations: [docs/PROGRESS.md](docs/PROGRESS.md).
 Reader personalization, translations, recitation and research search: [docs/READER_PERSONALIZATION.md](docs/READER_PERSONALIZATION.md).
 The original Aaris easy Hindi edition covers all 6,236 ayahs in all 114 surahs,

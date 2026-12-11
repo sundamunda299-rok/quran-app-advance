@@ -8,6 +8,7 @@ import android.os.*;
 import android.provider.Settings;
 import android.content.pm.PackageManager;
 import android.text.*;
+import android.text.InputFilter;
 import android.view.*;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.*;
@@ -38,6 +39,7 @@ public final class MainActivity extends Activity {
     private String voiceDetail="Microphone off",voiceLanguage="ar",voiceAnchorId="",voiceCheckpointId="";
     private boolean voiceFollowMode,voiceTextChange,pendingVoiceStart;
     private int voiceInsetRight,voiceInsetBottom;
+    private final Runnable voiceDockPosition=this::positionVoiceDock;
     private EditText searchField;
     private List<String> voiceHypotheses=Collections.emptyList();
     private VoiceTranscript.Update pendingVoiceUpdate,queuedFollowUpdate;
@@ -220,7 +222,7 @@ public final class MainActivity extends Activity {
             }
             // Keep the themed backdrop truly edge-to-edge; only interactive content avoids bars/IME.
             layout.setPadding(left,top,right,bottom);overlay.setPadding(left,top,right,bottom);
-            voiceInsetRight=right;voiceInsetBottom=bottom;positionVoiceDock();
+            voiceInsetRight=right;voiceInsetBottom=bottom;scheduleVoiceDockPosition();
             return insets;
         });setContentView(root);
         View opening=openingSplash();layout.addView(opening,new LinearLayout.LayoutParams(-1,-1));
@@ -278,7 +280,7 @@ public final class MainActivity extends Activity {
     @Override protected void onPostResume(){super.onPostResume();resumed=true;deliverResearchPdfResult();deliverPreparedExportResult();deliverRestoreImportResult();if(voiceController!=null)voiceController.setForeground(true);refreshVoiceUi();if(ambientResumePending){ambientResumePending=false;beginAmbient();}}
     @Override protected void onPause(){resumed=false;if(voiceController!=null)voiceController.setForeground(false);cancelVoiceFollow();refreshVoiceUi();captureReaderPosition();super.onPause();}
     @Override protected void onStop(){if(learning!=null&&readingPosition!=null)learning.setReadingPosition(readingPosition.anchorId,readingPosition.encode());super.onStop();}
-    @Override protected void onDestroy(){if(voiceController!=null)voiceController.close();cancelVoiceFollow();voiceWorker.shutdownNow();disposeReaderGlide();disposeHadithVoice();wordAudioPromptGeneration++;wordAudioPlayGeneration++;ui.removeCallbacksAndMessages(null);searchGeneration.incrementAndGet();cancelSearchWork();cancelReaderPrefetch();hadithBrowseGeneration.incrementAndGet();if(hadithBrowseTask!=null)hadithBrowseTask.cancel(true);hadithBrowseTask=null;Dialog dialog=activeDialog;activeDialog=null;if(dialog!=null)dialog.dismiss();Dialog restore=restorePrompt;restorePrompt=null;if(restore!=null)restore.dismiss();if(app!=null&&app.recitationChanged==recitationListener)app.recitationChanged=null;if(app!=null&&app.hadithChanged==hadithListener)app.hadithChanged=null;if(app!=null&&app.operationChanged==operationListener)app.operationChanged=null;if(app!=null&&app.researchPdfChanged==researchPdfListener)app.researchPdfChanged=null;if(app!=null&&app.preparedExportChanged==preparedExportListener)app.preparedExportChanged=null;if(app!=null&&app.restoreImportChanged==restoreImportListener)app.restoreImportChanged=null;if(translationSpeech!=null)translationSpeech.close();super.onDestroy();}
+    @Override protected void onDestroy(){if(voiceController!=null)voiceController.close();cancelVoiceFollow();voiceWorker.shutdownNow();disposeReaderGlide();disposeHadithVoice();wordAudioPromptGeneration++;wordAudioPlayGeneration++;if(root!=null)root.removeCallbacks(voiceDockPosition);ui.removeCallbacksAndMessages(null);searchGeneration.incrementAndGet();cancelSearchWork();cancelReaderPrefetch();hadithBrowseGeneration.incrementAndGet();if(hadithBrowseTask!=null)hadithBrowseTask.cancel(true);hadithBrowseTask=null;Dialog dialog=activeDialog;activeDialog=null;if(dialog!=null)dialog.dismiss();Dialog restore=restorePrompt;restorePrompt=null;if(restore!=null)restore.dismiss();if(app!=null&&app.recitationChanged==recitationListener)app.recitationChanged=null;if(app!=null&&app.hadithChanged==hadithListener)app.hadithChanged=null;if(app!=null&&app.operationChanged==operationListener)app.operationChanged=null;if(app!=null&&app.researchPdfChanged==researchPdfListener)app.researchPdfChanged=null;if(app!=null&&app.preparedExportChanged==preparedExportListener)app.preparedExportChanged=null;if(app!=null&&app.restoreImportChanged==restoreImportListener)app.restoreImportChanged=null;if(translationSpeech!=null)translationSpeech.close();super.onDestroy();}
     private boolean openRecitationIntent(Intent intent){
         if(intent==null||content==null||!intent.getBooleanExtra(RecitationService.OPEN_READER,false))return false;
         int surah=intent.getIntExtra(RecitationService.OPEN_SURAH,app==null?1:app.recitationSurah);
@@ -321,8 +323,9 @@ public final class MainActivity extends Activity {
         header=row(this);pad(header,20,10);layout.addView(header,new LinearLayout.LayoutParams(-1,-2));
         body=column(this);layout.addView(body,new LinearLayout.LayoutParams(-1,0,1));
         recitationBanner=recitationMiniPlayer();LinearLayout.LayoutParams playerSize=new LinearLayout.LayoutParams(-1,-2);playerSize.setMargins(dp(this,16),dp(this,4),dp(this,16),dp(this,5));layout.addView(recitationBanner,playerSize);refreshRecitation();
-        operationBanner=button("",this::openOperationStatus);layout.addView(operationBanner);refreshOperationUi();
+        operationBanner=button("",this::openOperationStatus);operationBanner.setVisibility(View.GONE);layout.addView(operationBanner);refreshOperationUi();
         bottom=row(this);pad(bottom,6,5);
+        bottom.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->scheduleVoiceDockPosition());
         LinearLayout.LayoutParams navSize=new LinearLayout.LayoutParams(-1,-2);
         if(appearance.isIvoryPaper()){
             bottom.setBackgroundColor(appearance.surface);
@@ -336,7 +339,7 @@ public final class MainActivity extends Activity {
         if(tab==1&&reading&&readerRevealDirection!=0){
             int direction=readerRevealDirection;readerRevealDirection=0;Glass.revealHorizontal(body,direction);
         }else{readerRevealDirection=0;Glass.reveal(body);}
-        refreshVoiceUi();root.post(this::positionVoiceDock);
+        refreshVoiceUi();scheduleVoiceDockPosition();
     }
     private void nav(String icon,String title,int index){
         LinearLayout v=column(this);v.setGravity(Gravity.CENTER);pad(v,4,7);
@@ -405,7 +408,7 @@ public final class MainActivity extends Activity {
             badgeSize.setMarginEnd(dp(this,4));badgeSize.bottomMargin=dp(this,4);button.addView(tick,badgeSize);
         }else if(!offline&&badge!=null)button.removeView(badge);
     }
-    private LinearLayout scrollBody(){GestureScrollView sc=new GestureScrollView(this);sc.setFillViewport(false);sc.setClipToPadding(false);sc.setOverScrollMode(View.OVER_SCROLL_NEVER);activeScroll=sc;body.addView(sc,new LinearLayout.LayoutParams(-1,-1));LinearLayout page=column(this);pad(page,20,12);sc.addView(page);return page;}
+    private LinearLayout scrollBody(){GestureScrollView sc=new GestureScrollView(this);sc.setFillViewport(false);sc.setClipToPadding(false);sc.setPadding(0,0,0,dp(this,96));sc.setOverScrollMode(View.OVER_SCROLL_NEVER);activeScroll=sc;body.addView(sc,new LinearLayout.LayoutParams(-1,-1));LinearLayout page=column(this);pad(page,20,12);sc.addView(page);return page;}
     private LinearLayout card(LinearLayout parent,Surface.Kind kind){LinearLayout v=column(this);pad(v,22,20);v.setBackground(new Surface(this,kind,highContrast));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(this,16);parent.addView(v,lp);return v;}
     private TextView button(String title,Runnable click){return action(title,click,false);}
     private TextView primary(String title,Runnable click){return action(title,click,true);}
@@ -1829,7 +1832,8 @@ public final class MainActivity extends Activity {
         else if(pdfBusy)status="Preparing research PDF on your phone…";
         else if(exportBusy)status="Preparing or saving export on your phone…";
         else if(wordAudioSummaryPending)status="Checking downloaded word audio…";
-        if(operationBanner!=null&&operationBanner.isAttachedToWindow()){
+        // Initialise before attachment too: otherwise a cold start leaves an empty clickable banner.
+        if(operationBanner!=null){
             operationBanner.setText(status);operationBanner.setContentDescription(status);
             operationBanner.setVisibility(active>0&&!quietReader?View.VISIBLE:View.GONE);
         }
@@ -2521,13 +2525,19 @@ public final class MainActivity extends Activity {
         FrameLayout voiceLayer=new FrameLayout(this);voiceLayer.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         root.addView(voiceLayer,new FrameLayout.LayoutParams(-1,-1));
         voiceLayer.addView(voiceDock,new FrameLayout.LayoutParams(-2,-2,Gravity.END|Gravity.BOTTOM));
-        voiceDock.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->positionVoiceDock());
-        root.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->positionVoiceDock());
+        voiceDock.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->scheduleVoiceDockPosition());
+        root.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->scheduleVoiceDockPosition());
     }
     private boolean voiceEnabled(){return voiceController!=null&&voiceController.isEnabled();}
     private boolean voiceReaderVisible(){return voiceHadithRecord!=null||(!searching&&tab==1&&reading&&readerScroll!=null);}
+    private void scheduleVoiceDockPosition(){
+        if(root==null||isDestroyed())return;
+        // Coalesce changes and measure after the current traversal, when navigation has its final height.
+        root.removeCallbacks(voiceDockPosition);root.post(voiceDockPosition);
+    }
     private void positionVoiceDock(){
-        if(voiceDock==null||root==null)return;
+        if(voiceDock==null||root==null||isDestroyed())return;
+        if(root.isInLayout()){scheduleVoiceDockPosition();return;}
         int navigation=!searching&&bottom!=null&&bottom.getVisibility()==View.VISIBLE?bottom.getHeight()+dp(this,12):0;
         FrameLayout.LayoutParams lp=(FrameLayout.LayoutParams)voiceDock.getLayoutParams();
         int right=voiceInsetRight+dp(this,16),bottomEdge=voiceInsetBottom+navigation+dp(this,16);
@@ -2536,6 +2546,11 @@ public final class MainActivity extends Activity {
             int[] scrollAt=new int[2],micAt=new int[2];readerScroll.getLocationInWindow(scrollAt);voiceDock.getLocationInWindow(micAt);
             int obscured=Math.max(dp(this,80),scrollAt[1]+readerScroll.getHeight()-micAt[1]+dp(this,12));
             readerGlide.setBottomOcclusionPx(obscured);updateVoiceTail(readerVoiceTail,readerGlide);
+        }
+        if(activeScroll!=null&&activeScroll!=readerScroll&&voiceDock.getHeight()>0){
+            int[] scrollAt=new int[2],micAt=new int[2];activeScroll.getLocationInWindow(scrollAt);voiceDock.getLocationInWindow(micAt);
+            int clearance=Math.max(dp(this,96),scrollAt[1]+activeScroll.getHeight()-micAt[1]+dp(this,12));
+            if(activeScroll.getPaddingBottom()!=clearance)activeScroll.setPadding(activeScroll.getPaddingLeft(),activeScroll.getPaddingTop(),activeScroll.getPaddingRight(),clearance);
         }
     }
     private void positionHadithVoiceDock(){
@@ -2549,8 +2564,8 @@ public final class MainActivity extends Activity {
         String detail=voiceDetail;
         if(enabled&&(voiceState==PersistentVoiceController.State.LISTENING||voiceState==PersistentVoiceController.State.HEARING))
             detail=(following?"Following reading":"Listening for search")+" · "+voiceLanguage+" · stays on until stopped";
-        if(voiceDock!=null){voiceDock.update(enabled,following,voiceState,detail);voiceDock.setVisibility(content==null?View.GONE:View.VISIBLE);}
-        if(hadithVoiceDock!=null)hadithVoiceDock.update(enabled,following,voiceState,detail);
+        if(voiceDock!=null){voiceDock.setHighContrast(highContrast);voiceDock.update(enabled,following,voiceState,detail);voiceDock.setVisibility(content==null?View.GONE:View.VISIBLE);}
+        if(hadithVoiceDock!=null){hadithVoiceDock.setHighContrast(highContrast);hadithVoiceDock.update(enabled,following,voiceState,detail);}
         boolean followingNow=enabled&&voiceFollowMode&&resumed;
         if(root!=null)root.setKeepScreenOn(enabled&&resumed);
         if(readerGlide!=null){readerGlide.setEnabled(followingNow&&voiceHadithRecord==null);updateVoiceTail(readerVoiceTail,readerGlide);}
@@ -2592,8 +2607,12 @@ public final class MainActivity extends Activity {
         if(startAfter||restart)beginVoiceSetup();
     }
     private void voiceOptions(){
+        LinearLayout optionsHeader=column(this);pad(optionsHeader,24,18);
+        optionsHeader.addView(text(this,"Voice options",20,INK));
+        TextView detail=text(this,voiceDetail,14,MUTED);detail.setPadding(0,dp(this,8),0,0);
+        optionsHeader.addView(detail);
         String[] choices={"Search Quran & Hadith","Follow the passage I am reading","Voice language","Speech service","Stop microphone"};
-        new AlertDialog.Builder(this).setTitle("Voice options").setItems(choices,(dialog,index)->{
+        new AlertDialog.Builder(this).setCustomTitle(optionsHeader).setItems(choices,(dialog,index)->{
             if(index==0){
                 voiceFollowMode=false;
                 Dialog readingDialog=activeDialog;if(readingDialog!=null&&hadithVoiceDock!=null)readingDialog.dismiss();
@@ -2624,7 +2643,7 @@ public final class MainActivity extends Activity {
         SharedPreferences preferences=getSharedPreferences("voice_session",0);
         voiceController.setForeground(resumed);
         voiceController.start(voiceLanguage,preferences.getInt("provider_policy",1)==2,preferences.getBoolean("auto_language",false));
-        refreshVoiceUi();root.post(this::positionVoiceDock);
+        refreshVoiceUi();scheduleVoiceDockPosition();
     }
     private void stopVoice(){stopVoice(true);}
     private void stopVoice(boolean refreshSearch){
@@ -2774,8 +2793,8 @@ public final class MainActivity extends Activity {
         readerGlide=new VoiceFollowGlide(readerScroll);((GestureScrollView)readerScroll).followVoice(readerGlide);
         readerScroll.setClipToPadding(false);readerScroll.setPadding(0,0,0,dp(this,96));
         readerVoiceTail=new View(this);page.addView(readerVoiceTail,new LinearLayout.LayoutParams(1,0));
-        readerScroll.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{positionVoiceDock();updateVoiceTail(readerVoiceTail,readerGlide);});
-        refreshVoiceUi();readerScroll.post(this::positionVoiceDock);
+        readerScroll.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->scheduleVoiceDockPosition());
+        refreshVoiceUi();scheduleVoiceDockPosition();
     }
     private void updateVoiceTail(View tail,VoiceFollowGlide glide){
         if(tail==null||glide==null)return;
@@ -3079,7 +3098,7 @@ public final class MainActivity extends Activity {
             if(quranHits.isEmpty())shareResearch(true);else if(hadithHits.isEmpty())shareResearch(false);
             else new AlertDialog.Builder(this).setTitle("Share results").setItems(new String[]{"Quran results","Hadith results"},(dialog,index)->shareResearch(index==1)).show();
         }));
-        operationBanner=button("",this::openOperationStatus);layout.addView(operationBanner);refreshOperationUi();
+        operationBanner=button("",this::openOperationStatus);operationBanner.setVisibility(View.GONE);layout.addView(operationBanner);refreshOperationUi();
         LinearLayout fieldContainer=column(this);pad(fieldContainer,20,0);layout.addView(fieldContainer);
         EditText query=new EditText(this);query.setTextColor(INK);query.setHintTextColor(MUTED);query.setTextSize(17);
         query.setHint(searchScope==UnifiedQuery.HADITH?(app.hadith==null?"Arabic Hadith text or collection/reference":app.hadith.searchHint()):"Paste any remembered text · Arabic, Hindi, Hinglish, English or reference");query.setMinLines(1);query.setMaxLines(4);
@@ -3140,7 +3159,7 @@ public final class MainActivity extends Activity {
         }));
         boolean before=voiceTextChange;voiceTextChange=true;
         try{query.setText(searchQuery);query.setSelection(query.length());}finally{voiceTextChange=before;}
-        refreshVoiceUi();root.post(this::positionVoiceDock);
+        refreshVoiceUi();scheduleVoiceDockPosition();
     }
     private static final class SearchRound {
         final int generation,scope;final String query;final List<String> phrases;
