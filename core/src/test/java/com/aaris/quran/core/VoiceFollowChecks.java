@@ -1,7 +1,9 @@
 package com.aaris.quran.core;
 
 import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 /** Source-offset, lock-stability and frame-rate regressions; no microphone hardware is simulated. */
 public final class VoiceFollowChecks {
@@ -115,7 +117,150 @@ public final class VoiceFollowChecks {
                 Collections.singletonList("silver morning"), sameAyahRepeated.id, 10, 1200);
         check(laterOccurrence != null && shorterPartial != null && laterOccurrence.match.activeEnd == shorterPartial.match.activeEnd,
                 "A revised shorter partial does not jump back to an earlier equal phrase inside a long ayah");
+        confirmedAyahBoundaries();
         return checks;
+    }
+
+    private static void confirmedAyahBoundaries() {
+        // Verbatim strings and zero-based ordinals from the bundled, unchanged Quran asset.
+        Ayah preceding = new Ayah(92, 15, "لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى", "fixture", 6072);
+        Ayah following = new Ayah(92, 16, "ٱلَّذِى كَذَّبَ وَتَوَلَّىٰ", "fixture", 6073);
+        Ayah third = new Ayah(92, 17, "وَسَيُجَنَّبُهَا ٱلْأَتْقَى", "fixture", 6074);
+        VoiceTranscript transcript = new VoiceTranscript();
+        VoiceFollowTracker tracker = new VoiceFollowTracker();
+        VoiceTranscript.Update first = transcript.accept(1, Collections.singletonList(preceding.arabic), true, 1000);
+        check(followUpdate(tracker, Collections.singletonList(preceding), first,
+                preceding.id, preceding.ordinal, 1000) != null, "The completed preceding ayah is source-confirmed");
+        VoiceTranscript.Update second = transcript.accept(2, Collections.singletonList(following.arabic), true, 2000);
+        VoiceFollowTracker.Candidate advanced = followUpdate(tracker, Collections.singletonList(following), second,
+                preceding.id, preceding.ordinal, 2000);
+        check(advanced != null && advanced.id.equals(following.id),
+                "Finalized 92:15 → 92:16 advances without inheriting the consumed preceding لا");
+        check(advanced.match.activeText(following.arabic).equals("وَتَوَلَّىٰ"),
+                "Continuation returns untouched original word marks and source offsets");
+        VoiceTranscript.Update thirdUpdate = transcript.accept(3, Collections.singletonList(third.arabic), true, 3000);
+        check(followUpdate(tracker, Collections.singletonList(third), thirdUpdate,
+                following.id, following.ordinal, 3000) != null,
+                "A source-confirmed prefix extends through the next complete ayah without resurrecting its old negative");
+
+        transcript = new VoiceTranscript(); tracker = new VoiceFollowTracker();
+        first = transcript.accept(1, Collections.singletonList(preceding.arabic), false, 1000);
+        followUpdate(tracker, Collections.singletonList(preceding), first, preceding.id, preceding.ordinal, 1000);
+        transcript.accept(1, Collections.singletonList(preceding.arabic), true, 1100); // Same-text final is not dispatched.
+        second = transcript.accept(2, Collections.singletonList(following.arabic), true, 2000);
+        check(followUpdate(tracker, Collections.singletonList(following), second,
+                preceding.id, preceding.ordinal, 2000) != null,
+                "The committed rolling prefix proves finality when same-text partial → final work was deduplicated");
+        check(followUpdate(tracker, Collections.singletonList(preceding), first,
+                preceding.id, preceding.ordinal, 2100) == null, "A stale update cannot roll completed-source evidence backward");
+        tracker.reset();
+        check(tracker.continuationMatch(following, second, preceding.id, preceding.ordinal) == null,
+                "Session/manual-navigation reset discards the completed-source exception");
+
+        for (String unconsumedTail : Arrays.asList("لا", "شيء")) {
+            transcript = new VoiceTranscript(); tracker = new VoiceFollowTracker();
+            first = transcript.accept(1, Collections.singletonList(preceding.arabic), false, 1000);
+            followUpdate(tracker, Collections.singletonList(preceding), first, preceding.id, preceding.ordinal, 1000);
+            // The final corrects an earlier complete-looking partial; it may itself be coalesced away.
+            transcript.accept(1, Collections.singletonList(preceding.arabic + " " + unconsumedTail), true, 1100);
+            second = transcript.accept(2, Collections.singletonList(following.arabic), true, 2000);
+            check(tracker.continuationMatch(following, second, preceding.id, preceding.ordinal) == null,
+                    "A finalized unconsumed tail is never discarded after a complete-looking partial: " + unconsumedTail);
+            check(followUpdate(tracker, Collections.singletonList(following), second,
+                    preceding.id, preceding.ordinal, 2000) == null,
+                    "Corrected preceding context keeps the ordinary conservative matcher: " + unconsumedTail);
+        }
+
+        transcript = new VoiceTranscript(); tracker = new VoiceFollowTracker();
+        transcript.accept(1, Collections.singletonList("لا"), true, 1000);
+        VoiceTranscript.Update split = transcript.accept(2, Collections.singletonList("تغضب كثيرا"), true, 2000);
+        Ayah positiveFixture = new Ayah(2, 3, "تغضب كثيرا", "non-scripture polarity fixture", 9);
+        check(followUpdate(tracker, Collections.singletonList(positiveFixture), split, "Q:2:2", 8, 2000) == null,
+                "A lone لا finalized separately from its verb never permits opposite-polarity continuation");
+
+        transcript = new VoiceTranscript(); tracker = new VoiceFollowTracker();
+        first = transcript.accept(1, Arrays.asList("لا شيء آخر", preceding.arabic), true, 1000);
+        check(followUpdate(tracker, Collections.singletonList(preceding), first,
+                preceding.id, preceding.ordinal, 1000) != null, "N-best source evidence can still identify the current ayah");
+        second = transcript.accept(2, Collections.singletonList(following.arabic), true, 2000);
+        check(tracker.continuationMatch(following, second, preceding.id, preceding.ordinal) == null,
+                "An accepted secondary hypothesis cannot certify the different primary that was actually committed");
+
+        transcript = new VoiceTranscript(); tracker = new VoiceFollowTracker();
+        first = transcript.accept(1, Collections.singletonList(preceding.arabic), true, 1000);
+        followUpdate(tracker, Collections.singletonList(preceding), first, preceding.id, preceding.ordinal, 1000);
+        VoiceTranscript.Update alternative = transcript.accept(2, Arrays.asList("لا كلام مختلف", following.arabic), false, 1500);
+        check(followUpdate(tracker, Collections.singletonList(following), alternative,
+                preceding.id, preceding.ordinal, 1500) != null, "A paired current alternative can identify the exact canonical-next ayah");
+        second = transcript.accept(2, Collections.singletonList(following.arabic), true, 2000);
+        check(followUpdate(tracker, Collections.singletonList(following), second,
+                following.id, following.ordinal, 2000) != null,
+                "The same next ayah can be confirmed after an N-best alternative already displayed it");
+        thirdUpdate = transcript.accept(3, Collections.singletonList(third.arabic), true, 3000);
+        check(followUpdate(tracker, Collections.singletonList(third), thirdUpdate,
+                following.id, following.ordinal, 3000) != null, "Only the corrected, source-confirmed primary extends the consumed context");
+
+        transcript = new VoiceTranscript(); tracker = new VoiceFollowTracker();
+        first = transcript.accept(1, Collections.singletonList(preceding.arabic), true, 1000);
+        followUpdate(tracker, Collections.singletonList(preceding), first, preceding.id, preceding.ordinal, 1000);
+        transcript.accept(2, Collections.singletonList(preceding.arabic), true, 1500); // Unobserved/coalesced utterance.
+        second = transcript.accept(3, Collections.singletonList(following.arabic), true, 2000);
+        check(tracker.continuationMatch(following, second, preceding.id, preceding.ordinal) == null,
+                "A skipped utterance cannot impersonate the confirmed preceding boundary by repeating its words");
+
+        transcript = new VoiceTranscript(); tracker = new VoiceFollowTracker();
+        transcript.accept(1, Collections.singletonList("مقدمة"), true, 500);
+        first = transcript.accept(2, Collections.singletonList(preceding.arabic), true, 1000);
+        followUpdate(tracker, Collections.singletonList(preceding), first, preceding.id, preceding.ordinal, 1000);
+        second = transcript.accept(3, Collections.singletonList(following.arabic), true, 2000);
+        check(tracker.continuationMatch(following, second, preceding.id, preceding.ordinal) == null,
+                "Older unconfirmed rolling context is not relabeled as consumed by one exact final ayah");
+
+        transcript = new VoiceTranscript(); tracker = new VoiceFollowTracker();
+        first = transcript.accept(1, Collections.singletonList(preceding.arabic), true, 1000);
+        followUpdate(tracker, Collections.singletonList(preceding), first, preceding.id, preceding.ordinal, 1000);
+        second = transcript.accept(2, Collections.singletonList(following.arabic), true, 2000);
+        check(tracker.continuationMatch(following, second, "Q:2:1", 7) == null,
+                "Confirmed context cannot bypass the distant-jump gate after navigation elsewhere");
+        Ayah differentSource = new Ayah(93, 1, following.arabic, "non-scripture identity fixture", 6082);
+        check(tracker.continuationMatch(differentSource, second, preceding.id, preceding.ordinal) == null,
+                "Identical distant text receives no canonical-next exception");
+
+        transcript = new VoiceTranscript(); tracker = new VoiceFollowTracker();
+        first = transcript.accept(1, Collections.singletonList(preceding.arabic), false, 1000);
+        followUpdate(tracker, Collections.singletonList(preceding), first, preceding.id, preceding.ordinal, 1000);
+        transcript.accept(1, Collections.singletonList(preceding.arabic.replace("لَا", "لَيْسَ")), true, 1100);
+        Ayah longFixture = new Ayah(92, 16,
+                "amber birch cedar dawn elm fern grove hazel iris jade kite lake moss north oak pine quartz reed sage thyme umber vine willow",
+                "non-scripture truncated-boundary fixture", 6073);
+        second = transcript.accept(2, Collections.singletonList(longFixture.arabic), true, 2000);
+        check(tracker.continuationMatch(longFixture, second, preceding.id, preceding.ordinal) == null,
+                "A 23-word next utterance cannot certify a predecessor whose changed first words were truncated away");
+        check(followUpdate(tracker, Collections.singletonList(longFixture), second,
+                preceding.id, preceding.ordinal, 2000) != null,
+                "Declining truncated-boundary rescue leaves independently sufficient ordinary source matching intact");
+    }
+
+    private static VoiceFollowTracker.Candidate followUpdate(VoiceFollowTracker tracker, List<Ayah> ayahs,
+            VoiceTranscript.Update update, String currentId, int currentOrdinal, long now) {
+        List<String> phrases = new ArrayList<>();
+        for (String hypothesis : update.hypotheses) {
+            phrases.add(VoiceTranscript.trailingQuery(hypothesis, 10));
+            if (phrases.size() == 3) break;
+        }
+        List<VoiceFollowTracker.Candidate> candidates = new ArrayList<>();
+        for (Ayah ayah : ayahs) {
+            VoiceFollowTracker.Match best = null;
+            for (String phrase : phrases) {
+                VoiceFollowTracker.Match match = VoiceFollowTracker.sourceMatch(ayah.arabic, phrase,
+                        tracker.preferredCodePointFor(ayah.id));
+                if (match != null && (best == null || match.score > best.score)) best = match;
+            }
+            VoiceFollowTracker.Match continuation = tracker.continuationMatch(ayah, update, currentId, currentOrdinal);
+            if (continuation != null) best = continuation;
+            if (best != null) candidates.add(new VoiceFollowTracker.Candidate(ayah, best));
+        }
+        return tracker.update(candidates, update, VoiceFollowTracker.evidenceKey(phrases), currentId, currentOrdinal, now);
     }
 
     private static int simulate(int fps, int seconds, int target) {
