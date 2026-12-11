@@ -22,7 +22,6 @@ import android.view.Gravity;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -56,7 +55,6 @@ final class LinkedAyahTranslation extends LinearLayout {
         }
     }
 
-    private static final int HIGHLIGHT_MILLIS = 3200;
     private final QuranText arabic;
     private final Appearance appearance;
     private final TextView translation, gloss, note, details;
@@ -65,7 +63,6 @@ final class LinkedAyahTranslation extends LinearLayout {
     private final Map<String, Target> targets = new HashMap<>();
     private final List<Passage> passages;
     private final Selection selection;
-    private final Runnable endSelection = this::clearSelection;
     private Target selected;
     private ContentStore.Word selectedWord;
     private final RoundedTextHighlight highlight;
@@ -352,8 +349,7 @@ final class LinkedAyahTranslation extends LinearLayout {
                 ContentStore.Word sourceWord = source == null ? null : source.continuationWord(continuedFrom);
                 if (sourceWord != null) {
                     QuranText sourceArabic = source.arabic;
-                    // The page clears its old selection on scroll. Finish the
-                    // navigation first so it cannot clear the new source word.
+                    // Bring the exact source into view before updating both scripts.
                     sourceArabic.requestRectangleOnScreen(
                             new Rect(0, 0, sourceArabic.getWidth(), sourceArabic.getHeight()), true);
                     source.selection.choose(source, sourceWord, false, hold);
@@ -480,10 +476,10 @@ final class LinkedAyahTranslation extends LinearLayout {
         });
     }
 
+    /** Keep the reading selection until replacement, explicit dismissal or page teardown. */
     boolean select(ContentStore.Word word, boolean fromArabic, boolean hold) {
         Target next = targets.get(word.id);
         if (next == null) return false;
-        removeCallbacks(endSelection);
         Passage passage = next.passage;
         ReadingAlignment.WordMeaning specific = fromArabic ? passage.clause.wordMeanings.get(word.position) : null;
         ContentStore.Word first = specific == null ? passage.wordAt(next.link.firstWord) : word;
@@ -496,7 +492,6 @@ final class LinkedAyahTranslation extends LinearLayout {
                 return false;
             }
             arabic.flipAlignedMeaning(first.start, last.end, selectedMeaning, clauseColor, wordColor);
-            if (!pinned) scheduleClear();
             return false;
         }
         boolean firstSelection = selected == null;
@@ -519,7 +514,6 @@ final class LinkedAyahTranslation extends LinearLayout {
             explanation.animate().alpha(1f).setDuration(145).start();
         }
         translation.announceForAccessibility(selectedMeaning);
-        if (!pinned) scheduleClear();
         return !sameWord || hold;
     }
 
@@ -564,15 +558,6 @@ final class LinkedAyahTranslation extends LinearLayout {
         return result.toString();
     }
 
-    private void scheduleClear() {
-        AccessibilityManager accessibility = getContext().getSystemService(AccessibilityManager.class);
-        int duration = HIGHLIGHT_MILLIS;
-        if (android.os.Build.VERSION.SDK_INT >= 29 && accessibility != null) {
-            duration = accessibility.getRecommendedTimeoutMillis(duration, AccessibilityManager.FLAG_CONTENT_TEXT);
-        }
-        postDelayed(endSelection, duration);
-    }
-
     boolean hasSelection() { return selected != null; }
 
     DetailsSelection detailsSelection() {
@@ -589,7 +574,6 @@ final class LinkedAyahTranslation extends LinearLayout {
     }
 
     void clearSelection() {
-        removeCallbacks(endSelection);
         if (selected == null) return;
         selected = null;
         selectedWord = null;

@@ -92,7 +92,7 @@ def main():
     assets = ROOT / 'app/src/main/assets'
     easy_hindi = check_runtime_pack(ROOT)
     print(f"PASS: easy Hindi shipped hashes, canonical links and exports ({easy_hindi['ayahs']} ayahs)")
-    subprocess.run([sys.executable, str(ROOT / 'docs/easy-hindi-reviews/juz-01-word-review-2026-12-10/verify.py')], check=True, cwd=ROOT)
+    subprocess.run([sys.executable, str(ROOT / 'tools/verify_reader_ui_successor.py'), '--semantic'], check=True, cwd=ROOT)
     subprocess.run([sys.executable, str(ROOT / 'tools/test_quran_gloss_mapping.py')], check=True, cwd=ROOT)
     manifest = json.loads((assets / 'content-manifest.json').read_text())
     assert manifest.get('schema_version') == 2, 'Quran phrase gloss schema is missing'
