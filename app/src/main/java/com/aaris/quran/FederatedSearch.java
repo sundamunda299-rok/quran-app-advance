@@ -28,8 +28,8 @@ final class FederatedSearch {
         boolean reference() { return quran!=null?quran.reference:hadith.reference; }
     }
     static final Comparator<Entry> ORDER = (a,b) -> FederatedRank.compare(
-        a.reference(),a.match(),a.quran!=null,a.hypothesis,a.id,
-        b.reference(),b.match(),b.quran!=null,b.hypothesis,b.id);
+        a.reference(),a.match(),a.quran!=null,a.hypothesis,a.id,a.quran==null||a.match().total<2?0:a.quran.sourceWordCount,
+        b.reference(),b.match(),b.quran!=null,b.hypothesis,b.id,b.quran==null||b.match().total<2?0:b.quran.sourceWordCount);
 
     static final class QuranLane {
         final LinkedHashMap<String,Entry> entries=new LinkedHashMap<>();

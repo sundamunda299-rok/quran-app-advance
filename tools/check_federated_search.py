@@ -26,10 +26,12 @@ def main():
             raise SystemExit("Missing or incorrect host dependency: " + artifact["file"])
         jars.append(jar)
     sources = list((ROOT / "core/src/main/java").rglob("*.java"))
-    sources += list((ROOT / "tools/host-search").rglob("*.java"))
+    sources += [source for source in (ROOT / "tools/host-search").rglob("*.java")
+                if source.name != "ContentStore.java"]
     sources += list((ROOT / "tools/federated-search").rglob("*.java"))
     sources += [ROOT / "app/src/main/java/com/aaris/quran" / filename
-                for filename in ("HadithStore.java", "FederatedSearch.java")]
+                for filename in ("HadithStore.java", "FederatedSearch.java", "ContentStore.java",
+                                 "TranslationStore.java", "EasyHindiStore.java", "ReadingAlignment.java")]
     with tempfile.TemporaryDirectory(prefix="aaris-federated-runtime-") as temporary:
         scratch = Path(temporary)
         classes, files = scratch / "classes", scratch / "files"

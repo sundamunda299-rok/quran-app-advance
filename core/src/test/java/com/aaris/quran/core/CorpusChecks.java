@@ -31,6 +31,8 @@ public final class CorpusChecks {
             {"المستقيم اهدنا","Q:1:6"},{"قل احذ","Q:112:1"},
             {"قل هوالله احد","Q:112:1"},
             {"الصبر नमाज़","Q:2:45"},
+            {"rahman rahim","Q:1:3"},{"rahim rahman","Q:1:3"},{"rahmaan raheem","Q:1:3"},
+            {"रहमान रहीम","Q:1:3"},
             {"alpha beta gamma delta epsilon zeta theta iota kappa lambda أعطيناك الكوثر mu nu xi omicron","Q:108:1"}
         };
         int hit=0;double reciprocal=0;List<Long> times=new ArrayList<>();
@@ -39,6 +41,12 @@ public final class CorpusChecks {
             int rank=-1;for(int i=0;i<response.results.size();i++)if(response.results.get(i).ayah.id.equals(test[1])){rank=i+1;break;}
             if(rank<0)throw new AssertionError("Missing "+test[1]+" for "+test[0]+"; got "+response.results.stream().map(r->r.ayah.id).collect(java.util.stream.Collectors.toList()));
             if(test[1].equals("Q:2:3")&&rank!=1)throw new AssertionError("Pronunciation query should rank 2:3 first");
+            if(test[0].startsWith("rah")||test[0].equals("रहमान रहीम")){
+                if(rank!=1)throw new AssertionError("Direct remembered passage lost to a preface or vowel collision");
+                SearchEngine.Result first=response.results.get(0);
+                if(!first.pronunciation||first.match.exact!=0||first.match.phrase)
+                    throw new AssertionError("Roman pronunciation became an exact original quotation");
+            }
             hit++;reciprocal+=1.0/rank;
         }
         String[] absent={"quantum flux capacitor","blockchain spaceship","galactic teleportation","neutrino supercomputer",

@@ -22,7 +22,7 @@ Prerequisites on Ubuntu (install explicitly once):
 sudo apt-get install openjdk-21-jdk maven xvfb x11vnc novnc websockify openbox
 ```
 
-JDK **21 with GUI libraries** is required for the observed Robolectric 4.18
+JDK **21 or newer with GUI libraries** is required for the observed Robolectric 4.18
 interactive screenshot path; its `List.getFirst()` call fails on JDK 17 even
 though a simple native Canvas smoke test can pass there. Java sources still
 compile with `--release 17`. Use `--java-home` if the JDK is installed elsewhere.
@@ -45,6 +45,17 @@ successful build restarts the app. Transient navigation/listening state resets:
 this is a native process restart, not hot reload. Runtime startup errors are
 printed with the generation log, and the watcher remains available for the next
 fix.
+Changes to `tools/live_preview.py` itself require stopping and restarting the
+watcher once; application, core, resource and Java preview-template edits are watched.
+
+The preview's keyboard adapter preserves text produced by the host keyboard,
+including `2:255`, capital letters, Hindi/Arabic and committed IME text. It uses
+the focused Android editor's normal `InputConnection`; the application's input
+filters and text listeners still run. Ctrl+A selects all. Ctrl+C/X copy or cut to
+the host clipboard, and Ctrl+V pastes from it. Clipboard access happens only for
+these explicit shortcuts. In noVNC, transfer browser clipboard text using its
+Clipboard panel before pasting into the native editor. This adapter replaces
+Robolectric 4.18's preview keyboard listener; it is never included in an APK.
 
 Java-only edits reuse the immutable compiled resource package and generated R
 source. Resource, manifest, configuration or packaged-asset changes invalidate
@@ -81,7 +92,25 @@ viewport. They use native Canvas rendering with frame advancement and write PNG
 snapshots into the printed generation directory. They do not simulate a speech
 provider or validate microphone hardware.
 
+Keyboard and microphone lifecycle checks can run separately or together:
+
+```sh
+python3 tools/live_preview.py --check-layout --check-input --check-lifecycle
+```
+
+The combined command runs two layout methods, one input method and four lifecycle
+methods. Individual flags run just the selected checks.
+The input check sends AWT keyboard/IME events through the preview adapter to the
+actual focused search field and verifies the normal app text listener. Its
+clipboard fixture is an isolated Java clipboard; real noVNC/browser clipboard
+transfer needs the live check. Lifecycle checks use Robolectric's official speech
+recognizer shadow to check configuration recreation, old-session cleanup,
+explicit stop, permission/provider rechecks and search/follow transitions. They
+do not claim physical microphone or recognition accuracy validation.
+
 Primary documentation: [Robolectric Simulator](https://robolectric.org/simulator/),
+[Robolectric 4.18 source archive](https://repo.maven.apache.org/maven2/org/robolectric/simulator/4.18/simulator-4.18-sources.jar),
+[Android input connection](https://developer.android.com/reference/android/view/inputmethod/InputConnection),
 [standalone AAPT2](https://developer.android.com/tools/aapt2),
 [Codespaces port forwarding](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace),
 [noVNC reconnect options](https://github.com/novnc/noVNC/blob/master/docs/EMBEDDING.md).

@@ -18,14 +18,18 @@ public final class FederatedSearchChecks {
         final TextMatch match;
         final int hypothesis;
         final String id;
+        final int sourceWords;
         Hit(boolean reference,TextMatch match,boolean quran,int hypothesis,String id) {
+            this(reference,match,quran,hypothesis,id,0);
+        }
+        Hit(boolean reference,TextMatch match,boolean quran,int hypothesis,String id,int sourceWords) {
             this.reference=reference;this.match=match;this.quran=quran;
-            this.hypothesis=hypothesis;this.id=id;
+            this.hypothesis=hypothesis;this.id=id;this.sourceWords=sourceWords;
         }
     }
     private static int compare(Hit a,Hit b) {
-        return FederatedRank.compare(a.reference,a.match,a.quran,a.hypothesis,a.id,
-            b.reference,b.match,b.quran,b.hypothesis,b.id);
+        return FederatedRank.compare(a.reference,a.match,a.quran,a.hypothesis,a.id,a.sourceWords,
+            b.reference,b.match,b.quran,b.hypothesis,b.id,b.sourceWords);
     }
     public static int run() {
         checks=0;
@@ -70,6 +74,10 @@ public final class FederatedSearchChecks {
                     samples.add(new Hit(false,evidence,quran,hypothesis,"fixture:"+(id++)));
         samples.add(new Hit(true,TextMatch.exactReference(),true,0,"Q:2:255"));
         samples.add(new Hit(true,TextMatch.exactReference(),false,1,"H:fixture:6"));
+        TextMatch sound=new Pronunciation.Matcher("rahman rahim").compare(Pronunciation.sourceForms("al-rahmani l-rahimi"));
+        samples.add(new Hit(false,sound,true,0,"Q:1:3",2));
+        samples.add(new Hit(false,sound,true,0,"Q:100:1",7));
+        samples.add(new Hit(false,sound,false,0,"H:pronunciation"));
         for(Hit a:samples)for(Hit b:samples) {
             if(Integer.signum(compare(a,b))!=-Integer.signum(compare(b,a)))
                 throw new AssertionError("Federated ordering is not antisymmetric");

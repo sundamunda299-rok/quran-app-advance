@@ -16,6 +16,8 @@ import org.robolectric.simulator.Simulator;
 public final class LiveAppSimulatorTest {
     @Test public void interactive() {
         // Construct before AWT caches its headless setting. Simulator owns the live event loop.
-        new Simulator(MainActivity.class).start();
+        Simulator simulator = new Simulator(MainActivity.class);
+        PreviewKeyboardBridge.install();
+        simulator.start();
     }
 }

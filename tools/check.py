@@ -621,7 +621,8 @@ def main():
     recitation_intent = java_method('openRecitationIntent', 'boolean')
     assert 'RecitationService.OPEN_READER' in recitation_intent and 'RecitationService.OPEN_SURAH' in recitation_intent and 'RecitationService.OPEN_AYAH' in recitation_intent, 'MainActivity must consume the exact recitation notification target'
     assert 'Dialog previous=activeDialog;activeDialog=null;if(previous!=null)previous.dismiss();' in recitation_intent and 'open(surah,ayah);return true;' in recitation_intent, 'Opening recitation from the notification must close stale sheets and reuse canonical reader navigation'
-    assert 'if(openRecitationIntent(getIntent()))return;' in main_activity_text, 'Cold-start notification delivery must open the playing ayah after content initialization'
+    cold_notification = re.search(r'if\(openRecitationIntent\(getIntent\(\)\)\)\s*(?:return;|\{[^{}]*return;\s*\})', main_activity_text)
+    assert cold_notification and main_activity_text.index('content=app.content') < cold_notification.start(), 'Cold-start notification delivery must open the playing ayah after content initialization and return before ordinary startup navigation'
     assert 'if(openRecitationIntent(intent))return;' in main_activity_text, 'Warm notification delivery must immediately open the playing ayah'
     assert 'private void updateBookmarkButton(FrameLayout button,Glass.Icon icon,boolean saved)' in main_activity_text, 'Reader bookmark state needs one original-control update path'
     assert 'button.setContentDescription(action);button.setTooltipText(action);button.setSelected(saved);' in main_activity_text, 'Bookmark toggles must update accessibility state immediately'

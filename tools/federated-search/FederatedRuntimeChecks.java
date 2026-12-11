@@ -30,6 +30,29 @@ public final class FederatedRuntimeChecks {
         }
         check(true,"Loaded source entries are unique and ordered");
     }
+    private static void actualQuranFactory(Context context)throws Exception {
+        // Exercise the same factory as MainActivity, including authored Hindi and its Hinglish
+        // shadows. A raw translations-only TSV misses those candidates and cannot guard the UI.
+        try(ContentStore content=new ContentStore(context);TranslationStore translations=new TranslationStore(context)){
+            SearchEngine search=content.buildSearch(translations);Set<String> forward=null;
+            for(String query:Arrays.asList("rahman rahim","rahim rahman","rahmaan raheem","रहमान रहीम")){
+                FederatedSearch.QuranLane lane=FederatedSearch.quran(search,Collections.singletonList(query),UnifiedQuery.ALL,false,null);
+                List<FederatedSearch.Entry> hits=FederatedSearch.merge(lane,null);ordered(hits);
+                check(!hits.isEmpty()&&hits.get(0).id.equals("Q:1:3"),"Direct pronunciation must beat a prefatory basmala or vowel collision: "+query);
+                check(hits.get(0).quran.pronunciation&&hits.get(0).match().exact==0&&!hits.get(0).match().phrase,
+                    "A pronunciation result claimed an exact original quotation");
+                if(query.equals("rahman rahim"))forward=new HashSet<>(lane.entries.keySet());
+                if(query.equals("rahim rahman"))check(forward.equals(lane.entries.keySet()),"Reordered same words changed production-factory recall");
+                for(FederatedSearch.Entry hit:hits)if(hit.quran.pronunciation&&(hit.match().exact!=0||hit.match().phrase))
+                    throw new AssertionError("Lossy-key equality escaped as literal evidence");
+                System.out.println("Actual Quran factory: "+query+" -> "+hits.get(0).id+"; "+hits.size()+" candidates");
+            }
+            for(String[] expected:new String[][]{{"sabr","Q:103:3"},{"allazena yomenona bil gaib wa yuqimunas salat","Q:2:3"},{"la taqrabu zina","Q:17:32"}}){
+                List<FederatedSearch.Entry> hits=FederatedSearch.merge(FederatedSearch.quran(search,Collections.singletonList(expected[0]),UnifiedQuery.ALL,false,null),null);
+                check(!hits.isEmpty()&&hits.get(0).id.equals(expected[1]),"Existing source/meaning or explicit-negative pronunciation regressed: "+expected[0]+" -> "+hits.stream().limit(3).map(hit->hit.id+" "+hit.quran.reasons).collect(java.util.stream.Collectors.toList()));
+            }
+        }
+    }
     public static void main(String[] args)throws Exception {
         List<String> queries=FederatedSearch.queries("  alpha  beta  ",
             Arrays.asList("alpha beta","alpha\tbeta","alpha\u00a0beta",null,"gamma","delta","ignored"));
@@ -76,6 +99,7 @@ public final class FederatedRuntimeChecks {
         check(stopped,"Worker interruption cancels a request before retrieval");
 
         Context context=new Context(new File(args[0]),new File(args[1]));
+        actualQuranFactory(context);
         try(HadithStore store=HadithStore.openIfBundled(context)) {
             check(store!=null,"The pinned Arabic Hadith corpus must be present for this test");
             String phrase="حدثنا قتيبة بن سعيد حدثنا";

@@ -1,7 +1,7 @@
 # Search, persistent voice and reader following
 
 Implementation report: 11 December 2026. Baseline: `4a058cdf45e78a18c38c97396eeb0439a52830b3`.
-Quran retrieval version: `ranked-12-mixed-recall`.
+Quran retrieval version: `ranked-13-pronunciation-evidence`.
 
 This update connects typed and spoken search to one Quran/Hadith result list, keeps a foreground
 voice session enabled across speech-provider endpoints and silence, and adds source-word following
@@ -19,7 +19,8 @@ the successful logic tests are not a substitute for those checks.
 | Tap the bottom-right microphone | Starts voice search, or voice follow when a passage reader is open; a second tap stops it | First use selects a language and speech-provider policy and requests Android microphone permission |
 | Pause speaking | The session remains enabled and starts a new recognition request after silence/no-match/end-of-utterance events | Speech providers can have short capture gaps during restarts; uninterrupted audio capture is not promised |
 | Keep the app open through a long silence | There is no application silence deadline that turns the microphone switch off | The ten-minute case was tested with a deterministic clock and callbacks, not ten minutes of physical microphone capture |
-| Leave the app and return | Capture is released in the background; an enabled session resumes when the same activity returns | Activity destruction/process death closes the controller; permission loss or an unavailable service is reported instead of pretending to listen |
+| Leave the app and return | Capture is released in the background; an enabled session resumes when the same activity returns | Permission loss or an unavailable service is reported instead of pretending to listen |
+| Rotate or change the foreground configuration | A small nonconfiguration intent restores the enabled session after the new reader is ready and permission/preferences are checked again | The old capture controller is closed; process-death Bundle restoration does not restart the microphone |
 | Speak a remembered passage | Partial/final text updates a bounded rolling query; several distinct recognition alternatives can be searched | Provider transcription can be wrong, and alternative hypotheses are not independent evidence |
 | Read an Arabic passage aloud | Source-grounded alignment highlights the active original word and smoothly follows the passage when evidence is sufficient | A broad meaning/pronunciation search hit alone cannot justify Arabic word offsets or an automatic jump |
 | Touch, drag or fling the reader | Automatic motion yields during touch and for four seconds after the latest manual gesture/fling movement | The microphone can remain enabled while scrolling yields |
@@ -77,8 +78,12 @@ not call text assembled across fields an exact phrase. Quran multilingual covera
 installed source editions, glosses and explicitly limited retrieval aliases; it is not unrestricted
 semantic understanding of every language.
 
-The pre-existing pronunciation lane remains lossy and labeled as pronunciation evidence. It can
-help discover a passage, but it does not establish an Arabic word alignment for reader following.
+Live testing exposed an error in the old pronunciation lane: equal consonant-only keys could
+be reported as exact tokens and an exact phrase. The updated lane uses those keys for candidate
+recall, then checks vowel-preserving transliteration forms with a one-to-one token assignment.
+Its results carry explicit pronunciation provenance, have zero literal-token credit, and never
+claim an exact phrase. The UI labels them as pronunciation matches. This remains approximate
+discovery evidence; it does not establish an Arabic word alignment for reader following.
 The alias table also no longer equates singular `rakah`/`ركعة` with the explicitly dual `ركعتين`.
 See [Arabic](../core/src/main/java/com/aaris/quran/core/Arabic.java) and
 [MeaningSearch](../core/src/main/java/com/aaris/quran/core/MeaningSearch.java).
@@ -213,7 +218,11 @@ Sources and contracts: [HadeethEnc archive](../source-vault/hadith/hadeethenc/cu
 [offline contract](../tools/check_offline_contract.py),
 [production store regression harness](../tools/host-search/com/aaris/quran/HadithRuntimeChecks.java).
 
-## Verification observed for this update
+## Verification observed for the initial upgrade
+
+The following measurements describe the initial implementation at `74762111`.
+Subsequent live UI findings, pronunciation-ranking corrections and native lifecycle/input
+checks are recorded in [the live review](LIVE_UI_REVIEW_2026_12.md).
 
 | Check | Observed result | What it establishes |
 | --- | --- | --- |

@@ -467,6 +467,8 @@ def main():
     parser.add_argument('--watch', action='store_true', default=True, help='Watch edits (default).')
     parser.add_argument('--no-watch', dest='watch', action='store_false')
     parser.add_argument('--check-layout', action='store_true', help='Compile and run native layout regressions, without opening a desktop.')
+    parser.add_argument('--check-input', action='store_true', help='Compile and run host keyboard/input regressions, without opening a desktop.')
+    parser.add_argument('--check-lifecycle', action='store_true', help='Compile and run microphone lifecycle regressions, without opening a desktop.')
     args = parser.parse_args()
     if not re.fullmatch(r'\d{2,4}x\d{2,4}', args.geometry):
         parser.error('--geometry must be WIDTHxHEIGHT, such as 520x1000')
@@ -488,7 +490,7 @@ def main():
             if version >= 24:
                 JAVA_ARGS.append('--enable-native-access=ALL-UNNAMED')
             say(f'Interactive runtime: JDK {version}; Java source compilation: release 17.')
-            if not args.check_layout:
+            if not (args.check_layout or args.check_input or args.check_lifecycle):
                 ensure_desktop(state, processes, args.display, args.port, args.geometry)
             libs = ensure_libraries(state, repo)
             ensure_content(repo, state, processes, env)
@@ -497,13 +499,20 @@ def main():
                 extra += ['-s', str(args.maven_settings.resolve())]
             if args.maven_repo:
                 extra += ['-Dmaven.repo.local=' + str(args.maven_repo.resolve())]
-            if args.check_layout:
+            if args.check_layout or args.check_input or args.check_lifecycle:
                 launch = prepare_generation(repo, state, libs, processes, env,
                                             args.maven, extra, home / 'bin/java')
-                command = launch.command[:-1] + ['org.junit.runner.JUnitCore', 'com.aaris.quran.VoiceDockLayoutTest']
-                log = launch.cwd / 'layout-check.log'
+                checks = []
+                if args.check_layout:
+                    checks.append('com.aaris.quran.VoiceDockLayoutTest')
+                if args.check_input:
+                    checks.append('com.aaris.quran.PreviewKeyboardTest')
+                if args.check_lifecycle:
+                    checks.append('com.aaris.quran.VoiceLifecycleTest')
+                command = launch.command[:-1] + ['org.junit.runner.JUnitCore', *checks]
+                log = launch.cwd / 'native-check.log'
                 processes.run(command, cwd=launch.cwd, env=launch.env, log=log)
-                say('Native layout regressions passed.\n' + tail(log))
+                say('Native preview regressions passed.\n' + tail(log))
                 say('Snapshots: ' + str(launch.cwd / 'output'))
                 return 0
             session = LiveSession(processes)

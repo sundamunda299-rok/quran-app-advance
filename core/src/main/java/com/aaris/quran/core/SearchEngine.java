@@ -5,7 +5,7 @@ import java.util.regex.*;
 
 /** Rebuildable deterministic indexes. Matching text is not a religious conclusion. */
 public final class SearchEngine {
-    public static final String VERSION = "ranked-12-mixed-recall";
+    public static final String VERSION = "ranked-13-pronunciation-evidence";
     public enum Strength { STRONG_TEXT, RELATED }
     public enum Origin { USER, AI }
     public static final class Query {
@@ -45,7 +45,8 @@ public final class SearchEngine {
         public final List<Integer> matchedVariants;
         public final double transformationCost;
         public final TextMatch match;
-        public final boolean reference,meaning;
+        public final boolean reference,meaning,pronunciation;
+        public final int sourceWordCount;
         Result(Ayah ayah,Strength strength,List<String> reasons,double score,List<Integer> variants,double cost) {
             this(ayah,strength,reasons,score,variants,cost,TextMatch.exactReference(),true,false);
         }
@@ -54,6 +55,7 @@ public final class SearchEngine {
         }
         private Result(Ayah ayah,Strength strength,List<String> reasons,double score,List<Integer> variants,double cost,TextMatch match,boolean reference,boolean meaning) {
             this.match=match;this.reference=reference;this.meaning=meaning;
+            pronunciation=match.pronunciation;sourceWordCount=Arabic.tokens(ayah.arabic).size();
             this.ayah=ayah;this.strength=strength;this.reasons=Collections.unmodifiableList(new ArrayList<>(reasons));
             this.score=score;this.matchedVariants=Collections.unmodifiableList(new ArrayList<>(variants));transformationCost=cost;
         }
@@ -106,6 +108,7 @@ public final class SearchEngine {
     private final List<String> safe=new ArrayList<>();
     private final Map<String,Integer> coordinates=new HashMap<>();
     private final Index arabic=new Index(),gloss=new Index(),sound=new Index();
+    private final List<List<String>> pronunciationForms=new ArrayList<>();
     private final Map<String,List<String>> glossVocabulary=new HashMap<>(),soundVocabulary=new HashMap<>();
     private final Map<String,List<String>> trigramVocabulary=new HashMap<>();
     private final Map<Integer,List<String>> arabicByLength=new HashMap<>(),glossByLength=new HashMap<>(),soundByLength=new HashMap<>();
@@ -127,7 +130,8 @@ public final class SearchEngine {
             cancelled();Document doc=sorted.get(d);
             if(coordinates.put(doc.ayah.surah+":"+doc.ayah.number,d)!=null)throw new IllegalArgumentException("Duplicate source coordinate");
             safe.add(Arabic.safe(doc.ayah.arabic));arabic.add(Arabic.tolerant(doc.ayah.arabic),d);gloss.add(TextMatch.normalize(doc.hints),d);
-            List<String> sounds=TextMatch.phoneticTokens(doc.transliteration);sound.add(String.join(" ",sounds),d);
+            List<String> forms=Pronunciation.sourceForms(doc.transliteration);pronunciationForms.add(forms);
+            sound.add(String.join(" ",Pronunciation.keys(forms)),d);
             // Hints/transliteration are fully indexed above; retaining the large combined strings
             // would duplicate translation memory on low-RAM devices. Result identity only needs Ayah.
             compact.add(new Document(doc.ayah,"",""));
@@ -255,7 +259,11 @@ public final class SearchEngine {
         return new Response(raw,intent,new ArrayList<>(results.subList(0,count)),variants,trace,started,partial);
     }
     private List<Result> retrieve(Variant variant,Set<Integer> allCandidates,Map<String,Integer> trace) {
-        List<String> terms=Arabic.tokens(variant.tolerant),hints=TextMatch.tokens(variant.retrievalText),focusedHints=MeaningSearch.focusTokens(hints),sounds=TextMatch.phoneticTokens(variant.retrievalText);
+        List<String> terms=Arabic.tokens(variant.tolerant),hints=TextMatch.tokens(variant.retrievalText),focusedHints=MeaningSearch.focusTokens(hints);
+        Pronunciation.Matcher pronunciation=new Pronunciation.Matcher(variant.retrievalText);
+        List<String> sounds=Pronunciation.keys(pronunciation.query);
+        boolean pronunciationEligible=!hints.stream().anyMatch(term->TextMatch.negative(term)&&!Pronunciation.isNegation(term))&&!sounds.isEmpty()
+            &&sounds.size()>=Math.min(2,hints.size())&&sounds.size()>=hints.size()*.6;
         boolean mixedScript=mixedScripts(hints);
         if(variant.safe.codePointCount(0,variant.safe.length())<2)return Collections.emptyList();
         Map<Integer,Double> lexical=arabic.rank(terms),meanings=gloss.rank(hints),phonetic=sound.rank(sounds);
@@ -284,7 +292,7 @@ public final class SearchEngine {
             TextMatch ar=TextMatch.compare(terms,arabic.tokens.get(d),arRepairs,weights);
             TextMatch hint=TextMatch.compare(hints,gloss.tokens.get(d),glossRepairs,hintWeights);
             TextMatch focused=focusedHints.equals(hints)?hint:TextMatch.compare(focusedHints,gloss.tokens.get(d),glossRepairs,hintWeights);
-            TextMatch phone=TextMatch.compare(sounds,sound.tokens.get(d),soundRepairs,Collections.emptyMap());
+            TextMatch phone=pronunciationEligible?pronunciation.compare(pronunciationForms.get(d)):null;
             boolean exact=!variant.spacingRepaired&&Arabic.hasArabic(variant.original)&&phrase(safe.get(d),variant.safe);
             TextMatch chosen=ar;String reason="Arabic text overlap";double penalty=0;boolean meaning=false;
             if(!ar.accepted||hint.accepted&&TextMatch.compareRank(hint,ar)<0){
@@ -300,8 +308,8 @@ public final class SearchEngine {
                     chosen=mixed;reason="Words matched across Arabic and translation fields";penalty=.025;meaning=true;
                 }
             }
-            if(!hints.stream().anyMatch(TextMatch::negative)&&!sounds.isEmpty()&&sounds.size()>=Math.min(2,hints.size())&&sounds.size()>=hints.size()*.6&&phone.accepted&&phone.coverage>=.8&&phone.exact>=Math.min(2,sounds.size())&&(!chosen.accepted||TextMatch.compareRank(phone,chosen)<0&&phone.score-.08>chosen.score)){
-                chosen=phone;reason="Similar pronunciation; check the original text";penalty=.08;meaning=false;
+            if(phone!=null&&phone.accepted&&(!chosen.accepted||TextMatch.compareRank(phone,chosen)<0)){
+                chosen=phone;reason="Pronunciation / transliteration similarity; check the Arabic source";penalty=.08;meaning=false;
             }
             if(!chosen.accepted)continue;
             // Splitting a compound must not turn an unrelated two-word query into a partial
@@ -418,6 +426,10 @@ public final class SearchEngine {
     private static final Comparator<Result> RESULT_ORDER=(a,b)->{
         int c=TextMatch.compareRank(a.match,b.match);if(c!=0)return c;
         c=Double.compare(a.transformationCost,b.transformationCost);if(c!=0)return c;
+        // When the textual evidence is otherwise equal, a query covering a short whole ayah
+        // is more specific than the same wording appearing only in another ayah's preface.
+        c=Integer.compare(a.match.total>1?a.sourceWordCount:Integer.MAX_VALUE,
+            b.match.total>1?b.sourceWordCount:Integer.MAX_VALUE);if(c!=0)return c;
         c=Double.compare(b.score,a.score);if(c!=0)return c;
         return Integer.compare(a.ayah.ordinal,b.ayah.ordinal);
     };
