@@ -109,6 +109,18 @@ Old worker completions, detached fields and retained checkboxes cannot overwrite
 or select results for a newer query. First results for a new query start at the
 top; later source updates preserve the current scroll position.
 
+Results use a 50-card window with Previous/Next navigation. Advancing a page
+releases the preceding Android text layouts instead of rebuilding the entire
+prefix. A new page starts at its top; loading additional Hadith records into the
+same page preserves the scroll position. Detached navigation controls cannot
+skip a newer page or change a different query. Selected source IDs remain
+available for PDF export even when their cards are on another page.
+
+Translation lookups split missing IDs into batches of at most 400, plus the
+edition parameter. A focused test enforces a 999-bind SQLite limit and compares
+all 6,236 returned English records with an independent source query, including
+mixed cache hits, duplicate IDs, unknown IDs and edition changes.
+
 The multiline field exposes a keyboard Search action and has accessible Clear
 and Search buttons. Its help changes with the selected corpus. Clearing cancels
 pending work and keeps the editor available. Invalid references stop loading
@@ -149,8 +161,9 @@ HadithStore behavior through pinned host SQLite adapters, including exhaustive
 pages, repeated source words, independent source-ID oracles, cancellation and
 the 32 MiB temporary-file write budget.
 
-`tools/check_federated_search.py` runs the original federation suite and the
-additional actual-corpus Quran checks. The new native UI checks run through the
+`tools/check_federated_search.py` runs the original federation suite, the
+additional actual-corpus Quran checks and the bounded translation-read checks.
+The new native UI checks run through the
 actual app with API 35 native graphics:
 
 ```sh
@@ -178,3 +191,17 @@ It continuously exercises the same scenarios and logs operation counts,
 recent UI latency, heap and thread observations every 30 seconds. Simulated
 Android frame time does not count toward elapsed wall time. These measurements
 are host diagnostics, not Android phone latency or battery guarantees.
+
+The existing verification workflow also accepts an explicit manual endurance
+run without repeating the normal build and historical review jobs:
+
+```sh
+gh workflow run verify-offline-content.yml --ref YOUR_REVIEW_BRANCH \
+  -f search_soak_seconds=7200
+```
+
+The default value `0` retains standard verification. A positive duration runs
+only the requested endurance check, streams its live heartbeat, and preserves
+the exact app/core source hashes and complete test log. Its concurrency group
+is separate from normal branch verification, so a later push cannot silently
+cancel an already running endurance observation.

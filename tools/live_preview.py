@@ -114,9 +114,27 @@ class OwnedProcesses:
                 pass
             child.wait(timeout=4)
 
-    def run(self, command, *, cwd, env=None, log):
+    def run(self, command, *, cwd, env=None, log, stream=False):
+        offset = Path(log).stat().st_size if Path(log).exists() else 0
         child = self.spawn(command, cwd=cwd, env=env, log=log)
-        result = child.wait()
+        if stream:
+            # Long requested endurance runs must expose their real-time heartbeat in CI.
+            # Keep the complete file as evidence and forward only this invocation's bytes.
+            with Path(log).open(encoding='utf-8', errors='replace') as output:
+                output.seek(offset)
+                while True:
+                    value = output.read()
+                    if value:
+                        print(value, end='', flush=True)
+                    result = child.poll()
+                    if result is not None:
+                        value = output.read()
+                        if value:
+                            print(value, end='', flush=True)
+                        break
+                    time.sleep(.25)
+        else:
+            result = child.wait()
         self.children.remove(child)
         if result:
             raise PreviewError(f'Command exited {result}; {log}\n{tail(log)}')
@@ -582,6 +600,7 @@ def main():
                     checks.append('com.aaris.quran.HadithSnippetTest')
                 if args.check_search:
                     checks.append('com.aaris.quran.SmartSearchUiTest')
+                    checks.append('com.aaris.quran.SearchPaginationTest')
                 if args.check_search or args.search_soak_seconds is not None:
                     checks.append('com.aaris.quran.SearchSoakTest')
                 # Each class gets a fresh JVM: Android native resources and temporary copied
@@ -592,7 +611,8 @@ def main():
                     soak = ['-Daaris.search.soak.seconds=' + str(args.search_soak_seconds or 0)] if name == 'SearchSoakTest' else []
                     command = launch.command[:-1] + soak + ['org.junit.runner.JUnitCore', check]
                     log = launch.cwd / ('native-' + name + '.log')
-                    processes.run(command, cwd=launch.cwd, env=launch.env, log=log)
+                    processes.run(command, cwd=launch.cwd, env=launch.env, log=log,
+                                  stream=name == 'SearchSoakTest' and bool(args.search_soak_seconds))
                     summary.append(name + '\n' + tail(log))
                     say(name + ' passed.\n' + tail(log))
                 (launch.cwd / 'native-check.log').write_text('\n\n'.join(summary) + '\n')

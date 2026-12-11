@@ -189,7 +189,8 @@ public final class HadithSnippetTest {
         CharSequence marked=SearchHighlights.marked(excerpt,target.evidenceQuery,0xffdaf0dc,false);
         assertEquals(excerpt,marked.toString());assertSourceHighlights(marked,target.evidenceQuery,2);
         assertEquals("Topic labels and highlights never rewrite the source",original,app.hadith.record(target.record.id).arabic);
-        assertTrue(ResearchExport.hadithRetrievalLabel(HadithStore.Hit.selected(target.record)).startsWith("SELECTED SOURCE"));
+        assertEquals("SELECTED SOURCE · restored selection; search-match details are unavailable.",
+            ResearchExport.hadithRetrievalLabel(HadithStore.Hit.selected(target.record)));
         assertEquals("REFERENCE MATCH",ResearchExport.hadithRetrievalLabel(app.hadith.searchPage("Bukhari 1",1,0).hits.get(0)));
     }
 

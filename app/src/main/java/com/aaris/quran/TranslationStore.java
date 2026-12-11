@@ -29,6 +29,8 @@ final class TranslationStore implements AutoCloseable {
     }
     final List<Edition> editions=new ArrayList<>();final String packHash,notice;
     private static final int ENTRY_CACHE_LIMIT=512;
+    // Reserve an edition bind as well; older SQLite connections may allow only 999 total.
+    private static final int READ_BATCH_IDS=400;
     private final Map<String,Entry> entryCache=Collections.synchronizedMap(new LinkedHashMap<String,Entry>(ENTRY_CACHE_LIMIT,.75f,true){
         @Override protected boolean removeEldestEntry(Map.Entry<String,TranslationStore.Entry> eldest){return size()>ENTRY_CACHE_LIMIT;}
     });
@@ -114,11 +116,14 @@ final class TranslationStore implements AutoCloseable {
         List<String> missing=new ArrayList<>();
         for(String id:unique){Entry cached=entryCache.get(cacheKey(edition.id,id));if(cached!=null)out.put(id,cached);else missing.add(id);}
         if(missing.isEmpty())return out;
-        List<String> args=new ArrayList<>();args.add(edition.id);args.addAll(missing);
-        String marks=String.join(",",Collections.nCopies(missing.size(),"?"));
-        try(Cursor c=db.rawQuery("SELECT ayah_id,text,footnotes FROM translation WHERE edition_id=? AND ayah_id IN ("+marks+")",args.toArray(new String[0]))){
-            while(c.moveToNext()){
-                String id=c.getString(0);Entry value=new Entry(edition,c.getString(1),c.getString(2));entryCache.put(cacheKey(edition.id,id),value);out.put(id,value);
+        for(int start=0;start<missing.size();start+=READ_BATCH_IDS){
+            List<String> part=missing.subList(start,Math.min(start+READ_BATCH_IDS,missing.size()));
+            List<String> args=new ArrayList<>(part.size()+1);args.add(edition.id);args.addAll(part);
+            String marks=String.join(",",Collections.nCopies(part.size(),"?"));
+            try(Cursor c=db.rawQuery("SELECT ayah_id,text,footnotes FROM translation WHERE edition_id=? AND ayah_id IN ("+marks+")",args.toArray(new String[0]))){
+                while(c.moveToNext()){
+                    String id=c.getString(0);Entry value=new Entry(edition,c.getString(1),c.getString(2));entryCache.put(cacheKey(edition.id,id),value);out.put(id,value);
+                }
             }
         }
         return out;

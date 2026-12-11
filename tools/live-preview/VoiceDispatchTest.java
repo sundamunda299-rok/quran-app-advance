@@ -166,7 +166,10 @@ public final class VoiceDispatchTest {
             await(()->!queue.isBusy()&&!queue.hasPending()&&!((List<?>)field(activity,"quranHits")).isEmpty(),60);
             int generation=((AtomicInteger)field(activity,"searchGeneration")).get();
             View screen=activity.getWindow().getDecorView();
-            TextView status=findText(screen,"Showing ");assertNotNull(status);String completedStatus=status.getText().toString();
+            TextView status=(TextView)field(activity,"searchStatus");assertNotNull(status);
+            assertEquals("Direct references display their resolved source location","Quran · 2:255",status.getText().toString());
+            assertSame("The completed reference status belongs to the visible search screen",status,findText(screen,"Quran · 2:255"));
+            String completedStatus=status.getText().toString();
             View share=findDescription(screen,"Share search results as PDF");assertNotNull(share);
             assertNull(field(activity,"activeDialog"));
 
