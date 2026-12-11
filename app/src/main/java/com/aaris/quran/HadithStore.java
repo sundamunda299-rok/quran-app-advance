@@ -475,24 +475,17 @@ final class HadithStore implements AutoCloseable {
         if(terms.size()<=HadithRecallQuery.DIRECT_TOKENS)return "";
         LinkedHashMap<String,Integer> first=new LinkedHashMap<>();
         for(int i=0;i<terms.size();i++)first.putIfAbsent(terms.get(i),i);
-        Map<String,Double> rarity=new HashMap<>();List<String> known=new ArrayList<>();
+        Map<String,Double> rarity=new HashMap<>();
         for(String term:first.keySet()){
             cancelSearch(signal);int df=0;
             try(Cursor c=db.rawQuery("SELECT df FROM search_vocabulary WHERE token=?",new String[]{term},signal)){
                 if(c.moveToFirst())df=c.getInt(0);
             }
             if(df>0){
-                known.add(term);
                 rarity.put(term,Math.log(1.+recordCount/(double)df));
             }
         }
-        if(known.size()<3)return "";
-        known.sort(Comparator.comparingDouble((String t)->rarity.getOrDefault(t,0.)).reversed()
-            .thenComparingInt(first::get));
-        Set<String> selected=new HashSet<>(known.subList(0,Math.min(HadithRecallQuery.DIRECT_TOKENS,known.size())));
-        List<String> ordered=new ArrayList<>();
-        for(String term:first.keySet())if(selected.contains(term))ordered.add(term);
-        return ordered.size()<3?"":String.join(" ",ordered);
+        return HadithRecallQuery.globalProbe(terms,rarity);
     }
     private TextMatch bestMatch(Record record,List<String> terms,Map<String,List<String>> repairs,Map<String,Double> weights,CancellationSignal signal){
         cancelSearch(signal);

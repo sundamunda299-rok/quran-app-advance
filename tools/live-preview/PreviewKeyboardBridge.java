@@ -127,23 +127,38 @@ public final class PreviewKeyboardBridge implements KeyListener, InputMethodList
             android.view.KeyEvent androidEvent = new android.view.KeyEvent(now, now, action, key, 0, modifiers,
                     KeyCharacterMap.VIRTUAL_KEYBOARD, 0);
             InputConnection connection = focusedConnection();
-            if (connection != null && key != android.view.KeyEvent.KEYCODE_BACK) connection.sendKeyEvent(androidEvent);
+            if (connection != null && key != android.view.KeyEvent.KEYCODE_BACK) {
+                if (action == android.view.KeyEvent.ACTION_DOWN && movesSelection(key)) connection.finishComposingText();
+                connection.sendKeyEvent(androidEvent);
+            }
             else automation.injectInputEvent(androidEvent, true);
         });
         event.consume();
     }
 
     private void postText(String text) {
+        postText(text, false);
+    }
+
+    private void postText(String text, boolean explicitPaste) {
         main.post(() -> {
             InputConnection connection = focusedConnection();
-            if (connection != null) connection.commitText(text, 1);
+            if (connection != null) {
+                if (explicitPaste) connection.finishComposingText();
+                connection.commitText(text, 1);
+            }
         });
     }
 
     private void contextAction(int action, boolean copyToHost) {
         main.post(() -> {
             InputConnection connection = focusedConnection();
-            if (connection == null || !connection.performContextMenuAction(action) || !copyToHost) return;
+            if (connection == null) return;
+            // commitText targets a composing span before it targets a selection. An
+            // explicit selection/edit command finishes that span without changing text
+            // or cursor, so the next committed text replaces the user's actual selection.
+            connection.finishComposingText();
+            if (!connection.performContextMenuAction(action) || !copyToHost) return;
             ClipboardManager androidClipboard = InstrumentationRegistry.getInstrumentation().getTargetContext()
                     .getSystemService(ClipboardManager.class);
             ClipData clip = androidClipboard.getPrimaryClip();
@@ -162,7 +177,7 @@ public final class PreviewKeyboardBridge implements KeyListener, InputMethodList
         // Read the host clipboard only following an explicit paste keystroke.
         try {
             Object value = clipboard.get().getData(DataFlavor.stringFlavor);
-            if (value instanceof String text) postText(text);
+            if (value instanceof String text) postText(text, true);
         } catch (Exception error) {
             System.err.println("Preview clipboard paste unavailable: " + error.getMessage());
         }
@@ -210,6 +225,16 @@ public final class PreviewKeyboardBridge implements KeyListener, InputMethodList
 
     private static boolean shortcut(KeyEvent event) {
         return (event.isControlDown() || event.isMetaDown()) && !event.isAltGraphDown();
+    }
+
+    private static boolean movesSelection(int key) {
+        return switch (key) {
+            case android.view.KeyEvent.KEYCODE_DPAD_LEFT, android.view.KeyEvent.KEYCODE_DPAD_RIGHT,
+                    android.view.KeyEvent.KEYCODE_DPAD_UP, android.view.KeyEvent.KEYCODE_DPAD_DOWN,
+                    android.view.KeyEvent.KEYCODE_MOVE_HOME, android.view.KeyEvent.KEYCODE_MOVE_END,
+                    android.view.KeyEvent.KEYCODE_PAGE_UP, android.view.KeyEvent.KEYCODE_PAGE_DOWN -> true;
+            default -> false;
+        };
     }
 
     static int androidModifiers(int modifiers) {

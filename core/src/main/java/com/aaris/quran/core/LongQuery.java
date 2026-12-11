@@ -53,10 +53,8 @@ public final class LongQuery {
             if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();
             int start=Math.min(raw.length()-1,index*WINDOW_STEP);
             int end=Math.min(raw.length(),start+WINDOW_CHARS);
-            // Do not split a supplementary Unicode code point at a UTF-16 boundary.
-            if(start>0&&start<raw.length()&&Character.isLowSurrogate(raw.charAt(start)))start++;
-            if(end<raw.length()&&end>start&&Character.isHighSurrogate(raw.charAt(end-1)))end--;
-            if(end<=start)continue;
+            int[] bounds=windowBounds(raw,start,end);if(bounds==null)continue;
+            start=bounds[0];end=bounds[1];
             String chunk=raw.substring(start,end);
             Scored candidate=compact(index,start,chunk);
             if(candidate==null)continue;
@@ -85,11 +83,43 @@ public final class LongQuery {
         finalWindows.sort(Comparator.comparingInt(s->s.index));
         List<String> out=new ArrayList<>();
         for(Scored s:finalWindows)if(!s.query.isEmpty())out.add(s.query);
-        if(out.isEmpty()){
-            String fallback=raw.substring(0,Math.min(raw.length(),SHORT_CHARS)).replaceAll("\\s+"," ").trim();
-            if(!fallback.isEmpty())out.add(fallback);
-        }
         return new Plan(out,true,raw.length(),total);
+    }
+
+    private static boolean space(char value){return Character.isWhitespace(value)||Character.isSpaceChar(value);}
+
+    /** Complete original word boundaries plus bounded preceding negative context; never a clipped token. */
+    private static int[] windowBounds(String raw,int start,int end){
+        int sampled=start;
+        while(start>0&&!space(raw.charAt(start))&&!space(raw.charAt(start-1))){
+            if(sampled-start>=128)return null;
+            start--;
+        }
+        while(start<end&&space(raw.charAt(start)))start++;
+        if(end<raw.length()&&!space(raw.charAt(end))){
+            while(end>start&&!space(raw.charAt(end-1)))end--;
+        }
+        if(end<=start)return null;
+        int negatives=0;
+        for(int inspected=0;inspected<MAX_WINDOW_TERMS;inspected++){
+            int previousEnd=start;while(previousEnd>0&&space(raw.charAt(previousEnd-1)))previousEnd--;
+            if(previousEnd==0)return new int[]{start,end};
+            int previousStart=previousEnd;
+            while(previousStart>0&&!space(raw.charAt(previousStart-1))){
+                if(previousEnd-previousStart>=128)return null;
+                previousStart--;
+            }
+            List<String> previous=TextMatch.tokens(raw.substring(previousStart,previousEnd));
+            // Punctuation/footnote-only segments do not hide the preceding normalized token.
+            if(previous.isEmpty()){start=previousStart;continue;}
+            int at=previous.size()-1;
+            if(!TextMatch.negative(previous.get(at)))return new int[]{start,end};
+            while(at>=0&&TextMatch.negative(previous.get(at))){negatives++;at--;}
+            if(negatives>=MAX_WINDOW_TERMS)return null;
+            start=previousStart;
+            if(at>=0)return new int[]{start,end};
+        }
+        return null;
     }
 
     private static int compareStrength(Scored a,Scored b){
@@ -100,16 +130,19 @@ public final class LongQuery {
         List<String> rawTokens=TextMatch.tokens(chunk);
         if(rawTokens.isEmpty())return null;
         List<String> focused=MeaningSearch.focusTokens(rawTokens);
-        List<String> base=focused.size()>=2?focused:rawTokens;
-        LinkedHashMap<String,Integer> first=new LinkedHashMap<>();
-        for(int i=0;i<base.size();i++)first.putIfAbsent(base.get(i),i);
-        List<String> unique=new ArrayList<>(first.keySet());
-        unique.sort((a,b)->{
-            int c=Integer.compare(importance(b),importance(a));
-            return c!=0?c:Integer.compare(first.get(a),first.get(b));
+        Set<String> eligible=new HashSet<>(focused.size()>=2?focused:rawTokens),seen=new HashSet<>();
+        List<Integer> ranked=new ArrayList<>();
+        for(int i=0;i<rawTokens.size();i++){
+            String token=rawTokens.get(i);
+            if(eligible.contains(token)&&(TextMatch.negative(token)||seen.add(token)))ranked.add(i);
+        }
+        ranked.sort((a,b)->{
+            int c=Integer.compare(importance(rawTokens.get(b)),importance(rawTokens.get(a)));
+            return c!=0?c:Integer.compare(a,b);
         });
-        if(unique.size()>MAX_WINDOW_TERMS)unique=new ArrayList<>(unique.subList(0,MAX_WINDOW_TERMS));
-        unique.sort(Comparator.comparingInt(first::get));
+        List<Integer> selected=QueryContext.select(rawTokens,ranked,MAX_WINDOW_TERMS);
+        if(selected.isEmpty()||selected.stream().allMatch(at->TextMatch.negative(rawTokens.get(at))))return null;
+        List<String> unique=new ArrayList<>();for(int at:selected)unique.add(rawTokens.get(at));
 
         int score=0;
         for(String token:unique)score+=importance(token);

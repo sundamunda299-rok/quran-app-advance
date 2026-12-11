@@ -125,8 +125,96 @@ public final class VoiceFollowChecks {
                 Collections.singletonList("silver morning"), sameAyahRepeated.id, 10, 1200);
         check(laterOccurrence != null && shorterPartial != null && laterOccurrence.match.activeEnd == shorterPartial.match.activeEnd,
                 "A revised shorter partial does not jump back to an earlier equal phrase inside a long ayah");
+        singleWordFirstAyahs();
         confirmedAyahBoundaries();
         return checks;
+    }
+
+    private static void singleWordFirstAyahs() {
+        // Verbatim55:1 source: the repeated normalized word has different original vowel marks.
+        String original = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلرَّحْمَٰنُ";
+        Ayah opening = new Ayah(55, 1, original, "source-asset", 4901);
+        SourceText source = new SourceText(original);
+        VoiceFollowTracker.Match raw = VoiceFollowTracker.sourceMatch(original, "الرحمن");
+        check(raw != null && raw.activeText(original).equals("ٱلرَّحْمَٰنِ"),
+                "Generic alignment retains the first header occurrence without Quran metadata");
+        VoiceFollowTracker tracker = new VoiceFollowTracker();
+        VoiceFollowTracker.Candidate current = tracker.observe(Collections.singletonList(opening),
+                Collections.singletonList("الرحمن"), opening.id, opening.ordinal, 1000);
+        check(current != null, "The exact one-word55:1 body can follow despite its stored unnumbered Bismillah");
+        check(current.match.activeStart == source.tokens.get(4).start
+                && current.match.activeEnd == source.tokens.get(4).end
+                && current.match.activeText(original).equals("ٱلرَّحْمَٰنُ"),
+                "The highlighted body keeps original nominative marks and code-point offsets, never the header genitive");
+        check(current.match.sourceTokens == 5 && opening.arabic.equals(original),
+                "Body eligibility neither rewrites the source nor pretends the stored source has one token");
+        check(new VoiceFollowTracker().observe(Collections.singletonList(opening), Collections.singletonList("الرحمن"),
+                "Q:54:55", 4900, 1000) != null, "Canonical-next continuity permits the exact first-ayah body");
+        check(new VoiceFollowTracker().observe(Collections.singletonList(opening), Collections.singletonList("الرحمن"),
+                "Q:2:1", 7, 1000) == null, "One body word cannot authorize a distant first-ayah jump");
+        check(new VoiceFollowTracker().update(Collections.singletonList(new VoiceFollowTracker.Candidate("H:fixture:1", 0, raw)),
+                "الرحمن", "H:fixture:1", 0, 1000) == null,
+                "A Hadith with the same prefixed words receives no Quran-only singleton exception");
+        for (List<String> alternatives : Arrays.asList(Arrays.asList("noise الرحمن", "الرحمن"),
+                Arrays.asList("الرحمن", "noise الرحمن"))) {
+            VoiceFollowTracker.Candidate selected = new VoiceFollowTracker().observe(Collections.singletonList(opening),
+                    alternatives, opening.id, opening.ordinal, 1000);
+            check(selected != null && selected.match.activeStart == source.tokens.get(4).start,
+                    "An actual exact singleton alternative is not lost behind equal localized primary evidence: " + alternatives);
+        }
+        VoiceFollowTracker.Candidate strongerHeader = new VoiceFollowTracker().observe(Collections.singletonList(opening),
+                Arrays.asList("بسم الله", "الرحمن"), opening.id, opening.ordinal, 1000);
+        check(strongerHeader != null && strongerHeader.match.activeEnd == source.tokens.get(1).end,
+                "A one-word body alternative cannot displace stronger multiword header evidence");
+
+        for (String spoken : Arrays.asList("noise الرحمن", "الرحمنن", "لا الرحمن"))
+            check(new VoiceFollowTracker().observe(Collections.singletonList(opening), Collections.singletonList(spoken),
+                    opening.id, opening.ordinal, 1000) == null,
+                    "Only a complete exact singleton is eligible; unmatched words, repairs and negation are not discarded: " + spoken);
+        for (Ayah excluded : Arrays.asList(
+                new Ayah(1, 1, original, "metadata-guard", 0), new Ayah(9, 1, original, "metadata-guard", 1235),
+                new Ayah(55, 2, original, "metadata-guard", 4902),
+                new Ayah(55, 1, original.replace("بِسْمِ", "بِاسْمِ"), "prefix-guard", 4901),
+                new Ayah(55, 1, original + " الرحيم", "multiword-guard", 4901)))
+            check(new VoiceFollowTracker().observe(Collections.singletonList(excluded), Collections.singletonList("الرحمن"),
+                    excluded.id, excluded.ordinal, 1000) == null,
+                    "Exact source metadata, canonical header and a one-token body are all required: " + excluded.id);
+
+        tracker = new VoiceFollowTracker();
+        check(tracker.observe(Collections.singletonList(opening), Collections.singletonList("بسم الله"),
+                opening.id, opening.ordinal, 1000) != null, "Multiword header progress remains normally alignable");
+        check(tracker.observe(Collections.singletonList(opening), Collections.singletonList("الرحمن"),
+                opening.id, opening.ordinal, 2000) == null,
+                "An isolated duplicated word cannot overwrite already confirmed progress inside the header");
+        check(tracker.observe(Collections.singletonList(opening), Arrays.asList("noise الرحمن", "الرحمن"),
+                opening.id, opening.ordinal, 2100) == null,
+                "N-best body resolution cannot bypass the confirmed header occurrence guard");
+        tracker.reset();
+        check(tracker.observe(Collections.singletonList(opening), Collections.singletonList("الرحمن"),
+                opening.id, opening.ordinal, 3000) != null, "Reset clears old occurrence preference for a fresh local reading session");
+        VoiceFollowTracker.Candidate header = new VoiceFollowTracker().observe(Collections.singletonList(opening),
+                Collections.singletonList("بسم الله الرحمن الرحيم"), opening.id, opening.ordinal, 1000);
+        check(header != null && header.match.activeEnd == source.tokens.get(3).end,
+                "A spoken Bismillah continues to highlight its actual final header word");
+
+        VoiceTranscript transcript = new VoiceTranscript();
+        tracker = new VoiceFollowTracker();
+        VoiceTranscript.Update first = transcript.accept(1, Collections.singletonList("الرحمن"), true, 1000);
+        check(followUpdate(tracker, Collections.singletonList(opening), first, opening.id, opening.ordinal, 1000) != null,
+                "Metadata-aware local following accepts the source-verified body");
+        Ayah next = new Ayah(55, 2, "عَلَّمَ ٱلْقُرْءَانَ", "source-asset", 4902);
+        VoiceTranscript.Update second = transcript.accept(2, Collections.singletonList(next.arabic), true, 2000);
+        check(tracker.continuationMatch(next, second, opening.id, opening.ordinal) == null,
+                "Reading only the body never certifies that all five stored source tokens were consumed");
+        transcript = new VoiceTranscript(); tracker = new VoiceFollowTracker();
+        VoiceTranscript.Update alternatives = transcript.accept(1, Arrays.asList("noise الرحمن", "الرحمن"), true, 1000);
+        check(followUpdate(tracker, Collections.singletonList(opening), alternatives,
+                opening.id, opening.ordinal, 1000) != null && alternatives.displayText.equals("noise الرحمن")
+                && alternatives.primaryContextHypotheses.get(0).equals("noise الرحمن"),
+                "Using a supplied secondary for source alignment never rewrites the provider's primary text");
+        second = transcript.accept(2, Collections.singletonList(next.arabic), true, 2000);
+        check(tracker.continuationMatch(next, second, opening.id, opening.ordinal) == null,
+                "A secondary body alternative is not proof that unmatched primary or header words were consumed");
     }
 
     private static void confirmedAyahBoundaries() {
@@ -281,7 +369,7 @@ public final class VoiceFollowChecks {
             }
             VoiceFollowTracker.Match continuation = tracker.continuationMatch(ayah, update, currentId, currentOrdinal);
             if (continuation != null) best = continuation;
-            if (best != null) candidates.add(new VoiceFollowTracker.Candidate(ayah, best));
+            if (best != null) candidates.add(tracker.quranCandidate(ayah, best, phrases));
         }
         return tracker.update(candidates, update, VoiceFollowTracker.evidenceKey(phrases), currentId, currentOrdinal, now);
     }

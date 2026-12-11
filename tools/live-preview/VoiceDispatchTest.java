@@ -282,6 +282,85 @@ public final class VoiceDispatchTest {
         }
     }
 
+    @Test public void retainedHadithCheckboxCannotSelectForANewerQueryOrClearItsSelection() throws Exception {
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
+            invoke(activity,"searchScreen");EditText query=(EditText)field(activity,"searchField");
+            query.setText("Bukhari 1");pump(150);
+            await(()->"Bukhari 1".equals(field(activity,"renderedSearchQuery"))
+                &&field(activity,"searchCancellation")==null&&!((List<?>)field(activity,"hadithHits")).isEmpty(),60);
+            String previousId=((HadithStore.Hit)((List<?>)field(activity,"hadithHits")).get(0)).record.id;
+            CheckBox previous=(CheckBox)findText(activity.getWindow().getDecorView(),"Select for PDF");
+            assertNotNull(previous);previous.performClick();assertTrue(previous.isChecked());
+            assertTrue(((Set<?>)field(activity,"selectedHadith")).contains(previousId));
+            previous.performClick();assertFalse(previous.isChecked());
+            assertTrue("Current-source unchecking remains functional",((Set<?>)field(activity,"selectedHadith")).isEmpty());
+
+            CountDownLatch entered=new CountDownLatch(2),release=new CountDownLatch(1);
+            Runnable block=()->{entered.countDown();try{release.await(30,TimeUnit.SECONDS);}catch(InterruptedException e){Thread.currentThread().interrupt();}};
+            Future<?> hadith=app.searchWorker.submit(block),quran=app.quranSearchWorker.submit(block);
+            try{
+                assertTrue(entered.await(20,TimeUnit.SECONDS));
+                query.setText("Bukhari 556");pump(150);
+                assertEquals("New retrieval has not replaced the retained source cards yet","Bukhari 1",field(activity,"renderedSearchQuery"));
+                assertSame(previous,findText(activity.getWindow().getDecorView(),"Select for PDF"));
+                assertTrue(((Set<?>)field(activity,"selectedHadith")).isEmpty());
+                // A real tap on the retained card must not assign its source ID to the new query.
+                previous.performClick();
+                release.countDown();hadith.get(20,TimeUnit.SECONDS);quran.get(20,TimeUnit.SECONDS);
+                await(()->"Bukhari 556".equals(field(activity,"renderedSearchQuery"))
+                    &&field(activity,"searchCancellation")==null&&!((List<?>)field(activity,"hadithHits")).isEmpty(),60);
+            }finally{release.countDown();}
+            assertTrue("A retained old card cannot contaminate the new query's PDF selection",
+                ((Set<?>)field(activity,"selectedHadith")).isEmpty());
+            String currentId=((HadithStore.Hit)((List<?>)field(activity,"hadithHits")).get(0)).record.id;
+            assertNotEquals(previousId,currentId);
+            CheckBox current=(CheckBox)findText(activity.getWindow().getDecorView(),"Select for PDF");
+            assertNotNull(current);assertNotSame(previous,current);
+            current.performClick();assertTrue(((Set<?>)field(activity,"selectedHadith")).contains(currentId));
+            current.performClick();assertTrue(((Set<?>)field(activity,"selectedHadith")).isEmpty());
+            current.performClick();assertTrue(current.isChecked());
+
+            int generation=((AtomicInteger)field(activity,"searchGeneration")).get();
+            query.setText("Bukhari 556 ");pump(150);
+            await(()->((Integer)field(activity,"renderedSearchGeneration"))>generation
+                &&field(activity,"searchCancellation")==null&&!((List<?>)field(activity,"hadithHits")).isEmpty(),60);
+            assertTrue(((Set<?>)field(activity,"selectedHadith")).isEmpty());
+            CheckBox refreshed=(CheckBox)findText(activity.getWindow().getDecorView(),"Select for PDF");
+            assertNotNull(refreshed);assertNotSame(current,refreshed);refreshed.performClick();
+            assertEquals(Collections.singleton(currentId),field(activity,"selectedHadith"));
+            // Exercise a delayed old-view unchecked callback for the same normalized query/source.
+            current.performClick();assertTrue(current.isChecked());
+            assertEquals("An obsolete generation cannot unselect the current generation's source",
+                Collections.singleton(currentId),field(activity,"selectedHadith"));
+            refreshed.performClick();assertTrue(((Set<?>)field(activity,"selectedHadith")).isEmpty());
+
+            invoke(activity,"voiceSearch");readyProvider();
+            PersistentVoiceController.Listener listener=(PersistentVoiceController.Listener)field(field(activity,"voiceController"),"listener");
+            VoiceDispatchQueue queue=(VoiceDispatchQueue)field(activity,"voiceDispatchQueue");
+            VoiceTranscript words=new VoiceTranscript();
+            listener.onTranscript(words.accept(1,Collections.singletonList("Bukhari 556"),true,0));pump(0);
+            await(()->!queue.isBusy()&&!queue.hasPending()&&!((List<?>)field(activity,"hadithHits")).isEmpty(),60);
+            CheckBox spoken=(CheckBox)findText(activity.getWindow().getDecorView(),"Select for PDF");
+            assertNotNull(spoken);spoken.performClick();assertTrue(spoken.isChecked());
+            assertEquals(Collections.singleton(currentId),field(activity,"selectedHadith"));
+            int spokenGeneration=((AtomicInteger)field(activity,"searchGeneration")).get();
+            listener.onTranscript(words.accept(2,Collections.singletonList("Bukhari 1"),false,6001));pump(0);
+            assertTrue(queue.hasPending());assertEquals("Bukhari 1",query.getText().toString());
+            spoken.performClick();
+            assertTrue("A rejected provisional uncheck restores the selected source's visible state",spoken.isChecked());
+            assertEquals(Collections.singleton(currentId),field(activity,"selectedHadith"));
+            listener.onTranscript(words.accept(2,Collections.singletonList("Bukhari 556"),true,6050));pump(250);
+            assertFalse(queue.isBusy());assertFalse(queue.hasPending());
+            assertEquals("B-to-A correction reuses its completed source snapshot",spokenGeneration,((AtomicInteger)field(activity,"searchGeneration")).get());
+            assertSame(spoken,findText(activity.getWindow().getDecorView(),"Select for PDF"));
+            assertTrue("Restored source cards and export selection agree without a rerender",spoken.isChecked());
+            assertEquals(Collections.singleton(currentId),field(activity,"selectedHadith"));
+            spoken.performClick();assertFalse(spoken.isChecked());
+            assertTrue(((Set<?>)field(activity,"selectedHadith")).isEmpty());
+        }
+    }
+
     @Test public void priorProviderAlternativeSurvivesTheNextEndpointWithoutRewritingThePrimary() throws Exception {
         HadithStore.Record expected=app.hadith.searchPage("Bukhari 1",1,0).hits.get(0).record;
         String source=expected.arabic;

@@ -18,6 +18,7 @@ import java.util.TreeSet;
 public final class VoiceFollowTracker {
     private static final int MAX_QUERY_TOKENS = 24, MAX_SOURCE_TOKENS = 4096, MAX_CANDIDATES = 64;
     private static final long CONTENDER_WINDOW_MS = 5000L;
+    private static final List<String> BISMILLAH_KEYS = Arrays.asList("بسم", "الله", "الرحمن", "الرحيم");
 
     public static final class Match {
         /** Half-open Unicode code-point offsets in the untouched original source. */
@@ -28,13 +29,15 @@ public final class VoiceFollowTracker {
         public final boolean tailMatched;
         public final String sourceFingerprint;
         private final List<String> wholeSourceKeys;
+        private final int suppliedQueryTokens;
 
         private Match(SourceText source, int first, int last, int matched, int exact,
-                      int queryTokens, int tailTokens, boolean tailMatched) {
+                      int queryTokens, int tailTokens, boolean tailMatched, int suppliedQueryTokens) {
             SourceText.Token beginning = source.tokens.get(first), active = source.tokens.get(last);
             start = beginning.start; end = active.end;
             activeStart = active.start; activeEnd = active.end;
             this.matched = matched; this.exact = exact; this.queryTokens = queryTokens;
+            this.suppliedQueryTokens = suppliedQueryTokens;
             sourceTokens = source.tokens.size();
             this.tailTokens = tailTokens; this.tailMatched = tailMatched;
             coverage = queryTokens == 0 ? 0 : (double) matched / queryTokens;
@@ -57,9 +60,14 @@ public final class VoiceFollowTracker {
         public final String id;
         public final int ordinal;
         public final Match match;
+        private final boolean singleWordAyahBody;
         public Candidate(String id, int ordinal, Match match) {
+            this(id, ordinal, match, false);
+        }
+        private Candidate(String id, int ordinal, Match match, boolean singleWordAyahBody) {
             if (id == null || id.isEmpty() || match == null) throw new IllegalArgumentException("Voice evidence");
             this.id = id; this.ordinal = ordinal; this.match = match;
+            this.singleWordAyahBody = singleWordAyahBody;
         }
         public Candidate(Ayah ayah, Match match) { this(ayah.id, ayah.ordinal, match); }
     }
@@ -109,6 +117,48 @@ public final class VoiceFollowTracker {
         return lastAcceptedId.equals(sourceId) ? lastAcceptedEnd : -1;
     }
 
+    /**
+     * Local Quran candidate with an attested one-word ayah body after the stored, unnumbered
+     * Bismillah. The original five source tokens and their offsets remain intact. Eligibility
+     * still requires this to be the current or canonical-next ayah, never a distant jump.
+     */
+    public Candidate quranCandidate(Ayah ayah, Match match) {
+        Candidate ordinary = new Candidate(ayah, match);
+        if (ayah.number != 1 || ayah.surah == 1 || ayah.surah == 9
+                || match.sourceTokens != 5 || match.suppliedQueryTokens != 1
+                || match.matched != 1 || match.exact != 1 || match.queryTokens != 1 || !match.tailMatched)
+            return ordinary;
+        SourceText source = new SourceText(ayah.arabic);
+        if (source.tokens.size() != 5) return ordinary;
+        for (int index = 0; index < BISMILLAH_KEYS.size(); index++)
+            if (!BISMILLAH_KEYS.get(index).equals(TextMatch.normalize(source.tokens.get(index).key))) return ordinary;
+        SourceText.Token body = source.tokens.get(4);
+        if (!TextMatch.normalize(body.key).equals(TextMatch.normalize(match.sourceFingerprint))) return ordinary;
+        int preferred = preferredCodePointFor(ayah.id);
+        // الرحمن appears both in the header and the body of55:1. Do not override an
+        // already confirmed header occurrence with an ambiguous isolated word.
+        if (preferred >= 0 && preferred < body.start && match.activeStart < body.start) return ordinary;
+        Match bodyMatch = new Match(source, 4, 4, 1, 1, 1, 1, true, 1);
+        return new Candidate(ayah.id, ayah.ordinal, bodyMatch, true);
+    }
+
+    /** A stronger primary match wins; equal local evidence may use its own exact singleton alternative. */
+    public Candidate quranCandidate(Ayah ayah, Match match, List<String> localHypotheses) {
+        Candidate best = quranCandidate(ayah, match);
+        if (best.singleWordAyahBody || localHypotheses == null || ayah.number != 1
+                || ayah.surah == 1 || ayah.surah == 9 || match.sourceTokens != 5
+                || match.matched != 1 || match.exact != 1) return best;
+        for (int index = 0; index < Math.min(3, localHypotheses.size()); index++) {
+            String spoken = localHypotheses.get(index);
+            if (TextMatch.tokens(spoken).size() != 1) continue;
+            Match alternative = sourceMatch(ayah.arabic, spoken, preferredCodePointFor(ayah.id));
+            if (alternative == null) continue;
+            Candidate tested = quranCandidate(ayah, alternative);
+            if (tested.singleWordAyahBody && compareEvidence(tested.match, best.match) <= 0) best = tested;
+        }
+        return best;
+    }
+
     /** Bounded candidates come from the current page, its successor, and indexed search. */
     public Candidate observe(List<Ayah> ayahs, List<String> hypotheses, String currentId,
                              int currentOrdinal, long nowMs) {
@@ -122,7 +172,7 @@ public final class VoiceFollowTracker {
                 Match match = sourceMatch(ayah.arabic, hypotheses.get(index), preferredCodePointFor(ayah.id));
                 if (match != null && (best == null || compareEvidence(match, best) < 0)) best = match;
             }
-            if (best != null) candidates.put(ayah.id, new Candidate(ayah, best));
+            if (best != null) candidates.put(ayah.id, quranCandidate(ayah, best, hypotheses));
         }
         return update(new ArrayList<>(candidates.values()), evidenceKey(hypotheses), currentId, currentOrdinal, nowMs);
     }
@@ -265,7 +315,8 @@ public final class VoiceFollowTracker {
 
     private static boolean eligible(Candidate candidate, String currentId, int currentOrdinal) {
         Match match = candidate.match;
-        boolean shortContinuation = match.sourceTokens == 1 && match.matched == 1 && match.exact == 1 && match.queryTokens == 1
+        boolean shortContinuation = (match.sourceTokens == 1 || candidate.singleWordAyahBody)
+                && match.matched == 1 && match.exact == 1 && match.queryTokens == 1
                 && continuity(candidate, currentId, currentOrdinal) <= 1;
         return match.tailMatched && match.coverage >= .55 && match.density >= .30 && match.score >= .66
                 && (shortContinuation || match.matched >= 2 && match.exact >= 2 && match.tailTokens >= 2);
@@ -358,7 +409,7 @@ public final class VoiceFollowTracker {
             boolean polarity = true;
             for (int index = 0; index < m; index++) if (TextMatch.negative(query.get(index)) && !matchedQuery[index]) { polarity = false; break; }
             if (!polarity) continue;
-            Match match = new Match(source, first, last, count, exact, m - firstQuery, tail, matchedQuery[m - 1]);
+            Match match = new Match(source, first, last, count, exact, m - firstQuery, tail, matchedQuery[m - 1], m);
             int comparison = best == null ? -1 : compareEvidence(match, best);
             if (comparison < 0 || comparison == 0 && preferredCodePoint >= 0
                     && Math.abs((long) match.activeEnd - preferredCodePoint) < Math.abs((long) best.activeEnd - preferredCodePoint)) best = match;

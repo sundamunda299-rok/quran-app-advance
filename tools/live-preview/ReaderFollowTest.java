@@ -17,6 +17,7 @@ import android.widget.ScrollView;
 import android.view.accessibility.AccessibilityNodeInfo;
 import com.aaris.quran.core.Ayah;
 import com.aaris.quran.core.ReadingPosition;
+import com.aaris.quran.core.SourceText;
 import com.aaris.quran.core.VoiceTranscript;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -163,6 +164,51 @@ public final class ReaderFollowTest {
                 assertFalse(glide.isYieldingToUser());
                 assertEquals(source.arabic,verse(activity,source.id).getText().toString());
             }
+        }
+    }
+
+    @Test public void firstAyahBodyHighlightsItsOriginalWordAfterTheStoredBismillah() throws Exception {
+        for(List<String> alternatives:java.util.Arrays.asList(Collections.singletonList("الرحمن"),java.util.Arrays.asList("noise الرحمن","الرحمن"))){
+          try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            MainActivity activity=openFocusReader(host,55,1);startMicrophone(activity);
+            Ayah source=app.content.ayah("Q:55:1");QuranText text=verse(activity,source.id);
+            assertEquals("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلرَّحْمَٰنُ",source.arabic);
+            SourceText tokens=new SourceText(source.arabic);assertEquals(5,tokens.tokens.size());
+            SourceText.Token body=tokens.tokens.get(4),header=tokens.tokens.get(2);
+            String before=text.getText().toString();int[] lines=lineStarts(text.getLayout());
+            Bundle heard=new Bundle();heard.putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION,new java.util.ArrayList<>(alternatives));
+            Shadows.shadowOf(ShadowSpeechRecognizer.getLatestSpeechRecognizer()).triggerOnResults(heard);pump(300);worker(activity);pump(30);
+            assertEquals("Source alignment must not rewrite the actual provider's primary transcript",alternatives.get(0),((List<?>)field(activity,"voiceHypotheses")).get(0));
+            assertEquals(source.id,field(activity,"voiceAnchorId"));assertEquals(source.id,field(activity,"voiceCheckpointId"));
+            assertEquals("The active paint begins at the actual ayah body",text.utf16OffsetForCodePoint(body.start),field(text,"voiceStart"));
+            assertEquals(text.utf16OffsetForCodePoint(body.end),field(text,"voiceEnd"));
+            assertNotEquals("The repeated genitive word in Bismillah is not highlighted",text.utf16OffsetForCodePoint(header.start),field(text,"voiceStart"));
+            assertEquals("ٱلرَّحْمَٰنُ",text.getText().subSequence((Integer)field(text,"voiceStart"),(Integer)field(text,"voiceEnd")).toString());
+            assertEquals(before,text.getText().toString());assertArrayEquals("Paint-only following cannot rewrap the original reading layout",lines,lineStarts(text.getLayout()));
+            assertEquals(source.arabic,app.content.ayah(source.id).arabic);
+          }
+        }
+    }
+
+    @Test public void mouseWheelScrollingKeepsTheSameUserPriority() throws Exception {
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            MainActivity activity=openFocusReader(host,55,13);startMicrophone(activity);
+            Ayah source=app.content.ayah("Q:55:13");
+            hear(activity,new VoiceTranscript().accept(1,Collections.singletonList(source.arabic),true,1000));pump(5000);worker(activity);
+            ScrollView scroll=(ScrollView)field(activity,"readerScroll");VoiceFollowGlide glide=glide(activity);
+            assertSettled(glide);int before=scroll.getScrollY();
+            MotionEvent.PointerProperties pointer=new MotionEvent.PointerProperties();pointer.id=0;pointer.toolType=MotionEvent.TOOL_TYPE_MOUSE;
+            MotionEvent.PointerCoords position=new MotionEvent.PointerCoords();position.x=scroll.getWidth()/2f;position.y=scroll.getHeight()/2f;
+            position.setAxisValue(MotionEvent.AXIS_VSCROLL,-3f);
+            long now=SystemClock.uptimeMillis();
+            MotionEvent event=MotionEvent.obtain(now,now,MotionEvent.ACTION_SCROLL,1,new MotionEvent.PointerProperties[]{pointer},
+                new MotionEvent.PointerCoords[]{position},0,0,1f,1f,0,0,android.view.InputDevice.SOURCE_MOUSE,0);
+            boolean handled;try{handled=scroll.onGenericMotionEvent(event);}finally{event.recycle();}
+            int manual=scroll.getScrollY();assertTrue("The actual native ScrollView accepts mouse-wheel input",handled);
+            assertTrue("Mouse-wheel input actually moves the reader",manual>before);assertTrue(glide.isYieldingToUser());
+            pump(1200);assertEquals("The previous voice target cannot undo mouse or trackpad scrolling",manual,scroll.getScrollY());
+            pump(3200);assertTrue("The retained word resumes after the same four-second pause",scroll.getScrollY()<manual);
+            assertFalse(glide.isYieldingToUser());assertEquals(source.arabic,verse(activity,source.id).getText().toString());
         }
     }
 
