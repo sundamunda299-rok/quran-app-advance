@@ -41,9 +41,16 @@ public final class VoiceDispatchQueue {
      * needed; the caller can still display finality or revised text immediately.
      */
     public boolean offer(VoiceTranscript.Update update, long now) {
-        if (update == null || update.revision <= newestRevision || update.hypotheses.isEmpty()) return pending != null;
+        return offer(update, now, false);
+    }
+
+    /** Key the evidence the consumer actually uses; reader mode excludes historical alternatives. */
+    public boolean offer(VoiceTranscript.Update update, long now, boolean primaryContextOnly) {
+        if (update == null || update.revision <= newestRevision) return pending != null;
+        List<String> selected = primaryContextOnly ? update.primaryContextHypotheses : update.hypotheses;
+        if (selected.isEmpty()) return pending != null;
         newestRevision = update.revision;
-        String key = key(update.hypotheses);
+        String key = (primaryContextOnly ? "F" : "S") + key(selected);
         latestKey = key;
         if (active != null && active.key.equals(key) || active == null && lastIssuedKey.equals(key)) {
             clearPending();

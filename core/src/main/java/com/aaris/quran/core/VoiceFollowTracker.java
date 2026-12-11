@@ -79,7 +79,7 @@ public final class VoiceFollowTracker {
         final long utteranceId, revision;
         CompletedContext(Candidate accepted, VoiceTranscript.Update update) {
             sourceId = accepted.id; ordinal = accepted.ordinal;
-            rollingText = update.hypotheses.get(0);
+            rollingText = update.primaryContextHypotheses.get(0);
             utteranceText = update.utteranceHypotheses.get(0);
             utteranceId = update.utteranceId; revision = update.revision;
         }
@@ -190,12 +190,12 @@ public final class VoiceFollowTracker {
             lastTranscriptRevision = transcript.revision;
         }
         Candidate accepted = update(supplied, distinctEvidenceKey, currentId, currentOrdinal, nowMs);
-        if (accepted != null && transcript != null && !transcript.hypotheses.isEmpty()
+        if (accepted != null && transcript != null && !transcript.primaryContextHypotheses.isEmpty()
                 && !transcript.utteranceHypotheses.isEmpty() && accepted.id.startsWith("Q:") && accepted.ordinal >= 0) {
             String primary = transcript.utteranceHypotheses.get(0);
             if (wholeUtterance(accepted.match, primary)
                     && primary.equals(VoiceTranscript.trailingQuery(primary, VoiceTranscript.SEARCH_TOKENS))) {
-                boolean fresh = transcript.hypotheses.get(0).equals(VoiceTranscript.trailingQuery(primary, VoiceTranscript.SEARCH_TOKENS));
+                boolean fresh = transcript.primaryContextHypotheses.get(0).equals(VoiceTranscript.trailingQuery(primary, VoiceTranscript.SEARCH_TOKENS));
                 boolean continued = nextSource(accepted.id, accepted.ordinal, currentId, currentOrdinal)
                         && committedPrefixMatches(transcript, primary);
                 if (fresh || continued) completedContext = new CompletedContext(accepted, transcript);
@@ -242,10 +242,11 @@ public final class VoiceFollowTracker {
                 VoiceTranscript.SEARCH_TOKENS))) return false;
         String expected = VoiceTranscript.trailingQuery(completedContext.rollingText + " " + utterance,
                 VoiceTranscript.SEARCH_TOKENS);
-        // Match the same alternative to its real rolling query. Never pair an accepted
-        // secondary hypothesis with a different primary that the transcript committed.
-        for (int index = 0; index < Math.min(3, transcript.hypotheses.size()); index++)
-            if (expected.equals(transcript.hypotheses.get(index))) return true;
+        // Only the actually committed primary context can prove a consumed boundary.
+        // Historical alternatives are useful for search, but cannot erase a later primary
+        // correction or pair an accepted secondary with a different committed primary.
+        for (int index = 0; index < Math.min(3, transcript.primaryContextHypotheses.size()); index++)
+            if (expected.equals(transcript.primaryContextHypotheses.get(index))) return true;
         return false;
     }
 

@@ -282,6 +282,32 @@ public final class VoiceDispatchTest {
         }
     }
 
+    @Test public void priorProviderAlternativeSurvivesTheNextEndpointWithoutRewritingThePrimary() throws Exception {
+        HadithStore.Record expected=app.hadith.searchPage("Bukhari 1",1,0).hits.get(0).record;
+        String source=expected.arabic;
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
+            invoke(activity,"searchScreen");invoke(activity,"voiceSearch");readyProvider();
+            PersistentVoiceController.Listener listener=(PersistentVoiceController.Listener)field(field(activity,"voiceController"),"listener");
+            VoiceDispatchQueue queue=(VoiceDispatchQueue)field(activity,"voiceDispatchQueue");
+            VoiceTranscript words=new VoiceTranscript();
+            listener.onTranscript(words.accept(1,Arrays.asList("لا الأعمال","إنما الأعمال"),true,1000));pump(0);
+            await(()->!queue.isBusy()&&!queue.hasPending(),60);
+            listener.onTranscript(words.accept(2,Collections.singletonList("بالنيات"),true,2000));pump(0);
+            await(()->!queue.isBusy()&&!queue.hasPending(),60);
+            assertEquals("The provider's primary remains visible even when an alternative retrieves the source",
+                "لا الأعمال بالنيات",((EditText)field(activity,"searchField")).getText().toString());
+            boolean found=false;
+            for(Object item:(List<?>)field(activity,"hadithHits")){
+                HadithStore.Hit hit=(HadithStore.Hit)item;
+                if(expected.id.equals(hit.record.id)){found=true;assertEquals(source,hit.record.arabic);}
+            }
+            assertTrue("The original archived Hadith remains reachable through the previous provider alternative",found);
+            TextView explanation=findText(activity.getWindow().getDecorView(),"Alternative recognition wording from recent speech: إنما الأعمال بالنيات");
+            assertNotNull("The result exposes which recognition wording supported it",explanation);
+        }
+    }
+
     @Test public void completedNegativeAyahAdvancesToItsConfirmedNextSource() throws Exception {
         try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
             host.create().start().resume().visible();pump(30);MainActivity activity=host.get();

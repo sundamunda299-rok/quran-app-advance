@@ -24,6 +24,8 @@ public final class SQLiteDatabase implements AutoCloseable {
         }
     }
     public static final AtomicInteger fullRecordsRead=new AtomicInteger(),cancellableQueries=new AtomicInteger();
+    /** Test-only observation before a statement starts; never part of the Android app. */
+    public static volatile java.util.function.BiConsumer<String,CancellationSignal> queryObserver;
     private final Connection connection;
     private SQLiteDatabase(String path,int flags,String journalMode)throws SQLException{
         String mode=(flags&OPEN_READONLY)!=0?"ro":"rw";
@@ -43,6 +45,8 @@ public final class SQLiteDatabase implements AutoCloseable {
     }
     public Cursor rawQuery(String sql,String[] args){return rawQuery(sql,args,null);}
     public Cursor rawQuery(String sql,String[] args,CancellationSignal signal){
+        java.util.function.BiConsumer<String,CancellationSignal> observer=queryObserver;
+        if(observer!=null)observer.accept(sql,signal);
         try {
             if(signal!=null){signal.throwIfCanceled();cancellableQueries.incrementAndGet();}
             PreparedStatement statement=connection.prepareStatement(sql);

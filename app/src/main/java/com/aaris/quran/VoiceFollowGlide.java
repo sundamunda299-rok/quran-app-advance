@@ -121,6 +121,15 @@ final class VoiceFollowGlide implements Choreographer.FrameCallback, View.OnAtta
         }
     }
 
+    /** Call after a successful user accessibility or vertical keyboard scroll command. */
+    void onUserScrollCommand() {
+        if (disposed) return;
+        userYield.scrollCommand(SystemClock.uptimeMillis());
+        stopFrames();
+        scroll.removeCallbacks(afterYield);
+        schedule();
+    }
+
     private void onScrollChanged() {
         if (disposed || applyingScroll) return;
         long now = SystemClock.uptimeMillis();

@@ -9,6 +9,8 @@ public final class VoiceFollowYield {
     public void touchDown(long uptimeMs) { touching = true; untilMs = deadline(uptimeMs); }
     public void touchMove(long uptimeMs) { if (touching) untilMs = deadline(uptimeMs); }
     public void touchUp(long uptimeMs) { touching = false; untilMs = deadline(uptimeMs); }
+    /** Accepted accessibility/keyboard scrolling is user input even without a touch event. */
+    public void scrollCommand(long uptimeMs) { untilMs = deadline(uptimeMs); }
     public boolean isTouching() { return touching; }
     public boolean isBlocked(long uptimeMs) { return touching || uptimeMs < untilMs; }
 

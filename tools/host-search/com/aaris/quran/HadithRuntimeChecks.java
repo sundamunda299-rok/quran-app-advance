@@ -163,6 +163,7 @@ public final class HadithRuntimeChecks {
             check(pairEnd.nextOffset==expectedPair&&!pairEnd.hits.isEmpty(),"Noncontiguous pair tail is unreachable");
             check(store.searchPage("قال حدثنا",50,0).total==expectedPair,"Reversing literal pair lost occurrences");
             System.out.printf(Locale.ROOT,"Two-word exhaustive intersection: %d matches, stable paged tail%n",expectedPair);
+            HadithPairRuntimeChecks.verify(store,corpus);
 
             SQLiteDatabase.fullRecordsRead.set(0);long start=System.nanoTime();
             HadithStore.SearchPage fuzzy=store.searchPage("Tirmidhi حدثنا قتيبه بن سعيد حدثنا",50,0);
