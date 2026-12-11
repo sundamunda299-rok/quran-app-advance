@@ -21,6 +21,9 @@ final class QuranText extends ArabicText {
     interface Listener { void onWord(ContentStore.Word word,QuranText owner); }
     private final RoundedTextHighlight highlight;
     private int clauseStart = -1, clauseEnd = -1, clauseInk;
+    // Independent paint-only layer: live following must not overwrite a tapped-word selection
+    // or introduce metric-affecting spans that rewrap the Quran while somebody is reading.
+    private int voiceStart = -1, voiceEnd = -1, voiceInk;
     private int flippedStart = -1, flippedEnd = -1;
     private Listener wordListener, holdListener;
     private int linkedStart = -1, linkedEnd = -1, linkedInk;
@@ -81,6 +84,46 @@ final class QuranText extends ArabicText {
     void setWordListeners(Listener tap, Listener hold) {
         wordListener = tap;
         holdListener = hold;
+    }
+
+    int utf16OffsetForCodePoint(int codePointOffset) {
+        int safe = Math.max(0, Math.min(codePointOffset, source.codePointCount(0, source.length())));
+        return source.offsetByCodePoints(0, safe);
+    }
+
+    /** Canonical source code-point ranges, the same coordinate system as ContentStore.Word. */
+    void setVoiceRangeCodePoints(int start, int end, int background) {
+        setVoiceRangeUtf16(utf16OffsetForCodePoint(start), utf16OffsetForCodePoint(end), background);
+    }
+
+    /** UTF-16 ranges from source-aware matching; layout and all other selections are preserved. */
+    void setVoiceRangeUtf16(int start, int end, int background) {
+        int from = Math.max(0, Math.min(start, source.length()));
+        int to = Math.max(from, Math.min(end, source.length()));
+        if (from > 0 && from < source.length() && Character.isLowSurrogate(source.charAt(from))
+                && Character.isHighSurrogate(source.charAt(from - 1))) from--;
+        if (to > 0 && to < source.length() && Character.isLowSurrogate(source.charAt(to))
+                && Character.isHighSurrogate(source.charAt(to - 1))) to++;
+        if (to <= from) { clearVoiceRange(); return; }
+        if (voiceStart == from && voiceEnd == to && voiceInk == background) return;
+        voiceStart = from;
+        voiceEnd = to;
+        voiceInk = background;
+        invalidate();
+    }
+
+    void clearVoiceRange() {
+        if (voiceStart < 0 && voiceEnd < 0) return;
+        voiceStart = voiceEnd = -1;
+        invalidate();
+    }
+
+    /** Local Y for the last matched word's line; NaN means no laid-out voice range yet. */
+    float voiceLineCenterY() {
+        Layout layout = getLayout();
+        if (layout == null || voiceStart < 0 || voiceEnd <= voiceStart) return Float.NaN;
+        int line = layout.getLineForOffset(Math.min(voiceEnd - 1, layout.getText().length() - 1));
+        return getTotalPaddingTop() - getScrollY() + (layout.getLineTop(line) + layout.getLineBottom(line)) / 2f;
     }
     private final class WordSpan extends ClickableSpan {
         final ContentStore.Word word;
@@ -239,6 +282,7 @@ final class QuranText extends ArabicText {
     }
 
     @Override protected void onDraw(Canvas canvas) {
+        highlight.draw(canvas, this, voiceStart, voiceEnd, voiceInk);
         highlight.draw(canvas, this, clauseStart, clauseEnd, clauseInk);
         if (pressedSpan != null) highlight.draw(canvas, this, pressedSpan.start, pressedSpan.end, Glass.WORD_HIGHLIGHT);
         super.onDraw(canvas);

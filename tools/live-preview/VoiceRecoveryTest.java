@@ -1,0 +1,362 @@
+package com.aaris.quran;
+
+import static org.junit.Assert.*;
+
+import android.Manifest;
+import android.app.Application;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.Looper;
+import android.speech.RecognitionListener;
+import android.speech.RecognitionSupport;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+import com.aaris.quran.core.VoiceTranscript;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
+import org.robolectric.annotation.Config;
+import org.robolectric.annotation.LooperMode;
+import org.robolectric.shadows.ShadowSpeechRecognizer;
+
+/** Actual controller scheduling/provider lifecycle tests; no microphone audio is simulated. */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk=35,application=Application.class)
+@LooperMode(LooperMode.Mode.PAUSED)
+public final class VoiceRecoveryTest {
+    private static final long TEN_MINUTES = 600_000;
+    private Application app;
+    private PersistentVoiceController voice;
+    private final List<VoiceTranscript.Update> updates = new ArrayList<>();
+
+    @Before public void permissionAndProvider() {
+        app = RuntimeEnvironment.getApplication();
+        Shadows.shadowOf(app).grantPermissions(Manifest.permission.RECORD_AUDIO);
+        ShadowSpeechRecognizer.setIsOnDeviceRecognitionAvailable(true);
+        voice = new PersistentVoiceController(app, new PersistentVoiceController.Listener() {
+            @Override public void onStateChanged(PersistentVoiceController.State state, String detail) { }
+            @Override public void onTranscript(VoiceTranscript.Update update) { updates.add(update); }
+        });
+    }
+
+    @After public void releaseController() {
+        if (voice != null) voice.close();
+        pump(0);
+    }
+
+    @Test public void levelCallbacksCannotHideMissingReadinessAndOldWorkCannotReviveIt() throws Exception {
+        SpeechRecognizer old = start(false);
+        RecognitionListener oldListener = listener(old);
+        for (int i = 0; i < 11; i++) {
+            pump(1000);
+            oldListener.onRmsChanged(3f);
+        }
+        oldListener.onPartialResults(new Bundle());
+        assertEquals(PersistentVoiceController.State.STARTING, voice.state());
+        pump(1000);
+        assertTrue("The real readiness deadline survives RMS/empty partials", Shadows.shadowOf(old).isDestroyed());
+        assertEquals(PersistentVoiceController.State.RETRYING, voice.state());
+        assertTrue(voice.isEnabled());
+        pump(500);
+        SpeechRecognizer replacement = ShadowSpeechRecognizer.getLatestSpeechRecognizer();
+        assertNotSame(old, replacement);
+        oldListener.onReadyForSpeech(new Bundle());
+        oldListener.onResults(words("obsolete provider text"));
+        oldListener.onError(SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS);
+        assertEquals("Stale callbacks cannot disable the replacement", PersistentVoiceController.State.STARTING, voice.state());
+        assertTrue(updates.isEmpty());
+        assertTrue(voice.isEnabled());
+    }
+
+    @Test public void readySilenceStaysArmedForTenMinutesWithoutOptionalCallbacks() throws Exception {
+        SpeechRecognizer recognizer = start(true);
+        RecognitionListener callbacks = listener(recognizer);
+        AtomicInteger stops = countStopListening(recognizer);
+        pump(TEN_MINUTES / 2);
+        for (int i = 0; i < 30; i++) {
+            callbacks.onRmsChanged(-10f);
+            callbacks.onPartialResults(words("", "   "));
+            pump(10_000);
+        }
+        assertEquals(PersistentVoiceController.State.LISTENING, voice.state());
+        assertTrue(voice.isEnabled());
+        assertFalse(Shadows.shadowOf(recognizer).isDestroyed());
+        assertSame(recognizer, ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+        assertEquals("Quiet readiness is never an automatic stop reason", 0, stops.get());
+        assertTrue(updates.isEmpty());
+    }
+
+    @Test public void fiveMinuteSpeechNeedsNoPartialsAndLeaseAllowsCapturedFinalBeforeReuse() throws Exception {
+        SpeechRecognizer recognizer = start(true);
+        RecognitionListener callbacks = listener(recognizer);
+        AtomicInteger stops = countStopListening(recognizer);
+        callbacks.onBeginningOfSpeech();
+        pump(300_000);
+        assertEquals("Optional callback silence must not cut five-minute speech", PersistentVoiceController.State.HEARING, voice.state());
+        assertEquals(0, stops.get());
+        assertFalse(Shadows.shadowOf(recognizer).isDestroyed());
+        pump(299_999);
+        assertEquals(0, stops.get());
+        pump(1);
+        assertEquals("At the explicit ten-minute lease, ask for the captured final once", 1, stops.get());
+        assertEquals(PersistentVoiceController.State.PROCESSING, voice.state());
+        assertFalse("Do not cancel audio before giving its result grace", Shadows.shadowOf(recognizer).isDestroyed());
+        pump(14_000);
+        callbacks.onResults(words("إنما الأعمال بالنيات"));
+        assertEquals(1, updates.size());
+        assertTrue(updates.get(0).isFinal);
+        assertEquals("إنما الأعمال بالنيات", updates.get(0).displayText);
+        pump(300);
+        assertSame("A normal terminal callback permits warm sequential reuse", recognizer, ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+        assertFalse(Shadows.shadowOf(recognizer).isDestroyed());
+        assertNotSame("The next request gets its own fenced listener", callbacks, listener(recognizer));
+    }
+
+    @Test public void duplicateEndpointsAndLateReadinessNeverExtendTheFinalDeadline() throws Exception {
+        SpeechRecognizer recognizer = start(true);
+        RecognitionListener callbacks = listener(recognizer);
+        callbacks.onBeginningOfSpeech();
+        callbacks.onPartialResults(words("الرحمن الرحيم"));
+        callbacks.onEndOfSpeech();
+        for (int i = 0; i < 3; i++) {
+            pump(4000);
+            callbacks.onEndOfSpeech();
+            callbacks.onReadyForSpeech(new Bundle());
+            callbacks.onBeginningOfSpeech();
+            callbacks.onRmsChanged(6f);
+            callbacks.onPartialResults(words("الرحمن الرحيم"));
+            assertEquals("A late ready/begin callback cannot regress final processing", PersistentVoiceController.State.PROCESSING, voice.state());
+        }
+        pump(2999);
+        assertFalse(Shadows.shadowOf(recognizer).isDestroyed());
+        pump(1);
+        assertTrue("The first endpoint owns the fixed15-second deadline", Shadows.shadowOf(recognizer).isDestroyed());
+        assertEquals(PersistentVoiceController.State.RETRYING, voice.state());
+        assertTrue(voice.isEnabled());
+        pump(500);
+        assertNotSame(recognizer, ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+    }
+
+    @Test public void realTextRenewsTheLeaseButRepeatedPartialsLevelsAndBeginningsDoNot() throws Exception {
+        SpeechRecognizer recognizer = start(true);
+        RecognitionListener callbacks = listener(recognizer);
+        AtomicInteger stops = countStopListening(recognizer);
+        callbacks.onBeginningOfSpeech();
+        String latest = "";
+        for (int i = 0; i < 15; i++) {
+            latest = "recognized phrase " + i;
+            callbacks.onPartialResults(words(latest));
+            pump(60_000);
+        }
+        assertEquals("Changing hypotheses support a session longer than the lease", 0, stops.get());
+        assertSame(recognizer, ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+        // The last changed text was one minute ago; unchanged callbacks cannot renew it.
+        for (int i = 0; i < 8; i++) {
+            callbacks.onPartialResults(words(latest));
+            callbacks.onPartialResults(new Bundle());
+            callbacks.onRmsChanged(5f);
+            callbacks.onBeginningOfSpeech();
+            pump(60_000);
+        }
+        pump(59_999);
+        assertEquals(0, stops.get());
+        pump(1);
+        assertEquals(1, stops.get());
+        callbacks.onEndOfSpeech();
+        callbacks.onSegmentResults(words("a captured final segment"));
+        pump(14_999);
+        assertFalse(Shadows.shadowOf(recognizer).isDestroyed());
+        pump(1);
+        assertTrue("A segment cannot cancel the grace after the app requested stop", Shadows.shadowOf(recognizer).isDestroyed());
+        assertTrue(voice.isEnabled());
+    }
+
+    @Test public void continuingSegmentCompletesItsEndpointWithoutEndingTheSession() throws Exception {
+        SpeechRecognizer recognizer = start(true);
+        RecognitionListener callbacks = listener(recognizer);
+        callbacks.onBeginningOfSpeech();
+        callbacks.onPartialResults(words("إنما الأعمال"));
+        callbacks.onEndOfSpeech();
+        pump(14_000);
+        callbacks.onSegmentResults(words("إنما الأعمال بالنيات"));
+        assertEquals(PersistentVoiceController.State.LISTENING, voice.state());
+        pump(30_000);
+        assertFalse("The preceding segment's result deadline was cleared", Shadows.shadowOf(recognizer).isDestroyed());
+        callbacks.onBeginningOfSpeech();
+        callbacks.onSegmentResults(words("وإنما لكل امرئ ما نوى"));
+        assertTrue(updates.get(updates.size() - 1).isFinal);
+        assertTrue(updates.get(updates.size() - 1).displayText.contains("وإنما لكل امرئ ما نوى"));
+        callbacks.onEndOfSegmentedSession();
+        pump(300);
+        assertSame(recognizer, ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+        assertNotSame(callbacks, listener(recognizer));
+    }
+
+    @Test public void normalTerminalsReuseOneRecognizerWhileFaultsAndStaleWorkDoNot() throws Exception {
+        SpeechRecognizer recognizer = start(true);
+        RecognitionListener old = listener(recognizer);
+        old.onResults(words("first phrase"));
+        assertFalse(Shadows.shadowOf(recognizer).isDestroyed());
+        pump(300);
+        RecognitionListener second = listener(recognizer);
+        assertNotSame(old, second);
+        old.onResults(words("stale phrase"));
+        old.onError(SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS);
+        assertEquals(1, updates.size());
+        assertTrue(voice.isEnabled());
+        second.onReadyForSpeech(new Bundle());
+        second.onError(SpeechRecognizer.ERROR_SPEECH_TIMEOUT);
+        pump(300);
+        RecognitionListener third = listener(recognizer);
+        assertNotSame(second, third);
+        third.onError(SpeechRecognizer.ERROR_NO_MATCH);
+        pump(300);
+        assertSame("Results, silence and no-match all keep the healthy provider bound", recognizer, ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+        RecognitionListener fourth = listener(recognizer);
+        fourth.onError(SpeechRecognizer.ERROR_RECOGNIZER_BUSY);
+        assertTrue("A real fault releases the provider before retrying", Shadows.shadowOf(recognizer).isDestroyed());
+        pump(500);
+        assertNotSame(recognizer, ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+        assertTrue(voice.isEnabled());
+    }
+
+    @Test public void stopBackgroundAndCloseCancelLeaseAndResultWork() throws Exception {
+        SpeechRecognizer first = start(true);
+        RecognitionListener firstCallbacks = listener(first);
+        firstCallbacks.onBeginningOfSpeech();
+        voice.setForeground(false);
+        pump(TEN_MINUTES * 2);
+        assertTrue(voice.isEnabled());
+        assertEquals(PersistentVoiceController.State.SUSPENDED, voice.state());
+        assertTrue(Shadows.shadowOf(first).isDestroyed());
+        assertSame("No request is created in the background", first, ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+        firstCallbacks.onResults(words("discard background audio"));
+        assertTrue(updates.isEmpty());
+        voice.setForeground(true);
+        pump(0);
+        SpeechRecognizer second = ShadowSpeechRecognizer.getLatestSpeechRecognizer();
+        assertNotSame(first, second);
+        RecognitionListener secondCallbacks = listener(second);
+        secondCallbacks.onReadyForSpeech(new Bundle());
+        secondCallbacks.onEndOfSpeech();
+        voice.stop();
+        pump(TEN_MINUTES * 2);
+        secondCallbacks.onResults(words("discard stopped audio"));
+        assertFalse(voice.isEnabled());
+        assertEquals(PersistentVoiceController.State.OFF, voice.state());
+        assertSame(second, ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+        assertTrue(updates.isEmpty());
+        voice.close();
+        voice.start("ar", false, false);
+        pump(TEN_MINUTES);
+        assertSame("A closed controller can never restart", second, ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+    }
+
+    @Test public void sourceHintsAreSnapshotOnlyAndNeverReplaceTheRecognizedWords() throws Exception {
+        ArrayList<String> hints = new ArrayList<>(Arrays.asList("  لا إكراه في الدين  ", "الرحمن الرحيم"));
+        voice.setBiasingPhrases(hints);
+        hints.clear();
+        SpeechRecognizer recognizer = start(true);
+        Intent firstIntent = Shadows.shadowOf(recognizer).getLastRecognizerIntent();
+        assertEquals(Arrays.asList("لا إكراه في الدين", "الرحمن الرحيم"),
+            firstIntent.getStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS));
+        RecognitionListener callbacks = listener(recognizer);
+        voice.setBiasingPhrases(Collections.singletonList("إنما الأعمال بالنيات"));
+        assertSame("Hint changes must not restart a live request", firstIntent, Shadows.shadowOf(recognizer).getLastRecognizerIntent());
+        callbacks.onResults(words("quiet speech as recognized"));
+        assertEquals("quiet speech as recognized", updates.get(0).displayText);
+        pump(300);
+        assertSame(recognizer, ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+        assertEquals(Collections.singletonList("إنما الأعمال بالنيات"),
+            Shadows.shadowOf(recognizer).getLastRecognizerIntent().getStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS));
+    }
+
+    @Test public void recoveryNeverChangesOfflineConsentAndRevokedPermissionPreventsWarmReuse() throws Exception {
+        SpeechRecognizer recognizer = start(true);
+        RecognitionListener callbacks = listener(recognizer);
+        callbacks.onError(SpeechRecognizer.ERROR_SERVER_DISCONNECTED);
+        pump(500);
+        assertTrue("Provider failure never expands offline-only consent", voice.isOnDevice());
+        SpeechRecognizer second = ShadowSpeechRecognizer.getLatestSpeechRecognizer();
+        RecognitionListener secondCallbacks = listener(second);
+        secondCallbacks.onReadyForSpeech(new Bundle());
+        secondCallbacks.onResults(words("a valid phrase"));
+        Shadows.shadowOf(app).denyPermissions(Manifest.permission.RECORD_AUDIO);
+        pump(300);
+        assertFalse(voice.isEnabled());
+        assertEquals(PersistentVoiceController.State.UNAVAILABLE, voice.state());
+        assertTrue("Warm reuse rechecks microphone permission", Shadows.shadowOf(second).isDestroyed());
+    }
+
+    private SpeechRecognizer start(boolean ready) {
+        voice.start("ar", false, false);
+        pump(0);
+        SpeechRecognizer recognizer = ShadowSpeechRecognizer.getLatestSpeechRecognizer();
+        assertNotNull(recognizer);
+        Shadows.shadowOf(recognizer).triggerSupportResult(new RecognitionSupport.Builder()
+            .setInstalledOnDeviceLanguages(Collections.singletonList("ar")).build());
+        pump(0);
+        if (ready) Shadows.shadowOf(recognizer).triggerOnReadyForSpeech(new Bundle());
+        pump(0);
+        return recognizer;
+    }
+
+    private static Bundle words(String... values) {
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION, new ArrayList<>(Arrays.asList(values)));
+        return bundle;
+    }
+
+    private static RecognitionListener listener(SpeechRecognizer recognizer) throws Exception {
+        Method getState = ShadowSpeechRecognizer.class.getDeclaredMethod("getState");
+        getState.setAccessible(true);
+        Object state = getState.invoke(Shadows.shadowOf(recognizer));
+        return (RecognitionListener) field(state, "recognitionListener").get(state);
+    }
+
+    /** Count the actual framework stopListening call; do not replace controller logic. */
+    private static AtomicInteger countStopListening(SpeechRecognizer recognizer) throws Exception {
+        Object implementation = field(recognizer, "mDelegate").get(recognizer);
+        Field serviceField = field(implementation, "mService");
+        Object service = serviceField.get(implementation);
+        assertNotNull(service);
+        Class<?> contract = Class.forName("android.speech.IRecognitionService");
+        AtomicInteger calls = new AtomicInteger();
+        Object counting = Proxy.newProxyInstance(contract.getClassLoader(), new Class<?>[]{contract}, (proxy, method, args) -> {
+            if (method.getName().equals("stopListening")) calls.incrementAndGet();
+            try { return method.invoke(service, args); }
+            catch (InvocationTargetException exception) { throw exception.getCause(); }
+        });
+        serviceField.set(implementation, counting);
+        return calls;
+    }
+
+    private static Field field(Object target, String name) throws Exception {
+        for (Class<?> type = target.getClass(); type != null; type = type.getSuperclass()) {
+            try {
+                Field field = type.getDeclaredField(name);
+                field.setAccessible(true);
+                return field;
+            } catch (NoSuchFieldException ignored) { }
+        }
+        throw new NoSuchFieldException(name);
+    }
+
+    private static void pump(long milliseconds) {
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(milliseconds));
+    }
+}

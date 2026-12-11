@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Exercise actual federated search with the existing pinned host SQLite adapters.
+
+No dependencies are downloaded or added to the app. Requires the generated Hadith
+pack, the same three host JARs used by check_hadith_runtime.py, and Java 17+.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dependencies", required=True, type=Path)
+    args = parser.parse_args()
+    lock = json.loads((ROOT / "tools/host-search/dependencies.json").read_text())
+    jars = []
+    for artifact in lock["artifacts"]:
+        jar = args.dependencies.resolve() / artifact["file"]
+        if not jar.is_file() or hashlib.sha256(jar.read_bytes()).hexdigest() != artifact["sha256"]:
+            raise SystemExit("Missing or incorrect host dependency: " + artifact["file"])
+        jars.append(jar)
+    sources = list((ROOT / "core/src/main/java").rglob("*.java"))
+    sources += [source for source in (ROOT / "tools/host-search").rglob("*.java")
+                if source.name != "ContentStore.java"]
+    sources += list((ROOT / "tools/federated-search").rglob("*.java"))
+    sources += [ROOT / "app/src/main/java/com/aaris/quran" / filename
+                for filename in ("HadithStore.java", "FederatedSearch.java", "ContentStore.java",
+                                 "TranslationStore.java", "EasyHindiStore.java", "ReadingAlignment.java")]
+    with tempfile.TemporaryDirectory(prefix="aaris-federated-runtime-") as temporary:
+        scratch = Path(temporary)
+        classes, files = scratch / "classes", scratch / "files"
+        classes.mkdir()
+        files.mkdir()
+        dependencies = ":".join(map(str, jars))
+        subprocess.run([
+            "java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "17",
+            "-target", "17", "-Xlint:-options", "-encoding", "UTF-8",
+            "-cp", dependencies, "-d", str(classes), *map(str, sources)
+        ], check=True)
+        subprocess.run([
+            "java", "-Xmx256m", "-cp", str(classes) + ":" + dependencies,
+            "com.aaris.quran.FederatedRuntimeChecks", str(ROOT / "app/src/main/assets"), str(files)
+        ], check=True, timeout=90)
+
+
+if __name__ == "__main__":
+    main()

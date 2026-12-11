@@ -21,6 +21,13 @@ public final class HadithRuntimeChecks {
             return c.getInt(0);
         }
     }
+    private static int pairCount(SQLiteDatabase corpus,String first,String second){
+        try(Cursor c=corpus.rawQuery(
+            "SELECT count(*) FROM hadith_fts WHERE (' '||arabic||' ') LIKE ? AND (' '||arabic||' ') LIKE ?",
+            new String[]{"% "+first+" %","% "+second+" %"})){
+            check(c.moveToFirst(),"Missing independent pair count");return c.getInt(0);
+        }
+    }
 
     private static void checkReaderNavigation(HadithStore store){
         List<HadithStore.Record> first=store.records("bukhari",null,null,51,0);
@@ -128,6 +135,21 @@ public final class HadithRuntimeChecks {
             check(common.total==phraseCount(corpus,"حدثنا")&&common.total>=57358
                 &&SQLiteDatabase.fullRecordsRead.get()==50,
                 "Common Arabic word became a full scan or lost source records");
+
+            int expectedPair=pairCount(corpus,"حدثنا","قال");
+            SQLiteDatabase.fullRecordsRead.set(0);
+            HadithStore.SearchPage pair=store.searchPage("حدثنا قال",50,0);
+            check(pair.total==expectedPair&&!pair.limited&&pair.hits.size()==50&&SQLiteDatabase.fullRecordsRead.get()==50,
+                "Two literal words must expose every co-occurrence without materializing the corpus");
+            check(expectedPair>phraseCount(corpus,"حدثنا قال"),"Pair fixture did not exercise noncontiguous occurrences");
+            check(pair.hits.stream().allMatch(hit->hit.match.matched==2),"Pair intersection returned a one-word overlap");
+            Set<String> firstPairIds=new HashSet<>();for(HadithStore.Hit hit:pair.hits)firstPairIds.add(hit.record.id);
+            HadithStore.SearchPage pairNext=store.searchPage("حدثنا قال",50,50);
+            check(pairNext.hits.stream().noneMatch(hit->firstPairIds.contains(hit.record.id)),"Pair pagination repeated records");
+            HadithStore.SearchPage pairEnd=store.searchPage("حدثنا قال",50,Math.max(0,expectedPair-50));
+            check(pairEnd.nextOffset==expectedPair&&!pairEnd.hits.isEmpty(),"Noncontiguous pair tail is unreachable");
+            check(store.searchPage("قال حدثنا",50,0).total==expectedPair,"Reversing literal pair lost occurrences");
+            System.out.printf(Locale.ROOT,"Two-word exhaustive intersection: %d matches, stable paged tail%n",expectedPair);
 
             SQLiteDatabase.fullRecordsRead.set(0);long start=System.nanoTime();
             HadithStore.SearchPage fuzzy=store.searchPage("Tirmidhi حدثنا قتيبه بن سعيد حدثنا",50,0);

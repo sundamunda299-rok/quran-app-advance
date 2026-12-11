@@ -35,7 +35,7 @@ public final class MeaningSearch {
         surfaceGroup(surface,"नमाज़","नमाज","namaz");
         surfaceGroup(surface,"salah","salat","صلاة","الصلاة");
         surfaceGroup(surface,"फ़र्ज़","फर्ज","farz","fard","فرض");
-        surfaceGroup(surface,"रकात","रकअत","rakat","rakah","rakaa","ركعة","ركعتين");
+        surfaceGroup(surface,"रकात","रकअत","rakat","rakah","rakaa","ركعة");
         surfaceGroup(surface,"सुन्नत","sunnat","sunnah","سنة");
         surfaceGroup(surface,"दुआ","dua","دعاء");
         surfaceGroup(surface,"रोज़ा","रोजा","roza");
@@ -56,7 +56,8 @@ public final class MeaningSearch {
         group(map,"वुज़ू","वुजू","वजू","wudu","wuzu","wudhu","vuzu","wazoo","vazoo","ablution","وضوء");
         group(map,"नमाज़","नमाज","namaz","salah","salat","prayer","صلاة","الصلاة");
         group(map,"फ़र्ज़","फर्ज","farz","fard","obligatory","obligation","فرض");
-        group(map,"रकात","रकअत","rakat","rakah","rakaa","ركعة","ركعتين");
+        // The dual ركعتين explicitly encodes two units; it must not become a singular alias.
+        group(map,"रकात","रकअत","rakat","rakah","rakaa","ركعة");
         group(map,"सुन्नत","sunnat","sunnah","سنة");
         group(map,"दुआ","dua","supplication","دعاء");
         group(map,"रोज़ा","रोजा","roza","fasting","صوم","صيام");

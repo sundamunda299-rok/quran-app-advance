@@ -9,28 +9,53 @@ public final class TextMatch {
     public final int matched,total,exact,meaningfulMatched,meaningfulTotal;
     public final double coverage,meaningfulCoverage,weightedCoverage,continuity,proximity,score;
     public final Band band;
-    public final boolean accepted,phrase;
-    private static final Set<String> NEGATION=new HashSet<>(Arrays.asList("لا","لم","لن","ليس","ليست","غير","دون","نہیں","نهيں","نہ","مت","नहीं","नही","मत","बिना","nahi","nahin","no","not","never","without"));
+    public final boolean accepted,phrase,pronunciation;
+    private static final Set<String> NEGATION=new HashSet<>(Arrays.asList("لا","لم","لن","ليس","ليست","غير","دون","نہیں","نهيں","نہ","مت","नहीं","नही","मत","बिना","nahi","nahin","no","not","never","without","la","lam","lan","laysa","laysat"));
     private static final Set<String> COMMON=new HashSet<>(Arrays.asList("wa","fi","min","the","a","of","to","and","in","is","من","في","على","قال","و","عن","ان","هو","كي","में","के","है","का","और","से"));
     private TextMatch(int matched,int total,int exact,int meaningfulMatched,int meaningfulTotal,
                       double weighted,double continuity,double proximity,boolean allowed,boolean phrase){
+        this(matched,total,exact,meaningfulMatched,meaningfulTotal,weighted,continuity,proximity,allowed,phrase,false);
+    }
+    private TextMatch(int matched,int total,int exact,int meaningfulMatched,int meaningfulTotal,
+                      double weighted,double continuity,double proximity,boolean allowed,boolean phrase,boolean rareAnchorPair){
+        this(matched,total,exact,meaningfulMatched,meaningfulTotal,weighted,continuity,proximity,allowed,phrase,rareAnchorPair,false);
+    }
+    private TextMatch(int matched,int total,int exact,int meaningfulMatched,int meaningfulTotal,
+                      double weighted,double continuity,double proximity,boolean allowed,boolean phrase,boolean rareAnchorPair,boolean pronunciation){
         this.matched=matched;this.total=total;this.exact=exact;
+        this.pronunciation=pronunciation;
         this.meaningfulMatched=meaningfulMatched;this.meaningfulTotal=meaningfulTotal;
         coverage=total==0?0:(double)matched/total;
         meaningfulCoverage=meaningfulTotal==0?coverage:(double)meaningfulMatched/meaningfulTotal;
         weightedCoverage=weighted;this.continuity=continuity;this.proximity=proximity;this.phrase=phrase;
         score=coverage*.65+weighted*.25+continuity*.06+(phrase?.04:0);
-        band=coverage>=.85&&weighted>=.78?Band.HIGH:coverage>=.5&&weighted>=.4?Band.MEDIUM:Band.LOW;
+        // Pronunciation needs stronger vowel-preserving agreement to enter the HIGH band,
+        // and still carries no exact tokens/phrase. A band is retrieval similarity only.
+        band=coverage>=.85&&weighted>=(pronunciation?.9:.78)?Band.HIGH:coverage>=.5&&weighted>=.4?Band.MEDIUM:Band.LOW;
         // A remembered narration often contains extra/wrong words. Keep the normal coverage gate,
         // but allow a sparse LOW-confidence result when multiple meaningful, rarity-weighted terms
         // land close together in the source. Negation and repeated-token safeguards still apply.
         boolean sparseRecall=total>=6&&(
             meaningfulMatched>=3&&weighted>=.14&&proximity>=.35 ||
-            meaningfulMatched>=2&&weighted>=.20&&proximity>=.60
+            meaningfulMatched>=2&&weighted>=.20&&proximity>=.60 ||
+            rareAnchorPair&&meaningfulMatched>=2&&proximity>=.65
         );
         accepted=allowed&&matched>0&&(total==1||matched>=2&&coverage>=.18||sparseRecall);
     }
     public static TextMatch exactReference(){return new TextMatch(1,1,1,1,1,1,1,1,true,true);}
+    /** Lossy pronunciation shadows never prove literal source tokens or an exact quotation. */
+    static TextMatch pronunciation(int matched,int total,double quality,double continuity,double proximity){
+        return pronunciation(matched,total,quality,continuity,proximity,true);
+    }
+    static TextMatch pronunciation(int matched,int total,double quality,double continuity,double proximity,boolean negativesPresent){
+        boolean allowed=negativesPresent&&total>0&&matched>=Math.min(2,total)&&(double)matched/total>=.75;
+        return new TextMatch(matched,total,0,matched,total,quality,continuity,proximity,allowed,false,false,true);
+    }
+    /** Repaired query text can locate evidence, but cannot prove an exact original quotation. */
+    public TextMatch withoutPhrase(){
+        return new TextMatch(matched,total,exact,meaningfulMatched,meaningfulTotal,weightedCoverage,
+            continuity,proximity,accepted,false,false,pronunciation);
+    }
     public static boolean negative(String term){return NEGATION.contains(term);}
     public static String normalize(String value){return Arabic.glossSearch(value==null?"":value.replace("’", "").replace("'", "").replaceAll("\\[\\d+\\]", " "));}
     public static List<String> tokens(String value){return Arabic.tokens(normalize(value));}
@@ -40,9 +65,12 @@ public final class TextMatch {
         int c=Integer.compare(a.band.ordinal(),b.band.ordinal());if(c!=0)return c;
         c=Double.compare(b.meaningfulCoverage,a.meaningfulCoverage);if(c!=0)return c;
         c=Double.compare(b.weightedCoverage,a.weightedCoverage);if(c!=0)return c;
+        // A single literal token must not override stronger agreement for the entire query.
+        // At equal coverage/quality, genuine literal evidence still wins the tie.
+        c=Boolean.compare(b.exact>0,a.exact>0);if(c!=0)return c;
         c=Boolean.compare(b.phrase,a.phrase);if(c!=0)return c;
-        c=Double.compare(b.continuity,a.continuity);if(c!=0)return c;
         c=Double.compare(b.proximity,a.proximity);if(c!=0)return c;
+        c=Double.compare(b.continuity,a.continuity);if(c!=0)return c;
         c=Double.compare(b.score,a.score);if(c!=0)return c;
         return Integer.compare(a.matched-a.exact,b.matched-b.exact);
     }
@@ -60,12 +88,25 @@ public final class TextMatch {
     private static int relevanceBucket(TextMatch match){return (int)Math.floor(match.score*40+1e-9);}
     private static int sourcePriority(String source){return "bukhari".equals(source)?0:"muslim".equals(source)?1:2;}
     public String explanation(){
+        if(pronunciation)return matched+" / "+total+" pronunciation tokens · Vowel-aware transliteration comparison · Approximate wording; verify the Arabic source";
         int useful=meaningfulTotal==0?total:meaningfulTotal,found=meaningfulTotal==0?matched:meaningfulMatched;
-        return found+" / "+useful+" meaningful words · "+exact+" exact · "+(matched-exact)+" spelling repairs"+
+        return found+" / "+useful+" meaningful words · "+exact+" exact · "+(matched-exact)+" spelling repairs / retrieval variants"+
             (phrase?" · Exact phrase":coverage<.18?" · Sparse memory match":continuity>=.99?" · Query order preserved":" · Partial/reordered phrase");
     }
     public static TextMatch compare(List<String> query,List<String> words,Map<String,List<String>> alternatives,Map<String,Double> weights){
-        Map<String,ArrayDeque<Integer>> positions=new HashMap<>();for(int i=0;i<words.size();i++)positions.computeIfAbsent(words.get(i),k->new ArrayDeque<>()).add(i);
+        int[] window=exactWindow(query,words);
+        Map<String,ArrayDeque<Integer>> positions=new HashMap<>();
+        // Add the compact window first, then outward by distance. This keeps the matching
+        // linear and avoids sorting/copying every source-word occurrence for each candidate.
+        if(window==null){
+            for(int i=0;i<words.size();i++)addPosition(positions,words,i);
+        }else{
+            for(int i=window[0];i<=window[1];i++)addPosition(positions,words,i);
+            for(int distance=1;window[0]-distance>=0||window[1]+distance<words.size();distance++){
+                if(window[0]-distance>=0)addPosition(positions,words,window[0]-distance);
+                if(window[1]+distance<words.size())addPosition(positions,words,window[1]+distance);
+            }
+        }
         int[] match=new int[query.size()];boolean[] original=new boolean[query.size()];Arrays.fill(match,-1);
         int exact=0,count=0,useful=0,foundUseful=0;double all=0,hit=0;boolean allowed=true;
         for(int q=0;q<query.size();q++){
@@ -73,20 +114,35 @@ public final class TextMatch {
             ArrayDeque<Integer> queue=positions.get(term);
             if(queue!=null&&!queue.isEmpty()){match[q]=queue.removeFirst();original[q]=true;exact++;}
         }
-        for(int q=0;q<query.size();q++)if(match[q]<0){
-            String term=query.get(q);boolean negative=negative(term);
-            for(String candidate:alternatives.getOrDefault(term,Collections.emptyList())){
-                // Negation may bridge only to another explicit negation token. This enables
-                // Hindi/Urdu/English/Hinglish polarity matching without typo-repairing negation.
-                if(negative&&!negative(candidate))continue;
-                ArrayDeque<Integer> queue=positions.get(candidate);if(queue!=null&&!queue.isEmpty()){match[q]=queue.removeFirst();break;}
+        // Literal allocations above remain fixed. Among repairs, use a maximum matching so an
+        // ambiguous term cannot greedily consume the only source word available to another term.
+        // Query order changes continuity, never the number of available lexical matches.
+        List<int[]> choices=new ArrayList<>();List<Integer> repairOrder=new ArrayList<>();
+        for(int q=0;q<query.size();q++){
+            LinkedHashSet<Integer> available=new LinkedHashSet<>();
+            if(match[q]<0){
+                String term=query.get(q);boolean negative=negative(term);
+                for(String candidate:alternatives.getOrDefault(term,Collections.emptyList())){
+                    // An explicit negative can bridge only to another negative token.
+                    if(negative&&!negative(candidate))continue;
+                    ArrayDeque<Integer> queue=positions.get(candidate);if(queue!=null)available.addAll(queue);
+                }
+                if(!available.isEmpty())repairOrder.add(q);
             }
+            int[] indexes=new int[available.size()];int index=0;for(int position:available)indexes[index++]=position;choices.add(indexes);
         }
-        int ordered=0,previous=-1,first=Integer.MAX_VALUE,last=-1;
+        repairOrder.sort(Comparator.comparingDouble((Integer q)->-weight(query.get(q),weights))
+            .thenComparing(q->query.get(q)).thenComparingInt(q->q));
+        int[] owners=new int[words.size()];Arrays.fill(owners,-1);
+        for(int q:repairOrder)assignRepair(q,choices,owners,match,new boolean[words.size()]);
+        int ordered=0,previous=-1,first=Integer.MAX_VALUE,last=-1;Set<String> rareExact=new HashSet<>(),rareMatched=new HashSet<>();
         for(int q=0;q<query.size();q++){
             String term=query.get(q);
             if(match[q]>=0){count++;if(!COMMON.contains(term))foundUseful++;
                 hit+=weight(term,weights)*(original[q]?1:.75);
+                if(!COMMON.contains(term)&&weights.getOrDefault(term,0.)>=1.5){
+                    rareMatched.add(term);if(original[q])rareExact.add(term);
+                }
                 if(match[q]>previous)ordered++;previous=match[q];
                 first=Math.min(first,match[q]);last=Math.max(last,match[q]);
             }else if(negative(term))allowed=false;
@@ -94,8 +150,57 @@ public final class TextMatch {
         if(query.size()>1&&new HashSet<>(query).size()==1&&count<query.size())allowed=false;
         boolean phrase=!query.isEmpty()&&(" "+String.join(" ",words)+" ").contains(" "+String.join(" ",query)+" ");
         return new TextMatch(count,query.size(),exact,foundUseful,useful,all==0?0:hit/all,
-            phrase?1:count==0?0:(double)ordered/count,phrase?1:count==0?0:(double)count/(last-first+1),allowed,phrase);
+            phrase?1:count==0?0:(double)ordered/count,phrase?1:count==0?0:(double)count/(last-first+1),allowed,phrase,rareMatched.size()>=2&&!rareExact.isEmpty());
     }
+    private static boolean assignRepair(int query,List<int[]> choices,int[] owners,int[] matches,boolean[] visited){
+        for(int position:choices.get(query)){
+            if(visited[position])continue;visited[position]=true;
+            int owner=owners[position];
+            if(owner<0||assignRepair(owner,choices,owners,matches,visited)){
+                owners[position]=query;matches[query]=position;return true;
+            }
+        }
+        return false;
+    }
+    /** Source fields supply independent lexical evidence, never a synthetic quoted sentence. */
+    public static TextMatch compareFields(List<String> query,List<String> first,List<String> second,
+                                           Map<String,List<String>> alternatives,Map<String,Double> weights){
+        List<String> combined=new ArrayList<>(first.size()+second.size()+1);
+        combined.addAll(first);combined.add("\u0000");combined.addAll(second);
+        TextMatch found=compare(query,combined,alternatives,weights);
+        return new TextMatch(found.matched,found.total,found.exact,found.meaningfulMatched,found.meaningfulTotal,
+            found.weightedCoverage,0,0,found.accepted,false);
+    }
+    private static void addPosition(Map<String,ArrayDeque<Integer>> positions,List<String> words,int at){
+        if((at&127)==0)cancelled();
+        positions.computeIfAbsent(words.get(at),k->new ArrayDeque<>()).add(at);
+    }
+    /** Linear minimum-window search, with duplicate query occurrences retained. */
+    private static int[] exactWindow(List<String> query,List<String> words){
+        if(query.size()<2)return null;
+        Map<String,Integer> required=new HashMap<>(),available=new HashMap<>();
+        for(String term:query)required.merge(term,1,Integer::sum);
+        for(String word:words)if(required.containsKey(word))available.merge(word,1,Integer::sum);
+        int target=0;
+        for(Map.Entry<String,Integer> entry:required.entrySet()){
+            int needed=Math.min(entry.getValue(),available.getOrDefault(entry.getKey(),0));
+            entry.setValue(needed);target+=needed;
+        }
+        if(target==0)return null;
+        Map<String,Integer> inside=new HashMap<>();int matched=0,left=0,bestStart=0,bestEnd=words.size();
+        for(int right=0;right<words.size();right++){
+            if((right&127)==0)cancelled();
+            String word=words.get(right);int need=required.getOrDefault(word,0);
+            if(need>0){int count=inside.merge(word,1,Integer::sum);if(count<=need)matched++;}
+            while(matched==target&&left<=right){
+                if(right-left<bestEnd-bestStart){bestStart=left;bestEnd=right;}
+                String removed=words.get(left++);int requiredCount=required.getOrDefault(removed,0);
+                if(requiredCount>0){int before=inside.get(removed);inside.put(removed,before-1);if(before<=requiredCount)matched--;}
+            }
+        }
+        return new int[]{bestStart,bestEnd};
+    }
+    private static void cancelled(){if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();}
     private static double weight(String term,Map<String,Double> weights){
         return weights.getOrDefault(term,1.)*(COMMON.contains(term)?.3:1.);
     }

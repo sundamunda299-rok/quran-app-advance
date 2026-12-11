@@ -16,6 +16,16 @@ public final class HadithSearchPlan {
         String where="h.id IN (SELECT hadith_id FROM hadith_fts WHERE hadith_fts MATCH ?)"+intent.scopeSql();
         intent.addScopeArgs(args);return new HadithSearchPlan(where,args);
     }
+    /** Exhaustive indexed intersection for a short remembered pair, independent of word order. */
+    public static HadithSearchPlan exactTerms(HadithQuery intent){
+        List<String> terms=new ArrayList<>(new LinkedHashSet<>(TextMatch.tokens(intent.text)));
+        if(terms.isEmpty()||terms.size()>2)throw new IllegalArgumentException("One or two literal terms required");
+        List<String> args=new ArrayList<>(terms);
+        String marks=String.join(",",Collections.nCopies(terms.size(),"?"));
+        String where="h.rowid IN (SELECT st.hadith_rowid FROM search_token st WHERE st.token IN ("+marks+")"+
+            " GROUP BY st.hadith_rowid HAVING count(DISTINCT st.token)="+terms.size()+")"+intent.scopeSql();
+        intent.addScopeArgs(args);return new HadithSearchPlan(where,args);
+    }
     public static HadithSearchPlan candidates(HadithQuery intent,List<String> anchorTerms,Map<String,List<String>> repairs,Map<String,Double> weights){
         return candidates(intent,anchorTerms,repairs,weights,CANDIDATE_LIMIT);
     }

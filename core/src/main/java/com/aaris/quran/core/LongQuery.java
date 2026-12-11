@@ -50,6 +50,7 @@ public final class LongQuery {
         int[] targets={0,Math.max(0,total/3),Math.max(0,(total*2)/3),Math.max(0,total-1)};
 
         for(int index=0;index<total;index++){
+            if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();
             int start=Math.min(raw.length()-1,index*WINDOW_STEP);
             int end=Math.min(raw.length(),start+WINDOW_CHARS);
             // Do not split a supplementary Unicode code point at a UTF-16 boundary.

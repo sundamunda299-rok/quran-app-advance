@@ -6,4 +6,5 @@ public final class Context {
     public Context(File assets,File files){this.assets=new AssetManager(assets);this.files=files;}
     public AssetManager getAssets(){return assets;}
     public File getFilesDir(){return files;}
+    public Context getApplicationContext(){return this;}
 }
