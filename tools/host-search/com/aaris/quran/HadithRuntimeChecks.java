@@ -178,17 +178,20 @@ public final class HadithRuntimeChecks {
             String plain="حدثنا قتيبة بن سعيد حدثنا";
             int expectedPhrase=phraseCount(corpus,plain);
             check(expectedPhrase>=643,"Pinned Arabic phrase coverage regressed");
+            Set<String> expectedLiteral=HadithAdvancedRuntimeChecks.literalIds(corpus,plain);
+            check(expectedLiteral.size()>expectedPhrase,"Repeated-token fixture must include noncontiguous source occurrences");
             List<String> previous=null;
             for(String query:new String[]{marked,plain}){
                 SQLiteDatabase.fullRecordsRead.set(0);long start=System.nanoTime();
                 HadithStore.SearchPage page=store.searchPage(query,50,0);
                 int reads=SQLiteDatabase.fullRecordsRead.get();
-                check(page.total==expectedPhrase&&page.hits.size()==50,
-                    "Arabic phrase must complete with a page across installed collections");
+                check(page.total==expectedLiteral.size()&&page.hits.size()==50,
+                    "Arabic phrase and full repeated-word occurrences must complete across installed collections");
                 check(reads==50,"Phrase search materialized "+reads+" full records");
                 List<String> ids=new ArrayList<>();
                 for(HadithStore.Hit hit:page.hits){
                     ids.add(hit.record.id);
+                    check(expectedLiteral.contains(hit.record.id)&&hit.match.exact==5,"Repeated-word page did not preserve actual source multiplicity");
                     check(TextMatch.normalize(hit.record.arabic).contains(plain),"Phrase result not exact Arabic");
                 }
                 if(previous!=null)check(previous.equals(ids),"Harakat changed results");
@@ -200,6 +203,9 @@ public final class HadithRuntimeChecks {
 
             HadithStore.SearchPage next=store.searchPage(plain,50,50);
             for(HadithStore.Hit hit:next.hits)check(!previous.contains(hit.record.id),"Pagination repeated a record");
+            HadithStore.SearchPage boundary=store.searchPage(plain,50,expectedPhrase-25);
+            for(int index=0;index<boundary.hits.size();index++)
+                check(boundary.hits.get(index).match.phrase==(index<25),"Exact phrase records did not lead the noncontiguous source tail");
             HadithStore.SearchPage scoped=store.searchPage("Tirmidhi "+plain,50,0);
             check(scoped.hits.stream().anyMatch(h->h.record.number.equals("1")),"Tirmidhi 1 lost");
 
@@ -224,6 +230,10 @@ public final class HadithRuntimeChecks {
             check(store.searchPage("قال حدثنا",50,0).total==expectedPair,"Reversing literal pair lost occurrences");
             System.out.printf(Locale.ROOT,"Two-word exhaustive intersection: %d matches, stable paged tail%n",expectedPair);
             HadithPairRuntimeChecks.verify(store,corpus);
+            HadithAdvancedRuntimeChecks.verifyLiteral(store,corpus);
+            HadithAdvancedRuntimeChecks.verifyTopics(store);
+            HadithAdvancedRuntimeChecks.verifyTopicIds(store,corpus);
+            HadithAdvancedRuntimeChecks.verifyCandidateCache(store);
 
             SQLiteDatabase.fullRecordsRead.set(0);long start=System.nanoTime();
             HadithStore.SearchPage fuzzy=store.searchPage("Tirmidhi حدثنا قتيبه بن سعيد حدثنا",50,0);

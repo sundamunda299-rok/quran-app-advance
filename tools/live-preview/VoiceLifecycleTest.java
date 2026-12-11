@@ -32,6 +32,7 @@ import org.robolectric.annotation.GraphicsMode;
 import org.robolectric.annotation.LooperMode;
 import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowSpeechRecognizer;
+import org.robolectric.shadows.ShadowToast;
 
 /** Actual Activity lifecycle/mode regressions. The speech-provider shadow supplies no real audio. */
 @RunWith(RobolectricTestRunner.class)
@@ -168,6 +169,46 @@ public final class VoiceLifecycleTest {
             awaitVoiceWorker(activity);pump(0);
             assertEquals("Visible passage needs no distant-jump confirmation",visible.id,field(activity,"voiceAnchorId"));
         }
+    }
+
+    @Test public void latePermissionGrantAfterStopCannotRestartOrClaimDenial() throws Exception {
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
+            Shadows.shadowOf(app).denyPermissions(Manifest.permission.RECORD_AUDIO);
+            invoke(activity,"voiceSearch");assertTrue((Boolean)field(activity,"pendingVoiceStart"));
+            invoke(activity,"stopVoice");assertFalse((Boolean)field(activity,"pendingVoiceStart"));
+            ShadowToast.reset();Shadows.shadowOf(app).grantPermissions(Manifest.permission.RECORD_AUDIO);
+            permissionResult(activity,android.content.pm.PackageManager.PERMISSION_GRANTED);pump(30);
+            assertFalse("Stop owns the intent even if a permission sheet replies later",voice(activity).isEnabled());
+            assertNull("A stale grant is not a permission denial",ShadowToast.getTextOfLatestToast());
+        }
+    }
+
+    @Test public void pendingPermissionResultStillStartsOrExplainsARealDenial() throws Exception {
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
+            Shadows.shadowOf(app).denyPermissions(Manifest.permission.RECORD_AUDIO);
+            invoke(activity,"voiceSearch");assertTrue((Boolean)field(activity,"pendingVoiceStart"));
+            ShadowToast.reset();
+            permissionResult(activity,android.content.pm.PackageManager.PERMISSION_DENIED);pump(0);
+            assertFalse(voice(activity).isEnabled());assertFalse((Boolean)field(activity,"pendingVoiceStart"));
+            assertTrue(ShadowToast.getTextOfLatestToast().contains("permission was not granted"));
+            invoke(activity,"voiceSearch");assertTrue((Boolean)field(activity,"pendingVoiceStart"));Shadows.shadowOf(app).grantPermissions(Manifest.permission.RECORD_AUDIO);
+            assertEquals("The permission provider reports the new grant",android.content.pm.PackageManager.PERMISSION_GRANTED,activity.checkSelfPermission(Manifest.permission.RECORD_AUDIO));
+            permissionResult(activity,android.content.pm.PackageManager.PERMISSION_GRANTED);pump(0);
+            assertTrue("A current granted request still enables the microphone",voice(activity).isEnabled());
+            assertFalse((Boolean)field(activity,"pendingVoiceStart"));readyProvider();
+        }
+    }
+
+    private static void permissionResult(MainActivity activity,int result)throws Exception{
+        // The Android dispatcher clears the in-flight permission request before calling the
+        // Activity override. Calling only the override would make a second request look busy.
+        android.content.Intent data=new android.content.Intent()
+            .putExtra(android.content.pm.PackageManager.EXTRA_REQUEST_PERMISSIONS_NAMES,new String[]{Manifest.permission.RECORD_AUDIO})
+            .putExtra(android.content.pm.PackageManager.EXTRA_REQUEST_PERMISSIONS_RESULTS,new int[]{result});
+        Method dispatch=android.app.Activity.class.getDeclaredMethod("dispatchRequestPermissionsResult",int.class,android.content.Intent.class);
+        dispatch.setAccessible(true);dispatch.invoke(activity,(Integer)field(activity,"VOICE_PERMISSION"),data);
     }
 
     private static void startMicrophone(MainActivity activity)throws Exception{

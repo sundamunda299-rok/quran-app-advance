@@ -174,6 +174,25 @@ public final class HadithSnippetTest {
             SearchHighlights.marked(reordered,evidence,0xffdaf0dc,true) instanceof Spanned);
     }
 
+    @Test public void hindiTopicKeepsOriginalArabicAndHonestResearchLabels() throws Exception {
+        QuranApp app=readyApp();String query="अमल नीयत";
+        HadithStore.SearchPage page=app.hadith.searchPage(query,50,0);
+        HadithStore.Hit target=page.hits.stream().filter(hit->hit.record.collectionId.equals("bukhari")&&hit.record.number.equals("1")).findFirst().orElse(null);
+        assertNotNull("The topic resolves to an actual archived source",target);assertEquals(query,page.query);
+        assertTrue(target.topic);assertFalse(target.reference);assertFalse(target.match.phrase);assertFalse(target.match.verifiedSpacing);
+        String label=ResearchExport.hadithRetrievalLabel(target);
+        assertTrue(label.startsWith("RELATED TOPIC"));assertTrue(label.contains("original Arabic source"));
+        assertFalse("A Hindi topic must never become a literal-source accuracy claim",label.contains("TEXT MATCH"));
+        assertFalse(label.contains("meaningful words"));assertFalse(label.contains("SPACING MATCH"));
+        String original=target.record.arabic;String excerpt=SearchHighlights.snippet(original,target.evidenceQuery,false);
+        assertTrue("Topic excerpts are original source substrings",original.contains(core(excerpt)));
+        CharSequence marked=SearchHighlights.marked(excerpt,target.evidenceQuery,0xffdaf0dc,false);
+        assertEquals(excerpt,marked.toString());assertSourceHighlights(marked,target.evidenceQuery,2);
+        assertEquals("Topic labels and highlights never rewrite the source",original,app.hadith.record(target.record.id).arabic);
+        assertTrue(ResearchExport.hadithRetrievalLabel(HadithStore.Hit.selected(target.record)).startsWith("SELECTED SOURCE"));
+        assertEquals("REFERENCE MATCH",ResearchExport.hadithRetrievalLabel(app.hadith.searchPage("Bukhari 1",1,0).hits.get(0)));
+    }
+
     @Test public void joinedQuranQueryShowsOriginalHighlightsAndDoesNotLoseNegation() throws Exception {
         readyApp();
         try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){

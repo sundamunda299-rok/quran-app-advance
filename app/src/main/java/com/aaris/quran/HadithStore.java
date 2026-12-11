@@ -6,6 +6,7 @@ import com.aaris.quran.core.TextMatch;
 import com.aaris.quran.core.HadithQuery;
 import com.aaris.quran.core.HadithSearchPlan;
 import com.aaris.quran.core.HadithRecallQuery;
+import com.aaris.quran.core.HadithTopicQuery;
 import com.aaris.quran.core.WordSpacing;
 import android.os.Build;
 import android.os.CancellationSignal;
@@ -297,12 +298,15 @@ final class HadithStore implements AutoCloseable {
     }
 
     static final class Hit {
-        final Record record;final TextMatch match;final boolean reference,selectionOnly;
+        final Record record;final TextMatch match;final boolean reference,selectionOnly,topic;
         final String evidenceQuery;
         Hit(Record record,TextMatch match,boolean reference){this(record,match,reference,false,"");}
         private Hit(Record record,TextMatch match,boolean reference,boolean selectionOnly,String evidenceQuery){
+            this(record,match,reference,selectionOnly,evidenceQuery,false);
+        }
+        private Hit(Record record,TextMatch match,boolean reference,boolean selectionOnly,String evidenceQuery,boolean topic){
             this.record=record;this.match=match;this.reference=reference;this.selectionOnly=selectionOnly;
-            this.evidenceQuery=evidenceQuery;
+            this.evidenceQuery=evidenceQuery;this.topic=topic;
         }
         static Hit selected(Record record){
             if(record==null)throw new IllegalArgumentException("Missing selected Hadith record");
@@ -324,12 +328,17 @@ final class HadithStore implements AutoCloseable {
             return a.record.id.compareTo(b.record.id);
         }
         int c=Boolean.compare(b.reference,a.reference);if(c!=0)return c;
+        c=Boolean.compare(a.topic,b.topic);if(c!=0)return c;
         c=TextMatch.compareHadith(a.match,a.record.collectionId,b.match,b.record.collectionId);if(c!=0)return c;
          c=a.record.collectionId.compareTo(b.record.collectionId);if(c!=0)return c;
         return a.record.id.compareTo(b.record.id);
     };
     List<Record> search(String query,int limit){List<Record> out=new ArrayList<>();for(Hit hit:searchPage(query,limit,0).hits)out.add(hit.record);return out;}
-    private volatile SearchPage cachedText;
+    private static final class CachedSearch {
+        final SearchPage page;final int candidateLimit;
+        CachedSearch(SearchPage page,int candidateLimit){this.page=page;this.candidateLimit=candidateLimit;}
+    }
+    private volatile CachedSearch cachedText;
     static final int RECALL_CANDIDATE_LIMIT=400;
     SearchPage searchPage(String query,int limit,int offset){return searchPage(query,limit,offset,new CancellationSignal());}
     SearchPage searchPage(String query,int limit,int offset,CancellationSignal signal){
@@ -337,18 +346,26 @@ final class HadithStore implements AutoCloseable {
     }
     private SearchPage searchPage(String query,int limit,int offset,CancellationSignal signal,int candidateLimit){
         cancelSearch(signal);
+        candidateLimit=Math.max(50,Math.min(HadithSearchPlan.CANDIDATE_LIMIT,candidateLimit));
         String raw=query==null?"":query.trim();int start=Math.max(0,offset),cap=Math.max(1,Math.min(200,limit));
         if(raw.isEmpty()||db==null)return new SearchPage(raw,Collections.emptyList(),0,start);
-        SearchPage cached=cachedText;
-        if(cached!=null&&cached.query.equals(raw))return slice(cached,cap,start);
+        CachedSearch cached=cachedText;
+        // An interrupted/interleaved 400-candidate recall probe must not truncate a later
+        // ordinary 1200-candidate request for the same words. A larger completed cache is safe.
+        if(cached!=null&&cached.candidateLimit>=candidateLimit&&cached.page.query.equals(raw))return slice(cached.page,cap,start);
         HadithQuery intent=HadithQuery.parse(raw,collectionAliases);
         if(intent.isReference()||raw.startsWith("H:")||intent.isCollectionBrowse())
             return referencePage(intent,cap,start,signal);
         List<String> terms=TextMatch.tokens(intent.text);
         if(terms.isEmpty())return new SearchPage(raw,Collections.emptyList(),0,start);
+        HadithTopicQuery.Plan topics=HadithTopicQuery.plan(intent.text);
+        if(topics.eligible)return topicPage(raw,intent,topics,cap,start,signal);
         if(terms.size()==2&&!terms.get(0).equals(terms.get(1))){
             SearchPage pair=exactPairPage(raw,intent,terms,cap,start,signal);
             if(pair!=null)return pair;
+        }else if(terms.size()>=2&&terms.size()<=HadithSearchPlan.MAX_LITERAL_TERMS){
+            SearchPage literal=exactLiteralPage(raw,intent,terms,cap,start,signal);
+            if(literal!=null)return literal;
         }
         HadithRecallQuery.Plan recallPlan=HadithRecallQuery.plan(intent.text);
         if(recallPlan.segmented)return recallSearchPage(raw,intent,recallPlan,cap,start,signal);
@@ -405,7 +422,7 @@ final class HadithStore implements AutoCloseable {
         }
         cancelSearch(signal);matches.sort(ORDER);
         SearchPage complete=new SearchPage(raw,Collections.unmodifiableList(matches),matches.size(),0,scanned>candidateLimit||!spacing.forms.isEmpty());
-        cachedText=complete;return slice(complete,cap,start);
+        cachedText=new CachedSearch(complete,candidateLimit);return slice(complete,cap,start);
     }
     private static final class SpacingPlan {
         final List<String> forms;final Map<String,Integer> vocabulary;final boolean guarded;
@@ -460,9 +477,87 @@ final class HadithStore implements AutoCloseable {
         cancelSearch(signal);
         return new SearchPage(raw,hits,total,offset,false,offset+Math.min(cap,Math.max(0,total-offset)));
     }
+    /**
+     * Remembered words may be shuffled or separated by the whole narration.
+     * Full literal coverage must not disappear behind the fuzzy candidate cap or an earlier
+     * exact-phrase result. The index plan also preserves repeated query occurrences.
+     */
+    private SearchPage exactLiteralPage(String raw,HadithQuery intent,List<String> terms,int cap,int offset,CancellationSignal signal){
+        HadithSearchPlan literal=HadithSearchPlan.exactTerms(intent);int total;
+        try(Cursor c=db.rawQuery("SELECT count(*) FROM hadith h WHERE "+literal.where,literal.args.toArray(new String[0]),signal)){
+            c.moveToFirst();total=c.getInt(0);
+        }
+        if(total==0)return null;
+        if(offset>=total){cancelSearch(signal);return new SearchPage(raw,Collections.emptyList(),total,offset,false,offset);}
+        List<String> args=new ArrayList<>(literal.args);args.add("\""+String.join(" ",terms).replace("\"","\"\"")+"\"");
+        String padded="(' '||h.search_ar||' ')";
+        List<String> positions=new ArrayList<>();
+        for(String term:terms){positions.add("instr("+padded+",?)");args.add(" "+term+" ");}
+        for(String term:terms)args.add(" "+term+" ");
+        String positionSql=String.join(",",positions);
+        String order=" ORDER BY CASE WHEN h.id IN (SELECT hadith_id FROM hadith_fts WHERE hadith_fts MATCH ?) THEN 0 ELSE 1 END,"+
+            "max("+positionSql+")-min("+positionSql+"),"+HadithSearchPlan.ORDER.substring(" ORDER BY ".length());
+        args.add(""+cap);args.add(""+offset);
+        // Only compact identities and numeric sort keys enter the SQLite sort. The first
+        // occurrence span is an ordering hint; TextMatch verifies loaded source evidence.
+        List<String> ids=new ArrayList<>();
+        try(Cursor c=db.rawQuery("SELECT h.id FROM hadith h WHERE "+literal.where+order+" LIMIT ? OFFSET ?",args.toArray(new String[0]),signal)){
+            while(c.moveToNext()){cancelSearch(signal);ids.add(c.getString(0));}
+        }
+        List<Hit> hits=new ArrayList<>();
+        for(Record record:records(ids,signal)){
+            TextMatch match=bestMatch(record,terms,Collections.emptyMap(),Collections.emptyMap(),signal);
+            if(match.accepted&&match.exact==terms.size())hits.add(new Hit(record,match,false));
+        }
+        cancelSearch(signal);
+        return new SearchPage(raw,hits,total,offset,false,offset+Math.min(cap,Math.max(0,total-offset)));
+    }
     private static SearchPage slice(SearchPage page,int cap,int offset){
         int from=Math.min(offset,page.hits.size()),to=Math.min(from+cap,page.hits.size());
         return new SearchPage(page.query,new ArrayList<>(page.hits.subList(from,to)),page.total,offset,page.limited,to);
+    }
+    private SearchPage topicPage(String raw,HadithQuery intent,HadithTopicQuery.Plan plan,int cap,int offset,CancellationSignal signal){
+        List<List<String>> groups=new ArrayList<>();List<String> terms=new ArrayList<>();
+        Map<String,List<String>> alternatives=new LinkedHashMap<>();Set<String> sourceTerms=new HashSet<>();
+        for(HadithTopicQuery.Group group:plan.groups){
+            cancelSearch(signal);List<String> seeds=HadithTopicQuery.vocabularyCandidates(group);
+            String marks=String.join(",",Collections.nCopies(seeds.size(),"?"));
+            Map<String,Integer> attested=new HashMap<>();
+            try(Cursor c=db.rawQuery("SELECT token,df FROM search_vocabulary WHERE token IN ("+marks+")",seeds.toArray(new String[0]),signal)){
+                while(c.moveToNext()){cancelSearch(signal);attested.put(c.getString(0),c.getInt(1));}
+            }
+            List<String> witnessed=new ArrayList<>(attested.keySet());
+            witnessed.sort(Comparator.comparingInt((String value)->group.arabic.contains(value)?0:1)
+                .thenComparing(Comparator.comparingInt((String value)->attested.get(value)).reversed()).thenComparing(value->value));
+            if(witnessed.size()>HadithTopicQuery.MAX_ARABIC_FORMS)witnessed=new ArrayList<>(witnessed.subList(0,HadithTopicQuery.MAX_ARABIC_FORMS));
+            if(witnessed.isEmpty())return new SearchPage(raw,Collections.emptyList(),0,offset);
+            // Overlapping concept families cannot count one source occurrence twice. Keep
+            // the dictionary conservative instead of manufacturing independent evidence.
+            if(!Collections.disjoint(sourceTerms,witnessed))return new SearchPage(raw,Collections.emptyList(),0,offset);
+            groups.add(witnessed);terms.add(group.original);alternatives.put(group.original,witnessed);sourceTerms.addAll(witnessed);
+        }
+        HadithSearchPlan query=HadithSearchPlan.topics(intent,groups);int total;
+        try(Cursor c=db.rawQuery("SELECT count(*) FROM hadith h WHERE "+query.where,query.args.toArray(new String[0]),signal)){
+            c.moveToFirst();total=c.getInt(0);
+        }
+        if(offset>=total)return new SearchPage(raw,Collections.emptyList(),total,offset,false,offset);
+        List<String> args=new ArrayList<>(query.args);args.add(""+cap);args.add(""+offset);List<String> ids=new ArrayList<>();
+        try(Cursor c=db.rawQuery("SELECT h.id FROM hadith h WHERE "+query.where+HadithSearchPlan.ORDER+" LIMIT ? OFFSET ?",args.toArray(new String[0]),signal)){
+            while(c.moveToNext()){cancelSearch(signal);ids.add(c.getString(0));}
+        }
+        List<Hit> hits=new ArrayList<>();
+        for(Record record:records(ids,signal)){
+            List<String> source=TextMatch.tokens(record.arabic);
+            TextMatch match=TextMatch.compare(terms,source,alternatives,Collections.emptyMap()).withoutPhrase();
+            if(!match.accepted||match.matched!=terms.size())continue;
+            LinkedHashSet<String> evidence=new LinkedHashSet<>();
+            for(String word:source)if(sourceTerms.contains(word))evidence.add(word);
+            // These are witnessed Arabic highlight terms, not a translated sentence or an
+            // exact quotation of the original Hindi/roman/English question.
+            hits.add(new Hit(record,match,false,false,String.join(" ",evidence),true));
+        }
+        cancelSearch(signal);
+        return new SearchPage(raw,hits,total,offset,false,offset+Math.min(cap,Math.max(0,total-offset)));
     }
     private SearchPage recallSearchPage(String raw,HadithQuery intent,HadithRecallQuery.Plan plan,int cap,int offset,CancellationSignal signal){
         LinkedHashMap<String,Hit> best=new LinkedHashMap<>();
@@ -498,7 +593,7 @@ final class HadithStore implements AutoCloseable {
             return a.record.id.compareTo(b.record.id);
         });
         SearchPage complete=new SearchPage(raw,Collections.unmodifiableList(merged),merged.size(),0,limited);
-        cachedText=complete;return slice(complete,cap,offset);
+        cachedText=new CachedSearch(complete,HadithSearchPlan.CANDIDATE_LIMIT);return slice(complete,cap,offset);
     }
 
     /**
@@ -610,7 +705,7 @@ final class HadithStore implements AutoCloseable {
     }
 
     String searchHint(){
-        return "Arabic Hadith text or collection/reference";
+        return "Hadith words, a topic, or Bukhari 1";
     }
 
     @Override public void close(){cachedText=null;if(db!=null){db.close();db=null;}}

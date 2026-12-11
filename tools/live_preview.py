@@ -527,9 +527,16 @@ def main():
     parser.add_argument('--check-lifecycle', action='store_true', help='Compile and run microphone lifecycle and native reader-follow regressions, without opening a desktop.')
     parser.add_argument('--check-voice-recovery', action='store_true', help='Run microphone recovery and voice dispatch regressions, without opening a desktop.')
     parser.add_argument('--check-snippets', action='store_true', help='Compile and run Hadith snippet/source regressions, without opening a desktop.')
+    parser.add_argument('--check-search', action='store_true', help='Run exact-reference, progressive-source and stale-search UI regressions, without opening a desktop.')
+    parser.add_argument('--search-soak-seconds', type=int, help='Run the actual search UI continuously for 0–14400 real seconds; 0 runs one complete scenario matrix. No desktop is opened.')
     args = parser.parse_args()
+    if args.search_soak_seconds is not None and not 0 <= args.search_soak_seconds <= 14400:
+        parser.error('--search-soak-seconds must be between 0 and 14400')
     if not re.fullmatch(r'\d{2,4}x\d{2,4}', args.geometry):
         parser.error('--geometry must be WIDTHxHEIGHT, such as 520x1000')
+    check_mode = any((args.check_layout, args.check_input, args.check_lifecycle,
+                      args.check_voice_recovery, args.check_snippets, args.check_search,
+                      args.search_soak_seconds is not None))
     repo = args.repo.resolve()
     state = (args.state_dir or repo / 'build/live-preview').resolve()
     state.mkdir(parents=True, exist_ok=True)
@@ -548,7 +555,7 @@ def main():
             if version >= 24:
                 JAVA_ARGS.append('--enable-native-access=ALL-UNNAMED')
             say(f'Interactive runtime: JDK {version}; Java source compilation: release 17.')
-            if not (args.check_layout or args.check_input or args.check_lifecycle or args.check_voice_recovery or args.check_snippets):
+            if not check_mode:
                 ensure_desktop(state, processes, args.display, args.port, args.geometry)
             libs = ensure_libraries(state, repo)
             ensure_content(repo, state, processes, env)
@@ -557,7 +564,7 @@ def main():
                 extra += ['-s', str(args.maven_settings.resolve())]
             if args.maven_repo:
                 extra += ['-Dmaven.repo.local=' + str(args.maven_repo.resolve())]
-            if args.check_layout or args.check_input or args.check_lifecycle or args.check_voice_recovery or args.check_snippets:
+            if check_mode:
                 launch = prepare_generation(repo, state, libs, processes, env,
                                             args.maven, extra, home / 'bin/java')
                 checks = []
@@ -573,10 +580,23 @@ def main():
                     checks.append('com.aaris.quran.VoiceDispatchTest')
                 if args.check_snippets:
                     checks.append('com.aaris.quran.HadithSnippetTest')
-                command = launch.command[:-1] + ['org.junit.runner.JUnitCore', *checks]
-                log = launch.cwd / 'native-check.log'
-                processes.run(command, cwd=launch.cwd, env=launch.env, log=log)
-                say('Native preview regressions passed.\n' + tail(log))
+                if args.check_search:
+                    checks.append('com.aaris.quran.SmartSearchUiTest')
+                if args.check_search or args.search_soak_seconds is not None:
+                    checks.append('com.aaris.quran.SearchSoakTest')
+                # Each class gets a fresh JVM: Android native resources and temporary copied
+                # source packs from one test family must not accumulate across the whole suite.
+                summary = []
+                for check in checks:
+                    name = check.rsplit('.', 1)[-1]
+                    soak = ['-Daaris.search.soak.seconds=' + str(args.search_soak_seconds or 0)] if name == 'SearchSoakTest' else []
+                    command = launch.command[:-1] + soak + ['org.junit.runner.JUnitCore', check]
+                    log = launch.cwd / ('native-' + name + '.log')
+                    processes.run(command, cwd=launch.cwd, env=launch.env, log=log)
+                    summary.append(name + '\n' + tail(log))
+                    say(name + ' passed.\n' + tail(log))
+                (launch.cwd / 'native-check.log').write_text('\n\n'.join(summary) + '\n')
+                say('All selected native preview regressions passed.')
                 say('Snapshots: ' + str(launch.cwd / 'output'))
                 return 0
             session = LiveSession(processes)

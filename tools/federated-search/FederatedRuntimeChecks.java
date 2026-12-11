@@ -30,6 +30,149 @@ public final class FederatedRuntimeChecks {
         }
         check(true,"Loaded source entries are unique and ordered");
     }
+    private static int rank(List<FederatedSearch.Entry> entries,String id){
+        for(int i=0;i<entries.size();i++)if(entries.get(i).id.equals(id))return i+1;
+        return -1;
+    }
+    private static int firstHadith(List<FederatedSearch.Entry> entries){
+        for(int i=0;i<entries.size();i++)if(entries.get(i).hadith!=null)return i+1;
+        return -1;
+    }
+    private static void samples(List<FederatedSearch.Entry> target,List<FederatedSearch.Entry> entries){
+        if(entries.isEmpty())return;
+        for(int at:new int[]{0,entries.size()/2,entries.size()-1})target.add(entries.get(at));
+    }
+    private static void comparatorContract(List<FederatedSearch.Entry> entries){
+        // Mixed actual references, literal/translated words, verified spacing, topics,
+        // pronunciation and weak meanings must admit one global order, not pairwise exceptions.
+        int size=entries.size();int[][] order=new int[size][size];
+        for(int a=0;a<size;a++)for(int b=0;b<size;b++)
+            order[a][b]=Integer.signum(FederatedSearch.ORDER.compare(entries.get(a),entries.get(b)));
+        for(int a=0;a<size;a++)for(int b=0;b<size;b++){
+            if(order[a][b]!=-order[b][a])throw new AssertionError("Federated comparator is not antisymmetric");
+            for(int c=0;c<size;c++)if(order[a][b]<=0&&order[b][c]<=0&&order[a][c]>0)
+                throw new AssertionError("Federated evidence tiers form an ordering cycle: "+
+                    entries.get(a).id+" / "+entries.get(b).id+" / "+entries.get(c).id);
+        }
+        check(true,"Actual cross-corpus evidence ordering is antisymmetric and transitive");
+        List<FederatedSearch.Entry> sorted=new ArrayList<>(entries);sorted.sort(FederatedSearch.ORDER);
+        List<String> expected=new ArrayList<>();for(FederatedSearch.Entry entry:sorted)expected.add(entry.id);
+        for(int seed=0;seed<8;seed++){
+            List<FederatedSearch.Entry> shuffled=new ArrayList<>(entries);Collections.shuffle(shuffled,new Random(seed));
+            shuffled.sort(FederatedSearch.ORDER);List<String> found=new ArrayList<>();
+            for(FederatedSearch.Entry entry:shuffled)found.add(entry.id);
+            check(found.equals(expected),"Input order changed ranked source identities");
+        }
+        System.out.println("Actual federated comparator: "+size+" mixed evidence entries; all triples and 8 input permutations: PASS");
+    }
+    private static void actualTopicRanking(SearchEngine search,ContentStore content,HadithStore hadith){
+        List<FederatedSearch.Entry> evidence=new ArrayList<>();
+        HadithStore.Record intentions=hadith.searchPage("Bukhari 1",1,0).hits.get(0).record;
+        for(String query:Arrays.asList("अमल नीयत","मुझे नीयत वाली हदीस दिखाओ","patience","parents kindness","सब्र","नमाज़")){
+            List<String> inputs=Collections.singletonList(query);
+            // A normal ALL request naming Hadith owns only that corpus. Force each scope
+            // for this one comparator fixture so the old Quran collision still exercises
+            // relative evidence ordering independently of the source-intent router.
+            boolean forcedScopes=query.equals("मुझे नीयत वाली हदीस दिखाओ");
+            FederatedSearch.QuranLane quran=FederatedSearch.quran(search,inputs,forcedScopes?UnifiedQuery.QURAN:UnifiedQuery.ALL,false,null);
+            FederatedSearch.HadithLane topics=FederatedSearch.hadith(hadith,inputs,forcedScopes?UnifiedQuery.HADITH:UnifiedQuery.ALL,null);
+            List<FederatedSearch.Entry> hits=FederatedSearch.merge(quran,topics);ordered(hits);
+            int first=firstHadith(hits);
+            check(first>0&&!quran.entries.isEmpty(),"The actual topic fixture must exercise both corpora: "+query);
+            check(topics.entries.values().stream().allMatch(entry->entry.hadith.topic&&!entry.match().phrase),
+                "Topic ordering must not relabel curated evidence as an original phrase");
+            for(FederatedSearch.Entry entry:topics.entries.values()){
+                check(entry.query.equals(query),"Reranking changed the user's original topic query");
+                check(TextMatch.tokens(entry.hadith.record.arabic).containsAll(TextMatch.tokens(entry.hadith.evidenceQuery)),
+                    "A ranked topic lost its original Arabic source witness");
+            }
+            if(query.equals("अमल नीयत")||query.equals("मुझे नीयत वाली हदीस दिखाओ")){
+                check(first<=50,"Grounded Hadith topics are outside the first page: "+query+" rank "+first);
+                FederatedSearch.Entry firstTopic=hits.get(first-1);
+                for(FederatedSearch.Entry earlier:hits.subList(0,first-1))
+                    check(earlier.quran!=null&&earlier.quran.meaning&&TextMatch.compareRank(earlier.match(),firstTopic.match())<0,
+                        "A weaker Quran meaning precedes a grounded Hadith topic solely because of its corpus");
+                int sourceRank=rank(hits,intentions.id);
+                check(sourceRank>0&&sourceRank<=50,"The known intentions source is outside the first page: "+query);
+                check(hits.get(sourceRank-1).hadith.record.arabic.equals(intentions.arabic),
+                    "Federated topic ranking changed the archived Bukhari source");
+                if(query.equals("मुझे नीयत वाली हदीस दिखाओ"))
+                    check(rank(hits,"Q:10:87")>sourceRank,
+                        "A weak नियत spelling/meaning collision buried the witnessed intentions Hadith");
+            }else if(query.equals("patience")){
+                check(first<=50,"Dozens of weak Quran meanings still hide the matching Hadith topics: rank "+first);
+                check(rank(hits,"Q:103:3")>0&&rank(hits,"Q:103:3")<first,
+                    "An attested original translation lost priority to a topic suggestion");
+            }else if(query.equals("parents kindness")){
+                check(hits.get(0).id.equals("Q:17:23")&&first>1&&first<=50,
+                    "Complete original translation evidence must precede topics without hiding them");
+            }else{
+                // These actual single-word queries have more than50 complete Quran matches.
+                // A corpus-discovery control owns discoverability; ranking retains source proof.
+                check(first>50,"Single-topic fixture no longer exercises the corpus-discovery cutoff");
+                check(hits.subList(0,50).stream().allMatch(entry->entry.quran!=null&&!entry.quran.meaning
+                        &&entry.match().exact==entry.match().total),
+                    "A generic topic displaced complete original wording from the first page");
+            }
+            samples(evidence,new ArrayList<>(quran.entries.values()));samples(evidence,new ArrayList<>(topics.entries.values()));
+            System.out.println("Actual "+(forcedScopes?"forced-scope":"ALL")+" topic ranking: "+query+" -> first Hadith "+first+
+                "; "+quran.entries.size()+" Quran / "+topics.totalForSingleQuery()+" Hadith source matches");
+        }
+        FederatedSearch.HadithLane topic=FederatedSearch.hadith(hadith,Collections.singletonList("अमल नीयत"),UnifiedQuery.ALL,null);
+        FederatedSearch.QuranLane quotation=FederatedSearch.quran(search,Collections.singletonList("قل هو الله احد"),UnifiedQuery.ALL,false,null);
+        List<FederatedSearch.Entry> quotedAndTopics=FederatedSearch.merge(quotation,topic);ordered(quotedAndTopics);
+        check(quotedAndTopics.get(0).id.equals("Q:112:1")&&!quotedAndTopics.get(0).quran.meaning,
+            "A complete Quran quotation must outrank Hadith topic suggestions");
+        samples(evidence,new ArrayList<>(quotation.entries.values()));
+        for(String query:Arrays.asList("قلهواللهاحد","rahman rahim")){
+            FederatedSearch.QuranLane lane=FederatedSearch.quran(search,Collections.singletonList(query),UnifiedQuery.ALL,false,null);
+            samples(evidence,new ArrayList<>(lane.entries.values()));
+        }
+        FederatedSearch.HadithLane literal=FederatedSearch.hadith(hadith,Collections.singletonList("إنما الأعمال بالنيات"),UnifiedQuery.ALL,null);
+        FederatedSearch.QuranLane meanings=FederatedSearch.quran(search,Collections.singletonList("मुझे नीयत वाली आयत दिखाओ"),UnifiedQuery.ALL,false,null);
+        List<FederatedSearch.Entry> literalAndMeanings=FederatedSearch.merge(meanings,literal);ordered(literalAndMeanings);
+        check(!literalAndMeanings.isEmpty()&&literalAndMeanings.get(0).hadith!=null
+                &&!literalAndMeanings.get(0).hadith.topic&&literalAndMeanings.get(0).match().phrase,
+            "A complete Hadith quotation must outrank Quran meaning suggestions");
+        samples(evidence,new ArrayList<>(literal.entries.values()));samples(evidence,new ArrayList<>(meanings.entries.values()));
+        SearchEngine.Response reference=SearchEngine.reference("25,32",content.ayah("Q:25:32"));
+        FederatedSearch.Entry quranReference=new FederatedSearch.Entry(reference,reference.results.get(0),0);
+        HadithStore.SearchPage hadithReference=hadith.searchPage("Bukhari 1",1,0);
+        FederatedSearch.Entry directHadith=new FederatedSearch.Entry(hadithReference.query,hadithReference.hits.get(0),0);
+        evidence.add(quranReference);evidence.add(directHadith);
+        check(evidence.stream().filter(entry->!entry.reference()).allMatch(entry->
+                FederatedSearch.ORDER.compare(quranReference,entry)<0&&FederatedSearch.ORDER.compare(directHadith,entry)<0),
+            "An exact coordinate/reference must outrank lexical and topic suggestions");
+        SearchEngine.Response phone=search.search("rahman rahim",10);
+        evidence.add(new FederatedSearch.Entry(phone,phone.results.get(0),0));
+        evidence.add(new FederatedSearch.Entry(phone,phone.results.get(0),1));
+        comparatorContract(evidence);
+    }
+    private static void actualRequestedCorpus(SearchEngine search,ContentStore content,HadithStore hadith){
+        HadithStore.Record intentions=hadith.searchPage("Bukhari 1",1,0).hits.get(0).record;
+        for(String query:Arrays.asList("मुझे नीयत वाली हदीस दिखाओ","find hadith about actions intentions")){
+            List<String> inputs=Collections.singletonList(query);
+            FederatedSearch.QuranLane quran=FederatedSearch.quran(content,
+                ()->{throw new AssertionError("An explicit Hadith request started the Quran index");},
+                inputs,UnifiedQuery.ALL,false,null);
+            FederatedSearch.HadithLane source=FederatedSearch.hadith(hadith,inputs,UnifiedQuery.ALL,null);
+            check(quran.entries.isEmpty()&&quran.responses.isEmpty(),"An explicit Hadith request admitted unrelated Quran results");
+            FederatedSearch.Entry target=source.entries.get(intentions.id);
+            check(target!=null&&target.hadith.topic&&target.hadith.record.arabic.equals(intentions.arabic),
+                "Requested Hadith routing lost or rewrote its known Bukhari source");
+            check(source.pages.containsKey(query)&&target.query.equals(query),"Corpus routing changed the original search question");
+            List<FederatedSearch.Entry> hits=FederatedSearch.merge(quran,source);ordered(hits);
+            check(firstHadith(hits)==1,"The explicitly requested corpus is not immediately visible");
+            System.out.println("Actual requested corpus: "+query+" -> Hadith only; Bukhari 1 retained");
+        }
+        String query="मुझे नमाज और सब्र वाली आयत दिखाओ";List<String> inputs=Collections.singletonList(query);
+        FederatedSearch.QuranLane quran=FederatedSearch.quran(search,inputs,UnifiedQuery.ALL,false,null);
+        FederatedSearch.HadithLane hadithLane=FederatedSearch.hadith(hadith,inputs,UnifiedQuery.ALL,null);
+        check(quran.entries.containsKey("Q:2:45"),"Requested Quran routing lost its actual prayer/patience ayah");
+        check(hadithLane.entries.isEmpty()&&hadithLane.pages.isEmpty(),"An explicit ayah request searched the unrequested Hadith corpus");
+        check(quran.responses.stream().allMatch(response->response.query.equals(query)),"Requested Quran routing replaced the question");
+        System.out.println("Actual requested corpus: "+query+" -> Quran only; Q:2:45 retained");
+    }
     private static void actualQuranFactory(Context context,HadithStore hadith)throws Exception {
         // Exercise the same factory as MainActivity, including authored Hindi and its Hinglish
         // shadows. A raw translations-only TSV misses those candidates and cannot guard the UI.
@@ -90,6 +233,8 @@ public final class FederatedRuntimeChecks {
                 System.out.println("Actual joined Quran federation: "+expected[0]+" -> "+hits.get(0).id+
                     "; "+quotations.entries.size()+" Hadith quotations remain accessible");
             }
+            actualTopicRanking(search,content,hadith);
+            actualRequestedCorpus(search,content,hadith);
         }
     }
     public static void main(String[] args)throws Exception {

@@ -183,6 +183,9 @@ public final class CoreChecks {
         checks+=VoiceBiasChecks.run();
         checks+=VoiceFollowChecks.run();
         checks+=FederatedSearchChecks.run();
+        checks+=QuranReferenceChecks.run();
+        checks+=QuranSmartSearchChecks.run();
+        checks+=NegationChecks.run();
         checks+=ExportChecks.run();
         checks+=AmbientChecks.run();
         System.out.println("Core checks: "+checks+" passed");

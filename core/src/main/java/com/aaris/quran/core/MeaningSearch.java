@@ -13,7 +13,7 @@ public final class MeaningSearch {
     private static final Map<String,List<String>> ALIASES;
     private static final Map<String,Set<String>> SURFACE_EQUIVALENTS;
     private static final Set<String> FILLER=new HashSet<>(Arrays.asList(
-        "के","की","का","को","ने","से","में","पर","कि","था","थे","थी","है","हैं","हो","रहे","रही","रहा",
+        "के","की","का","को","ने","से","में","पर","कि","था","थे","थी","है","हैं","हो","रहे","रही","रहा","और",
         "aur","ke","ki","ka","ko","ne","se","me","mein","par","tha","the","thi","hai","hain","ho","rahe","rahi","raha",
         "the","a","an","of","to","and","in","is","was","were","that","who","he","she","they","it","his","her","their",
         "ये","यह","कहाँ","लिखा","लिखी","लिखे","बताओ","बताइए","बताये","बताएं","कौन","मुझे",
@@ -22,6 +22,22 @@ public final class MeaningSearch {
         "देखा","देखे","देखी","करते","करता","करती","करना","बना","बनाते","बनाता","बनाती",
         "dekha","dekhe","dekhi","karte","karta","karti","karna","bana","banate","banata","banati"
     ));
+    private static final Set<String> REQUEST_ACTIONS=new HashSet<>(Arrays.asList(
+        "खोजो","खोजिए","खोजें","ढूंढो","ढूँढो","ढूंढिए","ढूँढिए","दिखाओ","दिखाइए","दिखाएं",
+        "बताओ","बताइए","बताएं","बताये","खोजना","तलाश","ढूँढ़ो","ढूंढ़ो",
+        "search","find","show","tell","batao","bataiye","dikhao","dikhaiye","khojo","dhundo","dhoondo",
+        "ابحث","اعرض","ارني"
+    ));
+    private static final Set<String> REQUEST_SOURCES=new HashSet<>(Arrays.asList(
+        "आयत","आयतें","आयतों","हदीस","हदीसें","हदीसों","कुरान","क़ुरआन","क़ुरान",
+        "ayat","ayaat","ayah","ayahs","verse","verses","hadith","hadiths","hadees","hadeeth","quran",
+        "اية","ايات","ايت","حديث","احاديث","قران","القران"
+    ));
+    private static final Set<String> REQUEST_LINKS=new HashSet<>(Arrays.asList(
+        "वाली","वाला","वाले","जिसमें","जिसमे","जिसकी","जिसका","जिसके","जिस","किसमें","किसमे","संबंधित",
+        "wali","wala","wale","jisme","jismein","related","about","regarding","containing"
+    ));
+    private static final Set<String> REQUEST_LOCATIVES=new HashSet<>(Arrays.asList("में","mein","me","in","on","عن"));
     static {
         Map<String,LinkedHashSet<String>> map=new HashMap<>();
         Map<String,LinkedHashSet<String>> surface=new HashMap<>();
@@ -49,6 +65,11 @@ public final class MeaningSearch {
         surfaceGroup(surface,"क़िबला","किबला","qibla","قبلة");
         surfaceGroup(surface,"काबा","kaaba","kaba","كعبة");
         surfaceGroup(surface,"नहीं","नही","nahin","nahi","نہیں","نهيں");
+        surfaceGroup(surface,"सब्र","sabr","sabar","صبر","الصبر");
+        surfaceGroup(surface,"नीयत","नियत","निय्यत","niyat","niyyah","niya","نية");
+        surfaceGroup(surface,"अमल","amal","عمل");
+        surfaceGroup(surface,"सदका","सदक़ा","sadaqah","sadaqa","صدقة");
+        surfaceGroup(surface,"रहमत","rahmat","رحمة");
 
         group(map,"नबी","nabi","prophet","نبي");
         group(map,"रसूल","rasul","messenger","رسول");
@@ -70,7 +91,26 @@ public final class MeaningSearch {
         group(map,"अज़ान","अजान","azan","adhan","أذان","اذان");
         group(map,"क़िबला","किबला","qibla","قبلة");
         group(map,"काबा","kaaba","kaba","كعبة");
-        group(map,"नहीं","नही","nahin","nahi","نہیں","نهيں","not","no");
+        group(map,"नहीं","नही","न","ना","nahin","nahi","نہیں","نهيں","not","no","dont");
+
+        // Closed topic vocabulary, grounded in ordinary source words rather than guessed
+        // sentence meanings. A bridge is always labelled meaning/topic retrieval by callers.
+        // Keep separate religious concepts (for example sadaqah and zakat) separate.
+        group(map,"सब्र","धैर्य","sabr","sabar","patience","صبر","الصبر","الصابرين","صابرين");
+        group(map,"नीयत","नियत","निय्यत","niyat","niyyah","niya","intention","intentions","نية","النية","نيات","النيات","بالنيات");
+        group(map,"अमल","कर्म","कर्मों","amal","aamal","deed","deeds","actions","عمل","العمل","أعمال","الأعمال","الاعمال");
+        group(map,"सदका","सदक़ा","दान","खैरात","sadaqah","sadaqa","charity","alms","صدقة","الصدقة","صدقات","الصدقات");
+        group(map,"रहमत","दया","करुणा","rahmat","mercy","compassion","رحمة","الرحمة","يرحم");
+        group(map,"दयालु","rahim","merciful","رحيم","الرحيم");
+        group(map,"भलाई","नेकी","अच्छाई","kindness","benevolence","احسان","إحسان","احسانا","الإحسان","البر");
+        group(map,"parents","walidain","माता पिता","माँ बाप","मां बाप","والدين","الوالدين","بالوالدين","والديه");
+        group(map,"माँ","मां","माता","अम्मी","maa","mother","الأم","الام","أمك","امك","أمه","امه","أمهات","امهات","والدة","الوالدة");
+        group(map,"पिता","बाप","अब्बा","pita","baap","father","أب","اب","والد","الوالد","أبيه","ابيه");
+        group(map,"माफी","क्षमा","मगफिरत","forgiveness","pardon","مغفرة","المغفرة","غفران");
+        group(map,"कठिनाई","मुश्किल","कठिनाइयों","mushkil","mushkilat","hardship","difficulty","عسر","العسر","عسرا");
+        group(map,"आसानी","asani","aasani","ease","يسر","اليسر","يسرا");
+        group(map,"पक्षी","पक्षियों","परिंदे","parinde","bird","birds","طير","الطير","طيرا","طائر");
+        group(map,"आकाश","आसमान","aasman","asman","sky","سماء","السماء");
 
         Map<String,List<String>> frozen=new HashMap<>();
         for(Map.Entry<String,LinkedHashSet<String>> e:map.entrySet())
@@ -108,6 +148,73 @@ public final class MeaningSearch {
             equivalents.addAll(normalized);
         }
     }
+
+    /**
+     * Recognise a small explicit search-request scaffold, rather than guessing what a whole
+     * sentence means. Only this secondary formulation may omit request words. The caller keeps
+     * the user's original query, labels this as meaning retrieval, and cannot call it a quote.
+     * Numbers, negatives and temporal relations (before/after/with) are never discarded.
+     * Ordinary source wording, including corpus names used inside a sentence, stays intact.
+     */
+    public static List<String> requestTokens(List<String> tokens){
+        if(tokens==null||tokens.isEmpty())return Collections.emptyList();
+        if(tokens.size()>LongQuery.SHORT_TOKENS)return new ArrayList<>(tokens);
+        boolean[] remove=new boolean[tokens.size()];boolean request=false;
+        for(int i=0;i<tokens.size();i++){
+            String token=tokens.get(i),previous=i>0?tokens.get(i-1):"",next=i+1<tokens.size()?tokens.get(i+1):"";
+            if(REQUEST_ACTIONS.contains(token)&&(i==0||i==tokens.size()-1
+                    ||REQUEST_SOURCES.contains(previous)||REQUEST_SOURCES.contains(next)
+                    ||"please".equals(previous)||"कृपया".equals(previous)||"मुझे".equals(previous))){
+                remove[i]=true;
+                // "show mercy", "tell them", أرني and أعرض are also actual source wording.
+                // An action at a boundary alone is not evidence of search-request syntax.
+                request|=REQUEST_SOURCES.contains(previous)||REQUEST_SOURCES.contains(next)
+                    ||"please".equals(previous)||"कृपया".equals(previous)||"मुझे".equals(previous);
+            }
+            boolean aboutHindi=("बारे".equals(token)||"bare".equals(token)||"baare".equals(token))
+                &&("में".equals(next)||"mein".equals(next)||"me".equals(next));
+            if(aboutHindi){remove[i]=remove[i+1]=true;request=true;}
+            if(("about".equals(token)||"regarding".equals(token))
+                    &&(i==0||REQUEST_SOURCES.contains(previous)||REQUEST_ACTIONS.contains(previous))){
+                remove[i]=true;request=true;
+            }
+            if(REQUEST_SOURCES.contains(token)&&
+                (REQUEST_LINKS.contains(previous)||REQUEST_LINKS.contains(next)
+                    ||"which".equals(previous)||"कौन".equals(previous)||"किस".equals(previous)
+                    ||"सी".equals(previous)&&i>1&&"कौन".equals(tokens.get(i-2)))){
+                remove[i]=true;request=true;
+                if(REQUEST_LINKS.contains(previous))remove[i-1]=true;
+                if(REQUEST_LINKS.contains(next))remove[i+1]=true;
+                if("किस".equals(previous))remove[i-1]=true;
+                if("सी".equals(previous)&&i>1&&"कौन".equals(tokens.get(i-2)))remove[i-1]=remove[i-2]=true;
+            }
+            if(i==0&&REQUEST_SOURCES.contains(token)&&REQUEST_LOCATIVES.contains(next)){
+                remove[i]=remove[i+1]=true;request=true;
+            }
+        }
+        if(!request)return new ArrayList<>(tokens);
+        // A corpus noun is instruction metadata only at a boundary or beside an instruction.
+        // For example, the middle "कुरान" in "अल्लाह ने कुरान उतारा आयत दिखाओ" survives.
+        for(int i=0;i<tokens.size();i++)if(REQUEST_SOURCES.contains(tokens.get(i))){
+            boolean boundary=i==0||i==tokens.size()-1;
+            boolean adjacent=i>0&&remove[i-1]||i+1<tokens.size()&&remove[i+1];
+            if(boundary||adjacent)remove[i]=true;
+        }
+        List<String> out=new ArrayList<>();
+        for(int i=0;i<tokens.size();i++){
+            String token=tokens.get(i);
+            if(TextMatch.negative(token)||token.codePoints().anyMatch(Character::isDigit)){
+                out.add(token);continue;
+            }
+            if(remove[i]||FILLER.contains(token)||"कृपया".equals(token)||"please".equals(token))continue;
+            if(REQUEST_LINKS.contains(token)&&(i>0&&remove[i-1]||i+1<tokens.size()&&remove[i+1]))continue;
+            out.add(token);
+        }
+        return out;
+    }
+
+    /** Shared closed request vocabulary; callers must still establish instruction context. */
+    static boolean requestAction(String normalizedToken){return REQUEST_ACTIONS.contains(normalizedToken);}
 
     /**
      * Remove only low-information grammar tokens for a secondary meaning lane.

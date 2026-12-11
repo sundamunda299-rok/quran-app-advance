@@ -91,6 +91,14 @@ public final class HadithPairRuntimeChecks {
                 "The final pair page was truncated under the host storage budget");
             require(SQLiteDatabase.fullRecordsRead.get()==50,"Budgeted tail loaded extra source bodies");
             System.out.println("Pair storage budget: final 50 / "+total+" source records under a 32-MiB temporary-file limit: PASS");
+            for(String query:Arrays.asList("قال قال رسول","حدثنا قتيبة بن سعيد حدثنا")){
+                int repeatedTotal=store.searchPage(query,1,0).total;require(repeatedTotal>50,"Repeated-word budget fixture lost its source pages");
+                SQLiteDatabase.fullRecordsRead.set(0);HadithStore.SearchPage repeated=store.searchPage(query,50,repeatedTotal-50);
+                require(repeated.total==repeatedTotal&&repeated.hits.size()==50&&repeated.nextOffset==repeatedTotal&&!repeated.limited,
+                    "Repeated-word tail was truncated under the storage budget");
+                require(SQLiteDatabase.fullRecordsRead.get()==50,"Repeated-word tail loaded extra full source bodies");
+                System.out.println("Repeated-word storage budget: final 50 / "+repeatedTotal+" source records under 32 MiB: PASS");
+            }
         }
     }
 }

@@ -24,6 +24,8 @@ public final class QuranApp extends Application {
     final ExecutorService searchWorker=worker("hadith-search");
     final ExecutorService hadithBrowseWorker=worker("hadith-browse");
     final ExecutorService quranSearchWorker=worker("quran-search");
+    // Metadata and exact references must remain available while either full-text index is busy.
+    final ExecutorService searchDetailsWorker=worker("search-details");
     final ExecutorService recitationWorker=worker("recitation");
     final ExecutorService recitationStatusWorker=worker("recitation-status");
     final ExecutorService readerWorker=worker("reader-prefetch");

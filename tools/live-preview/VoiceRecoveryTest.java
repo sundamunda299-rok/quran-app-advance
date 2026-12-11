@@ -4,6 +4,7 @@ import static org.junit.Assert.*;
 
 import android.Manifest;
 import android.app.Application;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ResolveInfo;
 import android.content.pm.ServiceInfo;
@@ -34,7 +35,10 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.LooperMode;
+import org.robolectric.annotation.Implementation;
+import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowSpeechRecognizer;
+import org.robolectric.shadows.ShadowSpeechRecognizerImpl;
 
 /** Actual controller scheduling/provider lifecycle tests; no microphone audio is simulated. */
 @RunWith(RobolectricTestRunner.class)
@@ -405,6 +409,94 @@ public final class VoiceRecoveryTest {
         }
         listener(ShadowSpeechRecognizer.getLatestSpeechRecognizer()).onError(SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS);
         assertFalse(voice.isEnabled());assertEquals(PersistentVoiceController.State.UNAVAILABLE,voice.state());
+    }
+
+    /** Model a service advertised as installed whose factory fails before any callback can exist. */
+    @Implements(SpeechRecognizer.class)
+    public static class FailingFactory extends ShadowSpeechRecognizer {
+        static int offlineAttempts;
+        static boolean securityFailure;
+        @Implementation protected static SpeechRecognizer createOnDeviceSpeechRecognizer(Context context) {
+            offlineAttempts++;
+            if(securityFailure)throw new SecurityException("Synthetic denied provider construction");
+            throw new UnsupportedOperationException("Synthetic unavailable on-device service");
+        }
+    }
+
+    /** Exercise the public startListening call's synchronous failure, before a result callback. */
+    @Implements(className="android.speech.SpeechRecognizerImpl",isInAndroidSdk=false)
+    public static class FailingOfflineStart extends ShadowSpeechRecognizerImpl {
+        static int offlineAttempts;
+        @Implementation protected void startListening(Intent intent) {
+            if(intent.getBooleanExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,false)) {
+                offlineAttempts++;
+                throw new IllegalStateException("Synthetic disconnected on-device start");
+            }
+            super.startListening(intent);
+        }
+    }
+
+    @Test @Config(shadows=FailingFactory.class)
+    public void synchronousFactoryFailuresReachTheAlreadyConsentedPhoneProvider() throws Exception {
+        installPhoneService();FailingFactory.offlineAttempts=0;FailingFactory.securityFailure=false;
+        voice.start("ar",true,false);pump(0);
+        assertEquals(1,FailingFactory.offlineAttempts);
+        assertEquals(PersistentVoiceController.State.RETRYING,voice.state());
+        pump(500);assertEquals(2,FailingFactory.offlineAttempts);
+        pump(1000);assertEquals(3,FailingFactory.offlineAttempts);
+        pump(300);
+        SpeechRecognizer fallback=ShadowSpeechRecognizer.getLatestSpeechRecognizer();
+        assertNotNull("A broken on-device factory must not retry forever when phone fallback is allowed",fallback);
+        assertFalse(voice.isOnDevice());assertTrue(voice.isEnabled());
+        Shadows.shadowOf(fallback).triggerSupportResult(new RecognitionSupport.Builder().build());pump(0);
+        listener(fallback).onReadyForSpeech(new Bundle());
+        listener(fallback).onResults(words("recognized by the allowed phone provider"));pump(300);
+        assertEquals(1,updates.size());assertEquals(3,FailingFactory.offlineAttempts);
+        assertEquals("The working fallback remains selected",fallback,ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+    }
+
+    @Test @Config(shadows=FailingOfflineStart.class)
+    public void synchronousStartFailuresUseBoundedRecoveryAndDoNotBlockTheReplacement() throws Exception {
+        installPhoneService();FailingOfflineStart.offlineAttempts=0;
+        SpeechRecognizer first=start(false,true);
+        assertEquals(1,FailingOfflineStart.offlineAttempts);
+        assertTrue("Failed startup releases its recognizer",Shadows.shadowOf(first).isDestroyed());
+        pump(500);assertEquals(2,FailingOfflineStart.offlineAttempts);
+        pump(1000);assertEquals(3,FailingOfflineStart.offlineAttempts);
+        voice.setForeground(false);pump(10_000);
+        assertEquals("A queued fallback cannot capture in the background",3,FailingOfflineStart.offlineAttempts);
+        assertEquals(PersistentVoiceController.State.SUSPENDED,voice.state());
+        voice.setForeground(true);pump(0);
+        assertEquals("Foreground return must use the selected fallback, not retry a fourth broken start",3,FailingOfflineStart.offlineAttempts);
+        assertEquals(PersistentVoiceController.State.STARTING,voice.state());
+        SpeechRecognizer fallback=ShadowSpeechRecognizer.getLatestSpeechRecognizer();
+        assertNotSame(first,fallback);assertFalse(voice.isOnDevice());
+        Shadows.shadowOf(fallback).triggerSupportResult(new RecognitionSupport.Builder().build());pump(0);
+        listener(fallback).onReadyForSpeech(new Bundle());
+        assertEquals(PersistentVoiceController.State.LISTENING,voice.state());
+        assertEquals(3,FailingOfflineStart.offlineAttempts);
+    }
+
+    @Test @Config(shadows=FailingFactory.class)
+    public void failingFactoryCannotExpandOfflineOnlyConsentOrOverrideStop() throws Exception {
+        installPhoneService();FailingFactory.offlineAttempts=0;FailingFactory.securityFailure=false;
+        voice.start("ar",false,false);pump(0);
+        pump(500);pump(1000);pump(2000);
+        assertEquals(4,FailingFactory.offlineAttempts);
+        assertNull("Offline-only policy cannot construct a phone recognizer",ShadowSpeechRecognizer.getLatestSpeechRecognizer());
+        assertTrue(voice.isEnabled());assertEquals(PersistentVoiceController.State.RETRYING,voice.state());
+        voice.stop();pump(30_000);
+        assertEquals("Stop fences the queued factory retry",4,FailingFactory.offlineAttempts);
+        assertFalse(voice.isEnabled());assertEquals(PersistentVoiceController.State.OFF,voice.state());
+    }
+
+    @Test @Config(shadows=FailingFactory.class)
+    public void factorySecurityFailureRemainsFatalInsteadOfChangingProviders() throws Exception {
+        installPhoneService();FailingFactory.offlineAttempts=0;FailingFactory.securityFailure=true;
+        voice.start("ar",true,false);pump(30_000);
+        assertEquals(1,FailingFactory.offlineAttempts);
+        assertFalse(voice.isEnabled());assertEquals(PersistentVoiceController.State.UNAVAILABLE,voice.state());
+        assertNull("A permission failure cannot be worked around with another provider",ShadowSpeechRecognizer.getLatestSpeechRecognizer());
     }
 
     private void installPhoneService(){
