@@ -319,6 +319,9 @@ def reserve_unicode_slots(state, processes, env, display_number, xvfb):
     after = read_map('-pke')
     (logs / 'keyboard-preview.xmodmap').write_text(after)
     _, free_after = unicode_slot_plan(after, modifiers)
+    if plan and free_after <= free_before:
+        raise PreviewError('The owned Xvfb discarded its Unicode keyboard mapping. '
+                           'Restart it with -noreset so settings survive short-lived X clients.')
     say(f'Owned desktop Unicode key slots: {free_before} → {free_after}; '
         'text, navigation and modifier keys preserved.')
 
@@ -335,7 +338,9 @@ def ensure_desktop(state, processes, display, port, geometry):
         if not shutil.which('Xvfb'):
             raise PreviewError('Missing Xvfb. Ubuntu prerequisites:\n'
                                'sudo apt-get install xvfb x11vnc novnc websockify openbox')
-        child = processes.spawn(['Xvfb', display, '-screen', '0', geometry + 'x24', '-nolisten', 'tcp'],
+        # Keep the keyboard map when each short-lived xmodmap client disconnects,
+        # including the interval before Openbox and x11vnc become persistent clients.
+        child = processes.spawn(['Xvfb', display, '-noreset', '-screen', '0', geometry + 'x24', '-nolisten', 'tcp'],
                                 cwd=state, log=logs / 'xvfb.log')
         wait_ready(x_socket.exists, child, logs / 'xvfb.log')
         reserve_unicode_slots(state, processes, env, match[1], child)

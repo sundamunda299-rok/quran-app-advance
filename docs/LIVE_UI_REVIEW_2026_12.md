@@ -65,6 +65,13 @@ This live check also exposed a presentation defect: the five-line Hadith card
 could show only the opening narrator chain even when the matched matn was later
 in the record. The excerpt follow-up is recorded with its focused tests below.
 
+After that follow-up, the ten-word reordered query
+`الأعمال نوى إنما بالنيات لكل امرئ ما وإنما كانت فمن` was entered in the live
+Android field. Sunan Abi Dawud 1882 appeared first with the matching matn visible
+and highlighted; Sahih al-Bukhari 1 followed. Tapping the first card opened its
+complete source at the highlighted passage. Broad long-query counts are candidate
+counts, not an exhaustive claim that every returned record matches every word.
+
 The production index was also built through `ContentStore.buildSearch`, including
 its Easy Hindi/Hinglish shadows. This matters because a smaller base-corpus
 fixture does not reproduce all candidates seen in the app.
@@ -89,7 +96,7 @@ sets; no universal equality or exhaustive fuzzy-recall claim is made.
 | Final combined native suite | 10 passed in 39.719 s, zero failures/errors |
 | Actual Hadith snippet visibility, source preservation and full-record opening | 3 test methods passed, including 100%/200% font scales and adjacent negation |
 | Expanded long Arabic/mixed Unicode input | Exact queued and paced text preserved through the actual Android search field |
-| Watcher failure, recovery, ownership and keyboard-map preservation | 5 tests passed |
+| Watcher failure, recovery, ownership and keyboard-map preservation | 7 tests passed |
 | Core regression assertions | 3,037 passed |
 | Full Quran retrieval fixture | 26/26 cases and 20 unsupported-query abstentions passed |
 | Full Quran identity/literal coverage | 6,236 coordinates, 6,122 transitions and all 64 known literal-pair occurrences passed |
@@ -120,7 +127,11 @@ source text byte for byte. The long-input follow-up passed in 9.141 s; it verifi
 the Android input path, independently of the browser-to-X11 transport.
 
 The desktop keyboard map is finite. Its original and revised maps are saved by
-the preview runner, and startup reports the available Unicode slots. The server
+the preview runner, and startup reports the available Unicode slots. The live
+display increased from 19 to 114 free slots after applying the reserved map.
+New owned Xvfb instances use `-noreset` so that this map survives between setup
+clients; a persistence check rejects a discarded map instead of claiming success.
+The server
 advertised Extended Clipboard during this review, but direct remote clipboard
 paste was not established by the browser check; a clipboard panel's contents do
 not prove delivery to the Android field.

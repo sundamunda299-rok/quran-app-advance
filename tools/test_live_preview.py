@@ -17,6 +17,42 @@ spec.loader.exec_module(preview)
 
 
 class WatcherChecks(unittest.TestCase):
+    def test_owned_xvfb_keeps_settings_before_persistent_clients_start(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            processes = Mock()
+            def stop_after_mapping(*_):
+                command = processes.spawn.call_args.args[0]
+                self.assertEqual('Xvfb', command[0])
+                self.assertIn('-noreset', command, 'The final xmodmap disconnect must not reset its changes')
+                self.assertEqual('tcp', command[command.index('-nolisten') + 1])
+                self.assertEqual(1, processes.spawn.call_count, 'Lifetime policy must exist before GUI/VNC clients')
+                raise preview.PreviewError('test reached keyboard setup')
+            with patch.object(preview, 'Path', return_value=root / 'x11-sockets'), \
+                    patch.object(preview.shutil, 'which', return_value='/usr/bin/Xvfb'), \
+                    patch.object(preview, 'wait_ready'), \
+                    patch.object(preview, 'reserve_unicode_slots', side_effect=stop_after_mapping):
+                with self.assertRaisesRegex(preview.PreviewError, 'test reached keyboard setup'):
+                    preview.ensure_desktop(root, processes, ':99', 6080, '520x1000')
+
+    def test_unicode_map_reset_cannot_report_success(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / '.X99-lock').write_text('111\n')
+            (root / 'desktop').mkdir()
+            child = Mock(pid=111)
+            child.poll.return_value = None
+            processes = Mock()
+            keymap = 'keycode 150 = XF86Sleep\nkeycode 248 = NoSymbol\n'
+            outputs = [keymap, 'control Control_L (0x25)\n', keymap]
+            reads = [subprocess.CompletedProcess([], 0, stdout=value, stderr='') for value in outputs]
+            with patch.object(preview, 'Path', return_value=root), \
+                    patch.object(preview.shutil, 'which', return_value='/usr/bin/xmodmap'), \
+                    patch.object(preview.subprocess, 'run', side_effect=reads):
+                with self.assertRaisesRegex(preview.PreviewError, 'discarded.*mapping'):
+                    preview.reserve_unicode_slots(root, processes, {'DISPLAY': ':99'}, '99', child)
+            processes.run.assert_called_once()
+
     def test_unicode_map_refuses_a_display_owned_by_another_pid(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
