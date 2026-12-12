@@ -124,6 +124,16 @@ public final class HadithHindiCheck {
                         require(row.hindiGroup(negative.get(1)).equals(negative));
                         expect(row, 94, "सिर्फ़ एक");
                     }
+                    if (n == 6133) expect(row, 48, "तीन");
+                    if (n == 6158) expect(row, 104, "पाँच");
+                    if (n == 6188) {
+                        expect(row, 28, "हल्की हैं");
+                        expect(row, 31, "भारी हैं");
+                    }
+                    if (n == 6195) {
+                        expect(row, 42, "कामों का फ़ैसला");
+                        expect(row, 43, "नीयत के हिसाब से");
+                    }
                     if (n == 7008) {
                         int previous = -1;
                         for (int position : new int[]{40, 43}) {
