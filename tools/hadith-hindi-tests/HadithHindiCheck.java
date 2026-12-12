@@ -257,6 +257,15 @@ public final class HadithHindiCheck {
                         for (int pos : new int[]{22, 86}) expect(row, pos, "दो रकअत");
                     }
                     if (n == 5600) expect(row, 44, "कमर");
+                    if (n == 5605) expect(row, 42, "दिन से");
+                    if (n == 5612) expect(row, 41, "रातों से");
+                    if (n == 5651) {
+                        for (int pos : new int[]{33, 38}) {
+                            expect(row, pos, "मत");
+                            var verb = row.paired(row.source.get(pos), true);
+                            require(verb.size() == 2 && row.meaning(verb).equals("ग़ुस्सा करो"));
+                        }
+                    }
                     if (n == 6000) {
                         expect(row, 54, "नहीं");
                         expect(row, 61, "नहीं");
