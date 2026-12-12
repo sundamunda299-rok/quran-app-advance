@@ -184,7 +184,7 @@ public final class HadithHindiCheck {
                             require(text.endsWith(i == 85 ? "चौंतीस बार" : "तैंतीस बार"));
                             require(row.paired(numberParts.get(0), false).equals(row.source.subList(i - 1, i + 1)));
                             require(numberParts.get(0).start > previous);
-                            previous = count.get(0).end;
+                            previous = numberParts.get(0).end;
                         }
                     }
                     if (n == 4000) {
