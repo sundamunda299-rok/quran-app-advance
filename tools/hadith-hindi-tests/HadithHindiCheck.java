@@ -14,6 +14,13 @@ public final class HadithHindiCheck {
         if (!test) throw new AssertionError();
     }
 
+    private static void expect(HadithHindi row, int position, String hindi) {
+        var source = row.source.get(position - 1);
+        var linked = row.paired(source, true);
+        require(linked.size() == 1 && linked.get(0).read(row.hindi).equals(hindi));
+        require(row.paired(linked.get(0), false).equals(java.util.List.of(source)));
+    }
+
     private static void reject(HadithHindiPack pack, byte[] bytes) throws Exception {
         try {
             pack.install(new ByteArrayInputStream(bytes));
@@ -47,7 +54,7 @@ public final class HadithHindiCheck {
             throw new AssertionError("Accepted changed source");
         } catch (IOException expected) { /* Correct edition but different wording. */ }
 
-        int count = 0, words = 0, pieces = 0;
+        int count = 0, words = 0, pieces = 0, glosses = 0;
         try (var db = DriverManager.getConnection("jdbc:sqlite:file:app/src/main/assets/hadith.sqlite?mode=ro");
              var query = db.prepareStatement("SELECT arabic FROM hadith WHERE id=?")) {
             for (int n = 1; n <= 1000; n++) {
@@ -62,12 +69,16 @@ public final class HadithHindiCheck {
                     count++;
                     for (var word : row.source) {
                         var matches = row.paired(word, true);
-                        require(!matches.isEmpty());
+                        require(!matches.isEmpty() && !row.meaning(matches).isBlank());
                         for (var part : matches) require(row.paired(part, false).contains(word));
                         words++;
                     }
                     for (var piece : row.translation) {
                         require(row.paired(piece, false).size() == piece.words.length);
+                        var group = row.hindiGroup(piece);
+                        require(group.contains(piece) && !row.meaning(group).isBlank());
+                        for (var sibling : group) require(Arrays.equals(sibling.words, piece.words));
+                        if (!piece.gloss.isEmpty()) glosses++;
                         pieces++;
                     }
                     if (n == 1) {
@@ -77,9 +88,11 @@ public final class HadithHindiCheck {
                         require(blessing.size() == 1 && blessing.get(0).read(row.hindi).equals("और सलामती दे"));
                         require(row.paired(row.source.get(47), true).get(0).read(row.hindi).contains("कामों"));
                         require(row.paired(row.source.get(48), true).get(0).read(row.hindi).contains("नीयतों"));
+                        require(row.meaning(row.paired(row.source.get(48), true)).contains("इरादा"));
                         var firstHeard = row.paired(row.source.get(28), true);
                         var nextHeard = row.paired(row.source.get(38), true);
                         require(firstHeard.size() == 2 && nextHeard.size() == 2);
+                        require(row.hindiGroup(firstHeard.get(1)).equals(firstHeard));
                         require(firstHeard.get(1).end < nextHeard.get(0).start);
                         require(row.paired(firstHeard.get(1), false).get(0).words[0] == 29);
                     }
@@ -88,13 +101,32 @@ public final class HadithHindiCheck {
                         require(heard.size() == 2 && heard.get(1).read(row.hindi).equals("सुना है"));
                         require(!row.hindi.contains("रास्ता रास्ता"));
                     }
+                    if (n == 358) {
+                        expect(row, 168, "सिवा");
+                        expect(row, 169, "आपके");
+                    }
+                    if (n == 462) expect(row, 272, "रात के");
+                    if (n == 542) expect(row, 46, "के बीच");
+                    if (n == 702) {
+                        expect(row, 33, "बीच");
+                        expect(row, 35, "और");
+                    }
+                    if (n == 837) {
+                        expect(row, 82, "आपने");
+                        expect(row, 87, "कही थी");
+                    }
+                    if (n == 947) expect(row, 31, "लेकिन");
                     if (n == 1000) {
+                        expect(row, 42, "नहीं");
+                        var eclipse = row.paired(row.source.get(42), true);
+                        require(eclipse.size() == 3 && eclipse.get(1).read(row.hindi).equals("ग्रहण"));
+                        require(row.hindiGroup(eclipse.get(2)).equals(eclipse));
                         require(row.paired(row.source.get(36), true).get(0).read(row.hindi).contains("चाँद"));
                     }
                 }
             }
         }
         require(count == 1000 && count == HadithHindiPack.COUNT);
-        System.out.printf("PASS %d readings, %d Arabic words, %d Hindi fragments%n", count, words, pieces);
+        System.out.printf("PASS %d readings, %d Arabic words, %d Hindi fragments, %d glosses%n", count, words, pieces, glosses);
     }
 }

@@ -8,7 +8,9 @@ voice following and evidence export.
 
 Open the individual Hadith in the Bukhari collection and tap **आसान हिंदी डाउनलोड करें**.
 One download covers all available records. A tap in either script marks the corresponding
-words. The strip above navigation shows both sides. Tap the strip to scroll to the other
+words. For a split meaning like “मैंने … सुना”, tapping either part selects both
+parts of that occurrence. The strip above navigation shows the Arabic and a short Hindi
+meaning. Some terms, including वुज़ू and इक़ामत, have an extra explanation there. Tap the strip to scroll to the other
 language. Tap the selected word again to hide or show the strip without moving the highlight.
 Long press still selects text for copying.
 
@@ -26,7 +28,10 @@ imported. See the [source license](../source-vault/hadith/open-hadith-data/LICEN
 Each line in [the editable pack](../data/hadith/easy-hi/bukhari-v1.jsonl) is a JSON array.
 The first two fields are the record number and the SHA-256 of the displayed Arabic UTF-8
 string. Remaining fields are arrays containing one Hindi text fragment followed by one or
-more one-based Arabic positions. Count whitespace tokens containing an Arabic letter.
+more one-based Arabic positions. An optional final string is a short tap gloss for that
+link. For example, `[" नीयतों से",49,"नीयत यानी वह इरादा जिससे कोई काम किया जाए"]`
+shows only the first string in the reading. Keep the gloss on one fragment per set of IDs.
+Count whitespace tokens containing an Arabic letter.
 Standalone braces stay in the source and take no position. Concatenate fragments exactly,
 including their authored spaces and punctuation. A word can own several nonadjacent
 fragments. A fragment can be shared. Never infer correspondence by matching equal words.
@@ -58,7 +63,16 @@ Run the tap test in a new temporary directory using the existing native Quran re
 python3 docs/easy-hindi-reviews/native-reader/prepare.py --repo . --workdir "$TEST_DIR"
 cp app/src/main/java/com/aaris/quran/{HadithHindi*,VoiceArabicText,LinkedHadithHindi}.java \
    tools/hadith-hindi-tests/HadithHindiTapTest.java "$TEST_DIR/src/test/java/com/aaris/quran/"
-mvn -f "$TEST_DIR/pom.xml" -Dtest=HadithHindiTapTest test
+python3 tools/check_hadith_hindi.py --dependencies "$DEPS" --tap-fixture "$TEST_DIR/rows.tsv"
+mvn -f "$TEST_DIR/pom.xml" -Dtest=HadithHindiTapTest -Daaris.hadithFixture="$TEST_DIR/rows.tsv" test
 ```
 
-Automated coverage checks cannot decide whether each Hindi phrase conveys the intended meaning.
+The fixture test shapes every reading in Android API 35 with widths of 260, 340 and
+480 pixels assigned in rotation. It checks the center of each word against the reader's
+hit test, including wrapped continuations. Full touch events are exercised on a repeated
+word example and on records 1, 358 and 1,000. Without the fixture only the example runs.
+
+The host checks also cover specific correspondences such as **إلا → सिवा** in 358,
+**بين → बीच** in 702 and **لا → नहीं** in 1,000. The latter must stay separate from
+the two parts of **ग्रहण … लगता**. These checks establish coverage and catch regressions
+in selected readings. They cannot certify the religious meaning of all 1,000 translations.

@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -21,8 +22,10 @@ final class HadithHindi {
     static final class Span {
         final int start, end;
         final int[] words;
+        final String gloss;
 
-        Span(int start, int end, int... words) {
+        Span(int start, int end, String gloss, int... words) {
+            this.gloss = gloss;
             this.start = start;
             this.end = end;
             this.words = words;
@@ -56,7 +59,7 @@ final class HadithHindi {
         } catch (NoSuchAlgorithmException impossible) { throw new AssertionError(impossible); }
     }
 
-    // Each UTF-8 line is [number, Arabic SHA-256, [Hindi fragment, word id, ...], ...].
+    // Each UTF-8 line is [number, Arabic SHA-256, [Hindi fragment, word id, ..., optional tap gloss], ...].
     HadithHindi(String id, String original, String line) throws IOException, JSONException {
         arabic = original;
         JSONArray row = new JSONArray(line);
@@ -67,7 +70,7 @@ final class HadithHindi {
         Matcher token = TOKEN.matcher(original);
         while (token.find()) {
             if (LETTER.matcher(token.group()).find())
-                source.add(new Span(token.start(), token.end(), source.size() + 1));
+                source.add(new Span(token.start(), token.end(), "", source.size() + 1));
         }
         boolean[] linked = new boolean[source.size()];
         StringBuilder text = new StringBuilder();
@@ -80,14 +83,24 @@ final class HadithHindi {
             while (start < end && !meaningful(text.charAt(start))) start++;
             while (start < end && !meaningful(text.charAt(end - 1))) end--;
             if (start == end) throw new IOException("Empty Hindi fragment");
-            int[] ids = new int[part.length() - 1];
+            int limit = part.length();
+            String gloss = "";
+            if (part.get(limit - 1) instanceof String) {
+                gloss = part.getString(--limit).trim();
+                if (gloss.isEmpty() || limit < 2) throw new IOException("Invalid Hindi gloss");
+            }
+            int[] ids = new int[limit - 1];
             for (int k = 0; k < ids.length; k++) {
                 int word = part.getInt(k + 1);
                 if (word < 1 || word > linked.length) throw new IOException("Unknown Arabic word");
                 ids[k] = word;
                 linked[word - 1] = true;
             }
-            translation.add(new Span(start, end, ids));
+            Arrays.sort(ids);
+            for (int k = 1; k < ids.length; k++) {
+                if (ids[k] == ids[k - 1]) throw new IOException("Duplicate word link");
+            }
+            translation.add(new Span(start, end, gloss, ids));
         }
         if (linked.length == 0) throw new IOException("Empty source");
         for (boolean present : linked) if (!present) throw new IOException("Unlinked Arabic word");
@@ -97,6 +110,30 @@ final class HadithHindi {
     private static boolean meaningful(char c) {
         return Character.isLetterOrDigit(c) || Character.getType(c) == Character.NON_SPACING_MARK
                 || Character.getType(c) == Character.COMBINING_SPACING_MARK || c == '॰';
+    }
+
+    // Keep both halves of a split Hindi meaning selected on a reverse tap, without
+    // expanding through a shared fragment to the other words in a different link.
+    List<Span> hindiGroup(Span tapped) {
+        List<Span> group = new ArrayList<>();
+        for (Span part : translation) if (Arrays.equals(part.words, tapped.words)) group.add(part);
+        return group;
+    }
+
+    String meaning(List<Span> parts) {
+        // A gloss on a shared phrase must not replace a more specific single-word gloss.
+        Span best = null;
+        for (Span part : parts) {
+            if (!part.gloss.isEmpty() && (best == null || part.words.length < best.words.length))
+                best = part;
+        }
+        if (best != null) return best.gloss;
+        StringBuilder text = new StringBuilder();
+        for (Span part : parts) {
+            if (text.length() > 0) text.append(' ');
+            text.append(part.read(hindi));
+        }
+        return text.toString();
     }
 
     List<Span> paired(Span selected, boolean fromArabic) {

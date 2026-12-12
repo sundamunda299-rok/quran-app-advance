@@ -28,6 +28,7 @@ final class LinkedHadithHindi {
     final TextView hindi;
     private final RoundedTextHighlight marker;
     private final int color;
+    private final RectF bounds = new RectF();
     private Span selected;
     private List<Span> active = Collections.emptyList();
 
@@ -56,7 +57,7 @@ final class LinkedHadithHindi {
         hindi.setTextIsSelectable(true);
         footer.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         footer.setGravity(Gravity.CENTER);
-        footer.setMaxLines(3);
+        footer.setMaxLines(4);
         footer.setEllipsize(TextUtils.TruncateAt.END);
         footer.setMinimumHeight(dp(hindi.getContext(), 48));
         touches(arabic, entry.source);
@@ -78,7 +79,7 @@ final class LinkedHadithHindi {
         selected = tapped;
         List<Span> paired = entry.paired(tapped, fromArabic);
         List<Span> original = fromArabic ? Collections.singletonList(tapped) : paired;
-        active = fromArabic ? paired : Collections.singletonList(tapped);
+        active = fromArabic ? paired : entry.hindiGroup(tapped);
         int[] ranges = new int[original.size() * 2];
         for (int i = 0; i < original.size(); i++) {
             ranges[i * 2] = original.get(i).start;
@@ -86,7 +87,7 @@ final class LinkedHadithHindi {
         }
         arabic.setTranslationRanges(ranges, color);
         hindi.invalidate();
-        String label = "\u2067" + phrase(entry.arabic, original) + "\u2069  ·  \u2066" + phrase(entry.hindi, active) + "\u2069";
+        String label = "\u2067" + phrase(entry.arabic, original) + "\u2069  ·  \u2066" + entry.meaning(active) + "\u2069";
         footer.setText(label);
         footer.setContentDescription(label + "। दूसरी भाषा में यहाँ जाएँ");
         footer.setVisibility(View.VISIBLE);
@@ -105,32 +106,31 @@ final class LinkedHadithHindi {
 
     // Same line-clipped Android selection geometry as the linked Quran reader. Never round a
     // tap on empty space to the nearest word, especially at the ends of wrapped RTL lines.
+    Span hit(TextView view, List<Span> spans, float touchX, float touchY) {
+        Layout layout = view.getLayout();
+        if (layout == null) return null;
+        float x = touchX - view.getTotalPaddingLeft() + view.getScrollX();
+        float y = touchY - view.getTotalPaddingTop() + view.getScrollY();
+        if (y < 0 || y >= layout.getHeight()) return null;
+        int line = layout.getLineForVertical((int) y);
+        int begin = layout.getLineStart(line), end = layout.getLineVisibleEnd(line);
+        for (Span span : spans) {
+            if (span.start >= end) break;
+            int from = Math.max(begin, span.start), to = Math.min(end, span.end);
+            if (from < to && marker.boundsForLine(layout, from, to, line, bounds)
+                    && bounds.contains(x, y)) return span;
+        }
+        return null;
+    }
+
     @SuppressLint("ClickableViewAccessibility")
     private void touches(TextView view, List<Span> spans) {
         GestureDetector detector = new GestureDetector(view.getContext(), new GestureDetector.SimpleOnGestureListener() {
-            private final RectF bounds = new RectF();
             private Span pressed;
 
-            private Span at(MotionEvent e) {
-                Layout layout = view.getLayout();
-                if (layout == null) return null;
-                float x = e.getX() - view.getTotalPaddingLeft() + view.getScrollX();
-                float y = e.getY() - view.getTotalPaddingTop() + view.getScrollY();
-                if (y < 0 || y >= layout.getHeight()) return null;
-                int line = layout.getLineForVertical((int) y);
-                int begin = layout.getLineStart(line), end = layout.getLineVisibleEnd(line);
-                for (Span span : spans) {
-                    if (span.start >= end) break;
-                    int from = Math.max(begin, span.start), to = Math.min(end, span.end);
-                    if (from < to && marker.boundsForLine(layout, from, to, line, bounds)
-                            && bounds.contains(x, y)) return span;
-                }
-                return null;
-            }
-
-            @Override public boolean onDown(MotionEvent e) { pressed = at(e); return true; }
+            @Override public boolean onDown(MotionEvent e) { pressed = hit(view, spans, e.getX(), e.getY()); return true; }
             @Override public boolean onSingleTapUp(MotionEvent e) {
-                if (pressed != null && at(e) == pressed) select(pressed, view == arabic);
+                if (pressed != null && hit(view, spans, e.getX(), e.getY()) == pressed) select(pressed, view == arabic);
                 return true;
             }
         });
