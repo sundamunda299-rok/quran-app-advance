@@ -21,52 +21,88 @@ final class HadithHindiPack {
     static final int COUNT = 1000;
     static final String PATH = "data/hadith/easy-hi/bukhari-v1.jsonl";
 
+    // Independent downloads preserve an existing installation and its pinned revision.
+    static final class Volume {
+        final int first, count, bytes;
+        final String revision, sha256, path;
+
+        Volume(int first, int count, int bytes, String revision, String sha256, String path) {
+            this.first = first;
+            this.count = count;
+            this.bytes = bytes;
+            this.revision = revision;
+            this.sha256 = sha256;
+            this.path = path;
+        }
+
+        boolean contains(int n) {
+            return n >= first && n < first + count;
+        }
+    }
+
+    static final Volume ORIGINAL = new Volume(1, COUNT, BYTES, REVISION, SHA256, PATH);
+    static final Volume PART_4000 = new Volume(4000, 101, 402456,
+            "caa96683358aa0037013f7b3b404df7f0a60ec28",
+            "136f32876a629ea5cc0727e1b20eb57835954873baa298bee9a72b77897fdd0a",
+            "data/hadith/easy-hi/bukhari-v1-4000.jsonl");
+    static final java.util.List<Volume> VOLUMES = java.util.Collections.unmodifiableList(
+            java.util.Arrays.asList(ORIGINAL, PART_4000));
+
+    static Volume volumeFor(int number) {
+        for (Volume volume : VOLUMES) if (volume.contains(number)) return volume;
+        return null;
+    }
+
+    final Volume volume;
     private final File file;
     private Map<Integer, String> rows;
 
-    HadithHindiPack(File directory) {
-        file = new File(directory, "bukhari-hi-" + SHA256 + ".jsonl");
+    HadithHindiPack(File directory, Volume volume) {
+        this.volume = volume;
+        file = new File(directory, "bukhari-hi-" + volume.sha256 + ".jsonl");
     }
 
     static boolean supports(String id) {
         return HadithHindi.number(id) != 0;
     }
 
-    private static byte[] readVerified(InputStream input) throws IOException {
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream(BYTES);
+    private byte[] readVerified(InputStream input) throws IOException {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream(volume.bytes);
         byte[] buffer = new byte[16384];
         for (int n; (n = input.read(buffer)) != -1;) {
-            if (bytes.size() + n > BYTES) throw new IOException("Oversize Hindi pack");
+            if (bytes.size() + n > volume.bytes) throw new IOException("Oversize Hindi pack");
             bytes.write(buffer, 0, n);
         }
         byte[] data = bytes.toByteArray();
-        if (data.length != BYTES || !HadithHindi.digest(data).equals(SHA256))
+        if (data.length != volume.bytes || !HadithHindi.digest(data).equals(volume.sha256))
             throw new IOException("Incomplete or corrupt Hindi pack");
         return data;
     }
 
-    private static Map<Integer, String> index(byte[] data) throws IOException {
+    private Map<Integer, String> index(byte[] data) throws IOException {
         Map<Integer, String> result = new HashMap<>();
         for (String row : new String(data, StandardCharsets.UTF_8).split("\n")) {
             int end = row.indexOf(',');
             if (!row.startsWith("[") || end < 2) throw new IOException("Invalid pack row");
             String ref = HadithHindi.PREFIX + row.substring(1, end);
-            if (!supports(ref) || result.put(HadithHindi.number(ref), row) != null)
+            int number = HadithHindi.number(ref);
+            if (!volume.contains(number) || result.put(number, row) != null)
                 throw new IOException("Unexpected or duplicate Hadith");
         }
-        if (result.size() != COUNT) throw new IOException("Missing Hindi records");
+        if (result.size() != volume.count) throw new IOException("Missing Hindi records");
         return result;
     }
 
     HadithHindi open(String id, String original) throws IOException, JSONException {
-        if (!supports(id)) return null;
+        int number = HadithHindi.number(id);
+        if (!volume.contains(number)) return null;
         if (rows == null) {
             if (!file.isFile()) return null;
             try (FileInputStream input = new FileInputStream(file)) {
                 rows = index(readVerified(input));
             }
         }
-        return new HadithHindi(id, original, rows.get(HadithHindi.number(id)));
+        return new HadithHindi(id, original, rows.get(number));
     }
 
     void install(InputStream input) throws IOException {

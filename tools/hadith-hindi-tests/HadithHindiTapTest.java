@@ -121,8 +121,9 @@ public class HadithHindiTapTest {
         int readings = 0, ar = 0, hi = 0;
         try (var input = Files.newBufferedReader(Path.of(fixture))) {
             for (String line; (line = input.readLine()) != null;) {
-                int n = ++readings;
+                readings++;
                 int tab = line.indexOf('\t');
+                int n = new JSONArray(line.substring(tab + 1)).getInt(0);
                 HadithHindi row = new HadithHindi(HadithHindi.PREFIX + n,
                         line.substring(0, tab), line.substring(tab + 1));
                 VoiceArabicText source = new VoiceArabicText(context, row.arabic);
@@ -136,9 +137,9 @@ public class HadithHindiTapTest {
                 measure(reader.hindi, width);
                 ar += checkWords(n, reader, source, row.source);
                 hi += checkWords(n, reader, reader.hindi, row.translation);
-                if (n == 1 || n == 358 || n == 1000) {
-                    int index = n == 1 ? 49 : n == 358 ? 168 : 42;
-                    String expected = n == 1 ? "इरादा" : n == 358 ? "सिवा" : "नहीं";
+                if (n == 1 || n == 358 || n == 1000 || n == 4020) {
+                    int index = n == 1 ? 49 : n == 358 ? 168 : n == 4020 ? 23 : 42;
+                    String expected = n == 1 ? "इरादा" : n == 358 ? "सिवा" : n == 4020 ? "भिगो" : "नहीं";
                     HadithHindi.Span word = row.source.get(index - 1);
                     tap(source, word);
                     assertTrue(footer.getText().toString().contains(expected));
@@ -148,7 +149,7 @@ public class HadithHindiTapTest {
                 }
             }
         }
-        assertEquals(HadithHindiPack.COUNT, readings);
+        assertEquals(HadithHindiPack.VOLUMES.stream().mapToInt(volume -> volume.count).sum(), readings);
         System.out.printf("Checked %d Arabic and %d Hindi word centers in %d readings%n", ar, hi, readings);
     }
 }
