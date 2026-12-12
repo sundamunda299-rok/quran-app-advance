@@ -41,9 +41,9 @@ final class HadithHindiPack {
     }
 
     static final Volume ORIGINAL = new Volume(1, COUNT, BYTES, REVISION, SHA256, PATH);
-    static final Volume EXTENSION = new Volume(2001, 300, 876175,
-            "19377926e21197e25649bab23c2305dd5fae8fac",
-            "98bf78cd879eda1600320245f511979ffc08fbbaf8d82fda3bc99c6a08a4c778",
+    static final Volume EXTENSION = new Volume(2001, 400, 1170331,
+            "2b906d93336f565363ac729d480210447bf7621b",
+            "3e591079e75f13e8e2974dee61fed42c767ad9dc15a2768a31ed07b6cff2669b",
             "data/hadith/easy-hi/bukhari-v1-2001.jsonl");
 
     static Volume volumeFor(int number) {
