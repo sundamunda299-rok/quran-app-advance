@@ -863,6 +863,8 @@ jobs:
           # hosted runner heap. Isolate packaging phases so each no-daemon JVM releases memory.
           ./gradlew --no-daemon --no-parallel --max-workers=1 --stacktrace \
             :app:assembleDebug
+          python3 tools/check_hadith_hindi.py --dependencies "$RUNNER_TEMP/hadith-host-search" \
+            --apk app/build/outputs/apk/debug/app-debug.apk
           ./gradlew --no-daemon --no-parallel --max-workers=1 --stacktrace \
             :app:assembleRelease
           ./gradlew --no-daemon --no-parallel --max-workers=1 --stacktrace \

@@ -71,11 +71,8 @@ final class LinkedHadithHindi {
 
     private void select(Span tapped, boolean fromArabic) {
         if (selected == tapped) {
-            selected = null;
-            active = Collections.emptyList();
-            arabic.setTranslationRanges(new int[0], color);
-            hindi.invalidate();
-            footer.setVisibility(View.GONE);
+            // As in the Quran reader, toggling the gloss preserves the linked selection.
+            footer.setVisibility(footer.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
             return;
         }
         selected = tapped;

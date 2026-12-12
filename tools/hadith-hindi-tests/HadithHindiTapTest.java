@@ -73,6 +73,9 @@ public class HadithHindiTapTest {
             assertEquals(ar, source.getText().toString());
             tap(linked.hindi, data.translation.get(1));
             assertEquals(View.GONE, footer.getVisibility());
+            tap(linked.hindi, data.translation.get(1));
+            assertEquals(View.VISIBLE, footer.getVisibility());
+            assertTrue(footer.getText().toString().contains("عُمَرَ"));
         }
     }
 }

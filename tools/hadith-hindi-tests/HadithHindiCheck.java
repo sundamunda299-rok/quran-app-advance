@@ -57,10 +57,7 @@ public final class HadithHindiCheck {
                     require(result.next());
                     String ar = result.getString(1);
                     HadithHindi row = pack.open(id, ar);
-                    if (!HadithHindiPack.supports(id)) {
-                        require(row == null);
-                        continue;
-                    }
+                    require(HadithHindiPack.supports(id));
                     require(row != null && row.arabic.equals(ar));
                     count++;
                     for (var word : row.source) {
@@ -74,6 +71,10 @@ public final class HadithHindiCheck {
                         pieces++;
                     }
                     if (n == 1) {
+                        var messenger = row.paired(row.source.get(39), true);
+                        require(messenger.size() == 2 && messenger.get(1).read(row.hindi).equals("को"));
+                        var blessing = row.paired(row.source.get(44), true);
+                        require(blessing.size() == 1 && blessing.get(0).read(row.hindi).equals("और सलामती दे"));
                         require(row.paired(row.source.get(47), true).get(0).read(row.hindi).contains("कामों"));
                         require(row.paired(row.source.get(48), true).get(0).read(row.hindi).contains("नीयतों"));
                         var firstHeard = row.paired(row.source.get(28), true);
@@ -82,13 +83,18 @@ public final class HadithHindiCheck {
                         require(firstHeard.get(1).end < nextHeard.get(0).start);
                         require(row.paired(firstHeard.get(1), false).get(0).words[0] == 29);
                     }
+                    if (n == 76) {
+                        var heard = row.paired(row.source.get(66), true);
+                        require(heard.size() == 2 && heard.get(1).read(row.hindi).equals("सुना है"));
+                        require(!row.hindi.contains("रास्ता रास्ता"));
+                    }
                     if (n == 1000) {
                         require(row.paired(row.source.get(36), true).get(0).read(row.hindi).contains("चाँद"));
                     }
                 }
             }
         }
-        require(count == HadithHindiPack.COUNT);
+        require(count == 1000 && count == HadithHindiPack.COUNT);
         System.out.printf("PASS %d readings, %d Arabic words, %d Hindi fragments%n", count, words, pieces);
     }
 }

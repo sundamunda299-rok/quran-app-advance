@@ -9,10 +9,11 @@ voice following and evidence export.
 Open the individual Hadith in the Bukhari collection and tap **आसान हिंदी डाउनलोड करें**.
 One download covers all available records. A tap in either script marks the corresponding
 words. The strip above navigation shows both sides. Tap the strip to scroll to the other
-language, or the selected word again to clear it. Long press still selects text for copying.
+language. Tap the selected word again to hide or show the strip without moving the highlight.
+Long press still selects text for copying.
 
-The draft currently has 885 of the first 1,000 records. It covers 1–883, 942, 1000. Other records keep their existing
-Arabic reader. Numbering is specific to this edition.
+The draft covers records 1–1,000 in this edition. Numbering can vary
+across editions. Other records keep their existing Arabic reader.
 
 ## Source and format
 
@@ -35,7 +36,7 @@ reads a commit-pinned file over HTTPS only after a button press, checks size and
 before atomic replacement and uses app-private storage excluded from backup. A fresh
 process verifies local bytes before use. An invalid file needs an explicit retry.
 Keep the pack outside app assets and the SQLite evidence database. After editing the pack,
-commit it first and use that data commit, byte count, digest, count and exact ranges in
+commit it first and use that data commit, byte count, digest, and record count in
 `HadithHindiPack.java`. Keep the pinned commit reachable.
 
 ## Verification

@@ -43,7 +43,7 @@ final class HadithHindi {
         if (!id.startsWith(PREFIX)) return 0;
         try {
             int n = Integer.parseInt(id.substring(PREFIX.length()));
-            return n > 0 && n <= 1000 && id.equals(PREFIX + n) ? n : 0;
+            return n > 0 && n <= HadithHindiPack.COUNT && id.equals(PREFIX + n) ? n : 0;
         } catch (NumberFormatException e) { return 0; }
     }
 
