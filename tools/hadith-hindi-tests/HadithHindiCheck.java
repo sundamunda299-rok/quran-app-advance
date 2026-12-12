@@ -191,6 +191,29 @@ public final class HadithHindiCheck {
                         expect(row, 22, "दम करने");
                         expect(row, 32, "दम करने की");
                     }
+                    if (n == 5345) {
+                        expect(row, 95, "उक़्बा");
+                        expect(row, 96, "उमर");
+                    }
+                    if (n == 5360) {
+                        expect(row, 221, "तीन");
+                        expect(row, 222, "रातें");
+                        expect(row, 288, "हर");
+                        expect(row, 289, "रात");
+                        expect(row, 293, "तीन");
+                    }
+                    if (n == 5379) {
+                        for (int pos : new int[]{63, 73, 83}) {
+                            expect(row, pos, "मैंने पूछा");
+                            expect(row, pos + 4, "चोरी की हो");
+                        }
+                    }
+                    if (n == 5395) {
+                        var digit = row.paired(row.source.get(301), true);
+                        require(digit.size() == 1 && digit.get(0).read(row.hindi).equals("उनतीस"));
+                        require(row.paired(digit.get(0), false).equals(row.source.subList(301, 303)));
+                    }
+                    if (n == 5400) expect(row, 26, "लाल");
                     if (n == 6000) {
                         expect(row, 54, "नहीं");
                         expect(row, 61, "नहीं");
