@@ -63,9 +63,9 @@ phrase/token search indexes Arabic; multilingual collection-name and number pars
 imply Hindi, Urdu or English narration text is installed. This is not a claim that every collection in
 the wider Sunnah.com catalog is vendored.
 
-An optional [Bukhari Hindi reading pack](docs/HADITH_HINDI.md) covers records 1–1,000 of this edition.
-Tap **आसान हिंदी डाउनलोड करें** on a supported record to install it. The APK contains
-only its identifiers and integrity metadata. Tap a word in either script to see its counterpart.
+[Easy Hindi for Bukhari](docs/HADITH_HINDI.md) is available in optional draft volumes.
+Tap **आसान हिंदी डाउनलोड करें** on a supported record to install its volume. The APK contains
+only the identifiers and integrity metadata for these volumes. Tap a word in either script to see its counterpart.
 
 Today now opens the shared Appearance Studio: preset looks, independent card/button/highlight colors,
 live preview, Quran/Naskh/Bold fonts, size/spacing, text depth/shadows/glass sheen, saved styles and undo/redo.

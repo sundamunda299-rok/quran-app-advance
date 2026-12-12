@@ -7,15 +7,28 @@ voice following and evidence export.
 ## Reading and coverage
 
 Open the individual Hadith in the Bukhari collection and tap **आसान हिंदी डाउनलोड करें**.
-One download covers all available records. A tap in either script marks the corresponding
+The download covers the number or range shown in the reader. Previously installed volumes
+stay available offline when you install another one. A tap in either script marks the corresponding
 words. For a split meaning like “मैंने … सुना”, tapping either part selects both
 parts of that occurrence. The strip above navigation shows the Arabic and a short Hindi
 meaning. Some terms, including वुज़ू and इक़ामत, have an extra explanation there. Tap the strip to scroll to the other
 language. Tap the selected word again to hide or show the strip without moving the highlight.
 Long press still selects text for copying.
 
-The draft covers records 1–1,000 in this edition. Numbering can vary
-across editions. Other records keep their existing Arabic reader.
+The following volumes use this repository’s edition numbers. Other editions may number
+narrations differently. The existing Arabic reader remains available for all records.
+
+| Record numbers | Editable draft |
+| --- | --- |
+| 1–1,000 | [Original volume](../data/hadith/easy-hi/bukhari-v1.jsonl) |
+| 2,001–2,100 | [Second volume](../data/hadith/easy-hi/bukhari-v1-2001.jsonl) |
+| 3,000 | [Separate boundary record](../data/hadith/easy-hi/bukhari-v1-3000.jsonl) |
+| 3,001–3,260 | [Volume starting at 3,001](../data/hadith/easy-hi/bukhari-v1-3001.jsonl) |
+| 4,000 | [Separate boundary record](../data/hadith/easy-hi/bukhari-v1-4000.jsonl) |
+
+Each record belongs to one volume. The two boundary records are separate so that
+neighboring volumes can be updated independently. Keep the ranges disjoint when
+integrating other drafts. The host test rejects overlaps.
 
 ## Source and format
 
@@ -25,7 +38,7 @@ snapshot at revision `1515f6cba21efed20d8916bf55acef1dffa0d2d5`. Repeated transm
 formulas and names use shared Hindi wording. No third-party translation or commentary is
 imported. See the [source license](../source-vault/hadith/open-hadith-data/LICENSE).
 
-Each line in [the editable pack](../data/hadith/easy-hi/bukhari-v1.jsonl) is a JSON array.
+Each line in a volume is a JSON array.
 The first two fields are the record number and the SHA-256 of the displayed Arabic UTF-8
 string. Remaining fields are arrays containing one Hindi text fragment followed by one or
 more one-based Arabic positions. An optional final string is a short tap gloss for that
@@ -53,9 +66,9 @@ python3 tools/check_offline_contract.py
 python3 tools/check_hadith_hindi.py --dependencies "$DEPS" --apk app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The host test opens all 1,000 target numbers and checks availability, each shipped link
+The host test opens every supported record and checks availability, each shipped link
 in both directions, repeated words, changed Arabic, truncated and corrupt files and reopening
-from disk. Add `--download` to test the pinned GitHub file explicitly. CI uses local files.
+from disk. Add `--download` to test all pinned GitHub files explicitly. CI uses local files.
 
 Run the tap test in a new temporary directory using the existing native Quran reader harness.
 
@@ -70,9 +83,12 @@ mvn -f "$TEST_DIR/pom.xml" -Dtest=HadithHindiTapTest -Daaris.hadithFixture="$TES
 The fixture test shapes every reading in Android API 35 with widths of 260, 340 and
 480 pixels assigned in rotation. It checks the center of each word against the reader's
 hit test, including wrapped continuations. Full touch events are exercised on a repeated
-word example and on records 1, 358 and 1,000. Without the fixture only the example runs.
+word example and selected readings in every volume. For example, 3,113 and 3,114 repeat
+the same prayer, and 3,200 switches from one qirat to two. The tests check distinct
+occurrences and the wording of the tap explanations. Without the fixture only the
+standalone example runs.
 
 The host checks also cover specific correspondences such as **إلا → सिवा** in 358,
 **بين → बीच** in 702 and **لا → नहीं** in 1,000. The latter must stay separate from
 the two parts of **ग्रहण … लगता**. These checks establish coverage and catch regressions
-in selected readings. They cannot certify the religious meaning of all 1,000 translations.
+in selected readings. They cannot certify the religious meaning of the translations.

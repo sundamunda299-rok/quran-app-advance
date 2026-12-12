@@ -137,6 +137,14 @@ public final class HadithHindiCheck {
                         expect(row, 102, "दो क़ीरात");
                         expect(row, 115, "दो क़ीरात");
                     }
+                    if (n == 3242) {
+                        expect(row, 41, "अशजा");
+                        expect(row, 42, "और ग़िफ़ार");
+                    }
+                    if (n == 3250) {
+                        expect(row, 33, "ग़िफ़ार");
+                        expect(row, 34, "और अशजा");
+                    }
                     if (n == 4000) {
                         expect(row, 76, "पाँच");
                         expect(row, 77, "नमाज़ें");
