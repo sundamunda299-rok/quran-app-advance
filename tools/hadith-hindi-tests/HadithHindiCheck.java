@@ -395,6 +395,13 @@ public final class HadithHindiCheck {
                         expect(row, 231, "सादान");
                         expect(row, 236, "मुजाहिद ने");
                     }
+                    if (n == 3344) {
+                        // The displayed narration has الأرض first, then النار in the reply.
+                        expect(row, 72, "धरती");
+                        expectMeaning(row, 72, "अन-नार");
+                        expect(row, 98, "जहन्नम");
+                        expect(row, 102, "जन्नत");
+                    }
                     if (n == 3376) {
                         int previous = -1;
                         for (int i : new int[]{51, 76, 103}) {
