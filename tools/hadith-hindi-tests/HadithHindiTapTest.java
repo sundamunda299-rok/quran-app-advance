@@ -13,6 +13,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.util.ReflectionHelpers;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
 import java.nio.charset.StandardCharsets;
@@ -114,6 +115,30 @@ public class HadithHindiTapTest {
         return checked;
     }
 
+    private static void checkTap(HadithHindi row, VoiceArabicText source, LinkedHadithHindi reader,
+                                 TextView footer, int position, String expected) {
+        HadithHindi.Span word = row.source.get(position - 1);
+        tap(source, word);
+        assertArrayEquals(new int[]{word.start, word.end}, ReflectionHelpers.getField(source, "translationRanges"));
+        assertTrue(footer.getText().toString(), footer.getText().toString().contains(expected));
+        assertEquals(row.paired(word, true), ReflectionHelpers.getField(reader, "active"));
+        for (HadithHindi.Span piece : row.paired(word, true)) {
+            // Reverse taps must redraw the exact occurrence, even with identical words elsewhere.
+            tap(source, row.source.get(0));
+            tap(reader.hindi, piece);
+            int[] offsets = new int[piece.words.length * 2];
+            for (int i = 0; i < piece.words.length; i++) {
+                HadithHindi.Span part = row.source.get(piece.words[i] - 1);
+                offsets[2 * i] = part.start;
+                offsets[2 * i + 1] = part.end;
+            }
+            assertEquals(row.hindiGroup(piece), ReflectionHelpers.getField(reader, "active"));
+            assertArrayEquals(offsets, ReflectionHelpers.getField(source, "translationRanges"));
+            assertTrue(footer.getText().toString().contains(word.read(row.arabic)));
+            assertTrue(footer.getText().toString(), footer.getText().toString().contains(expected));
+        }
+    }
+
     @Test public void installedCorpusHitTargets() throws Exception {
         String fixture = System.getProperty("aaris.hadithFixture");
         Assume.assumeNotNull(fixture);
@@ -136,15 +161,24 @@ public class HadithHindiTapTest {
                 measure(reader.hindi, width);
                 ar += checkWords(n, reader, source, row.source);
                 hi += checkWords(n, reader, reader.hindi, row.translation);
-                if (n == 1 || n == 358 || n == 1000) {
-                    int index = n == 1 ? 49 : n == 358 ? 168 : 42;
-                    String expected = n == 1 ? "इरादा" : n == 358 ? "सिवा" : "नहीं";
-                    HadithHindi.Span word = row.source.get(index - 1);
-                    tap(source, word);
-                    assertTrue(footer.getText().toString().contains(expected));
-                    tap(reader.hindi, row.paired(word, true).get(0));
-                    assertTrue(footer.getText().toString().contains(word.read(row.arabic)));
-                    assertTrue(footer.getText().toString().contains(expected));
+                if (n == 1) checkTap(row, source, reader, footer, 49, "इरादा");
+                if (n == 358) checkTap(row, source, reader, footer, 168, "सिवा");
+                if (n == 1000) checkTap(row, source, reader, footer, 42, "नहीं");
+                if (n == 1001) checkTap(row, source, reader, footer, 24, "सूरज को");
+                if (n == 1002) checkTap(row, source, reader, footer, 52, "ग्रहण लगता");
+                if (n == 1018) {
+                    checkTap(row, source, reader, footer, 27, "उन्नीस दिन");
+                    checkTap(row, source, reader, footer, 34, "उन्नीस दिन");
+                }
+                if (n == 1607) {
+                    for (int index : new int[]{34, 42, 50}) {
+                        checkTap(row, source, reader, footer, index, "हरज");
+                        checkTap(row, source, reader, footer, index - 1, "नहीं");
+                    }
+                }
+                if (n == 2000) {
+                    checkTap(row, source, reader, footer, 51, "छू लेने");
+                    checkTap(row, source, reader, footer, 52, "छू लेने");
                 }
             }
         }
