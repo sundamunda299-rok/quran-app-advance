@@ -217,6 +217,10 @@ public final class HadithHindiCheck {
                     if (n == 3804) {
                         for (int index : new int[]{29, 38, 47}) expect(row, index, "मैं");
                     }
+                    if (n == 3826) {
+                        for (int index : new int[]{699, 1005, 1020}) expect(row, index, "आँसू");
+                        expect(row, 1569, "अल्लाह की");
+                    }
                     if (n == 4000) {
                         expect(row, 76, "पाँच");
                         expect(row, 77, "नमाज़ें");

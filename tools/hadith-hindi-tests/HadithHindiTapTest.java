@@ -228,6 +228,11 @@ public class HadithHindiTapTest {
                         for (int index : new int[]{29, 38, 47})
                             checkTap(row, source, reader, footer, index, "मैं");
                     }
+                    case 3826 -> {
+                        for (int index : new int[]{699, 1005, 1020})
+                            checkTap(row, source, reader, footer, index, "आँसू");
+                        checkTap(row, source, reader, footer, 1569, "अल्लाह की");
+                    }
                     case 4000 -> {
                         for (int index : new int[]{65, 82, 100})
                             checkTap(row, source, reader, footer, index, "अगर");
