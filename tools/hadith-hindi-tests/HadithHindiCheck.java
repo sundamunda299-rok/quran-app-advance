@@ -247,6 +247,37 @@ public final class HadithHindiCheck {
                         expect(row, 187, "पहली");
                         expect(row, 370, "पहली");
                     }
+                    if (n == 3001) {
+                        expect(row, 48, "जहन्नम");
+                        expect(row, 51, "जहन्नम");
+                    }
+                    if (n == 3217) {
+                        expect(row, 22, "उन्होंने कहा");
+                    }
+                    if (n == 3233) {
+                        expect(row, 7, "कुलैब ने");
+                    }
+                    if (n == 3328) {
+                        expect(row, 231, "सादान");
+                        expect(row, 236, "मुजाहिद ने");
+                    }
+                    if (n == 3992) {
+                        expect(row, 61, "अपनी दाईं");
+                        expect(row, 77, "अपनी बाईं");
+                        expect(row, 72, "हम");
+                        expect(row, 88, "हम");
+                    }
+                    if (n == 3997) {
+                        expect(row, 48, "शहद का");
+                        expect(row, 51, "जौ का");
+                    }
+                    if (n == 3998) {
+                        expect(row, 44, "जौ");
+                        expect(row, 48, "और शहद");
+                    }
+                    if (n == 3999) {
+                        expect(row, 101, "उमर");
+                    }
                     if (n == 4000) {
                         expect(row, 76, "पाँच");
                         expect(row, 77, "नमाज़ें");

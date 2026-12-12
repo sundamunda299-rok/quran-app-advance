@@ -259,6 +259,37 @@ public class HadithHindiTapTest {
                         checkTap(row, source, reader, footer, 187, "पहली");
                         checkTap(row, source, reader, footer, 370, "पहली");
                     }
+                    case 3001 -> {
+                        checkTap(row, source, reader, footer, 48, "जहन्नम");
+                        checkTap(row, source, reader, footer, 51, "जहन्नम");
+                    }
+                    case 3217 -> {
+                        checkTap(row, source, reader, footer, 22, "उन्होंने कहा");
+                    }
+                    case 3233 -> {
+                        checkTap(row, source, reader, footer, 7, "कुलैब ने");
+                    }
+                    case 3328 -> {
+                        checkTap(row, source, reader, footer, 231, "सादान");
+                        checkTap(row, source, reader, footer, 236, "मुजाहिद ने");
+                    }
+                    case 3992 -> {
+                        checkTap(row, source, reader, footer, 61, "अपनी दाईं");
+                        checkTap(row, source, reader, footer, 77, "अपनी बाईं");
+                        checkTap(row, source, reader, footer, 72, "हम");
+                        checkTap(row, source, reader, footer, 88, "हम");
+                    }
+                    case 3997 -> {
+                        checkTap(row, source, reader, footer, 48, "शहद का");
+                        checkTap(row, source, reader, footer, 51, "जौ का");
+                    }
+                    case 3998 -> {
+                        checkTap(row, source, reader, footer, 44, "जौ");
+                        checkTap(row, source, reader, footer, 48, "और शहद");
+                    }
+                    case 3999 -> {
+                        checkTap(row, source, reader, footer, 101, "उमर");
+                    }
                     case 4000 -> {
                         for (int index : new int[]{65, 82, 100})
                             checkTap(row, source, reader, footer, index, "अगर");
