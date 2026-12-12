@@ -17,7 +17,8 @@ Long press still selects text for copying.
 
 The original volume covers 1–2,000 in this edition. The existing download for
 that volume still works. A second download covers 2,001–3,000 and links 77,422 Arabic
-words to 80,967 Hindi fragments. In 5,000–6,000 the two boundary readings
+words to 80,967 Hindi fragments.
+The other volumes cover 4,000–7,008. Readings 4,000, 5,000 and 6,000
 are separate downloads so adjacent volumes can be updated independently.
 Numbering can vary across editions. Other records keep their existing Arabic reader.
 
@@ -25,21 +26,38 @@ Numbering can vary across editions. Other records keep their existing Arabic rea
 | --- | --- |
 | 1–2,000 | [Original volume](../data/hadith/easy-hi/bukhari-v1.jsonl) |
 | 2,001–3,000 | [1,000 readings](../data/hadith/easy-hi/bukhari-v1-2001.jsonl) |
-| 5,000 | [First reading](../data/hadith/easy-hi/bukhari-v1-5000.jsonl) |
+| 4,000 | [Single reading](../data/hadith/easy-hi/bukhari-v1-4000.jsonl) |
+| 4,001–4,999 | [999 readings](../data/hadith/easy-hi/bukhari-v1-4001.jsonl) |
+| 5,000 | [Single reading](../data/hadith/easy-hi/bukhari-v1-5000.jsonl) |
 | 5,001–5,999 | [999 readings](../data/hadith/easy-hi/bukhari-v1-5001.jsonl) |
-| 6,000 | [Last reading](../data/hadith/easy-hi/bukhari-v1-6000.jsonl) |
+| 6,000 | [Boundary reading](../data/hadith/easy-hi/bukhari-v1-6000.jsonl) |
+| 6,001–7,000 | [1,000 readings](../data/hadith/easy-hi/bukhari-v1-6001.jsonl) |
+| 7,001–7,008 | [Final 8 readings](../data/hadith/easy-hi/bukhari-v1-7001.jsonl) |
 
 [HadithHindiPack.VOLUMES](../app/src/main/java/com/aaris/quran/HadithHindiPack.java)
 lists the downloads. Each file is stored under its own SHA-256. When a volume
 changes, tap its download button again to install the revision.
+
+## Notes for bilingual reviewers
+
+The last two volumes cover 1,008 records. All 74,420 Arabic word positions have links.
+The source text, including the following readings that warrant particular review, stays
+unchanged. The Hindi notes draw on the accompanying Arabic commentary in the
+[repository snapshot](../source-vault/hadith/open-hadith-data/vocalized/bukhari.csv.gz).
+
+| Record | Arabic position | What to check |
+| --- | --- | --- |
+| 6,030 | 25 and 40 | The first question mentions the Hour. For **ساعتكم**, the gloss follows Hisham's explanation at the end of this report, “तुम्हारी मौत”. |
+| 6,895 | 80 | This narration reads **للنار**. The Hindi keeps “जहन्नम के लिए” and the tap note flags the parallel reading about Paradise discussed in the commentary. |
+| 6,954 | 81 | The snapshot has **الإسكندرية**. The Hindi marks this as a textual issue. Compare **فاسحكوني** in the commentary and **فاسهكوني** in 6,000, both describing grinding. |
+| 6,963 | 352–407 | Check the sequence of prophets and the wording of the approach near Sidrat al-Muntaha against this specific narration. |
 
 ## Source and format
 
 The original Hindi drafts were written with AI assistance from the vocalized narration column
 in the repository's [Open-Hadith-Data](https://github.com/mhashim6/Open-Hadith-Data)
 snapshot at revision `1515f6cba21efed20d8916bf55acef1dffa0d2d5`. Repeated transmission
-formulas and names use shared Hindi wording. No third-party translation or commentary is
-imported. See the [source license](../source-vault/hadith/open-hadith-data/LICENSE).
+formulas and names use shared Hindi wording. No third-party Hindi translation is imported. See the [source license](../source-vault/hadith/open-hadith-data/LICENSE).
 
 Each line in a volume is a JSON array.
 The first two fields are the record number and the SHA-256 of the displayed Arabic UTF-8
@@ -93,18 +111,22 @@ python3 tools/check_hadith_hindi.py --dependencies "$DEPS" --tap-fixture "$TEST_
 mvn -f "$TEST_DIR/pom.xml" -Dtest=HadithHindiTapTest -Daaris.hadithFixture="$TEST_DIR/rows.tsv" test
 ```
 
-The fixture test shapes every reading in Android API 35 with widths of 260, 340 and
-480 pixels assigned in rotation. It checks the center of each word against the reader's
+The fixture test lays out each reading in Android API 35 at 260, 340 or 480 pixels
+in rotation. It checks all three widths for records 6,001–7,008.
+It checks the center of each word against the reader's
 hit test, including wrapped continuations. Full touch events are exercised on a repeated
 word example and on records 1, 358, 1,000, 1,001, 1,002, 1,013, 1,014, 1,017,
-1,018, 1,102, 1,483, 1,607, 2,000 and selected records across 2,001–3,000 and 5,000–6,000.
+1,018, 1,102, 1,483, 1,607, 2,000 and selected records across 2,001–3,000 and 4,000–7,008.
 These taps check the selected ranges in both scripts as well as the meaning strip.
 Without the fixture only the example runs.
 
 For a full sweep, add `-Daaris.hadithAllTaps=true` to the Maven command with the fixture.
 The test sends touch events at every checked word center and compares the resulting
 Arabic and Hindi highlights with the positions in the pack. This also exercises split
-meanings and separate occurrences of the same name.
+meanings and separate occurrences of the same name. To bound memory use, run the
+same command in four separate JVMs with `-Daaris.hadithShardCount=4` and
+`-Daaris.hadithShard=0`, then 1, 2 and 3. Each run checks its expected number of
+records. The default runs the whole fixture.
 
 The host checks also cover specific correspondences such as **إلا → सिवा** in 358,
 **بين → बीच** in 702 and **لا → नहीं** in 1,000. The latter must stay separate from
@@ -126,6 +148,23 @@ In 5,841 each of the ten occurrences of **نُورًا** has its own **नूर
 two Arabic words share one Hindi numeral, first **तैंतीस** and later **चौंतीस**.
 The tests also check that **الآخرة** in 5,914 gives **आख़िरी** for the last prayer
 unit. A gloss about the afterlife would be incorrect in this context.
+
+The checks keep the three occurrences of **بذلك** in 4,000 separate and check split
+links in both copies of the quotation in 4,001. They test the explanation of **नबीज़** in
+4,020, the three mentions of **तौबा** in 4,899 and both occurrences of **लौकी** in 5,000.
+
+The tests include cases where the same word appears more than once or the meaning
+depends on context.
+
+- In 6,001 the two occurrences of **الجيش** have separate links. In 6,010 **فلم**
+  maps to both parts of **मगर … न**.
+- **सदक़ा** is a narrator’s name in 6,030 and a donation in 6,620. The last question
+  in 6,400 links **لِمَ** and **لَمْ** to **क्यों** and **नहीं** separately.
+- In 6,902 and 6,908 the passive verbs link to “तुम्हें दिया गया” and “उन्हें दिया गया”
+  respectively. In 6,942 **أَنْفِقْ** means “तुम ख़र्च करो” and **أُنْفِقْ** means “मैं ख़र्च करूँगा”.
+- In 6,963 the checks distinguish fifty, ten and five prayers. In 6,986 each **आ**
+  has its own link. The two mentions of **अल्लाह** at the end of 7,008 select
+  distinct occurrences.
 
 These checks establish coverage and catch regressions in selected readings.
 They cannot certify the religious meaning of the translations.
