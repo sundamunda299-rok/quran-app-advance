@@ -15,12 +15,12 @@ import java.util.Map;
 
 /** Used only on the serialized Hindi worker. Opening a record is always local. */
 final class HadithHindiPack {
-    static final String REVISION = "2ddccd62d2c6a560707bc5d017c115da095dfc77";
-    static final String SHA256 = "54ed046d2190ecff01300ceb9d1058f6e246b08df699a928f26e5cbd01d6f2b4";
-    static final int BYTES = 1664683;
-    static final int COUNT = 744;
+    static final String REVISION = "47fc9e496403e050ad5d44a627550b3e19fe7efa";
+    static final String SHA256 = "39df1211c14c18b154f99e176a7e666851a5ea8466e09eca6bc735b889d0689f";
+    static final int BYTES = 1962028;
+    static final int COUNT = 885;
     static final String PATH = "data/hadith/easy-hi/bukhari-v1.jsonl";
-    private static final int[][] RANGES = {{1, 692}, {830, 830}, {835, 883}, {942, 942}, {1000, 1000}};
+    private static final int[][] RANGES = {{1, 883}, {942, 942}, {1000, 1000}};
 
     private final File file;
     private Map<Integer, String> rows;
