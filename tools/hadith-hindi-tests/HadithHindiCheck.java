@@ -100,6 +100,28 @@ public final class HadithHindiCheck {
                             if (word.read(ar).equals("مِنْ")) require(row.meaning(row.paired(word, true)).equals("से"));
                         }
                     }
+                    if (n == 2059) {
+                        var said = row.paired(row.source.get(14), true);
+                        require(said.size() == 2 && said.get(0).read(row.hindi).equals("ने")
+                                && said.get(1).read(row.hindi).equals("कहा"));
+                        require(row.hindiGroup(said.get(1)).equals(said));
+                    }
+                    if (n == 2100) {
+                        expect(row, 30, "ख़ज़ांची");
+                        expect(row, 31, "ईमानदार");
+                    }
+                    if (n == 2106) expect(row, 25, "कुछ और जोड़ते हैं");
+                    if (n == 2150) {
+                        expect(row, 55, "नेकी");
+                        expect(row, 82, "नेकी");
+                    }
+                    if (n == 2127) {
+                        for (int pos : new int[]{35, 59, 86}) {
+                            expect(row, pos, "क़र्ज़ है");
+                            var linked = row.paired(row.source.get(pos - 1), true);
+                            require(row.hindiGroup(linked.get(0)).equals(linked));
+                        }
+                    }
                     if (n == 1) {
                         var messenger = row.paired(row.source.get(39), true);
                         require(messenger.size() == 2 && messenger.get(1).read(row.hindi).equals("को"));

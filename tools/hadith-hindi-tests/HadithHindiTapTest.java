@@ -20,6 +20,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import org.junit.Assume;
+import org.robolectric.util.ReflectionHelpers;
 import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
@@ -137,6 +138,20 @@ public class HadithHindiTapTest {
                 measure(reader.hindi, width);
                 ar += checkWords(n, reader, source, row.source);
                 hi += checkWords(n, reader, reader.hindi, row.translation);
+                // Repeated identical words must move the painted range, even if the
+                // footer has the same text. Check every occurrence in both directions.
+                if (n == 2127 || n == 2150) {
+                    int[] positions = n == 2127 ? new int[]{35, 59, 86} : new int[]{55, 82};
+                    for (int pos : positions) {
+                        HadithHindi.Span word = row.source.get(pos - 1);
+                        List<HadithHindi.Span> pair = row.paired(word, true);
+                        tap(source, word);
+                        assertEquals(pair, ReflectionHelpers.getField(reader, "active"));
+                        tap(reader.hindi, pair.get(0));
+                        int[] ranges = ReflectionHelpers.getField(source, "translationRanges");
+                        assertArrayEquals(new int[]{word.start, word.end}, ranges);
+                    }
+                }
                 if (n == 1 || n == 358 || n == 1000 || n == 2002) {
                     int index = n == 1 ? 49 : n == 358 ? 168 : n == 2002 ? 32 : 42;
                     String expected = n == 1 ? "इरादा" : n == 358 ? "सिवा" : n == 2002 ? "छूते" : "नहीं";
