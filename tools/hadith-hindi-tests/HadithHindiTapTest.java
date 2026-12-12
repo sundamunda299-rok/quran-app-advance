@@ -19,6 +19,8 @@ import org.robolectric.annotation.GraphicsMode;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import org.junit.Assume;
 import org.robolectric.util.ReflectionHelpers;
@@ -41,6 +43,10 @@ public class HadithHindiTapTest {
         RectF bounds = new RectF();
         assertTrue(new RoundedTextHighlight(view.getContext()).boundsForLine(layout, part.start,
                 Math.min(part.end, layout.getLineVisibleEnd(line)), line, bounds));
+        touchCenter(view, bounds);
+    }
+
+    private static void touchCenter(TextView view, RectF bounds) {
         long time = SystemClock.uptimeMillis();
         for (int action : new int[]{MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP}) {
             MotionEvent event = MotionEvent.obtain(time, time + action * 20L, action,
@@ -88,8 +94,29 @@ public class HadithHindiTapTest {
         }
     }
 
-    private static int checkWords(int number, LinkedHadithHindi reader, TextView view,
-                                  List<HadithHindi.Span> parts) {
+    // Derive the expected selection directly from the pack IDs, independently of paired()
+    // and hindiGroup(). Shared phrases select all their IDs, split phrases all their pieces.
+    private static void checkSelection(String where, HadithHindi row, VoiceArabicText source,
+                                       LinkedHadithHindi reader, HadithHindi.Span part, boolean arabic) {
+        assertSame(where, part, ReflectionHelpers.getField(reader, "selected"));
+        int[] bounds = new int[part.words.length * 2];
+        for (int i = 0; i < part.words.length; i++) {
+            HadithHindi.Span word = row.source.get(part.words[i] - 1);
+            bounds[2 * i] = word.start;
+            bounds[2 * i + 1] = word.end;
+        }
+        assertArrayEquals(where, bounds, ReflectionHelpers.getField(source, "translationRanges"));
+        List<HadithHindi.Span> expected = new ArrayList<>();
+        for (HadithHindi.Span piece : row.translation) {
+            if (arabic ? Arrays.binarySearch(piece.words, part.words[0]) >= 0
+                    : Arrays.equals(piece.words, part.words)) expected.add(piece);
+        }
+        assertEquals(where, expected, ReflectionHelpers.getField(reader, "active"));
+    }
+
+    private static int checkWords(int number, HadithHindi row, VoiceArabicText source,
+                                  LinkedHadithHindi reader, TextView view, boolean allTaps) {
+        List<HadithHindi.Span> parts = view == source ? row.source : row.translation;
         Layout layout = view.getLayout();
         RoundedTextHighlight marker = new RoundedTextHighlight(view.getContext());
         RectF rect = new RectF();
@@ -107,6 +134,10 @@ public class HadithHindiTapTest {
                 assertTrue(where, marker.boundsForLine(layout, start, end, line, rect));
                 assertSame(where, part, reader.hit(view, parts, rect.centerX() + view.getTotalPaddingLeft(),
                         rect.centerY() + view.getTotalPaddingTop()));
+                if (allTaps) {
+                    touchCenter(view, rect);
+                    checkSelection(where, row, source, reader, part, view == source);
+                }
                 checked++;
                 start = end;
             }
@@ -144,6 +175,7 @@ public class HadithHindiTapTest {
         String fixture = System.getProperty("aaris.hadithFixture");
         Assume.assumeNotNull(fixture);
         Context context = RuntimeEnvironment.getApplication();
+        boolean allTaps = Boolean.getBoolean("aaris.hadithAllTaps");
         int readings = 0, ar = 0, hi = 0;
         try (var input = Files.newBufferedReader(Path.of(fixture))) {
             for (String line; (line = input.readLine()) != null;) {
@@ -161,8 +193,8 @@ public class HadithHindiTapTest {
                 int width = new int[]{260, 340, 480}[n % 3];
                 measure(source, width);
                 measure(reader.hindi, width);
-                ar += checkWords(n, reader, source, row.source);
-                hi += checkWords(n, reader, reader.hindi, row.translation);
+                ar += checkWords(n, row, source, reader, source, allTaps);
+                hi += checkWords(n, row, source, reader, reader.hindi, allTaps);
                 // Repeated identical words must move the painted range, even if the
                 // footer has the same text. Check every occurrence in both directions.
                 if (n == 2127 || n == 2150 || n == 2467 || n == 2529 || n == 2562) {
@@ -190,11 +222,19 @@ public class HadithHindiTapTest {
                 if (n == 1) checkTap(row, source, reader, footer, 49, "इरादा");
                 if (n == 358) checkTap(row, source, reader, footer, 168, "सिवा");
                 if (n == 1000) checkTap(row, source, reader, footer, 42, "नहीं");
+                if (n == 1013) checkTap(row, source, reader, footer, 33, "नहीं");
+                if (n == 1014) checkTap(row, source, reader, footer, 35, "नहीं");
+                if (n == 1017) checkTap(row, source, reader, footer, 37, "नहीं");
                 if (n == 1001) checkTap(row, source, reader, footer, 24, "सूरज को");
                 if (n == 1002) checkTap(row, source, reader, footer, 52, "ग्रहण लगता");
                 if (n == 1018) {
                     checkTap(row, source, reader, footer, 27, "उन्नीस दिन");
                     checkTap(row, source, reader, footer, 34, "उन्नीस दिन");
+                }
+                if (n == 1102) checkTap(row, source, reader, footer, 45, "और इशा");
+                if (n == 1483) {
+                    checkTap(row, source, reader, footer, 63, "ज़ुबैर को");
+                    checkTap(row, source, reader, footer, 73, "ज़ुबैर के पास");
                 }
                 if (n == 1607) {
                     for (int index : new int[]{34, 42, 50}) {
@@ -209,6 +249,7 @@ public class HadithHindiTapTest {
             }
         }
         assertEquals(HadithHindiPack.COUNT + HadithHindiPack.EXTENSION.count, readings);
+        if (allTaps) System.out.printf("Verified %d complete touch selections%n", ar + hi);
         System.out.printf("Checked %d Arabic and %d Hindi word centers in %d readings%n", ar, hi, readings);
     }
 }
