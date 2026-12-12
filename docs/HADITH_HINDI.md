@@ -14,7 +14,7 @@ meaning. Some terms, including वुज़ू and इक़ामत, have an e
 language. Tap the selected word again to hide or show the strip without moving the highlight.
 Long press still selects text for copying.
 
-The draft covers records 1–1,000 and 4,000–4,900 in this edition. Numbering can vary
+The draft covers records 1–1,000 and 4,000–5,000 in this edition. Numbering can vary
 across editions. Other records keep their existing Arabic reader.
 
 ## Source and format
