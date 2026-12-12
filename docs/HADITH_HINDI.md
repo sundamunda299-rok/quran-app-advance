@@ -14,8 +14,11 @@ meaning. Some terms, including वुज़ू and इक़ामत, have an e
 language. Tap the selected word again to hide or show the strip without moving the highlight.
 Long press still selects text for copying.
 
-The draft covers records 1–1,000 in this edition. Numbering can vary
+The draft covers records 1–2,000 in this edition. Numbering can vary
 across editions. Other records keep their existing Arabic reader.
+Records 1–1,000 are unchanged. After updating from the 1,000-record version,
+tap the download button again to install the expanded pack. Each download
+is stored under its own SHA-256 and includes both ranges.
 
 ## Source and format
 
@@ -53,7 +56,7 @@ python3 tools/check_offline_contract.py
 python3 tools/check_hadith_hindi.py --dependencies "$DEPS" --apk app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The host test opens all 1,000 target numbers and checks availability, each shipped link
+The host test opens all 2,000 target numbers and checks availability, each shipped link
 in both directions, repeated words, changed Arabic, truncated and corrupt files and reopening
 from disk. Add `--download` to test the pinned GitHub file explicitly. CI uses local files.
 
@@ -70,9 +73,16 @@ mvn -f "$TEST_DIR/pom.xml" -Dtest=HadithHindiTapTest -Daaris.hadithFixture="$TES
 The fixture test shapes every reading in Android API 35 with widths of 260, 340 and
 480 pixels assigned in rotation. It checks the center of each word against the reader's
 hit test, including wrapped continuations. Full touch events are exercised on a repeated
-word example and on records 1, 358 and 1,000. Without the fixture only the example runs.
+word example and on records 1, 358, 1,000, 1,001, 1,002, 1,018, 1,607 and 2,000.
+These taps check the selected ranges in both scripts as well as the meaning strip.
+Without the fixture only the example runs.
 
 The host checks also cover specific correspondences such as **إلا → सिवा** in 358,
 **بين → बीच** in 702 and **لا → नहीं** in 1,000. The latter must stay separate from
-the two parts of **ग्रहण … लगता**. These checks establish coverage and catch regressions
-in selected readings. They cannot certify the religious meaning of all 1,000 translations.
+the two parts of **ग्रहण … लगता**. In 1,018 each **उन्नीस दिन** corresponds to
+its own pair of Arabic words. In 1,607 each of the three **لا حرج** responses must
+select its own **कोई हरज नहीं**. In 2,000 the mention of **मुलामसा** and its definition
+have separate links even though they share a gloss.
+
+These checks establish coverage and catch regressions in selected readings.
+They cannot certify the religious meaning of the translations.

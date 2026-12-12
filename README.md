@@ -63,7 +63,7 @@ phrase/token search indexes Arabic; multilingual collection-name and number pars
 imply Hindi, Urdu or English narration text is installed. This is not a claim that every collection in
 the wider Sunnah.com catalog is vendored.
 
-An optional [Bukhari Hindi reading pack](docs/HADITH_HINDI.md) covers records 1–1,000 of this edition.
+An optional [Bukhari Hindi reading pack](docs/HADITH_HINDI.md) covers records 1–2,000 of this edition.
 Tap **आसान हिंदी डाउनलोड करें** on a supported record to install it. The APK contains
 only its identifiers and integrity metadata. Tap a word in either script to see its counterpart.
 
