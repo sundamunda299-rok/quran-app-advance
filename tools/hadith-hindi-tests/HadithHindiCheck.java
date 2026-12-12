@@ -96,6 +96,8 @@ public final class HadithHindiCheck {
                         require(row.meaning(row.paired(row.source.get(31), true)).contains("छूते"));
                     }
                     if (n == 2032) {
+                        require(row.meaning(row.paired(row.source.get(16), true)).contains("नाम"));
+                        require(row.meaning(row.paired(row.source.get(31), true)).contains("सिक्का"));
                         for (var word : row.source) {
                             if (word.read(ar).equals("مِنْ")) require(row.meaning(row.paired(word, true)).equals("से"));
                         }
@@ -111,6 +113,14 @@ public final class HadithHindiCheck {
                         expect(row, 31, "ईमानदार");
                     }
                     if (n == 2106) expect(row, 25, "कुछ और जोड़ते हैं");
+                    if (n == 2529) {
+                        for (int pos : new int[]{1425, 1527, 1822}) expect(row, pos, "बसीर");
+                        expect(row, 1851, "हदीस");
+                    }
+                    if (n == 2562) {
+                        expect(row, 58, "नेकी");
+                        expect(row, 75, "नेकी");
+                    }
                     if (n == 2467) {
                         for (int pos : new int[]{19, 1229, 1231}) expect(row, pos, "उरवा");
                         for (int pos : new int[]{1238, 1258}) expect(row, pos, "इसी तरह बताया");

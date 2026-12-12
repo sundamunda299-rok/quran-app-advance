@@ -140,10 +140,12 @@ public class HadithHindiTapTest {
                 hi += checkWords(n, reader, reader.hindi, row.translation);
                 // Repeated identical words must move the painted range, even if the
                 // footer has the same text. Check every occurrence in both directions.
-                if (n == 2127 || n == 2150 || n == 2467) {
+                if (n == 2127 || n == 2150 || n == 2467 || n == 2529 || n == 2562) {
                     int[] positions = n == 2127 ? new int[]{35, 59, 86}
                             : n == 2150 ? new int[]{55, 82}
-                            : new int[]{19, 1229, 1231, 1238, 1258};
+                            : n == 2467 ? new int[]{19, 1229, 1231, 1238, 1258}
+                            : n == 2529 ? new int[]{1425, 1527, 1822, 1851}
+                            : new int[]{58, 75};
                     for (int pos : positions) {
                         HadithHindi.Span word = row.source.get(pos - 1);
                         List<HadithHindi.Span> pair = row.paired(word, true);
