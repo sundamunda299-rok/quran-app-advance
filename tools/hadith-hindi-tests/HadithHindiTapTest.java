@@ -196,7 +196,8 @@ public class HadithHindiTapTest {
                         new ScrollView(context), new Appearance(), false);
                 int[] widths = {260, 340, 480};
                 int firstWidth = n % widths.length;
-                int layouts = n >= 6001 ? widths.length : 1;
+                boolean allWidths = (n >= 2001 && n <= 3000) || n >= 6001;
+                int layouts = allWidths ? widths.length : 1;
                 for (int i = 0; i < layouts; i++) {
                     int width = widths[(firstWidth + i) % widths.length];
                     measure(source, width);

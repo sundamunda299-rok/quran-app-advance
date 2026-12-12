@@ -112,7 +112,7 @@ mvn -f "$TEST_DIR/pom.xml" -Dtest=HadithHindiTapTest -Daaris.hadithFixture="$TES
 ```
 
 The fixture test lays out each reading in Android API 35 at 260, 340 or 480 pixels
-in rotation. It checks all three widths for records 6,001–7,008.
+in rotation. It checks all three widths for records 2,001–3,000 and 6,001–7,008.
 It checks the center of each word against the reader's
 hit test, including wrapped continuations. Full touch events are exercised on a repeated
 word example and on records 1, 358, 1,000, 1,001, 1,002, 1,013, 1,014, 1,017,
