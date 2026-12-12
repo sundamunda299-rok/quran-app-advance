@@ -41,14 +41,29 @@ final class HadithHindiPack {
     }
 
     static final Volume ORIGINAL = new Volume(1, COUNT, BYTES, REVISION, SHA256, PATH);
-    static final Volume EXTENSION = new Volume(2001, 1000, 3098071,
-            "6299181636d87e25c5393cf055a30c49360586f3",
-            "317ac56b74e1bf02aad7fbb04d2b7dbdcde4637883c5598285cfc66934c8f090",
-            "data/hadith/easy-hi/bukhari-v1-2001.jsonl");
+
+    static final Volume[] VOLUMES = {
+            ORIGINAL,
+            new Volume(2001, 1000, 3098071,
+                    "6299181636d87e25c5393cf055a30c49360586f3",
+                    "317ac56b74e1bf02aad7fbb04d2b7dbdcde4637883c5598285cfc66934c8f090",
+                    "data/hadith/easy-hi/bukhari-v1-2001.jsonl"),
+            new Volume(5000, 1, 2917,
+                    "d5844b4c43cbdaba3c8e9b0a652b08d152397eb9",
+                    "5b7bd6389bcd28265695ae01977c2f736fb6ab512a8f27d56d4e7066ad1e5039",
+                    "data/hadith/easy-hi/bukhari-v1-5000.jsonl"),
+            new Volume(5001, 999, 2683275,
+                    "d5844b4c43cbdaba3c8e9b0a652b08d152397eb9",
+                    "57a4c80bb2e42f18411c854e09675e06fe2fad22d4d1a8945da5711b870839e6",
+                    "data/hadith/easy-hi/bukhari-v1-5001.jsonl"),
+            new Volume(6000, 1, 6414,
+                    "d5844b4c43cbdaba3c8e9b0a652b08d152397eb9",
+                    "9592dcb84e567f601ed122c1b5b3fd1d5950ca0f83caa1b4a159d311446c1bc4",
+                    "data/hadith/easy-hi/bukhari-v1-6000.jsonl"),
+    };
 
     static Volume volumeFor(int number) {
-        if (ORIGINAL.contains(number)) return ORIGINAL;
-        if (EXTENSION.contains(number)) return EXTENSION;
+        for (Volume volume : VOLUMES) if (volume.contains(number)) return volume;
         return null;
     }
 
