@@ -174,6 +174,12 @@ public class HadithHindiTapTest {
                         checkTap(row, source, reader, footer, 102, "दो क़ीरात");
                         checkTap(row, source, reader, footer, 115, "दो क़ीरात");
                     }
+                    case 3311 -> checkTap(row, source, reader, footer, 79, "पंद्रह");
+                    case 3312 -> checkTap(row, source, reader, footer, 19, "चौदह");
+                    case 3313 -> {
+                        for (int index : new int[]{215, 226, 237, 248})
+                            checkTap(row, source, reader, footer, index, "दस लोगों को");
+                    }
                     case 4000 -> {
                         for (int index : new int[]{65, 82, 100})
                             checkTap(row, source, reader, footer, index, "अगर");

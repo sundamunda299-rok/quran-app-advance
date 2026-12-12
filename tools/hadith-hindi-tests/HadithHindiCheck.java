@@ -145,6 +145,17 @@ public final class HadithHindiCheck {
                         expect(row, 33, "ग़िफ़ार");
                         expect(row, 34, "और अशजा");
                     }
+                    if (n == 3311 || n == 3312) {
+                        int tens = n == 3311 ? 79 : 19;
+                        var firstDigit = row.paired(row.source.get(tens - 1), true);
+                        require(firstDigit.size() == 1);
+                        require(firstDigit.equals(row.paired(row.source.get(tens), true)));
+                        require(firstDigit.get(0).read(row.hindi).equals(n == 3311 ? "पंद्रह" : "चौदह"));
+                        expect(row, tens + 2, n == 3311 ? "सौ थे" : "सौ");
+                    }
+                    if (n == 3313) {
+                        for (int i : new int[]{215, 226, 237, 248}) expect(row, i, "दस लोगों को");
+                    }
                     if (n == 4000) {
                         expect(row, 76, "पाँच");
                         expect(row, 77, "नमाज़ें");
