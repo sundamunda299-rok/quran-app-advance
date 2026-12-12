@@ -114,6 +114,16 @@ public class HadithHindiTapTest {
         return checked;
     }
 
+    private static void checkTap(HadithHindi row, VoiceArabicText source,
+                                 LinkedHadithHindi reader, TextView footer, int index, String expected) {
+        HadithHindi.Span word = row.source.get(index - 1);
+        tap(source, word);
+        assertTrue(footer.getText().toString().contains(expected));
+        tap(reader.hindi, row.paired(word, true).get(0));
+        assertTrue(footer.getText().toString().contains(word.read(row.arabic)));
+        assertTrue(footer.getText().toString().contains(expected));
+    }
+
     @Test public void installedCorpusHitTargets() throws Exception {
         String fixture = System.getProperty("aaris.hadithFixture");
         Assume.assumeNotNull(fixture);
@@ -137,19 +147,31 @@ public class HadithHindiTapTest {
                 measure(reader.hindi, width);
                 ar += checkWords(n, reader, source, row.source);
                 hi += checkWords(n, reader, reader.hindi, row.translation);
-                if (n == 1 || n == 358 || n == 1000 || n == 2002) {
-                    int index = n == 1 ? 49 : n == 358 ? 168 : n == 2002 ? 32 : 42;
-                    String expected = n == 1 ? "इरादा" : n == 358 ? "सिवा" : n == 2002 ? "छूते" : "नहीं";
-                    HadithHindi.Span word = row.source.get(index - 1);
-                    tap(source, word);
-                    assertTrue(footer.getText().toString().contains(expected));
-                    tap(reader.hindi, row.paired(word, true).get(0));
-                    assertTrue(footer.getText().toString().contains(word.read(row.arabic)));
-                    assertTrue(footer.getText().toString().contains(expected));
+                switch (n) {
+                    case 1 -> checkTap(row, source, reader, footer, 49, "इरादा");
+                    case 358 -> checkTap(row, source, reader, footer, 168, "सिवा");
+                    case 1000 -> checkTap(row, source, reader, footer, 42, "नहीं");
+                    case 2002 -> checkTap(row, source, reader, footer, 32, "छूते");
+                    case 3000 -> checkTap(row, source, reader, footer, 44, "मैंने देखा");
+                    case 3004 -> {
+                        checkTap(row, source, reader, footer, 37, "तीस");
+                        checkTap(row, source, reader, footer, 58, "साठ");
+                    }
+                    case 3034 -> {
+                        for (int index : new int[]{34, 37, 42})
+                            checkTap(row, source, reader, footer, index, "किसने");
+                    }
+                    case 4000 -> {
+                        for (int index : new int[]{65, 82, 100})
+                            checkTap(row, source, reader, footer, index, "अगर");
+                        checkTap(row, source, reader, footer, 93, "हक़दार");
+                    }
                 }
             }
         }
-        assertEquals(HadithHindiPack.COUNT + HadithHindiPack.EXTENSION.count, readings);
+        int total = 0;
+        for (HadithHindiPack.Volume volume : HadithHindiPack.VOLUMES) total += volume.count;
+        assertEquals(total, readings);
         System.out.printf("Checked %d Arabic and %d Hindi word centers in %d readings%n", ar, hi, readings);
     }
 }

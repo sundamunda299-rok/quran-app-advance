@@ -46,9 +46,25 @@ final class HadithHindiPack {
             "3c5d75cb97308aa3ebc1e80706218215b7861a2b563a8462dc8405d3c7f6b646",
             "data/hadith/easy-hi/bukhari-v1-2001.jsonl");
 
+    // Keep the boundary reading separate from the adjacent translation project.
+    static final Volume[] VOLUMES = {
+            ORIGINAL, EXTENSION,
+            new Volume(3000, 1, 4534,
+                    "a4fa17761936d083b66aad1ea1973b473ea46166",
+                    "f87bc45bbca9247fb39e094f949ad3c3b94a8e5148279fafd3ac9f3d0b54c71d",
+                    "data/hadith/easy-hi/bukhari-v1-3000.jsonl"),
+            new Volume(3001, 50, 125694,
+                    "a4fa17761936d083b66aad1ea1973b473ea46166",
+                    "b2877211cf0e0717aaeed6de383b21a19853d5c59e0530a27c48bb757185de28",
+                    "data/hadith/easy-hi/bukhari-v1-3001.jsonl"),
+            new Volume(4000, 1, 5324,
+                    "a4fa17761936d083b66aad1ea1973b473ea46166",
+                    "066da00a4dec544b50c0eee9c608928353617032067decd57e539260ed5b691a",
+                    "data/hadith/easy-hi/bukhari-v1-4000.jsonl"),
+    };
+
     static Volume volumeFor(int number) {
-        if (ORIGINAL.contains(number)) return ORIGINAL;
-        if (EXTENSION.contains(number)) return EXTENSION;
+        for (Volume volume : VOLUMES) if (volume.contains(number)) return volume;
         return null;
     }
 
