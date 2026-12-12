@@ -17,7 +17,10 @@ public final class HadithHindiCheck {
     private static void expect(HadithHindi row, int position, String hindi) {
         var source = row.source.get(position - 1);
         var linked = row.paired(source, true);
-        require(linked.size() == 1 && linked.get(0).read(row.hindi).equals(hindi));
+        if (linked.size() != 1 || !linked.get(0).read(row.hindi).equals(hindi)) {
+            throw new AssertionError("Arabic position " + position + " (" + source.read(row.arabic)
+                    + ") expected " + hindi + ", found " + row.meaning(linked));
+        }
         require(row.paired(linked.get(0), false).equals(java.util.List.of(source)));
     }
 
@@ -41,7 +44,7 @@ public final class HadithHindiCheck {
                 supported[n] = true;
             }
         }
-        require(supported[6001] && supported[7008]);
+        for (int n = 6001; n <= 7008; n++) require(supported[n]);
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "7009"));
         for (int n = 0; n < supported.length; n++)
             require(HadithHindiPack.supports(HadithHindi.PREFIX + n) == supported[n]);
@@ -124,6 +127,23 @@ public final class HadithHindiCheck {
                         require(row.hindiGroup(negative.get(1)).equals(negative));
                         expect(row, 94, "सिर्फ़ एक");
                     }
+                    if (n == 6030 || n == 6394 || n == 6404 || n == 6725 || n == 6620) {
+                        int pos = switch (n) {
+                            case 6404 -> 20;
+                            case 6725 -> 12;
+                            case 6620 -> 69;
+                            default -> 2;
+                        };
+                        expect(row, pos, n == 6725 ? "तौबा" : "सदक़ा");
+                        String gloss = row.meaning(row.paired(row.source.get(pos - 1), true));
+                        require(gloss.contains(n == 6620 ? "दान" : "नाम"));
+                    }
+                    if (n == 6030) {
+                        expect(row, 25, "क़यामत");
+                        expect(row, 40, "तुम्हारी क़यामत");
+                        require(row.meaning(row.paired(row.source.get(24), true)).contains("हिसाब"));
+                        require(row.meaning(row.paired(row.source.get(39), true)).contains("मौत"));
+                    }
                     if (n == 6133) expect(row, 48, "तीन");
                     if (n == 6158) expect(row, 104, "पाँच");
                     if (n == 6188) {
@@ -180,6 +200,48 @@ public final class HadithHindiCheck {
                         expect(row, 729, "उन्हें निकालूँगा");
                         expect(row, 788, "उन्हें निकालूँगा");
                         expect(row, 848, "उन्हें निकालूँगा");
+                    }
+                    if (n == 6895) {
+                        expect(row, 80, "जहन्नम के लिए");
+                        require(row.meaning(row.paired(row.source.get(79), true)).contains("दूसरी रिवायतों"));
+                    }
+                    if (n == 6902 || n == 6908) {
+                        int verb = n == 6902 ? 68 : 90;
+                        var word = row.source.get(verb - 1);
+                        var phrase = row.paired(word, true);
+                        require(phrase.size() == 3);
+                        require(row.meaning(phrase).equals(n == 6902 ? "तुम्हें दिया गया" : "उन्हें दिया गया"));
+                        for (var part : phrase) require(row.hindiGroup(part).equals(phrase));
+                    }
+                    if (n == 6942) {
+                        expect(row, 5, "तुम ख़र्च करो");
+                        expect(row, 6, "मैं ख़र्च करूँगा");
+                    }
+                    if (n == 6954) {
+                        expect(row, 81, "अल-इस्कंदरिया");
+                        require(row.meaning(row.paired(row.source.get(80), true)).contains("शरह"));
+                    }
+                    if (n == 6956) {
+                        expect(row, 189, "जौ के एक दाने");
+                        expect(row, 229, "एक कण");
+                        expect(row, 231, "राई के एक दाने");
+                        expect(row, 385, "चौथी बार");
+                    }
+                    if (n == 6963) {
+                        expect(row, 413, "पचास");
+                        expect(row, 437, "पचास");
+                        expect(row, 490, "दस");
+                        expect(row, 506, "पाँच");
+                        expect(row, 596, "पचास हैं");
+                        expect(row, 601, "पाँच हैं");
+                    }
+                    if (n == 6986) {
+                        expect(row, 74, "आ");
+                        expect(row, 75, "आ");
+                        expect(row, 76, "आ");
+                    }
+                    if (n == 7000) {
+                        expect(row, 102, "पाँच");
                     }
                     if (n == 7008) {
                         int previous = -1;

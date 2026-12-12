@@ -6,24 +6,43 @@ voice following and evidence export.
 
 ## Reading and coverage
 
-Open the individual Hadith in the Bukhari collection and tap **आसान हिंदी डाउनलोड करें**.
-Each download covers the range shown on the button. The original download stays usable. A tap in either script marks the corresponding
-words. For a split meaning like “मैंने … सुना”, tapping either part selects both
-parts of that occurrence. The strip above navigation shows the Arabic and a short Hindi
-meaning. Some terms, including वुज़ू and इक़ामत, have an extra explanation there. Tap the strip to scroll to the other
-language. Tap the selected word again to hide or show the strip without moving the highlight.
-Long press still selects text for copying.
+Open a Bukhari record and tap **आसान हिंदी डाउनलोड करें**. The caption above
+the button shows which volume will download. You can keep using each installed
+volume offline. Numbering follows this edition and can differ from other editions.
 
-The draft covers records 1–1,000, 6,001–6,900 and 7,001–7,008 in this edition. Numbering can vary
-across editions. Other records keep their existing Arabic reader.
+| Records | Download |
+| --- | --- |
+| 1–1,000 | [Original volume](../data/hadith/easy-hi/bukhari-v1.jsonl) |
+| 6,001–7,000 | [1,000 readings](../data/hadith/easy-hi/bukhari-v1-6001.jsonl) |
+| 7,001–7,008 | [Final 8 readings](../data/hadith/easy-hi/bukhari-v1-7001.jsonl) |
+
+The Arabic reader works for every record. A tap in either script marks the corresponding
+words. For a split meaning like “मैंने … सुना”, tapping either part selects both parts
+of that occurrence. The strip above navigation shows the Arabic and a short Hindi
+meaning. Some words, including वुज़ू and इक़ामत, have an extra explanation there.
+Tap the strip to scroll to the other language. Tap the selected word again to hide
+or show the strip without moving the highlight. Long press still selects text for copying.
+
+## Notes for bilingual reviewers
+
+The last two volumes cover 1,008 records. All 74,420 Arabic word positions have links.
+The source text, including the following readings that warrant particular review, stays
+unchanged. The Hindi notes draw on the accompanying Arabic commentary in the
+[repository snapshot](../source-vault/hadith/open-hadith-data/vocalized/bukhari.csv.gz).
+
+| Record | Arabic position | What to check |
+| --- | --- | --- |
+| 6,030 | 25 and 40 | The first question mentions the Hour. For **ساعتكم**, the gloss follows Hisham's explanation at the end of this report, “तुम्हारी मौत”. |
+| 6,895 | 80 | This narration reads **للنار**. The Hindi keeps “जहन्नम के लिए” and the tap note flags the parallel reading about Paradise discussed in the commentary. |
+| 6,954 | 81 | The snapshot has **الإسكندرية**. The Hindi marks this as a textual issue. Compare **فاسحكوني** in the commentary and **فاسهكوني** in 6,000, both describing grinding. |
+| 6,963 | 352–407 | Check the sequence of prophets and the wording of the approach near Sidrat al-Muntaha against this specific narration. |
 
 ## Source and format
 
 The original Hindi drafts were written with AI assistance from the vocalized narration column
 in the repository's [Open-Hadith-Data](https://github.com/mhashim6/Open-Hadith-Data)
 snapshot at revision `1515f6cba21efed20d8916bf55acef1dffa0d2d5`. Repeated transmission
-formulas and names use shared Hindi wording. No third-party translation or commentary is
-imported. See the [source license](../source-vault/hadith/open-hadith-data/LICENSE).
+formulas and names use shared Hindi wording. No third-party Hindi translation is imported. See the [source license](../source-vault/hadith/open-hadith-data/LICENSE).
 
 Each line in an [editable volume](../data/hadith/easy-hi/) is a JSON array.
 The first two fields are the record number and the SHA-256 of the displayed Arabic UTF-8
@@ -67,16 +86,23 @@ python3 tools/check_hadith_hindi.py --dependencies "$DEPS" --tap-fixture "$TEST_
 mvn -f "$TEST_DIR/pom.xml" -Dtest=HadithHindiTapTest -Daaris.hadithFixture="$TEST_DIR/rows.tsv" test
 ```
 
-The fixture test shapes every reading in Android API 35 with widths of 260, 340 and
-480 pixels assigned in rotation. It checks the center of each word against the reader's
-hit test, including wrapped continuations. Full touch events are exercised on a repeated
-word example and on records 1, 358, 1,000, 6,001, 6,010, 6,133, 6,158, 6,188, 6,328, 6,400, 6,525, 6,613, 6,614, 6,766, 6,861, 6,885, 6,886 and 7,008. Without the fixture only the example runs.
+With the fixture, Robolectric lays out every record at each of 260, 340 and 480 pixels
+on Android API 35. For each script the test checks the center of every word, including
+wrapped continuations, against the reader’s hit test. It also sends touch events in both
+directions on selected records. Without the fixture only the synthetic example runs.
 
-The host checks also cover specific correspondences such as **إلا → सिवा** in 358,
-**بين → बीच** in 702 and **لا → नहीं** in 1,000. The latter must stay separate from
-the two parts of **ग्रहण … लगता**. These checks establish coverage and catch regressions
-in selected readings. In 6,001 the two occurrences of **الجيش** have separate links. In
-6,010 **فلم** maps to both parts of **मगर … न**. The two mentions of **अल्लाह** at
-the end of 7,008 select distinct occurrences. The last question in 6,400 links **لِمَ**
-and **لَمْ** to **क्यों** and **नहीं** separately. Passing these checks cannot certify the
-religious meaning of the translations.
+The tests include cases where the same word appears more than once or the meaning
+depends on context.
+
+- In 6,001 the two occurrences of **الجيش** have separate links. In 6,010 **فلم**
+  maps to both parts of **मगर … न**.
+- **सदक़ा** is a narrator’s name in 6,030 and a donation in 6,620. The last question
+  in 6,400 links **لِمَ** and **لَمْ** to **क्यों** and **नहीं** separately.
+- In 6,902 and 6,908 the passive verbs link to “तुम्हें दिया गया” and “उन्हें दिया गया”
+  respectively. In 6,942 **أَنْفِقْ** and **أُنْفِقْ** have different speakers.
+- In 6,963 the checks distinguish fifty, ten and five prayers. In 6,986 each **आ**
+  has its own link. The two mentions of **अल्लाह** at the end of 7,008 select
+  distinct occurrences.
+
+These tests verify the data and the reader. A bilingual reviewer still needs to check
+the religious meaning of each translation.
