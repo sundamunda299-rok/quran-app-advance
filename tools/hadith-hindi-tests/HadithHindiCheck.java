@@ -204,6 +204,16 @@ public final class HadithHindiCheck {
                         expect(row, n == 3681 ? 79 : 36, "सुन रहे हैं");
                         expect(row, n == 3681 ? 86 : 51, "पता चल गया है");
                     }
+                    if (n == 3746) {
+                        expect(row, 47, "नौ");
+                        expect(row, 48, "बेटियाँ");
+                        expect(row, 51, "नौ");
+                        expect(row, 52, "बहनें");
+                    }
+                    if (n == 3747) {
+                        expect(row, 35, "छह");
+                        expect(row, 36, "बेटियाँ");
+                    }
                     if (n == 4000) {
                         expect(row, 76, "पाँच");
                         expect(row, 77, "नमाज़ें");
