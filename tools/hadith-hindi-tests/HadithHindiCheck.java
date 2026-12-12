@@ -62,7 +62,8 @@ public final class HadithHindiCheck {
             require(HadithHindiPack.supports(HadithHindi.PREFIX + n) == supported[n]);
         for (int n = 1; n <= 2000; n++) require(supported[n]);
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "01001"));
-        for (int n = 5000; n <= 7008; n++) require(supported[n]);
+        require(!HadithHindiPack.supports(HadithHindi.PREFIX + "04000"));
+        for (int n = 4000; n <= 7008; n++) require(supported[n]);
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "7009"));
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "06001"));
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "07008"));
@@ -244,7 +245,37 @@ public final class HadithHindiCheck {
                         expect(row, 52, "मुलामसा का मतलब है");
                         expect(row, 55, "न");
                     }
+                    if (n == 4000) {
+                        for (int i : new int[]{69, 86, 104}) expect(row, i, "इस बात में");
+                        require(row.meaning(row.paired(row.source.get(109), true)).contains("ज़ुल्म"));
+                    }
+                    if (n == 4001) {
+                        expect(row, 34, "इब्राहीम को");
+                        expect(row, 76, "इब्राहीम को");
+                        var firstVerb = row.paired(row.source.get(31), true);
+                        var secondVerb = row.paired(row.source.get(73), true);
+                        require(firstVerb.size() == 2 && secondVerb.size() == 2);
+                        require(row.hindiGroup(firstVerb.get(1)).equals(firstVerb));
+                        require(firstVerb.get(1).end < secondVerb.get(0).start);
+                    }
+                    if (n == 4020) {
+                        expect(row, 23, "नबीज़");
+                        require(row.meaning(row.paired(row.source.get(22), true)).contains("भिगो"));
+                    }
+                    if (n == 4851) expect(row, 16, "तलाक़ दी");
+                    if (n == 4899) {
+                        for (int i : new int[]{39, 49, 59}) expect(row, i, "कोई तौबा करने वाला है");
+                    }
+                    if (n == 4953) {
+                        expect(row, 92, "बेटी हैं");
+                        expect(row, 93, "मेरे भाई की");
+                    }
+                    if (n == 4963) {
+                        expect(row, 66, "या");
+                        expect(row, 67, "तोहफ़ा है");
+                    }
                     if (n == 5000) {
+                        expectMeaning(row, 40, "शोरबे");
                         expect(row, 53, "लौकी के टुकड़े");
                         expect(row, 65, "लौकी");
                     }

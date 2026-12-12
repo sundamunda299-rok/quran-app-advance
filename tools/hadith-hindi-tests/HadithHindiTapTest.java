@@ -175,12 +175,17 @@ public class HadithHindiTapTest {
         Assume.assumeNotNull(fixture);
         Context context = RuntimeEnvironment.getApplication();
         boolean allTaps = Boolean.getBoolean("aaris.hadithAllTaps");
+        // Allow exhaustive touch tests to run in independent JVMs on memory-limited hosts.
+        int shards = Integer.getInteger("aaris.hadithShardCount", 1);
+        int shard = Integer.getInteger("aaris.hadithShard", 0);
+        assertTrue(shards > 0 && shard >= 0 && shard < shards);
         int readings = 0, ar = 0, hi = 0;
         try (var input = Files.newBufferedReader(Path.of(fixture))) {
             for (String line; (line = input.readLine()) != null;) {
-                readings++;
                 int tab = line.indexOf('\t');
                 int n = new JSONArray(line.substring(tab + 1)).getInt(0);
+                if (n % shards != shard) continue;
+                readings++;
                 HadithHindi row = new HadithHindi(HadithHindi.PREFIX + n,
                         line.substring(0, tab), line.substring(tab + 1));
                 VoiceArabicText source = new VoiceArabicText(context, row.arabic);
@@ -199,6 +204,19 @@ public class HadithHindiTapTest {
                     ar += checkWords(n, row, source, reader, source, allTaps);
                     hi += checkWords(n, row, source, reader, reader.hindi, allTaps);
                     if (n >= 6001) checkFinalVolume(n, row, source, reader, footer);
+                }
+                if (n == 4020) checkTap(row, source, reader, footer, 23, "भिगो");
+                if (n == 4851) checkTap(row, source, reader, footer, 16, "तलाक़");
+                if (n == 4899) {
+                    for (int i : new int[]{39, 49, 59}) checkTap(row, source, reader, footer, i, "तौबा");
+                }
+                if (n == 4953) {
+                    checkTap(row, source, reader, footer, 92, "बेटी");
+                    checkTap(row, source, reader, footer, 93, "भाई");
+                }
+                if (n == 4963) {
+                    checkTap(row, source, reader, footer, 66, "या");
+                    checkTap(row, source, reader, footer, 67, "तोहफ़ा");
                 }
                 if (n == 1) checkTap(row, source, reader, footer, 49, "इरादा");
                 if (n == 358) checkTap(row, source, reader, footer, 168, "सिवा");
@@ -229,6 +247,7 @@ public class HadithHindiTapTest {
                 }
                 switch (n) {
                     case 5000 -> {
+                        checkTap(row, source, reader, footer, 40, "शोरबे");
                         checkTap(row, source, reader, footer, 53, "लौकी");
                         checkTap(row, source, reader, footer, 65, "लौकी");
                     }
@@ -363,7 +382,11 @@ public class HadithHindiTapTest {
             }
         }
         int total = 0;
-        for (HadithHindiPack.Volume volume : HadithHindiPack.VOLUMES) total += volume.count;
+        for (HadithHindiPack.Volume volume : HadithHindiPack.VOLUMES) {
+            for (int n = volume.first; n < volume.first + volume.count; n++)
+                if (n % shards == shard) total++;
+        }
+        assertTrue(total > 0);
         assertEquals(total, readings);
         if (allTaps) System.out.printf("Verified %d complete touch selections%n", ar + hi);
         System.out.printf("Checked %d Arabic and %d Hindi word centers in %d readings%n", ar, hi, readings);
