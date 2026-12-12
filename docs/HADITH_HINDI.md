@@ -11,8 +11,7 @@ One download covers all available records. A tap in either script marks the corr
 words. The strip above navigation shows both sides. Tap the strip to scroll to the other
 language, or the selected word again to clear it. Long press still selects text for copying.
 
-The draft currently has 261 of the first 1,000 records. It covers 1–55, 129–180, 327–346,
-369, 480–522, 655–692, 830, 835–883, 942 and 1000. Other records keep their existing
+The draft currently has 334 of the first 1,000 records. It covers 1–180, 327–346, 369, 480–522, 655–692, 830, 835–883, 942, 1000. Other records keep their existing
 Arabic reader. Numbering is specific to this edition.
 
 ## Source and format
