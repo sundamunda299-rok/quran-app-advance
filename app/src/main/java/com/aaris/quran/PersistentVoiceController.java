@@ -62,7 +62,8 @@ public final class PersistentVoiceController implements AutoCloseable {
     private State state = State.OFF;
     private String detail = "Microphone off", languageTag = "hi-IN", detectedLanguage = "";
     private boolean allowSystemProvider, requestedAutoSwitch, automaticDisabled;
-    private boolean forceSystemProvider, onDevice, capabilityChecked, listeningStarted;
+    private boolean forceSystemProvider, preferPhone, basicRequest, onDevice, capabilityChecked, listeningStarted;
+    private String requestLanguage;
     private boolean speechObserved, stopRequested;
     private int onDeviceServiceFailures;
     private List<String> installedLanguages = Collections.emptyList();
@@ -89,12 +90,18 @@ public final class PersistentVoiceController implements AutoCloseable {
      * is not an enforceable privacy boundary on arbitrary speech providers.
      */
     public void start(String languageTag, boolean allowSystemProvider, boolean autoLanguageSwitch) {
+        start(languageTag, allowSystemProvider, autoLanguageSwitch, false);
+    }
+
+    /** Direct phone recognition is an explicit user choice, never an offline retry. */
+    public void start(String languageTag, boolean allowSystemProvider, boolean autoLanguageSwitch, boolean phoneOnly) {
         requireMainThread();
         if (policy.isClosed()) return;
+        boolean direct = allowSystemProvider && phoneOnly;
         String chosen = canonicalLanguage(languageTag);
         if (policy.isEnabled() && this.languageTag.equals(chosen)
                 && this.allowSystemProvider == allowSystemProvider
-                && requestedAutoSwitch == autoLanguageSwitch) return;
+                && requestedAutoSwitch == autoLanguageSwitch && preferPhone == direct) return;
         // Invalidate callbacks before cancellation can emit any provider callbacks.
         policy.stop();
         removeScheduledWork();
@@ -103,7 +110,9 @@ public final class PersistentVoiceController implements AutoCloseable {
         this.languageTag = chosen;
         this.allowSystemProvider = allowSystemProvider;
         requestedAutoSwitch = autoLanguageSwitch;
-        automaticDisabled = forceSystemProvider = capabilityChecked = false;
+        preferPhone = forceSystemProvider = direct;
+        requestLanguage = chosen;
+        basicRequest = automaticDisabled = capabilityChecked = false;
         onDeviceServiceFailures = 0;
         installedLanguages = Collections.emptyList();
         detectedLanguage = "";
@@ -177,11 +186,11 @@ public final class PersistentVoiceController implements AutoCloseable {
             }
             onDevice = nextOnDevice;
             if (!onDevice && !allowSystemProvider) {
-                unavailable(epoch, request, "An on-device speech service is unavailable. Choose a speech provider to continue.");
+                unavailable(epoch, request, "Offline speech unavailable. Tap for speech service.");
                 return;
             }
             if (!onDevice && !SpeechRecognizer.isRecognitionAvailable(context)) {
-                unavailable(epoch, request, "No speech service is installed. Typed search is still available.");
+                unavailable(epoch, request, "Enable a speech recognition service in phone settings.");
                 return;
             }
             if (recognizer == null) {
@@ -207,18 +216,19 @@ public final class PersistentVoiceController implements AutoCloseable {
         } catch (SecurityException exception) {
             unavailable(epoch, request, "Microphone access was denied. Check the app permission.");
         } catch (RuntimeException exception) {
-            finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT, "Speech service is reconnecting…");
+            serviceFailed(epoch, request, "Speech service is reconnecting…");
         }
     }
 
     private Intent recognitionIntent() {
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, requestLanguage)
                 .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
                 .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, VoiceTranscript.MAX_ALTERNATIVES);
         // Do not use enormous silence durations: providers may ignore them or delay finals.
         if (onDevice) intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+        if (basicRequest) return intent;
         if (Build.VERSION.SDK_INT >= 33 && !biasingPhrases.isEmpty()) {
             // This is only a provider hint, never an instruction to replace its transcript.
             intent.putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, new ArrayList<>(biasingPhrases));
@@ -262,9 +272,15 @@ public final class PersistentVoiceController implements AutoCloseable {
                     removeSupportFallback();
                     capabilityChecked = true;
                     installedLanguages = new ArrayList<>(installed);
-                    if (onDevice && !installed.isEmpty() && !containsLanguage(installed, languageTag)) {
-                        unsupportedLanguage(epoch, request);
-                    } else listen(epoch, request);
+                    if (onDevice && !installed.isEmpty()) {
+                        String model = installedLanguage(installed, languageTag);
+                        if (model == null) {
+                            unsupportedLanguage(epoch, request);
+                            return;
+                        }
+                        requestLanguage = model;
+                    }
+                    listen(epoch, request);
                 }
                 @Override public void unsupported(int error) {
                     if (!accepts(epoch, request) || listeningStarted) return;
@@ -309,12 +325,13 @@ public final class PersistentVoiceController implements AutoCloseable {
             installedLanguages = Collections.emptyList();
             switchBackend(epoch, request, "Offline speech is unavailable for this language. Connecting to your selected phone service…");
         } else {
-            unavailable(epoch, request, "Speech is unavailable for " + languageName() + ". Choose another language or install its speech model.");
+            unavailable(epoch, request, "No " + languageName() + " model. Tap for language or speech service.");
         }
     }
 
     private void switchBackend(long epoch, long request, String message) {
         if (!policy.retryWithNewBackend(epoch, request, now())) return;
+        if (forceSystemProvider) requestLanguage = languageTag;
         transcript.discardPartial(currentUtterance);
         removeScheduledWork();
         releaseRecognizer();
@@ -429,7 +446,7 @@ public final class PersistentVoiceController implements AutoCloseable {
         providerReady(epoch, request);
         removeProgressWatchdog();
         // Duplicate endpoints and late partials must never extend this deadline.
-        resultWatchdog = () -> finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT,
+        resultWatchdog = () -> serviceFailed(epoch, request,
                 "Speech results were delayed. Reconnecting…");
         main.postDelayed(resultWatchdog, RESULT_WAIT_MS);
         changeState(State.PROCESSING, message);
@@ -484,11 +501,21 @@ public final class PersistentVoiceController implements AutoCloseable {
             } else if (error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) {
                 finish(epoch, request, VoiceSessionPolicy.End.SILENCE, "Still on · Ready for your next phrase");
             } else if (error == SpeechRecognizer.ERROR_NO_MATCH) {
-                finish(epoch, request, VoiceSessionPolicy.End.NO_MATCH, "Still on · Please say the phrase again");
+                finish(epoch, request, VoiceSessionPolicy.End.NO_MATCH, "No words recognized. Check the voice language.");
             } else if (error == SpeechRecognizer.ERROR_TOO_MANY_REQUESTS) {
                 finish(epoch, request, VoiceSessionPolicy.End.RATE_LIMIT, "Speech provider is busy. Microphone will retry shortly…");
-            } else if (error == SpeechRecognizer.ERROR_SERVER_DISCONNECTED) {
-                serviceFailed(epoch, request, "Speech service disconnected. Reconnecting…");
+            } else if (error == SpeechRecognizer.ERROR_CLIENT && !basicRequest
+                    && Build.VERSION.SDK_INT >= 33 && (!biasingPhrases.isEmpty() || requestedAutoSwitch)) {
+                // Some engines reject optional extras even after reporting support.
+                basicRequest = automaticDisabled = capabilityChecked = true;
+                switchBackend(epoch, request, "Retrying with basic speech recognition…");
+            } else if (error == SpeechRecognizer.ERROR_SERVER_DISCONNECTED
+                    || error == SpeechRecognizer.ERROR_SERVER || error == SpeechRecognizer.ERROR_CLIENT) {
+                serviceFailed(epoch, request, "Speech service error. Retrying…");
+            } else if (error == SpeechRecognizer.ERROR_AUDIO || error == SpeechRecognizer.ERROR_RECOGNIZER_BUSY) {
+                finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT, "Mic busy. Check microphone access or close other recording apps.");
+            } else if (error == SpeechRecognizer.ERROR_NETWORK || error == SpeechRecognizer.ERROR_NETWORK_TIMEOUT) {
+                finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT, "Speech service offline. Check your connection.");
             } else {
                 finish(epoch, request, VoiceSessionPolicy.End.TRANSIENT, "Speech service is reconnecting… Tap the microphone to stop");
             }
@@ -578,13 +605,18 @@ public final class PersistentVoiceController implements AutoCloseable {
         return canonical.equals("und") ? "hi-IN" : canonical;
     }
 
-    private static boolean containsLanguage(List<String> languages, String wanted) {
+    // Providers can advertise only a regional model (e.g. ar-SA) for a generic request.
+    private static String installedLanguage(List<String> languages, String wanted) {
         String base = Locale.forLanguageTag(wanted).getLanguage();
+        String fallback = null;
         for (String value : languages) {
-            if (canonicalLanguage(value).equalsIgnoreCase(wanted)
-                    || Locale.forLanguageTag(value).getLanguage().equals(base)) return true;
+            if (value == null || value.trim().isEmpty()) continue;
+            Locale model = Locale.forLanguageTag(value.replace('_', '-'));
+            String tag = model.toLanguageTag();
+            if (tag.equalsIgnoreCase(wanted)) return tag;
+            if (fallback == null && model.getLanguage().equals(base)) fallback = tag;
         }
-        return false;
+        return fallback;
     }
 
     private boolean isRelevantLanguage(String value) {

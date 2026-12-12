@@ -6,6 +6,7 @@ import android.app.Dialog;
 import android.os.Bundle;
 import android.os.Looper;
 import android.speech.RecognitionSupport;
+import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
 import android.view.View;
 import android.view.ViewGroup;
@@ -79,6 +80,46 @@ public final class VoiceDispatchTest {
         // Every test owns a complete Application, including its copied source packs.
         try(java.util.stream.Stream<java.nio.file.Path> paths=java.nio.file.Files.walk(app.getFilesDir().toPath())){
             for(java.nio.file.Path path:(Iterable<java.nio.file.Path>)paths.sorted(java.util.Comparator.reverseOrder())::iterator)java.nio.file.Files.deleteIfExists(path);
+        }
+    }
+
+    @Test public void mutedPhoneDoesNotPretendToBeListening() throws Exception {
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
+            invoke(activity,"searchScreen");
+            android.media.AudioManager audio=activity.getSystemService(android.media.AudioManager.class);
+            audio.setMicrophoneMute(true);
+            try {
+                invoke(activity,"voiceSearch");pump(0);
+                assertEquals(PersistentVoiceController.State.UNAVAILABLE,field(activity,"voiceState"));
+                assertTrue(((String)field(activity,"voiceDetail")).contains("muted"));
+            } finally {audio.setMicrophoneMute(false);}
+            invoke(activity,"voiceSearch");readyProvider();
+            assertTrue(((PersistentVoiceController)field(activity,"voiceController")).isEnabled());
+        }
+    }
+
+    @Test public void liveArabicPartialReachesSearchAndAyahBeforeFinal() throws Exception {
+        app.getSharedPreferences("voice_session",0).edit().putString("language","hi-IN").putBoolean("auto_language",true).commit();
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            host.create().start().resume().visible();pump(30);MainActivity activity=host.get();
+            invoke(activity,"searchScreen");invoke(activity,"voiceSearch");pump(0);
+            SpeechRecognizer engine=ShadowSpeechRecognizer.getLatestSpeechRecognizer();
+            ShadowSpeechRecognizer provider=Shadows.shadowOf(engine);
+            provider.triggerSupportResult(new RecognitionSupport.Builder()
+                .setInstalledOnDeviceLanguages(Arrays.asList("hi-IN","ar-SA")).build());pump(0);
+            assertEquals("ar-SA",provider.getLastRecognizerIntent().getStringExtra(RecognizerIntent.EXTRA_LANGUAGE));
+            assertTrue(provider.getLastRecognizerIntent().getBooleanExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,false));
+            provider.triggerOnReadyForSpeech(new Bundle());pump(0);
+            String phrase="الحمد لله رب العالمين";
+            Bundle partial=new Bundle();
+            partial.putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION,new ArrayList<>(Collections.singletonList(phrase)));
+            provider.triggerOnPartialResults(partial);pump(15);
+            assertEquals(phrase,((EditText)field(activity,"searchField")).getText().toString());
+            await(()->!((List<?>)field(activity,"quranHits")).isEmpty(),45);
+            assertEquals("Q:1:2",((SearchEngine.Result)((List<?>)field(activity,"quranHits")).get(0)).ayah.id);
+            assertTrue(((PersistentVoiceController)field(activity,"voiceController")).isEnabled());
+            invoke(activity,"stopVoice");
         }
     }
 

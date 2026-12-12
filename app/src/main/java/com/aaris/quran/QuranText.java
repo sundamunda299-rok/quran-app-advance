@@ -8,7 +8,6 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.util.TypedValue;
-import android.view.accessibility.AccessibilityManager;
 import android.text.*;
 import android.text.style.ClickableSpan;
 import android.text.method.LinkMovementMethod;
@@ -32,7 +31,6 @@ final class QuranText extends ArabicText {
     private final RectF touchBounds = new RectF();
     private StaticLayout flipText;
     private int flipBackground;
-    private final Runnable closeFlip = this::closeMeaningFlip;
     private final String source;
     final boolean useHindiWordTouches;
     private final int touchSlop;
@@ -261,19 +259,11 @@ final class QuranText extends ArabicText {
             }
         }
         if (flipText == null) return;
-        removeCallbacks(closeFlip);
-        AccessibilityManager accessibility = getContext().getSystemService(AccessibilityManager.class);
-        int duration = 3200;
-        if (android.os.Build.VERSION.SDK_INT >= 29 && accessibility != null) {
-            duration = accessibility.getRecommendedTimeoutMillis(duration, AccessibilityManager.FLAG_CONTENT_TEXT);
-        }
-        postDelayed(closeFlip, duration);
         announceForAccessibility(meaning);
         invalidate();
     }
 
-    private void closeMeaningFlip() {
-        removeCallbacks(closeFlip);
+    void closeMeaningFlip() {
         if (flipText != null) {
             flipText = null;
             flippedStart = flippedEnd = -1;
