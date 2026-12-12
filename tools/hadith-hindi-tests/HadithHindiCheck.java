@@ -156,6 +156,17 @@ public final class HadithHindiCheck {
                     if (n == 3313) {
                         for (int i : new int[]{215, 226, 237, 248}) expect(row, i, "दस लोगों को");
                     }
+                    if (n == 3376) {
+                        int previous = -1;
+                        for (int i : new int[]{51, 76, 103}) {
+                            expect(row, i, "हाँ");
+                            expect(row, i + 1, "जीत मिलेगी");
+                            var answer = row.paired(row.source.get(i - 1), true).get(0);
+                            var victory = row.paired(row.source.get(i), true).get(0);
+                            require(previous < answer.start && answer.end < victory.start);
+                            previous = victory.end;
+                        }
+                    }
                     if (n == 4000) {
                         expect(row, 76, "पाँच");
                         expect(row, 77, "नमाज़ें");
