@@ -312,6 +312,50 @@ public final class HadithHindiCheck {
                     if (n >= 5000 && n <= 6000) {
                         require(!row.hindi.contains("। कि "));
                         require(!row.hindi.contains("  "));
+                        // Split Hindi pieces should select the same group in either direction.
+                        for (var word : row.source) {
+                            var linked = row.paired(word, true);
+                            if (linked.size() > 1) require(row.hindiGroup(linked.get(0)).equals(linked));
+                        }
+                    }
+                    if (n == 5034) expect(row, 10, "बुशैर");
+                    if (n == 5094) expect(row, 182, "खाता हूँ");
+                    if (n == 5180) expectMeaning(row, 44, "और पिया करते");
+                    if (n == 5240) expectMeaning(row, 49, "हमें रोका होता, तो");
+                    if (n == 5108) expectMeaning(row, 41, "तुम ख़रीद लोगे");
+                    if (n == 5145) expect(row, 102, "जुमे की नमाज़ का");
+                    if (n == 5873 || n == 5950 || n == 5240) {
+                        int position = n == 5873 ? 16 : n == 5950 ? 21 : 42;
+                        expectExactMeaning(row, position, "अगर न");
+                        if (n == 5873) expectExactMeaning(row, 51, "अगर न");
+                        require(row.hindi.contains("मौत की दुआ करने से न रोका होता"));
+                    }
+                    if (n == 5253) expectMeaning(row, 49, "आपने लोगों को भेजा");
+                    if (n == 5286) expect(row, 92, "भेजा");
+                    if (n == 5293) {
+                        expect(row, 4, "हब्बान ने");
+                        expectMeaning(row, 49, "जिसे भेजता था");
+                        expect(row, 51, "पर");
+                    }
+                    if (n == 5360) expect(row, 110, "नहीं");
+                    if (n == 5395) expect(row, 194, "नहीं");
+                    if (n == 5830 || n == 5890) expect(row, 7, "अपने पिता");
+                    if (n == 5808) expectExactMeaning(row, 100, "तुराब यानी मिट्टी");
+                    if (n == 5976) expect(row, 30, "पतली बेली हुई");
+                    if (n == 6000) expectMeaning(row, 27, "आपने ज़िक्र किया");
+                    // In these reports أَوَلَمْ introduces a question. Only أَوْلِمْ
+                    // calls for a wedding meal. The unvocalized spelling is identical.
+                    if (n >= 5000 && n <= 6000) {
+                        for (var word : row.source) {
+                            String token = word.read(row.arabic);
+                            if (token.equals("أَوَلَمْ")) {
+                                String subject = row.source.get(word.words[0]).read(row.arabic);
+                                expectExactMeaning(row, word.words[0], subject.equals("تَسْمَعِي")
+                                        ? "क्या तुमने नहीं" : "क्या आपने नहीं");
+                            } else if (token.equals("أَوْلِمْ")) {
+                                expectMeaning(row, word.words[0], "वलीमा यानी");
+                            }
+                        }
                     }
                     if (n == 5102) {
                         expect(row, 30, "खा लिए गए हैं");

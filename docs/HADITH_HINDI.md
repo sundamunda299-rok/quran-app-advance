@@ -99,7 +99,7 @@ mvn -f "$TEST_DIR/pom.xml" -Dtest=HadithHindiTapTest -Daaris.hadithFixture="$TES
 ```
 
 The fixture test lays out each reading in Android API 35 at 260, 340 or 480 pixels
-in rotation. It checks all three widths for records 6,001–7,008.
+in rotation. It checks all three widths for records 5,000–7,008.
 It checks the center of each word against the reader's
 hit test, including wrapped continuations. Full touch events are exercised on a repeated
 word example and on records 1, 358, 1,000, 1,001, 1,002, 1,013, 1,014, 1,017,
@@ -113,7 +113,9 @@ Arabic and Hindi highlights with the positions in the pack. This also exercises 
 meanings and separate occurrences of the same name. To bound memory use, run the
 same command in four separate JVMs with `-Daaris.hadithShardCount=4` and
 `-Daaris.hadithShard=0`, then 1, 2 and 3. Each run checks its expected number of
-records. The default runs the whole fixture.
+records. The default runs the whole fixture. To test a range, use the inclusive
+bounds `-Daaris.hadithFirst=5000 -Daaris.hadithLast=6000` with the same fixture.
+These bounds also apply when splitting a run across multiple JVMs.
 
 The host checks also cover specific correspondences such as **إلا → सिवा** in 358,
 **بين → बीच** in 702 and **لا → नहीं** in 1,000. The latter must stay separate from
@@ -124,6 +126,12 @@ The tests distinguish the narrator **सदक़ा** in 1,017 from charity in 
 both mentions of **ज़ुबैर** in 1,483. In 1,607 each of the three **لا حرج** responses must
 select its own **कोई हरज नहीं**. In 2,000 the mention of **मुलामसा** and its definition
 have separate links even though they share a gloss.
+
+In 5,565, 5,570, 5,786, 5,916 and 5,922, **أَوَلَمْ** introduces a question.
+The tests distinguish these eight occurrences from the wedding meal instruction
+**أَوْلِمْ** in 5,618 and 5,907. In 5,830 and 5,890, **أَبِي** refers to the
+speaker’s father. In 6,000 the verb **ذَكَرَ** links to both **आपने** and
+**ज़िक्र किया**, while **رَجُلًا** selects **एक आदमी का**.
 
 In 5,841 each of the ten occurrences of **نُورًا** has its own **नूर** target. In 5,843
 two Arabic words share one Hindi numeral, first **तैंतीस** and later **चौंतीस**.
