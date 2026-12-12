@@ -152,7 +152,7 @@ public final class HadithHindiCheck {
                     if (n == 5192) {
                         for (int pos : new int[]{52, 63, 68}) {
                             var pair = row.paired(row.source.get(pos - 1), true);
-                            require(pair.size() == 2 && row.meaning(pair).equals("और लो"));
+                            require(pair.size() == 2 && row.meaning(pair).contains("अल्लाह का नाम लो"));
                             require(row.hindiGroup(pair.get(1)).equals(pair));
                             expect(row, pos + 1, "नाम");
                         }
@@ -161,6 +161,35 @@ public final class HadithHindiCheck {
                         expect(row, 23, "दो");
                         expect(row, 25, "तीन बार");
                         expect(row, 35, "तीन बार");
+                    }
+                    if (n == 5208) {
+                        expect(row, 93, "एक हज़ार");
+                        expect(row, 94, "चार");
+                        expect(row, 95, "सौ");
+                        expect(row, 113, "सौ");
+                    }
+                    if (n == 5227) {
+                        expect(row, 39, "दो तिहाई की");
+                        expect(row, 47, "आधे की");
+                        expect(row, 54, "एक तिहाई की");
+                    }
+                    if (n == 5252) {
+                        for (int pos : new int[]{31, 37, 43, 56}) {
+                            var parts = row.paired(row.source.get(pos - 1), true);
+                            require(parts.size() == 2 && row.meaning(parts).equals("उसे पिलाओ"));
+                            require(row.hindiGroup(parts.get(1)).equals(parts));
+                            expect(row, pos + 1, "शहद");
+                            var honey = row.paired(row.source.get(pos), true).get(0);
+                            require(parts.get(0).end < honey.start && honey.end < parts.get(1).start);
+                        }
+                    }
+                    if (n == 5288) {
+                        for (int pos : new int[]{60, 78, 111, 159}) expect(row, pos, "महामारी");
+                        expect(row, 260, "भागने के लिए");
+                    }
+                    if (n == 5300) {
+                        expect(row, 22, "दम करने");
+                        expect(row, 32, "दम करने की");
                     }
                     if (n == 6000) {
                         expect(row, 54, "नहीं");
