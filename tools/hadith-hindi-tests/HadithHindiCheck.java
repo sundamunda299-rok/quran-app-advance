@@ -134,6 +134,16 @@ public final class HadithHindiCheck {
                         expect(row, 42, "कामों का फ़ैसला");
                         expect(row, 43, "नीयत के हिसाब से");
                     }
+                    if (n == 6328) {
+                        expect(row, 79, "उमर की");
+                        expect(row, 812, "बढ़ाइए");
+                        expect(row, 896, "दोनों की जान चली जाए");
+                    }
+                    if (n == 6400) {
+                        expect(row, 57, "क्यों");
+                        expect(row, 65, "क्यों");
+                        expect(row, 66, "नहीं");
+                    }
                     if (n == 7008) {
                         int previous = -1;
                         for (int position : new int[]{40, 43}) {

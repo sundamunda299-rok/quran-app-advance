@@ -14,7 +14,7 @@ meaning. Some terms, including वुज़ू and इक़ामत, have an e
 language. Tap the selected word again to hide or show the strip without moving the highlight.
 Long press still selects text for copying.
 
-The draft covers records 1–1,000, 6,001–6,300 and 7,001–7,008 in this edition. Numbering can vary
+The draft covers records 1–1,000, 6,001–6,400 and 7,001–7,008 in this edition. Numbering can vary
 across editions. Other records keep their existing Arabic reader.
 
 ## Source and format
@@ -70,12 +70,13 @@ mvn -f "$TEST_DIR/pom.xml" -Dtest=HadithHindiTapTest -Daaris.hadithFixture="$TES
 The fixture test shapes every reading in Android API 35 with widths of 260, 340 and
 480 pixels assigned in rotation. It checks the center of each word against the reader's
 hit test, including wrapped continuations. Full touch events are exercised on a repeated
-word example and on records 1, 358, 1,000, 6,001, 6,010, 6,133, 6,158, 6,188 and 7,008. Without the fixture only the example runs.
+word example and on records 1, 358, 1,000, 6,001, 6,010, 6,133, 6,158, 6,188, 6,328, 6,400 and 7,008. Without the fixture only the example runs.
 
 The host checks also cover specific correspondences such as **إلا → सिवा** in 358,
 **بين → बीच** in 702 and **لا → नहीं** in 1,000. The latter must stay separate from
 the two parts of **ग्रहण … लगता**. These checks establish coverage and catch regressions
 in selected readings. In 6,001 the two occurrences of **الجيش** have separate links. In
 6,010 **فلم** maps to both parts of **मगर … न**. The two mentions of **अल्लाह** at
-the end of 7,008 select distinct occurrences. Passing these checks cannot certify the
+the end of 7,008 select distinct occurrences. The last question in 6,400 links **لِمَ**
+and **لَمْ** to **क्यों** and **नहीं** separately. Passing these checks cannot certify the
 religious meaning of the translations.
