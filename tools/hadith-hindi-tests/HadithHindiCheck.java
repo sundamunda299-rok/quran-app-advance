@@ -266,6 +266,17 @@ public final class HadithHindiCheck {
                         expectMeaning(row, 53, "न होती");
                         expect(row, 56, "न");
                     }
+                    if (n == 2373 || n == 2376) {
+                        expect(row, 62, "अल्लाह के");
+                        var messenger = row.paired(row.source.get(60), true);
+                        require(messenger.size() == 2 && messenger.get(0).read(row.hindi).equals("रसूल")
+                                && messenger.get(1).read(row.hindi).equals("से"));
+                    }
+                    if (n == 2443) {
+                        expect(row, 109, "मेरे घर");
+                        expect(row, 108, "वालों के");
+                    }
+                    if (n == 2875) expect(row, 23, "की ओर");
                     if (n == 2605 || n == 2635 || n == 2761 || n == 2805 || n == 2893)
                         expectMeaning(row, 2, "सुनाने वाले का नाम");
                     if (n == 2643) expect(row, 13, "उबय्य");
