@@ -115,6 +115,16 @@ public final class HadithHindiCheck {
                         expect(row, 37, "किसने");
                         expect(row, 42, "किसने");
                     }
+                    if (n == 3113 || n == 3114) {
+                        int firstPrayer = n == 3113 ? 819 : 423;
+                        int secondPrayer = n == 3113 ? 835 : 447;
+                        expect(row, firstPrayer, "क़बूल कर");
+                        expect(row, secondPrayer, "क़बूल कर");
+                        var firstLink = row.paired(row.source.get(firstPrayer - 1), true).get(0);
+                        var secondLink = row.paired(row.source.get(secondPrayer - 1), true).get(0);
+                        require(firstLink.end < secondLink.start);
+                        require(!row.hindiGroup(firstLink).contains(secondLink));
+                    }
                     if (n == 4000) {
                         expect(row, 76, "पाँच");
                         expect(row, 77, "नमाज़ें");
