@@ -268,7 +268,15 @@ public final class HadithHindiCheck {
                     }
                     if (n == 2605 || n == 2635 || n == 2761 || n == 2805 || n == 2893)
                         expectMeaning(row, 2, "सुनाने वाले का नाम");
+                    if (n == 2643) expect(row, 13, "उबय्य");
                     if (n == 2661) expectMeaning(row, 32, "दान");
+                    if (n == 2934) {
+                        expect(row, 70, "नबी");
+                        expect(row, 71, "रहमत भेजे");
+                        expectMeaning(row, 72, "अल्लाह");
+                        expect(row, 73, "उन पर");
+                        expectMeaning(row, 74, "और सलामती दे");
+                    }
                     if (n == 2982) {
                         for (int pos : new int[]{61, 64, 67, 70, 73}) {
                             expect(row, pos, "मैंने नमाज़ पढ़ी");

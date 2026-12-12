@@ -245,6 +245,11 @@ public class HadithHindiTapTest {
                     checkTap(row, source, reader, footer, 53, "न होती");
                 }
                 if (n == 2605) checkTap(row, source, reader, footer, 2, "सुनाने वाले का नाम");
+                if (n == 2643) checkTap(row, source, reader, footer, 13, "उबय्य");
+                if (n == 2934) {
+                    checkTap(row, source, reader, footer, 71, "रहमत भेजे");
+                    checkTap(row, source, reader, footer, 74, "और सलामती दे");
+                }
                 if (n == 2968) {
                     for (int pos : new int[]{95, 131, 165, 201, 237, 274, 330}) {
                         checkTap(row, source, reader, footer, pos, "जिब्रील");

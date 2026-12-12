@@ -17,7 +17,7 @@ Long press still selects text for copying.
 
 The original volume covers 1–2,000 in this edition. The existing download for
 that volume still works. A second download covers 2,001–3,000 and links 77,422 Arabic
-words to 80,960 Hindi fragments. In 5,000–6,000 the two boundary readings
+words to 80,965 Hindi fragments. In 5,000–6,000 the two boundary readings
 are separate downloads so adjacent volumes can be updated independently.
 Numbering can vary across editions. Other records keep their existing Arabic reader.
 
