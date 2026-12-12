@@ -61,6 +61,18 @@ final class HadithHindiPack {
                     "a4fa17761936d083b66aad1ea1973b473ea46166",
                     "066da00a4dec544b50c0eee9c608928353617032067decd57e539260ed5b691a",
                     "data/hadith/easy-hi/bukhari-v1-4000.jsonl"),
+            new Volume(5000, 1, 2917,
+                    "88bde723c7106e195d13ebf871963b7a4d86ec82",
+                    "5b7bd6389bcd28265695ae01977c2f736fb6ab512a8f27d56d4e7066ad1e5039",
+                    "data/hadith/easy-hi/bukhari-v1-5000.jsonl"),
+            new Volume(5001, 100, 277721,
+                    "88bde723c7106e195d13ebf871963b7a4d86ec82",
+                    "a60d65a7649f45ff600cfca804a629353ccdd844d749f577e7f4da043b1b006c",
+                    "data/hadith/easy-hi/bukhari-v1-5001.jsonl"),
+            new Volume(6000, 1, 6414,
+                    "88bde723c7106e195d13ebf871963b7a4d86ec82",
+                    "9592dcb84e567f601ed122c1b5b3fd1d5950ca0f83caa1b4a159d311446c1bc4",
+                    "data/hadith/easy-hi/bukhari-v1-6000.jsonl"),
     };
 
     static Volume volumeFor(int number) {

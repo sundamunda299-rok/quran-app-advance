@@ -43,6 +43,7 @@ public final class HadithHindiCheck {
         }
         for (int n = 0; n < supported.length; n++)
             require(HadithHindiPack.supports(HadithHindi.PREFIX + n) == supported[n]);
+        require(!HadithHindiPack.supports(HadithHindi.PREFIX + "05000"));
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "03000"));
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "02001"));
     }
@@ -96,6 +97,46 @@ public final class HadithHindiCheck {
                         for (var sibling : group) require(Arrays.equals(sibling.words, piece.words));
                         if (!piece.gloss.isEmpty()) glosses++;
                         pieces++;
+                    }
+                    if (n == 5000) {
+                        expect(row, 53, "लौकी के टुकड़े");
+                        expect(row, 65, "लौकी");
+                    }
+                    if (n == 5002) {
+                        var saw = row.paired(row.source.get(21), true);
+                        require(saw.size() == 2 && row.meaning(saw).equals("मैंने देखा"));
+                        for (var half : saw) {
+                            require(row.hindiGroup(half).equals(saw));
+                            require(row.paired(half, false).equals(java.util.List.of(row.source.get(21))));
+                        }
+                        expect(row, 31, "कंधे");
+                        expect(row, 40, "छुरी");
+                        expect(row, 42, "नहीं");
+                    }
+                    if (n == 5007) {
+                        for (int pos : new int[]{26, 38, 50, 62}) expect(row, pos, "क़ुरआन");
+                        for (int pos : new int[]{36, 60}) expect(row, pos, "नहीं");
+                        for (int pos : new int[]{42, 67}) expect(row, pos, "ख़ुशबू");
+                    }
+                    if (n == 5027 || n == 5029) {
+                        expect(row, n == 5027 ? 27 : 30, "ताज़ी पकी खजूरें");
+                        expect(row, n == 5027 ? 28 : 31, "ककड़ी के साथ");
+                    }
+                    if (n == 5094) {
+                        for (int pos : new int[]{114, 116}) {
+                            expect(row, pos, "कहाँ हैं");
+                            expect(row, pos + 1, "अशअरी लोग");
+                            var where = row.paired(row.source.get(pos - 1), true).get(0);
+                            var people = row.paired(row.source.get(pos), true).get(0);
+                            require(people.end < where.start && row.hindiGroup(where).size() == 1);
+                        }
+                    }
+                    if (n == 5100) expect(row, 27, "गधों का");
+                    if (n == 6000) {
+                        expect(row, 54, "नहीं");
+                        expect(row, 61, "नहीं");
+                        expect(row, 83, "हवा");
+                        expect(row, 109, "तेरे डर ने");
                     }
                     if (n == 3000) {
                         expect(row, 48, "मूसा को");
