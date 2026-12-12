@@ -16,8 +16,8 @@ Long press still selects text for copying.
 
 The draft covers records 1–2,000 in this edition. Numbering can vary
 across editions. Other records keep their existing Arabic reader.
-Records 1–1,000 are unchanged. After updating from the 1,000-record version,
-tap the download button again to install the expanded pack. Each download
+Records 1–1,000 are unchanged. After updating the app from a version with
+an earlier pack, tap the download button again to install the revised pack. Each download
 is stored under its own SHA-256 and includes both ranges.
 
 ## Source and format
@@ -73,14 +73,23 @@ mvn -f "$TEST_DIR/pom.xml" -Dtest=HadithHindiTapTest -Daaris.hadithFixture="$TES
 The fixture test shapes every reading in Android API 35 with widths of 260, 340 and
 480 pixels assigned in rotation. It checks the center of each word against the reader's
 hit test, including wrapped continuations. Full touch events are exercised on a repeated
-word example and on records 1, 358, 1,000, 1,001, 1,002, 1,018, 1,607 and 2,000.
+word example and on records 1, 358, 1,000, 1,001, 1,002, 1,013, 1,014, 1,017,
+1,018, 1,102, 1,483, 1,607 and 2,000.
 These taps check the selected ranges in both scripts as well as the meaning strip.
 Without the fixture only the example runs.
 
+For a full sweep, add `-Daaris.hadithAllTaps=true` to the Maven command with the fixture.
+The test sends touch events at every checked word center and compares the resulting
+Arabic and Hindi highlights with the positions in the pack. This also exercises split
+meanings and separate occurrences of the same name.
+
 The host checks also cover specific correspondences such as **إلا → सिवा** in 358,
 **بين → बीच** in 702 and **لا → नहीं** in 1,000. The latter must stay separate from
-the two parts of **ग्रहण … लगता**. In 1,018 each **उन्नीस दिन** corresponds to
-its own pair of Arabic words. In 1,607 each of the three **لا حرج** responses must
+the two parts of **ग्रहण … लगता**. In 1,013, 1,014 and 1,017, **ما يجد** must read
+**नहीं मिलती** with a separate link for the negation. In 1,018 each **उन्नीस दिन** corresponds to
+its own pair of Arabic words. In 1,102 the second reference to Isha must include **और इशा**.
+The tests distinguish the narrator **सदक़ा** in 1,017 from charity in 1,353 and check
+both mentions of **ज़ुबैर** in 1,483. In 1,607 each of the three **لا حرج** responses must
 select its own **कोई हरज नहीं**. In 2,000 the mention of **मुलामसा** and its definition
 have separate links even though they share a gloss.
 
