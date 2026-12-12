@@ -1,0 +1,94 @@
+package com.aaris.quran;
+
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.DriverManager;
+import java.util.Arrays;
+
+/** Host-side check against the generated Android database. No emulator or network required. */
+public final class HadithHindiCheck {
+    private static void require(boolean test) {
+        if (!test) throw new AssertionError();
+    }
+
+    private static void reject(HadithHindiPack pack, byte[] bytes) throws Exception {
+        try {
+            pack.install(new ByteArrayInputStream(bytes));
+            throw new AssertionError("Accepted corrupt bytes");
+        } catch (IOException expected) {
+            // The previous verified installation must survive this failure.
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        File cache = new File(args[0]);
+        byte[] bytes = Files.readAllBytes(Path.of(HadithHindiPack.PATH));
+        HadithHindiPack pack = new HadithHindiPack(cache);
+        String first = HadithHindi.PREFIX + "1";
+        require(pack.open(first, "") == null);
+        require(!HadithHindiPack.supports("H:muslim:open-hadith-data-1515f6cba21e:0:1"));
+        require(!HadithHindiPack.supports("H:bukhari:other:0:1"));
+        require(!HadithHindiPack.supports(first + "001"));
+        if (args.length == 2 && "--download".equals(args[1])) {
+            HadithHindiDownload.download(pack);
+        } else {
+            pack.install(new ByteArrayInputStream(bytes));
+        }
+        reject(pack, Arrays.copyOf(bytes, bytes.length - 1));
+        reject(pack, Arrays.copyOf(bytes, bytes.length + 1));
+        bytes[10] ^= 1;
+        reject(pack, bytes);
+        pack = new HadithHindiPack(cache);
+        try {
+            pack.open(first, "different source");
+            throw new AssertionError("Accepted changed source");
+        } catch (IOException expected) { /* Correct edition but different wording. */ }
+
+        int count = 0, words = 0, pieces = 0;
+        try (var db = DriverManager.getConnection("jdbc:sqlite:file:app/src/main/assets/hadith.sqlite?mode=ro");
+             var query = db.prepareStatement("SELECT arabic FROM hadith WHERE id=?")) {
+            for (int n = 1; n <= 1000; n++) {
+                String id = HadithHindi.PREFIX + n;
+                query.setString(1, id);
+                try (var result = query.executeQuery()) {
+                    require(result.next());
+                    String ar = result.getString(1);
+                    HadithHindi row = pack.open(id, ar);
+                    if (!HadithHindiPack.supports(id)) {
+                        require(row == null);
+                        continue;
+                    }
+                    require(row != null && row.arabic.equals(ar));
+                    count++;
+                    for (var word : row.source) {
+                        var matches = row.paired(word, true);
+                        require(!matches.isEmpty());
+                        for (var part : matches) require(row.paired(part, false).contains(word));
+                        words++;
+                    }
+                    for (var piece : row.translation) {
+                        require(row.paired(piece, false).size() == piece.words.length);
+                        pieces++;
+                    }
+                    if (n == 1) {
+                        require(row.paired(row.source.get(47), true).get(0).read(row.hindi).contains("कामों"));
+                        require(row.paired(row.source.get(48), true).get(0).read(row.hindi).contains("नीयतों"));
+                        var firstHeard = row.paired(row.source.get(28), true);
+                        var nextHeard = row.paired(row.source.get(38), true);
+                        require(firstHeard.size() == 2 && nextHeard.size() == 2);
+                        require(firstHeard.get(1).end < nextHeard.get(0).start);
+                        require(row.paired(firstHeard.get(1), false).get(0).words[0] == 29);
+                    }
+                    if (n == 1000) {
+                        require(row.paired(row.source.get(36), true).get(0).read(row.hindi).contains("चाँद"));
+                    }
+                }
+            }
+        }
+        require(count == HadithHindiPack.COUNT);
+        System.out.printf("PASS %d readings, %d Arabic words, %d Hindi fragments%n", count, words, pieces);
+    }
+}

@@ -49,7 +49,7 @@ reading anchors, source word meanings, opt-in word/phrase/ayah and consecutive-a
 recall, Quran lexical/fragment search and evidence export. Mixed remembered quotations show
 separate cited excerpts, ambiguous alternatives and unmatched words; they never become a new
 source quote. The Yaad tab provides an opt-in timed overlay over other apps; Android
-permission is required. The Hadith tab is local-only: it never opens Sunnah.com. A verified
+permission is required. Hadith browsing and search use the local Arabic edition. A verified
 explicit Hadith pack under `source-vault/hadith/active` has priority; otherwise the build derives
 one immutable local evidence pack from checked-in sources. The Open-Hadith-Data core-nine contributes
 62,169 **vocalized Arabic** records whose numbering and wording are checked against its pinned plain
@@ -62,6 +62,10 @@ Normal builds use only these archived files: no Hadith website or API is contact
 phrase/token search indexes Arabic; multilingual collection-name and number parsing does not
 imply Hindi, Urdu or English narration text is installed. This is not a claim that every collection in
 the wider Sunnah.com catalog is vendored.
+
+An optional [Bukhari Hindi reading pack](docs/HADITH_HINDI.md) is available for selected records.
+Tap **आसान हिंदी डाउनलोड करें** on a supported record to install it. The APK contains
+only its identifiers and integrity metadata. Tap a word in either script to see its counterpart.
 
 Today now opens the shared Appearance Studio: preset looks, independent card/button/highlight colors,
 live preview, Quran/Naskh/Bold fonts, size/spacing, text depth/shadows/glass sheen, saved styles and undo/redo.
@@ -158,9 +162,7 @@ https://github.com/mhashim6/Open-Hadith-Data — ODbL 1.0 / Database Contents Li
 Original vocalized CSVs and commentary are archived losslessly. The reader imports only the
 narration column, removing redundant whitespace and U+200F layout markers while retaining every
 Arabic letter and vowel mark. The current HadeethEnc archive contains the official Arabic v1.7.0
-workbook, kept source-attributed and indexed locally as a separate Arabic collection. No translated
-HadeethEnc payload is stored in the current archive/pack, and no machine-generated Hadith translation
-or guessed cross-edition mapping is used.
+workbook, kept source-attributed and indexed locally as a separate Arabic collection. The Arabic database contains no translated HadeethEnc payload or cross-edition mapping.
 
 ## Recovery
 

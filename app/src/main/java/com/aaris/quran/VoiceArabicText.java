@@ -10,6 +10,8 @@ final class VoiceArabicText extends ArabicText {
     private final String original;
     private final int codePointCount;
     private final RoundedTextHighlight voiceHighlight;
+    private int[] translationRanges = new int[0];
+    private int translationInk;
     private int voiceStart = -1, voiceEnd = -1, voiceInk;
 
     VoiceArabicText(Context context, String originalSource) {
@@ -42,7 +44,16 @@ final class VoiceArabicText extends ArabicText {
         invalidate();
     }
 
+    void setTranslationRanges(int[] ranges, int ink) {
+        translationRanges = ranges;
+        translationInk = ink;
+        invalidate();
+    }
+
     @Override protected void onDraw(Canvas canvas) {
+        for (int i = 0; i < translationRanges.length; i += 2) {
+            voiceHighlight.draw(canvas, this, translationRanges[i], translationRanges[i + 1], translationInk);
+        }
         voiceHighlight.draw(canvas, this, voiceStart, voiceEnd, voiceInk);
         super.onDraw(canvas);
     }

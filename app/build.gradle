@@ -125,7 +125,7 @@ tasks.matching { it.name == 'assembleRelease' || it.name == 'bundleRelease' }.co
 }
 
 // Guard the architectural invariant before any content work. Quran/Hadith/search stay local-only;
-// runtime network access is confined to explicit user-requested Quran audio downloads.
+// runtime network access is confined to explicitly requested Quran audio and Hindi Hadith downloads.
 def offlineContract = tasks.register('checkOfflineContract', Exec) {
     workingDir rootProject.projectDir
     commandLine 'python3', 'tools/check_offline_contract.py'

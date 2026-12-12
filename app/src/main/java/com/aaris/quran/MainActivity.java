@@ -1134,7 +1134,54 @@ public final class MainActivity extends Activity {
             next.setEnabled(hasNext);
             next.setAlpha(hasNext?1f:.36f);
         }
+        private TextView hindiGloss;
+
+        private void showHindi(HadithStore.Record record,VoiceArabicText source,LinearLayout box,boolean requested){
+            box.removeAllViews();
+            caption(box,requested?"आसान हिंदी डाउनलोड हो रही है…":"आसान हिंदी…");
+            app.hindiHadithWorker.execute(()->{
+                try{
+                    HadithHindiPack pack=app.hindiHadith;
+                    HadithHindi entry;
+                    try{entry=pack.open(record.id,record.arabic);}
+                    catch(IOException corrupt){
+                        if(!requested)throw corrupt;
+                        entry=null;
+                    }
+                    if(requested&&entry==null){
+                        HadithHindiDownload.download(pack);
+                        entry=pack.open(record.id,record.arabic);
+                    }
+                    HadithHindi loaded=entry;
+                    ui.post(()->{
+                        if(!box.isAttachedToWindow()||voiceHadithRecord!=record)return;
+                        box.removeAllViews();
+                        if(loaded==null){offerHindi(record,source,box,false);return;}
+                        box.addView(label("आसान हिंदी · मसौदा"));
+                        caption(box,"अरबी या हिंदी में किसी शब्द पर टैप करें। नीचे अर्थ पर टैप करके दूसरी भाषा में उसी जगह जाएँ।");
+                        gap(box,8);
+                        LinkedHadithHindi linked=new LinkedHadithHindi(loaded,source,hindiGloss,screen.scroll,appearance,highContrast);
+                        box.addView(linked.hindi,new LinearLayout.LayoutParams(-1,-2));
+                    });
+                }catch(Exception error){
+                    android.util.Log.w("AarisHadith","Hindi pack could not open",error);
+                    ui.post(()->{
+                        if(!box.isAttachedToWindow()||voiceHadithRecord!=record)return;
+                        box.removeAllViews();
+                        offerHindi(record,source,box,true);
+                    });
+                }
+            });
+        }
+        private void offerHindi(HadithStore.Record record,VoiceArabicText source,LinearLayout box,boolean retry){
+            if(retry)caption(box,"फ़ाइल नहीं खुली या जाँच में मेल नहीं खाया। इंटरनेट कनेक्शन जाँचकर दोबारा डाउनलोड करें।");
+            caption(box,"सही बुखारी · "+HadithHindiPack.COUNT+" हदीसों का आसान हिंदी मसौदा। डाउनलोड के बाद बिना इंटरनेट पढ़ें।");
+            box.addView(button((retry?"फिर डाउनलोड करें":"आसान हिंदी डाउनलोड करें")+" · "+
+                android.text.format.Formatter.formatShortFileSize(MainActivity.this,HadithHindiPack.BYTES),
+                ()->showHindi(record,source,box,true)));
+        }
         private void render(HadithDetailMeta detail){
+            if(hindiGloss!=null){screen.footerArea.removeView(hindiGloss);hindiGloss=null;}
             page.removeAllViews();
             HadithStore.Record record=detail.record;
             HadithStore.CollectionInfo info=store.collection(record.collectionId);
@@ -1146,6 +1193,16 @@ public final class MainActivity extends Activity {
             source.setLineSpacing(dp(MainActivity.this,appearance.spacing*.45f),.88f);
             source.setTextIsSelectable(true);
             page.addView(source,new LinearLayout.LayoutParams(-1,-2));
+            if(HadithHindiPack.supports(record.id)){
+                gap(page,14);
+                LinearLayout box=column(MainActivity.this);
+                page.addView(box,new LinearLayout.LayoutParams(-1,-2));
+                hindiGloss=text(MainActivity.this,"",16,INK);
+                pad(hindiGloss,16,6);
+                hindiGloss.setVisibility(View.GONE);
+                screen.footerArea.addView(hindiGloss,0,new LinearLayout.LayoutParams(-1,-2));
+                showHindi(record,source,box,false);
+            }
             gap(page,16);sectionDivider(page,0);gap(page,14);
             if(!detail.grades.isEmpty()){
                 page.addView(label("GRADING"));
