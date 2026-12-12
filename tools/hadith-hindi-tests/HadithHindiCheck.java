@@ -178,12 +178,12 @@ public final class HadithHindiCheck {
                     if (n == 3429) {
                         int previous = -1;
                         for (int i : new int[]{85, 88, 91}) {
-                            var count = row.paired(row.source.get(i - 1), true);
-                            require(count.size() == 1);
-                            String text = count.get(0).read(row.hindi);
+                            var numberParts = row.paired(row.source.get(i - 1), true);
+                            require(numberParts.size() == 1);
+                            String text = numberParts.get(0).read(row.hindi);
                             require(text.endsWith(i == 85 ? "चौंतीस बार" : "तैंतीस बार"));
-                            require(row.paired(count.get(0), false).equals(row.source.subList(i - 1, i + 1)));
-                            require(count.get(0).start > previous);
+                            require(row.paired(numberParts.get(0), false).equals(row.source.subList(i - 1, i + 1)));
+                            require(numberParts.get(0).start > previous);
                             previous = count.get(0).end;
                         }
                     }
