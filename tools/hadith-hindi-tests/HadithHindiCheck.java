@@ -46,6 +46,9 @@ public final class HadithHindiCheck {
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "01001"));
         require(HadithHindiPack.COUNT == 2000 && HadithHindiPack.EXTENSION.first == 2001);
         require(HadithHindiPack.supports(HadithHindi.PREFIX + "2001"));
+        require(HadithHindiPack.EXTENSION.count == 1000);
+        require(HadithHindiPack.supports(HadithHindi.PREFIX + "3000"));
+        require(!HadithHindiPack.supports(HadithHindi.PREFIX + "3001"));
         checkVolume(cache, HadithHindiPack.ORIGINAL, download);
         checkVolume(cache, HadithHindiPack.EXTENSION, download);
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + (HadithHindiPack.EXTENSION.first
@@ -126,6 +129,28 @@ public final class HadithHindiCheck {
                         expect(row, 31, "ईमानदार");
                     }
                     if (n == 2106) expect(row, 25, "कुछ और जोड़ते हैं");
+                    if (n == 2178) {
+                        expect(row, 48, "नहीं");
+                        expectMeaning(row, 53, "न होती");
+                        expect(row, 56, "न");
+                    }
+                    if (n == 2605 || n == 2635 || n == 2761 || n == 2805 || n == 2893)
+                        expectMeaning(row, 2, "सुनाने वाले का नाम");
+                    if (n == 2661) expectMeaning(row, 32, "दान");
+                    if (n == 2982) {
+                        for (int pos : new int[]{61, 64, 67, 70, 73}) {
+                            expect(row, pos, "मैंने नमाज़ पढ़ी");
+                            expect(row, pos + 1, "उनके साथ");
+                        }
+                    }
+                    if (n == 2999) {
+                        expect(row, 71, "मुझे चादर ओढ़ा दो");
+                        expect(row, 72, "मुझे चादर ओढ़ा दो");
+                    }
+                    if (n == 3000) {
+                        expect(row, 72, "और दज्जाल को");
+                        expect(row, 98, "दज्जाल");
+                    }
                     if (n == 2529) {
                         for (int pos : new int[]{1425, 1527, 1822}) expect(row, pos, "बसीर");
                         expect(row, 1851, "हदीस");

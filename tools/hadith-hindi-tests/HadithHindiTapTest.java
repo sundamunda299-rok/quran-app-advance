@@ -23,7 +23,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import org.junit.Assume;
-import org.robolectric.util.ReflectionHelpers;
 import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
@@ -214,6 +213,30 @@ public class HadithHindiTapTest {
                     }
                 }
                 if (n == 2002) checkTap(row, source, reader, footer, 32, "छूते");
+                if (n == 2178) {
+                    checkTap(row, source, reader, footer, 48, "नहीं");
+                    checkTap(row, source, reader, footer, 53, "न होती");
+                }
+                if (n == 2605) checkTap(row, source, reader, footer, 2, "सुनाने वाले का नाम");
+                if (n == 2968) {
+                    for (int pos : new int[]{95, 131, 165, 201, 237, 274, 330}) {
+                        checkTap(row, source, reader, footer, pos, "जिब्रील");
+                    }
+                }
+                if (n == 2982) {
+                    for (int pos : new int[]{61, 64, 67, 70, 73}) {
+                        checkTap(row, source, reader, footer, pos, "मैंने नमाज़ पढ़ी");
+                        checkTap(row, source, reader, footer, pos + 1, "उनके साथ");
+                    }
+                }
+                if (n == 2999) {
+                    checkTap(row, source, reader, footer, 71, "मुझे चादर ओढ़ा दो");
+                    checkTap(row, source, reader, footer, 72, "मुझे चादर ओढ़ा दो");
+                }
+                if (n == 3000) {
+                    checkTap(row, source, reader, footer, 72, "और दज्जाल को");
+                    checkTap(row, source, reader, footer, 98, "दज्जाल");
+                }
                 if (n == 2844) {
                     for (int position : new int[]{52, 69, 84, 101}) {
                         checkTap(row, source, reader, footer, position, "मेरी मदद कीजिए");
