@@ -16,14 +16,16 @@ language. Tap the selected word again to hide or show the strip without moving t
 Long press still selects text for copying.
 
 The original volume covers 1–2,000 in this edition. The existing download for
-that volume still works. The addition covers 5,000–6,000. Its two boundary readings
+that volume still works. The other volumes cover 4,000–6,000. Readings 4,000, 5,000 and 6,000
 are separate downloads so adjacent volumes can be updated independently.
 Numbering can vary across editions. Other records keep their existing Arabic reader.
 
 | Bukhari number | Editable data |
 | --- | --- |
 | 1–2,000 | [Original volume](../data/hadith/easy-hi/bukhari-v1.jsonl) |
-| 5,000 | [First reading](../data/hadith/easy-hi/bukhari-v1-5000.jsonl) |
+| 4,000 | [Single reading](../data/hadith/easy-hi/bukhari-v1-4000.jsonl) |
+| 4,001–4,999 | [999 readings](../data/hadith/easy-hi/bukhari-v1-4001.jsonl) |
+| 5,000 | [Single reading](../data/hadith/easy-hi/bukhari-v1-5000.jsonl) |
 | 5,001–5,999 | [999 readings](../data/hadith/easy-hi/bukhari-v1-5001.jsonl) |
 | 6,000 | [Last reading](../data/hadith/easy-hi/bukhari-v1-6000.jsonl) |
 
@@ -85,7 +87,7 @@ The fixture test shapes every reading in Android API 35 with widths of 260, 340 
 480 pixels assigned in rotation. It checks the center of each word against the reader's
 hit test, including wrapped continuations. Full touch events are exercised on a repeated
 word example and on records 1, 358, 1,000, 1,001, 1,002, 1,013, 1,014, 1,017,
-1,018, 1,102, 1,483, 1,607, 2,000 and selected records across 5,000–6,000.
+1,018, 1,102, 1,483, 1,607, 2,000 and selected records across 4,000–6,000.
 These taps check the selected ranges in both scripts as well as the meaning strip.
 Without the fixture only the example runs.
 
@@ -108,6 +110,10 @@ In 5,841 each of the ten occurrences of **نُورًا** has its own **नूर
 two Arabic words share one Hindi numeral, first **तैंतीस** and later **चौंतीस**.
 The tests also check that **الآخرة** in 5,914 gives **आख़िरी** for the last prayer
 unit. A gloss about the afterlife would be incorrect in this context.
+
+The checks keep the three occurrences of **بذلك** in 4,000 separate and check split
+links in both copies of the quotation in 4,001. They test the explanation of **नबीज़** in
+4,020, the three mentions of **तौबा** in 4,899 and both occurrences of **लौकी** in 5,000.
 
 These checks establish coverage and catch regressions in selected readings.
 They cannot certify the religious meaning of the translations.

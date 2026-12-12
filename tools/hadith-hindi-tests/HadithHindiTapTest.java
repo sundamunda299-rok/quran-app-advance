@@ -194,6 +194,19 @@ public class HadithHindiTapTest {
                 measure(reader.hindi, width);
                 ar += checkWords(n, row, source, reader, source, allTaps);
                 hi += checkWords(n, row, source, reader, reader.hindi, allTaps);
+                if (n == 4020) checkTap(row, source, reader, footer, 23, "भिगो");
+                if (n == 4851) checkTap(row, source, reader, footer, 16, "तलाक़");
+                if (n == 4899) {
+                    for (int i : new int[]{39, 49, 59}) checkTap(row, source, reader, footer, i, "तौबा");
+                }
+                if (n == 4953) {
+                    checkTap(row, source, reader, footer, 92, "बेटी");
+                    checkTap(row, source, reader, footer, 93, "भाई");
+                }
+                if (n == 4963) {
+                    checkTap(row, source, reader, footer, 66, "या");
+                    checkTap(row, source, reader, footer, 67, "तोहफ़ा");
+                }
                 if (n == 1) checkTap(row, source, reader, footer, 49, "इरादा");
                 if (n == 358) checkTap(row, source, reader, footer, 168, "सिवा");
                 if (n == 1000) checkTap(row, source, reader, footer, 42, "नहीं");
@@ -223,6 +236,7 @@ public class HadithHindiTapTest {
                 }
                 switch (n) {
                     case 5000 -> {
+                        checkTap(row, source, reader, footer, 40, "शोरबे");
                         checkTap(row, source, reader, footer, 53, "लौकी");
                         checkTap(row, source, reader, footer, 65, "लौकी");
                     }
