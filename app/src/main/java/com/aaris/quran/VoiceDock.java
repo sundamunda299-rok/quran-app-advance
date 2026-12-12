@@ -84,7 +84,8 @@ final class VoiceDock extends LinearLayout {
         button.setSelected(enabled);
         boolean notice=enabled||state==PersistentVoiceController.State.UNAVAILABLE;
         status.setVisibility(notice?View.VISIBLE:View.GONE);
-        CharSequence label=notice?summary:"";
+        boolean explain=state==PersistentVoiceController.State.UNAVAILABLE||state==PersistentVoiceController.State.RETRYING;
+        CharSequence label=notice?(explain?fullDetail:summary):"";
         if(!TextUtils.equals(status.getText(),label))status.setText(label);
         String description=fullDetail+". Open voice options for details.";
         if(!TextUtils.equals(status.getContentDescription(),description))status.setContentDescription(description);
@@ -103,8 +104,8 @@ final class VoiceDock extends LinearLayout {
     private static String stateLabel(PersistentVoiceController.State state,boolean follow){
         switch(state){
             case STARTING:return "Starting microphone…";
-            case LISTENING:
-            case HEARING:return follow?"Following your reading":"Listening for search";
+            case LISTENING:return follow?"Listening to Arabic":"Listening for search";
+            case HEARING:return "Hearing you…";
             case PROCESSING:return "Recognizing your phrase…";
             case RETRYING:return "Preparing to listen again…";
             case SUSPENDED:return "Microphone paused";

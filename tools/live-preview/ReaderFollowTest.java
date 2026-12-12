@@ -8,6 +8,9 @@ import android.os.SystemClock;
 import android.speech.RecognitionSupport;
 import android.speech.SpeechRecognizer;
 import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.widget.TextView;
 import android.view.Choreographer;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
@@ -70,6 +73,44 @@ public final class ReaderFollowTest {
     }
 
     @After public void stopFrames(){Choreographer.getInstance().removeFrameCallback(pulse);}
+
+    private static void tapSpan(TextView text,int index) {
+        Spanned spans=(Spanned)text.getText();
+        spans.getSpans(0,spans.length(),ClickableSpan.class)[index].onClick(text);
+    }
+
+    @Test public void longAyahSelectionSurvivesScrollingAndOnlyMovesOnAnotherTap() throws Exception {
+        try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){
+            MainActivity activity=openFocusReader(host,2,282);
+            QuranText source=verse(activity,"Q:2:282");
+            tapSpan(source,0);pump(300);
+            LinkedAyahTranslation linked=(LinkedAyahTranslation)field(activity,"activeLinkedTranslation");
+            assertNotNull(linked);
+            String first=linked.detailsSelection().words.get(0).id;
+            ScrollView scroll=(ScrollView)field(activity,"readerScroll");
+            int start=scroll.getScrollY();
+            scroll.scrollBy(0,scroll.getHeight());pump(100);
+            assertTrue(scroll.getScrollY()>start);
+            assertTrue("Scroll keeps the selected word",linked.hasSelection());
+            pump(5000);
+            assertEquals(first,linked.detailsSelection().words.get(0).id);
+            assertEquals(View.VISIBLE,((View)field(linked,"explanation")).getVisibility());
+            assertTrue((Integer)field(source,"linkedStart")>=0);
+            tapSpan(source,0);tapSpan(source,0);pump(100);
+            assertEquals(first,linked.detailsSelection().words.get(0).id);
+            tapSpan(source,1);pump(100);
+            assertNotEquals(first,linked.detailsSelection().words.get(0).id);
+            TextView hindi=(TextView)field(linked,"translation");
+            tapSpan(hindi,0);tapSpan(hindi,0);pump(4000);
+            assertTrue("Repeated Hindi taps keep the selection",linked.hasSelection());
+            tapSpan(verse(activity,"Q:2:283"),0);pump(150);
+            assertFalse(linked.hasSelection());
+            assertEquals(-1,field(source,"linkedStart"));
+            LinkedAyahTranslation next=(LinkedAyahTranslation)field(activity,"activeLinkedTranslation");
+            assertTrue(next.hasSelection());
+            activity.onBackPressed();assertFalse(next.hasSelection());
+        }
+    }
 
     @Test public void rotationKeepsConfirmedOpticalSourceForTheNextAyah() throws Exception {
         try(ActivityController<MainActivity> host=Robolectric.buildActivity(MainActivity.class)){

@@ -22,7 +22,6 @@ import android.view.Gravity;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -56,7 +55,6 @@ final class LinkedAyahTranslation extends LinearLayout {
         }
     }
 
-    private static final int HIGHLIGHT_MILLIS = 3200;
     private final QuranText arabic;
     private final Appearance appearance;
     private final TextView translation, gloss, note, details;
@@ -65,11 +63,9 @@ final class LinkedAyahTranslation extends LinearLayout {
     private final Map<String, Target> targets = new HashMap<>();
     private final List<Passage> passages;
     private final Selection selection;
-    private final Runnable endSelection = this::clearSelection;
     private Target selected;
     private ContentStore.Word selectedWord;
     private final RoundedTextHighlight highlight;
-    private boolean pinned;
     private boolean selectedFromArabic;
     private boolean hindiHeld;
     private Consumer<String> openContinuation;
@@ -352,8 +348,6 @@ final class LinkedAyahTranslation extends LinearLayout {
                 ContentStore.Word sourceWord = source == null ? null : source.continuationWord(continuedFrom);
                 if (sourceWord != null) {
                     QuranText sourceArabic = source.arabic;
-                    // The page clears its old selection on scroll. Finish the
-                    // navigation first so it cannot clear the new source word.
                     sourceArabic.requestRectangleOnScreen(
                             new Rect(0, 0, sourceArabic.getWidth(), sourceArabic.getHeight()), true);
                     source.selection.choose(source, sourceWord, false, hold);
@@ -483,7 +477,6 @@ final class LinkedAyahTranslation extends LinearLayout {
     boolean select(ContentStore.Word word, boolean fromArabic, boolean hold) {
         Target next = targets.get(word.id);
         if (next == null) return false;
-        removeCallbacks(endSelection);
         Passage passage = next.passage;
         ReadingAlignment.WordMeaning specific = fromArabic ? passage.clause.wordMeanings.get(word.position) : null;
         ContentStore.Word first = specific == null ? passage.wordAt(next.link.firstWord) : word;
@@ -491,16 +484,14 @@ final class LinkedAyahTranslation extends LinearLayout {
         String selectedMeaning = specific == null || specific.contextMeaning.isEmpty() ? next.link.gloss : specific.contextMeaning;
         boolean sameWord = selectedWord != null && selectedWord.id.equals(word.id) && selectedFromArabic == fromArabic;
         if (sameWord && !hold) {
-            if (!fromArabic || arabic.isMeaningFlipped()) {
-                clearSelection();
-                return false;
+            // Repeated taps toggle only the inline gloss, never the linked Hindi selection.
+            if (fromArabic) {
+                if (arabic.isMeaningFlipped()) arabic.closeMeaningFlip();
+                else arabic.flipAlignedMeaning(first.start, last.end, selectedMeaning, clauseColor, wordColor);
             }
-            arabic.flipAlignedMeaning(first.start, last.end, selectedMeaning, clauseColor, wordColor);
-            if (!pinned) scheduleClear();
             return false;
         }
         boolean firstSelection = selected == null;
-        pinned = hold || pinned;
         selected = next;
         selectedWord = word;
         selectedFromArabic = fromArabic;
@@ -512,14 +503,13 @@ final class LinkedAyahTranslation extends LinearLayout {
         showGloss(next, word, fromArabic);
         note.setText(learningNote(next, word, fromArabic));
         note.setVisibility(VISIBLE);
-        details.setVisibility(pinned ? VISIBLE : GONE);
+        details.setVisibility(hold ? VISIBLE : GONE);
         explanation.setVisibility(VISIBLE);
         if (firstSelection && !appearance.reducedEffects && ValueAnimator.areAnimatorsEnabled()) {
             explanation.setAlpha(0f);
             explanation.animate().alpha(1f).setDuration(145).start();
         }
         translation.announceForAccessibility(selectedMeaning);
-        if (!pinned) scheduleClear();
         return !sameWord || hold;
     }
 
@@ -564,15 +554,6 @@ final class LinkedAyahTranslation extends LinearLayout {
         return result.toString();
     }
 
-    private void scheduleClear() {
-        AccessibilityManager accessibility = getContext().getSystemService(AccessibilityManager.class);
-        int duration = HIGHLIGHT_MILLIS;
-        if (android.os.Build.VERSION.SDK_INT >= 29 && accessibility != null) {
-            duration = accessibility.getRecommendedTimeoutMillis(duration, AccessibilityManager.FLAG_CONTENT_TEXT);
-        }
-        postDelayed(endSelection, duration);
-    }
-
     boolean hasSelection() { return selected != null; }
 
     DetailsSelection detailsSelection() {
@@ -589,11 +570,9 @@ final class LinkedAyahTranslation extends LinearLayout {
     }
 
     void clearSelection() {
-        removeCallbacks(endSelection);
         if (selected == null) return;
         selected = null;
         selectedWord = null;
-        pinned = false;
         renderTranslation(false);
         translation.invalidate();
         invalidateContinuationReaders();

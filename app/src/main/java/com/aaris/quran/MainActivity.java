@@ -53,6 +53,7 @@ public final class MainActivity extends Activity {
     private int voiceInsetRight,voiceInsetBottom;
     private final Runnable voiceDockPosition=this::positionVoiceDock;
     private EditText searchField;
+    private TextView voiceSearchLanguage;
     private List<String> voiceHypotheses=Collections.emptyList();
     private VoiceTranscript.Update queuedFollowUpdate;
     private boolean voiceLookupRunning,automaticVoiceNavigation;
@@ -376,7 +377,7 @@ public final class MainActivity extends Activity {
         markManualVoiceNavigation();disposeReaderGlide();searchField=null;searchStatus=null;renderedSearchQuery=null;
         wordAudioPromptGeneration++;
         applyWindowAppearance();
-        captureReaderPosition();hideKeyboard();activeScroll=null;readerScroll=null;restoringReader=null;readerListenButton=null;readerVerses.clear();readerPlayButtons.clear();readerBookmarkButtons.clear();evidenceControls.clear();searchGeneration.incrementAndGet();cancelSearchWork();cancelReaderPrefetch();if(debounce!=null)ui.removeCallbacks(debounce);hidePeek();layout.removeAllViews();searching=false;activeSearchRefresh=null;searchProgress=null;
+        voiceSearchLanguage=null;captureReaderPosition();hideKeyboard();activeScroll=null;readerScroll=null;restoringReader=null;readerListenButton=null;readerVerses.clear();readerPlayButtons.clear();readerBookmarkButtons.clear();evidenceControls.clear();searchGeneration.incrementAndGet();cancelSearchWork();cancelReaderPrefetch();if(debounce!=null)ui.removeCallbacks(debounce);hidePeek();layout.removeAllViews();searching=false;activeSearchRefresh=null;searchProgress=null;
         header=row(this);pad(header,20,10);layout.addView(header,new LinearLayout.LayoutParams(-1,-2));
         body=column(this);layout.addView(body,new LinearLayout.LayoutParams(-1,0,1));
         recitationBanner=recitationMiniPlayer();LinearLayout.LayoutParams playerSize=new LinearLayout.LayoutParams(-1,-2);playerSize.setMargins(dp(this,16),dp(this,4),dp(this,16),dp(this,5));layout.addView(recitationBanner,playerSize);refreshRecitation();
@@ -1292,7 +1293,22 @@ public final class MainActivity extends Activity {
         if(request!=VOICE_PERMISSION||!pendingVoiceStart||isDestroyed())return;
         boolean granted=results.length>0&&results[0]==PackageManager.PERMISSION_GRANTED;
         if(granted)startVoiceSession();
-        else{pendingVoiceStart=false;toast("Microphone permission was not granted. Typed search is available.");}
+        else{
+            pendingVoiceStart=false;
+            voiceState=PersistentVoiceController.State.UNAVAILABLE;
+            voiceDetail="Allow microphone access to search by voice.";
+            toast("Microphone permission was not granted. Typed search is available.");
+            refreshVoiceUi();
+            if(!shouldShowRequestPermissionRationale(android.Manifest.permission.RECORD_AUDIO)){
+                new AlertDialog.Builder(this).setTitle("Microphone permission")
+                    .setMessage("Open Permissions in app settings and allow Microphone while using the app. Then tap the mic again.")
+                    .setNegativeButton("Cancel",null)
+                    .setPositiveButton("App settings",(d,w)->{
+                        Intent settings=new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName()));
+                        try{startActivity(settings);}catch(ActivityNotFoundException ignored){toast(voiceDetail);}
+                    }).show();
+            }
+        }
     }
     private void library(){
         mainTabHeading("Quran");LinearLayout page=scrollBody();pad(page,16,4);
@@ -1519,7 +1535,7 @@ public final class MainActivity extends Activity {
             readerControls(linkedFatiha);
         }
         LinearLayout page=scrollBody();pad(page,16,8);readerScroll=(ScrollView)page.getParent();renderedPage="Q:"+readerSurah+":"+readerStart;
-        readerScroll.setOnScrollChangeListener((View v,int x,int y,int oldX,int oldY)->{if(y!=oldY)hidePeek();});
+        // Vertical scrolling is how readers reach a long ayah’s translation. Keep its selection.
         enableReaderSwipe();
         if(!linkedFatiha||quietReader){
             LinearLayout surahHeading=row(this);surahHeading.setGravity(Gravity.CENTER_VERTICAL);pad(surahHeading,3,0);
@@ -1597,7 +1613,10 @@ public final class MainActivity extends Activity {
                 });
                 aligned.connectDisplayedContinuations(a.surah, a.number, displayedAlignments);
                 panel.setOnClickListener(v->{
-                    if(activeLinkedTranslation!=null&&activeLinkedTranslation.hasSelection()){hidePeek();return;}
+                    if(activeLinkedTranslation!=null&&activeLinkedTranslation.hasSelection()){
+                        if(activeLinkedTranslation!=aligned)hidePeek();
+                        return;
+                    }
                     v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);ayahActions(a);
                 });
                 View divider=new View(this);
@@ -2682,6 +2701,11 @@ public final class MainActivity extends Activity {
         String detail=voiceDetail;
         if(enabled&&(voiceState==PersistentVoiceController.State.LISTENING||voiceState==PersistentVoiceController.State.HEARING))
             detail=(following?"Following reading":"Listening for search")+" · "+voiceLanguage+" · stays on until stopped";
+        if(searching&&voiceSearchLanguage!=null){
+            String tag=enabled?voiceLanguage:searchVoiceLanguage(getSharedPreferences("voice_session",0));
+            String label="Voice · "+Locale.forLanguageTag(tag).getDisplayLanguage(Locale.getDefault())+" ▾";
+            if(!TextUtils.equals(voiceSearchLanguage.getText(),label))voiceSearchLanguage.setText(label);
+        }
         if(voiceDock!=null){voiceDock.setHighContrast(highContrast);voiceDock.update(enabled,following,voiceState,detail);voiceDock.setVisibility(content==null?View.GONE:View.VISIBLE);}
         if(hadithVoiceDock!=null){hadithVoiceDock.setHighContrast(highContrast);hadithVoiceDock.update(enabled,following,voiceState,detail);}
         boolean followingNow=enabled&&voiceFollowMode&&resumed;
@@ -2721,29 +2745,42 @@ public final class MainActivity extends Activity {
         voiceFollowMode=voiceReaderVisible();
         beginVoiceSetup();
     }
+    // Arabic recitation and spoken search have different language needs. Automatic
+    // detection is optional, so always give the recognizer a usable base language.
+    private String searchVoiceLanguage(SharedPreferences preferences){
+        if(preferences.getBoolean("auto_language",false))return "ar";
+        return preferences.getString("language","ar");
+    }
     private void beginVoiceSetup(){
         SharedPreferences preferences=getSharedPreferences("voice_session",0);
-        if(!preferences.contains("language")){chooseVoiceLanguage(true);return;}
-        voiceLanguage=preferences.getString("language",voiceFollowMode?"ar":"hi-IN");
+        if(!preferences.contains("language")&&!voiceFollowMode){chooseVoiceLanguage(true);return;}
+        voiceLanguage=voiceFollowMode?"ar":searchVoiceLanguage(preferences);
         if(!preferences.contains("provider_policy")){chooseVoiceProvider(true);return;}
         requestVoicePermission();
     }
     private void chooseVoiceLanguage(boolean startAfter){
-        String[] labels={"Automatic when supported · Hindi fallback","Arabic · العربية","Hindi · हिन्दी","Urdu · اردو","English"};
-        String[] tags={"hi-IN","ar","hi-IN","ur","en-IN"};
-        new AlertDialog.Builder(this).setTitle("Voice language")
+        String[] labels={"Arabic · العربية · Quran recitation","Hindi · हिन्दी","Urdu · اردو","English","Automatic when supported · Arabic fallback"};
+        String[] tags={"ar","hi-IN","ur-PK","en-IN","ar"};
+        new AlertDialog.Builder(this).setTitle("Voice search language")
             .setItems(labels,(dialog,index)->{
-                boolean restart=voiceEnabled();if(restart)stopVoice();
-                voiceLanguage=tags[index];getSharedPreferences("voice_session",0).edit().putString("language",voiceLanguage).putBoolean("auto_language",index==0).apply();
+                boolean restart=voiceEnabled()&&!voiceFollowMode;
+                if(restart)stopVoice(false);
+                getSharedPreferences("voice_session",0).edit().putString("language",tags[index]).putBoolean("auto_language",index==4).apply();
                 if(startAfter||restart)beginVoiceSetup();
+                else refreshVoiceUi();
             }).setNegativeButton("Cancel",null).show();
     }
     private void chooseVoiceProvider(boolean startAfter){
         new AlertDialog.Builder(this).setTitle("Speech service")
-            .setMessage("Keep listening until you tap Stop. Audio capture pauses when you leave the app. On-device recognition is preferred. Your phone's speech provider may send audio to its own service if you allow fallback. This app does not save recordings.")
+            .setMessage("Listening pauses when you leave the app. This app does not save recordings. Phone speech services may send audio to their servers. Choose On-device only to keep recognition offline.")
             .setNeutralButton("Cancel",null)
             .setNegativeButton("On-device only",(d,w)->setVoiceProvider(1,startAfter))
-            .setPositiveButton("Allow phone provider",(d,w)->setVoiceProvider(2,startAfter)).show();
+            .setPositiveButton("Phone service…",(d,w)->new AlertDialog.Builder(this)
+                .setTitle("Allow phone speech service?")
+                .setMessage("Your phone may send speech to its servers. If offline recognition misses your words, try the phone service directly.")
+                .setNegativeButton("Cancel",null)
+                .setNeutralButton("Offline first",(dialog,which)->setVoiceProvider(2,startAfter))
+                .setPositiveButton("Use phone directly",(dialog,which)->setVoiceProvider(3,startAfter)).show()).show();
     }
     private void setVoiceProvider(int policy,boolean startAfter){
         boolean restart=voiceEnabled();if(restart)stopVoice();
@@ -2755,18 +2792,20 @@ public final class MainActivity extends Activity {
         optionsHeader.addView(text(this,"Voice options",20,INK));
         TextView detail=text(this,voiceDetail,14,MUTED);detail.setPadding(0,dp(this,8),0,0);
         optionsHeader.addView(detail);
-        String[] choices={"Search Quran & Hadith","Follow the passage I am reading","Voice language","Speech service","Stop microphone"};
+        boolean recover=voiceState==PersistentVoiceController.State.UNAVAILABLE;
+        String[] choices={"Search Quran & Hadith","Follow Arabic recitation","Voice search language","Speech service","Stop microphone"};
         new AlertDialog.Builder(this).setCustomTitle(optionsHeader).setItems(choices,(dialog,index)->{
             if(index==0){
                 voiceFollowMode=false;
                 Dialog readingDialog=activeDialog;if(readingDialog!=null&&hadithVoiceDock!=null)readingDialog.dismiss();
                 if(!searching){searchScope=UnifiedQuery.ALL;searchScreen();}
-                refreshVoiceUi();if(!voiceEnabled())beginVoiceSetup();
+                refreshVoiceUi();
+                if(!voiceEnabled()||!voiceLanguage.equals(searchVoiceLanguage(getSharedPreferences("voice_session",0))))beginVoiceSetup();
             }else if(index==1){
                 if(!voiceReaderVisible()){toast("Open an ayah or Hadith, then choose voice follow");return;}
                 beginFollowingVisiblePassage();
-            }else if(index==2)chooseVoiceLanguage(false);
-            else if(index==3)chooseVoiceProvider(false);
+            }else if(index==2)chooseVoiceLanguage(recover&&searching);
+            else if(index==3)chooseVoiceProvider(recover);
             else stopVoice();
         }).show();
     }
@@ -2787,8 +2826,9 @@ public final class MainActivity extends Activity {
         if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){
             voiceState=PersistentVoiceController.State.UNAVAILABLE;voiceDetail="Microphone permission changed. Tap the microphone to allow it.";refreshVoiceUi();return;
         }
-        if(selected==null||selected.trim().isEmpty()||(provider!=1&&provider!=2))return;
-        voiceLanguage=selected;voiceFollowMode=retained.followMode;
+        if((!retained.followMode&&(selected==null||selected.trim().isEmpty()))||provider<1||provider>3)return;
+        voiceFollowMode=retained.followMode;
+        voiceLanguage=voiceFollowMode?"ar":searchVoiceLanguage(preferences);
         if(voiceFollowMode&&!retained.hadithId.isEmpty()&&app.hadith!=null){
             automaticVoiceNavigation=true;
             try{hadithRecord(retained.hadithId);}finally{automaticVoiceNavigation=false;}
@@ -2827,18 +2867,29 @@ public final class MainActivity extends Activity {
         // Search may have navigated elsewhere while the same microphone remained on.
         // Seed fresh alignment from the visible passage, never from the previous follow session.
         resetVoiceFollowPosition();voiceFollowMode=true;refreshVoiceUi();
-        if(!voiceEnabled())beginVoiceSetup();
+        if(!voiceEnabled()||!voiceLanguage.startsWith("ar"))beginVoiceSetup();
     }
     private void startVoiceSession(){startVoiceSession(true);}
     private void startVoiceSession(boolean openSearch){
         pendingVoiceStart=false;voiceResumeIntent=null;if(voiceController==null||isDestroyed())return;
         resetVoiceFollowPosition();
+        android.media.AudioManager audio=getSystemService(android.media.AudioManager.class);
+        if(audio!=null&&audio.isMicrophoneMute()){
+            if(voiceEnabled())stopVoice(false);
+            voiceState=PersistentVoiceController.State.UNAVAILABLE;
+            voiceDetail="Mic muted. Turn on microphone access in your phone settings, then tap the mic.";
+            refreshVoiceUi();
+            return;
+        }
         if(translationSpeech!=null)translationSpeech.stop();if(app.audio!=null)app.audio.stop();
         if(app.recitationActive)RecitationService.command(this,RecitationService.PAUSE,app.recitationSurah,app.recitationAyah);
         if(openSearch&&!voiceFollowMode&&!searching){searchScope=UnifiedQuery.ALL;searchScreen();}
         SharedPreferences preferences=getSharedPreferences("voice_session",0);
         voiceController.setForeground(resumed);
-        voiceController.start(voiceLanguage,preferences.getInt("provider_policy",1)==2,preferences.getBoolean("auto_language",false));
+        int provider=preferences.getInt("provider_policy",1);
+        refreshVoiceBiasHints();
+        voiceController.start(voiceLanguage,provider==2||provider==3,
+                !voiceFollowMode&&preferences.getBoolean("auto_language",false),provider==3);
         refreshVoiceUi();scheduleVoiceDockPosition();
     }
     private void stopVoice(){stopVoice(true);}
@@ -3360,6 +3411,21 @@ public final class MainActivity extends Activity {
         LinearLayout searchActions=row(this);pad(searchActions,10,0);searchBox.addView(searchActions);
         TextView searchHelp=text(this,searchScope==UnifiedQuery.HADITH?"Any word order · e.g. Bukhari 1":"Any word order · 25, 32 opens an ayah",12,MUTED);searchActions.addView(searchHelp,new LinearLayout.LayoutParams(0,-2,1));
         final Runnable[] submitSearch={null};
+        if(getResources().getConfiguration().screenWidthDp<400||getResources().getConfiguration().fontScale>1.15f){
+            searchHelp.setVisibility(View.GONE);
+            searchActions.addView(new Space(this),new LinearLayout.LayoutParams(0,1,1));
+        }
+        voiceSearchLanguage=button("",()->{
+            voiceFollowMode=false;
+            chooseVoiceLanguage(true);
+        });
+        voiceSearchLanguage.setContentDescription("Choose voice search language and start microphone");
+        voiceSearchLanguage.setTextSize(13);
+        voiceSearchLanguage.setMaxLines(2);
+        voiceSearchLanguage.setMaxWidth(dp(this,138));
+        voiceSearchLanguage.setEllipsize(TextUtils.TruncateAt.END);
+        pad(voiceSearchLanguage,8,4);
+        searchActions.addView(voiceSearchLanguage);
         View clearSearch=iconButton("close","Clear search",()->{query.setText("");query.requestFocus();});searchActions.addView(clearSearch);
         searchActions.addView(iconButton("search","Search now",()->{if(submitSearch[0]!=null)submitSearch[0].run();}));
         gap(fieldContainer,8);LinearLayout chips=row(this);String[] scopes={"All","Quran","Hadith"};

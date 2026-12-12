@@ -309,6 +309,35 @@ public final class VoiceRecoveryTest {
         assertTrue("Warm reuse rechecks microphone permission", Shadows.shadowOf(second).isDestroyed());
     }
 
+    @Test public void optionalExtrasRejectedRetryBasicThenDeliverLiveSpeech() throws Exception {
+        voice.setBiasingPhrases(Collections.singletonList("الحمد لله"));
+        SpeechRecognizer original=start(true);
+        listener(original).onError(SpeechRecognizer.ERROR_CLIENT);
+        pump(300);
+        SpeechRecognizer replacement=ShadowSpeechRecognizer.getLatestSpeechRecognizer();
+        assertNotSame(original,replacement);
+        Intent request=Shadows.shadowOf(replacement).getLastRecognizerIntent();
+        assertFalse(request.hasExtra(RecognizerIntent.EXTRA_BIASING_STRINGS));
+        assertTrue(request.getBooleanExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,false));
+        assertTrue(voice.isOnDevice());
+        listener(replacement).onPartialResults(words("الحمد لله"));
+        assertEquals("الحمد لله",updates.get(0).displayText);
+    }
+
+    @Test public void phoneServiceCanBeSelectedDirectlyOnlyWithConsent() throws Exception {
+        installPhoneService();
+        voice.start("hi-IN",false,false,true);pump(0);
+        assertTrue(voice.isOnDevice());
+        voice.stop();
+        voice.start("hi-IN",true,false,true);pump(0);
+        assertFalse(voice.isOnDevice());
+        SpeechRecognizer engine=ShadowSpeechRecognizer.getLatestSpeechRecognizer();
+        Shadows.shadowOf(engine).triggerSupportResult(new RecognitionSupport.Builder().build());pump(0);
+        assertEquals("hi-IN",Shadows.shadowOf(engine).getLastRecognizerIntent().getStringExtra(RecognizerIntent.EXTRA_LANGUAGE));
+        listener(engine).onPartialResults(words("सूरह दो आयत दस"));
+        assertEquals("सूरह दो आयत दस",updates.get(0).displayText);
+    }
+
     @Test public void repeatedDisconnectedOfflineServiceUsesAlreadyConsentedPhoneFallback() throws Exception {
         installPhoneService();
         voice.start("ar", true, false);pump(0);
