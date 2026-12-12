@@ -67,7 +67,7 @@ def main():
     reader=(APP_JAVA/"com/aaris/quran/MainActivity.java").read_text(encoding="utf-8")
     if ("https://raw.githubusercontent.com/sundamunda299-rok/quran-app-advance/" not in hindi
             or "setInstanceFollowRedirects(false)" not in hindi
-            or "HadithHindi.digest(data).equals(SHA256)" not in pack
+            or "HadithHindi.digest(data).equals(volume.sha256)" not in pack
             or "if(requested&&entry==null)" not in reader
             or reader.count("HadithHindiDownload.download(")!=1):
         fail("Hadith Hindi must remain a pinned, verified explicit download")
