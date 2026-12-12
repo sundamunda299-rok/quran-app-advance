@@ -11,7 +11,7 @@ final class HadithHindiDownload {
             "https://raw.githubusercontent.com/sundamunda299-rok/quran-app-advance/";
 
     static void download(HadithHindiPack pack) throws IOException {
-        URL url = new URL(URL_BASE + HadithHindiPack.REVISION + "/" + HadithHindiPack.PATH);
+        URL url = new URL(URL_BASE + pack.volume.revision + "/" + pack.volume.path);
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         try {
             connection.setInstanceFollowRedirects(false);
