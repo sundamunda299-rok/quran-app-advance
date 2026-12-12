@@ -60,10 +60,9 @@ public final class HadithHindiCheck {
         }
         for (int n = 0; n < supported.length; n++)
             require(HadithHindiPack.supports(HadithHindi.PREFIX + n) == supported[n]);
-        for (int n = 1; n <= 3000; n++) require(supported[n]);
+        for (int n = 1; n < supported.length; n++) require(supported[n]);
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "01001"));
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "04000"));
-        for (int n = 4000; n <= 7008; n++) require(supported[n]);
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "7009"));
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "06001"));
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "07008"));
@@ -331,6 +330,185 @@ public final class HadithHindiCheck {
                             var linked = row.paired(row.source.get(pos - 1), true);
                             require(row.hindiGroup(linked.get(0)).equals(linked));
                         }
+                    }
+                    if (n == 3001) {
+                        expect(row, 48, "जहन्नम");
+                        expect(row, 51, "जहन्नम");
+                    }
+                    if (n == 3004) {
+                        expect(row, 37, "तीस");
+                        expect(row, 58, "साठ");
+                    }
+                    if (n == 3034) {
+                        expect(row, 34, "किसने");
+                        expect(row, 37, "किसने");
+                        expect(row, 42, "किसने");
+                    }
+                    if (n == 3113 || n == 3114) {
+                        int firstPrayer = n == 3113 ? 819 : 423;
+                        int secondPrayer = n == 3113 ? 835 : 447;
+                        expect(row, firstPrayer, "क़बूल कर");
+                        expect(row, secondPrayer, "क़बूल कर");
+                        var firstLink = row.paired(row.source.get(firstPrayer - 1), true).get(0);
+                        var secondLink = row.paired(row.source.get(secondPrayer - 1), true).get(0);
+                        require(firstLink.end < secondLink.start);
+                        require(!row.hindiGroup(firstLink).contains(secondLink));
+                    }
+                    if (n == 3165) {
+                        expect(row, 41, "ज़रूर रोज़ा रखूँगा");
+                        expect(row, 59, "ज़रूर रोज़ा रखूँगा");
+                        expect(row, 43, "ज़रूर नमाज़ पढ़ूँगा");
+                        expect(row, 61, "ज़रूर नमाज़ पढ़ूँगा");
+                    }
+                    if (n == 3200) {
+                        for (int i : new int[]{55, 63, 77, 88})
+                            expect(row, i, i == 55 ? "एक क़ीरात मिलेगा" : "एक क़ीरात");
+                        expect(row, 102, "दो क़ीरात");
+                        expect(row, 115, "दो क़ीरात");
+                    }
+                    if (n == 3217) {
+                        expect(row, 22, "उन्होंने कहा");
+                    }
+                    if (n == 3233) {
+                        expect(row, 7, "कुलैब ने");
+                    }
+                    if (n == 3242) {
+                        expect(row, 41, "अशजा");
+                        expect(row, 42, "और ग़िफ़ार");
+                    }
+                    if (n == 3250) {
+                        expect(row, 33, "ग़िफ़ार");
+                        expect(row, 34, "और अशजा");
+                    }
+                    if (n == 3311 || n == 3312) {
+                        int tens = n == 3311 ? 79 : 19;
+                        var firstDigit = row.paired(row.source.get(tens - 1), true);
+                        require(firstDigit.size() == 1);
+                        require(firstDigit.equals(row.paired(row.source.get(tens), true)));
+                        require(firstDigit.get(0).read(row.hindi).equals(n == 3311 ? "पंद्रह" : "चौदह"));
+                        expect(row, tens + 2, n == 3311 ? "सौ थे" : "सौ");
+                    }
+                    if (n == 3313) {
+                        for (int i : new int[]{215, 226, 237, 248}) expect(row, i, "दस लोगों को");
+                    }
+                    if (n == 3328) {
+                        expect(row, 231, "सादान");
+                        expect(row, 236, "मुजाहिद ने");
+                    }
+                    if (n == 3344) {
+                        // The displayed narration has الأرض first, then النار in the reply.
+                        expect(row, 72, "धरती");
+                        expectMeaning(row, 72, "अन-नार");
+                        expect(row, 98, "जहन्नम");
+                        expect(row, 102, "जन्नत");
+                    }
+                    if (n == 3376) {
+                        int previous = -1;
+                        for (int i : new int[]{51, 76, 103}) {
+                            expect(row, i, "हाँ");
+                            expect(row, i + 1, "जीत मिलेगी");
+                            var answer = row.paired(row.source.get(i - 1), true).get(0);
+                            var victory = row.paired(row.source.get(i), true).get(0);
+                            require(previous < answer.start && answer.end < victory.start);
+                            previous = victory.end;
+                        }
+                    }
+                    if (n == 3420) expect(row, 232, "उन्हें अस्सी");
+                    if (n == 3424) {
+                        require(row.source.size() == 886);
+                        var debt = row.paired(row.source.get(407), true);
+                        require(debt.size() == 1 && debt.get(0).read(row.hindi).equals("तो छियासी"));
+                        require(row.paired(debt.get(0), false).equals(row.source.subList(407, 409)));
+                        expect(row, 410, "हज़ार");
+                        expect(row, 886, "और उनकी बैअत की");
+                    }
+                    if (n == 3429) {
+                        int previous = -1;
+                        for (int i : new int[]{85, 88, 91}) {
+                            var numberParts = row.paired(row.source.get(i - 1), true);
+                            require(numberParts.size() == 1);
+                            String text = numberParts.get(0).read(row.hindi);
+                            require(text.endsWith(i == 85 ? "चौंतीस बार" : "तैंतीस बार"));
+                            require(row.paired(numberParts.get(0), false).equals(row.source.subList(i - 1, i + 1)));
+                            require(numberParts.get(0).start > previous);
+                            previous = numberParts.get(0).end;
+                        }
+                    }
+                    if (n == 3583) expect(row, 309, "चालीस");
+                    if (n == 3598) {
+                        for (int index : new int[]{140, 193, 246, 296, 346, 395, 466})
+                            expect(row, index, "हाँ");
+                        for (int index : new int[]{609, 618, 627, 635}) expect(row, index, "दस");
+                        expect(row, 644, "पाँच");
+                    }
+                    if (n == 3616) {
+                        expect(row, 1384, "कच्ची ईंटें");
+                        expect(row, 1390, "ईंटें");
+                        expect(row, 1437, "शेर");
+                    }
+                    if (n == 3681 || n == 3682) {
+                        expect(row, n == 3681 ? 79 : 36, "सुन रहे हैं");
+                        expect(row, n == 3681 ? 86 : 51, "पता चल गया है");
+                    }
+                    if (n == 3746) {
+                        expect(row, 47, "नौ");
+                        expect(row, 48, "बेटियाँ");
+                        expect(row, 51, "नौ");
+                        expect(row, 52, "बहनें");
+                    }
+                    if (n == 3747) {
+                        expect(row, 35, "छह");
+                        expect(row, 36, "बेटियाँ");
+                    }
+                    if (n == 3804) {
+                        for (int index : new int[]{29, 38, 47}) expect(row, index, "मैं");
+                    }
+                    if (n == 3826) {
+                        for (int index : new int[]{699, 1005, 1020}) expect(row, index, "आँसू");
+                        expect(row, 1569, "अल्लाह की");
+                    }
+                    if (n == 3936) {
+                        expect(row, 25, "सात");
+                        expect(row, 32, "नौ");
+                        expect(row, 65, "सात");
+                        expect(row, 72, "नौ");
+                    }
+                    if (n == 3942) {
+                        expect(row, 42, "अपनी हथेली");
+                        expect(row, 45, "अपनी सवारी");
+                    }
+                    if (n == 3944) {
+                        expect(row, 329, "कदा");
+                        expect(row, 337, "कुदा");
+                    }
+                    if (n == 3963) {
+                        expect(row, 40, "लोगों का");
+                        expect(row, 42, "लोगों का");
+                        expect(row, 144, "छह");
+                        expect(row, 146, "सात");
+                    }
+                    if (n == 3978) {
+                        expect(row, 103, "कौन");
+                        expect(row, 119, "कौन");
+                        expect(row, 187, "पहली");
+                        expect(row, 370, "पहली");
+                    }
+                    if (n == 3992) {
+                        expect(row, 61, "अपनी दाईं");
+                        expect(row, 77, "अपनी बाईं");
+                        expect(row, 72, "हम");
+                        expect(row, 88, "हम");
+                    }
+                    if (n == 3997) {
+                        expect(row, 48, "शहद का");
+                        expect(row, 51, "जौ का");
+                    }
+                    if (n == 3998) {
+                        expect(row, 44, "जौ");
+                        expect(row, 48, "और शहद");
+                    }
+                    if (n == 3999) {
+                        expect(row, 101, "उमर");
                     }
                     if (n == 4000) {
                         for (int i : new int[]{69, 86, 104}) expect(row, i, "इस बात में");
