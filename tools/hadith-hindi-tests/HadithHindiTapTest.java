@@ -190,6 +190,23 @@ public class HadithHindiTapTest {
                         checkTap(row, source, reader, footer, 98, "दो भी");
                         checkTap(row, source, reader, footer, 99, "दो भी");
                     }
+                    case 6861 -> {
+                        checkTap(row, source, reader, footer, 301, "जौ का एक दाना");
+                        checkTap(row, source, reader, footer, 319, "गेहूँ का एक दाना");
+                        checkTap(row, source, reader, footer, 337, "एक कण");
+                    }
+                    case 6885 -> {
+                        checkTap(row, source, reader, footer, 510, "इतना ही और");
+                        checkTap(row, source, reader, footer, 546, "दस");
+                    }
+                    case 6886 -> {
+                        checkTap(row, source, reader, footer, 347, "एक दीनार के");
+                        checkTap(row, source, reader, footer, 379, "आधे");
+                        checkTap(row, source, reader, footer, 394, "एक कण के");
+                        checkTap(row, source, reader, footer, 729, "उन्हें निकालूँगा");
+                        checkTap(row, source, reader, footer, 788, "उन्हें निकालूँगा");
+                        checkTap(row, source, reader, footer, 848, "उन्हें निकालूँगा");
+                    }
                     case 7008 -> {
                         checkTap(row, source, reader, footer, 40, "अल्लाह");
                         checkTap(row, source, reader, footer, 43, "अल्लाह");

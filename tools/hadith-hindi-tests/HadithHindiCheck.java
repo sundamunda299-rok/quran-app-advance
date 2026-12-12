@@ -164,6 +164,23 @@ public final class HadithHindiCheck {
                         expect(row, 98, "दो भी");
                         expect(row, 99, "दो भी");
                     }
+                    if (n == 6861) {
+                        expect(row, 301, "जौ का एक दाना");
+                        expect(row, 319, "गेहूँ का एक दाना");
+                        expect(row, 337, "एक कण");
+                    }
+                    if (n == 6885) {
+                        expect(row, 510, "इतना ही और");
+                        expect(row, 546, "दस");
+                    }
+                    if (n == 6886) {
+                        expect(row, 347, "एक दीनार के");
+                        expect(row, 379, "आधे");
+                        expect(row, 394, "एक कण के");
+                        expect(row, 729, "उन्हें निकालूँगा");
+                        expect(row, 788, "उन्हें निकालूँगा");
+                        expect(row, 848, "उन्हें निकालूँगा");
+                    }
                     if (n == 7008) {
                         int previous = -1;
                         for (int position : new int[]{40, 43}) {

@@ -14,7 +14,7 @@ meaning. Some terms, including वुज़ू and इक़ामत, have an e
 language. Tap the selected word again to hide or show the strip without moving the highlight.
 Long press still selects text for copying.
 
-The draft covers records 1–1,000, 6,001–6,800 and 7,001–7,008 in this edition. Numbering can vary
+The draft covers records 1–1,000, 6,001–6,900 and 7,001–7,008 in this edition. Numbering can vary
 across editions. Other records keep their existing Arabic reader.
 
 ## Source and format
@@ -70,7 +70,7 @@ mvn -f "$TEST_DIR/pom.xml" -Dtest=HadithHindiTapTest -Daaris.hadithFixture="$TES
 The fixture test shapes every reading in Android API 35 with widths of 260, 340 and
 480 pixels assigned in rotation. It checks the center of each word against the reader's
 hit test, including wrapped continuations. Full touch events are exercised on a repeated
-word example and on records 1, 358, 1,000, 6,001, 6,010, 6,133, 6,158, 6,188, 6,328, 6,400, 6,525, 6,613, 6,614, 6,766 and 7,008. Without the fixture only the example runs.
+word example and on records 1, 358, 1,000, 6,001, 6,010, 6,133, 6,158, 6,188, 6,328, 6,400, 6,525, 6,613, 6,614, 6,766, 6,861, 6,885, 6,886 and 7,008. Without the fixture only the example runs.
 
 The host checks also cover specific correspondences such as **إلا → सिवा** in 358,
 **بين → बीच** in 702 and **لا → नहीं** in 1,000. The latter must stay separate from
