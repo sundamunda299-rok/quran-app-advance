@@ -132,6 +132,36 @@ public final class HadithHindiCheck {
                         }
                     }
                     if (n == 5100) expect(row, 27, "गधों का");
+                    if (n >= 5000 && n <= 6000) {
+                        require(!row.hindi.contains("। कि "));
+                        require(!row.hindi.contains("  "));
+                    }
+                    if (n == 5102) {
+                        expect(row, 30, "खा लिए गए हैं");
+                        expect(row, 36, "खा लिए गए हैं");
+                        expect(row, 42, "ख़त्म कर दिए गए हैं");
+                    }
+                    if (n == 5124) {
+                        expect(row, 185, "मैंने बात पहुँचा दी");
+                        expect(row, 188, "मैंने बात पहुँचा दी");
+                    }
+                    if (n == 5157) {
+                        expect(row, 32, "जो नशा पैदा करे");
+                        expect(row, 34, "हराम है");
+                    }
+                    if (n == 5192) {
+                        for (int pos : new int[]{52, 63, 68}) {
+                            var pair = row.paired(row.source.get(pos - 1), true);
+                            require(pair.size() == 2 && row.meaning(pair).equals("और लो"));
+                            require(row.hindiGroup(pair.get(1)).equals(pair));
+                            expect(row, pos + 1, "नाम");
+                        }
+                    }
+                    if (n == 5200) {
+                        expect(row, 23, "दो");
+                        expect(row, 25, "तीन बार");
+                        expect(row, 35, "तीन बार");
+                    }
                     if (n == 6000) {
                         expect(row, 54, "नहीं");
                         expect(row, 61, "नहीं");
