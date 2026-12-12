@@ -22,6 +22,8 @@ public final class QuranApp extends Application {
     }
     final ExecutorService io=worker("io");
     final ExecutorService searchWorker=worker("hadith-search");
+    final ExecutorService hindiHadithWorker=worker("hadith-hindi");
+    HadithHindiPack hindiHadith;
     final ExecutorService hadithBrowseWorker=worker("hadith-browse");
     final ExecutorService quranSearchWorker=worker("quran-search");
     // Metadata and exact references must remain available while either full-text index is busy.
@@ -141,6 +143,7 @@ public final class QuranApp extends Application {
     }
     @Override public void onCreate(){
         super.onCreate();
+        hindiHadith=new HadithHindiPack(getNoBackupFilesDir());
         Glass.apply(Appearance.load(this));recitationDownloads=new RecitationDownloads(this);
         recitationDownloadWorker.execute(recitationDownloads::cleanupLegacyCache);
         AmbientSettings.processStarted(this);

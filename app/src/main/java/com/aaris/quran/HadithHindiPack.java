@@ -1,0 +1,88 @@
+package com.aaris.quran;
+
+import org.json.JSONException;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.util.HashMap;
+import java.util.Map;
+
+/** Used only on the serialized Hindi worker. Opening a record is always local. */
+final class HadithHindiPack {
+    static final String REVISION = "98c534da845d0f52b79c607db8cd838a6a1ecaf2";
+    static final String SHA256 = "bcc475c291cb0b1f32bf9b976059d2b26896f7e7ccb4a258a7138be9f2fc49d7";
+    static final int BYTES = 2776543;
+    static final int COUNT = 1000;
+    static final String PATH = "data/hadith/easy-hi/bukhari-v1.jsonl";
+
+    private final File file;
+    private Map<Integer, String> rows;
+
+    HadithHindiPack(File directory) {
+        file = new File(directory, "bukhari-hi-" + SHA256 + ".jsonl");
+    }
+
+    static boolean supports(String id) {
+        return HadithHindi.number(id) != 0;
+    }
+
+    private static byte[] readVerified(InputStream input) throws IOException {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream(BYTES);
+        byte[] buffer = new byte[16384];
+        for (int n; (n = input.read(buffer)) != -1;) {
+            if (bytes.size() + n > BYTES) throw new IOException("Oversize Hindi pack");
+            bytes.write(buffer, 0, n);
+        }
+        byte[] data = bytes.toByteArray();
+        if (data.length != BYTES || !HadithHindi.digest(data).equals(SHA256))
+            throw new IOException("Incomplete or corrupt Hindi pack");
+        return data;
+    }
+
+    private static Map<Integer, String> index(byte[] data) throws IOException {
+        Map<Integer, String> result = new HashMap<>();
+        for (String row : new String(data, StandardCharsets.UTF_8).split("\n")) {
+            int end = row.indexOf(',');
+            if (!row.startsWith("[") || end < 2) throw new IOException("Invalid pack row");
+            String ref = HadithHindi.PREFIX + row.substring(1, end);
+            if (!supports(ref) || result.put(HadithHindi.number(ref), row) != null)
+                throw new IOException("Unexpected or duplicate Hadith");
+        }
+        if (result.size() != COUNT) throw new IOException("Missing Hindi records");
+        return result;
+    }
+
+    HadithHindi open(String id, String original) throws IOException, JSONException {
+        if (!supports(id)) return null;
+        if (rows == null) {
+            if (!file.isFile()) return null;
+            try (FileInputStream input = new FileInputStream(file)) {
+                rows = index(readVerified(input));
+            }
+        }
+        return new HadithHindi(id, original, rows.get(HadithHindi.number(id)));
+    }
+
+    void install(InputStream input) throws IOException {
+        byte[] bytes = readVerified(input);
+        Map<Integer, String> checked = index(bytes);
+        File staging = File.createTempFile("bukhari-hi-", ".partial", file.getParentFile());
+        try {
+            try (FileOutputStream out = new FileOutputStream(staging)) {
+                out.write(bytes);
+                out.getFD().sync();
+            }
+            Files.move(staging.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE,
+                    StandardCopyOption.REPLACE_EXISTING);
+            rows = checked;
+        } finally {
+            Files.deleteIfExists(staging.toPath());
+        }
+    }
+}

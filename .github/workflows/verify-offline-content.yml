@@ -16,6 +16,7 @@ on:
       - 'source-vault/translations/**'
       - 'source-vault/easy-hindi/**'
       - 'app/src/main/assets/easy-hindi/**'
+      - 'data/hadith/easy-hi/**'
       - 'docs/easy-hindi-reviews/native-reader/**'
       - 'docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/**'
@@ -110,6 +111,7 @@ on:
       - 'source-vault/translations/**'
       - 'source-vault/easy-hindi/**'
       - 'app/src/main/assets/easy-hindi/**'
+      - 'data/hadith/easy-hi/**'
       - 'docs/easy-hindi-reviews/native-reader/**'
       - 'docs/easy-hindi-reviews/juz-03-deep-review-2026-12-07/**'
       - 'docs/easy-hindi-reviews/juz-01-02-final-audit-2026-12-06/**'
@@ -850,6 +852,7 @@ jobs:
           fi
           python3 tools/check_hadith.py
           python3 tools/check_hadith_runtime.py --dependencies "$RUNNER_TEMP/hadith-host-search"
+          python3 tools/check_hadith_hindi.py --dependencies "$RUNNER_TEMP/hadith-host-search"
           python3 tools/check_federated_search.py --dependencies "$RUNNER_TEMP/hadith-host-search"
           OFFLINE
       - name: Verify Android debug and release packaging and lint
@@ -860,6 +863,8 @@ jobs:
           # hosted runner heap. Isolate packaging phases so each no-daemon JVM releases memory.
           ./gradlew --no-daemon --no-parallel --max-workers=1 --stacktrace \
             :app:assembleDebug
+          python3 tools/check_hadith_hindi.py --dependencies "$RUNNER_TEMP/hadith-host-search" \
+            --apk app/build/outputs/apk/debug/app-debug.apk
           ./gradlew --no-daemon --no-parallel --max-workers=1 --stacktrace \
             :app:assembleRelease
           ./gradlew --no-daemon --no-parallel --max-workers=1 --stacktrace \
