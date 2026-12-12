@@ -187,6 +187,8 @@ public final class HadithHindiCheck {
                             previous = numberParts.get(0).end;
                         }
                     }
+                    if (n == 3420) expect(row, 232, "उन्हें अस्सी");
+                    if (n == 3583) expect(row, 309, "चालीस");
                     if (n == 4000) {
                         expect(row, 76, "पाँच");
                         expect(row, 77, "नमाज़ें");
