@@ -176,6 +176,14 @@ public class HadithHindiTapTest {
                         checkTap(row, source, reader, footer, 385, "चलिए");
                         checkTap(row, source, reader, footer, 386, "चलिए");
                     }
+                    case 6613 -> {
+                        checkTap(row, source, reader, footer, 54, "कफ़्फ़ारा दो");
+                        checkTap(row, source, reader, footer, 57, "और करो");
+                    }
+                    case 6614 -> {
+                        checkTap(row, source, reader, footer, 55, "करो");
+                        checkTap(row, source, reader, footer, 59, "कफ़्फ़ारा दो");
+                    }
                     case 7008 -> {
                         checkTap(row, source, reader, footer, 40, "अल्लाह");
                         checkTap(row, source, reader, footer, 43, "अल्लाह");

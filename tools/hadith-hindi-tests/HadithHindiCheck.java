@@ -150,6 +150,14 @@ public final class HadithHindiCheck {
                         expect(row, 385, "चलिए");
                         expect(row, 386, "चलिए");
                     }
+                    if (n == 6613) {
+                        expect(row, 54, "कफ़्फ़ारा दो");
+                        expect(row, 57, "और करो");
+                    }
+                    if (n == 6614) {
+                        expect(row, 55, "करो");
+                        expect(row, 59, "कफ़्फ़ारा दो");
+                    }
                     if (n == 7008) {
                         int previous = -1;
                         for (int position : new int[]{40, 43}) {
