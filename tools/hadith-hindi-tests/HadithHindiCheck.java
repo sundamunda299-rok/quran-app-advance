@@ -32,14 +32,35 @@ public final class HadithHindiCheck {
 
     public static void main(String[] args) throws Exception {
         File cache = new File(args[0]);
-        byte[] bytes = Files.readAllBytes(Path.of(HadithHindiPack.PATH));
-        HadithHindiPack pack = new HadithHindiPack(cache);
-        String first = HadithHindi.PREFIX + "1";
+        boolean download = args.length == 2 && "--download".equals(args[1]);
+        boolean[] supported = new boolean[7009];
+        for (var volume : HadithHindiPack.VOLUMES) {
+            checkVolume(cache, volume, download);
+            for (int n = volume.first; n < volume.first + volume.count; n++) {
+                require(n > 0 && !supported[n]);
+                supported[n] = true;
+            }
+        }
+        require(supported[6001] && supported[7008]);
+        require(!HadithHindiPack.supports(HadithHindi.PREFIX + "7009"));
+        for (int n = 0; n < supported.length; n++)
+            require(HadithHindiPack.supports(HadithHindi.PREFIX + n) == supported[n]);
+        require(!HadithHindiPack.supports(HadithHindi.PREFIX + "06001"));
+        require(!HadithHindiPack.supports(HadithHindi.PREFIX + "07008"));
+    }
+
+    private static void checkVolume(File cache, HadithHindiPack.Volume volume, boolean download) throws Exception {
+        byte[] bytes = Files.readAllBytes(Path.of(volume.path));
+        HadithHindiPack pack = new HadithHindiPack(cache, volume);
+        String first = HadithHindi.PREFIX + volume.first;
         require(pack.open(first, "") == null);
+        for (var other : HadithHindiPack.VOLUMES) {
+            if (other != volume) require(pack.open(HadithHindi.PREFIX + other.first, "") == null);
+        }
         require(!HadithHindiPack.supports("H:muslim:open-hadith-data-1515f6cba21e:0:1"));
         require(!HadithHindiPack.supports("H:bukhari:other:0:1"));
-        require(!HadithHindiPack.supports(first + "001"));
-        if (args.length == 2 && "--download".equals(args[1])) {
+        require(!HadithHindiPack.supports(first + "0000"));
+        if (download) {
             HadithHindiDownload.download(pack);
         } else {
             pack.install(new ByteArrayInputStream(bytes));
@@ -48,7 +69,7 @@ public final class HadithHindiCheck {
         reject(pack, Arrays.copyOf(bytes, bytes.length + 1));
         bytes[10] ^= 1;
         reject(pack, bytes);
-        pack = new HadithHindiPack(cache);
+        pack = new HadithHindiPack(cache, volume);
         try {
             pack.open(first, "different source");
             throw new AssertionError("Accepted changed source");
@@ -57,14 +78,14 @@ public final class HadithHindiCheck {
         int count = 0, words = 0, pieces = 0, glosses = 0;
         try (var db = DriverManager.getConnection("jdbc:sqlite:file:app/src/main/assets/hadith.sqlite?mode=ro");
              var query = db.prepareStatement("SELECT arabic FROM hadith WHERE id=?")) {
-            for (int n = 1; n <= 1000; n++) {
+            for (int n = volume.first; n < volume.first + volume.count; n++) {
                 String id = HadithHindi.PREFIX + n;
                 query.setString(1, id);
                 try (var result = query.executeQuery()) {
                     require(result.next());
                     String ar = result.getString(1);
                     HadithHindi row = pack.open(id, ar);
-                    require(HadithHindiPack.supports(id));
+                    require(HadithHindiPack.supports(id) && HadithHindiPack.volumeFor(n) == volume);
                     require(row != null && row.arabic.equals(ar));
                     count++;
                     for (var word : row.source) {
@@ -80,6 +101,39 @@ public final class HadithHindiCheck {
                         for (var sibling : group) require(Arrays.equals(sibling.words, piece.words));
                         if (!piece.gloss.isEmpty()) glosses++;
                         pieces++;
+                    }
+                    if (n == 6001) {
+                        expect(row, 41, "फ़ौज");
+                        expect(row, 42, "अपनी दोनों आँखों से");
+                        expect(row, 58, "फ़ौज ने");
+                        var saw = row.paired(row.source.get(39), true);
+                        require(saw.size() == 2 && row.hindiGroup(saw.get(1)).equals(saw));
+                        require(row.meaning(saw).equals("मैंने देखी है"));
+                    }
+                    if (n == 6004 || n == 6005) {
+                        int position = n == 6004 ? 36 : 28;
+                        expect(row, position, "कम");
+                        expect(row, position + 2, "ज़्यादा");
+                    }
+                    if (n == 6010) {
+                        expect(row, 65, "दस");
+                        expect(row, 68, "सात");
+                        expect(row, 69, "सौ");
+                        var negative = row.paired(row.source.get(76), true);
+                        require(negative.size() == 2 && row.meaning(negative).equals("मगर न"));
+                        require(row.hindiGroup(negative.get(1)).equals(negative));
+                        expect(row, 94, "सिर्फ़ एक");
+                    }
+                    if (n == 7008) {
+                        int previous = -1;
+                        for (int position : new int[]{40, 43}) {
+                            expect(row, position, "अल्लाह");
+                            var link = row.paired(row.source.get(position - 1), true).get(0);
+                            require(link.start > previous && row.hindiGroup(link).size() == 1);
+                            previous = link.end;
+                        }
+                        expect(row, 33, "हल्की हैं");
+                        expect(row, 36, "भारी हैं");
                     }
                     if (n == 1) {
                         var messenger = row.paired(row.source.get(39), true);
@@ -126,7 +180,7 @@ public final class HadithHindiCheck {
                 }
             }
         }
-        require(count == 1000 && count == HadithHindiPack.COUNT);
+        require(count == volume.count);
         System.out.printf("PASS %d readings, %d Arabic words, %d Hindi fragments, %d glosses%n", count, words, pieces, glosses);
     }
 }
