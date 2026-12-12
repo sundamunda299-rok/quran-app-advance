@@ -249,6 +249,15 @@ public final class HadithHindiCheck {
                         expect(row, 33, "और मुनाबज़ा");
                         require(row.meaning(row.paired(row.source.get(31), true)).contains("छूते"));
                     }
+                    if (n == 2002) expect(row, 11, "हब्बान");
+                    if (n == 2025 || n == 2028) {
+                        int firstExchange = n == 2025 ? 29 : 63;
+                        for (int pos = firstExchange; pos < row.source.size(); pos += 6) {
+                            expect(row, pos, "उसी वक़्त दिया");
+                            expectMeaning(row, pos, "हाथों-हाथ");
+                            expectMeaning(row, pos + 1, "और लिया न जाए");
+                        }
+                    }
                     if (n == 2032) {
                         require(row.meaning(row.paired(row.source.get(16), true)).contains("नाम"));
                         require(row.meaning(row.paired(row.source.get(31), true)).contains("सिक्का"));
@@ -272,6 +281,25 @@ public final class HadithHindiCheck {
                         expectMeaning(row, 53, "न होती");
                         expect(row, 56, "न");
                     }
+                    if (n == 2042) expect(row, 14, "बुशैर");
+                    if (n == 2184) expect(row, 10, "हसीन");
+                    if (n == 2186) expectMeaning(row, 81, "मैंने");
+                    if (n == 2209) {
+                        expect(row, 15, "बुशैर");
+                        expect(row, 57, "बुशैर ने");
+                    }
+                    if (n == 2288) {
+                        expect(row, 59, "सचमुच सही रुख़ से हट गए हैं");
+                        expect(row, 100, "सचमुच सही रुख़ से हट गए हैं");
+                    }
+                    if (n == 2290) expect(row, 5, "अक़ील");
+                    if (n == 2317) {
+                        for (int pos : new int[]{25, 33, 59}) {
+                            var hands = row.paired(row.source.get(pos - 1), true);
+                            require(hands.size() == 1 && hands.get(0).read(row.hindi).contains("हाथों-हाथ"));
+                            require(row.paired(hands.get(0), false).equals(row.source.subList(pos - 1, pos + 1)));
+                        }
+                    }
                     if (n == 2373 || n == 2376) {
                         expect(row, 62, "अल्लाह के");
                         var messenger = row.paired(row.source.get(60), true);
@@ -281,6 +309,29 @@ public final class HadithHindiCheck {
                     if (n == 2443) {
                         expect(row, 109, "मेरे घर");
                         expect(row, 108, "वालों के");
+                    }
+                    if (n == 2377) expect(row, 11, "मेरे पिता");
+                    if (n == 2458 || n == 2714) expect(row, 12, "अबीदा");
+                    if (n == 2476) expect(row, 77, "उसने दी थी");
+                    if (n == 2479) expect(row, 31, "उसने वह क़ीमत दी थी");
+                    if (n == 2537) expect(row, 95, "तुम्हें लंबी उम्र दे");
+                    if (n == 2539) expect(row, 47, "तुम्हें इस बीमारी से शिफ़ा देगा");
+                    if (n == 2652 || n == 2662 || n == 2713 || n == 2815) {
+                        int pos = n == 2652 ? 88 : n == 2662 ? 71 : n == 2713 ? 91 : 56;
+                        expect(row, pos, "पोता हूँ");
+                        expectMeaning(row, pos, "दादा");
+                    }
+                    if (n == 2668) expect(row, 43, "नवासी को");
+                    if (n == 2669 || n == 2670) expect(row, n == 2669 ? 15 : 12, "रुबय्यिअ");
+                    if (n == 2757) expect(row, 47, "हम उन दोनों को बाँध सकें");
+                    if (n == 2818) expect(row, 315, "उन्होंने उन्हें नमाज़ पढ़ने दी");
+                    if (n == 2891) expect(row, 31, "कोई और चीज़ न");
+                    if (n == 2926) expect(row, 41, "उनकी बस्ती के बारे में");
+                    if (n == 2945) expect(row, 118, "वह");
+                    if (n >= 2962 && n <= 2965) {
+                        int pos = new int[]{46, 44, 101, 32}[n - 2962];
+                        expect(row, pos - 1, "और न");
+                        expect(row, pos, "किसी के पैदा होने से");
                     }
                     if (n == 2875) expect(row, 23, "की ओर");
                     if (n == 2605 || n == 2635 || n == 2761 || n == 2805 || n == 2893)

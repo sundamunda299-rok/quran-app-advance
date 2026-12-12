@@ -17,7 +17,7 @@ Long press still selects text for copying.
 
 The original volume covers 1–2,000 in this edition. The existing download for
 that volume still works. A second download covers 2,001–3,000 and links 77,422 Arabic
-words to 80,967 Hindi fragments. The 3,001–3,999 download links 85,671 Arabic word
+words to 80,965 Hindi fragments. The 3,001–3,999 download links 85,671 Arabic word
 positions to 90,147 Hindi fragments and includes 6,281 tap explanations.
 The other volumes cover 4,000–7,008. Readings 4,000, 5,000 and 6,000
 are separate downloads so adjacent volumes can be updated independently.
@@ -148,6 +148,19 @@ The tests distinguish the narrator **सदक़ा** in 1,017 from charity in 
 both mentions of **ज़ुबैर** in 1,483. In 1,607 each of the three **لا حرج** responses must
 select its own **कोई हरज नहीं**. In 2,000 the mention of **मुलामसा** and its definition
 have separate links even though they share a gloss.
+
+In 2,025 and 2,028 each **هاء وهاء** describes exchange on the spot. In 2,317
+each **يدًا بيد** links as a pair to its own **हाथों-हाथ** phrase. The readings
+distinguish **بُشَيْر** (बुशैर) from **بَشِير** (बशीर) and follow the doubled
+consonant in **الرُّبَيِّع** in 2,669–2,670. Compare the notes on the names
+in 2,458 and 2,669 in the Arabic commentary. For **لحياته** in 2,962–2,965,
+compare the parallel eclipse reports in 984–986 and 988–990.
+
+In 2,186, 2,476 and 2,479 the seller swears to what he paid. In 2,652,
+2,662, 2,713 and 2,815, **ابن عبد المطلب** refers to the Prophet’s
+grandfather. In 2,668 the woman is Umm Kulthum bint Ali, his granddaughter.
+Tap the Hindi kinship terms to see how the Arabic uses them. In 2,926
+the commentary explains **ببحرهم** as **بقريتهم** (their settlement).
 
 In 2,178 the negations in the two clauses have separate links. In 2,605 **सदक़ा**
 is the narrator's name and in 2,661 it means charity. The tests check all seven
