@@ -40,7 +40,7 @@ def main():
         db = ROOT / 'app/src/main/assets/hadith.sqlite'
         with sqlite3.connect(db.as_uri() + '?mode=ro', uri=True) as connection, \
                 args.tap_fixture.open('w', encoding='utf-8') as fixture:
-            for line in b"".join(packs).decode("utf-8").splitlines():
+            for line in (line for pack in packs for line in pack.decode('utf-8').splitlines()):
                 n = json.loads(line)[0]
                 key = f'H:bukhari:open-hadith-data-1515f6cba21e:0:{n}'
                 ar, = connection.execute('SELECT arabic FROM hadith WHERE id=?', (key,)).fetchone()

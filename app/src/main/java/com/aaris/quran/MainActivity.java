@@ -1176,7 +1176,8 @@ public final class MainActivity extends Activity {
         private void offerHindi(HadithStore.Record record,VoiceArabicText source,LinearLayout box,boolean retry){
             if(retry)caption(box,"फ़ाइल नहीं खुली या जाँच में मेल नहीं खाया। इंटरनेट कनेक्शन जाँचकर दोबारा डाउनलोड करें।");
             HadithHindiPack.Volume volume=app.hindiPack(record.id).volume;
-            caption(box,"सही बुखारी · हदीस "+volume.first+"–"+(volume.first+volume.count-1)+
+            String numbers=volume.count==1 ? String.valueOf(volume.first) : volume.first+"–"+(volume.first+volume.count-1);
+            caption(box,"सही बुखारी · हदीस "+numbers+
                 " का आसान हिंदी मसौदा। डाउनलोड के बाद बिना इंटरनेट पढ़ें।");
             box.addView(button((retry?"फिर डाउनलोड करें":"आसान हिंदी डाउनलोड करें")+" · "+
                 android.text.format.Formatter.formatShortFileSize(MainActivity.this,volume.bytes),

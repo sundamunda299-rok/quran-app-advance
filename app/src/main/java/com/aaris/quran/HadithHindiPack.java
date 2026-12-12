@@ -41,12 +41,30 @@ final class HadithHindiPack {
     }
 
     static final Volume ORIGINAL = new Volume(1, COUNT, BYTES, REVISION, SHA256, PATH);
-    static final Volume PART_4000 = new Volume(4000, 1001, 3216637,
-            "f2fc32fdaa924f3a46fa8952e7c30240cf4c3b41",
-            "d4c096d5c19417f49080fdeea34d41653001dc29f809964a3cbf51b4bf2190e9",
-            "data/hadith/easy-hi/bukhari-v1-4000.jsonl");
-    static final java.util.List<Volume> VOLUMES = java.util.Collections.unmodifiableList(
-            java.util.Arrays.asList(ORIGINAL, PART_4000));
+
+    static final Volume[] VOLUMES = {
+            ORIGINAL,
+            new Volume(4000, 1, 4903,
+                    "d587f19d0abe444b84f711d279b191d2238060d3",
+                    "21ac392d1be8e3f47325d5a9d77cc535f3c684123b41b333df5a3ce03f8665a2",
+                    "data/hadith/easy-hi/bukhari-v1-4000.jsonl"),
+            new Volume(4001, 999, 3209234,
+                    "d587f19d0abe444b84f711d279b191d2238060d3",
+                    "863a19b304377a9ac57851d004eae0783cb8bb399d3ec5fa0e64ff509101c356",
+                    "data/hadith/easy-hi/bukhari-v1-4001.jsonl"),
+            new Volume(5000, 1, 2917,
+                    "d5844b4c43cbdaba3c8e9b0a652b08d152397eb9",
+                    "5b7bd6389bcd28265695ae01977c2f736fb6ab512a8f27d56d4e7066ad1e5039",
+                    "data/hadith/easy-hi/bukhari-v1-5000.jsonl"),
+            new Volume(5001, 999, 2683275,
+                    "d5844b4c43cbdaba3c8e9b0a652b08d152397eb9",
+                    "57a4c80bb2e42f18411c854e09675e06fe2fad22d4d1a8945da5711b870839e6",
+                    "data/hadith/easy-hi/bukhari-v1-5001.jsonl"),
+            new Volume(6000, 1, 6414,
+                    "d5844b4c43cbdaba3c8e9b0a652b08d152397eb9",
+                    "9592dcb84e567f601ed122c1b5b3fd1d5950ca0f83caa1b4a159d311446c1bc4",
+                    "data/hadith/easy-hi/bukhari-v1-6000.jsonl"),
+    };
 
     static Volume volumeFor(int number) {
         for (Volume volume : VOLUMES) if (volume.contains(number)) return volume;

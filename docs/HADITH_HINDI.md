@@ -7,19 +7,31 @@ voice following and evidence export.
 ## Reading and coverage
 
 Open the individual Hadith in the Bukhari collection and tap **आसान हिंदी डाउनलोड करें**.
-One download covers the selected record’s entire pack. A tap in either script marks the corresponding
+The caption lists the covered numbers and the button shows the download size.
+Each volume works offline after download. A tap in either script marks the corresponding
 words. For a split meaning like “मैंने … सुना”, tapping either part selects both
 parts of that occurrence. The strip above navigation shows the Arabic and a short Hindi
 meaning. Some terms, including वुज़ू and इक़ामत, have an extra explanation there. Tap the strip to scroll to the other
 language. Tap the selected word again to hide or show the strip without moving the highlight.
 Long press still selects text for copying.
 
-The two packs cover [1–2,000](../data/hadith/easy-hi/bukhari-v1.jsonl) and
-[4,000–5,000](../data/hadith/easy-hi/bukhari-v1-4000.jsonl) in this edition.
+The original volume covers 1–2,000 in this edition. The existing download for
+that volume still works. The other volumes cover 4,000–6,000. Readings 4,000, 5,000 and 6,000
+are separate downloads so adjacent volumes can be updated independently.
 Numbering can vary across editions. Other records keep their existing Arabic reader.
-The second pack can be downloaded independently and leaves the first pack unchanged.
-Users who still have the older 1–1,000 pack can tap the download button on a record in
-1–2,000 to get the expanded first pack. Each download is stored under its own SHA-256.
+
+| Bukhari number | Editable data |
+| --- | --- |
+| 1–2,000 | [Original volume](../data/hadith/easy-hi/bukhari-v1.jsonl) |
+| 4,000 | [Single reading](../data/hadith/easy-hi/bukhari-v1-4000.jsonl) |
+| 4,001–4,999 | [999 readings](../data/hadith/easy-hi/bukhari-v1-4001.jsonl) |
+| 5,000 | [Single reading](../data/hadith/easy-hi/bukhari-v1-5000.jsonl) |
+| 5,001–5,999 | [999 readings](../data/hadith/easy-hi/bukhari-v1-5001.jsonl) |
+| 6,000 | [Last reading](../data/hadith/easy-hi/bukhari-v1-6000.jsonl) |
+
+[HadithHindiPack.VOLUMES](../app/src/main/java/com/aaris/quran/HadithHindiPack.java)
+lists the downloads. Each file is stored under its own SHA-256. When a volume
+changes, tap its download button again to install the revision.
 
 ## Source and format
 
@@ -29,7 +41,7 @@ snapshot at revision `1515f6cba21efed20d8916bf55acef1dffa0d2d5`. Repeated transm
 formulas and names use shared Hindi wording. No third-party translation or commentary is
 imported. See the [source license](../source-vault/hadith/open-hadith-data/LICENSE).
 
-Each line in either editable pack is a JSON array.
+Each line in a volume is a JSON array.
 The first two fields are the record number and the SHA-256 of the displayed Arabic UTF-8
 string. Remaining fields are arrays containing one Hindi text fragment followed by one or
 more one-based Arabic positions. An optional final string is a short tap gloss for that
@@ -57,9 +69,9 @@ python3 tools/check_offline_contract.py
 python3 tools/check_hadith_hindi.py --dependencies "$DEPS" --apk app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The host test opens all 3,001 target numbers and checks availability, each shipped link
+The host test opens every registered record and checks availability, each shipped link
 in both directions, repeated words, changed Arabic, truncated and corrupt files and reopening
-from disk. Add `--download` to test both pinned GitHub files explicitly. CI uses local files.
+from disk. Add `--download` to test the pinned GitHub files explicitly. CI uses local files.
 
 Run the tap test in a new temporary directory using the existing native Quran reader harness.
 
@@ -75,7 +87,7 @@ The fixture test shapes every reading in Android API 35 with widths of 260, 340 
 480 pixels assigned in rotation. It checks the center of each word against the reader's
 hit test, including wrapped continuations. Full touch events are exercised on a repeated
 word example and on records 1, 358, 1,000, 1,001, 1,002, 1,013, 1,014, 1,017,
-1,018, 1,102, 1,483, 1,607, 2,000, 4,020, 4,851, 4,899, 4,953, 4,963 and 5,000.
+1,018, 1,102, 1,483, 1,607, 2,000 and selected records across 4,000–6,000.
 These taps check the selected ranges in both scripts as well as the meaning strip.
 Without the fixture only the example runs.
 
@@ -94,9 +106,14 @@ both mentions of **ज़ुबैर** in 1,483. In 1,607 each of the three **�
 select its own **कोई हरज नहीं**. In 2,000 the mention of **मुलामसा** and its definition
 have separate links even though they share a gloss.
 
-The checks also keep the three occurrences of **بذلك** in 4,000 separate and check split
+In 5,841 each of the ten occurrences of **نُورًا** has its own **नूर** target. In 5,843
+two Arabic words share one Hindi numeral, first **तैंतीस** and later **चौंतीस**.
+The tests also check that **الآخرة** in 5,914 gives **आख़िरी** for the last prayer
+unit. A gloss about the afterlife would be incorrect in this context.
+
+The checks keep the three occurrences of **بذلك** in 4,000 separate and check split
 links in both copies of the quotation in 4,001. They test the explanation of **नबीज़** in
-4,020, the three mentions of **तौबा** in 4,899 and both occurrences of **कद्दू** in 5,000.
+4,020, the three mentions of **तौबा** in 4,899 and both occurrences of **लौकी** in 5,000.
 
 These checks establish coverage and catch regressions in selected readings.
 They cannot certify the religious meaning of the translations.
