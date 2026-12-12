@@ -43,9 +43,9 @@ final class HadithHindiPack {
     static final Volume ORIGINAL = new Volume(1, COUNT, BYTES, REVISION, SHA256, PATH);
     static final Volume[] VOLUMES = {
             ORIGINAL,
-            new Volume(6001, 400, 1183495,
-                    "e6d086839700659a7bcf235054128872d31b4c1d",
-                    "7b5cea229effb2e0deda3b73b41bb464cc6c94b3c2185ff627c5e5eb53bc851c",
+            new Volume(6001, 500, 1494071,
+                    "4af38dce1555993169aee0505f9f3474ca7ea99c",
+                    "685592ff8449c2dedae73d9ed50aa6899f0b0c9411c6b3cf23a2de4648c90072",
                     "data/hadith/easy-hi/bukhari-v1-6001.jsonl"),
             new Volume(7001, 8, 20811,
                     "e6d71199d5b228421ef58a1089ba2e9e6500e1c4",
