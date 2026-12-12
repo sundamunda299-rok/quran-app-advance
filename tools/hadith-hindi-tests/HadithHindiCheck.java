@@ -21,6 +21,15 @@ public final class HadithHindiCheck {
         require(row.paired(linked.get(0), false).equals(java.util.List.of(source)));
     }
 
+    private static void expectMeaning(HadithHindi row, int position, String text) {
+        var linked = row.paired(row.source.get(position - 1), true);
+        require(row.meaning(linked).contains(text));
+        for (var piece : linked) {
+            require(row.hindiGroup(piece).equals(linked));
+            require(row.paired(piece, false).equals(java.util.List.of(row.source.get(position - 1))));
+        }
+    }
+
     private static void reject(HadithHindiPack pack, byte[] bytes) throws Exception {
         try {
             pack.install(new ByteArrayInputStream(bytes));
@@ -36,7 +45,7 @@ public final class HadithHindiCheck {
         for (var volume : HadithHindiPack.VOLUMES) checkVolume(cache, volume, download);
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "04000"));
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "5001"));
-        require(!HadithHindiPack.supports(HadithHindi.PREFIX + "1001"));
+        require(HadithHindiPack.supports(HadithHindi.PREFIX + "1001"));
         require(HadithHindiPack.volumeFor(3999) == null);
         require(new HadithHindiPack(cache, HadithHindiPack.ORIGINAL).open(HadithHindi.PREFIX + "4000", "") == null);
         require(new HadithHindiPack(cache, HadithHindiPack.PART_4000).open(HadithHindi.PREFIX + "1", "") == null);
@@ -49,7 +58,9 @@ public final class HadithHindiCheck {
         require(pack.open(first, "") == null);
         require(!HadithHindiPack.supports("H:muslim:open-hadith-data-1515f6cba21e:0:1"));
         require(!HadithHindiPack.supports("H:bukhari:other:0:1"));
-        require(!HadithHindiPack.supports(first + "0000"));
+        require(!HadithHindiPack.supports(HadithHindi.PREFIX + "0"));
+        require(!HadithHindiPack.supports(HadithHindi.PREFIX + "01001"));
+        require(!HadithHindiPack.supports(HadithHindi.PREFIX + "2001"));
         if (download) {
             HadithHindiDownload.download(pack);
         } else {
@@ -109,6 +120,24 @@ public final class HadithHindiCheck {
                         expect(row, 23, "नबीज़");
                         require(row.meaning(row.paired(row.source.get(22), true)).contains("भिगो"));
                     }
+                    if (n == 4851) expect(row, 16, "तलाक़ दी");
+                    if (n == 4899) {
+                        for (int i : new int[]{39, 49, 59}) expect(row, i, "कोई तौबा करने वाला है");
+                    }
+                    if (n == 4953) {
+                        expect(row, 92, "बेटी हैं");
+                        expect(row, 93, "मेरे भाई की");
+                    }
+                    if (n == 4963) {
+                        expect(row, 66, "या");
+                        expect(row, 67, "तोहफ़ा है");
+                    }
+                    if (n == 5000) {
+                        expect(row, 40, "सरीद था");
+                        expectMeaning(row, 40, "शोरबे");
+                        expect(row, 53, "कद्दू के टुकड़े");
+                        expect(row, 65, "कद्दू");
+                    }
                     if (n == 1) {
                         var messenger = row.paired(row.source.get(39), true);
                         require(messenger.size() == 2 && messenger.get(1).read(row.hindi).equals("को"));
@@ -150,6 +179,87 @@ public final class HadithHindiCheck {
                         require(eclipse.size() == 3 && eclipse.get(1).read(row.hindi).equals("ग्रहण"));
                         require(row.hindiGroup(eclipse.get(2)).equals(eclipse));
                         require(row.paired(row.source.get(36), true).get(0).read(row.hindi).contains("चाँद"));
+                    }
+                    if (n == 1001) {
+                        expect(row, 23, "ग्रहण लगा");
+                        expect(row, 24, "सूरज को");
+                    }
+                    if (n == 1002) {
+                        expect(row, 51, "नहीं");
+                        var eclipse = row.paired(row.source.get(51), true);
+                        require(eclipse.size() == 2 && eclipse.get(0).read(row.hindi).equals("ग्रहण")
+                                && eclipse.get(1).read(row.hindi).equals("लगता"));
+                        require(row.hindiGroup(eclipse.get(1)).equals(eclipse));
+                    }
+                    // In all three narrations ما يجد negates finding room to prostrate.
+                    if (n == 1013 || n == 1014 || n == 1017) {
+                        int position = n == 1013 ? 33 : n == 1014 ? 35 : 37;
+                        expect(row, position, "नहीं");
+                        expect(row, position + 1, "मिलती");
+                        require(row.hindi.contains("नहीं मिलती"));
+                    }
+                    // The same spelling can refer to a narrator or to a religious practice.
+                    if (n == 1017 || n == 1086 || n == 1343 || n == 1965) {
+                        expectMeaning(row, 2, "सुनाने वाले का नाम");
+                    }
+                    if (n == 1018) {
+                        // Each occurrence of nineteen links to its own two Arabic words.
+                        for (int index : new int[]{26, 32}) {
+                            var phrase = row.paired(row.source.get(index), true);
+                            require(phrase.size() == 1 && phrase.get(0).read(row.hindi).equals("उन्नीस दिन"));
+                            require(row.paired(phrase.get(0), false).equals(row.source.subList(index, index + 2)));
+                        }
+                    }
+                    if (n == 1043) expect(row, 43, "और इशा को");
+                    if (n == 1102) expect(row, 45, "और इशा");
+                    if (n == 1336) {
+                        expect(row, 33, "बिना");
+                        expect(row, 34, "बर्बादी किए");
+                    }
+                    if (n == 1353) expectMeaning(row, 26, "मदद करना");
+                    if (n == 1362) {
+                        expect(row, 153, "चालीस");
+                        expect(row, 189, "चालीस से");
+                        expect(row, 227, "चालीस");
+                    }
+                    if (n == 1368) expectMeaning(row, 130, "मैंने सुन लिया है");
+                    if (n == 1410) {
+                        for (int position : new int[]{36, 40, 44, 48, 52}) expect(row, position, "एक सा");
+                    }
+                    if (n == 1443) expectMeaning(row, 65, "मिना");
+                    if (n == 1465) expectMeaning(row, 7, "अबू जमरा हदीस सुनाने वाले");
+                    if (n == 1473) expect(row, 60, "सईद को");
+                    if (n == 1483) {
+                        expectMeaning(row, 63, "ज़ुबैर को");
+                        expect(row, 73, "ज़ुबैर के पास");
+                    }
+                    if (n == 1524) expect(row, 37, "ज़ुबैर को");
+                    if (n == 1534) {
+                        require(row.meaning(row.paired(row.source.get(139), true)).contains("सफ़ा और मरवा"));
+                        require(row.meaning(row.paired(row.source.get(187), true)).contains("काबा"));
+                    }
+                    if (n == 1565) expectMeaning(row, 28, "मुज़दलिफ़ा");
+                    if (n == 1575) expectMeaning(row, 11, "अबू जमरा हदीस सुनाने वाले");
+                    if (n == 1607) {
+                        for (int position : new int[]{33, 41, 49}) {
+                            expect(row, position, "नहीं");
+                            expect(row, position + 1, "कोई हरज");
+                        }
+                    }
+                    if (n == 1749) {
+                        expect(row, 49, "मना होगा");
+                        require(row.meaning(row.paired(row.source.get(48), true)).contains("दाख़िल होना मना"));
+                    }
+                    if (n == 1770) expect(row, 36, "नहीं");
+                    if (n == 1871) {
+                        expect(row, 12, "अब्द");
+                        expect(row, 13, "क़ारी");
+                    }
+                    if (n == 2000) {
+                        expect(row, 35, "मुनाबज़ा के सौदे");
+                        expect(row, 51, "मुलामसा के सौदे");
+                        expect(row, 52, "मुलामसा का मतलब है");
+                        expect(row, 55, "न");
                     }
                 }
             }
