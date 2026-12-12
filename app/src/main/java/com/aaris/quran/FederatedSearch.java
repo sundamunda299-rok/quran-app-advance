@@ -49,6 +49,7 @@ final class FederatedSearch {
 
     static final class QuranLane {
         final LinkedHashMap<String,Entry> entries=new LinkedHashMap<>();
+        final Map<String,Integer> recitationRanks=new HashMap<>();
         final List<SearchEngine.Response> responses=new ArrayList<>();
         /** Live voice is intentionally bounded; ordinary typed search has no voice cap. */
         boolean limited;
@@ -104,13 +105,29 @@ final class FederatedSearch {
             cancelled(signal);lane.responses.add(response);
             int count=liveVoice?Math.min(200,response.results.size()):response.results.size();
             lane.limited|=count<response.results.size();
+            String spoken=liveVoice&&i==0&&!reference.isReference()&&Arabic.hasArabic(intent.quranText)
+                ?Arabic.tolerant(intent.quranText):"";
             for(int r=0;r<count;r++) {
                 if((r&31)==0)cancelled(signal);
-                putBest(lane.entries,new Entry(response,response.results.get(r),i));
+                Entry entry=new Entry(response,response.results.get(r),i);
+                putBest(lane.entries,entry);
+                if(spoken.contains(" ")&&entry.match().matched==entry.match().total) {
+                    int rank=recitationRank(spoken,entry.quran.ayah.arabic);
+                    if(rank<2)lane.recitationRanks.put(entry.id,rank);
+                }
             }
         }
         cancelled(signal);
         return lane;
+    }
+    // Speech services commonly spell a Quranic superscript alif as a full alif.
+    // Compare whole words in search shadows only. Keep the displayed scripture intact.
+    private static int recitationRank(String spoken,String original) {
+        String plain=Arabic.tolerant(original);
+        String expanded=original.indexOf('\u0670')<0?plain:Arabic.tolerant(original.replace('\u0670','ا'));
+        if(spoken.equals(plain)||spoken.equals(expanded))return 0;
+        String phrase=" "+spoken+" ";
+        return (" "+plain+" ").contains(phrase)||(" "+expanded+" ").contains(phrase)?1:2;
     }
     static boolean needsQuran(List<String> queries,int scope){
         for(String query:queries)if(UnifiedQuery.parse(query,scope).quran)return true;
@@ -157,7 +174,12 @@ final class FederatedSearch {
         List<Entry> result=new ArrayList<>();
         if(quran!=null)result.addAll(quran.entries.values());
         if(hadith!=null)result.addAll(hadith.entries.values());
-        result.sort(ORDER);return result;
+        Comparator<Entry> order=ORDER;
+        if(quran!=null&&!quran.recitationRanks.isEmpty()){
+            order=Comparator.comparingInt((Entry entry)->entry.reference()?-1:
+                quran.recitationRanks.getOrDefault(entry.id,2)).thenComparing(ORDER);
+        }
+        result.sort(order);return result;
     }
     private static void addPage(HadithLane lane,HadithStore.SearchPage page,int hypothesis) {
         lane.pages.put(page.query,page);lane.hypotheses.put(page.query,hypothesis);lane.limited|=page.limited;
