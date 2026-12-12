@@ -125,6 +125,18 @@ public final class HadithHindiCheck {
                         require(firstLink.end < secondLink.start);
                         require(!row.hindiGroup(firstLink).contains(secondLink));
                     }
+                    if (n == 3165) {
+                        expect(row, 41, "ज़रूर रोज़ा रखूँगा");
+                        expect(row, 59, "ज़रूर रोज़ा रखूँगा");
+                        expect(row, 43, "ज़रूर नमाज़ पढ़ूँगा");
+                        expect(row, 61, "ज़रूर नमाज़ पढ़ूँगा");
+                    }
+                    if (n == 3200) {
+                        for (int i : new int[]{55, 63, 77, 88})
+                            expect(row, i, i == 55 ? "एक क़ीरात मिलेगा" : "एक क़ीरात");
+                        expect(row, 102, "दो क़ीरात");
+                        expect(row, 115, "दो क़ीरात");
+                    }
                     if (n == 4000) {
                         expect(row, 76, "पाँच");
                         expect(row, 77, "नमाज़ें");
