@@ -23,7 +23,7 @@ narrations differently. The existing Arabic reader remains available for all rec
 | 1–1,000 | [Original volume](../data/hadith/easy-hi/bukhari-v1.jsonl) |
 | 2,001–2,100 | [Second volume](../data/hadith/easy-hi/bukhari-v1-2001.jsonl) |
 | 3,000 | [Separate boundary record](../data/hadith/easy-hi/bukhari-v1-3000.jsonl) |
-| 3,001–3,400 | [Volume starting at 3,001](../data/hadith/easy-hi/bukhari-v1-3001.jsonl) |
+| 3,001–3,424 | [Volume starting at 3,001](../data/hadith/easy-hi/bukhari-v1-3001.jsonl) |
 | 4,000 | [Separate boundary record](../data/hadith/easy-hi/bukhari-v1-4000.jsonl) |
 
 Each record belongs to one volume. The two boundary records are separate so that

@@ -167,6 +167,14 @@ public final class HadithHindiCheck {
                             previous = victory.end;
                         }
                     }
+                    if (n == 3424) {
+                        require(row.source.size() == 886);
+                        var debt = row.paired(row.source.get(407), true);
+                        require(debt.size() == 1 && debt.get(0).read(row.hindi).equals("तो छियासी"));
+                        require(row.paired(debt.get(0), false).equals(row.source.subList(407, 409)));
+                        expect(row, 410, "हज़ार");
+                        expect(row, 886, "और उनकी बैअत की");
+                    }
                     if (n == 4000) {
                         expect(row, 76, "पाँच");
                         expect(row, 77, "नमाज़ें");
