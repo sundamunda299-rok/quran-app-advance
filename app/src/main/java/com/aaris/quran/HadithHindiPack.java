@@ -41,9 +41,9 @@ final class HadithHindiPack {
     }
 
     static final Volume ORIGINAL = new Volume(1, COUNT, BYTES, REVISION, SHA256, PATH);
-    static final Volume PART_4000 = new Volume(4000, 801, 2636911,
-            "7dd7982d87c61b45fbdd98c69dd5d3d43bfebd26",
-            "c109b204623f187ceb57765696917c755f11c279f287da2fcc219c0f304089dd",
+    static final Volume PART_4000 = new Volume(4000, 901, 2939482,
+            "d8dd119e98b2bb35e4c92e93071eb095193b5fa7",
+            "b2344163d6a302ff57ce792f4ef15056bd16ff7233799a33cec6216dbfa6b3bd",
             "data/hadith/easy-hi/bukhari-v1-4000.jsonl");
     static final java.util.List<Volume> VOLUMES = java.util.Collections.unmodifiableList(
             java.util.Arrays.asList(ORIGINAL, PART_4000));
